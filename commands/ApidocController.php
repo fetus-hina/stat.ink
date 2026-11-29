@@ -28,8 +28,8 @@ use yii\helpers\Html;
 use yii\helpers\Json;
 
 use function array_filter;
+use function array_first;
 use function array_map;
-use function array_shift;
 use function chdir;
 use function count;
 use function dirname;
@@ -39,6 +39,7 @@ use function file_put_contents;
 use function getcwd;
 use function implode;
 use function is_array;
+use function ltrim;
 use function preg_last_error_msg;
 use function preg_match;
 use function preg_replace_callback;
@@ -381,7 +382,10 @@ final class ApidocController extends Controller
                 throw new Exception('No flag-icons versions found');
             }
             usort($versions, fn (string $a, string $b): int => version_compare($b, $a));
-            return array_shift($versions);
+
+            // Composer reports the version with a "v" prefix (e.g., "v7.6.0"),
+            // but cdnjs publishes it without the prefix (e.g., "7.6.0").
+            return ltrim(array_first($versions), 'v');
         } finally {
             @chdir($cwd);
         }
