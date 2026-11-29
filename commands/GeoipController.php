@@ -14,6 +14,7 @@ use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
+use app\components\helpers\GeoipCipher;
 use yii\console\Controller;
 use yii\helpers\FileHelper;
 use yii\httpclient\Client as HttpClient;
@@ -22,19 +23,30 @@ use yii\httpclient\Exception as HttpClientException;
 
 use function array_map;
 use function basename;
+use function bin2hex;
 use function dirname;
 use function escapeshellarg;
 use function exec;
 use function fclose;
 use function file_exists;
+use function file_get_contents;
+use function file_put_contents;
 use function filesize;
 use function fopen;
 use function fprintf;
 use function fwrite;
 use function http_build_query;
 use function implode;
+use function ini_get;
+use function ini_parse_quantity;
+use function ini_set;
+use function is_file;
+use function is_string;
+use function is_writable;
 use function preg_last_error_msg;
 use function preg_replace_callback;
+use function random_bytes;
+use function rename;
 use function rtrim;
 use function sprintf;
 use function str_repeat;
@@ -48,6 +60,22 @@ use const STDERR;
 class GeoipController extends Controller
 {
     protected const BASE_DIR = '@app/data/GeoIP';
+    protected const ENCRYPTED_FILE = '@app/data/geoip-encrypted/GeoLite2-City.tar.xz.enc';
+    protected const SECRET_FILE = '@app/config/geoip-secret.php';
+
+    /**
+     * The files of BASE_DIR stored in the encrypted archive
+     */
+    protected const ARCHIVE_FILES = [
+        'COPYRIGHT.txt',
+        'GeoLite2-City.mmdb',
+        'LICENSE.txt',
+    ];
+
+    /**
+     * Binds the encrypted data to this archive
+     */
+    protected const ARCHIVE_CONTEXT = 'GeoLite2-City.tar.xz';
 
     public $defaultAction = 'update';
 
@@ -79,19 +107,6 @@ class GeoipController extends Controller
                         'LICENSE.txt',
                     ],
                 ],
-                'GeoLite2-Country.tar.gz' => [
-                    'url' => vsprintf('%s?%s', [
-                        'https://download.maxmind.com/app/geoip_download',
-                        http_build_query([
-                            'edition_id' => 'GeoLite2-Country',
-                            'license_key' => '[GEOIP_LICENSE_KEY]',
-                            'suffix' => 'tar.gz',
-                        ]),
-                    ]),
-                    'files' => [
-                        'GeoLite2-Country.mmdb',
-                    ],
-                ],
             ];
         }
     }
@@ -99,6 +114,212 @@ class GeoipController extends Controller
     public function actionUpdate(): int
     {
         return $this->updateFiles() ? 0 : 1;
+    }
+
+    /**
+     * Encrypts the downloaded database into ENCRYPTED_FILE, which is committed to the repository
+     */
+    public function actionEncrypt(): int
+    {
+        // The whole archive (about 20 MiB) is held in memory, twice or more
+        $this->raiseMemoryLimit('512M');
+
+        $secret = $this->getSecret();
+        if ($secret === null) {
+            vfprintf(STDERR, "The secret is not configured. Create %s (./yii secret/geoip).\n", [
+                Yii::getAlias(static::SECRET_FILE),
+            ]);
+            return 1;
+        }
+
+        $baseDir = rtrim((string)Yii::getAlias(static::BASE_DIR), '/');
+        foreach (static::ARCHIVE_FILES as $fileName) {
+            if (!@file_exists($baseDir . '/' . $fileName)) {
+                fwrite(STDERR, "{$baseDir}/{$fileName} does not exist. Run ./yii geoip/update first.\n");
+                return 1;
+            }
+        }
+
+        $outPath = (string)Yii::getAlias(static::ENCRYPTED_FILE);
+        if (!FileHelper::createDirectory(dirname($outPath), 0755, true)) {
+            fwrite(STDERR, "Failed to create the directory.\n");
+            return 1;
+        }
+
+        $archivePath = $outPath . '.archive.tmp';
+        $tmpPath = $outPath . '.tmp';
+        try {
+            fwrite(STDERR, "Creating the archive\n");
+            $cmdline = vsprintf('/usr/bin/env %s -cJf %s --owner=0 --group=0 --numeric-owner -C %s %s', [
+                escapeshellarg('tar'),
+                escapeshellarg($archivePath),
+                escapeshellarg($baseDir),
+                implode(' ', array_map(escapeshellarg(...), static::ARCHIVE_FILES)),
+            ]);
+            @exec($cmdline, $line, $status);
+            if ($status !== 0) {
+                fwrite(STDERR, "Archive error. cmdline={$cmdline}\n");
+                return 1;
+            }
+
+            fwrite(STDERR, "Encrypting the archive\n");
+            $archive = file_get_contents($archivePath);
+            if ($archive === false) {
+                fwrite(STDERR, "Failed to read the archive.\n");
+                return 1;
+            }
+
+            $encrypted = GeoipCipher::encrypt($archive, $secret, static::ARCHIVE_CONTEXT);
+            unset($archive);
+
+            // Make sure that it can be decrypted before replacing the committed file
+            GeoipCipher::decrypt($encrypted, $secret, static::ARCHIVE_CONTEXT);
+
+            if (file_put_contents($tmpPath, $encrypted) !== strlen($encrypted) || !rename($tmpPath, $outPath)) {
+                fwrite(STDERR, "Failed to write {$outPath}\n");
+                return 1;
+            }
+
+            vfprintf(STDERR, "Encrypted to %s (%d bytes)\n", [
+                $outPath,
+                strlen($encrypted),
+            ]);
+            return 0;
+        } catch (Throwable $e) {
+            fprintf(STDERR, "Catch an Exception! (%s)\n", $e->getMessage());
+            return 1;
+        } finally {
+            @unlink($archivePath);
+            @unlink($tmpPath);
+        }
+    }
+
+    /**
+     * Decrypts ENCRYPTED_FILE into BASE_DIR if the secret is configured
+     *
+     * In the production environment, the secret is required, because the decrypted database is
+     * the only source of the GeoIP database there.
+     */
+    public function actionDecrypt(): int
+    {
+        // The whole archive (about 20 MiB) is held in memory, twice or more
+        $this->raiseMemoryLimit('512M');
+
+        $secret = $this->getSecret();
+        if ($secret === null) {
+            if (YII_ENV_PROD) {
+                vfprintf(STDERR, "The secret is not configured. Place %s to decrypt the GeoIP database.\n", [
+                    Yii::getAlias(static::SECRET_FILE),
+                ]);
+                return 1;
+            }
+
+            fwrite(STDERR, "The secret is not configured. Skip decrypting the GeoIP database.\n");
+            return 0;
+        }
+
+        $encryptedPath = (string)Yii::getAlias(static::ENCRYPTED_FILE);
+        $baseDir = rtrim((string)Yii::getAlias(static::BASE_DIR), '/');
+        if (!FileHelper::createDirectory($baseDir, 0755, true)) {
+            fwrite(STDERR, "Failed to create the directory.\n");
+            return 1;
+        }
+
+        // Extract into a sibling directory, and then move the files, so that the application does
+        // not see partially written files
+        $workDir = vsprintf('%s.%s.tmp', [$baseDir, bin2hex(random_bytes(8))]);
+        try {
+            fwrite(STDERR, "Decrypting {$encryptedPath}\n");
+            $encrypted = @file_get_contents($encryptedPath);
+            if ($encrypted === false) {
+                fwrite(STDERR, "Failed to read {$encryptedPath}\n");
+                return 1;
+            }
+
+            $archive = GeoipCipher::decrypt($encrypted, $secret, static::ARCHIVE_CONTEXT);
+            unset($encrypted);
+
+            if (!FileHelper::createDirectory($workDir, 0755, true)) {
+                fwrite(STDERR, "Failed to create the directory.\n");
+                return 1;
+            }
+
+            $archivePath = $workDir . '/archive.tar.xz';
+            if (file_put_contents($archivePath, $archive) !== strlen($archive)) {
+                fwrite(STDERR, "Failed to write the archive.\n");
+                return 1;
+            }
+            unset($archive);
+
+            $cmdline = vsprintf('/usr/bin/env %s -xJf %s --no-same-owner -C %s %s', [
+                escapeshellarg('tar'),
+                escapeshellarg($archivePath),
+                escapeshellarg($workDir),
+                implode(' ', array_map(escapeshellarg(...), static::ARCHIVE_FILES)),
+            ]);
+            @exec($cmdline, $line, $status);
+            if ($status !== 0) {
+                fwrite(STDERR, "Extract error. cmdline={$cmdline}\n");
+                return 1;
+            }
+
+            // Check everything before moving any file, so that a failure does not leave the old
+            // and new files mixed
+            if (!is_writable($baseDir)) {
+                fwrite(STDERR, "{$baseDir} is not writable.\n");
+                return 1;
+            }
+
+            foreach (static::ARCHIVE_FILES as $fileName) {
+                if (!is_file($workDir . '/' . $fileName)) {
+                    fwrite(STDERR, "{$fileName} is not found in the archive.\n");
+                    return 1;
+                }
+            }
+
+            foreach (static::ARCHIVE_FILES as $fileName) {
+                if (!rename($workDir . '/' . $fileName, $baseDir . '/' . $fileName)) {
+                    fwrite(STDERR, "Failed to move {$fileName} into {$baseDir}\n");
+                    return 1;
+                }
+            }
+
+            fwrite(STDERR, "Decrypted the GeoIP database into {$baseDir}\n");
+            return 0;
+        } catch (Throwable $e) {
+            fprintf(STDERR, "Catch an Exception! (%s)\n", $e->getMessage());
+            return 1;
+        } finally {
+            if (@file_exists($workDir)) {
+                FileHelper::removeDirectory($workDir);
+            }
+        }
+    }
+
+    /**
+     * Raises the memory limit, but never lowers it (e.g. when it is unlimited)
+     */
+    private function raiseMemoryLimit(string $limit): void
+    {
+        $current = ini_get('memory_limit');
+        if ($current === '-1') {
+            return;
+        }
+
+        if (ini_parse_quantity($current) < ini_parse_quantity($limit)) {
+            ini_set('memory_limit', $limit);
+        }
+    }
+
+    private function getSecret(): ?string
+    {
+        $path = (string)Yii::getAlias(static::SECRET_FILE);
+        if (!@file_exists($path)) {
+            return null;
+        }
+
+        $secret = require $path;
+        return is_string($secret) && $secret !== '' ? $secret : null;
     }
 
     protected function updateFiles(): bool
