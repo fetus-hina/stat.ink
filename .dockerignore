@@ -25,6 +25,7 @@ web/assets/*
 /config/db.php
 /config/debug-ips.php
 /config/discord.php
+/config/geoip-secret.php
 /config/git-revision.php
 /config/google-adsense.php
 /config/google-analytics.php

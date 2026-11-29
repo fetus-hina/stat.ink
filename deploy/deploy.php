@@ -11,7 +11,6 @@ require 'recipe/yii.php';
 
 set('repository', 'git@github.com:fetus-hina/stat.ink.git');
 set('shared_dirs', [
-    'data/GeoIP',
     'runtime/logs',
 ]);
 set('writable_dirs', [
@@ -108,6 +107,16 @@ task('deploy:build', function (): void {
     within('{{release_or_current_path}}', function (): void {
         run('{{bin/make}} -j {{nproc}} init-no-resource resource');
         run('{{bin/php}} yii asset/up-revision');
+    });
+});
+
+after('deploy:build', 'deploy:geoip');
+
+// Decrypts the GeoIP database committed to the repository.
+// It does nothing if config/geoip-secret.php is not placed in the shared config.
+task('deploy:geoip', function (): void {
+    within('{{release_or_current_path}}', function (): void {
+        run('{{bin/php}} yii geoip/decrypt 2>&1');
     });
 });
 
