@@ -1,2 +1,3 @@
 bin/* linguist-detectable=false
 web/apidoc/*.html linguist-documentation
+data/geoip-encrypted/*.enc binary

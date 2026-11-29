@@ -8,12 +8,15 @@
 namespace app\commands;
 
 use app\components\db\Connection;
+use app\components\helpers\GeoipCipher;
 use yii\console\Controller;
 use yii\helpers\Console;
 
 use function addslashes;
 use function base64_encode;
 use function ceil;
+use function chmod;
+use function file_exists;
 use function file_put_contents;
 use function http_build_query;
 use function is_bool;
@@ -51,6 +54,26 @@ class SecretController extends Controller
             sprintf("<?php\nreturn '%s';\n", $key),
         );
         $this->stdout("Done.\n", Console::FG_GREEN);
+    }
+
+    /**
+     * Creates the secret to encrypt the GeoIP database.
+     * The same secret must be placed in the development and production environments.
+     */
+    public function actionGeoip(): int
+    {
+        $path = __DIR__ . '/../config/geoip-secret.php';
+        if (file_exists($path)) {
+            $this->stderr("config/geoip-secret.php already exists. Remove it first to recreate.\n", Console::FG_RED);
+            return 1;
+        }
+
+        $this->stdout('Creating secret key file "config/geoip-secret.php"... ', Console::FG_YELLOW);
+        $key = GeoipCipher::generateSecret();
+        file_put_contents($path, sprintf("<?php\n\ndeclare(strict_types=1);\n\nreturn '%s';\n", $key));
+        chmod($path, 0600);
+        $this->stdout("Done.\n", Console::FG_GREEN);
+        return 0;
     }
 
     public function actionDb(string $host = 'localhost', ?string $password = null): void
