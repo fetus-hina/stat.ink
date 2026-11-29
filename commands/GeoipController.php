@@ -37,8 +37,12 @@ use function fprintf;
 use function fwrite;
 use function http_build_query;
 use function implode;
+use function ini_get;
+use function ini_parse_quantity;
 use function ini_set;
+use function is_file;
 use function is_string;
+use function is_writable;
 use function preg_last_error_msg;
 use function preg_replace_callback;
 use function random_bytes;
@@ -118,11 +122,13 @@ class GeoipController extends Controller
     public function actionEncrypt(): int
     {
         // The whole archive (about 20 MiB) is held in memory, twice or more
-        ini_set('memory_limit', '512M');
+        $this->raiseMemoryLimit('512M');
 
         $secret = $this->getSecret();
         if ($secret === null) {
-            fprintf(STDERR, "The secret is not configured. Create %s (./yii secret/geoip).\n", self::SECRET_FILE);
+            vfprintf(STDERR, "The secret is not configured. Create %s (./yii secret/geoip).\n", [
+                Yii::getAlias(static::SECRET_FILE),
+            ]);
             return 1;
         }
 
@@ -190,14 +196,24 @@ class GeoipController extends Controller
 
     /**
      * Decrypts ENCRYPTED_FILE into BASE_DIR if the secret is configured
+     *
+     * In the production environment, the secret is required, because the decrypted database is
+     * the only source of the GeoIP database there.
      */
     public function actionDecrypt(): int
     {
         // The whole archive (about 20 MiB) is held in memory, twice or more
-        ini_set('memory_limit', '512M');
+        $this->raiseMemoryLimit('512M');
 
         $secret = $this->getSecret();
         if ($secret === null) {
+            if (YII_ENV_PROD) {
+                vfprintf(STDERR, "The secret is not configured. Place %s to decrypt the GeoIP database.\n", [
+                    Yii::getAlias(static::SECRET_FILE),
+                ]);
+                return 1;
+            }
+
             fwrite(STDERR, "The secret is not configured. Skip decrypting the GeoIP database.\n");
             return 0;
         }
@@ -247,6 +263,20 @@ class GeoipController extends Controller
                 return 1;
             }
 
+            // Check everything before moving any file, so that a failure does not leave the old
+            // and new files mixed
+            if (!is_writable($baseDir)) {
+                fwrite(STDERR, "{$baseDir} is not writable.\n");
+                return 1;
+            }
+
+            foreach (static::ARCHIVE_FILES as $fileName) {
+                if (!is_file($workDir . '/' . $fileName)) {
+                    fwrite(STDERR, "{$fileName} is not found in the archive.\n");
+                    return 1;
+                }
+            }
+
             foreach (static::ARCHIVE_FILES as $fileName) {
                 if (!rename($workDir . '/' . $fileName, $baseDir . '/' . $fileName)) {
                     fwrite(STDERR, "Failed to move {$fileName} into {$baseDir}\n");
@@ -263,6 +293,21 @@ class GeoipController extends Controller
             if (@file_exists($workDir)) {
                 FileHelper::removeDirectory($workDir);
             }
+        }
+    }
+
+    /**
+     * Raises the memory limit, but never lowers it (e.g. when it is unlimited)
+     */
+    private function raiseMemoryLimit(string $limit): void
+    {
+        $current = ini_get('memory_limit');
+        if ($current === '-1') {
+            return;
+        }
+
+        if (ini_parse_quantity($current) < ini_parse_quantity($limit)) {
+            ini_set('memory_limit', $limit);
         }
     }
 

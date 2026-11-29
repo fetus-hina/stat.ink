@@ -11,7 +11,6 @@ namespace app\components;
 
 use GeoIp2\Database\Reader;
 use GeoIp2\Model\City;
-use GeoIp2\Model\Country;
 use Throwable;
 use Yii;
 use yii\base\Component;
@@ -25,7 +24,6 @@ use function substr;
 final class GeoIP extends Component
 {
     public string $dbCity = '@geoip/GeoLite2-City.mmdb';
-    public string $dbCountry = '@geoip/GeoLite2-Country.mmdb';
 
     /**
      * @param string[] $locales
@@ -41,25 +39,6 @@ final class GeoIP extends Component
             }
 
             return $reader->city($ipAddress);
-        } finally {
-            Yii::endProfile(__METHOD__, __METHOD__);
-        }
-    }
-
-    /**
-     * @param string[] $locales
-     */
-    public function country(
-        string $ipAddress,
-        array $locales = ['en'],
-    ): ?Country {
-        Yii::beginProfile(__METHOD__, __METHOD__);
-        try {
-            if (!$reader = $this->getReader($this->dbCountry, $locales)) {
-                return null;
-            }
-
-            return $reader->country($ipAddress);
         } finally {
             Yii::endProfile(__METHOD__, __METHOD__);
         }

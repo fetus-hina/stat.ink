@@ -133,11 +133,12 @@ downloads. Run `make geoip` when you need it.
 
 本番環境では MaxMind からダウンロードせず、リポジトリにコミットされた暗号化済みデータベース
 （`data/geoip-encrypted/GeoLite2-City.tar.xz.enc`）をデプロイ時に復号して利用します。
-秘密鍵 `config/geoip-secret.php` が無い環境では復号はスキップされます。
+秘密鍵 `config/geoip-secret.php` が無い環境では復号はスキップされます（本番環境ではデプロイが失敗します）。
 
 The production environment does not download the database from MaxMind. Instead, the encrypted
 database committed to the repository (`data/geoip-encrypted/GeoLite2-City.tar.xz.enc`) is decrypted
-on deployment. Decryption is skipped where the secret `config/geoip-secret.php` does not exist.
+on deployment. Decryption is skipped where the secret `config/geoip-secret.php` does not exist
+(in the production environment, the deployment fails instead).
 
   1. `./yii secret/geoip` で秘密鍵 `config/geoip-secret.php` を作成します（初回のみ）。
      同じファイルを本番環境の共有設定ディレクトリ（`shared/config/`）にも配置します。  

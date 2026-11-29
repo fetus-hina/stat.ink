@@ -15,7 +15,6 @@ use yii\helpers\Console;
 use function addslashes;
 use function base64_encode;
 use function ceil;
-use function chmod;
 use function file_exists;
 use function file_put_contents;
 use function http_build_query;
@@ -25,6 +24,7 @@ use function random_bytes;
 use function sprintf;
 use function strtr;
 use function substr;
+use function umask;
 
 class SecretController extends Controller
 {
@@ -70,8 +70,23 @@ class SecretController extends Controller
 
         $this->stdout('Creating secret key file "config/geoip-secret.php"... ', Console::FG_YELLOW);
         $key = GeoipCipher::generateSecret();
-        file_put_contents($path, sprintf("<?php\n\ndeclare(strict_types=1);\n\nreturn '%s';\n", $key));
-        chmod($path, 0600);
+
+        // Create the file as 0600 from the start, so that the secret is never readable by others
+        $oldUmask = umask(0077);
+        try {
+            $written = file_put_contents(
+                $path,
+                sprintf("<?php\n\ndeclare(strict_types=1);\n\nreturn '%s';\n", $key),
+            );
+        } finally {
+            umask($oldUmask);
+        }
+
+        if ($written === false) {
+            $this->stdout("Failed.\n", Console::FG_RED);
+            return 1;
+        }
+
         $this->stdout("Done.\n", Console::FG_GREEN);
         return 0;
     }
