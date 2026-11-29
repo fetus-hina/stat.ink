@@ -20,18 +20,14 @@
     "ext-session": "*",
     "ext-uri": "*",
     "ext-zlib": "*",
-    "cweagans/composer-patches": "^1.7.3",
+    "cweagans/composer-patches": "^2.0.0",
     "geoip2/geoip2": "^3.5.0",
-    "guzzlehttp/guzzle": "^7.17.0",
+    "guzzlehttp/guzzle": "^7.17.0 || ^8.6.0",
     "jaybizzle/crawler-detect": "^1.4.3",
-    "jp3cki/mb_str_replace": "^4.0.2",
-    "jp3cki/uuid": "^6.0.0",
-    "jp3cki/yii2-bs-datetimepicker": "^1.0",
+    "jp3cki/uuid": "^7.0.0",
     "jp3cki/yii2-flot": "^1.0",
     "jp3cki/yii2-jquery-color": "^1.0",
-    "jp3cki/yii2-momentjs": "^1.0.1",
     "jp3cki/yii2-twitter-widget": "^1.0",
-    "jp3cki/yii2-zxcvbn": "^1.0",
     "laminas/laminas-feed": "^2.27.0",
     "lbuchs/webauthn": "^2.2",
     "league/oauth1-client": "^1.12",
@@ -40,13 +36,11 @@
     "lipis/flag-icons": "^7.6.0",
     "markrogoyski/math-php": "^2.13.0",
     "paragonie/constant_time_encoding": "^3.1.5",
-    "php-curl-class/php-curl-class": "^13.1.0",
     "statink/yii2-anonymizer": "^1.0.4",
     "statink/yii2-bukiicons": "^1.0.1",
     "statink/yii2-cal-heatmap": "^2.1.1",
     "statink/yii2-ip-badge": "^1.0.4",
     "statink/yii2-jdenticon": "^1.0.1",
-    "statink/yii2-momentjs": "^1.0",
     "statink/yii2-sortable-table": "^1.0.3",
     "statink/yii2-spl1-stages": "^1.0.3",
     "statink/yii2-spl2-stages": "^1.0.2",
@@ -57,7 +51,7 @@
     "yiisoft/yii2": "^2.0.55",
     "yiisoft/yii2-bootstrap": "^2.0.11",
     "yiisoft/yii2-httpclient": "^2.0.17",
-    "yiisoft/yii2-queue": "^2.3.9",
+    "yiisoft/yii2-queue": "^3.0.0",
     "yiisoft/yii2-symfonymailer": "^4.0.0"
   },
   "require-dev": {
@@ -67,41 +61,32 @@
     "codeception/module-yii2": "^2.0.5",
     "codeception/specify": "^2.0.0",
     "codeception/verify": "^3.4.0",
-    "cotonet/soak-time": "1.1.0",
-    "ergebnis/composer-normalize": "^2.58.0",
+    "ergebnis/composer-normalize": "^2.59.0",
     "jp3cki/coding-standard": "^2.0.0",
-    "mspirkov/yii2-phpstan": "~0.15.2",
+    "mspirkov/yii2-phpstan": "^0.19.0",
     "nikic/php-parser": "^4.19.5 || ^5.9.0",
-    "sebastian/diff": "^4.0.6 || ^5.0.0 || ^6.0.0 || ^7.0.0",
-    "squizlabs/php_codesniffer": "^3.13.6",
+    "sebastian/diff": "^4.0.6 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0",
+    "squizlabs/php_codesniffer": "^4.0.4",
     "yiisoft/yii2-debug": "^2.1.28",
     "yiisoft/yii2-gii": "^2.2.7"
   },
   "replace": {
     "arokettu/random-polyfill": "*",
     "bower-asset/bootstrap": "^3.4.1",
-    "bower-asset/eonasdan-bootstrap-datetimepicker": "*",
     "bower-asset/flot": "~0.8.3",
     "bower-asset/inputmask": "*",
     "bower-asset/jquery": "*",
     "bower-asset/jquery-color": "*",
-    "bower-asset/moment": "*",
-    "bower-asset/moment-timezone": "*",
     "bower-asset/punycode": "*",
     "bower-asset/yii2-pjax": "*",
-    "bower-asset/zxcvbn": "*",
     "npm-asset/bootstrap-notify": "^3.1.3",
     "npm-asset/bootswatch": "^3.4.1",
     "npm-asset/cal-heatmap": "*",
     "npm-asset/dseg": "*",
-    "npm-asset/emojify.js": "*",
     "npm-asset/flag-icon-css": "*",
     "npm-asset/flag-icons": "*",
     "npm-asset/jdenticon": "*",
     "npm-asset/jquery": "*",
-    "npm-asset/jquery-smooth-scroll": "*",
-    "npm-asset/moment": "*",
-    "npm-asset/moment-timezone": "*",
     "npm-asset/photoswipe": "*",
     "npm-asset/popperjs--core": "*",
     "npm-asset/rpg-awesome": "*",
@@ -149,7 +134,6 @@
   },
   "config": {
     "allow-plugins": {
-      "cotonet/soak-time": true,
       "cweagans/composer-patches": true,
       "dealerdirect/phpcodesniffer-composer-installer": true,
       "ergebnis/composer-normalize": true,
@@ -158,12 +142,28 @@
     "platform": {
       "php": "8.5.13"
     },
+    "policy": {
+      "cooldown": {
+        "period": "3 days",
+        "ignore": {
+          "symfony/mailer": {
+            "constraint": "7.4.24 || 8.1.12",
+            "reason": "Security fixes for CVE-2026-133751 and CVE-2026-133755"
+          }
+        }
+      }
+    },
     "process-timeout": 1800
   },
   "extra": {
     "composer-normalize": {
       "indent-size": 2,
       "indent-style": "space"
+    },
+    "composer-patches": {
+      "disable-resolvers": [
+        "\\cweagans\\Composer\\Resolver\\Dependencies"
+      ]
     },
     "patches": {
       "yiisoft/yii2": {
@@ -176,11 +176,7 @@
         "non-progress progressbar": "data/patch/yii2-bootstrap-non-progress-progressbar.patch",
         "fix: phpdoc of Progress::$percent accepts float": "data/patch/yii2-bootstrap-progress-percent-float.patch"
       }
-    },
-    "soak-time-hours": 72,
-    "soak-time-whitelist": [
-      "symfony/mailer"
-    ]
+    }
   },
   "scripts": {
     "post-install-cmd": [

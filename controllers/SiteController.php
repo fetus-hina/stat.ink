@@ -14,14 +14,12 @@ use app\actions\site\SimpleAction;
 use app\actions\site\StartAction;
 use app\components\web\AssetPublishAction;
 use app\components\web\Controller;
-use jp3cki\yii2\datetimepicker\BootstrapDateTimePickerAsset;
 use jp3cki\yii2\flot\FlotAsset;
 use jp3cki\yii2\flot\FlotPieAsset;
 use jp3cki\yii2\flot\FlotResizeAsset;
 use jp3cki\yii2\flot\FlotStackAsset;
 use jp3cki\yii2\flot\FlotSymbolAsset;
 use jp3cki\yii2\flot\FlotTimeAsset;
-use jp3cki\yii2\zxcvbn\ZxcvbnAsset;
 use statink\yii2\anonymizer\AnonymizerAsset;
 use statink\yii2\sortableTable\SortableTableAsset;
 use statink\yii2\twitter\webintents\TwitterWebIntentsAsset;
@@ -65,7 +63,6 @@ class SiteController extends Controller
                 'classes' => [
                     AnonymizerAsset::class,
                     BootstrapAsset::class,
-                    BootstrapDateTimePickerAsset::class,
                     BootstrapPluginAsset::class,
                     FlotAsset::class,
                     FlotPieAsset::class,
@@ -77,7 +74,6 @@ class SiteController extends Controller
                     SortableTableAsset::class,
                     TwitterWebIntentsAsset::class,
                     YiiAsset::class,
-                    ZxcvbnAsset::class,
                 ],
             ],
             'index' => [
