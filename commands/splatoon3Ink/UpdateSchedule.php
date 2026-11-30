@@ -11,7 +11,9 @@ namespace app\commands\splatoon3Ink;
 
 use LogicException;
 use Throwable;
+use UnexpectedValueException;
 use Yii;
+use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\Lobby3;
 use app\models\Schedule3;
 use app\models\ScheduleMap3;
@@ -24,25 +26,34 @@ use function array_map;
 use function array_values;
 use function fwrite;
 use function sort;
-use function str_starts_with;
 use function vfprintf;
 
 use const STDERR;
 
+/**
+ * @phpstan-import-type MatchSchedule from ScheduleParser
+ * @phpstan-import-type Schedules from ScheduleParser
+ */
 trait UpdateSchedule
 {
     /**
-     * @param array<string, mixed> $schedules
+     * @param Schedules $schedules
      */
     protected function updateSchedule(array $schedules): int
     {
-        return Yii::$app->db->transaction(
-            function (Connection $db) use ($schedules): int {
-                foreach ($schedules as $lobbyKey => $scheduleData) {
-                    if ($lobbyKey === 'event' || str_starts_with($lobbyKey, 'salmon_')) {
-                        continue;
-                    }
+        // The keys are lobby3.key. Keep this in sync with the match schedules of ScheduleParser::parseAll()
+        $lobbySchedules = [
+            'regular' => $schedules['regular'],
+            'bankara_open' => $schedules['bankara_open'],
+            'bankara_challenge' => $schedules['bankara_challenge'],
+            'xmatch' => $schedules['xmatch'],
+            'splatfest_open' => $schedules['splatfest_open'],
+            'splatfest_challenge' => $schedules['splatfest_challenge'],
+        ];
 
+        return Yii::$app->db->transaction(
+            function (Connection $db) use ($lobbySchedules): int {
+                foreach ($lobbySchedules as $lobbyKey => $scheduleData) {
                     $lobby = Lobby3::find()
                         ->andWhere(['key' => $lobbyKey])
                         ->limit(1)
@@ -63,7 +74,7 @@ trait UpdateSchedule
     }
 
     /**
-     * @param array<array<string, mixed>> $schedules
+     * @param list<MatchSchedule> $schedules
      */
     private function registerSchedules(Lobby3 $lobby, array $schedules): bool
     {
@@ -72,7 +83,9 @@ trait UpdateSchedule
                 !$this->registerSchedule(
                     $lobby,
                     $schedule['period'],
-                    $schedule['rule_id'],
+                    $schedule['rule_id'] ?? throw new UnexpectedValueException(
+                        "Unknown rule, lobby={$lobby->key}, period={$schedule['period']}",
+                    ),
                     $schedule['map_ids'],
                 )
             ) {

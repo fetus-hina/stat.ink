@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace app\components\helpers\splatoon3ink\scheduleParser;
 
 use Exception;
+use app\components\helpers\TypeHelper;
+use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\Map3;
 use app\models\Map3Alias;
 use app\models\Rule3;
@@ -20,6 +22,7 @@ use yii\helpers\ArrayHelper;
 use function array_map;
 use function ceil;
 use function filter_var;
+use function is_array;
 use function is_int;
 use function strtolower;
 use function strtotime;
@@ -27,89 +30,104 @@ use function usort;
 
 use const FILTER_VALIDATE_INT;
 
+/**
+ * @phpstan-import-type MatchSchedule from ScheduleParser
+ */
 trait Matches
 {
     use TypeHelperTrait;
 
     /**
      * @param array<mixed> $nodes
-     * @return list<array<string, mixed>>
+     * @return list<MatchSchedule>
      */
     protected static function regularMatch(array $nodes): array
     {
-        return self::process($nodes, 'regularMatchSetting', null);
+        return self::process($nodes, 'regularMatchSetting');
     }
 
     /**
      * @param array<mixed> $nodes
-     * @return list<array<string, mixed>>
+     * @return list<MatchSchedule>
      */
     protected static function bankaraOpen(array $nodes): array
     {
-        return self::process($nodes, 'bankaraMatchSettings', 'OPEN');
+        return self::process($nodes, 'bankaraMatchSettings', 'bankaraMode', 'OPEN');
     }
 
     /**
      * @param array<mixed> $nodes
-     * @return list<array<string, mixed>>
+     * @return list<MatchSchedule>
      */
     protected static function bankaraChallenge(array $nodes): array
     {
-        return self::process($nodes, 'bankaraMatchSettings', 'CHALLENGE');
+        return self::process($nodes, 'bankaraMatchSettings', 'bankaraMode', 'CHALLENGE');
     }
 
     /**
      * @param array<mixed> $nodes
-     * @return list<array<string, mixed>>
+     * @return list<MatchSchedule>
      */
     protected static function xMatch(array $nodes): array
     {
-        return self::process($nodes, 'xMatchSetting', null);
+        return self::process($nodes, 'xMatchSetting');
     }
 
     /**
      * @param array<mixed> $nodes
-     * @return list<array<string, mixed>>
+     * @return list<MatchSchedule>
      */
     protected static function leagueMatch(array $nodes): array
     {
-        return self::process($nodes, 'leagueMatchSetting', null);
+        return self::process($nodes, 'leagueMatchSetting');
     }
 
     /**
      * @param array<mixed> $nodes
-     * @return list<array<string, mixed>>
+     * @return list<MatchSchedule>
      */
-    protected static function splatfestMatch(array $nodes): array
+    protected static function splatfestOpen(array $nodes): array
     {
-        return self::process($nodes, 'festMatchSetting', null);
+        return self::process($nodes, 'festMatchSettings', 'festMode', 'REGULAR');
     }
 
     /**
      * @param array<mixed> $nodes
-     * @return list<array<string, mixed>>
+     * @return list<MatchSchedule>
      */
-    private static function process(array $nodes, string $structureKey, ?string $modeKey = null): array
+    protected static function splatfestChallenge(array $nodes): array
     {
+        return self::process($nodes, 'festMatchSettings', 'festMode', 'CHALLENGE');
+    }
+
+    /**
+     * Without $modeField, $structureKey names a setting object. With it, $structureKey names a list of
+     * settings, and the one whose $modeField is $modeValue is used.
+     *
+     * @param array<mixed> $nodes
+     * @return list<MatchSchedule>
+     */
+    private static function process(
+        array $nodes,
+        string $structureKey,
+        ?string $modeField = null,
+        ?string $modeValue = null,
+    ): array {
         $results = [];
         foreach ($nodes as $node) {
-            if (ArrayHelper::getValue($node, $structureKey) === null) {
+            if (!is_array($node) || ArrayHelper::getValue($node, $structureKey) === null) {
                 continue;
             }
 
-            if ($modeKey === null) {
-                $results[] = self::processNode(
-                    ArrayHelper::getValue($node, $structureKey),
-                    ArrayHelper::getValue($node, 'startTime'),
-                );
+            $setting = TypeHelper::array(ArrayHelper::getValue($node, $structureKey));
+            $startTime = TypeHelper::string(ArrayHelper::getValue($node, 'startTime'));
+            if ($modeField === null) {
+                $results[] = self::processNode($setting, $startTime);
             } else {
-                // バンカラマッチは $structureKey で示される構造がさらに配列になっている
-                foreach (ArrayHelper::getValue($node, $structureKey) as $settingNode) {
-                    if (ArrayHelper::getValue($settingNode, 'bankaraMode') === $modeKey) {
-                        $results[] = self::processNode(
-                            $settingNode,
-                            ArrayHelper::getValue($node, 'startTime'),
-                        );
+                // バンカラマッチとフェスマッチは $structureKey で示される構造がさらに配列になっている
+                foreach ($setting as $settingNode) {
+                    if (is_array($settingNode) && ArrayHelper::getValue($settingNode, $modeField) === $modeValue) {
+                        $results[] = self::processNode($settingNode, $startTime);
                     }
                 }
             }
@@ -125,16 +143,21 @@ trait Matches
 
     /**
      * @param array<mixed> $dataStructure
-     * @return array<string, mixed>
+     * @return MatchSchedule
      */
     private static function processNode(array $dataStructure, string $startTimeStr): array
     {
         return [
             'period' => self::calcPeriod($startTimeStr),
-            'rule_id' => self::rule(strtolower(ArrayHelper::getValue($dataStructure, 'vsRule.rule'))),
+            'rule_id' => ArrayHelper::getValue($dataStructure, 'vsRule.rule')
+                |> TypeHelper::string(...)
+                |> strtolower(...)
+                |> self::rule(...),
             'map_ids' => array_map(
-                fn (array $stage) => self::map(ArrayHelper::getValue($stage, 'vsStageId')),
-                ArrayHelper::getValue($dataStructure, 'vsStages'),
+                fn (mixed $stage): ?int => ArrayHelper::getValue(TypeHelper::array($stage), 'vsStageId')
+                    |> TypeHelper::int(...)
+                    |> self::map(...),
+                TypeHelper::array(ArrayHelper::getValue($dataStructure, 'vsStages')),
             ),
         ];
     }
