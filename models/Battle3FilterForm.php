@@ -14,6 +14,7 @@ use DateTimeZone;
 use Throwable;
 use Yii;
 use app\components\helpers\DateTimeLocal;
+use app\components\helpers\TypeHelper;
 use app\models\battle3FilterForm\DropdownListTrait;
 use app\models\battle3FilterForm\PermalinkTrait;
 use app\models\battle3FilterForm\QueryDecoratorTrait;
@@ -27,7 +28,6 @@ use function is_array;
 use function is_int;
 use function is_string;
 use function preg_match;
-use function sprintf;
 use function substr;
 
 use const FILTER_VALIDATE_INT;
@@ -210,9 +210,7 @@ final class Battle3FilterForm extends Model
     {
         return ArrayHelper::getColumn(
             $modelClass::find()->orderBy(['key' => SORT_ASC])->all(),
-            fn (ActiveRecord $model): string => $prefix !== null
-                ? sprintf('%s%s', $prefix, $model->getAttribute('key'))
-                : $model->getAttribute('key'),
+            fn (ActiveRecord $model): string => $prefix . TypeHelper::string($model->getAttribute('key')),
         );
     }
 

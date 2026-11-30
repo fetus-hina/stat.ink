@@ -8,6 +8,7 @@
 namespace app\models;
 
 use Override;
+use RuntimeException;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
@@ -370,8 +371,10 @@ class BattleFilterForm extends Model
                         break;
                     }
                     $push('term', 'term');
-                    $push('term_from', date('Y-m-d H:i:s', strtotime($range['min_at'])));
-                    $push('term_to', date('Y-m-d H:i:s', strtotime($range['max_at'])));
+                    $minAt = strtotime($range['min_at']) ?: throw new RuntimeException('Invalid min_at');
+                    $maxAt = strtotime($range['max_at']) ?: throw new RuntimeException('Invalid max_at');
+                    $push('term_from', date('Y-m-d H:i:s', $minAt));
+                    $push('term_to', date('Y-m-d H:i:s', $maxAt));
                     $push('timezone', $tz);
                 } elseif (preg_match('/^v\d+/', $this->term ?? '')) {
                     $push('term', $this->term);

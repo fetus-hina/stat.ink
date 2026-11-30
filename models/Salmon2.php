@@ -645,7 +645,7 @@ class Salmon2 extends ActiveRecord
      */
     public static function csvArraySchema(): array
     {
-        return ArrayHelper::toFlatten(array_merge(
+        return array_map(TypeHelper::string(...), ArrayHelper::toFlatten(array_merge(
             [
                 'statink_id',
                 'rotation_period',
@@ -707,7 +707,7 @@ class Salmon2 extends ActiveRecord
                     "{$prefix}_mate3_kills",
                 ];
             }, SalmonBoss2::find()->orderBy(['name' => SORT_ASC])->all()),
-        ));
+        )));
     }
 
     /**

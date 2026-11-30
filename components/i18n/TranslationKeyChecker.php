@@ -22,7 +22,7 @@ final class TranslationKeyChecker
     /**
      * @template T of array{category: string, message: string}
      * @param iterable<T> $calls
-     * @param array<string, array<string, string>|null> $catalogs
+     * @param array<string, array<array-key, string>|null> $catalogs
      *   Catalogs keyed by category. `null` means the catalog file does not
      *   exist. Categories not in this map are not checked (e.g., "yii").
      * @return list<array{category: string, message: string, reason: string, ...}>

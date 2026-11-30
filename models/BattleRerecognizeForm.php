@@ -83,8 +83,13 @@ class BattleRerecognizeForm extends Model
         }
 
         foreach ($this->$attr as $i => $row) {
+            if (!is_array($row)) {
+                $this->addError($attr, "{$attr}.{$i} is not an object");
+                return;
+            }
+
             $form = new BattleRerecognizePlayerForm();
-            $form->attributes = $row;
+            $form->setAttributes($row);
             if (!$form->validate()) {
                 foreach ($form->getFirstErrors() as $k => $v) {
                     $this->addError("{$attr}", "{$attr}.{$i} => {$k} : {$v}");
@@ -142,9 +147,10 @@ class BattleRerecognizeForm extends Model
         }
 
         $uaVariables = $battle->ua_variables;
+        $uaVariables = is_string($uaVariables) ? @json_decode($uaVariables, true) : $uaVariables;
         $battle->ua_variables = json_encode(
             array_merge(
-                (is_string($uaVariables) ? @json_decode($uaVariables, true) : $uaVariables) ?: [],
+                is_array($uaVariables) ? $uaVariables : [],
                 [
                     'rerecognized_agent' => sprintf('%s/%s', $this->agent ?: 'unknown', $this->agent_version ?: 'unknown'),
                     'rerecognized_at' => gmdate('Y-m-d\TH:i:sP', TypeHelper::int($this->recognition_at)),
@@ -160,7 +166,7 @@ class BattleRerecognizeForm extends Model
                     $this->id,
                     $k,
                     Weapon::findOne(['id' => $battle->getOldAttribute($k)])->key ?? null,
-                    $battle->getOldAttribute($k),
+                    TypeHelper::stringOrNull($battle->getOldAttribute($k)) ?? '',
                     Weapon::findOne(['id' => $battle->$k])->key ?? null,
                     $battle->$k,
                 );
@@ -169,7 +175,7 @@ class BattleRerecognizeForm extends Model
                     "[%d]  %s = %s -> %s\n",
                     $this->id,
                     $k,
-                    $battle->getOldAttribute($k),
+                    TypeHelper::stringOrNull($battle->getOldAttribute($k)) ?? '',
                     $battle->$k,
                 );
             }
@@ -226,7 +232,7 @@ class BattleRerecognizeForm extends Model
                         $i,
                         $k,
                         Weapon::findOne(['id' => $model->getOldAttribute($k)])->key ?? null,
-                        $model->getOldAttribute($k),
+                        TypeHelper::stringOrNull($model->getOldAttribute($k)) ?? '',
                         Weapon::findOne(['id' => $model->$k])->key ?? null,
                         $model->$k,
                     );
@@ -236,7 +242,7 @@ class BattleRerecognizeForm extends Model
                         $this->id,
                         $i,
                         $k,
-                        $model->getOldAttribute($k),
+                        TypeHelper::stringOrNull($model->getOldAttribute($k)) ?? '',
                         $model->$k,
                     );
                 }

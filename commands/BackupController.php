@@ -129,13 +129,15 @@ class BackupController extends Controller
         $config = include __DIR__ . '/../config/db.php';
         $gpg = include __DIR__ . '/../config/backup-gpg.php';
         $dsn = $this->parseDsn($config['dsn']);
+        $host = TypeHelper::stringOrNull($dsn['host'] ?? null) ?? '';
+        $port = TypeHelper::stringOrNull($dsn['port'] ?? null) ?? '';
         $cmdline = sprintf(
             '/usr/bin/env %s -F c -Z 0 %s %s -U %s %s | %s -6 | %s -e -r %s --compress-algo %s --cipher-algo %s -o %s',
             escapeshellarg('pg_dump'),
-            @$dsn['host'] ? '-h ' . escapeshellarg($dsn['host']) : '',
-            @$dsn['port'] ? '-p ' . escapeshellarg($dsn['port']) : '',
+            $host !== '' ? '-h ' . escapeshellarg($host) : '',
+            $port !== '' ? '-p ' . escapeshellarg($port) : '',
             escapeshellarg($config['username']),
-            escapeshellarg($dsn['dbname']),
+            escapeshellarg(TypeHelper::string($dsn['dbname'] ?? null)),
             escapeshellarg('xz'),
             escapeshellarg('gpg2'),
             escapeshellarg($gpg['userId']), // recipient (gpg)

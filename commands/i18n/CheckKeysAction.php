@@ -15,6 +15,7 @@ use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use SplFileInfo;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\i18n\IcuMessageChecker;
 use app\components\i18n\TranslationArgumentCollector;
 use app\components\i18n\TranslationCallExtractor;
@@ -24,6 +25,7 @@ use yii\base\InvalidConfigException;
 use yii\console\ExitCode;
 use yii\i18n\PhpMessageSource;
 
+use function array_filter;
 use function array_intersect;
 use function array_map;
 use function array_unique;
@@ -244,13 +246,13 @@ final class CheckKeysAction extends Action
         );
 
         foreach ($it as $file) {
-            yield $file->getPathname();
+            yield TypeHelper::instanceOf($file, SplFileInfo::class)->getPathname();
         }
     }
 
     /**
      * @param string[] $categories
-     * @return array<string, array<string, string>|null>
+     * @return array<string, array<array-key, string>|null>
      */
     private function loadCatalogs(array $categories): array
     {
@@ -262,7 +264,8 @@ final class CheckKeysAction extends Action
             }
 
             $catalog = file_exists($path) ? require $path : null;
-            $catalogs[$category] = is_array($catalog) ? $catalog : null;
+            // A message that is not a string is treated as missing
+            $catalogs[$category] = is_array($catalog) ? array_filter($catalog, is_string(...)) : null;
         }
         return $catalogs;
     }

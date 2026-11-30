@@ -11,6 +11,7 @@ namespace app\models;
 
 use LogicException;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\ch\SfItem;
 use app\models\ch\SfList;
 use yii\db\ActiveQuery;
@@ -56,7 +57,7 @@ class HttpClientHint extends ActiveRecord
 
         $json = [];
         foreach ($data as $k => $v) {
-            $json[$k] = (string)$v;
+            $json[$k] = TypeHelper::stringOrNull($v) ?? '';
         }
         $jsonStr = Json::encode($json);
         $hash = rtrim(base64_encode(hash('sha3-256', $jsonStr, true)), '=');
@@ -144,7 +145,6 @@ class HttpClientHint extends ActiveRecord
 
             foreach ($list->items as $item) {
                 if (
-                    !($item instanceof SfItem) ||
                     !is_string($item->value) ||
                     !preg_match('/\A[\x20-\x7e]+\z/', (string)$item->value)
                 ) {

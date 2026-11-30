@@ -845,8 +845,8 @@ class Battle extends ActiveRecord
     {
         $events = null;
         if ($this->events && !in_array('events', $skips, true)) {
-            $events = Json::decode($this->events, false);
-            usort($events, fn ($a, $b) => $a->at <=> $b->at);
+            $events = TypeHelper::arrayOf(Json::decode($this->events, false), stdClass::class);
+            usort($events, fn (stdClass $a, stdClass $b): int => $a->at <=> $b->at);
         }
         return [
             'id' => $this->id,
@@ -1183,13 +1183,13 @@ class Battle extends ActiveRecord
 
         return (function () use ($json): array {
             $decoded = is_array($json) ? $json : @json_decode($json, true);
-            if (!$decoded) {
+            if (!$decoded || !is_array($decoded)) {
                 return [];
             }
 
             $ret = [];
             foreach ($decoded as $key => $value) {
-                $key = str_replace('_', ' ', $key);
+                $key = str_replace('_', ' ', (string)$key);
                 $key = ucwords($key);
                 $ret[$key] = $value;
             }

@@ -109,7 +109,7 @@ class Splatfest2 extends ActiveRecord
         // 将来ネイティブに range に対応が入ればたぶんこうなるんじゃないかな…
         if (is_array($term)) {
             return $term;
-        } elseif (preg_match('/^[\[(](.*?)\s*,\s*(.*?)[)\]]$/', trim((string)$term), $match)) {
+        } elseif (preg_match('/^[\[(](.*?)\s*,\s*(.*?)[)\]]$/', trim(TypeHelper::stringOrNull($term) ?? ''), $match)) {
             return [
                 new DateTimeImmutable(trim($match[1], ' "\'')),
                 new DateTimeImmutable(trim($match[2], ' "\'')),

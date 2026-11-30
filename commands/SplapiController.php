@@ -20,6 +20,7 @@ use app\models\SplapiMap;
 use app\models\SplapiRule;
 use app\models\Splatfest;
 use app\models\SplatfestMap;
+use stdClass;
 use yii\console\Controller;
 use yii\helpers\Json;
 use yii\httpclient\Client as HttpClient;
@@ -95,11 +96,17 @@ class SplapiController extends Controller
                         |> Battle::calcPeriod(...);
                     return $item;
                 },
-                $this->queryJson(
-                    $futureOnly
-                        ? 'https://splapi.fetus.jp/regular/next_all'
-                        : 'https://splapi.fetus.jp/regular',
-                )->result,
+                TypeHelper::arrayOf(
+                    TypeHelper::instanceOf(
+                        $this->queryJson(
+                            $futureOnly
+                                ? 'https://splapi.fetus.jp/regular/next_all'
+                                : 'https://splapi.fetus.jp/regular',
+                        ),
+                        stdClass::class,
+                    )->result ?? null,
+                    stdClass::class,
+                ),
             ),
             fn ($item) => $item->period > $latestPeriod,
         );
@@ -154,11 +161,17 @@ class SplapiController extends Controller
                         |> Battle::calcPeriod(...);
                     return $item;
                 },
-                $this->queryJson(
-                    $futureOnly
-                        ? 'https://splapi.fetus.jp/gachi/next_all'
-                        : 'https://splapi.fetus.jp/gachi',
-                )->result,
+                TypeHelper::arrayOf(
+                    TypeHelper::instanceOf(
+                        $this->queryJson(
+                            $futureOnly
+                                ? 'https://splapi.fetus.jp/gachi/next_all'
+                                : 'https://splapi.fetus.jp/gachi',
+                        ),
+                        stdClass::class,
+                    )->result ?? null,
+                    stdClass::class,
+                ),
             ),
             fn ($item) => $item->period > $latestPeriod,
         );
@@ -227,8 +240,8 @@ class SplapiController extends Controller
 
         echo "splatfest...\n";
 
-        $json = $this->queryJson('https://splapi.fetus.jp/fes');
-        foreach ($json->result as $data) {
+        $json = TypeHelper::instanceOf($this->queryJson('https://splapi.fetus.jp/fes'), stdClass::class);
+        foreach (TypeHelper::arrayOf($json->result ?? null, stdClass::class) as $data) {
             $start_at = strtotime($data->start);
             $end_at = strtotime($data->end);
             $t = gmdate('Y-m-d\TH:i:sP', (int)(($start_at + $end_at) / 2));

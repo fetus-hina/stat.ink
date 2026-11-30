@@ -11,6 +11,7 @@ namespace app\commands\license;
 
 use Throwable;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\InvalidArgumentException;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
@@ -157,14 +158,23 @@ trait LicenseCheckTrait
                 $json = call_user_func($normalizer, $json);
             }
 
-            return $this->doCheck($manager, $json);
+            if (!is_array($json)) {
+                fwrite(STDERR, "Failed to get the packages: is not an array\n");
+                return 1;
+            }
+
+            // A license that is not a string is checked as an empty (unknown) license
+            return $this->doCheck($manager, array_map(
+                fn (mixed $license): string => TypeHelper::stringOrNull($license) ?? '',
+                $json,
+            ));
         } catch (Throwable $e) {
             return 1;
         }
     }
 
     /**
-     * @param array<string, string> $json
+     * @param array<array-key, string> $json
      */
     private function doCheck(string $manager, array $json): int
     {
@@ -221,7 +231,7 @@ trait LicenseCheckTrait
                 $list = Json::decode($license);
                 if (is_array($list)) {
                     foreach ($list as $tmp) {
-                        if ($this->isSafeLicense($tmp)) {
+                        if (is_string($tmp) && $this->isSafeLicense($tmp)) {
                             return true;
                         }
                     }

@@ -593,7 +593,7 @@ class Battle2FilterForm extends Model
                     }
                     $pushFilter(
                         'id',
-                        sprintf('%d-%d', (int)$range['min_id'], (int)$range['max_id']),
+                        sprintf('%d-%d', $range['min_id'], $range['max_id']),
                     );
                 } elseif (preg_match('/^last-(\d+)-periods/', $this->term ?? '', $match)) {
                     $currentPeriod = BattleHelper::calcPeriod2($now);

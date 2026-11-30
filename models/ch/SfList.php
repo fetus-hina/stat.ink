@@ -21,7 +21,7 @@ use function usort;
 class SfList extends Model
 {
     /**
-     * @var array<mixed> list of SfItem
+     * @var list<SfItem>
      */
     public $items = [];
 
