@@ -63,10 +63,10 @@ class EditEmailAction extends ViewAction
                 // Generate verify code {{{
                 $verifyCode = AddressUpdatedEmailSender::generateVerifyCode();
                 $session = Yii::$app->session->get('email-verify');
-                if (!$session || count($session) >= 50) {
+                if (!is_array($session) || count($session) >= 50) {
                     $session = [];
                 }
-                $session[$form->email] = [
+                $session[TypeHelper::string($form->email)] = [
                     'code' => $verifyCode,
                     'time' => time(),
                 ];

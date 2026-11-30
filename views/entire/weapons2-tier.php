@@ -28,8 +28,8 @@ use yii\web\View;
  * @var SplatoonVersionGroup2 $versionGroup
  * @var StatWeapon2Tier[] $data
  * @var View $this
- * @var array<string, array<string, mixed>> $rules
- * @var array<string, array<string, mixed>> $versions
+ * @var array<string, array{name: string, enabled: bool}> $rules
+ * @var array<string, array{month: string, vTag: string, vName: string}> $versions
  * @var string $month
  */
 
