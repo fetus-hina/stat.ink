@@ -11,6 +11,7 @@ namespace app\actions\entire;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\KDWin2FilterForm;
 use app\models\SplatoonVersion2;
 use app\models\SplatoonVersionGroup2;
@@ -39,7 +40,7 @@ class KDWin2Action extends ViewAction
                     ['entire/kd-win2',
                         'filter' => array_filter(
                             $filter->attributes,
-                            fn (?string $value): bool => trim((string)$value) !== '',
+                            fn (mixed $value): bool => trim(TypeHelper::stringOrNull($value) ?? '') !== '',
                         ),
                     ],
                 );
@@ -78,9 +79,9 @@ class KDWin2Action extends ViewAction
 
         $result = [];
         foreach ($query->all() as $row) {
-            $rule = $row['rule'];
-            $k = min(static::KD_LIMIT, (int)$row['kill']);
-            $d = min(static::KD_LIMIT, (int)$row['death']);
+            $rule = TypeHelper::string($row['rule']);
+            $k = min(static::KD_LIMIT, TypeHelper::int($row['kill']));
+            $d = min(static::KD_LIMIT, TypeHelper::int($row['death']));
 
             if (!isset($result[$rule])) {
                 $result[$rule] = [];
@@ -96,8 +97,8 @@ class KDWin2Action extends ViewAction
                     'win' => 0,
                 ];
             }
-            $result[$rule][$k][$d]['battle'] += (int)$row['battle'];
-            $result[$rule][$k][$d]['win'] += (int)$row['win'];
+            $result[$rule][$k][$d]['battle'] += TypeHelper::int($row['battle']);
+            $result[$rule][$k][$d]['win'] += TypeHelper::int($row['win']);
         }
 
         return $result;
