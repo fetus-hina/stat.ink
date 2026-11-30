@@ -129,11 +129,11 @@ final class WeaponAction extends Action
             ->asArray()
             ->all();
         return array_values(array_map(
-            fn ($a) => [
-                'kill' => (int)$a['kill'],
-                'death' => (int)$a['death'],
-                'battle' => (int)$a['battle'],
-                'win' => (int)$a['win'],
+            fn (array $a): array => [
+                'kill' => TypeHelper::int($a['kill']),
+                'death' => TypeHelper::int($a['death']),
+                'battle' => TypeHelper::int($a['battle']),
+                'win' => TypeHelper::int($a['win']),
             ],
             $tmp,
         ));

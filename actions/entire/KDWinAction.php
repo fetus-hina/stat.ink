@@ -11,6 +11,7 @@ namespace app\actions\entire;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\GameMode;
 use app\models\Map;
@@ -23,6 +24,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_merge;
 use function asort;
+use function min;
 use function range;
 use function strcmp;
 use function substr;
@@ -84,12 +86,12 @@ class KDWinAction extends BaseAction
         }
 
         foreach ($this->query($rule, $filter) as $row) {
-            $i = $row['kill'] > static::KD_LIMIT ? static::KD_LIMIT : (int)$row['kill'];
-            $j = $row['death'] > static::KD_LIMIT ? static::KD_LIMIT : (int)$row['death'];
+            $i = min(static::KD_LIMIT, TypeHelper::int($row['kill']));
+            $j = min(static::KD_LIMIT, TypeHelper::int($row['death']));
             $cell = $ret[$i][$j];
             $ret[$i][$j] = [
-                'battle' => $cell['battle'] + (int)$row['count'],
-                'win' => $cell['win'] + (int)$row['win'],
+                'battle' => $cell['battle'] + TypeHelper::int($row['count']),
+                'win' => $cell['win'] + TypeHelper::int($row['win']),
             ];
         }
 
