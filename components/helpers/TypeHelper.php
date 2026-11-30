@@ -12,6 +12,7 @@ namespace app\components\helpers;
 use Stringable;
 use TypeError;
 
+use function array_map;
 use function filter_var;
 use function is_array;
 use function is_finite;
@@ -130,6 +131,21 @@ final class TypeHelper
             is_array($value) => $value,
             default => throw new TypeError('The value is not an array'),
         };
+    }
+
+    /**
+     * Checks that the value is an array whose elements are all instances of the class
+     *
+     * @template T of object
+     * @param class-string<T> $class
+     * @return array<T>
+     */
+    public static function arrayOf(mixed $value, string $class): array
+    {
+        return array_map(
+            fn (mixed $item): object => self::instanceOf($item, $class),
+            self::array($value),
+        );
     }
 
     /**

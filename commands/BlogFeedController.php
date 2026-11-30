@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use DateTimeInterface;
 use Exception;
 use GuzzleHttp\Client as GuzzleHttpClient;
 use Laminas\Feed\Reader\Entry\EntryInterface;
@@ -75,9 +76,10 @@ final class BlogFeedController extends Controller
         return $ret;
     }
 
-    private function processEntry(mixed $entry): void
+    private function processEntry(EntryInterface $entry): void
     {
-        $id = $entry->getId() ?? $entry->getLink() ?? false;
+        // The interface declares string, but the readers return null when the value is missing
+        $id = TypeHelper::stringOrNull($entry->getId()) ?? TypeHelper::stringOrNull($entry->getLink());
         if (!$id) {
             return;
         }
@@ -101,7 +103,9 @@ final class BlogFeedController extends Controller
             'uuid' => $uuid,
             'url' => $link,
             'title' => $entry->getTitle(),
-            'at' => $entry->getDateCreated()->format('Y-m-d\TH:i:sP'),
+            // fetchFeed() drops the entries without a date
+            'at' => TypeHelper::instanceOf($entry->getDateCreated(), DateTimeInterface::class)
+                ->format('Y-m-d\TH:i:sP'),
         ];
         if (!$model->save()) {
             echo "Could not create new blog entry\n";

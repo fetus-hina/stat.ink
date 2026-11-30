@@ -145,17 +145,19 @@ class UserJsonController extends Controller
         echo $query->createCommand()->rawSql . "\n";
 
         foreach ($query->each() as $row) {
-            $jsonPath = $this->basePath . '/' . $row['user_id'] . '.json.gz';
-            if (!file_exists($jsonPath) || filemtime($jsonPath) < strtotime($row['last_updated'])) {
+            $row = TypeHelper::array($row);
+            $userId = TypeHelper::int($row['user_id']);
+            $jsonPath = $this->basePath . '/' . $userId . '.json.gz';
+            if (!file_exists($jsonPath) || filemtime($jsonPath) < strtotime(TypeHelper::string($row['last_updated']))) {
                 $cmdline = sprintf(
                     '/usr/bin/env %s user-json/update --userId=%s --basePath=%s',
                     escapeshellarg(dirname(__DIR__) . '/yii'),
-                    escapeshellarg($row['user_id']),
+                    escapeshellarg((string)$userId),
                     escapeshellarg($this->basePath),
                 );
                 passthru($cmdline);
             } else {
-                echo "Skip {$row['user_id']}\n";
+                echo "Skip {$userId}\n";
             }
             clearstatcache(true, $jsonPath);
         }

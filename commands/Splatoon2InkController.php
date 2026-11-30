@@ -14,6 +14,7 @@ use Exception;
 use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Map2;
 use app\models\Rule2;
 use app\models\SalmonMap2;
@@ -60,13 +61,13 @@ class Splatoon2InkController extends Controller
 
         $transaction = Yii::$app->db->beginTransaction();
         try {
-            foreach ($json as $modeKey => $json_) {
+            foreach ((array)TypeHelper::instanceOf($json, stdClass::class) as $modeKey => $json_) {
                 if (!$mode = ScheduleMode2::findOne(['key' => $modeKey])) {
                     $this->stderr("Unknown mode \"$modeKey\", skip...\n");
                     continue;
                 }
                 $this->stderr('Process ' . $mode->name . "...\n");
-                $this->importSchedules($mode, $json_);
+                $this->importSchedules($mode, TypeHelper::arrayOf($json_, stdClass::class));
             }
             $transaction->commit();
             return 0;
@@ -189,7 +190,8 @@ class Splatoon2InkController extends Controller
 
         $transaction = Yii::$app->db->beginTransaction();
         try {
-            if ($this->importCoopSchedules($json->details)) {
+            $details = TypeHelper::instanceOf($json, stdClass::class)->details ?? null;
+            if ($this->importCoopSchedules(TypeHelper::arrayOf($details, stdClass::class))) {
                 $transaction->commit();
                 return 0;
             }
@@ -234,8 +236,8 @@ class Splatoon2InkController extends Controller
         if ($schedules) {
             foreach ($schedules as $_) {
                 if (
-                    @strtotime($_['start_at']) === $startTime->getTimestamp() &&
-                    @strtotime($_['end_at']) === $endTime->getTimestamp()
+                    @strtotime($_->start_at) === $startTime->getTimestamp() &&
+                    @strtotime($_->end_at) === $endTime->getTimestamp()
                 ) {
                     $schedule = $_;
                     echo 'Found same term schedule data, id = ' . $_->id . "\n";

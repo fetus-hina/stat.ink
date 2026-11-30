@@ -191,7 +191,7 @@ final class DepsController extends Controller
     /**
      * Load the HEAD and working-tree versions of a lock file.
      *
-     * @return array{array<string, mixed>, array<string, mixed>}|string the parsed pair, or an error message
+     * @return array{array<mixed>, array<mixed>}|string the parsed pair, or an error message
      */
     private function loadLockfilePair(string $path): array|string
     {
@@ -296,8 +296,8 @@ final class DepsController extends Controller
 
         $rules = [];
         foreach ($config as $i => $entry) {
-            $id = $entry['id'] ?? null;
-            $package = $entry['package'] ?? null;
+            $id = is_array($entry) ? ($entry['id'] ?? null) : null;
+            $package = is_array($entry) ? ($entry['package'] ?? null) : null;
             if (
                 !is_string($id) ||
                 trim($id) === '' ||
@@ -350,7 +350,7 @@ final class DepsController extends Controller
      * by whether stdout is a JSON object.
      *
      * @param list<string> $command
-     * @return array<string, mixed>|null
+     * @return array<mixed>|null
      */
     private function runAuditCommand(array $command, string $cwd): ?array
     {
@@ -833,7 +833,7 @@ PROMPT;
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<mixed> $data
      */
     private function extractMessageContent(array $data): ?string
     {
