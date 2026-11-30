@@ -7,6 +7,8 @@
 
 namespace app\components\web;
 
+use Override;
+use app\components\helpers\TypeHelper;
 use yii\web\BadRequestHttpException;
 use yii\web\Request as Base;
 use yii\web\UnsupportedMediaTypeHttpException;
@@ -19,9 +21,10 @@ use function strtoupper;
 
 class Request extends Base
 {
+    #[Override]
     public function getMethod()
     {
-        $method = @$_SERVER['REQUEST_METHOD'] ?: '?';
+        $method = TypeHelper::stringOrNull($_SERVER['REQUEST_METHOD'] ?? null) ?: '?';
         if (strtoupper($method) === 'POST') {
             $type = $this->headers->get('Content-Type', '');
             if (

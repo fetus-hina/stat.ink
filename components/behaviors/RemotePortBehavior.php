@@ -7,6 +7,8 @@
 
 namespace app\components\behaviors;
 
+use Override;
+use app\components\helpers\IPHelper;
 use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveRecord;
 
@@ -19,8 +21,9 @@ class RemotePortBehavior extends AttributeBehavior
         ActiveRecord::EVENT_BEFORE_INSERT => [ 'remote_port' ],
     ];
 
+    #[Override]
     protected function getValue($event)
     {
-        return $_SERVER['REMOTE_PORT'] ?? null;
+        return IPHelper::getRemotePort();
     }
 }

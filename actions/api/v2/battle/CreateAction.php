@@ -349,7 +349,7 @@ class CreateAction extends BaseAction
         );
         $text = sprintf(
             'API/Battle Error: RemoteAddr=[%s], Data=%s',
-            $_SERVER['REMOTE_ADDR'],
+            Yii::$app->request->getUserIP(),
             $output,
         );
         if (isset($errors['system'])) {

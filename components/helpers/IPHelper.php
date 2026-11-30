@@ -104,6 +104,16 @@ class IPHelper
         return $results;
     }
 
+    /**
+     * The port of the other end of the connection
+     *
+     * Behind a reverse proxy such as Cloudflare, this is the port of the proxy, not of the client.
+     */
+    public static function getRemotePort(): ?int
+    {
+        return TypeHelper::intOrNull($_SERVER['REMOTE_PORT'] ?? null);
+    }
+
     protected static function getCurrentIP(): ?string
     {
         $request = Yii::$app->getRequest();

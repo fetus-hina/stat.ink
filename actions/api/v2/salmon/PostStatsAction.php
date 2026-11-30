@@ -105,7 +105,7 @@ class PostStatsAction extends ViewAction
     {
         Yii::warning(sprintf(
             'API/SalmonStat Error: RemoteAddr=[%s], Data=%s',
-            $_SERVER['REMOTE_ADDR'],
+            Yii::$app->request->getUserIP(),
             Json::encode(
                 ['error' => $errors],
                 JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE,
