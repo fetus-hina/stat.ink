@@ -39,7 +39,7 @@ $fmt = Yii::$app->formatter;
       <tr>
         <th></th>
 <?php foreach ($langs as $i => $lang) { ?>
-        <?= Html::tag('th', Html::encode($lang['name']), [
+        <?= Html::tag('th', Html::encode($lang->name), [
           'class' => $lang->htmlClasses,
           'data' => [
             'sort' => 'string',

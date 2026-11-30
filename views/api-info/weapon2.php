@@ -15,6 +15,7 @@ use app\components\widgets\AbilityIcon;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
+use app\models\Language;
 use statink\yii2\sortableTable\SortableTableAsset;
 use yii\bootstrap\Html;
 use yii\web\Controller;
@@ -22,8 +23,30 @@ use yii\web\View;
 
 /**
  * @var View $this
- * @var array<string, mixed>[] $categories
- * @var array<string, mixed>[] $langs
+ * @var array<array{
+ *   key: string,
+ *   name: string,
+ *   types: array<array{
+ *     key: string,
+ *     name: string,
+ *     weapons: array<array{
+ *       canonical: string,
+ *       canonicalKey: string,
+ *       key: string,
+ *       mainPowerUp: string,
+ *       mainReference: string,
+ *       mainReferenceKey: string,
+ *       name: string,
+ *       names: array<string, string>,
+ *       special: string,
+ *       specialKey: string,
+ *       splatnet: int|null,
+ *       sub: string,
+ *       subKey: string,
+ *     }>,
+ *   }>,
+ * }> $categories
+ * @var Language[] $langs
  */
 
 TypeHelper::instanceOf($this->context, Controller::class)->layout = 'main';
@@ -81,7 +104,7 @@ $icon = Spl2WeaponAsset::register($this);
           <th></th>
 <?php foreach ($langs as $i => $lang) { ?>
           <th data-sort="string">
-            <?= Html::encode($lang['name']) . "\n" ?>
+            <?= Html::encode($lang->name) . "\n" ?>
           </th>
 <?php if ($i === 0) { ?>
           <th data-sort="string">
@@ -129,7 +152,7 @@ $icon = Spl2WeaponAsset::register($this);
             'td',
             $weapon['splatnet'] === null
               ? ''
-              : Html::tag('code', Html::encode($weapon['splatnet'])),
+              : Html::tag('code', Html::encode((string)$weapon['splatnet'])),
             [
               'data' => [
                 'sort-value' => $weapon['splatnet'] === null
@@ -147,7 +170,7 @@ $icon = Spl2WeaponAsset::register($this);
             ],
           ]) ?></td>
 <?php foreach ($langs as $j => $lang) { ?>
-<?php $name = $weapon['names'][str_replace('-', '_', $lang['lang'])] ?? '' ?>
+<?php $name = $weapon['names'][str_replace('-', '_', $lang->lang)] ?? '' ?>
           <?= Html::tag('td', Html::encode($name), [
             'data' => [
               'sort-value' => $name,

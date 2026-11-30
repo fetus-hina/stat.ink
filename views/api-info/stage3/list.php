@@ -39,7 +39,7 @@ $launch = new DateTimeImmutable('2022-09-09T00:00:00+00:00');
       <tr>
         <th></th>
 <?php foreach ($langs as $i => $lang) { ?>
-        <?= Html::tag('th', Html::encode($lang['name']), [
+        <?= Html::tag('th', Html::encode($lang->name), [
           'class' => $lang->htmlClasses,
           'data' => [
             'sort' => 'string',

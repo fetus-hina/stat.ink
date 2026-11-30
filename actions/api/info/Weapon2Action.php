@@ -85,16 +85,16 @@ class Weapon2Action extends BaseAction
                 ->all(),
         );
 
-        $langs = Language::find()->standard()->asArray()->all();
+        $langs = Language::find()->standard()->all();
         $sysLang = Yii::$app->language;
-        usort($langs, function (array $a, array $b) use ($sysLang): int {
-            if ($a['lang'] === $sysLang) {
+        usort($langs, function (Language $a, Language $b) use ($sysLang): int {
+            if ($a->lang === $sysLang) {
                 return -1;
             }
-            if ($b['lang'] === $sysLang) {
+            if ($b->lang === $sysLang) {
                 return 1;
             }
-            return strnatcasecmp($a['name'], $b['name']);
+            return strnatcasecmp($a->name, $b->name);
         });
 
         return $this->controller->render('weapon2', [
