@@ -106,6 +106,9 @@ final class I18nController extends Controller
         return $status ? 0 : 1;
     }
 
+    /**
+     * @return Iterator<string>
+     */
     private function findJapaneseFiles(): Iterator
     {
         $it = new DirectoryIterator(Yii::getAlias('@messages/ja'));

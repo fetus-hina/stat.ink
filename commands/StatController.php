@@ -69,6 +69,7 @@ use function date;
 use function floor;
 use function fwrite;
 use function implode;
+use function is_string;
 use function sprintf;
 use function time;
 use function version_compare;
@@ -265,7 +266,7 @@ final class StatController extends Controller
                 $lastDate = new Query()
                     ->from($tableName)
                     ->max('[[date]]', $db);
-                if ($lastDate !== null && $lastDate !== false) {
+                if (is_string($lastDate)) {
                     $from = new DateTimeImmutable($lastDate, new DateTimeZone('Etc/UTC'))
                         ->setTime(0, 0, 0);
                     $select->andWhere(['>=', 'created_at', $from->format(DateTimeInterface::ATOM)]);
@@ -327,7 +328,7 @@ final class StatController extends Controller
         $db->createCommand("SET timezone TO 'UTC-6'")->execute();
         $transaction = $db->beginTransaction();
         $startDate = new DateTime(
-            StatAgentUser::find()->max('date') ?? '2015-01-01',
+            TypeHelper::stringOrNull(StatAgentUser::find()->max('date')) ?? '2015-01-01',
             new DateTimeZone('Etc/GMT-6'),
         )
             ->setTime(0, 0, 0)
@@ -383,7 +384,7 @@ final class StatController extends Controller
         $db = Yii::$app->db;
         $db->createCommand("SET timezone TO 'UTC-6'")->execute();
         $transaction = $db->beginTransaction();
-        $storedMaxDate = StatAgentUser2::find()->max('date') ?? '2017-01-01';
+        $storedMaxDate = TypeHelper::stringOrNull(StatAgentUser2::find()->max('date')) ?? '2017-01-01';
         $startDate = new DateTimeImmutable($storedMaxDate, new DateTimeZone('Etc/GMT-6'))
             ->setTime(0, 0, 0)
             ->add(new DateInterval('P1D')); // +1 day
@@ -663,7 +664,7 @@ final class StatController extends Controller
                 ['<>', '{{lobby}}.[[key]]', 'private'],
                 ['not', ['{{battle_player}}.[[weapon_id]]' => null]],
                 ['{{battle_player}}.[[is_me]]' => false],
-                ['>', '{{battle}}.[[period]]', (int)StatWeaponUseCount::find()->max('period')],
+                ['>', '{{battle}}.[[period]]', TypeHelper::intOrNull(StatWeaponUseCount::find()->max('period')) ?? 0],
                 ['<', '{{battle}}.[[period]]', BattleHelper::calcPeriod(time())],
 
                 // ルール別の除外設定
@@ -1144,7 +1145,7 @@ final class StatController extends Controller
 
         // {{{
         $yearMonth = "TO_CHAR(PERIOD2_TO_TIMESTAMP({{t}}.[[period]]) AT TIME ZONE 'UTC', 'YYYYMM')::integer";
-        $maxMonth = (int)StatWeapon2UseCountPerMonth::find()->max('[[year_month]]');
+        $maxMonth = TypeHelper::intOrNull(StatWeapon2UseCountPerMonth::find()->max('[[year_month]]')) ?? 0;
         if ($maxMonth <= 0) {
             $maxMonth = 201708;
         }

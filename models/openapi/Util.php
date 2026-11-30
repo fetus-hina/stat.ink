@@ -12,6 +12,7 @@ namespace app\models\openapi;
 use Closure;
 use ParagonIE\ConstantTime\Base32;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
@@ -127,14 +128,14 @@ trait Util
 
                         return Yii::t(
                             $_category,
-                            ArrayHelper::getValue($item, $valueColumn),
+                            TypeHelper::stringOrNull(ArrayHelper::getValue($item, $valueColumn)) ?? '',
                         );
                     },
                 ),
                 ArrayHelper::getColumn(
                     $items,
                     fn ($item): array => array_map(
-                        fn ($key): string => (string)ArrayHelper::getValue($item, $key),
+                        fn ($key): string => TypeHelper::stringOrNull(ArrayHelper::getValue($item, $key)) ?? '',
                         $splatnetKeys,
                     ),
                 ),

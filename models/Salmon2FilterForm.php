@@ -119,16 +119,13 @@ class Salmon2FilterForm extends Model
                 'targetAttribute' => 'key',
             ],
             [['term'], 'match',
-                'pattern' => sprintf('/^(?:(?:%s))$/', implode(')|(?:', ArrayHelper::toFlatten([
+                'pattern' => sprintf('/^(?:(?:%s))$/', implode(')|(?:', [
                     '\d{4}-\d{2}', // YYYY-MM
-                    array_map(
+                    ...array_map(
                         fn (string $fixedPattern): string => preg_quote($fixedPattern, '/'),
-                        ArrayHelper::toFlatten([
-                            ['this-rotation', 'prev-rotation'],
-                            array_keys($this->getValidVersions()),
-                        ]),
+                        ['this-rotation', 'prev-rotation', ...array_keys($this->getValidVersions())],
                     ),
-                ]))),
+                ])),
             ],
             [['filter'], 'validateFilter', 'skipOnEmpty' => true],
         ];

@@ -136,7 +136,7 @@ final class AuditController extends Controller
         $jsonText = $this->execCommand(['./composer.phar', 'show', '--locked', '--format', 'json']);
         $json = Json::decode($jsonText);
         return ArrayHelper::getColumn(
-            TypeHelper::array(ArrayHelper::getValue($json, 'locked')),
+            TypeHelper::array(TypeHelper::array($json)['locked'] ?? null),
             function (mixed $item): string {
                 $item = TypeHelper::array($item);
                 return vsprintf('composer::%s@%s', [
@@ -156,7 +156,7 @@ final class AuditController extends Controller
         $json = Json::decode($jsonText);
         $result = [];
 
-        $dependencies = TypeHelper::array(ArrayHelper::getValue($json, 'dependencies'));
+        $dependencies = TypeHelper::array(TypeHelper::array($json)['dependencies'] ?? null);
         foreach ($dependencies as $name => $info) {
             $result[] = vsprintf('npm::%s@%s', [
                 $name,

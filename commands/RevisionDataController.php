@@ -8,8 +8,10 @@
 namespace app\commands;
 
 use DateTime;
+use InvalidArgumentException;
 use Yii;
 use app\components\Version;
+use app\components\helpers\TypeHelper;
 use yii\console\Controller;
 use yii\helpers\Json;
 
@@ -17,6 +19,7 @@ use function addslashes;
 use function array_shift;
 use function file_put_contents;
 use function fwrite;
+use function get_debug_type;
 use function implode;
 use function is_array;
 use function is_bool;
@@ -136,7 +139,9 @@ class RevisionDataController extends Controller
         } elseif (is_bool($data)) {
             return $data ? 'true' : 'false';
         } else {
-            return "'" . addslashes((string)$data) . "'";
+            $string = TypeHelper::stringOrNull($data)
+                ?? throw new InvalidArgumentException('Unsupported value type: ' . get_debug_type($data));
+            return "'" . addslashes($string) . "'";
         }
     }
 }

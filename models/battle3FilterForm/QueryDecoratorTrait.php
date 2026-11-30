@@ -17,6 +17,7 @@ use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Battle3FilterForm;
 use app\models\Battle3PlayedWith;
 use app\models\Lobby3;
@@ -501,7 +502,7 @@ trait QueryDecoratorTrait
             ->andWhere([$column => $key])
             ->limit(1)
             ->one();
-        return $model ? (int)$model->getAttribute('id') : null;
+        return $model ? TypeHelper::intOrNull($model->getAttribute('id')) : null;
     }
 
     /**

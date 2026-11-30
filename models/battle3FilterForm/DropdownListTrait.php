@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models\battle3FilterForm;
 
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Battle3FilterForm;
 use app\models\Lobby3;
 use app\models\Map3;
@@ -234,8 +235,8 @@ trait DropdownListTrait
             $models,
             'key',
             fn (ActiveRecord $model): string => $translateCatalog === null
-                ? $model->getAttribute('name')
-                : Yii::t($translateCatalog, $model->getAttribute('name')),
+                ? TypeHelper::string($model->getAttribute('name'))
+                : Yii::t($translateCatalog, TypeHelper::string($model->getAttribute('name'))),
         );
 
         return [

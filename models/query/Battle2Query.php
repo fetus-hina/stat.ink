@@ -377,8 +377,8 @@ final class Battle2Query extends ActiveQuery
                         $this->andWhere([
                             'between',
                             'battle2.id',
-                            (int)$range['min_id'],
-                            (int)$range['max_id'],
+                            $range['min_id'],
+                            $range['max_id'],
                         ]);
                     }
                 } elseif (preg_match('/^last-(\d+)-periods$/', $term, $match)) {

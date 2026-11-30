@@ -480,7 +480,7 @@ class User extends ActiveRecord implements IdentityInterface
     // IdentityInterface
     public static function findIdentityByAccessToken(#[SensitiveParameter] $token, $type = null)
     {
-        return static::findOne(['api_key' => trim((string)$token)]);
+        return static::findOne(['api_key' => trim(TypeHelper::stringOrNull($token) ?? '')]);
     }
 
     // IdentityInterface
@@ -558,11 +558,11 @@ class User extends ActiveRecord implements IdentityInterface
         if ($this->password === null) {
             // Spend the same time as a real verification, so as not to reveal
             // that this user has no password
-            Password::verify((string)$password, Password::dummyHash());
+            Password::verify(TypeHelper::stringOrNull($password) ?? '', Password::dummyHash());
             return false;
         }
 
-        return Password::verify((string)$password, $this->password);
+        return Password::verify(TypeHelper::stringOrNull($password) ?? '', $this->password);
     }
 
     public function rehashPasswordIfNeeded(#[SensitiveParameter] string $password): bool

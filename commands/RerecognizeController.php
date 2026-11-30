@@ -17,6 +17,7 @@ use function feof;
 use function fgets;
 use function fopen;
 use function fwrite;
+use function is_array;
 use function trim;
 
 use const STDERR;
@@ -47,13 +48,18 @@ class RerecognizeController extends Controller
             try {
                 $data = Json::decode($line);
             } catch (InvalidParamException $e) {
-                fwrite(STDERR, "line {$lineNo}: " . $e->getMessage());
+                fwrite(STDERR, "line {$lineNo}: " . $e->getMessage() . "\n");
+                continue;
+            }
+
+            if (!is_array($data)) {
+                fwrite(STDERR, "line {$lineNo}: not a JSON object\n");
                 continue;
             }
 
             $transaction = Yii::$app->db->beginTransaction();
             $form = new BattleRerecognizeForm();
-            $form->attributes = $data;
+            $form->setAttributes($data);
             if (!$form->validate() || !$form->save()) {
                 fwrite(STDERR, "line {$lineNo}:\n");
                 foreach ($form->getFirstErrors() as $k => $v) {

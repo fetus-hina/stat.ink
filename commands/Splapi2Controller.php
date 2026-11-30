@@ -10,6 +10,7 @@ namespace app\commands;
 use Exception;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Map2;
 use app\models\Rule2;
 use app\models\Schedule2;
@@ -34,13 +35,13 @@ class Splapi2Controller extends Controller
     {
         $json = $this->queryJson('https://splapi2.stat.ink/schedule');
         $transaction = Yii::$app->db->beginTransaction();
-        foreach ($json as $modeKey => $json_) {
+        foreach ((array)TypeHelper::instanceOf($json, stdClass::class) as $modeKey => $json_) {
             if (!$mode = ScheduleMode2::findOne(['key' => $modeKey])) {
                 $this->stderr("Unknown mode \"$modeKey\", skip...\n");
                 continue;
             }
             $this->stderr('Process ' . $mode->name . "...\n");
-            $this->importSchedules($mode, $json_);
+            $this->importSchedules($mode, TypeHelper::arrayOf($json_, stdClass::class));
         }
         $transaction->commit();
         return 0;

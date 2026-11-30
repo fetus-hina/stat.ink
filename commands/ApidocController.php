@@ -39,6 +39,7 @@ use function file_put_contents;
 use function getcwd;
 use function implode;
 use function is_array;
+use function is_string;
 use function ltrim;
 use function preg_last_error_msg;
 use function preg_match;
@@ -376,7 +377,7 @@ final class ApidocController extends Controller
             }
             $versions = array_filter(
                 $versions,
-                fn (string $v): bool => (bool)preg_match('/^v\d+/', $v),
+                fn (mixed $v): bool => is_string($v) && preg_match('/^v\d+/', $v),
             );
             if (!$versions) {
                 throw new Exception('No flag-icons versions found');
