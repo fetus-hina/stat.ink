@@ -12,6 +12,7 @@ namespace app\components\widgets;
 use Yii;
 use app\assets\GameModeIconsAsset;
 use app\assets\UserMiniinfoAsset;
+use app\components\helpers\TypeHelper;
 use app\models\Rule2;
 use app\models\User;
 use app\models\UserStat2;
@@ -419,10 +420,10 @@ class UserMiniInfo2 extends Widget
                             ['class' => 'col-4 col-xs-4'],
                         );
                         $captionOptions = Html::renderTagAttributes(
-                            ArrayHelper::getValue($attribute, 'captionOptions', []),
+                            TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
                         );
                         $contentOptions = Html::renderTagAttributes(
-                            ArrayHelper::getValue($attribute, 'contentOptions', []),
+                            TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
                         );
                         return strtr($html, [
                             '{captionOptions}' => $captionOptions,
@@ -610,10 +611,10 @@ class UserMiniInfo2 extends Widget
                         ['class' => 'col-3 col-xs-3'],
                     );
                     $captionOptions = Html::renderTagAttributes(
-                        ArrayHelper::getValue($attribute, 'captionOptions', []),
+                        TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
                     );
                     $contentOptions = Html::renderTagAttributes(
-                        ArrayHelper::getValue($attribute, 'contentOptions', []),
+                        TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
                     );
                     return strtr($html, [
                         '{captionOptions}' => $captionOptions,
@@ -734,10 +735,10 @@ class UserMiniInfo2 extends Widget
                         ['class' => 'col-3 col-xs-3'],
                     );
                     $captionOptions = Html::renderTagAttributes(
-                        ArrayHelper::getValue($attribute, 'captionOptions', []),
+                        TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
                     );
                     $contentOptions = Html::renderTagAttributes(
-                        ArrayHelper::getValue($attribute, 'contentOptions', []),
+                        TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
                     );
                     return strtr($html, [
                         '{captionOptions}' => $captionOptions,

@@ -138,8 +138,8 @@ final class DailyReportAction extends Action
         }
 
         // GROUPING(...) = 1 means the row is the daily total (grouped by date only)
-        $dailyRows = array_values(array_filter($rows, fn (array $row): bool => (int)$row['is_daily'] === 1));
-        $detailRows = array_values(array_filter($rows, fn (array $row): bool => (int)$row['is_daily'] !== 1));
+        $dailyRows = array_values(array_filter($rows, fn (array $row): bool => TypeHelper::int($row['is_daily']) === 1));
+        $detailRows = array_values(array_filter($rows, fn (array $row): bool => TypeHelper::int($row['is_daily']) !== 1));
 
         $lobbies = self::fetchModels(Lobby3::class, $detailRows, 'lobby_id');
         $rules = self::fetchModels(Rule3::class, $detailRows, 'rule_id');
@@ -164,10 +164,10 @@ final class DailyReportAction extends Action
             }
 
             $days[$date]['rows'][] = [
-                'lobby' => TypeHelper::instanceOf($lobbies[(int)$row['lobby_id']] ?? null, Lobby3::class),
-                'rule' => TypeHelper::instanceOf($rules[(int)$row['rule_id']] ?? null, Rule3::class),
-                'map' => TypeHelper::instanceOf($maps[(int)$row['map_id']] ?? null, Map3::class),
-                'weapon' => TypeHelper::instanceOf($weapons[(int)$row['weapon_id']] ?? null, Weapon3::class),
+                'lobby' => TypeHelper::instanceOf($lobbies[TypeHelper::int($row['lobby_id'])] ?? null, Lobby3::class),
+                'rule' => TypeHelper::instanceOf($rules[TypeHelper::int($row['rule_id'])] ?? null, Rule3::class),
+                'map' => TypeHelper::instanceOf($maps[TypeHelper::int($row['map_id'])] ?? null, Map3::class),
+                'weapon' => TypeHelper::instanceOf($weapons[TypeHelper::int($row['weapon_id'])] ?? null, Weapon3::class),
                 'summary' => self::makeSummary($row),
             ];
         }

@@ -14,10 +14,8 @@ use Yii;
 use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\db\Transaction;
-use yii\helpers\ArrayHelper;
 use yii\web\ViewAction;
 
-use function array_filter;
 use function array_merge;
 use function ceil;
 use function floor;
@@ -51,7 +49,13 @@ class Festpower2Action extends ViewAction
     }
 
     /**
-     * @return array<array<string, mixed>>
+     * @return array<int, array{
+     *   diff: int,
+     *   battles: int,
+     *   higher_wins: int,
+     *   mistake_battles: int,
+     *   mistake_higher_wins: int,
+     * }>
      */
     public function getData(): array
     {
@@ -97,18 +101,25 @@ class Festpower2Action extends ViewAction
             ->andHaving(['>=', 'COUNT(*)', 100])
             ->orderBy([$diff => SORT_ASC]);
 
+        // Keep the rows up to the first gap in the differences
         $prev = -10;
-        return array_filter(ArrayHelper::map(
-            $query->all(),
-            'diff',
-            function (array $row) use (&$prev): ?array {
-                if ((int)$row['diff'] !== $prev + 10) {
-                    return null;
-                }
-                $prev = (int)$row['diff'];
-                return $row;
-            },
-        ));
+        $results = [];
+        foreach ($query->all() as $row) {
+            $diff = TypeHelper::int($row['diff']);
+            if ($diff !== $prev + 10) {
+                continue;
+            }
+            $prev = $diff;
+            $results[$diff] = [
+                'diff' => $diff,
+                'battles' => TypeHelper::int($row['battles']),
+                'higher_wins' => TypeHelper::int($row['higher_wins']),
+                'mistake_battles' => TypeHelper::int($row['mistake_battles']),
+                'mistake_higher_wins' => TypeHelper::int($row['mistake_higher_wins']),
+            ];
+        }
+
+        return $results;
     }
 
     /**

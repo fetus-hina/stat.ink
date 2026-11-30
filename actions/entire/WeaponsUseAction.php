@@ -126,7 +126,7 @@ final class WeaponsUseAction extends Action
                             ->all(),
                         fn (Weapon $weapon): string => sprintf('~%s', $weapon->key),
                         fn (Weapon $weapon): string => Yii::t('app', '{0} etc.', [
-                            Yii::t('app-weapon', $weapon['name']),
+                            Yii::t('app-weapon', $weapon->name),
                         ]),
                     ),
                     SORT_NATURAL,
@@ -200,7 +200,7 @@ final class WeaponsUseAction extends Action
     }
 
     /**
-     * @return array{data: list<array{legend: string, data: list<array{string, float|int|null}>}>, events: array<int, array{string, string, mixed}>}
+     * @return array{data: list<array{legend: string, data: list<array{string, float|int|null}>}>, events: list<array{string, string, string}>}
      */
     public function getData(WeaponCompareForm $form): array
     {
@@ -219,14 +219,14 @@ final class WeaponsUseAction extends Action
                 'legend' => $this->makeLegend($form->{"weapon{$i}"}, $form->{"rule{$i}"}),
                 'data' => array_values(array_map(
                     function (array $row) use ($columnKey, $bColumnKey): array {
-                        $battles = (int)$row[$bColumnKey];
+                        $battles = TypeHelper::int($row[$bColumnKey]);
                         return [
                             date('Y-m-d', TypeHelper::int(strtotime(sprintf(
                                 '%04d-W%02d',
-                                $row['isoyear'],
-                                $row['isoweek'],
+                                TypeHelper::int($row['isoyear']),
+                                TypeHelper::int($row['isoweek']),
                             )))),
-                            $battles > 0 ? $row[$columnKey] * 100 / $battles : null,
+                            $battles > 0 ? TypeHelper::int($row[$columnKey]) * 100 / $battles : null,
                         ];
                     },
                     $list,
@@ -239,12 +239,20 @@ final class WeaponsUseAction extends Action
     /**
      * @param array<string, mixed> $firstData
      * @param array<string, mixed> $lastData
-     * @return array<int, array{string, string, mixed}>
+     * @return list<array{string, string, string}>
      */
     protected function getEventData(array $firstData, array $lastData): array
     {
-        $first = TypeHelper::int(strtotime(sprintf('%04d-W%02d', $firstData['isoyear'], $firstData['isoweek'])));
-        $last = TypeHelper::int(strtotime(sprintf('%04d-W%02d', $lastData['isoyear'], $lastData['isoweek'])));
+        $first = TypeHelper::int(strtotime(sprintf(
+            '%04d-W%02d',
+            TypeHelper::int($firstData['isoyear']),
+            TypeHelper::int($firstData['isoweek']),
+        )));
+        $last = TypeHelper::int(strtotime(sprintf(
+            '%04d-W%02d',
+            TypeHelper::int($lastData['isoyear']),
+            TypeHelper::int($lastData['isoweek']),
+        )));
 
         $query = Event::find()
             ->andWhere(['between',
@@ -254,11 +262,11 @@ final class WeaponsUseAction extends Action
             ])
             ->orderBy('[[date]] ASC');
 
-        return array_map(fn (array $row): array => [
-            date('Y-m-d', TypeHelper::int(strtotime(date('o-\WW', TypeHelper::int(strtotime($row['date'])))))),
-            Yii::t('app-event', $row['name']),
-            $row['icon'],
-        ], $query->asArray()->all());
+        return array_values(array_map(fn (Event $event): array => [
+            date('Y-m-d', TypeHelper::int(strtotime(date('o-\WW', TypeHelper::int(strtotime($event->date)))))),
+            Yii::t('app-event', $event->name),
+            $event->icon,
+        ], $query->all()));
     }
 
     /**

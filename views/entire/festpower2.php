@@ -23,7 +23,7 @@ use yii\widgets\ActiveForm;
 
 /**
  * @var View $this
- * @var array<int, array<string, mixed>> $data
+ * @var array<int, array{diff: int, battles: int, higher_wins: int, mistake_battles: int, mistake_higher_wins: int}> $data
  * @var float|string|null $avgAll
  * @var float|string|null $avgMistake
  * @var float|string|null $avgNormal
