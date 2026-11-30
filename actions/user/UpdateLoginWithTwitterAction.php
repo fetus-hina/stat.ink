@@ -16,6 +16,7 @@ use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\LoginWithTwitter;
 use yii\base\Action;
 use yii\helpers\Json;
@@ -59,8 +60,8 @@ final class UpdateLoginWithTwitterAction extends Action
 
                 $tokenCredentials = $twitter->getTokenCredentials(
                     $tempCreds,
-                    (string)$request->get('oauth_token'),
-                    (string)$request->get('oauth_verifier'),
+                    TypeHelper::stringOrNull($request->get('oauth_token')) ?? '',
+                    TypeHelper::stringOrNull($request->get('oauth_verifier')) ?? '',
                 );
 
                 $twUser = $this->fetchTwitterV2User($twitter, $tokenCredentials);

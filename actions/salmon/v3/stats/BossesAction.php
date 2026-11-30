@@ -12,6 +12,7 @@ namespace app\actions\salmon\v3\stats;
 use LogicException;
 use Yii;
 use app\actions\salmon\v3\stats\bosses\BadgeStats;
+use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
 use app\models\Salmon3FilterForm;
 use app\models\SalmonBoss3;
@@ -42,7 +43,7 @@ final class BossesAction extends Action
 
         $this->user = User::find()
             ->andWhere([
-                'screen_name' => (string)Yii::$app->request->get('screen_name'),
+                'screen_name' => TypeHelper::stringOrNull(Yii::$app->request->get('screen_name')) ?? '',
             ])
             ->limit(1)
             ->one();

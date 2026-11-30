@@ -11,6 +11,7 @@ namespace app\actions\show\v2;
 
 use LogicException;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Region2;
 use app\models\Splatfest2;
 use app\models\User;
@@ -55,7 +56,7 @@ final class UserStatSplatfestAction extends Action
     private function initUser(): void
     {
         $request = Yii::$app->request;
-        $user = User::findOne(['screen_name' => (string)$request->get('screen_name')]);
+        $user = User::findOne(['screen_name' => TypeHelper::stringOrNull($request->get('screen_name')) ?? '']);
         if (!$user) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
         }

@@ -10,6 +10,7 @@ namespace app\actions\api\v2;
 use Generator;
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Gear2;
 use app\models\Language;
 use app\models\api\v2\GearGetForm;
@@ -59,7 +60,7 @@ class GearAction extends BaseAction
             ]);
         $form->filterQuery($query);
 
-        switch ((string)Yii::$app->request->get('format')) {
+        switch (TypeHelper::stringOrNull(Yii::$app->request->get('format')) ?? '') {
             case 'csv':
                 $response->format = 'csv';
                 return $this->formatCsv($query);

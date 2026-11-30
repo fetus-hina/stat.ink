@@ -16,6 +16,7 @@ use DateTimeZone;
 use LogicException;
 use Yii;
 use app\components\helpers\Season3Helper;
+use app\components\helpers\TypeHelper;
 use app\models\Lobby3;
 use app\models\Rule3;
 use app\models\Season3;
@@ -84,7 +85,7 @@ final class Weapon3Action extends Action
         ?string $ruleKey,
         ?string $weaponKey,
     ): Response|array {
-        $version = $this->getVersion($db, (string)Yii::$app->request->get('version'));
+        $version = $this->getVersion($db, TypeHelper::stringOrNull(Yii::$app->request->get('version')) ?? '');
         $season = $version ? null : Season3Helper::getUrlTargetSeason('season');
         $lobby = $this->getLobby($db, $lobbyKey);
         $rule = $this->getRule($db, $ruleKey);

@@ -78,7 +78,7 @@ final class Weapons3Action extends Action
         ?string $ruleKey,
         ?string $xpFilter,
     ): Response|array {
-        $version = $this->getVersion($db, (string)Yii::$app->request->get('version'));
+        $version = $this->getVersion($db, TypeHelper::stringOrNull(Yii::$app->request->get('version')) ?? '');
         $season = $version ? null : Season3Helper::getUrlTargetSeason(self::PARAM_SEASON_ID);
         $lobby = $this->getLobby($db, $lobbyKey);
         $rule = $this->getRule($db, $ruleKey);

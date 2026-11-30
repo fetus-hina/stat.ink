@@ -59,8 +59,8 @@ final class LoginWithTwitterAction extends Action
 
                 $tokenCredentials = $twitter->getTokenCredentials(
                     $tempCreds,
-                    (string)$request->get('oauth_token'),
-                    (string)$request->get('oauth_verifier'),
+                    TypeHelper::stringOrNull($request->get('oauth_token')) ?? '',
+                    TypeHelper::stringOrNull($request->get('oauth_verifier')) ?? '',
                 );
 
                 $user = $this->fetchTwitterV2User($twitter, $tokenCredentials);
