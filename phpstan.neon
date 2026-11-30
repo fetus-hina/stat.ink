@@ -129,9 +129,6 @@ parameters:
       identifier: argument.type
       message: '#^Parameter \#\d+ \$callback of function (array_map|usort) expects .+, Closure\(array(, array)?\): .+ given\.$#'
       paths:
-        - actions/api/info/GearAction.php
-        - actions/api/info/Weapon2Action.php
-        - actions/api/info/WeaponAction.php
         - actions/entire/users/Splatoon2.php
         - actions/show/v2/UserStatReportAction.php
     -

@@ -8,14 +8,19 @@
 use app\assets\TableResponsiveForceAsset;
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
+use app\models\Language;
 use statink\yii2\sortableTable\SortableTableAsset;
 use yii\helpers\Html;
 use yii\web\View;
 
 /**
  * @var View $this
- * @var array<string, mixed>[] $langs
- * @var array<string, mixed>[] $types
+ * @var Language[] $langs
+ * @var array<array{
+ *   key: string,
+ *   name: string,
+ *   weapons: array<array{key: string, names: array<string, string>}>,
+ * }> $types
  */
 
 TableResponsiveForceAsset::register($this);
@@ -46,8 +51,8 @@ SortableTableAsset::register($this);
           <th data-sort="int"><?= Html::encode(Yii::t('app', 'Category')) . "\n" ?></th>
           <th data-sort="string"><code>key</code></th>
           <?= implode('', array_map(
-            function ($lang) : string {
-              return Html::tag('th', Html::encode($lang['name']), ['data-sort' => 'string']);
+            function (Language $lang): string {
+              return Html::tag('th', Html::encode($lang->name), ['data-sort' => 'string']);
             },
             $langs
           )) . "\n" ?>
@@ -70,7 +75,7 @@ SortableTableAsset::register($this);
 <?php foreach ($langs as $lang): ?>
           <td>
             <?= Html::encode(
-              $weapon['names'][str_replace('-', '_', $lang['lang'])] ?? ''
+              $weapon['names'][str_replace('-', '_', $lang->lang)] ?? ''
             ) . "\n" ?>
           </td>
 <?php endforeach ?>

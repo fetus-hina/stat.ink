@@ -9,6 +9,7 @@ use app\assets\TableResponsiveForceAsset;
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\GearType;
+use app\models\Language;
 use statink\yii2\sortableTable\SortableTableAsset;
 use yii\helpers\Html;
 use yii\web\View;
@@ -16,9 +17,9 @@ use yii\web\View;
 /**
  * @var GearType $type
  * @var View $this
- * @var array<string, mixed>[] $gears
- * @var array<string, mixed>[] $langs
- * @var array<string, mixed>[] $types
+ * @var array<array{key: string, name: string, names: array<string, string>, brand: string, ability: string}> $gears
+ * @var Language[] $langs
+ * @var GearType[] $types
  */
 
 TableResponsiveForceAsset::register($this);
@@ -44,12 +45,12 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 
   <p>
     <?= implode(' | ', array_map(
-      function ($_type) use ($type) : string {
-       return ($_type['key'] == $type['key'])
-         ? Html::encode(Yii::t('app-gear', $_type['name']))
+      function (GearType $_type) use ($type): string {
+       return ($_type->key == $type->key)
+         ? Html::encode(Yii::t('app-gear', $_type->name))
          : Html::a(
-           Html::encode(Yii::t('app-gear', $_type['name'])),
-           'gear-' . $_type['key']
+           Html::encode(Yii::t('app-gear', $_type->name)),
+           'gear-' . $_type->key
          );
       },
       $types
@@ -63,7 +64,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
           <th data-sort="string"><?= Html::encode(Yii::t('app', 'Primary Ability')) ?></th>
           <th data-sort="string"><code>key</code></th>
 <?php foreach ($langs as $lang): ?>
-          <th data-sort="string"><?= Html::encode($lang['name']) ?></th>
+          <th data-sort="string"><?= Html::encode($lang->name) ?></th>
 <?php endforeach ?>
         </tr>
       </thead>
@@ -77,7 +78,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
             ['data-sort-value' => $_gear['key']]
           ) . "\n" ?>
 <?php foreach ($langs as $lang): ?>
-          <?= Html::tag('td', Html::encode($_gear['names'][str_replace('-', '_', $lang['lang'])])) . "\n" ?>
+          <?= Html::tag('td', Html::encode($_gear['names'][str_replace('-', '_', $lang->lang)])) . "\n" ?>
 <?php endforeach ?>
         </tr>
 <?php endforeach ?>

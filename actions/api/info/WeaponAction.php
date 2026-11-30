@@ -27,34 +27,33 @@ class WeaponAction extends BaseAction
     public function run(): string
     {
         $types = array_map(
-            fn (array $type): array => [
-                'key' => $type['key'],
-                'name' => Yii::t('app-weapon', $type['name']),
+            fn (WeaponType $type): array => [
+                'key' => $type->key,
+                'name' => Yii::t('app-weapon', $type->name),
                 'weapons' => array_map(
-                    fn (array $weapon): array => [
-                        'key' => $weapon['key'],
-                        'names' => Translator::translateToAll('app-weapon', $weapon['name']),
+                    fn (Weapon $weapon): array => [
+                        'key' => $weapon->key,
+                        'names' => Translator::translateToAll('app-weapon', $weapon->name),
                     ],
                     Weapon::find()
-                            ->andWhere(['type_id' => $type['id']])
+                            ->andWhere(['type_id' => $type->id])
                             ->orderBy(['key' => SORT_ASC])
-                            ->asArray()
                             ->all(),
                 ),
             ],
-            WeaponType::find()->orderBy(['id' => SORT_ASC])->asArray()->all(),
+            WeaponType::find()->orderBy(['id' => SORT_ASC])->all(),
         );
 
-        $langs = Language::find()->standard()->asArray()->all();
+        $langs = Language::find()->standard()->all();
         $sysLang = Yii::$app->language;
-        usort($langs, function (array $a, array $b) use ($sysLang): int {
-            if ($a['lang'] === $sysLang) {
+        usort($langs, function (Language $a, Language $b) use ($sysLang): int {
+            if ($a->lang === $sysLang) {
                 return -1;
             }
-            if ($b['lang'] === $sysLang) {
+            if ($b->lang === $sysLang) {
                 return 1;
             }
-            return strnatcasecmp($a['name'], $b['name']);
+            return strnatcasecmp($a->name, $b->name);
         });
 
         return $this->controller->render('weapon', [
