@@ -8,6 +8,7 @@
 namespace app\actions\show;
 
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\SplatoonVersion;
@@ -20,7 +21,6 @@ use function mktime;
 use function preg_match;
 use function strtotime;
 use function substr;
-use function time;
 use function trim;
 
 trait UserStatFilterTrait
@@ -135,7 +135,7 @@ trait UserStatFilterTrait
      */
     public function filterByTerm(Query $query, mixed $value, array $options = []): static
     {
-        $now = $_SERVER['REQUEST_TIME'] ?? time();
+        $now = DateTimeHelper::requestTime();
         $currentPeriod = BattleHelper::calcPeriod($now);
 
         switch ($value) {

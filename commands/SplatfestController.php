@@ -9,6 +9,7 @@ namespace app\commands;
 
 use Throwable;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\models\Region;
 use app\models\Splatfest;
 use app\models\SplatfestBattleSummary;
@@ -25,13 +26,12 @@ use function printf;
 use function range;
 use function sprintf;
 use function strtotime;
-use function time;
 
 class SplatfestController extends Controller
 {
     public function actionUpdateAuto(): void
     {
-        $now = (int)(@$_SERVER['REQUEST_TIME'] ?: time());
+        $now = DateTimeHelper::requestTime();
 
         $query = Splatfest::find()
             ->with(['region'])
@@ -84,7 +84,7 @@ class SplatfestController extends Controller
 
     private function createBattleSummaryTmpTimestamp(Splatfest $fest): void
     {
-        $now = (int)(@$_SERVER['REQUEST_TIME'] ?: time());
+        $now = DateTimeHelper::requestTime();
         $start_at = strtotime($fest->start_at);
         $end_at = min(strtotime($fest->end_at), $now);
 
@@ -177,7 +177,7 @@ class SplatfestController extends Controller
             ->createCommand('INSERT INTO {{splatfest_battle_summary}} ' . $select)
             ->bindValues([
                 ':fest_id' => $fest->id,
-                ':now' => date('Y-m-d\TH:i:sP', (int)(@$_SERVER['REQUEST_TIME'] ?: time())),
+                ':now' => date('Y-m-d\TH:i:sP', DateTimeHelper::requestTime()),
             ])
             ->execute();
     }

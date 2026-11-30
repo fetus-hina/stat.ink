@@ -16,6 +16,7 @@ use Exception;
 use Override;
 use Throwable;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\YearMonth;
 use app\models\EntireWeapon2Form;
@@ -73,7 +74,7 @@ class Weapons2Action extends BaseAction
     public function getWeaponUses(): array
     {
         $threshold = (function () {
-            $date = new DateTime('@' . $_SERVER['REQUEST_TIME'])
+            $date = new DateTime('@' . DateTimeHelper::requestTime())
                 ->setTimezone(new DateTimeZone('Asia/Tokyo'))
                 ->sub(new DateInterval('P1W'));
             return [

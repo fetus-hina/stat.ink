@@ -15,6 +15,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\models\User;
 use app\models\UserStatReportForm;
 use yii\db\Query;
@@ -24,7 +25,6 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_map;
 use function strcmp;
-use function time;
 use function usort;
 
 class UserStatReportAction extends BaseAction
@@ -53,7 +53,7 @@ class UserStatReportAction extends BaseAction
     {
         $now = new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time());
+            ->setTimestamp(DateTimeHelper::requestTime());
 
         $request = Yii::$app->request;
         $form = UserStatReportForm::validateData([
@@ -94,7 +94,7 @@ class UserStatReportAction extends BaseAction
 
         $upperBound = new DateTimeImmutable()
             ->setTimeZone($tz)
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time());
+            ->setTimestamp(DateTimeHelper::requestTime());
 
         $lowerBound = new DateTimeImmutable('2015-09-01T00:00:00', $tz);
 

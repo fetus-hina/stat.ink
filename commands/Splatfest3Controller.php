@@ -12,6 +12,7 @@ namespace app\commands;
 use LogicException;
 use Yii;
 use app\components\helpers\Battle3Helper;
+use app\components\helpers\DateTimeHelper;
 use app\models\Language;
 use app\models\Lobby3;
 use app\models\Rule3;
@@ -81,7 +82,7 @@ final class Splatfest3Controller extends Controller
      */
     private function getUpdateTargetFests(Connection $db, bool $force): array
     {
-        $threshold = $_SERVER['REQUEST_TIME'] - Battle3Helper::ENTIRE_STATS_RECALC_DAYS * 86400;
+        $threshold = DateTimeHelper::requestTime() - Battle3Helper::ENTIRE_STATS_RECALC_DAYS * 86400;
 
         return Splatfest3::find()
             ->orderBy(['id' => SORT_ASC])

@@ -18,6 +18,7 @@ use app\components\behaviors\FixAttributesBehavior;
 use app\components\behaviors\SplatnetNumberBehavior;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\helpers\CriticalSection;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
 use app\components\helpers\db\Now;
 use app\models\Ability2;
@@ -671,7 +672,7 @@ class PostBattleForm extends Model
         if (!$user = Yii::$app->user->identity) {
             return null;
         }
-        $t = (int)($_SERVER['REQUEST_TIME'] ?? time());
+        $t = DateTimeHelper::requestTime();
         return Battle2::find()
             ->where(['and',
                 [
@@ -886,7 +887,7 @@ class PostBattleForm extends Model
             $battle->shoes_id = $this->processGear('shoes');
         }
         if ($this->getIsTest()) {
-            $now = (int)($_SERVER['REQUEST_TIME'] ?? time());
+            $now = DateTimeHelper::requestTime();
             $battle->id = 0;
             foreach ($battle->attributes as $k => $v) {
                 if ($v instanceof Now) {

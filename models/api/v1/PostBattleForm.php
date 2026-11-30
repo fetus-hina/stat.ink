@@ -11,6 +11,7 @@ use Exception;
 use Generator;
 use RuntimeException;
 use app\components\helpers\CriticalSection;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
@@ -66,7 +67,6 @@ use function rtrim;
 use function sprintf;
 use function strtolower;
 use function substr;
-use function time;
 use function trim;
 use function usort;
 use function version_compare;
@@ -333,7 +333,7 @@ class PostBattleForm extends Model
         if (!$user = $this->getUser()) {
             return null;
         }
-        $t = (int)($_SERVER['REQUEST_TIME'] ?? time());
+        $t = DateTimeHelper::requestTime();
         return Battle::find()
             ->where(['and',
                 [
@@ -718,7 +718,7 @@ class PostBattleForm extends Model
         }
 
         if ($this->getIsTest()) {
-            $now = $_SERVER['REQUEST_TIME'] ?? time();
+            $now = DateTimeHelper::requestTime();
             $o->id = 0;
             foreach ($o->attributes as $k => $v) {
                 if ($v instanceof Now) {

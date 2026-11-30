@@ -10,6 +10,7 @@ namespace app\models;
 use Override;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
@@ -25,7 +26,6 @@ use function preg_match;
 use function sprintf;
 use function strtotime;
 use function substr;
-use function time;
 use function trim;
 
 class BattleFilterForm extends Model
@@ -309,7 +309,7 @@ class BattleFilterForm extends Model
             }
         }
 
-        $now = $_SERVER['REQUEST_TIME'] ?? time();
+        $now = DateTimeHelper::requestTime();
         $tz = Yii::$app->timeZone;
         switch ($this->term) {
             case 'this-period':

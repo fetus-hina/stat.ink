@@ -10,11 +10,11 @@ namespace app\models;
 use DateTimeImmutable;
 use DateTimeZone;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use yii\base\Model;
 use yii\validators\InlineValidator;
 
 use function substr;
-use function time;
 
 final class Spl2YearMonthForm extends Model
 {
@@ -108,7 +108,7 @@ final class Spl2YearMonthForm extends Model
             }
 
             $this->now = new DateTimeImmutable()
-                ->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()))
+                ->setTimestamp(DateTimeHelper::requestTime())
                 ->setTimezone($this->timeZone);
         }
 

@@ -11,6 +11,7 @@ use Exception;
 use LogicException;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\User;
@@ -160,7 +161,7 @@ class UserJsonController extends Controller
         }
 
         fseek($lock, 0, SEEK_SET);
-        $content = $_SERVER['REQUEST_TIME'] . "\n";
+        $content = DateTimeHelper::requestTime() . "\n";
         fwrite($lock, $content);
         ftruncate($lock, strlen($content));
         flock($lock, LOCK_UN);

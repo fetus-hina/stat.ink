@@ -13,6 +13,7 @@ use Yii;
 use app\components\ability\Effect;
 use app\components\ability\effect\Base as AbilityEffect;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Differ;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
@@ -39,7 +40,6 @@ use function ksort;
 use function sprintf;
 use function str_replace;
 use function strtotime;
-use function time;
 use function trim;
 use function ucwords;
 use function usort;
@@ -664,7 +664,7 @@ class Battle extends ActiveRecord
         // 終了時間があれば終了時間から3分30秒(適当)引いた値を仕方ないので使う。
         // どっちもなければ登録時間から3分45秒(適当)引いた値を仕方ないので使う。
         $onSale = strtotime('2015-05-28 00:00:00+09:00');
-        $now = (int)(@$_SERVER['REQUEST_TIME'] ?: time());
+        $now = DateTimeHelper::requestTime();
 
         $time = false;
         if (is_string($this->start_at) && trim($this->start_at) !== '') {
@@ -734,7 +734,7 @@ class Battle extends ActiveRecord
             return false;
         })();
         if (!is_int($time)) {
-            $time = (int)($_SERVER['REQUEST_TIME'] ?? time());
+            $time = DateTimeHelper::requestTime();
         }
         $version = SplatoonVersion::findCurrentVersion($time);
         $this->version_id = $version ? $version->id : null;

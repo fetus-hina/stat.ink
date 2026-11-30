@@ -13,6 +13,7 @@ use DateTime;
 use RuntimeException;
 use Throwable;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Password;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
@@ -174,7 +175,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
                 $req = Yii::$app->request;
                 $now = date(
                     DateTime::ATOM,
-                    TypeHelper::int($_SERVER['REQUEST_TIME']),
+                    DateTimeHelper::requestTime(),
                 );
 
                 $key->used_at = $now;

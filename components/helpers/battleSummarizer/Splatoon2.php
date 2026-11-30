@@ -14,6 +14,7 @@ use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Rule2;
 use stdClass;
@@ -21,7 +22,6 @@ use yii\db\Query;
 
 use function implode;
 use function sprintf;
-use function time;
 
 trait Splatoon2
 {
@@ -31,7 +31,7 @@ trait Splatoon2
         $turfWarId = TypeHelper::instanceOf(Rule2::findOne(['key' => 'nawabari']), Rule2::class)->id;
         $now = new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time());
+            ->setTimestamp(DateTimeHelper::requestTime());
         $cond24Hours = sprintf(
             '(({{battle2}}.[[end_at]] IS NOT NULL) AND ({{battle2}}.[[end_at]] BETWEEN %s AND %s))',
             $db->quoteValue($now->sub(new DateInterval('PT86399S'))->format(DateTime::ATOM)),

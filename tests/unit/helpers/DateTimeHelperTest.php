@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+namespace tests\helpers;
+
+use Codeception\Test\Unit;
+use Override;
+use app\components\helpers\DateTimeHelper;
+
+use function microtime;
+use function time;
+
+class DateTimeHelperTest extends Unit
+{
+    /**
+     * @var array<string, mixed>
+     */
+    private array $server;
+
+    #[Override]
+    protected function _before(): void
+    {
+        $this->server = $_SERVER;
+    }
+
+    #[Override]
+    protected function _after(): void
+    {
+        $_SERVER = $this->server;
+    }
+
+    public function testRequestTime(): void
+    {
+        $_SERVER['REQUEST_TIME'] = 1700000000;
+        $this->assertSame(1700000000, DateTimeHelper::requestTime());
+    }
+
+    public function testRequestTimeFromNumericString(): void
+    {
+        $_SERVER['REQUEST_TIME'] = '1700000000';
+        $this->assertSame(1700000000, DateTimeHelper::requestTime());
+    }
+
+    public function testRequestTimeFallsBackToCurrentTime(): void
+    {
+        foreach ([null, 'invalid'] as $value) {
+            if ($value === null) {
+                unset($_SERVER['REQUEST_TIME']);
+            } else {
+                $_SERVER['REQUEST_TIME'] = $value;
+            }
+
+            $before = time();
+            $actual = DateTimeHelper::requestTime();
+            $this->assertGreaterThanOrEqual($before, $actual);
+            $this->assertLessThanOrEqual(time(), $actual);
+        }
+    }
+
+    public function testRequestTimeFloat(): void
+    {
+        $_SERVER['REQUEST_TIME_FLOAT'] = 1700000000.25;
+        $this->assertSame(1700000000.25, DateTimeHelper::requestTimeFloat());
+
+        $_SERVER['REQUEST_TIME_FLOAT'] = 1700000000;
+        $this->assertSame(1700000000.0, DateTimeHelper::requestTimeFloat());
+    }
+
+    public function testRequestTimeFloatFallsBackToCurrentTime(): void
+    {
+        unset($_SERVER['REQUEST_TIME_FLOAT']);
+        $before = microtime(true);
+        $actual = DateTimeHelper::requestTimeFloat();
+        $this->assertGreaterThanOrEqual($before, $actual);
+        $this->assertLessThanOrEqual(microtime(true), $actual);
+    }
+
+    public function testNowUsesRequestTime(): void
+    {
+        $_SERVER['REQUEST_TIME'] = 1700000000;
+        $this->assertSame(1700000000, DateTimeHelper::now()->getTimestamp());
+    }
+}

@@ -16,9 +16,8 @@ use Yii;
 use app\actions\api\internal\schedule\Splatoon2;
 use app\actions\api\internal\schedule\Splatoon3;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use yii\base\Action;
-
-use function time;
 
 final class ScheduleAction extends Action
 {
@@ -33,7 +32,7 @@ final class ScheduleAction extends Action
     {
         parent::init();
 
-        $t = (int)($_SERVER['REQUEST_TIME'] ?? time());
+        $t = DateTimeHelper::requestTime();
         $this->now = new DateTimeImmutable()
             ->setTimestamp($t)
             ->setTimezone(new DateTimeZone('Etc/UTC'));

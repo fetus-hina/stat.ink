@@ -17,6 +17,7 @@ use Throwable;
 use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\models\Agent;
 use app\models\Salmon2;
 use app\models\SalmonBoss2;
@@ -42,7 +43,6 @@ use function is_array;
 use function is_object;
 use function is_string;
 use function sprintf;
-use function time;
 use function trim;
 
 use const SORT_ASC;
@@ -416,7 +416,7 @@ class PostForm extends Model
     private function findByUuid(): ?Salmon2
     {
         $findThreshold = new DateTimeImmutable()
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time())
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->setTimezone(new DateTimeZone('Etc/UTC'))
             ->sub(new DateInterval('P1D')); // 24 hours, No DST because timezone is now UTC.
 

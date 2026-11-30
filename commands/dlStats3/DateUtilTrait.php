@@ -11,8 +11,7 @@ namespace app\commands\dlStats3;
 
 use DateTimeImmutable;
 use DateTimeZone;
-
-use function time;
+use app\components\helpers\DateTimeHelper;
 
 trait DateUtilTrait
 {
@@ -28,7 +27,7 @@ trait DateUtilTrait
     {
         return new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone(self::TIMEZONE))
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time())
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->setTime(0, 0, 0);
     }
 }

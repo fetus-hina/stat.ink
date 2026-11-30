@@ -13,8 +13,8 @@ use DateTime;
 use Override;
 use ParagonIE\ConstantTime\Base64UrlSafe;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Password;
-use app\components\helpers\TypeHelper;
 use app\models\UserPasswordRecoveryKey;
 use jp3cki\uuid\Uuid;
 use yii\web\Response;
@@ -62,7 +62,7 @@ final class RecoveryKeyCreateAction extends BaseAction
             'secret_hash' => Password::hash($secret),
             'created_at' => date(
                 DateTime::ATOM,
-                TypeHelper::int($_SERVER['REQUEST_TIME']),
+                DateTimeHelper::requestTime(),
             ),
             'created_ip' => $req->userIP,
         ]);

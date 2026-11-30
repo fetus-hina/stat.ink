@@ -26,6 +26,7 @@ use app\commands\stat\actions\MatchingRange3Action;
 use app\commands\stat\actions\StealthJump3Action;
 use app\commands\stat\actions\XPowerDistrib3Action;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
 use app\models\Battle2;
@@ -114,7 +115,7 @@ final class StatController extends Controller
     public function actionUpdateEntireEvent3(int $force = 0): int
     {
         if ($force === 0) {
-            $now = date(DATE_ATOM, $_SERVER['REQUEST_TIME']);
+            $now = date(DATE_ATOM, DateTimeHelper::requestTime());
             $query = EventSchedule3::find()
                 ->andWhere(['and',
                     ['<=', 'start_at', $now],
@@ -147,7 +148,7 @@ final class StatController extends Controller
     {
         // {{{
         // 集計対象期間を計算する
-        $today = new DateTime(sprintf('@%d', @$_SERVER['REQUEST_TIME'] ?: time()), null)
+        $today = new DateTime(sprintf('@%d', DateTimeHelper::requestTime()), null)
             ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
             ->setTime(0, 0, 0); // 今日の 00:00:00+06 に設定する
 
@@ -188,7 +189,7 @@ final class StatController extends Controller
         // {{{
         // 集計対象期間を計算する
         $today = new DateTimeImmutable()
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time())
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
             ->setTime(0, 0, 0); // 今日の 00:00:00+06 に設定する
 
@@ -243,7 +244,7 @@ final class StatController extends Controller
 
                 // 今日の 00:00:00 UTC。これより前 (= 昨日まで) を集計対象とする。
                 $today = new DateTimeImmutable('now', new DateTimeZone('Etc/UTC'))
-                    ->setTimestamp($_SERVER['REQUEST_TIME'])
+                    ->setTimestamp(DateTimeHelper::requestTime())
                     ->setTime(0, 0, 0);
 
                 $select = new Query()
@@ -317,7 +318,7 @@ final class StatController extends Controller
     {
         // {{{
         // 集計対象期間を計算する
-        $today = new DateTime(sprintf('@%d', @$_SERVER['REQUEST_TIME'] ?: time()), null)
+        $today = new DateTime(sprintf('@%d', DateTimeHelper::requestTime()), null)
             ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
             ->setTime(0, 0, 0); // 今日の 00:00:00+06 に設定する
         // これで $today より前を抽出すれば前日までのサマリにできる
@@ -376,7 +377,7 @@ final class StatController extends Controller
         // 集計対象期間を計算する
         $today = new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time())
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->setTime(0, 0, 0); // 今日の 00:00:00+06 に設定する
 
         $db = Yii::$app->db;

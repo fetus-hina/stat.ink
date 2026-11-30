@@ -12,6 +12,7 @@ namespace app\actions\api\v3\s3s;
 use Override;
 use Yii;
 use app\actions\api\v3\traits\ApiInitializerTrait;
+use app\components\helpers\DateTimeHelper;
 use yii\base\Action;
 use yii\db\Expression;
 use yii\db\Query;
@@ -19,7 +20,6 @@ use yii\db\Query;
 use function array_values;
 use function gmdate;
 use function strcmp;
-use function time;
 use function usort;
 use function version_compare;
 use function vsprintf;
@@ -43,7 +43,7 @@ final class UsageAction extends Action
         $conn = Yii::$app->db;
         $conn->createCommand("SET TIMEZONE TO 'Etc/UTC'")->execute();
 
-        $today = gmdate('Y-m-d', $_SERVER['REQUEST_TIME'] ?? time());
+        $today = gmdate('Y-m-d', DateTimeHelper::requestTime());
         $query = new Query()
             ->select([
                 'date' => '{{%battle3}}.[[created_at]]::date',

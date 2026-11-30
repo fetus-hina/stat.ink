@@ -15,6 +15,7 @@ use RuntimeException;
 use Throwable;
 use Yii;
 use app\assets\TimezoneDialogAsset;
+use app\components\helpers\DateTimeHelper;
 use app\models\Country;
 use app\models\Timezone;
 use app\models\TimezoneGroup;
@@ -245,7 +246,7 @@ final class TimezoneDialog extends Dialog
     private function renderOffset(Timezone $tz): string
     {
         $time = new DateTimeImmutable()
-            ->setTimestamp($_SERVER['REQUEST_TIME'])
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->setTimezone(new DateTimeZone($tz->identifier));
         $offset = $time->getOffset();
 

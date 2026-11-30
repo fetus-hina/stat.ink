@@ -7,6 +7,7 @@
 
 namespace app\actions\entire\users;
 
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\StatEntireUser;
 use yii\db\Query;
@@ -16,7 +17,6 @@ use function array_map;
 use function gmdate;
 use function gmmktime;
 use function implode;
-use function time;
 
 trait Splatoon1
 {
@@ -79,7 +79,7 @@ trait Splatoon1
             fn ($a) => $a['agent_id'],
             $list,
         ));
-        $t = @$_SERVER['REQUEST_TIME'] ?: time();
+        $t = DateTimeHelper::requestTime();
         foreach ($list as &$row) {
             $agent = @$agents[$row['agent_id']] ?: null;
             $row['agent_name'] = $agent->name ?? '';
@@ -97,7 +97,7 @@ trait Splatoon1
      */
     private function queryAgentStats(): array
     {
-        $t2 = $_SERVER['REQUEST_TIME'] ?? time();
+        $t2 = DateTimeHelper::requestTime();
         $t1 = TypeHelper::int(gmmktime(
             (int)gmdate('H', $t2),
             (int)gmdate('i', $t2),

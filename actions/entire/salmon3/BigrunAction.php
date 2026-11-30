@@ -11,6 +11,7 @@ namespace app\actions\entire\salmon3;
 
 use MathPHP\Probability\Distribution\Continuous\Normal as NormalDistribution;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\models\BigrunOfficialResult3;
 use app\models\SalmonSchedule3;
 use app\models\StatBigrunDistribJobAbstract3;
@@ -213,7 +214,7 @@ final class BigrunAction extends Action
      */
     private static function getBigrunSchedules(Connection $db): array
     {
-        $date = gmdate('Y-m-d', $_SERVER['REQUEST_TIME']);
+        $date = gmdate('Y-m-d', DateTimeHelper::requestTime());
         $version = 5;
 
         return Yii::$app->cache->getOrSet(

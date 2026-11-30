@@ -14,9 +14,8 @@ use DateTimeZone;
 use LogicException;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use yii\base\Model;
-
-use function time;
 
 /**
  * Year-month selector for Splatoon 3 monthly-based user stats pages
@@ -90,7 +89,7 @@ final class Spl3YearMonthForm extends Model
     {
         if (!$this->now) {
             $this->now = new DateTimeImmutable()
-                ->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()))
+                ->setTimestamp(DateTimeHelper::requestTime())
                 ->setTimezone($this->getTimeZone());
         }
 

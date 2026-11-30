@@ -15,6 +15,7 @@ use SensitiveParameter;
 use Throwable;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Password;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\UserNotifier;
@@ -584,7 +585,7 @@ class User extends ActiveRecord implements IdentityInterface
             [
                 'revoked_at' => date(
                     DateTime::ATOM,
-                    TypeHelper::int($_SERVER['REQUEST_TIME']),
+                    DateTimeHelper::requestTime(),
                 ),
                 'revoked_reason' => UserPasswordRecoveryKeyRevokeReason::REASON_PASSWORD_CHANGED,
             ],

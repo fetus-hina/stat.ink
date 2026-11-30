@@ -11,6 +11,7 @@ namespace app\actions\api\internal\v3;
 
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\models\Lobby3;
 use app\models\Schedule3;
 use app\models\ScheduleMap3;
@@ -20,7 +21,6 @@ use yii\db\Query;
 use function array_combine;
 use function array_map;
 use function array_values;
-use function time;
 
 use const SORT_ASC;
 
@@ -33,7 +33,7 @@ final class CurrentSchedule3Action extends Action
     {
         Yii::$app->response->format = YII_ENV_PROD ? 'compact-json' : 'json';
 
-        $now = (int)($_SERVER['REQUEST_TIME'] ?? time());
+        $now = DateTimeHelper::requestTime();
         $period = BattleHelper::calcPeriod2($now);
 
         return [

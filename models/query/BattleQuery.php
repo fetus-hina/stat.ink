@@ -10,6 +10,7 @@ namespace app\models\query;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\BattleSummarizer;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
 use app\models\Battle;
@@ -30,7 +31,6 @@ use function mktime;
 use function preg_match;
 use function strtotime;
 use function substr;
-use function time;
 use function trim;
 
 /**
@@ -186,7 +186,7 @@ class BattleQuery extends ActiveQuery
     {
         $raii = null;
         try {
-            $now = (int)($_SERVER['REQUEST_TIME'] ?? time());
+            $now = DateTimeHelper::requestTime();
             $currentPeriod = BattleHelper::calcPeriod($now);
 
             // 指定されたタイムゾーンで処理する

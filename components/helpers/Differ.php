@@ -20,7 +20,6 @@ use function mkdir;
 use function sprintf;
 use function str_starts_with;
 use function tempnam;
-use function time;
 use function unlink;
 
 class Differ
@@ -54,7 +53,7 @@ class Differ
             && isset($lines[1])
             && str_starts_with($lines[1], '+++ ')
         ) {
-            $time = gmdate('Y-m-d H:i:s', $_SERVER['REQUEST_TIME'] ?? time()) . '.000000000 +0000';
+            $time = gmdate('Y-m-d H:i:s', DateTimeHelper::requestTime()) . '.000000000 +0000';
             $lines[0] = "--- $nameBefore\t$time";
             $lines[1] = "+++ $nameAfter\t$time";
         }

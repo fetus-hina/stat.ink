@@ -15,15 +15,38 @@ use DateTimeZone;
 use Yii;
 use app\components\helpers\dateTimeHelper\FormatTrait;
 
+use function microtime;
+use function time;
+
 final class DateTimeHelper
 {
     use FormatTrait;
+
+    /**
+     * The time the request started, as a Unix timestamp
+     *
+     * Falls back to the current time when $_SERVER['REQUEST_TIME'] is unavailable.
+     */
+    public static function requestTime(): int
+    {
+        return TypeHelper::intOrNull($_SERVER['REQUEST_TIME'] ?? null) ?? time();
+    }
+
+    /**
+     * The time the request started, as a Unix timestamp with microseconds
+     *
+     * Falls back to the current time when $_SERVER['REQUEST_TIME_FLOAT'] is unavailable.
+     */
+    public static function requestTimeFloat(): float
+    {
+        return TypeHelper::floatOrNull($_SERVER['REQUEST_TIME_FLOAT'] ?? null) ?? microtime(true);
+    }
 
     public static function now(): DateTimeImmutable
     {
         return new DateTimeImmutable()
             ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp($_SERVER['REQUEST_TIME']);
+            ->setTimestamp(self::requestTime());
     }
 
     public static function utcNow(): DateTimeImmutable

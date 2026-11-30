@@ -11,6 +11,7 @@ namespace app\models\api\v2;
 
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
+use app\components\helpers\DateTimeHelper;
 use app\models\SalmonStats2;
 use app\models\openapi\Util;
 use yii\base\Model;
@@ -21,7 +22,6 @@ use function array_map;
 use function array_sum;
 use function implode;
 use function strtotime;
-use function time;
 
 use const SORT_DESC;
 
@@ -74,7 +74,7 @@ class PostSalmonStatsForm extends Model
     public function rules()
     {
         return [
-            [['as_of'], 'default', 'value' => fn (self $model, string $attribute): int => $_SERVER['REQUEST_TIME'] ?? time()],
+            [['as_of'], 'default', 'value' => fn (self $model, string $attribute): int => DateTimeHelper::requestTime()],
             [['work_count', 'total_golden_eggs', 'total_eggs'], 'integer', 'min' => 0],
             [['total_rescued', 'total_point'], 'integer', 'min' => 0],
             [['as_of'], 'integer', 'min' => static::SPLATOON2_4_1_RELEASED_AT],

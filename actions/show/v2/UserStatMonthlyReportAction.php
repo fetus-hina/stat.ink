@@ -13,6 +13,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\models\Battle2;
 use app\models\Spl2YearMonthForm;
 use app\models\User;
@@ -25,7 +26,6 @@ use yii\web\ViewAction as BaseAction;
 
 use function implode;
 use function sprintf;
-use function time;
 
 final class UserStatMonthlyReportAction extends BaseAction
 {
@@ -112,7 +112,7 @@ final class UserStatMonthlyReportAction extends BaseAction
         // クエリ可能な最大日時
         $upperBound = new DateTimeImmutable()
             ->setTimezone($tz)
-            ->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()));
+            ->setTimestamp(DateTimeHelper::requestTime());
 
         // クエリ可能な最小日時
         $lowerBound = new DateTimeImmutable()

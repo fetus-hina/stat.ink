@@ -14,6 +14,7 @@ use DateTimeZone;
 use FilesystemIterator;
 use SplFileInfo;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use yii\base\Action;
 use yii\console\ExitCode;
@@ -112,7 +113,7 @@ final class CleanupAction extends Action
     {
         $threshold = new DateTimeImmutable()
             ->setTimezone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp($_SERVER['REQUEST_TIME'])
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->modify(sprintf('-%d second', self::ASSET_PRESERVE_SECONDS));
 
         $directories = array_slice(
