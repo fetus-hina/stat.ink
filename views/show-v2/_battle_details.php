@@ -10,6 +10,7 @@ use app\assets\FontAwesomeAsset;
 use app\assets\PhotoSwipeAsset;
 use app\assets\Spl2WeaponAsset;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\BattleDeathReasonsTable;
 use app\components\widgets\BattleKillDeathColumn;
 use app\components\widgets\FA;
@@ -46,10 +47,10 @@ use yii\widgets\DetailView;
       return;
     }
     $captionOptions = Html::renderTagAttributes(
-      ArrayHelper::getValue($attribute, 'captionOptions', [])
+      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', []))
     );
     $contentOptions = Html::renderTagAttributes(
-      ArrayHelper::getValue($attribute, 'contentOptions', [])
+      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', []))
     );
     return strtr(
       '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>',
