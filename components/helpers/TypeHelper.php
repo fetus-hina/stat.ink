@@ -14,8 +14,10 @@ use TypeError;
 
 use function filter_var;
 use function is_array;
+use function is_finite;
 use function is_float;
 use function is_int;
+use function is_numeric;
 use function is_object;
 use function is_scalar;
 use function is_string;
@@ -81,6 +83,29 @@ final class TypeHelper
 
         $value = filter_var(self::stringOrNull($value), FILTER_VALIDATE_FLOAT);
         return is_float($value) ? $value : null;
+    }
+
+    /**
+     * Checks that the value is a finite number or null, keeping its representation
+     *
+     * Numeric strings are returned as they are, so that the precision of database values such as
+     * NUMERIC results is kept.
+     *
+     * Unlike intOrNull() and floatOrNull(), which return null for values they cannot parse, this
+     * throws TypeError for any value that is neither null nor a finite number (including NAN and
+     * INF), so that unexpected data is not shown as missing.
+     *
+     * @return int|float|numeric-string|null
+     * @throws TypeError
+     */
+    public static function numericOrNull(mixed $value): int|float|string|null
+    {
+        return match (true) {
+            $value === null, is_int($value) => $value,
+            is_float($value) && is_finite($value) => $value,
+            is_string($value) && is_numeric($value) => $value,
+            default => throw new TypeError('The value is not a numeric value'),
+        };
     }
 
     public static function url(mixed $value): string

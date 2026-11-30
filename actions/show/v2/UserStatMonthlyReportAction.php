@@ -14,6 +14,7 @@ use DateTimeZone;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\Spl2YearMonthForm;
 use app\models\User;
@@ -175,10 +176,10 @@ final class UserStatMonthlyReportAction extends BaseAction
         return ArrayHelper::map(
             $query->asArray()->all(),
             'group',
-            fn ($row) => (object)[
-                'battles' => (int)$row['battles'],
-                'wins' => (int)$row['wins'],
-                'loses' => (int)$row['battles'] - (int)$row['wins'],
+            fn (array $row): stdClass => (object)[
+                'battles' => TypeHelper::int($row['battles']),
+                'wins' => TypeHelper::int($row['wins']),
+                'loses' => TypeHelper::int($row['battles']) - TypeHelper::int($row['wins']),
             ],
         );
     }
@@ -245,9 +246,9 @@ final class UserStatMonthlyReportAction extends BaseAction
 
         $results = [];
         foreach ($query->asArray()->all() as $row) {
-            $mode = $row['mode'];
-            $rule = $row['rule_key'];
-            $map = $row['map_key'];
+            $mode = TypeHelper::string($row['mode']);
+            $rule = TypeHelper::string($row['rule_key']);
+            $map = TypeHelper::string($row['map_key']);
 
             if (!isset($results[$mode])) {
                 $results[$mode] = [
@@ -259,16 +260,16 @@ final class UserStatMonthlyReportAction extends BaseAction
             if (!isset($results[$mode]['rules'][$rule])) {
                 $results[$mode]['rules'][$rule] = [
                     'key' => $rule,
-                    'name' => $row['rule_name'],
+                    'name' => TypeHelper::string($row['rule_name']),
                     'maps' => [],
                 ];
             }
 
             $results[$mode]['rules'][$rule]['maps'][$map] = [
                 'key' => $map,
-                'name' => $row['map_name'],
-                'battles' => (int)$row['battles'],
-                'wins' => (int)$row['wins'],
+                'name' => TypeHelper::string($row['map_name']),
+                'battles' => TypeHelper::int($row['battles']),
+                'wins' => TypeHelper::int($row['wins']),
             ];
         }
 
