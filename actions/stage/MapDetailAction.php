@@ -68,8 +68,8 @@ class MapDetailAction extends BaseAction
     private function getMaps(): array
     {
         $ret = [];
-        foreach (Map::find()->asArray()->all() as $_) {
-            $ret[$_['key']] = Yii::t('app-map', $_['name']);
+        foreach (Map::find()->all() as $_) {
+            $ret[$_->key] = Yii::t('app-map', $_->name);
         }
         uasort($ret, strnatcasecmp(...));
         return $ret;
@@ -81,8 +81,8 @@ class MapDetailAction extends BaseAction
     private function getRules(): array
     {
         $ret = [];
-        foreach (Rule::find()->asArray()->orderBy('id')->all() as $_) {
-            $ret[$_['key']] = Yii::t('app-rule', $_['name']);
+        foreach (Rule::find()->orderBy('id')->all() as $_) {
+            $ret[$_->key] = Yii::t('app-rule', $_->name);
         }
         return $ret;
     }

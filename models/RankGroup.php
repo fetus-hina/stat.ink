@@ -17,6 +17,8 @@ use yii\db\ActiveRecord;
  * @property integer $id
  * @property string $key
  * @property string $name
+ *
+ * @property Rank[] $ranks
  */
 class RankGroup extends ActiveRecord
 {

@@ -45,8 +45,8 @@ trait GearNameTrait
         );
 
         $changed = false;
-        foreach (Gear2::find()->asArray()->all() as $gear) {
-            $name = $gear['name'];
+        foreach (Gear2::find()->all() as $gear) {
+            $name = $gear->name;
             if (!isset($data[$name])) {
                 $data[$name] = '';
                 $changed = true;

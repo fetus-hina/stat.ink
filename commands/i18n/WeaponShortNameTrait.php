@@ -165,32 +165,32 @@ trait WeaponShortNameTrait
         $i18n = Yii::$app->i18n;
 
         // Splatoon 1
-        foreach (Weapon::find()->asArray()->all() as $weapon) {
-            $name = $i18n->translate('app-weapon', $weapon['name'], [], $locale->lang);
+        foreach (Weapon::find()->all() as $weapon) {
+            $name = $i18n->translate('app-weapon', $weapon->name, [], $locale->lang);
             if (!isset($data[$name])) {
                 $data[$name] = '';
             }
         }
 
         // Splatoon 2
-        foreach (Weapon2::find()->asArray()->all() as $weapon) {
-            $name = $i18n->translate('app-weapon2', $weapon['name'], [], $locale->lang);
+        foreach (Weapon2::find()->all() as $weapon) {
+            $name = $i18n->translate('app-weapon2', $weapon->name, [], $locale->lang);
             if (!isset($data[$name])) {
                 $data[$name] = '';
             }
         }
 
         // Splatoon 3
-        foreach (Weapon3::find()->asArray()->all() as $weapon) {
-            $name = $i18n->translate('app-weapon3', $weapon['name'], [], $locale->lang);
+        foreach (Weapon3::find()->all() as $weapon) {
+            $name = $i18n->translate('app-weapon3', $weapon->name, [], $locale->lang);
             if (!isset($data[$name])) {
                 $data[$name] = '';
             }
         }
 
         // Splatoon 2 Salmon Run
-        foreach (SalmonMainWeapon2::find()->asArray()->all() as $weapon) {
-            $name = $i18n->translate('app-weapon2', $weapon['name'], [], $locale->lang);
+        foreach (SalmonMainWeapon2::find()->all() as $weapon) {
+            $name = $i18n->translate('app-weapon2', $weapon->name, [], $locale->lang);
             if (!isset($data[$name])) {
                 $data[$name] = '';
             }

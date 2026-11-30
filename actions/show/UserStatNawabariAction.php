@@ -119,14 +119,14 @@ class UserStatNawabariAction extends BaseAction
 
         /** @var array<string, stdClass> $maps */
         $maps = [];
-        foreach (Map::find()->asArray()->all() as $map) {
-            $maps[$map['key']] = (object)[
-                'key' => $map['key'],
-                'name' => Yii::t('app-map', $map['name']),
-                'area' => $map['area'],
+        foreach (Map::find()->all() as $map) {
+            $maps[$map->key] = (object)[
+                'key' => $map->key,
+                'name' => Yii::t('app-map', $map->name),
+                'area' => $map->area,
                 'battles' => [],
-                'stats' => $stats[$map['key']] ?? [],
-                'avgInked' => $stats[$map['key']]['avg'] ?? null,
+                'stats' => $stats[$map->key] ?? [],
+                'avgInked' => $stats[$map->key]['avg'] ?? null,
             ];
         }
 

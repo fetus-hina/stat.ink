@@ -41,11 +41,10 @@ $rules = ArrayHelper::map(
     Rule2::find()
         ->where(['<>', 'key', 'nawabari'])
         ->orderBy(['id' => SORT_ASC])
-        ->asArray()
         ->all(),
     'key',
-    function (array $row): string {
-        return Yii::t('app-rule2', $row['name']);
+    function (Rule2 $row): string {
+        return Yii::t('app-rule2', $row->name);
     }
 );
 
@@ -55,11 +54,10 @@ $maps = ArrayHelper::map(
             ['<>', 'key', 'mystery'],
             ['not', ['like', 'key', 'mystery_%', false]],
         ])
-        ->asArray()
         ->all(),
     'key',
-    function (array $row): string {
-        return Yii::t('app-map2', $row['name']);
+    function (Map2 $row): string {
+        return Yii::t('app-map2', $row->name);
     }
 );
 asort($maps);

@@ -388,7 +388,7 @@ final class Battle2Query extends ActiveQuery
                     ]);
                 } elseif (preg_match('/^~?v\d+/', $term)) {
                     $versions = (function () use ($term) {
-                        $query = SplatoonVersion2::find()->asArray();
+                        $query = SplatoonVersion2::find();
                         if (substr($term, 0, 1) === '~') {
                             $query->innerJoinWith('group', false)
                                 ->andWhere([
@@ -398,7 +398,7 @@ final class Battle2Query extends ActiveQuery
                             $query->andWhere(['tag' => substr($term, 1)]);
                         }
                         return array_map(
-                            fn (array $version): int => $version['id'],
+                            fn (SplatoonVersion2 $version): int => $version->id,
                             $query->all(),
                         );
                     })();
