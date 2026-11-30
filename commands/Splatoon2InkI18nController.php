@@ -36,6 +36,8 @@ use function fopen;
 use function fprintf;
 use function fwrite;
 use function implode;
+use function is_array;
+use function is_string;
 use function mb_convert_kana;
 use function sprintf;
 use function trim;
@@ -293,7 +295,7 @@ class Splatoon2InkI18nController extends Controller
     }
 
     /**
-     * @return array<int|string, mixed>|null
+     * @return array<int|string, string>|null
      */
     private function getEnglishData(string $jsonKey): ?array
     {
@@ -303,19 +305,26 @@ class Splatoon2InkI18nController extends Controller
             return null;
         }
 
-        $json = ArrayHelper::getValue(
-            Json::decode(TypeHelper::string(file_get_contents($cachePath))),
-            $jsonKey,
-        );
+        $decoded = Json::decode(TypeHelper::string(file_get_contents($cachePath)));
+        $json = is_array($decoded) ? ArrayHelper::getValue($decoded, $jsonKey) : null;
+        if (!is_array($json)) {
+            fprintf(STDERR, "No data for %s in %s\n", $jsonKey, $cachePath);
+            return null;
+        }
+
+        // Skip the entries without an English name
         $data = [];
         foreach ($json as $id => $value) {
-            $data[$id] = $value['name'];
+            $name = is_array($value) ? ($value['name'] ?? null) : null;
+            if (is_string($name)) {
+                $data[$id] = $name;
+            }
         }
         return $data;
     }
 
     /**
-     * @param array<int|string, mixed> $englishData
+     * @param array<int|string, string> $englishData
      */
     private function update(
         string $locale, // "ja-JP"
@@ -339,17 +348,20 @@ class Splatoon2InkI18nController extends Controller
 
         $filePath = Yii::getAlias('@app/messages') . "/{$shortLocale}/{$fileName}.php";
         $currentData = require $filePath;
-        $splatNetData = ArrayHelper::getValue(
-            Json::decode(TypeHelper::string(file_get_contents($cachePath))),
-            $jsonKey,
-        );
+        // A locale without the data changes nothing, as the names are looked up one by one
+        $decoded = Json::decode(TypeHelper::string(file_get_contents($cachePath)));
+        $splatNetData = is_array($decoded) ? ArrayHelper::getValue($decoded, $jsonKey) : null;
+        if (!is_array($splatNetData)) {
+            $splatNetData = [];
+        }
         $updated = false;
         foreach ($englishData as $splatNetId => $englishName) {
-            $splatNetName = $splatNetData[$splatNetId]['name'] ?? null;
+            $item = $splatNetData[$splatNetId] ?? null;
+            $splatNetName = is_array($item) ? ($item['name'] ?? null) : null;
             if (!$splatNetName) {
                 continue;
             }
-            $splatNetName = self::normalize($splatNetName);
+            $splatNetName = self::normalize(TypeHelper::string($splatNetName));
             $oldName = $currentData[$englishName] ?? null;
             if ($oldName !== $splatNetName) {
                 fprintf(STDERR, "    %s => %s\n", $oldName ?: $englishName, $splatNetName);

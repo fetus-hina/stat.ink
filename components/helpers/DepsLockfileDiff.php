@@ -162,8 +162,8 @@ final class DepsLockfileDiff
     /**
      * Compute the version-level changes between two parsed `composer.lock` payloads.
      *
-     * @param array<string, mixed> $oldData parsed old composer.lock (may be empty)
-     * @param array<string, mixed> $newData parsed new composer.lock
+     * @param array<mixed> $oldData parsed old composer.lock (may be empty)
+     * @param array<mixed> $newData parsed new composer.lock
      * @return list<array{name: string, oldVersion: ?string, newVersion: ?string, repo: ?string}>
      */
     public static function diffComposerPackages(array $oldData, array $newData): array
@@ -201,8 +201,8 @@ final class DepsLockfileDiff
      * are considered; nested dependencies under `node_modules/<x>/node_modules/...`
      * are skipped to avoid duplicate noise.
      *
-     * @param array<string, mixed> $oldData parsed old package-lock.json (may be empty)
-     * @param array<string, mixed> $newData parsed new package-lock.json
+     * @param array<mixed> $oldData parsed old package-lock.json (may be empty)
+     * @param array<mixed> $newData parsed new package-lock.json
      * @return list<array{name: string, oldVersion: ?string, newVersion: ?string}>
      */
     public static function diffNpmPackages(array $oldData, array $newData): array

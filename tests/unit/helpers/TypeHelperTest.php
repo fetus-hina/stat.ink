@@ -149,6 +149,26 @@ class TypeHelperTest extends Unit
         TypeHelper::array('not array');
     }
 
+    public function testArrayOfReturnsTheArrayWhenEveryElementMatches(): void
+    {
+        $a = new stdClass();
+        $b = new stdClass();
+        $this->assertSame(['x' => $a, 'y' => $b], TypeHelper::arrayOf(['x' => $a, 'y' => $b], stdClass::class));
+        $this->assertSame([], TypeHelper::arrayOf([], stdClass::class));
+    }
+
+    public function testArrayOfRejectsNonArrayAndMismatchedElements(): void
+    {
+        foreach ([null, 'abc', new stdClass(), [new stdClass(), 'abc'], [new ArrayObject()]] as $value) {
+            try {
+                TypeHelper::arrayOf($value, stdClass::class);
+                $this->fail('TypeError was not thrown for ' . get_debug_type($value));
+            } catch (TypeError) {
+                $this->addToAssertionCount(1);
+            }
+        }
+    }
+
     public function testInstanceOfReturnsObjectOnMatch(): void
     {
         $obj = new ArrayObject();
