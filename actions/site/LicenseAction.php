@@ -12,6 +12,7 @@ namespace app\actions\site;
 use Override;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
+use SplFileInfo;
 use Yii;
 use cebe\markdown\GithubMarkdown as Markdown;
 use stdClass;
@@ -103,7 +104,7 @@ class LicenseAction extends SimpleAction
             new RecursiveDirectoryIterator($basedir),
         );
         foreach ($it as $entry) {
-            if (!$entry->isFile()) {
+            if (!$entry instanceof SplFileInfo || !$entry->isFile()) {
                 continue;
             }
 
@@ -141,7 +142,7 @@ class LicenseAction extends SimpleAction
             new RecursiveDirectoryIterator($basedir),
         );
         foreach ($it as $entry) {
-            if (!$entry->isFile()) {
+            if (!$entry instanceof SplFileInfo || !$entry->isFile()) {
                 continue;
             }
 
@@ -181,7 +182,7 @@ class LicenseAction extends SimpleAction
             new RecursiveDirectoryIterator($basedir),
         );
         foreach ($it as $entry) {
-            if (!$entry->isFile()) {
+            if (!$entry instanceof SplFileInfo || !$entry->isFile()) {
                 continue;
             }
 

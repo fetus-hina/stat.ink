@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\Model;
 
 use function array_merge;
@@ -92,7 +93,7 @@ class Ability2Info extends Model
                 if (($values['slipIgnoreFrame'] ?? null) !== null) {
                     $rows[] = Yii::t('app-ability2', 'DoT Delay: {frame} frames ({sec} sec.)', [
                         'frame' => $f->asInteger($values['slipIgnoreFrame']),
-                        'sec' => $f->asDecimal($values['slipIgnoreFrame'] / 60, 3),
+                        'sec' => $f->asDecimal(TypeHelper::float($values['slipIgnoreFrame']) / 60, 3),
                     ]);
                 }
                 if (($values['slipCap'] ?? null) !== null) {
@@ -273,7 +274,7 @@ class Ability2Info extends Model
                 ) {
                     $rows[] = Yii::t('app-ability2', 'Duration: {pct} ({sec} sec., {frames} frames)', [
                         'pct' => $f->asPercent($values['durationRate'], 1),
-                        'sec' => $f->asDecimal($values['durationFrames'] / 60, 3),
+                        'sec' => $f->asDecimal(TypeHelper::float($values['durationFrames']) / 60, 3),
                         'frames' => $f->asInteger($values['durationFrames']),
                     ]);
                 }
@@ -284,11 +285,12 @@ class Ability2Info extends Model
                 ) {
                     $rows[] = Yii::t('app-ability2', 'Duration: {sec} ({sec1}+{sec2}) sec', [
                         'sec' => $f->asDecimal(
-                            ($values['armorDurationFrames1'] + $values['armorDurationFrames2']) / 60,
+                            (TypeHelper::float($values['armorDurationFrames1']) +
+                                TypeHelper::float($values['armorDurationFrames2'])) / 60,
                             3,
                         ),
-                        'sec1' => $f->asDecimal($values['armorDurationFrames1'] / 60, 3),
-                        'sec2' => $f->asDecimal($values['armorDurationFrames2'] / 60, 3),
+                        'sec1' => $f->asDecimal(TypeHelper::float($values['armorDurationFrames1']) / 60, 3),
+                        'sec2' => $f->asDecimal(TypeHelper::float($values['armorDurationFrames2']) / 60, 3),
                         // 'frames1' => $f->asInteger($values['armorDurationFrames1']),
                         // 'frames2' => $f->asInteger($values['armorDurationFrames2']),
                     ]);

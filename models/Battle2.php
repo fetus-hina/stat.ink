@@ -409,7 +409,7 @@ class Battle2 extends ActiveRecord
             },
             static::EVENT_BEFORE_DELETE => function ($event) {
                 $this->deleteRelated();
-                $this->adjustUserWeapon($this->getOldAttribute('weapon_id'), $this->id);
+                $this->adjustUserWeapon(TypeHelper::intOrNull($this->getOldAttribute('weapon_id')), $this->id);
                 $this->updateUserStats();
             },
         ];
@@ -907,12 +907,12 @@ class Battle2 extends ActiveRecord
         try {
             return (function () use ($json): array {
                 $decoded = is_array($json) ? $json : Json::decode($json);
-                if (!$decoded) {
+                if (!is_array($decoded) || !$decoded) {
                     return [];
                 }
                 $ret = [];
                 foreach ($decoded as $key => $value) {
-                    $key = str_replace('_', ' ', $key);
+                    $key = str_replace('_', ' ', (string)$key);
                     $key = ucwords($key);
                     $ret[$key] = $value;
                 }
@@ -1025,7 +1025,11 @@ class Battle2 extends ActiveRecord
             }
 
             if (is_array($events)) {
-                usort($events, fn (array $a, array $b): int => ($a['at'] ?? null) <=> ($b['at'] ?? null));
+                usort(
+                    $events,
+                    fn (mixed $a, mixed $b): int => (TypeHelper::array($a)['at'] ?? null)
+                        <=> (TypeHelper::array($b)['at'] ?? null),
+                );
             } else {
                 $events = null;
             }

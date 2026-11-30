@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\commands;
 
 use IntlChar;
+use RuntimeException;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\models\Ability2;
@@ -39,6 +40,7 @@ use function implode;
 use function max;
 use function ob_get_clean;
 use function ob_start;
+use function preg_last_error_msg;
 use function preg_replace_callback;
 use function preg_split;
 use function rtrim;
@@ -598,31 +600,31 @@ class Api2MarkdownController extends Controller
             ->all();
         foreach ($weapons as $weapon) {
             $remarks = [];
-            if (isset($compats[$weapon['key']])) {
+            if (isset($compats[$weapon->key])) {
                 $remarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
                         fn (string $value): string => '`' . $value . '`',
-                        (array)$compats[$weapon['key']],
+                        (array)$compats[$weapon->key],
                     )),
                 );
                 $remarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
                         fn (string $value): string => '`' . $value . '`',
-                        (array)$compats[$weapon['key']],
+                        (array)$compats[$weapon->key],
                     )),
                 );
             }
             $data[] = [
-                sprintf('`%s`', $weapon['key']),
-                isset($weapon['splatnet']) ? sprintf('`%d`', $weapon['splatnet']) : '',
+                sprintf('`%s`', $weapon->key),
+                $weapon->splatnet !== null ? sprintf('`%d`', $weapon->splatnet) : '',
                 implode('<br>', [
                     Yii::t('app-salmon2', '{weapon}', [
-                        'weapon' => Yii::t('app-weapon2', $weapon['name'], [], 'ja-JP'),
+                        'weapon' => Yii::t('app-weapon2', $weapon->name, [], 'ja-JP'),
                     ], 'ja-JP'),
                     Yii::t('app-salmon2', '{weapon}', [
-                        'weapon' => $weapon['name'],
+                        'weapon' => $weapon->name,
                     ], 'en-US'),
                 ]),
                 implode('<br>', $remarks),
@@ -652,28 +654,28 @@ class Api2MarkdownController extends Controller
             ->all();
         foreach ($weapons as $weapon) {
             $remarks = [];
-            if (isset($compats[$weapon['key']])) {
+            if (isset($compats[$weapon->key])) {
                 $remarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
                         fn (string $value): string => '`' . $value . '`',
-                        (array)$compats[$weapon['key']],
+                        (array)$compats[$weapon->key],
                     )),
                 );
                 $remarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
                         fn (string $value): string => '`' . $value . '`',
-                        (array)$compats[$weapon['key']],
+                        (array)$compats[$weapon->key],
                     )),
                 );
             }
             $data[] = [
-                sprintf('`%s`', $weapon['key']),
-                isset($weapon['splatnet']) ? sprintf('`%d`', $weapon['splatnet']) : '',
+                sprintf('`%s`', $weapon->key),
+                $weapon->splatnet !== null ? sprintf('`%d`', $weapon->splatnet) : '',
                 implode('<br>', [
-                    Yii::t('app-special2', $weapon['name'], [], 'ja-JP'),
-                    $weapon['name'],
+                    Yii::t('app-special2', $weapon->name, [], 'ja-JP'),
+                    $weapon->name,
                 ]),
                 implode('<br>', $remarks),
             ];
@@ -700,12 +702,12 @@ class Api2MarkdownController extends Controller
             ->all();
         foreach ($stages as $stage) {
             $data[] = [
-                sprintf('`%s`', $stage['key']),
+                sprintf('`%s`', $stage->key),
                 implode('<br>', [
-                    Yii::t('app-salmon-map2', $stage['name'], [], 'ja-JP'),
-                    $stage['name'],
+                    Yii::t('app-salmon-map2', $stage->name, [], 'ja-JP'),
+                    $stage->name,
                 ]),
-                $stage['splatnet_hint'] ? sprintf('`%s`', $stage['splatnet_hint']) : ' ',
+                $stage->splatnet_hint ? sprintf('`%s`', $stage->splatnet_hint) : ' ',
             ];
         }
         echo self::createTable($data);
@@ -734,7 +736,7 @@ class Api2MarkdownController extends Controller
     private static function calcStringWidth(string $text, int $minWidth = 1): int
     {
         // {{{
-        $lines = TypeHelper::array(preg_split('/\x0d\x0a|\x0d|\x0a/s', $text));
+        $lines = preg_split('/\x0d\x0a|\x0d|\x0a/s', $text) ?: throw new RuntimeException(preg_last_error_msg());
         return array_reduce(
             array_map(
                 fn (string $line): int => self::strwidth($line),
