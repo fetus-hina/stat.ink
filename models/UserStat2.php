@@ -7,9 +7,11 @@
 
 namespace app\models;
 
+use TypeError;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\Resource;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveQuery;
@@ -27,6 +29,7 @@ use function http_build_query;
 use function implode;
 use function is_array;
 use function is_float;
+use function is_numeric;
 use function microtime;
 use function sprintf;
 use function str_contains;
@@ -626,18 +629,18 @@ class UserStat2 extends ActiveRecord
             }
             $rules = ['area', 'yagura', 'hoko', 'asari'];
             foreach ($rules as $rule) {
-                $_ = $this->getLastBattle($rule);
-                $this->{$rule . '_current_rank'} = $_['rank'] ?? null;
-                $this->{$rule . '_current_x_power'} = $_['xpower'] ?? null;
+                $last = $this->getLastBattle($rule);
+                $this->{$rule . '_current_rank'} = $last['rank'] ?? null;
+                $this->{$rule . '_current_x_power'} = $last['xpower'] ?? null;
             }
         }
         return $this;
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array{rank: int, xpower: numeric-string|null}|null
      */
-    private function getLastBattle(string $ruleKey): array
+    private function getLastBattle(string $ruleKey): ?array
     {
         $query = new Query()
             ->from('battle2')
@@ -682,7 +685,19 @@ class UserStat2 extends ActiveRecord
                 ])),
             ]);
         $row = $query->one();
-        return is_array($row) ? $row : [];
+        if (!is_array($row)) {
+            return null;
+        }
+
+        $xpower = TypeHelper::stringOrNull($row['xpower']);
+        return [
+            'rank' => TypeHelper::int($row['rank']),
+            'xpower' => match (true) {
+                $xpower === null => null,
+                is_numeric($xpower) => $xpower,
+                default => throw new TypeError('The X Power is not a numeric value'),
+            },
+        ];
     }
 
     /**

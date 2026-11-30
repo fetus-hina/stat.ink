@@ -11,6 +11,7 @@ namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\Map;
 use app\models\User;
@@ -27,6 +28,7 @@ use function array_slice;
 use function array_sum;
 use function count;
 use function intdiv;
+use function is_array;
 use function round;
 use function strnatcasecmp;
 use function uasort;
@@ -106,12 +108,13 @@ class UserStatGachiAction extends BaseAction
         $index = 0;
         $ret = [];
         foreach ($query->asArray()->each(200) as $model) {
+            $model = TypeHelper::array($model);
             $ret[] = (object)[
                 'index' => $index--,
-                'rule' => $model['rule']['key'],
+                'rule' => TypeHelper::string(TypeHelper::array($model['rule'])['key']),
                 'exp' => $this->calcGraphExp(
-                    $model['rankAfter']['key'],
-                    $model['rank_exp_after'],
+                    TypeHelper::string(TypeHelper::array($model['rankAfter'])['key']),
+                    TypeHelper::intOrNull($model['rank_exp_after']),
                 ),
                 'movingAvg' => null,
                 'movingAvg50' => null,
@@ -164,11 +167,13 @@ class UserStatGachiAction extends BaseAction
 
         $battles = [];
         foreach ($query->asArray()->each(200) as $battle) {
+            $battle = TypeHelper::array($battle);
+            $map = $battle['map'] ?? null;
             $battles[] = (object)[
                 'index' => -1 * count($battles),
                 'is_win' => $battle['is_win'],
-                'rule' => $battle['rule']['key'],
-                'map' => $battle['map']['key'] ?? null,
+                'rule' => TypeHelper::string(TypeHelper::array($battle['rule'])['key']),
+                'map' => is_array($map) ? TypeHelper::string($map['key']) : null,
                 'totalWP' => null,
                 'movingWP' => null,
                 'movingWP50' => null,
@@ -237,9 +242,9 @@ class UserStatGachiAction extends BaseAction
         ];
     }
 
-    private function calcGraphExp(?string $key, mixed $exp): int
+    private function calcGraphExp(?string $key, ?int $exp): int
     {
-        $exp = (int)$exp;
+        $exp ??= 0;
         switch ($key) {
             case 's+':
                 $exp += 1000;
@@ -300,7 +305,11 @@ class UserStatGachiAction extends BaseAction
 
         $exps = [];
         foreach ($query->createCommand()->query() as $row) {
-            $exps[] = $this->calcGraphExp($row['rank_key'], $row['rank_exp']);
+            $row = TypeHelper::array($row);
+            $exps[] = $this->calcGraphExp(
+                TypeHelper::stringOrNull($row['rank_key']),
+                TypeHelper::intOrNull($row['rank_exp']),
+            );
         }
         if (count($exps) < 1) {
             return null;
