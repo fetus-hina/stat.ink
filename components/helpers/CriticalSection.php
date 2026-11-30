@@ -22,6 +22,9 @@ final class CriticalSection extends Component
     public int $timeout = 0;
     public Mutex $mutex;
 
+    /**
+     * @return Resource<string>
+     */
     public static function lock(
         string $name,
         int $timeout = 0,
@@ -49,6 +52,9 @@ final class CriticalSection extends Component
         }
     }
 
+    /**
+     * @return Resource<string>
+     */
     public function enter(): Resource
     {
         if (!$this->name) {

@@ -97,6 +97,9 @@ class UserStat2 extends ActiveRecord
 {
     use openapi\Util;
 
+    /**
+     * @return bool|Resource<string>
+     */
     public static function getLock(int $userId, float $timeout = 10.0, bool $autoRelease = true): bool|Resource
     {
         // {{{

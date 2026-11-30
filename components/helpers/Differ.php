@@ -35,8 +35,8 @@ class Differ
         $cmdline = sprintf(
             '/usr/bin/env %s -u -d -- %s %s',
             escapeshellarg('diff'),
-            escapeshellarg(TypeHelper::string($fBefore->get())),
-            escapeshellarg(TypeHelper::string($fAfter->get())),
+            escapeshellarg($fBefore->get()),
+            escapeshellarg($fAfter->get()),
         );
         $status = $lines = null;
         @exec($cmdline, $lines, $status);
@@ -60,6 +60,9 @@ class Differ
         return implode("\n", $lines);
     }
 
+    /**
+     * @return Resource<string>
+     */
     private static function createTmpFile(string $data): Resource
     {
         $directory = Yii::getAlias('@app/runtime/diff');

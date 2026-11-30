@@ -71,7 +71,7 @@ class ImageConverter
             return false;
         }
         $leptonMode = Yii::$app->params['lepton']['mode'] ?? 'none';
-        if (!self::copyJpeg(TypeHelper::string($tmpName->get()), $outPathJpeg)) {
+        if (!self::copyJpeg($tmpName->get(), $outPathJpeg)) {
             @unlink($outPathJpeg);
             return false;
         }
@@ -94,6 +94,7 @@ class ImageConverter
 
     /**
      * @param array<int> $blackoutPosList
+     * @return Resource<string>|false
      */
     protected static function convertImpl(string $binary, array $blackoutPosList): Resource|false
     {

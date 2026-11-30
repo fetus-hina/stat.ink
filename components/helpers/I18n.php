@@ -11,6 +11,7 @@ namespace app\components\helpers;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use RuntimeException;
 use Yii;
 use app\models\Language;
 use yii\helpers\Html;
@@ -99,9 +100,13 @@ class I18n
         return implode("\n", $php) . "\n";
     }
 
+    /**
+     * @return Resource<array{int, string}>
+     */
     private static function switchSystemLocale(int $category, string $locale): Resource
     {
-        $oldLocale = setlocale($category, '0'); // get current locale
+        $oldLocale = setlocale($category, '0') // get current locale
+            ?: throw new RuntimeException('Could not get the current locale');
         setlocale($category, $locale);
         return new Resource(
             [$category, $oldLocale],

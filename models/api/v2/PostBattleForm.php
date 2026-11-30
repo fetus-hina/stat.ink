@@ -1183,6 +1183,9 @@ class PostBattleForm extends Model
         );
     }
 
+    /**
+     * @return Resource<string>|false
+     */
     public function acquireLock(int $timeout = 60): Resource|false
     {
         try {
