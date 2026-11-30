@@ -240,7 +240,7 @@ trait DropdownListTrait
         );
 
         return [
-            $sort ? ArrayHelper::asort($list, SORT_LOCALE_STRING) : $list,
+            $sort ? ArrayHelper::asortStrings($list, SORT_LOCALE_STRING) : $list,
             $promptText === null ? [] : ['prompt' => $promptText],
         ];
     }

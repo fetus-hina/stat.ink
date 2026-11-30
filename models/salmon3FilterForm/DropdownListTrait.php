@@ -50,7 +50,7 @@ trait DropdownListTrait
     {
         return [
             [
-                Yii::t('app-salmon3', 'Normal Job') => ArrayHelper::asort(
+                Yii::t('app-salmon3', 'Normal Job') => ArrayHelper::asortStrings(
                     ArrayHelper::map(
                         SalmonMap3::find()->all(),
                         'key',
@@ -58,7 +58,7 @@ trait DropdownListTrait
                     ),
                     SORT_NATURAL,
                 ),
-                Yii::t('app-salmon3', 'Big Run') => ArrayHelper::asort(
+                Yii::t('app-salmon3', 'Big Run') => ArrayHelper::asortStrings(
                     ArrayHelper::map(
                         BigrunMap3::find()->all(),
                         'key',
