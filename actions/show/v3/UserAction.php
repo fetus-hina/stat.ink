@@ -195,7 +195,7 @@ final class UserAction extends Action
         $response->format = 'compact-json';
         $response->headers->set('Access-Control-Allow-Origin', '*');
         $response->data = array_map(
-            fn (Battle3 $model): ?array => $cache->getOrSet(
+            fn (Battle3 $model): array => $cache->getOrSet(
                 hash_hmac(
                     'sha256',
                     http_build_query([
