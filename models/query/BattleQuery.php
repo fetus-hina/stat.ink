@@ -180,7 +180,7 @@ class BattleQuery extends ActiveQuery
     }
 
     /**
-     * @param array<string, mixed> $options
+     * @param array{filter?: BattleFilterForm, from?: mixed, to?: mixed, tz?: mixed} $options
      */
     public function filterByTerm(?string $value, array $options = []): self
     {
@@ -191,7 +191,7 @@ class BattleQuery extends ActiveQuery
 
             // 指定されたタイムゾーンで処理する
             // この関数を抜けると元のタイムゾーンに戻る
-            $tzIdent = @$options['tz'] ?? Yii::$app->timeZone;
+            $tzIdent = $options['tz'] ?? Yii::$app->timeZone;
             if (!is_scalar($tzIdent) || !$tzModel = Timezone::findOne(['identifier' => $tzIdent])) {
                 $tzModel = Timezone::findOne(['identifier' => Yii::$app->timeZone]);
             }
@@ -231,13 +231,15 @@ class BattleQuery extends ActiveQuery
                     break;
 
                 case 'term':
-                    if (isset($options['from']) && $options['from'] != '') {
-                        if ($t = @strtotime($options['from'])) {
+                    $from = TypeHelper::stringOrNull($options['from'] ?? null) ?? '';
+                    if ($from !== '') {
+                        if ($t = @strtotime($from)) {
                             $this->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
                         }
                     }
-                    if (isset($options['to']) && $options['to'] != '') {
-                        if ($t = @strtotime($options['to'])) {
+                    $to = TypeHelper::stringOrNull($options['to'] ?? null) ?? '';
+                    if ($to !== '') {
+                        if ($t = @strtotime($to)) {
                             $this->andWhere(['<=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
                         }
                     }

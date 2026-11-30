@@ -18,6 +18,7 @@ use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
 use yii\base\Model;
 use yii\db\ActiveQuery;
@@ -339,7 +340,7 @@ class Salmon2FilterForm extends Model
                 continue;
             }
 
-            $value = trim((string)$value);
+            $value = trim(TypeHelper::stringOrNull($value) ?? '');
             if ($value !== '') {
                 $results[$attr] = $value;
             }
