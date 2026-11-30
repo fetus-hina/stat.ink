@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\openapi\doc;
 
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Ability2;
 use app\models\Brand2;
 use app\models\Gear2;
@@ -36,6 +37,8 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\UnsetArrayValue;
 use yii\helpers\Url;
+
+use function is_array;
 
 class V2 extends Base
 {
@@ -1231,12 +1234,12 @@ class V2 extends Base
         ]);
 
         // remove "screen_name" parameter
-        $data['get']['parameters'] = array_values(array_filter(
-            $data['get']['parameters'],
-            function (array $param): bool {
-                return $param['name'] !== 'screen_name';
-            }
+        $get = TypeHelper::array($data['get']);
+        $get['parameters'] = array_values(array_filter(
+            TypeHelper::array($get['parameters']),
+            fn (mixed $param): bool => !is_array($param) || ($param['name'] ?? null) !== 'screen_name',
         ));
+        $data['get'] = $get;
 
         return $data;
         // }}}

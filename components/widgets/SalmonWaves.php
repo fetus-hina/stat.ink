@@ -27,6 +27,9 @@ use function call_user_func;
 use function implode;
 use function is_callable;
 
+/**
+ * @phpstan-type RowInfo array{label: string, attribute?: string, value?: callable, format?: string, total?: string|null}
+ */
 final class SalmonWaves extends Widget
 {
     public Salmon2 $work;
@@ -214,13 +217,13 @@ final class SalmonWaves extends Widget
             ],
         ]);
         return Html::tag('tbody', implode('', array_map(
-            fn (array $row): string => $this->renderRow($row),
+            $this->renderRow(...),
             $data,
         )));
     }
 
     /**
-     * @param array<string, mixed> $rowInfo
+     * @param RowInfo $rowInfo
      */
     protected function renderRow(array $rowInfo): string
     {
@@ -234,7 +237,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array<string, mixed> $rowInfo
+     * @param RowInfo $rowInfo
      */
     protected function renderRowHeader(array $rowInfo): string
     {
@@ -246,7 +249,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array<string, mixed> $rowInfo
+     * @param RowInfo $rowInfo
      */
     protected function renderCellData(array $rowInfo, ?SalmonWave2 $wave, int $waveNumber): string
     {
@@ -254,13 +257,13 @@ final class SalmonWaves extends Widget
             'td',
             $this->formatter->format(
                 $this->renderCellValue($rowInfo, $wave, $waveNumber),
-                ArrayHelper::getValue($rowInfo, 'format', 'text'),
+                $rowInfo['format'] ?? 'text',
             ),
         );
     }
 
     /**
-     * @param array<string, mixed> $rowInfo
+     * @param RowInfo $rowInfo
      */
     protected function renderCellValue(array $rowInfo, ?SalmonWave2 $wave, int $waveNumber): mixed
     {
@@ -268,7 +271,7 @@ final class SalmonWaves extends Widget
             return null;
         }
 
-        $value = ArrayHelper::getValue($rowInfo, 'value');
+        $value = $rowInfo['value'] ?? null;
         if ($value === null && isset($rowInfo['attribute'])) {
             $value = ArrayHelper::getValue($wave, $rowInfo['attribute']);
         }
@@ -281,7 +284,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array<string, mixed> $rowInfo
+     * @param RowInfo $rowInfo
      */
     protected function renderTotalData(array $rowInfo): string
     {
@@ -289,7 +292,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array<string, mixed> $rowInfo
+     * @param RowInfo $rowInfo
      */
     protected function renderTotalDataValue(array $rowInfo): string
     {
@@ -298,7 +301,7 @@ final class SalmonWaves extends Widget
             $this->wave2,
             $this->wave3,
         ];
-        $method = ArrayHelper::getValue($rowInfo, 'total');
+        $method = $rowInfo['total'] ?? null;
         switch ($method) {
             case null:
             default:
@@ -311,7 +314,7 @@ final class SalmonWaves extends Widget
                     if (!$wave) {
                         continue;
                     }
-                    $value = ArrayHelper::getValue($rowInfo, 'value');
+                    $value = $rowInfo['value'] ?? null;
                     if ($value === null && isset($rowInfo['attribute'])) {
                         $value = ArrayHelper::getValue($wave, $rowInfo['attribute']);
                     }
@@ -324,7 +327,7 @@ final class SalmonWaves extends Widget
                 }
                 return $this->formatter->format(
                     $total,
-                    ArrayHelper::getValue($rowInfo, 'format', 'text'),
+                    $rowInfo['format'] ?? 'text',
                 );
         }
     }

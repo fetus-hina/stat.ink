@@ -12,7 +12,6 @@ namespace app\components\widgets\v3;
 use Override;
 use Yii;
 use app\assets\CreateBattle3Asset;
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Dialog;
 use app\components\widgets\Icon;
 use app\models\Lobby3;
@@ -284,12 +283,10 @@ final class CreateBattleWidget extends Dialog
      */
     private function makeWeapons(): array
     {
-        $weapons = ArrayHelper::map(
-            Weapon3::find()->with(['mainweapon'])->all(),
-            'key',
-            fn (Weapon3 $model): string => Yii::t('app-weapon3', $model->name),
-            fn (Weapon3 $model): int => (int)$model->mainweapon->type_id,
-        );
+        $weapons = [];
+        foreach (Weapon3::find()->with(['mainweapon'])->all() as $model) {
+            $weapons[(int)$model->mainweapon->type_id][$model->key] = Yii::t('app-weapon3', $model->name);
+        }
 
         $result = ['' => Yii::t('app', 'Unknown')];
 
@@ -299,10 +296,7 @@ final class CreateBattleWidget extends Dialog
         }
 
         foreach (WeaponType3::find()->orderBy(['rank' => SORT_ASC])->all() as $type) {
-            $typeWeapons = ArrayHelper::asort(
-                TypeHelper::array($weapons[$type->id] ?? []),
-                SORT_LOCALE_STRING,
-            );
+            $typeWeapons = ArrayHelper::asort($weapons[$type->id] ?? [], SORT_LOCALE_STRING);
             if ($typeWeapons !== []) {
                 $result[Yii::t('app-weapon3', $type->name)] = $typeWeapons;
             }

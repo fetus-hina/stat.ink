@@ -14,6 +14,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Yii;
 use app\assets\BootswatchAsset;
+use app\components\helpers\TypeHelper;
 use yii\base\Component;
 use yii\base\InvalidConfigException;
 use yii\bootstrap\BootstrapAsset;
@@ -134,7 +135,7 @@ class Theme extends Component
             return $this;
         }
 
-        $theme = Yii::$app->request->cookies->getValue($this->cookieName);
+        $theme = TypeHelper::stringOrNull(Yii::$app->request->cookies->getValue($this->cookieName));
         Yii::trace(sprintf('Theme %s loaded from cookie', Json::encode($theme)), __METHOD__);
         if (!$theme || !$this->isValidTheme($theme)) {
             $theme = 'default';

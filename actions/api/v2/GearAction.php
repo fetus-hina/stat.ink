@@ -88,9 +88,9 @@ class GearAction extends BaseAction
     {
         $resp = Yii::$app->response;
 
-        $type = Yii::$app->request->get('type');
+        $type = TypeHelper::stringOrNull(Yii::$app->request->get('type')) ?? '';
         $resp->setDownloadHeaders(
-            preg_match('/^[a-z]+$/', (string)$type)
+            preg_match('/^[a-z]+$/', $type)
                 ? "statink-gear2-{$type}.csv"
                 : 'statink-gear2.csv',
             'text/csv; charset=UTF-8',

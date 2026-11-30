@@ -25,6 +25,9 @@ use yii\web\BadRequestHttpException;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
+use function is_int;
+use function is_string;
+
 abstract class AbstractOAuth2UpdateLoginAction extends Action
 {
     abstract protected function isProviderEnabled(): bool;
@@ -106,7 +109,7 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
             );
             $resourceOwner = $provider->getResourceOwner($token);
             $externalId = $resourceOwner->getId();
-            if ($externalId === null || $externalId === '') {
+            if (!is_int($externalId) && (!is_string($externalId) || $externalId === '')) {
                 throw new RuntimeException($this->getFailedToFetchMessage());
             }
             $userData = $resourceOwner->toArray();

@@ -212,8 +212,8 @@ class BattleAction extends BaseAction
             $agent = null;
             if ($form->agent != '' || $form->agent_version != '') {
                 $agent = new Agent();
-                $agent->name = (string)$form->agent;
-                $agent->version = (string)$form->agent_version;
+                $agent->name = TypeHelper::stringOrNull($form->agent) ?? '';
+                $agent->version = TypeHelper::stringOrNull($form->agent_version) ?? '';
             }
             return $this->runGetImpl2(
                 $battle,
@@ -285,13 +285,13 @@ class BattleAction extends BaseAction
         }
         if ($form->agent != '' || $form->agent_version != '') {
             $agent = Agent::findOne([
-                'name' => (string)$form->agent,
-                'version' => (string)$form->agent_version,
+                'name' => TypeHelper::stringOrNull($form->agent) ?? '',
+                'version' => TypeHelper::stringOrNull($form->agent_version) ?? '',
             ]);
             if (!$agent) {
                 $agent = new Agent();
-                $agent->name = (string)$form->agent;
-                $agent->version = (string)$form->agent_version;
+                $agent->name = TypeHelper::stringOrNull($form->agent) ?? '';
+                $agent->version = TypeHelper::stringOrNull($form->agent_version) ?? '';
                 if (!$agent->save()) {
                     $this->logError([
                         'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['agent']) ],
@@ -404,7 +404,7 @@ class BattleAction extends BaseAction
                 $blackoutList = Blackout::getBlackoutTargetList(
                     $form->lobby,
                     $user->blackout,
-                    ($form->result === 'win' ? 0 : 4) + $form->rank_in_team,
+                    ($form->result === 'win' ? 0 : 4) + (TypeHelper::intOrNull($form->rank_in_team) ?? 0),
                 );
             }
 
@@ -583,8 +583,10 @@ class BattleAction extends BaseAction
                 $players,
             )
             : null;
-        $ret['agent']['name'] = $agent ? $agent->name : null;
-        $ret['agent']['version'] = $agent ? $agent->version : null;
+        $agentJson = is_array($ret['agent'] ?? null) ? $ret['agent'] : [];
+        $agentJson['name'] = $agent ? $agent->name : null;
+        $agentJson['version'] = $agent ? $agent->version : null;
+        $ret['agent'] = $agentJson;
 
         $resp = Yii::$app->getResponse();
         $resp->format = 'json';

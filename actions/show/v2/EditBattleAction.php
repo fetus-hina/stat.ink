@@ -175,8 +175,10 @@ final class EditBattleAction extends Action
     }
 
     /**
-     * @param array<array-key, mixed> ...$arrays
-     * @return array<array-key, mixed>
+     * @template TKey of array-key
+     * @template TValue
+     * @param array<TKey, TValue> ...$arrays
+     * @return array<TKey, TValue>
      */
     private static function arrayMerge(array ...$arrays): array
     {

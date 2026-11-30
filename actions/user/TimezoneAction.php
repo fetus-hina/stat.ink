@@ -9,6 +9,7 @@ namespace app\actions\user;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\UserTimezoneForm;
 use yii\web\Cookie;
 use yii\web\ViewAction as BaseAction;
@@ -36,7 +37,7 @@ class TimezoneAction extends BaseAction
         $response->format = 'json';
 
         $form = $this->makeValidationModel();
-        $form->timezone = Yii::$app->getRequest()->post('timezone');
+        $form->timezone = TypeHelper::stringOrNull(Yii::$app->getRequest()->post('timezone'));
         if (!$form->validate()) {
             $response->statusCode = 400;
             return ['errors' => $form->getErrors()];

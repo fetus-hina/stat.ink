@@ -43,7 +43,8 @@ class WeaponShortener extends Component
 
     public function get(string $localizedName): string
     {
-        return $this->dictionary[$localizedName] ?? $localizedName;
+        $shortName = is_array($this->dictionary) ? ($this->dictionary[$localizedName] ?? null) : null;
+        return TypeHelper::stringOrNull($shortName) ?? $localizedName;
     }
 
     /**

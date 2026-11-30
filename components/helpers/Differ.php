@@ -35,8 +35,8 @@ class Differ
         $cmdline = sprintf(
             '/usr/bin/env %s -u -d -- %s %s',
             escapeshellarg('diff'),
-            escapeshellarg($fBefore->get()),
-            escapeshellarg($fAfter->get()),
+            escapeshellarg(TypeHelper::string($fBefore->get())),
+            escapeshellarg(TypeHelper::string($fAfter->get())),
         );
         $status = $lines = null;
         @exec($cmdline, $lines, $status);
@@ -68,16 +68,17 @@ class Differ
                 throw new Exception('Could not create temporary directory');
             }
         }
+        $path = tempnam($directory, 'diff-');
+        if ($path === false) {
+            throw new Exception('Could not create temporary file');
+        }
         $ret = new Resource(
-            tempnam($directory, 'diff-'),
+            $path,
             function ($path) {
                 @unlink($path);
             },
         );
-        if ($ret->get() === false) {
-            throw new Exception('Could not create temporary file');
-        }
-        if (file_put_contents($ret->get(), $data) === false) {
+        if (file_put_contents($path, $data) === false) {
             throw new Exception('Could not write to temporary file');
         }
         return $ret;

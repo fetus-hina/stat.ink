@@ -22,7 +22,6 @@ use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
 
 use function asort;
-use function func_get_args;
 
 class EditBattleAction extends BaseAction
 {
@@ -176,16 +175,20 @@ class EditBattleAction extends BaseAction
     }
 
     /**
-     * @return array<array-key, mixed>
+     * @template TKey of array-key
+     * @template TValue
+     * @param array<TKey, TValue> ...$arrays
+     * @return array<TKey, TValue>
      */
-    private static function arrayMerge(): array
+    private static function arrayMerge(array ...$arrays): array
     {
         $ret = [];
-        foreach (func_get_args() as $arg) {
-            foreach ($arg as $k => $v) {
+        foreach ($arrays as $a) {
+            foreach ($a as $k => $v) {
                 $ret[$k] = $v;
             }
         }
+
         return $ret;
     }
 }

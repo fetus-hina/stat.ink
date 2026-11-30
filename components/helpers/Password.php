@@ -104,7 +104,7 @@ class Password
         // 7.2.x : PASSWORD_ARGON2I
         // 7.3.x : PASSWORD_ARGON2ID
         // が選択されるはず
-        $phpVersion = ArrayHelper::getValue(Yii::$app->params, 'minimumPHP', '7.1.0');
+        $phpVersion = TypeHelper::stringOrNull(ArrayHelper::getValue(Yii::$app->params, 'minimumPHP')) ?? '7.1.0';
         foreach (self::algoList() as $algoInfo) {
             if (version_compare($phpVersion, $algoInfo['php'], '>=')) {
                 return $algoInfo['algo'];

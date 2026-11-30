@@ -86,6 +86,7 @@ class MiniinfoData extends Widget
 
         $options = $this->options;
         $tag = ArrayHelper::remove($options, 'tag', 'div');
+        $tag = is_string($tag) || $tag === false || $tag === null ? $tag : 'div';
         if (!isset($options['id'])) {
             $options['id'] = $this->id;
         }
@@ -134,6 +135,7 @@ class MiniinfoData extends Widget
         string|array $nullDisplayFormat,
     ): string {
         $tag = ArrayHelper::remove($options, 'tag', 'div');
+        $tag = is_string($tag) || $tag === false || $tag === null ? $tag : 'div';
         if (!isset($options['title']) && $valueTitle != '') {
             $options['title'] = $valueTitle;
         }

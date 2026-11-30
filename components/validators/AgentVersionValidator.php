@@ -43,8 +43,8 @@ final class AgentVersionValidator extends Validator
             return;
         }
 
-        $agentName = trim((string)ArrayHelper::getValue($model, 'agent'));
-        $agentVersion = trim((string)ArrayHelper::getValue($model, 'agent_version'));
+        $agentName = trim(TypeHelper::stringOrNull(ArrayHelper::getValue($model, 'agent')) ?? '');
+        $agentVersion = trim(TypeHelper::stringOrNull(ArrayHelper::getValue($model, 'agent_version')) ?? '');
 
         $minimumVersion = match ($agentName) {
             's3s' => ArrayHelper::getValue(

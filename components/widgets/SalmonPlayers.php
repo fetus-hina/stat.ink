@@ -27,6 +27,9 @@ use function implode;
 use function is_callable;
 use function sprintf;
 
+/**
+ * @phpstan-type RowInfo array{label: string, attribute?: string, value?: callable, format?: string}
+ */
 class SalmonPlayers extends Widget
 {
     public \yii\i18n\Formatter $formatter;
@@ -175,13 +178,13 @@ class SalmonPlayers extends Widget
             ],
         ];
         return Html::tag('tbody', implode('', array_map(
-            fn (array $row): string => $this->renderRow($row),
+            $this->renderRow(...),
             $data,
         )));
     }
 
     /**
-     * @param array<string, mixed> $rowInfo
+     * @param RowInfo $rowInfo
      */
     protected function renderRow(array $rowInfo): string
     {
@@ -195,7 +198,7 @@ class SalmonPlayers extends Widget
     }
 
     /**
-     * @param array<string, mixed> $rowInfo
+     * @param RowInfo $rowInfo
      */
     protected function renderRowHeader(array $rowInfo): string
     {
@@ -207,7 +210,7 @@ class SalmonPlayers extends Widget
     }
 
     /**
-     * @param array<string, mixed> $rowInfo
+     * @param RowInfo $rowInfo
      */
     protected function renderCellData(array $rowInfo, SalmonPlayer2 $player): string
     {
@@ -215,17 +218,17 @@ class SalmonPlayers extends Widget
             'td',
             $this->formatter->format(
                 $this->renderCellValue($rowInfo, $player),
-                ArrayHelper::getValue($rowInfo, 'format', 'text'),
+                $rowInfo['format'] ?? 'text',
             ),
         );
     }
 
     /**
-     * @param array<string, mixed> $rowInfo
+     * @param RowInfo $rowInfo
      */
     protected function renderCellValue(array $rowInfo, SalmonPlayer2 $player): mixed
     {
-        $value = ArrayHelper::getValue($rowInfo, 'value');
+        $value = $rowInfo['value'] ?? null;
         if ($value === null && isset($rowInfo['attribute'])) {
             $value = ArrayHelper::getValue($player, $rowInfo['attribute']);
         }

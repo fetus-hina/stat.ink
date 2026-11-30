@@ -12,6 +12,7 @@ use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Environment;
 use app\models\Language;
 use app\models\ProfileForm;
@@ -81,7 +82,7 @@ class EditProfileAction extends BaseAction
 
     protected function findOrCreateEnvironmentId(mixed $text): ?int
     {
-        $text = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", (string)$text)
+        $text = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", TypeHelper::stringOrNull($text) ?? '')
             ?? throw new RuntimeException(preg_last_error_msg());
         $text = trim($text);
         if ($text === '') {

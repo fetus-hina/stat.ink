@@ -75,7 +75,7 @@ final class SalmonWave3FormValidator extends Validator
         }
 
         $form = Yii::createObject(WaveForm::class);
-        $form->attributes = $value;
+        $form->setAttributes($value);
         if ($form->validate()) {
             return [];
         }

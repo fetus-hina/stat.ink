@@ -22,7 +22,7 @@ class ApiInputFormatter extends Component
 {
     public function asString(mixed $value): ?string
     {
-        $value = trim((string)$value);
+        $value = trim(TypeHelper::stringOrNull($value) ?? '');
         if ($value === '') {
             return null;
         }

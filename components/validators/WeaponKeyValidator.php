@@ -53,6 +53,11 @@ class WeaponKeyValidator extends Validator
 
     private function validateValueImpl(mixed $value): bool
     {
+        $value = TypeHelper::stringOrNull($value);
+        if ($value === null) {
+            return false;
+        }
+
         switch (substr($value, 0, 1)) {
             case static::PREFIX_WEAPON_GROUP:
                 return $this->enableWeaponGroup &&

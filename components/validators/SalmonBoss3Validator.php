@@ -109,7 +109,7 @@ final class SalmonBoss3Validator extends Validator
             $exists[] = $boss->key;
 
             $subForm = Yii::createObject(BossForm::class);
-            $subForm->attributes = $v;
+            $subForm->setAttributes($v);
             if (!$subForm->validate()) {
                 foreach ($subForm->getFirstErrors() as $subKey => $subError) {
                     return [

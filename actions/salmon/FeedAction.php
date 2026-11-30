@@ -234,11 +234,11 @@ class FeedAction extends Action
         }
 
         return vsprintf('%s - %s (#%d)', [
-            implode(' / ', ArrayHelper::toFlatten([
+            implode(' / ', array_map(TypeHelper::string(...), ArrayHelper::toFlatten([
                 Yii::t('app-salmon2', 'Salmon Run', [], $lang),
                 Yii::t('app-salmon-map2', $model->stage->name ?? '?', [], $lang),
                 $result ?: '?',
-            ])),
+            ]))),
             $model->user->name,
             $model->id,
         ]);

@@ -139,7 +139,7 @@ final class ActivityAction extends Action
         $result = [];
         foreach ($dataList as $data) {
             foreach ($data as $date => $count) {
-                $result[$date] = ($result[$date] ?? 0) + (int)$count;
+                $result[$date] = ($result[$date] ?? 0) + (TypeHelper::intOrNull($count) ?? 0);
             }
         }
         ksort($result, SORT_STRING);

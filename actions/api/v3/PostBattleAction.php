@@ -67,7 +67,9 @@ final class PostBattleAction extends Action
                 if (is_array($form->$attr) && $form->$attr) {
                     foreach ($form->$attr as $player) {
                         $playerModel = Yii::createObject(PlayerForm::class);
-                        $playerModel->attributes = $player;
+                        if (is_array($player)) {
+                            $playerModel->setAttributes($player);
+                        }
                         if (!$playerModel->validate() && $playerModel->hasErrors('weapon')) {
                             Yii::warning(
                                 'Player Weapon Error: ' .

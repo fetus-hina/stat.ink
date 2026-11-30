@@ -13,6 +13,7 @@ use yii\base\Widget;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
+use function is_string;
 use function vsprintf;
 
 class MaxmindMessage extends Widget
@@ -29,6 +30,7 @@ class MaxmindMessage extends Widget
     {
         $opt = $this->options;
         $tag = ArrayHelper::remove($opt, 'tag', 'div');
+        $tag = is_string($tag) || $tag === false || $tag === null ? $tag : 'div';
 
         return Html::tag(
             $tag,

@@ -59,7 +59,7 @@ class TimestampColumnWidget extends Widget
                 ? Html::a(
                     Html::encode(
                         new DateTimeImmutable()
-                            ->setTimestamp((int)$f->asTimestamp($this->value))
+                            ->setTimestamp($f->toUnixTimestamp($this->value))
                             ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
                             ->format('T'),
                     ),
@@ -75,7 +75,7 @@ class TimestampColumnWidget extends Widget
                 )
                 : null,
             $this->showRelative
-                ? Html::encode('(' . $f->asRelativeTime($this->value) . ')')
+                ? Html::encode('(' . $f->asRelativeTime($f->toUnixTimestamp($this->value)) . ')')
                 : null,
         ]));
     }
