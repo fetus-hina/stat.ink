@@ -95,13 +95,13 @@ class SalmonSchedule2 extends ActiveRecord
 
     public function delete()
     {
-        return Yii::$app->db->transactionEx(function (): bool {
+        return Yii::$app->db->transactionEx(function (): int|false {
             foreach ($this->weapons as $weapon) {
                 if (!$weapon->delete()) {
                     return false;
                 }
             }
-            return parent::delete() !== false;
-        });
+            return parent::delete();
+        }, fn (int|false $result): bool => $result === false);
     }
 }

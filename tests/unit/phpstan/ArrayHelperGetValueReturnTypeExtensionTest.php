@@ -11,7 +11,6 @@ namespace app\tests\unit\phpstan;
 
 use Override;
 use PHPStan\Testing\TypeInferenceTestCase;
-use PHPUnit\Framework\Attributes\DataProvider;
 
 final class ArrayHelperGetValueReturnTypeExtensionTest extends TypeInferenceTestCase
 {
@@ -26,7 +25,6 @@ final class ArrayHelperGetValueReturnTypeExtensionTest extends TypeInferenceTest
     /**
      * @dataProvider dataFileAsserts
      */
-    #[DataProvider('dataFileAsserts')]
     public function testFileAsserts(string $assertType, string $file, mixed ...$args): void
     {
         $this->assertFileAsserts($assertType, $file, ...$args);

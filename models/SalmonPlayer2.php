@@ -301,7 +301,7 @@ class SalmonPlayer2 extends ActiveRecord
 
     public function delete()
     {
-        return Yii::$app->db->transactionEx(function (): bool {
+        return Yii::$app->db->transactionEx(function (): int|false {
             $profile = "Delete salmon_player2 (id={$this->id})";
             Yii::beginProfile($profile, __METHOD__);
 
@@ -323,10 +323,10 @@ class SalmonPlayer2 extends ActiveRecord
                 }
             }
 
-            $result = !!parent::delete();
+            $result = parent::delete();
             Yii::endProfile($profile, __METHOD__);
             return $result;
-        });
+        }, fn (int|false $result): bool => !$result);
     }
 
     /**

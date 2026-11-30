@@ -1,0 +1,22 @@
+<?php
+
+namespace yii\db;
+
+// Types the return value of transaction() as that of the callback.
+//
+// PHPStan takes the PHPDoc from this stub and the rest from the real class. The class has no
+// PHPDoc here because it would replace that of the real class (its @property tags). The parent
+// class is omitted because the stub validation cannot see classes outside the stubs.
+class Connection
+{
+    /**
+     * @template T
+     * @param callable(static): T $callback
+     * @param string|null $isolationLevel
+     * @return T
+     * @throws \Throwable
+     */
+    public function transaction(callable $callback, $isolationLevel = null)
+    {
+    }
+}

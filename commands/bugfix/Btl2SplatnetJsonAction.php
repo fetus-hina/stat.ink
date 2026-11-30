@@ -65,7 +65,7 @@ class Btl2SplatnetJsonAction extends Action
             }
             echo date(DATE_ATOM, time()) . " {$count} rows remains ... ";
 
-            $status = $db->transaction(function ($db): int {
+            $db->transaction(function ($db): void {
                 $idList = new Query()
                     ->select(['id'])
                     ->from('battle2_splatnet')
@@ -74,7 +74,7 @@ class Btl2SplatnetJsonAction extends Action
                     ->limit(2000)
                     ->column();
                 if (!$idList) {
-                    return 0;
+                    return;
                 }
 
                 echo min($idList) . '-' . max($idList) . ' ';
@@ -89,12 +89,7 @@ class Btl2SplatnetJsonAction extends Action
                 )
                     ->execute();
                 echo "commit ...\n";
-                return 0;
             });
-
-            if ($status != 0) {
-                return $status;
-            }
         }
 
         echo "Dropping index ...\n";

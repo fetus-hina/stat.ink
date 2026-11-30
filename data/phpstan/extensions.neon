@@ -1,4 +1,8 @@
 # Project-specific PHPStan extensions, shared by phpstan.neon and the tests
+parameters:
+  stubFiles:
+    - stubs/Connection.stub
+
 services:
   -
     class: app\components\phpstan\ArrayHelperGetValueReturnTypeExtension

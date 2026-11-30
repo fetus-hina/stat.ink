@@ -895,7 +895,7 @@ class Salmon2 extends ActiveRecord
 
     public function delete()
     {
-        return Yii::$app->db->transactionEx(function (): bool {
+        return Yii::$app->db->transactionEx(function (): int|false {
             $profile = "Delete salmon2 (id={$this->id})";
             Yii::beginProfile($profile, __METHOD__);
 
@@ -919,10 +919,10 @@ class Salmon2 extends ActiveRecord
             }
 
             // delete me
-            $result = !!parent::delete();
+            $result = parent::delete();
             Yii::endProfile($profile, __METHOD__);
             return $result;
-        });
+        }, fn (int|false $result): bool => !$result);
     }
 
     /**
