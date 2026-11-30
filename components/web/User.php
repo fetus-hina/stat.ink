@@ -18,6 +18,9 @@ use yii\web\IdentityInterface;
 
 use function array_merge;
 use function implode;
+use function is_array;
+use function is_int;
+use function is_string;
 use function json_decode;
 use function json_encode;
 use function json_last_error;
@@ -58,7 +61,7 @@ class User extends \yii\web\User
     }
 
     /**
-     * @return array{identity: IdentityInterface, duration: mixed}|null
+     * @return array{identity: IdentityInterface, duration: int}|null
      */
     #[Override]
     protected function getIdentityAndDurationFromCookie()
@@ -67,6 +70,11 @@ class User extends \yii\web\User
             ->getCookies()
             ->getValue($this->identityCookie['name']);
         if ($value === null) {
+            return null;
+        }
+
+        if (!is_string($value)) {
+            $this->removeIdentityCookie();
             return null;
         }
 
@@ -136,7 +144,9 @@ class User extends \yii\web\User
     }
 
     /**
-     * @return array<mixed>|null
+     * Returns null when the value cannot be decrypted or does not have the expected data
+     *
+     * @return array{id: int|string, authKey: string, duration: int}|null
      */
     private function decodeIdentityCookieValue(string $value): ?array
     {
@@ -183,9 +193,22 @@ class User extends \yii\web\User
             }
 
             $json = json_decode($decoded, true);
-            return json_last_error() === JSON_ERROR_NONE
-                ? $json
-                : null;
+            if (json_last_error() !== JSON_ERROR_NONE || !is_array($json)) {
+                return null;
+            }
+
+            $id = $json['id'] ?? null;
+            $authKey = $json['authKey'] ?? null;
+            $duration = $json['duration'] ?? null;
+            if (!(is_int($id) || is_string($id)) || !is_string($authKey) || !is_int($duration)) {
+                return null;
+            }
+
+            return [
+                'id' => $id,
+                'authKey' => $authKey,
+                'duration' => $duration,
+            ];
         } finally {
             Yii::endProfile('decodeIdentityCookieValue', __METHOD__);
         }

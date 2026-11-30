@@ -24,7 +24,14 @@ use yii\widgets\ActiveForm;
 /**
  * @var Knockout2FilterForm $form
  * @var View $this
- * @var array<string, array<string, array<string, mixed>>> $data
+ * @var array<string, array<string, array{
+ *   rule: string,
+ *   map: string,
+ *   battles: int,
+ *   knockouts: int,
+ *   avg_game_time: NumericOrNull,
+ *   avg_knockout_time: NumericOrNull,
+ * }>> $data
  */
 
 $title = Yii::t('app-entire', 'Knockout Rate');
@@ -198,7 +205,7 @@ $this->registerCss(Html::renderCss([
 <?php foreach ($rules as $_ruleKey => $_ruleName) { ?>
           <td>
 <?php $_data = $data[$_mapKey][$_ruleKey] ?? null ?>
-<?php if ($_data && ($_data['battles'] ?? 0) > 0) { ?>
+<?php if ($_data && $_data['battles'] > 0) { ?>
             <?= Html::tag('div', '', [
               'class' => 'pie-flot-container',
               'data' => [

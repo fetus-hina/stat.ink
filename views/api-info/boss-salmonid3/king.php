@@ -20,7 +20,7 @@ use yii\web\View;
 
 /**
  * @var Language[] $langs
- * @var SalmonKing3 $salmonids
+ * @var SalmonKing3[] $salmonids
  * @var View $this
  */
 

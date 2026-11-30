@@ -19,6 +19,7 @@ use function escapeshellarg;
 use function fclose;
 use function fwrite;
 use function implode;
+use function is_array;
 use function mb_convert_encoding;
 use function proc_close;
 use function proc_open;
@@ -48,7 +49,7 @@ class UserAgentHelper
     }
 
     /**
-     * @return array<string, mixed>|null
+     * @return array<mixed>|null
      */
     public static function bowser(?string $userAgent): ?array
     {
@@ -85,14 +86,15 @@ class UserAgentHelper
         }
 
         try {
-            return Json::decode($json);
+            $data = Json::decode($json);
+            return is_array($data) ? $data : null;
         } catch (Throwable $e) {
             return null;
         }
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<mixed> $data
      */
     protected static function platformSummary(array $data, ?string $language): ?string
     {
@@ -117,26 +119,28 @@ class UserAgentHelper
                 return null;
         }
 
-        $name = ArrayHelper::getValue($data, 'platform.model');
+        $name = TypeHelper::stringOrNull(ArrayHelper::getValue($data, 'platform.model'));
         return $name
             ? sprintf('%s (%s)', $name, $type)
             : $type;
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<mixed> $data
      */
     protected static function osSummary(array $data): ?string
     {
-        $name = ArrayHelper::getValue($data, 'os.name');
+        $name = TypeHelper::stringOrNull(ArrayHelper::getValue($data, 'os.name'));
         if (!$name) {
             return null;
         }
 
-        $version = ArrayHelper::getValue(
-            $data,
-            'os.versionName',
-            ArrayHelper::getValue($data, 'os.version'),
+        $version = TypeHelper::stringOrNull(
+            ArrayHelper::getValue(
+                $data,
+                'os.versionName',
+                ArrayHelper::getValue($data, 'os.version'),
+            ),
         );
         return $version
             ? ($name . ' ' . $version)
@@ -144,10 +148,10 @@ class UserAgentHelper
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<mixed> $data
      */
     protected static function browserSummary(array $data): ?string
     {
-        return ArrayHelper::getValue($data, 'browser.name');
+        return TypeHelper::stringOrNull(ArrayHelper::getValue($data, 'browser.name'));
     }
 }

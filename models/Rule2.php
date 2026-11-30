@@ -100,7 +100,9 @@ class Rule2 extends ActiveRecord
     }
 
     /**
-     * @return array<string, mixed>
+     * @template T
+     * @param (Closure(self): T)|string|null $valueCallback
+     * @return ($valueCallback is Closure ? array<string, T> : array<string, mixed>)
      */
     public static function getSortedAll(
         ?string $mode,

@@ -9,12 +9,14 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use app\components\helpers\TypeHelper;
 use app\models\query\StatWeapon2TierQuery;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
+use function array_map;
 use function max;
 use function min;
 use function sqrt;
@@ -210,24 +212,32 @@ class StatWeapon2Tier extends ActiveRecord
      */
     public static function getDateVersionPatterns(Rule2 $rule): array
     {
-        $list = new Query()
-            ->select([
-                'vtag' => 'MAX({{v}}.[[tag]])',
-                'vname' => 'MAX({{v}}.[[name]])',
-                'month' => '{{t}}.[[month]]',
-            ])
-            ->from(['t' => static::tableName()])
-            ->innerJoin(
-                ['v' => SplatoonVersionGroup2::tableName()],
-                '{{t}}.[[version_group_id]] = {{v}}.[[id]]',
-            )
-            ->andWhere(['{{t}}.[[rule_id]]' => $rule->id])
-            ->groupBy([
-                't.version_group_id',
-                't.month',
-            ])
-            ->andHaving(['>=', 'MAX({{t}}.[[players_count]])', static::PLAYERS_COUNT_THRESHOLD])
-            ->all();
+        $list = array_map(
+            // The tag and the name of a version group are nullable; show them as empty, as before
+            fn (array $row): array => [
+                'vtag' => TypeHelper::stringOrNull($row['vtag']) ?? '',
+                'vname' => TypeHelper::stringOrNull($row['vname']) ?? '',
+                'month' => TypeHelper::string($row['month']),
+            ],
+            new Query()
+                ->select([
+                    'vtag' => 'MAX({{v}}.[[tag]])',
+                    'vname' => 'MAX({{v}}.[[name]])',
+                    'month' => '{{t}}.[[month]]',
+                ])
+                ->from(['t' => static::tableName()])
+                ->innerJoin(
+                    ['v' => SplatoonVersionGroup2::tableName()],
+                    '{{t}}.[[version_group_id]] = {{v}}.[[id]]',
+                )
+                ->andWhere(['{{t}}.[[rule_id]]' => $rule->id])
+                ->groupBy([
+                    't.version_group_id',
+                    't.month',
+                ])
+                ->andHaving(['>=', 'MAX({{t}}.[[players_count]])', static::PLAYERS_COUNT_THRESHOLD])
+                ->all(),
+        );
         usort($list, fn (array $a, array $b): int => version_compare($b['vtag'], $a['vtag'])
                 ?: strcmp($b['month'], $a['month']));
         return ArrayHelper::map(

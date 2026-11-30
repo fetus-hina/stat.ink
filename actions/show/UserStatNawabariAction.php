@@ -11,6 +11,7 @@ namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\Map;
 use app\models\User;
@@ -131,12 +132,14 @@ class UserStatNawabariAction extends BaseAction
         }
 
         foreach ($query->asArray()->each(200) as $battle) {
-            $tmp = $maps[$battle['map']['key']];
+            $battle = TypeHelper::array($battle);
+            $tmp = $maps[TypeHelper::string(TypeHelper::array($battle['map'])['key'])];
+            $bonus = TypeHelper::int(TypeHelper::array($battle['bonus'])['bonus']);
             $tmp->battles[] = (object)[
                 'index' => -1 * count($tmp->battles),
                 'inked' => max(
                     0,
-                    $battle['my_point'] - ($battle['is_win'] ? $battle['bonus']['bonus'] : 0),
+                    TypeHelper::int($battle['my_point']) - ($battle['is_win'] ? $bonus : 0),
                 ),
             ];
         }
@@ -175,10 +178,11 @@ class UserStatNawabariAction extends BaseAction
 
         $battles = [];
         foreach ($query->asArray()->each(200) as $battle) {
+            $battle = TypeHelper::array($battle);
             $battles[] = (object)[
                 'index' => -1 * count($battles),
                 'is_win' => $battle['is_win'],
-                'rule' => $battle['rule']['key'],
+                'rule' => TypeHelper::string(TypeHelper::array($battle['rule'])['key']),
                 'totalWP' => null,
                 'movingWP' => null,
                 'movingWP50' => null,
