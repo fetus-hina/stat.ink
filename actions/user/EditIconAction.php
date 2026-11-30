@@ -33,7 +33,7 @@ class EditIconAction extends BaseAction
         if ($request->isPost) {
             $message = null;
             try {
-                switch ((string)$request->post('action')) {
+                switch (TypeHelper::stringOrNull($request->post('action')) ?? '') {
                     case 'delete':
                         if ($current = $user->userIcon) {
                             $transaction = Yii::$app->db->beginTransaction();

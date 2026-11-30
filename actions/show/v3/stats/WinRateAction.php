@@ -11,6 +11,7 @@ namespace app\actions\show\v3\stats;
 
 use LogicException;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Rule3;
 use app\models\User;
 use yii\base\Action;
@@ -40,7 +41,7 @@ final class WinRateAction extends Action
 
         $this->user = User::find()
             ->andWhere([
-                'screen_name' => (string)Yii::$app->request->get('screen_name'),
+                'screen_name' => TypeHelper::stringOrNull(Yii::$app->request->get('screen_name')) ?? '',
             ])
             ->limit(1)
             ->one();

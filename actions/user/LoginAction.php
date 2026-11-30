@@ -14,6 +14,8 @@ use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
 
+use function is_array;
+
 class LoginAction extends BaseAction
 {
     #[Override]
@@ -22,7 +24,10 @@ class LoginAction extends BaseAction
         $request = Yii::$app->getRequest();
         $form = new LoginForm();
         if ($request->isPost) {
-            $form->attributes = $request->post('LoginForm');
+            $values = $request->post('LoginForm');
+            if (is_array($values)) {
+                $form->setAttributes($values);
+            }
             if ($form->login()) {
                 if (!$user = Yii::$app->user->identity) {
                     throw new ServerErrorHttpException();

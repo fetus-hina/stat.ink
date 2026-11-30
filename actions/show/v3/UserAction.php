@@ -49,7 +49,7 @@ final class UserAction extends Action
     {
         $request = Yii::$app->request;
         $user = User::findOne([
-            'screen_name' => (string)$request->get('screen_name'),
+            'screen_name' => TypeHelper::stringOrNull($request->get('screen_name')) ?? '',
         ]);
         if (!$user) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
@@ -58,7 +58,7 @@ final class UserAction extends Action
         // リスト表示モード切替
         if (
             $this->format !== Response::FORMAT_JSON &&
-            (string)$request->get('v') !== ''
+            (TypeHelper::stringOrNull($request->get('v')) ?? '') !== ''
         ) {
             $view = $request->get('v');
             if ($view === 'simple' || $view === 'standard') {

@@ -12,6 +12,7 @@ namespace app\actions\api\v2;
 use Generator;
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Language;
 use app\models\Weapon2;
 use yii\helpers\ArrayHelper;
@@ -47,7 +48,7 @@ class WeaponAction extends BaseAction
 
         //TODO: query filter
 
-        switch ((string)Yii::$app->request->get('format')) {
+        switch (TypeHelper::stringOrNull(Yii::$app->request->get('format')) ?? '') {
             case 'csv':
                 $response->format = 'csv';
                 $response->setDownloadHeaders('statink-weapon2.csv', 'text/csv; charset=UTF-8');

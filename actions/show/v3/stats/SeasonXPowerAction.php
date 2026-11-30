@@ -43,7 +43,7 @@ final class SeasonXPowerAction extends Action
 
         $this->user = User::find()
             ->andWhere([
-                'screen_name' => (string)Yii::$app->request->get('screen_name'),
+                'screen_name' => TypeHelper::stringOrNull(Yii::$app->request->get('screen_name')) ?? '',
             ])
             ->limit(1)
             ->one();

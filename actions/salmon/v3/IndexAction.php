@@ -47,7 +47,7 @@ final class IndexAction extends Action
 
         // リスト表示モード切替
         $request = Yii::$app->request;
-        if ((string)$request->get('v') !== '') {
+        if ((TypeHelper::stringOrNull($request->get('v')) ?? '') !== '') {
             $view = $request->get('v');
             if ($view === 'simple' || $view === 'standard') {
                 Yii::$app->response->cookies->add(

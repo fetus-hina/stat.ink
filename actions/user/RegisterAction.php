@@ -14,6 +14,8 @@ use app\models\RegisterForm;
 use yii\web\Response;
 use yii\web\ViewAction as BaseAction;
 
+use function is_array;
+
 class RegisterAction extends BaseAction
 {
     public const METHOD_PASSKEY = 'passkey';
@@ -34,7 +36,10 @@ class RegisterAction extends BaseAction
 
         $form = new RegisterForm();
         if ($request->isPost) {
-            $form->attributes = $request->post('RegisterForm');
+            $values = $request->post('RegisterForm');
+            if (is_array($values)) {
+                $form->setAttributes($values);
+            }
             if ($form->validate()) {
                 $user = $form->toUserModel();
                 if ($user->save()) {
