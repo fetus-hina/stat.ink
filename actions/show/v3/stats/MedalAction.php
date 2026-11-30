@@ -172,11 +172,12 @@ final class MedalAction extends Action
             function () use ($db, $query): array {
                 $results = [];
                 foreach ($query->asArray()->all($db) as $row) {
-                    if (!isset($results[$row['medal_key']])) {
-                        $results[$row['medal_key']] = [];
+                    $medalKey = TypeHelper::string($row['medal_key']);
+                    if (!isset($results[$medalKey])) {
+                        $results[$medalKey] = [];
                     }
 
-                    $results[$row['medal_key']][$row['rule_key']] = (int)$row['count'];
+                    $results[$medalKey][TypeHelper::string($row['rule_key'])] = TypeHelper::int($row['count']);
                 }
 
                 return $results;

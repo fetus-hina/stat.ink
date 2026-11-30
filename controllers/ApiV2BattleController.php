@@ -272,7 +272,7 @@ class ApiV2BattleController extends Controller
             $query->select(['splatnet_number'])->asArray();
             $result = [];
             foreach ($query->each(100) as $row) {
-                $result[] = (int)$row['splatnet_number'];
+                $result[] = TypeHelper::int(TypeHelper::array($row)['splatnet_number']);
             }
             return $result;
         } else {
