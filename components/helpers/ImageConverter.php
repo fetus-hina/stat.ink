@@ -71,7 +71,7 @@ class ImageConverter
             return false;
         }
         $leptonMode = Yii::$app->params['lepton']['mode'] ?? 'none';
-        if (!self::copyJpeg($tmpName->get(), $outPathJpeg)) {
+        if (!self::copyJpeg(TypeHelper::string($tmpName->get()), $outPathJpeg)) {
             @unlink($outPathJpeg);
             return false;
         }
@@ -159,8 +159,12 @@ class ImageConverter
                     );
                 }
             }
-            $tmpName = new Resource(tempnam(sys_get_temp_dir(), 'statink-'), 'unlink');
-            imagepng($out, $tmpName->get(), 9, PNG_ALL_FILTERS);
+            $tmpPath = tempnam(sys_get_temp_dir(), 'statink-');
+            if ($tmpPath === false) {
+                return false;
+            }
+            $tmpName = new Resource($tmpPath, 'unlink');
+            imagepng($out, $tmpPath, 9, PNG_ALL_FILTERS);
             return $tmpName;
         } catch (Throwable $e) {
         }

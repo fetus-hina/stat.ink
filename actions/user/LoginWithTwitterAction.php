@@ -64,8 +64,8 @@ final class LoginWithTwitterAction extends Action
                 );
 
                 $user = $this->fetchTwitterV2User($twitter, $tokenCredentials);
-                if (isset($user['data']['id'])) {
-                    $info = LoginWithTwitter::findOne(['twitter_id' => $user['data']['id']]);
+                if ($user !== null) {
+                    $info = LoginWithTwitter::findOne(['twitter_id' => $user['id']]);
                     if ($info && $info->login()) {
                         if (!$identity = Yii::$app->user->identity) {
                             throw new ServerErrorHttpException();
@@ -119,14 +119,32 @@ final class LoginWithTwitterAction extends Action
     }
 
     /**
-     * @return array<string, mixed>
+     * Returns null when the response has no user ID
+     *
+     * @return array{id: int, username: string|null, name: string|null}|null
      */
-    private function fetchTwitterV2User(TwitterServer $twitter, TokenCredentials $tokenCredentials): array
+    private function fetchTwitterV2User(TwitterServer $twitter, TokenCredentials $tokenCredentials): ?array
     {
         $url = self::TWITTER_V2_USERS_ME;
         $headers = $twitter->getHeaders($tokenCredentials, 'GET', $url);
         $client = new GuzzleClient();
         $response = $client->get($url, ['headers' => $headers]);
-        return (array)Json::decode((string)$response->getBody());
+        $json = Json::decode((string)$response->getBody());
+        $data = is_array($json) ? ($json['data'] ?? null) : null;
+        if (!is_array($data)) {
+            return null;
+        }
+
+        // The ID comes as a string; the column is an integer
+        $id = TypeHelper::intOrNull($data['id'] ?? null);
+        if ($id === null) {
+            return null;
+        }
+
+        return [
+            'id' => $id,
+            'username' => TypeHelper::stringOrNull($data['username'] ?? null),
+            'name' => TypeHelper::stringOrNull($data['name'] ?? null),
+        ];
     }
 }

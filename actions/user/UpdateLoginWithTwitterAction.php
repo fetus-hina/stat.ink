@@ -65,7 +65,7 @@ final class UpdateLoginWithTwitterAction extends Action
                 );
 
                 $twUser = $this->fetchTwitterV2User($twitter, $tokenCredentials);
-                if (!isset($twUser['data']['id'])) {
+                if ($twUser === null) {
                     throw new RuntimeException('Failed to fetch your information from Twitter');
                 }
                 if (!$user = Yii::$app->user->identity) {
@@ -81,7 +81,7 @@ final class UpdateLoginWithTwitterAction extends Action
                         }
                     }
 
-                    $dupInfo = LoginWithTwitter::findOne(['twitter_id' => $twUser['data']['id']]);
+                    $dupInfo = LoginWithTwitter::findOne(['twitter_id' => $twUser['id']]);
                     if ($dupInfo) {
                         Yii::$app->session->addFlash(
                             'danger',
@@ -94,9 +94,9 @@ final class UpdateLoginWithTwitterAction extends Action
                     $info = Yii::createObject([
                         'class' => LoginWithTwitter::class,
                         'user_id' => $user->id,
-                        'twitter_id' => $twUser['data']['id'],
-                        'screen_name' => $twUser['data']['username'],
-                        'name' => $twUser['data']['name'],
+                        'twitter_id' => $twUser['id'],
+                        'screen_name' => $twUser['username'],
+                        'name' => $twUser['name'],
                     ]);
                     if (!$info->save()) {
                         throw new Exception();
@@ -146,14 +146,32 @@ final class UpdateLoginWithTwitterAction extends Action
     }
 
     /**
-     * @return array<string, mixed>
+     * Returns null when the response has no user ID
+     *
+     * @return array{id: int, username: string|null, name: string|null}|null
      */
-    private function fetchTwitterV2User(TwitterServer $twitter, TokenCredentials $tokenCredentials): array
+    private function fetchTwitterV2User(TwitterServer $twitter, TokenCredentials $tokenCredentials): ?array
     {
         $url = self::TWITTER_V2_USERS_ME;
         $headers = $twitter->getHeaders($tokenCredentials, 'GET', $url);
         $client = new GuzzleClient();
         $response = $client->get($url, ['headers' => $headers]);
-        return (array)Json::decode((string)$response->getBody());
+        $json = Json::decode((string)$response->getBody());
+        $data = is_array($json) ? ($json['data'] ?? null) : null;
+        if (!is_array($data)) {
+            return null;
+        }
+
+        // The ID comes as a string; the column is an integer
+        $id = TypeHelper::intOrNull($data['id'] ?? null);
+        if ($id === null) {
+            return null;
+        }
+
+        return [
+            'id' => $id,
+            'username' => TypeHelper::stringOrNull($data['username'] ?? null),
+            'name' => TypeHelper::stringOrNull($data['name'] ?? null),
+        ];
     }
 }

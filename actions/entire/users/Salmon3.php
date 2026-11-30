@@ -31,7 +31,7 @@ trait Salmon3
 
                 $lastSummariedDate = null;
                 if ($stats = $this->getPostStatsSummarizedSalmon3($db)) {
-                    $lastSummariedDate = array_last($stats)['date'];
+                    $lastSummariedDate = array_last($stats)->date;
                 } else {
                     $stats = [];
                 }

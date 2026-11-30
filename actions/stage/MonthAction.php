@@ -127,7 +127,7 @@ class MonthAction extends BaseAction
                                 $counts_ = array_filter($counts, fn ($_) => $_['rule_id'] == $rule->id && $_['map_id'] == $map->id);
                                 return (object)[
                                     'map' => $map,
-                                    'count' => $counts_ ? (int)array_shift($counts_)['count'] : 0,
+                                    'count' => $counts_ ? (TypeHelper::intOrNull(array_shift($counts_)['count']) ?? 0) : 0,
                                 ];
                             },
                             $maps,

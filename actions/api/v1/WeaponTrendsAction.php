@@ -9,6 +9,7 @@ namespace app\actions\api\v1;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\StatWeaponMapTrend;
 use app\models\api\v1\WeaponTrendsGetForm as Form;
 use yii\web\ViewAction as BaseAction;
@@ -54,7 +55,7 @@ class WeaponTrendsAction extends BaseAction
                 'stat_weapon_map_trend.weapon_id',
             ]));
 
-        $totalCount = (clone $query)->orderBy(null)->sum('stat_weapon_map_trend.battles');
+        $totalCount = TypeHelper::intOrNull((clone $query)->orderBy(null)->sum('stat_weapon_map_trend.battles')) ?? 0;
         $json = [];
         $rank = 0;
         $lastCount = null;

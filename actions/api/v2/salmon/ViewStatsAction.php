@@ -50,11 +50,12 @@ class ViewStatsAction extends ViewAction
 
         $id = Yii::$app->request->get('id');
         if ($id != '') {
-            if (filter_var($id, FILTER_VALIDATE_INT) === false) {
+            $intId = filter_var($id, FILTER_VALIDATE_INT);
+            if ($intId === false) {
                 throw new BadRequestHttpException('Bad Request: id');
             }
 
-            $query->andWhere(['id' => (int)$id]);
+            $query->andWhere(['id' => $intId]);
         }
 
         if (!$model = $query->one()) {

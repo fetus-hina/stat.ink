@@ -249,11 +249,11 @@ final class FeedAction extends Action
         $jobLabel = $this->getJobLabel($model, $lang);
 
         return vsprintf('%s - %s (#%s)', [
-            implode(' / ', ArrayHelper::toFlatten([
+            implode(' / ', array_map(TypeHelper::string(...), ArrayHelper::toFlatten([
                 $jobLabel,
                 $stageName ?? '?',
                 $result ?: '?',
-            ])),
+            ]))),
             $model->user->name,
             substr($model->uuid, 0, 8),
         ]);

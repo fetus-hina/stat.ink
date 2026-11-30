@@ -12,6 +12,7 @@ namespace app\components\widgets;
 use Override;
 use RuntimeException;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\Widget;
 use yii\bootstrap\BootstrapAsset;
 use yii\helpers\ArrayHelper;
@@ -89,7 +90,7 @@ final class Label extends Widget
             );
         } else {
             return Html::tag(
-                $tag ?: 'span',
+                TypeHelper::stringOrNull($tag) ?: 'span',
                 $this->formatter->format($this->content, $this->format),
                 $options,
             );

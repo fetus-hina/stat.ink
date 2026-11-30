@@ -11,6 +11,7 @@ namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\DeathReason;
 use app\models\User;
@@ -58,7 +59,8 @@ class UserStatVsWeaponAction extends BaseAction
             function (): string {
                 $this->createTemporaryTables();
                 $data = array_map(
-                    function (array $data): array {
+                    function (mixed $data): array {
+                        $data = TypeHelper::array($data);
                         $battles = $data['battles'] ?? null;
                         $wins = $data['wins'] ?? null;
                         $data['win_pct'] = is_int($battles) && is_int($wins) && $battles > 0

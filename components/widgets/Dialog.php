@@ -18,6 +18,7 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
 use function implode;
+use function is_string;
 
 class Dialog extends Widget
 {
@@ -96,6 +97,7 @@ class Dialog extends Widget
     {
         $options = $this->headerOptions;
         $tag = ArrayHelper::getValue($options, 'tag', 'h4');
+        $tag = is_string($tag) || $tag === false || $tag === null ? $tag : 'h4';
         $classes = (array)ArrayHelper::getValue($options, 'class', []);
         $classes[] = 'modal-title';
         $options['class'] = $classes;

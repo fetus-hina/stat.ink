@@ -106,8 +106,8 @@ final class SalmonIndexRowHeader extends Widget
     private function renderTerm(SalmonSchedule3 $schedule, Formatter $formatter): string
     {
         $f = match (true) {
-            $formatter instanceof FormatterEx => fn (mixed $v): string => $formatter->asHtmlDatetimeEx($v, 'medium', 'short'),
-            default => fn (mixed $v): string => $formatter->asDatetime($v, 'medium'),
+            $formatter instanceof FormatterEx => fn (string $v): string => $formatter->asHtmlDatetimeEx($v, 'medium', 'short'),
+            default => fn (string $v): string => $formatter->asDatetime($v, 'medium'),
         };
 
         return Yii::t('app', '{from} - {to}', [

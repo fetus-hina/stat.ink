@@ -75,7 +75,7 @@ final class SalmonPlayer3FormValidator extends Validator
         }
 
         $form = Yii::createObject(PlayerForm::class);
-        $form->attributes = $value;
+        $form->setAttributes($value);
         if ($form->validate()) {
             return [];
         }

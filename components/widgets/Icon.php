@@ -948,7 +948,7 @@ final class Icon
             isset(self::$fasMap[$name]) => self::fas(self::$fasMap[$name]),
             isset(self::$assetImageMap[$name]) => self::assetImage(
                 ...self::$assetImageMap[$name],
-                altOverwrite: $args['alt'] ?? null,
+                altOverwrite: TypeHelper::stringOrNull($args['alt'] ?? null),
             ),
             default => throw new UnknownMethodException("Unknown icon {$name}"),
         };
