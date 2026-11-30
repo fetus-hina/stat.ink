@@ -274,8 +274,12 @@ class MonthAction extends BaseAction
         // }}}
     }
 
-    // 集計のために都合のいいタイムゾーンに一時的に変更する
-    // 戻り値が解放される時に自動的に元に戻る(RAII)
+    /**
+     * 集計のために都合のいいタイムゾーンに一時的に変更する
+     * 戻り値が解放される時に自動的に元に戻る(RAII)
+     *
+     * @return Resource<string>
+     */
     private static function setTimeZoneToFavorable(): Resource
     {
         $updateTZ = function (string $timezone): void {

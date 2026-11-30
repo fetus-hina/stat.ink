@@ -214,11 +214,14 @@ trait Splatoon3
         }
     }
 
+    /**
+     * @return Resource<string>
+     */
     private function utc3(): Resource
     {
         $conn = Yii::$app->db;
 
-        $oldTZ = $conn->createCommand("SELECT CURRENT_SETTING('TIMEZONE')")->queryScalar();
+        $oldTZ = TypeHelper::string($conn->createCommand("SELECT CURRENT_SETTING('TIMEZONE')")->queryScalar());
         $conn->createCommand("SET TIMEZONE TO 'Etc/UTC'")->execute();
 
         return new Resource($oldTZ, function (string $oldTZ) use ($conn): void {
