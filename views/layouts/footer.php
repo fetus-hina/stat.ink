@@ -31,7 +31,10 @@ if ($tmp = ($params['gitRevision']['lastCommitted'] ?? null)) {
   $committed = null;
 }
 
-$discordInviteCode = ArrayHelper::getValue($params, 'discordInviteCode');
+$discordInviteCode = ArrayHelper::getValue(Yii::$app->params, 'discordInviteCode');
+if (!is_string($discordInviteCode)) {
+  $discordInviteCode = null;
+}
 
 ?>
 <footer class="footer">

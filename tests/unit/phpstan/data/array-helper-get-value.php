@@ -38,6 +38,8 @@ function run(
     Holder $holder,
     Bag $bag,
     Record $record,
+    Plain $plain,
+    string $string,
     array $records,
     string $key,
     mixed $mixed,
@@ -81,6 +83,10 @@ function run(
     assertType('int', ArrayHelper::getValue($holder, 'nullableChild.count', 0));
     assertType('int', ArrayHelper::getValue($holder, ['nullableChild', 'count'], 0));
 
+    // Objects of non-final classes, but only their public properties
+    assertType('int', ArrayHelper::getValue($plain, 'count'));
+    assertType('mixed', ArrayHelper::getValue($plain, 'secret'));
+
     // Models are looked up by their properties, though they implement ArrayAccess
     assertType('int', ArrayHelper::getValue($record, 'count'));
     assertType('int|null', ArrayHelper::getValue($record, 'child.count'));
@@ -90,6 +96,10 @@ function run(
     assertType('int|null', ArrayHelper::getValue($nullableShape, 'a'));
     assertType('int', ArrayHelper::getValue($nullableShape, 'a', 0));
     assertType('int', ArrayHelper::getValue($arrayOrObject, 'count'));
+
+    // A dotted key path on a missing element continues on the default
+    assertType('5', ArrayHelper::getValue($string, 'a.b', ['b' => 5]));
+    assertType('5', ArrayHelper::getValue($nullableShape, 'x.b', ['b' => 5]));
 
     // Closure keys return what the closure returns
     assertType('string', ArrayHelper::getValue($map, fn (array $a): string => $key));

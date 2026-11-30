@@ -50,7 +50,8 @@ use function substr;
  * When the type cannot be inferred, the declared return type (mixed) is kept.
  *
  * Yii::$app->params is left alone: PHPStan types it by the config files of the analysing
- * environment, and some of them are local files that may be absent.
+ * environment, and some of them are local files that may be absent. Only the expression
+ * Yii::$app->params itself is recognized, so pass it directly rather than through a variable.
  */
 final class ArrayHelperGetValueReturnTypeExtension implements DynamicStaticMethodReturnTypeExtension
 {
@@ -178,7 +179,8 @@ final class ArrayHelperGetValueReturnTypeExtension implements DynamicStaticMetho
     private function resolveConstantKeyOnMember(Type $member, int|string $key, Type $default, Scope $scope): ?Type
     {
         if ($member->isNull()->yes() || $member->isScalar()->yes()) {
-            return $default;
+            // A dotted key path continues on the default value
+            return $this->resolveDottedKey($member, $key, $default, $scope);
         }
 
         if ($member->isArray()->yes()) {
@@ -197,18 +199,15 @@ final class ArrayHelperGetValueReturnTypeExtension implements DynamicStaticMetho
         }
 
         if ($member->isObject()->yes()) {
-            // getValue() looks up the elements of ArrayAccess objects. Those of models are
-            // their properties, but others are not.
-            if (
-                !new ObjectType(Model::class)->isSuperTypeOf($member)->yes() &&
-                !new ObjectType(ArrayAccess::class)->isSuperTypeOf($member)->no()
-            ) {
+            if (!self::isPropertyLookup($member)) {
                 return null;
             }
 
             $name = (string)$key;
             if ($member->hasInstanceProperty($name)->yes()) {
-                return $member->getInstanceProperty($name, $scope)->getReadableType();
+                // getValue() reads the property from outside the class
+                $property = $member->getInstanceProperty($name, $scope);
+                return $property->isPublic() ? $property->getReadableType() : null;
             }
 
             return strrpos($name, '.') !== false
@@ -254,6 +253,33 @@ final class ArrayHelperGetValueReturnTypeExtension implements DynamicStaticMetho
         }
 
         return TypeCombinator::union(...$results);
+    }
+
+    /**
+     * Whether getValue() resolves the keys of the object as its properties
+     *
+     * getValue() looks up the elements of ArrayAccess objects. Those of models are their
+     * properties, but others are not. A subclass of a class that does not implement
+     * ArrayAccess is assumed not to implement it either.
+     */
+    private static function isPropertyLookup(Type $member): bool
+    {
+        if (new ObjectType(Model::class)->isSuperTypeOf($member)->yes()) {
+            return true;
+        }
+
+        $classes = $member->getObjectClassReflections();
+        if ($classes === []) {
+            return false;
+        }
+
+        foreach ($classes as $class) {
+            if ($class->is(ArrayAccess::class)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private static function isYiiParams(Expr $expr): bool
