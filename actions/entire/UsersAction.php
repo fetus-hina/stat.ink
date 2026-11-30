@@ -24,6 +24,11 @@ use function assert;
 use function strnatcasecmp;
 use function usort;
 
+/**
+ * @phpstan-type PostStats array{date: string, battle: int, user: int}
+ * @phpstan-type AgentVersionStats array{version: string, battles: int, users: int}
+ * @phpstan-type AgentStats array{name: string, battles: int, users: int, versions: list<AgentVersionStats>}
+ */
 class UsersAction extends Action
 {
     use Salmon3;

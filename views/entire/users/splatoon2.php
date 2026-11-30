@@ -11,7 +11,15 @@ use yii\web\View;
 
 /**
  * @var View $this
- * @var array{term: array{s: array<string, mixed>, e: array<string, mixed>}, agents: list<array<string, mixed>>} $agents
+ * @var array{
+ *   term: array{s: array<string, mixed>, e: array<string, mixed>},
+ *   agents: list<array{
+ *     name: string,
+ *     battles: int,
+ *     users: int,
+ *     versions: list<array{version: string, battles: int, users: int}>,
+ *   }>,
+ * } $agents
  */
 
 $fmt = Yii::$app->formatter;
