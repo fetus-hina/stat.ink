@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\components\helpers\splatoon3ink\scheduleParser;
 
+use app\components\helpers\TypeHelper;
+use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\Map3;
 use app\models\SalmonKing3;
 use app\models\SalmonMap3;
@@ -22,6 +24,9 @@ use function array_map;
 use function array_values;
 use function is_string;
 
+/**
+ * @phpstan-import-type SalmonSchedule from ScheduleParser
+ */
 trait Salmon
 {
     use Common;
@@ -29,13 +34,13 @@ trait Salmon
 
     /**
      * @param array<mixed> $nodes
-     * @return list<array<string, mixed>>
+     * @return list<SalmonSchedule>
      */
     protected static function salmon(array $nodes, bool $isBigRun): array
     {
         return array_values(
             array_map(
-                fn (array $schedule): array => self::processSalmonSchedule($schedule, $isBigRun),
+                fn (mixed $schedule): array => self::processSalmonSchedule(TypeHelper::array($schedule), $isBigRun),
                 $nodes,
             ),
         );
@@ -43,23 +48,23 @@ trait Salmon
 
     /**
      * @param array<mixed> $schedule
-     * @return array<string, mixed>
+     * @return SalmonSchedule
      */
     private static function processSalmonSchedule(array $schedule, bool $isBigRun): array
     {
         return [
-            'startAt' => self::parseTimestamp(ArrayHelper::getValue($schedule, 'startTime')),
-            'endAt' => self::parseTimestamp(ArrayHelper::getValue($schedule, 'endTime')),
+            'startAt' => self::parseTimestamp(TypeHelper::string(ArrayHelper::getValue($schedule, 'startTime'))),
+            'endAt' => self::parseTimestamp(TypeHelper::string(ArrayHelper::getValue($schedule, 'endTime'))),
             'map_id' => self::parseSalmonStage(
-                ArrayHelper::getValue($schedule, 'setting.coopStage.name'),
+                TypeHelper::string(ArrayHelper::getValue($schedule, 'setting.coopStage.name')),
                 $isBigRun,
             ),
             'king' => self::parseSalmonKing(
                 ArrayHelper::getValue($schedule, 'setting.boss.name'),
             ),
             'weapons' => array_map(
-                fn (array $info): ?ActiveRecord => self::parseSalmonWeapon($info),
-                ArrayHelper::getValue($schedule, 'setting.weapons'),
+                fn (mixed $info): ?ActiveRecord => self::parseSalmonWeapon(TypeHelper::array($info)),
+                TypeHelper::array(ArrayHelper::getValue($schedule, 'setting.weapons')),
             ),
             'is_random_map' => ArrayHelper::getValue($schedule, 'setting.coopStage.name') === 'Multiple Sites',
         ];

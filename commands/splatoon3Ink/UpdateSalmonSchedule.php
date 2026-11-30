@@ -12,6 +12,7 @@ namespace app\commands\splatoon3Ink;
 use DateTime;
 use LogicException;
 use Yii;
+use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\SalmonKing3;
 use app\models\SalmonRandom3;
 use app\models\SalmonSchedule3;
@@ -30,12 +31,15 @@ use function vfprintf;
 use const SORT_ASC;
 use const STDERR;
 
+/**
+ * @phpstan-import-type Schedules from ScheduleParser
+ */
 trait UpdateSalmonSchedule
 {
     private const RANDOM_MAP = 'random';
 
     /**
-     * @param array<string, mixed> $schedules
+     * @param Schedules $schedules
      */
     protected function updateSalmonSchedule(array $schedules): int
     {
