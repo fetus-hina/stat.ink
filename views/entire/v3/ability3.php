@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\assets\ColorSchemeAsset;
 use app\components\helpers\OgpHelper;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Dialog;
 use app\components\widgets\Icon;
@@ -170,7 +171,7 @@ $typicalGearDialogId = 'typical-gear-dialog';
             <?= Yii::$app->formatter->asInteger($rowData['players'] ?? 0) . "\n" ?>
           </td>
 <?php foreach ($abilities as $ability) { ?>
-<?php $value = ArrayHelper::getValue($rowData, "{$ability->key}_avg", 0.0) / 10.0 ?>
+<?php $value = (TypeHelper::floatOrNull(ArrayHelper::getValue($rowData, "{$ability->key}_avg", 0.0)) ?? 0.0) / 10.0 ?>
 <?php $maxValue = max($maxValue, $value) ?>
           <?= Html::tag(
             'td',

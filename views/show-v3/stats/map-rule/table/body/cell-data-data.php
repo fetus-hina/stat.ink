@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Map3;
 use app\models\Rule3;
 use app\models\User;
@@ -24,7 +25,7 @@ use yii\web\View;
 echo Html::tag(
   'div',
   implode('', [
-    $this->render('cell-data/n', array_merge(compact('map', 'rule', 'user'), ['n' => (int)($stats['battles'] ?? 0)])),
+    $this->render('cell-data/n', array_merge(compact('map', 'rule', 'user'), ['n' => TypeHelper::intOrNull($stats['battles'] ?? null) ?? 0])),
     $this->render('cell-data/kd', compact('stats')),
   ]),
   ['class' => 'mb-2'],

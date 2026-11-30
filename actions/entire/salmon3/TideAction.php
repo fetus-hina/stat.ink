@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\entire\salmon3;
 
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\BigrunMap3;
 use app\models\SalmonEvent3;
 use app\models\SalmonMap3;
@@ -54,7 +55,7 @@ final class TideAction extends Action
     }
 
     /**
-     * @return list<array{stage_id: mixed, big_stage_id: mixed, total: int, clear: int, tides: array<int, int>, clears: array<int, int>}>
+     * @return list<SalmonMapTide3>
      */
     private function getMapTides(Connection $db): array
     {
@@ -81,11 +82,16 @@ final class TideAction extends Action
 
         $results = [];
         foreach ($data as $row) {
-            $tmpId = sprintf('%d-%d', (int)$row['stage_id'], (int)$row['big_stage_id']);
+            $stageId = TypeHelper::intOrNull($row['stage_id']);
+            $bigStageId = TypeHelper::intOrNull($row['big_stage_id']);
+            $tideId = TypeHelper::int($row['tide_id']);
+            $jobs = TypeHelper::int($row['jobs']);
+            $cleared = TypeHelper::int($row['cleared']);
+            $tmpId = sprintf('%d-%d', $stageId ?? 0, $bigStageId ?? 0);
             if (!isset($results[$tmpId])) {
                 $results[$tmpId] = [
-                    'stage_id' => $row['stage_id'],
-                    'big_stage_id' => $row['big_stage_id'],
+                    'stage_id' => $stageId,
+                    'big_stage_id' => $bigStageId,
                     'total' => 0,
                     'clear' => 0,
                     'tides' => [],
@@ -93,10 +99,10 @@ final class TideAction extends Action
                 ];
             }
 
-            $results[$tmpId]['total'] += (int)$row['jobs'];
-            $results[$tmpId]['clear'] += (int)$row['cleared'];
-            $results[$tmpId]['tides'][$row['tide_id']] = (int)$row['jobs'];
-            $results[$tmpId]['clears'][$row['tide_id']] = (int)$row['cleared'];
+            $results[$tmpId]['total'] += $jobs;
+            $results[$tmpId]['clear'] += $cleared;
+            $results[$tmpId]['tides'][$tideId] = $jobs;
+            $results[$tmpId]['clears'][$tideId] = $cleared;
         }
 
         return array_values($results);

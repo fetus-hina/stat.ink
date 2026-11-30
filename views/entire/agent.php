@@ -12,13 +12,14 @@ use app\assets\EntireAgentAsset;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
+use app\models\AgentGroup;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
 
 /**
  * @var View $this
- * @var array<int, array<string, mixed>> $combineds
+ * @var AgentGroup[] $combineds
  * @var list<array{date: string, battle: int, user: int}> $posts
  * @var string $name
  */
@@ -68,11 +69,11 @@ $this->registerCss('#graph{height:300px}');
         <?= Html::a(
           implode('', [
             Html::encode(
-              sprintf('%s %s', $_combined['name'], Yii::t('app-entire', '(combined)'))
+              sprintf('%s %s', $_combined->name, Yii::t('app-entire', '(combined)'))
             ),
             Icon::subPage(),
           ]),
-          ['entire/combined-agent', 'b32name' => Base32::encodeUnpadded($_combined['name'])],
+          ['entire/combined-agent', 'b32name' => Base32::encodeUnpadded($_combined->name)],
           ['class' => 'btn btn-default']
         ) . "\n" ?>
 <?php endforeach ?>

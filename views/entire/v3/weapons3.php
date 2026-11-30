@@ -59,21 +59,15 @@ $this->title = $title . ' | ' . Yii::$app->name;
 OgpHelper::default($this, title: $title);
 
 $disableCache = YII_ENV_DEV;
-$cacheId = hash_hmac(
-  'sha256',
+// The fragment cache serializes the ID and the variations into its key
+$cacheVariations = [
   Json::encode($data),
-  vsprintf('%s?%s', [
-    urlencode(__FILE__),
-    http_build_query([
-      'app_revision' => (string)ArrayHelper::getValue(Yii::$app->params, 'gitRevision.longHash'),
-      'app_version' => (string)Yii::$app->version,
-      'asset_revision' => (string)ArrayHelper::getValue(Yii::$app->params, 'assetRevision'),
-      'cache_version' => 1,
-      'dev_cache' => YII_ENV_DEV ? (string)@filemtime(__FILE__) : '',
-      'lang' => Yii::$app->language,
-    ]),
-  ]),
-);
+  ArrayHelper::getValue(Yii::$app->params, 'gitRevision.longHash'),
+  ArrayHelper::getValue(Yii::$app->params, 'assetRevision'),
+  Yii::$app->version,
+  Yii::$app->language,
+  1, // cache version
+];
 
 // Register asset bundles to use fragment cache
 BattleListGroupHeaderAsset::register($this);
@@ -118,7 +112,10 @@ $this->render('weapons3/charts/includes/chart-runner', []);
   </div>
 <?php } ?>
 <?php
-  if ($disableCache || $this->beginCache($cacheId, ['duration' => 48 * 3600])) {
+  if ($disableCache || $this->beginCache(__FILE__, [
+    'duration' => 48 * 3600,
+    'variations' => $cacheVariations,
+  ])) {
     echo implode('', [
       $this->render('weapons3/summary', compact('data', 'rule')),
       $this->render('weapons3/table', compact('data')),

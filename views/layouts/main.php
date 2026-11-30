@@ -10,6 +10,7 @@ declare(strict_types=1);
 use app\assets\AppAsset;
 use app\assets\BootstrapNotifyAsset;
 use app\components\helpers\I18n;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\ColorSchemeDialog;
 use app\components\widgets\CookieAlert;
 use app\components\widgets\LanguageDialog;
@@ -38,7 +39,7 @@ if ($flashes) {
           sprintf(
             '(function($){$.notify(%s)})(jQuery);',
             Json::encode([
-              'message' => Html::encode($message),
+              'message' => Html::encode(TypeHelper::stringOrNull($message) ?? ''),
               'type' => Html::encode($key),
             ])
           ),

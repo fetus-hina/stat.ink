@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\helpers\StandardError;
+use app\components\helpers\TypeHelper;
 use app\models\StatWeapon3Assist;
 use app\models\StatWeapon3AssistPerVersion;
 use app\models\StatWeapon3Death;
@@ -52,7 +53,7 @@ $datasetBattles = [
         StatWeapon3Special |
         StatWeapon3SpecialPerVersion $model,
       ): array => [
-        'x' => (int)ArrayHelper::getValue($model, $xGet),
+        'x' => (int)TypeHelper::floatOrNull(ArrayHelper::getValue($model, $xGet)),
         'y' => $model->battles,
       ],
     ),
@@ -78,7 +79,7 @@ $winPctPoints = array_values(
       StatWeapon3Special |
       StatWeapon3SpecialPerVersion $model,
     ): array => [
-      'x' => (int)ArrayHelper::getValue($model, $xGet),
+      'x' => (int)TypeHelper::floatOrNull(ArrayHelper::getValue($model, $xGet)),
       'y' => 100.0 * $model->wins / $model->battles,
       'n' => $model->battles,
     ],
@@ -115,7 +116,7 @@ $datasetWinPctErrors = [
       }
 
       return [
-        'x' => (int)ArrayHelper::getValue($model, $xGet),
+        'x' => (int)TypeHelper::floatOrNull(ArrayHelper::getValue($model, $xGet)),
         'yMin' => [100 * $err['min95ci'], 100 * $err['min99ci']],
         'yMax' => [100 * $err['max95ci'], 100 * $err['max99ci']],
       ];

@@ -14,6 +14,7 @@ use app\assets\ChartJsErrorBarsAsset;
 use app\assets\RatioAsset;
 use app\components\helpers\Color;
 use app\components\helpers\StandardError;
+use app\components\helpers\TypeHelper;
 use app\models\StatInkColor3;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -84,7 +85,7 @@ $regression = abs($correlationCoefficient) >= 0.2
   )
   : null;
 
-$xList = array_map(fn (array $v): mixed => $v['x'], $pointData);
+$xList = array_map(fn (array $v): float => TypeHelper::float($v['x']), $pointData);
 $minX = $regression && $xList ? min($xList) : null;
 $maxX = $regression && $xList ? max($xList) : null;
 

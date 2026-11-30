@@ -21,7 +21,7 @@ use yii\web\View;
  * @var array<int, SalmonEvent3> $events
  * @var array<int, SalmonMap3> $maps
  * @var array<int, SalmonWaterLevel2> $tides
- * @var list<array<string, mixed>> $mapTides
+ * @var list<SalmonMapTide3> $mapTides
  */
 
 echo Html::tag(

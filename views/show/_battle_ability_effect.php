@@ -5,6 +5,7 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -38,8 +39,8 @@ $percent = function ($value, $number = 1) use ($f) : string {
     if ($value === '') {
       return '';
     }
-    $captionOptions = Html::renderTagAttributes(ArrayHelper::getValue($attribute, 'captionOptions', []));
-    $contentOptions = Html::renderTagAttributes(ArrayHelper::getValue($attribute, 'contentOptions', []));
+    $captionOptions = Html::renderTagAttributes(TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])));
+    $contentOptions = Html::renderTagAttributes(TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])));
     $template = '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>';
     return strtr($template, [
       '{label}' => Html::encode($attribute['label']),

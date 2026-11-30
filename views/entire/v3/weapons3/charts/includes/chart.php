@@ -10,6 +10,7 @@ declare(strict_types=1);
 use MathPHP\Statistics\Correlation;
 use MathPHP\Statistics\Regression\Linear as LinearRegression;
 use app\components\helpers\StandardError;
+use app\components\helpers\TypeHelper;
 use app\models\StatWeapon3Usage;
 use app\models\StatWeapon3UsagePerVersion;
 use app\models\StatWeapon3XUsage;
@@ -105,7 +106,8 @@ $datasetPoints = [
 
 $datasetLinerRegression = null;
 if ($regression) {
-  $tmpXList = array_map(fn (array $v): mixed => $v['x'], $xyPoints);
+  // A missing X counts as 0 in the arithmetic below, as before
+  $tmpXList = array_map(fn (array $v): float => TypeHelper::floatOrNull($v['x']) ?? 0.0, $xyPoints);
   $tmpMinX = min($tmpXList);
   $tmpMaxX = max($tmpXList);
 

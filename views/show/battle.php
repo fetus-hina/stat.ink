@@ -330,7 +330,7 @@ $specials = Special::find()->asArray()->all();
 <?php if ($battle->rank || $battle->rankAfter) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Rank')) ?></th>
-            <td><?= implode(' ', array_filter(ArrayHelper::toFlatten([
+            <td><?= implode(' ', array_map(TypeHelper::string(...), array_filter(ArrayHelper::toFlatten([
               ($battle->rank)
                 ? [
                   Html::encode(Yii::t('app-rank', $battle->rank->name)),
@@ -348,7 +348,7 @@ $specials = Special::find()->asArray()->all();
                     : ''
                 ]
                 : '?',
-            ]))) ?></td>
+            ])))) ?></td>
           </tr>
 <?php } ?>
 <?php if ($battle->level || $battle->level_after) { ?>
@@ -374,7 +374,7 @@ $specials = Special::find()->asArray()->all();
                 ]]
               ) . "\n" ?>
 <?php } ?>
-              <?= implode(' ', array_filter(ArrayHelper::toFlatten([
+              <?= implode(' ', array_map(TypeHelper::string(...), array_filter(ArrayHelper::toFlatten([
                 ($battle->festTitle)
                   ? [
                     Html::encode(Yii::t('app-fest', $battle->festTitle->getName($battle->gender), [
@@ -400,7 +400,7 @@ $specials = Special::find()->asArray()->all();
                       : '',
                   ]
                   : '?',
-              ]))) . "\n" ?>
+              ])))) . "\n" ?>
             </td>
           </tr>
 <?php } ?>
@@ -750,7 +750,7 @@ $specials = Special::find()->asArray()->all();
 <?php foreach ($battle->extraData as $k => $v) { ?>
                   <tr>
                     <th scope="row"><?= Html::encode(Yii::t('app-ua-vars', $k)) ?></th>
-                    <td><?= Html::encode(Yii::t('app-ua-vars-v', $v)) ?></td>
+                    <td><?= Html::encode(Yii::t('app-ua-vars-v', TypeHelper::stringOrNull($v) ?? '')) ?></td>
                   </tr>
 <?php } ?>
                 </tbody>

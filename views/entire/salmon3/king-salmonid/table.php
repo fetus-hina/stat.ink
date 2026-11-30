@@ -135,6 +135,7 @@ $resultsTide = ArrayHelper::index(
   $map instanceof SalmonMap3 ? $map->id : ($map->id + 0x100),
   $king->id,
 ]) ?>
+<?php $model = $model instanceof StatSalmon3MapKing ? $model : null ?>
 <?php $tideModels = ArrayHelper::getValue($resultsTide, [
   $map instanceof SalmonMap3 ? $map->id : ($map->id + 0x100),
   $king->id,

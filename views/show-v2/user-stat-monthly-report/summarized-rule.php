@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use statink\yii2\stages\spl2\Spl2Stage;
 use yii\helpers\Html;
 use yii\web\View;
@@ -19,7 +20,7 @@ use yii\web\View;
 
 $this->registerCss('.text-truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}');
 
-echo Html::tag('h3', Html::encode(Yii::t('app-rule2', $rule['name'])), ['class' => 'mt-0']) . "\n";
+echo Html::tag('h3', Html::encode(Yii::t('app-rule2', TypeHelper::string($rule['name']))), ['class' => 'mt-0']) . "\n";
 
 if (!$maps) {
   echo Html::tag(

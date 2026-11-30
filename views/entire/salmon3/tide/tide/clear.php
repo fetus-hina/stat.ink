@@ -14,7 +14,7 @@ use yii\web\View;
 
 /**
  * @var View $this
- * @var array<string, mixed> $info
+ * @var SalmonMapTide3 $info
  * @var array<int, SalmonWaterLevel2> $tides
  */
 
