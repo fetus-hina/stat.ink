@@ -267,7 +267,7 @@ final class CreateBattleWidget extends Dialog
     {
         return array_merge(
             ['' => Yii::t('app', 'Unknown')],
-            ArrayHelper::asort(
+            ArrayHelper::asortStrings(
                 ArrayHelper::map(
                     Map3::find()->all(),
                     'key',
@@ -296,7 +296,7 @@ final class CreateBattleWidget extends Dialog
         }
 
         foreach (WeaponType3::find()->orderBy(['rank' => SORT_ASC])->all() as $type) {
-            $typeWeapons = ArrayHelper::asort($weapons[$type->id] ?? [], SORT_LOCALE_STRING);
+            $typeWeapons = ArrayHelper::asortStrings($weapons[$type->id] ?? [], SORT_LOCALE_STRING);
             if ($typeWeapons !== []) {
                 $result[Yii::t('app-weapon3', $type->name)] = $typeWeapons;
             }

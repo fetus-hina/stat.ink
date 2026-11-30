@@ -118,7 +118,7 @@ final class WeaponsUseAction extends Action
         return array_merge(
             ...ArrayHelper::getColumn(
                 WeaponType::find()->orderBy(['id' => SORT_ASC])->all(),
-                fn (WeaponType $type): array => ArrayHelper::asort(
+                fn (WeaponType $type): array => ArrayHelper::asortStrings(
                     ArrayHelper::map(
                         Weapon::find()
                             ->andWhere(['type_id' => $type->id])
@@ -140,7 +140,7 @@ final class WeaponsUseAction extends Action
      */
     public function getSubWeapon(): array
     {
-        return ArrayHelper::asort(
+        return ArrayHelper::asortStrings(
             ArrayHelper::map(
                 Subweapon::find()->all(),
                 fn (Subweapon $model): string => sprintf('+%s', $model->key),
@@ -155,7 +155,7 @@ final class WeaponsUseAction extends Action
      */
     public function getSpecialWeapon(): array
     {
-        return ArrayHelper::asort(
+        return ArrayHelper::asortStrings(
             ArrayHelper::map(
                 Special::find()->all(),
                 fn (Special $model): string => sprintf('*%s', $model->key),
@@ -186,7 +186,7 @@ final class WeaponsUseAction extends Action
                             ]),
                         ]
                         : [],
-                    ArrayHelper::asort(
+                    ArrayHelper::asortStrings(
                         ArrayHelper::map(
                             $mode->rules,
                             'key',

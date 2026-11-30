@@ -119,7 +119,7 @@ trait WeaponDropdownListTrait
                     Yii::t('app-weapon3', $type->name),
                 ]),
             ],
-            ArrayHelper::asort(
+            ArrayHelper::asortStrings(
                 $weapons[$type->id] ?? [],
                 SORT_LOCALE_STRING,
             ),
@@ -132,7 +132,7 @@ trait WeaponDropdownListTrait
     private function getSubweaponDropdown(): array
     {
         return [
-            Yii::t('app', 'Sub Weapon') => ArrayHelper::asort(
+            Yii::t('app', 'Sub Weapon') => ArrayHelper::asortStrings(
                 ArrayHelper::map(
                     Subweapon3::find()->all(),
                     fn (Subweapon3 $model): string => vsprintf('%s%s', [
@@ -152,7 +152,7 @@ trait WeaponDropdownListTrait
     private function getSpecialDropdown(): array
     {
         return [
-            Yii::t('app', 'Special') => ArrayHelper::asort(
+            Yii::t('app', 'Special') => ArrayHelper::asortStrings(
                 ArrayHelper::map(
                     Special3::find()->all(),
                     fn (Special3 $model): string => vsprintf('%s%s', [

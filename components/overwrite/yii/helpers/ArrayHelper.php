@@ -12,9 +12,8 @@ namespace yii\helpers;
 use yii\base\InvalidArgumentException;
 
 use function asort;
+use function in_array;
 use function is_array;
-use function is_callable;
-use function sort;
 use function uasort;
 use function usort;
 
@@ -49,65 +48,60 @@ class ArrayHelper extends BaseArrayHelper
     }
 
     /**
+     * Sorts the values with the callback, and returns them as a list
+     *
      * @template T
      * @param array<T> $array
-     * @param int|(callable(T, T): int)|null $callback
+     * @param callable(T, T): int $callback
      * @return list<T>
      */
-    public static function sort(array $array, $callback = null): array
+    public static function sort(array $array, callable $callback): array
     {
-        if ($callback === null) {
-            $callback = SORT_NATURAL;
-        }
-
-        if (
-            $callback === SORT_REGULAR ||
-            $callback === SORT_NUMERIC ||
-            $callback === SORT_STRING ||
-            $callback === SORT_LOCALE_STRING ||
-            $callback === SORT_NATURAL ||
-            $callback === (SORT_FLAG_CASE | SORT_STRING) ||
-            $callback === (SORT_FLAG_CASE | SORT_NATURAL)
-        ) {
-            sort($array, $callback);
-        } elseif (is_callable($callback)) {
-            usort($array, $callback);
-        } else {
-            throw new InvalidArgumentException('Unsupported sort flags');
-        }
-
+        usort($array, $callback);
         return $array;
     }
 
     /**
+     * Sorts the values with the callback, keeping the keys
+     *
      * @template TKey of array-key
      * @template T
      * @param array<TKey, T> $array
-     * @param int|(callable(T, T): int)|null $callback
+     * @param callable(T, T): int $callback
      * @return array<TKey, T>
      */
-    public static function asort(array $array, $callback = null): array
+    public static function asort(array $array, callable $callback): array
     {
-        if ($callback === null) {
-            $callback = SORT_NATURAL;
-        }
+        uasort($array, $callback);
+        return $array;
+    }
 
-        if (
-            $callback === SORT_REGULAR ||
-            $callback === SORT_NUMERIC ||
-            $callback === SORT_STRING ||
-            $callback === SORT_LOCALE_STRING ||
-            $callback === SORT_NATURAL ||
-            $callback === (SORT_FLAG_CASE | SORT_STRING) ||
-            $callback === (SORT_FLAG_CASE | SORT_NATURAL)
-        ) {
-            asort($array, $callback);
-        } elseif (is_callable($callback)) {
-            uasort($array, $callback);
-        } else {
+    /**
+     * Sorts the strings with the sort flags of asort(), keeping the keys
+     *
+     * @template TKey of array-key
+     * @param array<TKey, string> $array
+     * @param int $flags SORT_REGULAR, SORT_NUMERIC, SORT_STRING, SORT_LOCALE_STRING or SORT_NATURAL,
+     *                   optionally with SORT_FLAG_CASE for SORT_STRING and SORT_NATURAL
+     * @return array<TKey, string>
+     * @throws InvalidArgumentException if the flags are not supported
+     */
+    public static function asortStrings(array $array, int $flags = SORT_NATURAL): array
+    {
+        $supported = [
+            SORT_REGULAR,
+            SORT_NUMERIC,
+            SORT_STRING,
+            SORT_LOCALE_STRING,
+            SORT_NATURAL,
+            SORT_FLAG_CASE | SORT_STRING,
+            SORT_FLAG_CASE | SORT_NATURAL,
+        ];
+        if (!in_array($flags, $supported, true)) {
             throw new InvalidArgumentException('Unsupported sort flags');
         }
 
+        asort($array, $flags);
         return $array;
     }
 }

@@ -114,7 +114,7 @@ final class EditBattleAction extends Action
     {
         return self::arrayMerge(
             ['' => Yii::t('app', 'Unknown')],
-            ArrayHelper::asort(
+            ArrayHelper::asortStrings(
                 ArrayHelper::map(
                     Map2::find()->all(),
                     'id',
@@ -147,7 +147,7 @@ final class EditBattleAction extends Action
                         Yii::t('app-weapon2', $type->category->name),
                         Yii::t('app-weapon2', $type->name),
                     ]),
-                fn (WeaponType2 $type): array => ArrayHelper::asort(
+                fn (WeaponType2 $type): array => ArrayHelper::asortStrings(
                     ArrayHelper::map(
                         $type->weapons,
                         'key',

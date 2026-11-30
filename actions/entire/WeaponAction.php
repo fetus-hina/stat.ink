@@ -147,7 +147,7 @@ final class WeaponAction extends Action
         return ArrayHelper::map(
             WeaponType::find()->orderBy(['id' => SORT_ASC])->all(),
             fn (WeaponType $type): string => Yii::t('app-weapon', $type->name),
-            fn (WeaponType $type): array => ArrayHelper::asort(
+            fn (WeaponType $type): array => ArrayHelper::asortStrings(
                 ArrayHelper::map(
                     Weapon::find()->andWhere(['type_id' => $type->id])->all(),
                     'key',
