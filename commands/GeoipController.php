@@ -434,13 +434,14 @@ class GeoipController extends Controller
             '/(?:\[|%5[bB])([0-9A-Z_]+)(?:\]|%5[dD])/',
             function (array $match): string {
                 $envName = $match[1];
-                if (!isset($_SERVER[$envName])) {
+                $value = $_SERVER[$envName] ?? null;
+                if (!is_string($value)) {
                     throw new Exception(vsprintf('The environment variable `%s` is not defined.', [
                         $envName,
                     ]));
                 }
 
-                return $_SERVER[$envName];
+                return $value;
             },
             $text,
         ) ?? throw new RuntimeException(preg_last_error_msg());

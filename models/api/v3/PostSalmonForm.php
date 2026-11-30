@@ -12,6 +12,7 @@ use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\db\Connection;
 use app\components\helpers\CriticalSection;
+use app\components\helpers\IPHelper;
 use app\components\helpers\UuidRegexp;
 use app\components\helpers\db\Now;
 use app\components\validators\AgentVersionValidator;
@@ -442,7 +443,7 @@ final class PostSalmonForm extends Model
             'is_deleted' => false,
             'has_broken_data' => $this->hasBrokenData(),
             'remote_addr' => Yii::$app->request->getUserIP() ?? '127.0.0.2',
-            'remote_port' => self::intVal($_SERVER['REMOTE_PORT'] ?? 0),
+            'remote_port' => IPHelper::getRemotePort() ?? 0,
             'created_at' => self::now(),
             'updated_at' => self::now(),
         ]);

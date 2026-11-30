@@ -18,6 +18,7 @@ use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\IPHelper;
 use app\models\Agent;
 use app\models\Salmon2;
 use app\models\SalmonBoss2;
@@ -468,8 +469,8 @@ class PostForm extends Model
                     ? ($agent ? $agent->getIsAutomatedByDefault() : null)
                     : ($this->automated === 'yes'),
                 'agent_id' => $agent->id ?? null,
-                'remote_addr' => $_SERVER['REMOTE_ADDR'] ?? '127.0.0.2',
-                'remote_port' => (int)($_SERVER['REMOTE_PORT'] ?? 0),
+                'remote_addr' => Yii::$app->request->getUserIP() ?? '127.0.0.2',
+                'remote_port' => IPHelper::getRemotePort() ?? 0,
             ];
             if (!$model->save()) {
                 return null;
