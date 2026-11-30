@@ -191,7 +191,7 @@ class DeathReason extends ActiveRecord
                                 'special' => 'app-special',
                             ];
                             $type = ArrayHelper::getValue($model, 'type.key');
-                            return $map[$type] ?? 'app-death';
+                            return $map[$type ?? ''] ?? 'app-death';
                         },
                         $values,
                     ),

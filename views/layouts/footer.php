@@ -32,9 +32,6 @@ if ($tmp = ($params['gitRevision']['lastCommitted'] ?? null)) {
 }
 
 $discordInviteCode = ArrayHelper::getValue($params, 'discordInviteCode');
-if (!is_string($discordInviteCode)) {
-  $discordInviteCode = null;
-}
 
 ?>
 <footer class="footer">
