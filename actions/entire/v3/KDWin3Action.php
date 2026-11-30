@@ -12,6 +12,7 @@ namespace app\actions\entire\v3;
 use LogicException;
 use Yii;
 use app\components\helpers\Season3Helper;
+use app\components\helpers\TypeHelper;
 use app\models\KDWin3FilterForm;
 use app\models\Lobby3;
 use app\models\Rule3;
@@ -52,7 +53,7 @@ final class KDWin3Action extends Action
                     ['entire/kd-win3',
                         'filter' => array_filter(
                             $filter->attributes,
-                            fn (?string $value): bool => trim((string)$value) !== '',
+                            fn (mixed $value): bool => trim(TypeHelper::stringOrNull($value) ?? '') !== '',
                         ),
                     ],
                 );
@@ -119,9 +120,10 @@ final class KDWin3Action extends Action
         $results = [];
         $handle = $query->createCommand($db)->query();
         foreach ($handle as $row) {
-            $rule = (int)$row['rule_id'];
-            $k = (int)$row['kills'];
-            $d = (int)$row['deaths'];
+            $row = TypeHelper::array($row);
+            $rule = TypeHelper::int($row['rule_id']);
+            $k = TypeHelper::int($row['kills']);
+            $d = TypeHelper::int($row['deaths']);
 
             if (!isset($results[$rule])) {
                 $results[$rule] = [];
@@ -132,8 +134,8 @@ final class KDWin3Action extends Action
             }
 
             $results[$rule][$d][$k] = [
-                'battles' => (int)$row['battles'],
-                'wins' => (int)$row['wins'],
+                'battles' => TypeHelper::int($row['battles']),
+                'wins' => TypeHelper::int($row['wins']),
             ];
         }
 

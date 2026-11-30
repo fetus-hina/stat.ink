@@ -13,7 +13,16 @@ use yii\web\View;
 
 /**
  * @var View $this
- * @var array<int, array<string, mixed>> $agents
+ * @var list<array{
+ *   agent_id: int,
+ *   battle: int,
+ *   user: int,
+ *   agent_name: string,
+ *   agent_version: string,
+ *   agent_is_old: bool,
+ *   agent_prod_url: string,
+ *   agent_rev_url: string,
+ * }> $agents
  * @var string[] $agentNames
  * @var string[] $combineds
  */

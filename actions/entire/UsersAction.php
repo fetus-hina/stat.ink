@@ -28,6 +28,16 @@ use function usort;
  * @phpstan-type PostStats array{date: string, battle: int, user: int}
  * @phpstan-type AgentVersionStats array{version: string, battles: int, users: int}
  * @phpstan-type AgentStats array{name: string, battles: int, users: int, versions: list<AgentVersionStats>}
+ * @phpstan-type AgentStats1 array{
+ *   agent_id: int,
+ *   battle: int,
+ *   user: int,
+ *   agent_name: string,
+ *   agent_version: string,
+ *   agent_is_old: bool,
+ *   agent_prod_url: string,
+ *   agent_rev_url: string,
+ * }
  */
 class UsersAction extends Action
 {
@@ -60,7 +70,7 @@ class UsersAction extends Action
 
     /**
      * @param int[] $idList
-     * @return array<int, mixed>
+     * @return array<int, Agent>
      */
     private function queryAgentDetails(array $idList): array
     {
