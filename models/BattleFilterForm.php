@@ -162,8 +162,8 @@ class BattleFilterForm extends Model
                         'term',
                     ],
                     array_map(
-                        fn ($a) => 'v' . $a['tag'],
-                        SplatoonVersion::find()->asArray()->all(),
+                        fn (SplatoonVersion $a): string => 'v' . $a->tag,
+                        SplatoonVersion::find()->all(),
                     ),
                 ),
             ],

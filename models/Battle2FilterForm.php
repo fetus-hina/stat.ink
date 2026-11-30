@@ -234,16 +234,12 @@ class Battle2FilterForm extends Model
                         'term',
                     ],
                     array_map(
-                        fn (array $a): string => '~v' . $a['tag'],
-                        SplatoonVersionGroup2::find()
-                            ->asArray()
-                            ->all(),
+                        fn (SplatoonVersionGroup2 $a): string => '~v' . $a->tag,
+                        SplatoonVersionGroup2::find()->all(),
                     ),
                     array_map(
-                        fn (array $a): string => 'v' . $a['tag'],
-                        SplatoonVersion2::find()
-                            ->asArray()
-                            ->all(),
+                        fn (SplatoonVersion2 $a): string => 'v' . $a->tag,
+                        SplatoonVersion2::find()->all(),
                     ),
                 ),
             ],

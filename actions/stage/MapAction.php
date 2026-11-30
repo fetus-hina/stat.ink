@@ -62,8 +62,8 @@ class MapAction extends BaseAction
     public function run(): string
     {
         $maps = [];
-        foreach (Map::find()->asArray()->all() as $_) {
-            $maps[$_['key']] = Yii::t('app-map', $_['name']);
+        foreach (Map::find()->all() as $_) {
+            $maps[$_->key] = Yii::t('app-map', $_->name);
         }
         uasort($maps, strnatcasecmp(...));
 

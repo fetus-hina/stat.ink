@@ -164,11 +164,11 @@ final class WeaponAction extends Action
     public function getMaps(): array
     {
         $ret = array_map(
-            fn ($row) => [
-                'key' => $row['key'],
-                'name' => Yii::t('app-map', $row['name']),
+            fn (Map $row): array => [
+                'key' => $row->key,
+                'name' => Yii::t('app-map', $row->name),
             ],
-            Map::find()->asArray()->all(),
+            Map::find()->all(),
         );
         usort($ret, fn ($a, $b) => strnatcasecmp($a['name'], $b['name']));
         return $ret;

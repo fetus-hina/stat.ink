@@ -104,7 +104,6 @@ final class Rank extends ActiveRecord
             ->andWhere(['<=', '{{rank}}.[[int_base]]', $intRank])
             ->orderBy(['int_base' => SORT_DESC])
             ->limit(1)
-            ->asArray()
             ->one();
 
         if (!$rank) {
@@ -113,8 +112,8 @@ final class Rank extends ActiveRecord
 
         return sprintf(
             '%s %d',
-            Yii::t('app-rank', $rank['name']),
-            $intRank - $rank['int_base'],
+            Yii::t('app-rank', $rank->name),
+            $intRank - $rank->int_base,
         );
     }
 }

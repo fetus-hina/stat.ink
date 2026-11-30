@@ -52,11 +52,11 @@ class SlackAddAction extends BaseAction
         }
 
         $langs = [];
-        foreach (Language::find()->asArray()->all() as $row) {
-            $langs[$row['id']] = sprintf(
+        foreach (Language::find()->all() as $row) {
+            $langs[$row->id] = sprintf(
                 '%s / %s',
-                $row['name'],
-                $row['name_en'],
+                $row->name,
+                $row->name_en,
             );
         }
         uasort($langs, strnatcasecmp(...));

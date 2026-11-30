@@ -113,8 +113,8 @@ class UserStat extends ActiveRecord
         static $rules = null;
         if ($rules === null) {
             $rules = [];
-            foreach (Rule::find()->asArray()->all() as $rule) {
-                $rules[$rule['key']] = (int)$rule['id'];
+            foreach (Rule::find()->all() as $rule) {
+                $rules[$rule->key] = $rule->id;
             }
         }
 

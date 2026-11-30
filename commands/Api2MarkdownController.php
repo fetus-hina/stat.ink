@@ -172,32 +172,31 @@ class Api2MarkdownController extends Controller
                 $weapons = Weapon2::find()
                     ->andWhere(['type_id' => $type->id])
                     ->orderBy(['key' => SORT_ASC])
-                    ->asArray()
                     ->all();
                 foreach ($weapons as $weapon) {
                     $remarks = [];
-                    if (isset($compats[$weapon['key']])) {
+                    if (isset($compats[$weapon->key])) {
                         $remarks[] = sprintf(
                             '互換性のため %s も受け付けます',
                             implode(', ', array_map(
                                 fn (string $value): string => '`' . $value . '`',
-                                (array)$compats[$weapon['key']],
+                                (array)$compats[$weapon->key],
                             )),
                         );
                         $remarks[] = sprintf(
                             'Also accepts %s for compatibility',
                             implode(', ', array_map(
                                 fn (string $value): string => '`' . $value . '`',
-                                (array)$compats[$weapon['key']],
+                                (array)$compats[$weapon->key],
                             )),
                         );
                     }
                     $data[] = [
-                        sprintf('`%s`', $weapon['key']),
-                        isset($weapon['splatnet']) ? sprintf('`%d`', $weapon['splatnet']) : '',
+                        sprintf('`%s`', $weapon->key),
+                        $weapon->splatnet !== null ? sprintf('`%d`', $weapon->splatnet) : '',
                         implode('<br>', [
-                            Yii::t('app-weapon2', $weapon['name'], [], 'ja-JP'),
-                            $weapon['name'],
+                            Yii::t('app-weapon2', $weapon->name, [], 'ja-JP'),
+                            $weapon->name,
                         ]),
                         implode('<br>', $remarks),
                     ];

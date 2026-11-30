@@ -20,7 +20,6 @@ use yii\helpers\ArrayHelper;
 use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
 
-use function array_map;
 use function base64_encode;
 use function hash;
 use function is_array;
@@ -68,30 +67,14 @@ class EditProfileAction extends BaseAction
             'user' => $ident,
             'form' => $form,
             'languages' => ArrayHelper::map(
-                array_map(
-                    function ($row) {
-                        $row['_name'] = sprintf(
-                            '%s / %s',
-                            $row['name'],
-                            $row['name_en'],
-                        );
-                        return $row;
-                    },
-                    Language::find()->orderBy('name')->asArray()->all(),
-                ),
+                Language::find()->orderBy('name')->all(),
                 'id',
-                '_name',
+                fn (Language $row): string => sprintf('%s / %s', $row->name, $row->name_en),
             ),
             'regions' => ArrayHelper::map(
-                array_map(
-                    fn (array $row): array => [
-                        'id' => $row['id'],
-                        'name' => Yii::t('app-region', $row['name']),
-                    ],
-                    Region::find()->orderBy('id')->asArray()->all(),
-                ),
+                Region::find()->orderBy('id')->all(),
                 'id',
-                'name',
+                fn (Region $row): string => Yii::t('app-region', $row->name),
             ),
         ]);
     }

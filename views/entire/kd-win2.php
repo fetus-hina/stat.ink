@@ -88,11 +88,10 @@ TableResponsiveForceAsset::register($this);
         ArrayHelper::map(
           RankGroup2::find()
             ->orderBy(['id' => SORT_DESC])
-            ->asArray()
             ->all(),
           'key',
-          function (array $row): string {
-            return Yii::t('app-rank2', $row['name']);
+          function (RankGroup2 $row): string {
+            return Yii::t('app-rank2', $row->name);
           }
         )
       )) . "\n"
@@ -107,18 +106,17 @@ TableResponsiveForceAsset::register($this);
               'category_id' => SORT_ASC,
               'rank' => SORT_ASC,
             ])
-            ->asArray()
             ->all(),
           'key',
-          function (array $row): string {
-            return Yii::t('app-weapon2', $row['name']);
+          function (WeaponType2 $row): string {
+            return Yii::t('app-weapon2', $row->name);
           }
         )
       )) . "\n"
     ?>
-<?php $versions = SplatoonVersionGroup2::find()->asArray()->all() ?>
-<?php usort($versions, function (array $a, array $b): int {
-  return version_compare($b['tag'], $a['tag']);
+<?php $versions = SplatoonVersionGroup2::find()->all() ?>
+<?php usort($versions, function (SplatoonVersionGroup2 $a, SplatoonVersionGroup2 $b): int {
+  return version_compare((string)$b->tag, (string)$a->tag);
 }) ?>
     <?= $_form->field($filter, 'version')
       ->label(false)
@@ -127,9 +125,9 @@ TableResponsiveForceAsset::register($this);
         ArrayHelper::map(
           $versions,
           'tag',
-          function (array $row): string {
+          function (SplatoonVersionGroup2 $row): string {
             return Yii::t('app', 'Version {0}', [
-              Yii::t('app-version2', $row['name']),
+              Yii::t('app-version2', (string)$row->name),
             ]);
           }
         )

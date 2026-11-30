@@ -16,6 +16,7 @@ use app\models\Battle2FilterForm;
 use app\models\Map2;
 use app\models\RankGroup2;
 use app\models\Special2;
+use app\models\SplatoonVersion2;
 use app\models\SplatoonVersionGroup2;
 use app\models\Subweapon2;
 use app\models\User;
@@ -339,11 +340,10 @@ class Battle2FilterWidget extends Widget
                     ->andWhere(['in', '{{weapon2}}.[[id]]', $weaponIdList]);
                 $list = Weapon2::find()
                     ->andWhere(['{{weapon2}}.[[id]]' => $subQuery])
-                    ->asArray()
                     ->all();
                 foreach ($list as $item) {
-                    $ret['~' . $item['key']] = Yii::t('app', '{0} etc.', [
-                        Yii::t('app-weapon2', $item['name']),
+                    $ret['~' . $item->key] = Yii::t('app', '{0} etc.', [
+                        Yii::t('app-weapon2', $item->name),
                     ]);
                 }
                 uasort($ret, strnatcasecmp(...));
@@ -362,12 +362,11 @@ class Battle2FilterWidget extends Widget
             Yii::t('app', 'Sub Weapon') => (function () use ($weaponIdList): array {
                 $ret = [];
                 $list = Subweapon2::find()
-                    ->innerJoinWith('weapons')
+                    ->innerJoinWith('weapons', false)
                     ->andWhere(['{{weapon2}}.[[id]]' => $weaponIdList])
-                    ->asArray()
                     ->all();
                 foreach ($list as $item) {
-                    $ret['+' . $item['key']] = Yii::t('app-subweapon2', $item['name']);
+                    $ret['+' . $item->key] = Yii::t('app-subweapon2', $item->name);
                 }
                 uasort($ret, strnatcasecmp(...));
                 return $ret;
@@ -385,12 +384,11 @@ class Battle2FilterWidget extends Widget
             Yii::t('app', 'Special') => (function () use ($weaponIdList) {
                 $ret = [];
                 $list = Special2::find()
-                    ->innerJoinWith('weapons')
+                    ->innerJoinWith('weapons', false)
                     ->andWhere(['{{weapon2}}.[[id]]' => $weaponIdList])
-                    ->asArray()
                     ->all();
                 foreach ($list as $item) {
-                    $ret['*' . $item['key']] = Yii::t('app-special2', $item['name']);
+                    $ret['*' . $item->key] = Yii::t('app-special2', $item->name);
                 }
                 uasort($ret, strnatcasecmp(...));
                 return $ret;
@@ -405,18 +403,17 @@ class Battle2FilterWidget extends Widget
                 'ranks' => fn ($q) => $q->orderBy('[[id]] DESC'),
             ])
             ->orderBy('[[id]] DESC')
-            ->asArray()
             ->all();
 
         $list = [];
         $list[''] = Yii::t('app-rank', 'Any Rank');
         foreach ($groups as $group) {
-            $list['~' . $group['key']] = Yii::t('app-rank2', $group['name']);
-            foreach ($group['ranks'] as $i => $rank) {
-                $list[$rank['key']] = sprintf(
+            $list['~' . $group->key] = Yii::t('app-rank2', $group->name);
+            foreach ($group->ranks as $i => $rank) {
+                $list[$rank->key] = sprintf(
                     '%s %s',
-                    ($i !== count($group['ranks']) - 1 ? '├' : '└'),
-                    Yii::t('app-rank2', $rank['name']),
+                    ($i !== count($group->ranks) - 1 ? '├' : '└'),
+                    Yii::t('app-rank2', $rank->name),
                 );
             }
         }
@@ -497,33 +494,43 @@ class Battle2FilterWidget extends Widget
 
         $versions = (function (): array {
             $result = [];
-            $groups = SplatoonVersionGroup2::find()->with('versions')->asArray()->all();
-            usort($groups, fn (array $a, array $b): int => version_compare($b['tag'], $a['tag']));
+            $groups = SplatoonVersionGroup2::find()->with('versions')->all();
+            usort(
+                $groups,
+                fn (SplatoonVersionGroup2 $a, SplatoonVersionGroup2 $b): int => version_compare(
+                    (string)$b->tag,
+                    (string)$a->tag,
+                ),
+            );
             foreach ($groups as $group) {
-                $n = count($group['versions']);
+                $groupVersions = $group->versions;
+                $n = count($groupVersions);
                 if ($n == 1) {
-                    $version = $group['versions'][0];
-                    $result['v' . $version['tag']] = Yii::t(
+                    $version = $groupVersions[0];
+                    $result['v' . $version->tag] = Yii::t(
                         'app',
                         'Version {0}',
-                        [Yii::t('app-version2', $version['name'])],
+                        [Yii::t('app-version2', $version->name)],
                     );
                 } elseif ($n > 1) {
-                    $result['~v' . $group['tag']] = Yii::t(
+                    $result['~v' . $group->tag] = Yii::t(
                         'app',
                         'Version {0}',
-                        [Yii::t('app-version2', $group['name'])],
+                        [Yii::t('app-version2', (string)$group->name)],
                     );
-                    usort($group['versions'], fn (array $a, array $b): int => version_compare($b['tag'], $a['tag']));
-                    foreach ($group['versions'] as $i => $version) {
+                    usort(
+                        $groupVersions,
+                        fn (SplatoonVersion2 $a, SplatoonVersion2 $b): int => version_compare($b->tag, $a->tag),
+                    );
+                    foreach ($groupVersions as $i => $version) {
                         $isLast = ($i === $n - 1);
-                        $result['v' . $version['tag']] = sprintf(
+                        $result['v' . $version->tag] = sprintf(
                             '%s %s',
                             $isLast ? '┗' : '┣',
                             Yii::t(
                                 'app',
                                 'Version {0}',
-                                [Yii::t('app-version2', $version['name'])],
+                                [Yii::t('app-version2', $version->name)],
                             ),
                         );
                     }
