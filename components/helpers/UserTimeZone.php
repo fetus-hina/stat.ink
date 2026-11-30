@@ -101,6 +101,7 @@ final class UserTimeZone
                 'ja*' => 'Asia/Tokyo',
                 'ko*' => 'Asia/Seoul',
                 'nl*' => 'Europe/Paris',
+                'pt*' => 'America/Sao_Paulo',
                 'ru*' => 'Europe/Moscow',
                 'zh-TW' => 'Asia/Taipei',
                 'zh*' => 'Asia/Shanghai',
