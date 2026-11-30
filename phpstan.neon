@@ -1,5 +1,6 @@
 includes:
   - vendor/mspirkov/yii2-phpstan/extension.neon
+  - data/phpstan/extensions.neon
 
 parameters:
   level: 8

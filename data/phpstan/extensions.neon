@@ -1,0 +1,6 @@
+# Project-specific PHPStan extensions, shared by phpstan.neon and the tests
+services:
+  -
+    class: app\components\phpstan\ArrayHelperGetValueReturnTypeExtension
+    tags:
+      - phpstan.broker.dynamicStaticMethodReturnTypeExtension
