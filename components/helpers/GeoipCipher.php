@@ -10,11 +10,14 @@ declare(strict_types=1);
 namespace app\components\helpers;
 
 use InvalidArgumentException;
+use LogicException;
 use RuntimeException;
 
 use function base64_decode;
 use function base64_encode;
 use function hash_hkdf;
+use function openssl_cipher_iv_length;
+use function openssl_cipher_key_length;
 use function openssl_decrypt;
 use function openssl_encrypt;
 use function preg_match;
@@ -24,6 +27,7 @@ use function str_starts_with;
 use function strlen;
 use function strtr;
 use function substr;
+use function vsprintf;
 
 use const OPENSSL_RAW_DATA;
 
@@ -63,6 +67,7 @@ final class GeoipCipher
 
     public static function encrypt(string $plaintext, string $secret, string $context): string
     {
+        self::assertCipherParameters(self::CIPHER);
         $ikm = self::decodeSecret($secret);
         $salt = random_bytes(self::SALT_LENGTH);
         $iv = random_bytes(self::IV_LENGTH);
@@ -88,6 +93,7 @@ final class GeoipCipher
 
     public static function decrypt(string $data, string $secret, string $context): string
     {
+        self::assertCipherParameters(self::CIPHER);
         $ikm = self::decodeSecret($secret);
 
         $headerLength = strlen(self::MAGIC) + self::SALT_LENGTH + self::IV_LENGTH;
@@ -119,6 +125,43 @@ final class GeoipCipher
         }
 
         return $plaintext;
+    }
+
+    /**
+     * Makes sure that the key and IV lengths fixed in the format are the ones OpenSSL uses for the
+     * cipher
+     *
+     * The lengths are constants because they are a part of the format, not a property of the
+     * OpenSSL at run time. A mismatch is a bug of this class (or an unexpected OpenSSL), so this
+     * throws LogicException instead of reading or writing data in a broken format.
+     *
+     * The cipher is a parameter only so that the tests can check a mismatch; the callers always
+     * pass self::CIPHER.
+     */
+    private static function assertCipherParameters(string $cipher): void
+    {
+        $keyLength = @openssl_cipher_key_length($cipher);
+        $ivLength = @openssl_cipher_iv_length($cipher);
+        if ($keyLength === false || $ivLength === false) {
+            throw new LogicException("OpenSSL does not support {$cipher}");
+        }
+
+        $checks = [
+            'key' => [self::KEY_LENGTH, $keyLength],
+            'IV' => [self::IV_LENGTH, $ivLength],
+        ];
+        foreach ($checks as $name => [$formatLength, $opensslLength]) {
+            if ($formatLength !== $opensslLength) {
+                throw new LogicException(
+                    vsprintf('GeoipCipher uses a %d-byte %s for %s, but OpenSSL expects %d bytes', [
+                        $formatLength,
+                        $name,
+                        $cipher,
+                        $opensslLength,
+                    ]),
+                );
+            }
+        }
     }
 
     private static function encodeSecret(string $binary): string

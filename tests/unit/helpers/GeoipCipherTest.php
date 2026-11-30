@@ -6,6 +6,9 @@ namespace tests\helpers;
 
 use Codeception\Test\Unit;
 use InvalidArgumentException;
+use LogicException;
+use ReflectionClassConstant;
+use ReflectionMethod;
 use RuntimeException;
 use app\components\helpers\GeoipCipher;
 
@@ -77,6 +80,47 @@ final class GeoipCipherTest extends Unit
                 substr($encrypted, 0, 36),
             ),
         );
+    }
+
+    /**
+     * The key and IV lengths fixed in the format must be the ones OpenSSL uses for the cipher
+     */
+    public function testCipherParametersMatchOpenSsl(): void
+    {
+        $cipher = (new ReflectionClassConstant(GeoipCipher::class, 'CIPHER'))->getValue();
+        $method = new ReflectionMethod(GeoipCipher::class, 'assertCipherParameters');
+
+        $this->assertNull($method->invoke(null, $cipher));
+    }
+
+    /**
+     * @dataProvider provideMismatchedCipher
+     */
+    public function testCipherParameterMismatchIsLogicError(string $cipher, string $message): void
+    {
+        $method = new ReflectionMethod(GeoipCipher::class, 'assertCipherParameters');
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage($message);
+        $method->invoke(null, $cipher);
+    }
+
+    public function provideMismatchedCipher(): array
+    {
+        return [
+            'key length differs' => [
+                'aes-128-gcm',
+                'GeoipCipher uses a 32-byte key for aes-128-gcm, but OpenSSL expects 16 bytes',
+            ],
+            'IV length differs' => [
+                'aes-256-cbc',
+                'GeoipCipher uses a 12-byte IV for aes-256-cbc, but OpenSSL expects 16 bytes',
+            ],
+            'unknown cipher' => [
+                'no-such-cipher',
+                'OpenSSL does not support no-such-cipher',
+            ],
+        ];
     }
 
     public function testEncryptIsRandomized(): void
