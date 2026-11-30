@@ -30,7 +30,7 @@ use function min;
 use const SORT_ASC;
 
 /**
- * @property-read array<int, array<string, mixed>> $combineds
+ * @property-read AgentGroup[] $combineds
  * @property-read list<array{date: string, battle: int, user: int}> $postStats
  */
 final class AgentAction extends Action
@@ -118,7 +118,7 @@ final class AgentAction extends Action
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return AgentGroup[]
      */
     public function getCombineds(): array
     {
@@ -133,7 +133,6 @@ final class AgentAction extends Action
                     '{{agent_group_map}}.[[agent_name]]' => Base32::decode(TypeHelper::string($this->form?->b32name)),
                 ])
                 ->orderBy(['{{agent_group}}.[[name]]' => SORT_ASC])
-                ->asArray()
                 ->all();
         } catch (RangeException $e) {
             return [];

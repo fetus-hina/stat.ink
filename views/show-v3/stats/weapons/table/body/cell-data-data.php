@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Rule3;
 use app\models\User;
 use app\models\Weapon3;
@@ -28,7 +29,7 @@ echo Html::tag(
       'cell-data/n',
       array_merge(
         compact('rule', 'user', 'weapon'),
-        ['n' => (int)($stats['battles'] ?? 0)],
+        ['n' => TypeHelper::intOrNull($stats['battles'] ?? null) ?? 0],
       ),
     ),
     $this->render('cell-data/kd', compact('stats')),

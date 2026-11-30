@@ -95,10 +95,11 @@ SortableTableAsset::register($this);
             'format' => 'raw',
             'value' => function (array $row) use ($filter): string {
               $params = array_merge($filter->toQueryParams(), ['show/user']);
-              if (!isset($params['filter'])) {
-                $params['filter'] = [];
-              }
-              $params['filter']['weapon'] = $row['weapon_key'];
+              $filterParams = $params['filter'] ?? [];
+              $params['filter'] = array_merge(
+                is_array($filterParams) ? $filterParams : [],
+                ['weapon' => $row['weapon_key']],
+              );
               return Html::a(
                 Html::encode(Yii::$app->formatter->asInteger($row['battles'])),
                 $params

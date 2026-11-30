@@ -10,6 +10,7 @@ declare(strict_types=1);
 use app\actions\show\v3\stats\BadgeAction;
 use app\assets\s3PixelIcons\LobbyIconAsset;
 use app\components\helpers\Battle3SeriesWin;
+use app\components\helpers\TypeHelper;
 use app\models\UserBadge3SeriesWin;
 use yii\helpers\ArrayHelper;
 use yii\web\View;
@@ -56,8 +57,8 @@ $items = [
 // reorder $items for display
 if ($order === BadgeAction::ORDER_NUMBER) {
   $countOf = fn (array $item): int => array_sum([
-    (int)ArrayHelper::getValue($badgeSeriesWins, [$item['lobby'], 'count'], 0),
-    (int)ArrayHelper::getValue($badgeAdjust, "series-{$item['lobby']}", 0),
+    TypeHelper::intOrNull(ArrayHelper::getValue($badgeSeriesWins, [$item['lobby'], 'count'], 0)) ?? 0,
+    TypeHelper::intOrNull(ArrayHelper::getValue($badgeAdjust, "series-{$item['lobby']}", 0)) ?? 0,
   ]);
 
   usort($items, fn (array $a, array $b): int => $countOf($b) <=> $countOf($a));

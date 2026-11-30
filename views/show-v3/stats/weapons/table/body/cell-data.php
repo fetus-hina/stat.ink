@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Rule3;
 use app\models\User;
 use app\models\Weapon3;
@@ -38,7 +39,7 @@ echo Html::tag(
   ]),
   [
     'data' => [
-      'sort-value' => (int)ArrayHelper::getValue($stats, 'battles'),
+      'sort-value' => TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'battles')) ?? 0,
     ],
   ],
 );

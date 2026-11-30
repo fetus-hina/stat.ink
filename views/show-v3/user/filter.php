@@ -41,7 +41,7 @@ $getClassName = function (array $config): ?string {
         }
       } elseif (is_array($confValue)) {
         foreach ($confValue as $v) {
-          if (preg_match('/\bcell-[\w-]+\b/', $v, $match)) {
+          if (is_string($v) && preg_match('/\bcell-[\w-]+\b/', $v, $match)) {
             return $match[0];
           }
         }
