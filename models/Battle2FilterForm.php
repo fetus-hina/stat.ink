@@ -632,11 +632,11 @@ class Battle2FilterForm extends Model
             if (in_array($key, $termSubParams, true)) {
                 continue;
             }
-            if ((string)$value !== '') {
+            if ((TypeHelper::stringOrNull($value) ?? '') !== '') {
                 $push($key, $value);
                 if ($key === 'term') {
                     foreach ($termSubParams as $key2) {
-                        $value2 = (string)$this->attributes[$key2];
+                        $value2 = TypeHelper::stringOrNull($this->attributes[$key2]) ?? '';
                         if ($value2 !== '') {
                             $push($key2, $value2);
                         }

@@ -7,6 +7,7 @@
 
 namespace app\actions\show;
 
+use LogicException;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
@@ -44,7 +45,7 @@ trait UserStatFilterTrait
 
     public function filterByLobby(Query $query, mixed $value): static
     {
-        $value = trim((string)$value);
+        $value = trim(TypeHelper::stringOrNull($value) ?? '');
         if ($value === '') {
             return $this;
         }
@@ -54,7 +55,7 @@ trait UserStatFilterTrait
 
     public function filterByRule(Query $query, mixed $value): static
     {
-        $value = trim((string)$value);
+        $value = trim(TypeHelper::stringOrNull($value) ?? '');
         if ($value === '') {
             return $this;
         }
@@ -68,7 +69,7 @@ trait UserStatFilterTrait
 
     public function filterByMap(Query $query, mixed $value): static
     {
-        $value = trim((string)$value);
+        $value = trim(TypeHelper::stringOrNull($value) ?? '');
         if ($value === '') {
             return $this;
         }
@@ -78,7 +79,7 @@ trait UserStatFilterTrait
 
     public function filterByWeapon(Query $query, mixed $value): static
     {
-        $value = trim((string)$value);
+        $value = trim(TypeHelper::stringOrNull($value) ?? '');
         if ($value === '') {
             return $this;
         }
@@ -112,6 +113,7 @@ trait UserStatFilterTrait
 
     public function filterByRank(Query $query, mixed $value): static
     {
+        $value = TypeHelper::stringOrNull($value) ?? '';
         if (substr($value, 0, 1) === '~') {
             $query->andWhere(['{{rank_group}}.[[key]]' => substr($value, 1)]);
         } elseif ($value != '') {
@@ -131,10 +133,11 @@ trait UserStatFilterTrait
     }
 
     /**
-     * @param array<string, mixed> $options
+     * @param array{from?: mixed, to?: mixed, form?: BattleFilterForm} $options
      */
     public function filterByTerm(Query $query, mixed $value, array $options = []): static
     {
+        $value = TypeHelper::stringOrNull($value) ?? '';
         $now = DateTimeHelper::requestTime();
         $currentPeriod = BattleHelper::calcPeriod($now);
 
@@ -166,13 +169,15 @@ trait UserStatFilterTrait
                 break;
 
             case 'term':
-                if (isset($options['from']) && $options['from'] != '') {
-                    if ($t = @strtotime($options['from'])) {
+                $from = TypeHelper::stringOrNull($options['from'] ?? null) ?? '';
+                if ($from !== '') {
+                    if ($t = @strtotime($from)) {
                         $query->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
                     }
                 }
-                if (isset($options['to']) && $options['to'] != '') {
-                    if ($t = @strtotime($options['to'])) {
+                $to = TypeHelper::stringOrNull($options['to'] ?? null) ?? '';
+                if ($to !== '') {
+                    if ($t = @strtotime($to)) {
                         $query->andWhere(['<=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
                     }
                 }
@@ -180,7 +185,8 @@ trait UserStatFilterTrait
 
             default:
                 if (preg_match('/^last-(\d+)-battles$/', $value, $match)) {
-                    $range = BattleHelper::getNBattlesRange($options['form'], (int)$match[1]);
+                    $form = $options['form'] ?? throw new LogicException('The filter form is required');
+                    $range = BattleHelper::getNBattlesRange($form, (int)$match[1]);
                     if (!$range || $range['min_id'] < 1 || $range['max_id'] < 1) {
                         $query->andWhere('0 = 1');
                         break;
@@ -201,9 +207,12 @@ trait UserStatFilterTrait
 
     public function filterByIdRange(Query $query, mixed $idFrom, mixed $idTo): static
     {
+        // Same conditions as BattleQuery::filterByIdRange(); values that are not strings are ignored
+        $idFrom = TypeHelper::stringOrNull($idFrom);
         if ($idFrom != '' && $idFrom > 0) {
             $query->andWhere(['>=', '{{battle}}.[[id]]', (int)$idFrom]);
         }
+        $idTo = TypeHelper::stringOrNull($idTo);
         if ($idTo != '' && $idTo > 0) {
             $query->andWhere(['<=', '{{battle}}.[[id]]', (int)$idTo]);
         }

@@ -18,7 +18,6 @@ use yii\base\Model;
 use function array_keys;
 use function array_merge;
 use function array_reverse;
-use function array_shift;
 use function count;
 use function sprintf;
 use function usort;
@@ -120,32 +119,42 @@ class EntireWeapon2Form extends Model
     private function getVersionList(): array
     {
         $result = [];
-        $groups = SplatoonVersionGroup2::find()->with('versions')->asArray()->all();
-        usort($groups, fn (array $a, array $b): int => version_compare($b['tag'], $a['tag']));
+        $groups = SplatoonVersionGroup2::find()->with('versions')->all();
+        usort(
+            $groups,
+            fn (SplatoonVersionGroup2 $a, SplatoonVersionGroup2 $b): int => version_compare(
+                (string)$b->tag,
+                (string)$a->tag,
+            ),
+        );
         foreach ($groups as $group) {
-            switch (count($group['versions'])) {
+            $versions = $group->versions;
+            switch (count($versions)) {
                 case 0:
                     break;
 
                 case 1:
-                    $version = array_shift($group['versions']);
-                    $result['v' . $version['tag']] = Yii::t('app', 'Version {0}', [
-                        Yii::t('app-version2', $version['name']),
+                    $version = $versions[0];
+                    $result['v' . $version->tag] = Yii::t('app', 'Version {0}', [
+                        Yii::t('app-version2', $version->name),
                     ]);
                     break;
 
                 default:
-                    $result['~v' . $group['tag']] = Yii::t('app', 'Version {0}', [
-                        Yii::t('app-version2', $group['name']),
+                    $result['~v' . $group->tag] = Yii::t('app', 'Version {0}', [
+                        Yii::t('app-version2', (string)$group->name),
                     ]);
-                    usort($group['versions'], fn (array $a, array $b): int => version_compare($b['tag'], $a['tag']));
-                    $n = count($group['versions']);
-                    foreach ($group['versions'] as $i => $version) {
-                        $result['v' . $version['tag']] = sprintf(
+                    usort(
+                        $versions,
+                        fn (SplatoonVersion2 $a, SplatoonVersion2 $b): int => version_compare($b->tag, $a->tag),
+                    );
+                    $n = count($versions);
+                    foreach ($versions as $i => $version) {
+                        $result['v' . $version->tag] = sprintf(
                             '%s %s',
                             $i === $n - 1 ? '┗' : '┣',
                             Yii::t('app', 'Version {0}', [
-                                Yii::t('app-version2', $version['name']),
+                                Yii::t('app-version2', $version->name),
                             ]),
                         );
                     }

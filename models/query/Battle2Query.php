@@ -17,6 +17,7 @@ use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\BattleSummarizer;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\Battle2FilterForm;
 use app\models\Map2;
@@ -218,17 +219,17 @@ final class Battle2Query extends ActiveQuery
     }
 
     /**
-     * @param array<string, mixed> $options
+     * @param array{from?: mixed, to?: mixed, filter?: Battle2FilterForm, timeZone?: mixed} $options
      */
     public function filterTerm(string $term, array $options): self
     {
         // DateTimeZone
         $tz = (function (?string $tzIdent) {
-            if ($tzIdent && ($model = Timezone::findOne(['identifier' => (string)$tzIdent]))) {
+            if ($tzIdent && ($model = Timezone::findOne(['identifier' => $tzIdent]))) {
                 return new DateTimeZone($model->identifier);
             }
             return new DateTimeZone(Yii::$app->timeZone);
-        })($options['timeZone'] ?? null);
+        })(TypeHelper::stringOrNull($options['timeZone'] ?? null));
 
         // DateTimeImmutable
         $now = new DateTimeImmutable()
@@ -321,7 +322,7 @@ final class Battle2Query extends ActiveQuery
 
             case 'this-fest':
                 try {
-                    if (!$form = $options['filter']) {
+                    if (!$form = $options['filter'] ?? null) {
                         throw new Exception();
                     }
 
@@ -341,11 +342,13 @@ final class Battle2Query extends ActiveQuery
 
             case 'term':
                 try {
-                    $from = ($options['from'] ?? '') != ''
-                        ? new DateTimeImmutable($options['from'])->setTimezone($tz)
+                    $fromStr = TypeHelper::stringOrNull($options['from'] ?? null) ?? '';
+                    $toStr = TypeHelper::stringOrNull($options['to'] ?? null) ?? '';
+                    $from = $fromStr !== ''
+                        ? new DateTimeImmutable($fromStr)->setTimezone($tz)
                         : null;
-                    $to = ($options['to'] ?? '') != ''
-                        ? new DateTimeImmutable($options['to'])->setTimezone($tz)
+                    $to = $toStr !== ''
+                        ? new DateTimeImmutable($toStr)->setTimezone($tz)
                         : null;
                     if ($from) {
                         $this->andWhere(
