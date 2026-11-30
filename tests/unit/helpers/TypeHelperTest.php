@@ -11,6 +11,9 @@ use TypeError;
 use app\components\helpers\TypeHelper;
 use stdClass;
 
+use const INF;
+use const NAN;
+
 class TypeHelperTest extends Unit
 {
     public function testStringFromString(): void
@@ -90,6 +93,28 @@ class TypeHelperTest extends Unit
         $this->assertNull(TypeHelper::floatOrNull('abc'));
         $this->assertSame(2.5, TypeHelper::floatOrNull('2.5'));
         $this->assertSame(2.5, TypeHelper::floatOrNull(2.5));
+    }
+
+    public function testNumericOrNullKeepsTheRepresentation(): void
+    {
+        $this->assertSame(3, TypeHelper::numericOrNull(3));
+        $this->assertSame(1.5, TypeHelper::numericOrNull(1.5));
+        $this->assertSame('5.3333333333333333', TypeHelper::numericOrNull('5.3333333333333333'));
+        $this->assertSame('1e3', TypeHelper::numericOrNull('1e3'));
+        $this->assertSame(' 1', TypeHelper::numericOrNull(' 1'));
+        $this->assertNull(TypeHelper::numericOrNull(null));
+    }
+
+    public function testNumericOrNullRejectsNonNumeric(): void
+    {
+        foreach (['abc', '', true, [1], NAN, INF] as $value) {
+            try {
+                TypeHelper::numericOrNull($value);
+                $this->fail('TypeError was not thrown for ' . var_export($value, true));
+            } catch (TypeError) {
+                $this->addToAssertionCount(1);
+            }
+        }
     }
 
     public function testUrlValid(): void

@@ -21,7 +21,7 @@ use yii\web\View;
 /**
  * @var User $user
  * @var View $this
- * @var list<array<string, mixed>> $list
+ * @var list<UserStatReport2Row> $list
  * @var string|null $next
  * @var string|null $prev
  */
@@ -217,7 +217,7 @@ $weapons = Spl2WeaponAsset::register($this);
             ]),
             Html::encode($row['weapon_name']),
           ]) ?></td>
-          <td class="text-right"><?= Html::encode(Yii::$app->formatter->asInteger((int)$row['battles'])) ?></td>
+          <td class="text-right"><?= Html::encode(Yii::$app->formatter->asInteger($row['battles'])) ?></td>
           <td class="text-right"><?= Html::encode(
             ($row['battles'] < 1)
               ? ''
