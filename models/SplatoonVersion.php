@@ -8,12 +8,12 @@
 namespace app\models;
 
 use DateTime;
+use app\components\helpers\DateTimeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 use function gmdate;
 use function is_int;
-use function time;
 
 /**
  * This is the model class for table "splatoon_version".
@@ -30,7 +30,7 @@ class SplatoonVersion extends ActiveRecord
     public static function findCurrentVersion(DateTime|int|string|null $at = null): ?self
     {
         if ($at === null) {
-            $at = (int)($_SERVER['REQUEST_TIME'] ?? time());
+            $at = DateTimeHelper::requestTime();
         }
         if (is_int($at)) {
             $at = gmdate('Y-m-d\TH:i:sP', $at);

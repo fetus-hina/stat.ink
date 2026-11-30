@@ -13,13 +13,13 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\DateTimeHelper;
 use app\models\Battle2;
 use app\models\StatEntireUser2;
 use yii\db\Query;
 
 use function array_last;
 use function array_map;
-use function time;
 use function usort;
 use function version_compare;
 
@@ -84,7 +84,7 @@ trait Splatoon2
     {
         $endAt = new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time());
+            ->setTimestamp(DateTimeHelper::requestTime());
         $startAt = $endAt->sub(new DateInterval('PT24H'));
         $list = Battle2::find()
             ->innerJoinWith(['agent'], false)

@@ -12,6 +12,7 @@ namespace app\actions\entire\salmon3;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\models\SalmonSchedule3;
 use app\models\SalmonScheduleWeapon3;
 use app\models\SalmonWeapon3;
@@ -38,7 +39,7 @@ final class RandomLoanAction extends Action
     {
         return Yii::$app->db->transaction(
             function (Connection $db) use ($id): string|Response {
-                $now = new DateTimeImmutable()->setTimestamp($_SERVER['REQUEST_TIME']);
+                $now = new DateTimeImmutable()->setTimestamp(DateTimeHelper::requestTime());
 
                 $schedules = $this->getRandomSchedules($now);
                 if (!$schedules) {

@@ -14,6 +14,7 @@ use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\models\Salmon2;
 use app\models\Salmon2FilterForm;
 use app\models\SalmonFailReason2;
@@ -32,7 +33,6 @@ use function implode;
 use function ob_end_clean;
 use function ob_get_contents;
 use function ob_start;
-use function time;
 use function trim;
 use function vsprintf;
 
@@ -210,7 +210,7 @@ class SalmonFilterWidget extends Widget
         $utc = new DateTimeZone('Etc/UTC');
         $now = new DateTimeImmutable()
             ->setTimezone($utc)
-            ->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()));
+            ->setTimestamp(DateTimeHelper::requestTime());
         $firstCreatedAt = Salmon2::find()->min('created_at') ?: $now->format(DateTime::ATOM);
         $minDate = (new DateTimeImmutable($firstCreatedAt, $utc));
         $minDate = $minDate

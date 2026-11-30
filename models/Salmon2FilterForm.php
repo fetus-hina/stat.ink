@@ -17,6 +17,7 @@ use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\db\Now;
 use yii\base\Model;
 use yii\db\ActiveQuery;
@@ -33,7 +34,6 @@ use function preg_quote;
 use function sprintf;
 use function strpos;
 use function substr;
-use function time;
 use function trim;
 use function version_compare;
 
@@ -277,7 +277,7 @@ class Salmon2FilterForm extends Model
             } elseif (preg_match('/^(\d{4})-(\d{2})$/', $this->term, $match)) {
                 $now = new DateTimeImmutable()
                     ->setTimezone(new DateTimeZone('Etc/UTC'))
-                    ->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()));
+                    ->setTimestamp(DateTimeHelper::requestTime());
                 $year = (int)$match[1];
                 $month = (int)$match[2];
                 if (

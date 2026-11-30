@@ -6,6 +6,7 @@
  */
 
 use app\assets\KillRatioColumnAsset;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\WeaponShortener;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\KillRatioBadgeWidget;
@@ -196,7 +197,7 @@ $f = Yii::$app->formatter;
 <?php else: ?>
     <?= Html::tag(
       'time',
-      Html::encode($f->asRelativeTime($t, $_SERVER['REQUEST_TIME'] ?? time())),
+      Html::encode($f->asRelativeTime($t, DateTimeHelper::requestTime())),
       [
         'class' => 'auto-tooltip',
         'title' => $f->asDateTime($t, 'medium'),

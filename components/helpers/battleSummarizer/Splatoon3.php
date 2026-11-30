@@ -14,12 +14,12 @@ use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use stdClass;
 use yii\db\Query;
 
 use function implode;
 use function sprintf;
-use function time;
 
 trait Splatoon3
 {
@@ -28,7 +28,7 @@ trait Splatoon3
         $db = Yii::$app->db;
         $now = new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time());
+            ->setTimestamp(DateTimeHelper::requestTime());
         $cond24Hours = sprintf(
             '(({{battle3}}.[[end_at]] IS NOT NULL) AND ({{battle3}}.[[end_at]] BETWEEN %s AND %s))',
             $db->quoteValue($now->sub(new DateInterval('PT86399S'))->format(DateTime::ATOM)),

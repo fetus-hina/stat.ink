@@ -10,20 +10,20 @@ declare(strict_types=1);
 namespace app\components\helpers\battleSummarizer;
 
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use stdClass;
 use yii\db\Query;
 
 use function gmdate;
 use function implode;
 use function sprintf;
-use function time;
 
 trait Splatoon1
 {
     public static function getSummary(Query $oldQuery): stdClass
     {
         $db = Yii::$app->db;
-        $now = $_SERVER['REQUEST_TIME'] ?? time();
+        $now = DateTimeHelper::requestTime();
         $cond24Hours = sprintf(
             '(({{battle}}.[[end_at]] IS NOT NULL) AND ({{battle}}.[[end_at]] BETWEEN %s AND %s))',
             $db->quoteValue(gmdate('Y-m-d H:i:sO', $now - 86400 + 1)),

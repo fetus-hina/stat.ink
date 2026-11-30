@@ -15,6 +15,7 @@ use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\User;
@@ -28,7 +29,6 @@ use yii\web\ViewAction as BaseAction;
 use function implode;
 use function sprintf;
 use function strtotime;
-use function time;
 use function version_compare;
 use function vsprintf;
 
@@ -80,7 +80,7 @@ class User2Action extends BaseAction
 
         $now = new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()));
+            ->setTimestamp(DateTimeHelper::requestTime());
 
         $feed = new FeedWriter();
         $feed->setGenerator(

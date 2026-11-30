@@ -18,6 +18,7 @@ use app\components\behaviors\RemotePortBehavior;
 use app\components\behaviors\TimestampBehavior;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
 use app\components\jobs\UserStatsJob;
@@ -60,7 +61,6 @@ use function strcmp;
 use function strtolower;
 use function strtotime;
 use function substr;
-use function time;
 use function trim;
 use function uasort;
 use function ucwords;
@@ -360,7 +360,7 @@ class Battle2 extends ActiveRecord
                         return null;
                     })();
                     if (!is_int($time)) {
-                        $time = (int)($_SERVER['REQUEST_TIME'] ?? time());
+                        $time = DateTimeHelper::requestTime();
                     }
                     $version = SplatoonVersion2::findCurrentVersion($time);
                     return $version ? $version->id : null;

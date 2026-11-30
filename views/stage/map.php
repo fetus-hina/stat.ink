@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\DateTimeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Map;
@@ -24,7 +25,7 @@ use yii\web\View;
  */
 
 $formatter = Yii::$app->formatter;
-$now = (int)($_SERVER['REQUEST_TIME'] ?? time());
+$now = DateTimeHelper::requestTime();
 
 $title = sprintf(
   '%s - %s',

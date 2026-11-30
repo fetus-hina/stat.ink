@@ -14,11 +14,10 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\models\BlogEntry;
 use yii\helpers\ArrayHelper;
 use yii\web\ViewAction;
-
-use function time;
 
 class BlogEntryAction extends ViewAction
 {
@@ -32,7 +31,7 @@ class BlogEntryAction extends ViewAction
         $response->format = 'compact-json';
 
         $f = Yii::$app->formatter;
-        $now = (int)($_SERVER['REQUEST_TIME'] ?? time());
+        $now = DateTimeHelper::requestTime();
         $tz = new DateTimeZone('Etc/UTC');
 
         return ArrayHelper::getColumn(

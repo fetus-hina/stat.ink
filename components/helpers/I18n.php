@@ -72,7 +72,7 @@ class I18n
 
         // The author lives in Japan!
         $now = new DateTimeImmutable(
-            sprintf('@%d', $_SERVER['REQUEST_TIME']),
+            sprintf('@%d', DateTimeHelper::requestTime()),
             new DateTimeZone('Asia/Tokyo'),
         );
         $php = [

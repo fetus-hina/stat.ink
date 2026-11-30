@@ -14,6 +14,7 @@ use DateTimeZone;
 use Override;
 use Yii;
 use app\assets\LuxonAsset;
+use app\components\helpers\DateTimeHelper;
 use app\models\User;
 use statink\yii2\calHeatmap\CalHeatmapTooltipAsset;
 use statink\yii2\calHeatmap\CalHeatmapWidget;
@@ -31,7 +32,6 @@ use function preg_replace;
 use function sprintf;
 use function str_replace;
 use function strtolower;
-use function time;
 
 final class ActivityWidget extends CalHeatmapWidget
 {
@@ -132,7 +132,7 @@ final class ActivityWidget extends CalHeatmapWidget
     {
         $today = new DateTimeImmutable()
             ->setTimezone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()))
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->setTime(0, 0, 0);
 
         $date = $today->setDate(
@@ -182,7 +182,7 @@ final class ActivityWidget extends CalHeatmapWidget
     private function isHalloweenTerm(): bool
     {
         $now = new DateTimeImmutable()
-            ->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()))
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->setTimezone(new DateTimeZone(Yii::$app->timeZone));
         $month = (int)$now->format('n');
         $day = (int)$now->format('j');

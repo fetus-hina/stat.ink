@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\assets\InlineListAsset;
 use app\components\Version;
+use app\components\helpers\DateTimeHelper;
 use app\components\widgets\Icon;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -61,7 +62,7 @@ if (!is_string($discordInviteCode)) {
             Html::encode(
               Yii::$app->formatter->asRelativeTime(
                 $committed,
-                (int)($_SERVER['REQUEST_TIME'] ?? time())
+                DateTimeHelper::requestTime()
               )
             ),
             [

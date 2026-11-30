@@ -11,6 +11,7 @@ namespace app\actions\entire\salmon3;
 
 use MathPHP\Probability\Distribution\Continuous\Normal as NormalDistribution;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\EggstraWorkOfficialResult3;
 use app\models\SalmonSchedule3;
@@ -229,7 +230,7 @@ final class EggstraWorkAction extends Action
      */
     private static function getSchedules(Connection $db): array
     {
-        $date = gmdate('Y-m-d', $_SERVER['REQUEST_TIME']);
+        $date = gmdate('Y-m-d', DateTimeHelper::requestTime());
         $version = 2;
 
         return Yii::$app->cache->getOrSet(

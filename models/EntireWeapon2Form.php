@@ -12,6 +12,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use yii\base\Model;
 
 use function array_keys;
@@ -20,7 +21,6 @@ use function array_reverse;
 use function array_shift;
 use function count;
 use function sprintf;
-use function time;
 use function usort;
 use function version_compare;
 
@@ -167,7 +167,7 @@ class EntireWeapon2Form extends Model
             ->setTime(0, 0, 0);
         $limit = new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time());
+            ->setTimestamp(DateTimeHelper::requestTime());
         // The keys are UTC year-months (matching stat_weapon2_use_count_per_month.year_month),
         // so the display labels must be rendered in UTC too — otherwise a user-local timezone
         // west of UTC would shift midnight back into the previous month.

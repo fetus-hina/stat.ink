@@ -10,6 +10,7 @@ namespace app\components\widgets;
 use DateTimeInterface;
 use Yii;
 use app\assets\ActiveReltimeAsset;
+use app\components\helpers\DateTimeHelper;
 use yii\base\Widget;
 use yii\helpers\Html;
 use yii\helpers\Json;
@@ -18,7 +19,6 @@ use yii\web\View;
 use function floor;
 use function hash;
 use function sprintf;
-use function time;
 
 class ActiveRelativeTimeWidget extends Widget
 {
@@ -52,7 +52,7 @@ class ActiveRelativeTimeWidget extends Widget
     protected function formatReltime(): string
     {
         $formatter = Yii::$app->getFormatter();
-        $now = $_SERVER['REQUEST_TIME'] ?? time();
+        $now = DateTimeHelper::requestTime();
 
         switch ($this->mode) {
             case 'long':

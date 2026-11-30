@@ -14,6 +14,7 @@ use DateTime;
 use DateTimeZone;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\GameMode;
 use app\models\Rule;
@@ -61,7 +62,7 @@ class WeaponsAction extends ViewAction
     public function getWeaponUses(): array
     {
         $threshold = (function (): array {
-            $date = new DateTime('@' . $_SERVER['REQUEST_TIME'])
+            $date = new DateTime('@' . DateTimeHelper::requestTime())
                 ->setTimezone(new DateTimeZone('Asia/Tokyo'))
                 ->sub(new DateInterval('P1W'));
             return [

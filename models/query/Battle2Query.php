@@ -16,6 +16,7 @@ use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\BattleSummarizer;
+use app\components\helpers\DateTimeHelper;
 use app\models\Battle2;
 use app\models\Battle2FilterForm;
 use app\models\Map2;
@@ -39,7 +40,6 @@ use function is_bool;
 use function preg_match;
 use function sprintf;
 use function substr;
-use function time;
 
 /**
  * @extends ActiveQuery<Battle2>
@@ -232,7 +232,7 @@ final class Battle2Query extends ActiveQuery
 
         // DateTimeImmutable
         $now = new DateTimeImmutable()
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time())
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->setTimezone($tz);
         $currentPeriod = BattleHelper::calcPeriod2($now->getTimestamp());
         $date = sprintf('(CASE %s END)::timestamp with time zone', implode(' ', [

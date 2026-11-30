@@ -14,6 +14,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Throwable;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Season3;
 
@@ -90,7 +91,7 @@ trait PermalinkTrait
      */
     private function permaLink24H(callable $push): void
     {
-        $now = $_SERVER['REQUEST_TIME'];
+        $now = DateTimeHelper::requestTime();
         $push($now - 86400, $now - 1);
     }
 
@@ -99,7 +100,7 @@ trait PermalinkTrait
      */
     private function permaLinkPeriod(callable $push, int $offset): void
     {
-        $currentPeriod = (int)floor($_SERVER['REQUEST_TIME'] / 7200);
+        $currentPeriod = (int)floor(DateTimeHelper::requestTime() / 7200);
         $targetPeriod = $offset + $currentPeriod;
         $push(
             $targetPeriod * 7200,
@@ -148,7 +149,7 @@ trait PermalinkTrait
     private function permaLinkDay(callable $push, int $offset): void
     {
         $now = new DateTimeImmutable('now', new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp($_SERVER['REQUEST_TIME']);
+            ->setTimestamp(DateTimeHelper::requestTime());
         $today = $now->setTime(0, 0, 0);
         $target = match (true) {
             $offset < 0 => $today->sub(new DateInterval(sprintf('P%dD', -1 * $offset))),

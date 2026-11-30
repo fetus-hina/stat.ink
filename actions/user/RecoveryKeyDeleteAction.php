@@ -12,7 +12,7 @@ namespace app\actions\user;
 use DateTime;
 use Override;
 use Yii;
-use app\components\helpers\TypeHelper;
+use app\components\helpers\DateTimeHelper;
 use app\models\RecoveryKeyDeleteForm;
 use app\models\UserPasswordRecoveryKey;
 use app\models\UserPasswordRecoveryKeyRevokeReason;
@@ -49,7 +49,7 @@ final class RecoveryKeyDeleteAction extends BaseAction
         if ($model) {
             $model->revoked_at = date(
                 DateTime::ATOM,
-                TypeHelper::int($_SERVER['REQUEST_TIME']),
+                DateTimeHelper::requestTime(),
             );
             $model->revoked_reason = UserPasswordRecoveryKeyRevokeReason::REASON_USER_REQUEST;
             $model->save();

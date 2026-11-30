@@ -13,6 +13,7 @@ use DateTimeZone;
 use Override;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
 use app\models\GameMode;
@@ -33,7 +34,6 @@ use function is_string;
 use function mktime;
 use function preg_match;
 use function strnatcasecmp;
-use function time;
 use function usort;
 
 /**
@@ -248,7 +248,7 @@ class MonthAction extends BaseAction
     private static function isValidMonth(int $year, int $month): bool
     {
         // {{{
-        $now = (int)($_SERVER['REQUEST_TIME'] ?? time());
+        $now = DateTimeHelper::requestTime();
 
         if (
             $year < 2015 ||

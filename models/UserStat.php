@@ -8,6 +8,7 @@
 namespace app\models;
 
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -16,7 +17,6 @@ use yii\db\Query;
 use function gmdate;
 use function implode;
 use function sprintf;
-use function time;
 
 /**
  * This is the model class for table "user_stat".
@@ -149,7 +149,7 @@ class UserStat extends ActiveRecord
             $db->quoteValue($private),
         );
 
-        $now = $_SERVER['REQUEST_TIME'] ?? time();
+        $now = DateTimeHelper::requestTime();
         $cond24Hours = sprintf(
             '(({{battle}}.[[end_at]] IS NOT NULL) AND ({{battle}}.[[end_at]] BETWEEN %s AND %s))',
             $db->quoteValue(gmdate('Y-m-d H:i:sO', $now - 86400 + 1)),

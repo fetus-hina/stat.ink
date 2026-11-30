@@ -16,6 +16,7 @@ use Throwable;
 use Yii;
 use ZipArchive;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\BattlePlayer2;
@@ -41,7 +42,6 @@ use function str_replace;
 use function stream_copy_to_stream;
 use function strtotime;
 use function tempnam;
-use function time;
 use function tmpfile;
 use function unlink;
 use function usort;
@@ -307,7 +307,7 @@ class DlStats2Controller extends Controller
     {
         return new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone('Asia/Tokyo'))
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time())
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->setTime(0, 0, 0);
     }
 

@@ -8,11 +8,10 @@
 namespace app\models;
 
 use app\components\helpers\Battle;
+use app\components\helpers\DateTimeHelper;
 use stdClass;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-
-use function time;
 
 /**
  * This is the model class for table "period_map".
@@ -32,7 +31,7 @@ class PeriodMap extends ActiveRecord
         return static::findByModeAndPeriod(
             'regular',
             Battle::calcPeriod(
-                @$_SERVER['REQUEST_TIME'] ?: time(),
+                DateTimeHelper::requestTime(),
             ),
         );
     }
@@ -42,7 +41,7 @@ class PeriodMap extends ActiveRecord
         return static::findByModeAndPeriod(
             'gachi',
             Battle::calcPeriod(
-                @$_SERVER['REQUEST_TIME'] ?: time(),
+                DateTimeHelper::requestTime(),
             ),
         );
     }
@@ -52,7 +51,7 @@ class PeriodMap extends ActiveRecord
         return static::findByModeAndPeriod(
             'regular',
             Battle::calcPeriod(
-                @$_SERVER['REQUEST_TIME'] ?: time(),
+                DateTimeHelper::requestTime(),
             ),
         );
     }
@@ -62,7 +61,7 @@ class PeriodMap extends ActiveRecord
         return static::findByModeAndPeriod(
             'gachi',
             Battle::calcPeriod(
-                @$_SERVER['REQUEST_TIME'] ?: time(),
+                DateTimeHelper::requestTime(),
             ),
         );
     }
@@ -85,7 +84,7 @@ class PeriodMap extends ActiveRecord
     public static function getSchedule(): stdClass
     {
         $currentPeriod = Battle::calcPeriod(
-            @$_SERVER['REQUEST_TIME'] ?: time(),
+            DateTimeHelper::requestTime(),
         );
         $ret = (object)[
             'current' => (object)[

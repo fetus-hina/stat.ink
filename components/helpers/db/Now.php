@@ -10,15 +10,14 @@ namespace app\components\helpers\db;
 use DateTimeZone;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\DateTimeHelper;
 use yii\db\Expression;
-
-use function microtime;
 
 class Now extends Expression
 {
     public function __construct()
     {
-        $time = $_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true);
+        $time = DateTimeHelper::requestTimeFloat();
         $strtime = DateTimeFormatter::unixTimeToString(
             $time,
             new DateTimeZone('Etc/UTC'),

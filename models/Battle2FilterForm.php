@@ -14,6 +14,7 @@ use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
@@ -34,7 +35,6 @@ use function strlen;
 use function strpos;
 use function strtotime;
 use function substr;
-use function time;
 use function trim;
 use function vsprintf;
 
@@ -492,7 +492,7 @@ class Battle2FilterForm extends Model
             $push('with_team', $this->with_team);
         }
 
-        $now = $_SERVER['REQUEST_TIME'] ?? time();
+        $now = DateTimeHelper::requestTime();
         $tz = Yii::$app->timeZone;
         switch ($this->term) {
             case 'this-period':
@@ -581,7 +581,7 @@ class Battle2FilterForm extends Model
                 }
                 $to = strtotime($this->term_to ?? '');
                 if ($to === false) {
-                    $to = $_SERVER['REQUEST_TIME'] ?? time();
+                    $to = DateTimeHelper::requestTime();
                 }
                 $push('term', 'term');
                 $push('term_from', date('Y-m-d H:i:s', $from));

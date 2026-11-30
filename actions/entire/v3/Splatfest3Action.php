@@ -12,6 +12,7 @@ namespace app\actions\entire\v3;
 use LogicException;
 use TypeError;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\web\HttpErrorTrait;
 use app\models\Language;
@@ -56,7 +57,7 @@ final class Splatfest3Action extends Action
         $controller = TypeHelper::instanceOf($this->controller, Controller::class);
         if ($id === null) {
             $model = Splatfest3::find()
-                ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, $_SERVER['REQUEST_TIME'])])
+                ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, DateTimeHelper::requestTime())])
                 ->orderBy(['start_at' => SORT_DESC])
                 ->limit(1)
                 ->one();
@@ -74,7 +75,7 @@ final class Splatfest3Action extends Action
 
         $model = Splatfest3::find()
             ->andWhere(['id' => $id])
-            ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, $_SERVER['REQUEST_TIME'])])
+            ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, DateTimeHelper::requestTime())])
             ->orderBy(['start_at' => SORT_DESC])
             ->limit(1)
             ->one();
@@ -140,7 +141,7 @@ final class Splatfest3Action extends Action
     private function getFestList(Connection $db): array
     {
         return Splatfest3::find()
-            ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, $_SERVER['REQUEST_TIME'])])
+            ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, DateTimeHelper::requestTime())])
             ->orderBy([
                 'start_at' => SORT_DESC,
                 'id' => SORT_DESC,

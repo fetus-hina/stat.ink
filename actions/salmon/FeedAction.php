@@ -15,6 +15,7 @@ use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version as FeedVersion;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\i18n\Formatter;
 use app\models\Salmon2;
 use app\models\Salmon2FeedForm;
@@ -31,7 +32,6 @@ use function array_map;
 use function implode;
 use function sprintf;
 use function strtotime;
-use function time;
 use function vsprintf;
 
 use const SORT_DESC;
@@ -81,7 +81,7 @@ class FeedAction extends Action
 
         $now = new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()));
+            ->setTimestamp(DateTimeHelper::requestTime());
 
         $feed = new FeedWriter();
         $feed->setGenerator(

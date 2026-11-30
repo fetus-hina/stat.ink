@@ -8,13 +8,13 @@
 namespace app\models;
 
 use app\components\helpers\Battle;
+use app\components\helpers\DateTimeHelper;
 use stdClass;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 
 use function array_merge;
-use function time;
 
 /**
  * This is the model class for table "schedule2".
@@ -110,7 +110,7 @@ class Schedule2 extends ActiveRecord
     public static function getInfo(): stdClass
     {
         $currentPeriod = Battle::calcPeriod2(
-            (int)($_SERVER['REQUEST_TIME'] ?? time()),
+            DateTimeHelper::requestTime(),
         );
         $formatter = fn (int $period): array => array_merge(
             ['_t' => Battle::periodToRange2($period)],

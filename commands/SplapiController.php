@@ -11,6 +11,7 @@ use Exception;
 use Override;
 use Yii;
 use app\components\helpers\Battle;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\GameMode;
 use app\models\PeriodMap;
@@ -277,7 +278,7 @@ class SplapiController extends Controller
         // 今がフェス中でなければ不要
         $now = gmdate(
             'Y-m-d\TH:i:sP',
-            (int)(@$_SERVER['REQUEST_TIME'] ?: time()),
+            DateTimeHelper::requestTime(),
         );
         $fest = Splatfest::find()
             ->innerJoinWith('region', false)

@@ -16,6 +16,7 @@ use LogicException;
 use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\models\Battle3FilterForm;
 use app\models\Battle3PlayedWith;
 use app\models\Lobby3;
@@ -268,7 +269,7 @@ trait QueryDecoratorTrait
 
     private function decorateDateFilter(ActiveQuery $query, string $key): void
     {
-        $now = $_SERVER['REQUEST_TIME'];
+        $now = DateTimeHelper::requestTime();
         $today = mktime(
             year: (int)date('Y', $now),
             month: (int)date('n', $now),
@@ -302,7 +303,7 @@ trait QueryDecoratorTrait
      */
     private function decoratePeriodFilter(ActiveQuery $query, string $key): void
     {
-        $currentPeriod = BattleHelper::calcPeriod2($_SERVER['REQUEST_TIME']);
+        $currentPeriod = BattleHelper::calcPeriod2(DateTimeHelper::requestTime());
         $period = match ($key) {
             'this-period' => $currentPeriod,
             'last-period' => $currentPeriod - 1,
