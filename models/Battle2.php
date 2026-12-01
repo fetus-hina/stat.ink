@@ -237,7 +237,7 @@ use const SORT_STRING;
  */
 class Battle2 extends ActiveRecord
 {
-    protected const CLIENT_UUID_NAMESPACE = '15de9082-1c7b-11e7-8f94-001b21a098c2';
+    protected const string CLIENT_UUID_NAMESPACE = '15de9082-1c7b-11e7-8f94-001b21a098c2';
 
     /**
      * @var int|string|null
@@ -398,11 +398,11 @@ class Battle2 extends ActiveRecord
     public function events(): array
     {
         return [
-            static::EVENT_AFTER_INSERT => function ($event) {
+            self::EVENT_AFTER_INSERT => function ($event) {
                 $this->adjustUserWeapon($this->weapon_id);
                 $this->updateUserStats();
             },
-            static::EVENT_AFTER_UPDATE => function ($event) {
+            self::EVENT_AFTER_UPDATE => function ($event) {
                 if (isset($event->changedAttributes['weapon_id'])) {
                     $this->adjustUserWeapon([
                         $event->changedAttributes['weapon_id'],
@@ -411,7 +411,7 @@ class Battle2 extends ActiveRecord
                 }
                 $this->updateUserStats();
             },
-            static::EVENT_BEFORE_DELETE => function ($event) {
+            self::EVENT_BEFORE_DELETE => function ($event) {
                 $this->deleteRelated();
                 $this->adjustUserWeapon(TypeHelper::intOrNull($this->getOldAttribute('weapon_id')), $this->id);
                 $this->updateUserStats();

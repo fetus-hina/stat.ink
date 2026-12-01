@@ -59,14 +59,14 @@ use const STDERR;
 
 class GeoipController extends Controller
 {
-    protected const BASE_DIR = '@app/data/GeoIP';
-    protected const ENCRYPTED_FILE = '@app/data/geoip-encrypted/GeoLite2-City.tar.xz.enc';
-    protected const SECRET_FILE = '@app/config/geoip-secret.php';
+    protected const string BASE_DIR = '@app/data/GeoIP';
+    protected const string ENCRYPTED_FILE = '@app/data/geoip-encrypted/GeoLite2-City.tar.xz.enc';
+    protected const string SECRET_FILE = '@app/config/geoip-secret.php';
 
     /**
      * The files of BASE_DIR stored in the encrypted archive
      */
-    protected const ARCHIVE_FILES = [
+    protected const array ARCHIVE_FILES = [
         'COPYRIGHT.txt',
         'GeoLite2-City.mmdb',
         'LICENSE.txt',
@@ -75,7 +75,7 @@ class GeoipController extends Controller
     /**
      * Binds the encrypted data to this archive
      */
-    protected const ARCHIVE_CONTEXT = 'GeoLite2-City.tar.xz';
+    protected const string ARCHIVE_CONTEXT = 'GeoLite2-City.tar.xz';
 
     public $defaultAction = 'update';
 
@@ -133,7 +133,7 @@ class GeoipController extends Controller
         }
 
         $baseDir = rtrim((string)Yii::getAlias(static::BASE_DIR), '/');
-        foreach (static::ARCHIVE_FILES as $fileName) {
+        foreach (self::ARCHIVE_FILES as $fileName) {
             if (!@file_exists($baseDir . '/' . $fileName)) {
                 fwrite(STDERR, "{$baseDir}/{$fileName} does not exist. Run ./yii geoip/update first.\n");
                 return 1;
@@ -154,7 +154,7 @@ class GeoipController extends Controller
                 escapeshellarg('tar'),
                 escapeshellarg($archivePath),
                 escapeshellarg($baseDir),
-                implode(' ', array_map(escapeshellarg(...), static::ARCHIVE_FILES)),
+                implode(' ', array_map(escapeshellarg(...), self::ARCHIVE_FILES)),
             ]);
             @exec($cmdline, $line, $status);
             if ($status !== 0) {
@@ -255,7 +255,7 @@ class GeoipController extends Controller
                 escapeshellarg('tar'),
                 escapeshellarg($archivePath),
                 escapeshellarg($workDir),
-                implode(' ', array_map(escapeshellarg(...), static::ARCHIVE_FILES)),
+                implode(' ', array_map(escapeshellarg(...), self::ARCHIVE_FILES)),
             ]);
             @exec($cmdline, $line, $status);
             if ($status !== 0) {
@@ -270,14 +270,14 @@ class GeoipController extends Controller
                 return 1;
             }
 
-            foreach (static::ARCHIVE_FILES as $fileName) {
+            foreach (self::ARCHIVE_FILES as $fileName) {
                 if (!is_file($workDir . '/' . $fileName)) {
                     fwrite(STDERR, "{$fileName} is not found in the archive.\n");
                     return 1;
                 }
             }
 
-            foreach (static::ARCHIVE_FILES as $fileName) {
+            foreach (self::ARCHIVE_FILES as $fileName) {
                 if (!rename($workDir . '/' . $fileName, $baseDir . '/' . $fileName)) {
                     fwrite(STDERR, "Failed to move {$fileName} into {$baseDir}\n");
                     return 1;

@@ -36,7 +36,7 @@ use function unlink;
 
 class BackupController extends Controller
 {
-    public const KEEP_ENTRIES = 7;
+    public const int KEEP_ENTRIES = 7;
 
     public $defaultAction = 'save';
 

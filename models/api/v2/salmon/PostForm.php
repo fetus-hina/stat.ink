@@ -57,20 +57,20 @@ class PostForm extends Model
     use OpenAPIUtil;
 
     // Recommended UUID NS, splatnetNumber@principalID
-    public const UUID_NAMESPACE_BY_PRINCIPAL_ID = '418fe150-cb33-11e8-8816-d050998473ba';
+    public const string UUID_NAMESPACE_BY_PRINCIPAL_ID = '418fe150-cb33-11e8-8816-d050998473ba';
 
     // If splatnet_number present
-    public const UUID_NAMESPACE_BY_SPLATNET_AND_USER_ID = 'b03116da-cbae-11e8-a7fa-d050998473ba';
+    public const string UUID_NAMESPACE_BY_SPLATNET_AND_USER_ID = 'b03116da-cbae-11e8-a7fa-d050998473ba';
 
     // If non-UUID
-    public const UUID_NAMESPACE_BY_FREETEXT = 'b007a6f6-cbae-11e8-aa3e-d050998473ba';
+    public const string UUID_NAMESPACE_BY_FREETEXT = 'b007a6f6-cbae-11e8-aa3e-d050998473ba';
 
     /**
      * Attributes that are not scalar inputs
      *
      * is_found is an output. Giving it a rule would let the client set it.
      */
-    private const NON_SCALAR_ATTRIBUTES = ['boss_appearances', 'waves', 'my_data', 'teammates', 'is_found'];
+    private const array NON_SCALAR_ATTRIBUTES = ['boss_appearances', 'waves', 'my_data', 'teammates', 'is_found'];
 
     /**
      * @var mixed

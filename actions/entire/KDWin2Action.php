@@ -25,7 +25,7 @@ use function trim;
 
 class KDWin2Action extends ViewAction
 {
-    public const KD_LIMIT = 16;
+    public const int KD_LIMIT = 16;
 
     #[Override]
     public function run(): ?string

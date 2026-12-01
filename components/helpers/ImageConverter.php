@@ -46,9 +46,9 @@ use const PNG_NO_FILTER;
 
 class ImageConverter
 {
-    public const OUT_WIDTH = 1280;
-    public const OUT_HEIGHT = 720;
-    public const JPEG_QUALITY = 85;
+    public const int OUT_WIDTH = 1280;
+    public const int OUT_HEIGHT = 720;
+    public const int JPEG_QUALITY = 85;
 
     /**
      * @param string|false $binary
@@ -109,12 +109,12 @@ class ImageConverter
                 throw new Exception();
             }
 
-            if ($inW > static::OUT_WIDTH || $inH > static::OUT_HEIGHT) {
-                $scale = min(static::OUT_WIDTH / $inW, static::OUT_HEIGHT / $inH);
+            if ($inW > self::OUT_WIDTH || $inH > self::OUT_HEIGHT) {
+                $scale = min(self::OUT_WIDTH / $inW, self::OUT_HEIGHT / $inH);
                 $cpW = (int)round($inW * $scale);
                 $cpH = (int)round($inH * $scale);
-                $canvasW = static::OUT_WIDTH;
-                $canvasH = static::OUT_HEIGHT;
+                $canvasW = self::OUT_WIDTH;
+                $canvasH = self::OUT_HEIGHT;
             } else {
                 $cpW = $inW;
                 $cpH = $inH;
