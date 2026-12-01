@@ -15,7 +15,7 @@ trait UserAgentTrait
 {
     // use TypeHelperTrait;
 
-    protected static function userAgent(?string $agentName, ?string $agentVersion): ?int
+    protected static function userAgent(mixed $agentName, mixed $agentVersion): ?int
     {
         $agentName = self::strVal($agentName);
         $agentVersion = self::strVal($agentVersion);
@@ -23,24 +23,22 @@ trait UserAgentTrait
             return null;
         }
 
-        $model = Agent::find()
-            ->andWhere([
-                'name' => $agentName,
-                'version' => $agentVersion,
-            ])
-            ->limit(1)
-            ->one();
+        // Find with Double-checked locking pattern
+        $model = self::findAgent($agentName, $agentVersion);
         if (!$model) {
             $lock = CriticalSection::lock(Agent::class, 60);
             try {
-                $model = Yii::createObject([
-                    'class' => Agent::class,
-                    'name' => $agentName,
-                    'version' => $agentVersion,
-                ]);
+                $model = self::findAgent($agentName, $agentVersion);
+                if (!$model) {
+                    $model = Yii::createObject([
+                        'class' => Agent::class,
+                        'name' => $agentName,
+                        'version' => $agentVersion,
+                    ]);
 
-                if (!$model->save()) {
-                    return null;
+                    if (!$model->save()) {
+                        return null;
+                    }
                 }
             } finally {
                 unset($lock);
@@ -48,5 +46,16 @@ trait UserAgentTrait
         }
 
         return (int)$model->id;
+    }
+
+    private static function findAgent(string $agentName, string $agentVersion): ?Agent
+    {
+        return Agent::find()
+            ->andWhere([
+                'name' => $agentName,
+                'version' => $agentVersion,
+            ])
+            ->limit(1)
+            ->one();
     }
 }
