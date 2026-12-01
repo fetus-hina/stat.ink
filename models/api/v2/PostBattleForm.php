@@ -104,7 +104,7 @@ use const JSON_UNESCAPED_UNICODE;
  */
 class PostBattleForm extends Model
 {
-    public const SAME_BATTLE_THRESHOLD_TIME = 86400;
+    public const int SAME_BATTLE_THRESHOLD_TIME = 86400;
 
     /**
      * @var mixed
@@ -508,7 +508,7 @@ class PostBattleForm extends Model
     /**
      * Attributes that take an array; every other attribute takes a scalar (or an uploaded file)
      */
-    private const ARRAY_ATTRIBUTES = [
+    private const array ARRAY_ATTRIBUTES = [
         'agent_variables',
         'death_reasons',
         'events',

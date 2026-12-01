@@ -62,7 +62,7 @@ use function trim;
  */
 class WeaponCompareForm extends Model
 {
-    public const NUMBER = 20;
+    public const int NUMBER = 20;
 
     /**
      * @var array<string, mixed>

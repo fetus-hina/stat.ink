@@ -51,8 +51,8 @@ use const PNG_ALL_FILTERS;
  */
 class UserIcon extends ActiveRecord
 {
-    public const ICON_WIDTH = 500;
-    public const ICON_HEIGHT = 500;
+    public const int ICON_WIDTH = 500;
+    public const int ICON_HEIGHT = 500;
 
     private ?string $mode = null;
     private ?GdImage $imageResource = null;
@@ -89,7 +89,7 @@ class UserIcon extends ActiveRecord
         if (!$in = @imagecreatefromstring($binary)) {
             throw new Exception();
         }
-        $out = imagecreatetruecolor(static::ICON_WIDTH, static::ICON_HEIGHT);
+        $out = imagecreatetruecolor(self::ICON_WIDTH, self::ICON_HEIGHT);
         $inSize = min(imagesx($in), imagesy($in));
         $inX = (int)(imagesx($in) / 2 - $inSize / 2);
         $inY = (int)(imagesy($in) / 2 - $inSize / 2);

@@ -31,9 +31,9 @@ class BattleEvents extends ActiveRecord
     #[Override]
     public function init(): void
     {
-        $this->on(static::EVENT_AFTER_FIND, $this->decodeEvents(...));
-        $this->on(static::EVENT_BEFORE_INSERT, $this->encodeEvents(...));
-        $this->on(static::EVENT_BEFORE_UPDATE, $this->encodeEvents(...));
+        $this->on(self::EVENT_AFTER_FIND, $this->decodeEvents(...));
+        $this->on(self::EVENT_BEFORE_INSERT, $this->encodeEvents(...));
+        $this->on(self::EVENT_BEFORE_UPDATE, $this->encodeEvents(...));
     }
 
     /**

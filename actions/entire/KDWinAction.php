@@ -36,7 +36,7 @@ use function usort;
  */
 class KDWinAction extends BaseAction
 {
-    public const KD_LIMIT = 16;
+    public const int KD_LIMIT = 16;
 
     #[Override]
     public function run(): string

@@ -20,7 +20,7 @@ use const STDERR;
 
 class PasswordController extends Controller
 {
-    public const PASSWORD_LENGTH = 32;
+    public const int PASSWORD_LENGTH = 32;
 
     public $defaultAction = 'generate';
 
@@ -55,7 +55,7 @@ class PasswordController extends Controller
         $randomizer = new Randomizer();
 
         while (true) {
-            $password = $randomizer->getBytesFromString($passwordChars, static::PASSWORD_LENGTH);
+            $password = $randomizer->getBytesFromString($passwordChars, self::PASSWORD_LENGTH);
 
             if (
                 preg_match('/[0-9]/', $password) &&

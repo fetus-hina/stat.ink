@@ -22,8 +22,8 @@ use const FORCE_GZIP;
 
 class CompressBehavior extends Behavior
 {
-    public const PREFIX_PLAIN = '[{';
-    public const PREFIX_GZIP = 'gz';
+    public const string PREFIX_PLAIN = '[{';
+    public const string PREFIX_GZIP = 'gz';
 
     public ?string $attribute = null;
 

@@ -36,8 +36,8 @@ use const SEEK_SET;
 
 class CsvResponseFormatter extends Component implements ResponseFormatterInterface
 {
-    public const SEPARATOR_CSV = ',';
-    public const SEPARATOR_TSV = "\t";
+    public const string SEPARATOR_CSV = ',';
+    public const string SEPARATOR_TSV = "\t";
 
     public ?string $separator = null;
     public ?string $inputCharset = null;

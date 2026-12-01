@@ -43,9 +43,9 @@ use const OPENSSL_RAW_DATA;
  */
 class User extends \yii\web\User
 {
-    public const CRYPT_KEY_BITS = 256;
-    public const CRYPT_METHOD = 'aes-256-gcm';
-    public const CRYPT_KEY_SALT_BYTES = 16;
+    public const int CRYPT_KEY_BITS = 256;
+    public const string CRYPT_METHOD = 'aes-256-gcm';
+    public const int CRYPT_KEY_SALT_BYTES = 16;
 
     public ?string $identityFixedKey = null;
 

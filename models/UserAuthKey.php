@@ -39,7 +39,7 @@ use function time;
  */
 class UserAuthKey extends ActiveRecord
 {
-    public const VALID_PERIOD = 30 * 86400;
+    public const int VALID_PERIOD = 30 * 86400;
 
     public ?string $auth_key_raw = null;
 
@@ -67,7 +67,7 @@ class UserAuthKey extends ActiveRecord
             [
                 'class' => AttributeBehavior::class,
                 'attributes' => [
-                    static::EVENT_BEFORE_VALIDATE => 'expires_at',
+                    self::EVENT_BEFORE_VALIDATE => 'expires_at',
                 ],
                 'value' => fn ($event): string => new DateTimeImmutable()
                         ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
