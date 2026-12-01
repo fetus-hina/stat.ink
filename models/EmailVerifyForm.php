@@ -20,6 +20,18 @@ use function is_string;
  */
 class EmailVerifyForm extends Model
 {
+    /**
+     * Session key for the verification codes issued by EditEmailAction
+     *
+     * Value: [email => ['code' => string, 'time' => int]]
+     */
+    public const string SESSION_KEY = 'email-verify';
+
+    /**
+     * Maximum number of verification codes kept in the session (oldest first out)
+     */
+    public const int SESSION_MAX_ENTRIES = 10;
+
     /** @var string|array<mixed>|null */
     public $email;
     /** @var string|array<mixed>|null */

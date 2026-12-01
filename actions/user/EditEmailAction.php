@@ -18,7 +18,7 @@ use app\models\EmailVerifyForm;
 use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction;
 
-use function count;
+use function array_slice;
 use function is_array;
 use function time;
 
@@ -44,7 +44,9 @@ class EditEmailAction extends ViewAction
 
                         $user->email = null;
                         $user->email_lang_id = null;
-                        $user->save();
+                        if (!$user->save(true, ['email', 'email_lang_id'])) {
+                            throw new ServerErrorHttpException('Could not clear the email address');
+                        }
 
                         AddressUpdatedEmailSender::sendAddressUpdatedEmail(
                             (string)$oldEmail,
@@ -62,15 +64,26 @@ class EditEmailAction extends ViewAction
 
                 // Generate verify code {{{
                 $verifyCode = AddressUpdatedEmailSender::generateVerifyCode();
-                $session = Yii::$app->session->get('email-verify');
-                if (!is_array($session) || count($session) >= 50) {
+                $session = Yii::$app->session->get(EmailVerifyForm::SESSION_KEY);
+                if (!is_array($session)) {
                     $session = [];
                 }
-                $session[TypeHelper::string($form->email)] = [
+
+                // Re-issuing for the same address moves it to the newest position
+                $email = TypeHelper::string($form->email);
+                unset($session[$email]);
+                $session[$email] = [
                     'code' => $verifyCode,
                     'time' => time(),
                 ];
-                Yii::$app->session->set('email-verify', $session);
+
+                // Keep only the newest entries (FIFO)
+                $session = array_slice(
+                    $session,
+                    -EmailVerifyForm::SESSION_MAX_ENTRIES,
+                    preserve_keys: true,
+                );
+                Yii::$app->session->set(EmailVerifyForm::SESSION_KEY, $session);
                 // }}}
 
                 // Send verify code to user's email address {{{
