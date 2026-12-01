@@ -29,6 +29,7 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 
+use function array_find;
 use function array_keys;
 use function array_map;
 use function in_array;
@@ -73,10 +74,8 @@ final class MatchingRange3Action extends Action
         $ruleKey = Yii::$app->request->get(self::PARAM_RULE_ID);
         $rule = null;
         if (is_string($ruleKey) && $ruleKey !== '') {
-            $rule = ArrayHelper::getValue(
-                ArrayHelper::index($rules, 'key'),
-                $ruleKey,
-            ) ?? throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
+            $rule = array_find($rules, fn (Rule3 $v): bool => $v->key === $ruleKey)
+                ?? throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 
         $seasons = $this->getSeasons($db);

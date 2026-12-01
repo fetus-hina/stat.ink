@@ -63,7 +63,7 @@
     "codeception/verify": "^3.4.0",
     "ergebnis/composer-normalize": "^2.59.0",
     "jp3cki/coding-standard": "^2.0.0",
-    "mspirkov/yii2-phpstan": "^0.19.0",
+    "mspirkov/yii2-phpstan": "^0.21.0",
     "nikic/php-parser": "^4.19.5 || ^5.9.0",
     "sebastian/diff": "^4.0.6 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0",
     "squizlabs/php_codesniffer": "^4.0.4",
@@ -146,6 +146,10 @@
       "cooldown": {
         "period": "3 days",
         "ignore": {
+          "mspirkov/yii2-phpstan": {
+            "constraint": "0.21.0",
+            "reason": "Adds the ArrayHelper::getValue() return type extension, which replaces the project's own extension"
+          },
           "symfony/mailer": {
             "constraint": "7.4.24 || 8.1.12",
             "reason": "Security fixes for CVE-2026-133751 and CVE-2026-133755"

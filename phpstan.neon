@@ -192,6 +192,10 @@ parameters:
   mspirkovYii2:
     enableAllRules: false
     enableValidationRules: true
+    # The assets are in node_modules and resources/.compiled, which the PHPStan job of CI
+    # neither installs nor builds
+    assetFileExistenceValidation:
+      enabled: false
     aliases:
       '@app': .
     yiiAppTypes:

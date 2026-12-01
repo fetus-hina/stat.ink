@@ -11,7 +11,6 @@ use app\actions\show\v3\stats\BadgeAction;
 use app\components\widgets\Icon;
 use app\models\SalmonKing3;
 use app\models\UserBadge3KingSalmonid;
-use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 /**
@@ -29,12 +28,12 @@ if ($order === BadgeAction::ORDER_NUMBER) {
     $kings,
     function (SalmonKing3 $a, SalmonKing3 $b) use ($badgeAdjust, $badgeKings): int {
       $aCount = array_sum([
-        (int)ArrayHelper::getValue($badgeKings, [$a->key, 'count'], 0),
-        (int)ArrayHelper::getValue($badgeAdjust, "salmon-king-{$a->key}", 0),
+        $badgeKings[$a->key]->count ?? 0,
+        $badgeAdjust["salmon-king-{$a->key}"] ?? 0,
       ]);
       $bCount = array_sum([
-        (int)ArrayHelper::getValue($badgeKings, [$b->key, 'count'], 0),
-        (int)ArrayHelper::getValue($badgeAdjust, "salmon-king-{$b->key}", 0),
+        $badgeKings[$b->key]->count ?? 0,
+        $badgeAdjust["salmon-king-{$b->key}"] ?? 0,
       ]);
 
       return $bCount <=> $aCount ?: $a->id <=> $b->id;
@@ -51,8 +50,8 @@ foreach ($kings as $king) {
     'icon' => Icon::s3BossSalmonid($king, '2em'),
     'iconFormat' => 'raw',
     'label' => Yii::t('app-salmon-boss3', $king->name),
-    'value' => ArrayHelper::getValue($badgeKings, [$king->key, 'count']),
-    'adjust' => (int)ArrayHelper::getValue($badgeAdjust, $key, 0),
+    'value' => $badgeKings[$king->key]->count ?? null,
+    'adjust' => $badgeAdjust[$key] ?? 0,
     'badgePath' => 'salmonids/' . $king->key,
     'steps' => match ($king->key) {
       'rengo' => [

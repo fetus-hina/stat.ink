@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f94b04c3522074514fe49b8a70c36340",
+    "content-hash": "420858e92e41e1b07891672079db9a54",
     "packages": [
         {
             "name": "cebe/markdown",
@@ -5714,16 +5714,16 @@
         },
         {
             "name": "mspirkov/yii2-phpstan",
-            "version": "0.19.0",
+            "version": "0.21.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mspirkov/yii2-phpstan.git",
-                "reference": "af626fdffccb4bc194bbfa474570f9b53599bca5"
+                "reference": "075d91af145b4c4b4540325c9ea3642f1a1e0a2d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mspirkov/yii2-phpstan/zipball/af626fdffccb4bc194bbfa474570f9b53599bca5",
-                "reference": "af626fdffccb4bc194bbfa474570f9b53599bca5",
+                "url": "https://api.github.com/repos/mspirkov/yii2-phpstan/zipball/075d91af145b4c4b4540325c9ea3642f1a1e0a2d",
+                "reference": "075d91af145b4c4b4540325c9ea3642f1a1e0a2d",
                 "shasum": ""
             },
             "require": {
@@ -5785,10 +5785,10 @@
             ],
             "support": {
                 "issues": "https://github.com/mspirkov/yii2-phpstan/issues",
-                "source": "https://github.com/mspirkov/yii2-phpstan/tree/0.19.0"
+                "source": "https://github.com/mspirkov/yii2-phpstan/tree/0.21.0"
             },
-            "time": "2026-11-22T17:00:27+00:00",
-            "published-time": "2026-11-22T17:03:49+00:00"
+            "time": "2026-11-30T12:34:19+00:00",
+            "published-time": "2026-11-30T12:37:09+00:00"
         },
         {
             "name": "myclabs/deep-copy",

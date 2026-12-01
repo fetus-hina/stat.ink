@@ -12,14 +12,14 @@ namespace app\tests\unit\phpstan;
 use Override;
 use PHPStan\Testing\TypeInferenceTestCase;
 
-final class ArrayHelperGetValueReturnTypeExtensionTest extends TypeInferenceTestCase
+final class YiiParamsGetValueTypeTest extends TypeInferenceTestCase
 {
     /**
      * @return iterable<mixed>
      */
     public static function dataFileAsserts(): iterable
     {
-        yield from self::gatherAssertTypes(__DIR__ . '/data/array-helper-get-value.php');
+        yield from self::gatherAssertTypes(__DIR__ . '/data/yii-params-get-value.php');
     }
 
     /**
@@ -31,13 +31,16 @@ final class ArrayHelperGetValueReturnTypeExtensionTest extends TypeInferenceTest
     }
 
     /**
+     * The whole config, since the extension works against mspirkov/yii2-phpstan, which reads the params from
+     * the application config
+     *
      * @return string[]
      */
     #[Override]
     public static function getAdditionalConfigFiles(): array
     {
         return [
-            __DIR__ . '/../../../data/phpstan/extensions.neon',
+            __DIR__ . '/../../../phpstan.neon',
         ];
     }
 }
