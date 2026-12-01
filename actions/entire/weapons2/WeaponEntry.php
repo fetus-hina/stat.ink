@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\actions\entire\weapons2;
 
+use app\actions\entire\KeyName;
+
 /**
  * The stats of a weapon, with its sub weapon, special weapon, type and category
  *

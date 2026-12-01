@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\actions\entire\weapons2;
 
+use app\actions\entire\KeyName;
+
 use function array_values;
 use function pow;
 use function strnatcasecmp;
@@ -18,7 +20,8 @@ use function usort;
  * The stats of the weapons that share a sub weapon, a special weapon, a type or a category
  *
  * The averages, rates and kill ratio are of the whole group, and are set only when the group has
- * players.
+ * players. The rates are percentages, unlike weapons\GroupStats for Splatoon, which has the same
+ * aggregation in fractions.
  */
 final class GroupStats
 {
@@ -48,7 +51,7 @@ final class GroupStats
      * Sorted by the players, win %, kills and deaths (all descending), and then by the name.
      *
      * @param list<WeaponEntry> $weapons
-     * @param int $playerCount The players of all the weapons, for the encounter rates
+     * @param int $playerCount The players of all the weapons, for the encounter rates (left null when 0)
      * @param callable(WeaponEntry): KeyName $groupOf
      * @param list<KeyName> $groups The groups to list even without players
      * @return list<self>
@@ -77,10 +80,12 @@ final class GroupStats
                 $o->avg_death = $o->sum_death / $o->count;
                 $o->avg_special = $o->sum_special / $o->count;
                 $o->wp = $o->win_count * 100 / $o->count;
-                $encounterRate = $o->count / $playerCount;
-                $o->encounter_3 = 100 * (1 - pow(1 - $encounterRate, 3));
-                $o->encounter_4 = 100 * (1 - pow(1 - $encounterRate, 4));
-                $o->encounter_r = $encounterRate * 100;
+                if ($playerCount > 0) {
+                    $encounterRate = $o->count / $playerCount;
+                    $o->encounter_3 = 100 * (1 - pow(1 - $encounterRate, 3));
+                    $o->encounter_4 = 100 * (1 - pow(1 - $encounterRate, 4));
+                    $o->encounter_r = $encounterRate * 100;
+                }
                 $o->kill_ratio = $o->sum_death == 0
                     ? ($o->sum_kill > 0 ? 99.99 : null)
                     : $o->sum_kill / $o->sum_death;

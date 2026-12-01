@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace app\actions\entire\weapons2;
+namespace app\actions\entire;
 
 /**
  * The key and the translated name of a sub weapon, a special weapon, a weapon type or a category
