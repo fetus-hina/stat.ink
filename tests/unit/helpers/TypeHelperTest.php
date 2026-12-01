@@ -49,6 +49,34 @@ class TypeHelperTest extends Unit
         $this->assertNull(TypeHelper::stringOrNull(new stdClass()));
     }
 
+    public function testStringOrEmptyCastsScalarsLikeStringCast(): void
+    {
+        $this->assertSame('abc', TypeHelper::stringOrEmpty('abc'));
+        $this->assertSame('123', TypeHelper::stringOrEmpty(123));
+        $this->assertSame('1.5', TypeHelper::stringOrEmpty(1.5));
+        $this->assertSame('1', TypeHelper::stringOrEmpty(true));
+        $this->assertSame('', TypeHelper::stringOrEmpty(false));
+        $this->assertSame('', TypeHelper::stringOrEmpty(null));
+    }
+
+    public function testStringOrEmptyCastsStringable(): void
+    {
+        $obj = new class implements Stringable {
+            public function __toString(): string
+            {
+                return 'stringable';
+            }
+        };
+        $this->assertSame('stringable', TypeHelper::stringOrEmpty($obj));
+    }
+
+    public function testStringOrEmptyReturnsEmptyForOtherValues(): void
+    {
+        $this->assertSame('', TypeHelper::stringOrEmpty([]));
+        $this->assertSame('', TypeHelper::stringOrEmpty(['x']));
+        $this->assertSame('', TypeHelper::stringOrEmpty(new stdClass()));
+    }
+
     public function testIntFromInt(): void
     {
         $this->assertSame(42, TypeHelper::int(42));

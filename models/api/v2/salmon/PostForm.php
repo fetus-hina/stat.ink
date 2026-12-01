@@ -19,6 +19,8 @@ use app\components\behaviors\AutoTrimAttributesBehavior;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\IPHelper;
+use app\components\helpers\TypeHelper;
+use app\components\validators\NotArrayValidator;
 use app\models\Agent;
 use app\models\Salmon2;
 use app\models\SalmonBoss2;
@@ -36,7 +38,9 @@ use yii\helpers\UnsetArrayValue;
 use yii\validators\NumberValidator;
 
 use function addslashes;
-use function call_user_func;
+use function array_diff;
+use function array_keys;
+use function array_values;
 use function count;
 use function gmdate;
 use function implode;
@@ -60,6 +64,13 @@ class PostForm extends Model
 
     // If non-UUID
     public const UUID_NAMESPACE_BY_FREETEXT = 'b007a6f6-cbae-11e8-aa3e-d050998473ba';
+
+    /**
+     * Attributes that are not scalar inputs
+     *
+     * is_found is an output. Giving it a rule would let the client set it.
+     */
+    private const NON_SCALAR_ATTRIBUTES = ['boss_appearances', 'waves', 'my_data', 'teammates', 'is_found'];
 
     /**
      * @var mixed
@@ -170,6 +181,10 @@ class PostForm extends Model
     public function rules()
     {
         return [
+            [
+                array_values(array_diff(array_keys($this->attributes), self::NON_SCALAR_ATTRIBUTES)),
+                NotArrayValidator::class,
+            ],
             [['uuid', 'stage', 'fail_reason', 'title', 'title_after'], 'string'],
             [['note', 'private_note', 'agent', 'agent_version'], 'string'],
             [['splatnet_number'], 'integer'],
@@ -182,8 +197,8 @@ class PostForm extends Model
             [['agent'], 'string', 'max' => 64],
             [['agent_version'], 'string', 'max' => 255],
             [['agent', 'agent_version'], 'required',
-                'when' => fn (self $model, string $attrName): bool => trim((string)$model->agent) !== '' ||
-                        trim((string)$model->agent_version) !== '',
+                'when' => fn (self $model, string $attrName): bool => trim(TypeHelper::stringOrEmpty($model->agent)) !== '' ||
+                        trim(TypeHelper::stringOrEmpty($model->agent_version)) !== '',
             ],
             [['stage'], 'exist', 'skipOnError' => true,
                 'targetClass' => SalmonMap2::class,
@@ -283,7 +298,7 @@ class PostForm extends Model
             }
 
             $model = Yii::createObject(Wave::class);
-            $model->attributes = $wave;
+            $model->attributes = is_array($wave) ? $wave : [];
             if (!$model->validate()) {
                 foreach ($model->getErrors() as $key => $errors) {
                     foreach ((array)$errors as $error) {
@@ -440,28 +455,34 @@ class PostForm extends Model
                 'user_id' => Yii::$app->user->id,
                 'uuid' => $this->getUuidFormatted(),
                 'splatnet_number' => $this->splatnet_number,
-                'stage_id' => self::findRelatedId(SalmonMap2::class, $this->stage),
+                'stage_id' => self::findRelatedId(SalmonMap2::class, TypeHelper::stringOrNull($this->stage)),
                 'clear_waves' => $this->clear_waves,
                 'fail_reason_id' => self::findRelatedId(
                     SalmonFailReason2::class,
-                    $this->fail_reason,
+                    TypeHelper::stringOrNull($this->fail_reason),
                 ),
-                'title_before_id' => self::findRelatedId(SalmonTitle2::class, $this->title),
+                'title_before_id' => self::findRelatedId(
+                    SalmonTitle2::class,
+                    TypeHelper::stringOrNull($this->title),
+                ),
                 'title_before_exp' => $this->title_exp,
-                'title_after_id' => self::findRelatedId(SalmonTitle2::class, $this->title_after),
+                'title_after_id' => self::findRelatedId(
+                    SalmonTitle2::class,
+                    TypeHelper::stringOrNull($this->title_after),
+                ),
                 'title_after_exp' => $this->title_exp_after,
                 'danger_rate' => $this->danger_rate == ''
                     ? null
-                    : sprintf('%.1f', (float)$this->danger_rate),
+                    : sprintf('%.1f', (float)TypeHelper::stringOrEmpty($this->danger_rate)),
                 'shift_period' => $this->shift_start_at == ''
                     ? null
-                    : BattleHelper::calcPeriod2((int)$this->shift_start_at),
+                    : BattleHelper::calcPeriod2((int)TypeHelper::stringOrEmpty($this->shift_start_at)),
                 'start_at' => $this->start_at == ''
                     ? null
-                    : gmdate(DateTime::ATOM, (int)$this->start_at),
+                    : gmdate(DateTime::ATOM, (int)TypeHelper::stringOrEmpty($this->start_at)),
                 'end_at' => $this->end_at == ''
                     ? null
-                    : gmdate(DateTime::ATOM, (int)$this->end_at),
+                    : gmdate(DateTime::ATOM, (int)TypeHelper::stringOrEmpty($this->end_at)),
                 'note' => $this->note,
                 'private_note' => $this->private_note,
                 'link_url' => $this->link_url,
@@ -483,13 +504,13 @@ class PostForm extends Model
     private function saveBossAppearances(Salmon2 $salmon): bool
     {
         return Yii::$app->db->transactionEx(function () use ($salmon): bool {
-            if (!$this->boss_appearances) {
+            if (!is_array($this->boss_appearances)) {
                 return true;
             }
 
             foreach ($this->boss_appearances as $key => $value) {
                 if ($value > 0) {
-                    $bossId = self::findRelatedId(SalmonBoss2::class, $key);
+                    $bossId = self::findRelatedId(SalmonBoss2::class, (string)$key);
                     if ($bossId === null) {
                         return false;
                     }
@@ -498,7 +519,7 @@ class PostForm extends Model
                         'class' => SalmonBossAppearance2::class,
                         'salmon_id' => $salmon->id,
                         'boss_id' => $bossId,
-                        'count' => (int)$value,
+                        'count' => (int)TypeHelper::stringOrEmpty($value),
                     ]);
                     if (!$model->save()) {
                         return false;
@@ -513,7 +534,7 @@ class PostForm extends Model
     private function saveWaves(Salmon2 $salmon): bool
     {
         return Yii::$app->db->transactionEx(function () use ($salmon): bool {
-            if (!$this->waves) {
+            if (!is_array($this->waves)) {
                 return true;
             }
 
@@ -524,7 +545,7 @@ class PostForm extends Model
                 }
 
                 $model = Yii::createObject(Wave::class);
-                $model->attributes = $wave;
+                $model->attributes = is_array($wave) ? $wave : [];
 
                 if (!$model->save($salmon, $i + 1)) {
                     return false;
@@ -552,9 +573,10 @@ class PostForm extends Model
                 }
             }
 
-            if ($this->teammates) {
+            $teammates = $this->teammates;
+            if (is_array($teammates)) {
                 for ($i = 0; $i < 3; ++$i) {
-                    if (!$data = $this->teammates[$i] ?? null) {
+                    if (!$data = $teammates[$i] ?? null) {
                         break;
                     }
 
@@ -579,9 +601,10 @@ class PostForm extends Model
 
     private function getUuidImpl(): Uuid
     {
-        if ($this->uuid != '') {
+        $uuidText = TypeHelper::stringOrEmpty($this->uuid);
+        if ($uuidText !== '') {
             try {
-                $uuid = Uuid::fromString($this->uuid);
+                $uuid = Uuid::fromString($uuidText);
                 switch ($uuid->getVersion()) {
                     case 1:
                     case 3:
@@ -595,10 +618,10 @@ class PostForm extends Model
             } catch (Throwable $e) {
             }
 
-            return Uuid::v5(static::UUID_NAMESPACE_BY_FREETEXT, $this->uuid);
+            return Uuid::v5(static::UUID_NAMESPACE_BY_FREETEXT, $uuidText);
         }
 
-        if ($this->splatnet_number != '') {
+        if (TypeHelper::stringOrEmpty($this->splatnet_number) !== '') {
             if ($this->my_data) {
                 if ($myData = $this->playerFormInstantiation($this->my_data, true)) {
                     if ($myData->splatnet_id) {
@@ -606,8 +629,8 @@ class PostForm extends Model
                             static::UUID_NAMESPACE_BY_PRINCIPAL_ID,
                             sprintf(
                                 '%d@%s',
-                                (int)$this->splatnet_number,
-                                $myData->splatnet_id,
+                                (int)TypeHelper::stringOrEmpty($this->splatnet_number),
+                                TypeHelper::stringOrEmpty($myData->splatnet_id),
                             ),
                         );
                     }
@@ -618,8 +641,8 @@ class PostForm extends Model
                 static::UUID_NAMESPACE_BY_SPLATNET_AND_USER_ID,
                 sprintf(
                     '%d@%d',
-                    (int)$this->splatnet_number,
-                    (int)Yii::$app->user->id,
+                    (int)TypeHelper::stringOrEmpty($this->splatnet_number),
+                    (int)TypeHelper::stringOrEmpty(Yii::$app->user->id),
                 ),
             );
         }

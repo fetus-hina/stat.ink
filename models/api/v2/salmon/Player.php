@@ -12,6 +12,8 @@ namespace app\models\api\v2\salmon;
 use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
 use app\components\helpers\ApiInputFormatter;
+use app\components\helpers\TypeHelper;
+use app\components\validators\NotArrayValidator;
 use app\models\Gender;
 use app\models\Salmon2;
 use app\models\SalmonBoss2;
@@ -29,9 +31,13 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\validators\NumberValidator;
 
+use function array_diff;
+use function array_keys;
+use function array_values;
 use function count;
 use function implode;
 use function is_array;
+use function is_string;
 use function sprintf;
 use function strtolower;
 
@@ -40,6 +46,8 @@ use const SORT_ASC;
 class Player extends Model
 {
     use OpenAPIUtil;
+
+    private const ARRAY_ATTRIBUTES = ['special_uses', 'weapons', 'boss_kills'];
 
     /**
      * @var mixed
@@ -104,6 +112,10 @@ class Player extends Model
     public function rules()
     {
         return [
+            [
+                array_values(array_diff(array_keys($this->attributes), self::ARRAY_ATTRIBUTES)),
+                NotArrayValidator::class,
+            ],
             [['is_me'], 'required'],
             [['splatnet_id'], 'string', 'max' => 16],
             [['name'], 'string', 'max' => 10],
@@ -207,6 +219,11 @@ class Player extends Model
             $value = $this->weapons[$i] ?? null;
             if ($value === '' || $value === null) {
                 break;
+            }
+
+            if (!is_string($value)) {
+                $this->addError('weapons', "[{$i}] must be a key-string.");
+                continue;
             }
 
             $model = SalmonMainWeapon2::findOne(['key' => $value]);
@@ -313,14 +330,15 @@ class Player extends Model
 
     protected function saveSpecialUses(SalmonPlayer2 $player): bool
     {
-        if (!$this->special_uses) {
+        $specialUses = $this->special_uses;
+        if (!is_array($specialUses) || !$specialUses) {
             return true;
         }
 
-        return Yii::$app->db->transactionEx(function () use ($player): bool {
+        return Yii::$app->db->transactionEx(function () use ($player, $specialUses): bool {
             $fmt = Yii::createObject(['class' => ApiInputFormatter::class]);
             for ($i = 0; $i < 3; ++$i) {
-                $data = $this->special_uses[$i] ?? null;
+                $data = $specialUses[$i] ?? null;
                 if ($data === null) {
                     break;
                 }
@@ -342,14 +360,15 @@ class Player extends Model
 
     protected function saveWeapons(SalmonPlayer2 $player): bool
     {
-        if (!$this->weapons) {
+        $weapons = $this->weapons;
+        if (!is_array($weapons) || !$weapons) {
             return true;
         }
 
-        return Yii::$app->db->transactionEx(function () use ($player): bool {
+        return Yii::$app->db->transactionEx(function () use ($player, $weapons): bool {
             $fmt = Yii::createObject(['class' => ApiInputFormatter::class]);
             for ($i = 0; $i < 3; ++$i) {
-                $data = $this->weapons[$i] ?? null;
+                $data = $weapons[$i] ?? null;
                 if ($data === null) {
                     break;
                 }
@@ -371,13 +390,14 @@ class Player extends Model
 
     protected function saveBossKills(SalmonPlayer2 $player): bool
     {
-        if (!$this->boss_kills) {
+        $bossKills = $this->boss_kills;
+        if (!is_array($bossKills) || !$bossKills) {
             return true;
         }
 
-        return Yii::$app->db->transactionEx(function () use ($player): bool {
+        return Yii::$app->db->transactionEx(function () use ($player, $bossKills): bool {
             $fmt = Yii::createObject(['class' => ApiInputFormatter::class]);
-            foreach ($this->boss_kills as $bossKey => $count) {
+            foreach ($bossKills as $bossKey => $count) {
                 if ($count < 1) {
                     continue;
                 }
@@ -386,7 +406,7 @@ class Player extends Model
                     'class' => SalmonPlayerBossKill2::class,
                     'player_id' => $player->id,
                     'boss_id' => $fmt->asKeyId($bossKey, SalmonBoss2::class),
-                    'count' => (int)$count,
+                    'count' => (int)TypeHelper::stringOrNull($count),
                 ]);
                 if (!$model->save()) {
                     return false;

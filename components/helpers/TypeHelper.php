@@ -48,6 +48,14 @@ final class TypeHelper
         return is_scalar($value) || $value instanceof Stringable ? (string)$value : null;
     }
 
+    /**
+     * Returns (string)$value for a scalar, Stringable or null, and '' otherwise
+     */
+    public static function stringOrEmpty(mixed $value): string
+    {
+        return self::stringOrNull($value) ?? '';
+    }
+
     public static function int(mixed $value): int
     {
         $value = self::intOrNull($value);
