@@ -8,6 +8,8 @@
 namespace app\models\api\v2;
 
 use app\components\behaviors\SplatnetNumberBehavior;
+use app\components\helpers\TypeHelper;
+use app\components\validators\NotArrayValidator;
 use app\models\Ability2;
 use app\models\Gear2;
 use app\models\GearType;
@@ -16,6 +18,7 @@ use yii\db\Query;
 
 use function count;
 use function is_array;
+use function is_scalar;
 use function sprintf;
 
 abstract class BaseGearForm extends Model
@@ -55,6 +58,7 @@ abstract class BaseGearForm extends Model
     public function rules()
     {
         return [
+            [['gear', 'primary_ability'], NotArrayValidator::class],
             [['gear'], 'exist',
                 'targetClass' => Gear2::class,
                 'targetAttribute' => 'key',
@@ -107,6 +111,11 @@ abstract class BaseGearForm extends Model
             return;
         }
         foreach ($values as $i => $value) {
+            if ($value !== null && !is_scalar($value)) {
+                $this->addError($attribute, "[{$i}] must be a key-string.");
+                continue;
+            }
+
             $value = (string)$value;
             if ($value == '') {
                 continue;
@@ -125,7 +134,7 @@ abstract class BaseGearForm extends Model
         if ($this->gearModel === false) {
             $this->gearModel = $this->gear == ''
                 ? null
-                : Gear2::findOne(['key' => (string)$this->gear]);
+                : Gear2::findOne(['key' => TypeHelper::stringOrNull($this->gear) ?? '']);
         }
         return $this->gearModel;
     }
