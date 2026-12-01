@@ -7,6 +7,6 @@ parameters:
 
 services:
   -
-    class: app\components\phpstan\ArrayHelperGetValueReturnTypeExtension
+    class: app\components\phpstan\YiiParamsGetValueReturnTypeExtension
     tags:
       - phpstan.broker.dynamicStaticMethodReturnTypeExtension

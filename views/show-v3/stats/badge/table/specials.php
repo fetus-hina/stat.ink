@@ -11,7 +11,6 @@ use app\actions\show\v3\stats\BadgeAction;
 use app\components\widgets\Icon;
 use app\models\Special3;
 use app\models\UserBadge3Special;
-use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 /**
@@ -29,12 +28,12 @@ if ($order === BadgeAction::ORDER_NUMBER) {
     $specials,
     function (Special3 $a, Special3 $b) use ($badgeAdjust, $badgeSpecials): int {
       $aCount = array_sum([
-        (int)ArrayHelper::getValue($badgeSpecials, [$a->key, 'count'], 0),
-        (int)ArrayHelper::getValue($badgeAdjust, "special-{$a->key}", 0),
+        $badgeSpecials[$a->key]->count ?? 0,
+        $badgeAdjust["special-{$a->key}"] ?? 0,
       ]);
       $bCount = array_sum([
-        (int)ArrayHelper::getValue($badgeSpecials, [$b->key, 'count'], 0),
-        (int)ArrayHelper::getValue($badgeAdjust, "special-{$b->key}", 0),
+        $badgeSpecials[$b->key]->count ?? 0,
+        $badgeAdjust["special-{$b->key}"] ?? 0,
       ]);
 
       return $bCount <=> $aCount ?: $a->rank <=> $b->rank;
@@ -51,8 +50,8 @@ foreach ($specials as $special) {
     'iconFormat' => 'raw',
     'icon' => Icon::s3Special($special, '2em'),
     'label' => Yii::t('app-special3', $special->name),
-    'value' => ArrayHelper::getValue($badgeSpecials, [$special->key, 'count']),
-    'adjust' => (int)ArrayHelper::getValue($badgeAdjust, $key, 0),
+    'value' => $badgeSpecials[$special->key]->count ?? null,
+    'adjust' => $badgeAdjust[$key] ?? 0,
     'badgePath' => 'specials/' . $special->key,
     'steps' => [
       [   0,   30, 0, 1],

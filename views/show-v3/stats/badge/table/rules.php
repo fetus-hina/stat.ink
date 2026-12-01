@@ -13,7 +13,6 @@ use app\models\Rule3;
 use app\models\TricolorRole3;
 use app\models\UserBadge3Rule;
 use app\models\UserBadge3Tricolor;
-use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 /**
@@ -36,12 +35,12 @@ if ($order === BadgeAction::ORDER_NUMBER) {
     $rules,
     function (Rule3 $a, Rule3 $b) use ($badgeAdjust, $badgeRules): int {
       $aCount = array_sum([
-        (int)ArrayHelper::getValue($badgeRules, [$a->key, 'count'], 0),
-        (int)ArrayHelper::getValue($badgeAdjust, "rule-{$a->key}", 0),
+        $badgeRules[$a->key]->count ?? 0,
+        $badgeAdjust["rule-{$a->key}"] ?? 0,
       ]);
       $bCount = array_sum([
-        (int)ArrayHelper::getValue($badgeRules, [$b->key, 'count'], 0),
-        (int)ArrayHelper::getValue($badgeAdjust, "rule-{$b->key}", 0),
+        $badgeRules[$b->key]->count ?? 0,
+        $badgeAdjust["rule-{$b->key}"] ?? 0,
       ]);
 
       return $bCount <=> $aCount ?: $a->rank <=> $b->rank;
@@ -52,12 +51,12 @@ if ($order === BadgeAction::ORDER_NUMBER) {
     $roles,
     function (TricolorRole3 $a, TricolorRole3 $b) use ($badgeAdjust, $badgeTricolor): int {
       $aCount = array_sum([
-        (int)ArrayHelper::getValue($badgeTricolor, [$a->key, 'count'], 0),
-        (int)ArrayHelper::getValue($badgeAdjust, "rule-tricolor-{$a->key}", 0),
+        $badgeTricolor[$a->key]->count ?? 0,
+        $badgeAdjust["rule-tricolor-{$a->key}"] ?? 0,
       ]);
       $bCount = array_sum([
-        (int)ArrayHelper::getValue($badgeTricolor, [$b->key, 'count'], 0),
-        (int)ArrayHelper::getValue($badgeAdjust, "rule-tricolor-{$b->key}", 0),
+        $badgeTricolor[$b->key]->count ?? 0,
+        $badgeAdjust["rule-tricolor-{$b->key}"] ?? 0,
       ]);
 
       return $bCount <=> $aCount ?: $a->id <=> $b->id;
@@ -73,8 +72,8 @@ foreach ($rules as $rule) {
     'itemKey' => $key,
     'icon' => $am->getAssetUrl($icon, "{$rule->key}.png"),
     'label' => Yii::t('app-rule3', $rule->name),
-    'value' => ArrayHelper::getValue($badgeRules, [$rule->key, 'count']),
-    'adjust' => (int)ArrayHelper::getValue($badgeAdjust, $key, 0),
+    'value' => $badgeRules[$rule->key]->count ?? null,
+    'adjust' => $badgeAdjust[$key] ?? 0,
     'badgePath' => 'rules/' . $rule->key,
     'steps' => match ($rule->key) {
       'nawabari' => [
@@ -102,8 +101,8 @@ foreach ($roles as $role) {
       Yii::t('app-rule3', 'Tricolor Turf War'),
       Yii::t('app-rule3', $role->name),
     ]),
-    'value' => ArrayHelper::getValue($badgeTricolor, [$role->key, 'count']),
-    'adjust' => (int)ArrayHelper::getValue($badgeAdjust, $key, 0),
+    'value' => $badgeTricolor[$role->key]->count ?? null,
+    'adjust' => $badgeAdjust[$key] ?? 0,
     'badgePath' => 'rules/tricolor-' . $role->key,
     'steps' => [
       [0, 1, 0, 1],

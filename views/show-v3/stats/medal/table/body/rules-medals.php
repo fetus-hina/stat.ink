@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\models\MedalCanonical3;
 use app\models\Rule3;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -27,7 +26,7 @@ use yii\web\View;
 ;
 
 foreach ($medals as $medalKey => $medal) {
-  $medalStats = ArrayHelper::getValue($stats, $medalKey);
+  $medalStats = $stats[$medalKey] ?? null;
   if (!$medalStats) {
     continue;
   }
@@ -48,7 +47,7 @@ foreach ($medals as $medalKey => $medal) {
           '',
           array_map(
             fn (string $ruleKey): string => $this->render('cell-data', [
-              'count' => (int)ArrayHelper::getValue($medalStats, $ruleKey, 0),
+              'count' => $medalStats[$ruleKey] ?? 0,
             ]),
             array_keys($rules),
           ),
