@@ -16,6 +16,15 @@ return [
         [
             'class' => FileTarget::class,
             'levels' => ['error', 'warning'],
+            'maskVars' => [
+                '_COOKIE.*',
+                '_POST.*',
+                '_SERVER.HTTP_AUTHORIZATION',
+                '_SERVER.HTTP_COOKIE',
+                '_SERVER.PHP_AUTH_PW',
+                '_SERVER.PHP_AUTH_USER',
+                '_SESSION.*',
+            ],
             'except' => array_merge(
                 array_map(
                     fn (int $httpStatus): string => sprintf('%s:%03d', HttpException::class, $httpStatus),

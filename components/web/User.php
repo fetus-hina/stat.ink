@@ -85,11 +85,7 @@ class User extends \yii\web\User
             if ($identity !== null) {
                 if (!$identity->validateAuthKey($data['authKey'])) {
                     Yii::warning(
-                        sprintf(
-                            "Invalid auth key attempted for user '%s': %s",
-                            $data['id'],
-                            $data['authKey'],
-                        ),
+                        sprintf("Invalid auth key attempted for user '%s'", $data['id']),
                         __METHOD__,
                     );
                 } else {
