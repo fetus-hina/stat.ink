@@ -7,12 +7,15 @@
 
 namespace app\models\api\v1;
 
+use app\components\helpers\TypeHelper;
+use app\components\validators\NotArrayValidator;
 use app\models\Ability;
 use app\models\Gear;
 use yii\base\Model;
 
 use function count;
 use function is_array;
+use function is_scalar;
 use function sprintf;
 
 abstract class BaseGearForm extends Model
@@ -30,6 +33,7 @@ abstract class BaseGearForm extends Model
     public function rules()
     {
         return [
+            [['gear', 'primary_ability'], NotArrayValidator::class],
             [['gear'], 'exist',
                 'targetClass' => Gear::class,
                 'targetAttribute' => 'key',
@@ -93,6 +97,11 @@ abstract class BaseGearForm extends Model
             return;
         }
         foreach ($values as $i => $value) {
+            if ($value !== null && !is_scalar($value)) {
+                $this->addError($attribute, "[{$i}] must be a key-string.");
+                continue;
+            }
+
             $value = (string)$value;
             if ($value == '') {
                 continue;
@@ -111,7 +120,7 @@ abstract class BaseGearForm extends Model
         if ($this->gearModel === false) {
             $this->gearModel = $this->gear == ''
                 ? null
-                : Gear::findOne(['key' => (string)$this->gear]);
+                : Gear::findOne(['key' => TypeHelper::stringOrEmpty($this->gear)]);
         }
         return $this->gearModel;
     }
