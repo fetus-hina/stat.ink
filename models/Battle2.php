@@ -222,7 +222,11 @@ use const SORT_STRING;
  * @property-read int|null $inked
  * @property-read Battle2Splatnet|null $splatnetJson
  * @property-read int|null $elapsedTime
+ * @property-read int|null $assist
+ * @property-read array<string, mixed> $extraData
  * @property-read bool $isGachi
+ * @property-read bool $isNawabari
+ * @property-read string|null $privateRoomId
  * @property-read bool $isMeaningful
  * @property-read static|null $nextBattle
  * @property-read static|null $previousBattle

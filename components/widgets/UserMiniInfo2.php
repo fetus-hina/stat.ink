@@ -326,7 +326,7 @@ class UserMiniInfo2 extends Widget
                         ],
                         [
                             'label' => Yii::t('app-results', 'Kill Ratio'),
-                            'value' => function ($model) use ($fmt): string {
+                            'value' => function (UserStat2 $model) use ($fmt): string {
                                 if ($model->turf_have_kill_death < 1) {
                                     return Yii::t('app', 'N/A');
                                 }
@@ -362,7 +362,7 @@ class UserMiniInfo2 extends Widget
                         ],
                         [
                             'label' => Yii::t('app-results', 'Avg Inked'),
-                            'value' => fn ($model): string => $model->turf_have_inked < 1
+                            'value' => fn (UserStat2 $model): string => $model->turf_have_inked < 1
                                     ? Yii::t('app', 'N/A')
                                     : $fmt->asDecimal(
                                         $model->turf_total_inked / $model->turf_have_inked,
@@ -371,7 +371,7 @@ class UserMiniInfo2 extends Widget
                         ],
                         [
                             'label' => Yii::t('app-results', 'Max Inked'),
-                            'value' => fn ($model): string => $model->turf_have_inked < 1
+                            'value' => fn (UserStat2 $model): string => $model->turf_have_inked < 1
                                     ? Yii::t('app', 'N/A')
                                     : $fmt->asInteger($model->turf_max_inked),
                         ],

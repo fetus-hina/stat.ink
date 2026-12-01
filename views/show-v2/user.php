@@ -218,7 +218,7 @@ if ($user->twitter != '') {
           [
             // button {{{
             'format' => 'raw',
-            'value' => function ($model): string {
+            'value' => function (Battle2 $model): string {
               return trim(implode(' ', [
                 Html::a(
                   Yii::t('app', 'Detail'),
@@ -251,13 +251,13 @@ if ($user->twitter != '') {
             'label' => Yii::t('app', 'Lobby'),
             'headerOptions' => ['class' => 'cell-lobby'],
             'contentOptions' => ['class' => 'cell-lobby'],
-            'value' => function ($model) {
+            'value' => function (Battle2 $model) {
               switch ($model->mode->key ?? '') {
                 default:
                   return '?';
 
                 case 'regular':
-                  return Yii::t('app-rule2', $model->mode->name);
+                  return Yii::t('app-rule2', $model->mode->name ?? '');
 
                 case 'fest':
                   switch ($model->lobby->key ?? '') {
@@ -308,7 +308,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-room cell-room-id'],
             'contentOptions' => ['class' => 'cell-room cell-room-id text-center'],
             'format' => 'raw',
-            'value' => function ($model): ?string {
+            'value' => function (Battle2 $model): ?string {
               if (!$model->lobby || $model->lobby->key !== 'private') {
                 return null;
               }
@@ -337,7 +337,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-room cell-room-team'],
             'contentOptions' => ['class' => 'cell-room cell-room-team text-center'],
             'format' => 'raw',
-            'value' => function ($model): ?string {
+            'value' => function (Battle2 $model): ?string {
               if (!$model->lobby || $model->lobby->key !== 'private') {
                 return null;
               }
@@ -385,7 +385,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-rule-short'],
             'contentOptions' => ['class' => 'cell-rule-short'],
             'format' => 'raw',
-            'value' => function ($model): string {
+            'value' => function (Battle2 $model): string {
               return Html::tag(
                 'span',
                 Html::encode(Yii::t('app-rule2', $model->rule->short_name ?? '?')),
@@ -403,7 +403,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-special-battle'],
             'contentOptions' => ['class' => 'cell-special-battle'],
             'format' => 'raw',
-            'value' => function ($model): ?string {
+            'value' => function (Battle2 $model): ?string {
               if (!$model->special_battle_id || !$model->specialBattle) {
                 return null;
               }
@@ -429,7 +429,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-map-short'],
             'contentOptions' => ['class' => 'cell-map-short'],
             'format' => 'raw',
-            'value' => function ($model): string {
+            'value' => function (Battle2 $model): string {
               return Html::tag(
                 'span',
                 Html::encode(Yii::t('app-map2', $model->map->short_name ?? '?')),
@@ -447,7 +447,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-main-weapon'],
             'contentOptions' => ['class' => 'cell-main-weapon'],
             'format' => 'raw',
-            'value' => function ($model): string {
+            'value' => function (Battle2 $model): string {
               $title = implode(' / ', [
                 implode(' ', [
                   Yii::t('app', 'Sub:'),
@@ -472,7 +472,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-main-weapon-short'],
             'contentOptions' => ['class' => 'cell-main-weapon-short'],
             'format' => 'raw',
-            'value' => function ($model): string {
+            'value' => function (Battle2 $model): string {
               $title = implode(' / ', [
                 Yii::t('app-weapon2', $model->weapon->name ?? '?'),
                 implode(' ', [
@@ -503,7 +503,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-freshness'],
             'contentOptions' => ['class' => 'cell-freshness nobr'],
             'format' => 'raw',
-            'value' => function ($model): ?string {
+            'value' => function (Battle2 $model): ?string {
               if ($model->freshness === null) {
                 return null;
               }
@@ -555,12 +555,13 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-team-icon'],
             'contentOptions' => ['class' => 'cell-team-icon text-center'],
             'format' => 'raw',
-            'value' => function ($model): ?string {
-              return trim((string)$model->my_team_id) === ''
+            'value' => function (Battle2 $model): ?string {
+              $icon = $model->myTeamIcon;
+              return $icon === null
                 ? null
                 : Html::a(
                   Html::img(
-                    $model->myTeamIcon,
+                    $icon,
                     [
                       'title' => $model->my_team_id,
                       'class' => 'auto-tooltip',
@@ -586,7 +587,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-team-id'],
             'contentOptions' => ['class' => 'cell-team-id'],
             'format' => 'raw',
-            'value' => function ($model): ?string {
+            'value' => function (Battle2 $model): ?string {
               return trim((string)$model->my_team_id) === ''
                 ? null
                 : Html::a(
@@ -606,7 +607,7 @@ if ($user->twitter != '') {
             'label' => Yii::t('app', 'Rank'),
             'headerOptions' => ['class' => 'cell-rank'],
             'contentOptions' => ['class' => 'cell-rank'],
-            'value' => function ($model): ?string {
+            'value' => function (Battle2 $model): ?string {
               if (!$rank = $model->rank) {
                 return null;
               }
@@ -626,7 +627,7 @@ if ($user->twitter != '') {
             'label' => Yii::t('app', 'X Power'),
             'headerOptions' => ['class' => 'cell-x-power'],
             'contentOptions' => ['class' => 'cell-x-power'],
-            'value' => function ($model): ?string {
+            'value' => function (Battle2 $model): ?string {
               $rank = $model->rank;
               if ($rank && $rank->key === 'x' && $model->x_power !== null) {
                 return Yii::$app->formatter->asPower($model->x_power);
@@ -641,7 +642,7 @@ if ($user->twitter != '') {
             'label' => Yii::t('app', 'Rank (After)'),
             'headerOptions' => ['class' => 'cell-rank-after'],
             'contentOptions' => ['class' => 'cell-rank-after'],
-            'value' => function ($model): ?string {
+            'value' => function (Battle2 $model): ?string {
               if (!$rank = $model->rankAfter) {
                 return null;
               }
@@ -661,7 +662,7 @@ if ($user->twitter != '') {
             'label' => Yii::t('app', 'X Power (after)'),
             'headerOptions' => ['class' => 'cell-x-power'],
             'contentOptions' => ['class' => 'cell-x-power'],
-            'value' => function ($model): ?string {
+            'value' => function (Battle2 $model): ?string {
               $rank = $model->rankAfter;
               if ($rank && $rank->key === 'x' && $model->x_power_after !== null) {
                 return Yii::$app->formatter->asPower($model->x_power_after);
@@ -677,7 +678,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-gachi-power'],
             'contentOptions' => ['class' => 'cell-gachi-power text-right'],
             'format' => 'integer',
-            'value' => function ($model): ?int {
+            'value' => function (Battle2 $model): ?int {
               if ($model->estimate_gachi_power < 1) {
                 return null;
               }
@@ -690,7 +691,7 @@ if ($user->twitter != '') {
             'label' => Yii::t('app', 'League Power'),
             'headerOptions' => ['class' => 'cell-league-power'],
             'contentOptions' => ['class' => 'cell-league-power text-right'],
-            'value' => function ($model): ?string {
+            'value' => function (Battle2 $model): ?string {
               if ($model->league_point < 1) {
                 return null;
               }
@@ -703,7 +704,7 @@ if ($user->twitter != '') {
             'label' => Yii::t('app-battle', 'Splatfest Title'),
             'headerOptions' => ['class' => 'cell-fest-title'],
             'contentOptions' => ['class' => 'cell-fest-title'],
-            'value' => function ($model): ?string {
+            'value' => function (Battle2 $model): ?string {
               if (!$model->festTitle) {
                 return null;
               }
@@ -722,7 +723,7 @@ if ($user->twitter != '') {
             'label' => Yii::t('app-show-v2', 'Splatfest Title (After)'),
             'headerOptions' => ['class' => 'cell-fest-title-after'],
             'contentOptions' => ['class' => 'cell-fest-title-after'],
-            'value' => function ($model): ?string {
+            'value' => function (Battle2 $model): ?string {
               if (!$model->festTitleAfter) {
                 return null;
               }
@@ -762,7 +763,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-judge'],
             'contentOptions' => ['class' => 'cell-judge'],
             'format' => 'raw',
-            'value' => function ($model): string {
+            'value' => function (Battle2 $model): string {
               return $this->render('_battle_judge', ['model' => $model]);
             },
             // }}}
@@ -773,7 +774,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-result'],
             'contentOptions' => ['class' => 'cell-result'],
             'format' => 'raw',
-            'value' => function ($model): string {
+            'value' => function (Battle2 $model): string {
               $parts = [
                 ($model->is_win === null)
                   ? Html::encode('?')
@@ -806,15 +807,15 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-kd'],
             'contentOptions' => ['class' => 'cell-kd nobr'],
             'format' => 'raw',
-            'value' => function ($model): string {
+            'value' => function (Battle2 $model): string {
               return implode(' ', [
                 Html::tag(
                   'span', 
                   $model->kill === null
                     ? Html::encode('?')
                     : ($model->death !== null && $model->kill >= $model->death
-                      ? Html::tag('strong', Html::encode($model->kill))
-                      : Html::encode($model->kill)
+                      ? Html::tag('strong', Html::encode((string)$model->kill))
+                      : Html::encode((string)$model->kill)
                     ),
                   ['class' => 'kill']
                 ),
@@ -824,8 +825,8 @@ if ($user->twitter != '') {
                   $model->death === null
                     ? Html::encode('?')
                     : ($model->kill !== null && $model->kill <= $model->death
-                      ? Html::tag('strong', Html::encode($model->death))
-                      : Html::encode($model->death)
+                      ? Html::tag('strong', Html::encode((string)$model->death))
+                      : Html::encode((string)$model->death)
                     ),
                   ['class' => 'death']
                 ),
@@ -852,7 +853,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-kill-min'],
             'contentOptions' => ['class' => 'cell-kill-min text-right'],
             'format' => 'raw',
-            'value' => function ($model): ?string {
+            'value' => function (Battle2 $model): ?string {
               $kill = $model->kill ?? null;
               $time = $model->elapsedTime ?? null;
               if ($kill === null || $time === null || $time < 1) {
@@ -871,7 +872,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-death-min'],
             'contentOptions' => ['class' => 'cell-death-min text-right'],
             'format' => 'raw',
-            'value' => function ($model): ?string {
+            'value' => function (Battle2 $model): ?string {
               $death = $model->death ?? null;
               $time = $model->elapsedTime ?? null;
               if ($death === null || $time === null || $time < 1) {
@@ -920,7 +921,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-specials-min'],
             'contentOptions' => ['class' => 'cell-specials-min text-right'],
             'format' => ['decimal', 3],
-            'value' => function ($model): ?float {
+            'value' => function (Battle2 $model): ?float {
               $specials = $model->special ?? null;
               $time = $model->elapsedTime ?? null;
               return ($specials === null || $time === null || $time < 1)
@@ -944,7 +945,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-inked-min'],
             'contentOptions' => ['class' => 'cell-inked-min text-right'],
             'format' => ['decimal', 1],
-            'value' => function ($model): ?float {
+            'value' => function (Battle2 $model): ?float {
               $inked = $model->inked ?? null;
               $time = $model->elapsedTime ?? null;
               return ($inked === null || $time === null || $time < 1)

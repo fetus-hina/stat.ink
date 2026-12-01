@@ -5,6 +5,7 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+use app\components\ability\effect\Base as AbilityEffect;
 use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use yii\helpers\ArrayHelper;
@@ -70,7 +71,7 @@ $percent = function ($value, $number = 1) use ($f) : string {
     ],
     [
       'label' => Yii::t('app-gearstat', 'Ink Recovery'),
-      'value' => function ($effects) use ($f) {
+      'value' => function (AbilityEffect $effects) use ($f) {
         $sec = $effects->inkRecoverySec;
         if ($sec === null) {
           return '';
@@ -87,7 +88,7 @@ $percent = function ($value, $number = 1) use ($f) : string {
     ],
     [
       'label' => Yii::t('app-gearstat', 'Swim Speed'),
-      'value' => function ($effects) use ($f, $battle) {
+      'value' => function (AbilityEffect $effects) use ($f, $battle) {
         $pct = $effects->swimSpeedPct;
         if ($pct === null) {
           return '';
@@ -102,7 +103,7 @@ $percent = function ($value, $number = 1) use ($f) : string {
     ],
     [
       'label' => Yii::t('app-gearstat', 'Special Charge'),
-      'value' => function ($effects) use ($f, $battle) {
+      'value' => function (AbilityEffect $effects) use ($f, $battle) {
         $value = $effects->specialChargePoint;
         if ($value === null) {
           return '';
@@ -117,7 +118,7 @@ $percent = function ($value, $number = 1) use ($f) : string {
     ],
     [
       'label' => Yii::t('app-gearstat', 'Special Duration'),
-      'value' => function ($effects) use ($f, $battle) {
+      'value' => function (AbilityEffect $effects) use ($f, $battle) {
         $value = $effects->specialDurationSec;
         if ($value === null) {
           return '';
@@ -142,7 +143,7 @@ $percent = function ($value, $number = 1) use ($f) : string {
     ],
     [
       'label' => Yii::t('app-gearstat', 'Special Save'),
-      'value' => function ($effects) use ($f, $battle) {
+      'value' => function (AbilityEffect $effects) use ($f, $battle) {
         $value = $effects->specialLossPct;
         if ($value === null) {
           return '';
@@ -168,7 +169,7 @@ $percent = function ($value, $number = 1) use ($f) : string {
     [
       'label' => Yii::t('app-gearstat', 'Jump'),
       'format' => 'raw',
-      'value' => function ($effects) use ($f) {
+      'value' => function (AbilityEffect $effects) use ($f) {
         $values = $effects->superJumpSecs;
         if ($values === null) {
           return '';

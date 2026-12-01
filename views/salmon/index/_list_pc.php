@@ -239,7 +239,7 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-golden-total-wave'],
       'contentOptions' => ['class' => 'cell-golden-total-wave'],
       'format' => 'raw',
-      'value' => function ($model): ?string {
+      'value' => function (Salmon2 $model): ?string {
         $waves = $model->teamTotalGoldenEggsPerWave;
         if ($waves === null) {
           return null;
@@ -328,7 +328,7 @@ SalmonWorkListAsset::register($this);
       'encodeLabel' => false,
       'headerOptions' => ['class' => 'cell-power-total-wave'],
       'contentOptions' => ['class' => 'cell-power-total-wave'],
-      'value' => function ($model): ?string {
+      'value' => function (Salmon2 $model): ?string {
         $waves = $model->teamTotalPowerEggsPerWave;
         if ($waves === null) {
           return null;

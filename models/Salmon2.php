@@ -88,6 +88,8 @@ use const SORT_DESC;
  * @property-read bool $isEditable
  * @property-read SalmonPlayer2|null $myData
  * @property-read list<int>|null $quota
+ * @property-read array<int, stdClass|null>|null $teamTotalGoldenEggsPerWave
+ * @property-read array<int, int|null>|null $teamTotalPowerEggsPerWave
  */
 class Salmon2 extends ActiveRecord
 {
