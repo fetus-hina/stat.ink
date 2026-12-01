@@ -7,6 +7,9 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\weapons2\GroupStats;
+use app\actions\entire\weapons2\RuleStats;
+use app\actions\entire\weapons2\WeaponEntry;
 use app\assets\EntireWeaponsAsset;
 use app\assets\InlineListAsset;
 use app\assets\Spl2WeaponAsset;
@@ -34,8 +37,8 @@ use yii\web\View;
 /**
  * @var EntireWeapon2Form $form
  * @var View $this
- * @var array<int, array<string, mixed>> $uses
- * @var stdClass[] $entire
+ * @var list<array<string, mixed>> $uses
+ * @var list<RuleStats> $entire
  */
 
 TableResponsiveForceAsset::register($this);
@@ -98,7 +101,7 @@ EntireWeaponsAsset::register($this);
 <?php InlineListAsset::register($this) ?>
   <nav>
     <ul class="inline-list mb-3"><?= implode('', array_map(
-      function (stdClass $rule): string {
+      function (RuleStats $rule): string {
         return Html::tag(
           'li',
           Html::a(
@@ -109,7 +112,7 @@ EntireWeaponsAsset::register($this);
       },
       array_filter(
         $entire,
-        function (stdClass $rule): bool {
+        function (RuleStats $rule): bool {
           return $rule->data->player_count > 0;
         }
       )
@@ -234,7 +237,7 @@ $systematicError = (function () use ($rule): ?float {
   </p>
 <?php
 $maxWP = max(0.0, ...array_map(
-  function ($model) : float {
+  function (WeaponEntry $model) : float {
     return (float)$model->wp;
   },
   $rule->data->weapons
@@ -257,13 +260,13 @@ $maxWP = max(0.0, ...array_map(
           'headerOptions' => [
             'data-sort' => 'string',
           ],
-          'contentOptions' => function ($model) : array {
+          'contentOptions' => function (WeaponEntry $model) : array {
             return [
               'data-sort-value' => $model->name,
             ];
           },
           'format' => 'raw',
-          'value' => function ($model) use ($rule) : string {
+          'value' => function (WeaponEntry $model) use ($rule) : string {
             $asset = Spl2WeaponAsset::register($this);
             return Html::a(
               implode(' ', [
@@ -291,7 +294,7 @@ $maxWP = max(0.0, ...array_map(
           ),
           'encodeLabel' => false,
           'format' => 'raw',
-          'value' => function ($model): string {
+          'value' => function (WeaponEntry $model): string {
             $asset = Spl2WeaponAsset::register($this);
             return Html::img($asset->getIconUrl('sub/' . $model->subweapon->key), [
               'class' => 'auto-tooltip',
@@ -313,7 +316,7 @@ $maxWP = max(0.0, ...array_map(
           ),
           'encodeLabel' => false,
           'format' => 'raw',
-          'value' => function ($model): string {
+          'value' => function (WeaponEntry $model): string {
             $asset = Spl2WeaponAsset::register($this);
             return Html::img($asset->getIconUrl('sp/' . $model->special->key), [
               'class' => 'auto-tooltip',
@@ -331,14 +334,14 @@ $maxWP = max(0.0, ...array_map(
           'headerOptions' => [
             'data-sort' => 'int',
           ],
-          'contentOptions' => function ($model) : array {
+          'contentOptions' => function (WeaponEntry $model) : array {
             return [
               'class' => 'text-right',
               'data-sort-value' => $model->count,
             ];
           },
           'format' => 'raw',
-          'value' => function ($weapon) use ($rule) : string {
+          'value' => function (WeaponEntry $weapon) use ($rule) : string {
             return Html::tag(
               'span',
               Html::encode(Yii::$app->formatter->asInteger($weapon->count)),
@@ -355,14 +358,14 @@ $maxWP = max(0.0, ...array_map(
           'headerOptions' => [
             'data-sort' => 'float',
           ],
-          'contentOptions' => function ($model) : array {
+          'contentOptions' => function (WeaponEntry $model) : array {
             return [
               'class' => 'text-right',
               'data-sort-value' => $model->wp,
             ];
           },
           'format' => 'raw',
-          'value' => function ($model) use ($maxWP) : string {
+          'value' => function (WeaponEntry $model) use ($maxWP) : string {
             return Html::tag(
               'div',
               Html::tag(
@@ -395,13 +398,13 @@ $maxWP = max(0.0, ...array_map(
           'headerOptions' => [
             'data-sort' => 'float',
           ],
-          'contentOptions' => function ($model) : array {
+          'contentOptions' => function (WeaponEntry $model) : array {
             return [
               'class' => 'text-right',
               'data-sort-value' => $model->avg_kill,
             ];
           },
-          'value' => function ($model) : string {
+          'value' => function (WeaponEntry $model) : string {
             return Yii::$app->formatter->asDecimal($model->avg_kill, 2);
           },
           // }}}
@@ -411,13 +414,13 @@ $maxWP = max(0.0, ...array_map(
           'headerOptions' => [
             'data-sort' => 'float',
           ],
-          'contentOptions' => function ($model) : array {
+          'contentOptions' => function (WeaponEntry $model) : array {
             return [
               'class' => 'text-right',
               'data-sort-value' => $model->avg_death,
             ];
           },
-          'value' => function ($model) : string {
+          'value' => function (WeaponEntry $model) : string {
             return Yii::$app->formatter->asDecimal($model->avg_death, 2);
           },
           // }}}
@@ -427,14 +430,14 @@ $maxWP = max(0.0, ...array_map(
           'headerOptions' => [
             'data-sort' => 'float',
           ],
-          'contentOptions' => function ($model): array {
+          'contentOptions' => function (WeaponEntry $model): array {
             return [
               'class' => 'text-right',
               'data-sort-value' => $model->kill_ratio,
             ];
           },
           'format' => 'raw',
-          'value' => function ($model): string {
+          'value' => function (WeaponEntry $model): string {
             if ($model->kill_ratio === null) {
               return '';
             }
@@ -453,13 +456,13 @@ $maxWP = max(0.0, ...array_map(
           'headerOptions' => [
             'data-sort' => 'float',
           ],
-          'contentOptions' => function ($model) : array {
+          'contentOptions' => function (WeaponEntry $model) : array {
             return [
               'class' => 'text-right',
               'data-sort-value' => $model->kill_per_min,
             ];
           },
-          'value' => function ($model) : string {
+          'value' => function (WeaponEntry $model) : string {
             return Yii::$app->formatter->asDecimal($model->kill_per_min, 3);
           },
           // }}}
@@ -469,13 +472,13 @@ $maxWP = max(0.0, ...array_map(
           'headerOptions' => [
             'data-sort' => 'float',
           ],
-          'contentOptions' => function ($model) : array {
+          'contentOptions' => function (WeaponEntry $model) : array {
             return [
               'class' => 'text-right',
               'data-sort-value' => $model->death_per_min,
             ];
           },
-          'value' => function ($model) : string {
+          'value' => function (WeaponEntry $model) : string {
             return Yii::$app->formatter->asDecimal($model->death_per_min, 3);
           },
           // }}}
@@ -485,13 +488,13 @@ $maxWP = max(0.0, ...array_map(
           'headerOptions' => [
             'data-sort' => 'float',
           ],
-          'contentOptions' => function ($model) : array {
+          'contentOptions' => function (WeaponEntry $model) : array {
             return [
               'class' => 'text-right',
               'data-sort-value' => $model->avg_special,
             ];
           },
-          'value' => function ($model) : string {
+          'value' => function (WeaponEntry $model) : string {
             return Yii::$app->formatter->asDecimal($model->avg_special, 2);
           },
           // }}}
@@ -501,13 +504,13 @@ $maxWP = max(0.0, ...array_map(
           'headerOptions' => [
             'data-sort' => 'float',
           ],
-          'contentOptions' => function ($model) : array {
+          'contentOptions' => function (WeaponEntry $model) : array {
             return [
               'class' => 'text-right',
               'data-sort-value' => $model->special_per_min,
             ];
           },
-          'value' => function ($model) : string {
+          'value' => function (WeaponEntry $model) : string {
             return Yii::$app->formatter->asDecimal($model->special_per_min, 3);
           },
           // }}}
@@ -517,13 +520,13 @@ $maxWP = max(0.0, ...array_map(
           'headerOptions' => [
             'data-sort' => 'float',
           ],
-          'contentOptions' => function ($model) : array {
+          'contentOptions' => function (WeaponEntry $model) : array {
             return [
               'class' => 'text-right',
               'data-sort-value' => $model->avg_inked,
             ];
           },
-          'value' => function ($model) : string {
+          'value' => function (WeaponEntry $model) : string {
             return Yii::$app->formatter->asDecimal($model->avg_inked, 1);
           },
           // }}}
@@ -533,13 +536,13 @@ $maxWP = max(0.0, ...array_map(
           'headerOptions' => [
             'data-sort' => 'float',
           ],
-          'contentOptions' => function ($model) : array {
+          'contentOptions' => function (WeaponEntry $model) : array {
             return [
               'class' => 'text-right',
               'data-sort-value' => $model->inked_per_min,
             ];
           },
-          'value' => function ($model) : string {
+          'value' => function (WeaponEntry $model) : string {
             return Yii::$app->formatter->asDecimal($model->inked_per_min, 2);
           },
           // }}}
@@ -552,13 +555,13 @@ $maxWP = max(0.0, ...array_map(
             'headerOptions' => [
               'data-sort' => 'float',
             ],
-            'contentOptions' => function ($model) : array {
+            'contentOptions' => function (WeaponEntry $model) : array {
               return [
                 'class' => 'text-right',
                 'data-sort-value' => (float)$model->ink_performance,
               ];
             },
-            'value' => function ($model) : string {
+            'value' => function (WeaponEntry $model) : string {
               return Yii::$app->formatter->asDecimal($model->ink_performance, 3);
             },
             // }}}
@@ -584,7 +587,7 @@ $maxWP = max(0.0, ...array_map(
       ]
     ) . "\n" ?>
 <?php $_list = array_map(
-  function ($model) : array {
+  function (WeaponEntry $model) : array {
     return [
       (float)$model->ink_performance,
       (float)$model->wp,
@@ -594,7 +597,7 @@ $maxWP = max(0.0, ...array_map(
   },
   $rule->data->weapons
 );
-usort($_list, function ($a, $b) {
+usort($_list, function (array $a, array $b): int {
   return $a[0] <=> $b[0];
 });
 $jsonId = sprintf('inkperformance-%s-data', $rule->key);
@@ -642,7 +645,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'int',
         ],
-        'contentOptions' => function ($model) use ($rule) {
+        'contentOptions' => function (GroupStats $model) use ($rule) {
           return [
             'class' => 'text-right auto-tooltip',
             'title' => Yii::$app->formatter->asPercent($model->count / $rule->data->player_count, 2),
@@ -656,13 +659,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->wp,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           return Yii::$app->formatter->asPercent($model->wp / 100, 2);
         },
         // }}}
@@ -672,13 +675,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->avg_kill ?? null,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->avg_kill ?? null) === null) {
             return '';
           }
@@ -691,13 +694,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->avg_death ?? null,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->avg_death ?? null) === null) {
             return '';
           }
@@ -710,14 +713,14 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->kill_ratio ?? null,
           ];
         },
         'format' => 'raw',
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->kill_ratio ?? null) === null) {
             return '';
           }
@@ -736,13 +739,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->avg_special ?? null,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->avg_special ?? null) === null) {
             return '';
           }
@@ -779,7 +782,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'int',
         ],
-        'contentOptions' => function ($model) use ($rule) {
+        'contentOptions' => function (GroupStats $model) use ($rule) {
           return [
             'class' => 'text-right auto-tooltip',
             'title' => Yii::$app->formatter->asPercent($model->count / $rule->data->player_count, 2),
@@ -793,13 +796,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->wp,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           return Yii::$app->formatter->asPercent($model->wp / 100, 2);
         },
         // }}}
@@ -809,13 +812,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->avg_kill ?? null,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->avg_kill ?? null) === null) {
             return '';
           }
@@ -828,13 +831,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->avg_death ?? null,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->avg_death ?? null) === null) {
             return '';
           }
@@ -847,14 +850,14 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->kill_ratio ?? null,
           ];
         },
         'format' => 'raw',
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->kill_ratio ?? null) === null) {
             return '';
           }
@@ -872,13 +875,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->avg_special ?? null,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->avg_special ?? null) === null) {
             return '';
           }
@@ -905,13 +908,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'string',
         ],
-        'contentOptions' => function ($model): array {
+        'contentOptions' => function (GroupStats $model): array {
           return [
             'data-sort-value' => $model->name,
           ];
         },
         'format' => 'raw',
-        'value' => function (stdClass $model): string {
+        'value' => function (GroupStats $model): string {
           $asset = Spl2WeaponAsset::register($this);
           return implode(' ', [
             Html::img($asset->getIconUrl('sp/' . $model->key), [
@@ -934,7 +937,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'int',
         ],
-        'contentOptions' => function ($model) use ($rule) {
+        'contentOptions' => function (GroupStats $model) use ($rule) {
           return [
             'class' => 'text-right auto-tooltip',
             'title' => Yii::$app->formatter->asPercent($model->count / $rule->data->player_count, 2),
@@ -948,13 +951,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->wp,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           return Yii::$app->formatter->asPercent($model->wp / 100, 2);
         },
         // }}}
@@ -964,13 +967,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->avg_kill ?? null,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->avg_kill ?? null) === null) {
             return '';
           }
@@ -983,13 +986,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->avg_death ?? null,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->avg_death ?? null) === null) {
             return '';
           }
@@ -1002,14 +1005,14 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->kill_ratio ?? null,
           ];
         },
         'format' => 'raw',
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->kill_ratio ?? null) === null) {
             return '';
           }
@@ -1027,13 +1030,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->avg_special ?? null,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->avg_special ?? null) === null) {
             return '';
           }
@@ -1046,13 +1049,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->encounter_4,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           return Yii::$app->formatter->asPercent($model->encounter_4 / 100, 2);
         },
         // }}}
@@ -1076,13 +1079,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'string',
         ],
-        'contentOptions' => function (stdClass $model): array {
+        'contentOptions' => function (GroupStats $model): array {
           return [
             'data-sort-value' => $model->name,
           ];
         },
         'format' => 'raw',
-        'value' => function (stdClass $model): string {
+        'value' => function (GroupStats $model): string {
           $asset = Spl2WeaponAsset::register($this);
           return implode(' ', [
             Html::img($asset->getIconUrl('sub/' . $model->key), [
@@ -1105,7 +1108,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'int',
         ],
-        'contentOptions' => function ($model) use ($rule) {
+        'contentOptions' => function (GroupStats $model) use ($rule) {
           return [
             'class' => 'text-right auto-tooltip',
             'title' => Yii::$app->formatter->asPercent($model->count / $rule->data->player_count, 2),
@@ -1119,13 +1122,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->wp,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           return Yii::$app->formatter->asPercent($model->wp / 100, 2);
         },
         // }}}
@@ -1135,13 +1138,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->avg_kill ?? null,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->avg_kill ?? null) === null) {
             return  '';
           }
@@ -1154,13 +1157,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->avg_death ?? null,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->avg_death ?? null) === null) {
             return  '';
           }
@@ -1173,14 +1176,14 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->kill_ratio ?? '',
           ];
         },
         'format' => 'raw',
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->kill_ratio ?? null) === null) {
             return '';
           }
@@ -1198,13 +1201,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->avg_special ?? null,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           if (($model->avg_special ?? null) === null) {
             return '';
           }
@@ -1217,13 +1220,13 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'float',
         ],
-        'contentOptions' => function ($model) : array {
+        'contentOptions' => function (GroupStats $model) : array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $model->encounter_4,
           ];
         },
-        'value' => function ($model) : string {
+        'value' => function (GroupStats $model) : string {
           return Yii::$app->formatter->asPercent($model->encounter_4 / 100, 2);
         },
         // }}}
