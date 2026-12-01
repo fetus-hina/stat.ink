@@ -21,7 +21,8 @@ use function basename;
 use function count;
 use function hash;
 use function implode;
-use function is_callable;
+use function is_array;
+use function is_object;
 use function str_replace;
 use function substr;
 use function trim;
@@ -37,7 +38,7 @@ trait Util
         $className = $className ?? static::class;
         return [
             '$ref' => vsprintf('#/components/schemas/%s', [
-                $className::oapiRefName(),
+                TypeHelper::string($className::oapiRefName()),
             ]),
         ];
     }
@@ -83,14 +84,14 @@ trait Util
     }
 
     /**
-     * @param string|callable $category
+     * @param string|Closure $category
      * @param array<mixed> $items
      * @param string|Closure|null $keyColumn
      * @param string|string[]|null $splatnetKeys
      */
     public static function oapiKeyValueTable(
         string $valueLabel,
-        /* string|callable */ $category,
+        /* string|Closure */ $category,
         array $items,
         /* ?string|Closure */ $keyColumn = 'key',
         ?string $valueColumn = 'name',
@@ -115,32 +116,38 @@ trait Util
 
         $splatnetKeys = $splatnetKeys ? (array)$splatnetKeys : [];
 
+        $keys = [];
+        $values = [];
+        $splatnetValues = [];
+        foreach ($items as $item) {
+            // A key is required; fail instead of rendering an empty cell (e.g. a misspelled column name)
+            $keys[] = TypeHelper::string(self::oapiColumn($item, $keyColumn));
+            $values[] = Yii::t(
+                TypeHelper::string($category instanceof Closure ? $category($item) : $category),
+                TypeHelper::stringOrEmpty(self::oapiColumn($item, $valueColumn)),
+            );
+            $splatnetValues[] = array_map(
+                fn (string $key): string => TypeHelper::stringOrEmpty(self::oapiColumn($item, $key)),
+                $splatnetKeys,
+            );
+        }
+
         return Html::tag('table', implode('', [
             self::oapiKeyValueTableThead($keyLabelHtml, $valueLabel, $splatnetKeys),
-            self::oapiKeyValueTableTbody(
-                ArrayHelper::getColumn($items, $keyColumn),
-                ArrayHelper::getColumn(
-                    $items,
-                    function ($item) use ($category, $valueColumn): string {
-                        $_category = is_callable($category)
-                            ? $category($item)
-                            : $category;
-
-                        return Yii::t(
-                            $_category,
-                            TypeHelper::stringOrNull(ArrayHelper::getValue($item, $valueColumn)) ?? '',
-                        );
-                    },
-                ),
-                ArrayHelper::getColumn(
-                    $items,
-                    fn ($item): array => array_map(
-                        fn ($key): string => TypeHelper::stringOrNull(ArrayHelper::getValue($item, $key)) ?? '',
-                        $splatnetKeys,
-                    ),
-                ),
-            ),
+            self::oapiKeyValueTableTbody($keys, $values, $splatnetValues),
         ]));
+    }
+
+    /**
+     * Returns the value of the column, as ArrayHelper::getColumn() reads it
+     */
+    private static function oapiColumn(mixed $item, string|Closure $column): mixed
+    {
+        return match (true) {
+            $column instanceof Closure => $column($item, null),
+            is_array($item) || is_object($item) => ArrayHelper::getValue($item, $column),
+            default => null,
+        };
     }
 
     /** @param string[] $splatnetKeys */
