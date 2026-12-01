@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 namespace app\components\helpers\salmonStatsV3;
 
+use LogicException;
 use Throwable;
 use Yii;
 use app\models\Salmon3UserStatsEvent;
 use app\models\User;
 use yii\db\Connection;
 use yii\db\Query;
-use LogicException;
 
 use function array_keys;
 use function array_map;

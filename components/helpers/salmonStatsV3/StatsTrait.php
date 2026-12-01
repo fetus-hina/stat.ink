@@ -11,18 +11,18 @@ namespace app\components\helpers\salmonStatsV3;
 
 use DateTimeImmutable;
 use Exception;
+use LogicException;
 use Throwable;
 use Yii;
 use app\models\User;
 use app\models\UserStatSalmon3;
 use yii\db\Connection;
 use yii\db\Query;
-use LogicException;
 
 use function array_merge;
 use function implode;
-use function vsprintf;
 use function is_array;
+use function vsprintf;
 
 use const SORT_DESC;
 

@@ -14,6 +14,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use Throwable;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
 use app\models\SalmonPlayer3;
 use app\models\SalmonPlayerWeapon3;
@@ -22,7 +23,6 @@ use yii\console\ExitCode;
 use yii\helpers\ArrayHelper;
 use yii\helpers\FileHelper;
 use yii\helpers\Json;
-use app\components\helpers\TypeHelper;
 
 use function array_fill;
 use function array_map;

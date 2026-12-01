@@ -7,6 +7,8 @@ namespace tests\helpers;
 use Codeception\Test\Unit;
 use app\components\helpers\Battle3EntireStatsHelper as H;
 
+use function array_merge;
+
 final class Battle3EntireStatsHelperTest extends Unit
 {
     private const START_AT = 1_700_000_000;

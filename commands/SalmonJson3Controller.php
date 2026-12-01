@@ -29,9 +29,6 @@ final class SalmonJson3Controller extends Controller
 {
     public $defaultAction = 'auto-update';
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function init(): void
     {

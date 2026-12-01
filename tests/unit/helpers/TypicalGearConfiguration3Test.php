@@ -10,7 +10,6 @@ use app\components\helpers\TypicalGearConfiguration3;
 use function array_column;
 use function array_map;
 use function array_unique;
-use function count;
 use function json_encode;
 
 use const SORT_REGULAR;

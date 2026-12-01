@@ -11,13 +11,13 @@ namespace app\components\helpers\salmonStatsV3;
 
 use DateTimeImmutable;
 use Exception;
+use LogicException;
 use Throwable;
 use Yii;
 use app\models\User;
 use app\models\UserStatEggstraWork3;
 use yii\db\Connection;
 use yii\db\Query;
-use LogicException;
 
 use function vsprintf;
 

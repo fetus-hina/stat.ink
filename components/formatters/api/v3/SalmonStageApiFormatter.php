@@ -36,7 +36,7 @@ final class SalmonStageApiFormatter
                 ),
                 'name' => NameApiFormatter::toJson($coopStage->name, 'app-map3', $fullTranslate),
             ],
-            $vsStage instanceOf BigrunMap3 => [
+            $vsStage instanceof BigrunMap3 => [
                 'key' => $vsStage->key,
                 'aliases' => AliasApiFormatter::allToJson(
                     $vsStage->bigrunMap3Aliases,
@@ -44,7 +44,7 @@ final class SalmonStageApiFormatter
                 ),
                 'name' => NameApiFormatter::toJson($vsStage->name, 'app-map3', $fullTranslate),
             ],
-            $vsStage instanceOf Map3 => StageApiFormatter::toJson($vsStage, $fullTranslate),
+            $vsStage instanceof Map3 => StageApiFormatter::toJson($vsStage, $fullTranslate),
         };
     }
 }

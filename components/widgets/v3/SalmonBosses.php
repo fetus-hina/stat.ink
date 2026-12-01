@@ -25,7 +25,6 @@ use yii\i18n\Formatter as BaseFormatter;
 use yii\web\View;
 
 use function implode;
-use function is_int;
 use function max;
 use function sprintf;
 use function trim;

@@ -16,7 +16,6 @@ use yii\db\Query;
 use yii\db\Transaction;
 
 use function array_map;
-use function assert;
 use function implode;
 use function vsprintf;
 

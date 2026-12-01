@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\helpers\salmonStatsV3;
 
+use LogicException;
 use Throwable;
 use Yii;
 use app\components\helpers\CriticalSection;
@@ -18,7 +19,6 @@ use app\models\StatBigrunDistribUserAbstract3;
 use app\models\StatBigrunDistribUserHistogram3;
 use yii\db\Connection;
 use yii\db\Query;
-use LogicException;
 
 use function array_keys;
 use function array_map;

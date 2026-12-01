@@ -16,7 +16,6 @@ use app\components\i18n\Formatter;
 use app\models\SalmonStats2;
 use app\models\User;
 use yii\base\Event;
-use yii\base\Model;
 use yii\base\Widget;
 use yii\bootstrap\BootstrapAsset;
 use yii\helpers\Html;

@@ -16,6 +16,7 @@ use Laminas\Feed\Writer\Version as FeedVersion;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\models\Salmon2;
 use app\models\Salmon2FeedForm;
@@ -26,7 +27,6 @@ use yii\base\Action;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use app\components\helpers\TypeHelper;
 
 use function array_map;
 use function implode;

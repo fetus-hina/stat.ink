@@ -13,6 +13,7 @@ use Yii;
 use app\components\behaviors\TimestampBehavior;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\TypeHelper;
 use stdClass;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -20,9 +21,9 @@ use yii\db\Query;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use app\components\helpers\TypeHelper;
 
 use function array_filter;
+use function array_find;
 use function array_map;
 use function array_merge;
 use function array_reduce;

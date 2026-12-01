@@ -23,17 +23,14 @@ use yii\helpers\Url;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
+use function is_array;
 use function rawurlencode;
 use function vsprintf;
-use function is_array;
 
 final class PostSalmonAction extends Action
 {
     use ApiInitializerTrait;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function init(): void
     {

@@ -63,7 +63,8 @@ final class DepsLockfileDiffTest extends Unit
                 'oldVersion' => '1.0.0',
                 'newVersion' => '1.1.0',
                 'repo' => 'foo/bar',
-            ]],
+            ],
+            ],
             DepsLockfileDiff::diffComposerPackages($old, $new),
         );
     }
@@ -164,10 +165,12 @@ final class DepsLockfileDiffTest extends Unit
     {
         $old = ['packages' => [
             'node_modules/@scope/pkg' => ['version' => '1.0.0'],
-        ]];
+        ],
+        ];
         $new = ['packages' => [
             'node_modules/@scope/pkg' => ['version' => '1.1.0'],
-        ]];
+        ],
+        ];
         $changes = DepsLockfileDiff::diffNpmPackages($old, $new);
         $this->assertCount(1, $changes);
         $this->assertSame('@scope/pkg', $changes[0]['name']);
@@ -226,11 +229,13 @@ final class DepsLockfileDiffTest extends Unit
         $old = ['packages' => [
             'node_modules/foo' => ['version' => '1.0.0'],
             'node_modules/foo/node_modules/bar' => ['version' => '3.2.0'],
-        ]];
+        ],
+        ];
         $new = ['packages' => [
             'node_modules/foo' => ['version' => '1.0.0'],
             'node_modules/foo/node_modules/bar' => ['version' => '3.0.0'],
-        ]];
+        ],
+        ];
         $this->assertSame(
             [['name' => 'bar', 'oldVersion' => '3.2.0', 'newVersion' => '3.0.0']],
             DepsLockfileDiff::findNpmDowngrades($old, $new),
@@ -242,12 +247,14 @@ final class DepsLockfileDiffTest extends Unit
         $old = ['packages' => [
             'node_modules/foo' => ['version' => '2.1.0'],
             'node_modules/bar/node_modules/foo' => ['version' => '1.9.0'],
-        ]];
+        ],
+        ];
         $new = ['packages' => [
             'node_modules/foo' => ['version' => '1.9.0'],
             'node_modules/bar/node_modules/@scope/baz' => ['version' => '1.0.0'],
             'node_modules/baz/node_modules/foo' => ['version' => '2.1.0'],
-        ]];
+        ],
+        ];
         $this->assertSame([], DepsLockfileDiff::findNpmDowngrades($old, $new));
     }
 
@@ -256,11 +263,13 @@ final class DepsLockfileDiffTest extends Unit
         $old = ['packages' => [
             'node_modules/foo' => ['version' => '2.1.0'],
             'node_modules/bar/node_modules/foo' => ['version' => '1.0.0'],
-        ]];
+        ],
+        ];
         $new = ['packages' => [
             'node_modules/foo' => ['version' => '2.0.0'],
             'node_modules/bar/node_modules/foo' => ['version' => '1.0.0'],
-        ]];
+        ],
+        ];
         $this->assertSame(
             [['name' => 'foo', 'oldVersion' => '2.1.0', 'newVersion' => '2.0.0']],
             DepsLockfileDiff::findNpmDowngrades($old, $new),
@@ -273,12 +282,14 @@ final class DepsLockfileDiffTest extends Unit
             '' => ['name' => 'root', 'version' => '1.0.0'],
             'node_modules/@scope/up' => ['version' => '1.0.0'],
             'node_modules/removed' => ['version' => '1.0.0'],
-        ]];
+        ],
+        ];
         $new = ['packages' => [
             '' => ['name' => 'root', 'version' => '0.1.0'],
             'node_modules/@scope/up' => ['version' => '1.1.0'],
             'node_modules/added' => ['version' => '1.0.0'],
-        ]];
+        ],
+        ];
         $this->assertSame([], DepsLockfileDiff::findNpmDowngrades($old, $new));
     }
 }

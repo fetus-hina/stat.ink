@@ -7,12 +7,12 @@
 
 namespace app\components\validators;
 
+use Override;
 use Yii;
 use app\models\Special3;
 use app\models\Special3Alias;
 use yii\helpers\ArrayHelper;
 use yii\validators\Validator;
-use Override;
 
 use function array_shift;
 use function filter_var;
@@ -27,9 +27,6 @@ use const FILTER_VALIDATE_INT;
 
 final class SalmonSpecialUse3Validator extends Validator
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function init(): void
     {

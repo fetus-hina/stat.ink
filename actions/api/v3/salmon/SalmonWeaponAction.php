@@ -24,9 +24,6 @@ final class SalmonWeaponAction extends ViewAction
 {
     use ApiInitializerTrait;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function init(): void
     {

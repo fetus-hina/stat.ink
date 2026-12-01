@@ -16,6 +16,7 @@ use Laminas\Feed\Writer\Version as FeedVersion;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\models\Salmon3;
 use app\models\Salmon3FeedForm;
@@ -27,7 +28,6 @@ use yii\base\Action;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use app\components\helpers\TypeHelper;
 
 use function array_filter;
 use function array_map;
@@ -310,8 +310,7 @@ final class FeedAction extends Action
         ];
 
         $html .= Html::tag('dl', implode('', array_map(
-            fn (array $row): string =>
-                Html::tag('dt', Html::encode($row[0])) . Html::tag('dd', Html::encode($row[1])),
+            fn (array $row): string => Html::tag('dt', Html::encode($row[0])) . Html::tag('dd', Html::encode($row[1])),
             $data,
         )));
 

@@ -16,8 +16,8 @@ use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\ViewAction;
 
-use function sprintf;
 use function is_array;
+use function sprintf;
 
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;

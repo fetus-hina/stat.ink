@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\helpers\salmonStatsV3;
 
 use DateTimeImmutable;
+use LogicException;
 use Yii;
 use app\models\User;
 use app\models\UserBadge3BossSalmonid;
@@ -18,7 +19,6 @@ use app\models\UserBadge3KingSalmonid;
 use yii\db\Connection;
 use yii\db\Exception as DbException;
 use yii\db\Query;
-use LogicException;
 
 use function vsprintf;
 

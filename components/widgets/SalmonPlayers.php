@@ -20,7 +20,6 @@ use yii\bootstrap\BootstrapAsset;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
-use function array_filter;
 use function array_map;
 use function call_user_func;
 use function implode;

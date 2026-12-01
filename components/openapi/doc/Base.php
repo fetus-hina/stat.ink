@@ -9,10 +9,10 @@ declare(strict_types=1);
 
 namespace app\components\openapi\doc;
 
+use LogicException;
 use Yii;
 use app\components\openapi\OpenApiSpec;
 use yii\base\Component;
-use LogicException;
 
 abstract class Base extends Component
 {

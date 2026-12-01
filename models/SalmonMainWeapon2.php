@@ -18,8 +18,6 @@ use yii\helpers\ArrayHelper;
 
 use function array_map;
 use function array_values;
-use function implode;
-use function sprintf;
 
 use const SORT_ASC;
 
