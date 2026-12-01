@@ -12,6 +12,7 @@ namespace app\models;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
+use SensitiveParameter;
 use Yii;
 use app\components\behaviors\TimestampBehavior;
 use app\components\behaviors\UserAuthKeyBehavior;
@@ -106,11 +107,13 @@ class UserAuthKey extends ActiveRecord
         ];
     }
 
-    public function validateHash(string $rawKey): bool
+    public function validateHash(#[SensitiveParameter] string $rawKey): bool
     {
-        Yii::beginProfile($this->auth_key_hash, __METHOD__);
+        // Do not use the hash as the profiling token, so that it is not logged
+        $profileToken = "user_auth_key #{$this->id}";
+        Yii::beginProfile($profileToken, __METHOD__);
         $result = !!password_verify($rawKey, $this->auth_key_hash);
-        Yii::endProfile($this->auth_key_hash, __METHOD__);
+        Yii::endProfile($profileToken, __METHOD__);
         return $result;
     }
 

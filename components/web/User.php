@@ -9,6 +9,7 @@ namespace app\components\web;
 
 use LogicException;
 use Override;
+use SensitiveParameter;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\models\User as UserModel;
@@ -31,6 +32,7 @@ use function sprintf;
 use function strlen;
 use function substr;
 use function time;
+use function vsprintf;
 
 use const JSON_ERROR_NONE;
 use const JSON_THROW_ON_ERROR;
@@ -50,14 +52,90 @@ class User extends \yii\web\User
     #[Override]
     protected function sendIdentityCookie($identity, $duration): void
     {
+        $id = $identity->getId();
+        $authKey = $identity->getAuthKey();
+        if (!is_string($authKey)) {
+            // The cookie would be rejected by decodeIdentityCookieValue() on the next request,
+            // so keep the login session-only instead of issuing a broken cookie.
+            // The cause has already been logged as an error by the identity class.
+            Yii::warning(
+                sprintf(
+                    "Could not get the auth key for user '%s'; the identity cookie is not sent",
+                    (string)$id,
+                ),
+                __METHOD__,
+            );
+            return;
+        }
+
         /** @var array{class: class-string<Cookie>} $config */
         $config = array_merge($this->identityCookie, [
             'class' => Cookie::class,
-            'value' => $this->createIdentityCookieValue($identity, $duration),
+            'value' => $this->createIdentityCookieValue($id, $authKey, $duration),
             'expire' => time() + $duration,
         ]);
         $cookie = Yii::createObject($config);
         Yii::$app->getResponse()->getCookies()->add($cookie);
+    }
+
+    /**
+     * Same as the parent implementation, except that the auth key is not written to the log
+     */
+    #[Override]
+    protected function renewAuthStatus(): void
+    {
+        $session = Yii::$app->getSession();
+        $id = $session->getHasSessionId() || $session->getIsActive() ? $session->get($this->idParam) : null;
+
+        $identity = null;
+        if (is_int($id) || is_string($id)) {
+            $class = $this->identityClass;
+            $found = $class::findIdentity($id);
+            if ($found === null) {
+                $this->switchIdentity(null);
+            } else {
+                $identity = TypeHelper::instanceOf($found, UserModel::class);
+            }
+        } elseif ($id !== null) {
+            // The session has an id of an unexpected type
+            $this->switchIdentity(null);
+        }
+
+        if ($identity !== null) {
+            $authKey = $session->get($this->authKeyParam);
+            if ($authKey !== null && (!is_string($authKey) || !$identity->validateAuthKey($authKey))) {
+                $identity = null;
+                Yii::warning(
+                    vsprintf("Invalid session auth key attempted for user '%s' from %s", [
+                        (string)$id,
+                        Yii::$app->getRequest()->getUserIP() ?? '',
+                    ]),
+                    __METHOD__,
+                );
+            }
+        }
+
+        $this->setIdentity($identity);
+
+        if ($identity !== null && ($this->authTimeout !== null || $this->absoluteAuthTimeout !== null)) {
+            $expire = $this->authTimeout !== null ? $session->get($this->authTimeoutParam) : null;
+            $expireAbsolute = $this->absoluteAuthTimeout !== null
+                ? $session->get($this->absoluteAuthTimeoutParam)
+                : null;
+            if ($expire !== null && $expire < time() || $expireAbsolute !== null && $expireAbsolute < time()) {
+                $this->logout(false);
+            } elseif ($this->authTimeout !== null) {
+                $session->set($this->authTimeoutParam, time() + $this->authTimeout);
+            }
+        }
+
+        if ($this->enableAutoLogin) {
+            if ($this->getIsGuest()) {
+                $this->loginByCookie();
+            } elseif ($this->autoRenewCookie) {
+                $this->renewIdentityCookie();
+            }
+        }
     }
 
     /**
@@ -102,7 +180,9 @@ class User extends \yii\web\User
     }
 
     private function createIdentityCookieValue(
-        IdentityInterface $identity,
+        int|string $id,
+        #[SensitiveParameter]
+        string $authKey,
         int $duration,
     ): string {
         Yii::beginProfile('createIdentityCookieValue', __METHOD__);
@@ -115,8 +195,8 @@ class User extends \yii\web\User
         $keyBinary = $this->generateIdentityEncodeKey($keySaltBinary);
         $tagBinary = null;
         $rawData = json_encode([
-            'id' => $identity->getId(),
-            'authKey' => $identity->getAuthKey(),
+            'id' => $id,
+            'authKey' => $authKey,
             'duration' => $duration,
         ], JSON_THROW_ON_ERROR);
         $cryptedData = openssl_encrypt(

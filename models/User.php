@@ -13,6 +13,7 @@ use Override;
 use RuntimeException;
 use SensitiveParameter;
 use Throwable;
+use WeakMap;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
@@ -22,7 +23,9 @@ use app\components\helpers\UserNotifier;
 use app\models\query\Battle2Query;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\Exception as DbException;
 use yii\db\Query;
+use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\IdentityInterface;
 
@@ -45,6 +48,7 @@ use function strtotime;
 use function strtr;
 use function substr;
 use function trim;
+use function vsprintf;
 
 use const FILTER_VALIDATE_INT;
 use const SORT_ASC;
@@ -114,6 +118,13 @@ class User extends ActiveRecord implements IdentityInterface
     public const BLACKOUT_NOT_PRIVATE = 'not-private';
     public const BLACKOUT_NOT_FRIEND = 'not-friend';
     public const BLACKOUT_ALWAYS = 'always';
+
+    /**
+     * The auth keys issued by getAuthKey(), held outside the instance so that the raw key is not serialized
+     *
+     * @var WeakMap<self, string>|null
+     */
+    private static ?WeakMap $issuedAuthKeys = null;
 
     /**
      * @inheritdoc
@@ -492,13 +503,57 @@ class User extends ActiveRecord implements IdentityInterface
     // IdentityInterface
     public function getAuthKey()
     {
+        // yii\web\User::switchIdentity() calls this for the session and again for the identity cookie.
+        // Issue (and save) only one key per instance; a failure is not cached so that a later call can retry.
+        self::$issuedAuthKeys ??= new WeakMap();
+        if (!isset(self::$issuedAuthKeys[$this])) {
+            $authKey = $this->issueAuthKey();
+            if ($authKey === null) {
+                return null;
+            }
+
+            self::$issuedAuthKeys[$this] = $authKey;
+        }
+
+        return self::$issuedAuthKeys[$this];
+    }
+
+    private function issueAuthKey(): ?string
+    {
         $newKeyModel = Yii::createObject([
             'class' => UserAuthKey::class,
             'user_id' => $this->id,
         ]);
-        return $newKeyModel->save()
-            ? $newKeyModel->auth_key_raw
-            : null;
+
+        try {
+            if (!$newKeyModel->save()) {
+                Yii::error(
+                    vsprintf("Failed to save an auth key for user '%s': %s", [
+                        (string)$this->id,
+                        Json::encode($newKeyModel->getFirstErrors()),
+                    ]),
+                    __METHOD__,
+                );
+                return null;
+            }
+        } catch (DbException $e) {
+            // An error inside a transaction aborts it (PostgreSQL), so let the caller handle it
+            if ($newKeyModel::getDb()->getTransaction() !== null) {
+                throw $e;
+            }
+
+            // Do not log the message; it contains the executed SQL with the auth key hash
+            Yii::error(
+                vsprintf("Failed to save an auth key for user '%s': database error (SQLSTATE %s)", [
+                    (string)$this->id,
+                    TypeHelper::stringOrNull($e->errorInfo[0] ?? null) ?? 'unknown',
+                ]),
+                __METHOD__,
+            );
+            return null;
+        }
+
+        return $newKeyModel->auth_key_raw;
     }
 
     // IdentityInterface
