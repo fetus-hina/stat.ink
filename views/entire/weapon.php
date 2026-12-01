@@ -282,16 +282,13 @@ EOF
         [
           'label' => Yii::t('app', 'Weapon'),
           'format' => 'raw',
-          'value' => function ($model): string {
+          'value' => function (SummarizedWeaponVsWeapon $model): string {
             if (!$weapon = $model->rhsWeapon) {
               return Html::encode('?');
             }
 
             $subWeapon = $weapon->subweapon;
             $spWeapon = $weapon->special;
-            if (!$subWeapon || !$spWeapon) {
-              return Html::encode(Yii::t('app-weapon', $weapon->name));
-            }
 
             return Html::tag('span', Html::encode(Yii::t('app-weapon', $weapon->name)), [
               'class' => 'auto-tooltip',
@@ -308,7 +305,7 @@ EOF
             'class' => 'text-right',
           ],
           'format' => 'integer',
-          'value' => function ($model): int {
+          'value' => function (SummarizedWeaponVsWeapon $model): int {
             return (int)$model->battle_count;
           },
         ],
@@ -320,7 +317,7 @@ EOF
               'min-width' => '200px',
             ],
           ],
-          'value' => function ($model): string {
+          'value' => function (SummarizedWeaponVsWeapon $model): string {
             $value = $model->winPct;
             if (is_nan($value)) {
               return '';

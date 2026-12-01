@@ -49,7 +49,7 @@ echo GridView::widget([
     [
       'label' => Yii::t('app', 'Enabled'),
       'format' => 'raw',
-      'value' => function ($model) : string {
+      'value' => function (Slack $model) : string {
         return Html::checkbox(
           sprintf('slack-%d', $model->id),
           !$model->suspended,

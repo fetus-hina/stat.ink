@@ -25,6 +25,7 @@ use app\models\BattleDeathReason2;
 use app\models\Rank2;
 use yii\bootstrap\Html;
 use yii\helpers\ArrayHelper;
+use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\View;
 use yii\widgets\DetailView;
@@ -66,7 +67,7 @@ use yii\widgets\DetailView;
   'attributes' => [
     [
       'label' => Yii::t('app-show-v2', 'SplatNet Battle #'),
-      'value' => function ($model) : ?string {
+      'value' => function (Battle2 $model) : ?string {
         $value = trim((string)$model->splatnet_number);
         if ($value === '') {
           return null;
@@ -76,7 +77,7 @@ use yii\widgets\DetailView;
     ],
     [
       'label' => Yii::t('app', 'Mode'),
-      'value' => function ($model) {
+      'value' => function (Battle2 $model) {
         if ($text = $model->getPrettyMode()) {
           return $text;
         }
@@ -93,7 +94,7 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'map_id', // {{{
-      'value' => function ($model) {
+      'value' => function (Battle2 $model) {
         return Yii::t('app-map2', $model->map->name ?? '?');
       },
       // }}}
@@ -101,7 +102,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'weapon_id', // {{{
       'format' => 'raw',
-      'value' => function ($model): string {
+      'value' => function (Battle2 $model): string {
         return $this->render('_battle_details_weapon_name', [
           'battle' => $model,
         ]);
@@ -111,7 +112,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'freshness_id', // {{{
       'format' => 'raw',
-      'value' => function ($model): ?string {
+      'value' => function (Battle2 $model): ?string {
         if ($model->freshness === null) {
             return null;
         }
@@ -143,12 +144,12 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'rank_id', // {{{
-      'value' => function ($model) : ?string {
+      'value' => function (Battle2 $model) : ?string {
         if ($model->rank_id === null && $model->rank_after_id === null) {
           return null;
         }
 
-        $renderRank = function (?Rank2 $rank, ?int $rankExp, ?float $xPower) : string {
+        $renderRank = function (?Rank2 $rank, ?int $rankExp, ?string $xPower) : string {
             // {{{
             switch ($rank->key ?? '') {
                 case '':
@@ -188,14 +189,14 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'level', // {{{
       'format' => 'raw',
-      'value' => function ($model) : ?string {
+      'value' => function (Battle2 $model) : ?string {
         if ($model->level === null && $model->level_after === null) {
           return null;
         }
         return sprintf(
           '%3$s%1$s → %3$s%2$s',
-          Html::encode($model->level ?? '?'),
-          Html::encode($model->level_after ?? '?'),
+          Html::encode((string)($model->level ?? '?')),
+          Html::encode((string)($model->level_after ?? '?')),
           (($model->star_rank ?? 0) > 0)
             ? Html::tag('span', Html::encode('★'), [
               'style' => [
@@ -213,7 +214,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'special_battle_id', // {{{
       'format' => 'raw',
-      'value' => function ($model) : ?string {
+      'value' => function (Battle2 $model) : ?string {
         if (!$model->special_battle_id || !$model->specialBattle) {
           return null;
         }
@@ -227,7 +228,7 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'fest_title_id', // {{{
-      'value' => function ($model) : ?string {
+      'value' => function (Battle2 $model) : ?string {
         $title1 = $model->festTitle;
         $title2 = $model->festTitleAfter;
         if (!$title1 && !$title2) {
@@ -256,7 +257,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'clout', // {{{
       'format' => 'raw',
-      'value' => function ($model) : ?string {
+      'value' => function (Battle2 $model) : ?string {
         if ($model->clout === null &&
             $model->total_clout === null &&
             $model->total_clout_after === null
@@ -334,7 +335,7 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'league_point', // {{{
-      'value' => function ($model) : ?string {
+      'value' => function (Battle2 $model) : ?string {
         if ($model->league_point < 1) {
           return null;
         }
@@ -355,7 +356,7 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'estimate_x_power', // {{{
-      'value' => function ($model) : ?string {
+      'value' => function (Battle2 $model) : ?string {
         if ($model->estimate_x_power === null) {
           return null;
         }
@@ -367,7 +368,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'x_power', // {{{
       'format' => 'raw',
-      'value' => function ($model) : ?string {
+      'value' => function (Battle2 $model) : ?string {
         if ($model->x_power < 1) {
           if ($model->x_power_after < 1) {
             return null;
@@ -397,7 +398,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'estimate_gachi_power', // {{{
       'format' => 'raw',
-      'value' => function ($model) : ?string {
+      'value' => function (Battle2 $model) : ?string {
         if ($model->estimate_gachi_power < 1) {
           return null;
         }
@@ -430,7 +431,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'my_team_estimate_league_point', // {{{
       'format' => 'raw',
-      'value' => function ($model) : ?string {
+      'value' => function (Battle2 $model) : ?string {
         if ($model->my_team_estimate_league_point < 1) {
           return null;
         }
@@ -463,7 +464,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'his_team_estimate_league_point', // {{{
       'format' => 'raw',
-      'value' => function ($model) : ?string {
+      'value' => function (Battle2 $model) : ?string {
         if ($model->his_team_estimate_league_point < 1) {
           return null;
         }
@@ -496,7 +497,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-results', 'Result'), // {{{
       'format' => 'raw',
-      'value' => function ($model): string {
+      'value' => function (Battle2 $model): string {
         $parts = [];
         if ($model->isGachi && $model->is_knockout !== null) {
           if ($model->is_knockout) {
@@ -531,7 +532,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-battle', 'Team Inked'), // {{{
       'format' => 'raw',
-      'value' => function ($model) {
+      'value' => function (Battle2 $model) {
         if ($model->my_team_percent !== null && $model->his_team_percent !== null) {
           $myPct = (float)$model->my_team_percent;
           $hisPct = (float)$model->his_team_percent;
@@ -614,7 +615,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-battle', 'Final Count'), // {{{
       'format' => 'raw',
-      'value' => function ($model) {
+      'value' => function (Battle2 $model) {
         if ($model->my_team_count !== null && $model->his_team_count !== null) {
           $myCount = (int)$model->my_team_count;
           $hisCount = (int)$model->his_team_count;
@@ -652,7 +653,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-results', 'Kills / Deaths'), // {{{
       'format' => 'raw',
-      'value' => function ($model) {
+      'value' => function (Battle2 $model) {
         return BattleKillDeathColumn::widget([
           'assist' => $model->assist,
           'death' => $model->death,
@@ -674,7 +675,7 @@ use yii\widgets\DetailView;
     ],
     [
       'label' => Yii::t('app-battle', 'Turf Inked + Bonus'), // (Nawabari) {{{
-      'value' => function ($model) {
+      'value' => function (Battle2 $model) {
         if (!$model->isNawabari) {
           return null;
         }
@@ -700,7 +701,7 @@ use yii\widgets\DetailView;
     ],
     [
       'label' => Yii::t('app-results', 'Turf Inked'), // (Gachi) {{{
-      'value' => function ($model) {
+      'value' => function (Battle2 $model) {
         if ($model->isNawabari) {
           return null;
         }
@@ -786,16 +787,10 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'start_at', // {{{
       'format' => 'raw',
-      'value' => function ($model): string {
+      'value' => function (Battle2 $model): string {
         if ($model->start_at === null) {
           return '';
         }
-
-        list($intFrom, $intTo) = BattleHelper::periodToRange2($model->period);
-        $periodFrom = new DateTimeImmutable()
-            ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp($intFrom);
-        $periodTo = $periodFrom->setTimestamp($intTo);
 
         $dayFrom = new DateTimeImmutable(
                 $model->start_at,
@@ -808,13 +803,14 @@ use yii\widgets\DetailView;
             ->sub(new DateInterval('PT1S')); // back 1 second (23:59:59)
 
         $fmt = Yii::$app->formatter;
-        return implode(' ', array_filter([
-          TimestampColumnWidget::widget([
-            'value' => $model->start_at,
-            'showRelative' => true,
-            'formatter' => $fmt,
-          ]),
-          Html::a(
+        $periodLink = null;
+        if ($model->period !== null) {
+          [$intFrom, $intTo] = BattleHelper::periodToRange2($model->period);
+          $periodFrom = new DateTimeImmutable()
+              ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
+              ->setTimestamp($intFrom);
+          $periodTo = $periodFrom->setTimestamp($intTo);
+          $periodLink = Html::a(
             (string)FA::fas('calendar-day')->fw(),
             ['show-v2/user',
               'screen_name' => $model->user->screen_name,
@@ -829,7 +825,16 @@ use yii\widgets\DetailView;
                 'to' => $fmt->asDateTime($periodTo, 'short'),
               ])
             ]
-          ),
+          );
+        }
+
+        return implode(' ', array_filter([
+          TimestampColumnWidget::widget([
+            'value' => $model->start_at,
+            'showRelative' => true,
+            'formatter' => $fmt,
+          ]),
+          $periodLink,
           Html::a(
             (string)FA::fas('calendar-alt')->fw(),
             ['show-v2/user',
@@ -855,7 +860,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'end_at', // {{{
       'format' => 'raw',
-      'value' => function ($model): string {
+      'value' => function (Battle2 $model): string {
         return TimestampColumnWidget::widget([
           'value' => $model->end_at,
           'showRelative' => true,
@@ -865,7 +870,7 @@ use yii\widgets\DetailView;
     ],
     [
       'label' => Yii::t('app-battle', 'Elapsed Time'), // {{{
-      'value' => function ($model): ?string {
+      'value' => function (Battle2 $model): ?string {
         if (!$value = $model->elapsedTime) {
           return null;
         }
@@ -881,7 +886,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'created_at', // {{{
       'format' => 'raw',
-      'value' => function ($model): string {
+      'value' => function (Battle2 $model): string {
         return TimestampColumnWidget::widget([
           'value' => $model->created_at,
           'showRelative' => true,
@@ -892,7 +897,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app', 'User Agent'), // {{{
       'format' => 'raw',
-      'value' => function ($model) {
+      'value' => function (Battle2 $model) {
         if (!$model->agent) {
           return null;
         }
@@ -918,7 +923,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'ua_variables', // {{{
       'format' => 'raw',
-      'value' => function ($model) {
+      'value' => function (Battle2 $model) {
         if ($model->ua_variables === null) {
           return null;
         }
@@ -933,7 +938,11 @@ use yii\widgets\DetailView;
                   'tr',
                   implode('', [
                     Html::tag('th', Html::encode(Yii::t('app-ua-vars', $k))),
-                    Html::tag('td', Html::encode(Yii::t('app-ua-vars-v', $v))),
+                    Html::tag('td', Html::encode(
+                      is_scalar($v) || $v === null
+                        ? Yii::t('app-ua-vars-v', (string)$v)
+                        : Json::encode($v)
+                    )),
                   ])
                 );
               }
@@ -949,7 +958,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'private_note', // {{{
       'format' => 'raw',
-      'value' => function ($model) {
+      'value' => function (Battle2 $model) {
         if ($model->private_note == '') {
           return null;
         }
@@ -978,7 +987,7 @@ use yii\widgets\DetailView;
     ],
     [
       'label' => Yii::t('app', 'Game Version'), // {{{
-      'value' => function ($model) {
+      'value' => function (Battle2 $model) {
         return $model->version->name ?? Yii::t('app', 'Unknown');
       },
       // }}}
