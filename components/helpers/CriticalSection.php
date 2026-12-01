@@ -8,7 +8,6 @@
 namespace app\components\helpers;
 
 use Override;
-use RuntimeException;
 use Yii;
 use yii\base\Component;
 use yii\base\InvalidConfigException;
@@ -77,7 +76,7 @@ final class CriticalSection extends Component
                 ]),
             );
 
-            throw new RuntimeException('Resource is busy.');
+            throw new CriticalSectionBusyException('Resource is busy.');
         }
 
         Yii::trace(__METHOD__ . '(): Entered to a critical section that named ' . $this->name);
