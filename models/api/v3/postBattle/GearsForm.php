@@ -17,6 +17,8 @@ use function is_array;
 
 final class GearsForm extends Model
 {
+    use TypeHelperTrait;
+
     /** @var mixed */
     public $headgear;
     /** @var mixed */
@@ -52,7 +54,7 @@ final class GearsForm extends Model
         }
 
         $form = Yii::createObject(GearForm::class);
-        $form->attributes = $data;
+        $form->attributes = self::attributesVal($data);
         if ($form->validate()) {
             switch ($attribute) {
                 case 'headgear':

@@ -43,7 +43,6 @@ use app\models\api\v3\postSalmon\PlayerForm;
 use app\models\api\v3\postSalmon\WaveForm;
 use jp3cki\uuid\Uuid;
 use yii\base\Model;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 
 use function array_keys;
@@ -60,7 +59,6 @@ use function min;
 use function rtrim;
 use function strtotime;
 use function time;
-use function trim;
 use function vsprintf;
 
 /**
@@ -206,11 +204,11 @@ final class PostSalmonForm extends Model
                 'enableIDN' => false,
             ],
             [['agent', 'agent_version'], 'required',
-                'when' => fn () => trim((string)$this->agent) !== '' || trim((string)$this->agent_version) !== '',
+                'when' => fn () => self::strVal($this->agent) !== null || self::strVal($this->agent_version) !== null,
             ],
             [['agent_version'], AgentVersionValidator::class,
                 'gameVersion' => 'splatoon3',
-                'when' => fn () => trim((string)$this->agent) !== '' && trim((string)$this->agent_version) !== '',
+                'when' => fn () => self::strVal($this->agent) !== null && self::strVal($this->agent_version) !== null,
             ],
             [['stage'], KeyValidator::class,
                 'modelClass' => SalmonMap3::class,
@@ -462,7 +460,7 @@ final class PostSalmonForm extends Model
     {
         if (is_array($this->players)) {
             foreach ($this->players as $player) {
-                $value = self::boolVal(ArrayHelper::getValue($player, 'disconnected'));
+                $value = self::boolVal(is_array($player) ? ($player['disconnected'] ?? null) : null);
                 if ($value === true) {
                     return true;
                 }
@@ -481,7 +479,7 @@ final class PostSalmonForm extends Model
                 }
 
                 $form = Yii::createObject(BossForm::class);
-                $form->attributes = $data;
+                $form->attributes = self::attributesVal($data);
                 if ($form->appearances > 0) {
                     // https://github.com/frozenpandaman/s3s/issues/80#issuecomment-1328040023
                     if (
@@ -503,7 +501,7 @@ final class PostSalmonForm extends Model
         if (is_array($this->players)) {
             foreach ($this->players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = $player;
+                $model->attributes = self::attributesVal($player);
                 if (!$model->save($battle)) {
                     return false;
                 }
@@ -522,7 +520,7 @@ final class PostSalmonForm extends Model
                 }
 
                 $form = Yii::createObject(WaveForm::class);
-                $form->attributes = $data;
+                $form->attributes = self::attributesVal($data);
                 if (!$form->save($battle, $i + 1)) {
                     return false;
                 }
@@ -541,7 +539,7 @@ final class PostSalmonForm extends Model
                 }
 
                 $form = Yii::createObject(BossForm::class);
-                $form->attributes = $data;
+                $form->attributes = self::attributesVal($data);
                 if (!$form->save($battle, $key)) {
                     return false;
                 }
