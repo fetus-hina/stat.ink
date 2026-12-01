@@ -8,6 +8,8 @@
 namespace app\models\api\v1;
 
 use Yii;
+use app\components\helpers\TypeHelper;
+use app\components\validators\NotArrayValidator;
 use app\models\Battle;
 use app\models\User;
 use app\models\openapi\Apikey;
@@ -46,6 +48,8 @@ class DeleteBattleForm extends Model
     public function rules()
     {
         return [
+            // id takes a scalar or an array of them
+            [['apikey', 'test'], NotArrayValidator::class],
             [['apikey', 'id'], 'required'],
             [['apikey'], 'exist',
                 'targetClass' => User::class,
@@ -119,8 +123,8 @@ class DeleteBattleForm extends Model
             return false;
         }
 
-        foreach ($this->id as $id) {
-            $battle = Battle::findOne(['id' => (int)(string)$id]);
+        foreach (is_array($this->id) ? $this->id : [] as $id) {
+            $battle = Battle::findOne(['id' => (int)TypeHelper::stringOrEmpty($id)]);
             if (!$battle) {
                 $this->errorIdList[] = [
                     'id' => $id,

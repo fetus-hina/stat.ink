@@ -8,14 +8,19 @@
 namespace app\models\api\v1;
 
 use RuntimeException;
+use app\components\helpers\TypeHelper;
+use app\components\validators\NotArrayValidator;
 use app\models\Battle;
 use app\models\User;
 use yii\base\Model;
 use yii\web\ServerErrorHttpException;
 
+use function array_keys;
 use function preg_last_error_msg;
 use function preg_replace;
 use function trim;
+
+use const PHP_INT_MAX;
 
 class PatchBattleForm extends Model
 {
@@ -39,6 +44,8 @@ class PatchBattleForm extends Model
     public function rules()
     {
         return [
+            // Every attribute takes a scalar
+            [array_keys($this->attributes), NotArrayValidator::class],
             [['apikey', 'id', 'link_url', 'note', 'private_note'], 'trim'],
 
             [['apikey', 'id'], 'required'],
@@ -47,9 +54,11 @@ class PatchBattleForm extends Model
                 'targetAttribute' => 'api_key',
             ],
             [['test'], 'in', 'range' => ['validate', 'dry_run']],
+            [['id'], 'integer', 'min' => 1, 'max' => PHP_INT_MAX],
             [['id'], 'exist',
                 'targetClass' => Battle::class,
-                'targetAttribute' => '{{battle}}.[[id]]',
+                // ExistValidator prefixes the column with the table name itself
+                'targetAttribute' => 'id',
                 'filter' => function ($query) {
                     $query->innerJoinWith('user');
                     $query->andWhere(['{{user}}.[[api_key]]' => $this->apikey]);
@@ -104,7 +113,7 @@ class PatchBattleForm extends Model
         if ($this->link_url != '') {
             $battle->link_url = $this->link_url === static::DELETE_MARK
                 ? null
-                : $this->link_url;
+                : TypeHelper::stringOrNull($this->link_url);
         }
 
         $keys = ['note', 'private_note'];
@@ -112,7 +121,7 @@ class PatchBattleForm extends Model
             if ($this->$key != '') {
                 $battle->$key = $this->$key === static::DELETE_MARK
                     ? null
-                    : $this->$key;
+                    : TypeHelper::stringOrNull($this->$key);
             }
         }
 

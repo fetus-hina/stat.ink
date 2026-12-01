@@ -7,9 +7,12 @@
 
 namespace app\models\api\v1;
 
+use app\components\validators\NotArrayValidator;
 use app\models\Rank;
 use app\models\Weapon;
 use yii\base\Model;
+
+use function array_keys;
 
 class PostBattlePlayerForm extends Model
 {
@@ -37,6 +40,8 @@ class PostBattlePlayerForm extends Model
     public function rules()
     {
         return [
+            // Every attribute takes a scalar
+            [array_keys($this->attributes), NotArrayValidator::class],
             [['team', 'is_me'], 'required'],
             [['team'], 'in', 'range' => [ 'my', 'his' ]],
             [['is_me'], 'boolean', 'trueValue' => 'yes', 'falseValue' => 'no'],

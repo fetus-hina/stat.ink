@@ -15,6 +15,7 @@ use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
+use app\components\validators\NotArrayValidator;
 use app\models\Ability;
 use app\models\AgentAttribute;
 use app\models\Battle;
@@ -39,7 +40,10 @@ use stdClass;
 use yii\base\Model;
 use yii\web\UploadedFile;
 
+use function array_diff;
+use function array_keys;
 use function array_map;
+use function array_values;
 use function base64_encode;
 use function count;
 use function explode;
@@ -56,6 +60,7 @@ use function is_callable;
 use function is_float;
 use function is_int;
 use function is_object;
+use function is_scalar;
 use function is_string;
 use function json_encode;
 use function ltrim;
@@ -64,13 +69,11 @@ use function preg_last_error_msg;
 use function preg_match;
 use function preg_replace;
 use function rtrim;
-use function sprintf;
 use function strtolower;
 use function substr;
 use function trim;
 use function usort;
 use function version_compare;
-use function vsprintf;
 
 use const FILTER_VALIDATE_FLOAT;
 use const FILTER_VALIDATE_INT;
@@ -86,6 +89,16 @@ use const JSON_UNESCAPED_UNICODE;
 class PostBattleForm extends Model
 {
     public const SAME_BATTLE_THRESHOLD_TIME = 86400;
+
+    private const ARRAY_ATTRIBUTES = [
+        'agent_variables',
+        'death_reasons',
+        'events',
+        'gears',
+        'his_team_color',
+        'my_team_color',
+        'players',
+    ];
 
     // API
     /** @var mixed */
@@ -209,6 +222,10 @@ class PostBattleForm extends Model
     public function rules()
     {
         return [
+            [
+                array_values(array_diff(array_keys($this->attributes), self::ARRAY_ATTRIBUTES)),
+                NotArrayValidator::class,
+            ],
             [['apikey'], 'required'],
             [['apikey'], 'exist',
                 'targetClass' => User::class,
@@ -280,7 +297,8 @@ class PostBattleForm extends Model
             [['agent'], 'string', 'max' => 64],
             [['agent_version'], 'string', 'max' => 255],
             [['agent', 'agent_version'], 'required',
-                'when' => fn ($model, $attr) => (string)$this->agent !== '' || (string)$this->agent_version !== '',
+                'when' => fn ($model, $attr) => TypeHelper::stringOrEmpty($this->agent) !== '' ||
+                    TypeHelper::stringOrEmpty($this->agent_version) !== '',
             ],
             [['agent_custom'], 'string'],
             [['agent', 'agent_version', 'agent_custom'], 'validateStrictUTF8'],
@@ -327,7 +345,7 @@ class PostBattleForm extends Model
 
     public function getSameBattle(): ?Battle
     {
-        if (trim($this->uuid) === '') {
+        if (trim(TypeHelper::stringOrEmpty($this->uuid)) === '') {
             return null;
         }
         if (!$user = $this->getUser()) {
@@ -363,7 +381,12 @@ class PostBattleForm extends Model
         foreach ((array)$value as $k => $v) {
             $tmp = filter_var($v, FILTER_VALIDATE_INT);
             if ($tmp === false || $tmp < 1 || $tmp > 99) {
-                $this->addError($attribute, "Value of {$attribute}[{$k}] (= {$v}) looks broken.");
+                $this->addError(
+                    $attribute,
+                    is_scalar($v)
+                        ? "Value of {$attribute}[{$k}] (= {$v}) looks broken."
+                        : "Value of {$attribute}[{$k}] looks broken.",
+                );
             }
         }
     }
@@ -391,7 +414,7 @@ class PostBattleForm extends Model
         $newValues = [];
         foreach ($this->$attribute as $i => $oldValue) {
             $newValue = new PostBattlePlayerForm();
-            $newValue->attributes = $oldValue;
+            $newValue->attributes = InputValueHelper::attributesOf($oldValue);
             if (!$newValue->validate()) {
                 $this->addError("{$attribute}.{$i}", $newValue->getErrors());
             }
@@ -439,7 +462,7 @@ class PostBattleForm extends Model
             if (is_array($value)) {
                 $value = (object)$value;
             }
-            if (!isset($value->at) || !isset($value->type)) {
+            if (!$value instanceof stdClass || !isset($value->at) || !isset($value->type)) {
                 continue;
             }
             $value->at = filter_var($value->at, FILTER_VALIDATE_FLOAT);
@@ -448,7 +471,7 @@ class PostBattleForm extends Model
             }
             $newValues[] = $value;
         }
-        usort($newValues, fn ($a, $b) => $a->at - $b->at);
+        usort($newValues, fn (stdClass $a, stdClass $b): int => $a->at <=> $b->at);
         $this->$attribute = $newValues;
     }
 
@@ -462,7 +485,7 @@ class PostBattleForm extends Model
             return;
         }
         $subForm = new TeamColorForm();
-        $subForm->attributes = $this->$attribute;
+        $subForm->attributes = InputValueHelper::attributesOf($this->$attribute);
         if (!$subForm->validate()) {
             foreach ($subForm->getErrors() as $k => $v) {
                 foreach ($v as $v2) {
@@ -492,15 +515,16 @@ class PostBattleForm extends Model
 
     public function validateImageString(string $attribute, mixed $params): void
     {
-        $this->validateImageStringImpl($this->$attribute, $attribute);
+        $value = $this->$attribute;
+        $this->validateImageStringImpl(is_string($value) ? $value : false, $attribute);
     }
 
-    private function validateImageStringImpl(mixed $binary, string $attribute): void
+    private function validateImageStringImpl(string|false $binary, string $attribute): void
     {
         if ($this->hasErrors($attribute)) {
             return;
         }
-        if (!@imagecreatefromstring($binary)) {
+        if ($binary === false || !@imagecreatefromstring($binary)) {
             $this->addError($attribute, 'Could not decode binary that contained an image data.');
             return;
         }
@@ -636,22 +660,22 @@ class PostBattleForm extends Model
         $o->weapon_id = $this->weapon
             ? TypeHelper::instanceOf(Weapon::findOne(['key' => $this->weapon]), Weapon::class)->id
             : null;
-        $o->level = $this->level ? (int)$this->level : null;
-        $o->level_after = $this->level_after ? (int)$this->level_after : null;
+        $o->level = $this->level ? (int)TypeHelper::stringOrEmpty($this->level) : null;
+        $o->level_after = $this->level_after ? (int)TypeHelper::stringOrEmpty($this->level_after) : null;
         $o->rank_id = $this->rank
             ? TypeHelper::instanceOf(Rank::findOne(['key' => $this->rank]), Rank::class)->id
             : null;
         $o->rank_after_id = $this->rank_after
             ? TypeHelper::instanceOf(Rank::findOne(['key' => $this->rank_after]), Rank::class)->id
             : null;
-        $o->rank_exp = (string)$this->rank_exp != '' ? (int)$this->rank_exp : null;
-        $o->rank_exp_after = (string)$this->rank_exp_after != '' ? (int)$this->rank_exp_after : null;
-        $o->cash = (string)$this->cash != '' ? (int)$this->cash : null;
-        $o->cash_after = (string)$this->cash_after != '' ? (int)$this->cash_after : null;
+        $o->rank_exp = InputValueHelper::optionalInt($this->rank_exp);
+        $o->rank_exp_after = InputValueHelper::optionalInt($this->rank_exp_after);
+        $o->cash = InputValueHelper::optionalInt($this->cash);
+        $o->cash_after = InputValueHelper::optionalInt($this->cash_after);
         $o->is_win = $this->result === 'win' ? true : ($this->result === 'lose' ? false : null);
-        $o->rank_in_team = $this->rank_in_team ? (int)$this->rank_in_team : null;
-        $o->kill = (string)$this->kill != '' ? (int)$this->kill : null;
-        $o->death = (string)$this->death != '' ? (int)$this->death : null;
+        $o->rank_in_team = $this->rank_in_team ? (int)TypeHelper::stringOrEmpty($this->rank_in_team) : null;
+        $o->kill = InputValueHelper::optionalInt($this->kill);
+        $o->death = InputValueHelper::optionalInt($this->death);
         $o->gender_id = $this->gender === 'boy' ? 1 : ($this->gender === 'girl' ? 2 : null);
         $o->fest_title_id = $this->fest_title
             ? TypeHelper::instanceOf(FestTitle::findOne(['key' => $this->fest_title]), FestTitle::class)->id
@@ -659,55 +683,47 @@ class PostBattleForm extends Model
         $o->fest_title_after_id = $this->fest_title_after
             ? TypeHelper::instanceOf(FestTitle::findOne(['key' => $this->fest_title_after]), FestTitle::class)->id
             : null;
-        $o->fest_exp = (string)$this->fest_exp != '' ? (int)$this->fest_exp : null;
-        $o->fest_exp_after = (string)$this->fest_exp_after != '' ? (int)$this->fest_exp_after : null;
-        $o->fest_power = (string)$this->fest_power != '' ? (int)$this->fest_power : null;
-        $o->my_team_power = (string)$this->my_team_power != '' ? (int)$this->my_team_power : null;
-        $o->his_team_power = (string)$this->his_team_power != '' ? (int)$this->his_team_power : null;
-        $o->my_team_color_hue = $this->my_team_color ? $this->my_team_color['hue'] : null;
-        $o->my_team_color_rgb = $this->my_team_color ? vsprintf('%02x%02x%02x', $this->my_team_color['rgb']) : null;
-        $o->his_team_color_hue = $this->his_team_color ? $this->his_team_color['hue'] : null;
-        $o->his_team_color_rgb = $this->his_team_color ? vsprintf('%02x%02x%02x', $this->his_team_color['rgb']) : null;
+        $o->fest_exp = InputValueHelper::optionalInt($this->fest_exp);
+        $o->fest_exp_after = InputValueHelper::optionalInt($this->fest_exp_after);
+        $o->fest_power = InputValueHelper::optionalInt($this->fest_power);
+        $o->my_team_power = InputValueHelper::optionalInt($this->my_team_power);
+        $o->his_team_power = InputValueHelper::optionalInt($this->his_team_power);
+        $o->my_team_color_hue = InputValueHelper::teamColorHue($this->my_team_color);
+        $o->my_team_color_rgb = InputValueHelper::teamColorRgb($this->my_team_color);
+        $o->his_team_color_hue = InputValueHelper::teamColorHue($this->his_team_color);
+        $o->his_team_color_rgb = InputValueHelper::teamColorRgb($this->his_team_color);
         $o->start_at = $this->start_at != ''
-            ? gmdate('Y-m-d H:i:sP', (int)$this->start_at)
+            ? gmdate('Y-m-d H:i:sP', (int)TypeHelper::stringOrEmpty($this->start_at))
             : null;
         $o->end_at = $this->end_at != ''
-            ? gmdate('Y-m-d H:i:sP', (int)$this->end_at)
+            ? gmdate('Y-m-d H:i:sP', (int)TypeHelper::stringOrEmpty($this->end_at))
             : new Now();
         $o->agent_id = null;
-        $o->ua_custom = (string)$this->agent_custom == '' ? null : (string)$this->agent_custom;
+        $o->ua_custom = InputValueHelper::optionalString($this->agent_custom);
         $o->ua_variables = $this->agent_variables ? json_encode($this->agent_variables, JSON_FORCE_OBJECT | JSON_THROW_ON_ERROR) : null;
         $o->agent_game_version_id = $this->agent_game_version != ''
             ? (SplatoonVersion::findOne(['tag' => $this->agent_game_version])->id ?? null)
             : null;
         $o->agent_game_version_date = $this->agent_game_version_date != ''
-            ? $this->agent_game_version_date
+            ? TypeHelper::stringOrNull($this->agent_game_version_date)
             : null;
-        $o->client_uuid = (string)$this->uuid == '' ? null : (string)$this->uuid;
+        $o->client_uuid = InputValueHelper::optionalString($this->uuid);
         $o->at = new Now();
         $o->is_automated = ($this->automated === 'yes');
-        $o->link_url = (string)$this->link_url == '' ? null : (string)$this->link_url;
-        $o->note = $this->note;
-        $o->private_note = $this->private_note;
+        $o->link_url = InputValueHelper::optionalString($this->link_url);
+        $o->note = TypeHelper::stringOrNull($this->note);
+        $o->private_note = TypeHelper::stringOrNull($this->private_note);
 
-        $o->my_point = (string)$this->my_point != '' ? (int)$this->my_point : null;
-        $o->my_team_final_point = (string)$this->my_team_final_point != ''
-            ? (int)$this->my_team_final_point
-            : null;
-        $o->his_team_final_point = (string)$this->his_team_final_point != ''
-            ? (int)$this->his_team_final_point
-            : null;
-        $o->my_team_final_percent = (string)$this->my_team_final_percent != ''
-            ? sprintf('%.1f', (float)$this->my_team_final_percent)
-            : null;
-        $o->his_team_final_percent = (string)$this->his_team_final_percent != ''
-            ? sprintf('%.1f', (float)$this->his_team_final_percent)
-            : null;
+        $o->my_point = InputValueHelper::optionalInt($this->my_point);
+        $o->my_team_final_point = InputValueHelper::optionalInt($this->my_team_final_point);
+        $o->his_team_final_point = InputValueHelper::optionalInt($this->his_team_final_point);
+        $o->my_team_final_percent = InputValueHelper::optionalPercent($this->my_team_final_percent);
+        $o->his_team_final_percent = InputValueHelper::optionalPercent($this->his_team_final_percent);
         $o->is_knock_out = $this->knock_out === 'yes' ? true : ($this->knock_out === 'no' ? false : null);
-        $o->my_team_count = (string)$this->my_team_count != '' ? (int)$this->my_team_count : null;
-        $o->his_team_count = (string)$this->his_team_count != '' ? (int)$this->his_team_count : null;
-        $o->max_kill_combo = (string)$this->max_kill_combo != '' ? (int)$this->max_kill_combo : null;
-        $o->max_kill_streak = (string)$this->max_kill_streak != '' ? (int)$this->max_kill_streak : null;
+        $o->my_team_count = InputValueHelper::optionalInt($this->my_team_count);
+        $o->his_team_count = InputValueHelper::optionalInt($this->his_team_count);
+        $o->max_kill_combo = InputValueHelper::optionalInt($this->max_kill_combo);
+        $o->max_kill_streak = InputValueHelper::optionalInt($this->max_kill_streak);
 
         $o->use_for_entire = $this->getIsUsableForEntireStats();
 
@@ -799,12 +815,12 @@ class PostBattleForm extends Model
                     'is_me' => $form->is_me === 'yes',
                     'weapon_id' => $weapon ? $weapon->id : null,
                     'rank_id' => $rank ? $rank->id : null,
-                    'level' => (string)$form->level === '' ? null : (int)$form->level,
-                    'rank_in_team' => (string)$form->rank_in_team === '' ? null : (int)$form->rank_in_team,
-                    'kill' => (string)$form->kill === '' ? null : (int)$form->kill,
-                    'death' => (string)$form->death === '' ? null : (int)$form->death,
-                    'point' => (string)$form->point === '' ? null : (int)$form->point,
-                    'my_kill' => (string)$form->my_kill === '' ? null : (int)$form->my_kill,
+                    'level' => InputValueHelper::optionalInt($form->level),
+                    'rank_in_team' => InputValueHelper::optionalInt($form->rank_in_team),
+                    'kill' => InputValueHelper::optionalInt($form->kill),
+                    'death' => InputValueHelper::optionalInt($form->death),
+                    'point' => InputValueHelper::optionalInt($form->point),
+                    'my_kill' => InputValueHelper::optionalInt($form->my_kill),
                 ];
                 yield $player;
             }
@@ -856,7 +872,7 @@ class PostBattleForm extends Model
 
         $this->automated = 'no';
         if ($this->agent != '') {
-            $attr = AgentAttribute::findOne(['name' => (string)$this->agent]);
+            $attr = AgentAttribute::findOne(['name' => TypeHelper::stringOrEmpty($this->agent)]);
             if ($attr && $attr->is_automated) {
                 $this->automated = 'yes';
             }
@@ -934,7 +950,7 @@ class PostBattleForm extends Model
         }
 
         // IkaLog 以外で automated が yes のものは使えることにする
-        if (strtolower(substr((string)$this->agent, 0, 6)) !== 'ikalog') {
+        if (strtolower(substr(TypeHelper::stringOrEmpty($this->agent), 0, 6)) !== 'ikalog') {
             return true;
         }
 
@@ -950,7 +966,7 @@ class PostBattleForm extends Model
         }
 
         // IkaLog では統計に利用するためには agent_game_version_date が必須になりました
-        if (trim((string)$this->agent_game_version_date) == '') {
+        if (trim(TypeHelper::stringOrEmpty($this->agent_game_version_date)) == '') {
             return false;
         }
 
@@ -985,7 +1001,7 @@ class PostBattleForm extends Model
     {
         return rtrim(
             base64_encode(
-                hash_hmac('sha256', $this->apikey, self::class, true),
+                hash_hmac('sha256', TypeHelper::stringOrEmpty($this->apikey), self::class, true),
             ),
             '=',
         );
