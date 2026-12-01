@@ -9,19 +9,30 @@
   <arg value="s"/><!-- show sniff -->
     
   <file>.</file>
-  <exclude-pattern>./bin/</exclude-pattern>
-  <exclude-pattern>./data/</exclude-pattern>
-  <exclude-pattern>./doc/</exclude-pattern>
-  <exclude-pattern>./docker/</exclude-pattern>
-  <exclude-pattern>./messages/*.php</exclude-pattern>
-  <exclude-pattern>./node_modules/</exclude-pattern>
-  <exclude-pattern>./resources/</exclude-pattern>
-  <exclude-pattern>./runtime/</exclude-pattern>
-  <exclude-pattern>./salmon*.php</exclude-pattern>
-  <exclude-pattern>./test*.php</exclude-pattern>
-  <exclude-pattern>./tests/_support/</exclude-pattern>
-  <exclude-pattern>./vendor/</exclude-pattern>
-  <exclude-pattern>./views/</exclude-pattern>
+  <!--
+    Patterns are regular expressions ("*" becomes ".*"), matched case-insensitively against the
+    absolute path, so a pattern also matches in the middle of the path.
+    A "relative" pattern is matched against the path relative to the checked directory instead;
+    it is used only where the name also appears elsewhere, as it does not work when phpcs checks
+    a subdirectory or a single file.
+  -->
+  <!-- Anywhere (deploy/vendor/, nested node_modules/, ...) -->
+  <exclude-pattern>node_modules/</exclude-pattern>
+  <exclude-pattern>vendor/</exclude-pattern>
+  <!-- Directories at the root; these names do not appear elsewhere -->
+  <exclude-pattern>/bin/</exclude-pattern>
+  <exclude-pattern>/data/</exclude-pattern><!-- also tests/unit/phpstan/data/ (PHPStan test fixtures) -->
+  <exclude-pattern>/docker/</exclude-pattern>
+  <exclude-pattern>/messages/</exclude-pattern>
+  <exclude-pattern>/resources/</exclude-pattern>
+  <exclude-pattern>/runtime/</exclude-pattern>
+  <exclude-pattern>/tests/_support/</exclude-pattern>
+  <exclude-pattern>/views/</exclude-pattern>
+  <!-- components/openapi/doc/ must be checked -->
+  <exclude-pattern type="relative">^doc/</exclude-pattern>
+  <!-- Local scripts at the root (ignored by .gitignore); lower case only, not class files -->
+  <exclude-pattern type="relative">(?-i)^salmon[^/]{0,}\.php$</exclude-pattern>
+  <exclude-pattern type="relative">(?-i)^test[^/]{0,}\.php$</exclude-pattern>
 
   <!-- todo -->
   <exclude-pattern>*/schedule/</exclude-pattern>
@@ -39,6 +50,11 @@
 
     <!-- TODO -->
     <exclude name="Squiz.NamingConventions.ValidVariableName"/><!-- like $screen_name -->
+  </rule>
+
+  <!-- Codeception hooks such as _before() -->
+  <rule ref="PSR2.Methods.MethodDeclaration.Underscore">
+    <exclude-pattern>/tests/unit/</exclude-pattern><!-- rule-specific patterns are always absolute -->
   </rule>
 
   <rule ref="JP3CKI">
