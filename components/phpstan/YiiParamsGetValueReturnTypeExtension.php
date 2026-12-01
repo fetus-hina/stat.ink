@@ -15,6 +15,7 @@ use PHPStan\Reflection\MethodReflection;
 use PHPStan\Type\DynamicStaticMethodReturnTypeExtension;
 use PHPStan\Type\MixedType;
 use PHPStan\Type\Type;
+use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\PropertyFetch;
 use PhpParser\Node\Expr\StaticCall;
 use PhpParser\Node\Expr\StaticPropertyFetch;
@@ -62,8 +63,15 @@ final class YiiParamsGetValueReturnTypeExtension implements DynamicStaticMethodR
             return null;
         }
 
-        $expr = $args[0]->value;
-        $isYiiParams = $expr instanceof PropertyFetch &&
+        return self::isYiiParams($args[0]->value) ? new MixedType() : null;
+    }
+
+    /**
+     * Whether the expression is Yii::$app->params as written
+     */
+    public static function isYiiParams(Expr $expr): bool
+    {
+        return $expr instanceof PropertyFetch &&
             $expr->name instanceof Identifier &&
             $expr->name->toString() === 'params' &&
             $expr->var instanceof StaticPropertyFetch &&
@@ -71,7 +79,5 @@ final class YiiParamsGetValueReturnTypeExtension implements DynamicStaticMethodR
             $expr->var->class->toString() === 'Yii' &&
             $expr->var->name instanceof VarLikeIdentifier &&
             $expr->var->name->toString() === 'app';
-
-        return $isYiiParams ? new MixedType() : null;
     }
 }
