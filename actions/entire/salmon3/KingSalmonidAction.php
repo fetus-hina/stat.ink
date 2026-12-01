@@ -18,12 +18,10 @@ use app\models\StatSalmon3MapKing;
 use app\models\StatSalmon3MapKingTide;
 use yii\base\Action;
 use yii\db\Connection;
-use yii\db\Query;
 use yii\db\Transaction;
 use yii\helpers\ArrayHelper;
 
-use function array_values;
-use function sprintf;
+use function strnatcasecmp;
 
 use const SORT_ASC;
 

@@ -24,8 +24,11 @@ use app\models\Subweapon;
 use app\models\Weapon;
 use app\models\WeaponType;
 use app\models\api\v1\DeleteBattleForm;
-use app\models\openapi\Name;
 use yii\helpers\ArrayHelper;
+
+use function implode;
+
+use const SORT_ASC;
 
 class V1 extends Base
 {
@@ -67,7 +70,7 @@ class V1 extends Base
                 'summary' => Yii::t('app-apidoc1', 'Get gears'),
                 'description' => Yii::t(
                     'app-apidoc1',
-                    'Returns an array of gear information'
+                    'Returns an array of gear information',
                 ),
                 'tags' => [
                     'general',
@@ -79,7 +82,7 @@ class V1 extends Base
                         'description' => implode("\n", [
                             Yii::t(
                                 'app-apidoc1',
-                                'Filter by key-string of gear type'
+                                'Filter by key-string of gear type',
                             ),
                             '',
                             WeaponType::oapiKeyValueTable(
@@ -87,7 +90,7 @@ class V1 extends Base
                                 'app-gear',
                                 GearType::find()
                                     ->orderBy(['id' => SORT_ASC])
-                                    ->all()
+                                    ->all(),
                             ),
                         ]),
                         'schema' => [
@@ -97,7 +100,7 @@ class V1 extends Base
                                     ->orderBy(['id' => SORT_ASC])
                                     ->asArray()
                                     ->all(),
-                                'key'
+                                'key',
                             ),
                         ],
                     ],
@@ -107,7 +110,7 @@ class V1 extends Base
                         'description' => implode("\n", [
                             Yii::t(
                                 'app-apidoc1',
-                                'Filter by key-string of brand'
+                                'Filter by key-string of brand',
                             ),
                             '',
                             WeaponType::oapiKeyValueTable(
@@ -115,7 +118,7 @@ class V1 extends Base
                                 'app-brand',
                                 Brand::find()
                                     ->orderBy(['key' => SORT_ASC])
-                                    ->all()
+                                    ->all(),
                             ),
                         ]),
                         'schema' => [
@@ -125,7 +128,7 @@ class V1 extends Base
                                     ->orderBy(['key' => SORT_ASC])
                                     ->asArray()
                                     ->all(),
-                                'key'
+                                'key',
                             ),
                         ],
                     ],
@@ -135,7 +138,7 @@ class V1 extends Base
                         'description' => implode("\n", [
                             Yii::t(
                                 'app-apidoc1',
-                                'Filter by key-string of ability'
+                                'Filter by key-string of ability',
                             ),
                             '',
                             WeaponType::oapiKeyValueTable(
@@ -143,7 +146,7 @@ class V1 extends Base
                                 'app-ability',
                                 Ability::find()
                                     ->orderBy(['key' => SORT_ASC])
-                                    ->all()
+                                    ->all(),
                             ),
                         ]),
                         'schema' => [
@@ -153,7 +156,7 @@ class V1 extends Base
                                     ->orderBy(['key' => SORT_ASC])
                                     ->asArray()
                                     ->all(),
-                                'key'
+                                'key',
                             ),
                         ],
                     ],
@@ -191,7 +194,7 @@ class V1 extends Base
                 'summary' => Yii::t('app-apidoc1', 'Get stages'),
                 'description' => Yii::t(
                     'app-apidoc1',
-                    'Returns an array of stage information'
+                    'Returns an array of stage information',
                 ),
                 'tags' => [
                     'general',
@@ -229,7 +232,7 @@ class V1 extends Base
                 'summary' => Yii::t('app-apidoc1', 'Get game modes'),
                 'description' => Yii::t(
                     'app-apidoc1',
-                    'Returns an array of game mode information'
+                    'Returns an array of game mode information',
                 ),
                 'tags' => [
                     'general',
@@ -267,7 +270,7 @@ class V1 extends Base
                 'summary' => Yii::t('app-apidoc1', 'Get weapons'),
                 'description' => Yii::t(
                     'app-apidoc1',
-                    'Returns an array of weapon information'
+                    'Returns an array of weapon information',
                 ),
                 'tags' => [
                     'general',
@@ -279,7 +282,7 @@ class V1 extends Base
                         'description' => implode("\n", [
                             Yii::t(
                                 'app-apidoc1',
-                                'Filter by key-string of the weapon'
+                                'Filter by key-string of the weapon',
                             ),
                             '',
                             Weapon::oapiKeyValueTable(
@@ -287,7 +290,7 @@ class V1 extends Base
                                 'app-weapon',
                                 Weapon::find()
                                     ->naturalOrder()
-                                    ->all()
+                                    ->all(),
                             ),
                         ]),
                         'schema' => [
@@ -297,7 +300,7 @@ class V1 extends Base
                                     ->naturalOrder()
                                     ->asarray()
                                     ->all(),
-                                'key'
+                                'key',
                             ),
                         ],
                     ],
@@ -307,7 +310,7 @@ class V1 extends Base
                         'description' => implode("\n", [
                             Yii::t(
                                 'app-apidoc1',
-                                'Filter by key-string of weapon type'
+                                'Filter by key-string of weapon type',
                             ),
                             '',
                             WeaponType::oapiKeyValueTable(
@@ -315,7 +318,7 @@ class V1 extends Base
                                 'app-weapon',
                                 WeaponType::find()
                                     ->orderBy(['id' => SORT_ASC])
-                                    ->all()
+                                    ->all(),
                             ),
                         ]),
                         'schema' => [
@@ -325,7 +328,7 @@ class V1 extends Base
                                     ->orderBy(['id' => SORT_ASC])
                                     ->asArray()
                                     ->all(),
-                                'key'
+                                'key',
                             ),
                         ],
                     ],
@@ -335,7 +338,7 @@ class V1 extends Base
                         'description' => implode("\n", [
                             Yii::t(
                                 'app-apidoc1',
-                                'Filter by key-string of sub weapon'
+                                'Filter by key-string of sub weapon',
                             ),
                             '',
                             Subweapon::oapiKeyValueTable(
@@ -343,7 +346,7 @@ class V1 extends Base
                                 'app-subweapon',
                                 Subweapon::find()
                                     ->orderBy(['key' => SORT_ASC])
-                                    ->all()
+                                    ->all(),
                             ),
                         ]),
                         'schema' => [
@@ -353,7 +356,7 @@ class V1 extends Base
                                     ->orderBy(['key' => SORT_ASC])
                                     ->asArray()
                                     ->all(),
-                                'key'
+                                'key',
                             ),
                         ],
                     ],
@@ -363,7 +366,7 @@ class V1 extends Base
                         'description' => implode("\n", [
                             Yii::t(
                                 'app-apidoc1',
-                                'Filter by key-string of special weapon'
+                                'Filter by key-string of special weapon',
                             ),
                             '',
                             Special::oapiKeyValueTable(
@@ -371,7 +374,7 @@ class V1 extends Base
                                 'app-special',
                                 Special::find()
                                     ->orderBy(['key' => SORT_ASC])
-                                    ->all()
+                                    ->all(),
                             ),
                         ]),
                         'schema' => [
@@ -381,7 +384,7 @@ class V1 extends Base
                                     ->orderBy(['key' => SORT_ASC])
                                     ->asArray()
                                     ->all(),
-                                'key'
+                                'key',
                             ),
                         ],
                     ],
@@ -419,7 +422,7 @@ class V1 extends Base
                 'summary' => Yii::t('app-apidoc1', 'Get death reasons'),
                 'description' => Yii::t(
                     'app-apidoc1',
-                    'Returns an array of death reason information'
+                    'Returns an array of death reason information',
                 ),
                 'tags' => [
                     'statink',
@@ -431,7 +434,7 @@ class V1 extends Base
                         'description' => implode("\n", [
                             Yii::t(
                                 'app-apidoc1',
-                                'Filter by key-string of death reason category'
+                                'Filter by key-string of death reason category',
                             ),
                             '',
                             WeaponType::oapiKeyValueTable(
@@ -439,7 +442,7 @@ class V1 extends Base
                                 'app-death',
                                 DeathReasonType::find()
                                     ->orderBy(['id' => SORT_ASC])
-                                    ->all()
+                                    ->all(),
                             ),
                         ]),
                         'schema' => [
@@ -449,7 +452,7 @@ class V1 extends Base
                                     ->orderBy(['id' => SORT_ASC])
                                     ->asArray()
                                     ->all(),
-                                'key'
+                                'key',
                             ),
                         ],
                     ],
@@ -487,7 +490,7 @@ class V1 extends Base
                 'summary' => Yii::t('app-apidoc1', 'Get trends of weapon'),
                 'description' => Yii::t(
                     'app-apidoc1',
-                    'Returns an array of trend information'
+                    'Returns an array of trend information',
                 ),
                 'tags' => [
                     'statink',
@@ -502,7 +505,7 @@ class V1 extends Base
                             'app-rule',
                             Rule::find()
                                 ->orderBy(['id' => SORT_ASC])
-                                ->all()
+                                ->all(),
                         ),
                         'schema' => [
                             'type' => 'string',
@@ -511,7 +514,7 @@ class V1 extends Base
                                     ->orderBy(['id' => SORT_ASC])
                                     ->asArray()
                                     ->all(),
-                                'key'
+                                'key',
                             ),
                         ],
                     ],
@@ -524,7 +527,7 @@ class V1 extends Base
                             'app-map',
                             Map::find()
                                 ->orderBy(['key' => SORT_ASC])
-                                ->all()
+                                ->all(),
                         ),
                         'schema' => [
                             'type' => 'string',
@@ -533,7 +536,7 @@ class V1 extends Base
                                     ->orderBy(['key' => SORT_ASC])
                                     ->asArray()
                                     ->all(),
-                                'key'
+                                'key',
                             ),
                         ],
                     ],
@@ -616,7 +619,7 @@ class V1 extends Base
                                                             'format' => 'int64',
                                                             'description' => Yii::t(
                                                                 'app-apidoc1',
-                                                                'Deleted ID'
+                                                                'Deleted ID',
                                                             ),
                                                         ],
                                                         'error' => [
@@ -624,7 +627,7 @@ class V1 extends Base
                                                             'nullable' => true,
                                                             'description' => Yii::t(
                                                                 'app-apidoc1',
-                                                                'Should be null'
+                                                                'Should be null',
                                                             ),
                                                         ],
                                                     ],
@@ -640,14 +643,14 @@ class V1 extends Base
                                                             'format' => 'int64',
                                                             'description' => Yii::t(
                                                                 'app-apidoc1',
-                                                                'ID that failed to delete'
+                                                                'ID that failed to delete',
                                                             ),
                                                         ],
                                                         'error' => [
                                                             'type' => 'string',
                                                             'description' => Yii::t(
                                                                 'app-apidoc1',
-                                                                'Error identifier'
+                                                                'Error identifier',
                                                             ),
                                                             'enum' => [
                                                                 'not found',
@@ -664,14 +667,14 @@ class V1 extends Base
                                         'type' => 'object',
                                         'title' => Yii::t(
                                             'app-apidoc1',
-                                            'When test=validate'
+                                            'When test=validate',
                                         ),
                                         'properties' => [
                                             'validate' => [
                                                 'type' => 'boolean',
                                                 'description' => Yii::t(
                                                     'app-apidoc1',
-                                                    'Should be true'
+                                                    'Should be true',
                                                 ),
                                                 'example' => true,
                                             ],

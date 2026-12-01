@@ -23,9 +23,9 @@ use yii\filters\VerbFilter;
 use yii\helpers\Url;
 use yii\web\Cookie;
 
-use function strpos;
-use function time;
 use function is_array;
+use function str_contains;
+use function time;
 
 use const SORT_DESC;
 

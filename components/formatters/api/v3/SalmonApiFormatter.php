@@ -16,6 +16,9 @@ use app\models\Salmon3;
 use app\models\SalmonKing3;
 use yii\helpers\Url;
 
+use function strtotime;
+use function version_compare;
+
 final class SalmonApiFormatter
 {
     use FloatValTrait;

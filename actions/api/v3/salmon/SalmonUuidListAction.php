@@ -25,9 +25,6 @@ final class SalmonUuidListAction extends Action
 {
     use ApiInitializerTrait;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function init(): void
     {

@@ -141,7 +141,7 @@ trait Salmon3Formatter
         $am = TypeHelper::instanceOf(Yii::$app->assetManager, AssetManager::class);
         return $am->getAssetUrl(
             $am->getBundle(ModeBackgroundAsset::class),
-            "salmon.png",
+            'salmon.png',
         );
     }
 

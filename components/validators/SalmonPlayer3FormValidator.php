@@ -9,11 +9,11 @@ declare(strict_types=1);
 
 namespace app\components\validators;
 
+use Override;
 use Yii;
 use app\models\api\v3\postSalmon\PlayerForm;
 use yii\helpers\ArrayHelper;
 use yii\validators\Validator;
-use Override;
 
 use function array_shift;
 use function is_array;
@@ -21,9 +21,6 @@ use function vsprintf;
 
 final class SalmonPlayer3FormValidator extends Validator
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function init(): void
     {

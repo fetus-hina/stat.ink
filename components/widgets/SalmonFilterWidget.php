@@ -15,6 +15,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Salmon2;
 use app\models\Salmon2FilterForm;
 use app\models\SalmonFailReason2;
@@ -25,7 +26,6 @@ use yii\base\Widget;
 use yii\bootstrap\ActiveForm;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
-use app\components\helpers\TypeHelper;
 
 use function array_merge;
 use function asort;
@@ -212,7 +212,7 @@ class SalmonFilterWidget extends Widget
             ->setTimezone($utc)
             ->setTimestamp(DateTimeHelper::requestTime());
         $firstCreatedAt = TypeHelper::stringOrNull(Salmon2::find()->min('created_at')) ?: $now->format(DateTime::ATOM);
-        $minDate = (new DateTimeImmutable($firstCreatedAt, $utc));
+        $minDate = new DateTimeImmutable($firstCreatedAt, $utc);
         $minDate = $minDate
             ->setTime(0, 0, 0)
             ->setDate((int)$minDate->format('Y'), (int)$minDate->format('n'), 1);

@@ -9,6 +9,8 @@ use app\components\validators\NotArrayValidator;
 use stdClass;
 use yii\base\DynamicModel;
 
+use function var_export;
+
 class NotArrayValidatorTest extends Unit
 {
     private function validate(mixed $value): DynamicModel
@@ -23,7 +25,7 @@ class NotArrayValidatorTest extends Unit
     public function testScalarAndNullArePassed(): void
     {
         foreach ([null, '', 'abc', 0, 1.5, true, false] as $value) {
-            $this->assertFalse($this->validate($value)->hasErrors(), \var_export($value, true));
+            $this->assertFalse($this->validate($value)->hasErrors(), var_export($value, true));
         }
     }
 

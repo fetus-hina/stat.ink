@@ -7,13 +7,13 @@
 
 namespace app\components\validators;
 
+use Override;
 use Yii;
 use app\models\SalmonBoss3;
 use app\models\SalmonBoss3Alias;
 use app\models\api\v3\postSalmon\BossForm;
 use yii\helpers\ArrayHelper;
 use yii\validators\Validator;
-use Override;
 
 use function array_shift;
 use function in_array;
@@ -22,9 +22,6 @@ use function vsprintf;
 
 final class SalmonBoss3Validator extends Validator
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function init(): void
     {

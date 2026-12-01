@@ -10,9 +10,9 @@ declare(strict_types=1);
 namespace app\models;
 
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use app\components\helpers\TypeHelper;
 
 use function array_map;
 use function array_merge;

@@ -11,6 +11,9 @@ use TypeError;
 use app\components\helpers\TypeHelper;
 use stdClass;
 
+use function get_debug_type;
+use function var_export;
+
 use const INF;
 use const NAN;
 

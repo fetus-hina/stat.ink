@@ -15,8 +15,8 @@ use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 
 use function array_map;
-use function array_values;
 use function array_merge;
+use function array_values;
 
 use const SORT_ASC;
 

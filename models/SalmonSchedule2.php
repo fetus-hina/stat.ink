@@ -9,16 +9,14 @@ namespace app\models;
 
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
-use app\components\helpers\db\Now;
+use app\components\helpers\TypeHelper;
 use app\models\query\SalmonSchedule2Query;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use app\components\helpers\TypeHelper;
 
 use function strtotime;
 
 use const SORT_ASC;
-use const SORT_DESC;
 
 /**
  * This is the model class for table "salmon_schedule2".

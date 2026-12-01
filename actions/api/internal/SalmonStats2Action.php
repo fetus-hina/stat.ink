@@ -11,13 +11,13 @@ namespace app\actions\api\internal;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\InternalSalmonStats2Form;
 use app\models\SalmonStats2;
 use app\models\User;
 use yii\base\Action;
 use yii\web\BadRequestHttpException;
 use yii\web\NotFoundHttpException;
-use app\components\helpers\TypeHelper;
 
 use const SORT_DESC;
 

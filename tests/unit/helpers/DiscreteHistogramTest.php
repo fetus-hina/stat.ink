@@ -8,6 +8,8 @@ use Codeception\Test\Unit;
 use InvalidArgumentException;
 use app\components\helpers\DiscreteHistogram;
 
+use function sqrt;
+
 class DiscreteHistogramTest extends Unit
 {
     public function testSummarizeEmptyReturnsNull(): void

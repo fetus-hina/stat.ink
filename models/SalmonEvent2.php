@@ -11,9 +11,9 @@ namespace app\models;
 
 use Yii;
 use app\components\helpers\Translator;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
-use app\components\helpers\TypeHelper;
 
 use const SORT_ASC;
 
