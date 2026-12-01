@@ -3,7 +3,7 @@ includes:
   - data/phpstan/extensions.neon
 
 parameters:
-  level: 8
+  level: 9
   phpVersion: 80500
 
   paths:
