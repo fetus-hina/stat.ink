@@ -577,7 +577,7 @@ class PostBattleForm extends Model
             [['agent'], 'string', 'max' => 64],
             [['agent_version'], 'string', 'max' => 255],
             [['agent', 'agent_version'], 'required',
-                'when' => fn ($model, $attr) => self::str($this->agent) !== '' || self::str($this->agent_version) !== '',
+                'when' => fn ($model, $attr) => TypeHelper::stringOrEmpty($this->agent) !== '' || TypeHelper::stringOrEmpty($this->agent_version) !== '',
             ],
             [['agent_custom'], 'string'],
             [['uuid'], 'string', 'max' => 64],
@@ -587,7 +587,7 @@ class PostBattleForm extends Model
                     if ($value === 'yes' || $value === 'no') {
                         return $value;
                     }
-                    $agent = strtolower(self::str($this->agent));
+                    $agent = strtolower(TypeHelper::stringOrEmpty($this->agent));
                     if (in_array($agent, ['ikalog', 'squidtracks', 'splatnet2statink'], true)) {
                         return 'yes';
                     }
@@ -643,7 +643,7 @@ class PostBattleForm extends Model
             [['note', 'private_note'], 'string'],
             [['note', 'private_note'], 'filter',
                 'filter' => function ($value) {
-                    $value = self::str($value);
+                    $value = TypeHelper::stringOrEmpty($value);
                     $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                         ?? throw new RuntimeException(preg_last_error_msg());
                     $value = preg_replace('/(?:\x0d\x0a|\x0d|\x0a){3,}/', "\n\n", $value)
@@ -691,7 +691,7 @@ class PostBattleForm extends Model
 
     public function getSameBattle(): ?Battle2
     {
-        if (trim(self::str($this->uuid)) === '') {
+        if (trim(TypeHelper::stringOrEmpty($this->uuid)) === '') {
             return null;
         }
         if (!$user = Yii::$app->user->identity) {
@@ -712,7 +712,7 @@ class PostBattleForm extends Model
 
     public function getIsTest(): bool
     {
-        $value = self::str($this->test);
+        $value = TypeHelper::stringOrEmpty($this->test);
         return $value !== '' && $value !== 'no';
     }
 
@@ -733,7 +733,7 @@ class PostBattleForm extends Model
             return null;
         }
 
-        if (!$map = Map2::findOne(['key' => self::str($this->stage)])) {
+        if (!$map = Map2::findOne(['key' => TypeHelper::stringOrEmpty($this->stage)])) {
             return null;
         }
 
@@ -743,9 +743,9 @@ class PostBattleForm extends Model
 
         // ミステリーゾーンが指定されていれば、期間からどのレイアウトか特定できるかもしれない
         $time = $this->start_at
-            ? new DateTimeImmutable('@' . (int)self::str($this->start_at))
+            ? new DateTimeImmutable('@' . (int)TypeHelper::stringOrEmpty($this->start_at))
             : ($this->end_at
-                ? new DateTimeImmutable('@' . (int)self::str($this->end_at))->sub(new DateInterval('PT3M'))
+                ? new DateTimeImmutable('@' . (int)TypeHelper::stringOrEmpty($this->end_at))->sub(new DateInterval('PT3M'))
                 : new DateTimeImmutable()->sub(new DateInterval('PT3M15S'))
             );
         $mapping = ShiftyMap2::find()
@@ -788,7 +788,7 @@ class PostBattleForm extends Model
             return $theme ? $theme->id : null;
         };
         $nickname = function (mixed $name): ?int {
-            $name = trim(self::str($name));
+            $name = trim(TypeHelper::stringOrEmpty($name));
             if ($name === '') {
                 return null;
             }
@@ -803,7 +803,7 @@ class PostBattleForm extends Model
         $battle = Yii::createObject(['class' => Battle2::class]);
         $battle->user_id = $user->id;
         $battle->env_id = $user->env_id;
-        $battle->client_uuid = self::str($this->uuid); // converted by Battle2 (empty: random UUID)
+        $battle->client_uuid = TypeHelper::stringOrEmpty($this->uuid); // converted by Battle2 (empty: random UUID)
         $battle->splatnet_number = $intval($this->splatnet_number);
         $battle->lobby_id = $key2id($this->lobby, Lobby2::class);
         $battle->mode_id = $key2id($this->mode, Mode2::class);
@@ -811,7 +811,7 @@ class PostBattleForm extends Model
         $battle->map_id = $map ? $map->id : null;
         $battle->weapon_id = $key2id($this->weapon, Weapon2::class);
         $battle->is_win = (function ($value) {
-            switch (self::str($value)) {
+            switch (TypeHelper::stringOrEmpty($value)) {
                 case 'win':
                     return true;
                 case 'lose':
@@ -821,7 +821,7 @@ class PostBattleForm extends Model
             }
         })($this->result);
         $battle->is_knockout = (function ($value) {
-            switch (self::str($value)) {
+            switch (TypeHelper::stringOrEmpty($value)) {
                 case 'yes':
                     return true;
                 case 'no':
@@ -858,7 +858,7 @@ class PostBattleForm extends Model
         $battle->his_team_id = TypeHelper::stringOrNull($this->his_team_id);
         $battle->species_id = $key2id($this->species, Species2::class);
         $battle->gender_id = (function ($v): ?int {
-            switch (trim(self::str($v))) {
+            switch (trim(TypeHelper::stringOrEmpty($v))) {
                 case 'boy':
                     return 1;
                 case 'girl':
@@ -1015,7 +1015,7 @@ class PostBattleForm extends Model
                     : FestTitle::findOne(['key' => $form->fest_title]);
 
                 $top500 = (function ($v): ?bool {
-                    switch (trim(self::str($v))) {
+                    switch (trim(TypeHelper::stringOrEmpty($v))) {
                         case 'yes':
                             return true;
                         case 'no':
@@ -1098,7 +1098,7 @@ class PostBattleForm extends Model
 
         $this->automated = 'no';
         if ($this->agent != '') {
-            $attr = AgentAttribute::findOne(['name' => self::str($this->agent)]);
+            $attr = AgentAttribute::findOne(['name' => TypeHelper::stringOrEmpty($this->agent)]);
             if ($attr && $attr->is_automated) {
                 $this->automated = 'yes';
             }
@@ -1436,8 +1436,8 @@ class PostBattleForm extends Model
 
     private function getAgentId(mixed $name, mixed $version): ?int
     {
-        $name = trim(self::str($name));
-        $version = trim(self::str($version));
+        $name = trim(TypeHelper::stringOrEmpty($name));
+        $version = trim(TypeHelper::stringOrEmpty($version));
         if ($name == '' || $version == '') {
             return null;
         }
@@ -1457,14 +1457,6 @@ class PostBattleForm extends Model
             return null;
         }
         return (int)$model->id;
-    }
-
-    /**
-     * Same as (string)$value for a scalar, a Stringable or null; '' for anything else
-     */
-    private static function str(mixed $value): string
-    {
-        return TypeHelper::stringOrNull($value) ?? '';
     }
 
     private function getHasDisconnect(): bool
