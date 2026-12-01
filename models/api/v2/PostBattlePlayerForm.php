@@ -10,6 +10,7 @@ namespace app\models\api\v2;
 use app\components\behaviors\FixAttributesBehavior;
 use app\components\behaviors\SplatnetNumberBehavior;
 use app\components\behaviors\TrimAttributesBehavior;
+use app\components\validators\NotArrayValidator;
 use app\models\FestTitle;
 use app\models\Rank2;
 use app\models\Species2;
@@ -132,6 +133,8 @@ class PostBattlePlayerForm extends Model
     public function rules()
     {
         return [
+            // Every attribute takes a scalar
+            [array_keys($this->attributes), NotArrayValidator::class],
             [['team', 'is_me'], 'required'],
             [['team'], 'in', 'range' => [ 'my', 'his' ]],
             [['is_me'], 'boolean', 'trueValue' => 'yes', 'falseValue' => 'no'],

@@ -9,6 +9,7 @@ namespace app\components\behaviors;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\Behavior;
 use yii\base\Model;
 
@@ -43,14 +44,20 @@ class FixAttributesBehavior extends Behavior
     public function doFix(): void
     {
         foreach ($this->attributes as $attrName => $fixData) {
-            $value = $this->owner->{$attrName};
-            if (isset($fixData[trim($value)])) {
-                $this->owner->{$attrName} = $fixData[trim($value)];
+            $value = TypeHelper::stringOrNull($this->owner->{$attrName});
+            if ($value === null) {
+                // Empty, or not a key; the validation rules report it
+                continue;
+            }
+
+            $key = trim($value);
+            if (isset($fixData[$key])) {
+                $this->owner->{$attrName} = $fixData[$key];
                 Yii::info(
                     vsprintf('%s fixed %s to %s', [
                         $attrName,
                         $value,
-                        $fixData[trim($value)],
+                        $fixData[$key],
                     ]),
                     __METHOD__,
                 );

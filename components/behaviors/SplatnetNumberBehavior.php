@@ -15,6 +15,7 @@ use yii\db\Query;
 use function call_user_func;
 use function filter_var;
 use function is_callable;
+use function is_scalar;
 use function str_starts_with;
 use function strlen;
 use function substr;
@@ -52,7 +53,13 @@ class SplatnetNumberBehavior extends Behavior
     public function doExec(): void
     {
         $attrName = $this->attribute;
-        $value = trim((string)($this->owner->{$attrName}));
+        $value = $this->owner->{$attrName};
+        if (!is_scalar($value)) {
+            // Empty, or not a key; the validation rules report it
+            return;
+        }
+
+        $value = trim((string)$value);
 
         if ($value === '') {
             return;
