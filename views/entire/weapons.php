@@ -7,6 +7,10 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\weapons\GroupStats;
+use app\actions\entire\weapons\RuleStats;
+use app\actions\entire\weapons\UserWeapon;
+use app\actions\entire\weapons\WeaponEntry;
 use app\assets\InlineListAsset;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
@@ -24,9 +28,8 @@ use yii\web\View;
 
 /**
  * @var View $this
- * @var array<int, array<string, mixed>> $uses
- * @var stdClass[] $entire
- * @var stdClass[] $users
+ * @var list<RuleStats> $entire
+ * @var list<UserWeapon> $users
  */
 
 TypeHelper::instanceOf($this->context, Controller::class)->layout = 'main';
@@ -74,7 +77,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
   
 <?php InlineListAsset::register($this) ?>
   <nav><ul class="inline-list"><?= implode('', array_map(
-    function (stdClass $rule): string {
+    function (RuleStats $rule): string {
       return Html::tag(
         'li',
         Html::a(
@@ -130,11 +133,11 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app', 'Weapon'), // {{{
         'headerOptions' => ['data-sort' => 'string'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (WeaponEntry $w): array {
           return ['data-sort-value' => $w->name];
         },
         'format' => 'raw',
-        'value' => function (stdClass $w) use ($rule): string {
+        'value' => function (WeaponEntry $w) use ($rule): string {
           return Html::a(
             Html::encode($w->name),
             ['entire/weapon', 'weapon' => $w->key, 'rule' => $rule->key],
@@ -143,11 +146,11 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
               'title' => implode(' / ', [
                 implode('', [
                   Yii::t('app', 'Sub:'),
-                  $w->subweapon->name ?? '',
+                  $w->subweapon->name,
                 ]),
                 implode('', [
                   Yii::t('app', 'Special:'),
-                  $w->special->name ?? '',
+                  $w->special->name,
                 ]),
               ]),
             ]
@@ -163,14 +166,14 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ]),
         'encodeLabel' => false,
         'headerOptions' => ['data-sort' => 'int'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (WeaponEntry $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => (string)(int)$w->count,
           ];
         },
         'format' => 'raw',
-        'value' => function (stdClass $w) use ($rule): string {
+        'value' => function (WeaponEntry $w) use ($rule): string {
           if ($w->count < 1) {
             return Yii::$app->formatter->asInteger(0);
           }
@@ -185,7 +188,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app-results', 'Avg Kills'), // {{{
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (WeaponEntry $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => (string)(float)$w->avg_kill,
@@ -198,7 +201,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app-results', 'Avg Deaths'), // {{{
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (WeaponEntry $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => (string)(float)$w->avg_death,
@@ -211,7 +214,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app-results', 'Avg KR'), // {{{
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (WeaponEntry $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $w->kr,
@@ -225,7 +228,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ? [
           'label' => Yii::t('app-results', 'Avg Inked'), // {{{
           'headerOptions' => ['data-sort' => 'float'],
-          'contentOptions' => function (stdClass $w): array {
+          'contentOptions' => function (WeaponEntry $w): array {
             return [
               'class' => 'text-right',
               'data-sort-value' => $w->avg_inked,
@@ -239,7 +242,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app-results', 'Win %'), // {{{
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (WeaponEntry $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $w->wp,
@@ -281,14 +284,14 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ]),
         'encodeLabel' => false,
         'headerOptions' => ['data-sort' => 'int'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (GroupStats $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => (string)(int)$w->count,
           ];
         },
         'format' => 'raw',
-        'value' => function (stdClass $w) use ($rule): string {
+        'value' => function (GroupStats $w) use ($rule): string {
           if ($w->count < 1) {
             return Yii::$app->formatter->asInteger(0);
           }
@@ -303,7 +306,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app-results', 'Avg Kills'), // {{{
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (GroupStats $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => (string)(float)$w->avg_kill,
@@ -316,7 +319,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app-results', 'Avg Deaths'), // {{{
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (GroupStats $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => (string)(float)$w->avg_death,
@@ -329,7 +332,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app-results', 'Avg KR'), // {{{
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (GroupStats $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $w->kr,
@@ -342,7 +345,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app-results', 'Win %'), // {{{
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (GroupStats $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $w->wp,
@@ -355,7 +358,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app-entire', 'Encounter Ratio'), // {{{
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (GroupStats $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $w->encounter_4,
@@ -397,14 +400,14 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ]),
         'encodeLabel' => false,
         'headerOptions' => ['data-sort' => 'int'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (GroupStats $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => (string)(int)$w->count,
           ];
         },
         'format' => 'raw',
-        'value' => function (stdClass $w) use ($rule): string {
+        'value' => function (GroupStats $w) use ($rule): string {
           if ($w->count < 1) {
             return Yii::$app->formatter->asInteger(0);
           }
@@ -419,7 +422,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app-results', 'Avg Kills'), // {{{
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (GroupStats $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => (string)(float)$w->avg_kill,
@@ -432,7 +435,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app-results', 'Avg Deaths'), // {{{
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (GroupStats $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => (string)(float)$w->avg_death,
@@ -445,7 +448,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app-results', 'Avg KR'), // {{{
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (GroupStats $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $w->kr,
@@ -458,7 +461,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app-results', 'Win %'), // {{{
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (GroupStats $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $w->wp,
@@ -471,7 +474,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       [
         'label' => Yii::t('app-entire', 'Encounter Ratio'), // {{{
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
+        'contentOptions' => function (GroupStats $w): array {
           return [
             'class' => 'text-right',
             'data-sort-value' => $w->encounter_4,
@@ -490,7 +493,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     Yii::t('app-entire', 'Favorite Weapons of This Site Member')
   ) ?></h2>
 <?php $_max = max(0, ...array_map(
-  function (stdClass $a): int {
+  function (UserWeapon $a): int {
     return $a->user_count;
   },
   $users
@@ -512,14 +515,14 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     'columns' => [
       [
         'label' => Yii::t('app', 'Weapon'),
-        'value' => function (stdClass $row): string {
+        'value' => function (UserWeapon $row): string {
           return Yii::t('app-weapon', $row->weapon->name ?? '?');
         }
       ],
       [
         'label' => Yii::t('app', 'Users'),
         'format' => 'raw',
-        'value' => function (stdClass $row) use ($_max): string {
+        'value' => function (UserWeapon $row) use ($_max): string {
           return Progress::widget([
             'percent' => 100 * $row->user_count / $_max,
             'label' => Yii::$app->formatter->asInteger($row->user_count),

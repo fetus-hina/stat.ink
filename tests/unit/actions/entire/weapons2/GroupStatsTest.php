@@ -10,8 +10,8 @@ declare(strict_types=1);
 namespace tests\actions\entire\weapons2;
 
 use Codeception\Test\Unit;
+use app\actions\entire\KeyName;
 use app\actions\entire\weapons2\GroupStats;
-use app\actions\entire\weapons2\KeyName;
 use app\actions\entire\weapons2\WeaponEntry;
 
 use function array_map;
@@ -84,6 +84,21 @@ final class GroupStatsTest extends Unit
         $this->assertSame(99.99, $result[0]->kill_ratio);
         $this->assertSame('Pacifist', $result[1]->key);
         $this->assertNull($result[1]->kill_ratio);
+    }
+
+    public function testWithoutTotalPlayers(): void
+    {
+        $result = GroupStats::aggregate(
+            [self::weapon('a', 'Shooter', count: 4, kills: 8, deaths: 4, specials: 2, wins: 2)],
+            0,
+            fn (WeaponEntry $w): KeyName => $w->type,
+        );
+
+        $this->assertSame(4, $result[0]->count);
+        $this->assertEqualsWithDelta(50.0, $result[0]->wp, 1e-9);
+        $this->assertNull($result[0]->encounter_r);
+        $this->assertNull($result[0]->encounter_3);
+        $this->assertNull($result[0]->encounter_4);
     }
 
     public function testOrder(): void

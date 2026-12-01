@@ -17,7 +17,6 @@ use Override;
 use Throwable;
 use Yii;
 use app\actions\entire\weapons2\GroupStats;
-use app\actions\entire\weapons2\KeyName;
 use app\actions\entire\weapons2\RuleStats;
 use app\actions\entire\weapons2\RuleWeapons;
 use app\actions\entire\weapons2\WeaponEntry;
