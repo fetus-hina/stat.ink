@@ -7,6 +7,7 @@
 
 namespace app\models\api\v3\postBattle;
 
+use app\components\helpers\TypeHelper;
 use app\models\Event3;
 use app\models\EventPeriod3;
 use yii\db\ActiveRecord;
@@ -113,12 +114,11 @@ trait TypeHelperTrait
     }
 
     /**
-     * @param string|null $value
      * @phpstan-param class-string<ActiveRecord> $modelClass
      * @phpstan-param class-string<ActiveRecord>|null $aliasClass
      */
     protected static function key2id(
-        $value,
+        mixed $value,
         string $modelClass,
         ?string $aliasClass = null,
         ?string $aliasAttr = null,
@@ -130,7 +130,7 @@ trait TypeHelperTrait
 
         $model = $modelClass::find()->andWhere(['key' => $value])->limit(1)->one();
         if ($model) {
-            return (int)$model->getAttribute('id');
+            return TypeHelper::int($model->getAttribute('id'));
         }
 
         if ($aliasClass && $aliasAttr) {
@@ -143,7 +143,7 @@ trait TypeHelperTrait
         return null;
     }
 
-    protected static function eventIdVal(?string $idB64Str, ?int $startAt): ?int
+    protected static function eventIdVal(mixed $idB64Str, ?int $startAt): ?int
     {
         if (is_string($idB64Str)) {
             $model = Event3::find()

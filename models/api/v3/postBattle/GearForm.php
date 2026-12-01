@@ -24,6 +24,8 @@ use yii\db\Connection;
 use function array_keys;
 use function array_map;
 use function array_values;
+use function is_array;
+use function is_string;
 
 final class GearForm extends Model
 {
@@ -79,18 +81,25 @@ final class GearForm extends Model
         return GearConfiguration3Fingerprint::calc(
             null,
             $this->primary_ability ? $this->findAbility($this->primary_ability) : null,
-            $this->secondary_abilities
-                ? array_map(
-                    fn (?string $key): ?Ability3 => $this->findAbility($key),
-                    array_values($this->secondary_abilities),
-                )
-                : [],
+            array_map(
+                fn (mixed $key): ?Ability3 => $this->findAbility($key),
+                array_values($this->getSecondaryAbilities()),
+            ),
         );
     }
 
-    private function findAbility(?string $key): ?Ability3
+    /**
+     * @return array<mixed>
+     */
+    private function getSecondaryAbilities(): array
     {
-        return $key === null
+        // Omitted (null) is the same as no secondary abilities
+        return is_array($this->secondary_abilities) ? $this->secondary_abilities : [];
+    }
+
+    private function findAbility(mixed $key): ?Ability3
+    {
+        return !is_string($key)
             ? null
             : Ability3::find()
                 ->andWhere(['key' => $key])
@@ -128,7 +137,7 @@ final class GearForm extends Model
                         return null;
                     }
 
-                    foreach ($this->secondary_abilities as $key) {
+                    foreach ($this->getSecondaryAbilities() as $key) {
                         $model2 = Yii::createObject([
                             'class' => GearConfigurationSecondary3::class,
                             'config_id' => $model->id,
