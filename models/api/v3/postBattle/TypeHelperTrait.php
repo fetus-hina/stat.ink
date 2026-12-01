@@ -15,6 +15,7 @@ use yii\db\ActiveRecord;
 use function filter_var;
 use function floor;
 use function gmdate;
+use function is_array;
 use function is_bool;
 use function is_float;
 use function is_int;
@@ -101,6 +102,31 @@ trait TypeHelperTrait
 
         $value = trim((string)$value);
         return $value !== '' ? $value : null;
+    }
+
+    /**
+     * Converts a value to the form of `Model::$attributes`
+     *
+     * `Model::setAttributes()` ignores a non-array value and keys that are not attribute names,
+     * so dropping them here assigns the same values. (The debug log of unsafe attributes is no
+     * longer written for the dropped keys.)
+     *
+     * @return array<string, mixed>
+     */
+    protected static function attributesVal(mixed $value): array
+    {
+        if (!is_array($value)) {
+            return [];
+        }
+
+        $result = [];
+        foreach ($value as $k => $v) {
+            if (is_string($k)) {
+                $result[$k] = $v;
+            }
+        }
+
+        return $result;
     }
 
     protected static function tsVal(mixed $value): ?string

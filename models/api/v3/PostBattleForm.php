@@ -15,6 +15,7 @@ use app\components\helpers\Battle3Helper;
 use app\components\helpers\CriticalSection;
 use app\components\helpers\IPHelper;
 use app\components\helpers\ImageConverter;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\UuidRegexp;
 use app\components\helpers\db\Now;
 use app\components\validators\AgentVersionValidator;
@@ -292,11 +293,11 @@ final class PostBattleForm extends Model
             [['agent'], 'string', 'max' => 64],
             [['agent_version'], 'string', 'max' => 255],
             [['agent', 'agent_version'], 'required',
-                'when' => fn () => trim((string)$this->agent) !== '' || trim((string)$this->agent_version) !== '',
+                'when' => fn () => self::strVal($this->agent) !== null || self::strVal($this->agent_version) !== null,
             ],
             [['agent_version'], AgentVersionValidator::class,
                 'gameVersion' => 'splatoon3',
-                'when' => fn () => trim((string)$this->agent) !== '' && trim((string)$this->agent_version) !== '',
+                'when' => fn () => self::strVal($this->agent) !== null && self::strVal($this->agent_version) !== null,
             ],
             [['event'], Base64Validator::class],
 
@@ -370,7 +371,11 @@ final class PostBattleForm extends Model
 
             [['our_team_players', 'their_team_players', 'third_team_players'], 'each',
                 'message' => '{attribute} must be an array',
-                'rule' => Yii::createObject(BattlePlayer3FormValidator::class),
+                'rule' => Yii::createObject([
+                    'class' => BattlePlayer3FormValidator::class,
+                    // null or '' is not a player; without this it passes and fails while saving
+                    'skipOnEmpty' => false,
+                ]),
             ],
 
             [['medals'], 'each',
@@ -648,7 +653,7 @@ final class PostBattleForm extends Model
         if (is_array($this->our_team_players) && $this->our_team_players) {
             foreach ($this->our_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = $player;
+                $model->attributes = self::attributesVal($player);
                 if (self::boolVal($model->disconnected)) {
                     return true;
                 }
@@ -658,7 +663,7 @@ final class PostBattleForm extends Model
         if (is_array($this->their_team_players) && $this->their_team_players) {
             foreach ($this->their_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = $player;
+                $model->attributes = self::attributesVal($player);
                 if (self::boolVal($model->disconnected)) {
                     return true;
                 }
@@ -668,7 +673,7 @@ final class PostBattleForm extends Model
         if (is_array($this->third_team_players) && $this->third_team_players) {
             foreach ($this->third_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = $player;
+                $model->attributes = self::attributesVal($player);
                 if (self::boolVal($model->disconnected)) {
                     return true;
                 }
@@ -691,7 +696,8 @@ final class PostBattleForm extends Model
             }
 
             foreach ($players as $player) {
-                if (!$this->savePlayerImpl($battle, $player, $isOurTeam, $tricolorTeamNumber)) {
+                // Each player has been validated as an array by BattlePlayer3FormValidator
+                if (!$this->savePlayerImpl($battle, TypeHelper::array($player), $isOurTeam, $tricolorTeamNumber)) {
                     return false;
                 }
             }
@@ -1054,7 +1060,7 @@ final class PostBattleForm extends Model
             $isMeCount = 0;
             foreach ($this->our_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = $player;
+                $model->attributes = self::attributesVal($player);
 
                 ++$playerCount;
                 if (self::boolVal($model->me)) {
@@ -1076,7 +1082,7 @@ final class PostBattleForm extends Model
         if (is_array($this->their_team_players) && $this->their_team_players) {
             foreach ($this->their_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = $player;
+                $model->attributes = self::attributesVal($player);
 
                 ++$playerCount;
                 if (self::boolVal($model->me)) {
@@ -1094,7 +1100,7 @@ final class PostBattleForm extends Model
         if (is_array($this->third_team_players) && $this->third_team_players) {
             foreach ($this->third_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = $player;
+                $model->attributes = self::attributesVal($player);
 
                 ++$playerCount;
                 if (self::boolVal($model->me)) {
