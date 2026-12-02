@@ -114,6 +114,7 @@ final class AuditController extends Controller
      */
     private function getInstalledPackages(): array
     {
+        /** @var string[]|false $cache */
         static $cache = false;
         if ($cache === false) {
             $list = array_merge(

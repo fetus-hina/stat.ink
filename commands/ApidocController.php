@@ -318,6 +318,7 @@ final class ApidocController extends Controller
 
     private function getFlagIconUrl(string $cc): string
     {
+        /** @var string|false $flagIconCssVersion */
         static $flagIconCssVersion = false;
         if ($flagIconCssVersion === false) {
             if (!$flagIconCssVersion = $this->getFlagIconCssVersion()) {

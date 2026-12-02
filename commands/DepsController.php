@@ -317,7 +317,7 @@ final class DepsController extends Controller
     }
 
     /**
-     * @return array<string, mixed>|null
+     * @return array<mixed>|null
      */
     private function runComposerAudit(string $dir): ?array
     {
@@ -335,7 +335,7 @@ final class DepsController extends Controller
     }
 
     /**
-     * @return array<string, mixed>|null
+     * @return array<mixed>|null
      */
     private function runNpmAudit(string $dir): ?array
     {

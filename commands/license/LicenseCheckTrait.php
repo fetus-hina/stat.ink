@@ -99,7 +99,8 @@ trait LicenseCheckTrait
             function (array $json): array {
                 $results = [];
                 foreach ($json as $key => $values) {
-                    $version = $values['version'] ?? 'NONE';
+                    $values = TypeHelper::array($values);
+                    $version = TypeHelper::stringOrNull($values['version'] ?? null) ?? 'NONE';
                     $package = "{$key}@${version}";
                     $license = $values['license'] ?? null;
                     if (is_array($license) && count($license) === 1) {
@@ -121,9 +122,9 @@ trait LicenseCheckTrait
                 escapeshellarg('license-checker-rseidelsohn'),
             ]),
             null,
-            fn (array $json): array => array_map(
-                function (array $values): string {
-                    $tmp = $values['licenses'] ?? null;
+            static fn (array $json): array => array_map(
+                static function (mixed $values): string {
+                    $tmp = TypeHelper::array($values)['licenses'] ?? null;
                     return is_string($tmp) ? $tmp : Json::encode($tmp);
                 },
                 $json,

@@ -232,6 +232,7 @@ final class S3sKillAssistAction extends Action
 
     private function getFixedAgentVariableId(): int
     {
+        /** @var int|null $cache */
         static $cache = null;
         if ($cache === null) {
             $cache = $this->createOrFindFixAgentVariableId();

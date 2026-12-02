@@ -77,8 +77,8 @@ final class DepsLockfileDiff
      * is regenerated from scratch may hoist a different copy to the top level, which
      * must not be reported as a downgrade.
      *
-     * @param array<string, mixed> $oldData parsed old package-lock.json
-     * @param array<string, mixed> $newData parsed new package-lock.json
+     * @param array<mixed> $oldData parsed old package-lock.json
+     * @param array<mixed> $newData parsed new package-lock.json
      * @return list<array{name: string, oldVersion: string, newVersion: string}>
      */
     public static function findNpmDowngrades(array $oldData, array $newData): array
@@ -101,7 +101,7 @@ final class DepsLockfileDiff
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<mixed> $data
      * @return array<string, string>
      */
     private static function mapNpmHighestVersions(array $data): array
@@ -230,7 +230,7 @@ final class DepsLockfileDiff
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<mixed> $data
      * @return array<string, array{version: string, sourceUrl: ?string}>
      */
     private static function mapComposerPackages(array $data): array
@@ -266,7 +266,7 @@ final class DepsLockfileDiff
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<mixed> $data
      * @return array<string, string>
      */
     private static function mapNpmPackages(array $data): array

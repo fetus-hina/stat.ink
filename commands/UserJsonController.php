@@ -105,7 +105,7 @@ class UserJsonController extends Controller
     }
 
     /**
-     * @return array<string, array<string, mixed>>
+     * @return array<mixed>
      */
     #[Override]
     public function getActionOptionsHelp($action): array
