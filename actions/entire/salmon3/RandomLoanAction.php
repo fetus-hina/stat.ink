@@ -13,6 +13,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\SalmonSchedule3;
 use app\models\SalmonScheduleWeapon3;
 use app\models\SalmonWeapon3;
@@ -162,10 +163,12 @@ final class RandomLoanAction extends Action
                 '{{%salmon_weapon3}}.[[key]]' => SORT_ASC,
             ]);
 
-        return ArrayHelper::map(
-            $query->all(),
-            'key',
-            fn (array $row): int => (int)$row['count'],
-        );
+        $counts = [];
+        foreach ($query->all() as $row) {
+            $row = TypeHelper::array($row);
+            $counts[TypeHelper::string($row['key'])] = TypeHelper::int($row['count']);
+        }
+
+        return $counts;
     }
 }

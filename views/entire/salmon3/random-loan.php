@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\salmon3\randomLoan\LoanCount;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
@@ -51,11 +52,7 @@ OgpHelper::default($this, title: $this->title);
 $dataProvider = Yii::createObject([
   'class' => ArrayDataProvider::class,
   'allModels' => array_map(
-    fn (string $key, int $count): array => [
-      'count' => $count,
-      'key' => $key,
-      'weapon' => $weapons[$key] ?? null,
-    ],
+    static fn (string $key, int $count): LoanCount => new LoanCount($key, $count, $weapons[$key] ?? null),
     array_keys($counts),
     array_values($counts),
   ),
@@ -213,8 +210,8 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
             'class' => 'nobr',
           ],
           'format' => 'raw',
-          'value' => fn (array $model): string => WeaponName::widget([
-            'model' => $model['weapon'],
+          'value' => static fn (LoanCount $model): string => WeaponName::widget([
+            'model' => $model->weapon,
             'showName' => true,
             'subInfo' => false,
           ]),
@@ -241,8 +238,8 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
           ],
           'contentOptions' => ['class' => 'text-right nobr'],
           'format' => ['percent', 2],
-          'value' => fn (array $model): ?float => $total > 0
-            ? $model['count'] / $total
+          'value' => static fn (LoanCount $model): ?float => $total > 0
+            ? $model->count / $total
             : null,
         ],
         [
@@ -255,8 +252,8 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
           ],
           'contentOptions' => ['class' => 'text-left'],
           'format' => 'raw',
-          'value' => fn (array $model): string => Progress::widget([
-            'percent' => 100 * $model['count'] / $max,
+          'value' => static fn (LoanCount $model): string => Progress::widget([
+            'percent' => 100 * $model->count / $max,
             'barOptions' => [
               'class' => 'progress-bar-info',
             ],
