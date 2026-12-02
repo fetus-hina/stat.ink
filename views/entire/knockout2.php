@@ -15,7 +15,6 @@ use app\models\Map2;
 use app\models\RankGroup2;
 use app\models\Rule2;
 use statink\yii2\stages\spl2\Spl2Stage;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
@@ -44,29 +43,20 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 
 EntireKnockoutAsset::register($this);
 
-$rules = ArrayHelper::map(
-    Rule2::find()
-        ->where(['<>', 'key', 'nawabari'])
-        ->orderBy(['id' => SORT_ASC])
-        ->all(),
-    'key',
-    function (Rule2 $row): string {
-        return Yii::t('app-rule2', $row->name);
-    }
-);
+$rules = [];
+foreach (Rule2::find()->where(['<>', 'key', 'nawabari'])->orderBy(['id' => SORT_ASC])->all() as $_rule) {
+  $rules[$_rule->key] = Yii::t('app-rule2', $_rule->name);
+}
 
-$maps = ArrayHelper::map(
-    Map2::find()
-        ->where(['and',
-            ['<>', 'key', 'mystery'],
-            ['not', ['like', 'key', 'mystery_%', false]],
-        ])
-        ->all(),
-    'key',
-    function (Map2 $row): string {
-        return Yii::t('app-map2', $row->name);
-    }
-);
+$maps = [];
+$_query = Map2::find()
+  ->where(['and',
+    ['<>', 'key', 'mystery'],
+    ['not', ['like', 'key', 'mystery_%', false]],
+  ]);
+foreach ($_query->all() as $_map) {
+  $maps[$_map->key] = Yii::t('app-map2', $_map->name);
+}
 asort($maps);
 
 // ルール別の合計データを作成する {{{
@@ -144,16 +134,13 @@ $this->registerCss(Html::renderCss([
       ->label(false)
       ->dropDownList(array_merge(
         ['' => Yii::t('app-rank2', 'Any Rank')],
-        ArrayHelper::map(
-          RankGroup2::find()
-            ->orderBy(['rank' => SORT_DESC])
-            ->asArray()
-            ->all(),
-          'key',
-          function (array $group) : string {
-            return Yii::t('app-rank2', $group['name']);
+        (static function (): array {
+          $groups = [];
+          foreach (RankGroup2::find()->orderBy(['rank' => SORT_DESC])->all() as $group) {
+            $groups[$group->key] = Yii::t('app-rank2', $group->name);
           }
-        )
+          return $groups;
+        })(),
       ), [
         'onchange' => 'document.getElementById("filter-form").submit()',
       ]) . "\n"

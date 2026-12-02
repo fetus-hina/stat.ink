@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\widgets\Icon;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -47,23 +46,22 @@ $data = [
   ],
 ];
 
+$items = [];
+foreach ($data as $item) {
+  $items[] = ($version === $item['version'])
+    ? Html::tag(
+      'li',
+      Html::tag('a', $item['label']),
+      ['class' => 'active'],
+    )
+    : Html::tag(
+      'li',
+      Html::a($item['label'], $item['link']),
+    );
+}
+
 echo Html::tag(
   'ul',
-  implode(
-    '',
-    ArrayHelper::getColumn(
-      $data,
-      fn (array $item): string => ($version === $item['version'])
-        ? Html::tag(
-          'li',
-          Html::tag('a', $item['label']),
-          ['class' => 'active'],
-        )
-        : Html::tag(
-          'li',
-          Html::a($item['label'], $item['link']),
-        ),
-    ),
-  ),
+  implode('', $items),
   ['class' => 'mb-3 nav nav-tabs'],
 );
