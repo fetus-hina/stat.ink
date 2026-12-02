@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\grid\WinRateCorrelationFilter;
 use app\components\widgets\KillRatioBadgeWidget;
 use app\models\StatWeapon3Usage;
 use app\models\StatWeapon3UsagePerVersion;
@@ -31,7 +32,7 @@ return [
     'data-sort' => 'float',
     'data-sort-default' => 'desc',
   ],
-  'filter' => (require __DIR__ . '/includes/correlation-filter.php')($ratio),
+  'filter' => WinRateCorrelationFilter::create($ratio),
   'filterOptions' => ['class' => 'text-right'],
   'label' => Yii::t('app-entire', 'K+A/D'),
   'value' => $ratio,

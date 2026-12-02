@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\grid\WinRateCorrelationFilter;
 use app\components\widgets\BattleSummaryItemWidget;
 use app\models\StatWeapon3Usage;
 use app\models\StatWeapon3UsagePerVersion;
@@ -26,7 +27,7 @@ return [
     'data-sort' => 'float',
     'data-sort-default' => 'desc',
   ],
-  'filter' => (require __DIR__ . '/includes/correlation-filter.php')('avg_kill'),
+  'filter' => WinRateCorrelationFilter::create('avg_kill'),
   'filterOptions' => ['class' => 'text-right'],
   'label' => Yii::t('app-results', 'Avg Kills'),
   'value' => fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string => BattleSummaryItemWidget::widget([
