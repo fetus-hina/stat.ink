@@ -87,10 +87,6 @@ parameters:
         - actions/api/v3/PostBattleAction.php
         - actions/api/v3/salmon/PostSalmonAction.php
     -
-      # Kept to document the category order with the other CATEGORY_* constants
-      identifier: classConstant.unused
-      path: actions/site/LicenseAction.php
-    -
       # Every table keeps the same $compats/$remarks shape, even when it is empty
       identifiers:
         - isset.offset

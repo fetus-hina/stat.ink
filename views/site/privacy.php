@@ -103,7 +103,7 @@ $this->title = $title;
 <?php if (Yii::$app->user->enableAutoLogin && Yii::$app->user->identityCookie) { ?>
         <tr>
           <td><?= Html::encode($myOrigin) ?></td>
-          <td><code><?= Html::encode(Yii::$app->user->identityCookie['name']) ?></code></td>
+          <td><code><?= Html::encode(TypeHelper::string(Yii::$app->user->identityCookie['name'])) ?></code></td>
           <td><?= Html::encode(Yii::$app->formatter->asDuration(UserAuthKey::VALID_PERIOD)) ?></td>
           <td>
             <ul>

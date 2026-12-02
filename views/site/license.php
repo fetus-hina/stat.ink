@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\site\license\License;
 use app\components\helpers\TypeHelper;
 use yii\helpers\Html;
 use yii\web\Controller;
@@ -14,8 +15,8 @@ use yii\web\View;
 
 /**
  * @var View $this
- * @var stdClass $myself
- * @var stdClass[] $depends
+ * @var License $myself
+ * @var list<License> $depends
  */
 
 $title = implode(' | ', [
