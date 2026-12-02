@@ -7,10 +7,12 @@
 
 declare(strict_types=1);
 
+use app\actions\stage\map\RuleData;
 use app\components\helpers\DateTimeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Map;
+use app\models\StatWeaponMapTrend;
 use statink\yii2\bukiicons\Bukiicons;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -21,7 +23,7 @@ use yii\web\View;
  * @var Map $map
  * @var View $this
  * @var array<string, string> $maps
- * @var stdClass[] $data
+ * @var list<RuleData> $data
  */
 
 $formatter = Yii::$app->formatter;
@@ -85,12 +87,10 @@ JS
 
   <p>
     <?= implode(' | ', array_map(
-      function ($rule) : string {
-        return Html::a(
-          Html::encode(Yii::t('app-rule', $rule->rule->name)),
-          '#' . $rule->rule->key
-        );
-      },
+      static fn (RuleData $rule): string => Html::a(
+        Html::encode(Yii::t('app-rule', $rule->rule->name)),
+        '#' . $rule->rule->key
+      ),
       $data
     )) . "\n" ?>
   </p>
@@ -107,7 +107,7 @@ JS
         ) . "\n" ?>
       </h2>
 
-<?php if ($__rule->trends): ?>
+<?php if ($__rule->trends && $__rule->trendTotalBattles > 0): ?>
 <?php $this->registerCss(<<<'CSS'
 .trends ul{list-style-type:none;display:block;overflow:hidden;margin:0;padding:0}
 .trends ul li{display:inline-block;width:20%;margin:0;padding:0}
@@ -119,17 +119,15 @@ CSS
       <div class="trends">
         <ul>
           <?= implode('', array_map(
-            function ($trend) use ($formatter, $__rule) : string {
-              return Html::tag('li', Bukiicons::icon($trend->weapon->key, [
-                'class' => 'auto-tooltip',
-                'alt' => Yii::t('app-weapon', $trend->weapon->name),
-                'title' => sprintf(
-                  '%s / %s',
-                  Yii::t('app-weapon', $trend->weapon->name),
-                  $formatter->asPercent(($trend->battles / $__rule->trendTotalBattles), 2)
-                ),
-              ]));
-            },
+            static fn (StatWeaponMapTrend $trend): string => Html::tag('li', Bukiicons::icon($trend->weapon->key, [
+              'class' => 'auto-tooltip',
+              'alt' => Yii::t('app-weapon', $trend->weapon->name),
+              'title' => sprintf(
+                '%s / %s',
+                Yii::t('app-weapon', $trend->weapon->name),
+                $formatter->asPercent(($trend->battles / $__rule->trendTotalBattles), 2)
+              ),
+            ])),
             $__rule->trends
           )) . "\n" ?>
         </ul>
