@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+use app\actions\show\userStatNawabari\MapInked;
+use app\actions\show\userStatNawabari\WinPctPoint;
 use app\assets\InlineListAsset;
 use app\assets\UserStatNawabariAsset;
 use app\components\helpers\TypeHelper;
@@ -21,8 +23,8 @@ use yii\web\View;
 /**
  * @var User $user
  * @var View $this
- * @var array<stdClass> $wp
- * @var array<string, stdClass> $inked
+ * @var list<WinPctPoint> $wp
+ * @var array<string, MapInked> $inked
  */
 
 $title = Yii::t('app-battle', '{name}\'s Battle Stats (Turf War)', ['name' => $user->name]);
@@ -55,7 +57,7 @@ UserStatNawabariAsset::register($this);
         <nav>
 <?php InlineListAsset::register($this) ?>
           <ul class="inline-list"><?= implode('', array_map(
-            function (stdClass $map): string {
+            static function (MapInked $map): string {
               return Html::tag('li', Html::a(
                 Html::encode($map->name),
                 sprintf('#inked-%s', $map->key)
@@ -102,12 +104,7 @@ UserStatNawabariAsset::register($this);
         ]) . "\n" ?>
 <?php $this->registerJs(vsprintf('$(%s).turfInked(%s, %s, %s, %s);', [
   Json::encode('#stat-inked-' . $map->key),
-  Json::encode(array_map(
-    function (stdClass $item): array {
-      return [$item->index, $item->inked];
-    },
-    array_reverse($inked[$map->key]->battles ?? [])
-  )),
+  Json::encode($map->chartPoints()),
   Json::encode($map->stats),
   Json::encode($map->area),
   Json::encode([
