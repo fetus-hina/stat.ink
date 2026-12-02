@@ -11,6 +11,8 @@ namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\actions\show\userStatByWeapon\WeaponRow;
+use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\User;
 use yii\db\Query;
@@ -47,7 +49,7 @@ class UserStatByWeaponAction extends BaseAction
     }
 
     /**
-     * @return list<array<string, mixed>>
+     * @return list<WeaponRow>
      */
     public function getList(User $user, BattleFilterForm $filter): array
     {
@@ -92,8 +94,11 @@ class UserStatByWeaponAction extends BaseAction
         if (!$filter->hasErrors()) {
             $this->filter($query, $filter);
         }
-        $list = $query->all();
-        usort($list, fn (array $a, array $b): int => $b['battles'] <=> $a['battles']);
+        $list = [];
+        foreach ($query->all() as $row) {
+            $list[] = WeaponRow::fromRow(TypeHelper::array($row));
+        }
+        usort($list, static fn (WeaponRow $a, WeaponRow $b): int => $b->battles <=> $a->battles);
         return $list;
     }
 }

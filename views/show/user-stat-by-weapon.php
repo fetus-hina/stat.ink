@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\userStatByWeapon\WeaponRow;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
@@ -26,7 +27,7 @@ use yii\web\View;
  * @var BattleFilterForm $filter
  * @var User $user
  * @var View $this
- * @var array<array<string, mixed>> $list
+ * @var list<WeaponRow> $list
  */
 
 TypeHelper::instanceOf($this->context, Controller::class)->layout = 'main';
@@ -74,14 +75,10 @@ SortableTableAsset::register($this);
             'headerOptions' => [
               'data-sort' => 'string',
             ],
-            'value' => function (array $row): string {
-              return Yii::t('app-weapon', $row['weapon_name']);
-            },
-            'contentOptions' => function (array $row): array {
-              return [
-                'data-sort-value' => Yii::t('app-weapon', $row['weapon_name']),
-              ];
-            },
+            'value' => static fn (WeaponRow $row): string => Yii::t('app-weapon', $row->weapon_name),
+            'contentOptions' => static fn (WeaponRow $row): array => [
+              'data-sort-value' => Yii::t('app-weapon', $row->weapon_name),
+            ],
           ],
           [
             'encodeLabel' => false,
@@ -93,24 +90,22 @@ SortableTableAsset::register($this);
               'data-sort' => 'int',
             ],
             'format' => 'raw',
-            'value' => function (array $row) use ($filter): string {
+            'value' => static function (WeaponRow $row) use ($filter): string {
               $params = array_merge($filter->toQueryParams(), ['show/user']);
               $filterParams = $params['filter'] ?? [];
               $params['filter'] = array_merge(
                 is_array($filterParams) ? $filterParams : [],
-                ['weapon' => $row['weapon_key']],
+                ['weapon' => $row->weapon_key],
               );
               return Html::a(
-                Html::encode(Yii::$app->formatter->asInteger($row['battles'])),
+                Html::encode(Yii::$app->formatter->asInteger($row->battles)),
                 $params
               );
             },
-            'contentOptions' => function (array $row): array {
-              return [
-                'data-sort-value' => (string)(int)$row['battles'],
-                'class' => 'text-right',
-              ];
-            },
+            'contentOptions' => static fn (WeaponRow $row): array => [
+              'data-sort-value' => (string)$row->battles,
+              'class' => 'text-right',
+            ],
           ],
           [
             'label' => Yii::t('app-results', 'Win %'),
@@ -118,15 +113,11 @@ SortableTableAsset::register($this);
               'data-sort' => 'float',
             ],
             'format' => ['percent', 2],
-            'value' => function (array $row): float {
-              return $row['battles_win'] / $row['battles'];
-            },
-            'contentOptions' => function (array $row): array {
-              return [
-                'class' => 'text-right',
-                'data-sort-value' => (string)($row['battles_win'] / $row['battles']),
-              ];
-            },
+            'value' => static fn (WeaponRow $row): float => $row->winRate(),
+            'contentOptions' => static fn (WeaponRow $row): array => [
+              'class' => 'text-right',
+              'data-sort-value' => (string)$row->winRate(),
+            ],
           ],
           [
             'label' => Yii::t('app-results', 'Avg Kills'),
@@ -134,20 +125,11 @@ SortableTableAsset::register($this);
               'data-sort' => 'float',
             ],
             'format' => ['decimal', 2],
-            'value' => function (array $row): ?float {
-              if ($row['kd_available'] < 1) {
-                return null;
-              }
-              return $row['kills'] / $row['kd_available'];
-            },
-            'contentOptions' => function (array $row): array {
-              return [
-                'class' => 'text-right',
-                'data-sort-value' => ($row['kd_available'] < 1)
-                  ? '-1'
-                  : (string)($row['kills'] / $row['kd_available']),
-              ];
-            },
+            'value' => static fn (WeaponRow $row): ?float => $row->killsPerBattle(),
+            'contentOptions' => static fn (WeaponRow $row): array => [
+              'class' => 'text-right',
+              'data-sort-value' => (string)($row->killsPerBattle() ?? -1),
+            ],
           ],
           [
             'label' => Yii::t('app-results', 'Avg Deaths'),
@@ -155,20 +137,11 @@ SortableTableAsset::register($this);
               'data-sort' => 'float',
             ],
             'format' => ['decimal', 2],
-            'value' => function (array $row): ?float {
-              if ($row['kd_available'] < 1) {
-                return null;
-              }
-              return $row['deaths'] / $row['kd_available'];
-            },
-            'contentOptions' => function (array $row): array {
-              return [
-                'class' => 'text-right',
-                'data-sort-value' => ($row['kd_available'] < 1)
-                  ? '-1'
-                  : (string)($row['deaths'] / $row['kd_available']),
-              ];
-            },
+            'value' => static fn (WeaponRow $row): ?float => $row->deathsPerBattle(),
+            'contentOptions' => static fn (WeaponRow $row): array => [
+              'class' => 'text-right',
+              'data-sort-value' => (string)($row->deathsPerBattle() ?? -1),
+            ],
           ],
           [
             'label' => Yii::t('app-results', 'Avg KR'),
@@ -176,26 +149,15 @@ SortableTableAsset::register($this);
               'data-sort' => 'float',
             ],
             'format' => ['decimal', 3],
-            'value' => function (array $row): ?float {
-              if ($row['kd_available'] < 1) {
-                return null;
-              }
-              if ($row['deaths'] == 0) {
-                return $row['kills'] == 0 ? 0.0 : 99.999;
-              }
-              return $row['kills'] / $row['deaths'];
-            },
-            'contentOptions' => function (array $row): array {
-              return [
-                'class' => 'text-right',
-                'data-sort-value' => ($row['kd_available'] < 1)
-                  ? '-1'
-                  : ($row['deaths'] == 0
-                    ? ($row['kills'] == 0 ? '0.0' : '99.9999')
-                    : ((string)($row['kills'] / $row['deaths']))
-                  ),
-              ];
-            },
+            'value' => static fn (WeaponRow $row): ?float => $row->killRatio(),
+            'contentOptions' => static fn (WeaponRow $row): array => [
+              'class' => 'text-right',
+              'data-sort-value' => match (true) {
+                $row->kd_available < 1 => '-1',
+                $row->deaths === 0 => $row->kills === 0 ? '0.0' : '99.9999',
+                default => (string)$row->killRatio(),
+              },
+            ],
           ],
         ],
         'emptyText' => Yii::t('app', 'There are no data.'),
