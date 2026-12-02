@@ -24,9 +24,11 @@ use app\components\helpers\db\Now;
 use app\components\jobs\UserStatsJob;
 use app\models\query\Battle2Query;
 use jp3cki\uuid\Uuid;
+use yii\base\Event;
 use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\AfterSaveEvent;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
@@ -35,6 +37,7 @@ use yii\web\JsExpression;
 
 use function array_any;
 use function array_filter;
+use function array_key_exists;
 use function array_map;
 use function array_unique;
 use function count;
@@ -45,7 +48,6 @@ use function gmdate;
 use function hash;
 use function implode;
 use function in_array;
-use function intval;
 use function is_array;
 use function is_int;
 use function is_object;
@@ -244,6 +246,11 @@ class Battle2 extends ActiveRecord
      */
     public $freshness_id;
 
+    /**
+     * @var array{key: string, value: array<string, Ability2Info>|null}|null
+     */
+    private ?array $gearAbilitySummary = null;
+
     public static function getRoughCount(): ?int
     {
         try {
@@ -289,9 +296,7 @@ class Battle2 extends ActiveRecord
                 'attributes' => [
                     ActiveRecord::EVENT_BEFORE_INSERT => 'end_at',
                 ],
-                'value' => fn ($event) => $event->sender->end_at
-                        ? $event->sender->end_at
-                        : new Now(),
+                'value' => static fn (Event $event): string|Now => self::senderOf($event)->end_at ?: new Now(),
             ],
             [
                 // client_uuid の格納形式を作成する
@@ -299,10 +304,9 @@ class Battle2 extends ActiveRecord
                 'attributes' => [
                     ActiveRecord::EVENT_BEFORE_VALIDATE => 'client_uuid',
                 ],
-                'value' => function ($event) {
-                    $value = $event->sender->client_uuid;
-                    return static::createClientUuid($value);
-                },
+                'value' => static fn (Event $event): string => static::createClientUuid(
+                    self::senderOf($event)->client_uuid,
+                ),
             ],
             [
                 // kill ratio
@@ -311,14 +315,13 @@ class Battle2 extends ActiveRecord
                     ActiveRecord::EVENT_BEFORE_INSERT => 'kill_ratio',
                     ActiveRecord::EVENT_BEFORE_UPDATE => 'kill_ratio',
                 ],
-                'value' => function ($event) {
-                    $kill = (string)$event->sender->kill;
-                    $death = (string)$event->sender->death;
-                    if ($kill === '' || $death === '') {
+                'value' => static function (Event $event): ?float {
+                    $battle = self::senderOf($event);
+                    $kill = TypeHelper::intOrNull($battle->kill);
+                    $death = TypeHelper::intOrNull($battle->death);
+                    if ($kill === null || $death === null) {
                         return null;
                     }
-                    $kill = intval($kill, 10);
-                    $death = intval($death, 10);
                     if ($death >= 1) {
                         return round($kill / $death, 2);
                     }
@@ -332,14 +335,13 @@ class Battle2 extends ActiveRecord
                     ActiveRecord::EVENT_BEFORE_INSERT => 'kill_rate',
                     ActiveRecord::EVENT_BEFORE_UPDATE => 'kill_rate',
                 ],
-                'value' => function ($event) {
-                    $kill = (string)$event->sender->kill;
-                    $death = (string)$event->sender->death;
-                    if ($kill === '' || $death === '') {
+                'value' => static function (Event $event): int|float|null {
+                    $battle = self::senderOf($event);
+                    $kill = TypeHelper::intOrNull($battle->kill);
+                    $death = TypeHelper::intOrNull($battle->death);
+                    if ($kill === null || $death === null) {
                         return null;
                     }
-                    $kill = intval($kill, 10);
-                    $death = intval($death, 10);
                     return $kill === 0 && $death === 0 ? null : ($kill * 100 / ($kill + $death));
                 },
             ],
@@ -349,17 +351,19 @@ class Battle2 extends ActiveRecord
                 'attributes' => [
                     ActiveRecord::EVENT_BEFORE_INSERT => 'version_id',
                 ],
-                'value' => function ($event): ?int {
-                    $battle = $event->sender;
+                'value' => static function (Event $event): ?int {
+                    $battle = self::senderOf($event);
                     if ($battle->version_id) {
-                        return (int)$battle->version_id;
+                        return TypeHelper::int($battle->version_id);
                     }
-                    $time = (function () use ($battle): ?int {
-                        if (is_string($battle->end_at) && trim($battle->end_at) !== '') {
-                            return $battle->end_at |> strtotime(...) |> TypeHelper::int(...);
-                        }
-                        if (is_string($battle->created_at) && trim($battle->created_at) !== '') {
-                            return $battle->created_at |> strtotime(...) |> TypeHelper::int(...);
+                    $time = (static function () use ($battle): ?int {
+                        // Read them as mixed: they may be a Now expression before insert
+                        foreach (['end_at', 'created_at'] as $attr) {
+                            $value = $battle->getAttribute($attr);
+                            $time = is_string($value) && trim($value) !== '' ? strtotime($value) : false;
+                            if ($time !== false) {
+                                return $time;
+                            }
                         }
                         return null;
                     })();
@@ -376,10 +380,9 @@ class Battle2 extends ActiveRecord
                 'attributes' => [
                     ActiveRecord::EVENT_BEFORE_VALIDATE => [ 'period' ],
                 ],
-                'value' => function ($event) {
-                    $datetime = $event->sender->getVirtualStartTime();
-                    return BattleHelper::calcPeriod2($datetime->getTimestamp());
-                },
+                'value' => static fn (Event $event): int => BattleHelper::calcPeriod2(
+                    self::senderOf($event)->getVirtualStartTime()->getTimestamp(),
+                ),
             ],
             [
                 // 更新時に統計利用フラグを落とす
@@ -387,7 +390,7 @@ class Battle2 extends ActiveRecord
                 'attributes' => [
                     ActiveRecord::EVENT_BEFORE_UPDATE => ['is_automated', 'use_for_entire'],
                 ],
-                'value' => fn ($event) => false,
+                'value' => static fn (): bool => false,
             ],
         ];
     }
@@ -398,25 +401,38 @@ class Battle2 extends ActiveRecord
     public function events(): array
     {
         return [
-            self::EVENT_AFTER_INSERT => function ($event) {
+            self::EVENT_AFTER_INSERT => function (): void {
                 $this->adjustUserWeapon($this->weapon_id);
                 $this->updateUserStats();
             },
-            self::EVENT_AFTER_UPDATE => function ($event) {
-                if (isset($event->changedAttributes['weapon_id'])) {
+            self::EVENT_AFTER_UPDATE => function (AfterSaveEvent $event): void {
+                // The old value may be null when the weapon was not set
+                if (array_key_exists('weapon_id', $event->changedAttributes)) {
                     $this->adjustUserWeapon([
-                        $event->changedAttributes['weapon_id'],
+                        TypeHelper::intOrNull($event->changedAttributes['weapon_id']),
                         $this->weapon_id,
                     ]);
                 }
                 $this->updateUserStats();
             },
-            self::EVENT_BEFORE_DELETE => function ($event) {
+            self::EVENT_BEFORE_DELETE => function (): void {
                 $this->deleteRelated();
                 $this->adjustUserWeapon(TypeHelper::intOrNull($this->getOldAttribute('weapon_id')), $this->id);
                 $this->updateUserStats();
             },
         ];
+    }
+
+    #[Override]
+    public function afterRefresh(): void
+    {
+        $this->gearAbilitySummary = null;
+        parent::afterRefresh();
+    }
+
+    private static function senderOf(Event $event): self
+    {
+        return TypeHelper::instanceOf($event->sender, self::class);
     }
 
     public static function createClientUuid(mixed $value): string
@@ -1486,11 +1502,21 @@ class Battle2 extends ActiveRecord
      */
     public function getGearAbilitySummary(): ?array
     {
-        static $cache = false;
-        if ($cache === false) {
-            $cache = $this->getGearAbilitySummaryImpl();
+        // Recompute when the attributes it depends on change
+        $key = implode(',', [
+            $this->headgear_id,
+            $this->clothing_id,
+            $this->shoes_id,
+            $this->weapon_id,
+            $this->version_id,
+        ]);
+        if ($this->gearAbilitySummary === null || $this->gearAbilitySummary['key'] !== $key) {
+            $this->gearAbilitySummary = [
+                'key' => $key,
+                'value' => $this->getGearAbilitySummaryImpl(),
+            ];
         }
-        return $cache;
+        return $this->gearAbilitySummary['value'];
     }
 
     /**
@@ -1554,7 +1580,7 @@ class Battle2 extends ActiveRecord
 
             return $b->get57Format() <=> $a->get57Format()
                 ?: $b->primary <=> $a->primary
-                ?: $b->secondary <=> $b->secondary
+                ?: $b->secondary <=> $a->secondary
                 ?: strcmp($a->ability->name ?? '', $b->ability->name ?? '');
         });
 
@@ -1586,11 +1612,14 @@ class Battle2 extends ActiveRecord
         if ($excludeBattle) {
             $query->andWhere(['<>', 'id', $excludeBattle]);
         }
-        $list = ArrayHelper::map(
-            $query->all(),
-            'weapon_id',
-            fn ($a) => $a,
-        );
+        $list = [];
+        foreach ($query->all() as $row) {
+            $row = TypeHelper::array($row);
+            $list[TypeHelper::int($row['weapon_id'])] = [
+                'battles' => TypeHelper::int($row['battles']),
+                'last_used_at' => TypeHelper::string($row['last_used_at']),
+            ];
+        }
         // }}}
         foreach ($weaponIds as $weapon_id) {
             if (isset($list[$weapon_id])) {
@@ -1601,7 +1630,7 @@ class Battle2 extends ActiveRecord
                         'weapon_id' => $weapon_id,
                     ]);
                 }
-                $model->battles = (int)$list[$weapon_id]['battles'];
+                $model->battles = $list[$weapon_id]['battles'];
                 $model->last_used_at = $list[$weapon_id]['last_used_at'];
                 $model->save();
             } else {
