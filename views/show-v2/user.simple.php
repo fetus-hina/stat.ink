@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\SimpleBattleListAsset;
+use app\components\helpers\battleSummarizer\BattleSummary;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Battle2FilterWidget;
 use app\components\widgets\FA;
@@ -29,7 +30,7 @@ use yii\widgets\Pjax;
  * @var Battle2FilterForm $filter
  * @var User $user
  * @var View $this
- * @var stdClass $summary
+ * @var BattleSummary $summary
  * @var string $permLink
  */
 

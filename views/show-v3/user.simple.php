@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\assets\SimpleBattleListAsset;
 use app\components\helpers\OgpHelper;
+use app\components\helpers\battleSummarizer\BattleSummary;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Battle3FilterWidget;
 use app\components\widgets\Icon;
@@ -30,7 +31,7 @@ use yii\widgets\Pjax;
  * @var Battle3FilterForm $filter
  * @var User $user
  * @var View $this
- * @var stdClass $summary
+ * @var BattleSummary $summary
  * @var string $permLink
  */
 

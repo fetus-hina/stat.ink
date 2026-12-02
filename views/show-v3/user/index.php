@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\battleSummarizer\BattleSummary;
 use app\models\User;
 use yii\data\BaseDataProvider;
 use yii\web\View;
@@ -15,7 +16,7 @@ use yii\web\View;
  * @var BaseDataProvider $battleDataProvider
  * @var User $user
  * @var View $this
- * @var stdClass $summary
+ * @var BattleSummary $summary
  */
 
 echo implode('', [

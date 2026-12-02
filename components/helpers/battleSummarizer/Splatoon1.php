@@ -11,7 +11,7 @@ namespace app\components\helpers\battleSummarizer;
 
 use Yii;
 use app\components\helpers\DateTimeHelper;
-use stdClass;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
 use function gmdate;
@@ -20,7 +20,7 @@ use function sprintf;
 
 trait Splatoon1
 {
-    public static function getSummary(Query $oldQuery): stdClass
+    public static function getSummary(Query $oldQuery): BattleSummary
     {
         $db = Yii::$app->db;
         $now = DateTimeHelper::requestTime();
@@ -100,6 +100,6 @@ trait Splatoon1
             'total_death' => $column_total_death,
             'kd_present' => $column_kd_present,
         ]);
-        return (object)$query->createCommand()->queryOne();
+        return BattleSummary::fromRow(TypeHelper::array($query->createCommand()->queryOne()));
     }
 }

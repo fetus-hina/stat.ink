@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace tests\components\grid;
+namespace tests\grid;
 
 use Codeception\Test\Unit;
 use MathPHP\Statistics\Correlation;
