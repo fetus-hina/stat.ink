@@ -41,7 +41,7 @@ final class WebAuthnHelper
 
     public static function getRpId(): string
     {
-        return Yii::$app->request->hostName ?? 'stat.ink';
+        return TypeHelper::stringOrNull(Yii::$app->request->hostName) ?? 'stat.ink';
     }
 
     public static function generateUserHandleBase64(): string

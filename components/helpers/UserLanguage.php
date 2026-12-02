@@ -119,6 +119,7 @@ class UserLanguage
             }
 
             foreach ($userLangs as $userLang) {
+                $userLang = TypeHelper::string($userLang);
                 if ($model = AcceptLanguage::findMatched($userLang)) {
                     $lang = $model->language;
                     Yii::info(

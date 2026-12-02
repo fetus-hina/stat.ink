@@ -99,6 +99,7 @@ trait AggregateFunctionsTrait
      */
     protected static function statsCondBankara(): array
     {
+        /** @var string[]|null $cache */
         static $cache = null;
         if (!$cache) {
             $cache = self::statsCondLobby('bankara_%', true);
@@ -111,6 +112,7 @@ trait AggregateFunctionsTrait
      */
     protected static function statsCondSplatfestChallenge(): array
     {
+        /** @var string[]|null $cache */
         static $cache = null;
         if (!$cache) {
             $cache = self::statsCondLobby('splatfest_challenge', false);

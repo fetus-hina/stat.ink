@@ -47,16 +47,12 @@ class IkalogVersion
             return false;
         }
 
-        $minimumRevision = ARIkalogVersion::findOneByRevision((function ($tag) {
-            switch ($tag) {
-                case '2.7.0':
-                    return static::V2_7_0_MINIMUM_REVISION;
-                case '2.8.0':
-                    return static::V2_8_0_MINIMUM_REVISION;
-                default:
-                    return null;
-            }
-        })($gameVersion->tag));
+        // The tag is 2.7.0 or 2.8.0, as checked above
+        $minimumRevision = ARIkalogVersion::findOneByRevision(
+            $gameVersion->tag === '2.7.0'
+                ? self::V2_7_0_MINIMUM_REVISION
+                : self::V2_8_0_MINIMUM_REVISION,
+        );
         if (!$minimumRevision) {
             return false;
         }

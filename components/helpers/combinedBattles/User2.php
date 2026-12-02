@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\helpers\combinedBattles;
 
+use Closure;
 use DateTime;
 use DateTimeImmutable;
 use app\models\Battle2;
@@ -19,46 +20,57 @@ use yii\db\ActiveQuery;
 use const SORT_DESC;
 
 /**
- * @var User $user
+ * The queries of the recent battles of a user in Splatoon 2
  */
-
-return [
-    [
-        'query' => Battle2::find()
-            ->andWhere(['user_id' => $user->id])
-            ->with([
-                'battleImageResult',
-                'lobby',
-                'map',
-                'mode',
-                'rule',
-                'user',
-                'user.userIcon',
-            ])
-            ->limit($num ?? 100)
-            ->orderBy(['battle2.id' => SORT_DESC]),
-        'callback' => function (ActiveQuery $q, ?DateTimeImmutable $t): void {
-            if (!$t) {
-                return;
-            }
-            $q->andWhere(['>=', 'battle2.created_at', $t->format(DateTime::ATOM)]);
-        },
-    ],
-    [
-        'query' => Salmon2::find()
-            ->andWhere(['user_id' => $user->id])
-            ->with([
-                'stage',
-                'user',
-                'user.userIcon',
-            ])
-            ->limit($num ?? 100)
-            ->orderBy(['salmon2.id' => SORT_DESC]),
-        'callback' => function (ActiveQuery $q, ?DateTimeImmutable $t): void {
-            if (!$t) {
-                return;
-            }
-            $q->andWhere(['>=', 'salmon2.created_at', $t->format(DateTime::ATOM)]);
-        },
-    ],
-];
+final class User2
+{
+    /**
+     * @return list<array{
+     *   query: ActiveQuery<Battle2>|ActiveQuery<Salmon2>,
+     *   callback: Closure(ActiveQuery, ?DateTimeImmutable): void,
+     * }>
+     */
+    public static function queries(User $user, int $num): array
+    {
+        return [
+            [
+                'query' => Battle2::find()
+                    ->andWhere(['user_id' => $user->id])
+                    ->with([
+                        'battleImageResult',
+                        'lobby',
+                        'map',
+                        'mode',
+                        'rule',
+                        'user',
+                        'user.userIcon',
+                    ])
+                    ->limit($num)
+                    ->orderBy(['battle2.id' => SORT_DESC]),
+                'callback' => static function (ActiveQuery $q, ?DateTimeImmutable $t): void {
+                    if (!$t) {
+                        return;
+                    }
+                    $q->andWhere(['>=', 'battle2.created_at', $t->format(DateTime::ATOM)]);
+                },
+            ],
+            [
+                'query' => Salmon2::find()
+                    ->andWhere(['user_id' => $user->id])
+                    ->with([
+                        'stage',
+                        'user',
+                        'user.userIcon',
+                    ])
+                    ->limit($num)
+                    ->orderBy(['salmon2.id' => SORT_DESC]),
+                'callback' => static function (ActiveQuery $q, ?DateTimeImmutable $t): void {
+                    if (!$t) {
+                        return;
+                    }
+                    $q->andWhere(['>=', 'salmon2.created_at', $t->format(DateTime::ATOM)]);
+                },
+            ],
+        ];
+    }
+}

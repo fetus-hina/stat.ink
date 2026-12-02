@@ -9,11 +9,13 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use GeoIp2\Record\AbstractNamedRecord;
 use Yii;
 use yii\web\Request as WebRequest;
 
 use function array_column;
 use function array_filter;
+use function array_map;
 use function array_merge;
 use function dns_get_record;
 use function gethostbyaddr;
@@ -36,12 +38,9 @@ class IPHelper
 
         $geoIP = Yii::$app->geoip;
         $geoLang = $geoIP->getLang($language);
-        $get = function ($obj) use ($geoLang): ?string {
-            if (!$obj) {
-                return null;
-            }
-            return $obj->names[$geoLang] ?? $obj->name;
-        };
+        $get = static fn (AbstractNamedRecord $obj): ?string => TypeHelper::stringOrNull(
+            $obj->names[$geoLang] ?? null,
+        ) ?? $obj->name;
 
         $city = $geoIP->city($ipAddr);
         if (!$city) {
@@ -96,7 +95,7 @@ class IPHelper
             if ($records = @dns_get_record($hostName, $task[0])) {
                 $results = array_merge(
                     $results,
-                    array_column($records, $task[1]),
+                    array_map(TypeHelper::string(...), array_column($records, $task[1])),
                 );
             }
         }

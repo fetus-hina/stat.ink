@@ -314,6 +314,7 @@ final class TypicalGearConfiguration3
      */
     private static function combinations(int $n, int $k): array
     {
+        /** @var array<string, list<list<int>>> $cache */
         static $cache = [];
 
         return $cache["{$n}:{$k}"] ??= self::combinationsImpl($n, $k, 0);
