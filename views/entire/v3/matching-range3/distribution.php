@@ -37,15 +37,16 @@ RatioAsset::register($this);
 
 $fmt = Yii::$app->formatter;
 
-$toPairs = fn (array $values): array => array_map(
-  fn (string $value, int $count): array => [(float)$value, $count],
-  array_map('strval', array_keys($values)),
-  array_values($values),
-);
+$pooledPairs = [];
+foreach ($rows as $values) {
+  foreach ($values as $value => $count) {
+    $pooledPairs[] = [(float)$value, $count];
+  }
+}
 
 // Bin width: Scott's rule for the pooled samples, so that the series share the same bins
 $pooled = DiscreteHistogram::summarize(
-  array_merge([], ...array_values(array_map($toPairs, $rows))),
+  $pooledPairs,
 );
 $width = DiscreteHistogram::scottWidth($pooled['n'] ?? 0, $pooled['stddev'] ?? null, $unit);
 

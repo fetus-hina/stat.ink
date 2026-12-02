@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use MathPHP\Exception\BadDataException;
 use MathPHP\Statistics\Correlation;
 use MathPHP\Statistics\Regression\Linear as LinearRegression;
 use app\assets\ChartJsAsset;
@@ -66,23 +67,26 @@ $pointData = array_filter(
   fn (?array $v): bool => $v !== null,
 );
 
-// 相関係数
-$correlationCoefficient = Correlation::r(
-  ArrayHelper::getColumn($pointData, 'x'),
-  ArrayHelper::getColumn($pointData, 'y'),
-);
+// 相関係数 (2 点以上ないと計算できず、x か y の分散が 0 のときも計算できない)
+$correlationCoefficient = null;
+if (count($pointData) >= 2) {
+  try {
+    $correlationCoefficient = Correlation::r(
+      ArrayHelper::getColumn($pointData, 'x'),
+      ArrayHelper::getColumn($pointData, 'y'),
+    );
+  } catch (BadDataException) {
+    // One of the variables has no variance
+  }
+}
 
 // 回帰直線
-$regression = abs($correlationCoefficient) >= 0.2
-  ? new LinearRegression(
-    ArrayHelper::getColumn(
-      $pointData,
-      fn (array $v): array => [
-        ArrayHelper::getValue($v, 'x'),
-        ArrayHelper::getValue($v, 'y'),
-      ],
-    ),
-  )
+$regressionPoints = [];
+foreach ($pointData as $key => $v) {
+  $regressionPoints[$key] = [(float)$v['x'], (float)$v['y']];
+}
+$regression = $correlationCoefficient !== null && abs($correlationCoefficient) >= 0.2
+  ? new LinearRegression($regressionPoints)
   : null;
 
 $xList = array_map(fn (array $v): float => TypeHelper::float($v['x']), $pointData);
@@ -223,14 +227,17 @@ $this->registerJs('
     ),
     ['class' => 'mb-1 small text-right'],
   ) . "\n" ?>
-  <?= Html::tag(
-    'p',
-    vsprintf('%s: %s', [
-      Html::encode(Yii::t('app-entire', 'Correlation Coefficient')),
-      Html::encode(Yii::$app->formatter->asDecimal($correlationCoefficient, 3)),
-    ]),
-    ['class' => 'mb-1 small text-right'],
-  ) . "\n" ?>
+  <?= $correlationCoefficient !== null
+    ? Html::tag(
+      'p',
+      vsprintf('%s: %s', [
+        Html::encode(Yii::t('app-entire', 'Correlation Coefficient')),
+        Html::encode(Yii::$app->formatter->asDecimal($correlationCoefficient, 3)),
+      ]),
+      ['class' => 'mb-1 small text-right'],
+    ) . "\n"
+    : ''
+  ?>
   <?= $regression
     ? Html::tag(
       'p',

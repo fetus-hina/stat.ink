@@ -39,13 +39,12 @@ $this->title = $title . ' | ' . Yii::$app->name;
 
 OgpHelper::default($this, title: $title);
 
-$battleCounts = fn (array $rows): array => array_map(
-  fn (array $values): array => array_map(
-    fn (array $row): int => $row['battles'],
-    $values,
-  ),
-  $rows,
-);
+$mrDiffCounts = [];
+foreach ($mrDiff as $seriesKey => $values) {
+  foreach ($values as $value => $row) {
+    $mrDiffCounts[$seriesKey][$value] = $row['battles'];
+  }
+}
 
 $sections = [
   [
@@ -66,7 +65,7 @@ $sections = [
     'description' => Yii::t('app-entire', 'The difference of the team MR between the two teams in each battle.'),
     'view' => 'matching-range3/distribution',
     'params' => [
-      'rows' => $battleCounts($mrDiff),
+      'rows' => $mrDiffCounts,
       'unit' => 0.025,
       'xLabel' => Yii::t('app-entire', 'MR Difference'),
       'yLabel' => Yii::t('app-entire', '% of battles'),
