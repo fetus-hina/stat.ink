@@ -196,7 +196,7 @@ final class Splatfest3Action extends Action
 
     /**
      * @param array<string, int[]> $themes
-     * @return array<int, array<string, mixed>>
+     * @return array<array<string, mixed>>
      */
     private function getVotes(Connection $db, Splatfest3 $fest, array $themes): array
     {
@@ -421,9 +421,16 @@ final class Splatfest3Action extends Action
                 'map_id' => SORT_DESC,
             ]);
 
-        return $query->createCommand($db)
-            ->cache(300)
-            ->queryAll();
+        $results = [];
+        foreach ($query->createCommand($db)->cache(300)->queryAll() as $row) {
+            $results[] = [
+                'map_id' => TypeHelper::int($row['map_id']),
+                'battles' => TypeHelper::int($row['battles']),
+                'attacker_wins' => TypeHelper::int($row['attacker_wins']),
+            ];
+        }
+
+        return $results;
     }
 
     /**
@@ -442,7 +449,7 @@ final class Splatfest3Action extends Action
 
     /**
      * @param int[] $themeIds
-     * @return array{lobby_id: int, fest_dragon_id: int, battles: int}[]
+     * @return array{lobby_id: int, fest_dragon_id: int|null, battles: int}[]
      */
     private function getDragonStats(Connection $db, Splatfest3 $fest, array $themeIds): array
     {
@@ -515,9 +522,16 @@ final class Splatfest3Action extends Action
                 '{{%battle3}}.[[lobby_id]]' => SORT_ASC,
                 '{{%battle3}}.[[fest_dragon_id]]' => SORT_ASC,
             ]);
-        return $query->createCommand($db)
-            ->cache(300)
-            ->queryAll();
+        $results = [];
+        foreach ($query->createCommand($db)->cache(300)->queryAll() as $row) {
+            $results[] = [
+                'lobby_id' => TypeHelper::int($row['lobby_id']),
+                'fest_dragon_id' => TypeHelper::intOrNull($row['fest_dragon_id']),
+                'battles' => TypeHelper::int($row['battles']),
+            ];
+        }
+
+        return $results;
     }
 
     /**

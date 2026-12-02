@@ -1,0 +1,27 @@
+<?php
+
+namespace yii\db;
+
+// Types the rows of queryAll() and queryOne() as the arrays of the columns by their names.
+//
+// Yii documents them only as array. The project fetches them with the default fetch mode or
+// PDO::FETCH_ASSOC, which both give the columns by their names.
+// The class has no PHPDoc here because it would replace that of the real class.
+class Command
+{
+    /**
+     * @param int|null $fetchMode
+     * @return array<array<string, mixed>>
+     */
+    public function queryAll($fetchMode = null)
+    {
+    }
+
+    /**
+     * @param int|null $fetchMode
+     * @return array<string, mixed>|false
+     */
+    public function queryOne($fetchMode = null)
+    {
+    }
+}

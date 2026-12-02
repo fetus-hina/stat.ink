@@ -99,7 +99,7 @@ class KDWinAction extends BaseAction
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return array<array<string, mixed>>
      */
     private function query(Rule $rule, BattleFilterForm $filter): array
     {

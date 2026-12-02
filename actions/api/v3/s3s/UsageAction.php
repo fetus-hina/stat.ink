@@ -11,17 +11,17 @@ namespace app\actions\api\v3\s3s;
 
 use Override;
 use Yii;
+use app\actions\api\v3\s3s\usage\UsageRow;
 use app\actions\api\v3\traits\ApiInitializerTrait;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use yii\base\Action;
 use yii\db\Expression;
 use yii\db\Query;
 
 use function array_values;
 use function gmdate;
-use function strcmp;
 use function usort;
-use function version_compare;
 use function vsprintf;
 
 final class UsageAction extends Action
@@ -70,26 +70,21 @@ final class UsageAction extends Action
                 '{{%battle3}}.[[created_at]]::date',
                 '{{%battle3}}.[[agent_id]]',
             ]);
-        $list = $query->createCommand()->queryAll();
-        usort(
-            $list,
-            fn (array $a, array $b): int => strcmp($a['date'], $b['date'])
-                ?: version_compare($a['version'], $b['version'])
-                ?: strcmp($a['version'], $b['version']),
-        );
+        $list = [];
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $list[] = UsageRow::fromRow(TypeHelper::array($row));
+        }
+        usort($list, UsageRow::compare(...));
 
         $results = [];
         foreach ($list as $row) {
-            $date = $row['date'];
-            if (!isset($results[$date])) {
-                $results[$date] = [
-                    'date' => $date,
-                    'versions' => [],
-                ];
-            }
-            $results[$date]['versions'][$row['version']] = [
-                'users' => (int)$row['users'],
-                'battles' => (int)$row['battles'],
+            $results[$row->date] ??= [
+                'date' => $row->date,
+                'versions' => [],
+            ];
+            $results[$row->date]['versions'][$row->version] = [
+                'users' => $row->users,
+                'battles' => $row->battles,
             ];
         }
         return array_values($results);

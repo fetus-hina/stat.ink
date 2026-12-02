@@ -14,11 +14,11 @@ use app\components\helpers\TypeHelper;
 use app\models\Gear2;
 use app\models\Language;
 use app\models\api\v2\GearGetForm;
-use yii\db\Query;
+use yii\db\ActiveQuery;
 use yii\web\ViewAction as BaseAction;
 
 use function array_map;
-use function array_merge;
+use function array_values;
 use function preg_match;
 use function sprintf;
 
@@ -71,9 +71,10 @@ class GearAction extends BaseAction
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @param ActiveQuery<Gear2> $query
+     * @return array<array<string, mixed>>
      */
-    protected function formatJson(Query $query): array
+    protected function formatJson(ActiveQuery $query): array
     {
         return array_map(
             fn (Gear2 $gear): array => $gear->toJsonArray(),
@@ -82,9 +83,10 @@ class GearAction extends BaseAction
     }
 
     /**
+     * @param ActiveQuery<Gear2> $query
      * @return array<string, mixed>
      */
-    protected function formatCsv(Query $query): array
+    protected function formatCsv(ActiveQuery $query): array
     {
         $resp = Yii::$app->response;
 
@@ -105,38 +107,44 @@ class GearAction extends BaseAction
     }
 
     /**
+     * @param ActiveQuery<Gear2> $query
      * @return Generator<int, array<int, mixed>, mixed, void>
      */
-    protected function formatCsvRows(Query $query): Generator
+    protected function formatCsvRows(ActiveQuery $query): Generator
     {
-        $langs = Language::find()
-            ->standard()
-            ->orderBy(['lang' => SORT_ASC])
-            ->asArray()
-            ->select(['lang'])
-            ->column();
-        yield array_merge(
-            ['type', 'brand', 'key', 'splatnet', 'primary_ability'],
-            array_map(
+        $langs = array_values(array_map(
+            TypeHelper::string(...),
+            Language::find()
+                ->standard()
+                ->orderBy(['lang' => SORT_ASC])
+                ->asArray()
+                ->select(['lang'])
+                ->column(),
+        ));
+        yield [
+            'type',
+            'brand',
+            'key',
+            'splatnet',
+            'primary_ability',
+            ...array_map(
                 fn (string $lang): string => sprintf('[%s]', $lang),
                 $langs,
             ),
-        );
+        ];
         $i18n = Yii::$app->i18n;
         foreach ($query->all() as $gear) {
-            yield array_merge(
-                [
-                    $gear->type->key,
-                    $gear->brand->key,
-                    $gear->key,
-                    $gear->splatnet,
-                    $gear->ability->key ?? '',
-                ],
-                array_map(
-                    fn (string $lang) => $i18n->translate('app-gear2', $gear->name, [], $lang),
+            yield [
+                $gear->type->key,
+                $gear->brand->key,
+                $gear->key,
+                $gear->splatnet,
+                $gear->ability->key ?? '',
+                ...array_map(
+                    fn (string $lang): string => $i18n->translate('app-gear2', $gear->name, [], $lang),
                     $langs,
                 ),
-            );
+            ];
         }
     }
 }

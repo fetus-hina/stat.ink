@@ -372,13 +372,15 @@ final class RuleTrendAction extends Action
     }
 
     /**
-     * @param list<array<string, mixed>> $rows
+     * @param array<mixed> $rows
      * @return list<TrendRow>
      */
     private static function convertRows(array $rows): array
     {
-        return array_map(
-            fn (array $row): array => [
+        $results = [];
+        foreach ($rows as $row) {
+            $row = TypeHelper::array($row);
+            $results[] = [
                 'is_win' => (bool)$row['is_win'],
                 'kill' => TypeHelper::intOrNull($row['kill']),
                 'death' => TypeHelper::intOrNull($row['death']),
@@ -389,8 +391,9 @@ final class RuleTrendAction extends Action
                     TypeHelper::intOrNull($row['rank_s_plus']),
                 ),
                 'x_power' => TypeHelper::floatOrNull($row['x_power']),
-            ],
-            $rows,
-        );
+            ];
+        }
+
+        return $results;
     }
 }

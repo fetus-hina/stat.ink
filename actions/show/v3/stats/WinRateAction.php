@@ -21,7 +21,6 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 
 use function array_map;
-use function array_values;
 use function assert;
 use function implode;
 use function sprintf;
@@ -113,16 +112,18 @@ final class WinRateAction extends Action
             ])
             ->all();
 
-        return array_values(array_map(
-            function (array $row): array {
-                foreach ($row as $k => $v) {
-                    $row[$k] = (int)$v;
-                }
+        $results = [];
+        foreach ($list as $row) {
+            $values = [];
+            // The aggregates are null without the battles, and the seconds may have fractions;
+            // both are cast to int as they were
+            foreach (TypeHelper::array($row) as $k => $v) {
+                $values[(string)$k] = (int)TypeHelper::numericOrNull($v);
+            }
+            $results[] = $values;
+        }
 
-                return $row;
-            },
-            $list,
-        ));
+        return $results;
     }
 
     private static function buildStatsAggregate(bool $filterIsWin, ?bool $filterIsKO): string

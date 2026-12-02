@@ -25,7 +25,7 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 
-use function array_merge;
+use function array_column;
 
 use const SORT_ASC;
 
@@ -120,13 +120,13 @@ final class SeasonXPowerAction extends Action
             return [];
         }
 
-        $xPowers = $this->getXPowerOfBattles($db, $user, ArrayHelper::getColumn($list, 'max_id'));
-        return ArrayHelper::getColumn(
-            $list,
-            fn (array $row): array => array_merge($row, [
-                'final' => $xPowers[$row['max_id']] ?? null,
-            ]),
-        );
+        $xPowers = $this->getXPowerOfBattles($db, $user, array_column($list, 'max_id'));
+        $results = [];
+        foreach ($list as $row) {
+            $results[] = [...$row, 'final' => $xPowers[$row['max_id']] ?? null];
+        }
+
+        return $results;
     }
 
     /**
@@ -191,16 +191,24 @@ final class SeasonXPowerAction extends Action
                 'date' => SORT_ASC,
             ]);
         $command = $query->createCommand($db);
-        return ArrayHelper::getColumn(
-            Yii::$app->cache->getOrSet([$command->rawSql], fn () => $command->queryAll(), 300),
-            fn (array $row): array => array_merge($row, [
-                'count' => (int)$row['count'],
-                'min' => (float)$row['min'],
-                'max' => (float)$row['max'],
-                'avg' => (float)$row['avg'],
-                'max_id' => (int)$row['max_id'],
-            ]),
+        $rows = TypeHelper::array(
+            Yii::$app->cache->getOrSet([$command->rawSql], static fn (): array => $command->queryAll(), 300),
         );
+        $results = [];
+        foreach ($rows as $row) {
+            $row = TypeHelper::array($row);
+            $results[] = [
+                'rule_id' => TypeHelper::int($row['rule_id']),
+                'date' => TypeHelper::string($row['date']),
+                'count' => TypeHelper::int($row['count']),
+                'min' => TypeHelper::float($row['min']),
+                'max' => TypeHelper::float($row['max']),
+                'avg' => TypeHelper::float($row['avg']),
+                'max_id' => TypeHelper::int($row['max_id']),
+            ];
+        }
+
+        return $results;
     }
 
     /**
@@ -225,10 +233,15 @@ final class SeasonXPowerAction extends Action
                 '{{%battle3}}.[[x_power_before]] IS NOT NULL',
             ])
             ->createCommand($db);
-        return ArrayHelper::map(
-            Yii::$app->cache->getOrSet([$command->rawSql], fn () => $command->queryAll(), 86400),
-            fn (array $row): int => (int)$row['id'],
-            fn (array $row): float => (float)$row['xp'],
+        $rows = TypeHelper::array(
+            Yii::$app->cache->getOrSet([$command->rawSql], static fn (): array => $command->queryAll(), 86400),
         );
+        $results = [];
+        foreach ($rows as $row) {
+            $row = TypeHelper::array($row);
+            $results[TypeHelper::int($row['id'])] = TypeHelper::float($row['xp']);
+        }
+
+        return $results;
     }
 }
