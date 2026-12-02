@@ -22,7 +22,6 @@ use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
 use yii\base\Model;
 use yii\db\ActiveQuery;
-use yii\helpers\ArrayHelper;
 
 use function array_keys;
 use function array_map;
@@ -399,12 +398,17 @@ class Salmon2FilterForm extends Model
             }
         }
 
-        return ArrayHelper::index(
-            SplatoonVersionGroup2::find()
-                ->andWhere(['id' => $versionGroupIds])
-                ->orderBy(['tag' => SORT_DESC])
-                ->all(),
-            'tag',
-        );
+        $groups = SplatoonVersionGroup2::find()
+            ->andWhere(['id' => $versionGroupIds])
+            ->orderBy(['tag' => SORT_DESC])
+            ->all();
+
+        // A group without the tag goes under '', as ArrayHelper::map() put it
+        $results = [];
+        foreach ($groups as $group) {
+            $results[(string)$group->tag] = $group;
+        }
+
+        return $results;
     }
 }

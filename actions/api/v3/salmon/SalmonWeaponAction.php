@@ -38,7 +38,7 @@ final class SalmonWeaponAction extends ViewAction
     {
         return array_values(
             array_map(
-                fn (SalmonWeapon3 $model): array => SalmonWeaponApiFormatter::toJson($model, $full),
+                static fn (SalmonWeapon3 $model): array => SalmonWeaponApiFormatter::toJson($model, $full),
                 SalmonWeapon3::find()
                     ->with(['salmonWeapon3Aliases'])
                     ->orderBy([

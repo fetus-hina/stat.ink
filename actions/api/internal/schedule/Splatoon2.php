@@ -20,7 +20,6 @@ use app\models\SalmonWeapon2;
 use app\models\Schedule2;
 use app\models\ScheduleMode2;
 use statink\yii2\stages\spl2\StagesAsset as Stages2Asset;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 
 use function array_map;
@@ -68,20 +67,8 @@ trait Splatoon2
                             true,
                         ),
                 'source' => 's2ink',
-                'schedules' => ArrayHelper::getColumn(
-                    Schedule2::find()
-                            ->andWhere(['mode_id' => $mode->id])
-                            ->andWhere(['>=', '{{schedule2}}.[[period]]', $this->currentPeriod])
-                            ->orderBy([
-                                '{{schedule2}}.[[period]]' => SORT_ASC,
-                            ])
-                            ->limit(10)
-                            ->with([
-                                'maps',
-                                'rule',
-                            ])
-                            ->all(),
-                    fn (Schedule2 $sc): array => [
+                'schedules' => array_map(
+                    static fn (Schedule2 $sc): array => [
                         'time' => BattleHelper::periodToRange2((int)$sc->period),
                         'rule' => [
                             'key' => $sc->rule->key,
@@ -95,9 +82,8 @@ trait Splatoon2
                                 true,
                             ),
                         ],
-                        'maps' => ArrayHelper::getColumn(
-                            $sc->maps,
-                            fn (Map2 $map): array => [
+                        'maps' => array_map(
+                            static fn (Map2 $map): array => [
                                 'key' => $map->key,
                                 'name' => Yii::t('app-map2', $map->name),
                                 'image' => Url::to(
@@ -108,8 +94,21 @@ trait Splatoon2
                                     true,
                                 ),
                             ],
+                            $sc->maps,
                         ),
                     ],
+                    Schedule2::find()
+                            ->andWhere(['mode_id' => $mode->id])
+                            ->andWhere(['>=', '{{schedule2}}.[[period]]', $this->currentPeriod])
+                            ->orderBy([
+                                '{{schedule2}}.[[period]]' => SORT_ASC,
+                            ])
+                            ->limit(10)
+                            ->with([
+                                'maps',
+                                'rule',
+                            ])
+                            ->all(),
                 ),
             ];
         }
@@ -135,22 +134,7 @@ trait Splatoon2
                 true,
             ),
             'source' => 's2ink',
-            'schedules' => ArrayHelper::getColumn(
-                SalmonSchedule2::find()
-                    ->andWhere([
-                        '>',
-                        '{{salmon_schedule2}}.[[end_at]]',
-                        $this->now->format(DateTime::ATOM),
-                    ])
-                    ->orderBy([
-                        '{{salmon_schedule2}}.[[end_at]]' => SORT_ASC,
-                    ])
-                    ->limit(10)
-                    ->with([
-                        'map',
-                        'weapons.weapon',
-                    ])
-                    ->all(),
+            'schedules' => array_map(
                 fn (SalmonSchedule2 $sc): array => [
                     'time' => [
                         strtotime($sc->start_at),
@@ -170,7 +154,7 @@ trait Splatoon2
                     ],
                     'weapons' => $this->fillSalmon2Weapon(
                         array_map(
-                            function (SalmonWeapon2 $info) use ($am): array {
+                            static function (SalmonWeapon2 $info) use ($am): array {
                                 $w = $info->weapon;
                                 return [
                                     'key' => $w?->key,
@@ -188,6 +172,21 @@ trait Splatoon2
                         ),
                     ),
                 ],
+                SalmonSchedule2::find()
+                    ->andWhere([
+                        '>',
+                        '{{salmon_schedule2}}.[[end_at]]',
+                        $this->now->format(DateTime::ATOM),
+                    ])
+                    ->orderBy([
+                        '{{salmon_schedule2}}.[[end_at]]' => SORT_ASC,
+                    ])
+                    ->limit(10)
+                    ->with([
+                        'map',
+                        'weapons.weapon',
+                    ])
+                    ->all(),
             ),
         ];
     }

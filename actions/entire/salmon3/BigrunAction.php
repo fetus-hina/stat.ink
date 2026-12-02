@@ -219,7 +219,7 @@ final class BigrunAction extends Action
 
         return Yii::$app->cache->getOrSet(
             [__METHOD__, $date, $version],
-            fn (): array => ArrayHelper::index(
+            static fn (): array => ArrayHelper::index(
                 SalmonSchedule3::find()
                     ->with(['bigMap'])
                     ->andWhere([

@@ -89,7 +89,7 @@ final class MedalAction extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            fn () => ArrayHelper::index(
+            static fn () => ArrayHelper::index(
                 MedalCanonical3::find()->all($db),
                 'key',
             ),
@@ -104,7 +104,7 @@ final class MedalAction extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            fn () => ArrayHelper::index(
+            static fn () => ArrayHelper::index(
                 Rule3::find()->orderBy(['rank' => SORT_ASC])->all($db),
                 'key',
             ),

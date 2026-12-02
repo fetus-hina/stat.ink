@@ -101,7 +101,7 @@ final class BossesAction extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            fn () => ArrayHelper::index(
+            static fn () => ArrayHelper::index(
                 SalmonBoss3::find()->all($db),
                 'key',
             ),
@@ -148,7 +148,7 @@ final class BossesAction extends Action
                 $query->createCommand($db)->rawSql,
                 $cacheCondition,
             ],
-            fn (): array => ArrayHelper::index(
+            static fn (): array => ArrayHelper::index(
                 $query->asArray()->all($db),
                 'boss_key',
             ),
