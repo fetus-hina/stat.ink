@@ -87,7 +87,7 @@ web/           # Web ドキュメントルート
 
 ## CI パイプライン
 
-PHP 8.5, 8.6 (8.7 は実験的) と PostgreSQL 15, 18, 19 でテスト。チェック項目:
+PHP 8.5, 8.6 (8.7 は実験的) と PostgreSQL 15, 18, latest でテスト。チェック項目:
 1. PHP 構文チェック
 2. PHP コーディングスタイル (phpcs)
 3. PHPStan 静的解析 (level 9)

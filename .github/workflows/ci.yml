@@ -410,9 +410,9 @@ jobs:
             experimental: false
             image: '18'
           -
-            version: '19'
+            version: 'latest'
             experimental: false
-            image: '19'
+            image: 'latest'
     services:
       postgres:
         image: 'postgres:${{ matrix.pgsql.image }}'
