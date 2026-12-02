@@ -19,10 +19,7 @@ return [
   'label' => Yii::t('app', 'Stats'),
   'format' => 'raw',
   'value' => function (Battle3 $model): string {
-    /**
-     * @param string[] $lines
-     */
-    $tooltip = function (string $html, array $lines): string {
+    $tooltip = static function (string $html, string ...$lines): string {
       AutoTooltipAsset::register(TypeHelper::instanceOf(Yii::$app->view, View::class));
       return Html::tag('abbr', $html, [
         'class' => 'auto-tooltip',
@@ -40,15 +37,13 @@ return [
         Html::tag('span', Icon::no(), ['class' => 'text-danger']),
         $tooltip(
           Html::encode(Yii::t('app-battle', 'Incomplete Data')),
-          [
-            Yii::t('app-battle', 'The following data is missing:'),
-            ...array_filter([
-              $lobby ? null : Yii::t('app', 'Lobby'),
-              $weapon ? null : Yii::t('app', 'Weapon'),
-              $map ? null : Yii::t('app', 'Stage'),
-              $result ? null : Yii::t('app-results', 'Result'),
-            ]),
-          ],
+          Yii::t('app-battle', 'The following data is missing:'),
+          ...array_filter([
+            $lobby ? null : Yii::t('app', 'Lobby'),
+            $weapon ? null : Yii::t('app', 'Weapon'),
+            $map ? null : Yii::t('app', 'Stage'),
+            $result ? null : Yii::t('app-results', 'Result'),
+          ]),
         ),
       ]);
     }
@@ -74,13 +69,13 @@ return [
       ]);
     }
 
-    $f = function (string $label, bool $value, array $reasons = []) use ($tooltip): string {
+    $f = static function (string $label, bool $value, string ...$reasons) use ($tooltip): string {
       $text = Html::encode(Yii::t('yii', $value ? 'Yes' : 'No'));
       if ($reasons) {
         $text = $tooltip(
           $text,
-          array_map(
-            fn (string $reason): string => match ($reason) {
+          ...array_map(
+            static fn (string $reason): string => match ($reason) {
               Battle3EntireStatsHelper::REASON_NOT_AUTOMATED => Yii::t(
                 'app-battle',
                 'Only battles uploaded automatically are used.',
@@ -131,7 +126,7 @@ return [
       $f(
         Yii::t('app-battle', 'Used in global stats'),
         $usedInEntire,
-        $usedInEntire ? [] : Battle3EntireStatsHelper::getExclusionReasons($model),
+        ...($usedInEntire ? [] : Battle3EntireStatsHelper::getExclusionReasons($model)),
       ),
     ]);
   },
