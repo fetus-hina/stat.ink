@@ -51,7 +51,7 @@ class PostGearsForm extends Model
             return;
         }
         $form = new $klass();
-        $form->attributes = $this->$attribute;
+        $form->load(InputValueHelper::attributesOf($this->$attribute), '');
         if ($form->validate()) {
             $this->$attribute = $form;
             return;

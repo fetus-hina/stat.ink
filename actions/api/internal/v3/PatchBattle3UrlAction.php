@@ -103,7 +103,7 @@ final class PatchBattle3UrlAction extends Action
     public function run(): array
     {
         $form = Yii::createObject(PatchBattle3UrlForm::class);
-        $form->attributes = $_POST;
+        $form->load($_POST, '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors());
         }

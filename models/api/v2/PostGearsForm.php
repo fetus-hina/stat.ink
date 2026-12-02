@@ -9,6 +9,8 @@ namespace app\models\api\v2;
 
 use yii\base\Model;
 
+use function is_array;
+
 class PostGearsForm extends Model
 {
     /**
@@ -57,7 +59,8 @@ class PostGearsForm extends Model
             return;
         }
         $form = new $klass();
-        $form->attributes = $this->$attribute;
+        $input = $this->$attribute;
+        $form->load(is_array($input) ? $input : [], '');
         if ($form->validate()) {
             $this->$attribute = $form;
             return;

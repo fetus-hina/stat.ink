@@ -1312,7 +1312,8 @@ class PostBattleForm extends Model
         }
 
         $form = new PostGearsForm();
-        $form->attributes = $this->$attribute;
+        $input = $this->$attribute;
+        $form->load(is_array($input) ? $input : [], '');
         if (!$form->validate()) {
             foreach ($form->getErrors() as $key => $values) {
                 foreach ($values as $value) {

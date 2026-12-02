@@ -36,7 +36,7 @@ class WeaponTrendsAction extends BaseAction
         $response->format = 'json';
 
         $form = Yii::createObject(Form::class);
-        $form->attributes = Yii::$app->getRequest()->get();
+        $form->load(Yii::$app->getRequest()->get(), '');
         if (!$form->validate()) {
             $response->statusCode = 400;
             return [

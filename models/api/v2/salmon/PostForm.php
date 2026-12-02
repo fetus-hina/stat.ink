@@ -298,7 +298,7 @@ class PostForm extends Model
             }
 
             $model = Yii::createObject(Wave::class);
-            $model->attributes = is_array($wave) ? $wave : [];
+            $model->load(is_array($wave) ? $wave : [], '');
             if (!$model->validate()) {
                 foreach ($model->getErrors() as $key => $errors) {
                     foreach ((array)$errors as $error) {
@@ -391,7 +391,7 @@ class PostForm extends Model
         }
 
         $model = Yii::createObject(['class' => Player::class]);
-        $model->attributes = is_array($data) ? $data : [];
+        $model->load(is_array($data) ? $data : [], '');
         $model->is_me = $isMe ? 'yes' : 'no';
         return $model;
     }
@@ -545,7 +545,7 @@ class PostForm extends Model
                 }
 
                 $model = Yii::createObject(Wave::class);
-                $model->attributes = is_array($wave) ? $wave : [];
+                $model->load(is_array($wave) ? $wave : [], '');
 
                 if (!$model->save($salmon, $i + 1)) {
                     return false;

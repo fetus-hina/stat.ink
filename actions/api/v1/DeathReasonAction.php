@@ -27,7 +27,7 @@ class DeathReasonAction extends BaseAction
         $response->format = 'json';
 
         $form = new DeathReasonGetForm();
-        $form->attributes = Yii::$app->getRequest()->get();
+        $form->load(Yii::$app->getRequest()->get(), '');
         if (!$form->validate()) {
             $response->statusCode = 400;
             return [
