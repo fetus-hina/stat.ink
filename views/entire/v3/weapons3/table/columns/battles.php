@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\grid\WinRateCorrelationFilter;
 use app\models\StatWeapon3Usage;
 use app\models\StatWeapon3UsagePerVersion;
 use app\models\StatWeapon3XUsage;
@@ -24,7 +25,7 @@ return [
     'data-sort-default' => 'desc',
     'data-sort-onload' => 'yes',
   ],
-  'filter' => (require __DIR__ . '/includes/correlation-filter.php')('battles'),
+  'filter' => WinRateCorrelationFilter::create('battles'),
   'filterOptions' => ['class' => 'text-right'],
   'label' => Yii::t('app', 'Players'),
 ];

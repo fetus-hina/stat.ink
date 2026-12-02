@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\grid\WinRateCorrelationFilter;
 use app\models\StatWeapon3Usage;
 use app\models\StatWeapon3UsagePerVersion;
 use app\models\StatWeapon3XUsage;
@@ -26,7 +27,7 @@ return [
     'data-sort' => 'float',
     'data-sort-default' => 'desc',
   ],
-  'filter' => (require __DIR__ . '/includes/correlation-filter.php')($calc),
+  'filter' => WinRateCorrelationFilter::create($calc),
   'filterOptions' => ['class' => 'text-right'],
   'label' => Yii::t('app-results', 'Deaths/min'),
   'value' => $calc,
