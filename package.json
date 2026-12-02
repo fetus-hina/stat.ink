@@ -82,6 +82,13 @@
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.1"
   },
+  "overrides": {
+    "license-checker-rseidelsohn": {
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.8",
+      "tar": "^8.0.0"
+    }
+  },
   "scripts": {
     "postinstall": "bin/npm-postinstall.sh"
   }
