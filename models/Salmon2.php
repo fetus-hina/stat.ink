@@ -1176,6 +1176,15 @@ class Salmon2 extends ActiveRecord
             'steelhead' => 5,
             'stinger' => 5,
         ];
+        $bossStats = [];
+        foreach ($bosses as $key => $boss) {
+            if (isset($bossAppearances[$key])) {
+                $bossStats[$key] = [
+                    'boss' => $boss,
+                    'count' => $bossAppearances[$key],
+                ];
+            }
+        }
         $weapons = ArrayHelper::map(
             SalmonMainWeapon2::find()
                 ->andWhere(['key' => ['splatroller', 'wakaba', 'explosher', 'hydra']])
@@ -1207,15 +1216,7 @@ class Salmon2 extends ActiveRecord
             'title_exp' => 410,
             'title_after' => $title,
             'title_exp_after' => 405,
-            'boss_appearances' => array_filter(array_map(
-                fn (array $boss): ?array => isset($bossAppearances[$boss['key']])
-                        ? [
-                            'boss' => $boss,
-                            'count' => $bossAppearances[$boss['key']],
-                        ]
-                        : null,
-                $bosses,
-            )),
+            'boss_appearances' => $bossStats,
             'waves' => [
                 [
                     'known_occurrence' => null,

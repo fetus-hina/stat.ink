@@ -20,3 +20,7 @@ services:
     class: app\components\phpstan\ArrayHelperIndexReturnTypeExtension
     tags:
       - phpstan.broker.dynamicStaticMethodReturnTypeExtension
+  -
+    class: app\components\phpstan\ArrayHelperMapReturnTypeExtension
+    tags:
+      - phpstan.broker.dynamicStaticMethodReturnTypeExtension
