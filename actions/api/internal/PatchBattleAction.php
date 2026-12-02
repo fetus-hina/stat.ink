@@ -66,7 +66,7 @@ class PatchBattleAction extends ViewAction
     public function run(): array
     {
         $form = new Form();
-        $form->attributes = $_POST;
+        $form->load($_POST, '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors());
         }

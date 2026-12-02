@@ -27,7 +27,7 @@ class GearAction extends BaseAction
         $response->format = 'json';
 
         $form = new GearGetForm();
-        $form->attributes = Yii::$app->getRequest()->get();
+        $form->load(Yii::$app->getRequest()->get(), '');
         if (!$form->validate()) {
             $response->statusCode = 400;
             return [

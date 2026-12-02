@@ -41,7 +41,7 @@ final class IndexAction extends Action
         $form = Yii::createObject([
             'class' => IndexFilterForm::class,
         ]);
-        $form->attributes = Yii::$app->getRequest()->get();
+        $form->load(Yii::$app->getRequest()->get(), '');
         if ($this->isAuthMode) {
             if (!$user = Yii::$app->getUser()->getIdentity()) {
                 throw new UnauthorizedHttpException('Unauthorized');

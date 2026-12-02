@@ -109,7 +109,7 @@ final class DailyReportAction extends Action
         $controller = TypeHelper::instanceOf($this->controller, Controller::class);
 
         $form = Yii::createObject(Spl3YearMonthForm::class);
-        $form->attributes = Yii::$app->request->get();
+        $form->load(Yii::$app->request->get(), '');
         if (!$form->validate()) {
             $now = $form->getCurrentTimestamp();
             return $controller->redirect([

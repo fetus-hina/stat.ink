@@ -215,7 +215,7 @@ final class PlayerForm extends Model
         }
 
         $form = Yii::createObject(GearsForm::class);
-        $form->attributes = $this->$attribute;
+        $form->load($data, '');
         if ($form->validate()) {
             $this->gearsForm = $form;
             return;

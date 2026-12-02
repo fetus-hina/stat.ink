@@ -44,7 +44,7 @@ class CreateAction extends BaseAction
         $request = Yii::$app->getRequest();
         $form = new PostBattleForm();
         $params = $request->getBodyParams();
-        $form->attributes = is_array($params) ? $params : [];
+        $form->load(is_array($params) ? $params : [], '');
         foreach (['image_judge', 'image_result', 'image_gear'] as $key) {
             if ($form->$key == '') {
                 $form->$key = UploadedFile::getInstanceByName($key);

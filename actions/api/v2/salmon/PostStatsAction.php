@@ -46,7 +46,7 @@ class PostStatsAction extends ViewAction
 
         $form = Yii::createObject(PostSalmonStatsForm::class);
         $params = Yii::$app->request->post();
-        $form->attributes = is_array($params) ? $params : [];
+        $form->load(is_array($params) ? $params : [], '');
         if (!$form->validate()) {
             return $this->error($form->getErrors(), 400);
         }

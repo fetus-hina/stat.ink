@@ -716,7 +716,7 @@ final class PostBattleForm extends Model
         int $tricolorTeamNumber,
     ): bool {
         $form = Yii::createObject(PlayerForm::class);
-        $form->attributes = $playerData;
+        $form->load($playerData, '');
         $model = $form->save($battle, $isOurTeam, $tricolorTeamNumber);
         if (!$model) {
             return false;

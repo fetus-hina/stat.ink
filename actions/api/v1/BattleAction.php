@@ -170,7 +170,7 @@ class BattleAction extends BaseAction
         $request = Yii::$app->getRequest();
         $form = new PostBattleForm();
         $params = $request->getBodyParams();
-        $form->attributes = is_array($params) ? $params : [];
+        $form->load(is_array($params) ? $params : [], '');
         foreach (['image_judge', 'image_result', 'image_gear'] as $key) {
             if ($form->$key == '') {
                 $form->$key = UploadedFile::getInstanceByName($key);
@@ -489,7 +489,7 @@ class BattleAction extends BaseAction
         $request = Yii::$app->getRequest();
         $form = new DeleteBattleForm();
         $params = $request->getBodyParams();
-        $form->attributes = is_array($params) ? $params : [];
+        $form->load(is_array($params) ? $params : [], '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors(), 400);
         }
@@ -526,7 +526,7 @@ class BattleAction extends BaseAction
         $request = Yii::$app->getRequest();
         $form = new PatchBattleForm();
         $params = $request->getBodyParams();
-        $form->attributes = is_array($params) ? $params : [];
+        $form->load(is_array($params) ? $params : [], '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors(), 400);
         }

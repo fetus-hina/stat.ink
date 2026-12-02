@@ -42,7 +42,7 @@ final class PostSalmonAction extends Action
     {
         $form = Yii::createObject(PostSalmonForm::class);
         $params = Yii::$app->request->getBodyParams();
-        $form->attributes = is_array($params) ? $params : [];
+        $form->load(is_array($params) ? $params : [], '');
 
         $battle = $form->save();
         if (!$battle) {
