@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v2\userStatSplatfest\FestSummary;
 use app\models\Splatfest2;
 use app\models\User;
 use yii\helpers\Html;
@@ -17,7 +18,7 @@ use yii\web\View;
  * @var Splatfest2 $fest
  * @var User $user
  * @var View $this
- * @var stdClass|null $summary
+ * @var FestSummary|null $summary
  */
 
 if (!$summary || !$summary->count) {
