@@ -171,18 +171,20 @@ trait DropdownListTrait
         // 使いやすい形に加工する
 
         /**
-         * @var array<string, array{group: ActiveRecord, items: ActiveRecord[]}> $groups
+         * @var array<string, array{key: string, group: ActiveRecord, items: ActiveRecord[]}> $groups
          */
         $groups = [];
         foreach ($models as $model) {
-            $group = $model->{$groupAttr};
-            if (!isset($groups[$group->key])) {
-                $groups[$group->key] = [
+            $group = TypeHelper::instanceOf($model->{$groupAttr}, ActiveRecord::class);
+            $groupKey = TypeHelper::string($group->getAttribute('key'));
+            if (!isset($groups[$groupKey])) {
+                $groups[$groupKey] = [
+                    'key' => $groupKey,
                     'group' => $group,
                     'items' => [],
                 ];
             }
-            $groups[$group->key]['items'][] = $model;
+            $groups[$groupKey]['items'][] = $model;
         }
 
         $results = [];
@@ -192,11 +194,14 @@ trait DropdownListTrait
             }
 
             $group = $groupInfo['group'];
+            $groupName = TypeHelper::string($group->getAttribute('name'));
+            if ($translateCatalog !== null) {
+                $groupName = Yii::t($translateCatalog, $groupName);
+            }
+
             $tmp = [];
             if (count($groupInfo['items']) > 1) {
-                $tmp['@' . $group->key] = $translateCatalog === null
-                    ? $group->name
-                    : Yii::t($translateCatalog, $group->name);
+                $tmp['@' . $groupInfo['key']] = $groupName;
             }
 
             [$items,] = $this->getSimpleDropdown(
@@ -206,11 +211,6 @@ trait DropdownListTrait
                 $sort,
             );
             $tmp = array_merge($tmp, $items);
-
-            // make group
-            $groupName = $translateCatalog === null
-                ? $group->name
-                : Yii::t($translateCatalog, $group->name);
 
             $results[$groupName] = $tmp;
         }

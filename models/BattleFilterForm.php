@@ -212,7 +212,7 @@ class BattleFilterForm extends Model
 
     public function validateGameMode(string $attr, mixed $params): void
     {
-        $value = substr($this->$attr, 1);
+        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
         $isExist = !!GameMode::findOne(['key' => $value]);
         if (!$isExist) {
             $this->addError(
@@ -229,7 +229,7 @@ class BattleFilterForm extends Model
      */
     public function validateWeapon(string $attr, mixed $params): void
     {
-        $value = substr($this->$attr, 1);
+        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
         $isExist = !!$params['modelClass']::findOne(['key' => $value]);
         if (!$isExist) {
             $this->addError(
@@ -243,7 +243,7 @@ class BattleFilterForm extends Model
 
     public function validateRepresentativeWeapon(string $attr, mixed $params): void
     {
-        $value = substr($this->$attr, 1);
+        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
         $count = Weapon::find()
             ->andWhere('{{weapon}}.[[id]] = {{weapon}}.[[main_group_id]]')
             ->andWhere(['key' => $value])
@@ -260,7 +260,7 @@ class BattleFilterForm extends Model
 
     public function validateRankGroup(string $attr, mixed $params): void
     {
-        $value = substr($this->$attr, 1);
+        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
         $count = RankGroup::find()
             ->andWhere(['key' => $value])
             ->count();
@@ -296,7 +296,7 @@ class BattleFilterForm extends Model
         }
 
         $ret = [];
-        $push = function ($key, $value) use ($formName, &$ret) {
+        $push = static function (string $key, mixed $value) use ($formName, &$ret): void {
             if ($formName != '') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
@@ -395,7 +395,7 @@ class BattleFilterForm extends Model
         }
 
         $ret = [];
-        $push = function ($key, $value) use ($formName, &$ret) {
+        $push = static function (string $key, mixed $value) use ($formName, &$ret): void {
             if ($formName != '' && $key !== 'screen_name') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }

@@ -295,7 +295,7 @@ class Battle2FilterForm extends Model
      */
     public function validateWeapon(string $attr, mixed $params): void
     {
-        $value = substr($this->$attr, 1);
+        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
         $isExist = !!$params['modelClass']::findOne(['key' => $value]);
         if (!$isExist) {
             $this->addError(
@@ -309,7 +309,7 @@ class Battle2FilterForm extends Model
 
     public function validateRepresentativeWeapon(string $attr, mixed $params): void
     {
-        $value = substr($this->$attr, 1);
+        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
         $count = Weapon2::find()
             ->andWhere('{{weapon2}}.[[id]] = {{weapon2}}.[[main_group_id]]')
             ->andWhere(['key' => $value])
@@ -326,7 +326,7 @@ class Battle2FilterForm extends Model
 
     public function validateRankGroup(string $attr, mixed $params): void
     {
-        $value = substr($this->$attr, 1);
+        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
         $count = RankGroup2::find()
             ->andWhere(['key' => $value])
             ->count();
@@ -354,7 +354,7 @@ class Battle2FilterForm extends Model
 
     public function validateFilter(string $attr, mixed $params): void
     {
-        $value = trim((string)($this->$attr));
+        $value = trim(TypeHelper::stringOrEmpty($this->$attr));
         if ($value === '' || $this->hasErrors($attr)) {
             return;
         }
@@ -439,25 +439,25 @@ class Battle2FilterForm extends Model
         }
 
         $ret = [];
-        $push = function ($key, $value) use ($formName, &$ret): void {
+        $push = static function (string $key, mixed $value) use ($formName, &$ret): void {
             if ($formName != '') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
             $ret[$key] = $value;
         };
 
-        $pushFilter = function ($key, $value) use ($formName, &$ret): void {
+        $pushFilter = static function (string $key, int|string $value) use ($formName, &$ret): void {
             $formKey = 'filter';
             if ($formName != '') {
                 $formKey = sprintf('%s[filter]', $formName);
             }
 
             $values = array_filter(
-                explode(' ', (string)($ret[$formKey] ?? '')),
+                explode(' ', TypeHelper::stringOrEmpty($ret[$formKey] ?? null)),
             );
             $values = array_filter(
                 $values,
-                fn (string $_): bool => substr($_, 0, strlen($key) + 1) !== $key . ':',
+                static fn (string $_): bool => substr($_, 0, strlen($key) + 1) !== $key . ':',
             );
             $values[] = $key . ':' . $value;
             $ret[$formKey] = implode(' ', $values);
@@ -620,7 +620,7 @@ class Battle2FilterForm extends Model
         }
 
         $ret = [];
-        $push = function ($key, $value) use ($formName, &$ret) {
+        $push = static function (string $key, mixed $value) use ($formName, &$ret): void {
             if ($formName != '' && $key !== 'screen_name') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
