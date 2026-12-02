@@ -146,7 +146,7 @@ final class CombinedBattles
      *
      * @param Battle|Battle2|Battle3|Salmon2|Salmon3|null $model
      */
-    private static function getPlayedAt(?Model $model): ?int
+    public static function getPlayedAt(?Model $model): ?int
     {
         return match (true) {
             $model instanceof Battle3 => self::prepareTimestamp($model->end_at ?? $model->created_at),
