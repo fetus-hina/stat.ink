@@ -33,6 +33,7 @@ use yii\validators\NumberValidator;
 
 use function array_diff;
 use function array_keys;
+use function array_map;
 use function array_values;
 use function count;
 use function implode;
@@ -449,12 +450,15 @@ class Player extends Model
                             ['splatnet'],
                         ),
                     ]),
-                    ArrayHelper::getColumn(
-                        SalmonSpecial2::find()
-                            ->orderBy(['key' => SORT_ASC])
-                            ->all(),
-                        'key',
-                        false,
+                    array_map(
+                        TypeHelper::string(...),
+                        ArrayHelper::getColumn(
+                            SalmonSpecial2::find()
+                                ->orderBy(['key' => SORT_ASC])
+                                ->all(),
+                            'key',
+                            false,
+                        ),
                     ),
                     true, // replace description
                 ),
@@ -504,13 +508,16 @@ class Player extends Model
                                 ->all(),
                         ),
                     ]),
-                    ArrayHelper::getColumn(
-                        Species2::find()
-                            ->orderBy(['id' => SORT_ASC])
-                            ->asArray()
-                            ->all(),
-                        'key',
-                        false,
+                    array_map(
+                        TypeHelper::string(...),
+                        ArrayHelper::getColumn(
+                            Species2::find()
+                                ->orderBy(['id' => SORT_ASC])
+                                ->asArray()
+                                ->all(),
+                            'key',
+                            false,
+                        ),
                     ),
                     true, // replace description
                 ),
@@ -592,12 +599,15 @@ class Player extends Model
                         implode("\n", [
                             Html::encode(Yii::t('app-apidoc2', 'Weapon')),
                         ]),
-                        ArrayHelper::getColumn(
-                            SalmonMainWeapon2::find()
-                                ->orderBy(['key' => SORT_ASC])
-                                ->all(),
-                            'key',
-                            false,
+                        array_map(
+                            TypeHelper::string(...),
+                            ArrayHelper::getColumn(
+                                SalmonMainWeapon2::find()
+                                    ->orderBy(['key' => SORT_ASC])
+                                    ->all(),
+                                'key',
+                                false,
+                            ),
                         ),
                         true, // replace description
                     ),

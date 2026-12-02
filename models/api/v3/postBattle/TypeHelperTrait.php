@@ -162,7 +162,7 @@ trait TypeHelperTrait
         if ($aliasClass && $aliasAttr) {
             $model = $aliasClass::find()->andWhere(['key' => $value])->limit(1)->one();
             if ($model && isset($model->$aliasAttr)) {
-                return (int)$model->$aliasAttr;
+                return (int)TypeHelper::numericOrNull($model->$aliasAttr);
             }
         }
 

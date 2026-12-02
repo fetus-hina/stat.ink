@@ -13,6 +13,7 @@ use app\components\validators\NotArrayValidator;
 use app\models\Battle;
 use app\models\User;
 use yii\base\Model;
+use yii\db\ActiveQuery;
 use yii\web\ServerErrorHttpException;
 
 use function array_keys;
@@ -59,7 +60,7 @@ class PatchBattleForm extends Model
                 'targetClass' => Battle::class,
                 // ExistValidator prefixes the column with the table name itself
                 'targetAttribute' => 'id',
-                'filter' => function ($query) {
+                'filter' => function (ActiveQuery $query): void {
                     $query->innerJoinWith('user');
                     $query->andWhere(['{{user}}.[[api_key]]' => $this->apikey]);
                 },
@@ -73,8 +74,8 @@ class PatchBattleForm extends Model
                 'when' => fn ($model, $attr) => $model->$attr === static::DELETE_MARK,
             ],
             [['note', 'private_note'], 'string'],
-            [['note', 'private_note'], 'filter', 'filter' => function ($value) {
-                $value = (string)$value;
+            [['note', 'private_note'], 'filter', 'filter' => static function (mixed $value) {
+                $value = TypeHelper::stringOrEmpty($value);
                 $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                     ?? throw new RuntimeException(preg_last_error_msg());
                 $value = preg_replace('/(?:\x0d\x0a|\x0d|\x0a){3,}/', "\n\n", $value)

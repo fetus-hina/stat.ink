@@ -19,10 +19,12 @@ use app\models\SalmonWaterLevel2;
 use app\models\SalmonWave2;
 use app\models\openapi\Util as OpenAPIUtil;
 use yii\base\Model;
+use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
 use function array_keys;
+use function array_map;
 use function filter_var;
 use function implode;
 
@@ -126,11 +128,8 @@ class Wave extends Model
                     return null;
                 }
 
-                if (!$model = $class::findOne(['key' => $key])) {
-                    return null;
-                }
-
-                return (int)$model->id;
+                $model = $class::findOne(['key' => $key]);
+                return $model instanceof ActiveRecord ? TypeHelper::int($model->getAttribute('id')) : null;
             };
 
             $model = Yii::createObject([
@@ -205,13 +204,16 @@ class Wave extends Model
                             ['splatnet'],
                         ),
                     ]),
-                    ArrayHelper::getColumn(
-                        SalmonEvent2::find()
-                            ->orderBy(['key' => SORT_ASC])
-                            ->asArray()
-                            ->all(),
-                        'key',
-                        false,
+                    array_map(
+                        TypeHelper::string(...),
+                        ArrayHelper::getColumn(
+                            SalmonEvent2::find()
+                                ->orderBy(['key' => SORT_ASC])
+                                ->asArray()
+                                ->all(),
+                            'key',
+                            false,
+                        ),
                     ),
                     true, // replace description
                 ),
@@ -232,13 +234,16 @@ class Wave extends Model
                             ['splatnet'],
                         ),
                     ]),
-                    ArrayHelper::getColumn(
-                        SalmonWaterLevel2::find()
-                            ->orderBy(['id' => SORT_ASC])
-                            ->asArray()
-                            ->all(),
-                        'key',
-                        false,
+                    array_map(
+                        TypeHelper::string(...),
+                        ArrayHelper::getColumn(
+                            SalmonWaterLevel2::find()
+                                ->orderBy(['id' => SORT_ASC])
+                                ->asArray()
+                                ->all(),
+                            'key',
+                            false,
+                        ),
                     ),
                     true, // replace description
                 ),

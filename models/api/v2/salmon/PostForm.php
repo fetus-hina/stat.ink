@@ -32,6 +32,7 @@ use app\models\openapi\SplatNet2ID;
 use app\models\openapi\Util as OpenAPIUtil;
 use jp3cki\uuid\Uuid;
 use yii\base\Model;
+use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\UnsetArrayValue;
@@ -40,6 +41,7 @@ use yii\validators\NumberValidator;
 use function addslashes;
 use function array_diff;
 use function array_keys;
+use function array_map;
 use function array_values;
 use function count;
 use function gmdate;
@@ -339,18 +341,20 @@ class PostForm extends Model
             return;
         }
 
-        if (!ArrayHelper::isIndexed($this->$attribute)) {
+        // isIndexed() is false for a value that is not an array
+        $players = $this->$attribute;
+        if (!is_array($players) || !ArrayHelper::isIndexed($players)) {
             $this->addError($attribute, "{$attribute} should be an array (not associative array)");
             return;
         }
 
-        if (count($this->$attribute) > 3) {
+        if (count($players) > 3) {
             $this->addError($attribute, 'too many players');
             return;
         }
 
         for ($i = 0; $i < 3; ++$i) {
-            if (!$data = $this->$attribute[$i] ?? null) {
+            if (!$data = $players[$i] ?? null) {
                 return;
             }
 
@@ -680,11 +684,8 @@ class PostForm extends Model
             return null;
         }
 
-        if (!$model = $class::findOne(['key' => $key])) {
-            return null;
-        }
-
-        return (int)$model->id;
+        $model = $class::findOne(['key' => $key]);
+        return $model instanceof ActiveRecord ? TypeHelper::int($model->getAttribute('id')) : null;
     }
 
     /**
@@ -815,10 +816,13 @@ class PostForm extends Model
                             'splatnet_hint',
                         ),
                     ]),
-                    ArrayHelper::getColumn(
-                        SalmonMap2::find()->orderBy(['key' => SORT_ASC])->asArray()->all(),
-                        'key',
-                        false,
+                    array_map(
+                        TypeHelper::string(...),
+                        ArrayHelper::getColumn(
+                            SalmonMap2::find()->orderBy(['key' => SORT_ASC])->asArray()->all(),
+                            'key',
+                            false,
+                        ),
                     ),
                     true, // replace description
                 ),
@@ -854,13 +858,16 @@ class PostForm extends Model
                                 ->all(),
                         ),
                     ]),
-                    ArrayHelper::getColumn(
-                        SalmonFailReason2::find()
-                            ->orderBy(['key' => SORT_ASC])
-                            ->asArray()
-                            ->all(),
-                        'key',
-                        false,
+                    array_map(
+                        TypeHelper::string(...),
+                        ArrayHelper::getColumn(
+                            SalmonFailReason2::find()
+                                ->orderBy(['key' => SORT_ASC])
+                                ->asArray()
+                                ->all(),
+                            'key',
+                            false,
+                        ),
                     ),
                     true, // replace description
                 ),
@@ -878,10 +885,13 @@ class PostForm extends Model
                             'splatnet',
                         ),
                     ]),
-                    ArrayHelper::getColumn(
-                        SalmonTitle2::find()->orderBy(['id' => SORT_ASC])->asArray()->all(),
-                        'key',
-                        false,
+                    array_map(
+                        TypeHelper::string(...),
+                        ArrayHelper::getColumn(
+                            SalmonTitle2::find()->orderBy(['id' => SORT_ASC])->asArray()->all(),
+                            'key',
+                            false,
+                        ),
                     ),
                     true, // replace description
                 ),
@@ -900,10 +910,13 @@ class PostForm extends Model
                     implode("\n", [
                         Html::encode(Yii::t('app-apidoc2', 'Title (after the shift)')),
                     ]),
-                    ArrayHelper::getColumn(
-                        SalmonTitle2::find()->orderBy(['id' => SORT_ASC])->asArray()->all(),
-                        'key',
-                        false,
+                    array_map(
+                        TypeHelper::string(...),
+                        ArrayHelper::getColumn(
+                            SalmonTitle2::find()->orderBy(['id' => SORT_ASC])->asArray()->all(),
+                            'key',
+                            false,
+                        ),
                     ),
                     true, // replace description
                 ),

@@ -8,6 +8,7 @@
 namespace app\models\api\internal;
 
 use RuntimeException;
+use app\components\helpers\TypeHelper;
 use yii\base\Model;
 
 use function preg_last_error_msg;
@@ -35,8 +36,8 @@ class PatchBattleForm extends Model
             [['link_url'], 'url'],
             [['note', 'private_note'], 'string'],
             [['note', 'private_note'], 'filter',
-                'filter' => function ($value) {
-                    $value = (string)$value;
+                'filter' => static function (mixed $value) {
+                    $value = TypeHelper::stringOrEmpty($value);
                     $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                         ?? throw new RuntimeException(preg_last_error_msg());
                     $value = preg_replace('/(?:\x0d\x0a|\x0d|\x0a){3,}/', "\n\n", $value)

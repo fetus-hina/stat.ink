@@ -10,6 +10,7 @@ namespace app\models\api\v1;
 use Exception;
 use Generator;
 use RuntimeException;
+use Stringable;
 use app\components\helpers\CriticalSection;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
@@ -56,7 +57,6 @@ use function imagecreatefromstring;
 use function implode;
 use function is_array;
 use function is_bool;
-use function is_callable;
 use function is_float;
 use function is_int;
 use function is_object;
@@ -314,8 +314,8 @@ class PostBattleForm extends Model
             [['my_team_count', 'his_team_count'], 'integer', 'min' => 0, 'max' => 100],
             [['link_url'], 'url'],
             [['note', 'private_note'], 'string'],
-            [['note', 'private_note'], 'filter', 'filter' => function ($value) {
-                $value = (string)$value;
+            [['note', 'private_note'], 'filter', 'filter' => static function (mixed $value) {
+                $value = TypeHelper::stringOrEmpty($value);
                 $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                     ?? throw new RuntimeException(preg_last_error_msg());
                 $value = preg_replace('/(?:\x0d\x0a|\x0d|\x0a){3,}/', "\n\n", $value)
@@ -536,7 +536,7 @@ class PostBattleForm extends Model
             return;
         }
 
-        if (mb_check_encoding($this->$attribute, 'UTF-8')) {
+        if (mb_check_encoding(TypeHelper::stringOrEmpty($this->$attribute), 'UTF-8')) {
             return;
         }
 
@@ -573,10 +573,14 @@ class PostBattleForm extends Model
                         $v = (string)$v;
                     } elseif (is_bool($v)) {
                         $v = $v ? 'true' : 'false';
-                    } elseif (is_object($v) && is_callable([$v, '__toString'])) {
-                        $v = $v->__toString();
+                    } elseif ($v instanceof Stringable) {
+                        $v = (string)$v;
                     } else {
                         $v = json_encode($v);
+                        if ($v === false) {
+                            $this->addError($attribute, 'Invalid UTF-8 sequence in VALUE (key=' . $k . ')');
+                            return;
+                        }
                     }
                 }
                 if (!mb_check_encoding($v, 'UTF-8')) {
@@ -766,13 +770,14 @@ class PostBattleForm extends Model
             $unknownCount = 0;
             foreach ((array)$this->death_reasons as $key => $count) {
                 $reason = DeathReason::findOne(['key' => $key]);
+                // The counts are read as validateDeathReasons() checked them (true is 1)
                 if ($key === 'unknown' || !$reason) {
-                    $unknownCount += (int)$count;
+                    $unknownCount += (int)filter_var($count, FILTER_VALIDATE_INT);
                 } else {
                     $o = new BattleDeathReason();
                     $o->battle_id = $battle->id;
                     $o->reason_id = $reason->id;
-                    $o->count = (int)$count;
+                    $o->count = (int)filter_var($count, FILTER_VALIDATE_INT);
                     yield $o;
                 }
             }
@@ -984,7 +989,7 @@ class PostBattleForm extends Model
                 fn ($a) => (string)(int)ltrim($a, '0'),
                 explode(
                     '.',
-                    trim(preg_replace('/[^0-9]+/', '.', trim((string)$version_date))
+                    trim(preg_replace('/[^0-9]+/', '.', trim(TypeHelper::stringOrEmpty($version_date)))
                         ?? throw new RuntimeException(preg_last_error_msg())),
                 ),
             ),

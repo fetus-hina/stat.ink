@@ -905,9 +905,10 @@ final class PostBattleForm extends Model
             return true;
         }
 
-        $binary = $this->$attribute instanceof UploadedFile
-            ? (string)@file_get_contents($this->$attribute->tempName)
-            : $this->$attribute;
+        $value = $this->$attribute;
+        $binary = $value instanceof UploadedFile
+            ? (string)@file_get_contents($value->tempName)
+            : (is_string($value) ? $value : false);
 
         if (
             !ImageConverter::convert(
