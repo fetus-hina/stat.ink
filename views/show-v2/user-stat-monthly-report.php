@@ -7,20 +7,20 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v2\userStatMonthlyReport\WinLose;
 use app\assets\UserStat2MonthlyReportAsset;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\Battle2;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
 /**
  * @var User $user
  * @var View $this
- * @var array<string, object{battles: int, wins: int, loses: int}> $abstract
+ * @var array<string, WinLose> $abstract
  * @var array<string, array{key: string, rules: array<string, array{key: string, name: string, maps: array<string, array{key: string, name: string, battles: int, wins: int}>}>}> $rulesAndStages
  * @var int $month
  * @var int $year
@@ -129,7 +129,7 @@ $modes = [
   <h2><?= Html::encode(Yii::t('app-results', 'Win %')) ?></h2>
   <div class="row">
 <?php foreach ($modes as $modeKey => $modeInfo) { ?>
-<?php $item = ArrayHelper::getValue($abstract, $modeKey, null) ?>
+<?php $item = $abstract[$modeKey] ?? null ?>
     <div class="col-12 col-md-6 col-lg-3 mb-3">
       <h3 class="mt-0">
 <?php if ($item && $modeKey !== 'private' && $modeKey !== 'nawabari') { ?>
