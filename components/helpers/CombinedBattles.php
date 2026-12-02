@@ -28,7 +28,6 @@ use function count;
 use function filter_var;
 use function is_int;
 use function is_string;
-use function method_exists;
 use function strtotime;
 use function usort;
 
@@ -44,10 +43,10 @@ final class CombinedBattles
         try {
             Yii::beginProfile(__FUNCTION__, __METHOD__);
             return self::getRecentBattlesByQueries(
-                array_merge(
-                    require __DIR__ . '/combinedBattles/Splatoon3.php',
-                    require __DIR__ . '/combinedBattles/Splatoon2.php',
-                ),
+                [
+                    ...combinedBattles\Splatoon3::queries($num),
+                    ...combinedBattles\Splatoon2::queries($num),
+                ],
                 $num,
             );
         } finally {
@@ -63,10 +62,10 @@ final class CombinedBattles
         try {
             Yii::beginProfile(__FUNCTION__, __METHOD__);
             return self::getRecentBattlesByQueries(
-                array_merge(
-                    require __DIR__ . '/combinedBattles/User3.php',
-                    require __DIR__ . '/combinedBattles/User2.php',
-                ),
+                [
+                    ...combinedBattles\User3::queries($user, $num),
+                    ...combinedBattles\User2::queries($user, $num),
+                ],
                 $num,
             );
         } finally {
@@ -75,7 +74,10 @@ final class CombinedBattles
     }
 
     /**
-     * @param array{query: ActiveQuery<Battle|Battle2|Battle3|Salmon2|Salmon3>, callback?: callable(ActiveQuery, ?DateTimeImmutable): void}[] $queries
+     * @param array{
+     *   query: ActiveQuery<Battle>|ActiveQuery<Battle2>|ActiveQuery<Battle3>|ActiveQuery<Salmon2>|ActiveQuery<Salmon3>,
+     *   callback?: callable(ActiveQuery, ?DateTimeImmutable): void,
+     * }[] $queries
      * @return array<Battle|Battle2|Battle3|Salmon2|Salmon3>
      */
     public static function getRecentBattlesByQueries(array $queries, int $num = 100): array
@@ -124,23 +126,11 @@ final class CombinedBattles
      */
     private static function getCreatedAt(?Model $model): ?int
     {
-        if ($model === null) {
-            return null;
-        }
-
-        if (method_exists($model, 'getCreatedAt')) {
-            return self::prepareTimestamp($model->getCreatedAt());
-        }
-
-        if (isset($model->created_at)) {
-            return self::prepareTimestamp($model->created_at);
-        }
-
-        if (isset($model->at)) {
-            return self::prepareTimestamp($model->at);
-        }
-
-        return null;
+        return match (true) {
+            $model === null => null,
+            $model instanceof Battle, $model instanceof Battle2, $model instanceof Salmon2 => $model->getCreatedAt(),
+            default => self::prepareTimestamp($model->created_at),
+        };
     }
 
     /**
