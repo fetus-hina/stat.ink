@@ -13,7 +13,6 @@ use app\assets\ColorSchemeAsset;
 use app\assets\JqueryEasyChartjsAsset;
 use app\assets\RatioAsset;
 use app\models\Splatfest3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\JsExpression;
 use yii\web\View;
@@ -24,11 +23,10 @@ use yii\web\View;
  */
 
 $abstract = $splatfest->splatfest3StatsPower;
-$histogram = ArrayHelper::map(
-  $splatfest->splatfest3StatsPowerHistograms,
-  'class_value',
-  'battles',
-);
+$histogram = [];
+foreach ($splatfest->splatfest3StatsPowerHistograms as $model) {
+  $histogram[$model->class_value] = $model->battles;
+}
 ksort($histogram, SORT_NUMERIC);
 
 if (!$abstract || !$histogram) {

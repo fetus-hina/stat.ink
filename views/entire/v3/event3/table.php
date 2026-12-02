@@ -33,12 +33,19 @@ if (
   throw new LogicException('Unexpected model class');
 }
 
+$models = [];
+foreach ($provider->getModels() as $model) {
+  $models[] = $model instanceof Event3StatsSpecial || $model instanceof Event3StatsWeapon
+    ? $model
+    : throw new LogicException('Unexpected model');
+}
+
 $maxUseRate = $samples > 0
   ? max(
     0.0,
     ...array_map(
-      fn (Event3StatsSpecial|Event3StatsWeapon $model): float => $model->battles / $samples,
-      $provider->getModels(),
+      static fn (Event3StatsSpecial|Event3StatsWeapon $model): float => $model->battles / $samples,
+      $models,
     ),
   )
   : 0.0;
@@ -49,12 +56,12 @@ $maxWinRate = min(
     0.0,
     ...array_filter(
       array_map(
-        function (Event3StatsSpecial|Event3StatsWeapon $model): ?float {
+        static function (Event3StatsSpecial|Event3StatsWeapon $model): ?float {
           $wins = $model->wins;
           $battles = $model->battles;
           return $battles > 0 ? $wins / $battles : null;
         },
-        $provider->getModels(),
+        $models,
       ),
       fn (?float $v): bool => $v !== null,
     ),
