@@ -22,11 +22,13 @@ use app\components\widgets\TimestampColumnWidget;
 use app\components\widgets\XPowerHistory;
 use app\models\Battle2;
 use app\models\BattleDeathReason2;
+use app\models\FestTitle;
 use app\models\Rank2;
 use yii\bootstrap\Html;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 use yii\helpers\Url;
+use yii\i18n\Formatter;
 use yii\web\View;
 use yii\widgets\DetailView;
 
@@ -42,10 +44,14 @@ use yii\widgets\DetailView;
   'options' => [
     'class' => ['table', 'table-striped'],
   ],
-  'template' => function ($attribute, $index, $widget) {
+  'template' => static function (array $attribute, int $index, DetailView $widget): ?string {
     // {{{
     if ($attribute['value'] === null) {
-      return;
+      return null;
+    }
+    $format = $attribute['format'];
+    if (!is_string($format) && !is_array($format) && !$format instanceof Closure) {
+      throw new LogicException('Unexpected format');
     }
     $captionOptions = Html::renderTagAttributes(
       TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', []))
@@ -56,8 +62,8 @@ use yii\widgets\DetailView;
     return strtr(
       '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>',
       [
-        '{label}' => $attribute['label'],
-        '{value}' => $widget->formatter->format($attribute['value'], $attribute['format']),
+        '{label}' => TypeHelper::string($attribute['label']),
+        '{value}' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $format),
         '{captionOptions}' => $captionOptions,
         '{contentOptions}' =>  $contentOptions,
       ]
@@ -236,7 +242,7 @@ use yii\widgets\DetailView;
         }
         $gender = $model->gender;
         $theme = $model->myTeamFestTheme;
-        $format = function ($title, $exp) use ($gender, $theme) : string {
+        $format = static function (?FestTitle $title, ?int $exp) use ($gender, $theme): string {
           if (!$title) {
             return '?';
           }
