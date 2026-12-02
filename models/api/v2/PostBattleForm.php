@@ -12,6 +12,7 @@ use DateTimeImmutable;
 use Exception;
 use Generator;
 use RuntimeException;
+use Stringable;
 use Throwable;
 use Yii;
 use app\components\behaviors\FixAttributesBehavior;
@@ -52,6 +53,7 @@ use stdClass;
 use yii\base\InvalidParamException;
 use yii\base\Model;
 use yii\behaviors\AttributeBehavior;
+use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 use yii\web\UploadedFile;
@@ -76,7 +78,6 @@ use function in_array;
 use function intval;
 use function is_array;
 use function is_bool;
-use function is_callable;
 use function is_float;
 use function is_int;
 use function is_object;
@@ -525,7 +526,7 @@ class PostBattleForm extends Model
                 NotArrayValidator::class,
             ],
             [['mode'], 'default',
-                'value' => function ($model, $attribute): ?string {
+                'value' => static function (self $model, string $attribute): ?string {
                     if (!$model->rule) {
                         return null;
                     }
@@ -764,23 +765,26 @@ class PostBattleForm extends Model
 
     public function toBattle(): Battle2
     {
-        $intval = fn ($string): ?int => $string === null ? null : intval($string, 10);
-        $floatval = fn ($string): ?float => $string === null ? null : floatval($string);
-        $datetime = function ($value) use ($intval): ?string {
+        // The values are validated scalars, which convert as they are
+        $intval = static fn (mixed $value): ?int => $value === null
+            ? null
+            : intval(TypeHelper::stringOrEmpty($value), 10);
+        $floatval = static fn (mixed $value): ?float => $value === null
+            ? null
+            : floatval(TypeHelper::stringOrEmpty($value));
+        $datetime = static function (mixed $value) use ($intval): ?string {
             $value = $intval($value);
             return $value === null ? null : gmdate('Y-m-d\TH:i:sP', $value);
         };
-        $key2id = function ($key, string $class) {
+        $key2id = static function (mixed $key, string $class): ?int {
             if ($key === null) {
                 return null;
             }
-            if (!$obj = $class::findOne(['key' => $key])) {
-                return null;
-            }
-            return $obj->id;
+            $obj = $class::findOne(['key' => $key]);
+            return $obj instanceof ActiveRecord ? TypeHelper::intOrNull($obj->getAttribute('id')) : null;
         };
-        $festTheme = function ($name): ?int {
-            $name = trim((string)$name);
+        $festTheme = static function (mixed $name): ?int {
+            $name = trim(TypeHelper::stringOrEmpty($name));
             if ($name === '') {
                 return null;
             }
@@ -945,13 +949,13 @@ class PostBattleForm extends Model
             foreach ((array)$this->death_reasons as $key => $count) {
                 $reason = DeathReason2::findOne(['key' => $key]);
                 if ($key === 'unknown' || !$reason) {
-                    $unknownCount += (int)$count;
+                    $unknownCount += (int)TypeHelper::numericOrNull($count);
                 } else {
                     yield Yii::createObject([
                         'class' => BattleDeathReason2::class,
                         'battle_id' => $battle->id,
                         'reason_id' => $reason->id,
-                        'count' => (int)$count,
+                        'count' => (int)TypeHelper::numericOrNull($count),
                     ]);
                 }
             }
@@ -1287,8 +1291,8 @@ class PostBattleForm extends Model
                         $v = (string)$v;
                     } elseif (is_bool($v)) {
                         $v = $v ? 'true' : 'false';
-                    } elseif (is_object($v) && is_callable([$v, '__toString'])) {
-                        $v = $v->__toString();
+                    } elseif ($v instanceof Stringable) {
+                        $v = (string)$v;
                     } else {
                         $v = Json::encode($v);
                     }
@@ -1405,7 +1409,8 @@ class PostBattleForm extends Model
 
     public function validateImageString(string $attribute, mixed $params): void
     {
-        $this->validateImageStringImpl($this->$attribute, $attribute);
+        $value = $this->$attribute;
+        $this->validateImageStringImpl(is_string($value) ? $value : false, $attribute);
     }
 
     private function validateImageStringImpl(string|false $binary, string $attribute): void
@@ -1430,7 +1435,7 @@ class PostBattleForm extends Model
                 $value = Json::decode($this->$attr);
                 $this->$attr = $value;
             } catch (InvalidParamException $e) {
-                $this->addError($attr, Json::$jsonErrorMessages['JSON_ERROR_STATE_MISMATCH']);
+                $this->addError($attr, TypeHelper::string(Json::$jsonErrorMessages['JSON_ERROR_STATE_MISMATCH']));
             }
         }
     }
