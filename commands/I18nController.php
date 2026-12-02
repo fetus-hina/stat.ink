@@ -156,7 +156,11 @@ final class I18nController extends Controller
         }
 
         setlocale(LC_COLLATE, 'C');
-        uksort($current, fn (string $a, string $b): int => strnatcasecmp($a, $b) ?: strcmp($a, $b));
+        uksort(
+            $current,
+            static fn (int|string $a, int|string $b): int => strnatcasecmp((string)$a, (string)$b)
+                ?: strcmp((string)$a, (string)$b),
+        );
 
         $esc = fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
 
@@ -180,7 +184,7 @@ final class I18nController extends Controller
         $file[] = 'return [';
         foreach ($current as $key => $value) {
             $file[] = vsprintf("    '%s' => '%s',", [
-                $esc($key),
+                $esc((string)$key),
                 $esc($value),
             ]);
         }

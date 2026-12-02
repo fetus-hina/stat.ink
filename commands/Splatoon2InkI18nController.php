@@ -272,8 +272,8 @@ class Splatoon2InkI18nController extends Controller
 
     private function updateGear(string $locale, string $type, string $jsonKey): int
     {
-        $type = GearType::findOne(['key' => $type]);
-        if (!$type) {
+        $gearType = GearType::findOne(['key' => $type]);
+        if (!$gearType) {
             fprintf(STDERR, "Unknown type: %s\n", $type);
             return 1;
         }
@@ -281,7 +281,7 @@ class Splatoon2InkI18nController extends Controller
             Gear2::find()
                 ->andWhere(['and',
                     ['not', ['splatnet' => null]],
-                    ['type_id' => $type->id],
+                    ['type_id' => $gearType->id],
                 ])
                 ->orderBy(['splatnet' => SORT_ASC])
                 ->all(),

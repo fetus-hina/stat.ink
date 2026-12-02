@@ -101,7 +101,7 @@ trait LicenseCheckTrait
                 foreach ($json as $key => $values) {
                     $values = TypeHelper::array($values);
                     $version = TypeHelper::stringOrNull($values['version'] ?? null) ?? 'NONE';
-                    $package = "{$key}@${version}";
+                    $package = "{$key}@{$version}";
                     $license = $values['license'] ?? null;
                     if (is_array($license) && count($license) === 1) {
                         $license = array_shift($license);

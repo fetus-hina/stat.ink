@@ -199,7 +199,7 @@ class SplapiController extends Controller
             stdClass::class,
         );
         foreach ($items as $item) {
-            $period = Battle::calcPeriod((int)strtotime(TypeHelper::string($item->start)));
+            $period = Battle::calcPeriod(self::parseTime($item->start));
             if ($period > $latestPeriod) {
                 $results[] = [
                     'period' => $period,
@@ -211,6 +211,16 @@ class SplapiController extends Controller
 
         usort($results, static fn (array $a, array $b): int => $a['period'] <=> $b['period']);
         return $results;
+    }
+
+    /**
+     * Converts a time of splapi to a timestamp, throwing for a time that cannot be parsed
+     */
+    private static function parseTime(mixed $value): int
+    {
+        $time = TypeHelper::string($value);
+        $timestamp = strtotime($time);
+        return $timestamp !== false ? $timestamp : throw new Exception("Invalid time: {$time}");
     }
 
     private function getLatestPeriod(GameMode $gameMode): int
@@ -240,8 +250,8 @@ class SplapiController extends Controller
 
         $json = TypeHelper::instanceOf($this->queryJson('https://splapi.fetus.jp/fes'), stdClass::class);
         foreach (TypeHelper::arrayOf($json->result ?? null, stdClass::class) as $data) {
-            $start_at = (int)strtotime(TypeHelper::string($data->start));
-            $end_at = (int)strtotime(TypeHelper::string($data->end));
+            $start_at = self::parseTime($data->start);
+            $end_at = self::parseTime($data->end);
             $t = gmdate('Y-m-d\TH:i:sP', (int)(($start_at + $end_at) / 2));
             $fest = Splatfest::find()
                 ->innerJoinWith('region', false)

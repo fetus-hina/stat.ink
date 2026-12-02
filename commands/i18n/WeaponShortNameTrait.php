@@ -35,7 +35,6 @@ use function strcmp;
 use function uksort;
 use function vsprintf;
 
-use const ARRAY_FILTER_USE_BOTH;
 use const DIRECTORY_SEPARATOR;
 use const SORT_ASC;
 
@@ -159,8 +158,7 @@ trait WeaponShortNameTrait
         // remove empty data
         $data = array_filter(
             $data,
-            fn (string $value, string $key): bool => $value !== '',
-            ARRAY_FILTER_USE_BOTH,
+            static fn (string $value): bool => $value !== '',
         );
 
         $i18n = Yii::$app->i18n;
@@ -205,7 +203,10 @@ trait WeaponShortNameTrait
             }
         }
 
-        uksort($data, fn (string $a, string $b): int => strcasecmp($a, $b) ?: strcmp($a, $b));
+        uksort(
+            $data,
+            static fn (int|string $a, int|string $b): int => strcasecmp((string)$a, (string)$b) ?: strcmp((string)$a, (string)$b),
+        );
 
         $esc = fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
 
@@ -229,7 +230,7 @@ trait WeaponShortNameTrait
         $file[] = 'return [';
         foreach ($data as $k => $v) {
             $file[] = vsprintf("    '%s' => '%s',", [
-                $esc($k),
+                $esc((string)$k),
                 $esc($v),
             ]);
         }

@@ -88,9 +88,11 @@ class Splapi2Controller extends Controller
             echo 'Created or updated schedule ' . Json::encode($schedule) . "\n";
         }
 
-        // The map IDs of the stages; null for an unknown stage, which the insert below rejects
         $mapIds = array_map(
-            static fn (stdClass $stage): ?int => $maps[TypeHelper::string($stage->key)] ?? null,
+            static function (stdClass $stage) use ($maps): int {
+                $key = TypeHelper::string($stage->key);
+                return $maps[$key] ?? throw new Exception("Unknown stage: {$key}");
+            },
             TypeHelper::arrayOf($info->stages, stdClass::class),
         );
 

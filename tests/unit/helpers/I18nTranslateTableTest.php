@@ -14,6 +14,7 @@ use Override;
 use TypeError;
 use app\components\helpers\I18n;
 
+use function array_keys;
 use function file_put_contents;
 use function sys_get_temp_dir;
 use function tempnam;
@@ -47,6 +48,12 @@ final class I18nTranslateTableTest extends Unit
                 '1' => 'one',
             ])),
         );
+    }
+
+    public function testLoadTranslateTableKeepsIntegerKeys(): void
+    {
+        $table = I18n::loadTranslateTable($this->createFile(['1' => 'one']));
+        $this->assertSame([1], array_keys($table));
     }
 
     public function testLoadEmptyTranslateTable(): void
