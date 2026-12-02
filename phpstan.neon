@@ -87,12 +87,6 @@ parameters:
         - actions/api/v3/PostBattleAction.php
         - actions/api/v3/salmon/PostSalmonAction.php
     -
-      # Every table keeps the same $compats/$remarks shape, even when it is empty
-      identifiers:
-        - isset.offset
-        - nullCoalesce.offset
-      path: commands/Api2MarkdownController.php
-    -
       # findMissing() keeps the extra fields of the calls (file, line), which its PHPDoc cannot express
       identifier: offsetAccess.notFound
       message: '#^Offset ''(file|line)'' might not exist on array\{category: string, message: string, reason: string, \.\.\.\}\.$#'
