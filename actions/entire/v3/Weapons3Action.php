@@ -320,7 +320,7 @@ final class Weapons3Action extends Action
      */
     private function getLobbies(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Lobby3::find()
                 ->andWhere([
                     'key' => [
@@ -332,7 +332,6 @@ final class Weapons3Action extends Action
                 ->orderBy(['rank' => SORT_ASC])
                 ->all(),
             'key',
-            fn (Lobby3 $v): Lobby3 => $v,
         );
     }
 
@@ -341,13 +340,12 @@ final class Weapons3Action extends Action
      */
     private function getRules(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Rule3::find()
                 ->andWhere(['not', ['key' => 'tricolor']])
                 ->orderBy(['rank' => SORT_ASC])
                 ->all($db),
             'id',
-            fn (Rule3 $v): Rule3 => $v,
         );
     }
 

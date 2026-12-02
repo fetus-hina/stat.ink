@@ -48,24 +48,20 @@ trait DropdownListTrait
      */
     public function getMapDropdown(): array
     {
+        $maps = [];
+        foreach (SalmonMap3::find()->all() as $model) {
+            $maps[$model->key] = Yii::t('app-map3', $model->name);
+        }
+
+        $bigrunMaps = [];
+        foreach (BigrunMap3::find()->all() as $model) {
+            $bigrunMaps[$model->key] = Yii::t('app-map3', $model->name);
+        }
+
         return [
             [
-                Yii::t('app-salmon3', 'Normal Job') => ArrayHelper::asortStrings(
-                    ArrayHelper::map(
-                        SalmonMap3::find()->all(),
-                        'key',
-                        fn (SalmonMap3 $model): string => Yii::t('app-map3', $model->name),
-                    ),
-                    SORT_NATURAL,
-                ),
-                Yii::t('app-salmon3', 'Big Run') => ArrayHelper::asortStrings(
-                    ArrayHelper::map(
-                        BigrunMap3::find()->all(),
-                        'key',
-                        fn (BigrunMap3 $model): string => Yii::t('app-map3', $model->name),
-                    ),
-                    SORT_NATURAL,
-                ),
+                Yii::t('app-salmon3', 'Normal Job') => ArrayHelper::asortStrings($maps, SORT_NATURAL),
+                Yii::t('app-salmon3', 'Big Run') => ArrayHelper::asortStrings($bigrunMaps, SORT_NATURAL),
             ],
             [
                 'prompt' => Yii::t('app-map3', 'Any Stage'),

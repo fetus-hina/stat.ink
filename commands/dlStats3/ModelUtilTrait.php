@@ -38,16 +38,16 @@ trait ModelUtilTrait
 {
     private static function season(Battle3|Salmon3 $battle): string
     {
+        /** @var list<array{start: int|false, end: int|false, name: string}> $seasons */
         static $seasons = [];
         if (!$seasons) {
-            $seasons = ArrayHelper::getColumn(
-                Season3::find()->orderBY(['start_at' => SORT_ASC])->all(),
-                fn (Season3 $model): array => [
+            foreach (Season3::find()->orderBY(['start_at' => SORT_ASC])->all() as $model) {
+                $seasons[] = [
                     'start' => strtotime($model->start_at),
                     'end' => strtotime($model->end_at),
                     'name' => $model->name,
-                ],
-            );
+                ];
+            }
         }
 
         $t = strtotime($battle->start_at ?? '');

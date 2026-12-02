@@ -160,14 +160,13 @@ final class StealthJump3Action extends Action
      */
     private function getRules(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Rule3::find()
                 ->innerJoinWith('group', false)
                 ->andWhere(['{{%rule_group3}}.[[key]]' => 'gachi'])
                 ->orderBy(['{{%rule3}}.[[rank]]' => SORT_ASC])
                 ->all($db),
             'id',
-            fn (Rule3 $v): Rule3 => $v,
         );
     }
 }

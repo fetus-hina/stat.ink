@@ -47,10 +47,9 @@ final class TideAction extends Action
      */
     private function getBigMaps(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             BigrunMap3::find()->orderBy(['name' => SORT_ASC])->all(),
             'id',
-            fn (BigrunMap3 $v): BigrunMap3 => $v,
         );
     }
 
@@ -113,10 +112,9 @@ final class TideAction extends Action
      */
     private function getMaps(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             SalmonMap3::find()->orderBy(['name' => SORT_ASC])->all(),
             'id',
-            fn (SalmonMap3 $v): SalmonMap3 => $v,
         );
     }
 
@@ -125,10 +123,9 @@ final class TideAction extends Action
      */
     private function getTides(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             SalmonWaterLevel2::find()->orderBy(['id' => SORT_ASC])->all($db),
             'id',
-            fn (SalmonWaterLevel2 $model): SalmonWaterLevel2 => $model,
         );
     }
 
@@ -137,10 +134,9 @@ final class TideAction extends Action
      */
     private function getEvents(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             SalmonEvent3::find()->orderBy(['id' => SORT_ASC])->all($db),
             'id',
-            fn (SalmonEvent3 $model): SalmonEvent3 => $model,
         );
     }
 }

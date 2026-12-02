@@ -147,10 +147,9 @@ final class KDWin3Action extends Action
      */
     private static function getSeasons(): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Season3Helper::getSeasons(),
             'key',
-            fn (Season3 $v): Season3 => $v,
         );
     }
 
@@ -159,13 +158,12 @@ final class KDWin3Action extends Action
      */
     private static function getLobbies(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Lobby3::find()
                 ->andWhere(['<>', 'key', 'private'])
                 ->orderBy(['rank' => SORT_ASC])
                 ->all($db),
             'key',
-            fn (Lobby3 $v): Lobby3 => $v,
         );
     }
 
@@ -174,13 +172,12 @@ final class KDWin3Action extends Action
      */
     private static function getRules(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Rule3::find()
                 ->andWhere(['<>', 'key', 'tricolor'])
                 ->orderBy(['rank' => SORT_ASC])
                 ->all($db),
             'id',
-            fn (Rule3 $v): Rule3 => $v,
         );
     }
 }

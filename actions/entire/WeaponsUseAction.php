@@ -115,24 +115,22 @@ final class WeaponsUseAction extends Action
      */
     public function getMainWeapon(): array
     {
-        return array_merge(
-            ...ArrayHelper::getColumn(
-                WeaponType::find()->orderBy(['id' => SORT_ASC])->all(),
-                fn (WeaponType $type): array => ArrayHelper::asortStrings(
-                    ArrayHelper::map(
-                        Weapon::find()
-                            ->andWhere(['type_id' => $type->id])
-                            ->andWhere('[[id]] = [[main_group_id]]')
-                            ->all(),
-                        fn (Weapon $weapon): string => sprintf('~%s', $weapon->key),
-                        fn (Weapon $weapon): string => Yii::t('app', '{0} etc.', [
-                            Yii::t('app-weapon', $weapon->name),
-                        ]),
-                    ),
-                    SORT_NATURAL,
-                ),
-            ),
-        );
+        $results = [];
+        foreach (WeaponType::find()->orderBy(['id' => SORT_ASC])->all() as $type) {
+            $weapons = [];
+            $models = Weapon::find()
+                ->andWhere(['type_id' => $type->id])
+                ->andWhere('[[id]] = [[main_group_id]]')
+                ->all();
+            foreach ($models as $weapon) {
+                $weapons[sprintf('~%s', $weapon->key)] = Yii::t('app', '{0} etc.', [
+                    Yii::t('app-weapon', $weapon->name),
+                ]);
+            }
+            $results = array_merge($results, ArrayHelper::asortStrings($weapons, SORT_NATURAL));
+        }
+
+        return $results;
     }
 
     /**
@@ -140,14 +138,12 @@ final class WeaponsUseAction extends Action
      */
     public function getSubWeapon(): array
     {
-        return ArrayHelper::asortStrings(
-            ArrayHelper::map(
-                Subweapon::find()->all(),
-                fn (Subweapon $model): string => sprintf('+%s', $model->key),
-                fn (Subweapon $model): string => Yii::t('app-subweapon', $model->name),
-            ),
-            SORT_NATURAL,
-        );
+        $results = [];
+        foreach (Subweapon::find()->all() as $model) {
+            $results[sprintf('+%s', $model->key)] = Yii::t('app-subweapon', $model->name);
+        }
+
+        return ArrayHelper::asortStrings($results, SORT_NATURAL);
     }
 
     /**
@@ -155,14 +151,12 @@ final class WeaponsUseAction extends Action
      */
     public function getSpecialWeapon(): array
     {
-        return ArrayHelper::asortStrings(
-            ArrayHelper::map(
-                Special::find()->all(),
-                fn (Special $model): string => sprintf('*%s', $model->key),
-                fn (Special $model): string => Yii::t('app-special', $model->name),
-            ),
-            SORT_NATURAL,
-        );
+        $results = [];
+        foreach (Special::find()->all() as $model) {
+            $results[sprintf('*%s', $model->key)] = Yii::t('app-special', $model->name);
+        }
+
+        return ArrayHelper::asortStrings($results, SORT_NATURAL);
     }
 
     /**
@@ -170,33 +164,29 @@ final class WeaponsUseAction extends Action
      */
     public function getRules(): array
     {
-        return array_merge(
-            ['' => Yii::t('app-rule', 'Any Mode')],
-            ArrayHelper::map(
-                GameMode::find()
-                    ->with(['rules'])
-                    ->orderBy(['id' => SORT_ASC])
-                    ->all(),
-                fn (GameMode $mode): string => Yii::t('app-rule', $mode->name),
-                fn (GameMode $mode): array => array_merge(
-                    count($mode->rules) > 1
-                        ? [
-                            "@{$mode->key}" => Yii::t('app-rule', 'All of {0}', [
-                                Yii::t('app-rule', $mode->name),
-                            ]),
-                        ]
-                        : [],
-                    ArrayHelper::asortStrings(
-                        ArrayHelper::map(
-                            $mode->rules,
-                            'key',
-                            fn (Rule $rule): string => Yii::t('app-rule', $rule->name),
-                        ),
-                        SORT_NATURAL,
-                    ),
-                ),
-            ),
-        );
+        $results = ['' => Yii::t('app-rule', 'Any Mode')];
+        $modes = GameMode::find()
+            ->with(['rules'])
+            ->orderBy(['id' => SORT_ASC])
+            ->all();
+        foreach ($modes as $mode) {
+            $rules = [];
+            foreach ($mode->rules as $rule) {
+                $rules[$rule->key] = Yii::t('app-rule', $rule->name);
+            }
+            $results[Yii::t('app-rule', $mode->name)] = array_merge(
+                count($mode->rules) > 1
+                    ? [
+                        "@{$mode->key}" => Yii::t('app-rule', 'All of {0}', [
+                            Yii::t('app-rule', $mode->name),
+                        ]),
+                    ]
+                    : [],
+                ArrayHelper::asortStrings($rules, SORT_NATURAL),
+            );
+        }
+
+        return $results;
     }
 
     /**

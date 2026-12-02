@@ -23,6 +23,7 @@ use statink\yii2\stages\spl2\StagesAsset as Stages2Asset;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 
+use function array_map;
 use function array_merge;
 use function count;
 use function sprintf;
@@ -51,10 +52,9 @@ trait Splatoon2
     private function getSplatoon2Battles(): array
     {
         $am = Yii::$app->assetManager;
-        return ArrayHelper::map(
-            ScheduleMode2::find()->orderBy(['id' => SORT_ASC])->all(),
-            'key',
-            fn (ScheduleMode2 $mode): array => [
+        $results = [];
+        foreach (ScheduleMode2::find()->orderBy(['id' => SORT_ASC])->all() as $mode) {
+            $results[$mode->key] = [
                 'key' => $mode->key,
                 'game' => 'splatoon2',
                 'name' => Yii::t('app-rule2', $mode->name),
@@ -111,8 +111,10 @@ trait Splatoon2
                         ),
                     ],
                 ),
-            ],
-        );
+            ];
+        }
+
+        return $results;
     }
 
     /**
@@ -167,8 +169,7 @@ trait Splatoon2
                     ],
                     ],
                     'weapons' => $this->fillSalmon2Weapon(
-                        ArrayHelper::getColumn(
-                            $sc->weapons,
+                        array_map(
                             function (SalmonWeapon2 $info) use ($am): array {
                                 $w = $info->weapon;
                                 return [
@@ -183,6 +184,7 @@ trait Splatoon2
                                     ),
                                 ];
                             },
+                            $sc->weapons,
                         ),
                     ),
                 ],
@@ -191,8 +193,8 @@ trait Splatoon2
     }
 
     /**
-     * @param array<int, array<string, mixed>> $list
-     * @return array<int, array<string, mixed>>
+     * @param array<array<string, mixed>> $list
+     * @return array<array<string, mixed>>
      */
     private function fillSalmon2Weapon(array $list): array
     {

@@ -100,13 +100,12 @@ trait DataCreator
      */
     private function getBadgeBosses(Connection $db, User $user): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             UserBadge3BossSalmonid::find()
                 ->with(['boss'])
                 ->andWhere(['user_id' => $user->id])
                 ->all($db),
             'boss.key',
-            fn (UserBadge3BossSalmonid $v): UserBadge3BossSalmonid => $v,
         );
     }
 
@@ -115,13 +114,12 @@ trait DataCreator
      */
     private function getBadgeKings(Connection $db, User $user): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             UserBadge3KingSalmonid::find()
                 ->with(['king'])
                 ->andWhere(['user_id' => $user->id])
                 ->all($db),
             'king.key',
-            fn (UserBadge3KingSalmonid $v): UserBadge3KingSalmonid => $v,
         );
     }
 
@@ -130,13 +128,12 @@ trait DataCreator
      */
     private function getBadgeRules(Connection $db, User $user): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             UserBadge3Rule::find()
                 ->with(['rule'])
                 ->andWhere(['{{%user_badge3_rule}}.[[user_id]]' => $user->id])
                 ->all($db),
             'rule.key',
-            fn (UserBadge3Rule $v): UserBadge3Rule => $v,
         );
     }
 
@@ -145,13 +142,12 @@ trait DataCreator
      */
     private function getBadgeSeriesWins(Connection $db, User $user): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             UserBadge3SeriesWin::find()
                 ->with(['lobby'])
                 ->andWhere(['user_id' => $user->id])
                 ->all($db),
             'lobby.key',
-            fn (UserBadge3SeriesWin $v): UserBadge3SeriesWin => $v,
         );
     }
 
@@ -160,13 +156,12 @@ trait DataCreator
      */
     private function getBadgeSpecials(Connection $db, User $user): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             UserBadge3Special::find()
                 ->with(['special'])
                 ->andWhere(['user_id' => $user->id])
                 ->all($db),
             'special.key',
-            fn (UserBadge3Special $v): UserBadge3Special => $v,
         );
     }
 
@@ -175,13 +170,12 @@ trait DataCreator
      */
     private function getBadgeTricolor(Connection $db, User $user): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             UserBadge3Tricolor::find()
                 ->with(['role'])
                 ->andWhere(['user_id' => $user->id])
                 ->all($db),
             'role.key',
-            fn (UserBadge3Tricolor $v): UserBadge3Tricolor => $v,
         );
     }
 

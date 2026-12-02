@@ -140,14 +140,13 @@ final class MatchingRange3Action extends Action
      */
     private function getRules(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Rule3::find()
                 ->innerJoinWith('group', false)
                 ->andWhere(['{{%rule_group3}}.[[key]]' => 'gachi'])
                 ->orderBy(['{{%rule3}}.[[rank]]' => SORT_ASC])
                 ->all($db),
             'id',
-            fn (Rule3 $v): Rule3 => $v,
         );
     }
 
@@ -156,10 +155,9 @@ final class MatchingRange3Action extends Action
      */
     private function getSeries(Connection $db): array
     {
-        $lobbies = ArrayHelper::map(
+        $lobbies = ArrayHelper::index(
             Lobby3::find()->andWhere(['key' => ['xmatch', 'bankara_challenge']])->all($db),
             'key',
-            fn (Lobby3 $v): Lobby3 => $v,
         );
 
         $threshold = Yii::$app->formatter->asPower(MatchingRange3Helper::X_POWER_THRESHOLD, 0);

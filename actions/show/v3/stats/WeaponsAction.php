@@ -82,10 +82,9 @@ final class WeaponsAction extends Action
      */
     private function getRules(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Rule3::find()->orderBy(['rank' => SORT_ASC])->all($db),
             'key',
-            fn (Rule3 $v): Rule3 => $v,
         );
     }
 
@@ -94,13 +93,12 @@ final class WeaponsAction extends Action
      */
     private function getWeapons(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Weapon3::find()
               ->with(['subweapon', 'special'])
               ->orderBy(['name' => SORT_ASC])
               ->all($db),
             'key',
-            fn (Weapon3 $v): Weapon3 => $v,
         );
     }
 

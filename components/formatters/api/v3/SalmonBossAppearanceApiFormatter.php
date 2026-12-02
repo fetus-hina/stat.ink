@@ -23,12 +23,12 @@ final class SalmonBossAppearanceApiFormatter
      */
     public static function allToJson(array $models, bool $fullTranslate = false): array
     {
+        /** @var array<int, SalmonBoss3>|null $bosses */
         static $bosses = null;
         if ($bosses === null) {
-            $bosses = ArrayHelper::map(
+            $bosses = ArrayHelper::index(
                 SalmonBoss3::find()->with('salmonBoss3Aliases')->all(),
                 'id',
-                fn (SalmonBoss3 $model): SalmonBoss3 => $model,
             );
         }
 

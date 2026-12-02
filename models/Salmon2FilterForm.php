@@ -24,7 +24,6 @@ use yii\base\Model;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 
-use function array_filter;
 use function array_keys;
 use function array_map;
 use function explode;
@@ -373,13 +372,14 @@ class Salmon2FilterForm extends Model
      */
     public function getValidVersions(): array
     {
-        return ArrayHelper::map(
-            $this->versions,
-            fn (SplatoonVersionGroup2 $v): string => 'v' . $v->tag,
-            fn (SplatoonVersionGroup2 $v): string => Yii::t('app', 'Version {0}', [
+        $results = [];
+        foreach ($this->versions as $v) {
+            $results['v' . $v->tag] = Yii::t('app', 'Version {0}', [
                 Yii::t('app-version2', $v->name ?? ''),
-            ]),
-        );
+            ]);
+        }
+
+        return $results;
     }
 
     /**
@@ -387,28 +387,24 @@ class Salmon2FilterForm extends Model
      */
     private function initVersions(): array
     {
-        $versionGroupIds = array_filter(
-            ArrayHelper::getColumn(
-                SplatoonVersion2::find()
-                    ->andWhere(['and',
-                        ['<=', 'released_at', new Now()],
-                    ])
-                    ->asArray()
-                    ->all(),
-                fn (array $row): ?int => version_compare('4.0.0', $row['tag'], '<=')
-                        ? (int)$row['group_id']
-                        : null,
-            ),
-            fn (?int $value): bool => $value !== null,
-        );
+        $versionGroupIds = [];
+        $versions = SplatoonVersion2::find()
+            ->andWhere(['and',
+                ['<=', 'released_at', new Now()],
+            ])
+            ->all();
+        foreach ($versions as $version) {
+            if (version_compare('4.0.0', $version->tag, '<=')) {
+                $versionGroupIds[] = $version->group_id;
+            }
+        }
 
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             SplatoonVersionGroup2::find()
                 ->andWhere(['id' => $versionGroupIds])
                 ->orderBy(['tag' => SORT_DESC])
                 ->all(),
             'tag',
-            fn (SplatoonVersionGroup2 $row): SplatoonVersionGroup2 => $row,
         );
     }
 }

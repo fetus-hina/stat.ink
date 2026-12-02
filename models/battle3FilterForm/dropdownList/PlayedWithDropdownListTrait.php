@@ -12,7 +12,6 @@ namespace app\models\battle3FilterForm\dropdownList;
 use Yii;
 use app\models\Battle3PlayedWith;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 
 use function array_merge;
 use function vsprintf;
@@ -49,25 +48,28 @@ trait PlayedWithDropdownListTrait
             return [];
         }
 
-        return ArrayHelper::map(
-            Battle3PlayedWith::find()
-                ->andWhere(['and',
-                    ['user_id' => $user->id],
-                    ['>', 'count', 1],
-                    $exclude
-                        ? ['<>', 'ref_id', $exclude->ref_id]
-                        : '1 = 1',
-                ])
-                ->orderBy([
-                    'count' => SORT_DESC,
-                    'name' => SORT_ASC,
-                    'number' => SORT_ASC,
-                ])
-                ->limit(20)
-                ->all(),
-            'ref_id',
-            self::formatPlayedWithName(...),
-        );
+        $models = Battle3PlayedWith::find()
+            ->andWhere(['and',
+                ['user_id' => $user->id],
+                ['>', 'count', 1],
+                $exclude
+                    ? ['<>', 'ref_id', $exclude->ref_id]
+                    : '1 = 1',
+            ])
+            ->orderBy([
+                'count' => SORT_DESC,
+                'name' => SORT_ASC,
+                'number' => SORT_ASC,
+            ])
+            ->limit(20)
+            ->all();
+
+        $results = [];
+        foreach ($models as $model) {
+            $results[$model->ref_id] = self::formatPlayedWithName($model);
+        }
+
+        return $results;
     }
 
     private static function formatPlayedWithName(Battle3PlayedWith $model): string

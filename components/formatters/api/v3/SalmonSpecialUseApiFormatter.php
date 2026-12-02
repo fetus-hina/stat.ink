@@ -10,9 +10,6 @@ declare(strict_types=1);
 namespace app\components\formatters\api\v3;
 
 use app\models\SalmonSpecialUse3;
-use yii\helpers\ArrayHelper;
-
-use function array_values;
 
 final class SalmonSpecialUseApiFormatter
 {
@@ -22,11 +19,12 @@ final class SalmonSpecialUseApiFormatter
      */
     public static function allToJson(array $models, bool $fullTranslate = false): ?array
     {
-        return ArrayHelper::map(
-            array_values($models),
-            'special.key',
-            fn (SalmonSpecialUse3 $model): array => self::toJson($model, $fullTranslate),
-        );
+        $results = [];
+        foreach ($models as $model) {
+            $results[$model->special->key] = self::toJson($model, $fullTranslate);
+        }
+
+        return $results;
     }
 
     /**

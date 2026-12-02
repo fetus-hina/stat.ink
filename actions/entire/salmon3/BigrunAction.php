@@ -219,7 +219,7 @@ final class BigrunAction extends Action
 
         return Yii::$app->cache->getOrSet(
             [__METHOD__, $date, $version],
-            fn (): array => ArrayHelper::map(
+            fn (): array => ArrayHelper::index(
                 SalmonSchedule3::find()
                     ->with(['bigMap'])
                     ->andWhere([
@@ -231,7 +231,6 @@ final class BigrunAction extends Action
                     ->orderBy(['start_at' => SORT_DESC])
                     ->all($db),
                 'id',
-                fn (SalmonSchedule3 $v): SalmonSchedule3 => $v,
             ),
             YII_ENV_PROD ? 86400 : 10,
         );
