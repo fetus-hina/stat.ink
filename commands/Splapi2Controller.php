@@ -52,7 +52,7 @@ class Splapi2Controller extends Controller
      */
     private function importSchedules(ScheduleMode2 $mode, array $list): void
     {
-        usort($list, fn ($a, $b) => $a->start->unixtime <=> $b->start->unixtime);
+        usort($list, static fn (stdClass $a, stdClass $b): int => self::startTime($a) <=> self::startTime($b));
         foreach ($list as $schedule) {
             $this->importSchedule($mode, $schedule);
         }
@@ -60,15 +60,17 @@ class Splapi2Controller extends Controller
 
     private function importSchedule(ScheduleMode2 $mode, stdClass $info): void
     {
-        static $rules; // [ 'nawabari' => 1 ]
+        /** @var array<string, int>|null $rules [ 'nawabari' => 1 ] */
+        static $rules = null;
         if (!$rules) {
-            $rules = ArrayHelper::map(Rule2::find()->asArray()->all(), 'key', 'id');
+            $rules = ArrayHelper::map(Rule2::find()->all(), 'key', 'id');
         }
-        static $maps; // [ 'battera' => 1 ]
+        /** @var array<string, int>|null $maps [ 'battera' => 1 ] */
+        static $maps = null;
         if (!$maps) {
-            $maps = ArrayHelper::map(Map2::find()->asArray()->all(), 'key', 'id');
+            $maps = ArrayHelper::map(Map2::find()->all(), 'key', 'id');
         }
-        $period = BattleHelper::calcPeriod2($info->start->unixtime);
+        $period = BattleHelper::calcPeriod2(self::startTime($info));
         if (!$schedule = Schedule2::findOne(['period' => $period, 'mode_id' => $mode->id])) {
             $schedule = Yii::createObject([
                 'class' => Schedule2::class,
@@ -76,7 +78,8 @@ class Splapi2Controller extends Controller
                 'mode_id' => $mode->id,
             ]);
         }
-        $schedule->rule_id = $rules[$info->mode->key];
+        $ruleKey = TypeHelper::string(TypeHelper::instanceOf($info->mode, stdClass::class)->key);
+        $schedule->rule_id = $rules[$ruleKey] ?? throw new Exception("Unknown rule: {$ruleKey}");
         if ($schedule->isNewRecord || $schedule->dirtyAttributes) {
             if (!$schedule->save()) {
                 $this->stderr('Schedule insert/update error at line ' . __LINE__ . "\n");
@@ -85,14 +88,16 @@ class Splapi2Controller extends Controller
             echo 'Created or updated schedule ' . Json::encode($schedule) . "\n";
         }
 
+        // The map IDs of the stages; null for an unknown stage, which the insert below rejects
+        $mapIds = array_map(
+            static fn (stdClass $stage): ?int => $maps[TypeHelper::string($stage->key)] ?? null,
+            TypeHelper::arrayOf($info->stages, stdClass::class),
+        );
+
         $exists = $schedule->getScheduleMaps()->count();
-        if ($exists == count($info->stages)) {
+        if ($exists == count($mapIds)) {
             $matches = $schedule->getScheduleMaps()
-                ->andWhere(['in', 'map_id', array_map(
-                    fn (stdClass $stage): int => $maps[$stage->key],
-                    $info->stages,
-                ),
-                ])
+                ->andWhere(['in', 'map_id', $mapIds])
                 ->count();
             if ($exists == $matches) {
                 $this->stderr('Nothing changed. ' . Json::encode($schedule) . "\n");
@@ -101,11 +106,11 @@ class Splapi2Controller extends Controller
         }
         $this->stderr('Something changed (or new schedule) ' . Json::encode($schedule) . "\n");
         ScheduleMap2::deleteAll(['schedule_id' => $schedule->id]);
-        foreach ($info->stages as $st) {
+        foreach ($mapIds as $mapId) {
             $stage = Yii::createObject([
                 'class' => ScheduleMap2::class,
                 'schedule_id' => $schedule->id,
-                'map_id' => $maps[$st->key],
+                'map_id' => $mapId,
             ]);
             if (!$stage->save()) {
                 $this->stderr('Could not insert to schedule_map2. ' . Json::encode($stage) . "\n");
@@ -113,6 +118,11 @@ class Splapi2Controller extends Controller
             }
         }
         $this->stderr("  => updated\n");
+    }
+
+    private static function startTime(stdClass $info): int
+    {
+        return TypeHelper::int(TypeHelper::instanceOf($info->start, stdClass::class)->unixtime);
     }
 
     /**

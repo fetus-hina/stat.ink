@@ -27,8 +27,8 @@ use yii\httpclient\Client as HttpClient;
 use yii\httpclient\CurlTransport;
 use yii\httpclient\Exception as HttpClientException;
 
-use function array_filter;
 use function array_map;
+use function array_values;
 use function count;
 use function gmdate;
 use function printf;
@@ -88,27 +88,13 @@ class SplapiController extends Controller
         );
         $currntPeriod = Battle::calcPeriod(time());
         $futureOnly = ($latestPeriod >= $currntPeriod);
-        $json = array_filter(
-            array_map(
-                function ($item) {
-                    $item->period = $item->start
-                        |> strtotime(...)
-                        |> Battle::calcPeriod(...);
-                    return $item;
-                },
-                TypeHelper::arrayOf(
-                    TypeHelper::instanceOf(
-                        $this->queryJson(
-                            $futureOnly
-                                ? 'https://splapi.fetus.jp/regular/next_all'
-                                : 'https://splapi.fetus.jp/regular',
-                        ),
-                        stdClass::class,
-                    )->result ?? null,
-                    stdClass::class,
-                ),
+        $json = $this->parseSchedules(
+            $this->queryJson(
+                $futureOnly
+                    ? 'https://splapi.fetus.jp/regular/next_all'
+                    : 'https://splapi.fetus.jp/regular',
             ),
-            fn ($item) => $item->period > $latestPeriod,
+            $latestPeriod,
         );
 
         if (!$json) {
@@ -117,17 +103,16 @@ class SplapiController extends Controller
         }
 
         printf("count(new_data) = %d\n", count($json));
-        usort($json, fn ($a, $b) => $a->period - $b->period);
 
         echo "Converting to insert data...\n";
         $map = $this->getMapTable();
         $rule_id = TypeHelper::instanceOf(Rule::findOne(['key' => 'nawabari']), Rule::class)->id;
         $insert = [];
         foreach ($json as $item) {
-            foreach ($item->maps as $mapName) {
+            foreach ($item['maps'] as $mapName) {
                 if (isset($map[$mapName])) {
                     $insert[] = [
-                        $item->period,
+                        $item['period'],
                         $rule_id,
                         $map[$mapName],
                     ];
@@ -153,27 +138,13 @@ class SplapiController extends Controller
         $latestPeriod = $this->getLatestPeriod($gameMode);
         $currntPeriod = Battle::calcPeriod(time());
         $futureOnly = ($latestPeriod >= $currntPeriod);
-        $json = array_filter(
-            array_map(
-                function ($item) {
-                    $item->period = $item->start
-                        |> strtotime(...)
-                        |> Battle::calcPeriod(...);
-                    return $item;
-                },
-                TypeHelper::arrayOf(
-                    TypeHelper::instanceOf(
-                        $this->queryJson(
-                            $futureOnly
-                                ? 'https://splapi.fetus.jp/gachi/next_all'
-                                : 'https://splapi.fetus.jp/gachi',
-                        ),
-                        stdClass::class,
-                    )->result ?? null,
-                    stdClass::class,
-                ),
+        $json = $this->parseSchedules(
+            $this->queryJson(
+                $futureOnly
+                    ? 'https://splapi.fetus.jp/gachi/next_all'
+                    : 'https://splapi.fetus.jp/gachi',
             ),
-            fn ($item) => $item->period > $latestPeriod,
+            $latestPeriod,
         );
 
         if (!$json) {
@@ -182,22 +153,22 @@ class SplapiController extends Controller
         }
 
         printf("count(new_data) = %d\n", count($json));
-        usort($json, fn ($a, $b) => $a->period - $b->period);
 
         echo "Converting to insert data...\n";
         $map = $this->getMapTable();
         $rule = $this->getRuleTable($gameMode);
         $insert = [];
         foreach ($json as $item) {
-            if (!isset($rule[$item->rule])) {
-                echo "Unknown rule name: {$item->rule}\n";
+            $ruleName = $item['rule'] ?? '';
+            if (!isset($rule[$ruleName])) {
+                echo "Unknown rule name: {$ruleName}\n";
                 continue;
             }
-            foreach ($item->maps as $mapName) {
+            foreach ($item['maps'] as $mapName) {
                 if (isset($map[$mapName])) {
                     $insert[] = [
-                        $item->period,
-                        $rule[$item->rule],
+                        $item['period'],
+                        $rule[$ruleName],
                         $map[$mapName],
                     ];
                 } else {
@@ -213,6 +184,33 @@ class SplapiController extends Controller
             $insert,
         )->execute();
         echo "done.\n";
+    }
+
+    /**
+     * Returns the schedules after the latest period, in order of the period
+     *
+     * @return list<array{period: int, rule: string|null, maps: list<string>}>
+     */
+    private function parseSchedules(mixed $json, int $latestPeriod): array
+    {
+        $results = [];
+        $items = TypeHelper::arrayOf(
+            TypeHelper::instanceOf($json, stdClass::class)->result ?? null,
+            stdClass::class,
+        );
+        foreach ($items as $item) {
+            $period = Battle::calcPeriod((int)strtotime(TypeHelper::string($item->start)));
+            if ($period > $latestPeriod) {
+                $results[] = [
+                    'period' => $period,
+                    'rule' => TypeHelper::stringOrNull($item->rule ?? null),
+                    'maps' => array_values(array_map(TypeHelper::string(...), TypeHelper::array($item->maps))),
+                ];
+            }
+        }
+
+        usort($results, static fn (array $a, array $b): int => $a['period'] <=> $b['period']);
+        return $results;
     }
 
     private function getLatestPeriod(GameMode $gameMode): int
@@ -242,8 +240,8 @@ class SplapiController extends Controller
 
         $json = TypeHelper::instanceOf($this->queryJson('https://splapi.fetus.jp/fes'), stdClass::class);
         foreach (TypeHelper::arrayOf($json->result ?? null, stdClass::class) as $data) {
-            $start_at = strtotime($data->start);
-            $end_at = strtotime($data->end);
+            $start_at = (int)strtotime(TypeHelper::string($data->start));
+            $end_at = (int)strtotime(TypeHelper::string($data->end));
             $t = gmdate('Y-m-d\TH:i:sP', (int)(($start_at + $end_at) / 2));
             $fest = Splatfest::find()
                 ->innerJoinWith('region', false)
