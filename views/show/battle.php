@@ -1072,11 +1072,9 @@ $this->registerJsVar('graphIcon', [
   'lowInk' => $iconLoad('low_ink.png'),
   'specialCharged' => $iconLoad('special_charged.png'),
   'specials' => ArrayHelper::map(
-    Special::find()->asArray()->all(),
+    Special::find()->all(),
     'key',
-    function (array $item) use ($iconLoad): JsExpression {
-      return $iconLoad('specials/' . $item['key'] . '.png');
-    }
+    static fn (Special $special): JsExpression => $iconLoad('specials/' . $special->key . '.png'),
   ),
 ]);
 if ($battle->rule) {

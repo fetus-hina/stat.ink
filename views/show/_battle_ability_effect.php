@@ -8,6 +8,7 @@
 use app\components\ability\effect\Base as AbilityEffect;
 use app\components\helpers\TypeHelper;
 use app\models\Battle;
+use yii\i18n\Formatter;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
@@ -35,17 +36,19 @@ $percent = function ($value, $number = 1) use ($f) : string {
 <h2 id="effect"><?= Html::encode(Yii::t('app-show', 'Ability Effect')) ?></h2>
 <?= DetailView::widget([
   'model' => $effects,
-  'template' => function ($attribute, $index, $widget) : string {
-    $value = trim($widget->formatter->format($attribute['value'], $attribute['format']));
-    if ($value === '') {
+  'template' => static function (array $attribute, int $index, DetailView $widget): string {
+    // Every attribute of this view has a string format
+    $value = TypeHelper::instanceOf($widget->formatter, Formatter::class)
+      ->format($attribute['value'], TypeHelper::string($attribute['format']));
+    if (trim($value) === '') {
       return '';
     }
     $captionOptions = Html::renderTagAttributes(TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])));
     $contentOptions = Html::renderTagAttributes(TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])));
     $template = '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>';
     return strtr($template, [
-      '{label}' => Html::encode($attribute['label']),
-      '{value}' => $widget->formatter->format($attribute['value'], $attribute['format']),
+      '{label}' => Html::encode(TypeHelper::string($attribute['label'])),
+      '{value}' => $value,
       '{captionOptions}' => $captionOptions,
       '{contentOptions}' => $contentOptions,
     ]);
