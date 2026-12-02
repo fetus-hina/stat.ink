@@ -13,7 +13,6 @@ use app\models\Battle2;
 use app\models\Map2;
 use app\models\Rule2;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
@@ -56,13 +55,10 @@ UserStat2NawabariAsset::register($this);
           Html::encode(Yii::t('app-rule2', 'Turf War')),
           ['show-v2/user-stat-nawabari', 'screen_name' => $user->screen_name]
         ) ?></li>
-<?php $_rules = ArrayHelper::map(
-  Rule2::find()->where(['not', ['key' => 'nawabari']])->asArray()->all(),
-  'key',
-  function (array $row): string {
-    return Yii::t('app-rule2', $row['name']);
-  }
-) ?>
+<?php $_rules = [] ?>
+<?php foreach (Rule2::find()->where(['not', ['key' => 'nawabari']])->all() as $_rule) { ?>
+<?php $_rules[$_rule->key] = Yii::t('app-rule2', $_rule->name) ?>
+<?php } ?>
 <?php asort($_rules) ?>
 <?php foreach ($_rules as $_k => $_n) { ?>
         <?= Html::tag(
