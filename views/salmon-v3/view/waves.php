@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\v3\SalmonWaves;
 use app\models\Salmon3;
 use app\models\SalmonWave3;
@@ -23,13 +24,17 @@ if (!$waves) {
   return;
 }
 
-$get = fn (array $list, int $wave): ?SalmonWave3 => array_reduce(
-  $list,
-  fn (?SalmonWave3 $carry, SalmonWave3 $item): ?SalmonWave3 => ($item->wave === $wave)
-    ? $item
-    : $carry,
-  null,
-);
+// The last wave of the number in the list, as before
+$get = static function (array $list, int $wave): ?SalmonWave3 {
+  $found = null;
+  foreach ($list as $item) {
+    $item = TypeHelper::instanceOf($item, SalmonWave3::class);
+    if ($item->wave === $wave) {
+      $found = $item;
+    }
+  }
+  return $found;
+};
 
 ?>
 <?= Html::tag('h2', Html::encode(Yii::t('app-salmon2', 'Waves')), ['id' => 'waves']) . "\n" ?>

@@ -7,8 +7,8 @@
 
 declare(strict_types=1);
 
+use app\actions\salmon\v3\stats\bosses\BossStats;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\AssetManager;
 use yii\web\View;
@@ -19,14 +19,10 @@ use yii\web\View;
  */
 
 return [
-  'contentOptions' => function (array $row): array {
-    $appearances = (int)ArrayHelper::getValue($row, 'appearances');
-    $defeated = (int)ArrayHelper::getValue($row, 'defeated_by_me');
-    return [
-      'class' => 'text-right',
-      'data-sort-value' => $appearances < 1 ? -1.0 : ($defeated / $appearances),
-    ];
-  },
+  'contentOptions' => static fn (BossStats $row): array => [
+    'class' => 'text-right',
+    'data-sort-value' => $row->myDefeatRate() ?? -1.0,
+  ],
   'encodeLabel' => false,
   'format' => ['percent', 1],
   'headerOptions' => [
@@ -38,9 +34,5 @@ return [
     'title' => Yii::t('app-salmon3', 'Defeated by {user}', ['user' => $user->name]),
   ],
   'label' => Html::encode($user->name),
-  'value' => function (array $row): ?float {
-    $appearances = (int)ArrayHelper::getValue($row, 'appearances');
-    $defeated = (int)ArrayHelper::getValue($row, 'defeated_by_me');
-    return $appearances < 1 ? null : ($defeated / $appearances);
-  },
+  'value' => static fn (BossStats $row): ?float => $row->myDefeatRate(),
 ];

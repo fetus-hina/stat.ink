@@ -261,16 +261,20 @@ $widget = Yii::createObject([
   // Override \yii\widgets\DetailView::renderAttribute() to skip empty cell
   // https://github.com/yiisoft/yii2/blob/558cd482d8a0525fceec8646ea20ccc9b7c3fdf4/framework/widgets/DetailView.php#L167-L187
   'template' => function (array $attribute, int $index, DetailView $widget): string {
-    $value = TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $attribute['format']);
+    $format = $attribute['format'];
+    if (!is_string($format) && !is_array($format) && !$format instanceof Closure) {
+      throw new LogicException('Unexpected format');
+    }
+    $value = TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $format);
     if ($value == '') {
       return '';
     }
 
     $captionOptions = Html::renderTagAttributes(
-      ArrayHelper::getValue($attribute, 'captionOptions', [])
+      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', []))
     );
     $contentOptions = Html::renderTagAttributes(
-      ArrayHelper::getValue($attribute, 'contentOptions', [])
+      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', []))
     );
     return strtr('<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>', [
       '{label}' => $attribute['label'],

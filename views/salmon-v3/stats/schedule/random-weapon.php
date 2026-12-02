@@ -14,7 +14,6 @@ use app\models\SalmonSchedule3;
 use app\models\SalmonScheduleWeapon3;
 use app\models\SalmonWeapon3;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -30,35 +29,26 @@ if (!$weaponStats || !$weapons) {
   return;
 }
 
-$data = ArrayHelper::map(
-  $weapons,
-  'id',
-  function (SalmonWeapon3 $weapon) use ($weaponStats): array {
-    return [
-      'id' => $weapon->id,
-      'key' => $weapon->key,
-      'name' => Yii::t('app-weapon3', $weapon->name),
-      'rank' => $weapon->rank,
-      'count' => array_sum([
-        ArrayHelper::getValue($weaponStats, [$weapon->id, 'normal_waves'], 0),
-        ArrayHelper::getValue($weaponStats, [$weapon->id, 'xtra_waves'], 0),
-      ]),
-    ];
-  },
-);
+$data = [];
+$totalCount = 0;
+foreach ($weapons as $weapon) {
+  $stats = $weaponStats[$weapon->id] ?? null;
+  $count = ($stats['normal_waves'] ?? 0) + ($stats['xtra_waves'] ?? 0);
+  $data[] = [
+    'id' => $weapon->id,
+    'key' => $weapon->key,
+    'name' => Yii::t('app-weapon3', $weapon->name),
+    'rank' => $weapon->rank,
+    'count' => $count,
+  ];
+  $totalCount += $count;
+}
 
 usort(
-    $data,
-    fn (array $a, array $b): int => $b['count'] <=> $a['count']
-        ?: $a['rank'] <=> $b['rank']
-        ?: $a['id'] <=> $b['id'],
-);
-
-$totalCount = array_sum(
-  array_map(
-    fn (array $info): int => $info['count'],
-    $data,
-  ),
+  $data,
+  static fn (array $a, array $b): int => $b['count'] <=> $a['count']
+    ?: $a['rank'] <=> $b['rank']
+    ?: $a['id'] <=> $b['id'],
 );
 
 ?>

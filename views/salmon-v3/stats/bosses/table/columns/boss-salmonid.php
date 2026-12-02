@@ -7,11 +7,10 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
+use app\actions\salmon\v3\stats\bosses\BossStats;
 use app\components\widgets\Icon;
 use app\models\SalmonBoss3;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -19,13 +18,13 @@ use yii\web\View;
  * @var User $user
  * @var View $this
  * @var array<string, SalmonBoss3> $bosses
- * @var array<string, array{boss_key: string, appearances: int, defeated: int, defeated_by_me: int}> $stats
+ * @var array<string, BossStats> $stats
  */
 
 return [
-  'contentOptions' => function (array $row) use ($bosses): array {
-    $key = TypeHelper::string(ArrayHelper::getValue($row, 'boss_key'));
-    $boss = ArrayHelper::getValue($bosses, $key);
+  'contentOptions' => static function (BossStats $row) use ($bosses): array {
+    $key = $row->boss_key;
+    $boss = $bosses[$key] ?? null;
     if (!$boss instanceof SalmonBoss3) {
       return [];
     }
@@ -50,14 +49,14 @@ return [
     Html::encode(Yii::t('app-salmon3', 'Boss Salmonid')),
     ['class' => 'd-none d-md-inline'],
   ),
-  'value' => function (array $row) use ($bosses): string {
-    $key = TypeHelper::string(ArrayHelper::getValue($row, 'boss_key'));
-    $boss = ArrayHelper::getValue($bosses, $key);
+  'value' => static function (BossStats $row) use ($bosses): string {
+    $key = $row->boss_key;
+    $boss = $bosses[$key] ?? null;
     return $boss instanceof SalmonBoss3
       ? implode(' ', [
         Icon::s3BossSalmonid($boss),
         Html::encode(Yii::t('app-salmon-boss3', $boss->name))
       ])
-      : "({$key})";
+      : '(' . Html::encode($key) . ')';
   },
 ];

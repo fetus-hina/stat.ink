@@ -7,8 +7,8 @@
 
 declare(strict_types=1);
 
+use app\actions\salmon\v3\stats\bosses\BossStats;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -19,9 +19,9 @@ use yii\web\View;
 
 return [
   'attribute' => 'defeated_by_me',
-  'contentOptions' => fn (array $row): array => [
+  'contentOptions' => static fn (BossStats $row): array => [
     'class' => 'text-right',
-    'data-sort-value' => (int)ArrayHelper::getValue($row, 'defeated_by_me'),
+    'data-sort-value' => $row->defeated_by_me,
   ],
   'encodeLabel' => false,
   'format' => 'integer',

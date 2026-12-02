@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\salmon\v3\stats\bosses\BossStats;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Salmon3FilterWidget;
 use app\components\widgets\SalmonUserInfo3;
@@ -25,7 +26,7 @@ use yii\web\View;
  * @var User $user
  * @var View $this
  * @var array<string, SalmonBoss3> $bosses
- * @var array<string, array{boss_key: string, appearances: int, defeated: int, defeated_by_me: int}> $stats
+ * @var array<string, BossStats> $stats
  * @var array{type: string, key: string, name: string, defeated: int}[] $badges
  */
 

@@ -12,6 +12,7 @@ namespace app\actions\salmon\v3\stats;
 use LogicException;
 use Yii;
 use app\actions\salmon\v3\stats\bosses\BadgeStats;
+use app\actions\salmon\v3\stats\bosses\BossStats;
 use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
 use app\models\Salmon3FilterForm;
@@ -110,7 +111,7 @@ final class BossesAction extends Action
     }
 
     /**
-     * @return array<string, array{boss_key: string, appearances: int, defeated: int, defeated_by_me: int}>
+     * @return array<string, BossStats>
      */
     private function makeStats(
         Connection $db,
@@ -142,7 +143,8 @@ final class BossesAction extends Action
 
         $filter->decorateQuery($query);
 
-        return Yii::$app->cache->getOrSet(
+        // The cache keeps the arrays of the rows, so that the cached values do not depend on the class
+        $rows = Yii::$app->cache->getOrSet(
             [
                 $query->createCommand($db)->rawSql,
                 $cacheCondition,
@@ -154,5 +156,13 @@ final class BossesAction extends Action
             ),
             3600,
         );
+
+        $stats = [];
+        foreach (TypeHelper::array($rows) as $row) {
+            $row = BossStats::fromRow(TypeHelper::array($row));
+            $stats[$row->boss_key] = $row;
+        }
+
+        return $stats;
     }
 }
