@@ -143,7 +143,7 @@ class Salmon2FilterForm extends Model
 
     public function validateFilter(string $attr, mixed $params): void
     {
-        $value = trim((string)($this->$attr));
+        $value = trim(TypeHelper::stringOrEmpty($this->$attr));
         if ($value === '' || $this->hasErrors($attr)) {
             return;
         }

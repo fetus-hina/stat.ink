@@ -14,6 +14,7 @@ use DateTimeZone;
 use Throwable;
 use Yii;
 use app\components\helpers\DateTimeLocal;
+use app\components\helpers\TypeHelper;
 use app\models\salmon3FilterForm\DropdownListTrait;
 use app\models\salmon3FilterForm\PermalinkTrait;
 use app\models\salmon3FilterForm\QueryDecoratorTrait;
@@ -21,6 +22,7 @@ use yii\base\Model;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 
+use function array_map;
 use function array_merge;
 use function filter_var;
 use function hash_hmac;
@@ -123,11 +125,11 @@ final class Salmon3FilterForm extends Model
             ],
             [['term_from', 'term_to'], 'datetime',
                 'format' => 'php:Y-m-d H:i:s',
-                'when' => fn (self $model, string $attribute): bool => substr((string)$model->$attribute, 0, 1) !== '@',
+                'when' => fn (self $model, string $attribute): bool => substr(TypeHelper::stringOrEmpty($model->$attribute), 0, 1) !== '@',
             ],
             [['term_from', 'term_to'], 'match',
                 'pattern' => '/^@\d+$/',
-                'when' => fn (self $model, string $attribute): bool => substr((string)$model->$attribute, 0, 1) === '@',
+                'when' => fn (self $model, string $attribute): bool => substr(TypeHelper::stringOrEmpty($model->$attribute), 0, 1) === '@',
             ],
         ];
     }
@@ -186,9 +188,9 @@ final class Salmon3FilterForm extends Model
     {
         return Yii::$app->cache->getOrSet(
             hash_hmac('sha256', $modelClass, __METHOD__),
-            fn (): array => ArrayHelper::getColumn(
+            static fn (): array => array_map(
+                static fn (ActiveRecord $model): string => TypeHelper::string($model->getAttribute('key')),
                 $modelClass::find()->orderBy(['key' => SORT_ASC])->all(),
-                'key',
             ),
             600,
         );
