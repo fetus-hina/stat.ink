@@ -13,13 +13,13 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Override;
 use Yii;
+use app\actions\show\v2\userStatMonthlyReport\MonthDates;
+use app\actions\show\v2\userStatMonthlyReport\WinLose;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\Spl2YearMonthForm;
 use app\models\User;
-use stdClass;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
@@ -52,7 +52,7 @@ final class UserStatMonthlyReportAction extends BaseAction
             'class' => Spl2YearMonthForm::class,
             'timeZone' => new DateTimeZone('Etc/UTC'),
         ]);
-        $form->attributes = Yii::$app->request->get();
+        $form->load(Yii::$app->request->get(), '');
         if (!$form->validate()) {
             $now = $form->getCurrentTimestamp();
             return $this->controller->redirect(['show-v2/user-stat-monthly-report',
@@ -92,7 +92,7 @@ final class UserStatMonthlyReportAction extends BaseAction
         ]);
     }
 
-    private function calcDates(Spl2YearMonthForm $form): stdClass
+    private function calcDates(Spl2YearMonthForm $form): MonthDates
     {
         $tz = new DateTimeZone('Etc/UTC');
 
@@ -121,18 +121,18 @@ final class UserStatMonthlyReportAction extends BaseAction
             ->setTime(0, 0, 0)
             ->setDate(2017, 7, 1);
 
-        return (object)[
-            'from' => $from,
-            'to' => $to,
-            'nextMonth' => $next,
-            'prevMonth' => $prev,
-            'queryUpperBound' => $upperBound,
-            'queryLowerBound' => $lowerBound,
-        ];
+        return new MonthDates(
+            from: $from,
+            to: $to,
+            nextMonth: $next,
+            prevMonth: $prev,
+            queryUpperBound: $upperBound,
+            queryLowerBound: $lowerBound,
+        );
     }
 
     /**
-     * @return array<string, object{battles: int, wins: int, loses: int}>
+     * @return array<string, WinLose>
      */
     private function queryAbstract(DateTimeImmutable $from, DateTimeImmutable $to): array
     {
@@ -173,15 +173,15 @@ final class UserStatMonthlyReportAction extends BaseAction
                 'wins' => 'SUM(CASE WHEN {{battle2}}.[[is_win]] THEN 1 ELSE 0 END)',
             ]);
 
-        return ArrayHelper::map(
-            $query->asArray()->all(),
-            'group',
-            fn (array $row): stdClass => (object)[
-                'battles' => TypeHelper::int($row['battles']),
-                'wins' => TypeHelper::int($row['wins']),
-                'loses' => TypeHelper::int($row['battles']) - TypeHelper::int($row['wins']),
-            ],
-        );
+        $results = [];
+        foreach ($query->asArray()->all() as $row) {
+            $row = TypeHelper::array($row);
+            $battles = TypeHelper::int($row['battles']);
+            $wins = TypeHelper::int($row['wins']);
+            $results[TypeHelper::string($row['group'])] = new WinLose($battles, $wins);
+        }
+
+        return $results;
     }
 
     /**

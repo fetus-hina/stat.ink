@@ -8,10 +8,10 @@
 declare(strict_types=1);
 
 use app\assets\UserStatSplatfestAsset;
+use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\Splatfest2;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\View;
@@ -24,8 +24,11 @@ use yii\web\View;
  * @var string|string[] $lobby
  */
 
-$bool = fn($v) => is_bool($v) ? $v : null;
-$power = fn($v) => (float)$v > 0.1 ? (float)$v : null;
+$bool = static fn (mixed $v): ?bool => is_bool($v) ? $v : null;
+$power = static function (mixed $v): ?float {
+  $v = TypeHelper::floatOrNull($v) ?? 0.0;
+  return $v > 0.1 ? $v : null;
+};
 
 $query = Battle2::find()
   ->joinWith(['lobby', 'mode', 'rule'], false)
@@ -42,6 +45,20 @@ $query = Battle2::find()
   ->orderBy([
     'battle2.end_at' => SORT_ASC,
   ]);
+
+$values = [];
+foreach ($query->asArray()->all() as $row) {
+  $row = TypeHelper::array($row);
+  $values[] = [
+    'at' => strtotime(TypeHelper::string($row['end_at'])),
+    'bad' => $power($row['his_team_estimate_fest_power']),
+    'good' => $power($row['my_team_estimate_fest_power']),
+    'id' => TypeHelper::int($row['id']),
+    'isWin' => $bool($row['is_win']),
+    'my' => $power($row['fest_power']),
+    'url' => Url::to(['show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $row['id']], true),
+  ];
+}
 
 UserStatSplatfestAsset::register($this);
 
@@ -68,20 +85,7 @@ UserStatSplatfestAsset::register($this);
           (int)$fest->queryEndTime->format('U'),
         ],
       ],
-      'values' => ArrayHelper::getColumn(
-        $query->asArray()->all(),
-        function (array $row) use ($bool, $power, $user): array {
-          return [
-            'at' => strtotime($row['end_at']),
-            'bad' => $power($row['his_team_estimate_fest_power']),
-            'good' => $power($row['my_team_estimate_fest_power']),
-            'id' => (int)$row['id'],
-            'isWin' => $bool($row['is_win']),
-            'my' => $power($row['fest_power']),
-            'url' => Url::to(['show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $row['id']], true),
-          ];
-        }
-      ),
+      'values' => $values,
     ],
   ]) . "\n" ?>
 </div>

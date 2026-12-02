@@ -7,12 +7,13 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v2\userStatSplatfest\FestSummary;
+use app\components\helpers\TypeHelper;
 use app\models\Region2;
 use app\models\Splatfest2;
 use app\models\User;
 use app\models\UserStatSplatfest2Form;
 use yii\db\Query;
-use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 /**
@@ -24,10 +25,14 @@ use yii\web\View;
  * @var View $this
  */
 
-$percentile = fn($expr, $fraction) => vsprintf('PERCENTILE_CONT(%.2f) WITHIN GROUP (ORDER BY %s)', [
+$percentile = static fn (string $expr, float $fraction): string => vsprintf('PERCENTILE_CONT(%.2f) WITHIN GROUP (ORDER BY %s)', [
   $fraction,
   $expr,
 ]);
+
+// The kills and the deaths of the battles that have both, so that they match kd_present
+$kill = '(CASE WHEN battle2.kill IS NOT NULL AND battle2.death IS NOT NULL THEN battle2.kill ELSE NULL END)';
+$death = '(CASE WHEN battle2.kill IS NOT NULL AND battle2.death IS NOT NULL THEN battle2.death ELSE NULL END)';
 
 $inked = sprintf('(CASE %s END)', implode(' ', [
   'WHEN battle2.is_win = TRUE AND battle2.my_point >= 1000 THEN battle2.my_point - 1000',
@@ -37,7 +42,7 @@ $inked = sprintf('(CASE %s END)', implode(' ', [
 
 $s2v4releasedAt = '2018-09-14T11:00:00+09:00';
 
-$clout = fn($lobby) => sprintf('(CASE %s END)', implode(' ', [
+$clout = static fn (string $lobby): string => sprintf('(CASE %s END)', implode(' ', [
   "WHEN lobby2.key <> '{$lobby}' THEN NULL",
   "WHEN LOWER(splatfest2.term) < '{$s2v4releasedAt}' THEN NULL",
   'ELSE battle2.total_clout_after',
@@ -50,24 +55,24 @@ $query = new Query()
     'win' => 'SUM(CASE WHEN battle2.is_win = TRUE THEN 1 ELSE 0 END)',
     'lose' => 'SUM(CASE WHEN battle2.is_win = FALSE THEN 1 ELSE 0 END)',
     'kd_present' => 'SUM(CASE WHEN battle2.kill IS NOT NULL AND battle2.death IS NOT NULL THEN 1 ELSE 0 END)',
-    'total_kill' => 'SUM(battle2.kill)',
-    'min_kill' => 'MIN(battle2.kill)',
-    'max_kill' => 'MAX(battle2.kill)',
-    'median_kill' => $percentile('battle2.kill', 0.5),
-    'q1_4_kill' => $percentile('battle2.kill', 0.25),
-    'q3_4_kill' => $percentile('battle2.kill', 0.75),
-    'pct5_kill' => $percentile('battle2.kill', 0.05),
-    'pct95_kill' => $percentile('battle2.kill', 0.95),
-    'stddev_kill' => 'STDDEV_POP(battle2.kill)',
-    'total_death' => 'SUM(battle2.death)',
-    'min_death' => 'MIN(battle2.death)',
-    'max_death' => 'MAX(battle2.death)',
-    'median_death' => $percentile('battle2.death', 0.5),
-    'q1_4_death' => $percentile('battle2.death', 0.25),
-    'q3_4_death' => $percentile('battle2.death', 0.75),
-    'pct5_death' => $percentile('battle2.death', 0.05),
-    'pct95_death' => $percentile('battle2.death', 0.95),
-    'stddev_death' => 'STDDEV_POP(battle2.death)',
+    'total_kill' => "SUM($kill)",
+    'min_kill' => "MIN($kill)",
+    'max_kill' => "MAX($kill)",
+    'median_kill' => $percentile($kill, 0.5),
+    'q1_4_kill' => $percentile($kill, 0.25),
+    'q3_4_kill' => $percentile($kill, 0.75),
+    'pct5_kill' => $percentile($kill, 0.05),
+    'pct95_kill' => $percentile($kill, 0.95),
+    'stddev_kill' => "STDDEV_POP($kill)",
+    'total_death' => "SUM($death)",
+    'min_death' => "MIN($death)",
+    'max_death' => "MAX($death)",
+    'median_death' => $percentile($death, 0.5),
+    'q1_4_death' => $percentile($death, 0.25),
+    'q3_4_death' => $percentile($death, 0.75),
+    'pct5_death' => $percentile($death, 0.05),
+    'pct95_death' => $percentile($death, 0.95),
+    'stddev_death' => "STDDEV_POP($death)",
     'inked_present' => "SUM(CASE WHEN ($inked) >= 0 THEN 1 ELSE 0 END)",
     'total_inked' => "SUM($inked)",
     'min_inked' => "MIN($inked)",
@@ -116,11 +121,11 @@ $query = new Query()
   ])
   ->groupBy('splatfest2.id');
 
-$summaries = ArrayHelper::map(
-  $query->all(),
-  'fest_id',
-  fn($row) => (object)$row
-);
+$summaries = [];
+foreach ($query->all() as $row) {
+  $summary = FestSummary::fromRow(TypeHelper::array($row));
+  $summaries[$summary->fest_id] = $summary;
+}
 
 echo $this->render('//show-v2/splatfest/region-switcher', [
   'input' => $input,

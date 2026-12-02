@@ -57,7 +57,7 @@ class UserStatReportAction extends BaseAction
         $request = Yii::$app->request;
 
         $form = Yii::createObject(Spl2YearMonthForm::class);
-        $form->attributes = $request->get();
+        $form->load($request->get(), '');
         if (!$form->validate()) {
             $now = $form->getCurrentTimestamp();
             return $this->controller->redirect(['show-v2/user-stat-report',

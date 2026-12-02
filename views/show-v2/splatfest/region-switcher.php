@@ -11,7 +11,6 @@ use app\models\Region2;
 use app\models\User;
 use app\models\UserStatSplatfest2Form;
 use yii\bootstrap\ActiveForm;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\helpers\Url;
@@ -49,9 +48,8 @@ $this->registerJs(sprintf(
           ),
         ]
       ) . "\n" ?>
-      <?= implode('', ArrayHelper::getColumn(
-        $regions,
-        fn($next) => Html::tag(
+      <?= implode('', array_map(
+        static fn (Region2 $next): string => Html::tag(
           'option',
           Html::encode(Yii::t('app-region', $next->name)),
           [
@@ -64,7 +62,8 @@ $this->registerJs(sprintf(
             ),
             'selected' => $next->key === $input->region,
           ]
-        )
+        ),
+        $regions,
       )) . "\n" ?>
     </select>
 <?php if (!$input->region) { ?>
