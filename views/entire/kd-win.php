@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\actions\entire\KDWinAction;
+use app\actions\entire\kdWin\RuleKDWin;
 use app\assets\EntireKDWinAsset;
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
@@ -26,7 +27,7 @@ use yii\web\View;
  * @var View $this
  * @var array<string, array<string, string>|string> $weapons
  * @var array<string, string> $maps
- * @var stdClass[] $rules
+ * @var list<RuleKDWin> $rules
  */
 
 TypeHelper::instanceOf($this->context, Controller::class)->layout = 'main';
