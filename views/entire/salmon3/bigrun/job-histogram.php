@@ -12,6 +12,7 @@ use app\assets\ChartJsAsset;
 use app\assets\ColorSchemeAsset;
 use app\assets\JqueryEasyChartjsAsset;
 use app\assets\RatioAsset;
+use app\components\helpers\TypeHelper;
 use app\models\StatBigrunDistribJobAbstract3;
 use yii\helpers\Html;
 use yii\helpers\Json;
@@ -76,11 +77,15 @@ $makeWaveDistributionData = function (
   int $failedWave,
   string $prefix,
 ) use ($makeDistributionData): ?array {
+  $jobs = TypeHelper::intOrNull($abstract->getAttribute($prefix . '_jobs'));
+  $average = TypeHelper::floatOrNull($abstract->getAttribute($prefix . '_average'));
+  $stddev = TypeHelper::floatOrNull($abstract->getAttribute($prefix . '_stddev'));
   if (
-    $abstract->{$prefix . '_jobs'} >= 10 &&
-    $abstract->{$prefix . '_average'} !== null &&
-    $abstract->{$prefix . '_stddev'} !== null &&
-    $abstract->{$prefix . '_stddev'} > 0 &&
+    $jobs !== null &&
+    $jobs >= 10 &&
+    $average !== null &&
+    $stddev !== null &&
+    $stddev > 0 &&
     $abstract->histogram_width !== null
   ) {
     $color = $failedWave > 3
@@ -91,9 +96,9 @@ $makeWaveDistributionData = function (
       'borderColor' => [ $color ],
       'borderWidth' => $failedWave > 3 ? 2 : 1,
       'data' => $makeDistributionData(
-        average: $abstract->{$prefix . '_average'},
-        stddev: $abstract->{$prefix . '_stddev'},
-        samples: $abstract->{$prefix . '_jobs'},
+        average: $average,
+        stddev: $stddev,
+        samples: $jobs,
         dataStep: $abstract->histogram_width,
       ),
       'label' => $failedWave > 3
