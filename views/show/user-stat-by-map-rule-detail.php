@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\userStatByMapRuleDetail\MapName;
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
@@ -14,6 +15,7 @@ use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserDetailedStatsCell;
+use app\components\widgets\userDetailedStatsCell\CellData;
 use app\models\BattleFilterForm;
 use app\models\User;
 use yii\helpers\Html;
@@ -24,8 +26,8 @@ use yii\web\View;
  * @var BattleFilterForm $filter
  * @var User $user
  * @var View $this
- * @var array<string, array<string, stdClass>> $data
- * @var array<string, stdClass> $mapNames
+ * @var array<string, array<string, CellData>> $data
+ * @var array<string, MapName> $mapNames
  * @var array<string, string> $ruleNames
  */
 

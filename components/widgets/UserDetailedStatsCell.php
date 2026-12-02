@@ -14,7 +14,7 @@ use Yii;
 use app\assets\AutoTooltipAsset;
 use app\assets\UserDetailedStatsCellAsset;
 use app\components\i18n\Formatter;
-use stdClass;
+use app\components\widgets\userDetailedStatsCell\CellData;
 use yii\base\Widget;
 use yii\helpers\Html;
 
@@ -28,7 +28,7 @@ use function vsprintf;
 class UserDetailedStatsCell extends Widget
 {
     public ?string $rule = null;
-    public stdClass $data;
+    public CellData $data;
     private Formatter $f;
 
     #[Override]
@@ -130,7 +130,7 @@ class UserDetailedStatsCell extends Widget
                     Html::tag(
                         'span',
                         Html::encode($this->f->asDecimal(
-                            $this->data->kill_sum / $this->data->battles_kd,
+                            $this->data->kill_sum_kd / $this->data->battles_kd,
                             2,
                         )),
                         ['class' => 'positive'],
@@ -152,7 +152,7 @@ class UserDetailedStatsCell extends Widget
                     Html::tag(
                         'span',
                         Html::encode($this->f->asDecimal(
-                            $this->data->death_sum / $this->data->battles_kd,
+                            $this->data->death_sum_kd / $this->data->battles_kd,
                             2,
                         )),
                         ['class' => 'negative'],
@@ -239,7 +239,7 @@ class UserDetailedStatsCell extends Widget
         return Html::tag(
             'span',
             Html::encode(
-                $this->f->asDecimal($this->data->kill_sum * 60 / $this->data->time_sum, 2),
+                $this->f->asDecimal($this->data->kill_sum_time * 60 / $this->data->time_sum, 2),
             ),
             ['class' => 'positive'],
         );
@@ -262,7 +262,7 @@ class UserDetailedStatsCell extends Widget
         return Html::tag(
             'span',
             Html::encode(
-                $this->f->asDecimal($this->data->death_sum * 60 / $this->data->time_sum, 2),
+                $this->f->asDecimal($this->data->death_sum_time * 60 / $this->data->time_sum, 2),
             ),
             ['class' => 'negative'],
         );
