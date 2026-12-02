@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\PasskeyAsset;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\User;
 use app\models\UserPasskey;
@@ -52,9 +53,11 @@ $this->registerJs(sprintf(
 // The last passkey cannot be deleted while the password is disabled
 $isLastRequired = !$user->canDeletePasskey();
 
-$transportsOf = function (UserPasskey $p): array {
+$transportsOf = static function (UserPasskey $p): array {
     $v = $p->transports->getValue();
-    return is_array($v) ? $v : [];
+    return is_array($v)
+        ? array_map(static fn (mixed $transport): string => TypeHelper::stringOrEmpty($transport), $v)
+        : [];
 };
 ?>
 <div class="container">
