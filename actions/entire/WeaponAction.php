@@ -194,16 +194,15 @@ final class WeaponAction extends Action
                 "{{{$table}}}.[[weapon_id]]" => $this->weapon?->id,
             ])
             ->groupBy("{{{$table}}}.[[map_id]]");
-        return (function ($rows) {
-            $tmp = [];
-            foreach ($rows as $row) {
-                $tmp[$row['map']] = [
-                    'battle' => (int)$row['battle'],
-                    'win' => (int)$row['win'],
-                ];
-            }
-            return $tmp;
-        })($query->createCommand()->queryAll());
+        $results = [];
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $results[TypeHelper::string($row['map'])] = [
+                'battle' => TypeHelper::int($row['battle']),
+                'win' => TypeHelper::int($row['win']),
+            ];
+        }
+
+        return $results;
     }
 
     /**
@@ -235,14 +234,23 @@ final class WeaponAction extends Action
             ->groupBy('isoyear, isoweek')
             ->having(['>', 'SUM([[battles]])', 0])
             ->orderBy('isoyear, isoweek');
-        return array_values(array_map(
-            fn (array $row): array => [
-                'date' => date('Y-m-d', TypeHelper::int(strtotime(sprintf('%04d-W%02d', $row['isoyear'], $row['isoweek'])))),
-                'battles' => (int)$row['all_battles'],
-                'use_pct' => $row['battles'] / $row['all_battles'] * 100,
-                'win_pct' => $row['battles'] > 0 ? $row['wins'] / $row['battles'] * 100 : 0,
-            ],
-            $query->createCommand()->queryAll(),
-        ));
+        $results = [];
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $allBattles = TypeHelper::int($row['all_battles']);
+            $battles = TypeHelper::int($row['battles']);
+            $wins = TypeHelper::int($row['wins']);
+            $results[] = [
+                'date' => date('Y-m-d', TypeHelper::int(strtotime(sprintf(
+                    '%04d-W%02d',
+                    TypeHelper::int($row['isoyear']),
+                    TypeHelper::int($row['isoweek']),
+                )))),
+                'battles' => $allBattles,
+                'use_pct' => $battles / $allBattles * 100,
+                'win_pct' => $battles > 0 ? $wins / $battles * 100 : 0,
+            ];
+        }
+
+        return $results;
     }
 }

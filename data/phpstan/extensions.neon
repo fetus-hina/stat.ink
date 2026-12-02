@@ -4,6 +4,8 @@ parameters:
     - stubs/Cache.stub
     - stubs/CacheInterface.stub
     - stubs/Connection.stub
+    - stubs/Query.stub
+    - stubs/Command.stub
 
 services:
   -

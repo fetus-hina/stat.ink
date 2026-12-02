@@ -1,0 +1,27 @@
+<?php
+
+namespace yii\db;
+
+// Types the rows of all() and one() as the arrays of the columns by their names.
+//
+// Yii documents them only as array. The project fetches the rows of Query with the default
+// fetch mode, PDO::FETCH_ASSOC. ActiveQuery documents its own results and is not affected.
+// The class has no PHPDoc here because it would replace that of the real class.
+class Query
+{
+    /**
+     * @param Connection|null $db
+     * @return array<array<string, mixed>>
+     */
+    public function all($db = null)
+    {
+    }
+
+    /**
+     * @param Connection|null $db
+     * @return array<string, mixed>|false
+     */
+    public function one($db = null)
+    {
+    }
+}

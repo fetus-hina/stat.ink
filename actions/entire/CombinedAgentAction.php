@@ -95,10 +95,11 @@ final class CombinedAgentAction extends Action
 
         $ret = [];
         foreach ($query->all() as $a) {
-            $ret[$a['date']] = [
-                'date' => $a['date'],
-                'battle' => (int)$a['battle_count'],
-                'user' => (int)$a['user_count'],
+            $date = TypeHelper::string($a['date']);
+            $ret[$date] = [
+                'date' => $date,
+                'battle' => TypeHelper::int($a['battle_count']),
+                'user' => TypeHelper::int($a['user_count']),
             ];
         }
 

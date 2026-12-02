@@ -10,6 +10,7 @@ namespace app\actions\downloadStats;
 use Generator;
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\web\CsvResponseFormatter;
 use app\models\Charset;
 use yii\db\Query;
@@ -85,37 +86,40 @@ class WeaponRuleMapAction extends BaseAction
             'map' => $this->getMaps(),
         ];
 
-        return (function ($rows) use ($dict) {
-            // header
-            yield [
-                '# weapon(key)',
-                'weapon(name)',
-                'mode(key)',
-                'mode(name)',
-                'stage(key)',
-                'stage(name)',
-                'battles',
-                'win',
-                'win rate',
-                // 'avg kill',
-                // 'avg death',
-            ];
+        // header
+        yield [
+            '# weapon(key)',
+            'weapon(name)',
+            'mode(key)',
+            'mode(name)',
+            'stage(key)',
+            'stage(name)',
+            'battles',
+            'win',
+            'win rate',
+            // 'avg kill',
+            // 'avg death',
+        ];
 
-            foreach ($rows as $row) {
-                yield [
-                    $row['weapon'],
-                    $dict['weapon'][$row['weapon']] ?? '',
-                    $row['rule'],
-                    $dict['rule'][$row['rule']] ?? '',
-                    $row['map'],
-                    $dict['map'][$row['map']] ?? '',
-                    (string)(int)$row['battle'],
-                    (string)(int)$row['win'],
-                    sprintf('%.6f', (int)$row['win'] / (int)$row['battle']),
-                    // sprintf('%.4f', (int)$row['kill'] / (int)$row['battle']),
-                    // sprintf('%.4f', (int)$row['death'] / (int)$row['battle']),
-                ];
-            }
-        })($query->createCommand()->queryAll());
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $weapon = TypeHelper::string($row['weapon']);
+            $rule = TypeHelper::string($row['rule']);
+            $map = TypeHelper::string($row['map']);
+            $battles = TypeHelper::int($row['battle']);
+            $wins = TypeHelper::int($row['win']);
+            yield [
+                $weapon,
+                $dict['weapon'][$weapon] ?? '',
+                $rule,
+                $dict['rule'][$rule] ?? '',
+                $map,
+                $dict['map'][$map] ?? '',
+                (string)$battles,
+                (string)$wins,
+                sprintf('%.6f', $wins / $battles),
+                // sprintf('%.4f', (int)$row['kill'] / (int)$row['battle']),
+                // sprintf('%.4f', (int)$row['death'] / (int)$row['battle']),
+            ];
+        }
     }
 }

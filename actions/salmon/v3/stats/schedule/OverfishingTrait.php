@@ -194,6 +194,15 @@ trait OverfishingTrait
                 'tide_id' => SORT_ASC,
             ]);
 
-        return $select->createCommand($db)->queryAll();
+        $results = [];
+        foreach ($select->createCommand($db)->queryAll() as $row) {
+            $results[] = [
+                'event_id' => TypeHelper::int($row['event_id']),
+                'tide_id' => TypeHelper::int($row['tide_id']),
+                'golden_eggs' => TypeHelper::int($row['golden_eggs']),
+            ];
+        }
+
+        return $results;
     }
 }

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\salmon\v3\stats\schedule;
 
+use app\components\helpers\TypeHelper;
 use app\models\SalmonSchedule3;
 use app\models\User;
 use yii\db\Connection;
@@ -28,7 +29,7 @@ trait PlayerTrait
     private function getPlayerStats(Connection $db, User $user, ?SalmonSchedule3 $schedule): array
     {
         $waves = $schedule?->is_eggstra_work ? 5 : 3;
-        return new Query()
+        $rows = new Query()
             ->select([
                 'name' => '{{%salmon_player3}}.[[name]]',
                 'number' => '{{%salmon_player3}}.[[number]]',
@@ -102,5 +103,42 @@ trait PlayerTrait
             ])
             ->limit(200)
             ->all($db);
+
+        $results = [];
+        foreach ($rows as $row) {
+            $results[] = self::toPlayerStats($row);
+        }
+
+        return $results;
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @return PlayerStats
+     */
+    private static function toPlayerStats(array $row): array
+    {
+        return [
+            'name' => TypeHelper::string($row['name']),
+            'number' => TypeHelper::string($row['number']),
+            'jobs' => TypeHelper::int($row['jobs']),
+            'cleared' => TypeHelper::int($row['cleared']),
+            // The sum is null when no wave is known; the view divides it, where null counted as 0
+            'waves' => TypeHelper::intOrNull($row['waves']) ?? 0,
+            'max_danger_rate' => TypeHelper::numericOrNull($row['max_danger_rate']),
+            'clear_danger_rate' => TypeHelper::numericOrNull($row['clear_danger_rate']),
+            'total_golden_result' => TypeHelper::intOrNull($row['total_golden_result']),
+            'avg_golden_result' => TypeHelper::numericOrNull($row['avg_golden_result']),
+            'max_golden_result' => TypeHelper::numericOrNull($row['max_golden_result']),
+            'total_golden' => TypeHelper::intOrNull($row['total_golden']),
+            'avg_golden' => TypeHelper::numericOrNull($row['avg_golden']),
+            'max_golden' => TypeHelper::intOrNull($row['max_golden']),
+            'total_rescue' => TypeHelper::intOrNull($row['total_rescue']),
+            'avg_rescue' => TypeHelper::numericOrNull($row['avg_rescue']),
+            'total_rescued' => TypeHelper::intOrNull($row['total_rescued']),
+            'avg_rescued' => TypeHelper::numericOrNull($row['avg_rescued']),
+            'total_boss' => TypeHelper::intOrNull($row['total_boss']),
+            'avg_boss' => TypeHelper::numericOrNull($row['avg_boss']),
+        ];
     }
 }
