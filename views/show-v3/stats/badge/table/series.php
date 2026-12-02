@@ -56,12 +56,17 @@ $items = [
 
 // reorder $items for display
 if ($order === BadgeAction::ORDER_NUMBER) {
-  $countOf = fn (array $item): int => array_sum([
-    TypeHelper::intOrNull(ArrayHelper::getValue($badgeSeriesWins, [$item['lobby'], 'count'], 0)) ?? 0,
-    TypeHelper::intOrNull(ArrayHelper::getValue($badgeAdjust, "series-{$item['lobby']}", 0)) ?? 0,
-  ]);
+  $counts = [];
+  foreach ($items as $i => $item) {
+    $counts[$i] = array_sum([
+      TypeHelper::intOrNull(ArrayHelper::getValue($badgeSeriesWins, [$item['lobby'], 'count'], 0)) ?? 0,
+      TypeHelper::intOrNull(ArrayHelper::getValue($badgeAdjust, "series-{$item['lobby']}", 0)) ?? 0,
+    ]);
+  }
 
-  usort($items, fn (array $a, array $b): int => $countOf($b) <=> $countOf($a));
+  $sortedKeys = array_keys($items);
+  usort($sortedKeys, static fn (int $a, int $b): int => $counts[$b] <=> $counts[$a]);
+  $items = array_map(static fn (int $i): array => $items[$i], $sortedKeys);
 }
 
 echo $this->render('includes/group-header', ['label' => Yii::t('app-show-v3', 'Series Wins')]);

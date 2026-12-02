@@ -82,23 +82,32 @@ if (!$allPlayers) {
   return;
 }
 
-$filterPlayers = function (array $players, bool $ourTeam, int $team): array {
-  return ArrayHelper::sort(
-    array_filter(
-      $players,
-      fn (BattlePlayer3|BattleTricolorPlayer3 $p): bool => match (true) {
-        $p instanceof BattlePlayer3 => $p->is_our_team === $ourTeam,
-        $p instanceof BattleTricolorPlayer3 => $p->team === $team,
-      },
-    ),
-    function (BattlePlayer3|BattleTricolorPlayer3 $a, BattlePlayer3|BattleTricolorPlayer3 $b): int {
-      return ($a->rank_in_team ?: 5) <=> ($b->rank_in_team ?: 5)
-        ?: ($b->kill ?: -1) <=> ($a->kill ?: -1)
-        ?: ($b->kill_or_assist ?: -1) <=> ($a->kill_or_assist ?: -1)
-        ?: ($b->inked ?: -1) <=> ($a->inked ?: -1)
-        ?: $a->id <=> $b->id;
-    },
+$filterPlayers = static function (array $players, bool $ourTeam, int $team): array {
+  $filtered = [];
+  foreach ($players as $p) {
+    if ($p instanceof BattlePlayer3) {
+      if ($p->is_our_team === $ourTeam) {
+        $filtered[] = $p;
+      }
+    } elseif ($p instanceof BattleTricolorPlayer3) {
+      if ($p->team === $team) {
+        $filtered[] = $p;
+      }
+    } else {
+      throw new LogicException('Unexpected player');
+    }
+  }
+
+  usort(
+    $filtered,
+    static fn (BattlePlayer3|BattleTricolorPlayer3 $a, BattlePlayer3|BattleTricolorPlayer3 $b): int => ($a->rank_in_team ?: 5) <=> ($b->rank_in_team ?: 5)
+      ?: ($b->kill ?: -1) <=> ($a->kill ?: -1)
+      ?: ($b->kill_or_assist ?: -1) <=> ($a->kill_or_assist ?: -1)
+      ?: ($b->inked ?: -1) <=> ($a->inked ?: -1)
+      ?: $a->id <=> $b->id,
   );
+
+  return $filtered;
 };
 
 $abilities = ArrayHelper::map(

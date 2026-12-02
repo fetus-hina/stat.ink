@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use yii\data\BaseDataProvider;
 use yii\grid\GridView;
 use yii\web\View;
@@ -16,13 +17,12 @@ use yii\web\View;
  * @var View $this
  */
 
-$columns = array_map(
-  function (array $config): array {
-    unset($config['-label']);
-    return $config;
-  },
-  require __DIR__ . '/list-options/columns.php',
-);
+$columns = [];
+foreach (TypeHelper::array(require __DIR__ . '/list-options/columns.php') as $config) {
+  $config = TypeHelper::array($config);
+  unset($config['-label']);
+  $columns[] = $config;
+}
 
 echo GridView::widget([
   'beforeRow' => require __DIR__  . '/list-options/before-row.php',

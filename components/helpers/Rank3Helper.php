@@ -9,12 +9,16 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use Yii;
+use app\models\Rank3;
+
 use function array_search;
 use function is_int;
 use function max;
+use function vsprintf;
 
 /**
- * Converts Splatoon 3 ranks to numbers for charts
+ * Converts Splatoon 3 ranks to numbers for charts, and to their names
  *
  * C- = 0, C = 1, ..., S = 9, S+0 = 10, S+1 = 11, ...
  */
@@ -42,6 +46,27 @@ final class Rank3Helper
         return $index === self::S_PLUS
             ? self::S_PLUS + max(0, (int)$sPlus)
             : $index;
+    }
+
+    /**
+     * Returns the translated name of a rank, with the number for S+
+     *
+     * @param int|null $sPlus the number of S+ (ignored for the other ranks)
+     */
+    public static function toName(?Rank3 $rank, ?int $sPlus): ?string
+    {
+        if (!$rank) {
+            return null;
+        }
+
+        if ($rank->key === 's+' && $sPlus !== null) {
+            return vsprintf('%s %d', [
+                Yii::t('app-rank3', $rank->name),
+                $sPlus,
+            ]);
+        }
+
+        return Yii::t('app-rank3', $rank->name);
     }
 
     public static function toLabel(int $number): ?string
