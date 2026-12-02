@@ -122,8 +122,9 @@ class SalmonUserInfo extends Widget
             'nullDisplay' => Yii::t('app', 'N/A'),
         ]);
         $stats = $this->getUserStats();
-        $avg = fn ($value, int $decimal = 1): string => $fmt->asDecimal(
-            $stats->work_count > 0 ? $value / $stats->work_count : null,
+        // A total that is null counts as 0, as it did
+        $avg = static fn (?int $value, int $decimal = 1): string => $fmt->asDecimal(
+            $stats->work_count > 0 ? ($value ?? 0) / $stats->work_count : null,
             $decimal,
         );
         $data = [

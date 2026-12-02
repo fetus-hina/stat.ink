@@ -28,6 +28,7 @@ use yii\helpers\Html;
 use yii\i18n\Formatter as BaseFormatter;
 use yii\web\View;
 
+use function array_column;
 use function array_filter;
 use function array_map;
 use function array_reduce;
@@ -260,17 +261,17 @@ final class SalmonWaves extends Widget
             'tr',
             implode('', [
                 Html::tag('th', Html::encode(Yii::t('app-salmon2', 'Hazard Level'))),
-                implode('', ArrayHelper::getColumn(
-                    $waves,
-                    fn (array $wave): string => Html::tag(
+                implode('', array_map(
+                    static fn (?string $danger): string => Html::tag(
                         'td',
-                        $wave['danger'] === null
+                        $danger === null
                             ? ''
                             : Html::encode(
-                                Yii::$app->formatter->asPercent((int)$wave['danger'] / 100, 0),
+                                Yii::$app->formatter->asPercent((int)$danger / 100, 0),
                             ),
                         ['class' => 'text-center'],
                     ),
+                    array_column($waves, 'danger'),
                 )),
             ]),
         );
@@ -285,27 +286,28 @@ final class SalmonWaves extends Widget
             'tr',
             implode('', [
                 Html::tag('th', Html::encode(Yii::t('app-salmon-event2', 'Event'))),
-                implode('', ArrayHelper::getColumn(
-                    $waves,
-                    function (array $wave): string {
-                        if ($wave['king']) {
+                implode('', array_map(
+                    static function (?SalmonEvent3 $event, ?SalmonKing3 $king): string {
+                        if ($king) {
                             return Html::tag(
                                 'td',
-                                Html::encode(Yii::t('app-salmon-boss3', $wave['king']->name)),
+                                Html::encode(Yii::t('app-salmon-boss3', $king->name)),
                                 ['class' => 'text-center'],
                             );
                         }
 
-                        if ($wave['event']) {
+                        if ($event) {
                             return Html::tag(
                                 'td',
-                                Html::encode(Yii::t('app-salmon-event3', $wave['event']->name)),
+                                Html::encode(Yii::t('app-salmon-event3', $event->name)),
                                 ['class' => 'text-center'],
                             );
                         }
 
                         return Html::tag('td', Html::encode('-'), ['class' => 'text-center']);
                     },
+                    array_column($waves, 'event'),
+                    array_column($waves, 'king'),
                 )),
                 $isEggstraWork ? '' : Html::tag('td', ''),
             ]),
@@ -321,53 +323,52 @@ final class SalmonWaves extends Widget
             'tr',
             implode('', [
                 Html::tag('th', Html::encode(Yii::t('app-salmon-tide2', 'Water Level'))),
-                implode('', ArrayHelper::getColumn(
-                    $waves,
-                    fn (array $wave): string => Html::tag(
+                implode('', array_map(
+                    fn (?SalmonWaterLevel2 $tide): string => Html::tag(
                         'td',
-                        ArrayHelper::getValue(
-                            $wave,
-                            function (array $wave): string {
-                                $tide = $wave['tide'];
-                                if (!$tide) {
-                                    return Html::encode('-');
-                                }
-
-                                switch ($tide->key) {
-                                    case 'low':
-                                        return Progress::widget([
-                                            'barOptions' => ['class' => 'progress-bar-info'],
-                                            'label' => Yii::t('app-salmon-tide2', $tide->name),
-                                            'options' => ['class' => 'm-0'],
-                                            'percent' => 100.0 / 3.0,
-                                        ]);
-
-                                    case 'normal':
-                                        return Progress::widget([
-                                            'barOptions' => ['class' => 'progress-bar-success'],
-                                            'label' => Yii::t('app-salmon-tide2', $tide->name),
-                                            'options' => ['class' => 'm-0'],
-                                            'percent' => 200.0 / 3.0,
-                                        ]);
-
-                                    case 'high':
-                                        return Progress::widget([
-                                            'barOptions' => ['class' => 'progress-bar-danger'],
-                                            'label' => Yii::t('app-salmon-tide2', $tide->name),
-                                            'options' => ['class' => 'm-0'],
-                                            'percent' => 100.0,
-                                        ]);
-                                }
-
-                                return Html::encode('-');
-                            },
-                        ),
+                        $this->renderTideCell($tide),
                         ['class' => 'text-center'],
                     ),
+                    array_column($waves, 'tide'),
                 )),
                 $isEggstraWork ? '' : Html::tag('td', ''),
             ]),
         );
+    }
+
+    private function renderTideCell(?SalmonWaterLevel2 $tide): string
+    {
+        if (!$tide) {
+            return Html::encode('-');
+        }
+
+        switch ($tide->key) {
+            case 'low':
+                return Progress::widget([
+                    'barOptions' => ['class' => 'progress-bar-info'],
+                    'label' => Yii::t('app-salmon-tide2', $tide->name),
+                    'options' => ['class' => 'm-0'],
+                    'percent' => 100.0 / 3.0,
+                ]);
+
+            case 'normal':
+                return Progress::widget([
+                    'barOptions' => ['class' => 'progress-bar-success'],
+                    'label' => Yii::t('app-salmon-tide2', $tide->name),
+                    'options' => ['class' => 'm-0'],
+                    'percent' => 200.0 / 3.0,
+                ]);
+
+            case 'high':
+                return Progress::widget([
+                    'barOptions' => ['class' => 'progress-bar-danger'],
+                    'label' => Yii::t('app-salmon-tide2', $tide->name),
+                    'options' => ['class' => 'm-0'],
+                    'percent' => 100.0,
+                ]);
+        }
+
+        return Html::encode('-');
     }
 
     /**
@@ -386,11 +387,8 @@ final class SalmonWaves extends Widget
                         Html::encode(Yii::t('app-salmon2', 'Quota')),
                     ]),
                 ),
-                implode('', ArrayHelper::getColumn(
-                    $waves,
-                    function (array $wave) use ($isEggstraWork): string {
-                        $quota = $wave['quota'];
-                        $deliv = $wave['deliv'];
+                implode('', array_map(
+                    function (?int $quota, ?int $deliv) use ($isEggstraWork): string {
                         if ($quota !== null && $deliv !== null && $quota > 0 && $deliv >= 0) {
                             return Html::tag(
                                 'td',
@@ -440,6 +438,8 @@ final class SalmonWaves extends Widget
 
                         return Html::tag('td', Html::encode('-'), ['class' => 'text-center']);
                     },
+                    array_column($waves, 'quota'),
+                    array_column($waves, 'deliv'),
                 )),
                 $isEggstraWork
                     ? ''
@@ -518,24 +518,13 @@ final class SalmonWaves extends Widget
             'tr',
             implode('', [
                 Html::tag('th', Html::encode(Yii::t('app-results', 'Specials'))),
-                implode('', ArrayHelper::getColumn(
-                    $waves,
-                    fn (array $wave): string => Html::tag(
+                implode('', array_map(
+                    fn (array $specials): string => Html::tag(
                         'td',
-                        ArrayHelper::getValue(
-                            $wave,
-                            fn (array $wave): string => implode('', ArrayHelper::getColumn(
-                                $wave['specials'],
-                                fn (SalmonSpecialUse3 $info): string => implode(' ', [
-                                    str_repeat(
-                                        Icon::s3Special($info->special) . ' ',
-                                        $info->count,
-                                    ),
-                                ]),
-                            )),
-                        ),
+                        $this->renderSpecialsCell($specials),
                         ['class' => 'text-center'],
                     ),
+                    array_column($waves, 'specials'),
                 )),
                 $isEggstraWork ? '' : Html::tag('td', ''),
             ]),
@@ -587,5 +576,21 @@ final class SalmonWaves extends Widget
                 )
                 : [],
         ];
+    }
+
+    /**
+     * @param SalmonSpecialUse3[] $specials
+     */
+    private function renderSpecialsCell(array $specials): string
+    {
+        return implode('', ArrayHelper::getColumn(
+            $specials,
+            fn (SalmonSpecialUse3 $info): string => implode(' ', [
+                str_repeat(
+                    Icon::s3Special($info->special) . ' ',
+                    $info->count,
+                ),
+            ]),
+        ));
     }
 }

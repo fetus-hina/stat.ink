@@ -31,7 +31,7 @@ final class SalmonUserInfo3 extends SalmonUserInfo
         ]);
 
         $stats = $this->getUserStats();
-        $avg = fn ($value, int $decimal = 1): string => $fmt->asDecimal(
+        $avg = static fn (?int $value, int $decimal = 1): string => $fmt->asDecimal(
             $value !== null && $stats->agg_jobs > 0 ? $value / $stats->agg_jobs : null,
             $decimal,
         );

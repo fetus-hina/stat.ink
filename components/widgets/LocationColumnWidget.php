@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets;
 
 use GeoIp2\Model\City;
+use GeoIp2\Record\AbstractNamedRecord;
 use Override;
 use Throwable;
 use Yii;
@@ -126,7 +127,7 @@ class LocationColumnWidget extends Widget
 
     protected function renderLocationText(City $city): ?string
     {
-        $get = function ($obj): ?string {
+        $get = function (?AbstractNamedRecord $obj): ?string {
             if (!$obj) {
                 return null;
             }

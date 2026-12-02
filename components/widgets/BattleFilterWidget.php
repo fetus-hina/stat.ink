@@ -27,6 +27,7 @@ use app\models\Weapon;
 use app\models\WeaponType;
 use yii\base\Widget;
 use yii\bootstrap\ActiveForm;
+use yii\db\ActiveQuery;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -333,7 +334,7 @@ final class BattleFilterWidget extends Widget
     {
         $groups = RankGroup::find()
             ->with([
-                'ranks' => fn ($q) => $q->orderBy('[[id]] DESC'),
+                'ranks' => static fn (ActiveQuery $q): ActiveQuery => $q->orderBy('[[id]] DESC'),
             ])
             ->orderBy('[[id]] DESC')
             ->all();

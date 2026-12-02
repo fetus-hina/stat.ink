@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Closure;
 use Override;
 use Yii;
 use app\assets\PermalinkDialogAsset;
@@ -18,7 +19,6 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 
 use function implode;
-use function is_callable;
 use function lcfirst;
 use function pathinfo;
 use function preg_match;
@@ -124,7 +124,7 @@ final class SnsWidget extends Widget
             function (array $match) use ($replace): string {
                 if (isset($replace[$match[1]])) {
                     $value = $replace[$match[1]];
-                    return (string)(is_callable($value) ? $value() : $value);
+                    return (string)($value instanceof Closure ? $value() : $value);
                 }
 
                 return $match[0];

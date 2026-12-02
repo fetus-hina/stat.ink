@@ -21,9 +21,7 @@ use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\helpers\Url;
 
-use function array_filter;
 use function array_map;
-use function array_reduce;
 use function count;
 use function filter_var;
 use function implode;
@@ -56,27 +54,23 @@ class LeaguePowerHistory extends Widget
             return '';
         }
 
-        $max = array_reduce(
-            array_filter(
-                $history,
-                fn (Battle2 $item): bool => filter_var($item->league_point, FILTER_VALIDATE_FLOAT) !== false,
-            ),
-            function (?array $carry, Battle2 $item): ?array {
-                $oldValue = $carry[0] ?? 0.0;
-                if ($oldValue < (float)$item->league_point) {
-                    return [
-                        (float)$item->league_point,
-                        Url::to(['show-v2/battle',
-                            'screen_name' => $this->user->screen_name,
-                            'battle' => $item->id,
-                        ]),
-                    ];
-                }
+        // The highest power and the URL of its battle
+        $max = null;
+        foreach ($history as $item) {
+            if (filter_var($item->league_point, FILTER_VALIDATE_FLOAT) === false) {
+                continue;
+            }
 
-                return $carry;
-            },
-            null,
-        );
+            if (($max[0] ?? 0.0) < (float)$item->league_point) {
+                $max = [
+                    (float)$item->league_point,
+                    Url::to(['show-v2/battle',
+                        'screen_name' => $this->user->screen_name,
+                        'battle' => $item->id,
+                    ]),
+                ];
+            }
+        }
         if ($max === null) {
             return '';
         }
@@ -90,15 +84,14 @@ class LeaguePowerHistory extends Widget
             implode(',', [
                 Json::encode('#' . $this->id . '-legends'),
                 Json::encode([
-                    'highestCurrent' => $max
-                        ? Html::a(
-                            Html::encode(vsprintf('%s: %s', [
-                                Yii::t('app', 'Highest (current period)'),
-                                Yii::$app->formatter->asPower($max[0]),
-                            ])),
-                            $max[1],
-                        )
-                        : Html::encode(Yii::t('app', 'Highest (current period)')),
+                    // $max is not null here (see above)
+                    'highestCurrent' => Html::a(
+                        Html::encode(vsprintf('%s: %s', [
+                            Yii::t('app', 'Highest (current period)'),
+                            Yii::$app->formatter->asPower($max[0]),
+                        ])),
+                        $max[1],
+                    ),
                     'highestEver' => $maxEver
                         ? Html::a(
                             Html::encode(vsprintf('%s: %s', [

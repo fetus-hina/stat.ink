@@ -77,7 +77,7 @@ final class Label extends Widget
             $class = trim(preg_replace(
                 '/\s+/',
                 ' ',
-                (string)$class . " label label-{$this->color}",
+                TypeHelper::stringOrEmpty($class) . " label label-{$this->color}",
             ) ?? throw new RuntimeException(preg_last_error_msg()));
         }
         $options['class'] = $class;

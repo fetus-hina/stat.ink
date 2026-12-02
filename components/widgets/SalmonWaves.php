@@ -12,6 +12,7 @@ namespace app\components\widgets;
 use Override;
 use Yii;
 use app\assets\SalmonWavesAsset;
+use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\models\Salmon2;
 use app\models\SalmonWave2;
@@ -322,7 +323,7 @@ final class SalmonWaves extends Widget
                         $value = call_user_func($value, $wave, $i + 1, $this);
                     }
                     if ($value !== null) {
-                        $total += $value;
+                        $total += TypeHelper::numericOrNull($value);
                     }
                 }
                 return $this->formatter->format(

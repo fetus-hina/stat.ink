@@ -60,7 +60,11 @@ class MiniinfoData extends Widget
         'class' => 'user-number text-right auto-tooltip',
     ];
     /**
-     * @var \yii\i18n\Formatter|class-string|array{class: class-string, ...}|null
+     * The config uses the class key. __class? is listed only so that the type matches the parameter
+     * of Yii::createObject(), which also accepts it; without it, the unsealed shape would allow any
+     * value for __class.
+     *
+     * @var \yii\i18n\Formatter|class-string|array{class: class-string, __class?: class-string, ...}|null
      */
     public $formatter;
 

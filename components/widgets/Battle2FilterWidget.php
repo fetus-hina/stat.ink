@@ -303,11 +303,10 @@ class Battle2FilterWidget extends Widget
                 $groupLabel = $categoryName !== $typeName
                     ? sprintf('%s » %s', $categoryName, $typeName)
                     : $typeName;
-                $weapons = ArrayHelper::map(
-                    $type->weapons, // already filtered (see "with" above)
-                    'key',
-                    fn (Weapon2 $weapon): string => Yii::t('app-weapon2', $weapon->name),
-                );
+                $weapons = [];
+                foreach ($type->weapons as $weapon) { // already filtered (see "with" above)
+                    $weapons[$weapon->key] = Yii::t('app-weapon2', $weapon->name);
+                }
                 if ($weapons) {
                     uasort($weapons, strnatcasecmp(...));
                     $ret[$groupLabel] = count($weapons) > 1
@@ -400,7 +399,7 @@ class Battle2FilterWidget extends Widget
     {
         $groups = RankGroup2::find()
             ->with([
-                'ranks' => fn ($q) => $q->orderBy('[[id]] DESC'),
+                'ranks' => static fn (ActiveQuery $q): ActiveQuery => $q->orderBy('[[id]] DESC'),
             ])
             ->orderBy('[[id]] DESC')
             ->all();
