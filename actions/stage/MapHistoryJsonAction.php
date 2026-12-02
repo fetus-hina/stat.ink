@@ -9,6 +9,7 @@ namespace app\actions\stage;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Map;
 use app\models\PeriodMap;
 use app\models\Rule;
@@ -57,7 +58,8 @@ class MapHistoryJsonAction extends BaseAction
             ->orderBy('date ASC');
         $ret = [];
         foreach ($query->all() as $row) {
-            $ret[$row['date']] = (int)$row['count'];
+            $row = TypeHelper::array($row);
+            $ret[TypeHelper::string($row['date'])] = TypeHelper::int($row['count']);
         }
         return $ret;
     }

@@ -33,12 +33,13 @@ final readonly class History
      * Builds the latest periods, newest first
      *
      * Pass one period more than $count to give the interval of the oldest one returned.
+     * Without $count, every period is returned.
      *
      * @param int[] $periods
-     * @param positive-int $count
+     * @param positive-int|null $count
      * @return list<self>
      */
-    public static function latest(array $periods, int $count): array
+    public static function latest(array $periods, ?int $count = null): array
     {
         rsort($periods);
 

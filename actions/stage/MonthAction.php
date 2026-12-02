@@ -12,6 +12,8 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Override;
 use Yii;
+use app\actions\stage\month\MapCount;
+use app\actions\stage\month\RuleMaps;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
@@ -20,15 +22,13 @@ use app\models\GameMode;
 use app\models\Map;
 use app\models\PeriodMap;
 use app\models\Rule;
-use stdClass;
 use yii\db\Query;
 use yii\helpers\Url;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
-use function array_filter;
 use function array_map;
-use function array_shift;
+use function array_values;
 use function date;
 use function is_string;
 use function mktime;
@@ -74,22 +74,7 @@ class MonthAction extends BaseAction
         $this->year = (int)$year;
         $this->month = (int)$month;
 
-        $this->periodS = BattleHelper::calcPeriod(
-            new DateTimeImmutable()
-                ->setTimezone(new DateTimeZone('Etc/GMT-6'))
-                ->setTime(0, 0, 0)
-                ->setDate($this->year, $this->month, 1)
-                ->getTimestamp(),
-        );
-        $this->periodE = BattleHelper::calcPeriod(
-            new DateTimeImmutable()
-                ->setTimezone(new DateTimeZone('Etc/GMT-6'))
-                ->setTime(0, 0, 0)
-                ->setDate($this->year, $this->month, 1)
-                ->add(new DateInterval('P1M')) // + 1 month
-                ->sub(new DateInterval('PT1S')) // - 1 second
-                ->getTimestamp(),
-        );
+        [$this->periodS, $this->periodE] = self::periodRange($this->year, $this->month);
         // }}}
     }
 
@@ -108,40 +93,32 @@ class MonthAction extends BaseAction
     }
 
     /**
-     * @return stdClass[]
+     * @return list<RuleMaps>
      */
     public function buildData(): array
     {
         $raiiTimeZone = self::setTimeZoneToFavorable();
         try {
-            $rules = $this->getRules();
             $maps = $this->getMaps();
             $counts = $this->getCountData();
-            $data = [];
-            foreach ($rules as $rule) {
-                $data[] = (function () use ($rule, $maps, $counts) {
-                    $ret = (object)[
-                        'rule' => $rule,
-                        'maps' => array_map(
-                            function ($map) use ($rule, $counts) {
-                                $counts_ = array_filter($counts, fn ($_) => $_['rule_id'] == $rule->id && $_['map_id'] == $map->id);
-                                return (object)[
-                                    'map' => $map,
-                                    'count' => $counts_ ? (TypeHelper::intOrNull(array_shift($counts_)['count']) ?? 0) : 0,
-                                ];
-                            },
-                            $maps,
-                        ),
-                    ];
-                    usort($ret->maps, fn ($a, $b) => $b->count <=> $a->count
+            return array_map(
+                static function (Rule $rule) use ($maps, $counts): RuleMaps {
+                    $list = array_map(
+                        static fn (Map $map): MapCount => new MapCount($map, $counts[$rule->id][$map->id] ?? 0),
+                        array_values($maps),
+                    );
+                    usort(
+                        $list,
+                        static fn (MapCount $a, MapCount $b): int => $b->count <=> $a->count
                             ?: strnatcasecmp(
                                 Yii::t('app-map', $a->map->name),
                                 Yii::t('app-map', $b->map->name),
-                            ));
-                    return $ret;
-                })();
-            }
-            return $data;
+                            ),
+                    );
+                    return new RuleMaps($rule, $list);
+                },
+                $this->getRules(),
+            );
         } finally {
             unset($raiiTimeZone);
         }
@@ -168,7 +145,7 @@ class MonthAction extends BaseAction
     }
 
     /**
-     * @return Rule[]
+     * @return list<Rule>
      */
     public function getRules(): array
     {
@@ -189,7 +166,7 @@ class MonthAction extends BaseAction
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return array<int, array<int, int>> The counts indexed by the rule ID and the stage ID
      */
     public function getCountData(): array
     {
@@ -203,7 +180,12 @@ class MonthAction extends BaseAction
             ->from('period_map')
             ->where(['between', '{{period_map}}.[[period]]', $this->periodS, $this->periodE])
             ->groupBy(['{{period_map}}.[[rule_id]]', '{{period_map}}.[[map_id]]']);
-        return $query->all();
+        $ret = [];
+        foreach ($query->all() as $row) {
+            $row = TypeHelper::array($row);
+            $ret[TypeHelper::int($row['rule_id'])][TypeHelper::int($row['map_id'])] = TypeHelper::int($row['count']);
+        }
+        return $ret;
         // }}}
     }
 
@@ -227,6 +209,28 @@ class MonthAction extends BaseAction
             ? Url::to(['stage/month', 'year' => $y, 'month' => $m])
             : null;
         // }}}
+    }
+
+    /**
+     * Returns the first and the last periods of the month in UTC+6, the time zone that the page counts in
+     *
+     * @return array{int, int}
+     */
+    public static function periodRange(int $year, int $month): array
+    {
+        $first = new DateTimeImmutable()
+            ->setTimezone(new DateTimeZone('Etc/GMT-6'))
+            ->setTime(0, 0, 0)
+            ->setDate($year, $month, 1);
+        return [
+            BattleHelper::calcPeriod($first->getTimestamp()),
+            BattleHelper::calcPeriod(
+                $first
+                    ->add(new DateInterval('P1M')) // + 1 month
+                    ->sub(new DateInterval('PT1S')) // - 1 second
+                    ->getTimestamp(),
+            ),
+        ];
     }
 
     private static function hasStageData(int $periodS, int $periodE): bool
@@ -267,10 +271,9 @@ class MonthAction extends BaseAction
             return false;
         }
 
-        // データ持ってないかも
-        $periodS = BattleHelper::calcPeriod(TypeHelper::int(mktime(0, 0, 0, $month, 1, $year)));
-        $periodE = BattleHelper::calcPeriod(TypeHelper::int(mktime(0, 0, -1, $month + 1, 1, $year)));
-        return (bool)self::hasStageData($periodS, $periodE);
+        // データ持ってないかも (集計と同じ範囲で調べる)
+        [$periodS, $periodE] = self::periodRange($year, $month);
+        return self::hasStageData($periodS, $periodE);
         // }}}
     }
 

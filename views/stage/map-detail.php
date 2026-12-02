@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\stage\map\History;
 use app\components\helpers\DateTimeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
@@ -24,7 +25,7 @@ use yii\web\View;
  * @var array<string, string> $maps
  * @var array<string, string> $rules
  * @var StatWeaponMapTrend[] $weapons
- * @var stdClass[] $history
+ * @var list<History> $history
  */
 
 $formatter = Yii::$app->formatter;
