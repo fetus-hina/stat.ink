@@ -14,7 +14,7 @@ use Iterator;
 use Override;
 use Yii;
 use app\components\helpers\GitHelper;
-use app\components\helpers\TypeHelper;
+use app\components\helpers\I18n as I18nHelper;
 use app\models\Language;
 use yii\console\Controller;
 
@@ -127,21 +127,6 @@ final class I18nController extends Controller
         }
     }
 
-    /**
-     * Returns the messages of a message file, by the source messages
-     *
-     * @return array<string, string>
-     */
-    private static function loadMessages(string $path): array
-    {
-        $messages = [];
-        foreach (TypeHelper::array(include $path) as $key => $value) {
-            $messages[(string)$key] = TypeHelper::string($value);
-        }
-
-        return $messages;
-    }
-
     private function createTranslateFile(string $inPath, string $outPath): bool
     {
         if (!file_exists(dirname($outPath))) {
@@ -149,8 +134,8 @@ final class I18nController extends Controller
         }
 
         $changed = false;
-        $inData = self::loadMessages($inPath);
-        $current = file_exists($outPath) ? self::loadMessages($outPath) : [];
+        $inData = I18nHelper::loadTranslateTable($inPath);
+        $current = file_exists($outPath) ? I18nHelper::loadTranslateTable($outPath) : [];
         foreach (array_keys($inData) as $enText) {
             if (!isset($current[$enText])) {
                 $current[$enText] = '';

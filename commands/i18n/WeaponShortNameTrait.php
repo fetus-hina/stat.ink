@@ -13,6 +13,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Yii;
 use app\components\helpers\GitHelper;
+use app\components\helpers\I18n as I18nHelper;
 use app\models\Language;
 use app\models\SalmonMainWeapon2;
 use app\models\SalmonWeapon3;
@@ -152,7 +153,7 @@ trait WeaponShortNameTrait
 
         $data = [];
         if (file_exists($path)) {
-            $data = require $path;
+            $data = I18nHelper::loadTranslateTable($path);
         }
 
         // remove empty data

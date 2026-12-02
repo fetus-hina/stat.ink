@@ -208,7 +208,6 @@ class Splatoon2InkI18nController extends Controller
             Weapon2::find()
                 ->andWhere(['not', ['splatnet' => null]])
                 ->orderBy(['splatnet' => SORT_ASC])
-                ->asArray()
                 ->all(),
             'splatnet',
             'name',
@@ -240,7 +239,6 @@ class Splatoon2InkI18nController extends Controller
             Map2::find()
                 ->andWhere(['not', ['splatnet' => null]])
                 ->orderBy(['splatnet' => SORT_ASC])
-                ->asArray()
                 ->all(),
             'splatnet',
             'name',
@@ -286,7 +284,6 @@ class Splatoon2InkI18nController extends Controller
                     ['type_id' => $type->id],
                 ])
                 ->orderBy(['splatnet' => SORT_ASC])
-                ->asArray()
                 ->all(),
             'splatnet',
             'name',
@@ -347,7 +344,7 @@ class Splatoon2InkI18nController extends Controller
         fprintf(STDERR, "Checking translations (%s, %s)\n", $fileName, $locale);
 
         $filePath = Yii::getAlias('@app/messages') . "/{$shortLocale}/{$fileName}.php";
-        $currentData = require $filePath;
+        $currentData = I18nHelper::loadTranslateTable($filePath);
         // A locale without the data changes nothing, as the names are looked up one by one
         $decoded = Json::decode(TypeHelper::string(file_get_contents($cachePath)));
         $splatNetData = is_array($decoded) ? ArrayHelper::getValue($decoded, $jsonKey) : null;

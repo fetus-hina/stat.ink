@@ -12,6 +12,7 @@ namespace app\components\helpers;
 use DateTimeImmutable;
 use DateTimeZone;
 use RuntimeException;
+use TypeError;
 use Yii;
 use app\models\Language;
 use yii\helpers\Html;
@@ -60,6 +61,22 @@ class I18n
             );
         }
         return implode("\n", $ret) . "\n";
+    }
+
+    /**
+     * Loads a message file, which returns the translations by the source messages
+     *
+     * @return array<string, string>
+     * @throws TypeError if the file does not return an array of strings
+     */
+    public static function loadTranslateTable(string $filePath): array
+    {
+        $table = [];
+        foreach (TypeHelper::array(include $filePath) as $key => $value) {
+            $table[(string)$key] = TypeHelper::string($value);
+        }
+
+        return $table;
     }
 
     /**

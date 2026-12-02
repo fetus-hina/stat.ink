@@ -7,6 +7,7 @@
 
 namespace app\commands\i18n;
 
+use app\components\helpers\I18n as I18nHelper;
 use app\models\Gear2;
 
 use function array_filter;
@@ -35,7 +36,7 @@ trait GearNameTrait
         ]);
 
         $this->stderr('[JapaneseGear2] Updating ' . $path . "\n");
-        $data = require $path;
+        $data = I18nHelper::loadTranslateTable($path);
 
         // remove empty data
         $data = array_filter(
