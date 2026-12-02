@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\Spl2WeaponAsset;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\FA;
 use app\components\widgets\SnsWidget;
@@ -57,7 +58,7 @@ $kdCell = function (StatWeapon2Tier $model, string $column): string {
         'class' => 'auto-tooltip',
       ]),
       Yii::$app->formatter->asDecimal($model->{"avg_{$column}"}, 2),
-      Yii::$app->formatter->asDecimal($model->{"stderr_{$column}"} * 2, 2),
+      Yii::$app->formatter->asDecimal((TypeHelper::floatOrNull($model->getAttribute("stderr_{$column}")) ?? 0.0) * 2, 2),
     ]),
     vsprintf('%s=%s', [
       Html::tag('span', Html::encode('Med'), [

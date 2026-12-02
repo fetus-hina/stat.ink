@@ -11,6 +11,7 @@ namespace app\actions\entire;
 
 use Override;
 use Yii;
+use app\actions\entire\kdWin\RuleKDWin;
 use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\GameMode;
@@ -18,7 +19,6 @@ use app\models\Map;
 use app\models\Rule;
 use app\models\StatWeaponKDWinRate;
 use app\models\WeaponType;
-use stdClass;
 use yii\db\Query;
 use yii\web\ViewAction as BaseAction;
 
@@ -50,13 +50,13 @@ class KDWinAction extends BaseAction
         foreach ($modes as $mode) {
             $tmpData = [];
             foreach ($mode->rules as $rule) {
-                $tmpData[] = (object)[
-                    'key' => $rule->key,
-                    'name' => Yii::t('app-rule', $rule->name),
-                    'data' => $this->makeData($rule, $filter),
-                ];
+                $tmpData[] = new RuleKDWin(
+                    key: $rule->key,
+                    name: Yii::t('app-rule', $rule->name),
+                    data: $this->makeData($rule, $filter),
+                );
             }
-            usort($tmpData, fn (stdClass $a, stdClass $b): int => strcmp($a->name, $b->name));
+            usort($tmpData, static fn (RuleKDWin $a, RuleKDWin $b): int => strcmp($a->name, $b->name));
             $data = array_merge($data, $tmpData);
         }
 
