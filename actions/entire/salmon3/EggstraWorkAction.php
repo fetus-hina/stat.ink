@@ -204,7 +204,11 @@ final class EggstraWorkAction extends Action
         assert(abs($z5 - $z20) > 0.000001);
         assert(abs($z5) > 0.000001);
 
-        $nd = new NormalDistribution((float)$stats['average'], (float)$stats['stddev']);
+        // AVG() and STDDEV_SAMP() are null without enough rows, which count as 0 as they did
+        $nd = new NormalDistribution(
+            (float)TypeHelper::numericOrNull($stats['average']),
+            (float)TypeHelper::numericOrNull($stats['stddev']),
+        );
 
         // 第一回はこの数字で正しくなるらしい
         // var_dump(

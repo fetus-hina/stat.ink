@@ -323,7 +323,7 @@ final class WeaponsUseAction extends Action
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return array<array<string, mixed>>
      */
     protected function queryData(WeaponCompareForm $form): array
     {

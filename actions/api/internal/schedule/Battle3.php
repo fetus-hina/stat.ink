@@ -77,7 +77,7 @@ trait Battle3
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return array<array<string, mixed>>
      */
     private function getBattleSchedules3(int $period, Lobby3 $lobby): array
     {
