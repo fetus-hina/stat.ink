@@ -156,13 +156,13 @@ final class OgpProfile3Action extends Action
             }
         }
 
-        // The sums are null without the rows, which count as 0 as they did
-        $seconds = TypeHelper::intOrNull($data['seconds']) ?? 0;
+        // The sums are null without the rows, which are cast to 0 as they were
+        $seconds = (int)TypeHelper::numericOrNull($data['seconds']);
         return [
-            'battles' => TypeHelper::intOrNull($data['battles']) ?? 0,
-            'wins' => TypeHelper::intOrNull($data['wins']) ?? 0,
-            'kills' => $seconds > 0 ? (TypeHelper::intOrNull($data['kills']) ?? 0) / ($seconds / 60.0) : null,
-            'deaths' => $seconds > 0 ? (TypeHelper::intOrNull($data['deaths']) ?? 0) / ($seconds / 60.0) : null,
+            'battles' => (int)TypeHelper::numericOrNull($data['battles']),
+            'wins' => (int)TypeHelper::numericOrNull($data['wins']),
+            'kills' => $seconds > 0 ? (int)TypeHelper::numericOrNull($data['kills']) / ($seconds / 60.0) : null,
+            'deaths' => $seconds > 0 ? (int)TypeHelper::numericOrNull($data['deaths']) / ($seconds / 60.0) : null,
             'peak_rank' => $peakRank,
         ];
     }

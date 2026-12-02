@@ -185,6 +185,7 @@ trait OverfishingTrait
                 '{{%salmon3}}.[[user_id]]' => (int)$user->id,
             ])
             ->andWhere('{{%salmon_wave3}}.[[golden_delivered]] IS NOT NULL')
+            ->andWhere('{{%salmon_wave3}}.[[tide_id]] IS NOT NULL')
             ->groupBy([
                 $eventId,
                 '{{%salmon_wave3}}.[[tide_id]]',

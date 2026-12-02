@@ -124,7 +124,7 @@ trait PlayerTrait
             'jobs' => TypeHelper::int($row['jobs']),
             'cleared' => TypeHelper::int($row['cleared']),
             // The sum is null when no wave is known; the view divides it, where null counted as 0
-            'waves' => TypeHelper::intOrNull($row['waves']) ?? 0,
+            'waves' => (int)TypeHelper::numericOrNull($row['waves']),
             'max_danger_rate' => TypeHelper::numericOrNull($row['max_danger_rate']),
             'clear_danger_rate' => TypeHelper::numericOrNull($row['clear_danger_rate']),
             'total_golden_result' => TypeHelper::intOrNull($row['total_golden_result']),

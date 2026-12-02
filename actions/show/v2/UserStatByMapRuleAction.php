@@ -129,10 +129,10 @@ class UserStatByMapRuleAction extends BaseAction
             $ruleKey = TypeHelper::stringOrEmpty($row['rule_key']);
             $result = $row['result'] === 'win' ? 'win' : 'lose';
             $count = TypeHelper::int($row['count']);
-            // The sums are null without the kills and deaths, which count as 0 as they did
-            $kill = TypeHelper::intOrNull($row['total_kill']) ?? 0;
-            $death = TypeHelper::intOrNull($row['total_death']) ?? 0;
-            $kdBattle = TypeHelper::intOrNull($row['have_kill_death']) ?? 0;
+            // The sums are null without the kills and deaths, which are cast to 0 as they were
+            $kill = (int)TypeHelper::numericOrNull($row['total_kill']);
+            $death = (int)TypeHelper::numericOrNull($row['total_death']);
+            $kdBattle = (int)TypeHelper::numericOrNull($row['have_kill_death']);
 
             $cell = $ret[$mapKey][$ruleKey] ?? $empty;
             $cell[$result] = $count;
