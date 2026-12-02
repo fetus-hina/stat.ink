@@ -54,7 +54,7 @@ class Spl2GearAbilitiesSummaryWidget extends Widget
             'div',
             GridView::widget([
                 'dataProvider' => Yii::createObject([
-                    '__class' => ArrayDataProvider::class,
+                    'class' => ArrayDataProvider::class,
                     'allModels' => $this->summary,
                     'pagination' => false,
                     'sort' => false,
