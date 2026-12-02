@@ -12,6 +12,7 @@ use app\assets\BattleListGroupHeaderAsset;
 use app\assets\Spl2WeaponAsset;
 use app\components\grid\KillRatioColumn;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\battleSummarizer\BattleSummary;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Battle2FilterWidget;
 use app\components\widgets\EmbedVideo;
@@ -36,7 +37,7 @@ use yii\widgets\ListView;
  * @var Battle2FilterForm $filter
  * @var User $user
  * @var View $this
- * @var stdClass $summary
+ * @var BattleSummary $summary
  * @var string $permLink
  */
 

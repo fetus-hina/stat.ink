@@ -13,13 +13,13 @@ use app\components\helpers\BattleSummarizer;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\battleSummarizer\BattleSummary;
 use app\models\Battle;
 use app\models\BattleFilterForm;
 use app\models\BattleImageType;
 use app\models\SplatoonVersion;
 use app\models\Timezone;
 use app\models\Weapon;
-use stdClass;
 use yii\db\ActiveQuery;
 
 use function date;
@@ -36,7 +36,7 @@ use function trim;
 /**
  * @extends ActiveQuery<Battle>
  *
- * @property-read stdClass $summary
+ * @property-read BattleSummary $summary
  */
 class BattleQuery extends ActiveQuery
 {
@@ -281,7 +281,7 @@ class BattleQuery extends ActiveQuery
         return $this;
     }
 
-    public function getSummary(): stdClass
+    public function getSummary(): BattleSummary
     {
         return BattleSummarizer::getSummary($this);
     }

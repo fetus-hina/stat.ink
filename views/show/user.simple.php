@@ -5,6 +5,7 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+use app\components\helpers\battleSummarizer\BattleSummary;
 use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\Icon;
@@ -24,7 +25,7 @@ use yii\widgets\ListView;
  * @var BattleFilterForm $filter
  * @var User $user
  * @var View $this
- * @var stdClass $summary
+ * @var BattleSummary $summary
  * @var string $permLink
  */
 

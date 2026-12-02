@@ -15,7 +15,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Yii;
 use app\components\helpers\DateTimeHelper;
-use stdClass;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
 use function implode;
@@ -23,7 +23,7 @@ use function sprintf;
 
 trait Splatoon3
 {
-    public static function getSummary3(Query $oldQuery): stdClass
+    public static function getSummary3(Query $oldQuery): BattleSummary
     {
         $db = Yii::$app->db;
         $now = new DateTimeImmutable()
@@ -234,6 +234,6 @@ trait Splatoon3
             'max_inked' => 'MAX({{battle3}}.[[inked]])',
             'stddev_inked' => 'stddev_pop({{battle3}}.[[inked]])',
         ]);
-        return (object)$query->createCommand()->queryOne();
+        return BattleSummary::fromRow(TypeHelper::array($query->createCommand()->queryOne()));
     }
 }

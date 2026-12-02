@@ -17,7 +17,6 @@ use Yii;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Rule2;
-use stdClass;
 use yii\db\Query;
 
 use function implode;
@@ -25,7 +24,7 @@ use function sprintf;
 
 trait Splatoon2
 {
-    public static function getSummary2(Query $oldQuery): stdClass
+    public static function getSummary2(Query $oldQuery): BattleSummary
     {
         $db = Yii::$app->db;
         $turfWarId = TypeHelper::instanceOf(Rule2::findOne(['key' => 'nawabari']), Rule2::class)->id;
@@ -272,6 +271,6 @@ trait Splatoon2
             'max_inked' => "MAX({$inked})",
             'stddev_inked' => "stddev_pop({$inked})",
         ]);
-        return (object)$query->createCommand()->queryOne();
+        return BattleSummary::fromRow(TypeHelper::array($query->createCommand()->queryOne()));
     }
 }

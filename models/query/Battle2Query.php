@@ -18,6 +18,7 @@ use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\BattleSummarizer;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\battleSummarizer\BattleSummary;
 use app\models\Battle2;
 use app\models\Battle2FilterForm;
 use app\models\Map2;
@@ -28,7 +29,6 @@ use app\models\Timezone;
 use app\models\User;
 use app\models\Weapon2;
 use app\models\WeaponType2;
-use stdClass;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 
@@ -44,7 +44,7 @@ use function substr;
 
 /**
  * @extends ActiveQuery<Battle2>
- * @property-read stdClass $summary
+ * @property-read BattleSummary $summary
  */
 final class Battle2Query extends ActiveQuery
 {
@@ -416,7 +416,7 @@ final class Battle2Query extends ActiveQuery
         return $this;
     }
 
-    public function getSummary(): stdClass
+    public function getSummary(): BattleSummary
     {
         return BattleSummarizer::getSummary2($this);
     }
