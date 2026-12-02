@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\helpers;
 
 use yii\base\Component;
+use yii\db\BaseActiveRecord;
 
 use function filter_var;
 use function preg_match;
@@ -57,6 +58,6 @@ class ApiInputFormatter extends Component
         } else {
             $model = $class::findOne([$keyColumn => $value]);
         }
-        return $model ? $model->id : null;
+        return $model instanceof BaseActiveRecord ? TypeHelper::intOrNull($model->getAttribute('id')) : null;
     }
 }

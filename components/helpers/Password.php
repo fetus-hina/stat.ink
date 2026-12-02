@@ -58,6 +58,7 @@ class Password
     {
         // Hashing takes as long as verifying, so the hash is cached to avoid
         // doubling the time of the first verification in a request
+        /** @var string|null $hash */
         static $hash = null;
         return $hash ??= TypeHelper::string(
             Yii::$app->cache->getOrSet(

@@ -48,7 +48,7 @@ class WeaponShortener extends Component
     }
 
     /**
-     * @return array<string, string>
+     * @return array<array-key, string>
      */
     protected function setupDictionary(): array
     {
@@ -74,8 +74,8 @@ class WeaponShortener extends Component
         foreach ($paths as $path) {
             if (file_exists($path)) {
                 $list = array_merge($list, array_filter(
-                    include($path),
-                    fn (string $value): bool => trim((string)$value) !== '',
+                    I18n::loadTranslateTable($path),
+                    static fn (string $value): bool => trim($value) !== '',
                 ));
             }
         }
