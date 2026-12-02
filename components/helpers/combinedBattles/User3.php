@@ -20,7 +20,10 @@ use yii\db\ActiveQuery;
 use const SORT_DESC;
 
 /**
- * The queries of the recent battles of a user in Splatoon 3
+ * The queries of the recent battles of a user in Splatoon 3, by the time when they were played
+ *
+ * The order and the filter match CombinedBattles::getPlayedAt(): the end (battles) or the start
+ * (jobs), or the creation time if it is not known.
  */
 final class User3
 {
@@ -51,13 +54,17 @@ final class User3
                     ])
                     ->limit($num)
                     ->orderBy([
-                        '{{%battle3}}.[[end_at]]' => SORT_DESC,
+                        'COALESCE({{%battle3}}.[[end_at]], {{%battle3}}.[[created_at]])' => SORT_DESC,
                     ]),
                 'callback' => static function (ActiveQuery $q, ?DateTimeImmutable $t): void {
                     if (!$t) {
                         return;
                     }
-                    $q->andWhere(['>=', '{{battle3}}.[[created_at]]', $t->format(DateTime::ATOM)]);
+                    $q->andWhere([
+                        '>=',
+                        'COALESCE({{%battle3}}.[[end_at]], {{%battle3}}.[[created_at]])',
+                        $t->format(DateTime::ATOM),
+                    ]);
                 },
             ],
             [
@@ -75,13 +82,17 @@ final class User3
                     ])
                     ->limit($num)
                     ->orderBy([
-                        '{{%salmon3}}.[[start_at]]' => SORT_DESC,
+                        'COALESCE({{%salmon3}}.[[start_at]], {{%salmon3}}.[[created_at]])' => SORT_DESC,
                     ]),
                 'callback' => static function (ActiveQuery $q, ?DateTimeImmutable $t): void {
                     if (!$t) {
                         return;
                     }
-                    $q->andWhere(['>=', '{{%salmon3}}.[[created_at]]', $t->format(DateTime::ATOM)]);
+                    $q->andWhere([
+                        '>=',
+                        'COALESCE({{%salmon3}}.[[start_at]], {{%salmon3}}.[[created_at]])',
+                        $t->format(DateTime::ATOM),
+                    ]);
                 },
             ],
         ];
