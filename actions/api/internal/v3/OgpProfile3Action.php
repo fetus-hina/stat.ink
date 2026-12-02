@@ -147,19 +147,22 @@ final class OgpProfile3Action extends Action
                 ->cache(86400)
                 ->one();
             if ($rank) {
-                if ($rank->key === 's+' && $data['peak_s_plus'] !== null) {
-                    $peakRank = sprintf('%s %d', $rank->name, $data['peak_s_plus']);
+                $peakSPlus = TypeHelper::intOrNull($data['peak_s_plus']);
+                if ($rank->key === 's+' && $peakSPlus !== null) {
+                    $peakRank = sprintf('%s %d', $rank->name, $peakSPlus);
                 } else {
                     $peakRank = $rank->name;
                 }
             }
         }
 
+        // The sums are null without the rows, which count as 0 as they did
+        $seconds = TypeHelper::intOrNull($data['seconds']) ?? 0;
         return [
-            'battles' => (int)$data['battles'],
-            'wins' => (int)$data['wins'],
-            'kills' => $data['seconds'] > 0 ? $data['kills'] / ($data['seconds'] / 60.0) : null,
-            'deaths' => $data['seconds'] > 0 ? $data['deaths'] / ($data['seconds'] / 60.0) : null,
+            'battles' => TypeHelper::intOrNull($data['battles']) ?? 0,
+            'wins' => TypeHelper::intOrNull($data['wins']) ?? 0,
+            'kills' => $seconds > 0 ? (TypeHelper::intOrNull($data['kills']) ?? 0) / ($seconds / 60.0) : null,
+            'deaths' => $seconds > 0 ? (TypeHelper::intOrNull($data['deaths']) ?? 0) / ($seconds / 60.0) : null,
             'peak_rank' => $peakRank,
         ];
     }

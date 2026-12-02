@@ -19,7 +19,6 @@ use app\models\InternalActivityForm;
 use app\models\User;
 use yii\base\Action;
 use yii\db\Query;
-use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 
@@ -306,11 +305,17 @@ final class ActivityAction extends Action
     }
 
     /**
-     * @param array<int, array<string, mixed>> $list
-     * @return array<string, mixed>
+     * @param array<mixed> $list The rows of the date and the count
+     * @return array<string, int> The counts by the date
      */
     private function listToMap(array $list): array
     {
-        return ArrayHelper::map($list, 'date', 'count');
+        $map = [];
+        foreach ($list as $row) {
+            $row = TypeHelper::array($row);
+            $map[TypeHelper::string($row['date'])] = TypeHelper::int($row['count']);
+        }
+
+        return $map;
     }
 }
