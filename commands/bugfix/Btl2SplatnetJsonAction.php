@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\commands\bugfix;
 
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\Action;
 use yii\db\Query;
 
@@ -66,13 +67,16 @@ class Btl2SplatnetJsonAction extends Action
             echo date(DATE_ATOM, time()) . " {$count} rows remains ... ";
 
             $db->transaction(function ($db): void {
-                $idList = new Query()
-                    ->select(['id'])
-                    ->from('battle2_splatnet')
-                    ->andWhere(['JSONB_TYPEOF([[json]])' => 'string'])
-                    ->orderBy(['id' => SORT_ASC])
-                    ->limit(2000)
-                    ->column();
+                $idList = array_map(
+                    TypeHelper::int(...),
+                    new Query()
+                        ->select(['id'])
+                        ->from('battle2_splatnet')
+                        ->andWhere(['JSONB_TYPEOF([[json]])' => 'string'])
+                        ->orderBy(['id' => SORT_ASC])
+                        ->limit(2000)
+                        ->column(),
+                );
                 if (!$idList) {
                     return;
                 }
@@ -82,10 +86,8 @@ class Btl2SplatnetJsonAction extends Action
                     'UPDATE {{battle2_splatnet}} ' .
                     'SET [[json]] = ([[json]]->>0)::JSONB ' .
                     "WHERE (JSONB_TYPEOF([[json]]) = 'string') " .
-                    'AND ([[id]] IN (' . implode(', ', array_map(
-                        fn ($id) => (string)$db->quoteValue($id),
-                        $idList,
-                    )) . '))',
+                    // quoteValue() keeps an integer as it is
+                    'AND ([[id]] IN (' . implode(', ', $idList) . '))',
                 )
                     ->execute();
                 echo "commit ...\n";

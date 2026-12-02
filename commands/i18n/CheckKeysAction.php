@@ -124,8 +124,8 @@ final class CheckKeysAction extends Action
             fprintf(
                 STDOUT,
                 "%s:%d: [%s] %s (%s)\n",
-                $m['file'],
-                $m['line'],
+                TypeHelper::string($m['file']),
+                TypeHelper::int($m['line']),
                 $m['category'],
                 $m['message'],
                 $m['reason'],
@@ -284,7 +284,8 @@ final class CheckKeysAction extends Action
             return null;
         }
 
-        $file = $source->fileMap[$category] ?? str_replace('\\', '/', $category) . '.php';
+        $fileMap = $source instanceof PhpMessageSource ? $source->fileMap : [];
+        $file = TypeHelper::stringOrNull($fileMap[$category] ?? null) ?? str_replace('\\', '/', $category) . '.php';
         return $basePath . '/' . self::MASTER_LANGUAGE . '/' . $file;
     }
 }

@@ -126,9 +126,9 @@ class BackupController extends Controller
      */
     private function createDumpCommandLine(string $outPath): array
     {
-        $config = include __DIR__ . '/../config/db.php';
-        $gpg = include __DIR__ . '/../config/backup-gpg.php';
-        $dsn = $this->parseDsn($config['dsn']);
+        $config = TypeHelper::array(include __DIR__ . '/../config/db.php');
+        $gpg = TypeHelper::array(include __DIR__ . '/../config/backup-gpg.php');
+        $dsn = $this->parseDsn(TypeHelper::string($config['dsn']));
         $host = TypeHelper::stringOrNull($dsn['host'] ?? null) ?? '';
         $port = TypeHelper::stringOrNull($dsn['port'] ?? null) ?? '';
         $cmdline = sprintf(
@@ -136,17 +136,17 @@ class BackupController extends Controller
             escapeshellarg('pg_dump'),
             $host !== '' ? '-h ' . escapeshellarg($host) : '',
             $port !== '' ? '-p ' . escapeshellarg($port) : '',
-            escapeshellarg($config['username']),
+            escapeshellarg(TypeHelper::string($config['username'])),
             escapeshellarg(TypeHelper::string($dsn['dbname'] ?? null)),
             escapeshellarg('xz'),
             escapeshellarg('gpg2'),
-            escapeshellarg($gpg['userId']), // recipient (gpg)
+            escapeshellarg(TypeHelper::string($gpg['userId'])), // recipient (gpg)
             escapeshellarg('none'), // compress algo (gpg)
             escapeshellarg('AES256'), // cipher algo (gpg)
             escapeshellarg($outPath),
         );
         $env = [
-            'PGPASSWORD' => $config['password'],
+            'PGPASSWORD' => TypeHelper::string($config['password']),
         ];
         $copies = [
             'CPATH',

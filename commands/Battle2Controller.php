@@ -16,6 +16,7 @@ use app\models\Slack;
 use app\models\User;
 use app\models\UserStat2;
 use yii\console\Controller;
+use yii\db\ActiveQuery;
 use yii\db\Expression as DbExpr;
 use yii\helpers\Console;
 
@@ -94,7 +95,7 @@ class Battle2Controller extends Controller
         $query = Battle2::find()
             ->innerJoinWith('rule', false)
             ->with([
-                'battlePlayers' => function ($query) {
+                'battlePlayers' => static function (ActiveQuery $query): void {
                     $query->andWhere(['and',
                         ['not', ['is_my_team' => null]],
                         ['not', ['point' => null]],

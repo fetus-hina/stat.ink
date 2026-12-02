@@ -146,6 +146,7 @@ class Api2MarkdownController extends Controller
     public function actionWeapon(): int
     {
         // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [
             'maneuver_collabo' => 'manueuver_collabo',
             'maneuver' => 'manueuver',
@@ -213,9 +214,11 @@ class Api2MarkdownController extends Controller
     public function actionStage(): int
     {
         // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [
             'kombu' => 'combu',
         ];
+        /** @var array<string, list<string>> $remarks */
         $remarks = [
         ];
         $maps = Map2::find()->all();
@@ -283,7 +286,9 @@ class Api2MarkdownController extends Controller
     public function actionAbility(): int
     {
         // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [];
+        /** @var array<string, list<string>> $remarks */
         $remarks = [];
         $abilities = Ability2::find()->orderBy(['key' => SORT_ASC])->all();
 
@@ -375,7 +380,9 @@ class Api2MarkdownController extends Controller
     public function actionSalmonTitle(): int
     {
         // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [];
+        /** @var array<string, list<string>> $remarks */
         $remarks = [];
         $titles = SalmonTitle2::find()->orderBy(['id' => SORT_ASC])->all();
 
@@ -425,7 +432,9 @@ class Api2MarkdownController extends Controller
     public function actionSalmonBoss(): int
     {
         // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [];
+        /** @var array<string, list<string>> $remarks */
         $remarks = [];
         $titles = SalmonBoss2::find()->orderBy(['key' => SORT_ASC])->all();
 
@@ -482,7 +491,9 @@ class Api2MarkdownController extends Controller
     public function actionSalmonWaterLevel(): int
     {
         // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [];
+        /** @var array<string, list<string>> $remarks */
         $remarks = [];
         $rows = SalmonWaterLevel2::find()->orderBy(['id' => SORT_ASC])->all();
 
@@ -532,7 +543,9 @@ class Api2MarkdownController extends Controller
     public function actionSalmonEvent(): int
     {
         // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [];
+        /** @var array<string, list<string>> $remarks */
         $remarks = [];
         $rows = SalmonEvent2::find()->orderBy(['id' => SORT_ASC])->all();
 
@@ -582,6 +595,7 @@ class Api2MarkdownController extends Controller
     public function actionSalmonWeapon(): int
     {
         // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [];
         $data = [
             [
@@ -638,6 +652,7 @@ class Api2MarkdownController extends Controller
     public function actionSalmonSpecial(): int
     {
         // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [];
         $data = [
             [
@@ -806,7 +821,7 @@ class Api2MarkdownController extends Controller
             } else {
                 $width += 1;
             }
-            $current = $next;
+            $current = TypeHelper::int($next);
         }
         return $width;
     }

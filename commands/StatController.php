@@ -53,6 +53,7 @@ use app\models\StatWeaponUseCountPerWeek;
 use app\models\StatWeaponVsWeapon;
 use yii\console\Controller;
 use yii\console\ExitCode;
+use yii\db\ActiveQuery;
 use yii\db\Connection;
 use yii\db\Expression;
 use yii\db\Query;
@@ -957,7 +958,7 @@ final class StatController extends Controller
                 'lobby',
                 'mode',
                 'rule',
-                'battlePlayers' => function ($query) {
+                'battlePlayers' => static function (ActiveQuery $query): void {
                     $query->orderBy(null);
                 },
             ])

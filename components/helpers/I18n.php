@@ -12,6 +12,7 @@ namespace app\components\helpers;
 use DateTimeImmutable;
 use DateTimeZone;
 use RuntimeException;
+use TypeError;
 use Yii;
 use app\models\Language;
 use yii\helpers\Html;
@@ -63,12 +64,30 @@ class I18n
     }
 
     /**
-     * @param array<string, string> $data
+     * Loads a message file, which returns the translations by the source messages
+     *
+     * A source message that looks like an integer (such as "1") is an int key, as PHP converts it.
+     *
+     * @return array<array-key, string>
+     * @throws TypeError if the file does not return an array of strings
+     */
+    public static function loadTranslateTable(string $filePath): array
+    {
+        $table = [];
+        foreach (TypeHelper::array(include $filePath) as $key => $value) {
+            $table[$key] = TypeHelper::string($value);
+        }
+
+        return $table;
+    }
+
+    /**
+     * @param array<array-key, string> $data
      */
     public static function createTranslateTableCode(string $filePath, array $data): string
     {
         $localeHandler = self::switchSystemLocale(LC_COLLATE, 'C');
-        uksort($data, strnatcasecmp(...));
+        uksort($data, static fn (int|string $a, int|string $b): int => strnatcasecmp((string)$a, (string)$b));
         unset($localeHandler);
 
         // The author lives in Japan!
@@ -91,7 +110,7 @@ class I18n
         foreach ($data as $englishName => $localName) {
             $php[] = sprintf(
                 "    '%s' => '%s',",
-                self::addslashes($englishName),
+                self::addslashes((string)$englishName),
                 self::addslashes($localName),
             );
         }

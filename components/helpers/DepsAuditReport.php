@@ -58,7 +58,7 @@ final class DepsAuditReport
     ];
 
     /**
-     * @param array<string, mixed> $data parsed output of `composer audit --format=json`
+     * @param array<mixed> $data parsed output of `composer audit --format=json`
      * @return list<Advisory>
      */
     public static function parseComposerAudit(array $data): array
@@ -97,7 +97,7 @@ final class DepsAuditReport
     }
 
     /**
-     * @param array<string, mixed> $data parsed output of `composer audit --format=json`
+     * @param array<mixed> $data parsed output of `composer audit --format=json`
      * @return array<string, ?string> abandoned package name => replacement package (if any)
      */
     public static function parseComposerAbandoned(array $data): array
@@ -122,7 +122,7 @@ final class DepsAuditReport
      * Only actual advisory entries are collected. Entries that are vulnerable merely because
      * one of their dependencies is (`via` is a package name) are skipped to avoid noise.
      *
-     * @param array<string, mixed> $data parsed output of `npm audit --json` (auditReportVersion 2)
+     * @param array<mixed> $data parsed output of `npm audit --json` (auditReportVersion 2)
      * @return list<Advisory>
      */
     public static function parseNpmAudit(array $data): array

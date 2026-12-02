@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\commands;
 
 use Override;
+use app\components\helpers\TypeHelper;
 use yii\base\InvalidConfigException;
 use yii\console\controllers\MigrateController as BaseController;
 
@@ -78,7 +79,7 @@ class MigrateController extends BaseController
                 ));
             }
 
-            $this->templateFile = $this->generatorTemplateFiles[$template];
+            $this->templateFile = TypeHelper::string($this->generatorTemplateFiles[$template]);
         }
 
         return parent::generateMigrationSourceCode($params);

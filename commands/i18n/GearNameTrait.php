@@ -7,6 +7,7 @@
 
 namespace app\commands\i18n;
 
+use app\components\helpers\I18n as I18nHelper;
 use app\models\Gear2;
 
 use function array_filter;
@@ -20,7 +21,6 @@ use function time;
 use function uksort;
 use function vsprintf;
 
-use const ARRAY_FILTER_USE_BOTH;
 use const DIRECTORY_SEPARATOR;
 
 trait GearNameTrait
@@ -35,13 +35,12 @@ trait GearNameTrait
         ]);
 
         $this->stderr('[JapaneseGear2] Updating ' . $path . "\n");
-        $data = require $path;
+        $data = I18nHelper::loadTranslateTable($path);
 
         // remove empty data
         $data = array_filter(
             $data,
-            fn (string $value, string $key): bool => $value !== '',
-            ARRAY_FILTER_USE_BOTH,
+            static fn (string $value): bool => $value !== '',
         );
 
         $changed = false;
@@ -58,7 +57,7 @@ trait GearNameTrait
             return 0;
         }
 
-        uksort($data, fn (string $a, string $b): int => strcmp($a . "'", $b . "'"));
+        uksort($data, static fn (int|string $a, int|string $b): int => strcmp($a . "'", $b . "'"));
 
         $esc = fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
 
@@ -75,7 +74,7 @@ trait GearNameTrait
         $file[] = 'return [';
         foreach ($data as $k => $v) {
             $file[] = vsprintf("    '%s' => '%s',", [
-                $esc($k),
+                $esc((string)$k),
                 $esc($v),
             ]);
         }
