@@ -24,7 +24,6 @@ use app\models\SalmonSpecial2;
 use app\models\User;
 use yii\base\Widget;
 use yii\bootstrap\ActiveForm;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
 use function array_merge;
@@ -98,11 +97,10 @@ class SalmonFilterWidget extends Widget
 
     protected function renderStageField(ActiveForm $form): string
     {
-        $stages = ArrayHelper::map(
-            SalmonMap2::find()->asArray()->all(),
-            'key',
-            fn (array $row): string => Yii::t('app-salmon-map2', $row['name']),
-        );
+        $stages = [];
+        foreach (SalmonMap2::find()->all() as $stage) {
+            $stages[$stage->key] = Yii::t('app-salmon-map2', $stage->name);
+        }
         asort($stages, SORT_STRING);
 
         return $form->field($this->filter, 'stage')
@@ -115,11 +113,10 @@ class SalmonFilterWidget extends Widget
 
     protected function renderSpecialField(ActiveForm $form): string
     {
-        $specials = ArrayHelper::map(
-            SalmonSpecial2::find()->asArray()->all(),
-            'key',
-            fn (array $row): string => Yii::t('app-special2', $row['name']),
-        );
+        $specials = [];
+        foreach (SalmonSpecial2::find()->all() as $special) {
+            $specials[$special->key] = Yii::t('app-special2', $special->name);
+        }
         asort($specials, SORT_STRING);
 
         return $form->field($this->filter, 'special')
@@ -159,11 +156,10 @@ class SalmonFilterWidget extends Widget
 
     protected function renderReasonField(ActiveForm $form): string
     {
-        $reasons = ArrayHelper::map(
-            SalmonFailReason2::find()->orderBy(['id' => SORT_ASC])->asArray()->all(),
-            'key',
-            fn (array $row): string => Yii::t('app-salmon2', $row['name']),
-        );
+        $reasons = [];
+        foreach (SalmonFailReason2::find()->orderBy(['id' => SORT_ASC])->all() as $reason) {
+            $reasons[$reason->key] = Yii::t('app-salmon2', $reason->name);
+        }
 
         return $form->field($this->filter, 'reason')
             ->dropDownList($reasons, [

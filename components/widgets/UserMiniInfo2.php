@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Closure;
+use LogicException;
 use Yii;
 use app\assets\GameModeIconsAsset;
 use app\assets\UserMiniinfoAsset;
@@ -19,6 +21,7 @@ use app\models\UserStat2;
 use yii\base\Widget;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
+use yii\i18n\Formatter;
 use yii\widgets\DetailView;
 
 use function array_any;
@@ -27,6 +30,8 @@ use function array_map;
 use function array_merge;
 use function chr;
 use function implode;
+use function is_array;
+use function is_string;
 use function mb_convert_encoding;
 use function pow;
 use function strtolower;
@@ -406,7 +411,7 @@ class UserMiniInfo2 extends Widget
                 DetailView::widget([
                     'options' => ['tag' => 'div'],
                     'model' => $model,
-                    'template' => function ($attribute, $index, $widget): string {
+                    'template' => static function (array $attribute, int $index, DetailView $widget): string {
                         // {{{
                         $html = Html::tag(
                             'div',
@@ -419,21 +424,7 @@ class UserMiniInfo2 extends Widget
                             ]),
                             ['class' => 'col-4 col-xs-4'],
                         );
-                        $captionOptions = Html::renderTagAttributes(
-                            TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
-                        );
-                        $contentOptions = Html::renderTagAttributes(
-                            TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
-                        );
-                        return strtr($html, [
-                            '{captionOptions}' => $captionOptions,
-                            '{contentOptions}' => $contentOptions,
-                            '{label}' => $attribute['label'],
-                            '{value}' => $widget->formatter->format(
-                                $attribute['value'],
-                                $attribute['format'],
-                            ),
-                        ]);
+                        return self::fillTemplate($html, $attribute, $widget);
                         // }}}
                     },
                     'attributes' => [
@@ -598,7 +589,7 @@ class UserMiniInfo2 extends Widget
             DetailView::widget([
                 'options' => ['tag' => 'div'],
                 'model' => $model,
-                'template' => function ($attribute, $index, $widget): string {
+                'template' => static function (array $attribute, int $index, DetailView $widget): string {
                     // {{{
                     $html = Html::tag(
                         'div',
@@ -610,21 +601,7 @@ class UserMiniInfo2 extends Widget
                         ]),
                         ['class' => 'col-3 col-xs-3'],
                     );
-                    $captionOptions = Html::renderTagAttributes(
-                        TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
-                    );
-                    $contentOptions = Html::renderTagAttributes(
-                        TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
-                    );
-                    return strtr($html, [
-                        '{captionOptions}' => $captionOptions,
-                        '{contentOptions}' => $contentOptions,
-                        '{label}' => $attribute['label'],
-                        '{value}' => $widget->formatter->format(
-                            $attribute['value'],
-                            $attribute['format'],
-                        ),
-                    ]);
+                    return self::fillTemplate($html, $attribute, $widget);
                     // }}}
                 },
                 'attributes' => array_map(
@@ -722,7 +699,7 @@ class UserMiniInfo2 extends Widget
             DetailView::widget([
                 'options' => ['tag' => 'div'],
                 'model' => $model,
-                'template' => function ($attribute, $index, $widget): string {
+                'template' => static function (array $attribute, int $index, DetailView $widget): string {
                     // {{{
                     $html = Html::tag(
                         'div',
@@ -734,21 +711,7 @@ class UserMiniInfo2 extends Widget
                         ]),
                         ['class' => 'col-3 col-xs-3'],
                     );
-                    $captionOptions = Html::renderTagAttributes(
-                        TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
-                    );
-                    $contentOptions = Html::renderTagAttributes(
-                        TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
-                    );
-                    return strtr($html, [
-                        '{captionOptions}' => $captionOptions,
-                        '{contentOptions}' => $contentOptions,
-                        '{label}' => $attribute['label'],
-                        '{value}' => $widget->formatter->format(
-                            $attribute['value'],
-                            $attribute['format'],
-                        ),
-                    ]);
+                    return self::fillTemplate($html, $attribute, $widget);
                     // }}}
                 },
                 'attributes' => array_map(
@@ -985,5 +948,30 @@ class UserMiniInfo2 extends Widget
         }
 
         return $formatted;
+    }
+
+    /**
+     * Fills a template of a DetailView row with the label, the value and the options of an attribute
+     *
+     * @param array<mixed> $attribute
+     */
+    private static function fillTemplate(string $html, array $attribute, DetailView $widget): string
+    {
+        $format = $attribute['format'];
+        if (!is_string($format) && !is_array($format) && !$format instanceof Closure) {
+            throw new LogicException('Unexpected format');
+        }
+
+        return strtr($html, [
+            '{captionOptions}' => Html::renderTagAttributes(
+                TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
+            ),
+            '{contentOptions}' => Html::renderTagAttributes(
+                TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
+            ),
+            '{label}' => TypeHelper::string($attribute['label']),
+            '{value}' => TypeHelper::instanceOf($widget->formatter, Formatter::class)
+                ->format($attribute['value'], $format),
+        ]);
     }
 }

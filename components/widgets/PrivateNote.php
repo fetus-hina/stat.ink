@@ -29,7 +29,11 @@ class PrivateNote extends Widget
 {
     public ?string $text = null;
     /**
-     * @var Formatter|array{class: class-string<Formatter>, ...}|null
+     * The config uses the class key. __class? is listed only so that the type matches the parameter
+     * of Yii::createObject(), which also accepts it; without it, the unsealed shape would allow any
+     * value for __class.
+     *
+     * @var Formatter|array{class: class-string<Formatter>, __class?: class-string<Formatter>, ...}|null
      */
     public $formatter;
 
