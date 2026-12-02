@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\View;
@@ -15,9 +16,9 @@ use yii\web\View;
  * @var View $this
  */
 
-$columns = require __DIR__ . '/../list-options/columns.php';
+$columns = TypeHelper::array(require __DIR__ . '/../list-options/columns.php');
 
-$getClassName = function (array $config): ?string {
+$getClassName = static function (array $config): ?string {
   foreach (['contentOptions', 'headerOptions'] as $k) {
     if (
       isset($config[$k]) &&
@@ -41,14 +42,13 @@ $getClassName = function (array $config): ?string {
   return null;
 };
 
-$getLabel = function (array $config): ?string {
-  if (isset($config['-label'])) {
-    return $config['-label'];
-  }
-  return isset($config['label']) ? $config['label'] : null;
+$getLabel = static function (array $config): ?string {
+  $label = $config['-label'] ?? $config['label'] ?? null;
+  return $label === null ? null : TypeHelper::string($label);
 };
 
 foreach ($columns as $column) {
+  $column = TypeHelper::array($column);
   $class = $getClassName($column);
   if ($class) {
     $label = $getLabel($column);
