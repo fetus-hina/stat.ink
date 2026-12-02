@@ -11,11 +11,11 @@ namespace app\actions\show\v2;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Battle2FilterForm;
 use app\models\Map2;
 use app\models\Rule2;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
@@ -124,14 +124,15 @@ class UserStatByMapRuleAction extends BaseAction
         }
 
         foreach ($query->createCommand()->queryAll() as $row) {
-            $row = (object)$row;
-            $mapKey = (string)$row->map_key;
-            $ruleKey = (string)$row->rule_key;
-            $result = $row->result === 'win' ? 'win' : 'lose';
-            $count = (int)$row->count;
-            $kill = (int)$row->total_kill;
-            $death = (int)$row->total_death;
-            $kdBattle = (int)$row->have_kill_death;
+            $row = TypeHelper::array($row);
+            $mapKey = TypeHelper::stringOrEmpty($row['map_key']);
+            $ruleKey = TypeHelper::stringOrEmpty($row['rule_key']);
+            $result = $row['result'] === 'win' ? 'win' : 'lose';
+            $count = TypeHelper::int($row['count']);
+            // The sums are null without the kills and deaths, which count as 0 as they did
+            $kill = TypeHelper::intOrNull($row['total_kill']) ?? 0;
+            $death = TypeHelper::intOrNull($row['total_death']) ?? 0;
+            $kdBattle = TypeHelper::intOrNull($row['have_kill_death']) ?? 0;
 
             $cell = $ret[$mapKey][$ruleKey] ?? $empty;
             $cell[$result] = $count;
@@ -151,13 +152,15 @@ class UserStatByMapRuleAction extends BaseAction
             }
         }
 
-        $maps2 = ArrayHelper::map($maps, 'key', fn (Map2 $map): string => Yii::t('app-map2', $map->name));
+        $maps2 = [];
+        foreach ($maps as $map) {
+            $maps2[$map->key] = Yii::t('app-map2', $map->name);
+        }
 
-        $rules2 = ArrayHelper::map(
-            $rules,
-            'key',
-            fn (Rule2 $rule): string => Yii::t('app-rule2', $rule->name),
-        );
+        $rules2 = [];
+        foreach ($rules as $rule) {
+            $rules2[$rule->key] = Yii::t('app-rule2', $rule->name);
+        }
 
         return [
             'data' => $ret,

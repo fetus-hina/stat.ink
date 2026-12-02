@@ -9,6 +9,7 @@ namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\User;
 use yii\db\Query;
@@ -76,16 +77,16 @@ class UserStatByMapAction extends BaseAction
 
         $maps = [];
         foreach ($query->createCommand()->queryAll() as $row) {
-            $row = (object)$row;
-            $mapKey = (string)$row->map_key;
+            $row = TypeHelper::array($row);
+            $mapKey = TypeHelper::stringOrEmpty($row['map_key']);
             if (!isset($maps[$mapKey])) {
                 $maps[$mapKey] = [
-                    'name' => Yii::t('app-map', $row->map_name),
+                    'name' => Yii::t('app-map', TypeHelper::string($row['map_name'])),
                     'win' => 0,
                     'lose' => 0,
                 ];
             }
-            $maps[$mapKey][$row->result === 'win' ? 'win' : 'lose'] = (int)$row->count;
+            $maps[$mapKey][$row['result'] === 'win' ? 'win' : 'lose'] = TypeHelper::int($row['count']);
         }
         return $maps;
     }
