@@ -457,7 +457,7 @@ class Battle2FilterForm extends Model
             );
             $values = array_filter(
                 $values,
-                fn (string $_): bool => substr($_, 0, strlen($key) + 1) !== $key . ':',
+                static fn (string $_): bool => substr($_, 0, strlen($key) + 1) !== $key . ':',
             );
             $values[] = $key . ':' . $value;
             $ret[$formKey] = implode(' ', $values);

@@ -171,7 +171,7 @@ trait DropdownListTrait
         // 使いやすい形に加工する
 
         /**
-         * @var array<string, array{group: ActiveRecord, items: ActiveRecord[]}> $groups
+         * @var array<string, array{key: string, group: ActiveRecord, items: ActiveRecord[]}> $groups
          */
         $groups = [];
         foreach ($models as $model) {
@@ -179,6 +179,7 @@ trait DropdownListTrait
             $groupKey = TypeHelper::string($group->getAttribute('key'));
             if (!isset($groups[$groupKey])) {
                 $groups[$groupKey] = [
+                    'key' => $groupKey,
                     'group' => $group,
                     'items' => [],
                 ];
@@ -200,7 +201,7 @@ trait DropdownListTrait
 
             $tmp = [];
             if (count($groupInfo['items']) > 1) {
-                $tmp['@' . TypeHelper::string($group->getAttribute('key'))] = $groupName;
+                $tmp['@' . $groupInfo['key']] = $groupName;
             }
 
             [$items,] = $this->getSimpleDropdown(
