@@ -7,33 +7,38 @@
 
 namespace app\actions\entire\users;
 
+use DateInterval;
+use DateTime;
+use DateTimeImmutable;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\StatEntireSalmon3;
 use yii\db\Connection;
 use yii\db\Query;
 use yii\db\Transaction;
-use yii\helpers\ArrayHelper;
-
-use function array_last;
 
 use const SORT_ASC;
 
 trait Salmon3
 {
     /**
-     * @return array<int, array<string, mixed>>
+     * @return list<array{date: string, job: int, user: int}>
      */
     protected function getPostStatsSalmon3(): array
     {
-        return Yii::$app->db->transaction(
-            function (Connection $db): array {
+        $stats = [];
+        Yii::$app->db->transaction(
+            function (Connection $db) use (&$stats): void {
                 $db->createCommand("SET LOCAL TIMEZONE TO 'Etc/UTC'")->execute();
 
                 $lastSummariedDate = null;
-                if ($stats = $this->getPostStatsSummarizedSalmon3($db)) {
-                    $lastSummariedDate = array_last($stats)->date;
-                } else {
-                    $stats = [];
+                foreach ($this->getPostStatsSummarizedSalmon3($db) as $model) {
+                    $stats[] = [
+                        'date' => $model->date,
+                        'job' => $model->jobs,
+                        'user' => $model->users,
+                    ];
+                    $lastSummariedDate = $model->date;
                 }
 
                 $query = new Query()
@@ -48,28 +53,29 @@ trait Salmon3
                     ->orderBy(['date' => SORT_ASC]);
 
                 if ($lastSummariedDate) {
+                    // The summary has every day up to $lastSummariedDate, so start on the next day
                     $query->andWhere([
                         '>=',
                         '{{%salmon3}}.[[created_at]]',
-                        $lastSummariedDate . 'T00:00:00+00:00',
+                        new DateTimeImmutable($lastSummariedDate . 'T00:00:00+00:00')
+                            ->add(new DateInterval('P1D'))
+                            ->format(DateTime::ATOM),
                     ]);
                 }
 
                 foreach ($query->all($db) as $row) {
-                    $stats[] = $row;
+                    $row = TypeHelper::array($row);
+                    $stats[] = [
+                        'date' => TypeHelper::string($row['date']),
+                        'job' => TypeHelper::int($row['jobs']),
+                        'user' => TypeHelper::int($row['users']),
+                    ];
                 }
-
-                return ArrayHelper::getColumn(
-                    $stats,
-                    fn (StatEntireSalmon3|array $model): array => [
-                        'date' => ArrayHelper::getValue($model, 'date'),
-                        'job' => ArrayHelper::getValue($model, 'jobs'),
-                        'user' => ArrayHelper::getValue($model, 'users'),
-                    ],
-                );
             },
             Transaction::REPEATABLE_READ,
         );
+
+        return $stats;
     }
 
     /**

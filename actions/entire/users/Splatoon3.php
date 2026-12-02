@@ -70,14 +70,18 @@ trait Splatoon3
                     ->orderBy(['date' => SORT_ASC]);
 
                 if ($lastSummariedDate) {
+                    // The summary has every day up to $lastSummariedDate, so start on the next day
                     $query->andWhere([
                         '>=',
                         '{{%battle3}}.[[created_at]]',
-                        $lastSummariedDate . 'T00:00:00+00:00',
+                        new DateTimeImmutable($lastSummariedDate . 'T00:00:00+00:00')
+                            ->add(new DateInterval('P1D'))
+                            ->format(DateTime::ATOM),
                     ]);
                 }
 
                 foreach ($query->all($db) as $row) {
+                    $row = TypeHelper::array($row);
                     $stats[] = [
                         'date' => TypeHelper::string($row['date']),
                         'battle' => TypeHelper::int($row['battles']),

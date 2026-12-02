@@ -12,6 +12,7 @@ use app\actions\entire\users\Salmon3;
 use app\actions\entire\users\Splatoon1;
 use app\actions\entire\users\Splatoon2;
 use app\actions\entire\users\Splatoon3;
+use app\components\helpers\TypeHelper;
 use app\models\Agent;
 use app\models\AgentGroup;
 use app\models\StatAgentUser;
@@ -28,16 +29,6 @@ use function usort;
  * @phpstan-type PostStats array{date: string, battle: int, user: int}
  * @phpstan-type AgentVersionStats array{version: string, battles: int, users: int}
  * @phpstan-type AgentStats array{name: string, battles: int, users: int, versions: list<AgentVersionStats>}
- * @phpstan-type AgentStats1 array{
- *   agent_id: int,
- *   battle: int,
- *   user: int,
- *   agent_name: string,
- *   agent_version: string,
- *   agent_is_old: bool,
- *   agent_prod_url: string,
- *   agent_rev_url: string,
- * }
  */
 class UsersAction extends Action
 {
@@ -90,10 +81,10 @@ class UsersAction extends Action
             ->select(['agent'])
             ->from(StatAgentUser::tableName())
             ->groupBy('agent');
-        $list = array_map(
-            fn ($a) => $a['agent'],
-            $query->createCommand()->queryAll(),
-        );
+        $list = [];
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $list[] = TypeHelper::string(TypeHelper::array($row)['agent']);
+        }
         usort($list, strnatcasecmp(...));
         return $list;
     }

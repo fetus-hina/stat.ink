@@ -21,7 +21,6 @@ use function gmmktime;
 use function implode;
 
 /**
- * @phpstan-import-type AgentStats1 from UsersAction
  * @phpstan-import-type PostStats from UsersAction
  */
 trait Splatoon1
@@ -57,6 +56,7 @@ trait Splatoon1
         }
 
         foreach ($query->createCommand()->queryAll() as $row) {
+            $row = TypeHelper::array($row);
             $stats[] = [
                 'date' => TypeHelper::string($row['date']),
                 'battle' => TypeHelper::int($row['battle_count']),
@@ -78,7 +78,7 @@ trait Splatoon1
     }
 
     /**
-     * @return list<AgentStats1>
+     * @return list<AgentStatsRow>
      */
     protected function getAgentStats(): array
     {
@@ -89,18 +89,18 @@ trait Splatoon1
         ));
         $t = DateTimeHelper::requestTime();
         return array_map(
-            function (array $row) use ($agents, $t): array {
+            static function (array $row) use ($agents, $t): AgentStatsRow {
                 $agent = $agents[$row['agent_id']] ?? null;
-                return [
-                    'agent_id' => $row['agent_id'],
-                    'battle' => $row['battle'],
-                    'user' => $row['user'],
-                    'agent_name' => $agent->name ?? '',
-                    'agent_version' => $agent->version ?? '',
-                    'agent_is_old' => $agent?->getIsOldIkalogAsAtTheTime($t) ?? false,
-                    'agent_prod_url' => $agent->productUrl ?? '',
-                    'agent_rev_url' => $agent->versionUrl ?? '',
-                ];
+                return new AgentStatsRow(
+                    agent_id: $row['agent_id'],
+                    battle: $row['battle'],
+                    user: $row['user'],
+                    agent_name: $agent->name ?? '',
+                    agent_version: $agent->version ?? '',
+                    agent_is_old: $agent?->getIsOldIkalogAsAtTheTime($t) ?? false,
+                    agent_prod_url: $agent->productUrl ?? '',
+                    agent_rev_url: $agent->versionUrl ?? '',
+                );
             },
             $list,
         );
@@ -138,15 +138,16 @@ trait Splatoon1
                 '[[user]] DESC',
                 '[[agent_id]] DESC',
             ]));
-        return array_values(
-            array_map(
-                fn (array $row): array => [
-                    'agent_id' => TypeHelper::int($row['agent_id']),
-                    'battle' => TypeHelper::int($row['battle']),
-                    'user' => TypeHelper::int($row['user']),
-                ],
-                $query->createCommand()->queryAll(),
-            ),
-        );
+        $results = [];
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $row = TypeHelper::array($row);
+            $results[] = [
+                'agent_id' => TypeHelper::int($row['agent_id']),
+                'battle' => TypeHelper::int($row['battle']),
+                'user' => TypeHelper::int($row['user']),
+            ];
+        }
+
+        return $results;
     }
 }
