@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\userStatGachi\UserRankStat;
 use app\assets\InlineListAsset;
 use app\assets\UserStatGachiAsset;
 use app\components\helpers\TypeHelper;
@@ -24,7 +25,7 @@ use yii\web\View;
  * @var array<stdClass> $recentRank
  * @var array<stdClass> $recentWP
  * @var array<string, string> $maps
- * @var stdClass|null $userRankStat
+ * @var UserRankStat|null $userRankStat
  */
 
 TypeHelper::instanceOf($this->context, Controller::class)->layout = 'main';
