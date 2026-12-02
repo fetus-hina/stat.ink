@@ -6,6 +6,7 @@
  */
 
 use ParagonIE\ConstantTime\Base32;
+use app\actions\entire\users\AgentStatsRow;
 use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
 use yii\helpers\Html;
@@ -13,16 +14,7 @@ use yii\web\View;
 
 /**
  * @var View $this
- * @var list<array{
- *   agent_id: int,
- *   battle: int,
- *   user: int,
- *   agent_name: string,
- *   agent_version: string,
- *   agent_is_old: bool,
- *   agent_prod_url: string,
- *   agent_rev_url: string,
- * }> $agents
+ * @var list<AgentStatsRow> $agents
  * @var string[] $agentNames
  * @var string[] $combineds
  */
@@ -95,15 +87,15 @@ use yii\web\View;
     [
       'label' => Yii::t('app', 'User Agent'),
       'format' => 'raw',
-      'value' => function (array $model) : string {
+      'value' => static function (AgentStatsRow $model): string {
         return sprintf(
           '%s / %s',
-          $model['agent_prod_url']
-            ? Html::a(Html::encode($model['agent_name']), $model['agent_prod_url'])
-            : Html::encode($model['agent_name']),
-          $model['agent_rev_url']
-            ? Html::a(Html::encode($model['agent_version']), $model['agent_rev_url'])
-            : Html::encode($model['agent_version'])
+          $model->agent_prod_url
+            ? Html::a(Html::encode($model->agent_name), $model->agent_prod_url)
+            : Html::encode($model->agent_name),
+          $model->agent_rev_url
+            ? Html::a(Html::encode($model->agent_version), $model->agent_rev_url)
+            : Html::encode($model->agent_version)
         );
       },
     ],

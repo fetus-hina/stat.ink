@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\users\AgentStatsRow;
 use app\components\helpers\OgpHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
@@ -22,20 +23,11 @@ use yii\web\View;
 
 /**
  * @var View $this
- * @var list<array{
- *   agent_id: int,
- *   battle: int,
- *   user: int,
- *   agent_name: string,
- *   agent_version: string,
- *   agent_is_old: bool,
- *   agent_prod_url: string,
- *   agent_rev_url: string,
- * }> $agents
+ * @var list<AgentStatsRow> $agents
  * @var list<array{date: string, battle: int, user: int}> $posts
  * @var list<array{date: string, battle: int, user: int}> $posts2
  * @var list<array{date: string, battle: int, user: int}> $posts3
- * @var array<int, array<string, mixed>> $postsSalmon3
+ * @var list<array{date: string, job: int, user: int}> $postsSalmon3
  * @var array{
  *   term: array{s: array<string, mixed>, e: array<string, mixed>},
  *   agents: list<array{

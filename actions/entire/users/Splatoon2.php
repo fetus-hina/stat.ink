@@ -64,6 +64,7 @@ trait Splatoon2
         }
 
         foreach ($query->createCommand()->queryAll() as $row) {
+            $row = TypeHelper::array($row);
             $stats[] = [
                 'date' => TypeHelper::string($row['date']),
                 'battle' => TypeHelper::int($row['battle_count']),
