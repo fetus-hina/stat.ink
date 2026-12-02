@@ -11,8 +11,10 @@ use app\assets\Spl3AbilityAsset;
 use app\components\helpers\SendouInk;
 use app\components\widgets\Icon;
 use app\models\Ability3;
+use app\models\Ability3Power;
 use app\models\BattlePlayer3;
 use app\models\BattleTricolorPlayer3;
+use app\models\GearConfiguration3;
 use app\models\GearConfigurationSecondary3;
 use yii\bootstrap\BootstrapAsset;
 use yii\bootstrap\BootstrapPluginAsset;
@@ -43,63 +45,25 @@ $this->registerCss(implode('', [
   ".{$className} .sub-ability{font-size:1.25em;vertical-align:baseline;width:auto}",
 ]));
 
-$powers = ArrayHelper::map(
+$powers = Ability3Power::summarize(
   $abilities,
-  'key',
-  fn (Ability3 $model): array => [
-    'key' => $model->key,
-    'name' => Yii::t('app-ability3', $model->name),
-    'rank' => $model->rank,
-    'mainOnly' => $model->primary_only,
-    'main' => $model->primary_only ? false : 0,
-    'sub' => $model->primary_only ? null : 0,
-    'ap' => $model->primary_only ? false : 0,
-  ],
-);
-foreach ($gears as $gear) {
-  $mainKey = ArrayHelper::getValue($gear ?? [], 'ability.key');
-  if ($mainKey && isset($powers[$mainKey])) {
-    if ($powers[$mainKey]['mainOnly']) {
-      $powers[$mainKey]['main'] = true;
-      $powers[$mainKey]['ap'] = true;
-    } else {
-      $powers[$mainKey]['main']++;
-      $powers[$mainKey]['ap'] += 10;
-    }
-  }
-
-  $doubler = $mainKey === 'ability_doubler';
-  $subs = ArrayHelper::sort(
-    $gear->gearConfigurationSecondary3s ?? [],
-    fn (GearConfigurationSecondary3 $a, GearConfigurationSecondary3 $b): int => $a->id <=> $b->id,
-  );
-  foreach (array_slice($subs, 0, 3) as $sub) {
-    $subKey = ArrayHelper::getValue($sub, 'ability.key');
-    if (
-      $subKey &&
-      isset($powers[$subKey]) &&
-      !$powers[$subKey]['mainOnly']
-    ) {
-      $powers[$subKey]['sub'] += $doubler ? 2 : 1;
-      $powers[$subKey]['ap'] += $doubler ? 6 : 3;
-    }
-  }
-}
-
-$powers = array_values(
-  array_filter(
-    $powers,
-    fn (array $info): bool => $info['ap'] === true || $info['ap'] > 0,
+  array_map(
+    static fn (?GearConfiguration3 $gear): array => [
+      $gear?->ability?->key,
+      array_map(
+        static fn (GearConfigurationSecondary3 $sub): ?string => $sub->ability?->key,
+        array_slice(
+          ArrayHelper::sort(
+            $gear->gearConfigurationSecondary3s ?? [],
+            static fn (GearConfigurationSecondary3 $a, GearConfigurationSecondary3 $b): int => $a->id <=> $b->id,
+          ),
+          0,
+          3,
+        ),
+      ),
+    ],
+    $gears,
   ),
-);
-
-usort(
-  $powers,
-  fn (array $a, array $b): int => (($a['mainOnly'] ? 1 : 0) <=> ($b['mainOnly'] ? 1 : 0))
-    ?: (int)$b['ap'] <=> (int)$a['ap']
-    ?: (int)$b['main'] <=> (int)$a['main']
-    ?: (int)$b['sub'] <=> (int)$b['sub']
-    ?: $a['rank'] <=> $b['rank'],
 );
 
 if ($powers) {
@@ -236,31 +200,31 @@ $sendouInkUrl = SendouInk::getBuildUrl3($player->weapon, ...$gears);
               <tr>
                 <?= Html::tag(
                   'td',
-                  Icon::s3Ability($power['key']) ?? '',
+                  Icon::s3Ability($power->ability->key) ?? '',
                   ['class' => 'ability-col-icon'],
                 ) . "\n" ?>
-                <td class="omit"><?= Html::encode($power['name']) ?></td>
-<?php if ($power['mainOnly']) { ?>
+                <td class="omit"><?= Html::encode(Yii::t('app-ability3', $power->ability->name)) ?></td>
+<?php if ($power->ability->primary_only) { ?>
                 <td class="text-center text-success"><?= Icon::check() ?></td>
                 <td class="text-center">1</td>
                 <td class="text-center"></td>
 <?php } else {?>
                 <?= Html::tag(
                   'td',
-                  Html::encode(Yii::$app->formatter->asDecimal($power['ap'] / 10, 1)),
+                  Html::encode(Yii::$app->formatter->asDecimal($power->ap() / 10, 1)),
                   ['class' => 'fw-bold text-center'],
                 ) . "\n" ?>
                 <?= Html::tag(
                   'td',
-                  $power['main'] > 0
-                    ? Html::encode(Yii::$app->formatter->asInteger($power['main']))
+                  $power->main > 0
+                    ? Html::encode(Yii::$app->formatter->asInteger($power->main))
                     : '',
                   ['class' => 'text-center'],
                 ) . "\n" ?>
                 <?= Html::tag(
                   'td',
-                  $power['sub'] > 0
-                    ? Html::encode(Yii::$app->formatter->asInteger($power['sub']))
+                  $power->sub > 0
+                    ? Html::encode(Yii::$app->formatter->asInteger($power->sub))
                     : '',
                   ['class' => 'text-center'],
                 ) . "\n" ?>
