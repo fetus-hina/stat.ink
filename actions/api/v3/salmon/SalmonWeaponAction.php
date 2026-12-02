@@ -13,9 +13,9 @@ use Override;
 use app\actions\api\v3\traits\ApiInitializerTrait;
 use app\components\formatters\api\v3\SalmonWeaponApiFormatter;
 use app\models\SalmonWeapon3;
-use yii\helpers\ArrayHelper;
 use yii\web\ViewAction;
 
+use function array_map;
 use function array_values;
 
 use const SORT_ASC;
@@ -37,7 +37,8 @@ final class SalmonWeaponAction extends ViewAction
     public function run(bool $full = false): array
     {
         return array_values(
-            ArrayHelper::getColumn(
+            array_map(
+                static fn (SalmonWeapon3 $model): array => SalmonWeaponApiFormatter::toJson($model, $full),
                 SalmonWeapon3::find()
                     ->with(['salmonWeapon3Aliases'])
                     ->orderBy([
@@ -45,7 +46,6 @@ final class SalmonWeaponAction extends ViewAction
                         'key' => SORT_ASC,
                     ])
                     ->all(),
-                fn (SalmonWeapon3 $model): array => SalmonWeaponApiFormatter::toJson($model, $full),
             ),
         );
     }

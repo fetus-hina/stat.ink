@@ -9,7 +9,6 @@ namespace app\models;
 
 use Yii;
 use yii\base\Model;
-use yii\helpers\ArrayHelper;
 
 use function trim;
 
@@ -150,10 +149,11 @@ class ProfileForm extends Model
      */
     public function getLinkModes(): array
     {
-        return ArrayHelper::map(
-            LinkMode::find()->orderBy(['rank' => SORT_ASC])->asArray()->all(),
-            'id',
-            fn (array $row): string => Yii::t('app-user', $row['name']),
-        );
+        $results = [];
+        foreach (LinkMode::find()->orderBy(['rank' => SORT_ASC])->all() as $mode) {
+            $results[$mode->id] = Yii::t('app-user', $mode->name);
+        }
+
+        return $results;
     }
 }

@@ -87,7 +87,7 @@ final class MapRuleAction extends Action
     private function getMaps(Connection $db): array
     {
         return ArrayHelper::asort(
-            ArrayHelper::map(
+            ArrayHelper::index(
                 Map3::find()
                     ->andWhere(['and',
                         ['not', ['release_at' => null]],
@@ -95,7 +95,6 @@ final class MapRuleAction extends Action
                     ])
                     ->all($db),
                 'key',
-                fn (Map3 $v): Map3 => $v,
             ),
             fn (Map3 $a, Map3 $b): int => strnatcasecmp(Yii::t('app-map3', $a->name), Yii::t('app-map3', $b->name))
                 ?: strnatcasecmp($a->name, $b->name)
@@ -108,10 +107,9 @@ final class MapRuleAction extends Action
      */
     private function getRules(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Rule3::find()->orderBy(['rank' => SORT_ASC])->all(),
             'key',
-            fn (Rule3 $v): Rule3 => $v,
         );
     }
 
@@ -198,10 +196,9 @@ final class MapRuleAction extends Action
             ]);
         $form->decorateQuery($q);
 
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             $q->all($db),
             'rule_key',
-            fn (array $row): array => $row,
         );
     }
 }

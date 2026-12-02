@@ -10,7 +10,6 @@ namespace app\models;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
 
 use function array_filter;
 use function array_shift;
@@ -111,14 +110,13 @@ class FestTitle extends ActiveRecord
     private function getFestTitleGender(Gender $gender): ?FestTitleGender
     {
         // フェスの称号は全件とっても大した件数ではないので全部取得してキャッシュする
-        static $cache = null;
+        /** @var array<int, array<int, FestTitleGender>> $cache */
+        static $cache = [];
         if (!$cache) {
-            $cache = ArrayHelper::map(
-                FestTitleGender::find()->orderBy(['title_id' => SORT_ASC, 'gender_id' => SORT_ASC])->all(),
-                'gender_id',
-                fn (FestTitleGender $model): FestTitleGender => $model,
-                'title_id',
-            );
+            $models = FestTitleGender::find()->orderBy(['title_id' => SORT_ASC, 'gender_id' => SORT_ASC])->all();
+            foreach ($models as $model) {
+                $cache[$model->title_id][$model->gender_id] = $model;
+            }
         }
         return $cache[$this->id][$gender->id] ?? null;
     }

@@ -20,9 +20,9 @@ use app\models\SalmonWeapon2;
 use app\models\Schedule2;
 use app\models\ScheduleMode2;
 use statink\yii2\stages\spl2\StagesAsset as Stages2Asset;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 
+use function array_map;
 use function array_merge;
 use function count;
 use function sprintf;
@@ -51,10 +51,9 @@ trait Splatoon2
     private function getSplatoon2Battles(): array
     {
         $am = Yii::$app->assetManager;
-        return ArrayHelper::map(
-            ScheduleMode2::find()->orderBy(['id' => SORT_ASC])->all(),
-            'key',
-            fn (ScheduleMode2 $mode): array => [
+        $results = [];
+        foreach (ScheduleMode2::find()->orderBy(['id' => SORT_ASC])->all() as $mode) {
+            $results[$mode->key] = [
                 'key' => $mode->key,
                 'game' => 'splatoon2',
                 'name' => Yii::t('app-rule2', $mode->name),
@@ -68,20 +67,8 @@ trait Splatoon2
                             true,
                         ),
                 'source' => 's2ink',
-                'schedules' => ArrayHelper::getColumn(
-                    Schedule2::find()
-                            ->andWhere(['mode_id' => $mode->id])
-                            ->andWhere(['>=', '{{schedule2}}.[[period]]', $this->currentPeriod])
-                            ->orderBy([
-                                '{{schedule2}}.[[period]]' => SORT_ASC,
-                            ])
-                            ->limit(10)
-                            ->with([
-                                'maps',
-                                'rule',
-                            ])
-                            ->all(),
-                    fn (Schedule2 $sc): array => [
+                'schedules' => array_map(
+                    static fn (Schedule2 $sc): array => [
                         'time' => BattleHelper::periodToRange2((int)$sc->period),
                         'rule' => [
                             'key' => $sc->rule->key,
@@ -95,9 +82,8 @@ trait Splatoon2
                                 true,
                             ),
                         ],
-                        'maps' => ArrayHelper::getColumn(
-                            $sc->maps,
-                            fn (Map2 $map): array => [
+                        'maps' => array_map(
+                            static fn (Map2 $map): array => [
                                 'key' => $map->key,
                                 'name' => Yii::t('app-map2', $map->name),
                                 'image' => Url::to(
@@ -108,11 +94,26 @@ trait Splatoon2
                                     true,
                                 ),
                             ],
+                            $sc->maps,
                         ),
                     ],
+                    Schedule2::find()
+                            ->andWhere(['mode_id' => $mode->id])
+                            ->andWhere(['>=', '{{schedule2}}.[[period]]', $this->currentPeriod])
+                            ->orderBy([
+                                '{{schedule2}}.[[period]]' => SORT_ASC,
+                            ])
+                            ->limit(10)
+                            ->with([
+                                'maps',
+                                'rule',
+                            ])
+                            ->all(),
                 ),
-            ],
-        );
+            ];
+        }
+
+        return $results;
     }
 
     /**
@@ -133,22 +134,7 @@ trait Splatoon2
                 true,
             ),
             'source' => 's2ink',
-            'schedules' => ArrayHelper::getColumn(
-                SalmonSchedule2::find()
-                    ->andWhere([
-                        '>',
-                        '{{salmon_schedule2}}.[[end_at]]',
-                        $this->now->format(DateTime::ATOM),
-                    ])
-                    ->orderBy([
-                        '{{salmon_schedule2}}.[[end_at]]' => SORT_ASC,
-                    ])
-                    ->limit(10)
-                    ->with([
-                        'map',
-                        'weapons.weapon',
-                    ])
-                    ->all(),
+            'schedules' => array_map(
                 fn (SalmonSchedule2 $sc): array => [
                     'time' => [
                         strtotime($sc->start_at),
@@ -167,9 +153,8 @@ trait Splatoon2
                     ],
                     ],
                     'weapons' => $this->fillSalmon2Weapon(
-                        ArrayHelper::getColumn(
-                            $sc->weapons,
-                            function (SalmonWeapon2 $info) use ($am): array {
+                        array_map(
+                            static function (SalmonWeapon2 $info) use ($am): array {
                                 $w = $info->weapon;
                                 return [
                                     'key' => $w?->key,
@@ -183,16 +168,32 @@ trait Splatoon2
                                     ),
                                 ];
                             },
+                            $sc->weapons,
                         ),
                     ),
                 ],
+                SalmonSchedule2::find()
+                    ->andWhere([
+                        '>',
+                        '{{salmon_schedule2}}.[[end_at]]',
+                        $this->now->format(DateTime::ATOM),
+                    ])
+                    ->orderBy([
+                        '{{salmon_schedule2}}.[[end_at]]' => SORT_ASC,
+                    ])
+                    ->limit(10)
+                    ->with([
+                        'map',
+                        'weapons.weapon',
+                    ])
+                    ->all(),
             ),
         ];
     }
 
     /**
-     * @param array<int, array<string, mixed>> $list
-     * @return array<int, array<string, mixed>>
+     * @param array<array<string, mixed>> $list
+     * @return array<array<string, mixed>>
      */
     private function fillSalmon2Weapon(array $list): array
     {

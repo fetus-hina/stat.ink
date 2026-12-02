@@ -231,13 +231,13 @@ trait DropdownListTrait
         ?string $promptText = null,
         bool $sort = true,
     ): array {
-        $list = ArrayHelper::map(
-            $models,
-            'key',
-            fn (ActiveRecord $model): string => $translateCatalog === null
-                ? TypeHelper::string($model->getAttribute('name'))
-                : Yii::t($translateCatalog, TypeHelper::string($model->getAttribute('name'))),
-        );
+        $list = [];
+        foreach ($models as $model) {
+            $name = TypeHelper::string($model->getAttribute('name'));
+            $list[TypeHelper::string($model->getAttribute('key'))] = $translateCatalog === null
+                ? $name
+                : Yii::t($translateCatalog, $name);
+        }
 
         return [
             $sort ? ArrayHelper::asortStrings($list, SORT_LOCALE_STRING) : $list,

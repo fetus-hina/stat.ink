@@ -132,13 +132,13 @@ final class MatchingRange3Action extends Action
      */
     private function getMinReleases(Connection $db): array
     {
-        $versions = ArrayHelper::map(
-            SplatoonVersion3::find()
-                ->andWhere(['tag' => array_values(MatchingRange3Helper::MIN_VERSIONS)])
-                ->all($db),
-            'tag',
-            fn (SplatoonVersion3 $v): int => TypeHelper::int(strtotime($v->release_at)),
-        );
+        $versions = [];
+        $models = SplatoonVersion3::find()
+            ->andWhere(['tag' => array_values(MatchingRange3Helper::MIN_VERSIONS)])
+            ->all($db);
+        foreach ($models as $v) {
+            $versions[$v->tag] = TypeHelper::int(strtotime($v->release_at));
+        }
 
         return array_filter(
             array_map(

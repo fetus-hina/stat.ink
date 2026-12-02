@@ -89,10 +89,9 @@ final class MedalAction extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            fn () => ArrayHelper::map(
+            static fn () => ArrayHelper::index(
                 MedalCanonical3::find()->all($db),
                 'key',
-                fn (MedalCanonical3 $model): MedalCanonical3 => $model,
             ),
             86400,
         );
@@ -105,10 +104,9 @@ final class MedalAction extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            fn () => ArrayHelper::map(
+            static fn () => ArrayHelper::index(
                 Rule3::find()->orderBy(['rank' => SORT_ASC])->all($db),
                 'key',
-                fn (Rule3 $model): Rule3 => $model,
             ),
             86400,
         );

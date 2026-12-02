@@ -16,7 +16,6 @@ use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 use app\models\BlogEntry;
-use yii\helpers\ArrayHelper;
 use yii\web\ViewAction;
 
 class BlogEntryAction extends ViewAction
@@ -34,23 +33,22 @@ class BlogEntryAction extends ViewAction
         $now = DateTimeHelper::requestTime();
         $tz = new DateTimeZone('Etc/UTC');
 
-        return ArrayHelper::getColumn(
-            BlogEntry::find()->latest()->limit(3)->all(),
-            function (BlogEntry $entry) use ($f, $now, $tz): array {
-                $at = new DateTimeImmutable($entry->at)->setTimezone($tz);
+        $results = [];
+        foreach (BlogEntry::find()->latest()->limit(3)->all() as $entry) {
+            $at = new DateTimeImmutable($entry->at)->setTimezone($tz);
+            $results[] = [
+                'id' => $entry->uuid,
+                'title' => $entry->title,
+                'url' => $entry->url,
+                'at' => [
+                    'time' => $at->getTimestamp(),
+                    'iso8601' => $at->format(DateTime::ATOM),
+                    'natural' => $f->asDatetime($at, 'medium'),
+                    'relative' => $f->asRelativeTime($at, $now),
+                ],
+            ];
+        }
 
-                return [
-                    'id' => $entry->uuid,
-                    'title' => $entry->title,
-                    'url' => $entry->url,
-                    'at' => [
-                        'time' => $at->getTimestamp(),
-                        'iso8601' => $at->format(DateTime::ATOM),
-                        'natural' => $f->asDatetime($at, 'medium'),
-                        'relative' => $f->asRelativeTime($at, $now),
-                    ],
-                ];
-            },
-        );
+        return $results;
     }
 }

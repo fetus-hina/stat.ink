@@ -144,18 +144,16 @@ final class WeaponAction extends Action
      */
     public function getWeapons(): array
     {
-        return ArrayHelper::map(
-            WeaponType::find()->orderBy(['id' => SORT_ASC])->all(),
-            fn (WeaponType $type): string => Yii::t('app-weapon', $type->name),
-            fn (WeaponType $type): array => ArrayHelper::asortStrings(
-                ArrayHelper::map(
-                    Weapon::find()->andWhere(['type_id' => $type->id])->all(),
-                    'key',
-                    fn (Weapon $model): string => Yii::t('app-weapon', $model->name),
-                ),
-                SORT_NATURAL,
-            ),
-        );
+        $results = [];
+        foreach (WeaponType::find()->orderBy(['id' => SORT_ASC])->all() as $type) {
+            $weapons = [];
+            foreach (Weapon::find()->andWhere(['type_id' => $type->id])->all() as $weapon) {
+                $weapons[$weapon->key] = Yii::t('app-weapon', $weapon->name);
+            }
+            $results[Yii::t('app-weapon', $type->name)] = ArrayHelper::asortStrings($weapons, SORT_NATURAL);
+        }
+
+        return $results;
     }
 
     /**

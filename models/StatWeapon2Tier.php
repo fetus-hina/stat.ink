@@ -14,7 +14,6 @@ use app\models\query\StatWeapon2TierQuery;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\Query;
-use yii\helpers\ArrayHelper;
 
 use function array_map;
 use function max;
@@ -240,17 +239,16 @@ class StatWeapon2Tier extends ActiveRecord
         );
         usort($list, fn (array $a, array $b): int => version_compare($b['vtag'], $a['vtag'])
                 ?: strcmp($b['month'], $a['month']));
-        return ArrayHelper::map(
-            $list,
-            fn (array $row): string => vsprintf('v%s@%s', [
-                $row['vtag'],
-                substr($row['month'], 0, 7),
-            ]),
-            fn (array $row): array => [
-                'month' => substr($row['month'], 0, 7),
+        $results = [];
+        foreach ($list as $row) {
+            $month = substr($row['month'], 0, 7);
+            $results[vsprintf('v%s@%s', [$row['vtag'], $month])] = [
+                'month' => $month,
                 'vTag' => $row['vtag'],
                 'vName' => $row['vname'],
-            ],
-        );
+            ];
+        }
+
+        return $results;
     }
 }
