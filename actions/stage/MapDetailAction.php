@@ -9,17 +9,15 @@ namespace app\actions\stage;
 
 use Override;
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\actions\stage\map\History;
+use app\components\helpers\TypeHelper;
 use app\models\Map;
-use app\models\PeriodMap;
 use app\models\Rule;
 use app\models\StatWeaponMapTrend;
-use stdClass;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
 use function array_map;
-use function array_reverse;
 use function strnatcasecmp;
 use function uasort;
 
@@ -52,7 +50,7 @@ class MapDetailAction extends BaseAction
             'maps' => $this->getMaps(),
             'rule' => $this->rule,
             'rules' => $this->getRules(),
-            'history' => array_reverse($this->getHistory()),
+            'history' => $this->getHistory(),
             'weapons' => $this->getWeaponData(),
         ]);
     }
@@ -88,27 +86,19 @@ class MapDetailAction extends BaseAction
     }
 
     /**
-     * @return stdClass[]
+     * @return list<History> The latest period first
      */
     private function getHistory(): array
     {
-        $endAt = null;
-        return array_map(
-            function (PeriodMap $period) use (&$endAt): stdClass {
-                $times = BattleHelper::periodToRange($period->period);
-                $interval = $endAt === null ? null : $times[0] - $endAt;
-                $endAt = $times[1];
-                return (object)[
-                    'start' => $times[0],
-                    'end' => $times[1],
-                    'interval' => $interval,
-                ];
-            },
-            $this->map
-                ->getPeriodMaps()
-                ->andWhere(['rule_id' => $this->rule->id])
-                ->orderBy('period ASC')
-                ->all(),
+        return History::latest(
+            array_map(
+                TypeHelper::int(...),
+                $this->map
+                    ->getPeriodMaps()
+                    ->select(['period'])
+                    ->andWhere(['rule_id' => $this->rule->id])
+                    ->column(),
+            ),
         );
     }
 

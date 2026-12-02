@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\stage\month\RuleMaps;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
@@ -16,7 +17,7 @@ use yii\web\View;
 /**
  * @var DateTimeInterface $month
  * @var View $this
- * @var stdClass[] $rules
+ * @var list<RuleMaps> $rules
  * @var string|null $nextUrl
  * @var string|null $prevUrl
  */
@@ -102,7 +103,7 @@ $this->registerCss('tr.max>td{font-weight:bold}');
 <?php $count = $_map->count ?>
 <?php $total += $count ?>
 <?php $maxCount = max($maxCount, $count) ?>
-          <?= Html::beginTag('tr', ['class' => ($count == $maxCount ? 'max' : '')]) . "\n" ?>
+          <?= Html::beginTag('tr', ['class' => ($count > 0 && $count == $maxCount ? 'max' : '')]) . "\n" ?>
             <td>
               <?= Html::a(
                 Html::encode(Yii::t('app-map', $map->name)),
