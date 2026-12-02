@@ -16,11 +16,6 @@ use yii\web\View;
  * @var string $namespace the new migration class namespace
  */
 
-$sortUnique = function (array $values): array {
-    sort($values);
-    return $values |> array_unique(...) |> array_values(...);
-};
-
 $sub = implode(', ', array_map(
     function (Subweapon2 $model): string {
         return $model->key;

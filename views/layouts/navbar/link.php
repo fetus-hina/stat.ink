@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\AppLinkAsset;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\FlagIcon;
 use app\components\widgets\Icon;
 use yii\helpers\Html;
@@ -378,28 +379,41 @@ $list = [
   ],
 ];
 
-$renderEntry = function (array $entry) use (&$renderEntry) : string {
-  return $entry
-    ? Html::tag(
-      'li',
-      implode('', [
-        Html::a(
-          $entry['name'],
-          $entry['url'] ?? '#',
-          ($entry['sub'] ?? null) ? ['data-toggle' => 'dropdown'] : []
-        ),
-        ($entry['sub'] ?? null)
-          ? Html::tag(
-            'ul',
-            implode('', array_map($renderEntry, $entry['sub'])),
-            ['class' => 'dropdown-menu']
-          )
-          : ''
-      ]),
-      ['class' => ($entry['sub'] ?? null) ? 'dropdown-submenu' : '']
-    )
-    : Html::tag('li', '', ['class' => 'divider']);
-}
+// An entry is an empty array for a divider, or has a name, a URL and optionally the sub entries
+$renderEntry = static function (array $entry) use (&$renderEntry): string {
+  if (!$entry) {
+    return Html::tag('li', '', ['class' => 'divider']);
+  }
+
+  $sub = isset($entry['sub']) ? TypeHelper::array($entry['sub']) : [];
+  // A URL or a route, as Html::a() accepts
+  $url = $entry['url'] ?? '#';
+  if (!is_string($url) && !is_array($url)) {
+    throw new TypeError('The URL of a link is not a string or an array');
+  }
+
+  return Html::tag(
+    'li',
+    implode('', [
+      Html::a(
+        TypeHelper::string($entry['name']),
+        $url,
+        $sub ? ['data-toggle' => 'dropdown'] : []
+      ),
+      $sub
+        ? Html::tag(
+          'ul',
+          implode('', array_map(
+            static fn (mixed $subEntry): string => $renderEntry(TypeHelper::array($subEntry)),
+            $sub,
+          )),
+          ['class' => 'dropdown-menu']
+        )
+        : ''
+    ]),
+    ['class' => $sub ? 'dropdown-submenu' : '']
+  );
+};
 ?>
 <?= Html::a(
   implode('', [

@@ -6,6 +6,7 @@
  */
 
 use app\components\helpers\GitHelper;
+use app\components\helpers\TypeHelper;
 use yii\db\ColumnSchema;
 use yii\db\Schema;
 use yii\db\TableSchema;
@@ -39,9 +40,9 @@ $nullable = fn (ColumnSchema $column, ?string $type): ?string => $type !== null 
   ? $type . '|null'
   : $type;
 // A hasOne relation is non-null only when its link is a foreign key of this table whose columns are all NOT NULL
-$relationNullable = function (array $relation) use ($tableSchema): bool {
-  if ($relation[2] || !preg_match('/->hasOne\(\s*[\w\\\\]+::class(?:Name\(\))?,\s*\[(.*?)\]\s*\)/s', $relation[0], $match)) {
-    return !$relation[2];
+$relationNullable = static function (string $code, bool $hasMany) use ($tableSchema): bool {
+  if ($hasMany || !preg_match('/->hasOne\(\s*[\w\\\\]+::class(?:Name\(\))?,\s*\[(.*?)\]\s*\)/s', $code, $match)) {
+    return !$hasMany;
   }
 
   preg_match_all("/'(\\w+)'\\s*=>\\s*'(\\w+)'/", $match[1], $pairs, PREG_SET_ORDER);
@@ -51,6 +52,7 @@ $relationNullable = function (array $relation) use ($tableSchema): bool {
   }
 
   foreach ($tableSchema->foreignKeys as $foreignKey) {
+    $foreignKey = TypeHelper::array($foreignKey);
     unset($foreignKey[0]);
     if ($link && $foreignKey == $link) {
       return array_any(
@@ -77,7 +79,7 @@ echo "\n";
 
 declare(strict_types=1);
 
-namespace <?= $generator->ns ?>;
+namespace <?= TypeHelper::string($generator->ns) ?>;
 
 use Override;
 use Yii;
@@ -102,7 +104,7 @@ use yii\db\ExpressionInterface;
 <?php if (!empty($relations)): ?>
  *
 <?php foreach ($relations as $name => $relation): ?>
- * @property <?= $relation[1] . ($relation[2] ? '[]' : '') . ($relationNullable($relation) ? '|null' : '') . ' $' . lcfirst($name) . "\n" ?>
+ * @property <?= $relation[1] . ($relation[2] ? '[]' : '') . ($relationNullable($relation[0], $relation[2]) ? '|null' : '') . ' $' . lcfirst($name) . "\n" ?>
 <?php endforeach; ?>
 <?php endif; ?>
  */
@@ -116,7 +118,7 @@ class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$1', $g
 
     public static function getDb()
     {
-        return Yii::$app->get('<?= $generator->db ?>');
+        return Yii::$app->get('<?= TypeHelper::string($generator->db) ?>');
     }
 <?php endif; ?>
 
@@ -144,7 +146,7 @@ class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$1', $g
 <?php endforeach; ?>
 <?php if ($queryClassName): ?>
 <?php
-    $queryClassFullName = ($generator->ns === $generator->queryNs) ? $queryClassName : '\\' . $generator->queryNs . '\\' . $queryClassName;
+    $queryClassFullName = ($generator->ns === $generator->queryNs) ? $queryClassName : '\\' . TypeHelper::string($generator->queryNs) . '\\' . $queryClassName;
     echo "\n";
 ?>
     public static function find()

@@ -50,7 +50,7 @@ if ($flashes) {
         sprintf(
           '(function($){$.notify(%s,%s)})(jQuery);',
           Json::encode([
-            'message' => Html::encode($messages),
+            'message' => Html::encode(TypeHelper::stringOrNull($messages) ?? ''),
           ]),
           Json::encode([
             'type' => Html::encode($key),
