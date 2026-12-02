@@ -50,6 +50,7 @@ use app\models\Splatfest2Theme;
 use app\models\TeamNickname2;
 use app\models\Weapon2;
 use stdClass;
+use yii\base\InvalidArgumentException;
 use yii\base\InvalidParamException;
 use yii\base\Model;
 use yii\behaviors\AttributeBehavior;
@@ -766,12 +767,16 @@ class PostBattleForm extends Model
     public function toBattle(): Battle2
     {
         // The values are validated scalars, which convert as they are
-        $intval = static fn (mixed $value): ?int => $value === null
-            ? null
-            : intval(TypeHelper::stringOrEmpty($value), 10);
-        $floatval = static fn (mixed $value): ?float => $value === null
-            ? null
-            : floatval(TypeHelper::stringOrEmpty($value));
+        $intval = static fn (mixed $value): ?int => match (true) {
+            $value === null => null,
+            is_int($value), is_float($value), is_bool($value) => intval($value),
+            default => intval(TypeHelper::stringOrEmpty($value), 10),
+        };
+        $floatval = static fn (mixed $value): ?float => match (true) {
+            $value === null => null,
+            is_int($value), is_float($value), is_bool($value) => floatval($value),
+            default => floatval(TypeHelper::stringOrEmpty($value)),
+        };
         $datetime = static function (mixed $value) use ($intval): ?string {
             $value = $intval($value);
             return $value === null ? null : gmdate('Y-m-d\TH:i:sP', $value);
@@ -948,14 +953,15 @@ class PostBattleForm extends Model
             $unknownCount = 0;
             foreach ((array)$this->death_reasons as $key => $count) {
                 $reason = DeathReason2::findOne(['key' => $key]);
+                // The counts are read as validateDeathReasons() checked them (true is 1)
                 if ($key === 'unknown' || !$reason) {
-                    $unknownCount += (int)TypeHelper::numericOrNull($count);
+                    $unknownCount += (int)filter_var($count, FILTER_VALIDATE_INT);
                 } else {
                     yield Yii::createObject([
                         'class' => BattleDeathReason2::class,
                         'battle_id' => $battle->id,
                         'reason_id' => $reason->id,
-                        'count' => (int)TypeHelper::numericOrNull($count),
+                        'count' => (int)filter_var($count, FILTER_VALIDATE_INT),
                     ]);
                 }
             }
@@ -1294,7 +1300,12 @@ class PostBattleForm extends Model
                     } elseif ($v instanceof Stringable) {
                         $v = (string)$v;
                     } else {
-                        $v = Json::encode($v);
+                        try {
+                            $v = Json::encode($v);
+                        } catch (InvalidArgumentException) {
+                            $this->addError($attribute, 'Invalid UTF-8 sequence in VALUE (key=' . $k . ')');
+                            return;
+                        }
                     }
                 }
                 if (!mb_check_encoding($v, 'UTF-8')) {

@@ -577,10 +577,13 @@ class PostBattleForm extends Model
                         $v = (string)$v;
                     } else {
                         $v = json_encode($v);
+                        if ($v === false) {
+                            $this->addError($attribute, 'Invalid UTF-8 sequence in VALUE (key=' . $k . ')');
+                            return;
+                        }
                     }
                 }
-                // A value that json_encode() could not encode is false, which is checked as ''
-                if (!mb_check_encoding((string)$v, 'UTF-8')) {
+                if (!mb_check_encoding($v, 'UTF-8')) {
                     $this->addError($attribute, 'Invalid UTF-8 sequence in VALUE (key=' . $k . ')');
                     return;
                 }
@@ -767,13 +770,14 @@ class PostBattleForm extends Model
             $unknownCount = 0;
             foreach ((array)$this->death_reasons as $key => $count) {
                 $reason = DeathReason::findOne(['key' => $key]);
+                // The counts are read as validateDeathReasons() checked them (true is 1)
                 if ($key === 'unknown' || !$reason) {
-                    $unknownCount += (int)TypeHelper::numericOrNull($count);
+                    $unknownCount += (int)filter_var($count, FILTER_VALIDATE_INT);
                 } else {
                     $o = new BattleDeathReason();
                     $o->battle_id = $battle->id;
                     $o->reason_id = $reason->id;
-                    $o->count = (int)TypeHelper::numericOrNull($count);
+                    $o->count = (int)filter_var($count, FILTER_VALIDATE_INT);
                     yield $o;
                 }
             }
