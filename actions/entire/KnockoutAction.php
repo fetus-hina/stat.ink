@@ -11,9 +11,10 @@ namespace app\actions\entire;
 
 use Override;
 use Yii;
+use app\actions\entire\knockout\KnockoutCount;
+use app\actions\entire\knockout\MapKnockouts;
 use app\models\Knockout;
 use app\models\Rule;
-use stdClass;
 use yii\web\ViewAction as BaseAction;
 
 use function asort;
@@ -34,24 +35,20 @@ class KnockoutAction extends BaseAction
         }
         asort($rules);
 
-        $data = [];
+        $names = [];
+        $counts = [];
         foreach (Knockout::find()->with('map', 'rule')->each() as $row) {
             $map = $row->map->key;
-            $rule = $row->rule->key;
-            if (!isset($data[$map])) {
-                $row->map->name = Yii::t('app-map', $row->map->name);
-                $data[$map] = (object)[
-                    'map' => $row->map,
-                    'rules' => new stdClass(),
-                ];
-            }
-            $data[$map]->rules->{$rule} = (object)[
-                'battles' => $row->battles,
-                'knockouts' => $row->knockouts,
-            ];
+            $names[$map] ??= new KeyName($map, Yii::t('app-map', $row->map->name));
+            $counts[$map][$row->rule->key] = new KnockoutCount($row->battles, $row->knockouts);
         }
 
-        uasort($data, fn (stdClass $a, stdClass $b): int => strnatcasecmp($a->map->name, $b->map->name));
+        $data = [];
+        foreach ($names as $map => $name) {
+            $data[$map] = new MapKnockouts($name, $counts[$map]);
+        }
+
+        uasort($data, static fn (MapKnockouts $a, MapKnockouts $b): int => strnatcasecmp($a->map->name, $b->map->name));
 
         return $this->controller->render('knockout', [
             'rules' => $rules,
