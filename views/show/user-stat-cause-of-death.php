@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\userStatCauseOfDeath\DeathCount;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
@@ -23,7 +24,7 @@ use yii\web\View;
  * @var CauseOfDeathGroupForm $group
  * @var User $user
  * @var View $this
- * @var array<stdClass> $list
+ * @var list<DeathCount> $list
  */
 
 TypeHelper::instanceOf($this->context, Controller::class)->layout = 'main';
@@ -43,18 +44,7 @@ if ($user->twitter != '') {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => '@' . $user->twitter]);
 }
 
-$total = array_reduce(
-  array_map(
-    function (stdClass $row): int {
-      return (int)$row->count;
-    },
-    $list
-  ),
-  function (int $a, int $b): int {
-    return $a + $b;
-  },
-  0
-);
+$total = array_sum(array_map(static fn (DeathCount $row): int => $row->count, $list));
 ?>
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
@@ -111,25 +101,25 @@ $total = array_reduce(
               'class' => 'cause-of-death',
               'data' => [
                 'name' => $row->name,
-                'count' => (string)(int)$row->count,
+                'count' => (string)$row->count,
               ],
             ]) . "\n" ?>
               <td class="text-right"><?php
-                if ($last !== (int)$row->count) {
+                if ($last !== $row->count) {
                   $rank = $i + 1;
-                  $last = (int)$row->count;
+                  $last = $row->count;
                 }
                 echo Html::encode(Yii::$app->formatter->asInteger($rank));
               ?></td>
               <td><?= Html::encode($row->name) ?></td>
               <td class="text-right"><?= Html::encode(
                 Yii::t('app', '{nFormatted} {n, plural, =1{time} other{times}}', [
-                  'n' => (int)$row->count,
-                  'nFormatted' => Yii::$app->formatter->asInteger((int)$row->count),
+                  'n' => $row->count,
+                  'nFormatted' => Yii::$app->formatter->asInteger($row->count),
                 ])
               ) ?></td>
               <td class="text-right"><?= Html::encode(
-                Yii::$app->formatter->asPercent($row->count / $total, 3)
+                $total > 0 ? Yii::$app->formatter->asPercent($row->count / $total, 3) : ''
               ) ?></td>
             </tr>
 <?php } ?>
