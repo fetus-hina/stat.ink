@@ -355,8 +355,8 @@ final class UserJsonController extends Controller
         echo "Recompressing...\n";
         $cmdline = sprintf(
             '/usr/bin/zcat %s | /usr/bin/gzip -9c > %s',
-            $mainPath,
-            $tmpPath,
+            escapeshellarg($mainPath),
+            escapeshellarg($tmpPath),
         );
         exec($cmdline, $lines, $status);
         if ($status !== 0) {

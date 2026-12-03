@@ -53,15 +53,15 @@ final class SplatfestController extends Controller
     {
         $transaction = Yii::$app->db->beginTransaction();
 
-        if (!$region = Region::findOne(['key' => $region])) {
+        if (!$regionModel = Region::findOne(['key' => $region])) {
             printf("Unknown region: %s\n", $region);
             return 1;
         }
-        if (!$fest = Splatfest::findOne(['region_id' => $region->id, '[[order]]' => $number])) {
-            printf("Unknown number: %s (region = %s)\n", $number, $region->key);
+        if (!$fest = Splatfest::findOne(['region_id' => $regionModel->id, '[[order]]' => $number])) {
+            printf("Unknown number: %s (region = %s)\n", $number, $regionModel->key);
             return 1;
         }
-        printf("Target #%d (Region=%s, Number=%d)\n", $fest->id, $region->key, $fest->order);
+        printf("Target #%d (Region=%s, Number=%d)\n", $fest->id, $regionModel->key, $fest->order);
 
         $alpha = SplatfestTeam::findOne(['fest_id' => $fest->id, 'team_id' => 1]);
         $bravo = SplatfestTeam::findOne(['fest_id' => $fest->id, 'team_id' => 2]);
@@ -194,7 +194,7 @@ final class SplatfestController extends Controller
             return "(({$column} <= {$high}) OR ({$column} >= {$low}))";
         } elseif ($high > 360) {
             $high -= 360;
-            return "(($column} >= {$low}) OR ({$column} <= {$high}))";
+            return "(({$column} >= {$low}) OR ({$column} <= {$high}))";
         } else {
             return "({$column} BETWEEN {$low} AND {$high})";
         }

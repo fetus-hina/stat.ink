@@ -260,7 +260,7 @@ final class DlStats2Controller extends Controller
         }
         try {
             $zip = new ZipArchive();
-            if (!$zip->open($tmpFile, ZipArchive::CREATE)) {
+            if ($zip->open($tmpFile, ZipArchive::CREATE) !== true) {
                 return false;
             }
             if (!$zip->addEmptyDir(basename(Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV)))) {

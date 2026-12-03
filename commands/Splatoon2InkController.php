@@ -37,6 +37,7 @@ use yii\httpclient\Exception as HttpClientException;
 
 use function array_filter;
 use function array_map;
+use function array_values;
 use function count;
 use function preg_match;
 use function sprintf;
@@ -286,7 +287,7 @@ final class Splatoon2InkController extends Controller
             echo "Schedule created.\n";
         }
 
-        $jsonWeapons = array_filter(
+        $jsonWeapons = array_values(array_filter(
             array_map(
                 static function (mixed $weapon): ?int {
                     $id = $weapon instanceof stdClass
@@ -299,7 +300,7 @@ final class Splatoon2InkController extends Controller
                 TypeHelper::array($json->weapons),
             ),
             static fn (?int $id): bool => $id !== null,
-        );
+        ));
 
         $currentWeapons = array_map(
             static fn (SalmonWeapon2 $weapon): ?int => $weapon->weapon?->splatnet,
