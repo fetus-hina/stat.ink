@@ -12,6 +12,7 @@ namespace app\commands;
 use Throwable;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Region;
 use app\models\Splatfest;
 use app\models\SplatfestBattleSummary;
@@ -51,8 +52,14 @@ final class SplatfestController extends Controller
 
     public function actionUpdate(string $region, int|string $number): int
     {
-        $transaction = Yii::$app->db->beginTransaction();
+        // Rolls back on an exception, so that the next festival does not run in an aborted transaction
+        return TypeHelper::int(
+            Yii::$app->db->transaction(fn (): int => $this->updateFest($region, $number)),
+        );
+    }
 
+    private function updateFest(string $region, int|string $number): int
+    {
         if (!$regionModel = Region::findOne(['key' => $region])) {
             printf("Unknown region: %s\n", $region);
             return 1;
@@ -78,8 +85,6 @@ final class SplatfestController extends Controller
         $this->createBattleSummaryTmpTable('tmp_summary_b', $fest, $bravo->color_hue, $alpha->color_hue);
         $this->createBattleSummary($fest);
         $this->dropTmpTable();
-
-        $transaction->commit();
 
         return 0;
     }
