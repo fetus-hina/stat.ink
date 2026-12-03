@@ -259,6 +259,8 @@ final class User3Action extends Action
     {
         $html = '';
         $imageUrls = $this->getEntryImageUrls($battle, $lang);
+        // The img tags are written by hand: Html::img() omits the slash of the void element, and
+        // the Atom renderer of laminas-feed loads the content as XML (unless ext-tidy is loaded)
         if ($imageUrls) {
             $html .= Html::tag('p', implode('', array_map(
                 static fn (string $url): string => sprintf('<img src="%s" />', Html::encode($url)),

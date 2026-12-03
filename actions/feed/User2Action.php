@@ -254,6 +254,8 @@ class User2Action extends BaseAction
     protected function makeEntryContent(Battle2 $battle, string $lang): string
     {
         $html = '';
+        // The img tags are written by hand: Html::img() omits the slash of the void element, and
+        // the Atom renderer of laminas-feed loads the content as XML (unless ext-tidy is loaded)
         if ($battle->battleImageResult || $battle->battleImageJudge) {
             $html .= Html::tag('p', implode('', [
                 $battle->battleImageResult
