@@ -49,6 +49,25 @@ final class FeedEntryContentTest extends Unit
         $this->assertSame('', FeedEntryContent::summary([['Mode', null]]));
     }
 
+    public function testSummaryIsEscaped(): void
+    {
+        // The description of RSS and the summary of Atom (type="html") are HTML
+        $this->assertSame(
+            'Stage: Talerfisch &amp; Pock | Name: &lt;b&gt;',
+            FeedEntryContent::summary([
+                ['Stage', 'Talerfisch & Pock'],
+                ['Name', '<b>'],
+            ]),
+        );
+    }
+
+    public function testTitle(): void
+    {
+        // The title of Atom is type="html", while the title of RSS is plain text
+        $this->assertSame('Tom &amp; &lt;b&gt;', FeedEntryContent::title('Tom & <b>', 'atom'));
+        $this->assertSame('Tom & <b>', FeedEntryContent::title('Tom & <b>', 'rss'));
+    }
+
     public function testLatestByPlayedAt(): void
     {
         $battles = [

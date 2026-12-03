@@ -21,6 +21,7 @@ use app\components\helpers\FeedEntryContent;
 use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\models\Battle3;
+use app\models\Rank3;
 use app\models\User;
 use app\models\User3FeedForm;
 use jp3cki\uuid\NS as UuidNS;
@@ -30,7 +31,6 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
-use function abs;
 use function array_filter;
 use function array_map;
 use function array_merge;
@@ -243,7 +243,7 @@ final class User3Action extends Action
                     true,
                 ),
             );
-            $entry->setTitle($this->makeEntryTitle($battle, $user, $lang));
+            $entry->setTitle(FeedEntryContent::title($this->makeEntryTitle($battle, $user, $lang), $feedType));
             $items = $this->makeEntryItems($battle, $lang);
             $entry->setDescription(FeedEntryContent::summary($items) ?: 'Splatlog');
             $entry->setContent($this->makeEntryContent($battle, $lang, $items));
@@ -389,42 +389,46 @@ final class User3Action extends Action
 
         $rank = sprintf(
             '%s → %s',
-            $battle->rankBefore
-                ? sprintf(
-                    '%s %s',
-                    Yii::t('app-rank3', $battle->rankBefore->name, [], $lang),
-                    $battle->rank_before_exp ?? '',
-                )
-                : '???',
-            $battle->rankAfter
-                ? sprintf(
-                    '%s %s',
-                    Yii::t('app-rank3', $battle->rankAfter->name, [], $lang),
-                    $battle->rank_after_exp ?? '',
-                )
-                : '???',
+            self::formatRank($battle->rankBefore, $battle->rank_before_s_plus, $battle->rank_before_exp, $fmt, $lang),
+            self::formatRank($battle->rankAfter, $battle->rank_after_s_plus, $battle->rank_after_exp, $fmt, $lang),
         );
 
         return $change === null ? $rank : "{$rank} ({$change})";
     }
 
     /**
-     * Returns the power before and after the battle, or only one when it did not change
+     * Returns the rank such as "S+12 (345p)" or "A- (100p)" as the Rank widget renders it
+     */
+    private static function formatRank(?Rank3 $rank, ?int $sPlus, ?int $exp, Formatter $fmt, string $lang): string
+    {
+        if (!$rank) {
+            return '???';
+        }
+
+        $name = Yii::t('app-rank3', $rank->name, [], $lang);
+        if ($rank->key === 's+' && $sPlus !== null) {
+            $name .= (string)$sPlus;
+        }
+
+        return $exp === null
+            ? $name
+            : sprintf('%s (%s)', $name, Yii::t('app-battle', '{point}p', ['point' => $fmt->asInteger($exp)], $lang));
+    }
+
+    /**
+     * Returns the power before and after the battle, or only one when it did not change or the
+     * other is not known
      */
     private static function getPowerChange(Formatter $fmt, ?string $before, ?string $after): ?string
     {
-        if ($before === null && $after === null) {
-            return null;
+        // The powers are compared as they are shown, as the difference of floats is not exact
+        $before = $before === null ? null : $fmt->asPower($before);
+        $after = $after === null ? null : $fmt->asPower($after);
+        if ($before === null || $after === null || $before === $after) {
+            return $before ?? $after;
         }
 
-        if ($after === null || abs((float)$before - (float)$after) < 0.1) {
-            return $fmt->asPower($before);
-        }
-
-        return vsprintf('%s → %s', [
-            $fmt->asPower($before),
-            $fmt->asPower($after),
-        ]);
+        return "{$before} → {$after}";
     }
 
     /**

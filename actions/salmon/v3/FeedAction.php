@@ -34,6 +34,7 @@ use yii\helpers\Url;
 
 use function array_find;
 use function array_merge;
+use function floor;
 use function implode;
 use function rawurlencode;
 use function sprintf;
@@ -226,7 +227,7 @@ final class FeedAction extends Action
                     true,
                 ),
             );
-            $entry->setTitle($this->makeEntryTitle($model, $lang));
+            $entry->setTitle(FeedEntryContent::title($this->makeEntryTitle($model, $lang), $feedType));
             $items = $this->makeEntryItems($model, $lang);
             $entry->setDescription(FeedEntryContent::summary($items) ?: 'Salmon Run');
             $entry->setContent($this->makeEntryContent($model, $lang, $items));
@@ -315,7 +316,7 @@ final class FeedAction extends Action
                 Yii::t('app-salmon2', 'Hazard Level', [], $lang),
                 $model->danger_rate === null
                     ? null
-                    : sprintf('%s%%', $fmt->asInteger((int)$model->danger_rate)),
+                    : $fmt->asPercent(floor((float)$model->danger_rate) / 100, 0),
             ],
             [Yii::t('app-results', 'Result', [], $lang), $this->getResult($model, $fmt, $lang)],
             [Yii::t('app', 'Title', [], $lang), $this->getTitle($model, $fmt, $lang)],

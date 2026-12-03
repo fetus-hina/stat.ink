@@ -16,6 +16,7 @@ use Laminas\Feed\Writer\Version;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\FeedEntryContent;
 use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\User;
@@ -221,19 +222,22 @@ class User2Action extends BaseAction
                 ),
             );
             $entry->setTitle(
-                vsprintf('%s / %s / %s - %s (#%d)', [
-                    $battle->rule
-                        ? Yii::t('app-rule2', $battle->rule->name, [], $lang)
-                        : '???',
-                    $battle->map
-                        ? Yii::t('app-map2', $battle->map->name, [], $lang)
-                        : '???',
-                    $battle->is_win !== null
-                        ? Yii::t('app-results', $battle->is_win ? 'Won' : 'Lost', [], $lang)
-                        : '???',
-                    $user->name,
-                    $battle->id,
-                ]),
+                FeedEntryContent::title(
+                    vsprintf('%s / %s / %s - %s (#%d)', [
+                        $battle->rule
+                            ? Yii::t('app-rule2', $battle->rule->name, [], $lang)
+                            : '???',
+                        $battle->map
+                            ? Yii::t('app-map2', $battle->map->name, [], $lang)
+                            : '???',
+                        $battle->is_win !== null
+                            ? Yii::t('app-results', $battle->is_win ? 'Won' : 'Lost', [], $lang)
+                            : '???',
+                        $user->name,
+                        $battle->id,
+                    ]),
+                    $feedType,
+                ),
             );
             $entry->setContent($this->makeEntryContent($battle, $lang));
             $feed->addEntry($entry);

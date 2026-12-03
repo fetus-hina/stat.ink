@@ -43,17 +43,28 @@ final class FeedEntryContent
     }
 
     /**
-     * Returns the items as a line of plain text such as "Result: Victory | Kills / Deaths: 7 / 5"
+     * Returns the items as a line of text such as "Result: Victory | Kills / Deaths: 7 / 5", escaped
+     * as HTML for the description of RSS and the summary of Atom (type="html")
      *
      * @param list<array{string, string|null}> $items
      */
     public static function summary(array $items): string
     {
         // The labels and the values may contain a slash, as in "Kills / Deaths"
-        return implode(' | ', array_map(
+        return Html::encode(implode(' | ', array_map(
             static fn (array $item): string => "{$item[0]}: {$item[1]}",
             self::filled($items),
-        ));
+        )));
+    }
+
+    /**
+     * Returns the title of an entry for the feed type, escaped as HTML for Atom (type="html")
+     *
+     * The title of RSS is plain text, which laminas-feed escapes as XML.
+     */
+    public static function title(string $title, string $feedType): string
+    {
+        return $feedType === 'atom' ? Html::encode($title) : $title;
     }
 
     /**
