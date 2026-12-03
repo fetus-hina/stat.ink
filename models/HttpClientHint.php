@@ -40,7 +40,7 @@ use const SORT_STRING;
  *
  * @property UserLoginHistory[] $userLoginHistories
  */
-class HttpClientHint extends ActiveRecord
+final class HttpClientHint extends ActiveRecord
 {
     /**
      * @param array<string, mixed>|null $data
@@ -63,15 +63,17 @@ class HttpClientHint extends ActiveRecord
         $jsonStr = Json::encode($json);
         $hash = rtrim(base64_encode(hash('sha3-256', $jsonStr, true)), '=');
 
-        return Yii::$app->db->transactionEx(static function () use ($jsonStr, $hash): ?self {
+        return Yii::$app->db->transactionEx(static function () use ($json, $hash): ?self {
             if ($model = static::findOne(['hash' => $hash])) {
                 return $model;
             }
 
+            // The array, which the jsonb column stores as an object; a string would be stored as a
+            // JSON string
             $model = Yii::createObject([
                 'class' => static::class,
                 'hash' => $hash,
-                'value' => $jsonStr,
+                'value' => $json,
             ]);
             return $model->save() ? $model : null;
         });
