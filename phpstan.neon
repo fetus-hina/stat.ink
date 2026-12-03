@@ -12,6 +12,7 @@ parameters:
     - commands/
     - components/
     - controllers/
+    - data/phpcs/
     - deploy/deploy.php
     - messages/
     - models/
@@ -170,6 +171,9 @@ parameters:
 
   bootstrapFiles:
     - vendor/autoload.php
+    # PHP_CodeSniffer, for the sniffs in data/phpcs/: its own autoloader, and its token constants
+    - vendor/squizlabs/php_codesniffer/autoload.php
+    - vendor/squizlabs/php_codesniffer/src/Util/Tokens.php
     - vendor/yiisoft/yii2/Yii.php
     - config/web-bootstrap.php
     - data/phpstan/bootstrap-deployer.php

@@ -21,7 +21,8 @@
   <exclude-pattern>vendor/</exclude-pattern>
   <!-- Directories at the root; these names do not appear elsewhere -->
   <exclude-pattern>/bin/</exclude-pattern>
-  <exclude-pattern>/data/</exclude-pattern><!-- also tests/unit/phpstan/data/ (PHPStan test fixtures) -->
+  <!-- also tests/unit/phpstan/data/ (PHPStan test fixtures), but not the sniffs of the project -->
+  <exclude-pattern>/data/(?!phpcs/)</exclude-pattern>
   <exclude-pattern>/docker/</exclude-pattern>
   <exclude-pattern>/messages/</exclude-pattern>
   <exclude-pattern>/resources/</exclude-pattern>
