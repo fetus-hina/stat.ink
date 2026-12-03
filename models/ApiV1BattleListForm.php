@@ -32,11 +32,11 @@ final class ApiV1BattleListForm extends Model
     {
         return [
             [['id'], 'exist',
-                'targetClass' => Battle::className(),
+                'targetClass' => Battle::class,
                 'targetAttribute' => 'id',
             ],
             [['screen_name'], 'exist',
-                'targetClass' => User::className(),
+                'targetClass' => User::class,
                 'targetAttribute' => 'screen_name',
             ],
             [['newer_than', 'older_than'], 'integer'],

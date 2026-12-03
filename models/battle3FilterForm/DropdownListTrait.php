@@ -29,7 +29,6 @@ use function strcmp;
 use function uksort;
 
 use const SORT_ASC;
-use const SORT_LOCALE_STRING;
 
 trait DropdownListTrait
 {
@@ -240,7 +239,7 @@ trait DropdownListTrait
         }
 
         return [
-            $sort ? ArrayHelper::asortStrings($list, SORT_LOCALE_STRING) : $list,
+            $sort ? ArrayHelper::asortLocale($list) : $list,
             $promptText === null ? [] : ['prompt' => $promptText],
         ];
     }

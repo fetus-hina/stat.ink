@@ -10,7 +10,7 @@ namespace app\commands;
 use Override;
 use Yii;
 use app\models\BattleRerecognizeForm;
-use yii\base\InvalidParamException;
+use yii\base\InvalidArgumentException;
 use yii\console\Controller;
 use yii\helpers\Json;
 
@@ -49,7 +49,7 @@ class RerecognizeController extends Controller
             }
             try {
                 $data = Json::decode($line);
-            } catch (InvalidParamException $e) {
+            } catch (InvalidArgumentException $e) {
                 fwrite(STDERR, "line {$lineNo}: " . $e->getMessage() . "\n");
                 continue;
             }

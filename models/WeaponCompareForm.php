@@ -11,7 +11,7 @@ use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\components\validators\WeaponKeyValidator;
-use yii\base\InvalidParamException;
+use yii\base\InvalidArgumentException;
 use yii\base\Model;
 
 use function array_map;
@@ -82,7 +82,7 @@ class WeaponCompareForm extends Model
     public function getAttribute(string $name): mixed
     {
         if (!$this->hasAttribute($name)) {
-            throw new InvalidParamException(static::class . ' has no attribute named "' . $name . '".');
+            throw new InvalidArgumentException(static::class . ' has no attribute named "' . $name . '".');
         }
         return $this->attributes[$name] ?? null;
     }
@@ -90,7 +90,7 @@ class WeaponCompareForm extends Model
     public function setAttribute(string $name, mixed $value): self
     {
         if (!$this->hasAttribute($name)) {
-            throw new InvalidParamException(static::class . ' has no attribute named "' . $name . '".');
+            throw new InvalidArgumentException(static::class . ' has no attribute named "' . $name . '".');
         }
         $this->attributes[$name] = $value;
         return $this;

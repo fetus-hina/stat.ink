@@ -52,7 +52,6 @@ use app\models\TeamNickname2;
 use app\models\Weapon2;
 use stdClass;
 use yii\base\InvalidArgumentException;
-use yii\base\InvalidParamException;
 use yii\base\Model;
 use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveRecord;
@@ -1449,7 +1448,7 @@ class PostBattleForm extends Model
             try {
                 $value = Json::decode($this->$attr);
                 $this->$attr = $value;
-            } catch (InvalidParamException $e) {
+            } catch (InvalidArgumentException $e) {
                 $this->addError($attr, TypeHelper::string(Json::$jsonErrorMessages['JSON_ERROR_STATE_MISMATCH']));
             }
         }

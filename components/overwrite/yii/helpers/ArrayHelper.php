@@ -9,16 +9,19 @@ declare(strict_types=1);
 
 namespace yii\helpers;
 
+use Collator;
+use RuntimeException;
+use Yii;
 use yii\base\InvalidArgumentException;
 
 use function asort;
 use function in_array;
+use function intl_get_error_message;
 use function is_array;
 use function uasort;
 use function usort;
 
 use const SORT_FLAG_CASE;
-use const SORT_LOCALE_STRING;
 use const SORT_NATURAL;
 use const SORT_NUMERIC;
 use const SORT_REGULAR;
@@ -26,6 +29,13 @@ use const SORT_STRING;
 
 class ArrayHelper extends BaseArrayHelper
 {
+    /**
+     * The collators of asortLocale() by the locales
+     *
+     * @var array<string, Collator>
+     */
+    private static array $collators = [];
+
     /**
      * @param array<mixed> $array
      * @return array<mixed>
@@ -79,10 +89,12 @@ class ArrayHelper extends BaseArrayHelper
     /**
      * Sorts the strings with the sort flags of asort(), keeping the keys
      *
+     * SORT_LOCALE_STRING, which PHP 8.6 deprecates, is not supported; use asortLocale() instead.
+     *
      * @template TKey of array-key
      * @param array<TKey, string> $array
-     * @param int $flags SORT_REGULAR, SORT_NUMERIC, SORT_STRING, SORT_LOCALE_STRING or SORT_NATURAL,
-     *                   optionally with SORT_FLAG_CASE for SORT_STRING and SORT_NATURAL
+     * @param int $flags SORT_REGULAR, SORT_NUMERIC, SORT_STRING or SORT_NATURAL, optionally with
+     *                   SORT_FLAG_CASE for SORT_STRING and SORT_NATURAL
      * @return array<TKey, string>
      * @throws InvalidArgumentException if the flags are not supported
      */
@@ -92,7 +104,6 @@ class ArrayHelper extends BaseArrayHelper
             SORT_REGULAR,
             SORT_NUMERIC,
             SORT_STRING,
-            SORT_LOCALE_STRING,
             SORT_NATURAL,
             SORT_FLAG_CASE | SORT_STRING,
             SORT_FLAG_CASE | SORT_NATURAL,
@@ -103,5 +114,39 @@ class ArrayHelper extends BaseArrayHelper
 
         asort($array, $flags);
         return $array;
+    }
+
+    /**
+     * Sorts the strings naturally in the order of the language, keeping the keys
+     *
+     * The order follows the collation of ICU (Collator), which replaces SORT_LOCALE_STRING: that
+     * depends on the locale of the process (LC_COLLATE) instead of the language of the request. The
+     * digits in the strings are compared as numbers ("item2" < "item10"), and every pair is compared
+     * by ICU, so that the order does not depend on the order of the input.
+     *
+     * @template TKey of array-key
+     * @param array<TKey, string> $array
+     * @param string|null $locale the locale such as "ja-JP"; the language of the application when null
+     * @return array<TKey, string>
+     */
+    public static function asortLocale(array $array, ?string $locale = null): array
+    {
+        $locale ??= Yii::$app->language;
+        $collator = self::$collators[$locale] ??= self::createNaturalCollator($locale);
+        if (!$collator->asort($array, Collator::SORT_STRING)) {
+            throw new RuntimeException(intl_get_error_message());
+        }
+
+        return $array;
+    }
+
+    private static function createNaturalCollator(string $locale): Collator
+    {
+        $collator = new Collator($locale);
+        if (!$collator->setAttribute(Collator::NUMERIC_COLLATION, Collator::ON)) {
+            throw new RuntimeException(intl_get_error_message());
+        }
+
+        return $collator;
     }
 }
