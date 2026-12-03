@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Splatfest;

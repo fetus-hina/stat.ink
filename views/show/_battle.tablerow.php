@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\assets\KillRatioColumnAsset;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\WeaponShortener;

@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\assets\FontAwesomeAsset;
 use app\assets\PhotoSwipeAsset;
 use app\components\helpers\Battle as BattleHelper;

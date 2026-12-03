@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\ability\effect\Base as AbilityEffect;
 use app\components\helpers\TypeHelper;
 use app\models\Battle;
