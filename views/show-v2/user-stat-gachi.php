@@ -73,7 +73,7 @@ UserStat2NawabariAsset::register($this);
             'role' => 'presentation',
             'class' => $_k === $rule->key ? 'active' : '',
           ],
-        ) ?></li>
+        ) ?>
 <?php } ?>
       </ul>
       <h2 id="wp">

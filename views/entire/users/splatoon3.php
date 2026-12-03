@@ -39,7 +39,7 @@ $fmt = Yii::$app->formatter;
     ],
   ],
 ) . "\n" ?>
-<h2 id="agent-2">
+<h2 id="agent-3">
   <?= Html::encode(Yii::t('app-entire', 'User Agents in last 24 hours')) . "\n" ?>
 </h2>
 <?php /* Eli のスクリプトが簡単に取得できるように準API的にJSONを吐いておく */ ?>

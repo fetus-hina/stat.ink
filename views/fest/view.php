@@ -107,7 +107,6 @@ $this->registerJs(<<<'JS'
 
   $('.total-rate').each(function(){
     var v = wp[$(this).attr('data-team')];
-    console.log(v);
     if (v === undefined || Number.isNaN(v)) {
       $(this).text('???');
     } else {

@@ -247,7 +247,7 @@ if (
       <div>
         <label>
           <input type="checkbox" id="table-hscroll" value="1"> <?= Html::encode(Yii::t('app', 'Always enable horizontal scroll')) . "\n" ?>
-        <label>
+        </label>
       </div>
       <div class="row">
 <?php $_list = [
