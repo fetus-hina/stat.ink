@@ -63,7 +63,8 @@ final class SlackAddForm extends Model
                 'notEqual' => $discordError,
                 'tooLong' => $discordError,
                 'tooShort' => $discordError,
-                'when' => static fn (self $model): bool => str_contains(strtolower((string)$model->webhook_url), '//discord'),
+                'when' => static fn (self $model): bool => is_string($model->webhook_url) &&
+                    str_contains(strtolower($model->webhook_url), '//discord'),
                 'whenClient' => '()=>$("#slackaddform-webhook_url").val().toLowerCase().includes("//discord")',
             ],
 

@@ -91,6 +91,11 @@ class Battle2Form extends Model
      */
     public $private_note;
 
+    /**
+     * Whether the mode that was set is not one of the modes
+     */
+    private bool $isXModeInvalid = false;
+
     public function behaviors()
     {
         return array_merge(parent::behaviors(), [
@@ -157,6 +162,8 @@ class Battle2Form extends Model
             },
             ],
             [['xMode'], 'string'],
+            // The value is null for an input that setXMode() could not take, which is checked here
+            [['xMode'], 'validateXMode', 'skipOnEmpty' => false],
         ];
     }
 
@@ -304,15 +311,21 @@ class Battle2Form extends Model
     }
 
     /**
-     * Takes any value as load() gives the input as it is, leaving the IDs null for a value other than
-     * a string
+     * Takes any value as load() gives the input as it is. The IDs are left null for '' (unknown), and
+     * for a value that is not a mode, which validateXMode() reports.
      */
     public function setXMode(mixed $str): void
     {
         $this->lobby_id = null;
         $this->mode_id = null;
         $this->rule_id = null;
+        $this->isXModeInvalid = false;
+        if ($str === '' || $str === null) {
+            return;
+        }
+
         if (!is_string($str)) {
+            $this->isXModeInvalid = true;
             return;
         }
 
@@ -332,6 +345,17 @@ class Battle2Form extends Model
             if ($_ = Rule2::findOne(['key' => $match[3]])) {
                 $this->rule_id = (int)$_->id;
             }
+        } else {
+            $this->isXModeInvalid = true;
+        }
+    }
+
+    public function validateXMode(string $attribute): void
+    {
+        if ($this->isXModeInvalid) {
+            $this->addError($attribute, Yii::t('yii', '{attribute} is invalid.', [
+                'attribute' => $this->getAttributeLabel($attribute),
+            ]));
         }
     }
 
