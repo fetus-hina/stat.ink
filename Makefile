@@ -237,6 +237,7 @@ check-style-css: node_modules
 fix-style: vendor node_modules
 	npx updates -u --minor bootstrap,bootswatch
 	vendor/bin/phpcbf -p
+	vendor/bin/phpcbf -p --standard=phpcs-views.xml
 	npx eslint --fix 'resources/**/*.{es,js,ts,tsx}'
 
 clean: clean-resource

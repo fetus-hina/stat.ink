@@ -15,7 +15,7 @@ use yii\base\View;
 /**
  * @var View $this
  * @var string $className string the new migration class name without namespace
- * @var string $namespace string the new migration class namespace
+ * @var string|null $namespace string the new migration class namespace
  */
 
 ?>
