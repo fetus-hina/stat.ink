@@ -316,7 +316,7 @@ class V2 extends Base
                                             );
                                         }
                                         return implode(',', array_map(
-                                            function (string $cell): string {
+                                            static function (string $cell): string {
                                                 if (!preg_match('/["\x0d\x0a,]/', $cell)) {
                                                     return $cell;
                                                 }
@@ -544,7 +544,7 @@ class V2 extends Base
                                                             ]),
                                                         )),
                                                         Html::tag('tbody', implode('', array_map(
-                                                            fn (WeaponType2 $type): string => Html::tag('tr', implode('', [
+                                                            static fn (WeaponType2 $type): string => Html::tag('tr', implode('', [
                                                                 sprintf(
                                                                     '<td><code>%s</code></td>',
                                                                     Html::encode(
@@ -598,7 +598,7 @@ class V2 extends Base
                                                 true,
                                             ),
                                             'key' => static::oapiKey(null, array_map(
-                                                fn (Weapon2 $weapon): string => $weapon->key,
+                                                static fn (Weapon2 $weapon): string => $weapon->key,
                                                 Weapon2::find()->orderBy(['key' => SORT_ASC])->all(),
                                             )),
                                             'subweapon' => static::oapiKey(
@@ -614,7 +614,7 @@ class V2 extends Base
                                                     ),
                                                 ]),
                                                 array_map(
-                                                    fn (Subweapon2 $sub): string => $sub->key,
+                                                    static fn (Subweapon2 $sub): string => $sub->key,
                                                     Subweapon2::find()
                                                         ->orderBy(['key' => SORT_ASC])
                                                         ->all(),
@@ -634,7 +634,7 @@ class V2 extends Base
                                                     ),
                                                 ]),
                                                 array_map(
-                                                    fn (Special2 $sp): string => $sp->key,
+                                                    static fn (Special2 $sp): string => $sp->key,
                                                     Special2::find()
                                                         ->orderBy(['key' => SORT_ASC])
                                                         ->all(),
@@ -647,7 +647,7 @@ class V2 extends Base
                                                     'This points to the main weapon.',
                                                 ),
                                                 array_map(
-                                                    fn (Weapon2 $w): string => $w->key,
+                                                    static fn (Weapon2 $w): string => $w->key,
                                                     Weapon2::find()
                                                         ->orderBy(['key' => SORT_ASC])
                                                         ->andWhere('[[id]] = [[main_group_id]]')
@@ -663,7 +663,7 @@ class V2 extends Base
                                                     'points to the original weapon.',
                                                 ),
                                                 array_map(
-                                                    fn (Weapon2 $w): string => $w->key,
+                                                    static fn (Weapon2 $w): string => $w->key,
                                                     Weapon2::find()
                                                         ->orderBy(['key' => SORT_ASC])
                                                         ->all(),
@@ -704,7 +704,7 @@ class V2 extends Base
                                             );
                                         }
                                         return implode(',', array_map(
-                                            function (string $cell): string {
+                                            static function (string $cell): string {
                                                 if (!preg_match('/["\x0d\x0a,]/', $cell)) {
                                                     return $cell;
                                                 }

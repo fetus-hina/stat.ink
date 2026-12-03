@@ -94,7 +94,7 @@ trait EggstraWorkHistogramTrait
     {
         StatEggstraWorkDistribUserAbstract3::deleteAll();
 
-        $percentile = fn (float $pos): string => sprintf(
+        $percentile = static fn (float $pos): string => sprintf(
             'PERCENTILE_DISC(%.2f) WITHIN GROUP (ORDER BY [[golden_eggs]] ASC)',
             $pos,
         );

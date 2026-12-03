@@ -69,7 +69,7 @@ trait StatsTrait
         $condBasic = self::getBasicStatsCond();
         $condKing = '{{%salmon3}}.[[king_salmonid_id]] IS NOT NULL';
 
-        $aggregate = fn (?string $additionalCond = null, string $then = '1', string $else = '0') => vsprintf(
+        $aggregate = static fn (?string $additionalCond = null, string $then = '1', string $else = '0') => vsprintf(
             'SUM(CASE WHEN %s AND %s THEN %s ELSE %s END)',
             [
                 $condBasic,

@@ -129,7 +129,7 @@ class I18n
         setlocale($category, $locale);
         return new Resource(
             [$category, $oldLocale],
-            function (array $oldData): void {
+            static function (array $oldData): void {
                 setlocale(...$oldData);
             },
         );

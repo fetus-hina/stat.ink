@@ -190,7 +190,7 @@ final class DepsLockfileDiff
             ];
         }
 
-        usort($changes, fn (array $a, array $b): int => strcmp($a['name'], $b['name']));
+        usort($changes, static fn (array $a, array $b): int => strcmp($a['name'], $b['name']));
         return $changes;
     }
 
@@ -225,7 +225,7 @@ final class DepsLockfileDiff
             ];
         }
 
-        usort($changes, fn (array $a, array $b): int => strcmp($a['name'], $b['name']));
+        usort($changes, static fn (array $a, array $b): int => strcmp($a['name'], $b['name']));
         return $changes;
     }
 

@@ -36,7 +36,7 @@ final class UserMiniInfoPowerValue extends Widget
                 'div',
                 preg_replace_callback(
                     '/^(\d+[.,])(\d+)$/',
-                    fn (array $match): string => implode('', [
+                    static fn (array $match): string => implode('', [
                         Html::tag('span', Html::encode($match[1]), ['class' => 'text-muted']),
                         Html::tag('span', Html::encode($match[2]), ['class' => 'small text-muted']),
                     ]),
@@ -55,7 +55,7 @@ final class UserMiniInfoPowerValue extends Widget
             'div',
             preg_replace_callback(
                 '/^(\d+?)(\d{2}[.,])(\d+)$/',
-                fn (array $match): string => implode('', [
+                static fn (array $match): string => implode('', [
                     Html::tag('u', Html::encode($match[1]), ['class' => 'text-danger']),
                     Html::tag('span', Html::encode($match[2]), ['class' => 'text-muted']),
                     Html::tag('span', Html::encode($match[3]), ['class' => 'small text-muted']),

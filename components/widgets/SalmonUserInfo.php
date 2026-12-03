@@ -203,7 +203,7 @@ class SalmonUserInfo extends Widget
 
             Yii::$app->view->on(
                 View::EVENT_END_BODY,
-                function (Event $event) use ($historyWidgetHtml): void {
+                static function (Event $event) use ($historyWidgetHtml): void {
                     echo $historyWidgetHtml;
                 },
             );
@@ -238,7 +238,7 @@ class SalmonUserInfo extends Widget
         return Html::tag(
             'div',
             implode('', array_map(
-                fn (array $item): string => MiniinfoData::widget($item),
+                static fn (array $item): string => MiniinfoData::widget($item),
                 $data,
             )) . $datetime,
             ['class' => 'row'],

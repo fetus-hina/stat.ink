@@ -34,7 +34,7 @@ final class BattleDeathReasonsTable extends Widget
 
         usort(
             $reasons,
-            fn (BattleDeathReason2 $a, BattleDeathReason2 $b): int => $b->count <=> $a->count
+            static fn (BattleDeathReason2 $a, BattleDeathReason2 $b): int => $b->count <=> $a->count
                 ?: strcmp($a->reason->name, $b->reason->name),
         );
 

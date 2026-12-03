@@ -184,7 +184,7 @@ class Spl2GearAbilitiesSummaryWidget extends Widget
                         ]),
                         'encodeLabel' => false,
                         'format' => 'raw',
-                        'contentOptions' => function (Ability2Info $model): array {
+                        'contentOptions' => static function (Ability2Info $model): array {
                             if ($model->ability?->primary_only) {
                                 return ['class' => 'text-center'];
                             }
@@ -237,7 +237,7 @@ class Spl2GearAbilitiesSummaryWidget extends Widget
                     [
                         'label' => Yii::t('app', 'Effects'),
                         'format' => 'ntext',
-                        'value' => fn (
+                        'value' => static fn (
                             Ability2Info $model,
                             $key,
                             $index,

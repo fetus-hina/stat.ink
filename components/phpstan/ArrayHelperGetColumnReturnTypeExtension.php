@@ -128,7 +128,7 @@ final class ArrayHelperGetColumnReturnTypeExtension implements DynamicStaticMeth
     private static function containsMixed(Type $type): bool
     {
         $found = false;
-        TypeTraverser::map($type, function (Type $type, callable $traverse) use (&$found): Type {
+        TypeTraverser::map($type, static function (Type $type, callable $traverse) use (&$found): Type {
             if ($type instanceof MixedType) {
                 $found = true;
                 return $type;

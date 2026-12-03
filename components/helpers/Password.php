@@ -63,7 +63,7 @@ class Password
         return $hash ??= TypeHelper::string(
             Yii::$app->cache->getOrSet(
                 [__METHOD__, self::currentAlgo()],
-                fn (): string => self::hash('dummy-password-for-timing-equalization'),
+                static fn (): string => self::hash('dummy-password-for-timing-equalization'),
                 86400 * 30,
             ),
         );

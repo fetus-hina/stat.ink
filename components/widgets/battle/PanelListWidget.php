@@ -80,7 +80,7 @@ class PanelListWidget extends Widget
         ];
         return preg_replace_callback(
             '/\{\w+\}/',
-            fn (array $match): string => $replace[$match[0]] ?? $match[0],
+            static fn (array $match): string => $replace[$match[0]] ?? $match[0],
             $this->template,
         );
     }

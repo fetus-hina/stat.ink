@@ -110,7 +110,7 @@ final class SalmonWaves extends Widget
                     'label' => '',
                     'format' => 'raw',
                     'total' => null,
-                    'value' => function (SalmonWave2 $wave, int $waveNumber, self $widget): string {
+                    'value' => static function (SalmonWave2 $wave, int $waveNumber, self $widget): string {
                         $clearWaves = $widget->work->clear_waves;
                         if ($clearWaves >= $waveNumber) {
                             return Label::widget([
@@ -134,7 +134,7 @@ final class SalmonWaves extends Widget
                 'label' => Yii::t('app-salmon-event2', 'Event'),
                 'format' => 'text',
                 'total' => null,
-                'value' => fn (SalmonWave2 $wave, int $waveNumber, self $widget): ?string => Yii::t(
+                'value' => static fn (SalmonWave2 $wave, int $waveNumber, self $widget): ?string => Yii::t(
                     'app-salmon-event2',
                     $wave->event->name ?? '',
                 ),
@@ -143,7 +143,7 @@ final class SalmonWaves extends Widget
                 'label' => Yii::t('app-salmon-tide2', 'Water Level'),
                 'format' => 'raw',
                 'total' => null,
-                'value' => function (SalmonWave2 $wave, int $waveNumber, self $widget): string {
+                'value' => static function (SalmonWave2 $wave, int $waveNumber, self $widget): string {
                     $options = [
                         'low' => [
                             'width' => '33.333%',

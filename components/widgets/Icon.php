@@ -402,7 +402,7 @@ final class Icon
     {
         return self::fas(
             'level-up-alt',
-            modifier: fn (FA $v): FA => $v->fw()->rotate(90),
+            modifier: static fn (FA $v): FA => $v->fw()->rotate(90),
         );
     }
 

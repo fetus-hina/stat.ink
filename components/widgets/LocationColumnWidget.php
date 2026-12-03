@@ -90,7 +90,7 @@ class LocationColumnWidget extends Widget
         return Html::tag(
             'div',
             implode('', array_map(
-                fn (string $html): string => Html::tag('div', $html),
+                static fn (string $html): string => Html::tag('div', $html),
                 array_filter([
                     $this->renderLocation(),
                     $this->renderIpAddress(),

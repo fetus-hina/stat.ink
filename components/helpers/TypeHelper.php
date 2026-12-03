@@ -151,7 +151,7 @@ final class TypeHelper
     public static function arrayOf(mixed $value, string $class): array
     {
         return array_map(
-            fn (mixed $item): object => self::instanceOf($item, $class),
+            static fn (mixed $item): object => self::instanceOf($item, $class),
             self::array($value),
         );
     }

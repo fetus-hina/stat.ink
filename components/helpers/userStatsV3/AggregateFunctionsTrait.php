@@ -46,7 +46,7 @@ trait AggregateFunctionsTrait
         string $valueExpr,
         array $additionalConds = [],
     ): string {
-        $positive = fn (string $column): string => vsprintf(
+        $positive = static fn (string $column): string => vsprintf(
             '(%1$s IS NOT NULL) AND (%1$s >= 0)',
             [
                 $column,
@@ -75,7 +75,7 @@ trait AggregateFunctionsTrait
             implode(
                 ' AND ',
                 array_map(
-                    fn (string $cond): string => sprintf('(%s)', $cond),
+                    static fn (string $cond): string => sprintf('(%s)', $cond),
                     $conds,
                 ),
             ),
@@ -142,7 +142,7 @@ trait AggregateFunctionsTrait
                 implode(
                     ', ',
                     array_map(
-                        fn (Lobby3 $model): string => (string)$model->id,
+                        static fn (Lobby3 $model): string => (string)$model->id,
                         $list,
                     ),
                 ),

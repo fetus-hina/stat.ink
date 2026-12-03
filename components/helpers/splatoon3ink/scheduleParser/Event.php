@@ -42,7 +42,7 @@ trait Event
     protected static function event(array $nodes): array
     {
         return array_map(
-            fn (mixed $schedule): ?array => self::processEventSchedule(TypeHelper::array($schedule)),
+            static fn (mixed $schedule): ?array => self::processEventSchedule(TypeHelper::array($schedule)),
             $nodes,
         )
             |> array_filter(...)
@@ -85,7 +85,7 @@ trait Event
                     ),
                 ),
                 'map_ids' => array_map(
-                    fn (mixed $stage): int => TypeHelper::int(
+                    static fn (mixed $stage): int => TypeHelper::int(
                         self::key2id(
                             (string)TypeHelper::int(
                                 ArrayHelper::getValue(TypeHelper::array($stage), 'vsStageId'),
@@ -98,7 +98,7 @@ trait Event
                     TypeHelper::array(ArrayHelper::getValue($schedule, 'leagueMatchSetting.vsStages')),
                 ),
                 'periods' => array_map(
-                    fn (mixed $period): array => [
+                    static fn (mixed $period): array => [
                         'start_at' => self::parseTimestamp(
                             TypeHelper::string(
                                 ArrayHelper::getValue(TypeHelper::array($period), 'startTime'),

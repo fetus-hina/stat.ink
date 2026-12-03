@@ -122,7 +122,7 @@ trait PlayedWithTrait
      */
     private static function makePlayedWithStatsRecords(string $prefix, string $column): array
     {
-        $pct = fn (float $p): string => vsprintf('PERCENTILE_DISC(%.2f) WITHIN GROUP (ORDER BY %s)', [
+        $pct = static fn (float $p): string => vsprintf('PERCENTILE_DISC(%.2f) WITHIN GROUP (ORDER BY %s)', [
             $p,
             $column,
         ]);

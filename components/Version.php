@@ -77,9 +77,9 @@ class Version
             return [];
         }
 
-        $lines = array_filter($lines, fn (string $line): bool => !!preg_match('/^v?\d+\.\d+\.\d+/', $line));
+        $lines = array_filter($lines, static fn (string $line): bool => !!preg_match('/^v?\d+\.\d+\.\d+/', $line));
 
-        usort($lines, fn (string $a, string $b): int => version_compare($b, $a));
+        usort($lines, static fn (string $a, string $b): int => version_compare($b, $a));
 
         return $lines;
     }

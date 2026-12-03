@@ -72,7 +72,7 @@ final class SlackEmoji
             $emoji = $unicodes[$hexcode] ?? implode(
                 '',
                 array_map(
-                    fn (string $hex): string => mb_chr((int)hexdec($hex), 'UTF-8'),
+                    static fn (string $hex): string => mb_chr((int)hexdec($hex), 'UTF-8'),
                     explode('-', $hexcode),
                 ),
             );

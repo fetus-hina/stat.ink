@@ -94,7 +94,7 @@ trait Weapon3Migration
                     'weapon_id' => $weaponId,
                     'rank' => array_reduce(
                         $aliases,
-                        function (?int $carry, string $alias): ?int {
+                        static function (?int $carry, string $alias): ?int {
                             if ($carry !== null) {
                                 return $carry;
                             }

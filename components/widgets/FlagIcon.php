@@ -121,7 +121,7 @@ final class FlagIcon extends Widget
                             "fi-{$this->cc}",
                             $this->isSquare ? 'fis' : null,
                         ],
-                        fn (?string $v): bool => trim((string)$v) !== '',
+                        static fn (?string $v): bool => trim((string)$v) !== '',
                     ),
                     'id' => $this->id,
                 ],

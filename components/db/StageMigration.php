@@ -23,8 +23,8 @@ trait StageMigration
         $db = Yii::$app->db;
         $value = new Expression(vsprintf('(CASE %s %s END)', [
             $db->quoteColumnName('key'),
-            (fn (): string => implode(' ', array_map(
-                fn (string $key, ?int $area): string => vsprintf('WHEN %s THEN %s', [
+            (static fn (): string => implode(' ', array_map(
+                static fn (string $key, ?int $area): string => vsprintf('WHEN %s THEN %s', [
                     $db->quoteValue($key),
                     $area === null ? 'NULL' : $db->quoteValue($area),
                 ]),

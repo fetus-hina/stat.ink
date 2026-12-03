@@ -62,15 +62,15 @@ class XPowerHistory extends Widget
                 'xPower' => Yii::t('app', 'X Power'),
             ]),
             Json::encode(array_map(
-                fn (Battle2 $model): ?float => $model->x_power_after < 1 ? null : (float)$model->x_power_after,
+                static fn (Battle2 $model): ?float => $model->x_power_after < 1 ? null : (float)$model->x_power_after,
                 $history,
             )),
             Json::encode(array_map(
-                fn (Battle2 $model): ?float => $model->estimate_x_power < 1 ? null : (float)$model->estimate_x_power,
+                static fn (Battle2 $model): ?float => $model->estimate_x_power < 1 ? null : (float)$model->estimate_x_power,
                 $history,
             )),
             Json::encode(array_map(
-                fn (Battle2 $model): ?bool => $model->is_win,
+                static fn (Battle2 $model): ?bool => $model->is_win,
                 $history,
             )),
         ]));
@@ -147,7 +147,7 @@ class XPowerHistory extends Widget
         $isLost = false;
         $history = array_filter(
             $history,
-            function (Battle2 $battle) use (&$isLost, $rankX): bool {
+            static function (Battle2 $battle) use (&$isLost, $rankX): bool {
                 if ($isLost) {
                     return false;
                 }

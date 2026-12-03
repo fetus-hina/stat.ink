@@ -64,7 +64,7 @@ final class UserMiniInfo3 extends Widget
                             $this->renderActivity(),
                             $this->renderLinkStats(),
                         ],
-                        fn (?string $item): bool => $item !== null,
+                        static fn (?string $item): bool => $item !== null,
                     )),
                 ]),
                 ['id' => $this->id . '-box'],
@@ -179,7 +179,7 @@ final class UserMiniInfo3 extends Widget
                         : null,
                     $models,
                 ),
-                fn (?array $conf): bool => $conf !== null,
+                static fn (?array $conf): bool => $conf !== null,
             ),
         ]);
     }
@@ -260,7 +260,7 @@ final class UserMiniInfo3 extends Widget
         return Html::tag(
             'ul',
             implode('', array_map(
-                fn (string $text, array $link): string => Html::tag(
+                static fn (string $text, array $link): string => Html::tag(
                     'li',
                     implode(' ', [
                         Icon::stats(),
@@ -369,12 +369,12 @@ final class UserMiniInfo3 extends Widget
          */
         $list = array_filter(
             array_map(
-                fn (UserStat3 $model): ?array => $model->peakRank
+                static fn (UserStat3 $model): ?array => $model->peakRank
                     ? [$model->peakRank, $model->peak_s_plus]
                     : null,
                 $models,
             ),
-            fn (?array $info): bool => $info !== null,
+            static fn (?array $info): bool => $info !== null,
         );
 
         if (!$list) {
@@ -383,7 +383,7 @@ final class UserMiniInfo3 extends Widget
 
         usort(
             $list,
-            fn (array $a, array $b): int => $b[0]->rank <=> $a[0]->rank
+            static fn (array $a, array $b): int => $b[0]->rank <=> $a[0]->rank
                 ?: (int)($b[1] ?? -1) <=> (int)($a[1] ?? -1),
         );
 

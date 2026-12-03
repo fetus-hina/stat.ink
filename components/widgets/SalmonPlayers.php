@@ -121,7 +121,7 @@ class SalmonPlayers extends Widget
             [
                 'label' => Yii::t('app-salmon2', 'Wave {waveNumber}', ['waveNumber' => 1]),
                 'format' => 'text',
-                'value' => function (SalmonPlayer2 $player, self $widget): string {
+                'value' => static function (SalmonPlayer2 $player, self $widget): string {
                     $weapons = $player->weapons;
                     return Yii::t('app-weapon2', $weapons[0]->weapon->name ?? '?');
                 },
@@ -129,7 +129,7 @@ class SalmonPlayers extends Widget
             [
                 'label' => Yii::t('app-salmon2', 'Wave {waveNumber}', ['waveNumber' => 2]),
                 'format' => 'text',
-                'value' => function (SalmonPlayer2 $player, self $widget): string {
+                'value' => static function (SalmonPlayer2 $player, self $widget): string {
                     $weapons = $player->weapons;
                     return Yii::t('app-weapon2', $weapons[1]->weapon->name ?? '?');
                 },
@@ -137,7 +137,7 @@ class SalmonPlayers extends Widget
             [
                 'label' => Yii::t('app-salmon2', 'Wave {waveNumber}', ['waveNumber' => 3]),
                 'format' => 'text',
-                'value' => function (SalmonPlayer2 $player, self $widget): string {
+                'value' => static function (SalmonPlayer2 $player, self $widget): string {
                     $weapons = $player->weapons;
                     return Yii::t('app-weapon2', $weapons[2]->weapon->name ?? '?');
                 },
@@ -145,7 +145,7 @@ class SalmonPlayers extends Widget
             [
                 'label' => Yii::t('app', 'Special'),
                 'format' => 'text',
-                'value' => fn (SalmonPlayer2 $player, self $widget): string => Yii::t('app-special2', $player->special->name ?? '?'),
+                'value' => static fn (SalmonPlayer2 $player, self $widget): string => Yii::t('app-special2', $player->special->name ?? '?'),
             ],
             [
                 'label' => Yii::t('app-salmon2', 'Special Use'),

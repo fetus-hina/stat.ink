@@ -95,7 +95,7 @@ final class WebAuthnHelper
 
         return array_values(array_filter(
             $transports,
-            fn ($v): bool => is_string($v) && in_array($v, self::ALLOWED_TRANSPORTS, true),
+            static fn ($v): bool => is_string($v) && in_array($v, self::ALLOWED_TRANSPORTS, true),
         ));
     }
 }
