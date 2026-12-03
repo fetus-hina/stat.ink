@@ -117,7 +117,7 @@ class UserStat2 extends ActiveRecord
             'method' => __METHOD__,
             'id' => (string)$userId,
         ], '', '&');
-        Yii::trace(sprintf(
+        Yii::debug(sprintf(
             'Try to get UserStat2 lock for user #%d (%s)',
             $userId,
             Yii::$app instanceof Application ? 'webapp' : 'console',
@@ -125,7 +125,7 @@ class UserStat2 extends ActiveRecord
         $time = microtime(true);
         do {
             if ($mutex->acquire($lockName)) {
-                Yii::trace(sprintf(
+                Yii::debug(sprintf(
                     'Got a UserStat2 lock for user #%d (%s)',
                     $userId,
                     Yii::$app instanceof Application ? 'webapp' : 'console',
@@ -141,7 +141,7 @@ class UserStat2 extends ActiveRecord
             }
             usleep(50000);
         } while (microtime(true) - $time < $timeout);
-        Yii::trace(sprintf(
+        Yii::debug(sprintf(
             'Failed to get a lock for user #%d (%s)',
             $userId,
             Yii::$app instanceof Application ? 'webapp' : 'console',

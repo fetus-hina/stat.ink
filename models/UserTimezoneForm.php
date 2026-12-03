@@ -27,7 +27,7 @@ final class UserTimezoneForm extends Model
         return [
             [['timezone'], 'required'],
             [['timezone'], 'exist',
-                'targetClass' => Timezone::className(),
+                'targetClass' => Timezone::class,
                 'targetAttribute' => 'identifier',
             ],
         ];

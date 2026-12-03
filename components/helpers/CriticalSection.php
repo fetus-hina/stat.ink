@@ -64,7 +64,7 @@ final class CriticalSection extends Component
             throw new InvalidConfigException('$mutex->timeout is now negative value.');
         }
 
-        Yii::trace(__METHOD__ . '(): Entering a critical section that named ' . $this->name);
+        Yii::debug(__METHOD__ . '(): Entering a critical section that named ' . $this->name);
         Yii::beginProfile(__METHOD__ . ', acquire');
         $status = $this->mutex->acquire($this->name, $this->timeout);
         Yii::endProfile(__METHOD__ . ', acquire');
@@ -79,10 +79,10 @@ final class CriticalSection extends Component
             throw new CriticalSectionBusyException('Resource is busy.');
         }
 
-        Yii::trace(__METHOD__ . '(): Entered to a critical section that named ' . $this->name);
+        Yii::debug(__METHOD__ . '(): Entered to a critical section that named ' . $this->name);
         return new Resource($this->name, function ($name) {
             $this->mutex->release($name);
-            Yii::trace(__METHOD__ . '(): Leave from a critical section that named ' . $name);
+            Yii::debug(__METHOD__ . '(): Leave from a critical section that named ' . $name);
         });
     }
 }

@@ -27,7 +27,7 @@ final class UserLanguageForm extends Model
         return [
             [['language'], 'required'],
             [['language'], 'exist',
-                'targetClass' => Language::className(),
+                'targetClass' => Language::class,
                 'targetAttribute' => 'lang',
             ],
         ];

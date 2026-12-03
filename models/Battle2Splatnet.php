@@ -118,25 +118,25 @@ class Battle2Splatnet extends ActiveRecord
         Yii::beginProfile($profileId, __METHOD__);
         try {
             if (is_object($value)) {
-                Yii::trace('value is an object', __METHOD__);
+                Yii::debug('value is an object', __METHOD__);
                 return $value;
             }
 
             if (is_array($value) && ArrayHelper::isAssociative($value)) {
-                Yii::trace('value is an associative array', __METHOD__);
+                Yii::debug('value is an associative array', __METHOD__);
                 return (object)$value;
             }
 
             if (is_string($value)) {
-                Yii::trace('value is a string', __METHOD__);
+                Yii::debug('value is a string', __METHOD__);
                 Yii::beginProfile('Decode JSON string', __METHOD__);
                 try {
                     $value = Json::decode($value, false);
                     if (is_object($value)) {
-                        Yii::trace('decoded value is an object', __METHOD__);
+                        Yii::debug('decoded value is an object', __METHOD__);
                         return $value;
                     } else {
-                        Yii::trace('decoded value is NOT an object', __METHOD__);
+                        Yii::debug('decoded value is NOT an object', __METHOD__);
                     }
                 } finally {
                     Yii::endProfile('Decode JSON string', __METHOD__);

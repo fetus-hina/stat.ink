@@ -49,7 +49,7 @@ class Theme extends Component
 
     public function setTheme(string $themeId): self
     {
-        Yii::trace(sprintf('setTheme(%s)', Json::encode($themeId)), __METHOD__);
+        Yii::debug(sprintf('setTheme(%s)', Json::encode($themeId)), __METHOD__);
 
         if (!$this->isValidTheme($themeId)) {
             throw new InvalidConfigException("Unknown theme: {$themeId}");
@@ -63,7 +63,7 @@ class Theme extends Component
     public function getTheme(): string
     {
         $value = $this->theme ?? 'default';
-        Yii::trace(sprintf('getTheme() returns %s', Json::encode($value)), __METHOD__);
+        Yii::debug(sprintf('getTheme() returns %s', Json::encode($value)), __METHOD__);
         return $value;
     }
 
@@ -73,11 +73,11 @@ class Theme extends Component
             case 'bootswatch-cyborg':
             case 'bootswatch-darkly':
             case 'bootswatch-slate':
-                Yii::trace('getIsDarkTheme() returns true', __METHOD__);
+                Yii::debug('getIsDarkTheme() returns true', __METHOD__);
                 return true;
 
             default:
-                Yii::trace('getIsDarkTheme() returns false', __METHOD__);
+                Yii::debug('getIsDarkTheme() returns false', __METHOD__);
                 return false;
         }
     }
@@ -85,20 +85,20 @@ class Theme extends Component
     public function getIsLightTheme(): bool
     {
         $value = !$this->getIsDarkTheme();
-        Yii::trace(sprintf('getIsLightTheme() returns %s', Json::encode($value)), __METHOD__);
+        Yii::debug(sprintf('getIsLightTheme() returns %s', Json::encode($value)), __METHOD__);
         return $value;
     }
 
     public function isValidTheme(string $themeId): bool
     {
         if ($themeId === 'default' || $themeId === 'color-blind') {
-            Yii::trace('isValidTheme() returns true', __METHOD__);
+            Yii::debug('isValidTheme() returns true', __METHOD__);
             return true;
         }
 
         if (preg_match('/^bootswatch-([a-z]+)$/', $themeId, $match)) {
             $value = BootswatchAsset::isValidTheme($match[1]);
-            Yii::trace(
+            Yii::debug(
                 vsprintf('isValidTheme() returns %s via BootswatchAsset::isValidTheme', [
                     Json::encode($value),
                 ]),
@@ -107,7 +107,7 @@ class Theme extends Component
             return $value;
         }
 
-        Yii::trace('isValidTheme() returns false', __METHOD__);
+        Yii::debug('isValidTheme() returns false', __METHOD__);
         return false;
     }
 
@@ -133,15 +133,15 @@ class Theme extends Component
     protected function loadFromCookie(): self
     {
         if (!$this->cookieName) {
-            Yii::trace('No cookie name set', __METHOD__);
+            Yii::debug('No cookie name set', __METHOD__);
             return $this;
         }
 
         $theme = TypeHelper::stringOrNull(Yii::$app->request->cookies->getValue($this->cookieName));
-        Yii::trace(sprintf('Theme %s loaded from cookie', Json::encode($theme)), __METHOD__);
+        Yii::debug(sprintf('Theme %s loaded from cookie', Json::encode($theme)), __METHOD__);
         if (!$theme || !$this->isValidTheme($theme)) {
             $theme = 'default';
-            Yii::trace('Fallback to default theme', __METHOD__);
+            Yii::debug('Fallback to default theme', __METHOD__);
         }
 
         return $this->setTheme($theme);

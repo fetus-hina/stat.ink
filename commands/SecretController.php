@@ -109,7 +109,7 @@ class SecretController extends Controller
 
         /** @var array<string, bool|string|null> $options */
         $options = [
-            'class' => Connection::className(),
+            'class' => Connection::class,
             'dsn' => $this->makeDsn('pgsql', $dsnOptions),
             'username' => 'statink',
             'password' => $password,
