@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  *
  * @property Subweapon3 $subweapon
  */
-class Subweapon3Alias extends ActiveRecord
+final class Subweapon3Alias extends ActiveRecord
 {
     #[Override]
     public static function tableName()

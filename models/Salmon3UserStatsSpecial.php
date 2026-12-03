@@ -78,7 +78,7 @@ use yii\db\ActiveRecord;
  * @property Special3 $special
  * @property User $user
  */
-class Salmon3UserStatsSpecial extends ActiveRecord
+final class Salmon3UserStatsSpecial extends ActiveRecord
 {
     #[Override]
     public static function tableName()

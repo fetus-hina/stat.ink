@@ -25,7 +25,7 @@ use yii\db\ActiveRecord;
  * @property StatWeapon3XUsage[] $statWeapon3XUsages
  * @property StatWeapon3XUsageTerm $term
  */
-class StatWeapon3XUsageRange extends ActiveRecord
+final class StatWeapon3XUsageRange extends ActiveRecord
 {
     #[Override]
     public static function tableName()

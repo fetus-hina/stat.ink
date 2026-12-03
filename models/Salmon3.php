@@ -88,7 +88,7 @@ use yii\db\ExpressionInterface;
  * @property AgentVariable3[] $variables
  * @property SplatoonVersion3|null $version
  */
-class Salmon3 extends ActiveRecord
+final class Salmon3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

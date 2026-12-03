@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  * @property Map $map
  * @property Rule $rule
  */
-class Knockout extends ActiveRecord
+final class Knockout extends ActiveRecord
 {
     /**
      * @inheritdoc

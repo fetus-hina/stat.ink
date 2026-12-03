@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  *
  * @property Map2 $map
  */
-class ShiftyMap2 extends ActiveRecord
+final class ShiftyMap2 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

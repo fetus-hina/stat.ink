@@ -15,7 +15,7 @@ use app\models\WeaponType;
 use yii\base\Model;
 use yii\db\ActiveQuery;
 
-class WeaponGetForm extends Model
+final class WeaponGetForm extends Model
 {
     /** @var mixed */
     public $weapon;

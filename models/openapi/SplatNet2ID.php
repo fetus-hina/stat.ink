@@ -12,7 +12,7 @@ namespace app\models\openapi;
 use Yii;
 use yii\base\Component;
 
-class SplatNet2ID extends Component
+final class SplatNet2ID extends Component
 {
     use Util;
 
@@ -40,7 +40,7 @@ class SplatNet2ID extends Component
     /**
      * @param array<int|string, mixed> $options
      */
-    public static function example(string $category, string $value, array $options = []): ?int
+    public static function example(string $category, string $value, array $options = []): int
     {
         return 42;
     }

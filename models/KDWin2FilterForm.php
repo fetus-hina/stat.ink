@@ -12,7 +12,7 @@ namespace app\models;
 use Override;
 use yii\base\Model;
 
-class KDWin2FilterForm extends Model
+final class KDWin2FilterForm extends Model
 {
     /** @var string|array<mixed>|null */
     public $map;

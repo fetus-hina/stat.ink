@@ -20,7 +20,7 @@ use yii\db\ActiveRecord;
  * @property int $battles
  * @property int $wins
  */
-class StatInkColor3 extends ActiveRecord
+final class StatInkColor3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

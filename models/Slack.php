@@ -46,7 +46,7 @@ use function vsprintf;
  * @property Language $language
  * @property User $user
  */
-class Slack extends ActiveRecord
+final class Slack extends ActiveRecord
 {
     /**
      * @inheritdoc

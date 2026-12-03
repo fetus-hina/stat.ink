@@ -26,7 +26,7 @@ use yii\db\ActiveRecord;
  * @property BattlePlayer3[] $battlePlayer3s1
  * @property GearConfigurationSecondary3[] $gearConfigurationSecondary3s
  */
-class GearConfiguration3 extends ActiveRecord
+final class GearConfiguration3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

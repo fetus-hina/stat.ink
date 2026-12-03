@@ -11,7 +11,7 @@ use Override;
 use Yii;
 use yii\base\Model;
 
-class BattleDeleteForm extends Model
+final class BattleDeleteForm extends Model
 {
     /**
      * @var string|null

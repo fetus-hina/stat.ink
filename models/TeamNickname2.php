@@ -28,7 +28,7 @@ use function trim;
  * @property Battle2[] $battle2s
  * @property Battle2[] $battle2s0
  */
-class TeamNickname2 extends ActiveRecord
+final class TeamNickname2 extends ActiveRecord
 {
     public static function findOrCreate(string $name): ?self
     {

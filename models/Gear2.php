@@ -35,7 +35,7 @@ use const SORT_ASC;
  * @property Brand2 $brand
  * @property GearType $type
  */
-class Gear2 extends ActiveRecord
+final class Gear2 extends ActiveRecord
 {
     use openapi\Util;
 

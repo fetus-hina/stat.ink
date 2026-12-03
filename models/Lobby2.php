@@ -18,7 +18,7 @@ use yii\db\ActiveRecord;
  * @property string $key
  * @property string $name
  */
-class Lobby2 extends ActiveRecord
+final class Lobby2 extends ActiveRecord
 {
     /**
      * @inheritdoc

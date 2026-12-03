@@ -28,7 +28,7 @@ use yii\db\ActiveRecord;
  * @property SalmonMap3|null $stage
  * @property SalmonWaterLevel2 $tide
  */
-class StatSalmon3TideEvent extends ActiveRecord
+final class StatSalmon3TideEvent extends ActiveRecord
 {
     #[Override]
     public static function tableName()

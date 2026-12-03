@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  * @property Country $country
  * @property Timezone $timezone
  */
-class TimezoneCountry extends ActiveRecord
+final class TimezoneCountry extends ActiveRecord
 {
     #[Override]
     public static function tableName()

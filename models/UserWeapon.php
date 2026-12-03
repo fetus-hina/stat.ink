@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  * @property User $user
  * @property Weapon $weapon
  */
-class UserWeapon extends ActiveRecord
+final class UserWeapon extends ActiveRecord
 {
     /**
      * @inheritdoc

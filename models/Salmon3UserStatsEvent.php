@@ -30,7 +30,7 @@ use yii\db\ActiveRecord;
  * @property SalmonWaterLevel2 $tide
  * @property User $user
  */
-class Salmon3UserStatsEvent extends ActiveRecord
+final class Salmon3UserStatsEvent extends ActiveRecord
 {
     #[Override]
     public static function tableName()

@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property Battle3 $battle
  * @property Medal3 $medal
  */
-class BattleMedal3 extends ActiveRecord
+final class BattleMedal3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

@@ -24,7 +24,7 @@ use yii\db\ActiveRecord;
  * @property Rule $rule
  * @property Weapon $weapon
  */
-class StatWeaponUseCountPerWeek extends ActiveRecord
+final class StatWeaponUseCountPerWeek extends ActiveRecord
 {
     /**
      * @inheritdoc

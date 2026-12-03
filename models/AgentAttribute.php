@@ -20,7 +20,7 @@ use yii\db\ActiveRecord;
  * @property bool $is_automated
  * @property string|null $link_url
  */
-class AgentAttribute extends ActiveRecord
+final class AgentAttribute extends ActiveRecord
 {
     #[Override]
     public static function tableName()

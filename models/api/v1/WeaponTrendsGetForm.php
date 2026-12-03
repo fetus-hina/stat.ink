@@ -16,7 +16,7 @@ use yii\base\Model;
  * @property-read int|null $mapId
  * @property-read int|null $ruleId
  */
-class WeaponTrendsGetForm extends Model
+final class WeaponTrendsGetForm extends Model
 {
     /** @var mixed */
     public $rule;

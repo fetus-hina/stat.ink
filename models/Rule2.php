@@ -33,7 +33,7 @@ use const SORT_ASC;
  * @property ModeRule2[] $modeRules
  * @property Mode2[] $modes
  */
-class Rule2 extends ActiveRecord
+final class Rule2 extends ActiveRecord
 {
     use openapi\Util;
 

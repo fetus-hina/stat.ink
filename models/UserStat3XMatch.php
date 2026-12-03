@@ -43,7 +43,7 @@ use yii\db\ExpressionInterface;
  * @property Rule3 $rule
  * @property User $user
  */
-class UserStat3XMatch extends ActiveRecord
+final class UserStat3XMatch extends ActiveRecord
 {
     #[Override]
     public static function tableName()

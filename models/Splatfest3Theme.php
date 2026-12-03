@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property Battle3[] $battle3s0
  * @property Battle3[] $battle3s1
  */
-class Splatfest3Theme extends ActiveRecord
+final class Splatfest3Theme extends ActiveRecord
 {
     #[Override]
     public static function tableName()

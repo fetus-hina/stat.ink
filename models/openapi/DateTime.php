@@ -18,7 +18,7 @@ use function is_int;
 
 use const FILTER_VALIDATE_INT;
 
-class DateTime extends Component
+final class DateTime extends Component
 {
     use Util;
 

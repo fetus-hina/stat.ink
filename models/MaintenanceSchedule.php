@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  * @property string $end_at
  * @property bool $enabled
  */
-class MaintenanceSchedule extends ActiveRecord
+final class MaintenanceSchedule extends ActiveRecord
 {
     #[Override]
     public static function find(): MaintenanceScheduleQuery

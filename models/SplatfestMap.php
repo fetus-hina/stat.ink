@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  * @property Map $map
  * @property Splatfest $splatfest
  */
-class SplatfestMap extends ActiveRecord
+final class SplatfestMap extends ActiveRecord
 {
     /**
      * @inheritdoc

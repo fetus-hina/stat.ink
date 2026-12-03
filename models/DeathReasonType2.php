@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  *
  * @property DeathReason2[] $deathReasons
  */
-class DeathReasonType2 extends ActiveRecord
+final class DeathReasonType2 extends ActiveRecord
 {
     /**
      * @inheritdoc

@@ -28,7 +28,7 @@ use yii\db\ActiveRecord;
  * @property SalmonMap3|null $map
  * @property SalmonWaterLevel2 $tide
  */
-class StatSalmon3MapKingTide extends ActiveRecord
+final class StatSalmon3MapKingTide extends ActiveRecord
 {
     #[Override]
     public static function tableName()

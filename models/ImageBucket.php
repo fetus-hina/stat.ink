@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  * @property BattleImage2[] $battleImage2s
  * @property BattleImage[] $battleImages
  */
-class ImageBucket extends ActiveRecord
+final class ImageBucket extends ActiveRecord
 {
     #[Override]
     public static function tableName()

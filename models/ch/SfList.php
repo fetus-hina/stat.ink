@@ -20,7 +20,7 @@ use function preg_match;
 use function strlen;
 use function usort;
 
-class SfList extends Model implements Stringable
+final class SfList extends Model implements Stringable
 {
     /**
      * @var list<SfItem>

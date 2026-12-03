@@ -19,7 +19,7 @@ use yii\db\ActiveRecord;
  *
  * @property BattleImage[] $battleImages
  */
-class BattleImageType extends ActiveRecord
+final class BattleImageType extends ActiveRecord
 {
     public const int ID_JUDGE = 1;
     public const int ID_RESULT = 2;

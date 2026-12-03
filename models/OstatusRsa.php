@@ -26,7 +26,7 @@ use yii\db\ActiveRecord;
  *
  * @property User $user
  */
-class OstatusRsa extends ActiveRecord
+final class OstatusRsa extends ActiveRecord
 {
     #[Override]
     public function behaviors()

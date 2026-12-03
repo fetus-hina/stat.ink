@@ -17,7 +17,7 @@ use yii\db\ActiveRecord;
  * @property string $from
  * @property string $version_date
  */
-class IkalogRequirement extends ActiveRecord
+final class IkalogRequirement extends ActiveRecord
 {
     /**
      * @inheritdoc

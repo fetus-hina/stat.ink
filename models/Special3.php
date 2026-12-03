@@ -35,7 +35,7 @@ use yii\db\ActiveRecord;
  * @property SalmonWave3[] $waves
  * @property Weapon3[] $weapon3s
  */
-class Special3 extends ActiveRecord
+final class Special3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

@@ -20,7 +20,7 @@ use yii\db\ActiveRecord;
  *
  * @property Rule $rule
  */
-class SplapiRule extends ActiveRecord
+final class SplapiRule extends ActiveRecord
 {
     /**
      * @inheritdoc

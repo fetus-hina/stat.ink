@@ -17,7 +17,7 @@ use app\models\User;
 use function array_merge;
 use function str_replace;
 
-class UserForSalmon2 extends User
+final class UserForSalmon2 extends User
 {
     use Util;
 

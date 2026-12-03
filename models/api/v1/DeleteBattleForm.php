@@ -26,7 +26,7 @@ use function vsprintf;
 
 use const FILTER_VALIDATE_INT;
 
-class DeleteBattleForm extends Model
+final class DeleteBattleForm extends Model
 {
     use Util;
 

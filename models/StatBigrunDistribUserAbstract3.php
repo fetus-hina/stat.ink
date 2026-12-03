@@ -32,7 +32,7 @@ use yii\db\ActiveRecord;
  *
  * @property SalmonSchedule3 $schedule
  */
-class StatBigrunDistribUserAbstract3 extends ActiveRecord
+final class StatBigrunDistribUserAbstract3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

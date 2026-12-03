@@ -103,7 +103,7 @@ use yii\db\ActiveRecord;
  * @property Season3 $season
  * @property Weapon3 $weapon
  */
-class StatWeapon3XUsage extends ActiveRecord
+final class StatWeapon3XUsage extends ActiveRecord
 {
     #[Override]
     public static function tableName()

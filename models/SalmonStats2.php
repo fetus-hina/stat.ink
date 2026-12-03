@@ -42,7 +42,7 @@ use const FILTER_VALIDATE_INT;
  *
  * @property User $user
  */
-class SalmonStats2 extends ActiveRecord
+final class SalmonStats2 extends ActiveRecord
 {
     use openapi\Util;
 

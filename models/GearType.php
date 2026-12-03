@@ -30,7 +30,7 @@ use const SORT_ASC;
  * @property Gear[] $gears
  * @property Gear2[] $gear2s
  */
-class GearType extends ActiveRecord
+final class GearType extends ActiveRecord
 {
     use openapi\Util;
 

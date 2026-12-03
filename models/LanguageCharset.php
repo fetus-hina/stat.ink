@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  * @property Charset $charset
  * @property Language $language
  */
-class LanguageCharset extends ActiveRecord
+final class LanguageCharset extends ActiveRecord
 {
     #[Override]
     public static function find()

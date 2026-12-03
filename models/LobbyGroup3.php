@@ -24,7 +24,7 @@ use yii\db\ActiveRecord;
  *
  * @property Lobby3[] $lobby3s
  */
-class LobbyGroup3 extends ActiveRecord
+final class LobbyGroup3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

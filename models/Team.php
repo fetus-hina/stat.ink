@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  * @property SplatfestTeam[] $splatfestTeams
  * @property Splatfest[] $fests
  */
-class Team extends ActiveRecord
+final class Team extends ActiveRecord
 {
     /**
      * @inheritdoc

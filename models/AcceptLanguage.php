@@ -32,7 +32,7 @@ use function strtolower;
  *
  * @property Language $language
  */
-class AcceptLanguage extends ActiveRecord
+final class AcceptLanguage extends ActiveRecord
 {
     #[Override]
     public static function find(): AcceptLanguageQuery

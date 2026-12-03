@@ -25,7 +25,7 @@ use yii\db\ActiveRecord;
  * @property SplatoonVersion2 $version
  * @property Weapon2 $weapon
  */
-class WeaponAttack2 extends ActiveRecord
+final class WeaponAttack2 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

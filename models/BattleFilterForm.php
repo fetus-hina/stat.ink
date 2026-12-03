@@ -29,7 +29,7 @@ use function strtotime;
 use function substr;
 use function trim;
 
-class BattleFilterForm extends Model
+final class BattleFilterForm extends Model
 {
     /**
      * @var string|null

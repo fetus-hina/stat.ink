@@ -32,7 +32,7 @@ use yii\db\ActiveRecord;
  * @property Rule3 $rule
  * @property Season3 $season
  */
-class Knockout3 extends ActiveRecord
+final class Knockout3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

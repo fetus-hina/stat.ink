@@ -26,7 +26,7 @@ use yii\db\ActiveRecord;
  * @property SalmonTitle3Alias[] $salmonTitle3Aliases
  * @property UserStatSalmon3[] $userStatSalmon3s
  */
-class SalmonTitle3 extends ActiveRecord
+final class SalmonTitle3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

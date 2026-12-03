@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  *
  * @property EventPeriod3 $period
  */
-class Event3StatsPowerPeriodHistogram extends ActiveRecord
+final class Event3StatsPowerPeriodHistogram extends ActiveRecord
 {
     #[Override]
     public static function tableName()

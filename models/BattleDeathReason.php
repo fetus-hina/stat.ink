@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  * @property Battle $battle
  * @property DeathReason $reason
  */
-class BattleDeathReason extends ActiveRecord
+final class BattleDeathReason extends ActiveRecord
 {
     #[Override]
     public static function find()

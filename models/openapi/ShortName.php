@@ -14,7 +14,7 @@ use Yii;
 
 use function array_merge;
 
-class ShortName extends Name
+final class ShortName extends Name
 {
     /**
      * @return array<string, mixed>

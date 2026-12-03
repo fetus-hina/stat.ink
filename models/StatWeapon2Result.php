@@ -38,7 +38,7 @@ use yii\db\ActiveRecord;
  * @property SplatoonVersion2 $version
  * @property Weapon2 $weapon
  */
-class StatWeapon2Result extends ActiveRecord
+final class StatWeapon2Result extends ActiveRecord
 {
     #[Override]
     public static function find(): StatWeapon2ResultQuery

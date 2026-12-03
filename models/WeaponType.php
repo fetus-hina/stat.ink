@@ -28,7 +28,7 @@ use const SORT_ASC;
  *
  * @property Weapon[] $weapons
  */
-class WeaponType extends ActiveRecord
+final class WeaponType extends ActiveRecord
 {
     use openapi\Util;
 

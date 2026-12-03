@@ -21,7 +21,7 @@ use yii\db\ExpressionInterface;
  * @property int $jobs
  * @property int $users
  */
-class StatEntireSalmon3 extends ActiveRecord
+final class StatEntireSalmon3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

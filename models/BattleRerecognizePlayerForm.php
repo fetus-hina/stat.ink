@@ -13,7 +13,7 @@ use yii\base\Model;
 /**
  * @property-read Weapon|null $weaponModel
  */
-class BattleRerecognizePlayerForm extends Model
+final class BattleRerecognizePlayerForm extends Model
 {
     /**
      * @var string|null

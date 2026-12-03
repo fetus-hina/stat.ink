@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  * @property Battle3 $battle
  * @property AgentVariable3 $variable
  */
-class BattleAgentVariable3 extends ActiveRecord
+final class BattleAgentVariable3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

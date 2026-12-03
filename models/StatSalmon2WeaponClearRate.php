@@ -25,7 +25,7 @@ use yii\db\ActiveRecord;
  * @property SalmonMap2 $stage
  * @property Weapon2 $weapon
  */
-class StatSalmon2WeaponClearRate extends ActiveRecord
+final class StatSalmon2WeaponClearRate extends ActiveRecord
 {
     #[Override]
     public static function tableName()

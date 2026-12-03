@@ -64,7 +64,7 @@ use const SORT_DESC;
  * @property-read string $anonymizeSeed
  * @property-read bool $isDisconnected
  */
-class BattlePlayer2 extends ActiveRecord
+final class BattlePlayer2 extends ActiveRecord
 {
     private User|false|null $user = false;
 

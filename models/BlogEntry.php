@@ -26,7 +26,7 @@ use function is_string;
  * @property string $title
  * @property string $at
  */
-class BlogEntry extends ActiveRecord
+final class BlogEntry extends ActiveRecord
 {
     #[Override]
     public static function find(): BlogEntryQuery

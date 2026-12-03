@@ -31,7 +31,7 @@ use yii\db\ExpressionInterface;
  * @property Splatfest3StatsWeapon[] $splatfest3StatsWeapons
  * @property SplatfestTeam3[] $splatfestTeam3s
  */
-class Splatfest3 extends ActiveRecord
+final class Splatfest3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

@@ -24,7 +24,7 @@ use yii\db\ActiveRecord;
  * @property Ability3 $ability
  * @property BattlePlayer3 $player
  */
-class BattlePlayerGearPower3 extends ActiveRecord
+final class BattlePlayerGearPower3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

@@ -25,7 +25,7 @@ use yii\db\ActiveRecord;
  * @property Battle3[] $battle3s
  * @property SplatoonVersionGroup3 $group
  */
-class SplatoonVersion3 extends ActiveRecord
+final class SplatoonVersion3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

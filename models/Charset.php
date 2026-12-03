@@ -24,7 +24,7 @@ use yii\db\ActiveRecord;
  * @property LanguageCharset[] $languageCharsets
  * @property Language[] $languages
  */
-class Charset extends ActiveRecord
+final class Charset extends ActiveRecord
 {
     /**
      * @inheritdoc

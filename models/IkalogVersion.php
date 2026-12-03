@@ -24,7 +24,7 @@ use function sprintf;
  *
  * @property WinikalogVersion[] $winikalogVersions
  */
-class IkalogVersion extends ActiveRecord
+final class IkalogVersion extends ActiveRecord
 {
     public static function findOneByRevision(string $rev): ?static
     {

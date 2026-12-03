@@ -18,7 +18,7 @@ use yii\db\ActiveRecord;
  * @property int $bonus
  * @property string $start_at
  */
-class TurfwarWinBonus extends ActiveRecord
+final class TurfwarWinBonus extends ActiveRecord
 {
     #[Override]
     public static function find(): TurfwarWinBonusQuery

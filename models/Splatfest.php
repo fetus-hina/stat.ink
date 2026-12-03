@@ -30,7 +30,7 @@ use function gmdate;
  * @property SplatfestTeam[] $splatfestTeams
  * @property Team[] $teams
  */
-class Splatfest extends ActiveRecord
+final class Splatfest extends ActiveRecord
 {
     public static function findCurrentFest(): ActiveQuery
     {

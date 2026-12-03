@@ -25,7 +25,7 @@ use function sprintf;
 
 use const JSON_THROW_ON_ERROR;
 
-class BattleRerecognizeForm extends Model
+final class BattleRerecognizeForm extends Model
 {
     /**
      * @var int|string|null

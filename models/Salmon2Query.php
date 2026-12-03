@@ -18,7 +18,7 @@ use function sprintf;
 /**
  * @extends ActiveQuery<Salmon2>
  */
-class Salmon2Query extends ActiveQuery
+final class Salmon2Query extends ActiveQuery
 {
     /**
      * @var array<mixed>|null

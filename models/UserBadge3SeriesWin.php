@@ -25,7 +25,7 @@ use yii\db\ActiveRecord;
  * @property Lobby3 $lobby
  * @property User $user
  */
-class UserBadge3SeriesWin extends ActiveRecord
+final class UserBadge3SeriesWin extends ActiveRecord
 {
     #[Override]
     public static function tableName()

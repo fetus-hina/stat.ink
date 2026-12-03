@@ -29,7 +29,7 @@ use function version_compare;
  * @property SplatoonVersion $version
  * @property Weapon $mainWeapon
  */
-class WeaponAttack extends ActiveRecord
+final class WeaponAttack extends ActiveRecord
 {
     public static function findByWeaponAndVersion(Weapon $weapon, SplatoonVersion $version): ?static
     {

@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property Rule $rule
  * @property Weapon $weapon
  */
-class StatWeaponUseCount extends ActiveRecord
+final class StatWeaponUseCount extends ActiveRecord
 {
     /**
      * @inheritdoc

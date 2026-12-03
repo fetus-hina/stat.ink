@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  *
  * @property User $user
  */
-class UserBadge3Adjust extends ActiveRecord
+final class UserBadge3Adjust extends ActiveRecord
 {
     #[Override]
     public static function tableName()

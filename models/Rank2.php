@@ -25,7 +25,7 @@ use yii\db\ActiveRecord;
  * @property Battle2[] $battles
  * @property RankGroup2 $group
  */
-class Rank2 extends ActiveRecord
+final class Rank2 extends ActiveRecord
 {
     /**
      * @inheritdoc

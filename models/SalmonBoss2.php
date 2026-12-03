@@ -29,7 +29,7 @@ use const SORT_ASC;
  * @property int|null $splatnet
  * @property string|null $splatnet_str
  */
-class SalmonBoss2 extends ActiveRecord
+final class SalmonBoss2 extends ActiveRecord
 {
     use openapi\Util;
 

@@ -95,7 +95,7 @@ use const SORT_DESC;
  *
  * @property User $user
  */
-class UserStat2 extends ActiveRecord
+final class UserStat2 extends ActiveRecord
 {
     use openapi\Util;
 

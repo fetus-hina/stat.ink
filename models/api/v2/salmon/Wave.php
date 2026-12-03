@@ -32,7 +32,7 @@ use function implode;
 use const FILTER_VALIDATE_INT;
 use const SORT_ASC;
 
-class Wave extends Model
+final class Wave extends Model
 {
     use OpenAPIUtil;
 

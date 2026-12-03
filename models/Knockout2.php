@@ -28,7 +28,7 @@ use yii\db\ActiveRecord;
  * @property Rank2 $rank
  * @property Rule2 $rule
  */
-class Knockout2 extends ActiveRecord
+final class Knockout2 extends ActiveRecord
 {
     /**
      * @inheritdoc

@@ -30,7 +30,7 @@ use const SORT_ASC;
  * @property FestTitleGender[] $festTitleGenders
  * @property FestTitle[] $titles
  */
-class Gender extends ActiveRecord
+final class Gender extends ActiveRecord
 {
     use openapi\Util;
 

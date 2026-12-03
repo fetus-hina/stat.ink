@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  * @property string $color
  * @property string $range
  */
-class Freshness2 extends ActiveRecord
+final class Freshness2 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

@@ -40,7 +40,7 @@ use function substr;
  * @property string|null $release_at
  * @property int|null $splatnet
  */
-class Map2 extends ActiveRecord
+final class Map2 extends ActiveRecord
 {
     use openapi\Util;
 

@@ -159,7 +159,7 @@ use const SORT_STRING;
  * @property-read Battle|null $previousBattle
  * @property-read WeaponAttack|null $weaponAttack
  */
-class Battle extends ActiveRecord
+final class Battle extends ActiveRecord
 {
     public bool $skipSaveHistory = false;
 

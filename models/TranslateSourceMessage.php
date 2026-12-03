@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  *
  * @property TranslateMessage[] $translateMessages
  */
-class TranslateSourceMessage extends ActiveRecord
+final class TranslateSourceMessage extends ActiveRecord
 {
     #[Override]
     public static function tableName()

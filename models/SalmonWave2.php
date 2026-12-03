@@ -30,7 +30,7 @@ use function array_merge;
  * @property SalmonEvent2|null $event
  * @property SalmonWaterLevel2|null $water
  */
-class SalmonWave2 extends ActiveRecord
+final class SalmonWave2 extends ActiveRecord
 {
     use openapi\Util;
 

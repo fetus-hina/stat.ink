@@ -11,7 +11,7 @@ use Override;
 use Yii;
 use yii\base\Model;
 
-class Knockout2FilterForm extends Model
+final class Knockout2FilterForm extends Model
 {
     /** @var string|array<mixed>|null */
     public $lobby;

@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property SalmonSchedule3 $schedule
  * @property User $user
  */
-class UserStatEggstraWork3 extends ActiveRecord
+final class UserStatEggstraWork3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

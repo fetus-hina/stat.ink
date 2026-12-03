@@ -143,7 +143,7 @@ use yii\db\ExpressionInterface;
  * @property SplatoonVersion3|null $version
  * @property Weapon3|null $weapon
  */
-class Battle3 extends ActiveRecord
+final class Battle3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

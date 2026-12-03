@@ -24,7 +24,7 @@ use function usleep;
  * @property Battle2[] $battle2s
  * @property Battle2[] $battle2s0
  */
-class Splatfest2Theme extends ActiveRecord
+final class Splatfest2Theme extends ActiveRecord
 {
     public static function findOrCreate(string $name): ?self
     {

@@ -38,7 +38,7 @@ use function substr;
 use function trim;
 use function vsprintf;
 
-class Battle2FilterForm extends Model
+final class Battle2FilterForm extends Model
 {
     /**
      * @var string|null

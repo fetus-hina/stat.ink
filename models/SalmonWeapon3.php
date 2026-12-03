@@ -29,7 +29,7 @@ use yii\db\ActiveRecord;
  * @property User[] $users
  * @property Weapon3|null $weapon
  */
-class SalmonWeapon3 extends ActiveRecord
+final class SalmonWeapon3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

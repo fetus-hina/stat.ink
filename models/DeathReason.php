@@ -34,7 +34,7 @@ use const SORT_ASC;
  * @property Weapon|null $weapon
  * @property-read string $translatedName
  */
-class DeathReason extends ActiveRecord
+final class DeathReason extends ActiveRecord
 {
     use openapi\Util;
 

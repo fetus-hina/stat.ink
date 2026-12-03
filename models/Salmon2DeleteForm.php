@@ -14,7 +14,7 @@ use Yii;
 use yii\base\Model;
 use yii\web\ServerErrorHttpException;
 
-class Salmon2DeleteForm extends Model
+final class Salmon2DeleteForm extends Model
 {
     /**
      * @var Salmon2|null

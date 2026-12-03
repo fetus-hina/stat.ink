@@ -28,7 +28,7 @@ use yii\db\ExpressionInterface;
  * @property Event3StatsPowerPeriodHistogram[] $event3StatsPowerPeriodHistograms
  * @property EventSchedule3 $schedule
  */
-class EventPeriod3 extends ActiveRecord
+final class EventPeriod3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

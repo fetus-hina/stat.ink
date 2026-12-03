@@ -11,7 +11,7 @@ use Override;
 use Yii;
 use yii\base\Model;
 
-class CauseOfDeathGroupForm extends Model
+final class CauseOfDeathGroupForm extends Model
 {
     /** @var string|array<mixed>|null */
     public $level;

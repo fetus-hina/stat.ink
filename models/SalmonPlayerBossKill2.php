@@ -24,7 +24,7 @@ use yii\db\ActiveRecord;
  * @property SalmonBoss2 $boss
  * @property SalmonPlayer2 $player
  */
-class SalmonPlayerBossKill2 extends ActiveRecord
+final class SalmonPlayerBossKill2 extends ActiveRecord
 {
     use openapi\Util;
 

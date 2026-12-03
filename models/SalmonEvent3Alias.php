@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  *
  * @property SalmonEvent3 $event
  */
-class SalmonEvent3Alias extends ActiveRecord
+final class SalmonEvent3Alias extends ActiveRecord
 {
     #[Override]
     public static function tableName()

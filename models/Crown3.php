@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property BattlePlayer3[] $battlePlayer3s
  * @property BattleTricolorPlayer3[] $battleTricolorPlayer3s
  */
-class Crown3 extends ActiveRecord
+final class Crown3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

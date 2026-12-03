@@ -38,7 +38,7 @@ use function version_compare;
 
 use const SORT_DESC;
 
-class Salmon2FilterForm extends Model
+final class Salmon2FilterForm extends Model
 {
     /**
      * @var mixed

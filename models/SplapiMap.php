@@ -20,7 +20,7 @@ use yii\db\ActiveRecord;
  *
  * @property Map $map
  */
-class SplapiMap extends ActiveRecord
+final class SplapiMap extends ActiveRecord
 {
     /**
      * @inheritdoc

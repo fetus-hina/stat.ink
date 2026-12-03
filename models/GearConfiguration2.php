@@ -29,7 +29,7 @@ use function rtrim;
  * @property Gear2|null $gear
  * @property GearConfigurationSecondary2[] $secondaries
  */
-class GearConfiguration2 extends ActiveRecord
+final class GearConfiguration2 extends ActiveRecord
 {
     /**
      * @param array<int|null> $secondaryAbitilyIdList

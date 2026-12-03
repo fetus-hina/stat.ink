@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  *
  * @property Battle3[] $battle3s
  */
-class ConchClash3 extends ActiveRecord
+final class ConchClash3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

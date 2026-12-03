@@ -27,7 +27,7 @@ use function substr;
  * @property Timezone[] $timezones
  * @property-read int[]|null $regionalIndicatorSymbols
  */
-class Country extends ActiveRecord
+final class Country extends ActiveRecord
 {
     /**
      * @inheritdoc

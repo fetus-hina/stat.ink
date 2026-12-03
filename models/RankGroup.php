@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  *
  * @property Rank[] $ranks
  */
-class RankGroup extends ActiveRecord
+final class RankGroup extends ActiveRecord
 {
     /**
      * @inheritdoc

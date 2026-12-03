@@ -20,7 +20,7 @@ use yii\db\ActiveRecord;
  * @property Mode2 $mode
  * @property Rule2 $rule
  */
-class ModeRule2 extends ActiveRecord
+final class ModeRule2 extends ActiveRecord
 {
     /**
      * @inheritdoc

@@ -62,7 +62,7 @@ use function trim;
  * @property string|null $rule19
  * @property string|null $rule20
  */
-class WeaponCompareForm extends Model
+final class WeaponCompareForm extends Model
 {
     public const int NUMBER = 20;
 

@@ -21,7 +21,7 @@ use yii\helpers\Json;
 use const SORT_ASC;
 use const SORT_DESC;
 
-class IndexFilterForm extends Model
+final class IndexFilterForm extends Model
 {
     /**
      * @var string|array<mixed>|null

@@ -19,7 +19,7 @@ use function is_string;
  * @property-read string|null $realEmail
  * @property-write string $realEmail
  */
-class EmailVerifyForm extends Model
+final class EmailVerifyForm extends Model
 {
     /**
      * Session key for the verification codes issued by EditEmailAction

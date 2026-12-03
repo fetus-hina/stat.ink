@@ -28,7 +28,7 @@ use yii\db\ActiveRecord;
  * @property UserBadge3BossSalmonid[] $userBadge3BossSalmons
  * @property User[] $users
  */
-class SalmonBoss3 extends ActiveRecord
+final class SalmonBoss3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

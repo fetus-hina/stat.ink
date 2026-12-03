@@ -34,7 +34,7 @@ use yii\db\ActiveRecord;
  *
  * @property EventSchedule3 $schedule
  */
-class Event3StatsPower extends ActiveRecord
+final class Event3StatsPower extends ActiveRecord
 {
     #[Override]
     public static function tableName()

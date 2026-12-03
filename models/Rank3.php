@@ -28,7 +28,7 @@ use yii\db\ActiveRecord;
  * @property UserStat3[] $userStat3s
  * @property UserStat3[] $userStat3s0
  */
-class Rank3 extends ActiveRecord
+final class Rank3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

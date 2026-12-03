@@ -27,7 +27,7 @@ use yii\db\ActiveRecord;
  * @property Season3 $season
  * @property Special3 $special
  */
-class StatSpecialUseCount3 extends ActiveRecord
+final class StatSpecialUseCount3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

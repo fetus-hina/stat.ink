@@ -20,7 +20,7 @@ use yii\db\ActiveRecord;
  * @property Map2 $map
  * @property Schedule2 $schedule
  */
-class ScheduleMap2 extends ActiveRecord
+final class ScheduleMap2 extends ActiveRecord
 {
     /**
      * @inheritdoc

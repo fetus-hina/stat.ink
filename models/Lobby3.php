@@ -51,7 +51,7 @@ use yii\db\ActiveRecord;
  * @property User[] $users
  * @property User[] $users0
  */
-class Lobby3 extends ActiveRecord
+final class Lobby3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

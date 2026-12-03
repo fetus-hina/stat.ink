@@ -24,7 +24,7 @@ use yii\db\ActiveRecord;
  *
  * @property XMatchingGroupWeapon3[] $xMatchingGroupWeapon3s
  */
-class XMatchingGroup3 extends ActiveRecord
+final class XMatchingGroup3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

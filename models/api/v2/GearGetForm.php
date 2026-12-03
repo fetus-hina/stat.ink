@@ -22,7 +22,7 @@ use function implode;
 
 use const SORT_ASC;
 
-class GearGetForm extends Model
+final class GearGetForm extends Model
 {
     use OapiUtil;
 

@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  *
  * @property SplatoonVersion3[] $splatoonVersion3s
  */
-class SplatoonVersionGroup3 extends ActiveRecord
+final class SplatoonVersionGroup3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property Battle3[] $battle3s
  * @property DragonMatch3Alias[] $dragonMatch3Aliases
  */
-class DragonMatch3 extends ActiveRecord
+final class DragonMatch3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  * @property Splatfest $fest
  * @property Team $team
  */
-class SplatfestTeam extends ActiveRecord
+final class SplatfestTeam extends ActiveRecord
 {
     /**
      * @inheritdoc

@@ -12,7 +12,7 @@ use yii\base\Component;
 
 use function implode;
 
-class Uuid extends Component
+final class Uuid extends Component
 {
     use Util;
 

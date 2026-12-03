@@ -12,7 +12,7 @@ use app\components\behaviors\FixAttributesBehavior;
 
 use function array_merge;
 
-class PostClothingForm extends BaseGearForm
+final class PostClothingForm extends BaseGearForm
 {
     #[Override]
     public function behaviors()

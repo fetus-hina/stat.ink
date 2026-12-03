@@ -27,7 +27,7 @@ use yii\db\ActiveRecord;
  *
  * @property User $user
  */
-class Battle3PlayedWith extends ActiveRecord
+final class Battle3PlayedWith extends ActiveRecord
 {
     #[Override]
     public static function tableName()

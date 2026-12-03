@@ -36,7 +36,7 @@ use function unlink;
  *
  * @property-read string $url
  */
-class BattleImage extends ActiveRecord
+final class BattleImage extends ActiveRecord
 {
     /**
      * @inheritdoc

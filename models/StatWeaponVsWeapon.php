@@ -27,7 +27,7 @@ use yii\db\ActiveRecord;
  * @property Weapon $weaponId1
  * @property Weapon $weaponId2
  */
-class StatWeaponVsWeapon extends ActiveRecord
+final class StatWeaponVsWeapon extends ActiveRecord
 {
     #[Override]
     public static function find(): StatWeaponVsWeaponQuery

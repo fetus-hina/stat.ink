@@ -44,7 +44,7 @@ use function vsprintf;
  * @property-read DateTimeImmutable $queryEndTime
  * @property-read string $permaID
  */
-class Splatfest2 extends ActiveRecord
+final class Splatfest2 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

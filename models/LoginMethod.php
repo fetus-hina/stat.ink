@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  *
  * @property UserLoginHistory[] $userLoginHistories
  */
-class LoginMethod extends ActiveRecord
+final class LoginMethod extends ActiveRecord
 {
     public const int METHOD_PASSWORD = 1;
     public const int METHOD_COOKIE = 2;

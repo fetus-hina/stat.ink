@@ -18,7 +18,7 @@ use yii\helpers\Html;
 use function implode;
 use function vsprintf;
 
-class ApiToken extends Component implements SecurityInterface
+final class ApiToken extends Component implements SecurityInterface
 {
     /**
      * @param string[] $options

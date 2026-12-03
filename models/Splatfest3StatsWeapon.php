@@ -76,7 +76,7 @@ use yii\db\ActiveRecord;
  * @property Lobby3 $lobby
  * @property Weapon3 $weapon
  */
-class Splatfest3StatsWeapon extends ActiveRecord
+final class Splatfest3StatsWeapon extends ActiveRecord
 {
     #[Override]
     public static function tableName()

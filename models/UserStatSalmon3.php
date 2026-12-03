@@ -37,7 +37,7 @@ use yii\db\ActiveRecord;
  * @property SalmonTitle3|null $peakTitle
  * @property User $user
  */
-class UserStatSalmon3 extends ActiveRecord
+final class UserStatSalmon3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

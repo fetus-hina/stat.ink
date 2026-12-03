@@ -28,7 +28,7 @@ use yii\db\ActiveRecord;
  * @property Rule3 $rule
  * @property Season3 $season
  */
-class StatKdWinRate3 extends ActiveRecord
+final class StatKdWinRate3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

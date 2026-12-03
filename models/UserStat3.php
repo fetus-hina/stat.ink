@@ -52,7 +52,7 @@ use yii\db\ExpressionInterface;
  * @property Rank3|null $peakRank
  * @property User $user
  */
-class UserStat3 extends ActiveRecord
+final class UserStat3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

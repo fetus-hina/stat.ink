@@ -24,7 +24,7 @@ use function trim;
 
 use const PHP_INT_MAX;
 
-class PatchBattleForm extends Model
+final class PatchBattleForm extends Model
 {
     public const string DELETE_MARK = '<<DELETE>>';
 

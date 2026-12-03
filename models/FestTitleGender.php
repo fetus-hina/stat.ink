@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  * @property FestTitle $title
  * @property Gender $gender
  */
-class FestTitleGender extends ActiveRecord
+final class FestTitleGender extends ActiveRecord
 {
     /**
      * @inheritdoc

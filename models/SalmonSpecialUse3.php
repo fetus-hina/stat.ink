@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property Special3 $special
  * @property SalmonWave3 $wave
  */
-class SalmonSpecialUse3 extends ActiveRecord
+final class SalmonSpecialUse3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

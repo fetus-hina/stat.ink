@@ -25,7 +25,7 @@ use yii\db\ActiveRecord;
  * @property Battle3[] $battle3s
  * @property EventSchedule3[] $eventSchedule3s
  */
-class Event3 extends ActiveRecord
+final class Event3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

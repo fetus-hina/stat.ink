@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property Rule3 $rule
  * @property User $user
  */
-class UserBadge3Rule extends ActiveRecord
+final class UserBadge3Rule extends ActiveRecord
 {
     #[Override]
     public static function tableName()

@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  *
  * @property Rank2[] $ranks
  */
-class RankGroup2 extends ActiveRecord
+final class RankGroup2 extends ActiveRecord
 {
     /**
      * @inheritdoc

@@ -29,7 +29,7 @@ use function is_int;
  * @property SplatoonVersionGroup2 $group
  * @property StatWeapon2Result[] $statWeapon2Results
  */
-class SplatoonVersion2 extends ActiveRecord
+final class SplatoonVersion2 extends ActiveRecord
 {
     public static function findCurrentVersion(DateTimeInterface|int|string|null $at = null): ?self
     {

@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  * @property Playstyle2[] $playstyles
  * @property ControllerMode2[] $controllerModes
  */
-class NsMode2 extends ActiveRecord
+final class NsMode2 extends ActiveRecord
 {
     /**
      * @inheritdoc

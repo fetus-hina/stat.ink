@@ -29,7 +29,7 @@ use yii\db\ActiveRecord;
  * @property SplatoonVersion3 $version
  * @property Weapon3 $weapon
  */
-class StatWeapon3InkedPerVersion extends ActiveRecord
+final class StatWeapon3InkedPerVersion extends ActiveRecord
 {
     #[Override]
     public static function tableName()

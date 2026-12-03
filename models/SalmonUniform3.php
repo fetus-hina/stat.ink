@@ -24,7 +24,7 @@ use yii\db\ActiveRecord;
  * @property SalmonPlayer3[] $salmonPlayer3s
  * @property SalmonUniform3Alias[] $salmonUniform3Aliases
  */
-class SalmonUniform3 extends ActiveRecord
+final class SalmonUniform3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()
