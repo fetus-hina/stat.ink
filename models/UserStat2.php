@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use TypeError;
@@ -17,7 +19,6 @@ use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\Query;
-use yii\helpers\ArrayHelper;
 use yii\web\Application;
 use yii\web\JsExpression;
 
@@ -96,6 +97,13 @@ use const SORT_DESC;
 class UserStat2 extends ActiveRecord
 {
     use openapi\Util;
+
+    /**
+     * The names of the ranks for the JSON by the rank numbers, null for an unknown rank
+     *
+     * @var array<int, string|null>
+     */
+    private static array $rankNames = [];
 
     /**
      * @return bool|Resource<string>
@@ -710,7 +718,10 @@ class UserStat2 extends ActiveRecord
     public function toJsonArray(): array
     {
         return [
-            'updated_at' => $this->updated_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...),
+            // A new instance for a user without the stats has no time, which gives false as before
+            'updated_at' => (string)$this->updated_at
+                |> strtotime(...)
+                |> DateTimeFormatter::unixTimeToJsonArray(...),
             'entire' => [
                 'battles' => $this->battles,
                 'win_pct' => $this->have_win_lose > 0
@@ -814,48 +825,69 @@ class UserStat2 extends ActiveRecord
                 'death_per_min' => $this->gachi_kill_death_time > 0 && $this->gachi_total_seconds > 0
                     ? ($this->gachi_death_with_time * 60 / $this->gachi_total_seconds)
                     : null,
-                'rules' => ArrayHelper::map(
-                    ['area', 'yagura', 'hoko', 'asari'],
-                    fn (string $key): string => $key,
-                    fn (string $key): array => [
-                        'rank_peak' => $this->rankFormatForJson(
-                            $this->{$key . '_rank_peak'},
-                        ),
-                        'rank_current' => $this->rankFormatForJson(
-                            $this->{$key . '_current_rank'},
-                        ),
-                        'x_power_peak' => $this->xPowerFormatForJson(
-                            $this->{$key . '_x_power_peak'},
-                        ),
-                        'x_power_current' => $this->xPowerFormatForJson(
-                            $this->{$key . '_current_x_power'},
-                        ),
-                    ],
-                ),
+                'rules' => [
+                    'area' => $this->rankedRuleForJson(
+                        $this->area_rank_peak,
+                        $this->area_current_rank,
+                        $this->area_x_power_peak,
+                        $this->area_current_x_power,
+                    ),
+                    'yagura' => $this->rankedRuleForJson(
+                        $this->yagura_rank_peak,
+                        $this->yagura_current_rank,
+                        $this->yagura_x_power_peak,
+                        $this->yagura_current_x_power,
+                    ),
+                    'hoko' => $this->rankedRuleForJson(
+                        $this->hoko_rank_peak,
+                        $this->hoko_current_rank,
+                        $this->hoko_x_power_peak,
+                        $this->hoko_current_x_power,
+                    ),
+                    'asari' => $this->rankedRuleForJson(
+                        $this->asari_rank_peak,
+                        $this->asari_current_rank,
+                        $this->asari_x_power_peak,
+                        $this->asari_current_x_power,
+                    ),
+                ],
             ],
+        ];
+    }
+
+    /**
+     * @return array{rank_peak: string|null, rank_current: string|null, x_power_peak: JsExpression, x_power_current: JsExpression}
+     */
+    private function rankedRuleForJson(
+        ?int $rankPeak,
+        ?int $currentRank,
+        int|float|string|null $xPowerPeak,
+        int|float|string|null $currentXPower,
+    ): array {
+        return [
+            'rank_peak' => $this->rankFormatForJson($rankPeak),
+            'rank_current' => $this->rankFormatForJson($currentRank),
+            'x_power_peak' => $this->xPowerFormatForJson($xPowerPeak),
+            'x_power_current' => $this->xPowerFormatForJson($currentXPower),
         ];
     }
 
     private function rankFormatForJson(?int $value): ?string
     {
-        static $cache = [];
-
         if ($value === null) {
             return null;
         }
 
-        if (!array_key_exists($value, $cache)) {
-            $cache[$value] = (function () use ($value) {
-                if (!$info = Rank2::parseRankNumber($value)) {
-                    return null;
-                }
-                return $info[1] === null
-                    ? $info[0] // S+ 以外
-                    : implode(' ', [$info[0], (string)$info[1]]); // e.g., "S+ 5"
-            })();
+        if (!array_key_exists($value, self::$rankNames)) {
+            $info = Rank2::parseRankNumber($value);
+            self::$rankNames[$value] = match (true) {
+                $info === null => null,
+                $info[1] === null => $info[0], // S+ 以外
+                default => implode(' ', [$info[0], (string)$info[1]]), // e.g., "S+ 5"
+            };
         }
 
-        return $cache[$value];
+        return self::$rankNames[$value];
     }
 
     private function xPowerFormatForJson(mixed $value): JsExpression

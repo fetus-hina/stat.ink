@@ -253,7 +253,7 @@ $specials = Special::find()->asArray()->all();
 <?php if ($battle->lobby) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Lobby')) ?></th>
-            <td><?= Html::encode(Yii::t('app-rule', $battle->lobby->name)) ?></th>
+            <td><?= Html::encode(Yii::t('app-rule', $battle->lobby->name)) ?></td>
           </tr>
 <?php } ?>
 <?php if ($battle->rule) { ?>

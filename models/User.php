@@ -38,6 +38,7 @@ use function filter_var;
 use function hash_hmac;
 use function implode;
 use function is_int;
+use function is_string;
 use function preg_last_error_msg;
 use function preg_replace;
 use function random_bytes;
@@ -127,6 +128,17 @@ class User extends ActiveRecord implements IdentityInterface
     private static ?WeakMap $issuedAuthKeys = null;
 
     /**
+     * The latest Salmon Run stats of the users, false for a user without them
+     *
+     * They are held for the lifetime of the instance, so that a long-running process neither keeps
+     * them for every user nor returns the stats of the past. A user without them has false, as
+     * WeakMap takes an entry of null as missing.
+     *
+     * @var WeakMap<self, SalmonStats2|false>|null
+     */
+    private static ?WeakMap $latestSalmonStats = null;
+
+    /**
      * @inheritdoc
      */
     public static function tableName()
@@ -182,7 +194,12 @@ class User extends ActiveRecord implements IdentityInterface
             [['nnid'], 'string', 'min' => 6, 'max' => 16],
             [['nnid'], 'match', 'pattern' => '/^[a-zA-Z0-9._-]{6,16}$/'],
             [['sw_friend_code'], 'filter',
-                'filter' => function ($v) {
+                'filter' => static function (mixed $v): mixed {
+                    // The values other than strings and ints (null included) are left to the validators below
+                    if (!is_string($v) && !is_int($v)) {
+                        return $v;
+                    }
+
                     $v = trim(preg_replace('/[^\d]+/', '', (string)$v)
                         ?? throw new RuntimeException(preg_last_error_msg()));
                     return $v != '' ? $v : null;
@@ -401,7 +418,7 @@ class User extends ActiveRecord implements IdentityInterface
     public function getMainWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id'])
-            ->viaTable('user_weapon', ['user_id' => 'id'], function ($query) {
+            ->viaTable('user_weapon', ['user_id' => 'id'], static function (ActiveQuery $query): void {
                 $query->orderBy('{{user_weapon}}.[[count]] DESC')->limit(1);
             });
     }
@@ -426,7 +443,7 @@ class User extends ActiveRecord implements IdentityInterface
     {
         return $this
             ->hasOne(BattleImage::class, ['battle_id' => 'id'])
-            ->viaTable('battle', ['user_id' => 'id'], function ($query) {
+            ->viaTable('battle', ['user_id' => 'id'], static function (ActiveQuery $query): void {
                 $query->innerJoin(
                     'battle_image',
                     'battle.id = battle_image.battle_id AND battle_image.type_id = :type',
@@ -715,17 +732,15 @@ class User extends ActiveRecord implements IdentityInterface
      */
     public function toSalmonJsonArray(): array
     {
-        static $statsCache = [];
-        $stats = $statsCache[$this->id] ?? null;
-        if ($stats === null) {
-            $tmp = SalmonStats2::find()
+        self::$latestSalmonStats ??= new WeakMap();
+        if (!isset(self::$latestSalmonStats[$this])) {
+            self::$latestSalmonStats[$this] = SalmonStats2::find()
                 ->andWhere(['user_id' => $this->id])
                 ->orderBy(['as_of' => SORT_DESC])
                 ->limit(1)
-                ->one();
-            $stats = $tmp ? $tmp : false;
-            $statsCache[$this->id] = $stats;
+                ->one() ?? false;
         }
+        $stats = self::$latestSalmonStats[$this] ?: null;
 
         return [
             'id' => $this->id,

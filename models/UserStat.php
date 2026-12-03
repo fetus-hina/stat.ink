@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use LogicException;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
@@ -49,6 +50,15 @@ use function sprintf;
  */
 class UserStat extends ActiveRecord
 {
+    /**
+     * The IDs of the rules by their keys
+     *
+     * @var array<string, int>|null
+     */
+    private static ?array $ruleIds = null;
+
+    private static ?int $privateLobbyId = null;
+
     /**
      * @inheritdoc
      */
@@ -107,46 +117,39 @@ class UserStat extends ActiveRecord
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
-    public function createCurrentData(): static
+    private static function ruleId(string $key): int
     {
-        $db = Yii::$app->db;
-        static $rules = null;
-        if ($rules === null) {
-            $rules = [];
+        if (self::$ruleIds === null) {
+            self::$ruleIds = [];
             foreach (Rule::find()->all() as $rule) {
-                $rules[$rule->key] = $rule->id;
+                self::$ruleIds[$rule->key] = $rule->id;
             }
         }
 
-        $condIsNawabari = sprintf(
-            '({{battle}}.[[rule_id]] = %s)',
-            $db->quoteValue($rules['nawabari']),
-        );
-        $condIsArea = sprintf(
-            '({{battle}}.[[rule_id]] = %s)',
-            $db->quoteValue($rules['area']),
-        );
-        $condIsYagura = sprintf(
-            '({{battle}}.[[rule_id]] = %s)',
-            $db->quoteValue($rules['yagura']),
-        );
-        $condIsHoko = sprintf(
-            '({{battle}}.[[rule_id]] = %s)',
-            $db->quoteValue($rules['hoko']),
-        );
+        return self::$ruleIds[$key] ?? throw new LogicException("Unknown rule {$key}");
+    }
+
+    public function createCurrentData(): static
+    {
+        $db = Yii::$app->db;
+
+        $condIsNawabari = sprintf('({{battle}}.[[rule_id]] = %d)', self::ruleId('nawabari'));
+        $condIsArea = sprintf('({{battle}}.[[rule_id]] = %d)', self::ruleId('area'));
+        $condIsYagura = sprintf('({{battle}}.[[rule_id]] = %d)', self::ruleId('yagura'));
+        $condIsHoko = sprintf('({{battle}}.[[rule_id]] = %d)', self::ruleId('hoko'));
         $condIsGachi = sprintf('(%s)', implode(' OR ', [
             $condIsArea,
             $condIsYagura,
             $condIsHoko,
         ]));
 
-        static $private = null;
-        if ($private === null) {
-            $private = TypeHelper::instanceOf(Lobby::findOne(['key' => 'private']), Lobby::class)->id;
-        }
+        self::$privateLobbyId ??= TypeHelper::instanceOf(
+            Lobby::findOne(['key' => 'private']),
+            Lobby::class,
+        )->id;
         $condIsNotPrivate = sprintf(
-            '({{battle}}.[[lobby_id]] IS NULL OR {{battle}}.[[lobby_id]] <> %s)',
-            $db->quoteValue($private),
+            '({{battle}}.[[lobby_id]] IS NULL OR {{battle}}.[[lobby_id]] <> %d)',
+            self::$privateLobbyId,
         );
 
         $now = DateTimeHelper::requestTime();
