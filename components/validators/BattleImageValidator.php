@@ -76,8 +76,8 @@ final class BattleImageValidator extends Validator
             if (
                 $value->hasError ||
                 $value->size > self::FILESIZE_LIMIT ||
-                is_file($value->tempName) ||
-                is_readable($value->tempName)
+                !is_file($value->tempName) ||
+                !is_readable($value->tempName)
             ) {
                 return false;
             }
