@@ -27,6 +27,11 @@ use const SORT_DESC;
 
 class EntireWeapon2Form extends Model
 {
+    /**
+     * @var array<string, string>|null
+     */
+    private ?array $termList = null;
+
     /** @var string|array<mixed>|null */
     public $term;
     /** @var string|array<mixed>|null */
@@ -102,15 +107,14 @@ class EntireWeapon2Form extends Model
      */
     public function getTermList(): array
     {
-        static $list;
-        if (!$list) {
-            $list = array_merge(
+        if ($this->termList === null) {
+            $this->termList = array_merge(
                 ['' => Yii::t('app', 'Any Time')],
                 $this->getVersionList(),
                 $this->getMonthList(),
             );
         }
-        return $list;
+        return $this->termList;
     }
 
     /**

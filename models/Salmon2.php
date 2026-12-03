@@ -95,6 +95,13 @@ class Salmon2 extends ActiveRecord
 {
     use openapi\Util;
 
+    /**
+     * The bosses in the order of the names, for the CSV of the jobs
+     *
+     * @var list<SalmonBoss2>|null
+     */
+    private static ?array $bossesByName = null;
+
     public static function getRoughCount(): ?int
     {
         try {
@@ -723,10 +730,9 @@ class Salmon2 extends ActiveRecord
             $gender = $myData->gender;
         }
 
-        static $bosses = null;
-        if (!$bosses) {
-            $bosses = SalmonBoss2::find()->orderBy(['name' => SORT_ASC])->all();
-        }
+        $bosses = self::$bossesByName ??= array_values(
+            SalmonBoss2::find()->orderBy(['name' => SORT_ASC])->all(),
+        );
         if (!$this->bossAppearances) {
             $bossAppearances = [];
         } else {
