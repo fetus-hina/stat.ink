@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\commands;
 
 use DateInterval;
@@ -258,7 +260,7 @@ final class DlStats2Controller extends Controller
         }
         try {
             $zip = new ZipArchive();
-            if (!$zip->open($tmpFile, ZipArchive::CREATE)) {
+            if ($zip->open($tmpFile, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
                 return false;
             }
             if (!$zip->addEmptyDir(basename(Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV)))) {
@@ -279,15 +281,18 @@ final class DlStats2Controller extends Controller
             if (!$zip->close()) {
                 return false;
             }
-            copy(
-                $tmpFile,
-                implode('/', [
-                    Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV),
-                    basename(Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV)) . '.zip',
-                ]),
-            );
+            $outPath = implode('/', [
+                Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV),
+                basename(Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV)) . '.zip',
+            ]);
+            if (!copy($tmpFile, $outPath)) {
+                $this->stderr("Could not copy the zip file to {$outPath}\n");
+                return false;
+            }
             return true;
         } finally {
+            // Discard the archive first: if it is still open, its destructor writes it to $tmpFile again
+            unset($zip);
             unlink($tmpFile);
         }
     }

@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\commands;
 
 use Yii;
@@ -61,21 +63,25 @@ final class Battle2Controller extends Controller
 
     public function actionDelete(string $id): int
     {
-        $transaction = Yii::$app->db->beginTransaction();
         $battle = Battle2::findOne(['id' => (int)(string)$id]);
         if (!$battle) {
             $this->stderr("Could not find specified battle \"{$id}\"\n", Console::FG_RED);
             return 1;
         }
-        $battle->delete();
-        $transaction->commit();
+        Yii::$app->db->transaction(static fn (): int|false => $battle->delete());
         $this->stderr("updated.\n");
         return 0;
     }
 
     public function actionFixSquidtracks(): void
     {
-        $transaction = Yii::$app->db->beginTransaction();
+        Yii::$app->db->transaction(function (): void {
+            $this->fixSquidtracks();
+        });
+    }
+
+    private function fixSquidtracks(): void
+    {
         $this->stderr("Getting target agents...\n");
         $agentIds = array_filter(array_map(
             function (Agent $agent): ?int {
@@ -150,8 +156,6 @@ final class Battle2Controller extends Controller
         }
 
         echo "OK\n";
-
-        $transaction->commit();
     }
 
     public function actionTestSlack(string $id): ?int

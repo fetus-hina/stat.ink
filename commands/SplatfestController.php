@@ -5,11 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\commands;
 
 use Throwable;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Region;
 use app\models\Splatfest;
 use app\models\SplatfestBattleSummary;
@@ -49,17 +52,23 @@ final class SplatfestController extends Controller
 
     public function actionUpdate(string $region, int|string $number): int
     {
-        $transaction = Yii::$app->db->beginTransaction();
+        // Rolls back on an exception, so that the next festival does not run in an aborted transaction
+        return TypeHelper::int(
+            Yii::$app->db->transaction(fn (): int => $this->updateFest($region, $number)),
+        );
+    }
 
-        if (!$region = Region::findOne(['key' => $region])) {
+    private function updateFest(string $region, int|string $number): int
+    {
+        if (!$regionModel = Region::findOne(['key' => $region])) {
             printf("Unknown region: %s\n", $region);
             return 1;
         }
-        if (!$fest = Splatfest::findOne(['region_id' => $region->id, '[[order]]' => $number])) {
-            printf("Unknown number: %s (region = %s)\n", $number, $region->key);
+        if (!$fest = Splatfest::findOne(['region_id' => $regionModel->id, '[[order]]' => $number])) {
+            printf("Unknown number: %s (region = %s)\n", $number, $regionModel->key);
             return 1;
         }
-        printf("Target #%d (Region=%s, Number=%d)\n", $fest->id, $region->key, $fest->order);
+        printf("Target #%d (Region=%s, Number=%d)\n", $fest->id, $regionModel->key, $fest->order);
 
         $alpha = SplatfestTeam::findOne(['fest_id' => $fest->id, 'team_id' => 1]);
         $bravo = SplatfestTeam::findOne(['fest_id' => $fest->id, 'team_id' => 2]);
@@ -76,8 +85,6 @@ final class SplatfestController extends Controller
         $this->createBattleSummaryTmpTable('tmp_summary_b', $fest, $bravo->color_hue, $alpha->color_hue);
         $this->createBattleSummary($fest);
         $this->dropTmpTable();
-
-        $transaction->commit();
 
         return 0;
     }
@@ -170,7 +177,7 @@ final class SplatfestController extends Controller
                 'COALESCE({{b}}.[[lose]], 0) AS [[bravo_lose]]',
                 ':now AS [[summarized_at]]',
             ]) . ' ' .
-            'FROM {{tmp_summary_ts}} AS {{ts}}' .
+            'FROM {{tmp_summary_ts}} AS {{ts}} ' .
             'LEFT JOIN {{tmp_summary_a}} AS {{a}} ON {{ts}}.[[timestamp]] = {{a}}.[[timestamp]] ' .
             'LEFT JOIN {{tmp_summary_b}} AS {{b}} ON {{ts}}.[[timestamp]] = {{b}}.[[timestamp]] ';
         Yii::$app->db
@@ -187,12 +194,12 @@ final class SplatfestController extends Controller
         $hue = (int)$hue;
         $low = $hue - $permitError;
         $high = $hue + $permitError;
-        if ($low < 0) {
+        if ($low <= 0) {
             $low += 360;
             return "(({$column} <= {$high}) OR ({$column} >= {$low}))";
-        } elseif ($high > 360) {
+        } elseif ($high >= 360) {
             $high -= 360;
-            return "(($column} >= {$low}) OR ({$column} <= {$high}))";
+            return "(({$column} >= {$low}) OR ({$column} <= {$high}))";
         } else {
             return "({$column} BETWEEN {$low} AND {$high})";
         }

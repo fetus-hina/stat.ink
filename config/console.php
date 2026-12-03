@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\commands\AssetController;
 use app\commands\CacheController;
 use app\commands\MigrateController;

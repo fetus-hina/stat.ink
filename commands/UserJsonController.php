@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\commands;
 
 use Exception;
@@ -350,11 +352,13 @@ final class UserJsonController extends Controller
         $mtime = TypeHelper::int(filemtime($mainPath));
 
         // 再圧縮処理
+        // The status of a pipeline is that of its last command, so test the file first: a broken file would be
+        // recompressed up to the broken part, and overwrite the main file
         echo "Recompressing...\n";
         $cmdline = sprintf(
-            '/usr/bin/zcat %s | /usr/bin/gzip -9c > %s',
-            $mainPath,
-            $tmpPath,
+            '/usr/bin/gzip -t %1$s && /usr/bin/zcat %1$s | /usr/bin/gzip -9c > %2$s',
+            escapeshellarg($mainPath),
+            escapeshellarg($tmpPath),
         );
         exec($cmdline, $lines, $status);
         if ($status !== 0) {
