@@ -55,7 +55,7 @@ migrations/    # データベースマイグレーション (Yii 形式: m{times
 models/        # ActiveRecord モデル, フォームモデル
 resources/     # フロントエンドソース (JS, SCSS, React, 画像)
 tests/         # Codeception テストスイート
-views/         # PHP ビューテンプレート (2スペースインデント, phpcs 対象外)
+views/         # PHP ビューテンプレート (2スペースインデント, phpcs-views.xml で検査)
 web/           # Web ドキュメントルート
 ```
 
@@ -63,12 +63,12 @@ web/           # Web ドキュメントルート
 
 ### PHP
 - **規約**: JP3CKI (PSR-12 ベースのカスタム規約)
-- **ツール**: `vendor/bin/phpcs` (`phpcs.xml` で設定)
+- **ツール**: `vendor/bin/phpcs` (`phpcs.xml` で設定、ビューは `phpcs-views.xml`)
 - **静的解析**: PHPStan の最大レベル `level: max` (`phpstan.neon` で設定)
 - 4スペースインデント
 - レガシーコード: 緩い比較 (`==`) は許容されている
 - マイグレーションと `components/ability/` では非キャメルケースのクラス名を許可
-- ビューは phpcs 対象外 (2スペースインデント)
+- ビューは `phpcs-views.xml` で検査する (2スペースインデント)。テンプレートでは phpcbf の修正 (特にインデントや改行が変わるもの) が不自然になることがあるため、適用したら差分を確認すること
 - オートロード名前空間: `app\` がプロジェクトルートに対応
 
 ### JavaScript
@@ -89,7 +89,7 @@ web/           # Web ドキュメントルート
 
 PHP 8.5, 8.6 (8.7 は実験的) と PostgreSQL 15, 18, latest でテスト。チェック項目:
 1. PHP 構文チェック
-2. PHP コーディングスタイル (phpcs)
+2. PHP コーディングスタイル (phpcs、ビューは phpcs-views.xml)
 3. PHPStan 静的解析 (level max)
 4. Author チェック
 5. composer.json の正規化

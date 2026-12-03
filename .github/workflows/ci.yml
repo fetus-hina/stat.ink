@@ -85,6 +85,9 @@ jobs:
       -
         name: 'Run PHPCS'
         run: 'php vendor/bin/phpcs -p'
+      -
+        name: 'Run PHPCS (views)'
+        run: 'php vendor/bin/phpcs -p --standard=phpcs-views.xml'
   phpStan:
     name: 'PHPStan'
     runs-on: ubuntu-26.04

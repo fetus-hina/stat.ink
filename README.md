@@ -237,7 +237,7 @@ See the pages below for APIs to post and retrieve data from stat.ink.
   | Language    | Coding Standards |
   |-------------|------------------|
   | PHP         | [PSR-12](https://www.php-fig.org/psr/psr-12/)-based, See phpcs.xml |
-  | PHP (views) | Indent with 2 spaces |
+  | PHP (views) | Indent with 2 spaces, See phpcs-views.xml |
   | JavaScript  | [semistandard](https://github.com/standard/semistandard#rules) |
   | SCSS / CSS  | [Sass Guidelines](https://sass-guidelin.es/)-based, See .stylelintrc
 
