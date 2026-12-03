@@ -54,10 +54,10 @@ use yii\widgets\DetailView;
       throw new LogicException('Unexpected format');
     }
     $captionOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', []))
+      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
     );
     $contentOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', []))
+      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
     );
     return strtr(
       '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>',
@@ -66,7 +66,7 @@ use yii\widgets\DetailView;
         '{value}' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $format),
         '{captionOptions}' => $captionOptions,
         '{contentOptions}' =>  $contentOptions,
-      ]
+      ],
     );
     // }}}
   },
@@ -94,7 +94,7 @@ use yii\widgets\DetailView;
             Yii::t('app-rule2', $model->lobby->name ?? '?'),
             Yii::t('app-rule2', $model->mode->name ?? '?'),
             Yii::t('app-rule2', $model->rule->name ?? '?'),
-          ])
+          ]),
         );
       },
     ],
@@ -208,7 +208,7 @@ use yii\widgets\DetailView;
               'class' => 'auto-tooltip',
               'title' => (string)$model->star_rank,
             ])
-            : ''
+            : '',
         );
       },
       // }}}
@@ -251,7 +251,7 @@ use yii\widgets\DetailView;
         return sprintf(
           '%s → %s',
           $format($title1, $model->fest_exp),
-          $format($title2, $model->fest_exp_after)
+          $format($title2, $model->fest_exp_after),
         );
       },
       // }}}
@@ -273,7 +273,7 @@ use yii\widgets\DetailView;
             'content' => sprintf(
               '%s: ×%.1f',
               Yii::t('app-battle', 'Synergy Bonus'),
-              (float)$model->synergy_bonus
+              (float)$model->synergy_bonus,
             ),
             'color' => 'warning',
           ]);
@@ -399,7 +399,7 @@ use yii\widgets\DetailView;
         $max = max(
           (float)$model->estimate_gachi_power,
           (int)$model->my_team_estimate_league_point,
-          (int)$model->his_team_estimate_league_point
+          (int)$model->his_team_estimate_league_point,
         );
         return Html::tag(
           'div',
@@ -415,9 +415,9 @@ use yii\widgets\DetailView;
               'style' => [
                 'width' => sprintf('%.2f%%', $model->estimate_gachi_power * 100 / $max),
               ],
-            ]
+            ],
           ),
-          ['class' => 'progress', 'style' => 'width:100%;max-width:400px']
+          ['class' => 'progress', 'style' => 'width:100%;max-width:400px'],
         );
       },
       // }}}
@@ -432,7 +432,7 @@ use yii\widgets\DetailView;
         $max = max(
           (float)$model->estimate_gachi_power,
           (int)$model->my_team_estimate_league_point,
-          (int)$model->his_team_estimate_league_point
+          (int)$model->his_team_estimate_league_point,
         );
         return Html::tag(
           'div',
@@ -448,9 +448,9 @@ use yii\widgets\DetailView;
               'style' => [
                 'width' => sprintf('%.2f%%', $model->my_team_estimate_league_point * 100 / $max),
               ],
-            ]
+            ],
           ),
-          ['class' => 'progress', 'style' => 'width:100%;max-width:400px']
+          ['class' => 'progress', 'style' => 'width:100%;max-width:400px'],
         );
       },
       // }}}
@@ -465,7 +465,7 @@ use yii\widgets\DetailView;
         $max = max(
           (float)$model->estimate_gachi_power,
           (int)$model->my_team_estimate_league_point,
-          (int)$model->his_team_estimate_league_point
+          (int)$model->his_team_estimate_league_point,
         );
         return Html::tag(
           'div',
@@ -481,9 +481,9 @@ use yii\widgets\DetailView;
               'style' => [
                 'width' => sprintf('%.2f%%', $model->his_team_estimate_league_point * 100 / $max),
               ],
-            ]
+            ],
           ),
-          ['class' => 'progress', 'style' => 'width:100%;max-width:400px']
+          ['class' => 'progress', 'style' => 'width:100%;max-width:400px'],
         );
       },
       // }}}
@@ -555,7 +555,7 @@ use yii\widgets\DetailView;
                     'class' => ['progress-bar', 'progress-bar-info'],
                     'style' => ['width' => sprintf('%.2f%%', $myDrawPct)],
                     'title' => $myPoint,
-                  ]
+                  ],
                 ),
                 Html::tag(
                   'div',
@@ -564,10 +564,10 @@ use yii\widgets\DetailView;
                     'class' => ['progress-bar', 'progress-bar-danger', 'text-right'],
                     'style' => ['width' => sprintf('%.2f%%', 100 - $myDrawPct)],
                     'title' => $hisPoint,
-                  ]
-                )
+                  ],
+                ),
               ]),
-              ['class' => 'progress', 'style' => 'width:100%;max-width:400px']
+              ['class' => 'progress', 'style' => 'width:100%;max-width:400px'],
             );
           }
         }
@@ -586,7 +586,7 @@ use yii\widgets\DetailView;
                   [
                     'class' => ['progress-bar', 'progress-bar-info'],
                     'style' => ['width' => sprintf('%.2f%%', $myDrawPct)],
-                  ]
+                  ],
                 ),
                 Html::tag(
                   'div',
@@ -595,10 +595,10 @@ use yii\widgets\DetailView;
                     'class' => ['progress-bar', 'progress-bar-danger', 'text-right'],
                     'style' => ['width' => sprintf('%.2f%%', 100 - $myDrawPct)],
                     'title' => $hisPoint,
-                  ]
-                )
+                  ],
+                ),
               ]),
-              ['class' => 'progress', 'style' => 'width:100%;max-width:400px']
+              ['class' => 'progress', 'style' => 'width:100%;max-width:400px'],
             );
           }
         }
@@ -624,7 +624,7 @@ use yii\widgets\DetailView;
                   [
                     'class' => ['progress-bar', 'progress-bar-info'],
                     'style' => ['width' => sprintf('%.2f%%', $myDrawPct)],
-                  ]
+                  ],
                 ),
                 Html::tag(
                   'div',
@@ -632,10 +632,10 @@ use yii\widgets\DetailView;
                   [
                     'class' => ['progress-bar', 'progress-bar-danger', 'text-right'],
                     'style' => ['width' => sprintf('%.2f%%', 100 - $myDrawPct)],
-                  ]
-                )
+                  ],
+                ),
               ]),
-              ['class' => 'progress', 'style' => 'width:100%;max-width:400px']
+              ['class' => 'progress', 'style' => 'width:100%;max-width:400px'],
             );
           }
         }
@@ -683,7 +683,7 @@ use yii\widgets\DetailView;
           return sprintf(
             '%sP + %sP',
             Yii::$app->formatter->asInteger($inked),
-            Yii::$app->formatter->asInteger($bonus)
+            Yii::$app->formatter->asInteger($bonus),
           );
         } else {
           return Yii::$app->formatter->asInteger($inked) . 'P';
@@ -745,17 +745,17 @@ use yii\widgets\DetailView;
                         ])),
                         (string)FA::fas('image')->fw(),
                       ]),
-                      ['id' => $id]
+                      ['id' => $id],
                     ),
-                    $battle->battleImageGear->url
+                    $battle->battleImageGear->url,
                   ),
-                  ['data-pswp' => '']
+                  ['data-pswp' => ''],
                 );
               })()
               : null,
           ],
-          static fn (?string $value): bool => $value !== null && $value !== '' && trim($value) !== ''
-        )
+          static fn (?string $value): bool => $value !== null && $value !== '' && trim($value) !== '',
+        ),
       ),
       'format' => 'raw',
       'value' => function (Battle2 $model) : ?string {
@@ -784,7 +784,7 @@ use yii\widgets\DetailView;
 
         $dayFrom = new DateTimeImmutable(
                 $model->start_at,
-                new DateTimeZone(Yii::$app->timeZone)
+                new DateTimeZone(Yii::$app->timeZone),
             )
             ->setTime(0, 0, 0); // set to 00:00:00 (midnight)
 
@@ -813,8 +813,8 @@ use yii\widgets\DetailView;
               'title' => Yii::t('app', 'Search {from} - {to}', [
                 'from' => $fmt->asDateTime($periodFrom, 'short'),
                 'to' => $fmt->asDateTime($periodTo, 'short'),
-              ])
-            ]
+              ]),
+            ],
           );
         }
 
@@ -841,7 +841,7 @@ use yii\widgets\DetailView;
               'title' => Yii::t('app-show-v2', 'Search {date}', [
                 'date' => Yii::$app->formatter->asDate($dayFrom, 'medium'),
               ]),
-            ]
+            ],
           ),
         ]));
       },
@@ -892,14 +892,14 @@ use yii\widgets\DetailView;
             ? Html::a(
               Html::encode($model->agent->name),
               $model->agent->productUrl,
-              ['target' => '_blank', 'rel' => 'nofollow']
+              ['target' => '_blank', 'rel' => 'nofollow'],
             )
             : Html::encode($model->agent->name),
           $model->agent->versionUrl
             ? Html::a(
               Html::encode($model->agent->version),
               $model->agent->versionUrl,
-              ['target' => '_blank', 'rel' => 'nofollow']
+              ['target' => '_blank', 'rel' => 'nofollow'],
             )
             : Html::encode($model->agent->version),
         ]);
@@ -927,15 +927,15 @@ use yii\widgets\DetailView;
                     Html::tag('td', Html::encode(
                       is_scalar($v) || $v === null
                         ? Yii::t('app-ua-vars-v', (string)$v)
-                        : Json::encode($v)
+                        : Json::encode($v),
                     )),
-                  ])
+                  ]),
                 );
               }
               return implode('', $ret);
-            })($model->extraData)
+            })($model->extraData),
           ),
-          ['class' => 'table', 'style' => 'margin-bottom:0']
+          ['class' => 'table', 'style' => 'margin-bottom:0'],
         );
       },
       // }}}
@@ -955,17 +955,17 @@ use yii\widgets\DetailView;
         $this->registerJs(
             '!function(a){"use strict";var o=a("#private-note-show"),e=a("#private-note"),n=a(".fa",o);' .
             'o.hover(function(){n.removeClass("fa-lock").addClass("fa-unlock-alt")},function(){' .
-            'n.removeClass("fa-unlock-alt").addClass("fa-lock")}).click(function(){o.hide(),e.show()})}(jQuery);'
+            'n.removeClass("fa-unlock-alt").addClass("fa-lock")}).click(function(){o.hide(),e.show()})}(jQuery);',
         );
         return implode('', [
           Html::button(
             Html::tag('span', '', ['class' => 'fa fa-lock']),
-            ['class' => 'btn btn-default', 'id' => 'private-note-show']
+            ['class' => 'btn btn-default', 'id' => 'private-note-show'],
           ),
           Html::tag(
             'div',
             Yii::$app->formatter->asNtext($model->private_note),
-            ['id' => 'private-note']
+            ['id' => 'private-note'],
           ),
         ]);
       },

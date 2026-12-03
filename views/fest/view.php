@@ -72,13 +72,13 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 if ($alpha->color_hue !== null) {
   $this->registerCss(sprintf(
     '.progress-bar[data-team="alpha"]{background-color:hsl(%d,67%%,48%%)}',
-    $alpha->color_hue
+    $alpha->color_hue,
   ));
 }
 if ($bravo->color_hue !== null) {
   $this->registerCss(sprintf(
     '.progress-bar[data-team="bravo"]{background-color:hsl(%d,67%%,48%%)}',
-    $bravo->color_hue
+    $bravo->color_hue,
   ));
 }
 $this->registerJs(
@@ -86,9 +86,9 @@ $this->registerJs(
     'window.fest={start:new Date(%d*1000),end:new Date(%d*1000),data:%s};',
     strtotime($fest->start_at),
     strtotime($fest->end_at),
-    Json::encode($results)
+    Json::encode($results),
   ),
-  View::POS_BEGIN
+  View::POS_BEGIN,
 );
 $this->registerJs(<<<'JS'
 (function($, info) {
@@ -131,5 +131,5 @@ $this->registerJs(<<<'JS'
     }
   });
 })(jQuery, window.fest);
-JS
+JS,
 );

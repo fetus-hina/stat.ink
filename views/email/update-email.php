@@ -24,7 +24,7 @@ $req = Yii::$app->request;
 $t = static fn (
   string $message,
   array $params = [],
-  string $category = 'app-email'
+  string $category = 'app-email',
 ): string => Yii::t($category, $message, $params, $lang);
 
 echo implode("\n", [

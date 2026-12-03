@@ -78,7 +78,7 @@ echo Tabs::widget([
             ['show-user/profile',
                 'screen_name' => $user->screen_name,
                 'tab' => $data['id'] !== '' ? $data['id'] : null,
-            ]
+            ],
         );
       }
       unset($data['id']);

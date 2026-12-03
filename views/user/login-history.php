@@ -41,7 +41,7 @@ $this->title = implode(' | ', [
         Yii::t('app', 'Back'),
       ]),
       ['user/profile'],
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ) . "\n" ?>
   </p>
   <p>

@@ -28,7 +28,7 @@ return [
           'f' => [
             'map' => $map->key,
           ],
-        ]
+        ],
       ),
       Html::encode(Yii::t('app-map3', $map->name)),
     ]);

@@ -115,7 +115,7 @@ $waves = SalmonWave3::find()
     <?= Yii::t('app-salmon2', 'Results of {userName}\'s job', [
       'userName' => Html::a(
         Html::encode($user->name),
-        ['salmon-v3/index', 'screen_name' => $user->screen_name]
+        ['salmon-v3/index', 'screen_name' => $user->screen_name],
       ),
     ]) . "\n" ?>
   </h1>

@@ -32,7 +32,7 @@ $title = Yii::t('app-show-v2', "{name}'s Monthly Report - {date}", [
   'name' => $user->name,
   'date' => Yii::$app->formatter->asDate(
     sprintf('%d-%02d', $year, $month),
-    Yii::t('app', 'MMMM y')
+    Yii::t('app', 'MMMM y'),
   ),
 ]);
 $this->title = Yii::$app->name . ' | ' . $title;
@@ -83,15 +83,15 @@ $modes = [
     Yii::t('app-show-v2', "{name}'s Monthly Report - {date}", [
       'name' => Html::a(
         Html::encode($user->name),
-        ['show-v2/user', 'screen_name' => $user->screen_name]
+        ['show-v2/user', 'screen_name' => $user->screen_name],
       ),
       'date' => Html::encode(
         Yii::$app->formatter->asDate(
           sprintf('%d-%02d', $year, $month),
-          Yii::t('app', 'MMMM y')
-        )
+          Yii::t('app', 'MMMM y'),
+        ),
       ),
-    ])
+    ]),
   ) . "\n" ?>
 
   <?= AdWidget::widget() . "\n" ?>
@@ -107,7 +107,7 @@ $modes = [
           Html::encode(Yii::t('app', 'Prev. Month')),
         ]),
         $prev,
-        ['class' => 'btn btn-default']
+        ['class' => 'btn btn-default'],
       ) . "\n" ?>
 <?php } ?>
     </div>
@@ -119,7 +119,7 @@ $modes = [
           Icon::nextPage(),
         ]),
         $next,
-        ['class' => 'btn btn-default']
+        ['class' => 'btn btn-default'],
       ) . "\n" ?>
 <?php } ?>
     </div>
@@ -136,7 +136,7 @@ $modes = [
         <?= Html::tag(
           'a',
           Icon::scrollTo(),
-          ['href' => '#' . $modeKey]
+          ['href' => '#' . $modeKey],
         ) . "\n" ?>
 <?php } ?>
         <?= Html::encode(Yii::t('app-rule2', $modeInfo['name'])) . "\n" ?>

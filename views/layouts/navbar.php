@@ -40,7 +40,7 @@ PaintballAsset::register($this);
               'target' => '#bs-example-navbar-collapse-1',
             ],
             'aria-expanded' => "false",
-          ]
+          ],
         ) . "\n" ?>
         <?= Html::a(Html::encode(Yii::$app->name), '/', [
           'class' => 'navbar-brand paintball',
@@ -86,7 +86,7 @@ PaintballAsset::register($this);
                   'toggle' => 'modal',
                   'target' => '#create-battle3-modal',
                 ],
-              ]
+              ],
             ) . "\n" ?>
           </li>
         </ul>

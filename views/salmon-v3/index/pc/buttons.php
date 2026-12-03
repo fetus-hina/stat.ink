@@ -39,12 +39,12 @@ echo Html::tag(
         ['salmon-v3/index',
           'screen_name' => $user->screen_name,
           'v' => 'simple',
-        ]
+        ],
       ),
       [
         'class' => 'btn btn-default',
         'rel' => 'nofollow',
-      ]
+      ],
     ),
   ]),
 );

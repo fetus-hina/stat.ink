@@ -42,12 +42,12 @@ $total = static fn (string $attrName): ?int => array_reduce(
       $v = filter_var($model->{$attrName} ?? null, FILTER_VALIDATE_INT);
       return is_int($v) ? $v : null;
     },
-    $players
+    $players,
   ),
   static fn (?int $carry, ?int $item): ?int => ($carry !== null && $item !== null)
     ? $carry + $item
     : null,
-  0
+  0,
 );
 
 $totalK = $total('kill');
@@ -62,7 +62,7 @@ if ($useXMatchingRange && count($players) > 0) {
         FILTER_VALIDATE_FLOAT,
         FILTER_NULL_ON_FAILURE,
       ),
-      $players
+      $players,
     ),
     static fn (?float $carry, ?float $item): ?float => ($carry !== null && $item !== null)
       ? $carry + $item

@@ -59,9 +59,9 @@ UserStatNawabariAsset::register($this);
           <ul class="inline-list"><?= implode('', array_map(
             static fn (MapInked $map): string => Html::tag('li', Html::a(
               Html::encode($map->name),
-              sprintf('#inked-%s', $map->key)
+              sprintf('#inked-%s', $map->key),
             )),
-            $inked
+            $inked,
           )) ?></ul>
         </nav>
       </aside>
@@ -77,13 +77,13 @@ UserStatNawabariAsset::register($this);
                   'rule' => 'nawabari',
                   'map' => $map->key,
                 ],
-              ]
+              ],
             ),
             $map->area
               ? Html::encode(sprintf('(%sp)', Yii::$app->formatter->asInteger($map->area)))
               : null,
           ])),
-          ['id' => sprintf('inked-%s', $map->key)]
+          ['id' => sprintf('inked-%s', $map->key)],
         ) . "\n" ?>
         <p><?= vsprintf('%s %s', [
           Html::encode(Yii::t('app-statistics', 'Average:')),

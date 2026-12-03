@@ -166,7 +166,7 @@ $iconAsset = AppLinkAsset::register($this);
             'width' => '100%',
             'max-width' => '530px',
           ],
-        ]
+        ],
       ) . "\n" ?>
     </div>
     <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 mb-3">

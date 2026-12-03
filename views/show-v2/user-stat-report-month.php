@@ -50,7 +50,7 @@ $weapons = Spl2WeaponAsset::register($this);
   <h1><?= Yii::t('app-battle', "{name}'s Battle Report", [
     'name' => Html::a(
       Html::encode($user->name),
-      ['show-v2/user', 'screen_name' => $user->screen_name]
+      ['show-v2/user', 'screen_name' => $user->screen_name],
     ),
   ]) ?></h1>
 
@@ -67,7 +67,7 @@ $weapons = Spl2WeaponAsset::register($this);
           Html::encode(Yii::t('app', 'Prev. Month')),
         ]),
         $prev,
-        ['class' => 'btn btn-default']
+        ['class' => 'btn btn-default'],
       ) . "\n" ?>
 <?php } ?>
     </div>
@@ -79,7 +79,7 @@ $weapons = Spl2WeaponAsset::register($this);
           Icon::nextPage(),
         ]),
         $next,
-        ['class' => 'btn btn-default']
+        ['class' => 'btn btn-default'],
       ) . "\n" ?>
 <?php } ?>
     </div>
@@ -117,12 +117,12 @@ $weapons = Spl2WeaponAsset::register($this);
           <?= Html::tag(
             'th',
             Html::encode(
-              Yii::$app->formatter->asDate($row['date'], 'full')
+              Yii::$app->formatter->asDate($row['date'], 'full'),
             ),
             [
               'id' => 'date-' . $row['date'],
               'colspan' => 13,
-            ]
+            ],
           ) . "\n" ?>
         </tr>
 <?php } ?>
@@ -137,7 +137,7 @@ $weapons = Spl2WeaponAsset::register($this);
                     '%s-%s-%s',
                     $row['lobby_key'],
                     $row['mode_key'],
-                    $row['rule_key']
+                    $row['rule_key'],
                   ))(),
                   'map' => $row['map_key'],
                   'weapon' => $row['weapon_key'],
@@ -146,7 +146,7 @@ $weapons = Spl2WeaponAsset::register($this);
                   'term_to' => $row['date'] . ' 23:59:59',
                   'timezone' => Yii::$app->timeZone,
                 ],
-              ]
+              ],
             ) . "\n" ?>
           </td>
           <td><?= Html::encode((static function () use ($row) : string {
@@ -194,7 +194,7 @@ $weapons = Spl2WeaponAsset::register($this);
                         'width' => 'auto',
                         'height' => '1.5em',
                       ],
-                    ]
+                    ],
                   ),
                   Html::tag('code', Html::encode($row['team_id'])),
                 ]),
@@ -203,7 +203,7 @@ $weapons = Spl2WeaponAsset::register($this);
                   'filter' => [
                     'filter' => "team:{$row['team_id']}",
                   ],
-                ]
+                ],
               )
           ?></td>
           <td><?= Html::encode($row['map_name']) ?></td>
@@ -219,7 +219,7 @@ $weapons = Spl2WeaponAsset::register($this);
           <td class="text-right"><?= Html::encode(
             ($row['battles'] < 1)
               ? ''
-              : Yii::$app->formatter->asPercent($row['wins'] / $row['battles'], 1)
+              : Yii::$app->formatter->asPercent($row['wins'] / $row['battles'], 1),
           ) ?></td>
           </td>
 <?php
@@ -244,9 +244,9 @@ $_fmt = static function (string $key, string $item) use ($row) : string {
                     'avg'    => $_fmt($_key, 'avg'),
                     'median' => $_fmt($_key, 'med'),
                     'mode'   => $_fmt($_key, 'mod'),
-                  ]
+                  ],
                 ),
-              ]
+              ],
             ) . "\n" ?>
           </td>
 <?php } ?>
@@ -260,7 +260,7 @@ $_fmt = static function (string $key, string $item) use ($row) : string {
                 }
               }
               return Yii::$app->formatter->asDecimal($row['kills_for_ratio'] / $row['deaths_for_ratio'], 2);
-            })()
+            })(),
           ) ?></td>
           </td>
         </tr>

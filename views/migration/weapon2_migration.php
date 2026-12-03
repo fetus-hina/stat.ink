@@ -18,17 +18,17 @@ use yii\web\View;
 
 $sub = implode(', ', array_map(
     static fn (Subweapon2 $model): string => $model->key,
-    Subweapon2::find()->orderBy(['key' => SORT_ASC])->all()
+    Subweapon2::find()->orderBy(['key' => SORT_ASC])->all(),
 ));
 
 $special = implode(', ', array_map(
     static fn (Special2 $model): string => $model->key,
-    Special2::find()->orderBy(['key' => SORT_ASC])->all()
+    Special2::find()->orderBy(['key' => SORT_ASC])->all(),
 ));
 
 $type = implode(', ', array_map(
     static fn (WeaponType2 $type): string => $type->key,
-    WeaponType2::find()->orderBy(['key' => SORT_ASC])->all()
+    WeaponType2::find()->orderBy(['key' => SORT_ASC])->all(),
 ));
 ?>
 <?= $this->renderFile(__DIR__ . '/migration.php', [

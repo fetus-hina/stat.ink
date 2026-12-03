@@ -34,7 +34,7 @@ $f = Yii::$app->formatter;
       'value' => sprintf(
         '#%s (%s)',
         $f->asInteger($user->id),
-        $f->asDateTime($user->join_at, 'short')
+        $f->asDateTime($user->join_at, 'short'),
       ),
     ],
     [
@@ -65,10 +65,10 @@ $f = Yii::$app->formatter;
                 Html::encode(Yii::t('app-user', 'Change Icon')),
               ]),
               ['edit-icon'],
-              ['class' => 'btn btn-default']
+              ['class' => 'btn btn-default'],
             ),
           ]),
-          ['class' => 'profile-icon-container']
+          ['class' => 'profile-icon-container'],
         );
         // }}}
       },
@@ -118,7 +118,7 @@ $f = Yii::$app->formatter;
               Html::encode(Yii::t('app-user', 'Change Password')),
             ]),
             ['edit-password'],
-            ['class' => 'btn btn-default']
+            ['class' => 'btn btn-default'],
           ),
           $user->canDisablePassword()
             ? Html::a(
@@ -253,7 +253,7 @@ $f = Yii::$app->formatter;
           ]),
           'https://twitter.com/intent/user?' . http_build_query([
             'screen_name' => $user->twitter,
-          ])
+          ]),
         );
       },
     ],
@@ -263,7 +263,7 @@ $f = Yii::$app->formatter;
       'format' => 'raw',
       'value' => static fn (): string => Html::a(
         '#' . Html::encode((string)$user->ikanakama2),
-        sprintf('https://ikanakama.ink/users/%s', rawurlencode((string)$user->ikanakama2))
+        sprintf('https://ikanakama.ink/users/%s', rawurlencode((string)$user->ikanakama2)),
       ),
     ],
     [
@@ -282,7 +282,7 @@ tbody th{width:10em}
 .profile-icon-container{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline}
 .profile-icon{align-self:center;display:inline-block;border:1px solid #ccc;border-radius:4px;background-color:#fff;margin-right:1ex;line-height:1px}
 .profile-icon-text{margin-right:1ex}
-CSS
+CSS,
 );
 $this->registerJs(<<<'JS'
 (function($){
@@ -292,6 +292,6 @@ $this->registerJs(<<<'JS'
     $('#apikey').show();
   });
 })(jQuery);
-JS
+JS,
 );
 ?>

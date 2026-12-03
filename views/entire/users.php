@@ -70,22 +70,22 @@ FlotTimeAsset::register($this);
   <?= Html::tag(
     'script',
     Json::encode($posts, 0),
-    ['id' => 'posts1', 'type' => 'application/json']
+    ['id' => 'posts1', 'type' => 'application/json'],
   ) . "\n" ?>
   <?= Html::tag(
     'script',
     Json::encode($posts2, 0),
-    ['id' => 'posts2', 'type' => 'application/json']
+    ['id' => 'posts2', 'type' => 'application/json'],
   ) . "\n" ?>
   <?= Html::tag(
     'script',
     Json::encode($posts3, 0),
-    ['id' => 'posts3', 'type' => 'application/json']
+    ['id' => 'posts3', 'type' => 'application/json'],
   ) . "\n" ?>
   <?= Html::tag(
     'script',
     Json::encode($postsSalmon3, 0),
-    ['id' => 'postsSalmon3', 'type' => 'application/json']
+    ['id' => 'postsSalmon3', 'type' => 'application/json'],
   ) . "\n" ?>
   <?= Tabs::widget([
     'items' => [
@@ -218,5 +218,5 @@ $this->registerJs(<<<'EoJS'
     $(window).resize();
   });
 })(jQuery);
-EoJS
+EoJS,
 );

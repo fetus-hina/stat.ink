@@ -47,7 +47,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
           Html::encode(Yii::t('app-api-info', 'JSON format')),
         ]),
         ['api-v3/ability'],
-        ['class' => 'label label-default']
+        ['class' => 'label label-default'],
       ),
       Html::a(
         implode(' ', [
@@ -55,7 +55,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
           Html::encode(Yii::t('app-api-info', 'JSON format (All langs)')),
         ]),
         ['api-v3/ability', 'full' => 1],
-        ['class' => 'label label-default']
+        ['class' => 'label label-default'],
       ),
     ]) . "\n" ?>
   </p>

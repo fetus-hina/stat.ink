@@ -94,9 +94,9 @@ OgpHelper::default($this, Url::to(['site/index'], true));
       'ul',
       implode('', array_map(
         static fn (string $html): string => Html::tag('li', $html),
-        $line
+        $line,
       )),
-      ['class' => 'inline-list mb-1']
+      ['class' => 'inline-list mb-1'],
     ),
     [
       array_filter([
@@ -230,7 +230,7 @@ OgpHelper::default($this, Url::to(['site/index'], true));
           ['site/privacy'],
         ),
       ],
-    ]
+    ],
   )) ?></nav>
   <?= SnsWidget::widget() . "\n" ?>
 

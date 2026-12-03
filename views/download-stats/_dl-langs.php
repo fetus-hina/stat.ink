@@ -39,7 +39,7 @@ $langs = Language::find()
         (string)(substr($lang->lang, 3, 2) |> strtolower(...) |> FlagIcon::fg(...)),
         Html::encode($lang->name),
       ]),
-      ['class' => 'lang']
+      ['class' => 'lang'],
     ) . "\n" ?>
     <span class="charsets">
 <?php foreach ($lang->languageCharsets as $_charset) { ?>
@@ -59,7 +59,7 @@ $langs = Language::find()
           [
             'hreflang' => $lang->lang,
             'rel' => 'nofollow',
-          ]
+          ],
         ) . "\n" ?>
       </span>
 <?php if ($charset->name === 'UTF-8') { ?>
@@ -74,7 +74,7 @@ $langs = Language::find()
             [
               'hreflang' => $lang->lang,
               'rel' => 'nofollow',
-            ]
+            ],
           ) . "\n" ?>
         </span>
 <?php } elseif ($charset->name === 'UTF-16LE') { ?>
@@ -89,7 +89,7 @@ $langs = Language::find()
             [
               'hreflang' => $lang->lang,
               'rel' => 'nofollow',
-            ]
+            ],
           ) . "\n" ?>
         </span>
 <?php } ?>

@@ -77,7 +77,7 @@ EntireWeaponAsset::register($this);
         'data' => [
           'url' => Url::to(['entire/weapon', 'weapon' => 'WEAPON_KEY', 'rule' => $rule->key], true),
         ],
-      ]
+      ],
     ) . "\n" ?>
   </p>
 <?php $this->registerJs(<<<'EOF'
@@ -87,7 +87,7 @@ jQuery('#change-weapon').change(function(){
     return encodeURIComponent($select.val());
   });
 });
-EOF
+EOF,
 ); ?>
 
   <nav>
@@ -101,9 +101,9 @@ EOF
               'weapon' => $weapon->key,
               'rule' => $_rule->key,
           ],
-        )
+        ),
       ),
-      $rules
+      $rules,
     )) ?></ul>
   </nav>
   
@@ -111,7 +111,7 @@ EOF
   <?= Html::tag(
     'h2',
     Html::encode(Yii::t('app-rule', $rule->name)),
-    ['id' => $rule->key]
+    ['id' => $rule->key],
   ) . "\n" ?>
   <h3><?= Html::encode(Yii::t('app-entire', 'Use %')) ?></h3>
   <p>
@@ -125,7 +125,7 @@ EOF
   'weapon4' => $weapon->key,
   'rule4' => 'hoko',
   'weapon5' => $weapon->key,
-  'rule5' => '@gachi'
+  'rule5' => '@gachi',
 ] ?>
     <?= Html::a(
       implode(' ', [
@@ -133,7 +133,7 @@ EOF
         Html::encode(Yii::t('app-entire', 'Compare number of uses')),
       ]),
       ['entire/weapons-use', 'cmp' => $_form],
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ) . "\n" ?>
   </p>
   <div class="graph stat-use-pct">
@@ -237,7 +237,7 @@ EOF
       Html::encode(Yii::t('app-entire', 'Winning Percentage based on K/D')),
       ['entire/kd-win',
         'filter' => ['weapon' => $weapon->key],
-        '#' => $rule->key
+        '#' => $rule->key,
       ],
     ) . "\n" ?>
   </p>
@@ -255,9 +255,9 @@ EOF
           'data-data' => Json::encode($mapWP[$map['key']] ?? []),
         ]),
       ]),
-      ['class' => 'col-12 col-xs-12 col-sm-4 col-md-3']
+      ['class' => 'col-12 col-xs-12 col-sm-4 col-md-3'],
     ),
-    $maps
+    $maps,
   )) ?></div>
 
   <h3 id="vs-weapon">ブキ別対戦成績</h3>
@@ -327,11 +327,11 @@ EOF
                   'style' => [
                     'width' => $value . '%',
                   ],
-                ]
+                ],
               ),
               [
                 'class' => 'progress',
-              ]
+              ],
             );
           },
         ],

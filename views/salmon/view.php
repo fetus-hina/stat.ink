@@ -27,7 +27,7 @@ $title = Yii::t('app-salmon2', 'Results of {userName}\'s job', [
 ]);
 $canonicalUrl = Url::to(
     ['salmon/view', 'screen_name' => $user->screen_name, 'id' => $model->id],
-    true
+    true,
 );
 
 $this->title = sprintf('%s | %s', Yii::$app->name, $title);
@@ -48,7 +48,7 @@ if ($user->twitter != '') {
     <?= Yii::t('app-salmon2', 'Results of {userName}\'s job', [
       'userName' => Html::a(
         Html::encode($user->name),
-        ['salmon/index', 'screen_name' => $user->screen_name]
+        ['salmon/index', 'screen_name' => $user->screen_name],
       ),
     ]) . "\n" ?>
   </h1>

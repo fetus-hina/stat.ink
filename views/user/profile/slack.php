@@ -43,7 +43,7 @@ echo GridView::widget([
   'dataProvider' => new ActiveDataProvider([
     'query' => $user->getSlacks()->with('language'),
     'pagination' => false,
-    'sort' => false
+    'sort' => false,
   ]),
   'columns' => [
     [
@@ -58,10 +58,10 @@ echo GridView::widget([
             "toggle" => "toggle",
             "on" => Yii::t('app', 'Enabled'),
             "off" => Yii::t('app-user', 'Disabled'),
-            "id" => $model->id
+            "id" => $model->id,
           ],
-          "disabled" => true
-        ]
+          "disabled" => true,
+        ],
       ),
     ],
     [
@@ -138,7 +138,7 @@ echo GridView::widget([
               'id' => $model->id,
             ],
             'disabled' => true,
-          ]
+          ],
         ),
         Html::tag(
           'button',
@@ -149,7 +149,7 @@ echo GridView::widget([
               'id' => $model->id,
             ],
             'disabled ' => true,
-          ]
+          ],
         ),
       ]),
     ],

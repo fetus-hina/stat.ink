@@ -34,7 +34,7 @@ echo Html::tag(
           'rule' => $rule->key,
           'weapon' => $weapon?->key,
         ],
-      ]
+      ],
     ),
     Html::encode(Yii::$app->formatter->asInteger($n)),
   ]),

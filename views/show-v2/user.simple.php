@@ -77,7 +77,7 @@ SimpleBattleListAsset::register($this);
               : $fmt->asDecimal($summary->total_kill / $summary->total_death, 2)
             )
             : '-',
-        ])
+        ]),
       );
     })(),
     'feedUrl' => Url::to(
@@ -86,7 +86,7 @@ SimpleBattleListAsset::register($this);
         'type' => 'rss',
         'lang' => preg_replace('/@.+$/', '', Yii::$app->language),
       ],
-      true
+      true,
     ),
   ]) . "\n" ?>
   <div class="row">
@@ -105,8 +105,8 @@ SimpleBattleListAsset::register($this);
         '/includes/battles-summary',
         [
           'headingText' => Yii::t('app', 'Summary: Based on the current filter'),
-          'summary' => $summary
-        ]
+          'summary' => $summary,
+        ],
       ) . "\n" ?>
       <div>
         <?= Html::a(
@@ -115,7 +115,7 @@ SimpleBattleListAsset::register($this);
             Html::encode(Yii::t('app', 'Search')),
           ]),
           '#filter-form',
-          ['class' => 'visible-xs-inline-block btn btn-info']
+          ['class' => 'visible-xs-inline-block btn btn-info'],
         ) . "\n" ?>
         <?= Html::a(
           implode(' ', [
@@ -123,7 +123,7 @@ SimpleBattleListAsset::register($this);
             Html::encode(Yii::t('app', 'Detailed List')),
           ]),
           array_merge($filter->toQueryParams(), ['show-v2/user', 'screen_name' => $user->screen_name, 'v' => 'standard']),
-          ['class' => 'btn btn-default', 'rel' => 'nofollow']
+          ['class' => 'btn btn-default', 'rel' => 'nofollow'],
         ) . "\n" ?>
       </div>
       <?php Pjax::begin(); echo "\n" ?>
@@ -133,8 +133,8 @@ SimpleBattleListAsset::register($this);
             'itemOptions' => [ 'tag' => false ],
             'layout' => '{pager}',
             'pager' => [
-              'maxButtonCount' => 5
-            ]
+              'maxButtonCount' => 5,
+            ],
           ]) . "\n" ?>
         </div>
         <div id="battles">
@@ -143,7 +143,7 @@ SimpleBattleListAsset::register($this);
               'dataProvider' => $battleDataProvider,
               'itemView' => 'battle.simple.tablerow.php',
               'itemOptions' => [ 'tag' => false ],
-              'layout' => '{items}'
+              'layout' => '{items}',
             ]) . "\n" ?>
           </ul>
         </div>
@@ -153,8 +153,8 @@ SimpleBattleListAsset::register($this);
             'itemOptions' => [ 'tag' => false ],
             'layout' => '{pager}',
             'pager' => [
-              'maxButtonCount' => 5
-            ]
+              'maxButtonCount' => 5,
+            ],
           ]) . "\n" ?>
         </div>
       <?php Pjax::end(); echo "\n" ?>

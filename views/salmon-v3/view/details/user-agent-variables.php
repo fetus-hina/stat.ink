@@ -32,15 +32,15 @@ return [
             implode('', [
               Html::tag('th', Html::encode(Yii::t('app-ua-vars', $model->key))),
               Html::tag('td', Html::encode(Yii::t('app-ua-vars-v', $model->value))),
-            ])
+            ]),
           ),
-          $list
-        ))
+          $list,
+        )),
       ),
       [
         'class' => 'table',
         'style' => 'margin-bottom:0',
-      ]
+      ],
     );
   },
 ];

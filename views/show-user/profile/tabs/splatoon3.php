@@ -31,7 +31,7 @@ use yii\web\View;
       ->andWhere([
         'user_id' => $user->id,
         'is_deleted' => false,
-      ])
+      ]),
   ),
   'link' => ['show-v3/user', 'screen_name' => $user->screen_name],
 ]) . "\n" ?>

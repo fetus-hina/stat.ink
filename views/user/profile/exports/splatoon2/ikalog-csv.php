@@ -21,5 +21,5 @@ echo Html::a(
     Html::encode(Yii::t('app-user', 'CSV (IkaLog compat.)')),
   ]),
   ['download2', 'type' => 'ikalog-csv'],
-  ['class' => 'btn btn-default btn-block text-left']
+  ['class' => 'btn btn-default btn-block text-left'],
 );

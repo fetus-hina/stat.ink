@@ -91,7 +91,7 @@ if ($user->twitter != '') {
               : $fmt->asDecimal($summary->total_kill / $summary->total_death, 2)
             )
             : '-',
-        ])
+        ]),
       );
     })(),
     'feedUrl' => Url::to(
@@ -100,7 +100,7 @@ if ($user->twitter != '') {
             'type' => 'rss',
             'lang' => preg_replace('/@.+$/', '', Yii::$app->language),
         ],
-        true
+        true,
     ),
     'jsonUrl' => ['api-v2-battle/index', 'screen_name' => $user->screen_name],
   ]) . "\n" ?>
@@ -114,7 +114,7 @@ if ($user->twitter != '') {
             Icon::subPage(),
           ]),
           ['salmon/index', 'screen_name' => $user->screen_name],
-          ['class' => 'btn btn-default btn-xs']
+          ['class' => 'btn btn-default btn-xs'],
         ) . "\n" ?>
       </p>
       <div class="text-center">
@@ -125,13 +125,13 @@ if ($user->twitter != '') {
           ],
           'layout' => '{pager}',
           'pager' => [
-            'maxButtonCount' => 5
+            'maxButtonCount' => 5,
           ],
         ]) . "\n" ?>
       </div>
       <?= $this->render('/includes/battles-summary', [
         'headingText' => Yii::t('app', 'Summary: Based on the current filter'),
-        'summary' => $summary
+        'summary' => $summary,
       ]) . "\n" ?>
       <div style="margin-bottom:10px">
         <a href="#filter-form" class="visible-xs-inline-block btn btn-info">
@@ -151,7 +151,7 @@ if ($user->twitter != '') {
             $filter->toQueryParams(),
             ['show-v2/user', 'screen_name' => $user->screen_name, 'v' => 'simple'],
           ),
-          ['class' => 'btn btn-default', 'rel' => 'nofollow']
+          ['class' => 'btn btn-default', 'rel' => 'nofollow'],
         ) . "\n" ?>
       </div>
       <?= GridView::widget([
@@ -162,7 +162,7 @@ if ($user->twitter != '') {
         'layout' => '{items}',
         'dataProvider' => $battleDataProvider,
         'tableOptions' => [
-          'class' => 'table table-striped table-condensed'
+          'class' => 'table table-striped table-condensed',
         ],
         'rowOptions' => static fn (Battle2 $model): array => [
           'class' => [
@@ -189,7 +189,7 @@ if ($user->twitter != '') {
                   [
                     'datetime' => $from->setTimezone(new DateTimeZone('Etc/UTC'))
                       ->format(DateTime::ATOM),
-                  ]
+                  ],
                 ),
                 Html::tag(
                   'time',
@@ -202,13 +202,13 @@ if ($user->twitter != '') {
                   [
                     'datetime' => $to->setTimezone(new DateTimeZone('Etc/UTC'))
                       ->format(DateTime::ATOM),
-                  ]
+                  ],
                 ),
               ]),
               [
                 'class' => 'battle-row-group-header',
                 'colspan' => (string)count($widget->columns),
-              ]
+              ],
             ));
           }
           return null;
@@ -221,14 +221,14 @@ if ($user->twitter != '') {
               Html::a(
                 Yii::t('app', 'Detail'),
                 ['show-v2/battle', 'screen_name' => $model->user->screen_name, 'battle' => $model->id],
-                ['class' => 'btn btn-primary btn-xs']
+                ['class' => 'btn btn-primary btn-xs'],
               ),
               (!$model->link_url)
                 ? ''
                 : Html::a(
                   (string)FA::fas(EmbedVideo::isSupported($model->link_url) ? 'video' : 'link')->fw(),
                   $model->link_url,
-                  ['class' => 'btn btn-default btn-xs', 'rel' => 'nofollow']
+                  ['class' => 'btn btn-default btn-xs', 'rel' => 'nofollow'],
                 ),
             ])),
             'contentOptions' => ['class' => 'nobr'],
@@ -323,7 +323,7 @@ if ($user->twitter != '') {
                     'width' => 'auto',
                     'height' => '1.5em',
                   ],
-                ]
+                ],
               );
             },
             // }}}
@@ -357,10 +357,10 @@ if ($user->twitter != '') {
                         'width' => 'auto',
                         'height' => '1.5em',
                       ],
-                    ]
+                    ],
                   ),
-                  [$id1, $id2]
-                )
+                  [$id1, $id2],
+                ),
               );
             },
             // }}}
@@ -386,7 +386,7 @@ if ($user->twitter != '') {
               [
                 'class' => 'auto-tooltip',
                 'title' => Yii::t('app-rule2', $model->rule->name ?? '?'),
-              ]
+              ],
             ),
             // }}}
           ],
@@ -428,7 +428,7 @@ if ($user->twitter != '') {
               [
                 'class' => 'auto-tooltip',
                 'title' => Yii::t('app-map2', $model->map->name ?? '?'),
-              ]
+              ],
             ),
             // }}}
           ],
@@ -452,7 +452,7 @@ if ($user->twitter != '') {
               return Html::tag(
                 'span',
                 Html::encode(Yii::t('app-weapon2', $model->weapon->name ?? '?')),
-                ['class' => 'auto-tooltip', 'title' => $title]
+                ['class' => 'auto-tooltip', 'title' => $title],
               );
             },
             // }}}
@@ -478,12 +478,12 @@ if ($user->twitter != '') {
               return Html::tag(
                 'span',
                 Html::encode(Yii::$app->weaponShortener->get(
-                  Yii::t('app-weapon2', $model->weapon->name ?? '?')
+                  Yii::t('app-weapon2', $model->weapon->name ?? '?'),
                 )),
                 [
                   'class' => 'auto-tooltip',
                   'title' => $title,
-                ]
+                ],
               );
             },
             // }}}
@@ -511,7 +511,7 @@ if ($user->twitter != '') {
                       'auto-tooltip',
                     ],
                     'title' => Yii::t('app-freshness2', $model->freshnessModel->name),
-                  ]
+                  ],
                 );
               }
 
@@ -560,14 +560,14 @@ if ($user->twitter != '') {
                         'width' => 'auto',
                         'height' => '1.5em',
                       ],
-                    ]
+                    ],
                   ),
                   ['show-v2/user',
                     'screen_name' => $model->user->screen_name,
                     'filter' => [
                       'filter' => "team:{$model->my_team_id}",
                     ],
-                  ]
+                  ],
                 );
             },
             // }}}
@@ -587,7 +587,7 @@ if ($user->twitter != '') {
                   'filter' => [
                     'filter' => "team:{$model->my_team_id}",
                   ],
-                ]
+                ],
               ),
             // }}}
           ],
@@ -604,7 +604,7 @@ if ($user->twitter != '') {
                 return sprintf(
                   '%s %d',
                   Yii::t('app-rank2', $rank->name),
-                  $model->rank_exp
+                  $model->rank_exp,
                 );
               }
               return Yii::t('app-rank2', $rank->name);
@@ -639,7 +639,7 @@ if ($user->twitter != '') {
                 return sprintf(
                   '%s %d',
                   Yii::t('app-rank2', $rank->name),
-                  $model->rank_after_exp
+                  $model->rank_after_exp,
                 );
               }
               return Yii::t('app-rank2', $rank->name);
@@ -778,7 +778,7 @@ if ($user->twitter != '') {
                         'title' => Yii::t('app-results', 'Time is up'),
                       ])
                   )
-                  : ''
+                  : '',
               ];
               return implode('&nbsp', array_filter($parts, static fn (string $value): bool => trim((string)$value) !== ''));
             },
@@ -799,7 +799,7 @@ if ($user->twitter != '') {
                     ? Html::tag('strong', Html::encode((string)$model->kill))
                     : Html::encode((string)$model->kill)
                   ),
-                ['class' => 'kill']
+                ['class' => 'kill'],
               ),
               '/',
               Html::tag(
@@ -810,7 +810,7 @@ if ($user->twitter != '') {
                     ? Html::tag('strong', Html::encode((string)$model->death))
                     : Html::encode((string)$model->death)
                   ),
-                ['class' => 'death']
+                ['class' => 'death'],
               ),
               $model->kill !== null && $model->death !== null
                 ? (
@@ -1004,8 +1004,8 @@ if ($user->twitter != '') {
           'itemOptions' => [ 'tag' => false ],
           'layout' => '{pager}',
           'pager' => [
-            'maxButtonCount' => 5
-          ]
+            'maxButtonCount' => 5,
+          ],
         ]) . "\n" ?>
       </div>
     </div>
@@ -1083,10 +1083,10 @@ if ($user->twitter != '') {
               sprintf(
                 '%s %s',
                 Html::tag('input', '', ['type' => 'checkbox', 'class' => 'table-config-chk', 'data-klass' => $k]),
-                Html::encode($v)
-              )
+                Html::encode($v),
+              ),
             ),
-            ['class' => 'col-xs-6 col-sm-4 col-lg-3']
+            ['class' => 'col-xs-6 col-sm-4 col-lg-3'],
           );
         }
       ?></div>

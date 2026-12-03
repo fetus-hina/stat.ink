@@ -48,7 +48,7 @@ TableResponsiveForceAsset::register($this);
   <p>
     <?= Html::encode(Yii::t(
       'app-entire',
-      'This website has color-blind support. Please check "Color-Blind Support" in the "Username/Guest" menu of the navbar to enable it.'
+      'This website has color-blind support. Please check "Color-Blind Support" in the "Username/Guest" menu of the navbar to enable it.',
     )) . "\n" ?>
   </p>
   <?= AdWidget::widget() . "\n" ?>
@@ -78,7 +78,7 @@ TableResponsiveForceAsset::register($this);
       ->label(false)
       ->dropDownList(array_merge(
         ['' => Yii::t('app-map2', 'Any Stage')],
-        Map2::getSortedMap()
+        Map2::getSortedMap(),
       )) . "\n"
     ?>
     <?= $_form->field($filter, 'rank')
@@ -90,8 +90,8 @@ TableResponsiveForceAsset::register($this);
             ->orderBy(['id' => SORT_DESC])
             ->all(),
           'key',
-          static fn (RankGroup2 $row): string => Yii::t('app-rank2', $row->name)
-        )
+          static fn (RankGroup2 $row): string => Yii::t('app-rank2', $row->name),
+        ),
       )) . "\n"
     ?>
     <?= $_form->field($filter, 'weapon')
@@ -106,8 +106,8 @@ TableResponsiveForceAsset::register($this);
             ])
             ->all(),
           'key',
-          static fn (WeaponType2 $row): string => Yii::t('app-weapon2', $row->name)
-        )
+          static fn (WeaponType2 $row): string => Yii::t('app-weapon2', $row->name),
+        ),
       )) . "\n"
     ?>
 <?php $versions = SplatoonVersionGroup2::find()->all() ?>
@@ -121,17 +121,17 @@ TableResponsiveForceAsset::register($this);
           'tag',
           static fn (SplatoonVersionGroup2 $row): string => Yii::t('app', 'Version {0}', [
             Yii::t('app-version2', (string)$row->name),
-          ])
-        )
+          ]),
+        ),
       )) . "\n"
     ?>
     <?= Html::tag(
       'div',
       Html::submitButton(
         Html::encode(Yii::t('app', 'Summarize')),
-        ['class' => 'btn btn-primary']
+        ['class' => 'btn btn-primary'],
       ),
-      ['class' => 'form-group']
+      ['class' => 'form-group'],
     ) . "\n" ?>
   <?php ActiveForm::end(); echo "\n" ?>
 <?php // }}} ?>
@@ -151,7 +151,7 @@ if ($filter->rank) {
   <?= Html::tag(
     'h2',
     Html::encode(Yii::t('app-rule2', $rule->name)),
-    ['id' => $rule->key]
+    ['id' => $rule->key],
   ) . "\n" ?>
   <div class="table-responsive table-responsive-force">
     <?= KDWinTable::widget([

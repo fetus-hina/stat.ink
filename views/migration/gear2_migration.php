@@ -17,12 +17,12 @@ use yii\base\View;
 
 $ability = implode(', ', array_map(
     static fn (Ability2 $model): string => $model->key,
-    Ability2::find()->orderBy(['key' => SORT_ASC])->all()
+    Ability2::find()->orderBy(['key' => SORT_ASC])->all(),
 ));
 
 $brand = implode(', ', array_map(
     static fn (Brand2 $model): string => $model->key,
-    Brand2::find()->orderBy(['key' => SORT_ASC])->all()
+    Brand2::find()->orderBy(['key' => SORT_ASC])->all(),
 ));
 ?>
 <?= $this->renderFile(__DIR__ . '/migration.php', [

@@ -29,7 +29,7 @@ $user = $battle->user;
 $title = Yii::t('app-battle', 'Results of {name}\'s Battle', ['name' => $user->name]);
 $canonicalUrl = Url::to(
   ['show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id],
-  true
+  true,
 );
 
 $this->title = sprintf('%s | %s', Yii::$app->name, $title);
@@ -65,7 +65,7 @@ if ($battle->previousBattle) {
     'rel' => 'prev',
     'href' => Url::to(
       ['show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->previousBattle->id],
-      true
+      true,
     ),
   ]);
 }
@@ -74,7 +74,7 @@ if ($battle->nextBattle) {
     'rel' => 'next',
     'href' => Url::to(
       ['show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->nextBattle->id],
-      true
+      true,
     ),
   ]);
 }
@@ -87,7 +87,7 @@ BattleDetailAsset::register($this);
     <?= Yii::t('app-battle', 'Results of {name}\'s Battle', [
       'name' => Html::a(
         Html::encode($user->name),
-        ['show-v2/user', 'screen_name' => $user->screen_name]
+        ['show-v2/user', 'screen_name' => $user->screen_name],
       ),
     ]) . "\n" ?>
   </h1>
@@ -119,7 +119,7 @@ BattleDetailAsset::register($this);
               Html::encode(Yii::t('app-battle', 'Prev. Battle')),
             ]),
             ['/show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->previousBattle->id],
-            ['class' => 'btn btn-default']
+            ['class' => 'btn btn-default'],
           ) . "\n" ?>
         </div>
 <?php endif; ?>
@@ -131,7 +131,7 @@ BattleDetailAsset::register($this);
               Icon::nextPage(),
             ]),
             ['/show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->nextBattle->id],
-            ['class' => 'btn btn-default']
+            ['class' => 'btn btn-default'],
           ) . "\n" ?>
         </div>
 <?php endif; ?>
@@ -150,7 +150,7 @@ BattleDetailAsset::register($this);
         <?= Html::a(
           Html::encode(Yii::t('app', 'Edit')),
           ['/show-v2/edit-battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id],
-          ['class' => 'btn btn-default']
+          ['class' => 'btn btn-default'],
         ) . "\n" ?>
       </p>
 <?php endif; ?>
@@ -169,7 +169,7 @@ BattleDetailAsset::register($this);
         <?= Html::a(
           Html::encode(Yii::t('app', 'Edit')),
           ['/show-v2/edit-battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id],
-          ['class' => 'btn btn-default']
+          ['class' => 'btn btn-default'],
         ) . "\n" ?>
       </p>
 <?php endif; ?>
@@ -185,7 +185,7 @@ BattleDetailAsset::register($this);
               Html::encode(Yii::t('app-battle', 'Prev. Battle')),
             ]),
             ['/show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->previousBattle->id],
-            ['class' => 'btn btn-default']
+            ['class' => 'btn btn-default'],
           ) . "\n" ?>
         </div>
 <?php endif; ?>
@@ -197,7 +197,7 @@ BattleDetailAsset::register($this);
               Icon::nextPage(),
             ]),
             ['/show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->nextBattle->id],
-            ['class' => 'btn btn-default']
+            ['class' => 'btn btn-default'],
           ) . "\n" ?>
         </div>
 <?php endif; ?>

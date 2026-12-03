@@ -92,7 +92,7 @@ if (!$weaponsChallenge && !$weaponsOpen) {
         ),
       ),
       'tabContentOptions' => [
-        'class' => 'mt-3 tab-content'
+        'class' => 'mt-3 tab-content',
       ],
     ]) . "\n" ?>
   </div>

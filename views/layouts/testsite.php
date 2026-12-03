@@ -26,7 +26,7 @@ if (YII_ENV === 'prod') {
                 Html::tag('code', Html::encode(preg_replace_callback(
                   '/^.*?dbname=([\w-]+)\b.*$/',
                   static fn (array $match): string => $match[1],
-                  Yii::$app->db->dsn
+                  Yii::$app->db->dsn,
                 ) ?? throw new RuntimeException(preg_last_error_msg()))),
               ])
           ?></p>

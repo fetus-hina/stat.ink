@@ -32,7 +32,7 @@ echo Html::tag(
           'href' => '#' . $fest->permaID,
         ],
       ),
-      ['style' => ['font-size' => '1rem']]
+      ['style' => ['font-size' => '1rem']],
     ),
     Yii::t('app-fest2', '{alpha} vs. {bravo}', [
       'alpha' => Yii::t('app-fest2', $fest->name_a),
@@ -57,9 +57,9 @@ echo Html::tag(
               ->format('Y-m-d H:i:s'),
             'timezone' => 'Etc/UTC',
           ],
-        ]
+        ],
       ),
-      ['style' => ['font-size' => '1rem']]
+      ['style' => ['font-size' => '1rem']],
     ),
-  ])
+  ]),
 );

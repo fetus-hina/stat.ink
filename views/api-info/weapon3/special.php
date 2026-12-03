@@ -66,7 +66,7 @@ SortableTableAsset::register($this);
             'data' => [
               'sort-value' => $sp->key,
             ],
-          ]
+          ],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
@@ -89,7 +89,7 @@ SortableTableAsset::register($this);
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php } ?>
 <?php } ?>

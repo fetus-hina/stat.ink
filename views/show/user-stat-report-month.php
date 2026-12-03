@@ -75,7 +75,7 @@ UserStatReportAsset::register($this);
         Html::encode(Yii::t('app', 'Prev. Month')),
       ]),
       $prev,
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ) ?></div>
 <?php } ?>
 <?php if ($next) { ?>
@@ -85,7 +85,7 @@ UserStatReportAsset::register($this);
         Icon::nextPage(),
       ]),
       $next,
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ) ?></div>
 <?php } ?>
   </div>
@@ -123,7 +123,7 @@ UserStatReportAsset::register($this);
               'term_from' => $row->date->format('Y-m-d') . ' 00:00:00',
               'term_to' => $row->date->format('Y-m-d') . ' 23:59:59',
             ],
-          ]
+          ],
         ),
       ],
       [
@@ -187,7 +187,7 @@ UserStatReportAsset::register($this);
       ReportRow $row,
       $key,
       $index,
-      GridView $widget
+      GridView $widget,
     ) use (&$lastDate): string {
       $date = $row->date->format('Y-m-d');
       if ($date === $lastDate) {
@@ -202,9 +202,9 @@ UserStatReportAsset::register($this);
           [
             'id' => 'date-' . $date,
             'colspan' => count($widget->columns),
-          ]
+          ],
         ),
-        ['class' => 'row-date']
+        ['class' => 'row-date'],
       );
     },
   ]) . "\n" ?>

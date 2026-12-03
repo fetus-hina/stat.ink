@@ -192,7 +192,7 @@ $this->registerJs('$(".mr-value").matchingRange();');
             'data' => [
               'sort-value' => $weapon->salmonWeapon3 ? 1 : 0,
             ],
-          ]
+          ],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
@@ -201,7 +201,7 @@ $this->registerJs('$(".mr-value").matchingRange();');
             'data' => [
               'sort-value' => $weapon->key,
             ],
-          ]
+          ],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
@@ -224,7 +224,7 @@ $this->registerJs('$(".mr-value").matchingRange();');
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php if ($j === 0) { ?>
         <?= $this->render('main/short-name', [
@@ -237,10 +237,10 @@ $this->registerJs('$(".mr-value").matchingRange();');
               ? Html::tag(
                 'span',
                 Html::encode(Yii::t('app-weapon3', $weapon->mainweapon->name, [], $lang->lang)),
-                ['class' => 'text-muted']
+                ['class' => 'text-muted'],
               )
               : Html::encode(Yii::t('app-weapon3', $weapon->mainweapon->name, [], $lang->lang)),
-          ])
+          ]),
         ) . "\n" ?>
         <?= Html::tag(
           'td',

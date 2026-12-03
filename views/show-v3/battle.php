@@ -38,7 +38,7 @@ $canonicalUrl = Url::to(
     'screen_name' => $user->screen_name,
     'battle' => $model->uuid,
   ],
-  true
+  true,
 );
 
 $isS3ImgGenAvailable = ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') &&
@@ -103,7 +103,7 @@ if ($prevBattle) {
     'rel' => 'prev',
     'href' => Url::to(
       ['show-v3/battle', 'screen_name' => $user->screen_name, 'battle' => $prevBattle->uuid],
-      true
+      true,
     ),
   ]);
 }
@@ -113,7 +113,7 @@ if ($nextBattle) {
     'rel' => 'next',
     'href' => Url::to(
       ['show-v3/battle', 'screen_name' => $user->screen_name, 'battle' => $nextBattle->uuid],
-      true
+      true,
     ),
   ]);
 }
@@ -139,7 +139,7 @@ BattleDetailAsset::register($this);
     <?= Yii::t('app-battle', 'Results of {name}\'s Battle', [
       'name' => Html::a(
         Html::encode($user->name),
-        ['show-v3/user', 'screen_name' => $user->screen_name]
+        ['show-v3/user', 'screen_name' => $user->screen_name],
       ),
     ]) . "\n" ?>
   </h1>

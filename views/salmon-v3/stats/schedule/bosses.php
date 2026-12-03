@@ -76,7 +76,7 @@ $fmt = Yii::$app->formatter;
                 'class' => [
                   'label',
                   $v >= 0.25 ? 'label-success' : 'label-danger',
-                ]
+                ],
               ],
             );
           }

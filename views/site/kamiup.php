@@ -37,8 +37,8 @@ $img = static fn (string $filename, int $width): string => Html::img(
     'style' => [
       'width' => '100%',
       'max-width' => "{$width}px",
-    ]
-  ]
+    ],
+  ],
 );
 ?>
 <div class="container">

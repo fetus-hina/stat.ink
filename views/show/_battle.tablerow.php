@@ -29,7 +29,7 @@ $f = Yii::$app->formatter;
     <?= Html::a(
       Html::encode(Yii::t('app', 'Detail')),
       ['/show/battle', 'screen_name' => $model->user->screen_name, 'battle' => $model->id],
-      ['class' => 'btn btn-primary btn-xs']
+      ['class' => 'btn btn-primary btn-xs'],
     ) . "\n" ?>
 <?php if ($model->link_url): ?>
     <?= Html::a(
@@ -39,7 +39,7 @@ $f = Yii::$app->formatter;
         EmbedVideo::isSupported($model->link_url) ? 'fa-video' : 'fa-link',
       ]]),
       $model->link_url,
-      ['class' => 'btn btn-default btn-xs', 'rel' => 'nofollow']
+      ['class' => 'btn btn-default btn-xs', 'rel' => 'nofollow'],
     ) . "\n" ?>
 <?php endif ?>
   </td>
@@ -49,7 +49,7 @@ $f = Yii::$app->formatter;
     Html::tag(
       'span',
       Html::encode($model->rule ? Yii::t('app-rule', $model->rule->short_name) : '?'),
-      ['class' => 'auto-tooltip', 'title' => $model->rule ? Yii::t('app-rule', $model->rule->name) : '?']
+      ['class' => 'auto-tooltip', 'title' => $model->rule ? Yii::t('app-rule', $model->rule->name) : '?'],
     )
   ?></td>
   <td class="cell-map"><?= Html::encode($model->map ? Yii::t('app-map', $model->map->name) : '?') ?></td>
@@ -57,7 +57,7 @@ $f = Yii::$app->formatter;
     Html::tag(
       'span',
       Html::encode($model->map ? Yii::t('app-map', $model->map->short_name) : '?'),
-      ['class' => 'auto-tooltip', 'title' => $model->map ? Yii::t('app-map', $model->map->name) : '?']
+      ['class' => 'auto-tooltip', 'title' => $model->map ? Yii::t('app-map', $model->map->name) : '?'],
     )
   ?></td>
   <td class="cell-main-weapon"><?=
@@ -77,7 +77,7 @@ $f = Yii::$app->formatter;
               Yii::t('app-special', $model->weapon->special->name),
             ]),
           ]),
-        ]
+        ],
       )
       : Html::encode('?')
   ?></td>
@@ -98,7 +98,7 @@ $f = Yii::$app->formatter;
               Yii::t('app-special', $model->weapon->special->name),
             ]),
           ]),
-        ]
+        ],
       )
       : Html::encode('?')
   ?></td>
@@ -110,7 +110,7 @@ $f = Yii::$app->formatter;
         Yii::t('app-rank', $model->rank->name),
         $model->rank_exp,
       ])
-      : ''
+      : '',
   ) ?></td>
   <td class="cell-rank-after"><?= Html::encode(
     $model->rankAfter
@@ -118,7 +118,7 @@ $f = Yii::$app->formatter;
         Yii::t('app-rank', $model->rankAfter->name),
         $model->rank_exp_after,
       ])
-      : ''
+      : '',
   ) ?></td>
   <td class="cell-level"><?= Html::encode((string)$model->level) ?></td>
   <td class="cell-result"><?= implode('&nbsp;', array_filter([
@@ -161,7 +161,7 @@ $f = Yii::$app->formatter;
       [
         'class' => 'text-right kill-ratio cell-kill-ratio',
         'data-kill-ratio' => $model->kill_ratio,
-      ]
+      ],
     )) . "\n"
   ?>
   <?= ($model->kill_rate === null
@@ -172,7 +172,7 @@ $f = Yii::$app->formatter;
       [
         'class' => 'text-right kill-ratio cell-kill-rate',
         'data-kill-ratio' => $model->kill_ratio,
-      ]
+      ],
     )) . "\n"
   ?>
   <td class="cell-point"><?= Html::encode((string)($model->my_point ? ($model->inked ?? '?') : '')) ?></td> 
@@ -187,7 +187,7 @@ $f = Yii::$app->formatter;
       Html::encode($f->asDateTime($t, 'short')),
       [
         'datetime' => $t->setTimeZone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
-      ]
+      ],
     ) . "\n" ?>
 <?php endif ?>
   </td>
@@ -202,7 +202,7 @@ $f = Yii::$app->formatter;
         'class' => 'auto-tooltip',
         'title' => $f->asDateTime($t, 'medium'),
         'datetime' => $t->setTimeZone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
-      ]
+      ],
     ) . "\n" ?>
 <?php endif ?>
   </td>

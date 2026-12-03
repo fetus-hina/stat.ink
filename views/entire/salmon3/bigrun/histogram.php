@@ -175,7 +175,7 @@ if (!$datasetEstimatedDistrib && $ruleOfThumbDistrib && $abstract && $chartMax >
       Html::encode(Yii::t('app-entire', 'The estimated distribution of the overall game, as estimated from the official results.')),
       Html::encode(Yii::t('app-entire', 'Just scaled for easy contrast, the Y-axis value does not directly indicate the number of people.')),
     ]),
-    sprintf('(μ=%.2f, σ=%.2f)', $estimatedDistrib->mean(), sqrt($estimatedDistrib->variance()))
+    sprintf('(μ=%.2f, σ=%.2f)', $estimatedDistrib->mean(), sqrt($estimatedDistrib->variance())),
   ]) . "\n" ?>
 </p>
 <?php } ?>
@@ -189,7 +189,7 @@ if (!$datasetEstimatedDistrib && $ruleOfThumbDistrib && $abstract && $chartMax >
       Html::encode(Yii::t('app-entire', 'The data contains a large error margins.')),
       Html::tag('b', Html::encode(Yii::t('app-entire', 'This data is basically not informative.'))),
     ]),
-    sprintf('(μ=%.2f, σ=%.2f)', $ruleOfThumbDistrib->mean(), sqrt($ruleOfThumbDistrib->variance()))
+    sprintf('(μ=%.2f, σ=%.2f)', $ruleOfThumbDistrib->mean(), sqrt($ruleOfThumbDistrib->variance())),
   ]) . "\n" ?>
 </p>
 <?php } ?>

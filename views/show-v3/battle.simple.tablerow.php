@@ -35,7 +35,7 @@ use yii\web\View;
                 return Html::tag(
                   'div',
                   Html::encode(Yii::t('app-results', '?')),
-                  ['class' => 'simple-battle-result simple-battle-result-unk']
+                  ['class' => 'simple-battle-result simple-battle-result-unk'],
                 );
               }
               return Html::tag(
@@ -53,7 +53,7 @@ use yii\web\View;
                       ? 'simple-battle-result-unk'
                       : ($result->is_win ? 'simple-battle-result-won' : 'simple-battle-result-lost'),
                   ],
-                ]
+                ],
               );
             })(),
             // }}}
@@ -64,7 +64,7 @@ use yii\web\View;
                 Html::tag(
                   'div',
                   Html::encode(Yii::t('app-map3', $model->map->name ?? '?')),
-                  ['class' => 'simple-battle-rule omit']
+                  ['class' => 'simple-battle-rule omit'],
                 ),
                 Html::tag(
                   'div',
@@ -87,7 +87,7 @@ use yii\web\View;
                       Icon::s3Special($model->weapon->special),
                     ])
                     : '?',
-                  ['class' => 'simple-battle-weapon omit']
+                  ['class' => 'simple-battle-weapon omit'],
                 ),
                 Html::tag(
                   'div',
@@ -99,13 +99,13 @@ use yii\web\View;
                         Html::encode(
                           $model->kill_or_assist !== null
                             ? Yii::$app->formatter->asInteger($model->kill_or_assist - $model->kill)
-                            : '?'
+                            : '?',
                         ),
                         Html::encode(Yii::$app->formatter->asInteger((int)$model->death)),
                         Html::encode(
                           $model->special !== null
                             ? Yii::$app->formatter->asInteger($model->special)
-                            : '?'
+                            : '?',
                         ),
                         (static function (int $k, int $d) : string {
                           if ($k === $d) {
@@ -115,34 +115,34 @@ use yii\web\View;
                           } else {
                             return Html::tag('span', Html::encode('<'), ['class' => 'label label-danger']);
                           }
-                        })($model->kill, $model->death)
+                        })($model->kill, $model->death),
                       );
                     }
                     if ($model->kill_or_assist !== null) {
                       return sprintf(
                         '%s: %s',
                         Html::encode(Yii::t('app-results', 'Kill or Assist')),
-                        Html::encode(Yii::$app->formatter->asInteger($model->kill_or_assist))
+                        Html::encode(Yii::$app->formatter->asInteger($model->kill_or_assist)),
                       );
                     }
                     return '';
                   })(),
-                  ['class' => 'simple-battle-kill-death omit']
+                  ['class' => 'simple-battle-kill-death omit'],
                 ),
               ]),
-              ['class' => 'simple-battle-data']
+              ['class' => 'simple-battle-data'],
             ),
           ]),
-          ['class' => 'simple-battle-row-impl-main']
+          ['class' => 'simple-battle-row-impl-main'],
         ),
         Html::tag(
           'div',
            Html::encode(
              $model->end_at
                ? Yii::$app->formatter->asDatetime($model->end_at, 'short')
-               : ''
+               : '',
           ),
-          ['class' => 'simple-battle-at']
+          ['class' => 'simple-battle-at'],
         ),
         Html::tag(
           'div',
@@ -150,9 +150,9 @@ use yii\web\View;
           ['class' => 'simple-battle-disconnected text-danger'],
         ),
       ]),
-      ['class' => 'simple-battle-row-impl']
+      ['class' => 'simple-battle-row-impl'],
     ),
-    ['show-v3/battle', 'screen_name' => $model->user->screen_name, 'battle' => $model->uuid]
+    ['show-v3/battle', 'screen_name' => $model->user->screen_name, 'battle' => $model->uuid],
   ),
-  ['class' => 'simple-battle-row', 'data-period' => $model->period]
+  ['class' => 'simple-battle-row', 'data-period' => $model->period],
 ); ?>

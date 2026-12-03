@@ -42,7 +42,7 @@ $namePartInner = trim(implode(' ', [
           'width' => '1.2em',
           'height' => 'auto',
         ],
-      ]
+      ],
     );
   })(),
   // }}}
@@ -122,13 +122,13 @@ $namePartInner = trim(implode(' ', [
                 'sha256',
                 (preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $raw, $match))
                   ? TypeHelper::string(hex2bin($match[1]))
-                  : $raw
+                  : $raw,
               ),
               0,
-              40
+              40,
             ))($player->anonymizeSeed),
           ],
-        ]
+        ],
       );
     }
   })(),
@@ -183,7 +183,7 @@ if (
         'n' => $historyCount,
         'nFormatted' => Yii::$app->formatter->asInteger($historyCount),
       ]),
-    ]
+    ],
   );
 }
 
@@ -202,5 +202,5 @@ echo Html::tag(
       'align-items' => 'center',
       'justify-content' => 'space-between',
     ],
-  ]
+  ],
 );

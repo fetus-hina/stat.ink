@@ -72,10 +72,10 @@ $this->registerCss(implode('', array_map(
   static fn ($key, $value) => sprintf(
     '%s{%s}',
     $key,
-    Html::cssStyleFromArray($value)
+    Html::cssStyleFromArray($value),
   ),
   array_keys($css),
-  array_values($css)
+  array_values($css),
 )));
 ?>
 <div id="person-box" class="col-xs-12 col-md-3" itemscope itemtype="http://schema.org/Person">
@@ -123,7 +123,7 @@ $this->registerCss(implode('', array_map(
     <?= Html::a(
       Yii::t('app', 'Edit'),
       ['/user/profile'],
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ) . "\n" ?>
   </div>
 <?php } ?>

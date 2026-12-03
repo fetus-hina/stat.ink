@@ -127,7 +127,7 @@ $widget = Yii::createObject([
               'wave1' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asInteger($quota[0]),
               'wave2' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asInteger($quota[1]),
               'wave3' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asInteger($quota[2]),
-            ])
+            ]),
           ));
         }
 
@@ -191,8 +191,8 @@ $widget = Yii::createObject([
               'title' => Yii::t('app', 'Search {from} - {to}', [
                 'from' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asDateTime($schedule->start_at, 'short'),
                 'to' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asDateTime($schedule->end_at, 'short'),
-              ])
-            ]
+              ]),
+            ],
           ),
         ]);
       },
@@ -221,14 +221,14 @@ $widget = Yii::createObject([
             ? Html::a(
               Html::encode($model->agent->name),
               $model->agent->productUrl,
-              ['target' => '_blank', 'rel' => 'nofollow']
+              ['target' => '_blank', 'rel' => 'nofollow'],
             )
             : Html::encode($model->agent->name),
           $model->agent->versionUrl
             ? Html::a(
               Html::encode($model->agent->version),
               $model->agent->versionUrl,
-              ['target' => '_blank', 'rel' => 'nofollow']
+              ['target' => '_blank', 'rel' => 'nofollow'],
             )
             : Html::encode($model->agent->version),
         ]);
@@ -271,10 +271,10 @@ $widget = Yii::createObject([
     }
 
     $captionOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', []))
+      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
     );
     $contentOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', []))
+      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
     );
     return strtr('<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>', [
       '{label}' => $attribute['label'],

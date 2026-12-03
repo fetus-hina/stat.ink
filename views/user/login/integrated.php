@@ -34,7 +34,7 @@ $provided = $enableDiscord || $enableGoogle || $enableTwitter;
         Yii::t(
           'app-user',
           'These login methods require linking your external account from the Profile page in advance.',
-        )
+        ),
       ) . "\n" ?>
     </div>
 <?php } ?>
@@ -49,7 +49,7 @@ $provided = $enableDiscord || $enableGoogle || $enableTwitter;
         [
           'class' => 'btn btn-primary btn-block mb-2',
           'rel' => 'nofollow',
-        ]
+        ],
       ) . "\n" ?>
 <?php } ?>
 <?php if ($enableGoogle) { ?>
@@ -62,7 +62,7 @@ $provided = $enableDiscord || $enableGoogle || $enableTwitter;
         [
           'class' => 'btn btn-danger btn-block mb-2',
           'rel' => 'nofollow',
-        ]
+        ],
       ) . "\n" ?>
 <?php } ?>
 <?php if ($enableTwitter) { ?>
@@ -75,13 +75,13 @@ $provided = $enableDiscord || $enableGoogle || $enableTwitter;
         [
           'class' => 'btn btn-info btn-block',
           'rel' => 'nofollow',
-        ]
+        ],
       ) . "\n" ?>
 <?php } ?>
 <?php if (!$provided) { ?>
       <p class="mb-3">
         <?= Html::encode(
-          Yii::t('app-user', 'No service configured by the system administrator.')
+          Yii::t('app-user', 'No service configured by the system administrator.'),
         ) . "\n" ?>
       </p>
 <?php } ?>

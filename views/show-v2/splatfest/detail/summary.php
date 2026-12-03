@@ -22,7 +22,7 @@ $f = Yii::$app->formatter;
 $label = static fn (string $text): string => Html::tag(
   'div',
   Html::tag('span', Html::encode($text), ['class' => 'auto-tooltip', 'title' => $text]),
-  ['class' => 'user-label']
+  ['class' => 'user-label'],
 );
 
 ?>
@@ -97,10 +97,10 @@ $label = static fn (string $text): string => Html::tag(
               Yii::t('app-results', 'Kill Rate'),
               $f->asPercent(
                 $summary->kill->total / ($summary->kill->total + $summary->death->total),
-                1
+                1,
               ),
             ]),
-          ]
+          ],
         );
       }
     ?></div>

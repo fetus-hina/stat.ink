@@ -95,7 +95,7 @@ echo Html::tag(
                 ? $battle->myTeamFestTheme?->name
                 : $battle->hisTeamFestTheme?->name,
             ])
-            : Yii::t('app', ($teamKey === 'my') ? 'Good Guys' : 'Bad Guys')
+            : Yii::t('app', ($teamKey === 'my') ? 'Good Guys' : 'Bad Guys'),
         ),
         $teamId == ''
           ? ''
@@ -109,14 +109,14 @@ echo Html::tag(
                   'width' => 'auto',
                   'height' => '1.5em',
                 ],
-              ]
+              ],
             ),
             ['show-v2/user',
               'screen_name' => $battle->user->screen_name,
               'filter' => [
                 'filter' => "team:{$teamId}",
               ],
-            ]
+            ],
           ),
         $teamId == ''
           ? ''
@@ -134,7 +134,7 @@ echo Html::tag(
               'filter' => [
                 'filter' => "team:{$teamId}",
               ],
-            ]
+            ],
           ),
         $teamName
           ? Label::widget([
@@ -151,7 +151,7 @@ echo Html::tag(
             'color' => 'danger',
           ]),
       ])),
-      ['colspan' => 3]
+      ['colspan' => 3],
     ),
     Html::tag('td', ''),
     $hideRank ? '' : Html::tag('td', ''),
@@ -159,13 +159,13 @@ echo Html::tag(
     !$hasRankedInked ? '' : Html::tag(
       'td',
       Html::encode($totalInked === null ? '' : $fmt->asInteger($totalInked)),
-      ['class' => 'text-right']
+      ['class' => 'text-right'],
     ),
     Html::tag('td', '', ['class' => 'text-center']),
     !$hasKD ? '' : Html::tag('td', Html::encode(sprintf(
       '%s / %s',
       $totalK === null ? '?' : $fmt->asInteger($totalK),
-      $totalD === null ? '?' : $fmt->asInteger($totalD)
+      $totalD === null ? '?' : $fmt->asInteger($totalD),
     )), ['class' => 'text-center']),
     !$hasKD
       ? '' :
@@ -175,10 +175,10 @@ echo Html::tag(
           Html::encode($totalRatio),
           Html::tag('small', $totalRate, ['class' => 'text-muted']),
         ]),
-        ['class' => 'text-right']
+        ['class' => 'text-right'],
       ),
   ]),
-  ['class' => 'bg-' . $teamKey]
+  ['class' => 'bg-' . $teamKey],
 ) . "\n";
 foreach ($players as $i => $player) {
   echo Html::tag(
@@ -189,7 +189,7 @@ foreach ($players as $i => $player) {
         $player->is_me
           ? Html::tag('span', '', ['class' => 'fas fa-rotate-90 fa-level-up-alt'])
           : '',
-        ['class' => ['bg-' . $teamKey, 'text-center']]
+        ['class' => ['bg-' . $teamKey, 'text-center']],
       ),
       Html::tag(
         'td',
@@ -199,7 +199,7 @@ foreach ($players as $i => $player) {
         )),
         [
           'class' => 'col-name',
-        ]
+        ],
       ),
       Html::tag(
         'td',
@@ -232,13 +232,13 @@ foreach ($players as $i => $player) {
                   Yii::t('app', 'Sub:'),
                   Yii::t('app-subweapon2', $player->weapon->subweapon->name ?? '?'),
                   Yii::t('app', 'Special:'),
-                  Yii::t('app-special2', $player->weapon->special->name ?? '?')
+                  Yii::t('app-special2', $player->weapon->special->name ?? '?'),
                 )),
-              ]
+              ],
             ),
           ])
           : '',
-        ['class' => 'col-weapon']
+        ['class' => 'col-weapon'],
       ),
       Html::tag(
         'td',
@@ -254,11 +254,11 @@ foreach ($players as $i => $player) {
               'class' => 'auto-tooltip',
               'title' => (string)$player->star_rank,
             ])
-            : ''
+            : '',
         ),
         [
           'class' => ['col-level', 'text-right'],
-        ]
+        ],
       ),
       $hideRank ? '' : Html::tag('td', Html::encode(Yii::t('app-rank2', $player->rank->name ?? '')), ['class' => ['col-rank', 'text-center']]),
       $hidePoint
@@ -269,7 +269,7 @@ foreach ($players as $i => $player) {
             Html::tag(
               'span',  
               Html::encode($player->point === null ? '' : $fmt->asInteger($player->point)),
-              ['class' => 'col-point-point']
+              ['class' => 'col-point-point'],
             ),
             Html::tag(
               'span',  
@@ -277,13 +277,13 @@ foreach ($players as $i => $player) {
                 $player->point === null
                   ? ''
                   : $fmt->asInteger(
-                    $player->point - ((bool)$battle->is_win === ($teamKey === 'my') ? 1000 : 0)
-                  )
+                    $player->point - ((bool)$battle->is_win === ($teamKey === 'my') ? 1000 : 0),
+                  ),
               ),
-              ['class' => 'col-point-inked hidden', 'aria-hidden' => 'true']
+              ['class' => 'col-point-inked hidden', 'aria-hidden' => 'true'],
             ),
           ]),
-          ['class' => ['col-point', 'text-right']]
+          ['class' => ['col-point', 'text-right']],
         ),
       $hasRankedInked
         ? Html::tag(
@@ -293,11 +293,11 @@ foreach ($players as $i => $player) {
             Html::encode(
               $player->point === null
                 ? ''
-                : $fmt->asInteger($player->point)
+                : $fmt->asInteger($player->point),
             ),
-            ['class' => 'col-point-inked']
+            ['class' => 'col-point-inked'],
           ),
-          ['class' => ['col-point', 'text-right']]
+          ['class' => ['col-point', 'text-right']],
         )
         : '',
       Html::tag('td', Html::encode(sprintf(
@@ -306,12 +306,12 @@ foreach ($players as $i => $player) {
         $player->kill_or_assist !== null && $player->kill !== null
           ? sprintf('(%s)', $fmt->asInteger($player->kill_or_assist - $player->kill))
           : '',
-        $player->special === null ? '?' : $fmt->asInteger($player->special)
+        $player->special === null ? '?' : $fmt->asInteger($player->special),
       )), ['class' => ['col-kasp', 'text-center']]),
       !$hasKD ? '' : Html::tag('td', Html::encode(sprintf(
         '%s / %s',
         $player->kill === null ? '?' : $fmt->asInteger($player->kill),
-        $player->death === null ? '?' : $fmt->asInteger($player->death)
+        $player->death === null ? '?' : $fmt->asInteger($player->death),
       )), ['class' => ['col-kd', 'text-center']]),
       !$hasKD
         ? ''
@@ -321,15 +321,15 @@ foreach ($players as $i => $player) {
             Html::tag(
               'small',
               Html::encode($player->getFormattedKillRate() ?? ''),
-              ['class' => 'text-muted']
+              ['class' => 'text-muted'],
             ),
           ]),
-          ['class' => ['col-kd', 'text-right']]
+          ['class' => ['col-kd', 'text-right']],
         ),
     ]),
     ['class' => [
       $player->is_me ? 'its-me' : '',
       $player->isDisconnected ? 'disconnected' : '',
-    ]]
+    ]],
   ) . "\n";
 }

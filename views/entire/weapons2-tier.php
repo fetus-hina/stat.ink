@@ -178,13 +178,13 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
                 'rule' => $rule->key,
               ], true),
             ],
-          ]
+          ],
         ),
-        $versions
+        $versions,
       )) ?></select>
 <?php $this->registerJs(sprintf(
   '$(%s).change(function(){location.href=$("option:selected", this).data("url")});',
-  Json::encode('#versionChanger')
+  Json::encode('#versionChanger'),
 )) ?>
     </div>
   </nav>
@@ -281,10 +281,10 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
                       'style' => [
                         'width' => sprintf('%f%%', $rate[1] * 100),
                       ],
-                    ]
+                    ],
                   ),
                 ]),
-                ['class' => 'progress']
+                ['class' => 'progress'],
               ),
               vsprintf('%s±??%s??%%', [
                 Yii::$app->formatter->asDecimal($rate[1] * 100, 2),
@@ -306,7 +306,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
                     'style' => [
                       'width' => sprintf('%f%%', $rate[0] * 100),
                     ],
-                  ]
+                  ],
                 ),
                 Html::tag(
                   'div',
@@ -317,7 +317,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
                       'width' => sprintf('%f%%', ($rate[1] - $rate[0]) * 100),
                       'opacity' => '0.65',
                     ],
-                  ]
+                  ],
                 ),
                 Html::tag(
                   'div',
@@ -328,10 +328,10 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
                       'width' => sprintf('%f%%', ($rate[2] - $rate[1]) * 100),
                       'opacity' => '0.3',
                     ],
-                  ]
+                  ],
                 ),
               ]),
-              ['class' => 'progress']
+              ['class' => 'progress'],
             ),
             vsprintf('%s±%s%%', [
               Yii::$app->formatter->asDecimal($rate[1] * 100, 2),

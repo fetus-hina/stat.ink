@@ -27,7 +27,7 @@ use yii\web\View;
 $title = sprintf(
   '%s - %s',
   Yii::t('app-entire', 'Battles and Users'),
-  $name
+  $name,
 );
 $this->title = implode(' | ', [
   Yii::$app->name,
@@ -58,7 +58,7 @@ $this->registerCss('#graph{height:300px}');
             Html::encode(Yii::t('app', 'Back')),
           ]),
           ['entire/users'],
-          ['class' => 'btn btn-default']
+          ['class' => 'btn btn-default'],
         ) . "\n" ?>
       </p>
     </div>
@@ -69,12 +69,12 @@ $this->registerCss('#graph{height:300px}');
         <?= Html::a(
           implode('', [
             Html::encode(
-              sprintf('%s %s', $_combined->name, Yii::t('app-entire', '(combined)'))
+              sprintf('%s %s', $_combined->name, Yii::t('app-entire', '(combined)')),
             ),
             Icon::subPage(),
           ]),
           ['entire/combined-agent', 'b32name' => Base32::encodeUnpadded($_combined->name)],
-          ['class' => 'btn btn-default']
+          ['class' => 'btn btn-default'],
         ) . "\n" ?>
 <?php endforeach ?>
       </p>

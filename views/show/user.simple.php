@@ -58,7 +58,7 @@ foreach (Language::find()->standard()->all() as $lang) {
         'type' => 'rss',
         'lang' => $lang->lang,
       ],
-      true
+      true,
     ),
     'hreflang' => $lang->lang,
   ]);
@@ -72,7 +72,7 @@ foreach (Language::find()->standard()->all() as $lang) {
         'type' => 'atom',
         'lang' => $lang->lang,
       ],
-      true
+      true,
     ),
     'hreflang'  => $lang->lang,
   ]);
@@ -98,8 +98,8 @@ if ($battle &&
     <?= Html::encode(
       Yii::t(
         'app-show',
-        'These battles were recorded with an outdated version of IkaLog. Please upgrade to the latest version.'
-      )
+        'These battles were recorded with an outdated version of IkaLog. Please upgrade to the latest version.',
+      ),
     ) . "\n" ?>
   </p>
 <?php } ?>
@@ -111,7 +111,7 @@ if ($battle &&
         'type' => 'rss',
         'lang' => preg_replace('/@.+$/', '', Yii::$app->language),
       ],
-      true
+      true,
     ),
     'tweetText' => sprintf(
       '%s [ %s ]',
@@ -139,8 +139,8 @@ if ($battle &&
               )
             )
             : '-',
-        ]
-      )
+        ],
+      ),
     ),
   ]) . "\n" ?>
 
@@ -152,16 +152,16 @@ if ($battle &&
           'itemOptions' => [ 'tag' => false ],
           'layout' => '{pager}',
           'pager' => [
-            'maxButtonCount' => 5
-          ]
+            'maxButtonCount' => 5,
+          ],
         ]) . "\n" ?>
       </div>
       <?= $this->render(
         '//includes/battles-summary',
         [
           'headingText' => Yii::t('app', 'Summary: Based on the current filter'),
-          'summary' => $summary
-        ]
+          'summary' => $summary,
+        ],
       ) . "\n" ?>
       <div>
         <?= Html::a(
@@ -178,7 +178,7 @@ if ($battle &&
             Html::encode(Yii::t('app', 'Detailed List')),
           ]),
           array_merge($filter->toQueryParams(), ['show/user', 'v' => 'standard']),
-          ['class' => 'btn btn-default', 'rel' => 'nofollow']
+          ['class' => 'btn btn-default', 'rel' => 'nofollow'],
         ) . "\n" ?>
       </div>
       <div id="battles">
@@ -187,7 +187,7 @@ if ($battle &&
             'dataProvider' => $battleDataProvider,
             'itemView' => '_battle.simple.tablerow.php',
             'itemOptions' => [ 'tag' => false ],
-            'layout' => '{items}'
+            'layout' => '{items}',
           ]) . "\n" ?>
         </ul>
       </div>
@@ -198,8 +198,8 @@ if ($battle &&
           'itemOptions' => [ 'tag' => false ],
           'layout' => '{pager}',
           'pager' => [
-            'maxButtonCount' => 5
-          ]
+            'maxButtonCount' => 5,
+          ],
         ]) . "\n" ?>
       </div>
     </div>

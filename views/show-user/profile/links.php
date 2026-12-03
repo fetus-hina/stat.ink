@@ -43,7 +43,7 @@ if ($user->twitter) {
       [
         'rel' => 'nofollow noopener',
         'target' => '_blank',
-      ]
+      ],
     ),
   ]);
 }
@@ -64,14 +64,14 @@ if ($links) {
     static fn ($key, $value) => sprintf(
       '%s{%s}',
       $key,
-      Html::cssStyleFromArray(array_map(strval(...), $value))
+      Html::cssStyleFromArray(array_map(strval(...), $value)),
     ),
     array_keys($css),
-    array_values($css)
+    array_values($css),
   )));
 
   echo Html::tag('ul', implode('', array_map(
     static fn (string $html): string => Html::tag('li', $html),
-    $links
+    $links,
   )));
 }

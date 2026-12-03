@@ -45,7 +45,7 @@ TableResponsiveForceAsset::register($this);
   <p>
     <?= Html::encode(Yii::t(
       'app-entire',
-      'This website has color-blind support. Please check "Color-Blind Support" in the "Username/Guest" menu of the navbar to enable it.'
+      'This website has color-blind support. Please check "Color-Blind Support" in the "Username/Guest" menu of the navbar to enable it.',
     )) . "\n" ?>
   </p>
   <?= AdWidget::widget() . "\n" ?>

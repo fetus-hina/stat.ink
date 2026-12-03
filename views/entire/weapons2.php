@@ -88,13 +88,13 @@ EntireWeaponsAsset::register($this);
     <?= Html::encode(
       Yii::t(
         'app-entire',
-        'Excluded: The uploader, All players (Private Battle), Uploader\'s teammates (Squad Battle or Splatfest Battle)'
-      )
+        'Excluded: The uploader, All players (Private Battle), Uploader\'s teammates (Squad Battle or Splatfest Battle)',
+      ),
     ) . "\n" ?>
   </p>
   <p>
     <?= Html::encode(
-      Yii::t('app-entire', '* This exclusion is an attempt to minimize overcounting in weapon usage statistics.')
+      Yii::t('app-entire', '* This exclusion is an attempt to minimize overcounting in weapon usage statistics.'),
     ) . "\n" ?>
   </p>
 
@@ -106,17 +106,17 @@ EntireWeaponsAsset::register($this);
         Html::a(
           Html::encode($rule->name),
           sprintf('#weapon-%s', $rule->key),
-        )
+        ),
       ),
       array_filter(
         $entire,
-        static fn (RuleStats $rule): bool => $rule->data->player_count > 0
-      )
+        static fn (RuleStats $rule): bool => $rule->data->player_count > 0,
+      ),
     )) ?></ul>
     <?= Html::a(
       Html::encode('Tier (Rank X, Solo queue) <alpha>'),
       ['entire/weapons2-tier'],
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ) . "\n" ?>
   </nav>
 
@@ -131,7 +131,7 @@ EntireWeaponsAsset::register($this);
         Html::encode(Yii::t('app-entire', 'Compare number of uses')),
       ]),
       ['entire/weapons2-use'],
-      ['class' => 'btn btn-default', 'disabled' => true]
+      ['class' => 'btn btn-default', 'disabled' => true],
     ) . "\n" ?>
   </p>
   <div id="graph-trends-legends"></div>
@@ -151,7 +151,7 @@ EntireWeaponsAsset::register($this);
   <?= Html::tag(
     'script',
     Json::encode($uses),
-    ['id' => 'trends-json', 'type' => 'application/json']
+    ['id' => 'trends-json', 'type' => 'application/json'],
   ) . "\n" ?>
 <?php } ?>
   <h3 id="stats">
@@ -181,11 +181,11 @@ EntireWeaponsAsset::register($this);
       ->dropDownList(
         ArrayHelper::merge(
           ['' => Yii::t('app-map2', 'Any Stage')],
-          Map2::getSortedMap()
+          Map2::getSortedMap(),
         ),
         [
           'onchange' => 'document.getElementById("filter-form").submit()',
-        ]
+        ],
       ) . "\n" ?>
   <?php ActiveForm::end(); echo "\n"; ?>
 <?php foreach ($entire as $rule) if ($rule->data->player_count > 0) { ?>
@@ -194,7 +194,7 @@ EntireWeaponsAsset::register($this);
     implode(' ', [
       Html::encode($rule->name),
     ]),
-    ['id' => 'weapon-' . $rule->key]
+    ['id' => 'weapon-' . $rule->key],
   ) . "\n" ?>
 <?php
 $systematicError = (static function () use ($rule): ?float {
@@ -225,16 +225,16 @@ $systematicError = (static function () use ($rule): ?float {
           [
             NumberFormatter::POSITIVE_PREFIX => '+',
             NumberFormatter::NEGATIVE_PREFIX => '-',
-          ]
+          ],
         ),
-      ]))
+      ])),
     ]) ?>
 <?php } ?>
   </p>
 <?php
 $maxWP = max(0.0, ...array_map(
   static fn (WeaponEntry $model) : float => (float)$model->wp,
-  $rule->data->weapons
+  $rule->data->weapons,
 ));
 ?>
   <?= GridView::widget([
@@ -272,7 +272,7 @@ $maxWP = max(0.0, ...array_map(
                 ]),
                 Html::encode($model->name),
               ]),
-              ['weapon2', 'weapon' => $model->key, 'rule' => $rule->key]
+              ['weapon2', 'weapon' => $model->key, 'rule' => $rule->key],
             );
           },
           // }}}
@@ -282,7 +282,7 @@ $maxWP = max(0.0, ...array_map(
           'label' => Html::tag(
             'span',
             Html::encode(Yii::t('app', 'Sub Weapon')),
-            ['class' => 'sr-only']
+            ['class' => 'sr-only'],
           ),
           'encodeLabel' => false,
           'format' => 'raw',
@@ -304,7 +304,7 @@ $maxWP = max(0.0, ...array_map(
           'label' => Html::tag(
             'span',
             Html::encode(Yii::t('app', 'Special')),
-            ['class' => 'sr-only']
+            ['class' => 'sr-only'],
           ),
           'encodeLabel' => false,
           'format' => 'raw',
@@ -337,7 +337,7 @@ $maxWP = max(0.0, ...array_map(
             [
               'class' => 'auto-tooltip',
               'title' => Yii::$app->formatter->asPercent($weapon->count / $rule->data->player_count, 2),
-            ]
+            ],
           ),
           // }}}
         ],
@@ -363,17 +363,17 @@ $maxWP = max(0.0, ...array_map(
                     '%f%%',
                     ($maxWP > 0)
                       ? $model->wp / $maxWP * 100
-                      : 0
+                      : 0,
                   ),
                 ],
-              ]
+              ],
             ),
             [
               'class' => 'progress',
               'style' => [
                 'min-width' => '100px',
               ],
-            ]
+            ],
           ),
           // }}}
         ],
@@ -514,7 +514,7 @@ $maxWP = max(0.0, ...array_map(
           ],
         ]
         : [
-        ]
+        ],
     ),
     // }}}
   ]) . "\n" ?>
@@ -530,16 +530,16 @@ $maxWP = max(0.0, ...array_map(
       [
         'id' => sprintf('ink-performance-%s', $rule->key),
         'class' => 'text-center',
-      ]
+      ],
     ) . "\n" ?>
 <?php $_list = array_map(
   static fn (WeaponEntry $model) : array => [
     (float)$model->ink_performance,
     (float)$model->wp,
     $model->name,
-    (int)$model->count
+    (int)$model->count,
   ],
-  $rule->data->weapons
+  $rule->data->weapons,
 );
 usort($_list, static fn (array $a, array $b): int => $a[0] <=> $b[0]);
 $jsonId = sprintf('inkperformance-%s-data', $rule->key);
@@ -550,14 +550,14 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
       [
         'type' => 'application/json',
         'id' => $jsonId,
-      ]
+      ],
     ) . "\n" ?>
     <?= Html::tag('div', '', [
       'class' => 'graph graph-inkperformance',
       'data' => [
         'source' => $jsonId,
         'label-correlation-coefficient' => Yii::t('app-entire', 'Correlation Coefficient'),
-      ]
+      ],
     ]) . "\n" ?>
   </div>
 <?php } ?>

@@ -102,7 +102,7 @@ $this->registerCss(implode('', [
     'weaponTypes' => static function (ActiveQuery $q) {
       $q->orderBy(['id' => SORT_ASC]);
     },
-    'weaponTypes.weapons'
+    'weaponTypes.weapons',
   ])
   ->orderBy(['id' => SORT_ASC]);
 ?>
@@ -137,7 +137,7 @@ $this->registerCss(implode('', [
         'data' => [
           'url' => Url::to(['weapon2', 'rule' => $rule->key, 'weapon' => 'WEAPON_KEY'], true),
         ],
-      ]
+      ],
     ). "\n" ?>
   </p>
 
@@ -149,17 +149,17 @@ $this->registerCss(implode('', [
           ? Html::encode(Yii::t('app-rule2', $tmp->name))
           : Html::a(
             Html::encode(Yii::t('app-rule2', $tmp->name)),
-            ['weapon2', 'weapon' => $weapon->key, 'rule' => $tmp->key]
+            ['weapon2', 'weapon' => $weapon->key, 'rule' => $tmp->key],
           ),
-        Rule2::find()->orderBy(['id' => SORT_ASC])->all()
-      )
+        Rule2::find()->orderBy(['id' => SORT_ASC])->all(),
+      ),
     ) . "\n" ?>
   </p>
   
   <?= Html::tag(
     'h2',
     Html::encode(Yii::t('app-rule2', $rule->name)),
-    ['id' => $rule->key]
+    ['id' => $rule->key],
   ) . "\n" ?>
   <h3>
     <?= Html::encode(Yii::t('app-entire', 'Use % and Win %')) . "\n" ?>
@@ -186,7 +186,7 @@ $this->registerCss(implode('', [
           'rule6' => '@gachi',
         ],
       ],
-      ['class' => 'btn btn-default', 'disabled' => true]
+      ['class' => 'btn btn-default', 'disabled' => true],
     ) . "\n" ?>
   </p>
   <?= Html::tag(
@@ -198,7 +198,7 @@ $this->registerCss(implode('', [
         'label-use-pct' => Yii::t('app-entire', 'Use %'),
         'label-win-pct' => Yii::t('app-results', 'Win %'),
       ],
-    ]
+    ],
   ) . "\n"
   ?>
 <?php
@@ -207,8 +207,8 @@ $sum = static fn (string $column): string => sprintf(
     sprintf(
         'WHEN [[weapon_id]] = %d THEN [[%s]]',
         $weapon->id,
-        $column
-    )
+        $column,
+    ),
 );
 $q = StatWeapon2UseCountPerWeek::find()
     ->andWhere(['and',
@@ -273,9 +273,9 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
             : null,
         ];
       },
-      $q->createCommand()->queryAll()
+      $q->createCommand()->queryAll(),
     )),
-    ['id' => 'weekly-json', 'type' => 'application/json']
+    ['id' => 'weekly-json', 'type' => 'application/json'],
   ) . "\n" ?>
   <h3>
     <?= Html::encode(Yii::t('app', 'Stats')) . "\n" ?>
@@ -291,7 +291,7 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
         'label-deaths' => Yii::t('app-results', 'Avg Deaths'),
         'label-specials' => Yii::t('app-results', 'Avg Specials'),
       ],
-    ]
+    ],
   ) . "\n"
   ?>
 <?php if ($rule->key !== 'nawabari') { ?>
@@ -302,7 +302,7 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
     <?= Html::encode(Yii::t('app-entire', 'Earlier Turf-Inked data is currently wrong. It will be fixed in the near future.')); ?>
     <?= Html::a(
       Html::encode(Yii::t('app', 'Details')),
-      'https://github.com/hymm/squid-tracks/issues/48'
+      'https://github.com/hymm/squid-tracks/issues/48',
     ) . "\n" ?>
   </p>
 <?php } ?>
@@ -331,8 +331,8 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
         ArrayHelper::map(
           RankGroup2::find()->orderBy(['rank' => SORT_DESC])->asArray()->all(),
           'key',
-          static fn (array $group): string => Yii::t('app-rank2', TypeHelper::string($group['name']))
-        )
+          static fn (array $group): string => Yii::t('app-rank2', TypeHelper::string($group['name'])),
+        ),
       )) . "\n"
     ?>
 <?php } ?>
@@ -344,11 +344,11 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
           $list = ArrayHelper::map(
             SplatoonVersion2::find()->asArray()->all(),
             'tag',
-            static fn (array $version): string => Yii::t('app-version2', TypeHelper::string($version['name']))
+            static fn (array $version): string => Yii::t('app-version2', TypeHelper::string($version['name'])),
           );
           uksort($list, static fn (string $a, string $b): int => version_compare($b, $a));
           return $list;
-        })()
+        })(),
       )) . "\n"
     ?>
   <?php ActiveForm::end(); echo "\n" ?>
@@ -401,7 +401,7 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
           return Html::encode(sprintf('%s: %s', $key, $value));
         },
         array_keys($additional),
-        array_values($additional)
+        array_values($additional),
       )))),
     ]);
   },
@@ -422,7 +422,7 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
         'allModels' => array_map(
           static fn (string $key, string $name): KeyName => new KeyName($key, $name),
           array_keys($maps),
-          array_values($maps)
+          array_values($maps),
         ),
         'sort' => false,
         'pagination' => false,

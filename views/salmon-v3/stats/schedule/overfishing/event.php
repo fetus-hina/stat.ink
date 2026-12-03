@@ -44,7 +44,7 @@ if (!$stats) {
     ),
     [
       'rowspan' => (string)count($stats),
-      'class' => 'text-center'
+      'class' => 'text-center',
     ],
   ) . "\n" ?>
 <?php } ?>

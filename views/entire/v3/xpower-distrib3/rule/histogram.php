@@ -56,7 +56,7 @@ $datasetNormalDistrib = $normalDistribData
     'data' => $normalDistribData,
     'label' => Yii::t('app-statistics', 'Normal Distribution'),
     'pointRadius' => 0,
-    'type' => 'line'
+    'type' => 'line',
   ]
   : null;
 

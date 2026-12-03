@@ -65,7 +65,7 @@ OgpHelper::profileV3($this, $user, $permLink);
               : $fmt->asDecimal($summary->total_kill / $summary->total_death, 2)
             )
             : '-',
-        ])
+        ]),
       );
     })(),
     'feedUrl' => ['feed/user-v3',
@@ -89,8 +89,8 @@ OgpHelper::profileV3($this, $user, $permLink);
         '//includes/battles-summary',
         [
           'headingText' => Yii::t('app', 'Summary: Based on the current filter'),
-          'summary' => $summary
-        ]
+          'summary' => $summary,
+        ],
       ) . "\n" ?>
       <?= Html::tag(
         'div',
@@ -109,7 +109,7 @@ OgpHelper::profileV3($this, $user, $permLink);
               Html::encode(Yii::t('app', 'Detailed List')),
             ]),
             ['show-v3/user', 'screen_name' => $user->screen_name, 'v' => 'standard'],
-            ['class' => 'btn btn-default', 'rel' => 'nofollow']
+            ['class' => 'btn btn-default', 'rel' => 'nofollow'],
           ),
         ]),
       ) . "\n" ?>
@@ -120,8 +120,8 @@ OgpHelper::profileV3($this, $user, $permLink);
             'itemOptions' => [ 'tag' => false ],
             'layout' => '{pager}',
             'pager' => [
-              'maxButtonCount' => 5
-            ]
+              'maxButtonCount' => 5,
+            ],
           ]) . "\n" ?>
         </div>
         <div id="battles">
@@ -130,7 +130,7 @@ OgpHelper::profileV3($this, $user, $permLink);
               'dataProvider' => $battleDataProvider,
               'itemView' => 'battle.simple.tablerow.php',
               'itemOptions' => [ 'tag' => false ],
-              'layout' => '{items}'
+              'layout' => '{items}',
             ]) . "\n" ?>
           </ul>
         </div>
@@ -140,8 +140,8 @@ OgpHelper::profileV3($this, $user, $permLink);
             'itemOptions' => [ 'tag' => false ],
             'layout' => '{pager}',
             'pager' => [
-              'maxButtonCount' => 5
-            ]
+              'maxButtonCount' => 5,
+            ],
           ]) . "\n" ?>
         </div>
       <?php Pjax::end(); echo "\n" ?>

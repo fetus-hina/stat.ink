@@ -97,14 +97,14 @@ $this->title = implode(' | ', [
     </table>
     <?= Html::submitButton(
       Html::encode(Yii::t('app', 'Update')),
-      ['class' => 'btn btn-lg btn-primary btn-block']
+      ['class' => 'btn btn-lg btn-primary btn-block'],
     ) . "\n" ?>
   <?php ActiveForm::end(); echo "\n" ?>
   <div style="margin-top:15px">
     <?= Html::a(
       Html::encode(Yii::t('app', 'Back')),
       ['show/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id],
-      ['class' => 'btn btn-lg btn-default btn-block']
+      ['class' => 'btn btn-lg btn-default btn-block'],
     ) . "\n" ?>
   </div>
 
@@ -132,7 +132,7 @@ $this->title = implode(' | ', [
         ->checkbox(['value' => 'yes', 'uncheck' => null]) . "\n" ?>
       <?= Html::submitButton(
         Html::encode(Yii::t('app', 'Delete')),
-        ['class' => 'btn btn-lg btn-danger btn-block']
+        ['class' => 'btn btn-lg btn-danger btn-block'],
       ) . "\n" ?>
     <?php ActiveForm::end() ?>
   </div>
@@ -141,5 +141,5 @@ $this->title = implode(' | ', [
 th{width:15em}
 @media(max-width:30em){th{width:auto}}
 .image-container{margin-bottom:15px}
-CSS
+CSS,
 ) ?>

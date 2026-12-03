@@ -32,16 +32,16 @@ $parts = array_filter(
             ['style' => [
               'width' => '100%',
               'height' => 'auto',
-            ]]
+            ]],
           ),
-          $image->url
+          $image->url,
         ),
-        ['class' => 'col-xs-12 col-md-6 image-container']
+        ['class' => 'col-xs-12 col-md-6 image-container'],
       );
     },
-    $images
+    $images,
   ),
-  static fn (?string $html) : bool => $html !== null
+  static fn (?string $html) : bool => $html !== null,
 );
 
 if ($parts) {
@@ -52,6 +52,6 @@ if ($parts) {
     [
       'class' => 'row',
       'data-pswp' => '',
-    ]
+    ],
   );
 }

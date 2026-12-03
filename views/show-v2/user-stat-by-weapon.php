@@ -146,7 +146,7 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
             'label' => Html::tag(
               'span',
               Html::encode(Yii::t('app', 'Sub Weapon')),
-              ['class' => 'sr-only']
+              ['class' => 'sr-only'],
             ),
             'encodeLabel' => false,
             'format' => 'raw',
@@ -167,7 +167,7 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
             'label' => Html::tag(
               'span',
               Html::encode(Yii::t('app', 'Special')),
-              ['class' => 'sr-only']
+              ['class' => 'sr-only'],
             ),
             'encodeLabel' => false,
             'format' => 'raw',
@@ -196,12 +196,12 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
               'data-sort-value' => (string)$row->battles,
             ],
             'value' => static fn (WeaponRow $row): string => Html::a(Html::encode(
-              Yii::$app->formatter->asInteger($row->battles)
+              Yii::$app->formatter->asInteger($row->battles),
             ), [
               'show-v2/user',
               'screen_name' => $user->screen_name,
               'filter' => array_merge($filter->toQueryParams(''), ['weapon' => $row->weapon_key]),
-            ])
+            ]),
             // }}}
           ],
           [
@@ -229,12 +229,12 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
                   'style' => [
                     'width' => ($row->win_rate * 100) . '%',
                   ],
-                ]
+                ],
               ),
               [
                 'class' => 'progress',
                 'style' => ['margin-bottom' => '0'],
-              ]
+              ],
             ),
             // }}}
           ],

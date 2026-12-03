@@ -71,7 +71,7 @@ $launch = new DateTimeImmutable('2022-09-09T00:00:00+00:00');
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php if ($i === 0) { ?>
         <td><code><?= Html::encode($stage->key) ?></code></td>
@@ -112,7 +112,7 @@ $launch = new DateTimeImmutable('2022-09-09T00:00:00+00:00');
                 ? '-1'
                 : (string)strtotime($stage->release_at),
             ],
-          ]
+          ],
         ) . "\n" ?>
 <?php } ?>
 <?php } ?>

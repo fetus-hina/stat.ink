@@ -26,7 +26,7 @@ use yii\web\View;
 
 $this->registerJs(sprintf(
   '$(%s).change(function(){location.href=$("option:selected",this).data("url")});',
-  Json::encode('#region-filter')
+  Json::encode('#region-filter'),
 ));
 
 ?>
@@ -44,9 +44,9 @@ $this->registerJs(sprintf(
             ['show-v2/user-stat-splatfest',
               'screen_name' => $user->screen_name,
             ],
-            true
+            true,
           ),
-        ]
+        ],
       ) . "\n" ?>
       <?= implode('', array_map(
         static fn (Region2 $next): string => Html::tag(
@@ -58,10 +58,10 @@ $this->registerJs(sprintf(
                 'screen_name' => $user->screen_name,
                 'region' => $next->key,
               ],
-              true
+              true,
             ),
             'selected' => $next->key === $input->region,
-          ]
+          ],
         ),
         $regions,
       )) . "\n" ?>

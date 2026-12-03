@@ -60,7 +60,7 @@ $this->title = implode(' | ', [
         User::BLACKOUT_NOT_BLACKOUT => Yii::t('app-user', 'No black out'),
         User::BLACKOUT_NOT_PRIVATE  => Yii::t('app-user', 'Black out except private battle'),
         User::BLACKOUT_NOT_FRIEND   => Yii::t('app-user', 'Black out except private battle and teammate on squad battle (tri or quad)'),
-        User::BLACKOUT_ALWAYS       => Yii::t('app-user', 'Black out other players')
+        User::BLACKOUT_ALWAYS       => Yii::t('app-user', 'Black out other players'),
       ]) . "\n"
     ?>
 
@@ -74,7 +74,7 @@ $this->title = implode(' | ', [
     updateBlackOutHint($(this).val(),'#blackout-info')
   }).change();
 })(jQuery);
-JS
+JS,
 ); ?>
       </div>
     </div>
@@ -90,7 +90,7 @@ JS
         User::BLACKOUT_NOT_BLACKOUT => Yii::t('app-user', 'No black out'),
         User::BLACKOUT_NOT_PRIVATE  => Yii::t('app-user', 'Black out except private battle'),
         User::BLACKOUT_NOT_FRIEND   => Yii::t('app-user', 'Black out except private battle and teammate on league battle (4 players)'),
-        User::BLACKOUT_ALWAYS       => Yii::t('app-user', 'Black out other players')
+        User::BLACKOUT_ALWAYS       => Yii::t('app-user', 'Black out other players'),
       ]) . "\n"
     ?>
 
@@ -98,7 +98,7 @@ JS
       <div class="col-xs-12 col-sm-11 col-sm-push-1">
         <?= $this->render('profile/profile/blackout/hint.php', [
           'mode' => 'splatoon2',
-          'id' => 'blackout-info2'
+          'id' => 'blackout-info2',
         ]) . "\n" ?>
 <?php $this->registerJs(<<<'JS'
 (function($){
@@ -107,7 +107,7 @@ JS
     updateBlackOutHint($(this).val(),'#blackout-info2')
   }).change();
 })(jQuery);
-JS
+JS,
 ) ?>
       </div>
     </div>
@@ -144,7 +144,7 @@ JS
     <?= $_->field($form, 'nnid') . "\n" ?>
 
     <?= $_->field($form, 'sw_friend_code', [
-      'inputTemplate' => '<div class="input-group"><span class="input-group-addon">SW-</span>{input}</div>'
+      'inputTemplate' => '<div class="input-group"><span class="input-group-addon">SW-</span>{input}</div>',
     ]) . "\n" ?>
 
     <?= $_
@@ -169,12 +169,12 @@ JS
         ],
       )
       ->hint(
-        Yii::t('app-user', 'This information will be public. Integration for "log in with twitter" can be done from the profile page.')
+        Yii::t('app-user', 'This information will be public. Integration for "log in with twitter" can be done from the profile page.'),
       ) . "\n"
     ?>
 
     <?= $_->field($form, 'ikanakama2', [
-      'inputTemplate' => '<div class="input-group"><span class="input-group-addon">https://ikanakama.ink/users/</span>{input}</div>'
+      'inputTemplate' => '<div class="input-group"><span class="input-group-addon">https://ikanakama.ink/users/</span>{input}</div>',
     ]) . "\n" ?>
 
     <?= $_->field($form, 'env')
@@ -189,13 +189,13 @@ JS
           'height' => '10em',
         ],
       ])->hint(
-        Yii::t('app-user', 'Please tell us about your capture environment and communication between your Wii U and User Agent (e.g. IkaLog). This information will be public.')
+        Yii::t('app-user', 'Please tell us about your capture environment and communication between your Wii U and User Agent (e.g. IkaLog). This information will be public.'),
       ) . "\n"
     ?>
 
     <?= Html::submitButton(
       Yii::t('app', 'Update'),
-      ['class' => 'btn btn-lg btn-primary btn-block my-3']
+      ['class' => 'btn btn-lg btn-primary btn-block my-3'],
     ) . "\n" ?>
   <?php ActiveForm::end(); echo "\n" ?>
 
@@ -203,7 +203,7 @@ JS
     <?= Html::a(
       Yii::t('app', 'Back'),
       ['user/profile'],
-      ['class' => 'btn btn-lg btn-default btn-block']
+      ['class' => 'btn btn-lg btn-default btn-block'],
     ) . "\n" ?>
   </div>
 </div>

@@ -59,8 +59,8 @@ echo Html::tag(
           ])
           : '',
       ]),
-      ['class' => 'ml-4']
+      ['class' => 'ml-4'],
     ),
   ]),
-  ['class' => 'mb-3', 'id' => $fest->permaID]
+  ['class' => 'mb-3', 'id' => $fest->permaID],
 );

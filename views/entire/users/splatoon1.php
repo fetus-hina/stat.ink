@@ -30,7 +30,7 @@ use yii\web\View;
       'label-battle' => Yii::t('app', 'Battles'),
       'label-user' => Yii::t('app', 'Users'),
     ],
-  ]
+  ],
 ) . "\n" ?>
 <?php if ($combineds) { ?>
 <p>
@@ -39,7 +39,7 @@ use yii\web\View;
       Html::encode(mb_strimwidth($name, 0, 20, '…', 'UTF-8')),
       ['entire/combined-agent', 'b32name' => Base32::encodeUnpadded($name)],
     ),
-    $combineds
+    $combineds,
   )) . "\n" ?>
 </p>
 <?php } ?>
@@ -90,7 +90,7 @@ use yii\web\View;
           : Html::encode($model->agent_name),
         $model->agent_rev_url
           ? Html::a(Html::encode($model->agent_version), $model->agent_rev_url)
-          : Html::encode($model->agent_version)
+          : Html::encode($model->agent_version),
       ),
     ],
   ],

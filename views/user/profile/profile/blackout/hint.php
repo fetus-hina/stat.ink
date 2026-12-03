@@ -74,8 +74,8 @@ BlackoutHintAsset::register($this);
                 Html::encode($name),
               ]),
               array_keys($_categories),
-              array_values($_categories)
-            )
+              array_values($_categories),
+            ),
           ) . "\n" ?>
         </td>
 <?php endforeach ?>

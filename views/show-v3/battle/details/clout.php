@@ -54,7 +54,7 @@ return [
         $parts[] = Html::encode(
           vsprintf('+%s', [
             $f->asInteger($cloutChange),
-          ])
+          ]),
         );
       } else {
         $parts[] = trim(

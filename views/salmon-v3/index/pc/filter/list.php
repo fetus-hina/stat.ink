@@ -66,7 +66,7 @@ foreach ($columns as $column) {
             Html::encode($label),
           ]),
         ),
-        ['class' => 'col-xs-6 col-sm-4 col-lg-3']
+        ['class' => 'col-xs-6 col-sm-4 col-lg-3'],
       );
     }
   }

@@ -105,7 +105,7 @@ $this->registerJsFile(
             <hr>
             <?= Html::submitButton(
               Html::encode(Yii::t('app-user', 'Change Password')),
-              ['class' => 'btn btn-primary btn-block']
+              ['class' => 'btn btn-primary btn-block'],
             ) . "\n" ?>
           <?php ActiveForm::end(); echo "\n" ?>
         </div>

@@ -118,17 +118,17 @@ if ($model->our_team_count !== null && $model->their_team_count !== null) {
   } elseif ($model->map && $model->map->area !== null) {
     $ourTitle = Yii::t('app-battle', '~{point}p', [
       'point' => $fmt->asInteger(round(
-        $model->our_team_percent * $model->map->area / 100
+        $model->our_team_percent * $model->map->area / 100,
       )),
     ]);
     $theirTitle = Yii::t('app-battle', '~{point}p', [
       'point' => $fmt->asInteger(round(
-        $model->their_team_percent * $model->map->area / 100
+        $model->their_team_percent * $model->map->area / 100,
       )),
     ]);
     $thirdTitle = Yii::t('app-battle', '~{point}p', [
       'point' => $fmt->asInteger(round(
-        $model->third_team_percent * $model->map->area / 100
+        $model->third_team_percent * $model->map->area / 100,
       )),
     ]);
   }

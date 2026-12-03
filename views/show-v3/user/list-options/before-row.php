@@ -66,7 +66,7 @@ return static function (Battle3 $model, int $key, int $index, GridView $widget):
       [
         'class' => 'battle-row-group-header',
         'colspan' => (string)count($widget->columns),
-      ]
+      ],
     ),
   );
 };

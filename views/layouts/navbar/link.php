@@ -392,7 +392,7 @@ $renderEntry = static function (array $entry) use (&$renderEntry): string {
       Html::a(
         TypeHelper::string($entry['name']),
         $url,
-        $sub ? ['data-toggle' => 'dropdown'] : []
+        $sub ? ['data-toggle' => 'dropdown'] : [],
       ),
       $sub
         ? Html::tag(
@@ -401,11 +401,11 @@ $renderEntry = static function (array $entry) use (&$renderEntry): string {
             static fn (mixed $subEntry): string => $renderEntry(TypeHelper::array($subEntry)),
             $sub,
           )),
-          ['class' => 'dropdown-menu']
+          ['class' => 'dropdown-menu'],
         )
-        : ''
+        : '',
     ]),
-    ['class' => $sub ? 'dropdown-submenu' : '']
+    ['class' => $sub ? 'dropdown-submenu' : ''],
   );
 };
 ?>
@@ -425,6 +425,6 @@ $renderEntry = static function (array $entry) use (&$renderEntry): string {
     'role' => 'button',
     'aria-haspopup' => 'true',
     'aria-expanded' => 'false',
-  ]
+  ],
 ) . "\n" ?>
 <?= Html::tag('ul', implode('', array_map($renderEntry, $list)), ['class' => 'dropdown-menu']) ?>

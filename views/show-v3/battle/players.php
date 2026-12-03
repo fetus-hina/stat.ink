@@ -44,7 +44,7 @@ $allPlayers = match ($model->rule?->key) {
           ],
           ['clothing', 'headgear', 'shoes'],
         ),
-      ])
+      ]),
     )
     ->andWhere(['battle_id' => $model->id])
     ->orderBy(['id' => SORT_ASC])
@@ -71,7 +71,7 @@ $allPlayers = match ($model->rule?->key) {
           ],
           ['clothing', 'headgear', 'shoes'],
         ),
-      ])
+      ]),
     )
     ->andWhere(['battle_id' => $model->id])
     ->orderBy(['id' => SORT_ASC])

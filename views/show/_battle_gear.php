@@ -55,7 +55,7 @@ $gears = [$headgear, $clothing, $shoes];
           ? ($gear->secondaries[$i]->ability ?? null)
             ? Yii::t('app-ability', $gear->secondaries[$i]->ability->name ?? '')
             : Yii::t('app-ability', '(Locked)')
-          : ''
+          : '',
         )
       ?></td>
 <?php endforeach ?>

@@ -69,7 +69,7 @@ $fmt = Yii::$app->formatter;
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php if ($i === 0) { ?>
         <td><code><?= Html::encode($stage->key) ?></code></td>
@@ -79,7 +79,7 @@ $fmt = Yii::$app->formatter;
             ArrayHelper::sort(
               $stage->bigrunMap3Aliases,
               static fn (BigrunMap3Alias $a, BigrunMap3Alias $b): int => strnatcasecmp($a->key, $b->key),
-            )
+            ),
           )) . "\n" ?>
         </td>
 <?php } ?>

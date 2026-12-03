@@ -26,7 +26,7 @@ return [
           [
             'target' => '_blank',
             'rel' => 'nofollow noopener',
-          ]
+          ],
         )
         : Html::encode($model->agent->name),
       $model->agent->versionUrl
@@ -36,7 +36,7 @@ return [
           [
             'target' => '_blank',
             'rel' => 'nofollow',
-          ]
+          ],
         )
         : Html::encode($model->agent->version),
     ]);

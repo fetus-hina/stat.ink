@@ -45,14 +45,14 @@ $f = Yii::$app->formatter;
                 'height' => '48',
               ],
             ]),
-            ['class' => 'miniinfo-user-icon']
+            ['class' => 'miniinfo-user-icon'],
           ),
           Html::tag('span', Html::encode($user->name), [
             'itemprop' => 'name',
             'class' => 'miniinfo-user-name',
           ]),
         ]),
-        ['show-user/profile', 'screen_name' => $user->screen_name]
+        ['show-user/profile', 'screen_name' => $user->screen_name],
       ) . "\n" ?>
     </h2>
 <?php if ($stat): ?>
@@ -64,11 +64,11 @@ $f = Yii::$app->formatter;
   Html::tag(
     'span',
     Html::encode($label),
-    ['class' => 'auto-tooltip', 'title' => $label]
+    ['class' => 'auto-tooltip', 'title' => $label],
   ),
   $tooltip !== null
     ? Html::tag('span', Html::encode($value), ['class' => 'auto-tooltip', 'title' => $tooltip])
-    : Html::encode($value)
+    : Html::encode($value),
 ) ?>
 <?php $na = Yii::t('app', 'N/A') ?>
     <div class="row">
@@ -76,12 +76,12 @@ $f = Yii::$app->formatter;
         Html::tag(
           'span',
           Html::encode(Yii::t('app', 'Battles')),
-          ['class' => 'auto-tooltip', 'title' => Yii::t('app', 'Battles')]
+          ['class' => 'auto-tooltip', 'title' => Yii::t('app', 'Battles')],
         ),
         Html::a(
           Html::encode($f->asInteger($stat->battle_count)),
-          ['show/user', 'screen_name' => $user->screen_name]
-        )
+          ['show/user', 'screen_name' => $user->screen_name],
+        ),
       ) . "\n" ?>
       <?= $box(Yii::t('app-results', 'Win %'), $stat->wp === null ? $na : $f->asPercent($stat->wp / 100, 1)) . "\n" ?>
       <?= $box(Yii::t('app-results', '24H Win %'), $stat->wp_short === null ? $na : $f->asPercent($stat->wp_short / 100, 1)) . "\n" ?>
@@ -97,7 +97,7 @@ $f = Yii::$app->formatter;
           : Yii::t('app-results', '{number, plural, =1{1 kill} other{# kills}} in {battle, plural, =1{1 battle} other{# battles}}', [
             'number' => $stat->total_kill,
             'battle' => $stat->total_kd_battle_count,
-          ])
+          ]),
       ) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Avg Deaths'),
@@ -109,7 +109,7 @@ $f = Yii::$app->formatter;
           : Yii::t('app-results', '{number, plural, =1{1 death} other{# deaths}} in {battle, plural, =1{1 battle} other{# battles}}', [
             'number' => $stat->total_death,
             'battle' => $stat->total_kd_battle_count,
-          ])
+          ]),
       ) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Kill Ratio'),
@@ -124,7 +124,7 @@ $f = Yii::$app->formatter;
           : vsprintf('%s: %s', [
             Yii::t('app-results', 'Kill Rate'),
             $f->asPercent($stat->total_kill / ($stat->total_kill + $stat->total_death), 1),
-          ])
+          ]),
       ) . "\n" ?>
     </div>
 <?php // ナワバリ ?>
@@ -141,12 +141,12 @@ $f = Yii::$app->formatter;
         Html::tag(
           'span',
           Html::encode(Yii::t('app', 'Battles')),
-          ['class' => 'auto-tooltip', 'title' => Yii::t('app', 'Battles')]
+          ['class' => 'auto-tooltip', 'title' => Yii::t('app', 'Battles')],
         ),
         Html::a(
           Html::encode($f->asInteger($stat->nawabari_count)),
-          ['show/user', 'screen_name' => $user->screen_name, 'filter' => ['rule' => 'nawabari']]
-        )
+          ['show/user', 'screen_name' => $user->screen_name, 'filter' => ['rule' => 'nawabari']],
+        ),
       ) . "\n" ?>
       <?= $box(Yii::t('app-results', 'Win %'), $stat->nawabari_wp === null ? $na : $f->asPercent($stat->nawabari_wp / 100, 1)) . "\n" ?>
       <?= $box(
@@ -162,7 +162,7 @@ $f = Yii::$app->formatter;
           : vsprintf('%s: %s', [
             Yii::t('app-results', 'Kill Rate'),
             $f->asPercent($stat->nawabari_kill / ($stat->nawabari_kill + $stat->nawabari_death), 1),
-          ])
+          ]),
       ) . "\n" ?>
       <?= $box(
         Yii::t('app-user-mini-info', 'Total Inked'),
@@ -174,19 +174,19 @@ $f = Yii::$app->formatter;
           ),
         $stat->nawabari_inked < 1
           ? null
-          : $f->asInteger($stat->nawabari_inked)
+          : $f->asInteger($stat->nawabari_inked),
       ) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Avg Inked'),
         $stat->nawabari_inked < 1 || $stat->nawabari_inked_battle < 1
           ? $na
-          : $f->asDecimal($stat->nawabari_inked / $stat->nawabari_inked_battle, 1)
+          : $f->asDecimal($stat->nawabari_inked / $stat->nawabari_inked_battle, 1),
       ) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Max Inked'),
         $stat->nawabari_inked_max < 1
           ? $na
-          : $f->asInteger($stat->nawabari_inked_max)
+          : $f->asInteger($stat->nawabari_inked_max),
       ) . "\n" ?>
     </div>
     <hr>
@@ -203,12 +203,12 @@ $f = Yii::$app->formatter;
         Html::tag(
           'span',
           Html::encode(Yii::t('app', 'Battles')),
-          ['class' => 'auto-tooltip', 'title' => Yii::t('app', 'Battles')]
+          ['class' => 'auto-tooltip', 'title' => Yii::t('app', 'Battles')],
         ),
         Html::a(
           Html::encode($f->asInteger($stat->gachi_count)),
-          ['show/user', 'screen_name' => $user->screen_name, 'filter' => ['rule' => '@gachi']]
-        )
+          ['show/user', 'screen_name' => $user->screen_name, 'filter' => ['rule' => '@gachi']],
+        ),
       ) . "\n" ?>
       <?= $box(Yii::t('app-results', 'Win %'), $stat->gachi_wp === null ? $na : $f->asPercent($stat->gachi_wp / 100, 1)) . "\n" ?>
       <?= $box(Yii::t('app', 'Peak'), $stat->gachi_rank_peak > 0 ? (Rank::integerToString($stat->gachi_rank_peak) ?? $na) : $na) . "\n" ?>
@@ -222,7 +222,7 @@ $f = Yii::$app->formatter;
           : Yii::t('app-results', '{number, plural, =1{1 kill} other{# kills}} in {battle, plural, =1{1 battle} other{# battles}}', [
             'number' => $stat->gachi_kill,
             'battle' => $stat->gachi_kd_battle,
-          ])
+          ]),
       ) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Avg Deaths'),
@@ -234,7 +234,7 @@ $f = Yii::$app->formatter;
           : Yii::t('app-results', '{number, plural, =1{1 death} other{# deaths}} in {battle, plural, =1{1 battle} other{# battles}}', [
             'number' => $stat->gachi_death,
             'battle' => $stat->gachi_kd_battle,
-          ])
+          ]),
       ) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Kill Ratio'),
@@ -249,7 +249,7 @@ $f = Yii::$app->formatter;
           : vsprintf('%s: %s', [
             Yii::t('app-results', 'Kill Rate'),
             $f->asPercent($stat->gachi_kill / ($stat->gachi_kill + $stat->gachi_death), 1),
-          ])
+          ]),
       ) . "\n" ?>
       <?= $box(Yii::t('app-results', 'Kills/min'), $stat->gachi_total_time < 1 ? $na : $f->asDecimal($stat->gachi_kill2 * 60 / $stat->gachi_total_time, 2)) . "\n" ?>
       <?= $box(Yii::t('app-results', 'Deaths/min'), $stat->gachi_total_time < 1 ? $na : $f->asDecimal($stat->gachi_death2 * 60 / $stat->gachi_total_time, 2)) . "\n" ?>
@@ -326,10 +326,10 @@ $f = Yii::$app->formatter;
           Html::encode($item['prefix']),
           Html::a(
             Html::encode($item['text']),
-            $item['url']
+            $item['url'],
           ),
         ]),
-        ['style' => 'margin-left:1em']
+        ['style' => 'margin-left:1em'],
       ) . "<br>\n"?>
 <?php else: ?>
       <?= Html::a(
@@ -337,7 +337,7 @@ $f = Yii::$app->formatter;
           Icon::stats(),
           Html::encode($item['text']),
         ]),
-        $item['url']
+        $item['url'],
       ) . "<br>\n" ?>
 <?php endif ?>
 <?php endforeach ?>
@@ -358,7 +358,7 @@ $f = Yii::$app->formatter;
         <?= Html::a(
           Html::encode($user->twitter),
           'https://twitter.com/intent/user?' . http_build_query(['screen_name' => $user->twitter]),
-          ['rel' => 'nofollow']
+          ['rel' => 'nofollow'],
         ) . "\n" ?>
       </div>
 <?php endif ?>

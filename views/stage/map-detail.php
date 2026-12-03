@@ -49,7 +49,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 
 $this->registerCss(
   'td.range{width:1em;text-align:center;padding-left:0;padding-right:0}' .
-  '.progress{margin-bottom:0;min-width:150px}'
+  '.progress{margin-bottom:0;min-width:150px}',
 );
 ?>
 <div class="container">
@@ -67,10 +67,10 @@ $this->registerCss(
           [
             'value' => Url::to(['stage/map-detail', 'map' => $key, 'rule' => $rule->key]),
             'selected' => $map->key === $key,
-          ]
+          ],
         ),
         array_keys($maps),
-        array_values($maps)
+        array_values($maps),
       )) . "\n" ?>
     </select>
     <select class="form-control change-map" disabled>
@@ -81,10 +81,10 @@ $this->registerCss(
           [
             'value' => Url::to(['stage/map-detail', 'map' => $map->key, 'rule' => $key]),
             'selected' => $rule->key === $key,
-          ]
+          ],
         ),
         array_keys($rules),
-        array_values($rules)
+        array_values($rules),
       )) . "\n" ?>
     </select>
 <?php $this->registerJs(<<<'JS'
@@ -96,7 +96,7 @@ $this->registerCss(
       .prop('disabled',!1)
   })
 })(jQuery);
-JS
+JS,
 ) ?>
   </p>
 
@@ -116,11 +116,11 @@ JS
           <tbody>
 <?php $total = array_sum(array_map(
   static fn ($_) => $_->battles,
-  $weapons
+  $weapons,
 )) ?>
 <?php $max = count($weapons) === 0 ? 0 : max(array_map(
   static fn ($_) => $_->battles,
-  $weapons
+  $weapons,
 )) ?>
 <?php foreach ($weapons as $_): ?>
             <tr>
@@ -136,7 +136,7 @@ JS
                     'style' => [
                       'width' => ($_->battles * 100 / $max) . '%',
                     ],
-                  ]
+                  ],
                 ) ?></div>
 <?php endif ?>
               </td>
@@ -171,18 +171,18 @@ JS
                   } else {
                     return $formatter->asRelativeTime($end, $now);
                   }
-                })($_h->start, $_h->end)
+                })($_h->start, $_h->end),
               )) . "\n" ?>
               <td class="text-right"><?= Html::tag(
                 'time',
                 Html::encode($formatter->asDatetime($_h->start)),
-                ['datetime' => gmdate(DateTime::ATOM, $_h->start)]
+                ['datetime' => gmdate(DateTime::ATOM, $_h->start)],
               ) ?></td>
               <td class="range">-</td>
               <td class="text-left"><?= Html::tag(
                 'time',
                 Html::encode($formatter->asDatetime($_h->end)),
-                ['datetime' => gmdate(DateTime::ATOM, $_h->end)]
+                ['datetime' => gmdate(DateTime::ATOM, $_h->end)],
               ) . "\n" ?></td>
               <td class="text-left"><?php
                 if ($_h->interval === null) {

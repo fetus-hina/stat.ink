@@ -62,7 +62,7 @@ $this->registerCss(implode('', [
         Icon::nextPage(),
       ]),
       ['show/user-stat-by-map-rule-detail', 'screen_name' => $user->screen_name],
-      ['class' => 'btn btn-success']
+      ['class' => 'btn btn-success'],
     ) . "\n" ?>
   </p>
 
@@ -83,11 +83,11 @@ $this->registerCss(implode('', [
                     'filter' => [
                       'rule' => $key,
                     ],
-                  ]
-                )
+                  ],
+                ),
               ),
               array_keys($ruleNames),
-              array_values($ruleNames)
+              array_values($ruleNames),
             )) . "\n" ?>
           </tr>
         </thead>
@@ -101,7 +101,7 @@ $this->registerCss(implode('', [
                 'filter' => [
                   'map' => $mapKey,
                 ],
-              ]
+              ],
             ) ?></th>
             <?= implode('', array_map(
               static fn (string $ruleKey, string $ruleName): string => Html::tag(
@@ -118,10 +118,10 @@ $this->registerCss(implode('', [
                       ],
                     ]),
                   ],
-                ])
+                ]),
               ),
               array_keys($ruleNames),
-              array_values($ruleNames)
+              array_values($ruleNames),
             )) . "\n" ?>
           </tr>
 <?php } ?>

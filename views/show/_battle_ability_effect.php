@@ -140,7 +140,7 @@ $percent = static function ($value, $number = 1) use ($f) : string {
             ]),
           $weapon
             ? '(' . Yii::t('app-special', $weapon->special->name) . ')'
-            : null
+            : null,
         ]));
       },
     ],
@@ -159,7 +159,7 @@ $percent = static function ($value, $number = 1) use ($f) : string {
           ]),
           $weapon
             ? '(' . Yii::t('app-weapon', $weapon->name) . ')'
-            : null
+            : null,
         ]));
       },
     ],
@@ -183,7 +183,7 @@ $percent = static function ($value, $number = 1) use ($f) : string {
           Html::encode(Yii::t('app-show', '{sec} seconds', ['sec' => $f->asDecimal($sec, 2)])),
           $label !== null
             ? ['class' => 'auto-tooltip', 'title' => $label]
-            : []
+            : [],
         );
 
         return vsprintf('%s + %s + %s + %s = %s', [
@@ -193,7 +193,7 @@ $percent = static function ($value, $number = 1) use ($f) : string {
           $_($values['rigid'], Yii::t('app-gearstat', 'Stiffen')),
           $_(
             $values['prepare'] + $values['pullup'] + $values['pulldown'] + $values['rigid'],
-            null
+            null,
           ),
         ]);
       },
@@ -212,6 +212,6 @@ $percent = static function ($value, $number = 1) use ($f) : string {
   [<?= Html::encode($effects->calculatorVersion) ?>]<br>
   Powered by <?= Html::a(
     Html::encode('ギアパワー検証 - スプラトゥーン(Splatoon) for 2ch Wiki*'),
-    'http://wikiwiki.jp/splatoon2ch/?%A5%AE%A5%A2%A5%D1%A5%EF%A1%BC%B8%A1%BE%DA'
+    'http://wikiwiki.jp/splatoon2ch/?%A5%AE%A5%A2%A5%D1%A5%EF%A1%BC%B8%A1%BE%DA',
   ) . "\n" ?>
 </p>

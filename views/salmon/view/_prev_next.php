@@ -30,7 +30,7 @@ if ($prev) {
     'rel' => 'prev',
     'href' => Url::to(
       ['salmon/view', 'screen_name' => $user->screen_name, 'id' => $prev->id],
-      true
+      true,
     ),
   ]);
 }
@@ -40,7 +40,7 @@ if ($next) {
     'rel' => 'next',
     'href' => Url::to(
       ['salmon/view', 'screen_name' => $user->screen_name, 'id' => $next->id],
-      true
+      true,
     ),
   ]);
 }
@@ -54,7 +54,7 @@ if ($next) {
         Yii::t('app-salmon2', 'Prev. Job'),
       ]),
       ['salmon/view', 'screen_name' => $user->screen_name, 'id' => $prev->id],
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ) . "\n" ?>
 <?php } else { ?>
     &nbsp;
@@ -68,7 +68,7 @@ if ($next) {
         Icon::nextPage(),
       ]),
       ['salmon/view', 'screen_name' => $user->screen_name, 'id' => $next->id],
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ) . "\n" ?>
 <?php } else { ?>
     &nbsp;

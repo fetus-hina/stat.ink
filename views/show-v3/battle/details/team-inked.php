@@ -70,7 +70,7 @@ return [
                     : [],
                 ),
                 'title' => $ourPoint,
-              ]
+              ],
             ),
             Html::tag(
               'div',
@@ -84,7 +84,7 @@ return [
                     : [],
                 ),
                 'title' => $theirPoint,
-              ]
+              ],
             ),
             $model->rule?->key === 'tricolor'
               ? Html::tag(
@@ -106,7 +106,7 @@ return [
           [
             'class' => 'progress',
             'style' => 'width:100%;max-width:400px',
-          ]
+          ],
         );
       }
     }
@@ -137,7 +137,7 @@ return [
                     ? ['background-color' => "#{$model->our_team_color}"]
                     : [],
                 ),
-              ]
+              ],
             ),
             Html::tag(
               'div',
@@ -151,7 +151,7 @@ return [
                     : [],
                 ),
                 'title' => $theirPoint,
-              ]
+              ],
             ),
             $model->rule?->key === 'tricolor'
               ? Html::tag(
@@ -166,14 +166,14 @@ return [
                       : [],
                   ),
                   'title' => $thirdPoint,
-                ]
+                ],
               )
               : '',
           ]),
           [
             'class' => 'progress',
             'style' => 'width:100%;max-width:400px',
-          ]
+          ],
         );
       }
     }

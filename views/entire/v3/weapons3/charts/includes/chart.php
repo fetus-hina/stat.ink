@@ -214,7 +214,7 @@ echo Html::tag(
               $regression ? $regression->getEquation() : Yii::t('app', 'N/A'),
             ]),
           ),
-          ['class' => 'small text-muted text-right mb-1']
+          ['class' => 'small text-muted text-right mb-1'],
         ),
       ]),
       ['class' => 'panel-body pb-2'],

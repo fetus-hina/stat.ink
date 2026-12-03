@@ -22,7 +22,7 @@ return [
           'screen_name' => $model->user->screen_name,
           'battle' => $model->uuid,
         ],
-        ['class' => 'btn btn-primary btn-xs']
+        ['class' => 'btn btn-primary btn-xs'],
       ),
       (!$model->link_url)
         ? ''

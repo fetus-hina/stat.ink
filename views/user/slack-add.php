@@ -83,13 +83,13 @@ $this->registerCss(
     ?>
     <?= $_->field($form, 'icon')
       ->input('text', [
-        'placeholder' => ':emoji:'
+        'placeholder' => ':emoji:',
       ])
       ->hint(Yii::t('app-user', '<a href="http://www.emoji-cheat-sheet.com/" target="_blank">Cheat sheet</a>. If omitted, the default icon will be used.')) . "\n"
     ?>
     <?= $_->field($form, 'channel')
       ->input('text', [
-        'placeholder' => '#splatoon'
+        'placeholder' => '#splatoon',
       ])
       ->hint(Yii::t('app-user', 'If omitted, the channel set in the webhook configuration will be used.')) . "\n"
     ?>
@@ -99,7 +99,7 @@ $this->registerCss(
     ?>
     <?= Html::submitButton(
       Html::encode(Yii::t('app-user', 'Add')),
-      ['class' => 'btn btn-lg btn-primary btn-block']
+      ['class' => 'btn btn-lg btn-primary btn-block'],
     ) . "\n" ?>
   <?php ActiveForm::end(); echo "\n" ?>
 
@@ -107,7 +107,7 @@ $this->registerCss(
     <?= Html::a(
       Html::encode(Yii::t('app', 'Back')),
       ['user/profile'],
-      ['class' => 'btn btn-lg btn-default btn-block']
+      ['class' => 'btn btn-lg btn-default btn-block'],
     ) . "\n" ?>
   </div>
 </div>

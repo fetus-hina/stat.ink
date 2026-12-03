@@ -70,7 +70,7 @@ $fmt = Yii::$app->formatter;
         [
           'class' => 'auto-tooltip',
           'title' => sprintf('%s / %s', $fmt->asInteger($summary->win_short), $fmt->asInteger($summary->battle_count_short)),
-        ]
+        ],
       ) . "\n" ?>
 <?php } elseif ($summary->wp_short === null) { ?>
       <?= Html::encode(Yii::t('app', 'N/A')) . "\n" ?>
@@ -145,9 +145,9 @@ $fmt = Yii::$app->formatter;
           'title' => sprintf(
             '%s: %s',
             Yii::t('app-results', 'Kill Rate'),
-            $fmt->asPercent(1.0, 1)
+            $fmt->asPercent(1.0, 1),
           ),
-        ]
+        ],
       ) . "\n" ?>
 <?php     } ?>
 <?php   } else { ?>
@@ -156,8 +156,8 @@ $fmt = Yii::$app->formatter;
         Html::encode(
           $fmt->asDecimal(
             $summary->total_kill / $summary->total_death,
-            2
-          )
+            2,
+          ),
         ),
         [
           'class' => 'auto-tooltip',
@@ -166,10 +166,10 @@ $fmt = Yii::$app->formatter;
             Yii::t('app-results', 'Kill Rate'),
             $fmt->asPercent(
               $summary->total_kill / ($summary->total_kill + $summary->total_death),
-              1
-            )
+              1,
+            ),
           ),
-        ]
+        ],
       ) . "\n" ?>
 <?php   } ?>
 <?php } else { ?>

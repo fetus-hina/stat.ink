@@ -51,7 +51,7 @@ echo Html::tag(
               'lobby' => $lobby->key,
               'rule' => $lobby->key === 'regular' ? 'nawabari' : 'area',
             ],
-            ['role' => 'presentation']
+            ['role' => 'presentation'],
           ),
         ),
         $lobbies,

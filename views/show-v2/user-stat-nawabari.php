@@ -58,7 +58,7 @@ UserStat2NawabariAsset::register($this);
 <?php foreach ($_rules as $_k => $_n) { ?>
         <li role="presentation"><?= Html::a(
           Html::encode($_n),
-          ['show-v2/user-stat-gachi', 'screen_name' => $user->screen_name, 'rule' => $_k]
+          ['show-v2/user-stat-gachi', 'screen_name' => $user->screen_name, 'rule' => $_k],
         ) ?></li>
 <?php } ?>
       </ul>
@@ -173,9 +173,9 @@ foreach ($_query->batch(200) as $_i => $_rows) {
         'wea' => $battle->weapon->key ?? null,
         'ver' => $battle->version->tag ?? null,
       ],
-      $_rows
+      $_rows,
     )),
-    '[]'
+    '[]',
   );
 }
 echo "]\n";

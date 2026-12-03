@@ -38,7 +38,7 @@ return [
                     ? ['background-color' => "#{$model->our_team_color}"]
                     : [],
                 ),
-              ]
+              ],
             ),
             Html::tag(
               'div',
@@ -51,10 +51,10 @@ return [
                     ? ['background-color' => "#{$model->their_team_color}"]
                     : [],
                 ),
-              ]
-            )
+              ],
+            ),
           ]),
-          ['class' => 'progress', 'style' => 'width:100%;max-width:400px']
+          ['class' => 'progress', 'style' => 'width:100%;max-width:400px'],
         );
       }
     }

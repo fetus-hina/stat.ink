@@ -54,7 +54,7 @@ $draw = static function (
                 ? $bar($rhsValue, $lhsValue, 'progress-bar-danger', $rhsString, $rhsTitle)
                 : '',
         ]),
-        ['class' => 'progress']
+        ['class' => 'progress'],
     );
 };
 
@@ -72,12 +72,12 @@ if ($model->my_team_percent !== null && $model->his_team_percent !== null) {
     } elseif ($model->map && $model->map->area !== null) {
         $myTitle = Yii::t('app-battle', '~{point}p', [
             'point' => Yii::$app->formatter->asInteger(round(
-                $model->my_team_percent * $model->map->area / 100
+                $model->my_team_percent * $model->map->area / 100,
             )),
         ]);
         $hisTitle = Yii::t('app-battle', '~{point}p', [
             'point' => Yii::$app->formatter->asInteger(round(
-                $model->his_team_percent * $model->map->area / 100
+                $model->his_team_percent * $model->map->area / 100,
             )),
         ]);
     }
@@ -87,7 +87,7 @@ if ($model->my_team_percent !== null && $model->his_team_percent !== null) {
         $fmt->asPercent($model->my_team_percent / 100, 1),
         $fmt->asPercent($model->his_team_percent / 100, 1),
         $myTitle,
-        $hisTitle
+        $hisTitle,
     );
     echo "$v\n";
 } elseif ($model->my_team_point !== null && $model->his_team_point !== null) {
@@ -99,7 +99,7 @@ if ($model->my_team_percent !== null && $model->his_team_percent !== null) {
         ]),
         Yii::t('app-battle', '{point}p', [
             'point' => Yii::$app->formatter->asInteger((int)$model->his_team_point),
-        ])
+        ]),
     );
     echo "$v\n";
 } elseif ($model->my_team_count !== null && $model->his_team_count !== null) {
@@ -111,7 +111,7 @@ if ($model->my_team_percent !== null && $model->his_team_percent !== null) {
           : (string)$model->my_team_count,
         $model->his_team_count == 100
           ? Yii::t('app-results', 'KNOCKOUT!')
-          : (string)$model->his_team_count
+          : (string)$model->his_team_count,
     );
     echo "$v\n";
 }

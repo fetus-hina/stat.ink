@@ -64,7 +64,7 @@ EntireWeaponsUseAsset::register($this);
       'legends' => 'graph-trends-legends',
       'icon' => Yii::$app->assetManager->getAssetUrl(
         GraphIconAsset::register($this),
-        'dummy.png'
+        'dummy.png',
       ),
     ],
   ]) . "\n" ?>
@@ -75,7 +75,7 @@ EntireWeaponsUseAsset::register($this);
   <?php $_form = ActiveForm::begin(['method' => 'GET', 'id' => 'compare-form']); echo "\n" ?>
     <div class="form-group"><?= Html::submitButton(
       Html::encode(Yii::t('app', 'Update')),
-      ['class' => 'btn btn-primary']
+      ['class' => 'btn btn-primary'],
     ) ?></div>
     <div class="row">
       <div class="col-xs-12 col-sm-8 col-lg-6">
@@ -93,7 +93,7 @@ EntireWeaponsUseAsset::register($this);
     </div>
     <div class="form-group"><?= Html::submitButton(
       Html::encode(Yii::t('app', 'Update')),
-      ['class' => 'btn btn-primary']
+      ['class' => 'btn btn-primary'],
     ) ?></div>
   <?php ActiveForm::end(); echo "\n" ?>
   <?= Html::tag('script', Json::encode($data), [

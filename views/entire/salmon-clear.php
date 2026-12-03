@@ -277,7 +277,7 @@ $wLabels = [
   <?= Html::tag(
     'h2',
     Html::encode(Yii::t('app-salmon-map2', $model->stage->name)),
-    ['id' => $model->stage->key]
+    ['id' => $model->stage->key],
   ) . "\n" ?>
   <div class="row">
     <div class="col-12 col-xs-12 col-sm-5 col-lg-4">
@@ -363,7 +363,7 @@ $wLabels = [
                 'alt' => Yii::t('app-weapon2', $wStat->weapon->name),
                 'title' => Yii::t('app-weapon2', $wStat->weapon->name),
                 'class' => 'auto-tooltip',
-              ]
+              ],
             ) . "\n" ?>
           </p>
           <?= Html::tag('div', '', [
@@ -386,7 +386,7 @@ $wLabels = [
   <p class="text-muted">
     *1) <?= Html::encode(Yii::t(
       'app-salmon2',
-      'These statistics are based only on the results of games that have been cleared.'
+      'These statistics are based only on the results of games that have been cleared.',
     )) . "\n" ?>
   </p>
 </div>

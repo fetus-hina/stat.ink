@@ -49,9 +49,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ? Html::encode(Yii::t('app-gear', $_type->name))
         : Html::a(
           Html::encode(Yii::t('app-gear', $_type->name)),
-          'gear-' . $_type->key
+          'gear-' . $_type->key,
         ),
-      $types
+      $types,
     )) . "\n" ?>
   </p>
   <div class="table-responsive table-responsive-force">
@@ -73,7 +73,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
           <?= Html::tag('td', Html::encode($_gear['ability']), ['data-sort-value' => $_gear['ability']]) . "\n" ?>
           <?= Html::tag('td',
             Html::tag('code', Html::encode($_gear['key'])),
-            ['data-sort-value' => $_gear['key']]
+            ['data-sort-value' => $_gear['key']],
           ) . "\n" ?>
 <?php foreach ($langs as $lang): ?>
           <?= Html::tag('td', Html::encode($_gear['names'][str_replace('-', '_', $lang->lang)])) . "\n" ?>
@@ -88,7 +88,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     <img src="/static-assets/cc/cc-by.svg" alt="CC-BY 4.0"><br>
     <?= Yii::t(
       'app',
-      'This document is under a <a href="http://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0 International License</a>.'
+      'This document is under a <a href="http://creativecommons.org/licenses/by/4.0/deed.en">Creative Commons Attribution 4.0 International License</a>.',
     ) . "\n" ?>
   </p>
 </div>

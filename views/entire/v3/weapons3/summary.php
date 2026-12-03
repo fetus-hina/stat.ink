@@ -91,7 +91,7 @@ $error = ($winRate - 0.5) * 100;
             [
               NumberFormatter::POSITIVE_PREFIX => '+',
               NumberFormatter::NEGATIVE_PREFIX => '-',
-            ]
+            ],
           ),
         ]),
       ),

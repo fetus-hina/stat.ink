@@ -60,9 +60,9 @@ $playerIds = ArrayHelper::getColumn(
     array_merge($battle->myTeamPlayers, $battle->hisTeamPlayers),
     static fn (BattlePlayer2 $player): bool => !$player->is_me &&
       is_string($player->splatnet_id) &&
-      preg_match('/^[0-9a-f]{16}$/', $player->splatnet_id)
+      preg_match('/^[0-9a-f]{16}$/', $player->splatnet_id),
   ),
-  'splatnet_id'
+  'splatnet_id',
 );
 
 $historyCount = ArrayHelper::map(
@@ -80,7 +80,7 @@ $historyCount = ArrayHelper::map(
     ->groupBy(['{{battle_player2}}.[[splatnet_id]]'])
     ->all(),
   'splatnet_id',
-  'count'
+  'count',
 );
 
 $bonus = (int)($battle->bonus->bonus ?? 1000);
@@ -115,9 +115,9 @@ foreach ($teams as $team) {
 $this->registerJsFile(
   $assetMgr->getAssetUrl(
     $assetMgr->getBundle(AppAsset::class),
-    'battle2-players-point-inked.js'
+    'battle2-players-point-inked.js',
   ),
-  ['depends' => [AppAsset::class]]
+  ['depends' => [AppAsset::class]],
 );
 ?>
         <th class="text-nowrap col-point">

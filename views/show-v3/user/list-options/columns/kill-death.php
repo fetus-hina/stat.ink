@@ -24,7 +24,7 @@ return [
           ? Html::tag('strong', Html::encode((string)$model->kill))
           : Html::encode((string)$model->kill)
         ),
-      ['class' => 'kill']
+      ['class' => 'kill'],
     ),
     '/',
     Html::tag(
@@ -35,7 +35,7 @@ return [
           ? Html::tag('strong', Html::encode((string)$model->death))
           : Html::encode((string)$model->death)
         ),
-      ['class' => 'death']
+      ['class' => 'death'],
     ),
     $model->kill !== null && $model->death !== null
       ? (

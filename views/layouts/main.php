@@ -41,7 +41,7 @@ if ($flashes) {
             Json::encode([
               'message' => Html::encode(TypeHelper::stringOrNull($message) ?? ''),
               'type' => Html::encode($key),
-            ])
+            ]),
           ),
         );
       }
@@ -55,8 +55,8 @@ if ($flashes) {
           Json::encode([
             'type' => Html::encode($key),
             'z_index' => 11031,
-          ])
-        )
+          ]),
+        ),
       );
     }
   }
@@ -88,7 +88,7 @@ $isApple = str_contains($ua, 'iPad') || str_contains($ua, 'iPhone') || str_conta
     <?= Html::csrfMetaTags() ?>
     <?= Html::tag(
       'title',
-      Html::encode(trim((string)$this->title) === '' ? Yii::$app->name : $this->title)
+      Html::encode(trim((string)$this->title) === '' ? Yii::$app->name : $this->title),
     ) . "\n" ?>
     <?= I18n::languageLinkTags() ?>
     <?php $this->head(); echo "\n" ?>

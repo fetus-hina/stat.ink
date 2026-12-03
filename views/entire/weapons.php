@@ -65,14 +65,14 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
   <p><?= Html::encode(
     Yii::t(
       'app-entire',
-      'Excluded: The uploader, All players (Private Battle), Uploader\'s teammates (Squad Battle or Splatfest Battle)'
-    )
+      'Excluded: The uploader, All players (Private Battle), Uploader\'s teammates (Squad Battle or Splatfest Battle)',
+    ),
   ) ?></p>
   <p><?= Html::encode(
     Yii::t(
       'app-entire',
-      '* This exclusion is an attempt to minimize overcounting in weapon usage statistics.'
-    )
+      '* This exclusion is an attempt to minimize overcounting in weapon usage statistics.',
+    ),
   ) ?></p>
   
 <?php InlineListAsset::register($this) ?>
@@ -81,10 +81,10 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       'li',
       Html::a(
         Html::encode($rule->name),
-        ['entire/weapons', '#' => sprintf('weapon-%s', $rule->key)]
-      )
+        ['entire/weapons', '#' => sprintf('weapon-%s', $rule->key)],
+      ),
     ),
-    $entire
+    $entire,
   )) ?></ul></nav>
 
   <h3 id="trends"><?= Html::encode(Yii::t('app', 'Trends')) ?></h3>
@@ -94,7 +94,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       Html::encode(Yii::t('app-entire', 'Compare number of uses')),
     ]),
     ['entire/weapons-use'],
-    ['class' => 'btn btn-default']
+    ['class' => 'btn btn-default'],
   ) ?></p>
 
 <?php foreach ($entire as $rule) { ?>
@@ -148,7 +148,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
                 $w->special->name,
               ]),
             ]),
-          ]
+          ],
         ),
         // }}}
       ],
@@ -448,11 +448,11 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 <?php } ?>
 
   <h2><?= Html::encode(
-    Yii::t('app-entire', 'Favorite Weapons of This Site Member')
+    Yii::t('app-entire', 'Favorite Weapons of This Site Member'),
   ) ?></h2>
 <?php $_max = max(0, ...array_map(
   static fn (UserWeapon $a): int => $a->user_count,
-  $users
+  $users,
 )) ?>
   <?= GridView::widget([
     'dataProvider' => Yii::createObject([
@@ -471,7 +471,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     'columns' => [
       [
         'label' => Yii::t('app', 'Weapon'),
-        'value' => static fn (UserWeapon $row): string => Yii::t('app-weapon', $row->weapon->name ?? '?')
+        'value' => static fn (UserWeapon $row): string => Yii::t('app-weapon', $row->weapon->name ?? '?'),
       ],
       [
         'label' => Yii::t('app', 'Users'),

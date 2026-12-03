@@ -40,7 +40,7 @@ $query = Battle2::find()
   ])
   ->andWhere(['BETWEEN', 'battle2.end_at',
     $fest->queryBeginTime->format(DateTime::ATOM),
-    $fest->queryEndTime->format(DateTime::ATOM)
+    $fest->queryEndTime->format(DateTime::ATOM),
   ])
   ->orderBy([
     'battle2.end_at' => SORT_ASC,

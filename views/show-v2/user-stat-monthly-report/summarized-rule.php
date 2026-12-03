@@ -26,14 +26,14 @@ if (!$maps) {
   echo Html::tag(
     'div',
     Html::encode(Yii::t('app', 'No Data')),
-    ['class' => 'text-muted']
+    ['class' => 'text-muted'],
   ) . "\n";
   return;
 }
 
 usort($maps, static fn ($a, $b) => ($b['wins'] / $b['battles']) <=> ($a['wins'] / $a['battles'])
   ?: $b['battles'] <=> $a['battles']
-  ?: strcmp($a['name'], $b['name'])
+  ?: strcmp($a['name'], $b['name']),
 );
 
 ?>

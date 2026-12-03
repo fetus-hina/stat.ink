@@ -40,7 +40,7 @@ $this->title = sprintf('%s | %s', Yii::$app->name, $title);
         'screen_name' => $model->user->screen_name,
         'id' => $model->id,
       ],
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ) . "\n" ?>
   </p>
   <div class="panel panel-default">
@@ -78,7 +78,7 @@ $this->title = sprintf('%s | %s', Yii::$app->name, $title);
         ?>
         <?= Html::submitButton(
           Html::encode(Yii::t('app', 'Delete')),
-          ['class' => 'btn btn-danger btn-block']
+          ['class' => 'btn btn-danger btn-block'],
         ) . "\n" ?>
       <?php ActiveForm::end(); echo "\n"; ?>
     </div>

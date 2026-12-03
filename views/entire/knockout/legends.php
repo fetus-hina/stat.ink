@@ -38,15 +38,15 @@ $this->registerJs('$(".legend-bg").each(function(){$(this).css("background-color
             'color' => $color,
           ],
        ]),
-       Html::encode($text)
-      )
+       Html::encode($text),
+      ),
     ),
     array_keys($list),
-    array_values($list)
+    array_values($list),
   )),
   ['style' => [
     'display' => 'inline-block',
     'border' => '2px solid #ddd',
     'padding' => '2px 5px',
-  ]]
+  ]],
 ) ?>

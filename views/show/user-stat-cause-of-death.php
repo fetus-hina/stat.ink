@@ -72,12 +72,12 @@ $total = array_sum(array_map(static fn (DeathCount $row): int => $row->count, $l
                     'screen_name' => $user->screen_name,
                     'filter' => $filter->attributes,
                     'group' => ['level' => $key],
-                  ]
+                  ],
                 ),
                 [
                   'class' => ($key == $_selected) ? 'active' : '',
                   'role' => 'presentation',
-                ]
+                ],
               ),
               array_keys($_groups),
               array_values($_groups),
@@ -114,10 +114,10 @@ $total = array_sum(array_map(static fn (DeathCount $row): int => $row->count, $l
                 Yii::t('app', '{nFormatted} {n, plural, =1{time} other{times}}', [
                   'n' => $row->count,
                   'nFormatted' => Yii::$app->formatter->asInteger($row->count),
-                ])
+                ]),
               ) ?></td>
               <td class="text-right"><?= Html::encode(
-                $total > 0 ? Yii::$app->formatter->asPercent($row->count / $total, 3) : ''
+                $total > 0 ? Yii::$app->formatter->asPercent($row->count / $total, 3) : '',
               ) ?></td>
             </tr>
 <?php } ?>

@@ -74,7 +74,7 @@ $icon = Spl2WeaponAsset::register($this);
         Html::encode(Yii::t('app-api-info', 'JSON format')),
       ]),
       ['api-v2/weapon'],
-      ['class' => 'label label-default']
+      ['class' => 'label label-default'],
     ) ."\n" ?>
     <?= Html::a(
       implode(' ', [
@@ -82,7 +82,7 @@ $icon = Spl2WeaponAsset::register($this);
         Html::encode(Yii::t('app-api-info', 'CSV format')),
       ]),
       ['api-v2/weapon', 'format' => 'csv'],
-      ['class' => 'label label-default']
+      ['class' => 'label label-default'],
     ) ."\n" ?>
   </p>
   <div class="table-responsive table-responsive-force">
@@ -162,7 +162,7 @@ $icon = Spl2WeaponAsset::register($this);
               'class' => [
                 'text-right',
               ],
-            ]
+            ],
           ) . "\n" ?>
           <td><?= Html::img($icon->getIconUrl($weapon['key']), [
             'style' => [
@@ -193,7 +193,7 @@ $icon = Spl2WeaponAsset::register($this);
               ]),
               Html::encode($weapon['sub']),
             ]),
-            ['data-sort-value' => $weapon['sub']]
+            ['data-sort-value' => $weapon['sub']],
           ) . "\n" ?>
           <?= Html::tag(
             'td',
@@ -205,7 +205,7 @@ $icon = Spl2WeaponAsset::register($this);
               ]),
               Html::encode($weapon['special']),
             ]),
-            ['data-sort-value' => $weapon['special']]
+            ['data-sort-value' => $weapon['special']],
           ) . "\n" ?>
           <td data-sort-value="<?= Html::encode($weapon['mainReference']) ?>"><?= implode(' ', [
             Html::img($icon->getIconUrl($weapon['mainReferenceKey']), [

@@ -99,7 +99,7 @@ SortableTableAsset::register($this);
               );
               return Html::a(
                 Html::encode(Yii::$app->formatter->asInteger($row->battles)),
-                $params
+                $params,
               );
             },
             'contentOptions' => static fn (WeaponRow $row): array => [

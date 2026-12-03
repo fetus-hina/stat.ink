@@ -41,7 +41,7 @@ $gears = [
         <th scope="row"><?= Html::encode(Yii::t('app-battle', 'Gear')) ?></th>
         <?= implode('', array_map(
           static fn (?GearConfiguration2 $gear): string => Html::tag('td', Html::encode(Yii::t('app-gear2', $gear->gear->name ?? '?'))),
-          $gears
+          $gears,
         )) . "\n" ?>
       </tr>
 <?php } ?>
@@ -53,9 +53,9 @@ $gears = [
             $this->render('_battle_gear_ability', [
               'ability' => $gear->primaryAbility ?? null,
               'lockedIfNull' => false,
-            ])
+            ]),
           ),
-          $gears
+          $gears,
         )) . "\n" ?>
       </tr>
       <tr>
@@ -70,11 +70,11 @@ $gears = [
                 'ability' => $gear->secondaries[$i]->ability ?? null,
                 'lockedIfNull' => count($gear->secondaries ?? []) >= $i,
               ]),
-              range(0, 2)
+              range(0, 2),
             )),
-            ['class' => 'sub-ability']
+            ['class' => 'sub-ability'],
           ),
-          $gears
+          $gears,
         )) . "\n" ?>
       </tr>
     </tbody>

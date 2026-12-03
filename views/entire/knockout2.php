@@ -211,11 +211,11 @@ $this->registerCss(Html::renderCss([
                 'Avg. game in {time}',
                 [
                   'time' => sprintf('%d:%02d', floor($_t / 60), $_t % 60),
-                ]
+                ],
               )),
               [
                 'class' => 'text-center small m-0',
-              ]
+              ],
             ) . "\n" ?>
 <?php } ?>
 <?php $_t = (int)round((float)($_data['avg_knockout_time'] ?? 300)); ?>
@@ -227,11 +227,11 @@ $this->registerCss(Html::renderCss([
                 'Avg. K.O. in {time}',
                 [
                   'time' => sprintf('%d:%02d', floor($_t / 60), $_t % 60),
-                ]
+                ],
               )),
               [
                 'class' => 'text-center small m-0',
-              ]
+              ],
             ) . "\n" ?>
 <?php } ?>
 <?php } ?>

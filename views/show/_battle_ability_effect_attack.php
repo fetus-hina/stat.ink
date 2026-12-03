@@ -67,13 +67,13 @@ $f = Yii::$app->formatter;
         <?= Html::tag(
           'td',
           Html::encode($f->asDecimal($damageCap, 1)),
-          ['class' => 'text-right auto-tooltip success', 'title' => $f->asDecimal($damage), 'style' => 'font-style:italic']
+          ['class' => 'text-right auto-tooltip success', 'title' => $f->asDecimal($damage), 'style' => 'font-style:italic'],
         ) . "\n" ?>
 <?php else: ?>
         <?= Html::tag(
           'td',
           Html::encode($f->asDecimal($damage, 1)),
-          ['class' => ($hit2kill > $baseHit2Kill) ? 'text-right danger' : 'text-right']
+          ['class' => ($hit2kill > $baseHit2Kill) ? 'text-right danger' : 'text-right'],
         ) . "\n" ?>
 <?php endif ?>
 <?php endforeach ?>
@@ -108,13 +108,13 @@ $f = Yii::$app->formatter;
         <?= Html::tag(
           'td',
           Html::encode($f->asDecimal($damageCap, 1)),
-          ['class' => 'text-right auto-tooltip success', 'title' => $f->asDecimal($damage), 'style' => 'font-style:italic']
+          ['class' => 'text-right auto-tooltip success', 'title' => $f->asDecimal($damage), 'style' => 'font-style:italic'],
         ) . "\n" ?>
 <?php else: ?>
         <?= Html::tag(
           'td',
           Html::encode($f->asDecimal($damage, 1)),
-          ['class' => ($hit2kill > $baseHit2Kill) ? 'text-right danger' : 'text-right']
+          ['class' => ($hit2kill > $baseHit2Kill) ? 'text-right danger' : 'text-right'],
         ) . "\n" ?>
 <?php endif ?>
 <?php endforeach ?>

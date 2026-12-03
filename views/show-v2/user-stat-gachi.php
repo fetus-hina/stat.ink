@@ -53,7 +53,7 @@ UserStat2NawabariAsset::register($this);
       <ul class="nav nav-tabs">
         <li role="presentation"><?= Html::a(
           Html::encode(Yii::t('app-rule2', 'Turf War')),
-          ['show-v2/user-stat-nawabari', 'screen_name' => $user->screen_name]
+          ['show-v2/user-stat-nawabari', 'screen_name' => $user->screen_name],
         ) ?></li>
 <?php $_rules = [] ?>
 <?php foreach (Rule2::find()->where(['not', ['key' => 'nawabari']])->all() as $_rule) { ?>
@@ -65,12 +65,12 @@ UserStat2NawabariAsset::register($this);
           'li',
           Html::a(
             Html::encode($_n),
-            ['show-v2/user-stat-gachi', 'screen_name' => $user->screen_name, 'rule' => $_k]
+            ['show-v2/user-stat-gachi', 'screen_name' => $user->screen_name, 'rule' => $_k],
           ),
           [
             'role' => 'presentation',
             'class' => $_k === $rule->key ? 'active' : '',
-          ]
+          ],
         ) ?></li>
 <?php } ?>
       </ul>
@@ -213,9 +213,9 @@ foreach ($_query->batch(200) as $_i => $_rows) {
             : null,
         ];
       },
-      $_rows
+      $_rows,
     )),
-    '[]'
+    '[]',
   );
 }
 echo "]\n";

@@ -26,7 +26,7 @@ use yii\web\View;
   <?= Html::a(
     Icon::help(),
     'https://github.com/fetus-hina/stat.ink/wiki/Store-Your-Password',
-    ['rel' => 'external']
+    ['rel' => 'external'],
   ) . "\n" ?>
 </p>
 <?php $_ = ActiveForm::begin([
@@ -51,7 +51,7 @@ use yii\web\View;
         'app-user',
         'This should be a random string of at least {n} characters and should not be the same as any other site',
         ['n' => 10],
-      )
+      ),
     ) . "\n"
   ?>
   <?= $_->field($register, 'password_repeat')->passwordInput([
@@ -63,7 +63,7 @@ use yii\web\View;
   ]) . "\n" ?>
   <?= Html::submitButton(
     Html::encode(Yii::t('app-user', 'Register')),
-    ['class' => 'btn btn-primary btn-block']
+    ['class' => 'btn btn-primary btn-block'],
   ) . "\n" ?>
 <?php ActiveForm::end(); echo "\n" ?>
 <p class="text-center" style="margin-top:15px">

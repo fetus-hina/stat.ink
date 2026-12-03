@@ -52,7 +52,7 @@ $this->title = implode(' | ', [
 
         <?= Html::submitButton(
           Html::encode(Yii::t('app-user', 'Verify')),
-          ['class' => 'btn btn-lg btn-primary btn-block']
+          ['class' => 'btn btn-lg btn-primary btn-block'],
         ) . "\n" ?>
       <?php ActiveForm::end(); echo "\n" ?>
 
@@ -60,7 +60,7 @@ $this->title = implode(' | ', [
         <?= Html::a(
           Yii::t('app', 'Back'),
           ['profile'],
-          ['class' => 'btn btn-lg btn-default btn-block']
+          ['class' => 'btn btn-lg btn-default btn-block'],
         ) . "\n" ?>
       </div>
     </div>

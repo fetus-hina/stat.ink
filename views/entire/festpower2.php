@@ -118,22 +118,22 @@ function getWinPctChartData(int $diff, int $battles, int $wins): array
 $chartData = [
   'all_battles' => array_values(array_map(
     static fn (PowerDiffRow $row): array => [$row->diff, $row->battles],
-    $data
+    $data,
   )),
   'all_pct' => array_values(array_map(
     static fn (PowerDiffRow $row): array => getWinPctChartData(
       $row->diff,
       $row->battles,
-      $row->higher_wins
+      $row->higher_wins,
     ),
-    $data
+    $data,
   )),
   'normal_battles' => array_values(array_map(
     static fn (PowerDiffRow $row): array => [
       $row->diff,
       $row->battles - $row->mistake_battles,
     ],
-    $data
+    $data,
   )),
   'normal_pct' => array_values(array_map(
     static fn (PowerDiffRow $row): array => getWinPctChartData(
@@ -141,11 +141,11 @@ $chartData = [
       $row->battles - $row->mistake_battles,
       $row->higher_wins - $row->mistake_higher_wins,
     ),
-    $data
+    $data,
   )),
   'mistake_battles' => array_values(array_map(
     static fn (PowerDiffRow $row): array => [$row->diff, $row->mistake_battles],
-    $data
+    $data,
   )),
   'mistake_pct' => array_values(array_map(
     static fn (PowerDiffRow $row): array => getWinPctChartData(
@@ -153,7 +153,7 @@ $chartData = [
       $row->mistake_battles,
       $row->mistake_higher_wins,
     ),
-    $data
+    $data,
   )),
 ];
 ?>
@@ -174,7 +174,7 @@ $chartData = [
       [
         'url' => 'https://twitter.com/splatoonjp/status/998369650986569728',
         'date' => Yii::$app->formatter->asDate('2018-05-19', 'long'),
-      ]
+      ],
     ),
   ]) . "\n" ?>
   <table class="table table-bordered w-auto">
@@ -285,7 +285,7 @@ $chartData = [
         'value' => static fn (PowerDiffRow $row): ?string => winRateColumn(
           $row->diff,
           $row->battles,
-          $row->higher_wins
+          $row->higher_wins,
         ),
       ],
       [
@@ -312,7 +312,7 @@ $chartData = [
         'value' => static fn (PowerDiffRow $row): ?string => winRateColumn(
           $row->diff,
           $row->battles - $row->mistake_battles,
-          $row->higher_wins - $row->mistake_higher_wins
+          $row->higher_wins - $row->mistake_higher_wins,
         ),
       ],
       [
@@ -335,7 +335,7 @@ $chartData = [
         'value' => static fn (PowerDiffRow $row): ?string => winRateColumn(
           $row->diff,
           $row->mistake_battles,
-          $row->mistake_higher_wins
+          $row->mistake_higher_wins,
         ),
       ],
     ],

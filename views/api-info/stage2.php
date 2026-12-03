@@ -53,7 +53,7 @@ $fmt = Yii::$app->formatter;
         Html::encode(Yii::t('app-api-info', 'JSON format')),
       ]),
       ['api-v2/stage'],
-      ['class' => 'label label-default']
+      ['class' => 'label label-default'],
     ) ."\n" ?>
   </p>
   <div class="table-responsive table-responsive-force">
@@ -81,7 +81,7 @@ $fmt = Yii::$app->formatter;
           <?= Html::tag(
             'td',
             Html::encode(Yii::t('app-map2', $stage->name, [], $lang->lang)),
-            ['lang' => $lang->lang]
+            ['lang' => $lang->lang],
           ) . "\n" ?>
 <?php if ($i === 0): ?>
           <td><code><?= Html::encode($stage->key) ?></code></td>
@@ -92,14 +92,14 @@ $fmt = Yii::$app->formatter;
               : Html::tag('code', Html::encode((string)(int)$stage->splatnet)),
             ['data' => [
               'sort-value' => $stage->splatnet === null ? '-1' : (string)(int)$stage->splatnet,
-            ]]
+            ]],
           ) . "\n" ?>
           <?= Html::tag(
             'td',
             $stage->area === null ? '' : $fmt->asInteger($stage->area),
             ['data' => [
               'sort-value' => $stage->area === null ? -1 : (int)$stage->area,
-            ]]
+            ]],
           ) . "\n" ?>
           <?= Html::tag(
             'td',
@@ -108,11 +108,11 @@ $fmt = Yii::$app->formatter;
               : Html::tag(
                 'time',
                 Html::encode($fmt->asDateTime($stage->release_at)),
-                ['datetime' => gmdate(DateTime::ATOM, TypeHelper::int(strtotime($stage->release_at)))]
+                ['datetime' => gmdate(DateTime::ATOM, TypeHelper::int(strtotime($stage->release_at)))],
               ),
             ['data' => [
               'sort-value' => $stage->release_at === null ? -1 : strtotime($stage->release_at),
-            ]]
+            ]],
           ) . "\n" ?>
 <?php endif ?>
 <?php endforeach ?>

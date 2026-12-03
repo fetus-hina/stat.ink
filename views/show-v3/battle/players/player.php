@@ -94,7 +94,7 @@ if ($player->is_me) {
             vsprintf('+ %s', [
               $f->asInteger($player->assist),
             ]),
-            ['class' => 'text-muted']
+            ['class' => 'text-muted'],
           ),
         ]);
       } else {

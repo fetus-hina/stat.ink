@@ -144,7 +144,7 @@ $periods = ArrayHelper::sort(
       ],
     ],
     'tabContentOptions' => [
-      'class' => 'mt-3 tab-content'
+      'class' => 'mt-3 tab-content',
     ],
   ]) . "\n" ?>
   <?= Tabs::widget([
@@ -165,7 +165,7 @@ $periods = ArrayHelper::sort(
       ],
     ],
     'tabContentOptions' => [
-      'class' => 'mt-3 tab-content'
+      'class' => 'mt-3 tab-content',
     ],
   ]) . "\n" ?>
 <?php } elseif ($event->internal_id === 'TGVhZ3VlTWF0Y2hFdmVudC1QYWlyQ3Vw') { ?>

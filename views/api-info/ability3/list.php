@@ -55,7 +55,7 @@ TableResponsiveForceAsset::register($this);
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php } ?>
       </tr>

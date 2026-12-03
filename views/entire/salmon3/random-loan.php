@@ -144,7 +144,7 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
           DateTimeHelper::formatYMDH(),
         ),
       ]),
-    )
+    ),
   ) . "\n" ?>
   <?= Html::tag(
     'ul',

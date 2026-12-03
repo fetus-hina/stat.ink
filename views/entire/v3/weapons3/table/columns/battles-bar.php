@@ -25,7 +25,7 @@ return [
   'format' => 'raw',
   'headerOptions' => [
     'data-sort' => 'int',
-    'data-sort-default' => 'desc'
+    'data-sort-default' => 'desc',
   ],
   'label' => Yii::t('app-entire', 'Use %'),
   'value' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string => Progress::widget([
