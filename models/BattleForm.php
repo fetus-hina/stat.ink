@@ -12,6 +12,7 @@ use Yii;
 use app\components\validators\IdnToPunycodeFilterValidator;
 use yii\base\Model;
 
+use function is_scalar;
 use function preg_last_error_msg;
 use function preg_replace;
 use function trim;
@@ -51,7 +52,12 @@ class BattleForm extends Model
     {
         return [
             [['lobby_id', 'rule_id', 'map_id', 'weapon_id', 'link_url', 'note', 'private_note'], 'filter',
-                'filter' => function ($value) {
+                'filter' => static function (mixed $value): mixed {
+                    // The values other than scalars (an array, for example) are left to the validators
+                    if (!is_scalar($value) && $value !== null) {
+                        return $value;
+                    }
+
                     $value = trim((string)$value);
                     return $value === '' ? null : $value;
                 },
@@ -75,7 +81,12 @@ class BattleForm extends Model
             [['link_url'], 'url', 'enableIDN' => true],
             [['link_url'], IdnToPunycodeFilterValidator::class],
             [['note', 'private_note'], 'string'],
-            [['link_url', 'note', 'private_note'], 'filter', 'filter' => function ($value) {
+            [['link_url', 'note', 'private_note'], 'filter', 'filter' => static function (mixed $value): mixed {
+                // The values other than scalars are left as they are, which the validators above reject
+                if (!is_scalar($value) && $value !== null) {
+                    return $value;
+                }
+
                 $value = (string)$value;
                 $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                     ?? throw new RuntimeException(preg_last_error_msg());

@@ -10,6 +10,7 @@ namespace app\models;
 use Yii;
 use yii\base\Model;
 
+use function is_scalar;
 use function trim;
 
 use const SORT_ASC;
@@ -76,7 +77,12 @@ class ProfileForm extends Model
     {
         return [
             [['name', 'nnid', 'twitter', 'ikanakama', 'ikanakama2', 'env'], 'filter',
-                'filter' => function ($value) {
+                'filter' => static function (mixed $value): mixed {
+                    // The values other than scalars (an array, for example) are left to the validators
+                    if (!is_scalar($value) && $value !== null) {
+                        return $value;
+                    }
+
                     $value = trim((string)$value);
                     return $value === '' ? null : $value;
                 },

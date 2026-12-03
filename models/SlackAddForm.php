@@ -47,7 +47,10 @@ final class SlackAddForm extends Model
         return [
             [['webhook_url', 'language_id'], 'required'],
             [['username', 'icon', 'channel'], 'filter',
-                'filter' => fn ($v) => trim($v) === '' ? null : trim($v),
+                // The values other than strings (null included) are left to the validators
+                'filter' => static fn (mixed $v): mixed => is_string($v)
+                    ? (trim($v) === '' ? null : trim($v))
+                    : $v,
             ],
             [['webhook_url'], 'url'],
             [['webhook_url'], 'validateWebhookUrl'],

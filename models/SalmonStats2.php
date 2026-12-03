@@ -13,6 +13,7 @@ use DateTime;
 use Yii;
 use app\components\behaviors\TimestampBehavior;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\helpers\Html;
@@ -66,12 +67,9 @@ class SalmonStats2 extends ActiveRecord
         return [
             [['user_id', 'as_of'], 'required'],
             [['as_of'], 'filter',
-                'filter' => function ($value) {
-                    if (filter_var($value, FILTER_VALIDATE_INT) !== false) {
-                        return gmdate(DateTime::ATOM, (int)$value);
-                    }
-
-                    return $value;
+                'filter' => static function (mixed $value): mixed {
+                    $unixTime = filter_var($value, FILTER_VALIDATE_INT);
+                    return $unixTime !== false ? gmdate(DateTime::ATOM, $unixTime) : $value;
                 },
             ],
             [['user_id'], 'integer'],
@@ -110,19 +108,19 @@ class SalmonStats2 extends ActiveRecord
      */
     public function toJsonArray(): array
     {
-        $int = function ($value): ?int {
+        $int = static function (mixed $value): ?int {
             if ($value === null || $value === '') {
                 return null;
             }
             $value = filter_var($value, FILTER_VALIDATE_INT);
-            return $value === false ? null : (int)$value;
+            return $value === false ? null : $value;
         };
 
-        $timestamp = function ($value): ?array {
+        $timestamp = static function (mixed $value): ?array {
             if ($value === null || $value === '') {
                 return null;
             }
-            $value = strtotime((string)$value);
+            $value = strtotime(TypeHelper::stringOrEmpty($value));
             if ($value === false) {
                 return null;
             }

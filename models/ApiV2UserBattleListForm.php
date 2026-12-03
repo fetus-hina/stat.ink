@@ -48,10 +48,10 @@ final class ApiV2UserBattleListForm extends Model
                 ],
             ],
             [['count'], 'integer', 'min' => 1, 'max' => 50,
-                'when' => fn ($model): bool => $model->only !== 'splatnet_number',
+                'when' => static fn (self $model): bool => $model->only !== 'splatnet_number',
             ],
             [['count'], 'integer', 'min' => 1, 'max' => 1000,
-                'when' => fn ($model): bool => $model->only === 'splatnet_number',
+                'when' => static fn (self $model): bool => $model->only === 'splatnet_number',
             ],
         ];
     }

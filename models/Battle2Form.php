@@ -16,6 +16,7 @@ use yii\base\Model;
 use function array_keys;
 use function array_merge;
 use function is_bool;
+use function is_scalar;
 use function preg_last_error_msg;
 use function preg_match;
 use function preg_replace;
@@ -131,7 +132,12 @@ class Battle2Form extends Model
                 'targetClass' => Rank2::class,
                 'targetAttribute' => 'id',
             ],
-            [['link_url', 'note', 'private_note'], 'filter', 'filter' => function ($value) {
+            [['link_url', 'note', 'private_note'], 'filter', 'filter' => static function (mixed $value): mixed {
+                // The values other than scalars are left as they are, which the validators above reject
+                if (!is_scalar($value) && $value !== null) {
+                    return $value;
+                }
+
                 $value = (string)$value;
                 $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                     ?? throw new RuntimeException(preg_last_error_msg());
