@@ -62,6 +62,9 @@ class BattleForm extends Model
                     return $value === '' ? null : $value;
                 },
             ],
+            // Checked before the exist validators, which pass the value to the database as it is.
+            // The IDs are INTEGER columns.
+            [['lobby_id', 'rule_id', 'map_id', 'weapon_id'], 'integer', 'min' => 1, 'max' => 0x7fffffff],
             [['lobby_id'], 'exist',
                 'targetClass' => Lobby::class,
                 'targetAttribute' => 'id',

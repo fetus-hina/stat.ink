@@ -100,10 +100,11 @@ class Battle2Form extends Model
     public function rules()
     {
         return [
-            [['lobby_id', 'mode_id', 'rule_id', 'map_id', 'weapon_id'], 'integer'],
+            // The IDs are INTEGER columns, out of which the exist validators make a database error
+            [['lobby_id', 'mode_id', 'rule_id', 'map_id', 'weapon_id'], 'integer', 'min' => 1, 'max' => 0x7fffffff],
             [['kill', 'death', 'kill_or_assist', 'special'], 'integer', 'min' => 0, 'max' => 99],
             [['my_point'], 'integer', 'min' => 0],
-            [['rank_id', 'rank_after_id'], 'integer'],
+            [['rank_id', 'rank_after_id'], 'integer', 'min' => 1, 'max' => 0x7fffffff],
             [['result'], 'in', 'range' => ['win', 'lose']],
             [['link_url'], 'url', 'enableIDN' => true],
             [['link_url'], IdnToPunycodeFilterValidator::class],
