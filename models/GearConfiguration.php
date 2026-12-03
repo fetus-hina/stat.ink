@@ -21,10 +21,10 @@ use function rtrim;
 /**
  * This is the model class for table "gear_configuration".
  *
- * @property integer $id
+ * @property int $id
  * @property string $finger_print
- * @property integer|null $gear_id
- * @property integer|null $primary_ability_id
+ * @property int|null $gear_id
+ * @property int|null $primary_ability_id
  *
  * @property Ability|null $primaryAbility
  * @property Gear|null $gear

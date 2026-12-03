@@ -16,9 +16,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "rule3_alias".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
- * @property integer $rule_id
+ * @property int $rule_id
  *
  * @property Rule3 $rule
  */

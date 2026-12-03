@@ -76,109 +76,109 @@ use const SORT_STRING;
 /**
  * This is the model class for table "battle2".
  *
- * @property integer $id
- * @property integer $user_id
- * @property integer|null $lobby_id
- * @property integer|null $mode_id
- * @property integer|null $rule_id
- * @property integer|null $map_id
- * @property integer|null $weapon_id
- * @property boolean|null $is_win
- * @property boolean|null $is_knockout
- * @property integer|null $level
- * @property integer|null $level_after
- * @property integer|null $rank_id
- * @property integer|null $rank_exp
- * @property integer|null $rank_after_id
- * @property integer|null $rank_after_exp
- * @property integer|null $rank_in_team
- * @property integer|null $kill
- * @property integer|null $death
+ * @property int $id
+ * @property int $user_id
+ * @property int|null $lobby_id
+ * @property int|null $mode_id
+ * @property int|null $rule_id
+ * @property int|null $map_id
+ * @property int|null $weapon_id
+ * @property bool|null $is_win
+ * @property bool|null $is_knockout
+ * @property int|null $level
+ * @property int|null $level_after
+ * @property int|null $rank_id
+ * @property int|null $rank_exp
+ * @property int|null $rank_after_id
+ * @property int|null $rank_after_exp
+ * @property int|null $rank_in_team
+ * @property int|null $kill
+ * @property int|null $death
  * @property numeric-string|null $kill_ratio
  * @property numeric-string|null $kill_rate
- * @property integer|null $max_kill_combo
- * @property integer|null $max_kill_streak
- * @property integer|null $my_point
- * @property integer|null $my_team_point
- * @property integer|null $his_team_point
+ * @property int|null $max_kill_combo
+ * @property int|null $max_kill_streak
+ * @property int|null $my_point
+ * @property int|null $my_team_point
+ * @property int|null $his_team_point
  * @property-read numeric-string|null $my_team_percent
  * @property-write float|string|null $my_team_percent
  * @property-read numeric-string|null $his_team_percent
  * @property-write float|string|null $his_team_percent
- * @property integer|null $my_team_count
- * @property integer|null $his_team_count
- * @property integer|null $my_team_color_hue
- * @property integer|null $his_team_color_hue
+ * @property int|null $my_team_count
+ * @property int|null $his_team_count
+ * @property int|null $my_team_color_hue
+ * @property int|null $his_team_color_hue
  * @property string|null $my_team_color_rgb
  * @property string|null $his_team_color_rgb
- * @property integer|null $cash
- * @property integer|null $cash_after
+ * @property int|null $cash
+ * @property int|null $cash_after
  * @property string|null $note
  * @property string|null $private_note
  * @property string|null $link_url
- * @property integer|null $period
- * @property integer|null $version_id
- * @property integer|null $bonus_id
- * @property integer|null $env_id
+ * @property int|null $period
+ * @property int|null $version_id
+ * @property int|null $bonus_id
+ * @property int|null $env_id
  * @property string $client_uuid
  * @property-read array<string, mixed>|string|null $ua_variables
  * @property-write array<string, mixed>|string|null $ua_variables
  * @property string|null $ua_custom
- * @property integer|null $agent_game_version_id
+ * @property int|null $agent_game_version_id
  * @property string|null $agent_game_version_date
- * @property integer|null $agent_id
- * @property boolean $is_automated
- * @property boolean $use_for_entire
+ * @property int|null $agent_id
+ * @property bool $is_automated
+ * @property bool $use_for_entire
  * @property string|null $remote_addr
- * @property integer|null $remote_port
+ * @property int|null $remote_port
  * @property string|null $start_at
  * @property string|null $end_at
  * @property string $created_at
  * @property string $updated_at
- * @property integer|null $kill_or_assist
- * @property integer|null $special
- * @property integer|null $gender_id
- * @property integer|null $fest_title_id
- * @property integer|null $fest_exp
- * @property integer|null $fest_title_after_id
- * @property integer|null $fest_exp_after
- * @property integer|null $splatnet_number
+ * @property int|null $kill_or_assist
+ * @property int|null $special
+ * @property int|null $gender_id
+ * @property int|null $fest_title_id
+ * @property int|null $fest_exp
+ * @property int|null $fest_title_after_id
+ * @property int|null $fest_exp_after
+ * @property int|null $splatnet_number
  * @property string|null $my_team_id
  * @property string|null $his_team_id
- * @property integer|null $estimate_gachi_power
+ * @property int|null $estimate_gachi_power
  * @property-read numeric-string|null $league_point
  * @property-write float|string|null $league_point
- * @property integer|null $my_team_estimate_league_point
- * @property integer|null $his_team_estimate_league_point
+ * @property int|null $my_team_estimate_league_point
+ * @property int|null $his_team_estimate_league_point
  * @property-read numeric-string|null $fest_power
  * @property-write float|string|null $fest_power
- * @property integer|null $my_team_estimate_fest_power
- * @property integer|null $his_team_estimate_fest_power
- * @property integer|null $headgear_id
- * @property integer|null $clothing_id
- * @property integer|null $shoes_id
- * @property integer|null $star_rank
- * @property integer|null $my_team_fest_theme_id
- * @property integer|null $his_team_fest_theme_id
+ * @property int|null $my_team_estimate_fest_power
+ * @property int|null $his_team_estimate_fest_power
+ * @property int|null $headgear_id
+ * @property int|null $clothing_id
+ * @property int|null $shoes_id
+ * @property int|null $star_rank
+ * @property int|null $my_team_fest_theme_id
+ * @property int|null $his_team_fest_theme_id
  * @property-read numeric-string|null $x_power
  * @property-write float|string|null $x_power
  * @property-read numeric-string|null $x_power_after
  * @property-write float|string|null $x_power_after
- * @property integer|null $estimate_x_power
- * @property integer|null $species_id
- * @property integer|null $special_battle_id
- * @property integer|null $my_team_nickname_id
- * @property integer|null $his_team_nickname_id
- * @property integer|null $clout
- * @property integer|null $total_clout
- * @property integer|null $total_clout_after
+ * @property int|null $estimate_x_power
+ * @property int|null $species_id
+ * @property int|null $special_battle_id
+ * @property int|null $my_team_nickname_id
+ * @property int|null $his_team_nickname_id
+ * @property int|null $clout
+ * @property int|null $total_clout
+ * @property int|null $total_clout_after
  * @property-read numeric-string|null $synergy_bonus
  * @property-write float|string|null $synergy_bonus
- * @property integer|null $my_team_win_streak
- * @property integer|null $his_team_win_streak
+ * @property int|null $my_team_win_streak
+ * @property int|null $his_team_win_streak
  * @property-read numeric-string|null $freshness
  * @property-write float|string|null $freshness
- * @property boolean $has_disconnect
+ * @property bool $has_disconnect
  *
  * @property Agent|null $agent
  * @property SplatoonVersion2|null $agentGameVersion

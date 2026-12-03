@@ -16,10 +16,10 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_x_power_distrib_histogram3".
  *
- * @property integer $season_id
- * @property integer $rule_id
- * @property integer $class_value
- * @property integer $users
+ * @property int $season_id
+ * @property int $rule_id
+ * @property int $class_value
+ * @property int $users
  *
  * @property Rule3 $rule
  * @property Season3 $season

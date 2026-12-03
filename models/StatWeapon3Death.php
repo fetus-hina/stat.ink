@@ -16,13 +16,13 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_weapon3_death".
  *
- * @property integer $season_id
- * @property integer $lobby_id
- * @property integer $rule_id
- * @property integer $weapon_id
- * @property integer $death
- * @property integer $battles
- * @property integer $wins
+ * @property int $season_id
+ * @property int $lobby_id
+ * @property int $rule_id
+ * @property int $weapon_id
+ * @property int $death
+ * @property int $battles
+ * @property int $wins
  *
  * @property Lobby3 $lobby
  * @property Rule3 $rule

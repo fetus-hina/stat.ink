@@ -16,9 +16,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "schedule_map3".
  *
- * @property integer $id
- * @property integer $schedule_id
- * @property integer|null $map_id
+ * @property int $id
+ * @property int $schedule_id
+ * @property int|null $map_id
  *
  * @property Map3|null $map
  * @property Schedule3 $schedule

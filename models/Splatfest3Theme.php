@@ -16,7 +16,7 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "splatfest3_theme".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  *
  * @property Battle3[] $battle3s

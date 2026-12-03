@@ -16,10 +16,10 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "schedule3".
  *
- * @property integer $id
- * @property integer $period
- * @property integer $lobby_id
- * @property integer $rule_id
+ * @property int $id
+ * @property int $period
+ * @property int $lobby_id
+ * @property int $rule_id
  *
  * @property Lobby3 $lobby
  * @property Rule3 $rule

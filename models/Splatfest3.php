@@ -17,7 +17,7 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "splatfest3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  * @property-read string $start_at

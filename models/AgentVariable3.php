@@ -16,7 +16,7 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "agent_variable3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $value
  *

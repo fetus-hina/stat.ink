@@ -22,8 +22,8 @@ use const SORT_ASC;
 /**
  * This is the model class for table "salmon_schedule2".
  *
- * @property integer $id
- * @property integer $map_id
+ * @property int $id
+ * @property int $map_id
  * @property string $start_at
  * @property string $end_at
  *

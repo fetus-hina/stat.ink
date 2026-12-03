@@ -28,7 +28,7 @@ use function json_validate;
 /**
  * This is the model class for table "battle2_splatnet".
  *
- * @property integer $id
+ * @property int $id
  * @property-read array<string, mixed>|object $json
  * @property-write array<string, mixed>|object|string $json
  *

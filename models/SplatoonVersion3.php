@@ -16,9 +16,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "splatoon_version3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $tag
- * @property integer $group_id
+ * @property int $group_id
  * @property string $name
  * @property string $release_at
  *

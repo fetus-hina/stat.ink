@@ -16,9 +16,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "event3_stats_power_histogram".
  *
- * @property integer $schedule_id
- * @property integer $class_value
- * @property integer $battles
+ * @property int $schedule_id
+ * @property int $class_value
+ * @property int $battles
  *
  * @property EventSchedule3 $schedule
  */

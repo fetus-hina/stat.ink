@@ -32,13 +32,13 @@ use function substr;
 /**
  * This is the model class for table "map2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  * @property string $short_name
- * @property integer|null $area
+ * @property int|null $area
  * @property string|null $release_at
- * @property integer|null $splatnet
+ * @property int|null $splatnet
  */
 class Map2 extends ActiveRecord
 {

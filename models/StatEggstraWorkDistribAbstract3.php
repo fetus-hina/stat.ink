@@ -16,17 +16,17 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_eggstra_work_distrib_abstract3".
  *
- * @property integer $schedule_id
- * @property integer $users
- * @property double $average
- * @property double|null $stddev
- * @property integer|null $min
- * @property integer|null $q1
- * @property integer|null $median
- * @property integer|null $q3
- * @property integer|null $max
- * @property integer|null $top_5_pct
- * @property integer|null $top_20_pct
+ * @property int $schedule_id
+ * @property int $users
+ * @property float $average
+ * @property float|null $stddev
+ * @property int|null $min
+ * @property int|null $q1
+ * @property int|null $median
+ * @property int|null $q3
+ * @property int|null $max
+ * @property int|null $top_5_pct
+ * @property int|null $top_20_pct
  *
  * @property SalmonSchedule3 $schedule
  */

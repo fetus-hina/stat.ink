@@ -15,7 +15,7 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "rank_group".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *

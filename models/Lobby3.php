@@ -16,11 +16,11 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "lobby3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer $rank
- * @property integer $group_id
+ * @property int $rank
+ * @property int $group_id
  * @property string $short_name
  *
  * @property Battle3[] $battle3s

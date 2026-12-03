@@ -16,12 +16,12 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "knockout3_histogram".
  *
- * @property integer $id
- * @property integer $season_id
- * @property integer $rule_id
- * @property integer|null $map_id
- * @property integer $class_value
- * @property integer $count
+ * @property int $id
+ * @property int $season_id
+ * @property int $rule_id
+ * @property int|null $map_id
+ * @property int $class_value
+ * @property int $count
  *
  * @property Map3|null $map
  * @property Rule3 $rule

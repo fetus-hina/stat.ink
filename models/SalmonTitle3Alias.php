@@ -16,9 +16,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "salmon_title3_alias".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
- * @property integer $title_id
+ * @property int $title_id
  *
  * @property SalmonTitle3 $title
  */

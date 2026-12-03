@@ -30,14 +30,14 @@ use function vsprintf;
 /**
  * This is the model class for table "slack".
  *
- * @property integer $id
- * @property integer $user_id
- * @property integer $language_id
+ * @property int $id
+ * @property int $user_id
+ * @property int $language_id
  * @property string $webhook_url
  * @property string|null $username
  * @property string|null $icon
  * @property string|null $channel
- * @property boolean $suspended
+ * @property bool $suspended
  * @property-read string $created_at
  * @property-write string|ExpressionInterface $created_at
  * @property-read string $updated_at

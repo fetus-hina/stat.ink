@@ -16,28 +16,28 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "battle_player3".
  *
- * @property integer $id
- * @property integer $battle_id
- * @property boolean $is_our_team
- * @property boolean $is_me
- * @property integer|null $rank_in_team
+ * @property int $id
+ * @property int $battle_id
+ * @property bool $is_our_team
+ * @property bool $is_me
+ * @property int|null $rank_in_team
  * @property string|null $name
- * @property integer|null $weapon_id
- * @property integer|null $inked
- * @property integer|null $kill
- * @property integer|null $assist
- * @property integer|null $kill_or_assist
- * @property integer|null $death
- * @property integer|null $special
- * @property boolean|null $is_disconnected
- * @property integer|null $splashtag_title_id
+ * @property int|null $weapon_id
+ * @property int|null $inked
+ * @property int|null $kill
+ * @property int|null $assist
+ * @property int|null $kill_or_assist
+ * @property int|null $death
+ * @property int|null $special
+ * @property bool|null $is_disconnected
+ * @property int|null $splashtag_title_id
  * @property string|null $number
- * @property integer|null $headgear_id
- * @property integer|null $clothing_id
- * @property integer|null $shoes_id
- * @property boolean|null $is_crowned
- * @property integer|null $species_id
- * @property integer|null $crown_id
+ * @property int|null $headgear_id
+ * @property int|null $clothing_id
+ * @property int|null $shoes_id
+ * @property bool|null $is_crowned
+ * @property int|null $species_id
+ * @property int|null $crown_id
  *
  * @property Ability3[] $abilities
  * @property Battle3 $battle

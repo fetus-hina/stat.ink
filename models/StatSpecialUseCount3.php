@@ -16,12 +16,12 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_special_use_count3".
  *
- * @property integer $season_id
- * @property integer $special_id
- * @property integer $rule_id
- * @property integer $use_count
- * @property integer $sample_size
- * @property integer $win
+ * @property int $season_id
+ * @property int $special_id
+ * @property int $rule_id
+ * @property int $use_count
+ * @property int $sample_size
+ * @property int $win
  *
  * @property Rule3 $rule
  * @property Season3 $season

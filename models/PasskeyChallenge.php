@@ -31,7 +31,7 @@ use function vsprintf;
  *
  * @property string $token
  * @property string $purpose
- * @property integer|null $user_id
+ * @property int|null $user_id
  * @property string $challenge
  * @property array<string, mixed>|null $payload
  * @property-read string $expires_at

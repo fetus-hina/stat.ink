@@ -16,8 +16,8 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "ostatus_pubsubhubbub".
  *
- * @property integer $id
- * @property integer $topic
+ * @property int $id
+ * @property int $topic
  * @property string $callback
  * @property string|null $lease_until
  * @property string|null $secret

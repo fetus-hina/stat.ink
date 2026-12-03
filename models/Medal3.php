@@ -16,9 +16,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "medal3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
- * @property integer|null $canonical_id
+ * @property int|null $canonical_id
  *
  * @property BattleMedal3[] $battleMedal3s
  * @property Battle3[] $battles

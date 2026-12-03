@@ -16,9 +16,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "mainweapon3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
- * @property integer $type_id
+ * @property int $type_id
  * @property string $name
  * @property numeric-string|null $matching_range
  *

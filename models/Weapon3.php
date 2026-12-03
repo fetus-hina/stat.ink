@@ -17,12 +17,12 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "weapon3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
- * @property integer $mainweapon_id
- * @property integer|null $subweapon_id
- * @property integer|null $special_id
- * @property integer $canonical_id
+ * @property int $mainweapon_id
+ * @property int|null $subweapon_id
+ * @property int|null $special_id
+ * @property int $canonical_id
  * @property string $name
  * @property-read string $release_at
  * @property-write string|ExpressionInterface $release_at

@@ -19,7 +19,7 @@ use function headers_sent;
 /**
  * This is the model class for table "login_with_discord".
  *
- * @property integer $user_id
+ * @property int $user_id
  * @property string $discord_id
  * @property string|null $email
  * @property string $name

@@ -16,11 +16,11 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "x_matching_group3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  * @property string $short_name
  * @property string $color
- * @property integer $rank
+ * @property int $rank
  *
  * @property XMatchingGroupWeapon3[] $xMatchingGroupWeapon3s
  */

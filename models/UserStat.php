@@ -23,29 +23,29 @@ use function sprintf;
 /**
  * This is the model class for table "user_stat".
  *
- * @property integer $user_id
- * @property integer $battle_count
+ * @property int $user_id
+ * @property int $battle_count
  * @property numeric-string|null $wp
  * @property numeric-string|null $wp_short
- * @property integer $total_kill
- * @property integer $total_death
- * @property integer $nawabari_count
+ * @property int $total_kill
+ * @property int $total_death
+ * @property int $nawabari_count
  * @property numeric-string|null $nawabari_wp
- * @property integer $nawabari_kill
- * @property integer $nawabari_death
- * @property integer $gachi_count
+ * @property int $nawabari_kill
+ * @property int $nawabari_death
+ * @property int $gachi_count
  * @property numeric-string|null $gachi_wp
- * @property integer $gachi_kill
- * @property integer $gachi_death
- * @property integer $total_kd_battle_count
- * @property integer $nawabari_inked
- * @property integer $nawabari_inked_max
- * @property integer $nawabari_inked_battle
- * @property integer $gachi_kd_battle
- * @property integer $gachi_kill2
- * @property integer $gachi_death2
- * @property integer $gachi_total_time
- * @property integer $gachi_rank_peak
+ * @property int $gachi_kill
+ * @property int $gachi_death
+ * @property int $total_kd_battle_count
+ * @property int $nawabari_inked
+ * @property int $nawabari_inked_max
+ * @property int $nawabari_inked_battle
+ * @property int $gachi_kd_battle
+ * @property int $gachi_kill2
+ * @property int $gachi_death2
+ * @property int $gachi_total_time
+ * @property int $gachi_rank_peak
  *
  * @property User $user
  */

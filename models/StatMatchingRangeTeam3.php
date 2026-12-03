@@ -18,13 +18,13 @@ use yii\db\ActiveRecord;
  *
  * Distribution of the team MR (average of the 4 players).
  *
- * @property integer $season_id
- * @property integer $lobby_id
- * @property integer $x_power_class
- * @property integer $rule_id
+ * @property int $season_id
+ * @property int $lobby_id
+ * @property int $x_power_class
+ * @property int $rule_id
  * @property-read numeric-string $mr
  * @property-write float|string $mr
- * @property integer $teams
+ * @property int $teams
  * @property string $created_at
  * @property string $updated_at
  *

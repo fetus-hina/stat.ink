@@ -16,7 +16,7 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_weapon3_x_usage_term".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $term
  *

@@ -16,8 +16,8 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_weapon3_x_usage_range".
  *
- * @property integer $id
- * @property integer $term_id
+ * @property int $id
+ * @property int $term_id
  * @property string $x_power_range
  *
  * @property StatAbility3XUsage[] $statAbility3XUsages

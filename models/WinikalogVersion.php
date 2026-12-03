@@ -14,8 +14,8 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "winikalog_version".
  *
- * @property integer $id
- * @property integer|null $revision_id
+ * @property int $id
+ * @property int|null $revision_id
  * @property string $build_at
  *
  * @property IkalogVersion|null $revision

@@ -16,7 +16,7 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "user_password_recovery_key_revoke_reason".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *

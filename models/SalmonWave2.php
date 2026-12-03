@@ -17,14 +17,14 @@ use function array_merge;
 /**
  * This is the model class for table "salmon_wave2".
  *
- * @property integer $salmon_id
- * @property integer $wave
- * @property integer|null $event_id
- * @property integer|null $water_id
- * @property integer|null $golden_egg_quota
- * @property integer|null $golden_egg_appearances
- * @property integer|null $golden_egg_delivered
- * @property integer|null $power_egg_collected
+ * @property int $salmon_id
+ * @property int $wave
+ * @property int|null $event_id
+ * @property int|null $water_id
+ * @property int|null $golden_egg_quota
+ * @property int|null $golden_egg_appearances
+ * @property int|null $golden_egg_delivered
+ * @property int|null $power_egg_collected
  *
  * @property Salmon2 $salmon
  * @property SalmonEvent2|null $event

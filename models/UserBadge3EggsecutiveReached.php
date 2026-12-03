@@ -16,9 +16,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "user_badge3_eggsecutive_reached".
  *
- * @property integer $user_id
- * @property integer $stage_id
- * @property integer $reached
+ * @property int $user_id
+ * @property int $stage_id
+ * @property int $reached
  *
  * @property SalmonMap3 $stage
  * @property User $user

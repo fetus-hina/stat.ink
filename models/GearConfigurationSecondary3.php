@@ -16,9 +16,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "gear_configuration_secondary3".
  *
- * @property integer $id
- * @property integer $config_id
- * @property integer|null $ability_id
+ * @property int $id
+ * @property int $config_id
+ * @property int|null $ability_id
  *
  * @property Ability3|null $ability
  * @property GearConfiguration3 $config

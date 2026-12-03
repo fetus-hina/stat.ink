@@ -23,10 +23,10 @@ use const SORT_ASC;
 /**
  * This is the model class for table "salmon_boss2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer|null $splatnet
+ * @property int|null $splatnet
  * @property string|null $splatnet_str
  */
 class SalmonBoss2 extends ActiveRecord

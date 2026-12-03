@@ -17,58 +17,58 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "salmon3".
  *
- * @property integer $id
- * @property integer $user_id
+ * @property int $id
+ * @property int $user_id
  * @property string $uuid
  * @property string $client_uuid
- * @property boolean $is_big_run
- * @property integer|null $stage_id
- * @property integer|null $big_stage_id
+ * @property bool $is_big_run
+ * @property int|null $stage_id
+ * @property int|null $big_stage_id
  * @property-read numeric-string|null $danger_rate
  * @property-write float|string|null $danger_rate
- * @property integer|null $clear_waves
- * @property integer|null $fail_reason_id
- * @property integer|null $king_smell
- * @property integer|null $king_salmonid_id
- * @property boolean|null $clear_extra
- * @property integer|null $title_before_id
- * @property integer|null $title_exp_before
- * @property integer|null $title_after_id
- * @property integer|null $title_exp_after
- * @property integer|null $golden_eggs
- * @property integer|null $power_eggs
- * @property integer|null $gold_scale
- * @property integer|null $silver_scale
- * @property integer|null $bronze_scale
- * @property integer|null $job_point
- * @property integer|null $job_score
+ * @property int|null $clear_waves
+ * @property int|null $fail_reason_id
+ * @property int|null $king_smell
+ * @property int|null $king_salmonid_id
+ * @property bool|null $clear_extra
+ * @property int|null $title_before_id
+ * @property int|null $title_exp_before
+ * @property int|null $title_after_id
+ * @property int|null $title_exp_after
+ * @property int|null $golden_eggs
+ * @property int|null $power_eggs
+ * @property int|null $gold_scale
+ * @property int|null $silver_scale
+ * @property int|null $bronze_scale
+ * @property int|null $job_point
+ * @property int|null $job_score
  * @property-read numeric-string|null $job_rate
  * @property-write float|string|null $job_rate
- * @property integer|null $job_bonus
+ * @property int|null $job_bonus
  * @property string|null $note
  * @property string|null $private_note
  * @property string|null $link_url
- * @property integer|null $version_id
- * @property integer|null $agent_id
- * @property boolean $is_automated
+ * @property int|null $version_id
+ * @property int|null $agent_id
+ * @property bool $is_automated
  * @property-read string|null $start_at
  * @property-write string|ExpressionInterface|null $start_at
  * @property-read string|null $end_at
  * @property-write string|ExpressionInterface|null $end_at
- * @property integer $period
- * @property integer|null $schedule_id
- * @property boolean $has_disconnect
- * @property boolean $is_deleted
+ * @property int $period
+ * @property int|null $schedule_id
+ * @property bool $has_disconnect
+ * @property bool $is_deleted
  * @property string $remote_addr
- * @property integer $remote_port
+ * @property int $remote_port
  * @property-read string $created_at
  * @property-write string|ExpressionInterface $created_at
  * @property-read string $updated_at
  * @property-write string|ExpressionInterface $updated_at
- * @property boolean $is_private
- * @property boolean $has_broken_data
+ * @property bool $is_private
+ * @property bool $has_broken_data
  * @property string|null $scenario_code
- * @property boolean $is_eggstra_work
+ * @property bool $is_eggstra_work
  *
  * @property Agent|null $agent
  * @property BigrunMap3|null $bigStage

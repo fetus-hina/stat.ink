@@ -16,20 +16,20 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_special_use3".
  *
- * @property integer $id
- * @property integer $season_id
- * @property integer|null $rule_id
- * @property integer $special_id
- * @property integer $sample_size
- * @property integer $win
- * @property double $avg_uses
- * @property double|null $stddev
- * @property integer|null $percentile_5
- * @property integer|null $percentile_25
- * @property integer|null $percentile_50
- * @property integer|null $percentile_75
- * @property integer|null $percentile_95
- * @property integer|null $percentile_100
+ * @property int $id
+ * @property int $season_id
+ * @property int|null $rule_id
+ * @property int $special_id
+ * @property int $sample_size
+ * @property int $win
+ * @property float $avg_uses
+ * @property float|null $stddev
+ * @property int|null $percentile_5
+ * @property int|null $percentile_25
+ * @property int|null $percentile_50
+ * @property int|null $percentile_75
+ * @property int|null $percentile_95
+ * @property int|null $percentile_100
  *
  * @property Rule3|null $rule
  * @property Season3 $season

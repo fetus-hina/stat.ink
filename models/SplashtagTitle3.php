@@ -16,7 +16,7 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "splashtag_title3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  *
  * @property BattlePlayer3[] $battlePlayer3s

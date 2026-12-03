@@ -30,13 +30,13 @@ use const FILTER_VALIDATE_INT;
 /**
  * This is the model class for table "salmon_stats2".
  *
- * @property integer $id
- * @property integer $user_id
- * @property integer|null $work_count
- * @property integer|null $total_golden_eggs
- * @property integer|null $total_eggs
- * @property integer|null $total_rescued
- * @property integer|null $total_point
+ * @property int $id
+ * @property int $user_id
+ * @property int|null $work_count
+ * @property int|null $total_golden_eggs
+ * @property int|null $total_eggs
+ * @property int|null $total_rescued
+ * @property int|null $total_point
  * @property string $as_of
  * @property string $created_at
  *

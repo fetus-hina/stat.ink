@@ -16,14 +16,14 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "battle3_played_with".
  *
- * @property integer $user_id
+ * @property int $user_id
  * @property string $name
  * @property string $number
  * @property string $ref_id
- * @property integer $count
- * @property integer $disconnect
- * @property integer|null $count_teammate
- * @property integer|null $count_opponent
+ * @property int $count
+ * @property int $disconnect
+ * @property int|null $count_teammate
+ * @property int|null $count_opponent
  *
  * @property User $user
  */

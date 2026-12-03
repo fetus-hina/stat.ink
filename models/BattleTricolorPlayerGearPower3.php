@@ -16,10 +16,10 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "battle_tricolor_player_gear_power3".
  *
- * @property integer $id
- * @property integer $player_id
- * @property integer $ability_id
- * @property integer $gear_power
+ * @property int $id
+ * @property int $player_id
+ * @property int $ability_id
+ * @property int $gear_power
  *
  * @property Ability3 $ability
  * @property BattleTricolorPlayer3 $player

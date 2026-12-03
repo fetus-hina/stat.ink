@@ -17,8 +17,8 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "user_export_json3".
  *
- * @property integer $user_id
- * @property integer $last_battle_id
+ * @property int $user_id
+ * @property int $last_battle_id
  * @property-read string $updated_at
  * @property-write string|ExpressionInterface $updated_at
  *

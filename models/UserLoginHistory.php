@@ -27,16 +27,16 @@ use function sprintf;
 /**
  * This is the model class for table "user_login_history".
  *
- * @property integer $id
- * @property integer $user_id
- * @property integer $method_id
+ * @property int $id
+ * @property int $user_id
+ * @property int $method_id
  * @property string $remote_addr
- * @property integer $remote_port
+ * @property int $remote_port
  * @property string|null $remote_host
- * @property integer|null $user_agent_id
+ * @property int|null $user_agent_id
  * @property string $created_at
  * @property string $updated_at
- * @property integer|null $client_hint_id
+ * @property int|null $client_hint_id
  *
  * @property HttpClientHint|null $clientHint
  * @property LoginMethod $method

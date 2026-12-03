@@ -16,21 +16,21 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "event3_stats_power".
  *
- * @property integer $schedule_id
- * @property integer $users
- * @property integer $battles
- * @property integer $agg_battles
- * @property double $average
- * @property double|null $stddev
- * @property double|null $minimum
- * @property double|null $p05
- * @property double|null $p25
- * @property double|null $p50
- * @property double|null $p75
- * @property double|null $p95
- * @property double|null $maximum
- * @property integer|null $histogram_width
- * @property double|null $p80
+ * @property int $schedule_id
+ * @property int $users
+ * @property int $battles
+ * @property int $agg_battles
+ * @property float $average
+ * @property float|null $stddev
+ * @property float|null $minimum
+ * @property float|null $p05
+ * @property float|null $p25
+ * @property float|null $p50
+ * @property float|null $p75
+ * @property float|null $p95
+ * @property float|null $maximum
+ * @property int|null $histogram_width
+ * @property float|null $p80
  *
  * @property EventSchedule3 $schedule
  */

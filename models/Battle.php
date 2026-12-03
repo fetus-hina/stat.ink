@@ -53,70 +53,70 @@ use const SORT_STRING;
 /**
  * This is the model class for table "battle".
  *
- * @property integer $id
- * @property integer $user_id
- * @property integer|null $rule_id
- * @property integer|null $map_id
- * @property integer|null $weapon_id
- * @property integer|null $level
- * @property integer|null $rank_id
- * @property boolean|null $is_win
- * @property integer|null $rank_in_team
- * @property integer|null $kill
- * @property integer|null $death
+ * @property int $id
+ * @property int $user_id
+ * @property int|null $rule_id
+ * @property int|null $map_id
+ * @property int|null $weapon_id
+ * @property int|null $level
+ * @property int|null $rank_id
+ * @property bool|null $is_win
+ * @property int|null $rank_in_team
+ * @property int|null $kill
+ * @property int|null $death
  * @property string|null $start_at
  * @property string|null $end_at
  * @property string $at
- * @property integer|null $agent_id
- * @property integer|null $level_after
- * @property integer|null $rank_after_id
- * @property integer|null $rank_exp
- * @property integer|null $rank_exp_after
- * @property integer|null $cash
- * @property integer|null $cash_after
- * @property integer|null $lobby_id
+ * @property int|null $agent_id
+ * @property int|null $level_after
+ * @property int|null $rank_after_id
+ * @property int|null $rank_exp
+ * @property int|null $rank_exp_after
+ * @property int|null $cash
+ * @property int|null $cash_after
+ * @property int|null $lobby_id
  * @property-read numeric-string|null $kill_ratio
  * @property-write float|string|null $kill_ratio
- * @property integer|null $gender_id
- * @property integer|null $fest_title_id
- * @property integer|null $fest_title_after_id
- * @property integer|null $fest_exp
- * @property integer|null $fest_exp_after
- * @property integer|null $my_team_color_hue
- * @property integer|null $his_team_color_hue
+ * @property int|null $gender_id
+ * @property int|null $fest_title_id
+ * @property int|null $fest_title_after_id
+ * @property int|null $fest_exp
+ * @property int|null $fest_exp_after
+ * @property int|null $my_team_color_hue
+ * @property int|null $his_team_color_hue
  * @property string|null $my_team_color_rgb
  * @property string|null $his_team_color_rgb
- * @property integer|null $my_point
- * @property integer|null $my_team_final_point
- * @property integer|null $his_team_final_point
+ * @property int|null $my_point
+ * @property int|null $my_team_final_point
+ * @property int|null $his_team_final_point
  * @property numeric-string|null $my_team_final_percent
  * @property numeric-string|null $his_team_final_percent
- * @property boolean|null $is_knock_out
- * @property integer|null $my_team_count
- * @property integer|null $his_team_count
- * @property integer $period
+ * @property bool|null $is_knock_out
+ * @property int|null $my_team_count
+ * @property int|null $his_team_count
+ * @property int $period
  * @property string|null $ua_custom
  * @property-read array<string, mixed>|string|null $ua_variables
  * @property-write array<string, mixed>|string|null $ua_variables
- * @property integer|null $env_id
- * @property boolean $is_automated
- * @property integer|null $headgear_id
- * @property integer|null $clothing_id
- * @property integer|null $shoes_id
+ * @property int|null $env_id
+ * @property bool $is_automated
+ * @property int|null $headgear_id
+ * @property int|null $clothing_id
+ * @property int|null $shoes_id
  * @property string|null $link_url
  * @property string|null $note
  * @property string|null $private_note
- * @property integer|null $my_team_power
- * @property integer|null $his_team_power
- * @property integer|null $fest_power
- * @property integer|null $version_id
+ * @property int|null $my_team_power
+ * @property int|null $his_team_power
+ * @property int|null $fest_power
+ * @property int|null $version_id
  * @property string|null $client_uuid
- * @property integer|null $agent_game_version_id
+ * @property int|null $agent_game_version_id
  * @property string|null $agent_game_version_date
- * @property integer|null $max_kill_combo
- * @property integer|null $max_kill_streak
- * @property boolean $use_for_entire
- * @property integer|null $bonus_id
+ * @property int|null $max_kill_combo
+ * @property int|null $max_kill_streak
+ * @property bool $use_for_entire
+ * @property int|null $bonus_id
  *
  * @property Agent|null $agent
  * @property Environment|null $env

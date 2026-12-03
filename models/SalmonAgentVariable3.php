@@ -16,8 +16,8 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "salmon_agent_variable3".
  *
- * @property integer $salmon_id
- * @property integer $variable_id
+ * @property int $salmon_id
+ * @property int $variable_id
  *
  * @property Salmon3 $salmon
  * @property AgentVariable3 $variable
