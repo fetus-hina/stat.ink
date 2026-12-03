@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets;
 
 use Override;
+use Stringable;
 use Yii;
 use app\assets\FlagIconCssAsset;
 use yii\base\Widget;
@@ -20,7 +21,7 @@ use function array_filter;
 use function array_merge_recursive;
 use function trim;
 
-final class FlagIcon extends Widget
+final class FlagIcon extends Widget implements Stringable
 {
     public string $tag = 'span';
     public bool $isBackground = false; // deprecated
