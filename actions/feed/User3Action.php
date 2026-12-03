@@ -15,8 +15,11 @@ use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version;
 use Override;
 use Yii;
+use app\components\helpers\CombinedBattles;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\FeedEntryContent;
 use app\components\helpers\TypeHelper;
+use app\components\i18n\Formatter;
 use app\models\Battle3;
 use app\models\User;
 use app\models\User3FeedForm;
@@ -27,7 +30,10 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
+use function abs;
+use function array_filter;
 use function array_map;
+use function array_merge;
 use function implode;
 use function rawurlencode;
 use function sprintf;
@@ -169,7 +175,9 @@ final class User3Action extends Action
                 ],
         );
 
-        $battles = Battle3::find()
+        // The battles that know when they ended are in the order of the index on (user_id, end_at, id),
+        // the few that do not are fetched separately and both are merged by CombinedBattles::getPlayedAt()
+        $query = Battle3::find()
             ->with([
                 'battleImageJudge3',
                 'battleImageResult3',
@@ -185,9 +193,20 @@ final class User3Action extends Action
                 'user_id' => $user->id,
                 'is_deleted' => false,
             ])
-            ->orderBy(['start_at' => SORT_DESC, 'id' => SORT_DESC])
-            ->limit(50)
-            ->all();
+            ->limit(50);
+        $battles = FeedEntryContent::latestByPlayedAt(
+            array_merge(
+                (clone $query)
+                    ->andWhere(['not', ['end_at' => null]])
+                    ->orderBy(['end_at' => SORT_DESC, 'id' => SORT_DESC])
+                    ->all(),
+                (clone $query)
+                    ->andWhere(['end_at' => null])
+                    ->orderBy(['created_at' => SORT_DESC, 'id' => SORT_DESC])
+                    ->all(),
+            ),
+            50,
+        );
 
         foreach ($battles as $battle) {
             $entry = $feed->createEntry();
@@ -200,7 +219,7 @@ final class User3Action extends Action
                     true,
                 ),
             ]);
-            $entry->setDateCreated(TypeHelper::int(strtotime($battle->start_at ?? $battle->created_at)));
+            $entry->setDateCreated(TypeHelper::int(CombinedBattles::getPlayedAt($battle)));
             $entry->setDateModified(TypeHelper::int(strtotime($battle->updated_at)));
             $entry->setId(
                 Uuid::v5(
@@ -224,22 +243,10 @@ final class User3Action extends Action
                     true,
                 ),
             );
-            $entry->setTitle(
-                vsprintf('%s / %s / %s - %s (#%s)', [
-                    $battle->rule
-                        ? Yii::t('app-rule3', $battle->rule->name, [], $lang)
-                        : '???',
-                    $battle->map
-                        ? Yii::t('app-map3', $battle->map->name, [], $lang)
-                        : '???',
-                    $battle->result?->is_win === null
-                        ? '???'
-                        : Yii::t('app-results', $battle->result->is_win ? 'Won' : 'Lost', [], $lang),
-                    $user->name,
-                    substr($battle->uuid, 0, 8),
-                ]),
-            );
-            $entry->setContent($this->makeEntryContent($battle, $lang));
+            $entry->setTitle($this->makeEntryTitle($battle, $user, $lang));
+            $items = $this->makeEntryItems($battle, $lang);
+            $entry->setDescription(FeedEntryContent::summary($items) ?: 'Splatlog');
+            $entry->setContent($this->makeEntryContent($battle, $lang, $items));
             $feed->addEntry($entry);
         }
 
@@ -255,7 +262,30 @@ final class User3Action extends Action
         return $feed->export($feedType);
     }
 
-    protected function makeEntryContent(Battle3 $battle, string $lang): string
+    private function makeEntryTitle(Battle3 $battle, User $user, string $lang): string
+    {
+        return vsprintf('%s - %s (#%s)', [
+            implode(' / ', array_filter(
+                [
+                    $battle->rule
+                        ? Yii::t('app-rule3', $battle->rule->name, [], $lang)
+                        : '???',
+                    $battle->map
+                        ? Yii::t('app-map3', $battle->map->name, [], $lang)
+                        : '???',
+                    $this->getResult($battle, $lang),
+                ],
+                static fn (?string $value): bool => $value !== null,
+            )),
+            $user->name,
+            substr($battle->uuid, 0, 8),
+        ]);
+    }
+
+    /**
+     * @param list<array{string, string|null}> $items
+     */
+    protected function makeEntryContent(Battle3 $battle, string $lang, array $items): string
     {
         $html = '';
         $imageUrls = $this->getEntryImageUrls($battle, $lang);
@@ -268,92 +298,169 @@ final class User3Action extends Action
             )));
         }
 
-        $dl = [];
-        $addItem = static function (string $label, string $value) use (&$dl): void {
-            $dl[] = Html::tag('dt', Html::encode($label));
-            $dl[] = Html::tag('dd', Html::encode($value));
-        };
-        $addTranslatedItem = static function (string $label, string $value, string $category) use ($addItem, $lang): void {
-            $addItem(
-                Yii::t('app', $label, [], $lang),
-                Yii::t($category, $value, [], $lang),
-            );
-        };
-
-        if ($battle->lobby) {
-            $addTranslatedItem('Lobby', $battle->lobby->name, 'app-lobby3');
-        }
-        if ($battle->rule) {
-            $addTranslatedItem('Mode', $battle->rule->name, 'app-rule3');
-        }
-        if ($battle->map) {
-            $addTranslatedItem('Stage', $battle->map->name, 'app-map3');
-        }
-        if ($battle->weapon) {
-            $addTranslatedItem('Weapon', $battle->weapon->name, 'app-weapon3');
-        }
-        if ($battle->rankBefore || $battle->rankAfter) {
-            $addItem(
-                Yii::t('app', 'Rank', [], $lang),
-                sprintf(
-                    '%s → %s',
-                    $battle->rankBefore
-                        ? sprintf(
-                            '%s %s',
-                            Yii::t('app-rank3', $battle->rankBefore->name, [], $lang),
-                            $battle->rank_before_exp ?? '',
-                        )
-                        : '???',
-                    $battle->rankAfter
-                        ? sprintf(
-                            '%s %s',
-                            Yii::t('app-rank3', $battle->rankAfter->name, [], $lang),
-                            $battle->rank_after_exp ?? '',
-                        )
-                        : '???',
-                ),
-            );
-        }
-        if ($battle->level_before !== null || $battle->level_after !== null) {
-            $addItem(
-                Yii::t('app', 'Level', [], $lang),
-                sprintf(
-                    '%s → %s',
-                    $battle->level_before ?? '???',
-                    $battle->level_after ?? '???',
-                ),
-            );
-        }
-        if ($battle->result) {
-            $addItem(
-                Yii::t('app-results', 'Result', [], $lang),
-                Yii::t('app-results', $battle->result->is_win ? 'Won' : 'Lost', [], $lang),
-            );
-            if ($battle->is_knockout !== null) {
-                $dl[] = Html::tag('dt', Html::encode(
-                    Yii::t('app-results', $battle->is_knockout ? 'Knockout' : 'Time is up', [], $lang),
-                ));
-            }
-        }
-        if ($battle->kill !== null && $battle->death !== null) {
-            $addItem(
-                Yii::t('app-results', 'Kills / Deaths', [], $lang),
-                sprintf('%d / %d', $battle->kill, $battle->death),
-            );
-        }
-        if ($battle->assist !== null) {
-            $addItem(Yii::t('app-results', 'Assist', [], $lang), (string)$battle->assist);
-        }
-        if ($battle->special !== null) {
-            $addItem(Yii::t('app-results', 'Specials', [], $lang), (string)$battle->special);
-        }
-        if ($battle->inked !== null) {
-            $addItem(Yii::t('app-results', 'Inked', [], $lang), sprintf('%dp', $battle->inked));
-        }
-        if ($dl) {
-            $html .= Html::tag('dl', implode('', $dl));
-        }
+        $html .= FeedEntryContent::definitionList($items);
         return $html ?: '<p>Splatlog</p>';
+    }
+
+    /**
+     * @return list<array{string, string|null}>
+     */
+    private function makeEntryItems(Battle3 $battle, string $lang): array
+    {
+        $fmt = Yii::createObject([
+            'class' => Formatter::class,
+            'language' => $lang,
+            'locale' => $lang,
+            'nullDisplay' => '?',
+        ]);
+
+        $translate = static fn (string $category, ?string $message): ?string => $message === null
+            ? null
+            : Yii::t($category, $message, [], $lang);
+
+        return [
+            [Yii::t('app', 'Lobby', [], $lang), $translate('app-lobby3', $battle->lobby?->name)],
+            [Yii::t('app', 'Mode', [], $lang), $translate('app-rule3', $battle->rule?->name)],
+            [Yii::t('app', 'Stage', [], $lang), $translate('app-map3', $battle->map?->name)],
+            [Yii::t('app', 'Weapon', [], $lang), $translate('app-weapon3', $battle->weapon?->name)],
+            [Yii::t('app', 'Rank', [], $lang), $this->getRank($battle, $fmt, $lang)],
+            [
+                Yii::t('app', 'X Power', [], $lang),
+                self::getPowerChange($fmt, $battle->x_power_before, $battle->x_power_after),
+            ],
+            [
+                Yii::t('app-show-v3', 'Anarchy Power', [], $lang),
+                self::getPowerChange($fmt, $battle->bankara_power_before, $battle->bankara_power_after),
+            ],
+            [
+                Yii::t('app', 'Splatfest Power', [], $lang),
+                $battle->fest_power === null ? null : $fmt->asPower($battle->fest_power),
+            ],
+            [
+                Yii::t('app', 'Level', [], $lang),
+                $battle->level_before === null && $battle->level_after === null
+                    ? null
+                    : sprintf('%s → %s', $battle->level_before ?? '???', $battle->level_after ?? '???'),
+            ],
+            [Yii::t('app-results', 'Result', [], $lang), $this->getResult($battle, $lang)],
+            [
+                Yii::t('app-battle', 'Final Count', [], $lang),
+                $battle->our_team_count === null || $battle->their_team_count === null
+                    ? null
+                    : vsprintf('%s - %s', [
+                        $fmt->asInteger($battle->our_team_count),
+                        $fmt->asInteger($battle->their_team_count),
+                    ]),
+            ],
+            [Yii::t('app-battle', 'Team Inked', [], $lang), self::getTeamPercents($battle, $fmt)],
+            [
+                Yii::t('app-results', 'Kills / Deaths', [], $lang),
+                $battle->kill === null || $battle->death === null
+                    ? null
+                    : sprintf('%d / %d', $battle->kill, $battle->death),
+            ],
+            [
+                Yii::t('app-results', 'Assist', [], $lang),
+                $battle->assist === null ? null : (string)$battle->assist,
+            ],
+            [
+                Yii::t('app-results', 'Specials', [], $lang),
+                $battle->special === null ? null : (string)$battle->special,
+            ],
+            [
+                Yii::t('app-results', 'Inked', [], $lang),
+                $battle->inked === null ? null : sprintf('%dp', $battle->inked),
+            ],
+        ];
+    }
+
+    private function getRank(Battle3 $battle, Formatter $fmt, string $lang): ?string
+    {
+        $change = match (true) {
+            !$battle->rank_exp_change => null,
+            $battle->rank_exp_change > 0 => '+' . $fmt->asInteger($battle->rank_exp_change),
+            default => '-' . $fmt->asInteger(-$battle->rank_exp_change),
+        };
+        $change = $change === null ? null : Yii::t('app-battle', '{point}p', ['point' => $change], $lang);
+
+        if (!$battle->rankBefore && !$battle->rankAfter) {
+            return $change;
+        }
+
+        $rank = sprintf(
+            '%s → %s',
+            $battle->rankBefore
+                ? sprintf(
+                    '%s %s',
+                    Yii::t('app-rank3', $battle->rankBefore->name, [], $lang),
+                    $battle->rank_before_exp ?? '',
+                )
+                : '???',
+            $battle->rankAfter
+                ? sprintf(
+                    '%s %s',
+                    Yii::t('app-rank3', $battle->rankAfter->name, [], $lang),
+                    $battle->rank_after_exp ?? '',
+                )
+                : '???',
+        );
+
+        return $change === null ? $rank : "{$rank} ({$change})";
+    }
+
+    /**
+     * Returns the power before and after the battle, or only one when it did not change
+     */
+    private static function getPowerChange(Formatter $fmt, ?string $before, ?string $after): ?string
+    {
+        if ($before === null && $after === null) {
+            return null;
+        }
+
+        if ($after === null || abs((float)$before - (float)$after) < 0.1) {
+            return $fmt->asPower($before);
+        }
+
+        return vsprintf('%s → %s', [
+            $fmt->asPower($before),
+            $fmt->asPower($after),
+        ]);
+    }
+
+    /**
+     * Returns the inked percentages of the teams, with the third team in Tricolor Turf War
+     */
+    private static function getTeamPercents(Battle3 $battle, Formatter $fmt): ?string
+    {
+        if ($battle->our_team_percent === null || $battle->their_team_percent === null) {
+            return null;
+        }
+
+        return implode(' - ', array_map(
+            static fn (string $percent): string => $fmt->asPercent((float)$percent / 100, 1),
+            array_filter([
+                $battle->our_team_percent,
+                $battle->their_team_percent,
+                $battle->third_team_percent,
+            ], static fn (?string $percent): bool => $percent !== null),
+        ));
+    }
+
+    /**
+     * Returns the result such as "Won (Knockout)", or null if it is not known
+     */
+    private function getResult(Battle3 $battle, string $lang): ?string
+    {
+        if (!$battle->result) {
+            return null;
+        }
+
+        $result = Yii::t('app-results', $battle->result->name, [], $lang);
+        return match ($battle->is_knockout) {
+            true => sprintf('%s (%s)', $result, Yii::t('app-results', 'Knockout', [], $lang)),
+            false => sprintf('%s (%s)', $result, Yii::t('app-results', 'Time is up', [], $lang)),
+            null => $result,
+        };
     }
 
     /**
