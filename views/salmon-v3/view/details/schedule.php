@@ -19,7 +19,7 @@ use yii\helpers\Html;
 return [
   'label' => Yii::t('app-salmon2', 'Rotation'),
   'format' => 'raw',
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     if ($model->is_private) {
       return Html::encode(
         Yii::t('app-salmon3', 'Private Job'),

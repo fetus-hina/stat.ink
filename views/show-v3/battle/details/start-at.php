@@ -13,7 +13,7 @@ use app\models\Battle3;
 return [
   'label' => Yii::t('app-battle', 'Battle Start'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     if ($model->start_at === null) {
       return null;
     }

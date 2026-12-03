@@ -26,7 +26,7 @@ echo Html::tag(
   implode(
     '',
     array_map(
-      fn (Rule3 $rule): string => Html::tag(
+      static fn (Rule3 $rule): string => Html::tag(
         'li',
         Html::a(
           trim(

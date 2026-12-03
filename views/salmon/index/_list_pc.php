@@ -89,7 +89,7 @@ SalmonWorkListAsset::register($this);
     'nullDisplay' => '',
   ],
   'tableOptions' => ['class' => 'table table-striped table-condensed'],
-  'rowOptions' => fn (Salmon2 $model): array => [
+  'rowOptions' => static fn (Salmon2 $model): array => [
     'class' => [
       'battle-row',
     ],
@@ -111,7 +111,7 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-map'],
       'contentOptions' => ['class' => 'cell-map'],
       'label' => Yii::t('app', 'Stage'),
-      'value' => fn (Salmon2 $model): ?string => $model->stage_id
+      'value' => static fn (Salmon2 $model): ?string => $model->stage_id
         ? Yii::t('app-salmon-map2', $model->stage->name ?? '')
         : null,
     ],
@@ -120,7 +120,7 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-map-short'],
       'contentOptions' => ['class' => 'cell-map-short'],
       'label' => Yii::t('app', 'Stage'),
-      'value' => fn (Salmon2 $model): ?string => $model->stage_id
+      'value' => static fn (Salmon2 $model): ?string => $model->stage_id
         ? Yii::t('app-salmon-map2', $model->stage->short_name ?? '')
         : null,
     ],
@@ -129,7 +129,7 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-special'],
       'contentOptions' => ['class' => 'cell-special'],
       'label' => Yii::t('app', 'Special'),
-      'value' => function (Salmon2 $model): ?string {
+      'value' => static function (Salmon2 $model): ?string {
         if (!$myData = $model->myData) {
           return null;
         }
@@ -144,7 +144,7 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-result'],
       'contentOptions' => ['class' => 'cell-result nobr'],
       'format' => 'raw',
-      'value' => function (Salmon2 $model, $key, $index, Column $column): ?string {
+      'value' => static function (Salmon2 $model, $key, $index, Column $column): ?string {
         $isCleared = $model->getIsCleared();
         if ($isCleared === null) {
           return null;
@@ -233,13 +233,13 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-golden-total-wave'],
       'contentOptions' => ['class' => 'cell-golden-total-wave'],
       'format' => 'raw',
-      'value' => function (Salmon2 $model): ?string {
+      'value' => static function (Salmon2 $model): ?string {
         $waves = $model->teamTotalGoldenEggsPerWave;
         if ($waves === null) {
           return null;
         }
         return implode(' - ', array_map(
-          function (?\stdClass $wave): string {
+          static function (?\stdClass $wave): string {
             if ($wave === null) {
               return '?';
             }
@@ -322,13 +322,13 @@ SalmonWorkListAsset::register($this);
       'encodeLabel' => false,
       'headerOptions' => ['class' => 'cell-power-total-wave'],
       'contentOptions' => ['class' => 'cell-power-total-wave'],
-      'value' => function (Salmon2 $model): ?string {
+      'value' => static function (Salmon2 $model): ?string {
         $waves = $model->teamTotalPowerEggsPerWave;
         if ($waves === null) {
           return null;
         }
         return implode(' - ', array_map(
-          function (?int $wave): string {
+          static function (?int $wave): string {
             if ($wave === null) {
               return '?';
             }
@@ -356,7 +356,7 @@ SalmonWorkListAsset::register($this);
     [
       'label' => Yii::t('app-salmon2', 'Hazard Level'),
       'headerOptions' => ['class' => 'cell-danger-rate'],
-      'contentOptions' => fn (Salmon2 $model, $key, $index, Column $column): array => [
+      'contentOptions' => static fn (Salmon2 $model, $key, $index, Column $column): array => [
         'class' => array_filter([
           'cell-danger-rate',
           ($model->danger_rate === null ? null : 'danger-rate-bg'),
@@ -373,7 +373,7 @@ SalmonWorkListAsset::register($this);
       'label' => Yii::t('app', 'Title'),
       'headerOptions' => ['class' => 'cell-title'],
       'contentOptions' => ['class' => 'cell-title'],
-      'value' => function (Salmon2 $model): ?string {
+      'value' => static function (Salmon2 $model): ?string {
         if (!$model->title_before_id) {
           return null;
         }
@@ -390,7 +390,7 @@ SalmonWorkListAsset::register($this);
       'label' => Yii::t('app', 'Title (After)'),
       'headerOptions' => ['class' => 'cell-title-after'],
       'contentOptions' => ['class' => 'cell-title-after'],
-      'value' => function (Salmon2 $model): ?string {
+      'value' => static function (Salmon2 $model): ?string {
         if (!$model->title_after_id) {
           return null;
         }
@@ -464,7 +464,7 @@ SalmonWorkListAsset::register($this);
               $fmt->asHtmlDatetimeEx($from, 'medium', 'short'),
               $fmt->asHtmlDatetimeEx($shift->end_at, 'medium', 'short'),
               implode(' ', array_map(
-                function (?Weapon2 $weapon) use ($asset): string {
+                static function (?Weapon2 $weapon) use ($asset): string {
                   if (!$weapon) {
                     return Html::tag('span', (string)FA::fas('question')->fw(), [
                       'class' => 'auto-tooltip',

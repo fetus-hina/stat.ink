@@ -52,7 +52,7 @@ $fmt = Yii::$app->formatter;
         [
           'label' => Yii::t('app', 'Special'),
           'format' => 'raw',
-          'value' => fn (StatSpecialUse3 $model): string => Html::a(
+          'value' => static fn (StatSpecialUse3 $model): string => Html::a(
             implode(' ', [
               Icon::s3Special($specials[$model->special_id] ?? null),
               Html::encode(Yii::t('app-special3', $specials[$model->special_id]->name ?? '')),
@@ -101,7 +101,7 @@ $fmt = Yii::$app->formatter;
           'contentOptions' => ['class' => 'text-center'],
           'format' => ['percent', 2],
           'label' => Yii::t('app-results', 'Win %'),
-          'value' => fn (StatSpecialUse3 $model): ?float => $model->sample_size > 0
+          'value' => static fn (StatSpecialUse3 $model): ?float => $model->sample_size > 0
             ? $model->win / $model->sample_size
             : null,
         ],

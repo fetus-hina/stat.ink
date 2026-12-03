@@ -34,7 +34,7 @@ $gears = [
   $player->shoes,
 ];
 
-if (count(array_filter($gears, fn ($gear) => (bool)$gear)) < 3) {
+if (count(array_filter($gears, static fn ($gear) => (bool)$gear)) < 3) {
   return;
 }
 
@@ -88,7 +88,7 @@ if ($powers) {
 
   $this->registerCss(
     implode('', array_map(
-      fn (string $selector, array $style): string => vsprintf('%s{%s}', [
+      static fn (string $selector, array $style): string => vsprintf('%s{%s}', [
         $selector,
         Html::cssStyleFromArray($style),
       ]),
@@ -124,14 +124,14 @@ $sendouInkUrl = SendouInk::getBuildUrl3($player->weapon, ...$gears);
       Html::tag(
         'span',
         implode('', array_map(
-          fn (?GearConfigurationSecondary3 $secondary): string => (string)Icon::s3Ability(
+          static fn (?GearConfigurationSecondary3 $secondary): string => (string)Icon::s3Ability(
             ArrayHelper::getValue($secondary ?? [], 'ability.key', 'unknown'),
           ),
           array_slice(
             array_merge(
               ArrayHelper::sort(
                 $gear->gearConfigurationSecondary3s ?? [],
-                fn (GearConfigurationSecondary3 $a, GearConfigurationSecondary3 $b): int => $a->id <=> $b->id,
+                static fn (GearConfigurationSecondary3 $a, GearConfigurationSecondary3 $b): int => $a->id <=> $b->id,
               ),
               [null, null, null],
             ),

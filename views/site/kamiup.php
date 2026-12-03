@@ -29,7 +29,7 @@ $this->title = $title;
 $aboutAsset = AboutAsset::register($this);
 $assetMgr = Yii::$app->assetManager;
 
-$img = fn (string $filename, int $width): string => Html::img(
+$img = static fn (string $filename, int $width): string => Html::img(
   $assetMgr->getAssetUrl($aboutAsset, $filename),
   [
     'alt' => '',

@@ -29,7 +29,7 @@ use yii\web\View;
           'div',
           implode('', [
             // 勝敗表示 {{{
-            (function () use ($model) {
+            (static function () use ($model) {
               $result = $model->result;
               if (!$result) {
                 return Html::tag(
@@ -91,7 +91,7 @@ use yii\web\View;
                 ),
                 Html::tag(
                   'div',
-                  (function () use ($model) {
+                  (static function () use ($model) {
                     if ($model->kill !== null && $model->death !== null) {
                       return sprintf(
                         '%s+%sK / %sD / %sS %s',
@@ -107,7 +107,7 @@ use yii\web\View;
                             ? Yii::$app->formatter->asInteger($model->special)
                             : '?'
                         ),
-                        (function (int $k, int $d) : string {
+                        (static function (int $k, int $d) : string {
                           if ($k === $d) {
                             return Html::tag('span', Html::encode('='), ['class' => 'label label-default']);
                           } elseif ($k > $d) {

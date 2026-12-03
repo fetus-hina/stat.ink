@@ -88,7 +88,7 @@ if (!$weaponsChallenge && !$weaponsOpen) {
                 : null,
             ],
           ],
-          fn (array $item): bool => $item['content'] !== null,
+          static fn (array $item): bool => $item['content'] !== null,
         ),
       ),
       'tabContentOptions' => [

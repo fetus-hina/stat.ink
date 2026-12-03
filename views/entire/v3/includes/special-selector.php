@@ -26,7 +26,7 @@ use yii\web\View;
     '',
     ArrayHelper::getColumn(
       $specials,
-      fn (Special3 $model): string => Html::tag(
+      static fn (Special3 $model): string => Html::tag(
         'option',
         Html::encode(Yii::t('app-special3', $model->name)),
         [

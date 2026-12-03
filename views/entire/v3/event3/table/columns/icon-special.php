@@ -17,7 +17,7 @@ return [
     'data-sort' => 'string',
     'data-sort-default' => 'asc',
   ],
-  'contentOptions' => fn (Event3StatsSpecial|Event3StatsWeapon $model): array => [
+  'contentOptions' => static fn (Event3StatsSpecial|Event3StatsWeapon $model): array => [
     'data-sort-value' => Yii::t(
       'app-special3',
       match (true) {
@@ -27,7 +27,7 @@ return [
     ),
   ],
   'format' => 'raw',
-  'value' => fn (Event3StatsSpecial|Event3StatsWeapon $model): string => Icon::s3special(
+  'value' => static fn (Event3StatsSpecial|Event3StatsWeapon $model): string => Icon::s3special(
     match (true) {
       $model instanceof Event3StatsSpecial => $model->special,
       $model instanceof Event3StatsWeapon => $model->weapon->special,

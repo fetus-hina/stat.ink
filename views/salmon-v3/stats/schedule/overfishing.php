@@ -136,7 +136,7 @@ $fmt->nullDisplay = '';
               'stats' => array_values(
                 array_filter(
                   ArrayHelper::getValue($stats, 'waves', []),
-                  fn ($wave) => $wave['event_id'] === -1,
+                  static fn ($wave) => $wave['event_id'] === -1,
                 ),
               ),
               'tides' => $tides,
@@ -148,7 +148,7 @@ $fmt->nullDisplay = '';
               'stats' => array_values(
                 array_filter(
                   ArrayHelper::getValue($stats, 'waves', []),
-                  fn ($wave) => $wave['event_id'] === $event->id,
+                  static fn ($wave) => $wave['event_id'] === $event->id,
                 ),
               ),
               'tides' => $tides,

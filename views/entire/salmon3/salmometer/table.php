@@ -28,7 +28,7 @@ if ($totalSamples < 1 || !$data) {
   return;
 }
 
-$maxSamples = max(array_map(fn (StatSalmon3Salmometer $model): int => $model->jobs, $data));
+$maxSamples = max(array_map(static fn (StatSalmon3Salmometer $model): int => $model->jobs, $data));
 
 ?>
 <table class="table table-bordered table-striped m-0">
@@ -68,7 +68,7 @@ $maxSamples = max(array_map(fn (StatSalmon3Salmometer $model): int => $model->jo
     <?= implode(
       '',
       array_map(
-        function (int $level) use ($data, $fmt, $maxSamples): string {
+        static function (int $level) use ($data, $fmt, $maxSamples): string {
           $row = $data[$level] ?? null;
           return Html::tag(
             'tr',
@@ -79,7 +79,7 @@ $maxSamples = max(array_map(fn (StatSalmon3Salmometer $model): int => $model->jo
                 'td',
                 $fmt->format(
                   $row,
-                  function (?StatSalmon3Salmometer $row) use ($fmt): string {
+                  static function (?StatSalmon3Salmometer $row) use ($fmt): string {
                     if (!$row || $row->jobs < 1) {
                       return '-';
                     }

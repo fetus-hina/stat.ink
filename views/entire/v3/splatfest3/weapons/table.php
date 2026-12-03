@@ -25,7 +25,7 @@ use yii\web\View;
 
 $samples = array_sum(
   array_map(
-    fn (Splatfest3StatsWeapon $model): int => $model->battles,
+    static fn (Splatfest3StatsWeapon $model): int => $model->battles,
     $models,
   ),
 );
@@ -34,7 +34,7 @@ $maxUseRate = $samples > 0
   ? max(
     0.0,
     ...array_map(
-      fn (Splatfest3StatsWeapon $model): float => $model->battles / $samples,
+      static fn (Splatfest3StatsWeapon $model): float => $model->battles / $samples,
       $models,
     ),
   )
@@ -46,14 +46,14 @@ $maxWinRate = min(
     0.0,
     ...array_filter(
       array_map(
-        function (Splatfest3StatsWeapon $model): ?float {
+        static function (Splatfest3StatsWeapon $model): ?float {
           $wins = $model->wins;
           $battles = $model->battles;
           return $battles > 0 ? $wins / $battles : null;
         },
         $models,
       ),
-      fn (?float $v): bool => $v !== null,
+      static fn (?float $v): bool => $v !== null,
     ),
   ),
 );
@@ -76,7 +76,7 @@ TableResponsiveForceAsset::register($this);
   </p>
   <?= Yii::$app->cache->getOrSet(
     $cacheId,
-    fn (): string => GridView::widget([
+    static fn (): string => GridView::widget([
       'dataProvider' => Yii::createObject([
         'class' => ArrayDataProvider::class,
         'allModels' => $models,

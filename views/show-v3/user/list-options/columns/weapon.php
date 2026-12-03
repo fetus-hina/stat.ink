@@ -15,7 +15,7 @@ return [
   'format' => 'raw',
   'headerOptions' => ['class' => 'cell-main-weapon'],
   'label' => Yii::t('app', 'Weapon'),
-  'value' => fn (Battle3 $model): string => $model->weapon
+  'value' => static fn (Battle3 $model): string => $model->weapon
     ? Html::tag(
       'span',
       Html::encode(Yii::t('app-weapon3', $model->weapon->name ?? '?')),

@@ -58,7 +58,7 @@ $hasTrend = false;
   <p class="form-inline">
     <select class="form-control" id="change-map" disabled>
       <?= implode('', array_map(
-        fn ($key, $value) : string => Html::tag(
+        static fn ($key, $value) : string => Html::tag(
           'option',
           Html::encode($value),
           [
@@ -151,7 +151,7 @@ CSS
 <?php foreach ($_data as $_h): ?>
           <tr>
             <?= Html::tag('td', Html::encode(
-              (function (int $start, int $end) use ($now, $formatter) : string {
+              (static function (int $start, int $end) use ($now, $formatter) : string {
                 if ($start > $now) {
                   return Yii::t('app-stage', 'Scheduled');
                 } elseif ($end > $now) {

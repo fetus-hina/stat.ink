@@ -87,7 +87,7 @@ $am = TypeHelper::instanceOf(Yii::$app->assetManager, AssetManager::class);
     <?= Html::tag(
       'select',
       implode('', array_map(
-        fn (SalmonSchedule3 $model): string => Html::tag(
+        static fn (SalmonSchedule3 $model): string => Html::tag(
           'option',
           Html::encode(
             vsprintf('%s (%s)', [

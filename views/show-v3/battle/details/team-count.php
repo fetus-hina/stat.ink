@@ -18,7 +18,7 @@ use yii\widgets\DetailView;
 return [
   'label' => Yii::t('app-battle', 'Final Count'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     if ($model->our_team_count !== null && $model->their_team_count !== null) {
       $ourCount = (int)$model->our_team_count;
       $theirCount = (int)$model->their_team_count;

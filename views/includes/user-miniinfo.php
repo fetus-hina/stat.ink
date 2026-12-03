@@ -56,11 +56,11 @@ $f = Yii::$app->formatter;
       ) . "\n" ?>
     </h2>
 <?php if ($stat): ?>
-<?php $boxEx = fn (string $label, string $value) : string => Html::tag('div', implode('', [
+<?php $boxEx = static fn (string $label, string $value) : string => Html::tag('div', implode('', [
   Html::tag('div', $label, ['class' => 'user-label']),
   Html::tag('div', $value, ['class' => 'user-number']),
 ]), ['class' => 'col-xs-4']) ?>
-<?php $box = fn (string $label, string $value, ?string $tooltip = null) : string => $boxEx(
+<?php $box = static fn (string $label, string $value, ?string $tooltip = null) : string => $boxEx(
   Html::tag(
     'span',
     Html::encode($label),

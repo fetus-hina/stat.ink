@@ -36,7 +36,7 @@ $histogramData = Yii::$app->cache->getOrSet(
     $rule->id,
     $abstract?->attributes,
   ],
-  fn (): array => StatXPowerDistribHistogram3::find()
+  static fn (): array => StatXPowerDistribHistogram3::find()
     ->andWhere([
       'season_id' => $season->id,
       'rule_id' => $rule->id,
@@ -47,7 +47,7 @@ $histogramData = Yii::$app->cache->getOrSet(
 );
 
 $histogramDataId = array_map(
-  fn (StatXPowerDistribHistogram3 $model): array => [$model->class_value, $model->users],
+  static fn (StatXPowerDistribHistogram3 $model): array => [$model->class_value, $model->users],
   $histogramData,
 );
 
@@ -84,7 +84,7 @@ $this->registerJs(vsprintf('$(%s).easyChartJs();', [
       @hash_file('sha256', __DIR__ . '/rule/histogram.php'),
       $histogramDataId,
     ],
-    fn (): string =>  $this->render(
+    fn (): string => $this->render(
       'rule/histogram',
       [
         'abstract' => $abstract,

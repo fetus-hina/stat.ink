@@ -17,6 +17,6 @@ return [
   'format' => 'raw',
   'headerOptions' => ['class' => 'cell-lobby-icon'],
   'label' => '',
-  'value' => fn (Battle3 $model): string => Icon::s3Lobby($model->lobby)
+  'value' => static fn (Battle3 $model): string => Icon::s3Lobby($model->lobby)
     ?? Icon::unknown(),
 ];

@@ -15,7 +15,7 @@ use app\models\StatWeapon3XUsagePerVersion;
 
 return [
   'attribute' => 'battles',
-  'contentOptions' => fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
+  'contentOptions' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
     'class' => 'text-right',
     'data-sort-value' => $model->battles,
   ],

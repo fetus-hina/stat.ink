@@ -39,7 +39,7 @@ $datasetBattles = [
   'data' => array_values(
     ArrayHelper::getColumn(
       $data,
-      fn (
+      static fn (
         StatWeapon3Assist |
         StatWeapon3AssistPerVersion |
         StatWeapon3Death |
@@ -65,7 +65,7 @@ $datasetBattles = [
 $winPctPoints = array_values(
   ArrayHelper::getColumn(
     $data,
-    fn (
+    static fn (
       StatWeapon3Assist |
       StatWeapon3AssistPerVersion |
       StatWeapon3Death |
@@ -89,7 +89,7 @@ $winPctPoints = array_values(
 $datasetWinPct = [
   'type' => 'line',
   'label' => Yii::t('app-results', 'Win %'),
-  'data' => array_values(array_filter($winPctPoints, fn (array $v): bool => $v['n'] >= 10)),
+  'data' => array_values(array_filter($winPctPoints, static fn (array $v): bool => $v['n'] >= 10)),
   'borderColor' => new JsExpression('window.colorScheme.graph1'),
   'backgroundColor' => new JsExpression('window.colorScheme.graph1'),
 ];
@@ -97,7 +97,7 @@ $datasetWinPct = [
 $datasetWinPctErrors = [
   'data' => ArrayHelper::getColumn(
     $data,
-    function (
+    static function (
       StatWeapon3Assist |
       StatWeapon3AssistPerVersion |
       StatWeapon3Death |

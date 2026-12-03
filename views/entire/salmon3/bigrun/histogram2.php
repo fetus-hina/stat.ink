@@ -49,7 +49,7 @@ for ($x = $binWidth / 2; $x <= $keyMax; $x += $binWidth) {
     'y' => array_sum(
       array_filter(
         $histogram,
-        fn (int $v): bool => $v <= $x,
+        static fn (int $v): bool => $v <= $x,
         ARRAY_FILTER_USE_KEY,
       ),
     ) / $totalUsers,
@@ -67,7 +67,7 @@ $datasetHistogram = [
   'type' => 'bar',
 ];
 
-$makeDistributionData = function (NormalDistribution $nd) use ($abstract, $chartMax): array {
+$makeDistributionData = static function (NormalDistribution $nd) use ($abstract, $chartMax): array {
   assert($abstract !== null);
   assert($chartMax > 0);
 

@@ -54,7 +54,7 @@ SortableTableAsset::register($this);
   <div class="row">
     <div class="col-xs-12 col-sm-8 col-lg-9">
 <?php
-$dataColumn = function (string $label, string $colKey, ?string $longLabel = null) : array {
+$dataColumn = static function (string $label, string $colKey, ?string $longLabel = null) : array {
   // {{{
   if ($longLabel === null) {
     $longLabel = $label;
@@ -77,7 +77,7 @@ $dataColumn = function (string $label, string $colKey, ?string $longLabel = null
         return '';
       }
 
-      $f = fn (?float $value, int $dec) : string => $value === null
+      $f = static fn (?float $value, int $dec) : string => $value === null
         ? '?'
         : Yii::$app->formatter->asDecimal($value, $dec);
 

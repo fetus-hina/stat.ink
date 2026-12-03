@@ -205,7 +205,7 @@ foreach ($players as $i => $player) {
         'td',
         $player->weapon
           ? implode(' ', [
-            (function () use ($player): string {
+            (static function () use ($player): string {
               // top player {{{
               if (!$player->top_500) {
                 return '';

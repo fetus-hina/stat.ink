@@ -63,7 +63,7 @@ $maxWinRate = min(
         },
         $models,
       ),
-      fn (?float $v): bool => $v !== null,
+      static fn (?float $v): bool => $v !== null,
     ),
   ),
 );

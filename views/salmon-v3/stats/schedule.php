@@ -82,7 +82,7 @@ $this->title = implode(
       ]),
       Yii::$app->name,
     ],
-    fn (?string $t): bool => $t !== null,
+    static fn (?string $t): bool => $t !== null,
   ),
 );
 

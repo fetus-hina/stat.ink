@@ -121,7 +121,7 @@ if (!is_string($discordInviteCode)) {
         implode(
           '',
           array_map(
-            fn (?string $html): ?string => is_string($html) ? Html::tag('li', $html) : null,
+            static fn (?string $html): ?string => is_string($html) ? Html::tag('li', $html) : null,
             array_filter(
               [
                 Html::a(
@@ -164,7 +164,7 @@ if (!is_string($discordInviteCode)) {
                   )
                   : null,
               ],
-              fn (?string $v): bool => $v !== null,
+              static fn (?string $v): bool => $v !== null,
             ),
           ),
         ),

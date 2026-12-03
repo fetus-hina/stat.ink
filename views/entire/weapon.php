@@ -93,7 +93,7 @@ EOF
   <nav>
 <?php InlineListAsset::register($this) ?>
     <ul class="inline-list"><?= implode('', array_map(
-      fn (Rule $_rule): string => Html::tag('li', ($_rule->key === $rule->key)
+      static fn (Rule $_rule): string => Html::tag('li', ($_rule->key === $rule->key)
         ? Html::encode($_rule->name)
         : Html::a(
           Html::encode($_rule->name),
@@ -246,7 +246,7 @@ EOF
   </h3>
   <?= WinLoseLegend::widget() . "\n" ?>
   <div class="row"><?= implode('', array_map(
-    fn (array $map): string => Html::tag(
+    static fn (array $map): string => Html::tag(
       'div',
       implode('', [
         Html::tag('h4', Html::encode($map['name'])),
@@ -278,7 +278,7 @@ EOF
         [
           'label' => Yii::t('app', 'Weapon'),
           'format' => 'raw',
-          'value' => function (SummarizedWeaponVsWeapon $model): string {
+          'value' => static function (SummarizedWeaponVsWeapon $model): string {
             if (!$weapon = $model->rhsWeapon) {
               return Html::encode('?');
             }
@@ -301,7 +301,7 @@ EOF
             'class' => 'text-right',
           ],
           'format' => 'integer',
-          'value' => fn (SummarizedWeaponVsWeapon $model): int => (int)$model->battle_count,
+          'value' => static fn (SummarizedWeaponVsWeapon $model): int => (int)$model->battle_count,
         ],
         [
           'label' => Yii::t('app-results', 'Win %'),
@@ -311,7 +311,7 @@ EOF
               'min-width' => '200px',
             ],
           ],
-          'value' => function (SummarizedWeaponVsWeapon $model): string {
+          'value' => static function (SummarizedWeaponVsWeapon $model): string {
             $value = $model->winPct;
             if (is_nan($value)) {
               return '';

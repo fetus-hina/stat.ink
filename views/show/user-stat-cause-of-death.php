@@ -64,7 +64,7 @@ $total = array_sum(array_map(static fn (DeathCount $row): int => $row->count, $l
             ];
             $_selected = $group->hasErrors() ? '' : $group->level;
             echo implode('', array_map(
-              fn (string $key, string $text): string => Html::tag(
+              static fn (string $key, string $text): string => Html::tag(
                 'li',
                 Html::a(
                   Html::encode($text),

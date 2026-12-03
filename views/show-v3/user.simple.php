@@ -49,7 +49,7 @@ OgpHelper::profileV3($this, $user, $permLink);
     <?= Html::encode($title) . "\n" ?>
   </h1>
   <?= SnsWidget::widget([
-    'tweetText' => (function () use ($title, $summary) {
+    'tweetText' => (static function () use ($title, $summary) {
       $fmt = Yii::$app->formatter;
       return sprintf(
         '%s [ %s ]',

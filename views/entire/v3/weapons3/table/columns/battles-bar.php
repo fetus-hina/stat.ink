@@ -19,7 +19,7 @@ use yii\bootstrap\Progress;
  */
 
 return [
-  'contentOptions' => fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
+  'contentOptions' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
     'data-sort-value' => $model->battles,
   ],
   'format' => 'raw',
@@ -28,7 +28,7 @@ return [
     'data-sort-default' => 'desc'
   ],
   'label' => Yii::t('app-entire', 'Use %'),
-  'value' => fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string => Progress::widget([
+  'value' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string => Progress::widget([
     'label' => Yii::$app->formatter->asPercent($model->battles / $totalBattles, 2),
     'options' => ['style' => 'min-width:50px'],
     'percent' => 100.0 * $model->battles / $maxBattles,

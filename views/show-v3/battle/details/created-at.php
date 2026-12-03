@@ -13,7 +13,7 @@ use app\models\Battle3;
 return [
   'label' => Yii::t('app', 'Data Sent'),
   'format' => 'raw',
-  'value' => fn (Battle3 $model): string => TimestampColumnWidget::widget([
+  'value' => static fn (Battle3 $model): string => TimestampColumnWidget::widget([
     'value' => $model->created_at,
     'showRelative' => true,
   ]),

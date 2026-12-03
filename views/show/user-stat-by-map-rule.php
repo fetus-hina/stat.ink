@@ -74,7 +74,7 @@ $this->registerCss(implode('', [
           <tr>
             <th><?= WinLoseLegend::widget() ?></th>
             <?= implode('', array_map(
-              fn (string $key, string $name): string => Html::tag(
+              static fn (string $key, string $name): string => Html::tag(
                 'th',
                 Html::a(
                   Html::encode($name),
@@ -104,7 +104,7 @@ $this->registerCss(implode('', [
               ]
             ) ?></th>
             <?= implode('', array_map(
-              fn (string $ruleKey, string $ruleName): string => Html::tag(
+              static fn (string $ruleKey, string $ruleName): string => Html::tag(
                 'td',
                 Html::tag('div', '', [
                   'class' => 'pie-flot-container',

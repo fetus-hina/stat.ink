@@ -26,7 +26,7 @@ if (!$data) {
 
 $normalDistribData = Yii::$app->cache->getOrSet(
   [__FILE__, __LINE__, $abstract?->attributes],
-  fn () => XPowerNormalDistribution::getDistributionFromStatXPowerDistribAbstract3(
+  static fn () => XPowerNormalDistribution::getDistributionFromStatXPowerDistribAbstract3(
     abstract: $abstract,
   ),
   86400,
@@ -39,7 +39,7 @@ $datasetHistogram = [
   'borderWidth' => 1,
   'categoryPercentage' => 1.0,
   'data' => array_map(
-    fn (StatXPowerDistribHistogram3 $v): array => [
+    static fn (StatXPowerDistribHistogram3 $v): array => [
       'x' => (int)$v->class_value,
       'y' => (int)$v->users,
     ],

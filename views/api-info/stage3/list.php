@@ -77,10 +77,10 @@ $launch = new DateTimeImmutable('2022-09-09T00:00:00+00:00');
         <td><code><?= Html::encode($stage->key) ?></code></td>
         <td>
           <?= implode(', ', array_map(
-            fn (Map3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
+            static fn (Map3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
             ArrayHelper::sort(
               $stage->map3Aliases,
-              fn (Map3Alias $a, Map3Alias $b): int => strnatcasecmp($a->key, $b->key),
+              static fn (Map3Alias $a, Map3Alias $b): int => strnatcasecmp($a->key, $b->key),
             ),
           )) . "\n" ?>
         </td>

@@ -14,7 +14,7 @@ use yii\helpers\Html;
 
 return [
   'format' => 'raw',
-  'value' => fn (Battle3 $model): string => trim(
+  'value' => static fn (Battle3 $model): string => trim(
     implode(' ', [
       Html::a(
         Html::encode(Yii::t('app', 'Detail')),

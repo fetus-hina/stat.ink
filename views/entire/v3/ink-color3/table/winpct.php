@@ -20,7 +20,7 @@ return [
     ],
   ],
   'label' => Yii::t('app-results', 'Win %'),
-  'value' => function (StatInkColor3 $model): string {
+  'value' => static function (StatInkColor3 $model): string {
     $f = Yii::$app->formatter;
     $battles = $model->battles;
     if ($battles < 1) {

@@ -30,7 +30,7 @@ use yii\web\View;
 FlexboxAsset::register($this);
 
 // Columns: 2 (xs, sm), 3 (md), 6 (lg)
-$clearfix = fn (int $count): string => implode('', array_filter([
+$clearfix = static fn (int $count): string => implode('', array_filter([
   $count % 2 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-xs-block visible-sm-block']) : null,
   $count % 3 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-md-block']) : null,
   $count % 6 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-lg-block']) : null,

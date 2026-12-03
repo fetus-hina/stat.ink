@@ -18,7 +18,7 @@ use yii\widgets\DetailView;
 return [
   'label' => Yii::t('app-battle', 'Team Inked'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     if ($model->our_team_count !== null && $model->their_team_count !== null) {
       return null;
     }

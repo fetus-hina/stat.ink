@@ -19,7 +19,7 @@ use yii\web\View;
 
 $fmt = Yii::$app->formatter;
 
-$f = fn (string $label, ?float $value, ?float $stddev): string => $value === null
+$f = static fn (string $label, ?float $value, ?float $stddev): string => $value === null
   ? '-'
   : Html::tag(
     'span',

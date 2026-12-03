@@ -23,7 +23,7 @@ echo implode(
   '',
   ArrayHelper::getColumn(
     $versions,
-    fn (SplatoonVersion3 $model): string => Html::tag(
+    static fn (SplatoonVersion3 $model): string => Html::tag(
       'option',
       Html::encode(
         preg_match('/^v\d+/', $model->name)

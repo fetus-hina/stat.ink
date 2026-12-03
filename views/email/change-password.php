@@ -19,7 +19,7 @@ use yii\web\View;
 
 $req = Yii::$app->request;
 $lang = ($user->emailLang ? $user->emailLang->lang : null) ?? 'en-US';
-$t = fn (
+$t = static fn (
   string $message,
   array $params = [],
   string $category = 'app-email'

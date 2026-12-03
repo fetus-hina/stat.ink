@@ -33,7 +33,7 @@ $icon = RuleIconAsset::register($this);
 if ($order === BadgeAction::ORDER_NUMBER) {
   usort(
     $rules,
-    function (Rule3 $a, Rule3 $b) use ($badgeAdjust, $badgeRules): int {
+    static function (Rule3 $a, Rule3 $b) use ($badgeAdjust, $badgeRules): int {
       $aCount = array_sum([
         $badgeRules[$a->key]->count ?? 0,
         $badgeAdjust["rule-{$a->key}"] ?? 0,
@@ -49,7 +49,7 @@ if ($order === BadgeAction::ORDER_NUMBER) {
 
   usort(
     $roles,
-    function (TricolorRole3 $a, TricolorRole3 $b) use ($badgeAdjust, $badgeTricolor): int {
+    static function (TricolorRole3 $a, TricolorRole3 $b) use ($badgeAdjust, $badgeTricolor): int {
       $aCount = array_sum([
         $badgeTricolor[$a->key]->count ?? 0,
         $badgeAdjust["rule-tricolor-{$a->key}"] ?? 0,

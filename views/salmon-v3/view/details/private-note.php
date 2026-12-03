@@ -14,7 +14,7 @@ use yii\web\View;
 return [
   'label' => Yii::t('app', 'Note (private)'),
   'format' => 'raw',
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     if (
       $model->private_note === null ||
       trim((string)$model->private_note) === ''

@@ -1056,7 +1056,7 @@ $this->registerJsVar('deathReasons', $battle->getDeathReasonNamesFromEvents());
           </p>
 <?php } ?>
 <?php
-$iconLoad = function (string $path): JsExpression {
+$iconLoad = static function (string $path): JsExpression {
   $am = Yii::$app->assetManager;
   return new JsExpression(vsprintf('imgLoad(%s)', [
     Json::encode($am->getAssetUrl($am->getBundle(GraphIconAsset::class), $path)),
@@ -1097,7 +1097,7 @@ $this->registerJs($js, View::POS_BEGIN);
 $this->registerJsVar('specialNames', ArrayHelper::map(
   Special::find()->orderBy('key')->all(),
   'key',
-  fn (Special $sp): string => Yii::t('app-special', $sp->name)
+  static fn (Special $sp): string => Yii::t('app-special', $sp->name)
 ));
 $this->registerJsVar('timelineTranslates', [
   'badGuys' => Yii::t('app', 'Bad Guys'),

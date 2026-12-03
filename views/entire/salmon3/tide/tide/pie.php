@@ -34,7 +34,7 @@ echo Html::tag(
         'labels' => Json::encode(
           ArrayHelper::getColumn(
             $tides,
-            fn (SalmonWaterLevel2 $model): string => Yii::t('app-salmon-tide2', $model->name),
+            static fn (SalmonWaterLevel2 $model): string => Yii::t('app-salmon-tide2', $model->name),
           ),
         ),
       ],

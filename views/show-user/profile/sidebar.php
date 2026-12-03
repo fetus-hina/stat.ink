@@ -69,7 +69,7 @@ $css = [
   ],
 ];
 $this->registerCss(implode('', array_map(
-  fn ($key, $value) => sprintf(
+  static fn ($key, $value) => sprintf(
     '%s{%s}',
     $key,
     Html::cssStyleFromArray($value)
@@ -110,7 +110,7 @@ $this->registerCss(implode('', array_map(
           $latestPlayer3->number,
         ]),
       ],
-      fn (?string $text): bool => $text !== null,
+      static fn (?string $text): bool => $text !== null,
     )),
     ['class' => 'splashtag'],
   ) . "\n" ?>

@@ -13,7 +13,7 @@ use app\models\Battle3;
 return [
   'label' => Yii::t('app-show-v3', 'Rank-up Battle'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     if (
       $model->lobby?->key === 'xmatch' ||
       $model->is_rank_up_battle !== true || 

@@ -20,7 +20,7 @@ return [
     'data-sort-default' => 'desc',
     'data-sort-onload' => 'yes',
   ],
-  'contentOptions' => fn (Model $model): array => [
+  'contentOptions' => static fn (Model $model): array => [
     'class' => 'text-right',
     'data' => [
       'sort-value' => TypeHelper::int(ArrayHelper::getValue($model, 'battles', -1)),

@@ -49,7 +49,7 @@ echo Html::tag(
         'stats' => array_values(
           array_filter(
             $statsList,
-            fn (StatSalmon3TideEvent $model): bool => $model->tide_id === $tide->id,
+            static fn (StatSalmon3TideEvent $model): bool => $model->tide_id === $tide->id,
           ),
         ),
       ]),

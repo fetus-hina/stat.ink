@@ -67,7 +67,7 @@ return [
         ])
         ->asArray()
         ->all(),
-      fn (array $v): ?float => TypeHelper::floatOrNull($v['series_weapon_power'] ?? null),
+      static fn (array $v): ?float => TypeHelper::floatOrNull($v['series_weapon_power'] ?? null),
     );
     if (count($powerList) < 2) {
       return null;
@@ -93,7 +93,7 @@ return [
     //
     // https://github.com/fetus-hina/stat.ink/issues/1665
     $yList = array_map(
-      fn (?float $y): ?float => (float)$y < 0.1 ? null : (float)$y,
+      static fn (?float $y): ?float => (float)$y < 0.1 ? null : (float)$y,
       $powerList,
     );
 
@@ -115,7 +115,7 @@ return [
             'stepped' => 'before',
             'type' => 'line',
             'data' => array_map(
-              fn (int $x, ?float $y) => compact('x', 'y'),
+              static fn (int $x, ?float $y) => compact('x', 'y'),
               range(-1 * count($yList) + 1, 0),
               $yList,
             ),

@@ -13,7 +13,7 @@ use yii\bootstrap\Html;
 return [
   'label' => Yii::t('app', 'User Agent'),
   'format' => 'raw',
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     if (!$model->agent) {
       return null;
     }

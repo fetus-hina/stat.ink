@@ -25,7 +25,7 @@ $fmt = Yii::$app->formatter;
 
 $totalSamples = array_sum(
   array_map(
-    fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $row): int => $row->battles,
+    static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $row): int => $row->battles,
     $data,
   ),
 );
@@ -36,7 +36,7 @@ if ($totalSamples < 1) {
 
 $totalWins = array_sum(
   array_map(
-    fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $row): int => $row->wins,
+    static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $row): int => $row->wins,
     $data,
   ),
 );

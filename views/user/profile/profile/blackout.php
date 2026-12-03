@@ -23,7 +23,7 @@ BlackoutHintAsset::register($this);
 ?>
 <p>
   <?= Html::encode(
-    (function () use ($conf) : string {
+    (static function () use ($conf) : string {
       switch ($conf) {
         case User::BLACKOUT_NOT_BLACKOUT:
           return Yii::t('app-user', 'No black out');

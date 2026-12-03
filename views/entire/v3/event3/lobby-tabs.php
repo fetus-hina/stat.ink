@@ -34,7 +34,7 @@ echo Html::tag(
     'ul',
     implode('', [
       implode('', array_map(
-        fn (Lobby3 $lobby) : string => Html::tag(
+        static fn (Lobby3 $lobby) : string => Html::tag(
           'li',
           Html::a(
             trim(

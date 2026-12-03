@@ -26,7 +26,7 @@ use yii\web\View;
 if ($order === BadgeAction::ORDER_NUMBER) {
   usort(
     $specials,
-    function (Special3 $a, Special3 $b) use ($badgeAdjust, $badgeSpecials): int {
+    static function (Special3 $a, Special3 $b) use ($badgeAdjust, $badgeSpecials): int {
       $aCount = array_sum([
         $badgeSpecials[$a->key]->count ?? 0,
         $badgeAdjust["special-{$a->key}"] ?? 0,

@@ -15,7 +15,7 @@ use yii\grid\GridView;
 use yii\helpers\Html;
 
 return [
-  'contentOptions' => fn (Event3StatsSpecial|Event3StatsWeapon $model): array => [
+  'contentOptions' => static fn (Event3StatsSpecial|Event3StatsWeapon $model): array => [
     'class' => 'text-right',
     'data-sort-value' => $model->avg_assist,
   ],
@@ -25,7 +25,7 @@ return [
     'data-sort-default' => 'desc',
   ],
   'label' => Yii::t('app-results', 'Avg Assists'),
-  'value' => fn (Event3StatsSpecial|Event3StatsWeapon $model): string => BattleSummaryItemWidget::widget([
+  'value' => static fn (Event3StatsSpecial|Event3StatsWeapon $model): string => BattleSummaryItemWidget::widget([
     'battles' => $model->battles,
     'max' => $model->max_assist,
     'median' => $model->p50_assist,

@@ -18,7 +18,7 @@ use yii\web\View;
 
 $this->registerCss('.cell-judge .progress{width:100%;min-width:150px;margin-bottom:0}');
 
-$draw = function (
+$draw = static function (
   float $ourValue,
   float $theirValue,
   ?float $thirdValue,
@@ -32,7 +32,7 @@ $draw = function (
   ?string $theirColor = null,
   ?string $thirdColor = null,
 ): string {
-  $bar = fn (
+  $bar = static fn (
     ?float $curValue,
     ?float $otherValue1,
     ?float $otherValue2,

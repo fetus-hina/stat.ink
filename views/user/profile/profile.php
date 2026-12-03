@@ -40,7 +40,7 @@ $f = Yii::$app->formatter;
     [
       'label' => Yii::t('app', 'Icon'),
       'format' => 'raw',
-      'value' => function () use ($user): string {
+      'value' => static function () use ($user): string {
         // {{{
         $icon = null;
         $text = null;
@@ -80,7 +80,7 @@ $f = Yii::$app->formatter;
       'attribute' => 'screen_name',
       'label' => Yii::t('app', 'Screen Name'),
       'format' => 'raw',
-      'value' => fn (): string => implode(' ', [
+      'value' => static fn (): string => implode(' ', [
         Html::tag('code', Html::encode($user->screen_name)),
         Html::a(
           implode('', [
@@ -95,7 +95,7 @@ $f = Yii::$app->formatter;
     [
       'attribute' => 'password',
       'format' => 'raw',
-      'value' => function () use ($user): string {
+      'value' => static function () use ($user): string {
         if (!$user->hasPassword()) {
           return implode(' ', [
             Html::encode(Yii::t('app-user', '(Disabled. Sign in with your passkey.)')),
@@ -133,7 +133,7 @@ $f = Yii::$app->formatter;
     [
       'label' => Yii::t('app-passkey', 'Passkeys'),
       'format' => 'raw',
-      'value' => function () use ($user): string {
+      'value' => static function () use ($user): string {
         $count = (int)$user->getUserPasskeys()->count();
         $parts = [];
         $parts[] = Html::encode(
@@ -230,7 +230,7 @@ $f = Yii::$app->formatter;
     [
       'attribute' => 'sw_friend_code',
       'visible' => (trim((string)$user->sw_friend_code) !== ''),
-      'value' => function () use ($user) : string {
+      'value' => static function () use ($user) : string {
         $id = trim((string)$user->sw_friend_code);
         return implode('-', [
           'SW',
@@ -261,7 +261,7 @@ $f = Yii::$app->formatter;
       'attribute' => 'ikanakama2',
       'visible' => (trim((string)$user->ikanakama2) !== ''),
       'format' => 'raw',
-      'value' => fn (): string => Html::a(
+      'value' => static fn (): string => Html::a(
         '#' . Html::encode((string)$user->ikanakama2),
         sprintf('https://ikanakama.ink/users/%s', rawurlencode((string)$user->ikanakama2))
       ),

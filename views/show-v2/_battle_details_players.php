@@ -58,7 +58,7 @@ $teams = ($battle->is_win === false)
 $playerIds = ArrayHelper::getColumn(
   array_filter(
     array_merge($battle->myTeamPlayers, $battle->hisTeamPlayers),
-    fn (BattlePlayer2 $player): bool => !$player->is_me &&
+    static fn (BattlePlayer2 $player): bool => !$player->is_me &&
       is_string($player->splatnet_id) &&
       preg_match('/^[0-9a-f]{16}$/', $player->splatnet_id)
   ),

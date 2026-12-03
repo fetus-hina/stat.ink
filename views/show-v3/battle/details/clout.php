@@ -16,7 +16,7 @@ use yii\helpers\Html;
 return [
   'label' => Yii::t('app-battle', 'Clout'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     $festDragon = $model->festDragon;
     $cloutBefore = $model->clout_before;
     $cloutAfter = $model->clout_after;

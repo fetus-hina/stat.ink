@@ -24,17 +24,17 @@ use yii\web\View;
 $stats = array_values(
   array_filter(
     $dragonStats,
-    fn (array $row) => (int)$row['lobby_id'] === (int)$lobby->id,
+    static fn (array $row) => (int)$row['lobby_id'] === (int)$lobby->id,
   ),
 );
 
 $samples = array_sum(ArrayHelper::getColumn($stats, 'battles'));
 
-$drawCell = function (int|false|null $dragonId) use ($samples, $stats): string {
+$drawCell = static function (int|false|null $dragonId) use ($samples, $stats): string {
   $row = $dragonId === null || is_int($dragonId)
     ? array_filter(
       $stats,
-      fn (array $row) => $row['fest_dragon_id'] === $dragonId,
+      static fn (array $row) => $row['fest_dragon_id'] === $dragonId,
     )
     : null;
 

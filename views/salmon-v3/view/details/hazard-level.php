@@ -14,7 +14,7 @@ use yii\bootstrap\Progress;
 return [
   'label' => Yii::t('app-salmon2', 'Hazard Level'),
   'format' => 'raw',
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     $rate = $model->danger_rate;
     if ($rate === null) {
       return null;

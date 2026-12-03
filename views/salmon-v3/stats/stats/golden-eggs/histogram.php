@@ -87,7 +87,7 @@ if ($abstract->shifts >= 10 && count($data) >= 5) {
                 new JsExpression('window.colorScheme.graph1'),
               ],
               'borderWidth' => 2,
-              'data' => (function (NormalDistribution $dist, int $records, int $histogramWidth): array {
+              'data' => (static function (NormalDistribution $dist, int $records, int $histogramWidth): array {
                 $results = [];
                 $makeStep = 1;
                 $chartMin = 0;
@@ -128,7 +128,7 @@ if ($abstract->shifts >= 10 && count($data) >= 5) {
               'categoryPercentage' => 1.0,
               'data' => array_values(
                 array_map(
-                  fn (Salmon3UserStatsGoldenEggTeamHistogram|Salmon3UserStatsGoldenEggIndividualHistogram $row): array => [
+                  static fn (Salmon3UserStatsGoldenEggTeamHistogram|Salmon3UserStatsGoldenEggIndividualHistogram $row): array => [
                     'x' => $row->class_value,
                     'y' => $row->count,
                   ],

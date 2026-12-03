@@ -28,7 +28,7 @@ if (!$prev && !$next) {
   return;
 }
 
-$makeUrl = fn (DateTimeInterface $date): string => Url::to(
+$makeUrl = static fn (DateTimeInterface $date): string => Url::to(
   [
     $route,
     'screen_name' => $user->screen_name,

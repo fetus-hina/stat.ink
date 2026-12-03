@@ -18,7 +18,7 @@ use yii\grid\GridView;
 use yii\helpers\Html;
 
 return [
-  'contentOptions' => fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
+  'contentOptions' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
     'class' => 'text-right',
     'data-sort-value' => $model->avg_kill,
   ],
@@ -30,7 +30,7 @@ return [
   'filter' => WinRateCorrelationFilter::create('avg_kill'),
   'filterOptions' => ['class' => 'text-right'],
   'label' => Yii::t('app-results', 'Avg Kills'),
-  'value' => fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string => BattleSummaryItemWidget::widget([
+  'value' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string => BattleSummaryItemWidget::widget([
     'battles' => $model->battles,
     'max' => $model->max_kill,
     'median' => $model->p50_kill,

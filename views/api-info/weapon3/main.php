@@ -35,7 +35,7 @@ SortableTableAsset::register($this);
 /**
  * @var array<int, string> $seasons
  */
-$seasons = (function (): array {
+$seasons = (static function (): array {
   $ret = [];
   foreach (Season3::find()->orderBy(['start_at' => SORT_ASC])->all() as $i => $season) {
     $seasonNumber = $i + 1;
@@ -139,7 +139,7 @@ $this->registerJs('$(".mr-value").matchingRange();');
 <?php foreach ($weapons as $weapon) { ?>
 <?php $numericAliases = array_filter(
   ArrayHelper::getColumn($weapon->weapon3Aliases, 'key'),
-  fn (string $key): bool => (bool)preg_match('/^\d+$/', $key),
+  static fn (string $key): bool => (bool)preg_match('/^\d+$/', $key),
 ) ?>
       <tr>
         <?= Html::tag(
@@ -206,10 +206,10 @@ $this->registerJs('$(".mr-value").matchingRange();');
         <?= Html::tag(
           'td',
           implode(', ', array_map(
-            fn (Weapon3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
+            static fn (Weapon3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
             ArrayHelper::sort(
               $weapon->weapon3Aliases,
-              fn (Weapon3Alias $a, Weapon3Alias $b): int => strcmp($a->key, $b->key),
+              static fn (Weapon3Alias $a, Weapon3Alias $b): int => strcmp($a->key, $b->key),
             ),
           )),
         ) . "\n" ?>
@@ -266,7 +266,7 @@ $this->registerJs('$(".mr-value").matchingRange();');
           'td',
           ArrayHelper::getValue(
             $weapon,
-            function (Weapon3 $weapon): string {
+            static function (Weapon3 $weapon): string {
               $dt = new DateTimeImmutable($weapon->release_at)
                 ->setTimezone(new DateTimeZone('Etc/UTC'));
               return $dt->getTimestamp() <= (int)strtotime('2022-09-01T00:00:00+00:00')

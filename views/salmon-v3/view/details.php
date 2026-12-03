@@ -27,7 +27,7 @@ echo DetailView::widget([
   'options' => [
     'class' => ['table', 'table-striped'],
   ],
-  'template' => function (array $attribute, $index, DetailView $widget): ?string {
+  'template' => static function (array $attribute, $index, DetailView $widget): ?string {
     if ($attribute['value'] === null) {
       return null;
     }

@@ -18,7 +18,7 @@ use yii\web\View;
 return [
   'label' => Yii::t('app-lobby3', 'Challenge'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     if (!$event = $model->event) {
       return null;
     }
@@ -51,7 +51,7 @@ return [
             )
             : null,
         ],
-        fn (?string $s): bool => $s !== null,
+        static fn (?string $s): bool => $s !== null,
       )),
       [
         'class' => 'd-inline-block',

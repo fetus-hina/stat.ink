@@ -23,7 +23,7 @@ $fmt = Yii::createObject([
     'nullDisplay' => 'N/A',
 ]);
 
-$cleared = function (mixed $clearCount) use ($summary): ?float {
+$cleared = static function (mixed $clearCount) use ($summary): ?float {
     $hasResult = TypeHelper::intOrNull($summary['has_result']) ?? 0;
     if ($hasResult < 1) {
         return null;

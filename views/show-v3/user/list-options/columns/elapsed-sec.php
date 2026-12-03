@@ -15,7 +15,7 @@ return [
   'format' => 'integer',
   'headerOptions' => ['class' => 'cell-elapsed-sec'],
   'label' => Yii::t('app-battle', 'Elapsed'),
-  'value' => function (Battle3 $model): ?int {
+  'value' => static function (Battle3 $model): ?int {
     if ($model->start_at === null || $model->end_at === null) {
       return null;
     }

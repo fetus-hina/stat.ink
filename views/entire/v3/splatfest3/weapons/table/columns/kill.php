@@ -12,7 +12,7 @@ use app\models\Splatfest3StatsWeapon;
 use yii\helpers\Html;
 
 return [
-  'contentOptions' => fn (Splatfest3StatsWeapon $model): array => [
+  'contentOptions' => static fn (Splatfest3StatsWeapon $model): array => [
     'class' => 'text-right',
     'data-sort-value' => $model->avg_kill,
   ],
@@ -22,7 +22,7 @@ return [
     'data-sort-default' => 'desc',
   ],
   'label' => Yii::t('app-results', 'Avg Kills'),
-  'value' => fn (Splatfest3StatsWeapon $model): string => BattleSummaryItemWidget::widget([
+  'value' => static fn (Splatfest3StatsWeapon $model): string => BattleSummaryItemWidget::widget([
     'battles' => $model->battles,
     'max' => $model->max_kill,
     'median' => $model->p50_kill,

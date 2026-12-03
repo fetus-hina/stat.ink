@@ -81,10 +81,10 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
     implode(
       '',
       array_map(
-        function (SalmonSchedule3 $model) use ($schedule): string {
+        static function (SalmonSchedule3 $model) use ($schedule): string {
           $isRareOnly = array_sum(
             array_map(
-              fn (SalmonScheduleWeapon3 $info): int => $info->random?->key === 'random_rare' ? 1 : 0,
+              static fn (SalmonScheduleWeapon3 $info): int => $info->random?->key === 'random_rare' ? 1 : 0,
               $model->salmonScheduleWeapon3s,
             ),
           ) === 4;
@@ -151,7 +151,7 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
     implode(
       '',
       array_map(
-        fn (string $html): string => Html::tag('li', $html),
+        static fn (string $html): string => Html::tag('li', $html),
         array_filter(
           array_merge(
             [
@@ -171,7 +171,7 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
               ),
             ],
             array_map(
-              fn (SalmonScheduleWeapon3 $info): string => $info->weapon
+              static fn (SalmonScheduleWeapon3 $info): string => $info->weapon
                 ? WeaponName::widget([
                   'model' => $info->weapon,
                   'showName' => true,
@@ -267,7 +267,7 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
           ]),
         ],
       ],
-      'beforeRow' => fn ($unused1, $unused2, int $index): ?string => $index === 0
+      'beforeRow' => static fn ($unused1, $unused2, int $index): ?string => $index === 0
         ? Html::tag('tr', implode('', [
           Html::tag('td', Html::encode(Yii::t('app', 'Total')), ['class' => 'text-center']),
           Html::tag('td', Yii::$app->formatter->asInteger($total), ['class' => 'text-right nobr']),

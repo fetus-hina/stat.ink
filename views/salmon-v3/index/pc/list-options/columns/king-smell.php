@@ -17,7 +17,7 @@ return [
   'format' => 'raw',
   'headerOptions' => ['class' => 'cell-king-smell'],
   'label' => '',
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     $meter = $model->king_smell;
     return is_int($meter) && 0 <= $meter && $meter <= 5
       ? Icon::s3Salmometer(

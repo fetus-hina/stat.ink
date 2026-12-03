@@ -13,7 +13,7 @@ return [
   'contentOptions' => ['class' => 'omit'],
   'format' => 'text',
   'label' => Yii::t('app-salmon3', 'Job Scenario'),
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     $code = $model->scenario_code;
     if (!$code) {
       return null;

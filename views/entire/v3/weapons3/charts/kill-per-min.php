@@ -20,7 +20,7 @@ use yii\web\View;
 
 echo $this->render('includes/chart', [
   'data' => $data,
-  'getX' => fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): ?float => $model->seconds > 0 && $model->battles > 0
+  'getX' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): ?float => $model->seconds > 0 && $model->battles > 0
     ? $model->avg_kill / ($model->seconds / $model->battles) * 60.0
     : null,
   'xLabel' => Yii::t('app-results', 'Kills/min'),

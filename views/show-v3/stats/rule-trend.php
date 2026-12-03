@@ -41,7 +41,7 @@ $permLink = Url::to(
       'rule' => $rule->key,
       'lobby' => $lobbyGroup?->key,
     ],
-    fn ($v): bool => $v !== null,
+    static fn ($v): bool => $v !== null,
   ),
   true,
 );

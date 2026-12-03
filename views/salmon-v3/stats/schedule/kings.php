@@ -36,7 +36,7 @@ if (!$kingStats) {
 
 $fmt = Yii::$app->formatter;
 
-$renderScale = fn (string $icon, int $number): string => Html::tag(
+$renderScale = static fn (string $icon, int $number): string => Html::tag(
   'span',
   sprintf('%s %s', $icon, $fmt->asInteger($number)),
   ['class' => 'nobr mr-3'],
@@ -83,7 +83,7 @@ $renderScale = fn (string $icon, int $number): string => Html::tag(
         <td class="text-center"><?php
           $total = array_reduce(
             [$row['gold_scale'], $row['silver_scale'], $row['bronze_scale']],
-            fn (?int $carry, ?int $item): ?int => match (true) {
+            static fn (?int $carry, ?int $item): ?int => match (true) {
               $carry === null, $item === null => null,
               default => $carry + $item,
             },

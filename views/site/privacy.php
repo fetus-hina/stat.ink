@@ -145,7 +145,7 @@ $this->title = $title;
         <tr>
           <td><?= Html::encode('.stat.ink') ?></td>
           <td><?= implode('<br>', array_map(
-            fn (string $name): string => Html::tag('code', Html::encode($name)),
+            static fn (string $name): string => Html::tag('code', Html::encode($name)),
             [
               '_cf_bm',
               '_cfduid',
@@ -182,7 +182,7 @@ $this->title = $title;
         <tr>
           <td><?= Html::encode(Yii::t('app-cookie', '(Twitter)')) ?></td>
           <td><?= implode('<br>', array_map(
-            fn (string $name): string => Html::tag('code', Html::encode($name)),
+            static fn (string $name): string => Html::tag('code', Html::encode($name)),
             [
               'eu_cn',
               'external_referer',

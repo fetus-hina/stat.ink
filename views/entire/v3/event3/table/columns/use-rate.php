@@ -25,7 +25,7 @@ return [
     'data-sort' => 'int',
     'data-sort-default' => 'desc',
   ],
-  'value' => function (Model $model) use ($maxUseRate, $samples): string {
+  'value' => static function (Model $model) use ($maxUseRate, $samples): string {
     $battles = TypeHelper::intOrNull(ArrayHelper::getValue($model, 'battles'));
     if ($battles < 1 || $samples < 1 || $maxUseRate < 0.00001) {
       return '';
@@ -42,7 +42,7 @@ return [
       ],
     ]);
   },
-  'contentOptions' => fn (Model $model): array => [
+  'contentOptions' => static fn (Model $model): array => [
     'class' => 'text-right',
     'data' => [
       'sort-value' => TypeHelper::int(ArrayHelper::getValue($model, 'battles', -1)),

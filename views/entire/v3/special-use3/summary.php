@@ -38,7 +38,7 @@ $fmt = Yii::$app->formatter;
 $data2 = ArrayHelper::map(
   ArrayHelper::toFlatten($data),
   'rule_id',
-  fn (StatSpecialUse3 $v): StatSpecialUse3 => $v,
+  static fn (StatSpecialUse3 $v): StatSpecialUse3 => $v,
   'special_id',
 );
 

@@ -17,17 +17,17 @@ use yii\web\View;
  */
 
 $sub = implode(', ', array_map(
-    fn (Subweapon2 $model): string => $model->key,
+    static fn (Subweapon2 $model): string => $model->key,
     Subweapon2::find()->orderBy(['key' => SORT_ASC])->all()
 ));
 
 $special = implode(', ', array_map(
-    fn (Special2 $model): string => $model->key,
+    static fn (Special2 $model): string => $model->key,
     Special2::find()->orderBy(['key' => SORT_ASC])->all()
 ));
 
 $type = implode(', ', array_map(
-    fn (WeaponType2 $type): string => $type->key,
+    static fn (WeaponType2 $type): string => $type->key,
     WeaponType2::find()->orderBy(['key' => SORT_ASC])->all()
 ));
 ?>

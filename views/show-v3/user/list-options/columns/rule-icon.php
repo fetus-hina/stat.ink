@@ -17,6 +17,6 @@ return [
   'format' => 'raw',
   'headerOptions' => ['class' => 'cell-rule-icon'],
   'label' => '',
-  'value' => fn (Battle3 $model): string => Icon::s3Rule($model->rule)
+  'value' => static fn (Battle3 $model): string => Icon::s3Rule($model->rule)
     ?? Icon::unknown(),
 ];

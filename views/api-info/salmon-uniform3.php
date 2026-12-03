@@ -80,10 +80,10 @@ SortableTableAsset::register($this);
           <?= Html::tag(
             'td',
             implode(', ', array_map(
-              fn (SalmonUniform3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
+              static fn (SalmonUniform3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
               ArrayHelper::sort(
                 $uniform->salmonUniform3Aliases,
-                fn (SalmonUniform3Alias $a, SalmonUniform3Alias $b): int => strcmp($a->key, $b->key),
+                static fn (SalmonUniform3Alias $a, SalmonUniform3Alias $b): int => strcmp($a->key, $b->key),
               ),
             )),
           ) . "\n" ?>

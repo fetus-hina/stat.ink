@@ -61,7 +61,7 @@ if ($user->sw_friend_code) {
 
 if ($links) {
   $this->registerCss(implode('', array_map(
-    fn ($key, $value) => sprintf(
+    static fn ($key, $value) => sprintf(
       '%s{%s}',
       $key,
       Html::cssStyleFromArray(array_map(strval(...), $value))
@@ -71,7 +71,7 @@ if ($links) {
   )));
 
   echo Html::tag('ul', implode('', array_map(
-    fn (string $html): string => Html::tag('li', $html),
+    static fn (string $html): string => Html::tag('li', $html),
     $links
   )));
 }

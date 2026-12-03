@@ -26,7 +26,7 @@ use yii\web\View;
 $targetStats = array_values(
   array_filter(
     $stats,
-    fn (StatSalmon3TideEvent $model): bool => ($event === '*' || $model->event_id === $event?->id) &&
+    static fn (StatSalmon3TideEvent $model): bool => ($event === '*' || $model->event_id === $event?->id) &&
       $model->tide_id === $tide->id,
   ),
 );

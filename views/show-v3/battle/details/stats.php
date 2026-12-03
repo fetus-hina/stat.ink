@@ -18,7 +18,7 @@ use yii\web\View;
 return [
   'label' => Yii::t('app', 'Stats'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): string {
+  'value' => static function (Battle3 $model): string {
     $tooltip = static function (string $html, string ...$lines): string {
       AutoTooltipAsset::register(TypeHelper::instanceOf(Yii::$app->view, View::class));
       return Html::tag('abbr', $html, [

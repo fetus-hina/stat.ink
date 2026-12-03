@@ -43,11 +43,11 @@ if ($canKnockout) {
   echo $this->render('battle-time', [
     'battles' => array_reduce(
       array_map(
-        fn (string $key, int $value): int => preg_match('/^(?:win|lose)_/', $key) ? $value : 0,
+        static fn (string $key, int $value): int => preg_match('/^(?:win|lose)_/', $key) ? $value : 0,
         array_keys($stats),
         array_values($stats),
       ),
-      fn (int $carry, int $value): int => $carry + $value,
+      static fn (int $carry, int $value): int => $carry + $value,
       0,
     ),
     'seconds' => $stats['total_seconds'],

@@ -29,7 +29,7 @@ if (!$totalSamples || !$data) {
   return;
 }
 
-$makeData = fn (int $index, int $jobs, int $cleared): ?array => $jobs > 0
+$makeData = static fn (int $index, int $jobs, int $cleared): ?array => $jobs > 0
   ? (($err = StandardError::winpct($cleared, $jobs))
     ? [
       'x' => $err['rate'] * 100,

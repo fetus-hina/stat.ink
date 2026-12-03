@@ -20,7 +20,7 @@ use yii\helpers\ArrayHelper;
 return [
   'label' => Yii::t('app-results', 'Win %'),
   'format' => 'raw',
-  'value' => function (Model $model) use ($maxWinRate): string {
+  'value' => static function (Model $model) use ($maxWinRate): string {
     $wins = TypeHelper::intOrNull(ArrayHelper::getValue($model, 'wins'));
     $battles = TypeHelper::intOrNull(ArrayHelper::getValue($model, 'battles'));
     if ($wins === null || $battles === null || $battles < 1) {
@@ -57,7 +57,7 @@ return [
     'data-sort' => 'float',
     'data-sort-default' => 'desc',
   ],
-  'contentOptions' => function (Model $model): array {
+  'contentOptions' => static function (Model $model): array {
     $wins = TypeHelper::intOrNull(ArrayHelper::getValue($model, 'wins'));
     $battles = TypeHelper::intOrNull(ArrayHelper::getValue($model, 'battles'));
 

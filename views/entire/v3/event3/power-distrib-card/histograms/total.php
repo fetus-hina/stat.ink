@@ -42,7 +42,7 @@ $datasetHistogram = [
   'borderWidth' => 1,
   'categoryPercentage' => 1.0,
   'data' => array_map(
-    fn (int $x, int $y): array => compact('x', 'y'),
+    static fn (int $x, int $y): array => compact('x', 'y'),
     array_keys($histogram),
     array_values($histogram),
   ),
@@ -56,7 +56,7 @@ if (
   $abstract->maximum > 0 &&
   $abstract->stddev > 0
 ) {
-  $makeDistributionData = function (NormalDistribution $nd) use ($abstract): array {
+  $makeDistributionData = static function (NormalDistribution $nd) use ($abstract): array {
     $results = [];
     $dataStep = (int)$abstract->histogram_width;
     $makeStep = 2;
@@ -102,7 +102,7 @@ if (
               $datasetNormalDistrib,
               $datasetHistogram,
             ],
-            fn ($v) => $v !== null,
+            static fn ($v) => $v !== null,
           ),
         ),
       ],

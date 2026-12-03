@@ -14,7 +14,7 @@ use yii\helpers\Html;
 return [
   'label' => Yii::t('app-salmon3', 'Eggs'),
   'format' => 'raw',
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     if ($model->golden_eggs == null || $model->power_eggs === null) {
       return null;
     }
@@ -25,7 +25,7 @@ return [
     ];
     
     return implode('', array_map(
-      fn (string $key, ?int $count): string => Html::tag(
+      static fn (string $key, ?int $count): string => Html::tag(
         'span',
         vsprintf('%s %s', [
           match ($key) {

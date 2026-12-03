@@ -40,7 +40,7 @@ if ($bosses->count() < 1) {
 }
 
 // 指定プレーヤー・オオモノシャケの組み合わせのキル数を取得する
-$playerKillCount = function (SalmonPlayer2 $player, SalmonBossAppearance2 $bossInfo, bool $format = true): string {
+$playerKillCount = static function (SalmonPlayer2 $player, SalmonBossAppearance2 $bossInfo, bool $format = true): string {
   foreach ($player->bossKills as $bossKill) {
     if ($bossKill->boss_id == $bossInfo->boss_id) {
       return $format
@@ -82,8 +82,8 @@ $widget = Yii::createObject([
         'data-sort' => 'string',
       ],
       'format' => 'raw',
-      'value' => fn (SalmonBossAppearance2 $model): string => Html::tag('b', Html::encode(Yii::t('app-salmon-boss2', $model->boss->name))),
-      'contentOptions' => fn (SalmonBossAppearance2 $model): array => [
+      'value' => static fn (SalmonBossAppearance2 $model): string => Html::tag('b', Html::encode(Yii::t('app-salmon-boss2', $model->boss->name))),
+      'contentOptions' => static fn (SalmonBossAppearance2 $model): array => [
         'data-sort-value' => Yii::t('app-salmon-boss2', $model->boss->name),
       ],
     ],
@@ -97,7 +97,7 @@ $widget = Yii::createObject([
       'headerOptions' => [
         'data-sort' => 'int',
       ],
-      'contentOptions' => fn (SalmonBossAppearance2 $model): array => [
+      'contentOptions' => static fn (SalmonBossAppearance2 $model): array => [
         'data-sort-value' => (string)(int)$model->count,
       ],
       'format' => 'integer',
@@ -112,8 +112,8 @@ $widget = Yii::createObject([
         'headerOptions' => [
           'data-sort' => 'int',
         ],
-        'value' => fn (SalmonBossAppearance2 $model): string => $playerKillCount($players[0], $model),
-        'contentOptions' => fn (SalmonBossAppearance2 $model): array => [
+        'value' => static fn (SalmonBossAppearance2 $model): string => $playerKillCount($players[0], $model),
+        'contentOptions' => static fn (SalmonBossAppearance2 $model): array => [
           'data-sort-value' => $playerKillCount($players[0], $model, false),
         ],
       ]
@@ -128,8 +128,8 @@ $widget = Yii::createObject([
         'headerOptions' => [
           'data-sort' => 'int',
         ],
-        'value' => fn (SalmonBossAppearance2 $model): string => $playerKillCount($players[1], $model),
-        'contentOptions' => fn (SalmonBossAppearance2 $model): array => [
+        'value' => static fn (SalmonBossAppearance2 $model): string => $playerKillCount($players[1], $model),
+        'contentOptions' => static fn (SalmonBossAppearance2 $model): array => [
           'data-sort-value' => $playerKillCount($players[1], $model, false),
         ],
       ]
@@ -144,8 +144,8 @@ $widget = Yii::createObject([
           'player' => $players[2],
           'user' => $model->user,
         ]),
-        'value' => fn (SalmonBossAppearance2 $model): string => $playerKillCount($players[2], $model),
-        'contentOptions' => fn (SalmonBossAppearance2 $model): array => [
+        'value' => static fn (SalmonBossAppearance2 $model): string => $playerKillCount($players[2], $model),
+        'contentOptions' => static fn (SalmonBossAppearance2 $model): array => [
           'data-sort-value' => $playerKillCount($players[2], $model, false),
         ],
       ]
@@ -160,8 +160,8 @@ $widget = Yii::createObject([
           'player' => $players[3],
           'user' => $model->user,
         ]),
-        'value' => fn (SalmonBossAppearance2 $model): string => $playerKillCount($players[3], $model),
-        'contentOptions' => fn (SalmonBossAppearance2 $model): array => [
+        'value' => static fn (SalmonBossAppearance2 $model): string => $playerKillCount($players[3], $model),
+        'contentOptions' => static fn (SalmonBossAppearance2 $model): array => [
           'data-sort-value' => $playerKillCount($players[3], $model, false),
         ],
       ]

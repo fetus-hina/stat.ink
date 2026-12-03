@@ -53,7 +53,7 @@ $widget = Yii::createObject([
     [
       'label' => Yii::t('app-results', 'Result'),
       'format' => 'raw',
-      'value' => function (Salmon2 $model, DetailView $widget): string {
+      'value' => static function (Salmon2 $model, DetailView $widget): string {
         $labels = [];
         $isCleared = $model->getIsCleared(); // true | false | null
         if ($isCleared === true) {
@@ -81,12 +81,12 @@ $widget = Yii::createObject([
     [
       'label' => Yii::t('app', 'Title'),
       'format' => 'raw',
-      'value' => function (Salmon2 $model, DetailView $widget): ?string {
+      'value' => static function (Salmon2 $model, DetailView $widget): ?string {
         if (!$model->title_before_id && !$model->title_after_id) {
           return null;
         }
 
-        $fmt = function (?SalmonTitle2 $title, ?int $exp) use ($widget): string {
+        $fmt = static function (?SalmonTitle2 $title, ?int $exp) use ($widget): string {
           if ($title === null) {
             return '?';
           }
@@ -149,7 +149,7 @@ $widget = Yii::createObject([
     [
       'attribute' => 'shift_period',
       'format' => 'raw',
-      'value' => function (Salmon2 $model, DetailView $widget): ?string {
+      'value' => static function (Salmon2 $model, DetailView $widget): ?string {
         $schedule = SalmonSchedule2::find()
             ->andWhere(['and',
                 ['<=', 'start_at', $model->start_at],
@@ -212,7 +212,7 @@ $widget = Yii::createObject([
     [
       'attribute' => 'agent_id',
       'format' => 'raw',
-      'value' => function (Salmon2 $model, DetailView $widget): ?string {
+      'value' => static function (Salmon2 $model, DetailView $widget): ?string {
         if (!$model->agent) {
           return null;
         }
@@ -241,7 +241,7 @@ $widget = Yii::createObject([
     [
       'attribute' => 'private_note',
       'format' => 'raw',
-      'value' => function (Salmon2 $model, DetailView $widget): ?string {
+      'value' => static function (Salmon2 $model, DetailView $widget): ?string {
         if ($model->private_note === null || $model->private_note == '') {
           return null;
         }
@@ -260,7 +260,7 @@ $widget = Yii::createObject([
 
   // Override \yii\widgets\DetailView::renderAttribute() to skip empty cell
   // https://github.com/yiisoft/yii2/blob/558cd482d8a0525fceec8646ea20ccc9b7c3fdf4/framework/widgets/DetailView.php#L167-L187
-  'template' => function (array $attribute, int $index, DetailView $widget): string {
+  'template' => static function (array $attribute, int $index, DetailView $widget): string {
     $format = $attribute['format'];
     if (!is_string($format) && !is_array($format) && !$format instanceof Closure) {
       throw new LogicException('Unexpected format');

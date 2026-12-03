@@ -32,7 +32,7 @@ if (!$abstract) {
 
 $periods = ArrayHelper::sort(
   $schedule->eventPeriod3s,
-  fn (EventPeriod3 $a, EventPeriod3 $b): int => strcmp($a->start_at, $b->start_at),
+  static fn (EventPeriod3 $a, EventPeriod3 $b): int => strcmp($a->start_at, $b->start_at),
 );
 
 ?>

@@ -61,7 +61,7 @@ $this->registerCss(
   <p class="form-inline">
     <select class="form-control change-map" disabled>
       <?= implode('', array_map(
-        fn ($key, $value) : string => Html::tag(
+        static fn ($key, $value) : string => Html::tag(
           'option',
           Html::encode($value),
           [
@@ -75,7 +75,7 @@ $this->registerCss(
     </select>
     <select class="form-control change-map" disabled>
       <?= implode('', array_map(
-        fn ($key, $value) : string => Html::tag(
+        static fn ($key, $value) : string => Html::tag(
           'option',
           Html::encode($value),
           [
@@ -115,11 +115,11 @@ JS
           </thead>
           <tbody>
 <?php $total = array_sum(array_map(
-  fn ($_) => $_->battles,
+  static fn ($_) => $_->battles,
   $weapons
 )) ?>
 <?php $max = count($weapons) === 0 ? 0 : max(array_map(
-  fn ($_) => $_->battles,
+  static fn ($_) => $_->battles,
   $weapons
 )) ?>
 <?php foreach ($weapons as $_): ?>
@@ -163,7 +163,7 @@ JS
 <?php foreach ($history as $_h): ?>
             <tr>
               <?= Html::tag('td', Html::encode(
-                (function (int $start, int $end) use ($now, $formatter) : string {
+                (static function (int $start, int $end) use ($now, $formatter) : string {
                   if ($start > $now) {
                     return Yii::t('app-stage', 'Scheduled');
                   } elseif ($end > $now) {

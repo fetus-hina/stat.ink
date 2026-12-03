@@ -14,7 +14,7 @@ use yii\grid\GridView;
 use yii\helpers\Html;
 
 return [
-  'contentOptions' => fn (Splatfest3StatsWeapon $model): array => [
+  'contentOptions' => static fn (Splatfest3StatsWeapon $model): array => [
     'class' => 'text-right',
     'data-sort-value' => $model->avg_special,
   ],
@@ -24,7 +24,7 @@ return [
     'data-sort-default' => 'desc',
   ],
   'label' => Yii::t('app-results', 'Avg Specials'),
-  'value' => fn (Splatfest3StatsWeapon $model): string => BattleSummaryItemWidget::widget([
+  'value' => static fn (Splatfest3StatsWeapon $model): string => BattleSummaryItemWidget::widget([
     'battles' => $model->battles,
     'max' => $model->max_special,
     'median' => $model->p50_special,

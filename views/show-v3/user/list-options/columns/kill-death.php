@@ -15,7 +15,7 @@ return [
   'format' => 'raw',
   'headerOptions' => ['class' => 'cell-kd'],
   'label' => Yii::t('app-results', 'k') . '/' . Yii::t('app-results', 'd'),
-  'value' => fn (Battle3 $model): string => implode(' ', [
+  'value' => static fn (Battle3 $model): string => implode(' ', [
     Html::tag(
       'span', 
       $model->kill === null
@@ -39,7 +39,7 @@ return [
     ),
     $model->kill !== null && $model->death !== null
       ? (
-        (function (int $k, int $d) {
+        (static function (int $k, int $d) {
           if ($k > $d) {
             return Html::tag('span', Html::encode('>'), ['class' => 'label label-success']);
           } elseif ($k < $d) {

@@ -20,7 +20,7 @@ use yii\web\View;
 
 $parts = array_filter(
   array_map(
-    function ($image) : ?string {
+    static function ($image) : ?string {
       if (!$image || !$image->url) {
         return null;
       }
@@ -41,7 +41,7 @@ $parts = array_filter(
     },
     $images
   ),
-  fn (?string $html) : bool => $html !== null
+  static fn (?string $html) : bool => $html !== null
 );
 
 if ($parts) {

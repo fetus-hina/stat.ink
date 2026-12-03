@@ -27,7 +27,7 @@ use yii\web\View;
 
 $namePartInner = trim(implode(' ', [
   // identicon {{{
-  (function () use ($player): string {
+  (static function () use ($player): string {
     if (!$url = $player->iconUrl) {
       return '';
     }
@@ -47,7 +47,7 @@ $namePartInner = trim(implode(' ', [
   })(),
   // }}}
   // top player {{{
-  (function () use ($player): string {
+  (static function () use ($player): string {
     if (!$player->top_500) {
       return '';
     }
@@ -117,7 +117,7 @@ $namePartInner = trim(implode(' ', [
           'title' => Yii::t('app', 'Anonymized'),
           'class' => 'auto-tooltip anonymize',
           'data' => [
-            'anonymize' => (fn (string $raw) : string => substr(
+            'anonymize' => (static fn (string $raw) : string => substr(
               hash(
                 'sha256',
                 (preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $raw, $match))

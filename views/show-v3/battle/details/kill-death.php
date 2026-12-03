@@ -13,7 +13,7 @@ use app\models\Battle3;
 return [
   'label' => Yii::t('app-results', 'Kills / Deaths'),
   'format' => 'raw',
-  'value' => fn (Battle3 $model): string => BattleKillDeathColumn::widget([
+  'value' => static fn (Battle3 $model): string => BattleKillDeathColumn::widget([
     'assist' => $model->assist,
     'death' => $model->death,
     'kill' => $model->kill,

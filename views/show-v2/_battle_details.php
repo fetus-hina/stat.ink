@@ -73,7 +73,7 @@ use yii\widgets\DetailView;
   'attributes' => [
     [
       'label' => Yii::t('app-show-v2', 'SplatNet Battle #'),
-      'value' => function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model) : ?string {
         $value = trim((string)$model->splatnet_number);
         if ($value === '') {
           return null;
@@ -83,7 +83,7 @@ use yii\widgets\DetailView;
     ],
     [
       'label' => Yii::t('app', 'Mode'),
-      'value' => function (Battle2 $model) {
+      'value' => static function (Battle2 $model) {
         if ($text = $model->getPrettyMode()) {
           return $text;
         }
@@ -100,7 +100,7 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'map_id', // {{{
-      'value' => fn (Battle2 $model) => Yii::t('app-map2', $model->map->name ?? '?'),
+      'value' => static fn (Battle2 $model) => Yii::t('app-map2', $model->map->name ?? '?'),
       // }}}
     ],
     [
@@ -114,7 +114,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'freshness_id', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model): ?string {
+      'value' => static function (Battle2 $model): ?string {
         if ($model->freshness === null) {
             return null;
         }
@@ -146,12 +146,12 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'rank_id', // {{{
-      'value' => function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model) : ?string {
         if ($model->rank_id === null && $model->rank_after_id === null) {
           return null;
         }
 
-        $renderRank = function (?Rank2 $rank, ?int $rankExp, ?string $xPower) : string {
+        $renderRank = static function (?Rank2 $rank, ?int $rankExp, ?string $xPower) : string {
             // {{{
             switch ($rank->key ?? '') {
                 case '':
@@ -191,7 +191,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'level', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model) : ?string {
         if ($model->level === null && $model->level_after === null) {
           return null;
         }
@@ -216,7 +216,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'special_battle_id', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model) : ?string {
         if (!$model->special_battle_id || !$model->specialBattle) {
           return null;
         }
@@ -230,7 +230,7 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'fest_title_id', // {{{
-      'value' => function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model) : ?string {
         $title1 = $model->festTitle;
         $title2 = $model->festTitleAfter;
         if (!$title1 && !$title2) {
@@ -259,7 +259,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'clout', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model) : ?string {
         if ($model->clout === null &&
             $model->total_clout === null &&
             $model->total_clout_after === null
@@ -283,7 +283,7 @@ use yii\widgets\DetailView;
         if ($model->total_clout === null && $model->total_clout_after === null) {
           $text = sprintf('+%s', Yii::$app->formatter->asInteger($model->clout));
         } else {
-          $int = fn (?int $value): string => ($value === null) ? '?' : Yii::$app->formatter->asInteger($value);
+          $int = static fn (?int $value): string => ($value === null) ? '?' : Yii::$app->formatter->asInteger($value);
           $text = sprintf('%s → %s', $int($model->total_clout), $int($model->total_clout_after));
         }
 
@@ -297,13 +297,13 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'fest_power', // {{{
       'format' => ['decimal', 1],
-      'value' => fn (Battle2 $model): ?float => $model->fest_power < 1 ? null : (float)$model->fest_power,
+      'value' => static fn (Battle2 $model): ?float => $model->fest_power < 1 ? null : (float)$model->fest_power,
       // }}}
     ],
     [
       'attribute' => 'my_team_estimate_fest_power', // {{{
       'format' => 'integer',
-      'value' => fn (Battle2 $model): ?int => $model->my_team_estimate_fest_power < 1
+      'value' => static fn (Battle2 $model): ?int => $model->my_team_estimate_fest_power < 1
           ? null
           : (int)$model->my_team_estimate_fest_power,
       // }}}
@@ -311,7 +311,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'his_team_estimate_fest_power', // {{{
       'format' => 'integer',
-      'value' => fn (Battle2 $model): ?int => $model->his_team_estimate_fest_power < 1
+      'value' => static fn (Battle2 $model): ?int => $model->his_team_estimate_fest_power < 1
           ? null
           : (int)$model->his_team_estimate_fest_power,
       // }}}
@@ -319,7 +319,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'fest_power', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model): ?string {
+      'value' => static function (Battle2 $model): ?string {
         $html = FestPowerHistory::widget([
           'current' => $model,
         ]);
@@ -329,7 +329,7 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'league_point', // {{{
-      'value' => function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model) : ?string {
         if ($model->league_point < 1) {
           return null;
         }
@@ -340,7 +340,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'league_point', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model) : ?string {
         $html = LeaguePowerHistory::widget([
           'current' => $model,
         ]);
@@ -350,7 +350,7 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'estimate_x_power', // {{{
-      'value' => function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model) : ?string {
         if ($model->estimate_x_power === null) {
           return null;
         }
@@ -362,7 +362,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'x_power', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model) : ?string {
         if ($model->x_power < 1) {
           if ($model->x_power_after < 1) {
             return null;
@@ -381,7 +381,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'x_power', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model): ?string {
+      'value' => static function (Battle2 $model): ?string {
         $html = XPowerHistory::widget([
           'current' => $model,
         ]);
@@ -392,7 +392,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'estimate_gachi_power', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model) : ?string {
         if ($model->estimate_gachi_power < 1) {
           return null;
         }
@@ -425,7 +425,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'my_team_estimate_league_point', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model) : ?string {
         if ($model->my_team_estimate_league_point < 1) {
           return null;
         }
@@ -458,7 +458,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'his_team_estimate_league_point', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model) : ?string {
         if ($model->his_team_estimate_league_point < 1) {
           return null;
         }
@@ -491,7 +491,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-results', 'Result'), // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model): string {
+      'value' => static function (Battle2 $model): string {
         $parts = [];
         if ($model->isGachi && $model->is_knockout !== null) {
           if ($model->is_knockout) {
@@ -526,7 +526,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-battle', 'Team Inked'), // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model) {
+      'value' => static function (Battle2 $model) {
         if ($model->my_team_percent !== null && $model->his_team_percent !== null) {
           $myPct = (float)$model->my_team_percent;
           $hisPct = (float)$model->his_team_percent;
@@ -609,7 +609,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-battle', 'Final Count'), // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model) {
+      'value' => static function (Battle2 $model) {
         if ($model->my_team_count !== null && $model->his_team_count !== null) {
           $myCount = (int)$model->my_team_count;
           $hisCount = (int)$model->his_team_count;
@@ -647,7 +647,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-results', 'Kills / Deaths'), // {{{
       'format' => 'raw',
-      'value' => fn (Battle2 $model) => BattleKillDeathColumn::widget([
+      'value' => static fn (Battle2 $model) => BattleKillDeathColumn::widget([
         'assist' => $model->assist,
         'death' => $model->death,
         'kill' => $model->kill,
@@ -661,13 +661,13 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-battle', 'Cause of Death'),
       'format' => 'raw',
-      'value' => fn (Battle2 $model): ?string => ($reasons = $model->battleDeathReasons)
+      'value' => static fn (Battle2 $model): ?string => ($reasons = $model->battleDeathReasons)
         ? BattleDeathReasonsTable::widget(['reasons' => $reasons])
         : null,
     ],
     [
       'label' => Yii::t('app-battle', 'Turf Inked + Bonus'), // (Nawabari) {{{
-      'value' => function (Battle2 $model) {
+      'value' => static function (Battle2 $model) {
         if (!$model->isNawabari) {
           return null;
         }
@@ -693,7 +693,7 @@ use yii\widgets\DetailView;
     ],
     [
       'label' => Yii::t('app-results', 'Turf Inked'), // (Gachi) {{{
-      'value' => function (Battle2 $model) {
+      'value' => static function (Battle2 $model) {
         if ($model->isNawabari) {
           return null;
         }
@@ -754,7 +754,7 @@ use yii\widgets\DetailView;
               })()
               : null,
           ],
-          fn (?string $value): bool => $value !== null && $value !== '' && trim($value) !== ''
+          static fn (?string $value): bool => $value !== null && $value !== '' && trim($value) !== ''
         )
       ),
       'format' => 'raw',
@@ -777,7 +777,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'start_at', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model): string {
+      'value' => static function (Battle2 $model): string {
         if ($model->start_at === null) {
           return '';
         }
@@ -850,7 +850,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'end_at', // {{{
       'format' => 'raw',
-      'value' => fn (Battle2 $model): string => TimestampColumnWidget::widget([
+      'value' => static fn (Battle2 $model): string => TimestampColumnWidget::widget([
         'value' => $model->end_at,
         'showRelative' => true,
       ]),
@@ -858,7 +858,7 @@ use yii\widgets\DetailView;
     ],
     [
       'label' => Yii::t('app-battle', 'Elapsed Time'), // {{{
-      'value' => function (Battle2 $model): ?string {
+      'value' => static function (Battle2 $model): ?string {
         if (!$value = $model->elapsedTime) {
           return null;
         }
@@ -874,7 +874,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'created_at', // {{{
       'format' => 'raw',
-      'value' => fn (Battle2 $model): string => TimestampColumnWidget::widget([
+      'value' => static fn (Battle2 $model): string => TimestampColumnWidget::widget([
         'value' => $model->created_at,
         'showRelative' => true,
       ]),
@@ -883,7 +883,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app', 'User Agent'), // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model) {
+      'value' => static function (Battle2 $model) {
         if (!$model->agent) {
           return null;
         }
@@ -909,7 +909,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'ua_variables', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model) {
+      'value' => static function (Battle2 $model) {
         if ($model->ua_variables === null) {
           return null;
         }
@@ -917,7 +917,7 @@ use yii\widgets\DetailView;
           'table',
           Html::tag(
             'tbody',
-            (function (array $rows) {
+            (static function (array $rows) {
               $ret = [];
               foreach ($rows as $k => $v) {
                 $ret[] = Html::tag(
@@ -973,13 +973,13 @@ use yii\widgets\DetailView;
     ],
     [
       'label' => Yii::t('app', 'Game Version'), // {{{
-      'value' => fn (Battle2 $model) => $model->version->name ?? Yii::t('app', 'Unknown'),
+      'value' => static fn (Battle2 $model) => $model->version->name ?? Yii::t('app', 'Unknown'),
       // }}}
     ],
     [
       'label' => Yii::t('app', 'Stats'), // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model): string {
+      'value' => static function (Battle2 $model): string {
         $lobby = $model->lobby->key ?? null;
         $mode = $model->mode->key ?? null;
         if (!$lobby || !$mode || !$model->weapon || !$model->map) {
@@ -996,7 +996,7 @@ use yii\widgets\DetailView;
           ]);
         }
 
-        $f = fn (string $label, bool $value): string => vsprintf('%s: %s%s', [
+        $f = static fn (string $label, bool $value): string => vsprintf('%s: %s%s', [
           Html::encode($label),
           $value
             ? Html::tag('span', (string)FA::fas('check')->fw(), ['class' => 'text-success'])

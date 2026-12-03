@@ -38,7 +38,7 @@ use yii\web\View;
 $mappedTotal = ArrayHelper::map(
   $total,
   'rule_id',
-  fn (Knockout3 $v): Knockout3 => $v,
+  static fn (Knockout3 $v): Knockout3 => $v,
 );
 
 ?>

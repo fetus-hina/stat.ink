@@ -90,7 +90,7 @@ use yii\web\View;
           'stage',
           'titleAfter',
           'user',
-          'salmonPlayer3s' => function (ActiveQuery $query): void {
+          'salmonPlayer3s' => static function (ActiveQuery $query): void {
             $query->onCondition(['{{%salmon_player3}}.[[is_me]]' => true]);
           },
         ])

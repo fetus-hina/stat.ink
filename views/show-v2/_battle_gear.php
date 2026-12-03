@@ -40,7 +40,7 @@ $gears = [
       <tr>
         <th scope="row"><?= Html::encode(Yii::t('app-battle', 'Gear')) ?></th>
         <?= implode('', array_map(
-          fn (?GearConfiguration2 $gear): string => Html::tag('td', Html::encode(Yii::t('app-gear2', $gear->gear->name ?? '?'))),
+          static fn (?GearConfiguration2 $gear): string => Html::tag('td', Html::encode(Yii::t('app-gear2', $gear->gear->name ?? '?'))),
           $gears
         )) . "\n" ?>
       </tr>

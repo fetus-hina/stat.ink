@@ -18,7 +18,7 @@ use yii\web\View;
  */
 
 $req = Yii::$app->request;
-$t = fn (
+$t = static fn (
   string $message,
   array $params = [],
   string $category = 'app-email'

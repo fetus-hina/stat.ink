@@ -20,6 +20,6 @@ use yii\web\View;
 
 echo $this->render('includes/chart', [
   'data' => $data,
-  'getX' => fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): int|float => $model->avg_kill - $model->avg_death,
+  'getX' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): int|float => $model->avg_kill - $model->avg_death,
   'xLabel' => Yii::t('app-entire', 'K-D'),
 ]);

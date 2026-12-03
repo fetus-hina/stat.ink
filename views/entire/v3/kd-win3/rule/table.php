@@ -36,7 +36,7 @@ $fmt = Yii::$app->formatter;
         ['class' => 'text-center'],
       ) . "\n" ?>
       <?= implode('', array_map(
-        fn (int $k): string => Html::tag(
+        static fn (int $k): string => Html::tag(
           'th',
           Html::encode(
             implode('', [

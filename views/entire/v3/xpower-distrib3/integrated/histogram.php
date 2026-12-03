@@ -51,7 +51,7 @@ $this->registerJs(vsprintf('$(%s).easyChartJs();', [
             'datasets' => array_values(
               array_filter(
                 array_map(
-                  fn (Rule3 $rule): array => [
+                  static fn (Rule3 $rule): array => [
                     'backgroundColor' => [
                       new JsExpression(
                         vsprintf('window.colorScheme.%s', [
@@ -76,7 +76,7 @@ $this->registerJs(vsprintf('$(%s).easyChartJs();', [
                   ],
                   $rules,
                 ),
-                fn (array $v): bool => (bool)count($v['data'] ?? []),
+                static fn (array $v): bool => (bool)count($v['data'] ?? []),
               ),
             ),
           ],

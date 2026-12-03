@@ -36,7 +36,7 @@ $allPlayers = match ($model->rule?->key) {
             'weapon.weapon3Aliases',
         ],
         array_map(
-          fn (string $base): array => [
+          static fn (string $base): array => [
             "{$base}",
             "{$base}.ability",
             "{$base}.gearConfigurationSecondary3s",
@@ -63,7 +63,7 @@ $allPlayers = match ($model->rule?->key) {
             'weapon.weapon3Aliases',
         ],
         array_map(
-          fn (string $base): array => [
+          static fn (string $base): array => [
             "{$base}",
             "{$base}.ability",
             "{$base}.gearConfigurationSecondary3s",
@@ -113,13 +113,13 @@ $filterPlayers = static function (array $players, bool $ourTeam, int $team): arr
 $abilities = ArrayHelper::map(
   Ability3::find()->orderBy(['rank' => SORT_ASC])->all(),
   'key',
-  fn (Ability3 $v): Ability3 => $v,
+  static fn (Ability3 $v): Ability3 => $v,
 );
 
 $tmpCount = count(
   array_filter(
     $allPlayers,
-    fn (BattlePlayer3|BattleTricolorPlayer3 $p): bool => !$p->is_me &&
+    static fn (BattlePlayer3|BattleTricolorPlayer3 $p): bool => !$p->is_me &&
       $p->name !== null &&
       $p->number !== null,
   ),
@@ -137,13 +137,13 @@ if ($tmpCount > 0) {
         array_merge(
           ['or'],
           array_map(
-            fn (BattlePlayer3|BattleTricolorPlayer3 $p): array => [
+            static fn (BattlePlayer3|BattleTricolorPlayer3 $p): array => [
               'name' => $p->name,
               'number' => $p->number,
             ],
             array_filter(
               $allPlayers,
-              fn (BattlePlayer3|BattleTricolorPlayer3 $p): bool => !$p->is_me &&
+              static fn (BattlePlayer3|BattleTricolorPlayer3 $p): bool => !$p->is_me &&
                 $p->name !== null &&
                 $p->number !== null,
             ),

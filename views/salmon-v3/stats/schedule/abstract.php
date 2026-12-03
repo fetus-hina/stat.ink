@@ -40,7 +40,7 @@ use yii\widgets\DetailView;
 $fmt = clone Yii::$app->formatter;
 $fmt->nullDisplay = '-';
 
-$totalAndAvg = fn (string $attrTotal, string $attrAvg, string $attrSD): string => sprintf(
+$totalAndAvg = static fn (string $attrTotal, string $attrAvg, string $attrSD): string => sprintf(
   '%s (σ=%s) / %s: %s',
   Html::tag(
     'span',
@@ -108,7 +108,7 @@ echo DetailView::widget([
           'label' => Yii::t('app-salmon3', 'Supplied Weapons'),
           'format' => 'raw',
           'value' => implode(' ', array_map(
-            fn (SalmonScheduleWeapon3 $model): ?string => match (true) {
+            static fn (SalmonScheduleWeapon3 $model): ?string => match (true) {
               $model->weapon !== null => Icon::s3Weapon($model->weapon)
                 ?? Html::tag('span', Icon::unknown(), [
                   'class' => 'auto-tooltip',
@@ -406,6 +406,6 @@ echo DetailView::widget([
         'value' => $totalAndAvg('total_defeat_boss', 'avg_defeat_boss', 'sd_defeat_boss'),
       ],
     ],
-    fn (?array $row): bool => $row !== null && $row['value'] !== null,
+    static fn (?array $row): bool => $row !== null && $row['value'] !== null,
   ),
 ]);

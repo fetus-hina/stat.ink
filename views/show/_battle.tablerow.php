@@ -136,7 +136,7 @@ $f = Yii::$app->formatter;
       ),
   ])) ?></td>
   <td class="cell-kd nobr">
-<?php $kd = function ($value, $otherValue) use ($f) : string {
+<?php $kd = static function ($value, $otherValue) use ($f) : string {
   if ($value === null) {
     return Html::encode('?');
   }

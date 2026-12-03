@@ -72,7 +72,7 @@ if (!$maps || !$goldenEggHistogramAbstracts) {
             'data' => array_values(
               array_filter(
                 $goldenEggTeamHistogramData,
-                fn (Salmon3UserStatsGoldenEggTeamHistogram $model): bool => $model->map_id === $abstract->map_id,
+                static fn (Salmon3UserStatsGoldenEggTeamHistogram $model): bool => $model->map_id === $abstract->map_id,
               ),
             ),
           ]),
@@ -82,7 +82,7 @@ if (!$maps || !$goldenEggHistogramAbstracts) {
             'data' => array_values(
               array_filter(
                 $goldenEggIndividualHistogramData,
-                fn (Salmon3UserStatsGoldenEggIndividualHistogram $model): bool => $model->map_id === $abstract->map_id,
+                static fn (Salmon3UserStatsGoldenEggIndividualHistogram $model): bool => $model->map_id === $abstract->map_id,
               ),
             ),
           ]),

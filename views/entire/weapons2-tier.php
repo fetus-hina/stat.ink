@@ -50,7 +50,7 @@ $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:description', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 
-$kdCell = fn (StatWeapon2Tier $model, string $column): string => implode('<br>', [
+$kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode('<br>', [
   vsprintf('%s=%s±%s', [
     Html::tag('span', Html::encode('μ'), [
       'title' => Yii::t('app-statistics', 'Average'),
@@ -136,7 +136,7 @@ $kdCell = fn (StatWeapon2Tier $model, string $column): string => implode('<br>',
     'options' => ['class' => 'nav-tabs'],
     'encodeLabels' => false,
     'items' => array_map(
-      fn (string $key, array $data): array => [
+      static fn (string $key, array $data): array => [
         'label' => implode(' ', [
           Html::encode(Yii::t('app-rule2', $data['name'])),
         ]),
@@ -160,7 +160,7 @@ $kdCell = fn (StatWeapon2Tier $model, string $column): string => implode('<br>',
   <nav class="mb-2">
     <div class="form-group mb-0">
       <select id="versionChanger" class="form-control"><?= implode('', array_map(
-        fn (array $version): string => Html::tag(
+        static fn (array $version): string => Html::tag(
           'option',
           vsprintf('%s, %s', [
             substr($version['month'], 0, 7),
@@ -205,7 +205,7 @@ $kdCell = fn (StatWeapon2Tier $model, string $column): string => implode('<br>',
         'contentOptions' => ['class' => 'text-center align-middle'],
         'headerOptions' => ['style' => ['width' => 'calc(3em + 16px)']],
         'format' => 'raw',
-        'value' => function (StatWeapon2Tier $model): string {
+        'value' => static function (StatWeapon2Tier $model): string {
           $rate = $model->getWinRates();
           if ($rate && $rate[0] !== null) {
             if ($rate[0] > 0.5) {
@@ -262,7 +262,7 @@ $kdCell = fn (StatWeapon2Tier $model, string $column): string => implode('<br>',
         'contentOptions' => ['class' => 'align-middle'],
         'headerOptions' => ['style' => ['min-width' => '300px']],
         'format' => 'raw',
-        'value' => function (StatWeapon2Tier $model): ?string {
+        'value' => static function (StatWeapon2Tier $model): ?string {
           if (!$rate = $model->getWinRates()) {
             return null;
           }
@@ -346,7 +346,7 @@ $kdCell = fn (StatWeapon2Tier $model, string $column): string => implode('<br>',
         'contentOptions' => ['class' => 'align-middle'],
         'headerOptions' => ['style' => ['width' => 'calc(7em + 16px)']],
         'format' => 'raw',
-        'value' => fn (StatWeapon2Tier $model): string => $kdCell($model, 'kill'),
+        'value' => static fn (StatWeapon2Tier $model): string => $kdCell($model, 'kill'),
         // }}}
       ],
       [
@@ -354,7 +354,7 @@ $kdCell = fn (StatWeapon2Tier $model, string $column): string => implode('<br>',
         'contentOptions' => ['class' => 'align-middle'],
         'headerOptions' => ['style' => ['width' => 'calc(7em + 16px)']],
         'format' => 'raw',
-        'value' => fn (StatWeapon2Tier $model): string => $kdCell($model, 'death'),
+        'value' => static fn (StatWeapon2Tier $model): string => $kdCell($model, 'death'),
         // }}}
       ],
       [
@@ -365,7 +365,7 @@ $kdCell = fn (StatWeapon2Tier $model, string $column): string => implode('<br>',
           'style' => ['width' => 'calc(4em + 16px)'],
         ],
         'format' => ['decimal', 3],
-        'value' => fn (StatWeapon2Tier $model): ?float => $model->avg_death > 0 ? ($model->avg_kill / $model->avg_death) : null,
+        'value' => static fn (StatWeapon2Tier $model): ?float => $model->avg_death > 0 ? ($model->avg_kill / $model->avg_death) : null,
         // }}}
       ],
       [

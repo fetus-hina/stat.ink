@@ -24,7 +24,7 @@ if (!$data) {
 
 $fmt = Yii::$app->formatter;
 $maxUses = $data |> array_keys(...) |> max(...);
-$maxSamples = max(array_map(fn (array $v): int => $v['battles'], $data));
+$maxSamples = max(array_map(static fn (array $v): int => $v['battles'], $data));
 
 ?>
 <?= Html::beginTag(

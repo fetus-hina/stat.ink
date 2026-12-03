@@ -135,7 +135,7 @@ echo $this->render('weapon3/chart-runner');
           Yii::$app->formatter->asInteger(
             array_sum(
               array_map(
-                fn (Model $v): int => $v->battles,
+                static fn (Model $v): int => $v->battles,
                 $data['kill'],
               ),
             ),

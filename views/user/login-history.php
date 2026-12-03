@@ -69,7 +69,7 @@ $this->title = implode(' | ', [
         [
           'label' => Yii::t('app', 'Location'),
           'format' => 'raw',
-          'value' => fn (UserLoginHistory $model): string => LocationColumnWidget::widget([
+          'value' => static fn (UserLoginHistory $model): string => LocationColumnWidget::widget([
             'remoteAddr' => $model->remote_addr,
             'remoteAddrMasked' => $model->remote_addr_masked,
             'remoteHost' => $model->remote_host,
@@ -79,7 +79,7 @@ $this->title = implode(' | ', [
           'label' => '',
           'format' => 'raw',
           'contentOptions' => ['class' => 'text-center'],
-          'value' => fn (UserLoginHistory $model): string => BrowserIconWidget::widget([
+          'value' => static fn (UserLoginHistory $model): string => BrowserIconWidget::widget([
             'ua' => $model->userAgent->user_agent ?? null,
             'size' => '2em',
           ]),
@@ -88,7 +88,7 @@ $this->title = implode(' | ', [
           'label' => '',
           'format' => 'raw',
           'contentOptions' => ['class' => 'text-center'],
-          'value' => fn (UserLoginHistory $model): string => OsIconWidget::widget([
+          'value' => static fn (UserLoginHistory $model): string => OsIconWidget::widget([
             'ua' => $model->userAgent->user_agent ?? null,
             'size' => '2em',
           ]),

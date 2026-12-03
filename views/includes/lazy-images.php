@@ -28,7 +28,7 @@ if ($imageUrls) {
     implode(
       '',
       array_map(
-        fn (string $url): string => Html::tag(
+        static fn (string $url): string => Html::tag(
           'div',
           Html::a(
             Html::tag(

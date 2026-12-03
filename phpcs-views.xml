@@ -48,6 +48,13 @@
     <exclude name="SlevomatCodingStandard.Variables.UnusedVariable"/>
   </rule>
 
+  <!-- A long arrow function may break the line after "=>" -->
+  <rule ref="SlevomatCodingStandard.Functions.ArrowFunctionDeclaration">
+    <properties>
+      <property name="allowMultiLine" value="true"/>
+    </properties>
+  </rule>
+
   <!-- Closures: static fn > static function > fn > function (#2113) -->
   <rule ref="SlevomatCodingStandard.Functions.StaticClosure"/>
 </ruleset>

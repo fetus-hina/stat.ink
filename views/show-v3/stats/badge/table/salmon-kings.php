@@ -26,7 +26,7 @@ use yii\web\View;
 if ($order === BadgeAction::ORDER_NUMBER) {
   usort(
     $kings,
-    function (SalmonKing3 $a, SalmonKing3 $b) use ($badgeAdjust, $badgeKings): int {
+    static function (SalmonKing3 $a, SalmonKing3 $b) use ($badgeAdjust, $badgeKings): int {
       $aCount = array_sum([
         $badgeKings[$a->key]->count ?? 0,
         $badgeAdjust["salmon-king-{$a->key}"] ?? 0,

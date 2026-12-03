@@ -28,7 +28,7 @@ use yii\web\View;
 $path = Yii::getAlias('@app/models/' . $className . '.php');
 
 // The type accepted on assignment, when it differs from the type read from the DB
-$writeType = fn (ColumnSchema $column): ?string => match ($column->type) {
+$writeType = static fn (ColumnSchema $column): ?string => match ($column->type) {
   Schema::TYPE_DECIMAL => 'float|string',
   Schema::TYPE_DATE,
   Schema::TYPE_DATETIME,
@@ -36,7 +36,7 @@ $writeType = fn (ColumnSchema $column): ?string => match ($column->type) {
   Schema::TYPE_TIMESTAMP => 'string|ExpressionInterface',
   default => null,
 };
-$nullable = fn (ColumnSchema $column, ?string $type): ?string => $type !== null && $column->allowNull
+$nullable = static fn (ColumnSchema $column, ?string $type): ?string => $type !== null && $column->allowNull
   ? $type . '|null'
   : $type;
 // A hasOne relation is non-null only when its link is a foreign key of this table whose columns are all NOT NULL
@@ -57,7 +57,7 @@ $relationNullable = static function (string $code, bool $hasMany) use ($tableSch
     if ($link && $foreignKey == $link) {
       return array_any(
         array_keys($link),
-        fn (string $column): bool => $tableSchema->getColumn($column)->allowNull ?? true,
+        static fn (string $column): bool => $tableSchema->getColumn($column)->allowNull ?? true,
       );
     }
   }
@@ -66,7 +66,7 @@ $relationNullable = static function (string $code, bool $hasMany) use ($tableSch
 };
 $useExpressionInterface = array_any(
   $tableSchema->columns,
-  fn (ColumnSchema $column): bool => str_contains((string)$writeType($column), 'ExpressionInterface'),
+  static fn (ColumnSchema $column): bool => str_contains((string)$writeType($column), 'ExpressionInterface'),
 );
 
 echo "<?php\n";

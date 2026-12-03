@@ -160,7 +160,7 @@ foreach ($_query->batch(200) as $_i => $_rows) {
   }
   echo trim(
     Json::encode(array_map(
-      fn ($battle) => [
+      static fn ($battle) => [
         'win' => $battle->is_win,
         'ink' => $battle->inked,
         'k' => $battle->kill,

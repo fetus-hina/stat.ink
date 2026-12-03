@@ -15,7 +15,7 @@ use yii\web\View;
 return [
   'label' => Yii::t('app-salmon3', 'Scales'),
   'format' => 'raw',
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     if (
       $model->is_private ||
       $model->gold_scale === null ||
@@ -42,7 +42,7 @@ return [
       '', // mb_chr(0x2003, 'UTF-8'), // em-space
       array_filter(
         array_map(
-          fn (string $key, int $count): string => Html::tag(
+          static fn (string $key, int $count): string => Html::tag(
             'span',
             vsprintf('%s %s', [
               $icons[$key],

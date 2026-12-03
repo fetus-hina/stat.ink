@@ -133,7 +133,7 @@ $weapons = Spl2WeaponAsset::register($this);
               ['show-v2/user',
                 'screen_name' => $user->screen_name,
                 'filter' => [
-                  'rule' => (fn () => sprintf(
+                  'rule' => (static fn () => sprintf(
                     '%s-%s-%s',
                     $row['lobby_key'],
                     $row['mode_key'],
@@ -149,7 +149,7 @@ $weapons = Spl2WeaponAsset::register($this);
               ]
             ) . "\n" ?>
           </td>
-          <td><?= Html::encode((function () use ($row) : string {
+          <td><?= Html::encode((static function () use ($row) : string {
             switch ($row['lobby_key']) {
               case 'standard':
                 if ($row['mode_key'] === 'fest') {
@@ -223,7 +223,7 @@ $weapons = Spl2WeaponAsset::register($this);
           ) ?></td>
           </td>
 <?php
-$_fmt = function (string $key, string $item) use ($row) : string {
+$_fmt = static function (string $key, string $item) use ($row) : string {
   $value = $row[$item . '_' . $key];
   return ($value === null) ? '' : Yii::$app->formatter->asDecimal($value, 1);
 }
@@ -251,7 +251,7 @@ $_fmt = function (string $key, string $item) use ($row) : string {
           </td>
 <?php } ?>
           <td class="text-right"><?= Html::encode(
-            (function () use ($row) : string {
+            (static function () use ($row) : string {
               if ($row['deaths_for_ratio'] == 0) {
                 if ($row['kills_for_ratio'] == 0) {
                   return '';

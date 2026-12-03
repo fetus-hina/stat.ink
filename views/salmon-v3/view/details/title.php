@@ -15,12 +15,12 @@ use yii\helpers\Html;
 return [
   'label' => Yii::t('app', 'Title'),
   'format' => 'raw',
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     if (!$model->titleBefore && !$model->titleAfter) {
       return null;
     }
 
-    $f = fn (?SalmonTitle3 $title, ?int $exp): string => ($title === null)
+    $f = static fn (?SalmonTitle3 $title, ?int $exp): string => ($title === null)
       ? Icon::unknown()
       : trim(
         implode(' ', [

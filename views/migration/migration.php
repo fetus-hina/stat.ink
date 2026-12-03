@@ -27,13 +27,13 @@ $inTransaction = (isset($inTransaction) && $inTransaction);
 $upFuncName = $inTransaction ? 'safeUp' : 'up';
 $downFuncName = $inTransaction ? 'safeDown' : 'down';
 
-$codeFmt = fn (?string $code, int $indent): string => ($code === null || $code === '')
+$codeFmt = static fn (?string $code, int $indent): string => ($code === null || $code === '')
     ? ''
     : (
         implode(
             "\n",
             array_map(
-                fn (string $line): string => rtrim(str_repeat(' ', $indent) . $line),
+                static fn (string $line): string => rtrim(str_repeat(' ', $indent) . $line),
                 explode("\n", $code),
             ),
         ) . "\n"
@@ -48,7 +48,7 @@ if (isset($traits)) {
     $uses = array_merge(
         $uses,
         array_map(
-            fn (string $trait): string => ltrim($trait, '\\'),
+            static fn (string $trait): string => ltrim($trait, '\\'),
             $traits,
         ),
     );

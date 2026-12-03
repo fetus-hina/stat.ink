@@ -34,14 +34,14 @@ if (!$models) {
 
 $models = ArrayHelper::sort(
   $models,
-  fn (Splatfest3StatsWeapon $a, Splatfest3StatsWeapon $b): int =>
+  static fn (Splatfest3StatsWeapon $a, Splatfest3StatsWeapon $b): int =>
     ($b->wins / $b->battles) <=> ($a->wins / $a->battles)
       ?: $a->battles <=> $b->battles,
 );
 
 $samples = array_sum(
   array_map(
-    fn (Splatfest3StatsWeapon $model): int => $model->battles,
+    static fn (Splatfest3StatsWeapon $model): int => $model->battles,
     $models,
   ),
 );
@@ -57,7 +57,7 @@ $valueData = [
   'backgroundColor' => new JsExpression('window.colorScheme.graph1'),
   'borderColor' => new JsExpression('window.colorScheme.graph1'),
   'data' => array_map(
-    function (Splatfest3StatsWeapon $model, int $i): array {
+    static function (Splatfest3StatsWeapon $model, int $i): array {
       $data = StandardError::winpct($model->wins, $model->battles);
       return $data
         ? [
@@ -102,7 +102,7 @@ $valueData = [
           $valueData,
         ],
         'labels' => array_map(
-          fn (Splatfest3StatsWeapon $model): string => vsprintf('%s (%s)', [
+          static fn (Splatfest3StatsWeapon $model): string => vsprintf('%s (%s)', [
             Yii::t('app-weapon3', $model->weapon->name),
             Yii::$app->formatter->asInteger($model->battles),
           ]),

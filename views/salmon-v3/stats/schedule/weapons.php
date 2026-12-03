@@ -38,7 +38,7 @@ if ($normalWaves < 1 || $xtraWaves < 0) {
 
 $isRandomSchedule = array_sum(
   array_map(
-    fn (SalmonScheduleWeapon3 $w): int => $w->random_id === null ? 0 : 1,
+    static fn (SalmonScheduleWeapon3 $w): int => $w->random_id === null ? 0 : 1,
     $schedule->salmonScheduleWeapon3s,
   ),
 ) > 0;

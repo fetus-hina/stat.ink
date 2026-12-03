@@ -54,8 +54,8 @@ OgpHelper::default($this, title: $this->title);
         Url::to(['entire/splatfest3', 'id' => $splatfest->id], true),
         ArrayHelper::map(
             $festList,
-            fn (Splatfest3 $fest): string => Url::to(['entire/splatfest3', 'id' => $fest->id], true),
-            fn (Splatfest3 $fest): string => Yii::t('db/splatfest3', (string)$fest->name),
+            static fn (Splatfest3 $fest): string => Url::to(['entire/splatfest3', 'id' => $fest->id], true),
+            static fn (Splatfest3 $fest): string => Yii::t('db/splatfest3', (string)$fest->name),
         ),
         [
             'class' => 'form-control mb-0',
@@ -69,7 +69,7 @@ OgpHelper::default($this, title: $this->title);
     <small class="text-muted">
       <?= vsprintf('(%s)', [
         implode(' / ', array_map(
-          fn (string $name): string => Yii::t('db/splatfest3/team', $name),
+          static fn (string $name): string => Yii::t('db/splatfest3/team', $name),
           $names,
         )),
       ]) . "\n" ?>
