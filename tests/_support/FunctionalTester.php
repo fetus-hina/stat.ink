@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Codeception\Actor;
 use Codeception\Lib\Friend;
 use _generated\FunctionalTesterActions;
