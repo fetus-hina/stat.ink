@@ -48,6 +48,16 @@ final class Splatoon2InkController extends Controller
     #[Override]
     public $defaultAction = 'update';
 
+    /**
+     * @var array<string, int>|null splatoon2.ink's rule key => rule ID
+     */
+    private ?array $ruleIds = null;
+
+    /**
+     * @var array<int|string, int>|null SplatNet's stage ID => map ID
+     */
+    private ?array $mapIds = null;
+
     public function actionUpdate(): int
     {
         $status = 0;
@@ -93,11 +103,9 @@ final class Splatoon2InkController extends Controller
 
     private function importSchedule(ScheduleMode2 $mode, stdClass $info): void
     {
-        /** @var array<string, int>|null $rules splatoon2.ink's rule key => rule ID */
-        static $rules = null;
-        if (!$rules) {
+        if ($this->ruleIds === null) {
             $tmpRules = ArrayHelper::map(Rule2::find()->all(), 'key', 'id');
-            $rules = [
+            $this->ruleIds = [
                 'turf_war' => $tmpRules['nawabari'],
                 'splat_zones' => $tmpRules['area'],
                 'tower_control' => $tmpRules['yagura'],
@@ -106,17 +114,14 @@ final class Splatoon2InkController extends Controller
             ];
         }
 
-        /** @var array<int|string, int>|null $maps SplatNet's stage ID => map ID */
-        static $maps = null;
-        if (!$maps) {
-            $maps = ArrayHelper::map(
-                Map2::find()
-                    ->andWhere(['not', ['splatnet' => null]])
-                    ->all(),
-                'splatnet',
-                'id',
-            );
-        }
+        $rules = $this->ruleIds;
+        $maps = $this->mapIds ??= ArrayHelper::map(
+            Map2::find()
+                ->andWhere(['not', ['splatnet' => null]])
+                ->all(),
+            'splatnet',
+            'id',
+        );
 
         $period = BattleHelper::calcPeriod2(TypeHelper::int($info->start_time));
         if (!$schedule = Schedule2::findOne(['period' => $period, 'mode_id' => $mode->id])) {

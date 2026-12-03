@@ -33,6 +33,8 @@ use const PHP_VERSION;
 
 final class Password
 {
+    private static ?string $dummyHash = null;
+
     public static function hash(#[SensitiveParameter] string $password): string
     {
         $algo = self::currentAlgo();
@@ -58,9 +60,7 @@ final class Password
     {
         // Hashing takes as long as verifying, so the hash is cached to avoid
         // doubling the time of the first verification in a request
-        /** @var string|null $hash */
-        static $hash = null;
-        return $hash ??= TypeHelper::string(
+        return self::$dummyHash ??= TypeHelper::string(
             Yii::$app->cache->getOrSet(
                 [__METHOD__, self::currentAlgo()],
                 static fn (): string => self::hash('dummy-password-for-timing-equalization'),

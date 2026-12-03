@@ -23,6 +23,16 @@ use function vsprintf;
 trait AggregateFunctionsTrait
 {
     /**
+     * @var string[]|null
+     */
+    private static ?array $statsCondBankara = null;
+
+    /**
+     * @var string[]|null
+     */
+    private static ?array $statsCondSplatfestChallenge = null;
+
+    /**
      * @param string[] $additionalConds
      */
     protected static function statsSum(string $valueExpr, array $additionalConds = []): string
@@ -99,12 +109,7 @@ trait AggregateFunctionsTrait
      */
     protected static function statsCondBankara(): array
     {
-        /** @var string[]|null $cache */
-        static $cache = null;
-        if (!$cache) {
-            $cache = self::statsCondLobby('bankara_%', true);
-        }
-        return $cache;
+        return self::$statsCondBankara ??= self::statsCondLobby('bankara_%', true);
     }
 
     /**
@@ -112,12 +117,7 @@ trait AggregateFunctionsTrait
      */
     protected static function statsCondSplatfestChallenge(): array
     {
-        /** @var string[]|null $cache */
-        static $cache = null;
-        if (!$cache) {
-            $cache = self::statsCondLobby('splatfest_challenge', false);
-        }
-        return $cache;
+        return self::$statsCondSplatfestChallenge ??= self::statsCondLobby('splatfest_challenge', false);
     }
 
     /**

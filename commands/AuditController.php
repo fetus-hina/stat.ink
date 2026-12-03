@@ -45,6 +45,11 @@ final class AuditController extends Controller
     #[Override]
     public $defaultAction = 'audit';
 
+    /**
+     * @var string[]|null
+     */
+    private ?array $installedPackages = null;
+
     public function actionAudit(): int
     {
         $ok = true;
@@ -116,19 +121,17 @@ final class AuditController extends Controller
      */
     private function getInstalledPackages(): array
     {
-        /** @var string[]|false $cache */
-        static $cache = false;
-        if ($cache === false) {
+        if ($this->installedPackages === null) {
             $list = array_merge(
                 $this->getComposerInstalledPackages(),
                 $this->getNpmInstalledPackages(),
             );
 
             natsort($list);
-            $cache = array_values($list);
+            $this->installedPackages = array_values($list);
         }
 
-        return $cache;
+        return $this->installedPackages;
     }
 
     /**

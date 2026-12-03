@@ -71,6 +71,11 @@ final class TypicalGearConfiguration3
     private const float EPSILON = 1.0e-9;
 
     /**
+     * @var array<string, list<list<int>>> "{$n}:{$k}" => combinations
+     */
+    private static array $combinations = [];
+
+    /**
      * @param array<string, string|null> $abilities Ability keys in rank order.
      *   The value is the gear type key for the primary-only abilities, null otherwise.
      * @param array<string, float> $averages Ability key => average GP
@@ -314,10 +319,7 @@ final class TypicalGearConfiguration3
      */
     private static function combinations(int $n, int $k): array
     {
-        /** @var array<string, list<list<int>>> $cache */
-        static $cache = [];
-
-        return $cache["{$n}:{$k}"] ??= self::combinationsImpl($n, $k, 0);
+        return self::$combinations["{$n}:{$k}"] ??= self::combinationsImpl($n, $k, 0);
     }
 
     /**

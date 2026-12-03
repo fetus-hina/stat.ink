@@ -38,6 +38,8 @@ use const STDERR;
 
 final class S3sKillAssistAction extends Action
 {
+    private ?int $fixedAgentVariableId = null;
+
     /**
      * s3s < 0.1.3 において、SplatNet3 のデータ解釈に誤りがあり (s3s#30)、
      * "kill" フィールドに kill + assist が格納され、
@@ -232,12 +234,7 @@ final class S3sKillAssistAction extends Action
 
     private function getFixedAgentVariableId(): int
     {
-        /** @var int|null $cache */
-        static $cache = null;
-        if ($cache === null) {
-            $cache = $this->createOrFindFixAgentVariableId();
-        }
-        return $cache;
+        return $this->fixedAgentVariableId ??= $this->createOrFindFixAgentVariableId();
     }
 
     private function createOrFindFixAgentVariableId(): int

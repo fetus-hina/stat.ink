@@ -31,6 +31,16 @@ use function usort;
 
 final class Splapi2Controller extends Controller
 {
+    /**
+     * @var array<string, int>|null [ 'nawabari' => 1 ]
+     */
+    private ?array $ruleIds = null;
+
+    /**
+     * @var array<string, int>|null [ 'battera' => 1 ]
+     */
+    private ?array $mapIds = null;
+
     public function actionUpdate(): int
     {
         $json = $this->queryJson('https://splapi2.stat.ink/schedule');
@@ -60,16 +70,8 @@ final class Splapi2Controller extends Controller
 
     private function importSchedule(ScheduleMode2 $mode, stdClass $info): void
     {
-        /** @var array<string, int>|null $rules [ 'nawabari' => 1 ] */
-        static $rules = null;
-        if (!$rules) {
-            $rules = ArrayHelper::map(Rule2::find()->all(), 'key', 'id');
-        }
-        /** @var array<string, int>|null $maps [ 'battera' => 1 ] */
-        static $maps = null;
-        if (!$maps) {
-            $maps = ArrayHelper::map(Map2::find()->all(), 'key', 'id');
-        }
+        $rules = $this->ruleIds ??= ArrayHelper::map(Rule2::find()->all(), 'key', 'id');
+        $maps = $this->mapIds ??= ArrayHelper::map(Map2::find()->all(), 'key', 'id');
         $period = BattleHelper::calcPeriod2(self::startTime($info));
         if (!$schedule = Schedule2::findOne(['period' => $period, 'mode_id' => $mode->id])) {
             $schedule = Yii::createObject([
