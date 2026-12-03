@@ -45,7 +45,7 @@ final class m221103_093433_battle_player3_gear extends Migration
         $this->execute(vsprintf('ALTER TABLE %s %s', [
             $db->quoteTableName('{{%battle_player3}}'),
             implode(', ', array_map(
-                fn (string $columnName): string => vsprintf('DROP COLUMN %s', [
+                static fn (string $columnName): string => vsprintf('DROP COLUMN %s', [
                     $db->quoteColumnName($columnName),
                 ]),
                 ['headgear_id', 'clothing_id', 'shoes_id'],

@@ -31,7 +31,7 @@ class m190622_180334_shifty_map2 extends Migration
             'shifty_map2',
             ['period_range', 'range_hint', 'map_id'],
             array_map(
-                fn (array $row): array => [
+                static fn (array $row): array => [
                     new Expression(vsprintf('%s::int4range', [
                         $db->quoteValue(vsprintf('[%d,%d)', [
                             static::timestamp2period($row[0]) - 1,

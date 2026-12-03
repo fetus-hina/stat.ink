@@ -34,7 +34,7 @@ trait TideEventTrait
                         implode(
                             ', ',
                             array_map(
-                                fn (string $columnName): string => $db->quoteColumnName($columnName),
+                                static fn (string $columnName): string => $db->quoteColumnName($columnName),
                                 ['stage_id', 'big_stage_id', 'tide_id', 'event_id', 'jobs', 'cleared'],
                             ),
                         ),

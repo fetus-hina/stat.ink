@@ -109,7 +109,7 @@ final class GetUserSalmonAction extends Action
         $resp = Yii::$app->response;
         $resp->headers->set('Access-Control-Allow-Origin', '*');
         $resp->data = array_map(
-            fn (Salmon3 $model): JsExpression => new JsExpression(
+            static fn (Salmon3 $model): JsExpression => new JsExpression(
                 Yii::$app->cache->getOrSet(
                     hash_hmac(
                         'sha256',
@@ -120,7 +120,7 @@ final class GetUserSalmonAction extends Action
                         ]),
                         __FILE__,
                     ),
-                    fn (): string => Json::encode(
+                    static fn (): string => Json::encode(
                         SalmonApiFormatter::toJson(
                             $model,
                             $isAuthenticated,

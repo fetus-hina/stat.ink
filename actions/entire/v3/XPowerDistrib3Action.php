@@ -48,15 +48,15 @@ final class XPowerDistrib3Action extends Action
                 ->orderBy(['rank' => SORT_ASC])
                 ->all(),
             'id',
-            fn (Rule3 $v): Rule3 => $v,
+            static fn (Rule3 $v): Rule3 => $v,
         );
 
         return Yii::$app->db->transaction(
-            fn (): string => $controller->render('v3/xpower-distrib3', [
+            static fn (): string => $controller->render('v3/xpower-distrib3', [
                 'rules' => $rules,
                 'season' => $season,
                 'seasons' => Season3Helper::getSeasons(xSupported: true),
-                'seasonUrl' => fn (Season3 $season): string => Url::to(
+                'seasonUrl' => static fn (Season3 $season): string => Url::to(
                     ['entire/xpower-distrib3', self::PARAM_SEASON_ID => $season->id],
                 ),
             ]),

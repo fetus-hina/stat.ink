@@ -338,14 +338,14 @@ final class TranslationCallExtractor
         if ($literal[0] === "'") {
             return (string)preg_replace_callback(
                 '/\\\\([\\\\\'])/',
-                fn (array $m): string => $m[1],
+                static fn (array $m): string => $m[1],
                 $body,
             );
         }
 
         return (string)preg_replace_callback(
             '/\\\\(?:([nrtvef\\\\$"])|([0-7]{1,3})|x([0-9A-Fa-f]{1,2})|u\{([0-9A-Fa-f]+)\})/',
-            fn (array $m): string => match (true) {
+            static fn (array $m): string => match (true) {
                 $m[1] !== '' => match ($m[1]) {
                     'n' => "\n",
                     'r' => "\r",

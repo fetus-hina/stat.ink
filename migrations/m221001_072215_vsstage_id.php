@@ -32,7 +32,7 @@ final class m221001_072215_vsstage_id extends Migration
     {
         $this->delete('{{%map3_alias}}', [
             'key' => array_map(
-                fn (int $vsId): string => (string)$vsId,
+                static fn (int $vsId): string => (string)$vsId,
                 array_values($this->getData()),
             ),
         ]);

@@ -27,11 +27,11 @@ class WeaponAction extends BaseAction
     public function run(): string
     {
         $types = array_map(
-            fn (WeaponType $type): array => [
+            static fn (WeaponType $type): array => [
                 'key' => $type->key,
                 'name' => Yii::t('app-weapon', $type->name),
                 'weapons' => array_map(
-                    fn (Weapon $weapon): array => [
+                    static fn (Weapon $weapon): array => [
                         'key' => $weapon->key,
                         'names' => Translator::translateToAll('app-weapon', $weapon->name),
                     ],
@@ -46,7 +46,7 @@ class WeaponAction extends BaseAction
 
         $langs = Language::find()->standard()->all();
         $sysLang = Yii::$app->language;
-        usort($langs, function (Language $a, Language $b) use ($sysLang): int {
+        usort($langs, static function (Language $a, Language $b) use ($sysLang): int {
             if ($a->lang === $sysLang) {
                 return -1;
             }

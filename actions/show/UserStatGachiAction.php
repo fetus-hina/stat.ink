@@ -74,13 +74,13 @@ class UserStatGachiAction extends BaseAction
             ->innerJoinWith([
                 'rule',
                 'rule.mode',
-                'rankAfter' => function (Query $q): void {
+                'rankAfter' => static function (Query $q): void {
                     $q->from('rank rank_after');
                 },
             ])
             ->joinWith([
                 'lobby',
-                'rank' => function (Query $q): void {
+                'rank' => static function (Query $q): void {
                     $q->from('rank rank_before');
                 },
             ])
@@ -182,13 +182,13 @@ class UserStatGachiAction extends BaseAction
         }
 
         $battles = array_reverse($battles);
-        $fMoving = function (int $range, int $currentIndex) use (&$battles): ?float {
+        $fMoving = static function (int $range, int $currentIndex) use (&$battles): ?float {
             if ($currentIndex + 1 < $range) {
                 return null;
             }
 
             $tmp = array_slice($battles, $currentIndex + 1 - $range, $range);
-            $win = count(array_filter($tmp, fn (stdClass $a): bool => (bool)$a->is_win));
+            $win = count(array_filter($tmp, static fn (stdClass $a): bool => (bool)$a->is_win));
             return $win * 100 / $range;
         };
         $totalWin = 0;

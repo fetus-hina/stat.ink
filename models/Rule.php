@@ -184,7 +184,7 @@ final class Rule extends ActiveRecord
             ->orderBy(['id' => SORT_ASC])
             ->all();
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             $values,
         ));
     }

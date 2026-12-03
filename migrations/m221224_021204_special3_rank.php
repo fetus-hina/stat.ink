@@ -50,7 +50,7 @@ final class m221224_021204_special3_rank extends Migration
                     implode(
                         ' ',
                         array_map(
-                            fn (string $key, int $rank): string => vsprintf('WHEN %s THEN %d', [
+                            static fn (string $key, int $rank): string => vsprintf('WHEN %s THEN %d', [
                                 $db->quoteValue($key),
                                 $rank,
                             ]),

@@ -259,7 +259,7 @@ class Migration extends BaseMigration
             implode(
                 ', ',
                 array_map(
-                    fn (string $column): string => vsprintf('DROP COLUMN %s', [
+                    static fn (string $column): string => vsprintf('DROP COLUMN %s', [
                         $db->quoteColumnName($column),
                     ]),
                     $columns,

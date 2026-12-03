@@ -82,7 +82,7 @@ final class PasskeySignupFinishAction extends BaseAction
 
         try {
             $user = Yii::$app->db->transaction(
-                function () use ($register, $attestation, $pending): User {
+                static function () use ($register, $attestation, $pending): User {
                     $user = $register->toUserModel();
                     if (!$user->save()) {
                         throw new RuntimeException('Failed to save the user');
@@ -125,7 +125,7 @@ final class PasskeySignupFinishAction extends BaseAction
         $appUser = Yii::$app->user;
         $appUser->on(
             \yii\web\User::EVENT_AFTER_LOGIN,
-            function () use ($user): void {
+            static function () use ($user): void {
                 UserLoginHistory::login($user, LoginMethod::METHOD_PASSKEY);
                 User::onLogin($user, LoginMethod::METHOD_PASSKEY);
             },

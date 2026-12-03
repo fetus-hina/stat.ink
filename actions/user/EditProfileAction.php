@@ -70,12 +70,12 @@ class EditProfileAction extends BaseAction
             'languages' => ArrayHelper::map(
                 Language::find()->orderBy('name')->all(),
                 'id',
-                fn (Language $row): string => sprintf('%s / %s', $row->name, $row->name_en),
+                static fn (Language $row): string => sprintf('%s / %s', $row->name, $row->name_en),
             ),
             'regions' => ArrayHelper::map(
                 Region::find()->orderBy('id')->all(),
                 'id',
-                fn (Region $row): string => Yii::t('app-region', $row->name),
+                static fn (Region $row): string => Yii::t('app-region', $row->name),
             ),
         ]);
     }

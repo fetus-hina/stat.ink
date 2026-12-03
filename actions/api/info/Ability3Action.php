@@ -31,7 +31,7 @@ final class Ability3Action extends ViewAction
             ->all();
         $sysLang = Yii::$app->language;
 
-        usort($langs, function (Language $a, Language $b) use ($sysLang): int {
+        usort($langs, static function (Language $a, Language $b) use ($sysLang): int {
             if ($a->lang === $sysLang) {
                 return -1;
             }

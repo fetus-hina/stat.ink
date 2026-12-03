@@ -77,7 +77,7 @@ final class m220820_015712_weapon3_copy extends Migration
         $sql = vsprintf('INSERT INTO %s ( %s ) %s', [
             $db->quoteTableName('{{%mainweapon3}}'),
             implode(', ', array_map(
-                fn (string $columnName): string => $db->quoteColumnName($columnName),
+                static fn (string $columnName): string => $db->quoteColumnName($columnName),
                 ['key', 'type_id', 'name'],
             )),
             $select->createCommand()->rawSql,
@@ -146,7 +146,7 @@ final class m220820_015712_weapon3_copy extends Migration
         $sql = vsprintf('INSERT INTO %s ( %s ) %s', [
             $db->quoteTableName('{{%weapon3}}'),
             implode(', ', array_map(
-                fn (string $columnName): string => $db->quoteColumnName($columnName),
+                static fn (string $columnName): string => $db->quoteColumnName($columnName),
                 ['key', 'mainweapon_id', 'name'],
             )),
             $select->createCommand()->rawSql,

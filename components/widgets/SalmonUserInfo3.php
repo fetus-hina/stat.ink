@@ -173,7 +173,7 @@ final class SalmonUserInfo3 extends SalmonUserInfo
             implode(
                 '',
                 array_map(
-                    fn (array $item): string => MiniinfoData::widget($item),
+                    static fn (array $item): string => MiniinfoData::widget($item),
                     $data,
                 ),
             ),
@@ -245,7 +245,7 @@ final class SalmonUserInfo3 extends SalmonUserInfo
         return Html::tag(
             'ul',
             implode('', array_map(
-                fn (string $text, array $link): string => Html::tag(
+                static fn (string $text, array $link): string => Html::tag(
                     'li',
                     implode(' ', [
                         Icon::stats(),

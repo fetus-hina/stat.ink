@@ -85,7 +85,7 @@ class Splatoon2InkController extends Controller
      */
     private function importSchedules(ScheduleMode2 $mode, array $list): void
     {
-        usort($list, fn (stdClass $a, stdClass $b): int => $a->start_time <=> $b->start_time);
+        usort($list, static fn (stdClass $a, stdClass $b): int => $a->start_time <=> $b->start_time);
         foreach ($list as $schedule) {
             $this->importSchedule($mode, $schedule);
         }
@@ -216,7 +216,7 @@ class Splatoon2InkController extends Controller
      */
     private function importCoopSchedules(array $list): bool
     {
-        usort($list, fn (stdClass $a, stdClass $b): int => $a->start_time <=> $b->start_time);
+        usort($list, static fn (stdClass $a, stdClass $b): int => $a->start_time <=> $b->start_time);
         $ret = true;
         foreach ($list as $schedule) {
             $ret = $this->importCoopSchedule($schedule) && $ret;
@@ -295,11 +295,11 @@ class Splatoon2InkController extends Controller
                 },
                 TypeHelper::array($json->weapons),
             ),
-            fn (?int $id): bool => $id !== null,
+            static fn (?int $id): bool => $id !== null,
         );
 
         $currentWeapons = array_map(
-            fn (SalmonWeapon2 $weapon): ?int => $weapon->weapon?->splatnet,
+            static fn (SalmonWeapon2 $weapon): ?int => $weapon->weapon?->splatnet,
             SalmonWeapon2::find()
                 ->with('weapon')
                 ->andWhere(['schedule_id' => $schedule->id])

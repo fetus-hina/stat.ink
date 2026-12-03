@@ -100,13 +100,13 @@ final class StealthJump3Action extends Action
             'xpStdDev' => $xpDistrib && $xpDistrib->users >= 50 && $xpDistrib->stddev
                 ? (float)$xpDistrib->stddev
                 : self::FALLBACK_XP_STDDEV,
-            'ruleUrl' => fn (Rule3 $rule): string => Url::to(
+            'ruleUrl' => static fn (Rule3 $rule): string => Url::to(
                 ['entire/stealth-jump3',
                     self::PARAM_SEASON_ID => $season->id,
                     self::PARAM_RULE_ID => $rule->key,
                 ],
             ),
-            'seasonUrl' => fn (Season3 $season): string => Url::to(
+            'seasonUrl' => static fn (Season3 $season): string => Url::to(
                 ['entire/stealth-jump3',
                     self::PARAM_SEASON_ID => $season->id,
                     'rule' => $rule->key,

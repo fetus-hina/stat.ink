@@ -69,7 +69,7 @@ final class CorrectionBadgeAction extends Action
             }
 
             Yii::$app->db->transaction(
-                function (Connection $db) use ($newData, $user): void {
+                static function (Connection $db) use ($newData, $user): void {
                     if (!$newData) {
                         UserBadge3Adjust::deleteAll(['user_id' => $user->id]);
                         return;

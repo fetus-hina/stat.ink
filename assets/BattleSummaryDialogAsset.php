@@ -43,7 +43,7 @@ class BattleSummaryDialogAsset extends AssetBundle
     {
         parent::init();
 
-        Yii::$app->view->on(View::EVENT_END_BODY, function ($event): void {
+        Yii::$app->view->on(View::EVENT_END_BODY, static function ($event): void {
             $dialog = BattleSummaryDialog::begin();
             BattleSummaryDialog::end();
 

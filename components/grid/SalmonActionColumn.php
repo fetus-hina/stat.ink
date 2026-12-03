@@ -72,7 +72,7 @@ final class SalmonActionColumn extends Column
                         )
                         : null,
                 ],
-                fn (?string $content): bool => $content !== null && trim($content) !== '',
+                static fn (?string $content): bool => $content !== null && trim($content) !== '',
             ),
         );
     }

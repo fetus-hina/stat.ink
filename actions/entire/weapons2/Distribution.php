@@ -41,7 +41,7 @@ final readonly class Distribution
     public function total(): int
     {
         return array_sum(array_map(
-            fn (array $row): int => $row['battles'] * $row['times'],
+            static fn (array $row): int => $row['battles'] * $row['times'],
             $this->rows,
         ));
     }
@@ -68,7 +68,7 @@ final readonly class Distribution
 
         return sqrt(
             array_sum(array_map(
-                fn (array $row): float|int => pow($row['times'] - $average, 2) * $row['battles'],
+                static fn (array $row): float|int => pow($row['times'] - $average, 2) * $row['battles'],
                 $this->rows,
             )) / $battles,
         );

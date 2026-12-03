@@ -72,7 +72,7 @@ final class m230905_113827_stat_bigrun_job_distrib extends Migration
             'PRIMARY KEY ([[schedule_id]], [[class_value]])',
         ]);
 
-        $p = fn (float $pct): string => sprintf(
+        $p = static fn (float $pct): string => sprintf(
             'PERCENTILE_DISC(%.02f) WITHIN GROUP (ORDER BY %s)',
             $pct,
             '{{%salmon3}}.[[golden_eggs]]',

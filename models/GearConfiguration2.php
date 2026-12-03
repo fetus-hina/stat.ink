@@ -42,7 +42,7 @@ class GearConfiguration2 extends ActiveRecord
             'gear' => $gearId > 0 ? (int)$gearId : null,
             'primary' => $primaryAbilityId > 0 ? (int)$primaryAbilityId : null,
             'secondary' => array_map(
-                fn ($id): ?int => $id > 0 ? (int)$id : null,
+                static fn ($id): ?int => $id > 0 ? (int)$id : null,
                 $secondaryAbitilyIdList,
             ),
         ];
@@ -135,7 +135,7 @@ class GearConfiguration2 extends ActiveRecord
                 : null,
             'secondary_abilities' => $this->secondaries
                 ? array_map(
-                    fn (?GearConfigurationSecondary2 $o) => $o ? $o->toJsonArray() : null,
+                    static fn (?GearConfigurationSecondary2 $o) => $o ? $o->toJsonArray() : null,
                     $this->secondaries,
                 )
                 : null,

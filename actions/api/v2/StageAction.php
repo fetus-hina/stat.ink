@@ -27,7 +27,7 @@ class StageAction extends BaseAction
         $response = Yii::$app->getResponse();
         $response->format = 'json';
         return array_map(
-            fn (Map2 $map): array => $map->toJsonArray(),
+            static fn (Map2 $map): array => $map->toJsonArray(),
             Map2::find()->orderBy(['id' => SORT_ASC])->all(),
         );
     }

@@ -51,13 +51,13 @@ final class Knockout3Action extends Action
                 Map3::find()
                     ->andWhere(['<', 'release_at', $season->end_at])
                     ->all(),
-                fn (Map3 $a, Map3 $b): int => strnatcasecmp(
+                static fn (Map3 $a, Map3 $b): int => strnatcasecmp(
                     Yii::t('app-map3', $a->name),
                     Yii::t('app-map3', $b->name),
                 ),
             ),
             'id',
-            fn (Map3 $v): Map3 => $v,
+            static fn (Map3 $v): Map3 => $v,
         );
 
         $rules = ArrayHelper::map(
@@ -67,7 +67,7 @@ final class Knockout3Action extends Action
                 ->orderBy(['rank' => SORT_ASC])
                 ->all(),
             'id',
-            fn (Rule3 $v): Rule3 => $v,
+            static fn (Rule3 $v): Rule3 => $v,
         );
 
         $xMatch = Lobby3::find()
@@ -87,7 +87,7 @@ final class Knockout3Action extends Action
                 'seasons' => Season3Helper::getSeasons(xSupported: true),
                 'total' => $this->getTotalData($season),
                 'xMatch' => $xMatch,
-                'seasonUrl' => fn (Season3 $season): string => Url::to(
+                'seasonUrl' => static fn (Season3 $season): string => Url::to(
                     ['entire/knockout3', self::PARAM_SEASON_ID => $season->id],
                 ),
             ],

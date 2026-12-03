@@ -112,7 +112,7 @@ class Schedule2 extends ActiveRecord
         $currentPeriod = Battle::calcPeriod2(
             DateTimeHelper::requestTime(),
         );
-        $formatter = fn (int $period): array => array_merge(
+        $formatter = static fn (int $period): array => array_merge(
             ['_t' => Battle::periodToRange2($period)],
             ArrayHelper::map(
                 static::find()
@@ -120,7 +120,7 @@ class Schedule2 extends ActiveRecord
                         ->with(['mode', 'rule', 'maps'])
                         ->all(),
                 'mode.key',
-                fn (self $model) => (object)[
+                static fn (self $model) => (object)[
                     'rule' => $model->rule,
                     'maps' => $model->maps,
                 ],

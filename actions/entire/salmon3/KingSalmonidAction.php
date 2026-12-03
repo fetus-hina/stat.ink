@@ -55,7 +55,7 @@ final class KingSalmonidAction extends Action
                 BigrunMap3::find()->all(),
                 'id',
             ),
-            fn (BigrunMap3 $a, BigrunMap3 $b): int => strnatcasecmp(
+            static fn (BigrunMap3 $a, BigrunMap3 $b): int => strnatcasecmp(
                 Yii::t('app-map3', $a->name),
                 Yii::t('app-map3', $b->name),
             ),

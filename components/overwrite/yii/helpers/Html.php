@@ -126,7 +126,7 @@ class Html extends BaseHtml
     public static function cssStyleFromArray(array $style)
     {
         $result = implode(';', array_filter(array_map(
-            function (string $name, string $value): ?string {
+            static function (string $name, string $value): ?string {
                 $name = trim($name);
                 $value = trim($value);
                 if ($name === '' || $value === '') {
@@ -146,7 +146,7 @@ class Html extends BaseHtml
     public static function renderCss(array $styles): string
     {
         return implode('', array_map(
-            fn (string $selector, array $style): string => sprintf('%s{%s}', $selector, static::cssStyleFromArray($style)),
+            static fn (string $selector, array $style): string => sprintf('%s{%s}', $selector, static::cssStyleFromArray($style)),
             array_keys($styles),
             array_values($styles),
         ));

@@ -62,7 +62,7 @@ class HttpClientHint extends ActiveRecord
         $jsonStr = Json::encode($json);
         $hash = rtrim(base64_encode(hash('sha3-256', $jsonStr, true)), '=');
 
-        return Yii::$app->db->transactionEx(function () use ($jsonStr, $hash): ?self {
+        return Yii::$app->db->transactionEx(static function () use ($jsonStr, $hash): ?self {
             if ($model = static::findOne(['hash' => $hash])) {
                 return $model;
             }

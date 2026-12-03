@@ -378,13 +378,13 @@ class Ability2Info extends Model
             return null;
         }
 
-        $floor = function (float $value, int $precision): float {
+        $floor = static function (float $value, int $precision): float {
             $fig = pow(10, $precision);
             return floor($value * $fig) / $fig;
         };
 
         $vTag = $this->version->tag ?? '9999.999.999';
-        $slipIgnoreFrame = (function () use ($gp, $vTag): ?int {
+        $slipIgnoreFrame = (static function () use ($gp, $vTag): ?int {
             // {{{
             switch (true) {
                 case version_compare($vTag, '4.3.0', '<'):
@@ -398,7 +398,7 @@ class Ability2Info extends Model
             }
             // }}}
         })();
-        $runSpeed = (function () use ($gp, $vTag): float {
+        $runSpeed = (static function () use ($gp, $vTag): float {
             // {{{
             if (version_compare($vTag, '4.6.0', '<')) {
                 return self::calcCoefficient($gp, 0.72, 0.24, 0.5) / 0.24;
@@ -407,7 +407,7 @@ class Ability2Info extends Model
             return self::calcCoefficient($gp, 0.769, 0.24, 0.6) / 0.24;
             // }}}
         })();
-        $runSpeedShoot = (function () use ($gp, $vTag): float {
+        $runSpeedShoot = (static function () use ($gp, $vTag): float {
             // {{{
             if (version_compare($vTag, '4.6.0', '<')) {
                 return self::calcCoefficient($gp, 0.40, 0.12, 0.5) / 0.12;
@@ -564,7 +564,7 @@ class Ability2Info extends Model
             return null;
         }
 
-        $getMaxDamage = function (float $baseDamage): float {
+        $getMaxDamage = static function (float $baseDamage): float {
             if ($baseDamage >= 100.0) {
                 return 300.0;
             }
@@ -575,7 +575,7 @@ class Ability2Info extends Model
             }
         };
 
-        $calcDamage = function (
+        $calcDamage = static function (
             float $baseDamage,
             float $maxRate,
             float $mid = 0.5,
@@ -711,7 +711,7 @@ class Ability2Info extends Model
         $results = [];
         $key = $this->weapon->mainReference->key;
 
-        $calcRunSpeed = function (float $defaultSpeed) use ($gp): array {
+        $calcRunSpeed = static function (float $defaultSpeed) use ($gp): array {
             $c = self::calcCoefficient($gp, 1.44, $defaultSpeed);
             return [
                 'runSpeedDUPF' => $c,
@@ -762,14 +762,14 @@ class Ability2Info extends Model
             return null;
         }
 
-        $duration = function (int $baseFrames, int $maxExtends) use ($gp): array {
+        $duration = static function (int $baseFrames, int $maxExtends) use ($gp): array {
             $c = (int)ceil(self::calcCoefficient($gp, $baseFrames + $maxExtends, $baseFrames) ?? 0.0);
             return [
                 'durationFrames' => $c,
                 'durationRate' => $c / $baseFrames,
             ];
         };
-        $blastArea = function (
+        $blastArea = static function (
             string $tag,
             float $base,
             float $maxExtends,
@@ -895,7 +895,7 @@ class Ability2Info extends Model
             return null;
         }
 
-        $calcSpeed = function (
+        $calcSpeed = static function (
             float $min,
             float $maxDiff,
             float $mid = 0.5,

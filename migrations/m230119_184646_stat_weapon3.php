@@ -47,7 +47,7 @@ final class m230119_184646_stat_weapon3 extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $name): string => $db->quoteColumnName($name),
+                        static fn (string $name): string => $db->quoteColumnName($name),
                         array_keys($select->select),
                     ),
                 ),

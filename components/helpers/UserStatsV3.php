@@ -31,7 +31,7 @@ final class UserStatsV3
     {
         $now = new DateTimeImmutable('now', new DateTimeZone('Etc/UTC'));
         return Yii::$app->db->transaction(
-            fn (Connection $db): bool => self::createImpl($db, $user, $now),
+            static fn (Connection $db): bool => self::createImpl($db, $user, $now),
             Transaction::REPEATABLE_READ,
         );
     }

@@ -130,7 +130,7 @@ final class DocCommentController extends Controller
         $newFile = rtrim(
             preg_replace_callback(
                 $regex,
-                fn (array $match): string => rtrim($match[1]) . "\n\n{$docComment}\n\n",
+                static fn (array $match): string => rtrim($match[1]) . "\n\n{$docComment}\n\n",
                 $file,
                 1,
             ) ?? throw new RuntimeException(preg_last_error_msg()),
@@ -162,7 +162,7 @@ final class DocCommentController extends Controller
         ];
 
         return "/**\n" .
-            implode("\n", array_map(fn (string $line): string => " * {$line}", $lines)) .
+            implode("\n", array_map(static fn (string $line): string => " * {$line}", $lines)) .
             "\n */";
     }
 }

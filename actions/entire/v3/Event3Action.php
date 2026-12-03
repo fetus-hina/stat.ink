@@ -48,7 +48,7 @@ final class Event3Action extends Action
         $controller = TypeHelper::instanceOf($this->controller, Controller::class);
 
         $dataOrResponse = Yii::$app->db->transaction(
-            function (Connection $db) use ($controller): array|Response {
+            static function (Connection $db) use ($controller): array|Response {
                 [$needRedirect, $event] = self::getEvent($db);
                 if ($needRedirect) {
                     return $controller->redirect(
@@ -186,7 +186,7 @@ final class Event3Action extends Action
                 ->andWhere(['id' => $eventIds])
                 ->cache(86400)
                 ->all($db),
-            fn (Event3 $a, Event3 $b): int => strnatcasecmp(
+            static fn (Event3 $a, Event3 $b): int => strnatcasecmp(
                 Yii::t('db/event3', $a->name),
                 Yii::t('db/event3', $b->name),
             ),
@@ -207,7 +207,7 @@ final class Event3Action extends Action
         return array_values(
             array_filter(
                 $list,
-                fn (EventSchedule3 $model): bool => Event3StatsWeapon::find()
+                static fn (EventSchedule3 $model): bool => Event3StatsWeapon::find()
                     ->andWhere([
                         'schedule_id' => $model->id,
                     ])

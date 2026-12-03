@@ -143,7 +143,7 @@ final class Weapon3Action extends Action
             'weapon' => $weapon,
             'weapons' => $this->getWeapons($db),
 
-            'seasonUrl' => fn (Season3 $season): string => Url::to(
+            'seasonUrl' => static fn (Season3 $season): string => Url::to(
                 ['entire/weapon3',
                     'lobby' => $lobby->key,
                     'rule' => $rule->key,
@@ -168,7 +168,7 @@ final class Weapon3Action extends Action
                 ],
             ),
 
-            'lobbyUrl' => fn (Lobby3 $lobby): string => Url::to(
+            'lobbyUrl' => static fn (Lobby3 $lobby): string => Url::to(
                 ['entire/weapon3',
                     'lobby' => $lobby->key,
                     'rule' => match (true) {
@@ -182,7 +182,7 @@ final class Weapon3Action extends Action
                 ],
             ),
 
-            'versionUrl' => fn (SplatoonVersion3 $version): string => Url::to(
+            'versionUrl' => static fn (SplatoonVersion3 $version): string => Url::to(
                 ['entire/weapon3',
                     'lobby' => $lobby->key,
                     'rule' => $rule->key,
@@ -191,7 +191,7 @@ final class Weapon3Action extends Action
                 ],
             ),
 
-            'weaponUrl' => fn (Weapon3 $weapon): string => Url::to(
+            'weaponUrl' => static fn (Weapon3 $weapon): string => Url::to(
                 ['entire/weapon3',
                     'lobby' => $lobby->key,
                     'rule' => $rule->key,

@@ -50,7 +50,7 @@ final class NSOIssue extends Alert
         return implode(
             '',
             array_map(
-                fn (string $message, int $index): string => Html::tag(
+                static fn (string $message, int $index): string => Html::tag(
                     'p',
                     Html::encode(Yii::t('app-alert', $message)),
                     [

@@ -361,7 +361,7 @@ final class DepsAuditReport
                     $advisory['cve'] !== null ? strtoupper($advisory['cve']) : null,
                     self::extractLinkedId($advisory['link']),
                 ],
-                fn (?string $v): bool => $v !== null,
+                static fn (?string $v): bool => $v !== null,
             ),
         );
 
@@ -450,7 +450,7 @@ final class DepsAuditReport
     {
         usort(
             $advisories,
-            fn (array $a, array $b): int => (self::SEVERITY_RANK[$b['severity']] ?? -1)
+            static fn (array $a, array $b): int => (self::SEVERITY_RANK[$b['severity']] ?? -1)
                     <=> (self::SEVERITY_RANK[$a['severity']] ?? -1)
                 ?: strcmp($a['package'], $b['package'])
                 ?: strcmp($a['id'], $b['id']),

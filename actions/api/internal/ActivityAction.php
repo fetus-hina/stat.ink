@@ -120,7 +120,7 @@ final class ActivityAction extends Action
     private function reformatData(array $inData): array
     {
         return array_map(
-            fn (string $date, int $count): array => [
+            static fn (string $date, int $count): array => [
                 'date' => $date,
                 'count' => $count,
             ],

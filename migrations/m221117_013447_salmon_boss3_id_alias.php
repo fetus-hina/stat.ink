@@ -39,7 +39,7 @@ final class m221117_013447_salmon_boss3_id_alias extends Migration
             '{{%salmon_boss3_alias}}',
             [
                 'key' => array_map(
-                    fn (int $id): string => (string)$id,
+                    static fn (int $id): string => (string)$id,
                     array_values($this->getList()),
                 ),
             ],

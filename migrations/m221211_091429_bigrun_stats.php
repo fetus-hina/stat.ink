@@ -32,7 +32,7 @@ final class m221211_091429_bigrun_stats extends Migration
             vsprintf('INSERT INTO %s ( %s ) %s', [
                 $db->quoteTableName('{{%user_stat_bigrun3}}'),
                 implode(', ', array_map(
-                    fn (string $column): string => $db->quoteColumnName($column),
+                    static fn (string $column): string => $db->quoteColumnName($column),
                     ['user_id', 'schedule_id', 'golden_eggs'],
                 )),
                 (new Query())

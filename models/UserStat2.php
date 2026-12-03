@@ -132,7 +132,7 @@ class UserStat2 extends ActiveRecord
                 if ($autoRelease) {
                     return true;
                 } else {
-                    return new Resource($lockName, function ($lockName) {
+                    return new Resource($lockName, static function ($lockName) {
                         $mutex = Yii::$app->pgMutex;
                         $mutex->release($lockName);
                     });
@@ -278,7 +278,7 @@ class UserStat2 extends ActiveRecord
                     ActiveRecord::EVENT_BEFORE_INSERT => ['updated_at'],
                     ActiveRecord::EVENT_BEFORE_UPDATE => ['updated_at'],
                 ],
-                'value' => fn () => new Now(),
+                'value' => static fn () => new Now(),
             ],
         ];
     }
@@ -318,7 +318,7 @@ class UserStat2 extends ActiveRecord
         ];
         // EXTRACT returns NUMERIC (e.g. "340.000000") since PostgreSQL 14, which fails the
         // integer validation. The columns are TIMESTAMP(0), so the cast loses nothing.
-        $timestamp = fn (string $column): string => sprintf('EXTRACT(EPOCH FROM %s)::BIGINT', $column);
+        $timestamp = static fn (string $column): string => sprintf('EXTRACT(EPOCH FROM %s)::BIGINT', $column);
         $gachiRankPeak = function (string $ruleKey) use ($excludePrivate): string {
             // {{{
             $db = $this->getDb();

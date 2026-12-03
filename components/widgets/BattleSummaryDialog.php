@@ -147,7 +147,7 @@ class BattleSummaryDialog extends Widget
         return Html::tag(
             'table',
             Html::tag('tbody', implode('', array_map(
-                fn (string $key, string $label): string => Html::tag('tr', implode('', [
+                static fn (string $key, string $label): string => Html::tag('tr', implode('', [
                     Html::tag('td', "{$label} :", ['class' => 'text-right w-50']),
                     Html::tag('td', '', ['data-key' => $key]),
                 ])),

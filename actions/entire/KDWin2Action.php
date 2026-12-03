@@ -40,7 +40,7 @@ class KDWin2Action extends ViewAction
                     ['entire/kd-win2',
                         'filter' => array_filter(
                             $filter->attributes,
-                            fn (mixed $value): bool => trim(TypeHelper::stringOrNull($value) ?? '') !== '',
+                            static fn (mixed $value): bool => trim(TypeHelper::stringOrNull($value) ?? '') !== '',
                         ),
                     ],
                 );

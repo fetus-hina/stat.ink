@@ -24,11 +24,11 @@ final class GroupStatsTest extends Unit
         $result = GroupStats::aggregate(
             [self::weapon('a', 'Bomb', count: 4, kills: 8, deaths: 4, wins: 2)],
             10,
-            fn (WeaponEntry $w): KeyName => $w->subweapon,
+            static fn (WeaponEntry $w): KeyName => $w->subweapon,
             [new KeyName('Bomb', 'Bomb'), new KeyName('Mine', 'Mine')],
         );
 
-        $this->assertSame(['Bomb', 'Mine'], array_map(fn (GroupStats $g): string => $g->name, $result));
+        $this->assertSame(['Bomb', 'Mine'], array_map(static fn (GroupStats $g): string => $g->name, $result));
 
         $empty = $result[1];
         $this->assertSame(0, $empty->count);
@@ -46,7 +46,7 @@ final class GroupStatsTest extends Unit
                 self::weapon('b', 'Bomb', count: 4, kills: 2, deaths: 8, wins: 1),
             ],
             20,
-            fn (WeaponEntry $w): KeyName => $w->subweapon,
+            static fn (WeaponEntry $w): KeyName => $w->subweapon,
         );
 
         $this->assertCount(1, $result);
@@ -82,14 +82,14 @@ final class GroupStatsTest extends Unit
                 self::weapon('g', 'More players', count: 3, kills: 0, deaths: 2, wins: 0),
             ],
             20,
-            fn (WeaponEntry $w): KeyName => $w->subweapon,
+            static fn (WeaponEntry $w): KeyName => $w->subweapon,
             // Groups without players come last
             [new KeyName('Empty', 'Empty')],
         );
 
         $this->assertSame(
             ['More players', 'Higher wp', 'More kills', 'High deaths', 'Low deaths', 'Name 9', 'Name 10', 'Empty'],
-            array_map(fn (GroupStats $g): string => $g->name, $result),
+            array_map(static fn (GroupStats $g): string => $g->name, $result),
         );
     }
 
@@ -98,7 +98,7 @@ final class GroupStatsTest extends Unit
         $result = GroupStats::aggregate(
             [self::weapon('a', 'Bomb', count: 4, kills: 8, deaths: 4, wins: 2)],
             0,
-            fn (WeaponEntry $w): KeyName => $w->subweapon,
+            static fn (WeaponEntry $w): KeyName => $w->subweapon,
         );
 
         $this->assertSame(4, $result[0]->count);

@@ -108,7 +108,7 @@ class m170611_093418_e3_death_reasons2 extends Migration
                 'name',
             ],
             array_map(
-                fn (array $row): array => [
+                static fn (array $row): array => [
                     $row['key'],
                     $typeId,
                     $row['id'],

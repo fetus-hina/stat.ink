@@ -34,7 +34,7 @@ final class SplatoonVersionGroupApiFormatter
         $versions = $expandVersions ? $model->splatoonVersion3s : [];
         usort(
             $versions,
-            fn (SplatoonVersion3 $a, SplatoonVersion3 $b): int => version_compare($b->tag, $a->tag)
+            static fn (SplatoonVersion3 $a, SplatoonVersion3 $b): int => version_compare($b->tag, $a->tag)
                 ?: strcmp($b->tag, $a->tag)
                 ?: $b->id <=> $a->id,
         );
@@ -44,7 +44,7 @@ final class SplatoonVersionGroupApiFormatter
             'name' => NameApiFormatter::toJson($model->name, 'app-version3', $fullTranslate),
             'versions' => $expandVersions
                 ? array_map(
-                    fn (SplatoonVersion3 $version): array => SplatoonVersionApiFormatter::toJson(
+                    static fn (SplatoonVersion3 $version): array => SplatoonVersionApiFormatter::toJson(
                         $version,
                         $fullTranslate,
                     ),

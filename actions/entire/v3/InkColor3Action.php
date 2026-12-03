@@ -42,7 +42,7 @@ final class InkColor3Action extends Action
         return $controller->render(
             'v3/ink-color3',
             Yii::$app->db->transaction(
-                fn (Connection $db): array => [
+                static fn (Connection $db): array => [
                     'models' => self::makeData($db),
                 ],
                 Transaction::REPEATABLE_READ,
@@ -84,7 +84,7 @@ final class InkColor3Action extends Action
         // color1 の方が明るいとき、色を入れ替える
         $results = ArrayHelper::getColumn(
             $results,
-            function (StatInkColor3 $model): StatInkColor3 {
+            static function (StatInkColor3 $model): StatInkColor3 {
                 $y1 = self::brightness($model->color1);
                 $y2 = self::brightness($model->color2);
                 if ($y1 > $y2) {
@@ -97,7 +97,7 @@ final class InkColor3Action extends Action
 
         return ArrayHelper::sort(
             $results,
-            fn (StatInkColor3 $a, StatInkColor3 $b): int => $b->wins / $b->battles <=> $a->wins / $a->battles
+            static fn (StatInkColor3 $a, StatInkColor3 $b): int => $b->wins / $b->battles <=> $a->wins / $a->battles
                 ?: $b->battles <=> $a->battles
                 ?: $b->wins <=> $a->wins
                 ?: strcasecmp($b->color1, $a->color1)

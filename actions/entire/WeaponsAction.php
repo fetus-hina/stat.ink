@@ -69,7 +69,7 @@ class WeaponsAction extends ViewAction
                     special: $this->convertWeapons2Special($weapons),
                 );
             }
-            usort($tmp, fn (RuleStats $a, RuleStats $b): int => strnatcasecmp($a->name, $b->name));
+            usort($tmp, static fn (RuleStats $a, RuleStats $b): int => strnatcasecmp($a->name, $b->name));
             while ($tmp) {
                 $rules[] = array_shift($tmp);
             }
@@ -89,7 +89,7 @@ class WeaponsAction extends ViewAction
 
         $totalPlayers = 0;
         $list = array_map(
-            function (StatWeapon $model) use (&$totalPlayers): WeaponEntry {
+            static function (StatWeapon $model) use (&$totalPlayers): WeaponEntry {
                 $totalPlayers += $model->players;
                 return new WeaponEntry(
                     subweapon: new KeyName(
@@ -127,7 +127,7 @@ class WeaponsAction extends ViewAction
         // The values are null only without players, which the count sorts first
         usort(
             $list,
-            fn (WeaponEntry $a, WeaponEntry $b): int => $b->count <=> $a->count
+            static fn (WeaponEntry $a, WeaponEntry $b): int => $b->count <=> $a->count
                 ?: ($b->wp ?? 0) <=> ($a->wp ?? 0)
                 ?: ($b->avg_kill ?? 0) <=> ($a->avg_kill ?? 0)
                 ?: ($b->avg_death ?? 0) <=> ($a->avg_death ?? 0)
@@ -170,16 +170,16 @@ class WeaponsAction extends ViewAction
             ->orderBy('COUNT(*) DESC');
 
         $list = array_map(
-            function (mixed $row): array {
+            static function (mixed $row): array {
                 $row = TypeHelper::array($row);
                 return [TypeHelper::int($row['weapon_id']), TypeHelper::int($row['count'])];
             },
             $query->createCommand()->queryAll(),
         );
-        $weapons = $this->getWeapons(array_map(fn (array $row): int => $row[0], $list));
+        $weapons = $this->getWeapons(array_map(static fn (array $row): int => $row[0], $list));
 
         return array_values(array_map(
-            fn (array $row): UserWeapon => new UserWeapon(
+            static fn (array $row): UserWeapon => new UserWeapon(
                 weapon_id: $row[0],
                 user_count: $row[1],
                 weapon: $weapons[$row[0]] ?? null,
@@ -212,9 +212,9 @@ class WeaponsAction extends ViewAction
         return GroupStats::aggregate(
             $in->weapons,
             $in->player_count,
-            fn (WeaponEntry $weapon): KeyName => $weapon->subweapon,
+            static fn (WeaponEntry $weapon): KeyName => $weapon->subweapon,
             array_values(array_map(
-                fn (Subweapon $sub): KeyName => new KeyName($sub->key, Yii::t('app-subweapon', $sub->name)),
+                static fn (Subweapon $sub): KeyName => new KeyName($sub->key, Yii::t('app-subweapon', $sub->name)),
                 Subweapon::find()->all(),
             )),
         );
@@ -228,9 +228,9 @@ class WeaponsAction extends ViewAction
         return GroupStats::aggregate(
             $in->weapons,
             $in->player_count,
-            fn (WeaponEntry $weapon): KeyName => $weapon->special,
+            static fn (WeaponEntry $weapon): KeyName => $weapon->special,
             array_values(array_map(
-                fn (Special $spe): KeyName => new KeyName($spe->key, Yii::t('app-special', $spe->name)),
+                static fn (Special $spe): KeyName => new KeyName($spe->key, Yii::t('app-special', $spe->name)),
                 Special::find()->all(),
             )),
         );

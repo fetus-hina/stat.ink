@@ -174,6 +174,6 @@ final class TrendSeries
      */
     public static function pick(array $values, array $indices): array
     {
-        return array_map(fn (int $i): mixed => $values[$i], $indices);
+        return array_map(static fn (int $i): mixed => $values[$i], $indices);
     }
 }

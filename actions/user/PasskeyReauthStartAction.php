@@ -40,7 +40,7 @@ final class PasskeyReauthStartAction extends BaseAction
         $resp->format = 'json';
 
         $credentialIds = array_map(
-            fn (string $id): string => WebAuthnHelper::base64UrlDecode($id),
+            static fn (string $id): string => WebAuthnHelper::base64UrlDecode($id),
             ArrayHelper::getColumn(
                 UserPasskey::find()->andWhere(['user_id' => $ident->id])->all(),
                 'credential_id',

@@ -71,7 +71,7 @@ final class m221114_185407_salmon3 extends Migration
             $db->quoteColumnName('salmon3_user_id_client_uuid'),
             $db->quoteTableName('{{%salmon3}}'),
             implode(', ', array_map(
-                fn (string $column): string => $db->quoteColumnName($column),
+                static fn (string $column): string => $db->quoteColumnName($column),
                 [
                     'user_id',
                     'client_uuid',

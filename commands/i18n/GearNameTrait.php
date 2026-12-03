@@ -59,7 +59,7 @@ trait GearNameTrait
 
         uksort($data, static fn (int|string $a, int|string $b): int => strcmp($a . "'", $b . "'"));
 
-        $esc = fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
+        $esc = static fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
 
         $file = [];
         $file[] = '<?php';

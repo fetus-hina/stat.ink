@@ -71,7 +71,7 @@ trait WeaponShortNameTrait
                 fn (Language $locale): bool => $this->checkLocaleDirectory($locale),
                 $locales,
             ),
-            fn (bool $old, bool $new): bool => $old && $new,
+            static fn (bool $old, bool $new): bool => $old && $new,
             true,
         );
     }
@@ -136,7 +136,7 @@ trait WeaponShortNameTrait
                 fn (Language $locale): bool => $this->createLocale($locale),
                 $locales,
             ),
-            fn (bool $old, bool $new): bool => $old && $new,
+            static fn (bool $old, bool $new): bool => $old && $new,
             true,
         );
     }
@@ -208,7 +208,7 @@ trait WeaponShortNameTrait
             static fn (int|string $a, int|string $b): int => strcasecmp((string)$a, (string)$b) ?: strcmp((string)$a, (string)$b),
         );
 
-        $esc = fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
+        $esc = static fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
 
         $now = new DateTimeImmutable('now', new DateTimeZone(Yii::$app->timeZone));
         $commitAt = GitHelper::getEarliestCommitTimestamp($path)->setTimezone($now->getTimezone());

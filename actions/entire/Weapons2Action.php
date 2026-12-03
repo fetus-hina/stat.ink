@@ -92,7 +92,7 @@ class Weapons2Action extends BaseAction
      */
     public function getWeaponUses(): array
     {
-        $threshold = (function () {
+        $threshold = (static function () {
             $date = new DateTime('@' . DateTimeHelper::requestTime())
                 ->setTimezone(new DateTimeZone('Asia/Tokyo'))
                 ->sub(new DateInterval('P1W'));
@@ -122,7 +122,7 @@ class Weapons2Action extends BaseAction
             ])
             ->limit(15);
         $trendIds = array_map(
-            fn (mixed $row): int => TypeHelper::int(TypeHelper::array($row)['weapon_id']),
+            static fn (mixed $row): int => TypeHelper::int(TypeHelper::array($row)['weapon_id']),
             $qTrend->all(),
         );
         if (!$trendIds) {
@@ -131,7 +131,7 @@ class Weapons2Action extends BaseAction
         $query = new Query()
             ->select(array_merge(
                 ['isoyear', 'isoweek', 'battles' => 'SUM([[battles]])'],
-                (function () use ($trendIds) {
+                (static function () use ($trendIds) {
                     $ret = [];
                     foreach ($trendIds as $weaponId) {
                         $key = sprintf('w%d', $weaponId);
@@ -162,7 +162,7 @@ class Weapons2Action extends BaseAction
             $weaponNames[$weapon->id] = $weapon->name;
         }
 
-        return array_values(array_map(function (mixed $row) use ($trendIds, $weaponNames): array {
+        return array_values(array_map(static function (mixed $row) use ($trendIds, $weaponNames): array {
             $row = TypeHelper::array($row);
             $battles = TypeHelper::int($row['battles']);
             $w = [];
@@ -364,7 +364,7 @@ class Weapons2Action extends BaseAction
 
         $totalPlayers = 0;
         $list = array_map(
-            function (mixed $model) use (&$totalPlayers): WeaponEntry {
+            static function (mixed $model) use (&$totalPlayers): WeaponEntry {
                 $model = TypeHelper::array($model);
                 $count = self::toInt($model['count']);
                 $totalPlayers += $count;
@@ -414,7 +414,7 @@ class Weapons2Action extends BaseAction
 
         usort(
             $list,
-            fn (WeaponEntry $a, WeaponEntry $b): int => $b->count <=> $a->count
+            static fn (WeaponEntry $a, WeaponEntry $b): int => $b->count <=> $a->count
                 ?: $b->wp <=> $a->wp
                 ?: $b->avg_kill <=> $a->avg_kill
                 ?: $b->avg_death <=> $a->avg_death
@@ -469,9 +469,9 @@ class Weapons2Action extends BaseAction
         return GroupStats::aggregate(
             $in->weapons,
             $in->player_count,
-            fn (WeaponEntry $weapon): KeyName => $weapon->subweapon,
+            static fn (WeaponEntry $weapon): KeyName => $weapon->subweapon,
             array_map(
-                fn (Subweapon2 $sub): KeyName => new KeyName($sub->key, Yii::t('app-subweapon2', $sub->name)),
+                static fn (Subweapon2 $sub): KeyName => new KeyName($sub->key, Yii::t('app-subweapon2', $sub->name)),
                 array_values($this->subweapons),
             ),
         );
@@ -487,9 +487,9 @@ class Weapons2Action extends BaseAction
         return GroupStats::aggregate(
             $in->weapons,
             $in->player_count,
-            fn (WeaponEntry $weapon): KeyName => $weapon->special,
+            static fn (WeaponEntry $weapon): KeyName => $weapon->special,
             array_map(
-                fn (Special2 $spe): KeyName => new KeyName($spe->key, Yii::t('app-special2', $spe->name)),
+                static fn (Special2 $spe): KeyName => new KeyName($spe->key, Yii::t('app-special2', $spe->name)),
                 array_values($this->specials),
             ),
         );
@@ -503,7 +503,7 @@ class Weapons2Action extends BaseAction
         return GroupStats::aggregate(
             $in->weapons,
             $in->player_count,
-            fn (WeaponEntry $weapon): KeyName => $weapon->type,
+            static fn (WeaponEntry $weapon): KeyName => $weapon->type,
         );
     }
 
@@ -515,7 +515,7 @@ class Weapons2Action extends BaseAction
         return GroupStats::aggregate(
             $in->weapons,
             $in->player_count,
-            fn (WeaponEntry $weapon): KeyName => $weapon->category,
+            static fn (WeaponEntry $weapon): KeyName => $weapon->category,
         );
     }
 }

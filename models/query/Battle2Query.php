@@ -224,7 +224,7 @@ final class Battle2Query extends ActiveQuery
     public function filterTerm(string $term, array $options): self
     {
         // DateTimeZone
-        $tz = (function (?string $tzIdent) {
+        $tz = (static function (?string $tzIdent) {
             if ($tzIdent && ($model = Timezone::findOne(['identifier' => $tzIdent]))) {
                 return new DateTimeZone($model->identifier);
             }
@@ -390,7 +390,7 @@ final class Battle2Query extends ActiveQuery
                         $currentPeriod,
                     ]);
                 } elseif (preg_match('/^~?v\d+/', $term)) {
-                    $versions = (function () use ($term) {
+                    $versions = (static function () use ($term) {
                         $query = SplatoonVersion2::find();
                         if (substr($term, 0, 1) === '~') {
                             $query->innerJoinWith('group', false)
@@ -401,7 +401,7 @@ final class Battle2Query extends ActiveQuery
                             $query->andWhere(['tag' => substr($term, 1)]);
                         }
                         return array_map(
-                            fn (SplatoonVersion2 $version): int => $version->id,
+                            static fn (SplatoonVersion2 $version): int => $version->id,
                             $query->all(),
                         );
                     })();

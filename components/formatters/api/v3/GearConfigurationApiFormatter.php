@@ -29,13 +29,13 @@ final class GearConfigurationApiFormatter
         return [
             'primary_ability' => AbilityApiFormatter::toJson($model->ability, $fullTranslate),
             'secondary_abilities' => array_map(
-                fn (GearConfigurationSecondary3 $v) => AbilityApiFormatter::toJson(
+                static fn (GearConfigurationSecondary3 $v) => AbilityApiFormatter::toJson(
                     $v->ability,
                     $fullTranslate,
                 ),
                 ArrayHelper::sort(
                     $model->gearConfigurationSecondary3s,
-                    fn (GearConfigurationSecondary3 $a, GearConfigurationSecondary3 $b): int => $a->id <=> $b->id,
+                    static fn (GearConfigurationSecondary3 $a, GearConfigurationSecondary3 $b): int => $a->id <=> $b->id,
                 ),
             ),
         ];

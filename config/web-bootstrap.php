@@ -32,7 +32,7 @@ Widget::$autoIdPrefix = sprintf('w-%s-', substr(
 ));
 
 Yii::$container->set(Battle3::class, [
-    'on afterInsert' => function (Event $ev): void {
+    'on afterInsert' => static function (Event $ev): void {
         $model = $ev->sender;
         if ($model instanceof Battle3 && $model->user) {
             UserStatsJob::pushQueue3($model->user);
@@ -42,7 +42,7 @@ Yii::$container->set(Battle3::class, [
 ]);
 
 Yii::$container->set(Salmon3::class, [
-    'on afterInsert' => function (Event $ev): void {
+    'on afterInsert' => static function (Event $ev): void {
         $model = $ev->sender;
         if ($model instanceof Salmon3 && $model->user) {
             SalmonStatsJob::pushQueue3($model->user);
@@ -62,10 +62,10 @@ Yii::$container->set(Pjax::class, [
 
 if (YII_ENV_DEV) {
     Yii::$container->set(View::class, [
-        'on beforeRender' => function (ViewEvent $ev): void {
+        'on beforeRender' => static function (ViewEvent $ev): void {
             Yii::beginProfile("render {$ev->viewFile}", get_class($ev->sender));
         },
-        'on afterRender' => function (Event $ev): void {
+        'on afterRender' => static function (Event $ev): void {
             Yii::endProfile("render {$ev->viewFile}", get_class($ev->sender));
         },
     ]);

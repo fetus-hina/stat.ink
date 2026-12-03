@@ -38,7 +38,7 @@ final class m221103_031333_ability3 extends Migration
             ['key', 'name', 'rank', 'primary_only'],
             ArrayHelper::getColumn(
                 $this->getData(),
-                fn (array $item): array => [
+                static fn (array $item): array => [
                     (string)ArrayHelper::getValue($item, 'key'),
                     (string)ArrayHelper::getValue($item, 'name'),
                     (int)ArrayHelper::getValue($item, 'rank'),

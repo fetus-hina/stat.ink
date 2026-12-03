@@ -173,13 +173,13 @@ class Weapon2 extends ActiveRecord
                     ->with(['version'])
                     ->andWhere(['weapon_id' => $this->id])
                     ->all(),
-                fn (WeaponAttack2 $model): bool => version_compare(
+                static fn (WeaponAttack2 $model): bool => version_compare(
                     $model->version->tag,
                     $version->tag,
                     '<=',
                 ),
             ),
-            fn (WeaponAttack2 $a, WeaponAttack2 $b): int => version_compare(
+            static fn (WeaponAttack2 $a, WeaponAttack2 $b): int => version_compare(
                 $b->version->tag,
                 $a->version->tag,
             ),
@@ -274,7 +274,7 @@ class Weapon2 extends ActiveRecord
     public static function openapiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::find()
                 ->andWhere(['key' => [
                     'heroshooter_replica',

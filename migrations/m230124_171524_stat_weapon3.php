@@ -37,7 +37,7 @@ final class m230124_171524_stat_weapon3 extends Migration
 
                             "PRIMARY KEY ([[{$period}_id]], [[lobby_id]], [[rule_id]], [[weapon_id]], [[{$attr}]])",
                         ],
-                        fn ($v): bool => $v !== null,
+                        static fn ($v): bool => $v !== null,
                     ),
                 );
             }

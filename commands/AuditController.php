@@ -138,7 +138,7 @@ final class AuditController extends Controller
         $json = Json::decode($jsonText);
         return ArrayHelper::getColumn(
             TypeHelper::array(TypeHelper::array($json)['locked'] ?? null),
-            function (mixed $item): string {
+            static function (mixed $item): string {
                 $item = TypeHelper::array($item);
                 return vsprintf('composer::%s@%s', [
                     TypeHelper::string($item['name']),

@@ -55,7 +55,7 @@ final class SpecialUse3Action extends Action
                 ->orderBy(['rank' => SORT_ASC])
                 ->all(),
             'id',
-            fn (Special3 $v): Special3 => $v,
+            static fn (Special3 $v): Special3 => $v,
         );
 
         $rules = ArrayHelper::map(
@@ -65,7 +65,7 @@ final class SpecialUse3Action extends Action
                 ->orderBy(['rank' => SORT_ASC])
                 ->all(),
             'id',
-            fn (Rule3 $v): Rule3 => $v,
+            static fn (Rule3 $v): Rule3 => $v,
         );
 
         $xMatch = Lobby3::find()
@@ -86,7 +86,7 @@ final class SpecialUse3Action extends Action
                 'specials' => $specials,
                 'total' => $this->getTotalData($season),
                 'xMatch' => $xMatch,
-                'seasonUrl' => fn (Season3 $season): string => Url::to(
+                'seasonUrl' => static fn (Season3 $season): string => Url::to(
                     ['entire/special-use3', self::PARAM_SEASON_ID => $season->id],
                 ),
             ],

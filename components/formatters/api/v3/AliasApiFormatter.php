@@ -31,10 +31,10 @@ final class AliasApiFormatter
     {
         return array_values(array_filter(
             array_map(
-                fn (Model $model): ?string => self::toJson($model, $fullTranslate),
+                static fn (Model $model): ?string => self::toJson($model, $fullTranslate),
                 $models,
             ),
-            fn (?string $v): bool => $v !== null,
+            static fn (?string $v): bool => $v !== null,
         ));
     }
 }

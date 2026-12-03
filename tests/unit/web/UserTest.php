@@ -73,7 +73,7 @@ final class UserTest extends Unit
         $this->assertNull($user->getIdentity(false));
         $warnings = array_filter(
             $logger->messages,
-            fn (array $message): bool => $message[1] === Logger::LEVEL_WARNING,
+            static fn (array $message): bool => $message[1] === Logger::LEVEL_WARNING,
         );
         $this->assertNotEmpty($warnings);
         foreach ($warnings as $message) {

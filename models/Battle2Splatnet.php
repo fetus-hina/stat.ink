@@ -49,7 +49,7 @@ class Battle2Splatnet extends ActiveRecord
             'typecast' => [
                 'class' => AttributeTypecastBehavior::class,
                 'attributeTypes' => [
-                    'json' => fn ($value): ?object => static::convertToObject($value),
+                    'json' => static fn ($value): ?object => static::convertToObject($value),
                 ],
                 'typecastAfterValidate' => true,
                 'typecastBeforeSave' => false,

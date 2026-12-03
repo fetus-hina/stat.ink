@@ -86,7 +86,7 @@ final class PasskeyLoginFinishAction extends BaseAction
         $appUser = Yii::$app->user;
         $appUser->on(
             \yii\web\User::EVENT_AFTER_LOGIN,
-            function () use ($user): void {
+            static function () use ($user): void {
                 UserLoginHistory::login($user, LoginMethod::METHOD_PASSKEY);
                 User::onLogin($user, LoginMethod::METHOD_PASSKEY);
             },

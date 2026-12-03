@@ -49,7 +49,7 @@ final class m230216_111234_sendouink_ability3 extends Migration
                 implode(
                     ' ',
                     array_map(
-                        fn (string $key, string $value): string => vsprintf('WHEN %s THEN %s', [
+                        static fn (string $key, string $value): string => vsprintf('WHEN %s THEN %s', [
                             $db->quoteValue($key),
                             $db->quoteValue($value),
                         ]),

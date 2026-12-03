@@ -32,7 +32,7 @@ class NotoSansAsset extends AssetBundle
         $this->css[] = vsprintf('https://fonts.googleapis.com/css2?%s', [
             $this->buildQuery([
                 'family' => array_map(
-                    fn (string $family): string => $family . ':wght@400;700',
+                    static fn (string $family): string => $family . ':wght@400;700',
                     [
                         'Noto Sans',
                         'Noto Sans JP',
@@ -52,10 +52,10 @@ class NotoSansAsset extends AssetBundle
     private function buildQuery(array $parameters): string
     {
         return implode('&', array_map(
-            function (string $key, $values): string {
+            static function (string $key, $values): string {
                 if (is_array($values)) {
                     return implode('&', array_map(
-                        fn (string $value): string => rawurlencode($key) . '=' . rawurlencode($value),
+                        static fn (string $value): string => rawurlencode($key) . '=' . rawurlencode($value),
                         $values,
                     ));
                 } else {

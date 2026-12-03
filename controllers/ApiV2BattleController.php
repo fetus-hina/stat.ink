@@ -277,7 +277,7 @@ class ApiV2BattleController extends Controller
             return $result;
         } else {
             return array_values(array_map(
-                fn ($model) => $model->toJsonArray(['events', 'splatnet_json']),
+                static fn ($model) => $model->toJsonArray(['events', 'splatnet_json']),
                 $query->all(),
             ));
         }

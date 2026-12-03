@@ -36,7 +36,7 @@ final class m260322_204202_weapon3_matching_range extends Migration
                 implode(
                     ' ',
                     array_map(
-                        fn (string $key, int|float $value): string => sprintf(
+                        static fn (string $key, int|float $value): string => sprintf(
                             'WHEN %s THEN %.1f',
                             $db->quoteValue($key),
                             (float)$value,

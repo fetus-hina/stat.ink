@@ -63,7 +63,7 @@ final class NameApiFormatter
         static $cache = null;
         if ($cache === null) {
             $cache = array_map(
-                fn (Language $model): string => $model->lang,
+                static fn (Language $model): string => $model->lang,
                 Language::find()
                     ->standard()
                     ->orderBy(['lang' => SORT_ASC])

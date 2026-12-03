@@ -48,7 +48,7 @@ final class m231124_010248_subweapon_rank extends Migration
                     implode(
                         ' ',
                         array_map(
-                            fn (string $key, int $value): string => vsprintf('WHEN %s THEN %s', [
+                            static fn (string $key, int $value): string => vsprintf('WHEN %s THEN %s', [
                                 $db->quoteValue($key),
                                 (string)$db->quoteValue($value),
                             ]),

@@ -31,7 +31,7 @@ class m200107_074759_main_power_up extends Migration
         ]);
 
         $data = $this->getInsertData();
-        usort($data, fn (array $a, array $b): int => strcmp($a[0], $b[0]));
+        usort($data, static fn (array $a, array $b): int => strcmp($a[0], $b[0]));
         $this->batchInsert('main_power_up2', ['key', 'name'], $data);
     }
 
@@ -43,7 +43,7 @@ class m200107_074759_main_power_up extends Migration
     public function getInsertData(): array
     {
         return array_map(
-            function (string $name): array {
+            static function (string $name): array {
                 $name4key = $name;
                 $name4key = preg_replace('/^Increases?\b/i', ' ', $name4key);
                 $name4key = preg_replace('/\bbrella\b/i', ' ', $name4key);

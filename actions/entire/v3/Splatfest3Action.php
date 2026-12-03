@@ -87,7 +87,7 @@ final class Splatfest3Action extends Action
             function (Connection $db) use ($model): array {
                 $teams = ArrayHelper::sort(
                     $model->splatfestTeam3s,
-                    fn (SplatfestTeam3 $a, SplatfestTeam3 $b) => $a->camp_id <=> $b->camp_id,
+                    static fn (SplatfestTeam3 $a, SplatfestTeam3 $b) => $a->camp_id <=> $b->camp_id,
                 );
                 if (count($teams) !== 3) {
                     throw new LogicException();
@@ -180,7 +180,7 @@ final class Splatfest3Action extends Action
         );
 
         $names = array_map(
-            fn (string $lang): string => Yii::t('db/splatfest3/team', $team->name, [], $lang),
+            static fn (string $lang): string => Yii::t('db/splatfest3/team', $team->name, [], $lang),
             $langs,
         )
             |> array_unique(...)
@@ -190,7 +190,7 @@ final class Splatfest3Action extends Action
             Splatfest3Theme::find()
                 ->andWhere(['name' => $names])
                 ->all($db),
-            fn (Splatfest3Theme $theme): int => TypeHelper::int($theme->id),
+            static fn (Splatfest3Theme $theme): int => TypeHelper::int($theme->id),
         );
     }
 
@@ -269,7 +269,7 @@ final class Splatfest3Action extends Action
                     implode(
                         ', ',
                         array_map(
-                            fn (int $id): string => (string)$id,
+                            static fn (int $id): string => (string)$id,
                             $ids,
                         ),
                     ),
@@ -290,7 +290,7 @@ final class Splatfest3Action extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            fn (): array => ArrayHelper::getColumn(
+            static fn (): array => ArrayHelper::getColumn(
                 Lobby3::find()
                     ->andWhere(['key' => ['splatfest_challenge', 'splatfest_open']])
                     ->all(),
@@ -307,7 +307,7 @@ final class Splatfest3Action extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            fn (): array => ArrayHelper::getColumn(
+            static fn (): array => ArrayHelper::getColumn(
                 Rule3::find()
                     ->andWhere(['key' => 'nawabari'])
                     ->all(),

@@ -135,7 +135,7 @@ trait Matches
 
         usort(
             $results,
-            fn (array $a, array $b): int => $a['period'] <=> $b['period'],
+            static fn (array $a, array $b): int => $a['period'] <=> $b['period'],
         );
 
         return $results;
@@ -154,7 +154,7 @@ trait Matches
                 |> strtolower(...)
                 |> self::rule(...),
             'map_ids' => array_map(
-                fn (mixed $stage): ?int => ArrayHelper::getValue(TypeHelper::array($stage), 'vsStageId')
+                static fn (mixed $stage): ?int => ArrayHelper::getValue(TypeHelper::array($stage), 'vsStageId')
                     |> TypeHelper::int(...)
                     |> self::map(...),
                 TypeHelper::array(ArrayHelper::getValue($dataStructure, 'vsStages')),

@@ -38,7 +38,7 @@ final class UserPlayedWith3Helper
         try {
             return TypeHelper::instanceOf(Yii::$app->db, Connection::class)
                 ->transaction(
-                    fn (Connection $db): true => self::rebuildBattleImpl($db, $user),
+                    static fn (Connection $db): true => self::rebuildBattleImpl($db, $user),
                     Transaction::REPEATABLE_READ,
                 );
         } finally {
@@ -57,7 +57,7 @@ final class UserPlayedWith3Helper
         try {
             return TypeHelper::instanceOf(Yii::$app->db, Connection::class)
                 ->transaction(
-                    fn (Connection $db): true => self::rebuildSalmonImpl($db, $user),
+                    static fn (Connection $db): true => self::rebuildSalmonImpl($db, $user),
                     Transaction::REPEATABLE_READ,
                 );
         } finally {
@@ -76,7 +76,7 @@ final class UserPlayedWith3Helper
         try {
             return TypeHelper::instanceOf(Yii::$app->db, Connection::class)
                 ->transaction(
-                    fn (Connection $db): true => self::updateBattleImpl($db, $user, $battle),
+                    static fn (Connection $db): true => self::updateBattleImpl($db, $user, $battle),
                     Transaction::REPEATABLE_READ,
                 );
         } finally {
@@ -95,7 +95,7 @@ final class UserPlayedWith3Helper
         try {
             return TypeHelper::instanceOf(Yii::$app->db, Connection::class)
                 ->transaction(
-                    fn (Connection $db): true => self::updateSalmonImpl($db, $user, $salmon),
+                    static fn (Connection $db): true => self::updateSalmonImpl($db, $user, $salmon),
                     Transaction::REPEATABLE_READ,
                 );
         } finally {

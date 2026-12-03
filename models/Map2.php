@@ -74,10 +74,10 @@ class Map2 extends ActiveRecord
                     Yii::$app->language,
                     $query->createCommand()->rawSql,
                 ],
-                fn (): array => ArrayHelper::map(
+                static fn (): array => ArrayHelper::map(
                     self::sort($query->all()),
                     'key',
-                    fn (self $row): string => Yii::t('app-map2', $row->name),
+                    static fn (self $row): string => Yii::t('app-map2', $row->name),
                 ),
                 86400,
             );
@@ -151,7 +151,7 @@ class Map2 extends ActiveRecord
         try {
             return ArrayHelper::sort(
                 $list,
-                fn (self $a, self $b): int => self::compare($a, $b),
+                static fn (self $a, self $b): int => self::compare($a, $b),
             );
         } finally {
             Yii::endProfile($profile, __METHOD__);
@@ -232,7 +232,7 @@ class Map2 extends ActiveRecord
     public static function openapiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::sort(
                 static::find()
                     ->andWhere([

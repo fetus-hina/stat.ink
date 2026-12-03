@@ -120,7 +120,7 @@ class Salmon2FilterForm extends Model
                 'pattern' => sprintf('/^(?:(?:%s))$/', implode(')|(?:', [
                     '\d{4}-\d{2}', // YYYY-MM
                     ...array_map(
-                        fn (string $fixedPattern): string => preg_quote($fixedPattern, '/'),
+                        static fn (string $fixedPattern): string => preg_quote($fixedPattern, '/'),
                         ['this-rotation', 'prev-rotation', ...array_keys($this->getValidVersions())],
                     ),
                 ])),

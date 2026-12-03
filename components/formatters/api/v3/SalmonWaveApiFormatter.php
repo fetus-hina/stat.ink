@@ -26,7 +26,7 @@ final class SalmonWaveApiFormatter
     public static function allToJson(array $models, bool $fullTranslate = false): ?array
     {
         return array_map(
-            fn (?SalmonWave3 $model): ?array => self::toJson($model, $fullTranslate),
+            static fn (?SalmonWave3 $model): ?array => self::toJson($model, $fullTranslate),
             array_values($models),
         );
     }

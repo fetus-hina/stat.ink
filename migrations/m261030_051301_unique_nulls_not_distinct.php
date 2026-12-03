@@ -80,7 +80,7 @@ final class m261030_051301_unique_nulls_not_distinct extends Migration
                 "{{%{$table}}}",
                 "[[{$name}]]",
                 $nullsNotDistinct ? 'NULLS NOT DISTINCT ' : '',
-                implode(', ', array_map(fn (string $c): string => "[[{$c}]]", $columns)),
+                implode(', ', array_map(static fn (string $c): string => "[[{$c}]]", $columns)),
             ]),
         );
     }

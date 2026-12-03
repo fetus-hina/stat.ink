@@ -121,7 +121,7 @@ final class SnsWidget extends Widget
         ];
         return preg_replace_callback(
             '/\{(\w+)\}/',
-            function (array $match) use ($replace): string {
+            static function (array $match) use ($replace): string {
                 if (isset($replace[$match[1]])) {
                     $value = $replace[$match[1]];
                     return (string)($value instanceof Closure ? $value() : $value);

@@ -62,7 +62,7 @@ class SalmonController extends Controller
                 ],
                 'ruleConfig' => [
                     'class' => AccessRule::class,
-                    'matchCallback' => function ($rule, $action): bool {
+                    'matchCallback' => static function ($rule, $action): bool {
                         $model = Salmon2::findOne([
                             'id' => Yii::$app->getRequest()->get('id'),
                         ]);

@@ -64,7 +64,7 @@ final class BattleFilterWidget extends Widget
     public function run()
     {
         ob_start();
-        $cleaner = new Resource(true, function () {
+        $cleaner = new Resource(true, static function () {
             ob_end_clean();
         });
         try {
@@ -144,7 +144,7 @@ final class BattleFilterWidget extends Widget
 
     protected function drawLobby(ActiveForm $form): ActiveField
     {
-        $list = (function () {
+        $list = (static function () {
             $ret = ['' => Yii::t('app-rule', 'Any Lobby')];
             foreach (Lobby::find()->orderBy('[[id]] ASC')->all() as $a) {
                 $ret[$a->key] = Yii::t('app-rule', $a->name);
@@ -156,7 +156,7 @@ final class BattleFilterWidget extends Widget
 
     protected function drawRule(ActiveForm $form): ActiveField
     {
-        $list = (function () {
+        $list = (static function () {
             $ret = ['' => Yii::t('app-rule', 'Any Mode')];
             foreach (GameMode::find()->orderBy('[[id]] ASC')->all() as $gameMode) {
                 $gameModeText = Yii::t('app-rule', $gameMode->name); // "ナワバリバトル"
@@ -180,9 +180,9 @@ final class BattleFilterWidget extends Widget
 
     protected function drawMap(ActiveForm $form): ActiveField
     {
-        $list = (fn () => array_merge(
+        $list = (static fn () => array_merge(
             ['' => Yii::t('app-map', 'Any Stage')],
-            (function () {
+            (static function () {
                 $ret = [];
                 foreach (Map::find()->all() as $map) {
                     $ret[$map->key] = Yii::t('app-map', $map->name);
@@ -220,7 +220,7 @@ final class BattleFilterWidget extends Widget
             UserWeapon::find()
                 ->andWhere(['user_id' => $user->id])
                 ->all(),
-            fn (UserWeapon $model): int => (int)$model->weapon_id,
+            static fn (UserWeapon $model): int => (int)$model->weapon_id,
         );
     }
 
@@ -268,7 +268,7 @@ final class BattleFilterWidget extends Widget
     protected function createGroupedMainWeaponList(array $weaponIdList): array
     {
         return [
-            Yii::t('app', 'Main Weapon') => (function () use ($weaponIdList) {
+            Yii::t('app', 'Main Weapon') => (static function () use ($weaponIdList) {
                 $ret = [];
                 $subQuery = new Query()
                     ->select(['id' => '{{weapon}}.[[main_group_id]]'])
@@ -293,7 +293,7 @@ final class BattleFilterWidget extends Widget
     protected function createSubWeaponList(array $weaponIdList): array
     {
         return [
-            Yii::t('app', 'Sub Weapon') => (function () use ($weaponIdList) {
+            Yii::t('app', 'Sub Weapon') => (static function () use ($weaponIdList) {
                 $ret = [];
                 $list = SubWeapon::find()
                     ->innerJoinWith('weapons', false)
@@ -315,7 +315,7 @@ final class BattleFilterWidget extends Widget
     protected function createSpecialWeaponList(array $weaponIdList): array
     {
         return [
-            Yii::t('app', 'Special') => (function () use ($weaponIdList) {
+            Yii::t('app', 'Special') => (static function () use ($weaponIdList) {
                 $ret = [];
                 $list = Special::find()
                     ->innerJoinWith('weapons', false)
@@ -388,7 +388,7 @@ final class BattleFilterWidget extends Widget
         $versions = SplatoonVersion::find()
             ->andWhere(['between', 'released_at', '2015-09-02T10:00:00+09:00', new Now()])
             ->all();
-        usort($versions, fn ($a, $b) => version_compare($a->tag, $b->tag));
+        usort($versions, static fn ($a, $b) => version_compare($a->tag, $b->tag));
         foreach ($versions as $version) {
             $list['v' . $version->tag] = Yii::t('app', 'Version {0}', [$version->name]);
         }

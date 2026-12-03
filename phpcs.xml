@@ -52,6 +52,10 @@
     <exclude name="Squiz.NamingConventions.ValidVariableName"/><!-- like $screen_name -->
   </rule>
 
+  <!-- Closures: static fn > static function > fn > function (#2113) -->
+  <rule ref="SlevomatCodingStandard.Functions.StaticClosure"/>
+  <rule ref="SlevomatCodingStandard.Functions.RequireArrowFunction"/>
+
   <!-- Codeception hooks such as _before() -->
   <rule ref="PSR2.Methods.MethodDeclaration.Underscore">
     <exclude-pattern>/tests/unit/</exclude-pattern><!-- rule-specific patterns are always absolute -->

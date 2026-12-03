@@ -97,8 +97,8 @@ trait BattleTrait
         }
 
         try {
-            $playerColumns = fn (string $prefix): array => array_map(
-                fn (string $column) => "{$prefix}-{$column}",
+            $playerColumns = static fn (string $prefix): array => array_map(
+                static fn (string $column) => "{$prefix}-{$column}",
                 [
                     'weapon',
                     'kill-assist',
@@ -111,7 +111,7 @@ trait BattleTrait
                 ],
             );
 
-            $notNull = fn (string $identifier): array => ['not', [$identifier => null]];
+            $notNull = static fn (string $identifier): array => ['not', [$identifier => null]];
             $query = Battle3::find()
                 ->innerJoinWith([
                     'lobby',
@@ -256,7 +256,7 @@ trait BattleTrait
 
                     $players = ArrayHelper::sort(
                         $battle->battlePlayer3s,
-                        function (BattlePlayer3 $a, BattlePlayer3 $b): int {
+                        static function (BattlePlayer3 $a, BattlePlayer3 $b): int {
                             if ($a->is_our_team !== $b->is_our_team) {
                                 return $a->is_our_team ? -1 : 1;
                             }

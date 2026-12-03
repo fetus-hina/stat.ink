@@ -72,7 +72,7 @@ class WeaponAction extends BaseAction
             default:
                 return ArrayHelper::getColumn(
                     $query->all(),
-                    fn (Weapon2 $weapon): array => $weapon->toJsonArray(),
+                    static fn (Weapon2 $weapon): array => $weapon->toJsonArray(),
                 );
         }
     }
@@ -93,7 +93,7 @@ class WeaponAction extends BaseAction
             ['category1', 'category2', 'key', 'subweapon', 'special', 'mainweapon', 'reskin', 'splatnet'],
             ArrayHelper::getColumn(
                 $langs,
-                fn (string $lang) => sprintf('[%s]', $lang),
+                static fn (string $lang) => sprintf('[%s]', $lang),
             ),
         );
 
@@ -112,7 +112,7 @@ class WeaponAction extends BaseAction
                 ],
                 ArrayHelper::getColumn(
                     $langs,
-                    fn (string $langCode): string => $i18n->translate(
+                    static fn (string $langCode): string => $i18n->translate(
                         'app-weapon2',
                         $weapon->name,
                         [],

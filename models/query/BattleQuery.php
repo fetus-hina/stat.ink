@@ -44,7 +44,7 @@ class BattleQuery extends ActiveQuery
     {
         return $this->innerJoinWith(
             [
-                'battleImages' => function (ActiveQuery $query): void {
+                'battleImages' => static function (ActiveQuery $query): void {
                     $query->onCondition(['{{battle_image}}.[[type_id]]' => BattleImageType::ID_RESULT]);
                 },
             ],
@@ -197,7 +197,7 @@ class BattleQuery extends ActiveQuery
             }
             if ($tzModel) {
                 $oldTz = date_default_timezone_get();
-                $raii = new Resource(true, function () use ($oldTz): void {
+                $raii = new Resource(true, static function () use ($oldTz): void {
                     date_default_timezone_set($oldTz);
                 });
                 date_default_timezone_set($tzModel->identifier);

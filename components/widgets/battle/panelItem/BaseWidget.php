@@ -183,7 +183,7 @@ abstract class BaseWidget extends Widget
                 $death === null ? '?' : (string)(int)$death,
             ),
             ' ',
-            (function () use ($kill, $death): string {
+            (static function () use ($kill, $death): string {
                 if ($kill === null || $death === null) {
                     return '';
                 }

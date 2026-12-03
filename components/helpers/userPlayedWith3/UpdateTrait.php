@@ -179,7 +179,7 @@ trait UpdateTrait
             implode(
                 ', ',
                 array_map(
-                    fn (string $name): string => sprintf('%1$s = EXCLUDED.%1$s', $db->quoteColumnName($name)),
+                    static fn (string $name): string => sprintf('%1$s = EXCLUDED.%1$s', $db->quoteColumnName($name)),
                     ['count', 'disconnect', 'count_teammate', 'count_opponent'],
                 ),
             ),
@@ -254,7 +254,7 @@ trait UpdateTrait
             implode(
                 ', ',
                 array_map(
-                    fn (string $name): string => sprintf('%1$s = EXCLUDED.%1$s', $db->quoteColumnName($name)),
+                    static fn (string $name): string => sprintf('%1$s = EXCLUDED.%1$s', $db->quoteColumnName($name)),
                     ['count', 'disconnect'],
                 ),
             ),

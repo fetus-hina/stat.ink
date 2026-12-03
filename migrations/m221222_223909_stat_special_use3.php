@@ -52,7 +52,7 @@ final class m221222_223909_stat_special_use3 extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $column): string => $db->quoteColumnName($column),
+                        static fn (string $column): string => $db->quoteColumnName($column),
                         array_keys($select->select),
                     ),
                 ),
@@ -84,7 +84,7 @@ final class m221222_223909_stat_special_use3 extends Migration
 
     private function buildSelect(bool $rule): Query
     {
-        $percentile = fn (int $pct): string => sprintf(
+        $percentile = static fn (int $pct): string => sprintf(
             'percentile_disc(%.2f) WITHIN GROUP (ORDER BY {{bp}}.[[special]] ASC)',
             $pct / 100,
         );

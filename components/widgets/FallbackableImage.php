@@ -37,10 +37,10 @@ class FallbackableImage extends Widget
     public function run(): string
     {
         $srcs = array_map(
-            fn (string $url): string => Url::to($url, true),
+            static fn (string $url): string => Url::to($url, true),
             array_filter(
                 (array)$this->srcs,
-                fn (?string $url): bool => $url !== null,
+                static fn (?string $url): bool => $url !== null,
             ),
         );
 

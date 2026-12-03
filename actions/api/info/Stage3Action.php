@@ -31,7 +31,7 @@ final class Stage3Action extends ViewAction
 
         usort(
             $langs,
-            function (Language $a, Language $b) use ($sysLang): int {
+            static function (Language $a, Language $b) use ($sysLang): int {
                 if ($a->lang === $sysLang) {
                     return -1;
                 }
@@ -60,7 +60,7 @@ final class Stage3Action extends ViewAction
     {
         usort(
             $list,
-            fn (BigrunMap3|Map3|SalmonMap3 $a, BigrunMap3|Map3|SalmonMap3 $b): int => strnatcasecmp($a->name, $b->name)
+            static fn (BigrunMap3|Map3|SalmonMap3 $a, BigrunMap3|Map3|SalmonMap3 $b): int => strnatcasecmp($a->name, $b->name)
                     ?: strnatcasecmp($a->key, $b->key)
                     ?: strcmp($a->key, $b->key),
         );

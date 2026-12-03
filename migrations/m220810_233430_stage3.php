@@ -28,7 +28,7 @@ final class m220810_233430_stage3 extends Migration
             '{{%map3}}',
             ['key', 'name', 'short_name', 'release_at'],
             array_map(
-                fn (string $key, array $names): array => [
+                static fn (string $key, array $names): array => [
                     $key,
                     $names[0],
                     $names[1],
@@ -52,7 +52,7 @@ final class m220810_233430_stage3 extends Migration
             );
             sort($tmp, SORT_REGULAR);
             $aliases = array_merge($aliases, array_map(
-                fn (string $alias): array => [$mapId, $alias],
+                static fn (string $alias): array => [$mapId, $alias],
                 array_values(array_unique($tmp)),
             ));
         }

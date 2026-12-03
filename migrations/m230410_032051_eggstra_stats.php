@@ -65,7 +65,7 @@ final class m230410_032051_eggstra_stats extends Migration
             vsprintf('INSERT INTO %s ( %s ) %s', [
                 $db->quoteTableName('{{%user_stat_eggstra_work3}}'),
                 implode(', ', array_map(
-                    fn (string $column): string => $db->quoteColumnName($column),
+                    static fn (string $column): string => $db->quoteColumnName($column),
                     ['user_id', 'schedule_id', 'golden_eggs'],
                 )),
                 (new Query())
@@ -120,7 +120,7 @@ final class m230410_032051_eggstra_stats extends Migration
             ]),
         );
 
-        $percentile = fn (float $pos): string => sprintf(
+        $percentile = static fn (float $pos): string => sprintf(
             'PERCENTILE_DISC(%.2f) WITHIN GROUP (ORDER BY [[golden_eggs]] DESC)',
             $pos,
         );
@@ -131,7 +131,7 @@ final class m230410_032051_eggstra_stats extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $columnName): string => $db->quoteColumnName($columnName),
+                        static fn (string $columnName): string => $db->quoteColumnName($columnName),
                         [
                             'schedule_id',
                             'users',

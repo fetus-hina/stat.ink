@@ -42,7 +42,7 @@ final class DisablePasswordAction extends BaseAction
                 $errorMessage = Yii::t('app-passkey', 'Failed to verify with your passkey.');
             } else {
                 try {
-                    Yii::$app->db->transaction(function () use ($ident): void {
+                    Yii::$app->db->transaction(static function () use ($ident): void {
                         if (!$ident->disablePassword()) {
                             throw new RuntimeException('Failed to disable password');
                         }

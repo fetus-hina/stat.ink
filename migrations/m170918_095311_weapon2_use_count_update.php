@@ -43,7 +43,7 @@ class m170918_095311_weapon2_use_count_update extends Migration
     {
         foreach (['stat_weapon2_use_count', 'stat_weapon2_use_count_per_week'] as $table) {
             $this->execute("ALTER TABLE {{{$table}}} " . implode(', ', array_map(
-                fn (string $column): string => 'DROP COLUMN [[' . $column . ']]',
+                static fn (string $column): string => 'DROP COLUMN [[' . $column . ']]',
                 [
                     'kills',
                     'deaths',

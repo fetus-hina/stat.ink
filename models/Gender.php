@@ -121,11 +121,11 @@ class Gender extends ActiveRecord
                         Yii::t('app-apidoc2', 'Gender'),
                         'app',
                         $values,
-                        fn (self $model): string => strtolower($model->name),
+                        static fn (self $model): string => strtolower($model->name),
                     ),
                     ArrayHelper::getColumn(
                         $values,
-                        fn (self $model): string => strtolower($model->name),
+                        static fn (self $model): string => strtolower($model->name),
                         false,
                     ),
                 ),
@@ -156,7 +156,7 @@ class Gender extends ActiveRecord
     public static function openApiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::find()
                 ->orderBy(['id' => SORT_ASC])
                 ->all(),

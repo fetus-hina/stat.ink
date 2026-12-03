@@ -39,7 +39,7 @@ trait SpecialUseTrait
                     $sql = vsprintf('INSERT INTO %s ( %s ) %s ON CONFLICT ( %s ) DO UPDATE SET %s', [
                         $db->quoteTableName('{{%stat_special_use3}}'),
                         implode(', ', array_map(
-                            fn (string $columnName): string => $db->quoteColumnName($columnName),
+                            static fn (string $columnName): string => $db->quoteColumnName($columnName),
                             array_keys($select->select ?? throw new LogicException('No columns selected')),
                         )),
                         $select->createCommand($db)->rawSql,
@@ -49,7 +49,7 @@ trait SpecialUseTrait
                             '[[special_id]]',
                         ]),
                         implode(', ', array_map(
-                            fn (string $columnName): string => vsprintf('%1$s = {{excluded}}.%1$s', [
+                            static fn (string $columnName): string => vsprintf('%1$s = {{excluded}}.%1$s', [
                                 $db->quoteColumnName($columnName),
                             ]),
                             [
@@ -79,7 +79,7 @@ trait SpecialUseTrait
 
     private function buildSelectForWeapon3SpecialUse(bool $aggRule): Query
     {
-        $percentile = fn (int $pct): string => sprintf(
+        $percentile = static fn (int $pct): string => sprintf(
             'PERCENTILE_DISC(%.2f) WITHIN GROUP (ORDER BY {{bp}}.[[special]] ASC)',
             $pct / 100,
         );

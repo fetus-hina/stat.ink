@@ -154,16 +154,16 @@ trait UpdateSchedule
         $mapIds = array_values(
             array_filter(
                 $mapIds,
-                fn (?int $value): bool => $value !== null,
+                static fn (?int $value): bool => $value !== null,
             ),
         );
         $registeredMapIds = array_values(
             array_filter(
                 array_map(
-                    fn (ScheduleMap3 $model): ?int => $model->map_id,
+                    static fn (ScheduleMap3 $model): ?int => $model->map_id,
                     $schedule->scheduleMap3s,
                 ),
-                fn (?int $value): bool => $value !== null,
+                static fn (?int $value): bool => $value !== null,
             ),
         );
         sort($mapIds);

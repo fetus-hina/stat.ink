@@ -49,7 +49,7 @@ final class PerMetricsUpdator
         $db = Yii::$app->db;
 
         $db->transaction(
-            fn (Connection $db) => self::doUpdate($db),
+            static fn (Connection $db) => self::doUpdate($db),
             Transaction::REPEATABLE_READ,
         );
 
@@ -88,7 +88,7 @@ final class PerMetricsUpdator
             implode(
                 ', ',
                 array_map(
-                    fn (string $columnName): string => $db->quoteColumnName($columnName),
+                    static fn (string $columnName): string => $db->quoteColumnName($columnName),
                     array_keys($select->select ?? throw new LogicException('No columns selected')),
                 ),
             ),
@@ -110,7 +110,7 @@ final class PerMetricsUpdator
             implode(
                 ', ',
                 array_map(
-                    fn (string $columnName): string => $db->quoteColumnName($columnName),
+                    static fn (string $columnName): string => $db->quoteColumnName($columnName),
                     array_keys($select->select ?? throw new LogicException('No columns selected')),
                 ),
             ),
@@ -159,7 +159,7 @@ final class PerMetricsUpdator
                 'weapon_id' => '{{%battle_player3}}.[[weapon_id]]',
                 $attr => $sqlAttr,
             ],
-            fn (mixed $v): bool => $v !== null,
+            static fn (mixed $v): bool => $v !== null,
         );
 
         return new Query()
@@ -221,7 +221,7 @@ final class PerMetricsUpdator
             implode(
                 ', ',
                 array_map(
-                    fn (string $tableName): string => $db->quoteTableName($tableName),
+                    static fn (string $tableName): string => $db->quoteTableName($tableName),
                     [
                         StatWeapon3Assist::tableName(),
                         StatWeapon3AssistPerVersion::tableName(),

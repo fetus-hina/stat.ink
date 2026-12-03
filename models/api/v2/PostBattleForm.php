@@ -644,7 +644,7 @@ class PostBattleForm extends Model
             [['link_url'], 'url'],
             [['note', 'private_note'], 'string'],
             [['note', 'private_note'], 'filter',
-                'filter' => function ($value) {
+                'filter' => static function ($value) {
                     $value = TypeHelper::stringOrEmpty($value);
                     $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                         ?? throw new RuntimeException(preg_last_error_msg());
@@ -658,13 +658,13 @@ class PostBattleForm extends Model
             [['image_judge', 'image_result', 'image_gear'], 'safe'],
             [['image_judge', 'image_result', 'image_gear'], 'file',
                 'maxSize' => 3 * 1024 * 1024,
-                'when' => fn ($model, $attr) => !is_string($model->$attr),
+                'when' => static fn ($model, $attr) => !is_string($model->$attr),
             ],
             [['image_judge', 'image_result', 'image_gear'], 'validateImageFile',
-                'when' => fn ($model, $attr) => !is_string($model->$attr),
+                'when' => static fn ($model, $attr) => !is_string($model->$attr),
             ],
             [['image_judge', 'image_result', 'image_gear'], 'validateImageString',
-                'when' => fn ($model, $attr) => is_string($model->$attr),
+                'when' => static fn ($model, $attr) => is_string($model->$attr),
             ],
             [['map'], 'safe'],
             [['splatnet_number'], 'integer', 'min' => 1],
@@ -796,7 +796,7 @@ class PostBattleForm extends Model
             $theme = Splatfest2Theme::findOrCreate($name);
             return $theme ? $theme->id : null;
         };
-        $nickname = function (mixed $name): ?int {
+        $nickname = static function (mixed $name): ?int {
             $name = trim(TypeHelper::stringOrEmpty($name));
             if ($name === '') {
                 return null;
@@ -819,7 +819,7 @@ class PostBattleForm extends Model
         $battle->rule_id = $key2id($this->rule, Rule2::class);
         $battle->map_id = $map ? $map->id : null;
         $battle->weapon_id = $key2id($this->weapon, Weapon2::class);
-        $battle->is_win = (function ($value) {
+        $battle->is_win = (static function ($value) {
             switch (TypeHelper::stringOrEmpty($value)) {
                 case 'win':
                     return true;
@@ -829,7 +829,7 @@ class PostBattleForm extends Model
                     return null;
             }
         })($this->result);
-        $battle->is_knockout = (function ($value) {
+        $battle->is_knockout = (static function ($value) {
             switch (TypeHelper::stringOrEmpty($value)) {
                 case 'yes':
                     return true;
@@ -866,7 +866,7 @@ class PostBattleForm extends Model
         $battle->my_team_id = TypeHelper::stringOrNull($this->my_team_id);
         $battle->his_team_id = TypeHelper::stringOrNull($this->his_team_id);
         $battle->species_id = $key2id($this->species, Species2::class);
-        $battle->gender_id = (function ($v): ?int {
+        $battle->gender_id = (static function ($v): ?int {
             switch (trim(TypeHelper::stringOrEmpty($v))) {
                 case 'boy':
                     return 1;
@@ -1024,7 +1024,7 @@ class PostBattleForm extends Model
                     ? null
                     : FestTitle::findOne(['key' => $form->fest_title]);
 
-                $top500 = (function ($v): ?bool {
+                $top500 = (static function ($v): ?bool {
                     switch (trim(TypeHelper::stringOrEmpty($v))) {
                         case 'yes':
                             return true;
@@ -1263,7 +1263,7 @@ class PostBattleForm extends Model
             }
             $newValues[] = $value;
         }
-        usort($newValues, fn ($a, $b) => $a->at <=> $b->at);
+        usort($newValues, static fn ($a, $b) => $a->at <=> $b->at);
         $this->$attribute = $newValues;
     }
 

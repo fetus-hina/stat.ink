@@ -53,7 +53,7 @@ final class m230930_180652_boss_salmonid_order extends Migration
                     implode(
                         ' ',
                         array_map(
-                            fn (int $rank, string $key): string => vsprintf('WHEN %s THEN %d', [
+                            static fn (int $rank, string $key): string => vsprintf('WHEN %s THEN %d', [
                                 $db->quoteValue($key),
                                 $rank,
                             ]),

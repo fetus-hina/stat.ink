@@ -28,7 +28,7 @@ class LatestBattlesAction extends BaseLatestBattlesAction
     protected function fetchBattles(): array
     {
         return Yii::$app->db->transaction(
-            fn (): array => CombinedBattles::getRecentBattles(
+            static fn (): array => CombinedBattles::getRecentBattles(
                 self::BATTLE_LIMIT,
             ),
             Transaction::READ_COMMITTED,

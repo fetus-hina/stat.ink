@@ -32,7 +32,7 @@ class m210124_210928_splatfest2_data extends Migration
             ]);
             $id = (int)$this->db->lastInsertID;
             $this->batchInsert('splatfest2_region', ['fest_id', 'region_id'], array_map(
-                fn (int $regionID): array => [$id, $regionID],
+                static fn (int $regionID): array => [$id, $regionID],
                 $row->regions,
             ));
         }
@@ -83,7 +83,7 @@ class m210124_210928_splatfest2_data extends Migration
             sort($results[$row->rowid]->regions, SORT_NUMERIC);
         }
 
-        usort($results, fn (stdClass $a, stdClass $b): int => $a->start->getTimestamp() <=> $b->start->getTimestamp()
+        usort($results, static fn (stdClass $a, stdClass $b): int => $a->start->getTimestamp() <=> $b->start->getTimestamp()
                 ?: strnatcasecmp(implode(',', $a->regions), implode(',', $b->regions))
                 ?: strcasecmp($a->alpha, $b->alpha)
                 ?: strcasecmp($a->bravo, $b->bravo));

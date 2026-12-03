@@ -164,11 +164,11 @@ final class BattleApiFormatter
         return ArrayHelper::sort(
             array_filter(
                 $players,
-                fn (BattlePlayer3|BattleTricolorPlayer3 $model): bool => $model instanceof BattlePlayer3
+                static fn (BattlePlayer3|BattleTricolorPlayer3 $model): bool => $model instanceof BattlePlayer3
                     ? $model->is_our_team === $isOurTeam
                     : $model->team === $team,
             ),
-            fn ($a, $b): int => $a->id <=> $b->id,
+            static fn ($a, $b): int => $a->id <=> $b->id,
         );
     }
 

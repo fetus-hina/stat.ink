@@ -53,7 +53,7 @@ class FreshnessHistory extends Widget
             Json::encode('#' . $this->id),
             implode(', ', array_map(Json::encode(...), [
                 array_map(
-                    fn (Battle2 $model): ?float => $model->freshness === null ? null : (float)$model->freshness,
+                    static fn (Battle2 $model): ?float => $model->freshness === null ? null : (float)$model->freshness,
                     $history,
                 ),
             ])),

@@ -17,7 +17,7 @@ use yii\helpers\Html;
 return [
     'label' => Yii::t('app', 'Battles'),
     'format' => 'raw',
-    'value' => function (UserStat3|UserStat3XMatch $model): string {
+    'value' => static function (UserStat3|UserStat3XMatch $model): string {
         if ($model instanceof UserStat3 && $model->lobby) {
             return Html::a(
                 Html::encode(Yii::$app->formatter->asInteger($model->battles)),

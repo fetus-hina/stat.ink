@@ -74,7 +74,7 @@ class PostSalmonStatsForm extends Model
     public function rules()
     {
         return [
-            [['as_of'], 'default', 'value' => fn (self $model, string $attribute): int => DateTimeHelper::requestTime()],
+            [['as_of'], 'default', 'value' => static fn (self $model, string $attribute): int => DateTimeHelper::requestTime()],
             [['work_count', 'total_golden_eggs', 'total_eggs'], 'integer', 'min' => 0],
             [['total_rescued', 'total_point'], 'integer', 'min' => 0],
             [['as_of'], 'integer', 'min' => static::SPLATOON2_4_1_RELEASED_AT],

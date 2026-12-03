@@ -20,14 +20,14 @@ class ResourceTest extends Unit
 {
     public function testGetReturnsTheValue(): void
     {
-        $resource = new Resource('value', fn (string $v): null => null);
+        $resource = new Resource('value', static fn (string $v): null => null);
         $this->assertSame('value', $resource->get());
     }
 
     public function testFreeIsCalledWithTheValueAsSoonAsTheObjectIsReleased(): void
     {
         $log = [];
-        $resource = new Resource('value', function (string $v) use (&$log): void {
+        $resource = new Resource('value', static function (string $v) use (&$log): void {
             $log[] = $v;
         });
         $this->assertSame([], $log);
@@ -39,7 +39,7 @@ class ResourceTest extends Unit
     public function testFreeMayTakeNoArguments(): void
     {
         $called = false;
-        $resource = new Resource(true, function () use (&$called): void {
+        $resource = new Resource(true, static function () use (&$called): void {
             $called = true;
         });
         unset($resource);
@@ -62,7 +62,7 @@ class ResourceTest extends Unit
     public function testFreeIsNotCalledForAFalsyValue(): void
     {
         $called = false;
-        $resource = new Resource('', function () use (&$called): void {
+        $resource = new Resource('', static function () use (&$called): void {
             $called = true;
         });
         unset($resource);
@@ -72,7 +72,7 @@ class ResourceTest extends Unit
 
     public function testCannotBeCloned(): void
     {
-        $resource = new Resource('value', fn (): null => null);
+        $resource = new Resource('value', static fn (): null => null);
 
         $this->expectException(Error::class);
         $this->expectExceptionMessage('private');
@@ -81,7 +81,7 @@ class ResourceTest extends Unit
 
     public function testCannotBeSerialized(): void
     {
-        $resource = new Resource('value', fn (): null => null);
+        $resource = new Resource('value', static fn (): null => null);
 
         $this->expectException(LogicException::class);
         serialize($resource);

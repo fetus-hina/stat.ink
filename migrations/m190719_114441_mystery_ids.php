@@ -18,7 +18,7 @@ class m190719_114441_mystery_ids extends Migration
         $case = vsprintf('(CASE %s %s END)', [
             $db->quoteColumnName('key'),
             implode(' ', array_map(
-                fn (string $key, int $id): string => vsprintf('WHEN %s THEN %s', [
+                static fn (string $key, int $id): string => vsprintf('WHEN %s THEN %s', [
                     $db->quoteValue($key),
                     $db->quoteValue($id),
                 ]),
@@ -30,7 +30,7 @@ class m190719_114441_mystery_ids extends Migration
             $db->quoteTableName('map2'),
             $db->quoteColumnName('key'),
             implode(', ', array_map(
-                fn (string $key) => $db->quoteValue($key),
+                static fn (string $key) => $db->quoteValue($key),
                 array_keys($data),
             )),
             $db->quoteColumnName('splatnet'),

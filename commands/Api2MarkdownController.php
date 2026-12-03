@@ -182,14 +182,14 @@ class Api2MarkdownController extends Controller
                         $remarks[] = sprintf(
                             '互換性のため %s も受け付けます',
                             implode(', ', array_map(
-                                fn (string $value): string => '`' . $value . '`',
+                                static fn (string $value): string => '`' . $value . '`',
                                 (array)$compats[$weapon->key],
                             )),
                         );
                         $remarks[] = sprintf(
                             'Also accepts %s for compatibility',
                             implode(', ', array_map(
-                                fn (string $value): string => '`' . $value . '`',
+                                static fn (string $value): string => '`' . $value . '`',
                                 (array)$compats[$weapon->key],
                             )),
                         );
@@ -222,7 +222,7 @@ class Api2MarkdownController extends Controller
         $remarks = [
         ];
         $maps = Map2::find()->all();
-        usort($maps, function (Map2 $a, Map2 $b): int {
+        usort($maps, static function (Map2 $a, Map2 $b): int {
             if ($a->key === $b->key) {
                 return 0;
             } elseif (
@@ -255,14 +255,14 @@ class Api2MarkdownController extends Controller
                 $colRemarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$map->key],
                     )),
                 );
                 $colRemarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$map->key],
                     )),
                 );
@@ -307,14 +307,14 @@ class Api2MarkdownController extends Controller
                 $colRemarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$ability->key],
                     )),
                 );
                 $colRemarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$ability->key],
                     )),
                 );
@@ -401,14 +401,14 @@ class Api2MarkdownController extends Controller
                 $colRemarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$title->key],
                     )),
                 );
                 $colRemarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$title->key],
                     )),
                 );
@@ -453,14 +453,14 @@ class Api2MarkdownController extends Controller
                 $colRemarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$title->key],
                     )),
                 );
                 $colRemarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$title->key],
                     )),
                 );
@@ -512,14 +512,14 @@ class Api2MarkdownController extends Controller
                 $colRemarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$row->key],
                     )),
                 );
                 $colRemarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$row->key],
                     )),
                 );
@@ -564,14 +564,14 @@ class Api2MarkdownController extends Controller
                 $colRemarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$row->key],
                     )),
                 );
                 $colRemarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$row->key],
                     )),
                 );
@@ -618,14 +618,14 @@ class Api2MarkdownController extends Controller
                 $remarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$weapon->key],
                     )),
                 );
                 $remarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$weapon->key],
                     )),
                 );
@@ -673,14 +673,14 @@ class Api2MarkdownController extends Controller
                 $remarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$weapon->key],
                     )),
                 );
                 $remarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$weapon->key],
                     )),
                 );
@@ -754,10 +754,10 @@ class Api2MarkdownController extends Controller
         $lines = preg_split('/\x0d\x0a|\x0d|\x0a/s', $text) ?: throw new RuntimeException(preg_last_error_msg());
         return array_reduce(
             array_map(
-                fn (string $line): int => self::strwidth($line),
+                static fn (string $line): int => self::strwidth($line),
                 $lines,
             ),
-            fn (int $a, int $b): int => max($a, $b),
+            static fn (int $a, int $b): int => max($a, $b),
             $minWidth,
         );
         // }}}
@@ -776,7 +776,7 @@ class Api2MarkdownController extends Controller
             $result .= self::createTableRow($row, $widths) . "\n";
             if ($i === 0) {
                 $result .= sprintf("|%s|\n", implode('|', array_map(
-                    fn (int $cellWidth): string => str_repeat('-', $cellWidth),
+                    static fn (int $cellWidth): string => str_repeat('-', $cellWidth),
                     $widths,
                 )));
             }

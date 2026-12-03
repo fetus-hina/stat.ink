@@ -108,7 +108,7 @@ final class LanguageDialog extends Dialog
                     Language::find()
                         ->cache(86400)
                         ->all(),
-                    fn (Language $a, Language $b): int => strcmp($a->name, $b->name),
+                    static fn (Language $a, Language $b): int => strcmp($a->name, $b->name),
                 ),
             ),
             86400,

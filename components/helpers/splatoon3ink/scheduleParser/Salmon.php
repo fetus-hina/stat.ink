@@ -40,7 +40,7 @@ trait Salmon
     {
         return array_values(
             array_map(
-                fn (mixed $schedule): array => self::processSalmonSchedule(TypeHelper::array($schedule), $isBigRun),
+                static fn (mixed $schedule): array => self::processSalmonSchedule(TypeHelper::array($schedule), $isBigRun),
                 $nodes,
             ),
         );
@@ -63,7 +63,7 @@ trait Salmon
                 ArrayHelper::getValue($schedule, 'setting.boss.name'),
             ),
             'weapons' => array_map(
-                fn (mixed $info): ?ActiveRecord => self::parseSalmonWeapon(TypeHelper::array($info)),
+                static fn (mixed $info): ?ActiveRecord => self::parseSalmonWeapon(TypeHelper::array($info)),
                 TypeHelper::array(ArrayHelper::getValue($schedule, 'setting.weapons')),
             ),
             'is_random_map' => ArrayHelper::getValue($schedule, 'setting.coopStage.name') === 'Multiple Sites',

@@ -60,8 +60,8 @@ final class CounterAction extends Action
     {
         $data = Yii::$app->cache->getOrSet(
             __METHOD__,
-            fn (): array => Yii::$app->db->transaction(
-                fn (Connection $db): array => [
+            static fn (): array => Yii::$app->db->transaction(
+                static fn (Connection $db): array => [
                     'battle1' => Battle::getRoughCount(),
                     'battle2' => Battle2::getRoughCount(),
                     'battle3' => self::getBattle3RoughCount($db),

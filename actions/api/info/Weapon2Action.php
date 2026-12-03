@@ -31,15 +31,15 @@ class Weapon2Action extends BaseAction
     public function run(): string
     {
         $categories = array_map(
-            fn (WeaponCategory2 $category): array => [
+            static fn (WeaponCategory2 $category): array => [
                 'key' => $category->key,
                 'name' => Yii::t('app-weapon2', $category->name),
                 'types' => array_map(
-                    fn (WeaponType2 $type): array => [
+                    static fn (WeaponType2 $type): array => [
                         'key' => $type->key,
                         'name' => Yii::t('app-weapon2', $type->name),
                         'weapons' => array_map(
-                            fn (Weapon2 $weapon): array => [
+                            static fn (Weapon2 $weapon): array => [
                                 'canonical' => Yii::t('app-weapon2', $weapon->canonical->name),
                                 'canonicalKey' => $weapon->canonical->key,
                                 'key' => $weapon->key,
@@ -62,13 +62,13 @@ class Weapon2Action extends BaseAction
             ],
             WeaponCategory2::find()
                 ->with([
-                    'weaponTypes' => function (Query $query): void {
+                    'weaponTypes' => static function (Query $query): void {
                         $query->orderBy([
                             'category_id' => SORT_ASC,
                             'rank' => SORT_ASC,
                         ]);
                     },
-                    'weaponTypes.weapons' => function (Query $query): void {
+                    'weaponTypes.weapons' => static function (Query $query): void {
                         $query->orderBy([
                             'key' => SORT_ASC,
                         ]);
@@ -87,7 +87,7 @@ class Weapon2Action extends BaseAction
 
         $langs = Language::find()->standard()->all();
         $sysLang = Yii::$app->language;
-        usort($langs, function (Language $a, Language $b) use ($sysLang): int {
+        usort($langs, static function (Language $a, Language $b) use ($sysLang): int {
             if ($a->lang === $sysLang) {
                 return -1;
             }

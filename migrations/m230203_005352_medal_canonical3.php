@@ -26,7 +26,7 @@ final class m230203_005352_medal_canonical3 extends Migration
 
         $data = ArrayHelper::getColumn(
             $this->getData(),
-            fn (string $text): array => [
+            static fn (string $text): array => [
                 self::medalKey($text),
                 self::isGold($text),
                 $text,
@@ -116,7 +116,7 @@ final class m230203_005352_medal_canonical3 extends Migration
                 'First Splat!',
                 'Record-Score Setter',
             ],
-            fn (string $a, string $b): int => strnatcmp(self::medalKey($a), self::medalKey($b)),
+            static fn (string $a, string $b): int => strnatcmp(self::medalKey($a), self::medalKey($b)),
         );
     }
 

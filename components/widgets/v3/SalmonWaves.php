@@ -201,7 +201,7 @@ final class SalmonWaves extends Widget
                         $this->renderGoldenAppearances($waves, $isEggstraWork),
                         $this->renderSpecialUses($waves, $isEggstraWork),
                     ],
-                    fn (?string $html): bool => $html !== null,
+                    static fn (?string $html): bool => $html !== null,
                 ),
             ),
         );
@@ -449,7 +449,7 @@ final class SalmonWaves extends Widget
                             $this->formatter->asInteger(
                                 array_reduce(
                                     ArrayHelper::getColumn($waves, 'deliv'),
-                                    fn (int $carry, ?int $item): int => $carry + (int)$item,
+                                    static fn (int $carry, ?int $item): int => $carry + (int)$item,
                                     0,
                                 ),
                             ),
@@ -498,7 +498,7 @@ final class SalmonWaves extends Widget
                                         0,
                                         3, // ignores xtrawave
                                     ),
-                                    fn (int $carry, ?int $item): int => $carry + (int)$item,
+                                    static fn (int $carry, ?int $item): int => $carry + (int)$item,
                                     0,
                                 ),
                             ),
@@ -572,7 +572,7 @@ final class SalmonWaves extends Widget
             'specials' => $wave
                 ? ArrayHelper::sort(
                     $wave->salmonSpecialUse3s,
-                    fn (SalmonSpecialUse3 $a, SalmonSpecialUse3 $b): int => $a->special_id <=> $b->special_id,
+                    static fn (SalmonSpecialUse3 $a, SalmonSpecialUse3 $b): int => $a->special_id <=> $b->special_id,
                 )
                 : [],
         ];
@@ -585,7 +585,7 @@ final class SalmonWaves extends Widget
     {
         return implode('', ArrayHelper::getColumn(
             $specials,
-            fn (SalmonSpecialUse3 $info): string => implode(' ', [
+            static fn (SalmonSpecialUse3 $info): string => implode(' ', [
                 str_repeat(
                     Icon::s3Special($info->special) . ' ',
                     $info->count,

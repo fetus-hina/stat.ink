@@ -122,7 +122,7 @@ trait AverageGPTrait
                 ['not', ['{{%battle3}}.[[x_power_before]]' => null]],
                 ['not', ['{{%battle_player3}}.[[weapon_id]]' => null]],
                 ['between', '{{%battle3}}.[[start_at]]',
-                    min(array_map(fn (Season3 $season): string => $season->start_at, $targetSeasons)),
+                    min(array_map(static fn (Season3 $season): string => $season->start_at, $targetSeasons)),
                     $yesterday->format(DateTimeInterface::ATOM),
                 ],
                 '{{%battle3}}.[[start_at]] < {{%battle3}}.[[end_at]]',
@@ -170,7 +170,7 @@ trait AverageGPTrait
                 ', ',
                 array_filter(
                     array_map(
-                        fn (string $name): ?string => in_array($name, $primaryKey, true)
+                        static fn (string $name): ?string => in_array($name, $primaryKey, true)
                             ? null
                             : vsprintf('%1$s = EXCLUDED.%1$s', [
                                 $db->quoteColumnName($name),

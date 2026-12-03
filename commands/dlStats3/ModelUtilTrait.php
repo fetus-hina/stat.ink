@@ -103,7 +103,7 @@ trait ModelUtilTrait
             // サブ
             $subs = ArrayHelper::sort(
                 $gear->gearConfigurationSecondary3s,
-                fn (GearConfigurationSecondary3 $a, GearConfigurationSecondary3 $b): int => $a->id <=> $b->id,
+                static fn (GearConfigurationSecondary3 $a, GearConfigurationSecondary3 $b): int => $a->id <=> $b->id,
             );
 
             foreach (array_slice($subs, 0, 3) as $sub) {
@@ -117,7 +117,7 @@ trait ModelUtilTrait
         ksort($results, SORT_STRING);
         uasort(
             $results,
-            function (int|bool $a, int|bool $b): int {
+            static function (int|bool $a, int|bool $b): int {
                 if (gettype($a) !== gettype($b)) {
                     return is_bool($a) ? 1 : -1;
                 }
@@ -128,7 +128,7 @@ trait ModelUtilTrait
 
         return Json::encode(
             array_map(
-                fn (int|bool $v) => is_int($v) ? $v / 10 : $v,
+                static fn (int|bool $v) => is_int($v) ? $v / 10 : $v,
                 $results,
             ),
         );

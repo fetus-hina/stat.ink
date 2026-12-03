@@ -247,6 +247,6 @@ class TypicalGearConfiguration3Test extends Unit
     {
         $this->assertNotNull($candidate);
 
-        return array_map(fn (array $gear): string => $gear['primary'], $candidate['config']);
+        return array_map(static fn (array $gear): string => $gear['primary'], $candidate['config']);
     }
 }

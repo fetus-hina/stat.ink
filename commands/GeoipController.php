@@ -365,7 +365,7 @@ class GeoipController extends Controller
 
             $maskedUrl = preg_replace_callback(
                 '/\b(license_key=)([^&]+)/',
-                fn (array $match): string => $match[1] . str_repeat('*', strlen($match[2])),
+                static fn (array $match): string => $match[1] . str_repeat('*', strlen($match[2])),
                 $url,
             );
             vfprintf(STDERR, "Downloading %s from %s\n", [
@@ -414,7 +414,7 @@ class GeoipController extends Controller
             escapeshellarg($archivePath),
             escapeshellarg(rtrim(Yii::getAlias(static::BASE_DIR), '/')),
             implode(' ', array_map(
-                fn (string $fileName): string => escapeshellarg('*/' . $fileName),
+                static fn (string $fileName): string => escapeshellarg('*/' . $fileName),
                 $files,
             )),
         ]);
@@ -432,7 +432,7 @@ class GeoipController extends Controller
     {
         return preg_replace_callback(
             '/(?:\[|%5[bB])([0-9A-Z_]+)(?:\]|%5[dD])/',
-            function (array $match): string {
+            static function (array $match): string {
                 $envName = $match[1];
                 $value = $_SERVER[$envName] ?? null;
                 if (!is_string($value)) {

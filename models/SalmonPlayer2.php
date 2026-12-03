@@ -280,19 +280,19 @@ class SalmonPlayer2 extends ActiveRecord
                 : null,
             'special_uses' => $this->specialUses
                 ? array_map(
-                    fn ($model) => (int)$model->count,
+                    static fn ($model) => (int)$model->count,
                     $this->specialUses,
                 )
                 : null,
             'weapons' => $this->weapons
                 ? array_map(
-                    fn ($model) => $model->weapon->toJsonArray(),
+                    static fn ($model) => $model->weapon->toJsonArray(),
                     $this->weapons,
                 )
                 : null,
             'boss_kills' => $this->bossKills
                 ? array_map(
-                    fn ($model) => $model->toJsonArray(),
+                    static fn ($model) => $model->toJsonArray(),
                     $this->bossKills,
                 )
                 : null,
@@ -326,7 +326,7 @@ class SalmonPlayer2 extends ActiveRecord
             $result = parent::delete();
             Yii::endProfile($profile, __METHOD__);
             return $result;
-        }, fn (int|false $result): bool => !$result);
+        }, static fn (int|false $result): bool => !$result);
     }
 
     /**

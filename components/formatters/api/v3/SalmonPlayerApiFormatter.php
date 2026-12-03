@@ -24,7 +24,7 @@ final class SalmonPlayerApiFormatter
     public static function allToJson(array $models, bool $fullTranslate = false): ?array
     {
         return array_map(
-            fn (?SalmonPlayer3 $model): ?array => self::toJson($model, $fullTranslate),
+            static fn (?SalmonPlayer3 $model): ?array => self::toJson($model, $fullTranslate),
             array_values($models),
         );
     }
@@ -46,7 +46,7 @@ final class SalmonPlayerApiFormatter
             'uniform' => SalmonUniformApiFormatter::toJson($model->uniform, $fullTranslate),
             'special' => SpecialApiFormatter::toJson($model->special, $fullTranslate),
             'weapons' => array_map(
-                fn (?SalmonPlayerWeapon3 $model): ?array => SalmonWeaponApiFormatter::toJson(
+                static fn (?SalmonPlayerWeapon3 $model): ?array => SalmonWeaponApiFormatter::toJson(
                     $model?->weapon,
                     $fullTranslate,
                 ),

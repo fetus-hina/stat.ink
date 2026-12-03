@@ -243,7 +243,7 @@ class Battle2FilterWidget extends Widget
                 ArrayHelper::map(
                     Map2::sort(Map2::find()->all()),
                     'key',
-                    fn (Map2 $map): string => Yii::t('app-map2', $map->name),
+                    static fn (Map2 $map): string => Yii::t('app-map2', $map->name),
                 ),
             ))
             ->label(false);
@@ -275,7 +275,7 @@ class Battle2FilterWidget extends Widget
             UserWeapon2::find()
                 ->andWhere(['user_id' => $user->id])
                 ->all(),
-            fn (UserWeapon2 $model): int => (int)ArrayHelper::getValue($model, 'weapon_id'),
+            static fn (UserWeapon2 $model): int => (int)ArrayHelper::getValue($model, 'weapon_id'),
         );
     }
 
@@ -289,10 +289,10 @@ class Battle2FilterWidget extends Widget
         $q = WeaponCategory2::find()
             ->orderBy(['id' => SORT_ASC])
             ->with([
-                'weaponTypes' => function (ActiveQuery $query): void {
+                'weaponTypes' => static function (ActiveQuery $query): void {
                     $query->orderBy(['id' => SORT_ASC]);
                 },
-                'weaponTypes.weapons' => function (ActiveQuery $query) use ($weaponIdList): void {
+                'weaponTypes.weapons' => static function (ActiveQuery $query) use ($weaponIdList): void {
                     $query->andWhere(['id' => $weaponIdList]);
                 },
             ]);
@@ -331,7 +331,7 @@ class Battle2FilterWidget extends Widget
     protected function createGroupedMainWeaponList(array $weaponIdList): array
     {
         return [
-            Yii::t('app', 'Main Weapon') => (function () use ($weaponIdList): array {
+            Yii::t('app', 'Main Weapon') => (static function () use ($weaponIdList): array {
                 $ret = [];
                 $subQuery = new Query()
                     ->select(['id' => '{{weapon2}}.[[main_group_id]]'])
@@ -358,7 +358,7 @@ class Battle2FilterWidget extends Widget
     protected function createSubWeaponList(array $weaponIdList): array
     {
         return [
-            Yii::t('app', 'Sub Weapon') => (function () use ($weaponIdList): array {
+            Yii::t('app', 'Sub Weapon') => (static function () use ($weaponIdList): array {
                 $ret = [];
                 $list = Subweapon2::find()
                     ->innerJoinWith('weapons', false)
@@ -380,7 +380,7 @@ class Battle2FilterWidget extends Widget
     protected function createSpecialWeaponList(array $weaponIdList): array
     {
         return [
-            Yii::t('app', 'Special') => (function () use ($weaponIdList) {
+            Yii::t('app', 'Special') => (static function () use ($weaponIdList) {
                 $ret = [];
                 $list = Special2::find()
                     ->innerJoinWith('weapons', false)
@@ -491,12 +491,12 @@ class Battle2FilterWidget extends Widget
             'term' => Yii::t('app-filter', 'Specify Period'),
         ];
 
-        $versions = (function (): array {
+        $versions = (static function (): array {
             $result = [];
             $groups = SplatoonVersionGroup2::find()->with('versions')->all();
             usort(
                 $groups,
-                fn (SplatoonVersionGroup2 $a, SplatoonVersionGroup2 $b): int => version_compare(
+                static fn (SplatoonVersionGroup2 $a, SplatoonVersionGroup2 $b): int => version_compare(
                     (string)$b->tag,
                     (string)$a->tag,
                 ),
@@ -519,7 +519,7 @@ class Battle2FilterWidget extends Widget
                     );
                     usort(
                         $groupVersions,
-                        fn (SplatoonVersion2 $a, SplatoonVersion2 $b): int => version_compare($b->tag, $a->tag),
+                        static fn (SplatoonVersion2 $a, SplatoonVersion2 $b): int => version_compare($b->tag, $a->tag),
                     );
                     foreach ($groupVersions as $i => $version) {
                         $isLast = ($i === $n - 1);

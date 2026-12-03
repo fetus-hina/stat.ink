@@ -211,10 +211,10 @@ class UserStatReportAction extends BaseAction
             ]);
         // }}}
         $list = array_map(
-            fn (array $row): array => self::toReportRow($row),
+            static fn (array $row): array => self::toReportRow($row),
             $query->asArray()->all(),
         );
-        usort($list, fn (array $a, array $b): int => strcmp($b['date'], $a['date'])
+        usort($list, static fn (array $a, array $b): int => strcmp($b['date'], $a['date'])
                 ?: $a['lobby_id'] <=> $b['lobby_id']
                 ?: $a['mode_id'] <=> $b['mode_id']
                 ?: strcmp($a['team_id'] ?? '', $b['team_id'] ?? '')

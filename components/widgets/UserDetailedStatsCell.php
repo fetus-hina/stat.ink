@@ -57,7 +57,7 @@ class UserDetailedStatsCell extends Widget
         ];
 
         return implode('<br>', array_filter(array_map(
-            function (string $enLabel, ?string $content): ?string {
+            static function (string $enLabel, ?string $content): ?string {
                 if (!$content) {
                     return null;
                 }

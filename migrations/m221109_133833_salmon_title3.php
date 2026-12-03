@@ -45,7 +45,7 @@ final class m221109_133833_salmon_title3 extends Migration
         ];
 
         $this->batchInsert('{{%salmon_title3}}', ['key', 'name', 'rank'], array_map(
-            fn (string $name, int $i): array => [
+            static fn (string $name, int $i): array => [
                 self::name2key3($name === 'Profreshional' ? 'Profreshional +0' : $name),
                 $name,
                 100 + $i * 10,

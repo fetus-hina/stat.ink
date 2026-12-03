@@ -71,7 +71,7 @@ trait Festivals
 
         uasort(
             $festivals,
-            fn (array $a, array $b): int => $a['startAt'] <=> $b['startAt'],
+            static fn (array $a, array $b): int => $a['startAt'] <=> $b['startAt'],
         );
 
         return $festivals;

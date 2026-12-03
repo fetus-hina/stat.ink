@@ -77,7 +77,7 @@ class GearAction extends BaseAction
     protected function formatJson(ActiveQuery $query): array
     {
         return array_map(
-            fn (Gear2 $gear): array => $gear->toJsonArray(),
+            static fn (Gear2 $gear): array => $gear->toJsonArray(),
             $query->all(),
         );
     }
@@ -128,7 +128,7 @@ class GearAction extends BaseAction
             'splatnet',
             'primary_ability',
             ...array_map(
-                fn (string $lang): string => sprintf('[%s]', $lang),
+                static fn (string $lang): string => sprintf('[%s]', $lang),
                 $langs,
             ),
         ];
@@ -141,7 +141,7 @@ class GearAction extends BaseAction
                 $gear->splatnet,
                 $gear->ability->key ?? '',
                 ...array_map(
-                    fn (string $lang): string => $i18n->translate('app-gear2', $gear->name, [], $lang),
+                    static fn (string $lang): string => $i18n->translate('app-gear2', $gear->name, [], $lang),
                     $langs,
                 ),
             ];

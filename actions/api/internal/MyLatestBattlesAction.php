@@ -42,7 +42,7 @@ final class MyLatestBattlesAction extends BaseLatestBattlesAction
         }
 
         return Yii::$app->db->transaction(
-            fn (): array => CombinedBattles::getUserRecentBattles(
+            static fn (): array => CombinedBattles::getUserRecentBattles(
                 $user,
                 static::BATTLE_LIMIT,
             ),

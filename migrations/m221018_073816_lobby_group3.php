@@ -83,7 +83,7 @@ final class m221018_073816_lobby_group3 extends Migration
             vsprintf('(CASE %s %s END)', [
                 $db->quoteColumnName('key'),
                 implode(' ', array_map(
-                    fn (string $key, $id): string => vsprintf('WHEN %s THEN %d', [
+                    static fn (string $key, $id): string => vsprintf('WHEN %s THEN %d', [
                         $db->quoteValue($key),
                         (int)$id,
                     ]),

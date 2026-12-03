@@ -93,7 +93,7 @@ final class GroupStats
         }
 
         $ret = array_values($ret);
-        usort($ret, fn (self $a, self $b): int => $b->count <=> $a->count
+        usort($ret, static fn (self $a, self $b): int => $b->count <=> $a->count
             ?: $b->wp <=> $a->wp
             ?: $b->avg_kill <=> $a->avg_kill
             ?: $b->avg_death <=> $a->avg_death

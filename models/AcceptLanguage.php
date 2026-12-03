@@ -42,7 +42,7 @@ class AcceptLanguage extends ActiveRecord
     {
         return array_find(
             static::find()->all(),
-            fn (self $self): bool => $self->isMatch($test),
+            static fn (self $self): bool => $self->isMatch($test),
         );
     }
 

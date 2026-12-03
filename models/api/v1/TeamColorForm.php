@@ -31,7 +31,7 @@ class TeamColorForm extends Model
             // Battle stores the hue as an integer (a fraction used to cause an internal error on saving)
             [['hue'], 'integer', 'min' => 0, 'max' => 360],
             // The color is stored as RGB, so it is required ([] used to cause an internal error)
-            [['rgb'], 'required', 'isEmpty' => fn (mixed $value): bool => $value === null || $value === ''],
+            [['rgb'], 'required', 'isEmpty' => static fn (mixed $value): bool => $value === null || $value === ''],
             [['rgb'], 'validateRgb', 'skipOnEmpty' => false],
             [['rgb'], 'makeHue'],
         ];

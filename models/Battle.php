@@ -846,7 +846,7 @@ class Battle extends ActiveRecord
         $events = null;
         if ($this->events && !in_array('events', $skips, true)) {
             $events = TypeHelper::arrayOf(Json::decode($this->events, false), stdClass::class);
-            usort($events, fn (stdClass $a, stdClass $b): int => $a->at <=> $b->at);
+            usort($events, static fn (stdClass $a, stdClass $b): int => $a->at <=> $b->at);
         }
         return [
             'id' => $this->id,
@@ -874,7 +874,7 @@ class Battle extends ActiveRecord
             'death_reasons' => in_array('death_reasons', $skips, true)
                 ? null
                 : array_map(
-                    fn ($model) => $model->toJsonArray(),
+                    static fn ($model) => $model->toJsonArray(),
                     $this->battleDeathReasons,
                 ),
             'gender' => $this->gender ? $this->gender->toJsonArray() : null,
@@ -925,7 +925,7 @@ class Battle extends ActiveRecord
             'players' => in_array('players', $skips, true) || count($this->battlePlayers) === 0
                 ? null
                 : array_map(
-                    fn ($model) => $model->toJsonArray(),
+                    static fn ($model) => $model->toJsonArray(),
                     $this->battlePlayers,
                 ),
             'events' => $events,
@@ -1187,7 +1187,7 @@ class Battle extends ActiveRecord
             return [];
         }
 
-        return (function () use ($json): array {
+        return (static function () use ($json): array {
             $decoded = is_array($json) ? $json : @json_decode($json, true);
             if (!$decoded || !is_array($decoded)) {
                 return [];

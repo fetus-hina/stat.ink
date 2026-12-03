@@ -196,7 +196,7 @@ class KDWinAction extends BaseAction
                         Yii::t('app-weapon', $type->name),
                     ]),
                 ],
-                (function () use ($type): array {
+                (static function () use ($type): array {
                     $list = [];
                     foreach ($type->weapons as $weapon) {
                         $list[$weapon->key] = Yii::t('app-weapon', $weapon->name);

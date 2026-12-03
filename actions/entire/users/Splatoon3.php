@@ -49,7 +49,7 @@ trait Splatoon3
                 $db->createCommand("SET LOCAL TIMEZONE TO 'Etc/UTC'")->execute();
 
                 $stats = array_map(
-                    fn (StatEntireUser3 $model): array => [
+                    static fn (StatEntireUser3 $model): array => [
                         'date' => $model->date,
                         'battle' => $model->battles,
                         'user' => $model->users,
@@ -117,7 +117,7 @@ trait Splatoon3
                 ->setTimestamp(DateTimeHelper::requestTime());
             $startAt = $endAt->sub(new DateInterval('PT24H'));
             $list = array_map(
-                fn (array $row): array => [
+                static fn (array $row): array => [
                     'name' => TypeHelper::string($row['name']),
                     'battles' => TypeHelper::int($row['battles']),
                     'users' => TypeHelper::int($row['users']),
@@ -144,7 +144,7 @@ trait Splatoon3
             );
             usort(
                 $list,
-                fn (array $a, array $b): int => [$b['battles'], $b['users'], $b['min_id']]
+                static fn (array $a, array $b): int => [$b['battles'], $b['users'], $b['min_id']]
                     <=> [$a['battles'], $a['users'], $a['min_id']],
             );
             return [
@@ -186,7 +186,7 @@ trait Splatoon3
         $tz = $this->utc3();
         try {
             $versions = array_map(
-                fn (array $row): array => [
+                static fn (array $row): array => [
                     'version' => TypeHelper::string($row['version']),
                     'battles' => TypeHelper::int($row['battles']),
                     'users' => TypeHelper::int($row['users']),
@@ -211,7 +211,7 @@ trait Splatoon3
                     ->asArray()
                     ->all(),
             );
-            usort($versions, fn (array $a, array $b): int => version_compare($b['version'], $a['version']));
+            usort($versions, static fn (array $a, array $b): int => version_compare($b['version'], $a['version']));
             return $versions;
         } finally {
             unset($tz);
@@ -228,7 +228,7 @@ trait Splatoon3
         $oldTZ = TypeHelper::string($conn->createCommand("SELECT CURRENT_SETTING('TIMEZONE')")->queryScalar());
         $conn->createCommand("SET TIMEZONE TO 'Etc/UTC'")->execute();
 
-        return new Resource($oldTZ, function (string $oldTZ) use ($conn): void {
+        return new Resource($oldTZ, static function (string $oldTZ) use ($conn): void {
             $conn->createCommand(sprintf('SET TIMEZONE TO %s', $conn->quoteValue($oldTZ)))
                 ->execute();
         });

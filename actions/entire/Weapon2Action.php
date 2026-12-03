@@ -75,7 +75,7 @@ class Weapon2Action extends ViewAction
                 ->asArray()
                 ->all(),
             'map',
-            fn (array $row): array => [
+            static fn (array $row): array => [
                 'win' => TypeHelper::int($row['wins']),
                 'lose' => TypeHelper::int($row['battles']) - TypeHelper::int($row['wins']),
             ],
@@ -137,6 +137,6 @@ class Weapon2Action extends ViewAction
             ];
         }
 
-        return array_map(fn (array $rows): Distribution => new Distribution($rows), $byMap);
+        return array_map(static fn (array $rows): Distribution => new Distribution($rows), $byMap);
     }
 }

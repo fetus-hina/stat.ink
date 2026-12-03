@@ -70,7 +70,7 @@ trait BigrunHistogramTrait
     {
         StatBigrunDistribUserAbstract3::deleteAll();
 
-        $p = fn (float $pct): string => sprintf(
+        $p = static fn (float $pct): string => sprintf(
             'PERCENTILE_DISC(%.02f) WITHIN GROUP (ORDER BY %s)',
             $pct,
             '{{%user_stat_bigrun3}}.[[golden_eggs]]',
@@ -162,25 +162,25 @@ trait BigrunHistogramTrait
     {
         StatBigrunDistribJobAbstract3::deleteAll();
 
-        $p = fn (float $pct): string => sprintf(
+        $p = static fn (float $pct): string => sprintf(
             'PERCENTILE_DISC(%.02f) WITHIN GROUP (ORDER BY %s)',
             $pct,
             '{{%salmon3}}.[[golden_eggs]]',
         );
 
-        $columnJobs = fn (int $clearWaves): string => vsprintf('SUM(CASE %s END)', [
+        $columnJobs = static fn (int $clearWaves): string => vsprintf('SUM(CASE %s END)', [
             implode(' ', [
                 "WHEN {{%salmon3}}.[[clear_waves]] = {$clearWaves} THEN 1",
                 'ELSE 0',
             ]),
         ]);
-        $columnAvg = fn (int $clearWaves): string => vsprintf('AVG(CASE %s END)', [
+        $columnAvg = static fn (int $clearWaves): string => vsprintf('AVG(CASE %s END)', [
             implode(' ', [
                 "WHEN {{%salmon3}}.[[clear_waves]] = {$clearWaves} THEN {{%salmon3}}.[[golden_eggs]]",
                 'ELSE NULL',
             ]),
         ]);
-        $columnSD = fn (int $clearWaves): string => vsprintf('STDDEV_SAMP(CASE %s END)', [
+        $columnSD = static fn (int $clearWaves): string => vsprintf('STDDEV_SAMP(CASE %s END)', [
             implode(' ', [
                 "WHEN {{%salmon3}}.[[clear_waves]] = {$clearWaves} THEN {{%salmon3}}.[[golden_eggs]]",
                 'ELSE NULL',

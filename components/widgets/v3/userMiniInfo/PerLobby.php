@@ -189,7 +189,7 @@ final class PerLobby extends Widget
         return [
             'label' => Yii::t('app', 'Peak'),
             'format' => 'raw',
-            'value' => function () use ($peakRank): string {
+            'value' => static function () use ($peakRank): string {
                 [$rank, $sPlus] = $peakRank;
                 return Rank::widget([
                     'model' => $rank,
@@ -210,7 +210,7 @@ final class PerLobby extends Widget
         return implode(
             '',
             array_map(
-                fn (UserStat3XMatch $model): string => Html::tag(
+                static fn (UserStat3XMatch $model): string => Html::tag(
                     'div',
                     implode(
                         '',

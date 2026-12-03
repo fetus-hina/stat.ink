@@ -139,7 +139,7 @@ trait WeaponTrait
     {
         return array_reduce(
             $schedule->salmonScheduleWeapon3s,
-            fn (bool $carry, SalmonScheduleWeapon3 $weapon): bool => $carry || $weapon->random_id !== null,
+            static fn (bool $carry, SalmonScheduleWeapon3 $weapon): bool => $carry || $weapon->random_id !== null,
             false,
         );
     }

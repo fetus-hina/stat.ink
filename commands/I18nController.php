@@ -162,7 +162,7 @@ final class I18nController extends Controller
                 ?: strcmp((string)$a, (string)$b),
         );
 
-        $esc = fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
+        $esc = static fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
 
         $now = new DateTimeImmutable('now', new DateTimeZone(Yii::$app->timeZone));
         $commitAt = GitHelper::getEarliestCommitTimestamp($outPath)->setTimezone($now->getTimezone());

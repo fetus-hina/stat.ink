@@ -140,7 +140,7 @@ final class TimezoneDialog extends Dialog
     private function renderTimezoneDetail(Timezone $tz, bool $renderGroup): string
     {
         $flags = implode(' ', array_map(
-            function (?Country $country): string {
+            static function (?Country $country): string {
                 if (!$country) {
                     return (string)FlagIcon::fg('none');
                 }

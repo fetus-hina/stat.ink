@@ -68,7 +68,7 @@ final class BlogFeedController extends Controller
         }
         usort(
             $ret,
-            fn ($a, $b): int => ($a->getDateCreated()?->getTimestamp() ?? 0)
+            static fn ($a, $b): int => ($a->getDateCreated()?->getTimestamp() ?? 0)
                 <=> ($b->getDateCreated()?->getTimestamp() ?? 0),
         );
         printf("%d entries\n", count($ret));

@@ -77,7 +77,7 @@ trait Battle2Formatter
                     ],
                 ]
                 : null,
-            'summary' => (function () use ($battle): ?string {
+            'summary' => (static function () use ($battle): ?string {
                 if (!$battle->map && $battle->is_win === null) {
                     return null;
                 }
@@ -92,7 +92,7 @@ trait Battle2Formatter
                 }
                 return sprintf('%s @%s', $result, $map);
             })(),
-            'summary2' => (function () use ($battle): ?string {
+            'summary2' => (static function () use ($battle): ?string {
                 $lobby = $battle->lobby;
                 $mode = $battle->mode;
                 $rule = $battle->rule;
@@ -114,7 +114,7 @@ trait Battle2Formatter
                         ) {
                             return vsprintf('%s, %s', [
                                 Yii::t('app-rule2', $rule->name),
-                                (function () use ($lobby): string {
+                                (static function () use ($lobby): string {
                                     switch ($lobby->key) {
                                         case 'squad_2':
                                             return Yii::t('app-rule2', 'League (Twin)');

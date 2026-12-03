@@ -65,7 +65,7 @@ class UserLoginHistory extends ActiveRecord
     {
         $db = Yii::$app->db;
 
-        $makeMask = function (int $ipVer, int $maskLen) use ($db): string {
+        $makeMask = static function (int $ipVer, int $maskLen) use ($db): string {
             $column = $db->quoteColumnName('remote_addr');
             return sprintf(
                 'WHEN %d THEN %s',

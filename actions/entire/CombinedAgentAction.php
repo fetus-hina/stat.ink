@@ -86,7 +86,7 @@ final class CombinedAgentAction extends Action
             ->from(sprintf('%s t', StatAgentUser::tableName()))
             ->where([
                 '{{t}}.[[agent]]' => array_map(
-                    fn ($a) => $a['agent_name'],
+                    static fn ($a) => $a['agent_name'],
                     $this->agentGroup->getAgentGroupMaps()->asArray()->all(),
                 ),
             ])

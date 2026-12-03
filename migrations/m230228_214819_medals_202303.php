@@ -40,14 +40,14 @@ final class m230228_214819_medals_202303 extends Migration
                         implode(
                             ', ',
                             array_map(
-                                fn (string $c): string => $db->quoteColumnName($c),
+                                static fn (string $c): string => $db->quoteColumnName($c),
                                 ['name', 'canonical_id'],
                             ),
                         ),
                         implode(
                             ', ',
                             array_map(
-                                fn (string $name): string => vsprintf('(%s, %d)', [
+                                static fn (string $name): string => vsprintf('(%s, %d)', [
                                     $db->quoteValue($name),
                                     $id,
                                 ]),

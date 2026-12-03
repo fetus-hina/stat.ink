@@ -132,7 +132,7 @@ final class Weapons3Action extends Action
             'xRange' => $xRange,
             'xRanges' => $this->getXPowerRanges($db, $lobby, $season, $version),
 
-            'seasonUrl' => fn (Season3 $season): string => Url::to(
+            'seasonUrl' => static fn (Season3 $season): string => Url::to(
                 ['entire/weapons3',
                     'lobby' => $lobby->key,
                     'rule' => $rule->key,
@@ -157,7 +157,7 @@ final class Weapons3Action extends Action
                 ],
             ),
 
-            'lobbyUrl' => fn (Lobby3 $lobby): string => Url::to(
+            'lobbyUrl' => static fn (Lobby3 $lobby): string => Url::to(
                 ['entire/weapons3',
                     'lobby' => $lobby->key,
                     'rule' => match (true) {
@@ -171,7 +171,7 @@ final class Weapons3Action extends Action
                 ],
             ),
 
-            'versionUrl' => fn (SplatoonVersion3 $version): string => Url::to(
+            'versionUrl' => static fn (SplatoonVersion3 $version): string => Url::to(
                 ['entire/weapons3',
                     'lobby' => $lobby->key,
                     'rule' => $rule->key,
@@ -180,7 +180,7 @@ final class Weapons3Action extends Action
                 ],
             ),
 
-            'xRangeUrl' => fn (?StatWeapon3XUsageRange $range): string => Url::to(
+            'xRangeUrl' => static fn (?StatWeapon3XUsageRange $range): string => Url::to(
                 ['entire/weapons3',
                     'lobby' => $lobby->key,
                     'rule' => $rule->key,

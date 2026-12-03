@@ -97,7 +97,7 @@ final class LoginWithGoogle extends ActiveRecord implements OAuth2LoginLinkInter
         $user = $this->user;
 
         $appUser = Yii::$app->user;
-        $appUser->on(\yii\web\User::EVENT_AFTER_LOGIN, function ($event) use ($user): void {
+        $appUser->on(\yii\web\User::EVENT_AFTER_LOGIN, static function ($event) use ($user): void {
             UserLoginHistory::login($user, LoginMethod::METHOD_GOOGLE);
             User::onLogin($user, LoginMethod::METHOD_GOOGLE);
         });

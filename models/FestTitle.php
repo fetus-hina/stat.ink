@@ -132,7 +132,7 @@ class FestTitle extends ActiveRecord
                 if ($gender === null) {
                     return Translator::translateToAll('app-fest', $this->name);
                 }
-                $genders = array_filter($this->festTitleGenders, fn ($row) => $row->gender_id == $gender->id);
+                $genders = array_filter($this->festTitleGenders, static fn ($row) => $row->gender_id == $gender->id);
                 if (count($genders) !== 1) {
                     return Translator::translateToAll('app-fest', $this->name);
                 }

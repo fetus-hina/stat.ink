@@ -100,7 +100,7 @@ trait HistogramTrait
                             $enableMap ? '{{%battle3}}.[[map_id]]' : null,
                             $classValue,
                         ],
-                        fn (?string $value): bool => $value !== null,
+                        static fn (?string $value): bool => $value !== null,
                     ),
                 ),
             );
@@ -113,7 +113,7 @@ trait HistogramTrait
             implode(
                 ', ',
                 array_map(
-                    fn (string $columnName) => $db->quoteColumnName($columnName),
+                    static fn (string $columnName) => $db->quoteColumnName($columnName),
                     array_keys($select->select ?? throw new LogicException('No columns selected')),
                 ),
             ),

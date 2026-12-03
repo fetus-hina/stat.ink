@@ -100,6 +100,6 @@ class SalmonSchedule2 extends ActiveRecord
                 }
             }
             return parent::delete();
-        }, fn (int|false $result): bool => $result === false);
+        }, static fn (int|false $result): bool => $result === false);
     }
 }

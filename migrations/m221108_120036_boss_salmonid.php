@@ -33,7 +33,7 @@ final class m221108_120036_boss_salmonid extends Migration
 
         $data = $this->getData();
         $this->batchInsert('{{%salmon_boss3}}', ['key', 'name'], array_map(
-            fn (string $key, string $name): array => [$key, $name],
+            static fn (string $key, string $name): array => [$key, $name],
             array_keys($data),
             array_values($data),
         ));
@@ -49,7 +49,7 @@ final class m221108_120036_boss_salmonid extends Migration
                 array_keys($data),
                 array_values($data),
             ),
-            fn (?array $v): bool => $v !== null,
+            static fn (?array $v): bool => $v !== null,
         ));
 
         return true;

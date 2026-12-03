@@ -66,7 +66,7 @@ class Btl2SplatnetJsonAction extends Action
             }
             echo date(DATE_ATOM, time()) . " {$count} rows remains ... ";
 
-            $db->transaction(function ($db): void {
+            $db->transaction(static function ($db): void {
                 $idList = array_map(
                     TypeHelper::int(...),
                     new Query()

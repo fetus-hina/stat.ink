@@ -135,7 +135,7 @@ final class Battle3Helper
         // 開始バージョンが大きい順に並べる
         $versions = ArrayHelper::sort(
             XMatchingGroupVersion3::find()->all(),
-            fn (XMatchingGroupVersion3 $a, XMatchingGroupVersion3 $b): int => version_compare(
+            static fn (XMatchingGroupVersion3 $a, XMatchingGroupVersion3 $b): int => version_compare(
                 $b->minimum_version,
                 $a->minimum_version,
             ),
@@ -174,7 +174,7 @@ final class Battle3Helper
             }
         }
 
-        uksort($gps, fn (string $a, string $b): int => $gps[$b] <=> $gps[$a] ?: strcmp($a, $b));
+        uksort($gps, static fn (string $a, string $b): int => $gps[$b] <=> $gps[$a] ?: strcmp($a, $b));
 
         return $gps;
     }

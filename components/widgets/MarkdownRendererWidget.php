@@ -105,7 +105,7 @@ final class MarkdownRendererWidget extends Widget
             $parser->enableNewlines = false; // true means: all new lines to <br>
             return preg_replace_callback(
                 '/\{icon:([\w]+)\}/i',
-                fn (array $match): string => TypeHelper::string(Icon::{$match[1]}()),
+                static fn (array $match): string => TypeHelper::string(Icon::{$match[1]}()),
                 $parser->parse($markdown),
             ) ?? throw new RuntimeException(preg_last_error_msg());
         } finally {

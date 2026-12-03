@@ -95,7 +95,7 @@ abstract class BaseLatestBattlesAction extends ViewAction
                 ['now' => Yii::t('app-reltime', 'now')],
                 ArrayHelper::getColumn(
                     $reltimes,
-                    fn (string $format): array => [
+                    static fn (string $format): array => [
                         'one' => preg_replace(
                             '/\b1\b/',
                             '{delta}',

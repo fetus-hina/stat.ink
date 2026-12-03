@@ -105,7 +105,7 @@ class UserAction extends BaseAction
             if ($filter->id_from && $filter->id_to) {
                 $tmp = explode(' ', (string)$filter->filter);
                 $tmp = array_filter($tmp);
-                $tmp = array_filter($tmp, fn (string $value): bool => substr($value, 0, 3) !== 'id:');
+                $tmp = array_filter($tmp, static fn (string $value): bool => substr($value, 0, 3) !== 'id:');
                 $tmp[] = sprintf('id:%d-%d', (int)$filter->id_from, (int)$filter->id_to);
                 $filter->filter = implode(' ', $tmp);
 
@@ -114,7 +114,7 @@ class UserAction extends BaseAction
                     'screen_name' => $user->screen_name,
                     'filter' => array_filter(
                         $filter->attributes,
-                        fn (string $key): bool => !in_array($key, ['screen_name', 'id_from', 'id_to'], true),
+                        static fn (string $key): bool => !in_array($key, ['screen_name', 'id_from', 'id_to'], true),
                         ARRAY_FILTER_USE_KEY,
                     ),
                 ];

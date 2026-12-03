@@ -47,7 +47,7 @@ class m200403_215254_south_asia extends Migration
         $data = $this->getData();
 
         $tzIdentifiers = ArrayHelper::toFlatten(array_map(
-            fn (array $info): array => array_keys($info['tz']),
+            static fn (array $info): array => array_keys($info['tz']),
             array_values($data),
         ));
 
@@ -105,7 +105,7 @@ class m200403_215254_south_asia extends Migration
     {
         $data = $this->getData();
         $this->batchInsert('country', ['key', 'name'], array_map(
-            fn (string $cctld, array $cInfo): array => [$cctld, $cInfo['name']],
+            static fn (string $cctld, array $cInfo): array => [$cctld, $cInfo['name']],
             array_keys($data),
             array_values($data),
         ));

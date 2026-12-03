@@ -96,7 +96,7 @@ trait LicenseCheckTrait
                 escapeshellarg('json'),
             ]),
             'dependencies',
-            function (array $json): array {
+            static function (array $json): array {
                 $results = [];
                 foreach ($json as $key => $values) {
                     $values = TypeHelper::array($values);
@@ -166,7 +166,7 @@ trait LicenseCheckTrait
 
             // A license that is not a string is checked as an empty (unknown) license
             return $this->doCheck($manager, array_map(
-                fn (mixed $license): string => TypeHelper::stringOrNull($license) ?? '',
+                static fn (mixed $license): string => TypeHelper::stringOrNull($license) ?? '',
                 $json,
             ));
         } catch (Throwable $e) {

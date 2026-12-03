@@ -53,7 +53,7 @@ final class m261119_090802_user_badge3_series_win_data extends Migration
      */
     private function seriesWinCondition(): array
     {
-        $lobby = fn (string $key): array => [
+        $lobby = static fn (string $key): array => [
             '{{%battle3}}.[[lobby_id]]' => new Query()
                 ->select(['id'])
                 ->from('{{%lobby3}}')

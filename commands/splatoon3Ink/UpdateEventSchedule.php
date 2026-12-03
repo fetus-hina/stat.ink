@@ -128,13 +128,13 @@ trait UpdateEventSchedule
 
         $startAt = min(
             array_map(
-                fn (array $period): int => $period['start_at'],
+                static fn (array $period): int => $period['start_at'],
                 $periods,
             ),
         );
         $endAt = max(
             array_map(
-                fn (array $period): int => $period['end_at'],
+                static fn (array $period): int => $period['end_at'],
                 $periods,
             ),
         );
@@ -226,7 +226,7 @@ trait UpdateEventSchedule
     private function registerEventPeriods(EventSchedule3 $schedule, array $data): void
     {
         $convData = array_map(
-            fn (array $period): array => [
+            static fn (array $period): array => [
                 'start_at' => gmdate(DateTimeInterface::ATOM, $period['start_at']),
                 'end_at' => gmdate(DateTimeInterface::ATOM, $period['end_at']),
             ],

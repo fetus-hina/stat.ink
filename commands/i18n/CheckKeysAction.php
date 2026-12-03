@@ -113,11 +113,11 @@ final class CheckKeysAction extends Action
             }
         }
 
-        $categories = array_unique(array_map(fn (array $c): string => $c['category'], $calls));
+        $categories = array_unique(array_map(static fn (array $c): string => $c['category'], $calls));
         $missing = TranslationKeyChecker::findMissing($calls, $this->loadCatalogs($categories));
         usort(
             $missing,
-            fn (array $a, array $b): int => [$a['file'], $a['line']] <=> [$b['file'], $b['line']],
+            static fn (array $a, array $b): int => [$a['file'], $a['line']] <=> [$b['file'], $b['line']],
         );
 
         foreach ($missing as $m) {
@@ -239,7 +239,7 @@ final class CheckKeysAction extends Action
         $it = new RecursiveIteratorIterator(
             new RecursiveCallbackFilterIterator(
                 new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS),
-                fn (SplFileInfo $file, string $path, RecursiveDirectoryIterator $it): bool => $it->hasChildren()
+                static fn (SplFileInfo $file, string $path, RecursiveDirectoryIterator $it): bool => $it->hasChildren()
                     ? !($it->getSubPath() === '' && in_array($file->getFilename(), self::EXCLUDE_DIRS, true))
                     : $file->getExtension() === 'php',
             ),

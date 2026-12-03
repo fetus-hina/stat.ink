@@ -72,7 +72,7 @@ final class IndexAction extends Action
                 'bigStage',
                 'failReason',
                 'kingSalmonid',
-                'salmonPlayer3s' => function (ActiveQuery $query): void {
+                'salmonPlayer3s' => static function (ActiveQuery $query): void {
                     $query->onCondition(['{{%salmon_player3}}.[[is_me]]' => true]);
                 },
                 'salmonPlayer3s.salmonPlayerWeapon3s.weapon',
