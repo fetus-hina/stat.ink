@@ -25,7 +25,7 @@ use function time;
 use const DATE_ATOM;
 use const SORT_ASC;
 
-class Btl2SplatnetJsonAction extends Action
+final class Btl2SplatnetJsonAction extends Action
 {
     /**
      * battle2_splatnet.json カラムが不正に文字列になっているのを修正

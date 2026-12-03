@@ -23,7 +23,7 @@ use function trim;
 
 use const STDERR;
 
-class RerecognizeController extends Controller
+final class RerecognizeController extends Controller
 {
     #[Override]
     public $defaultAction = 'update';

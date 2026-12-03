@@ -16,7 +16,7 @@ use yii\helpers\Console;
 use function escapeshellarg;
 use function printf;
 
-class BattleController extends Controller
+final class BattleController extends Controller
 {
     public function actionDelete(string $id): ?int
     {

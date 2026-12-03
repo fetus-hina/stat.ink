@@ -31,7 +31,7 @@ use function vsprintf;
 
 use const STDERR;
 
-class RevisionDataController extends Controller
+final class RevisionDataController extends Controller
 {
     public function actionIndex(): int
     {

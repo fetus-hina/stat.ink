@@ -21,7 +21,7 @@ use function sprintf;
 
 use const STDERR;
 
-class PublishAction extends Action
+final class PublishAction extends Action
 {
     /** @return int */
     public function run()

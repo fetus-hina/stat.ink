@@ -26,7 +26,7 @@ use function strtr;
 use function substr;
 use function umask;
 
-class SecretController extends Controller
+final class SecretController extends Controller
 {
     public function actionCookie(): void
     {

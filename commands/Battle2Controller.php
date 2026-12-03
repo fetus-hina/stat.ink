@@ -31,7 +31,7 @@ use function version_compare;
 
 use const SORT_ASC;
 
-class Battle2Controller extends Controller
+final class Battle2Controller extends Controller
 {
     public function actionUserStat(string $id): int
     {

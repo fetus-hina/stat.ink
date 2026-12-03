@@ -48,7 +48,7 @@ use const STDERR;
 /**
  * @property-read array<string, string> $localeMap
  */
-class Splatoon2InkI18nController extends Controller
+final class Splatoon2InkI18nController extends Controller
 {
     #[Override]
     public function init(): void

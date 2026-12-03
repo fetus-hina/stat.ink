@@ -20,7 +20,7 @@ use function implode;
 use function is_string;
 use function sprintf;
 
-class MigrateController extends BaseController
+final class MigrateController extends BaseController
 {
     #[Override]
     public $templateFile = '@app/views/migration/default_migration.php';

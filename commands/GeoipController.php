@@ -57,7 +57,7 @@ use function vsprintf;
 
 use const STDERR;
 
-class GeoipController extends Controller
+final class GeoipController extends Controller
 {
     protected const string BASE_DIR = '@app/data/GeoIP';
     protected const string ENCRYPTED_FILE = '@app/data/geoip-encrypted/GeoLite2-City.tar.xz.enc';

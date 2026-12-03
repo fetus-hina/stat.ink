@@ -19,7 +19,7 @@ use function printf;
 
 use const STDERR;
 
-class PasswordController extends Controller
+final class PasswordController extends Controller
 {
     public const int PASSWORD_LENGTH = 32;
 

@@ -47,7 +47,7 @@ use const FILTER_FLAG_IPV6;
 use const FILTER_VALIDATE_IP;
 use const STDERR;
 
-class CloudflareController extends Controller
+final class CloudflareController extends Controller
 {
     public function actionUpdateIpRanges(): int
     {
