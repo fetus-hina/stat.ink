@@ -122,7 +122,7 @@ CSS,
               'title' => sprintf(
                 '%s / %s',
                 Yii::t('app-weapon', $trend->weapon->name),
-                $formatter->asPercent(($trend->battles / $__rule->trendTotalBattles), 2),
+                $formatter->asPercent($trend->battles / $__rule->trendTotalBattles, 2),
               ),
             ])),
             $__rule->trends,

@@ -35,7 +35,7 @@ if (!$models) {
 $models = ArrayHelper::sort(
   $models,
   static fn (Splatfest3StatsWeapon $a, Splatfest3StatsWeapon $b): int =>
-    ($b->wins / $b->battles) <=> ($a->wins / $a->battles)
+    $b->wins / $b->battles <=> $a->wins / $a->battles
       ?: $a->battles <=> $b->battles,
 );
 

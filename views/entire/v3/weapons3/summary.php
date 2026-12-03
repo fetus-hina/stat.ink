@@ -46,7 +46,7 @@ $error = ($winRate - 0.5) * 100;
 ?>
 <div class="mb-3">
   <?= implode('', [
-    ($rule->key === 'nawabari')
+    $rule->key === 'nawabari'
       ? Html::tag(
         'p',
         Html::encode(

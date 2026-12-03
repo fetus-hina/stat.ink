@@ -24,7 +24,7 @@ return [
         ],
         ['class' => 'btn btn-primary btn-xs'],
       ),
-      (!$model->link_url)
+      !$model->link_url
         ? ''
         : Html::a(
           EmbedVideo::isSupported($model->link_url)

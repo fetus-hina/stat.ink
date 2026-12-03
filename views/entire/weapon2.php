@@ -41,7 +41,7 @@ function calcError(int $battles, int $wins): ?float
 
   // ref. http://lfics81.techblog.jp/archives/2982884.html
   $winRate = $wins / $battles;
-  $s = sqrt(($battles / ($battles - 1.5)) * $winRate * (1.0 - $winRate));
+  $s = sqrt($battles / ($battles - 1.5) * $winRate * (1.0 - $winRate));
   return $s / sqrt($battles) * 100.0;
 }
 
@@ -114,7 +114,7 @@ $this->registerCss(implode('', [
         $ret = [];
         foreach ($query->all() as $category) {
           foreach ($category->weaponTypes as $type) {
-            $name = ($category->name === $type->name)
+            $name = $category->name === $type->name
               ? Yii::t('app-weapon2', $category->name)
               : implode(' > ', [
                 Yii::t('app-weapon2', $category->name),
@@ -145,7 +145,7 @@ $this->registerCss(implode('', [
     <?= implode(
       ' | ',
       array_map(
-        static fn (Rule2 $tmp): string => ($tmp->key === $rule->key)
+        static fn (Rule2 $tmp): string => $tmp->key === $rule->key
           ? Html::encode(Yii::t('app-rule2', $tmp->name))
           : Html::a(
             Html::encode(Yii::t('app-rule2', $tmp->name)),
@@ -250,25 +250,25 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
             ->setTimeZone(new DateTimeZone(Yii::$app->timeZone))
             ->setISODate($row['isoyear'], $row['isoweek'])
             ->format('Y-m-d'),
-          'use_pct' => ($row['total_battles'] > 0)
+          'use_pct' => $row['total_battles'] > 0
             ? $row['weapon_battles'] * 100 / $row['total_battles']
             : null,
-          'win_pct' => ($row['weapon_battles'] > 0)
+          'win_pct' => $row['weapon_battles'] > 0
             ? $row['weapon_wins'] * 100 / $row['weapon_battles']
             : null,
-          'win_pct_err' => ($row['weapon_battles'] > 0)
+          'win_pct_err' => $row['weapon_battles'] > 0
             ? calcError($row['weapon_battles'], $row['weapon_wins'])
             : null,
-          'kills' => ($row['kd_time'] > 0)
+          'kills' => $row['kd_time'] > 0
             ? $row['kills'] * $normalizedSeconds / $row['kd_time']
             : null,
-          'deaths' => ($row['kd_time'] > 0)
+          'deaths' => $row['kd_time'] > 0
             ? $row['deaths'] * $normalizedSeconds / $row['kd_time']
             : null,
-          'specials' => ($row['sp_time'] > 0)
+          'specials' => $row['sp_time'] > 0
             ? $row['specials'] * $normalizedSeconds / $row['sp_time']
             : null,
-          'inked' => ($row['inked_time'] > 0)
+          'inked' => $row['inked_time'] > 0
             ? $row['inked'] * $normalizedSeconds / $row['inked_time']
             : null,
         ];
@@ -413,7 +413,7 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
     }
     $battles = $dist->battles();
     return ['data' => [
-      'sort-value' => sprintf('%f', $battles > 0 ? ($dist->total() / $battles) : -0.1),
+      'sort-value' => sprintf('%f', $battles > 0 ? $dist->total() / $battles : -0.1),
     ]];
   },
 ] ?>

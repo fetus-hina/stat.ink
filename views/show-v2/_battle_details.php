@@ -195,7 +195,7 @@ use yii\widgets\DetailView;
           '%3$s%1$s → %3$s%2$s',
           Html::encode((string)($model->level ?? '?')),
           Html::encode((string)($model->level_after ?? '?')),
-          (($model->star_rank ?? 0) > 0)
+          ($model->star_rank ?? 0) > 0
             ? Html::tag('span', Html::encode('★'), [
               'style' => [
                 'vertical-align' => 'super',
@@ -279,7 +279,7 @@ use yii\widgets\DetailView;
         if ($model->total_clout === null && $model->total_clout_after === null) {
           $text = sprintf('+%s', Yii::$app->formatter->asInteger($model->clout));
         } else {
-          $int = static fn (?int $value): string => ($value === null) ? '?' : Yii::$app->formatter->asInteger($value);
+          $int = static fn (?int $value): string => $value === null ? '?' : Yii::$app->formatter->asInteger($value);
           $text = sprintf('%s → %s', $int($model->total_clout), $int($model->total_clout_after));
         }
 
@@ -503,7 +503,7 @@ use yii\widgets\DetailView;
           }
         }
         if ($model->is_win !== null) {
-          $parts[] = ($model->is_win)
+          $parts[] = $model->is_win
             ? Label::widget([
               'content' => Yii::t('app-results', 'Won'),
               'color' => 'success',

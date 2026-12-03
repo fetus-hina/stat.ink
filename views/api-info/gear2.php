@@ -53,7 +53,7 @@ $inkipediaIcon = $icon->inkipedia;
   <?= Html::tag(
     'ul',
     implode('', array_map(
-      static fn (GearType $_type) : string => ($_type->id == $type->id)
+      static fn (GearType $_type) : string => $_type->id == $type->id
         ? Html::tag(
           'li',
           Html::a(Html::encode(Yii::t('app-gear', $_type->name)), '#'),

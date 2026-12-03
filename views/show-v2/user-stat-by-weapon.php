@@ -265,7 +265,7 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
                 return '';
               }
               if ($row->death->avg == 0.0) {
-                return ($row->kill->avg == 0.0)
+                return $row->kill->avg == 0.0
                   ? Yii::t('app', 'N/A')
                   : Yii::$app->formatter->asDecimal(99.99, 2);
               }

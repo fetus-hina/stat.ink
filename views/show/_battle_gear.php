@@ -51,8 +51,8 @@ $gears = [$headgear, $clothing, $shoes];
 <?php endif ?>
 <?php foreach ($gears as $gear): ?>
       <td><?=
-        Html::encode((count($gear->secondaries ?? []) > $i)
-          ? ($gear->secondaries[$i]->ability ?? null)
+        Html::encode(count($gear->secondaries ?? []) > $i
+          ? $gear->secondaries[$i]->ability ?? null
             ? Yii::t('app-ability', $gear->secondaries[$i]->ability->name ?? '')
             : Yii::t('app-ability', '(Locked)')
           : '',

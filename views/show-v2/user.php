@@ -221,7 +221,7 @@ if ($user->twitter != '') {
                 ['show-v2/battle', 'screen_name' => $model->user->screen_name, 'battle' => $model->id],
                 ['class' => 'btn btn-primary btn-xs'],
               ),
-              (!$model->link_url)
+              !$model->link_url
                 ? ''
                 : Html::a(
                   (string)FA::fas(EmbedVideo::isSupported($model->link_url) ? 'video' : 'link')->fw(),
@@ -759,7 +759,7 @@ if ($user->twitter != '') {
             'format' => 'raw',
             'value' => static function (Battle2 $model): string {
               $parts = [
-                ($model->is_win === null)
+                $model->is_win === null
                   ? Html::encode('?')
                   : ($model->is_win
                     ? Html::tag('span', Html::encode(Yii::t('app-results', 'Won')), ['class' => 'label label-success'])
@@ -953,7 +953,7 @@ if ($user->twitter != '') {
               }
               return vsprintf('%d:%02d', [
                 (int)floor($value / 60),
-                ($value % 60),
+                $value % 60,
               ]);
             },
             // }}}

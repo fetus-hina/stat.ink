@@ -48,7 +48,7 @@ $data = [
 
 $items = [];
 foreach ($data as $item) {
-  $items[] = ($version === $item['version'])
+  $items[] = $version === $item['version']
     ? Html::tag(
       'li',
       Html::tag('a', $item['label']),

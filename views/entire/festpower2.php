@@ -78,7 +78,7 @@ function winRateColumn(int $diff, int $battles, int $win): ?string
 function getErrorPoint(int $battles, int $wins): ?float
 {
   $stdError = calcError($battles, $wins);
-  return ($stdError === null)
+  return $stdError === null
     ? null
     : $stdError * 100 * 3;
 }
@@ -91,7 +91,7 @@ function calcError(int $battles, int $wins): ?float
 
   // ref. http://lfics81.techblog.jp/archives/2982884.html
   $winRate = $wins / $battles;
-  $s = sqrt(($battles / ($battles - 1.5)) * $winRate * (1.0 - $winRate));
+  $s = sqrt($battles / ($battles - 1.5) * $winRate * (1.0 - $winRate));
   return $s / sqrt($battles);
 }
 

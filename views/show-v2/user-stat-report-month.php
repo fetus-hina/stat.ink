@@ -183,7 +183,7 @@ $weapons = Spl2WeaponAsset::register($this);
           })()) ?></td>
           <td><?= Html::encode($row['rule_name']) ?></td>
           <td><?=
-            ($row['team_id'] == '')
+            $row['team_id'] == ''
               ? ''
               : Html::a(
                 implode('', [
@@ -217,7 +217,7 @@ $weapons = Spl2WeaponAsset::register($this);
           ]) ?></td>
           <td class="text-right"><?= Html::encode(Yii::$app->formatter->asInteger($row['battles'])) ?></td>
           <td class="text-right"><?= Html::encode(
-            ($row['battles'] < 1)
+            $row['battles'] < 1
               ? ''
               : Yii::$app->formatter->asPercent($row['wins'] / $row['battles'], 1),
           ) ?></td>
@@ -225,12 +225,12 @@ $weapons = Spl2WeaponAsset::register($this);
 <?php
 $_fmt = static function (string $key, string $item) use ($row) : string {
   $value = $row[$item . '_' . $key];
-  return ($value === null) ? '' : Yii::$app->formatter->asDecimal($value, 1);
+  return $value === null ? '' : Yii::$app->formatter->asDecimal($value, 1);
 }
 ?>
 <?php foreach (['kill', 'death', 'kill_or_assist', 'special'] as $_key) { ?>
           <td class="text-right">
-            <?= ($row['avg_' . $_key] === null) ? '' : Html::tag(
+            <?= $row['avg_' . $_key] === null ? '' : Html::tag(
               'span',
               Html::encode(Yii::$app->formatter->asDecimal($row['avg_' . $_key], 1)),
               [

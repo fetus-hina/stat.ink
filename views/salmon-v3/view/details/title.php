@@ -20,7 +20,7 @@ return [
       return null;
     }
 
-    $f = static fn (?SalmonTitle3 $title, ?int $exp): string => ($title === null)
+    $f = static fn (?SalmonTitle3 $title, ?int $exp): string => $title === null
       ? Icon::unknown()
       : trim(
         implode(' ', [

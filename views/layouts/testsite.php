@@ -19,7 +19,7 @@ if (YII_ENV === 'prod') {
       <div class="container">
         <div class="navbar-header">
           <p class="navbar-text ml-0 mr-0 p-0 w-100"><?=
-            (YII_ENV === 'test')
+            YII_ENV === 'test'
               ? 'This is a staging environment. Database will be reset daily.'
               : vsprintf('This is a development environment. Database: %s', [
                 Html::tag('code', Html::encode(preg_replace_callback(

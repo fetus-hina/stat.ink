@@ -40,7 +40,7 @@ $draw = static function (
     string $string,
     ?string $title = null,
     ?string $color = null,
-  ): string => ($curValue > 0)
+  ): string => $curValue > 0
     ? Html::tag('div', Html::encode($string), [
       'class' => [
         'progress-bar',
@@ -50,7 +50,7 @@ $draw = static function (
       'style' => array_merge(
         [
           'width' => sprintf('%.f%%', $curValue * 100 / ($curValue + $otherValue1 + $otherValue2)),
-          'font-weight' => ($curValue === max($curValue, $otherValue1, $otherValue2))
+          'font-weight' => $curValue === max($curValue, $otherValue1, $otherValue2)
             ? '700'
             : '400',
         ],

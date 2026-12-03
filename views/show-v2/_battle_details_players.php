@@ -51,7 +51,7 @@ if (
   $hidePoint = false;
 }
 
-$teams = ($battle->is_win === false)
+$teams = $battle->is_win === false
   ? ['his' => $battle->hisTeamPlayers, 'my' => $battle->myTeamPlayers]
   : ['my' => $battle->myTeamPlayers, 'his' => $battle->hisTeamPlayers];
 

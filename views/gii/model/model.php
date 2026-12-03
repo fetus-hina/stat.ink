@@ -146,7 +146,7 @@ class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$1', $g
 <?php endforeach; ?>
 <?php if ($queryClassName): ?>
 <?php
-    $queryClassFullName = ($generator->ns === $generator->queryNs) ? $queryClassName : '\\' . TypeHelper::string($generator->queryNs) . '\\' . $queryClassName;
+    $queryClassFullName = $generator->ns === $generator->queryNs ? $queryClassName : '\\' . TypeHelper::string($generator->queryNs) . '\\' . $queryClassName;
     echo "\n";
 ?>
     public static function find()

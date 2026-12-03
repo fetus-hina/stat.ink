@@ -48,6 +48,13 @@
     <exclude name="SlevomatCodingStandard.Variables.UnusedVariable"/>
   </rule>
 
+  <!-- The parentheses of a complex condition of a ternary operator help to read a template -->
+  <rule ref="SlevomatCodingStandard.PHP.UselessParentheses">
+    <properties>
+      <property name="ignoreComplexTernaryConditions" value="true"/>
+    </properties>
+  </rule>
+
   <!-- A long arrow function may break the line after "=>" -->
   <rule ref="SlevomatCodingStandard.Functions.ArrowFunctionDeclaration">
     <properties>

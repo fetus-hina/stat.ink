@@ -39,7 +39,7 @@ use yii\web\View;
                 implode('', [
                   Html::encode($model->is_win ? Yii::t('app-results', 'Won') : Yii::t('app-results', 'Lost')),
                   ($model->isGachi && $model->is_knockout !== null)
-                    ? ('<br>' . Html::encode($model->is_knockout ? Yii::t('app-results', 'K.O.') : Yii::t('app-results', 'Time')))
+                    ? '<br>' . Html::encode($model->is_knockout ? Yii::t('app-results', 'K.O.') : Yii::t('app-results', 'Time'))
                     : '',
                 ]),
                 ['class' => [

@@ -97,7 +97,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
         ])) ?></li>
         <li>Excluded the uploader (<?= Html::encode(Yii::$app->name) ?>'s user)</li>
         <li><?= Html::encode(vsprintf('Filtered: n%s%s', [
-          (substr(Yii::$app->language, 0, 3) === 'ja-') ? '≧' : '≥',
+          substr(Yii::$app->language, 0, 3) === 'ja-' ? '≧' : '≥',
           Yii::$app->formatter->asInteger(StatWeapon2Tier::PLAYERS_COUNT_THRESHOLD),
         ])) ?></li>
       </ul>
@@ -364,7 +364,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
           'style' => ['width' => 'calc(4em + 16px)'],
         ],
         'format' => ['decimal', 3],
-        'value' => static fn (StatWeapon2Tier $model): ?float => $model->avg_death > 0 ? ($model->avg_kill / $model->avg_death) : null,
+        'value' => static fn (StatWeapon2Tier $model): ?float => $model->avg_death > 0 ? $model->avg_kill / $model->avg_death : null,
         // }}}
       ],
       [

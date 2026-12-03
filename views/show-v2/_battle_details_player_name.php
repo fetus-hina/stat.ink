@@ -35,7 +35,7 @@ $namePartInner = trim(implode(' ', [
       $url,
       [
         'class' => 'auto-tooltip',
-        'title' => (trim((string)$player->splatnet_id) !== '')
+        'title' => trim((string)$player->splatnet_id) !== ''
           ? sprintf('ID: %s', $player->splatnet_id)
           : '',
         'style' => [
@@ -120,7 +120,7 @@ $namePartInner = trim(implode(' ', [
             'anonymize' => (static fn (string $raw) : string => substr(
               hash(
                 'sha256',
-                (preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $raw, $match))
+                preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $raw, $match)
                   ? TypeHelper::string(hex2bin($match[1]))
                   : $raw,
               ),

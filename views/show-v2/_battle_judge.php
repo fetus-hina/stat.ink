@@ -30,7 +30,7 @@ $draw = static function (
         string $class,
         string $string,
         ?string $title = null,
-    ): string => ($curValue > 0)
+    ): string => $curValue > 0
         ? Html::tag('div', Html::encode($string), [
             'class' => [
                 'progress-bar',
@@ -39,7 +39,7 @@ $draw = static function (
             ],
             'style' => [
                 'width' => sprintf('%.f%%', $curValue * 100 / ($curValue + $otherValue)),
-                'font-weight' => ($curValue >= $otherValue) ? '700' : '400',
+                'font-weight' => $curValue >= $otherValue ? '700' : '400',
             ],
             'title' => $title ?? '',
         ])

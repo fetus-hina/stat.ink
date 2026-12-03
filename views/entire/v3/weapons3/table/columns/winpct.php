@@ -47,7 +47,7 @@ return [
           ])
           : '',
       ],
-      'percent' => 100 * (($model->wins / $model->battles) / $maxWinRate),
+      'percent' => 100 * $model->wins / $model->battles / $maxWinRate,
     ]);
   },
 ];

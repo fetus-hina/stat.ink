@@ -84,7 +84,7 @@ $ruleMap = [
 $fmt = Yii::$app->formatter;
 
 $_renderKD = static function (int $kill, int $death, int $battles) use ($fmt): string {
-  $kr = ($death > 0) ? ($kill / $death) : ($kill > 0 ? 99.99 : 1.00);
+  $kr = $death > 0 ? $kill / $death : ($kill > 0 ? 99.99 : 1.00);
   return implode('', [
     Html::tag(
       'div',

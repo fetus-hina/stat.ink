@@ -52,7 +52,7 @@ if ($battle->map) {
   $summary[] = Yii::t('app-map2', $battle->map->name);
 }
 if ($battle->is_win !== null) {
-  $summary[] = ($battle->is_win)
+  $summary[] = $battle->is_win
     ? Yii::t('app-results', 'Won')
     : Yii::t('app-results', 'Lost');
 }

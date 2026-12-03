@@ -29,15 +29,13 @@ $downFuncName = $inTransaction ? 'safeDown' : 'down';
 
 $codeFmt = static fn (?string $code, int $indent): string => ($code === null || $code === '')
     ? ''
-    : (
-        implode(
-            "\n",
-            array_map(
-                static fn (string $line): string => rtrim(str_repeat(' ', $indent) . $line),
-                explode("\n", $code),
-            ),
-        ) . "\n"
-    );
+    : implode(
+        "\n",
+        array_map(
+            static fn (string $line): string => rtrim(str_repeat(' ', $indent) . $line),
+            explode("\n", $code),
+        ),
+    ) . "\n";
 
 $uses = [
     Migration::class,

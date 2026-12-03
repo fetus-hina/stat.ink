@@ -201,14 +201,14 @@ foreach ($_query->batch(200) as $_i => $_rows) {
           'k' => $battle->kill,
           'd' => $battle->death,
           'as' => ($battle->kill !== null && $battle->kill_or_assist !== null)
-            ? ($battle->kill_or_assist - $battle->kill)
+            ? $battle->kill_or_assist - $battle->kill
             : null,
           'sp' => $battle->special,
           'sta' => $battle->map->key ?? null,
           'wea' => $battle->weapon->key ?? null,
           'ver' => $battle->version->tag ?? null,
           'r' => $rank,
-          'x' => (($battle->rank->key ?? null) === 'x')
+          'x' => ($battle->rank->key ?? null) === 'x'
             ? ($battle->x_power ?? $battle->x_power_after ?? null)
             : null,
         ];

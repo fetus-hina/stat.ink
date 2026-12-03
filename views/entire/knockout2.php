@@ -150,7 +150,7 @@ $this->registerCss(Html::renderCss([
     <table class="table table-condensed graph-container">
       <thead>
         <tr>
-<?php $_width = (100 / (count($rules) + 1)) ?>
+<?php $_width = 100 / (count($rules) + 1) ?>
           <?= Html::tag('th', '', [
             'style' => [
               'width' => $_width . '%',

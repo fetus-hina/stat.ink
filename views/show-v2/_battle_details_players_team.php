@@ -40,8 +40,8 @@ $totalSP = 0;
 $totalRatio = '';
 $totalRate = '';
 foreach ($players as $player) {
-  $totalK = ($totalK === null || $player->kill === null) ? null : ($totalK + $player->kill);
-  $totalD = ($totalD === null || $player->death === null) ? null : ($totalD + $player->death);
+  $totalK = ($totalK === null || $player->kill === null) ? null : $totalK + $player->kill;
+  $totalD = ($totalD === null || $player->death === null) ? null : $totalD + $player->death;
   if ($totalP === null || $player->point === null || $battle->is_win === null) {
     $totalP = null;
   }
@@ -59,8 +59,8 @@ foreach ($players as $player) {
   } else {
     $totalInked += $player->point;
   }
-  $totalKA = ($totalKA === null || $player->kill_or_assist === null) ? null : ($totalKA + $player->kill_or_assist);
-  $totalSP = ($totalSP === null || $player->special === null) ? null : ($totalSP + $player->special);
+  $totalKA = ($totalKA === null || $player->kill_or_assist === null) ? null : $totalKA + $player->kill_or_assist;
+  $totalSP = ($totalSP === null || $player->special === null) ? null : $totalSP + $player->special;
 }
 if ($totalK !== null && $totalD !== null) {
   if ($totalD === 0) {
@@ -91,11 +91,11 @@ echo Html::tag(
         Html::encode(
           ($battle->my_team_fest_theme_id !== null && $battle->his_team_fest_theme_id !== null)
             ? Yii::t('app-show-v2', 'Team {theme}', [
-              'theme' => ($teamKey === 'my')
+              'theme' => $teamKey === 'my'
                 ? $battle->myTeamFestTheme?->name
                 : $battle->hisTeamFestTheme?->name,
             ])
-            : Yii::t('app', ($teamKey === 'my') ? 'Good Guys' : 'Bad Guys'),
+            : Yii::t('app', $teamKey === 'my' ? 'Good Guys' : 'Bad Guys'),
         ),
         $teamId == ''
           ? ''
@@ -245,7 +245,7 @@ foreach ($players as $i => $player) {
         sprintf(
           '%2$s%1$s',
           Html::encode((string)$player->level),
-          (($player->star_rank ?? 0) > 0)
+          ($player->star_rank ?? 0) > 0
             ? Html::tag('span', Html::encode('★'), [
               'style' => [
                 'vertical-align' => 'super',

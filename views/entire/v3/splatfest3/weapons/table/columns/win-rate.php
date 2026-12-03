@@ -63,7 +63,7 @@ return [
 
     return [
       'data' => [
-        'sort-value' => $battles < 1 ? -1 : ($wins / $battles),
+        'sort-value' => $battles < 1 ? -1 : $wins / $battles,
       ],
     ];
   },

@@ -130,7 +130,7 @@ $percent = static function ($value, $number = 1) use ($f) : string {
         $value2 = $effects->specialDurationCount;
         $weapon = $battle->weapon;
         return implode(' ', array_filter([
-          ($value2 === null)
+          $value2 === null
             ? Yii::t('app-show', '{sec} seconds', [
               'sec' => $f->asDecimal($value, 2),
             ])

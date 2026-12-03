@@ -357,7 +357,7 @@ $maxWP = max(0.0, ...array_map(
                 'style' => [
                   'width' => sprintf(
                     '%f%%',
-                    ($maxWP > 0)
+                    $maxWP > 0
                       ? $model->wp / $maxWP * 100
                       : 0,
                   ),
@@ -494,7 +494,7 @@ $maxWP = max(0.0, ...array_map(
           // }}}
         ],
       ],
-      ($rule->key === 'nawabari')
+      $rule->key === 'nawabari'
         ? [
           [
             'label' => Yii::t('app-entire', 'Inking Performance'), // {{{

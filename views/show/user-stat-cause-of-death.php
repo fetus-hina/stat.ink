@@ -75,7 +75,7 @@ $total = array_sum(array_map(static fn (DeathCount $row): int => $row->count, $l
                   ],
                 ),
                 [
-                  'class' => ($key == $_selected) ? 'active' : '',
+                  'class' => $key == $_selected ? 'active' : '',
                   'role' => 'presentation',
                 ],
               ),
