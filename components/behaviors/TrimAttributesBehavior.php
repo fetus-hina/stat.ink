@@ -15,6 +15,7 @@ use Traversable;
 use yii\base\Behavior;
 use yii\base\Model;
 
+use function array_map;
 use function is_array;
 use function is_bool;
 use function is_scalar;
@@ -77,14 +78,18 @@ class TrimAttributesBehavior extends Behavior
             return $value === '' ? null : $value;
         }
 
-        if (is_array($value) || ($value instanceof Traversable && $value instanceof ArrayAccess)) {
-            if ($this->recursive) {
-                foreach ($value as $k => $v) {
-                    $value[$k] = $this->doTrim($v);
-                }
-            }
-
+        if (!$this->recursive) {
             return $value;
+        }
+
+        if (is_array($value)) {
+            return array_map($this->doTrim(...), $value);
+        }
+
+        if ($value instanceof Traversable && $value instanceof ArrayAccess) {
+            foreach ($value as $k => $v) {
+                $value[$k] = $this->doTrim($v);
+            }
         }
 
         return $value;
