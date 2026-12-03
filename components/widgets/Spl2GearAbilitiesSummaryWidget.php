@@ -26,7 +26,7 @@ use function implode;
 use function sprintf;
 use function vsprintf;
 
-class Spl2GearAbilitiesSummaryWidget extends Widget
+final class Spl2GearAbilitiesSummaryWidget extends Widget
 {
     private static int $serial = 0;
     /**
@@ -35,7 +35,7 @@ class Spl2GearAbilitiesSummaryWidget extends Widget
     public ?array $summary = null;
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         $table = $this->renderTable();
         if (!$table) {

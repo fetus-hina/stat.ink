@@ -29,7 +29,7 @@ use function sprintf;
 /**
  * @phpstan-type RowInfo array{label: string, attribute?: string, value?: callable, format?: string}
  */
-class SalmonPlayers extends Widget
+final class SalmonPlayers extends Widget
 {
     public \yii\i18n\Formatter $formatter;
     public Salmon2 $work;

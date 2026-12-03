@@ -24,7 +24,7 @@ use function array_merge;
 use function count;
 use function vsprintf;
 
-class FallbackableImage extends Widget
+final class FallbackableImage extends Widget
 {
     /**
      * @var string|array<string|null>

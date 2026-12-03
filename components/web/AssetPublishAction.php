@@ -28,7 +28,7 @@ use function natsort;
 use function preg_match;
 use function substr;
 
-class AssetPublishAction extends Action
+final class AssetPublishAction extends Action
 {
     /**
      * @var array<string, string>

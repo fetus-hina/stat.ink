@@ -28,7 +28,7 @@ use function uksort;
 
 use const LC_COLLATE;
 
-class I18n
+final class I18n
 {
     public static function languageLinkTags(): string
     {

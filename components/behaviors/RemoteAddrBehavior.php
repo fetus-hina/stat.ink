@@ -13,7 +13,7 @@ use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveRecord;
 use yii\web\Request as WebRequest;
 
-class RemoteAddrBehavior extends AttributeBehavior
+final class RemoteAddrBehavior extends AttributeBehavior
 {
     /**
      * @var array<string, string[]>

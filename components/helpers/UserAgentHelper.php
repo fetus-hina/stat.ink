@@ -28,7 +28,7 @@ use function stream_get_contents;
 use function trim;
 use function vsprintf;
 
-class UserAgentHelper
+final class UserAgentHelper
 {
     public static function summary(
         ?string $userAgent,

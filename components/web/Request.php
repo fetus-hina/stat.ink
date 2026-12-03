@@ -22,7 +22,7 @@ use function is_object;
 use function is_string;
 use function strtoupper;
 
-class Request extends Base
+final class Request extends Base
 {
     #[Override]
     public function getMethod()

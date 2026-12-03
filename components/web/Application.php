@@ -38,7 +38,7 @@ use const PHP_INT_MAX;
  * @extends Base<User>
  * @property-read string|null $localeCalendar
  */
-class Application extends Base
+final class Application extends Base
 {
     private ?string $locale = null;
 

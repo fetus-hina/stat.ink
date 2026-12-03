@@ -13,7 +13,7 @@ use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use yii\db\Expression;
 
-class Now extends Expression
+final class Now extends Expression
 {
     public function __construct()
     {

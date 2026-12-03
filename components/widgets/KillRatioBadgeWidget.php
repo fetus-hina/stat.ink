@@ -22,7 +22,7 @@ use function is_scalar;
 use const FILTER_VALIDATE_FLOAT;
 use const FILTER_VALIDATE_INT;
 
-class KillRatioBadgeWidget extends Widget
+final class KillRatioBadgeWidget extends Widget
 {
     public mixed $killRatio = null;
     public mixed $kill = null;
@@ -52,7 +52,7 @@ class KillRatioBadgeWidget extends Widget
     }
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         $killRatio = TypeHelper::floatOrNull($this->killRatio);
         if ($killRatio === null) {

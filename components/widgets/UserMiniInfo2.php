@@ -41,7 +41,7 @@ use function substr;
 
 use const SORT_ASC;
 
-class UserMiniInfo2 extends Widget
+final class UserMiniInfo2 extends Widget
 {
     public string $id = 'user-miniinfo';
     public User $user;

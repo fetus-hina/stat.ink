@@ -27,7 +27,7 @@ use function vsprintf;
 
 use const SORT_DESC;
 
-class FreshnessHistory extends Widget
+final class FreshnessHistory extends Widget
 {
     public User $user;
     public Battle2 $current;

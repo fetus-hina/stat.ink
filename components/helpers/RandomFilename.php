@@ -11,7 +11,7 @@ namespace app\components\helpers;
 
 use app\components\helpers\randomFilename\Generator;
 
-class RandomFilename
+final class RandomFilename
 {
     public static function generate(string $ext = '', int $level = 0): string
     {

@@ -19,7 +19,7 @@ use function in_array;
 use function is_array;
 use function is_callable;
 
-class Connection extends \yii\db\Connection
+final class Connection extends \yii\db\Connection
 {
     public function setTimezone(string $timeZone): void
     {

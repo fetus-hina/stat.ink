@@ -31,7 +31,7 @@ use const PASSWORD_BCRYPT;
 use const PASSWORD_DEFAULT;
 use const PHP_VERSION;
 
-class Password
+final class Password
 {
     public static function hash(#[SensitiveParameter] string $password): string
     {

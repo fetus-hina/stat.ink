@@ -27,7 +27,7 @@ use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
-class OpenApiSpec extends Component
+final class OpenApiSpec extends Component
 {
     public string $openapi = '3.0.2';
     public ?string $title = null; // should be set

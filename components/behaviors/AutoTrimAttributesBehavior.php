@@ -15,7 +15,7 @@ use yii\base\Model;
 
 use function array_keys;
 
-class AutoTrimAttributesBehavior extends TrimAttributesBehavior
+final class AutoTrimAttributesBehavior extends TrimAttributesBehavior
 {
     /**
      * @inheritdoc

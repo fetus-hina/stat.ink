@@ -24,7 +24,7 @@ use function strtolower;
  * The other values, empty strings included, are kept as they are: FilterValidator does not skip
  * the empty values, and the edit forms leave the URL empty when the user clears it.
  */
-class IdnToPunycodeFilterValidator extends FilterValidator
+final class IdnToPunycodeFilterValidator extends FilterValidator
 {
     #[Override]
     public function init(): void

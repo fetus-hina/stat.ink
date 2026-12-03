@@ -16,10 +16,10 @@ use function hash;
 use function implode;
 use function sprintf;
 
-class WinLoseLegend extends Widget
+final class WinLoseLegend extends Widget
 {
     #[Override]
-    public function run()
+    public function run(): string
     {
         $base = sprintf('legend-%s', hash('crc32b', self::class . '&' . $this->id));
         $mkLegend = static function (string $text, string $color) use ($base): string {

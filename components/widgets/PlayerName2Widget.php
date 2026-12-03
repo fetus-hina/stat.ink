@@ -28,7 +28,7 @@ use function substr;
 use function trim;
 use function vsprintf;
 
-class PlayerName2Widget extends Widget
+final class PlayerName2Widget extends Widget
 {
     /**
      * @var SalmonPlayer2|null
@@ -40,7 +40,7 @@ class PlayerName2Widget extends Widget
     public bool $isPrivate = false;
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         $this->view->registerCss(vsprintf('#%s{%s}', [
             $this->id,

@@ -18,7 +18,7 @@ use app\models\Battle;
 
 use function version_compare;
 
-class Effect
+final class Effect
 {
     public static function factory(Battle $battle): ?Base
     {

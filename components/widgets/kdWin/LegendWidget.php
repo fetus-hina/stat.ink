@@ -16,12 +16,12 @@ use yii\helpers\Html;
 
 use function implode;
 
-class LegendWidget extends Widget
+final class LegendWidget extends Widget
 {
     public string $id = 'kdwin-legend';
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         return implode('', [
             Html::tag(

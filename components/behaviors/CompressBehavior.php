@@ -22,7 +22,7 @@ use function substr;
 
 use const FORCE_GZIP;
 
-class CompressBehavior extends Behavior
+final class CompressBehavior extends Behavior
 {
     public const string PREFIX_PLAIN = '[{';
     public const string PREFIX_GZIP = 'gz';

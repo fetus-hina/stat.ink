@@ -9,7 +9,7 @@ namespace app\components\ability\effect;
 
 use Override;
 
-class v020900 extends v020800
+final class v020900 extends v020800
 {
     #[Override]
     public function getCalculatorVersion(): string

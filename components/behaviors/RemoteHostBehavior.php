@@ -16,7 +16,7 @@ use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveRecord;
 use yii\web\Request as WebRequest;
 
-class RemoteHostBehavior extends AttributeBehavior
+final class RemoteHostBehavior extends AttributeBehavior
 {
     /**
      * @var array<string, string[]>

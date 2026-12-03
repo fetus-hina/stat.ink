@@ -16,7 +16,7 @@ use yii\base\Widget;
 use yii\helpers\Html;
 use yii\helpers\Json;
 
-class BattleSummaryItemWidget extends Widget
+final class BattleSummaryItemWidget extends Widget
 {
     /**
      * @var int|float|string|null

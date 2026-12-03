@@ -26,7 +26,7 @@ use function implode;
 use function str_contains;
 use function strtolower;
 
-class LocationColumnWidget extends Widget
+final class LocationColumnWidget extends Widget
 {
     public GeoIP $geoip;
     private City|false|null $cityInfo = false;
@@ -45,7 +45,7 @@ class LocationColumnWidget extends Widget
     }
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         return Html::tag(
             'div',
@@ -126,7 +126,7 @@ class LocationColumnWidget extends Widget
         }
     }
 
-    protected function renderLocationText(City $city): ?string
+    protected function renderLocationText(City $city): string
     {
         $get = function (?AbstractNamedRecord $obj): ?string {
             if (!$obj) {

@@ -22,7 +22,7 @@ use function trim;
 
 use const DIRECTORY_SEPARATOR;
 
-class WeaponShortener extends Component
+final class WeaponShortener extends Component
 {
     public mixed $dictionary = null;
 

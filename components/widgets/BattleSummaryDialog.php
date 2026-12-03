@@ -20,10 +20,10 @@ use function array_map;
 use function array_values;
 use function implode;
 
-class BattleSummaryDialog extends Widget
+final class BattleSummaryDialog extends Widget
 {
     #[Override]
-    public function run()
+    public function run(): string
     {
         return Html::tag(
             'div',

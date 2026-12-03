@@ -16,7 +16,7 @@ use yii\web\ResponseFormatterInterface;
 
 use function is_int;
 
-class YamlResponseFormatter extends Component implements ResponseFormatterInterface
+final class YamlResponseFormatter extends Component implements ResponseFormatterInterface
 {
     public ?string $contentType = null; // e.g., 'text/yaml', 'application/x-yaml'
     /**

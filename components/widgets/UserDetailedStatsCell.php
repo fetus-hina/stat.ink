@@ -25,7 +25,7 @@ use function array_values;
 use function implode;
 use function vsprintf;
 
-class UserDetailedStatsCell extends Widget
+final class UserDetailedStatsCell extends Widget
 {
     public ?string $rule = null;
     public CellData $data;
@@ -40,7 +40,7 @@ class UserDetailedStatsCell extends Widget
     }
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         UserDetailedStatsCellAsset::register($this->view);
 

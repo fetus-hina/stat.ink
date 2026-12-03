@@ -20,14 +20,14 @@ use function array_map;
 use function implode;
 use function range;
 
-class LegendPercentageWidget extends Widget
+final class LegendPercentageWidget extends Widget
 {
     public int $maxPct = 90;
     public int $minPct = 10;
     public int $numCells = 7;
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         BootstrapAsset::register($this->view);
         EntireKDWinAsset::register($this->view);

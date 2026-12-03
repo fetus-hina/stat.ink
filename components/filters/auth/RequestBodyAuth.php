@@ -12,7 +12,7 @@ use yii\filters\auth\AuthMethod;
 
 use function is_string;
 
-class RequestBodyAuth extends AuthMethod
+final class RequestBodyAuth extends AuthMethod
 {
     public string $tokenParam = 'access-token';
 
