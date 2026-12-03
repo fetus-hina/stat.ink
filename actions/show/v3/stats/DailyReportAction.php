@@ -138,8 +138,8 @@ final class DailyReportAction extends Action
         }
 
         // GROUPING(...) = 1 means the row is the daily total (grouped by date only)
-        $dailyRows = array_values(array_filter($rows, fn (array $row): bool => TypeHelper::int($row['is_daily']) === 1));
-        $detailRows = array_values(array_filter($rows, fn (array $row): bool => TypeHelper::int($row['is_daily']) !== 1));
+        $dailyRows = array_values(array_filter($rows, static fn (array $row): bool => TypeHelper::int($row['is_daily']) === 1));
+        $detailRows = array_values(array_filter($rows, static fn (array $row): bool => TypeHelper::int($row['is_daily']) !== 1));
 
         $lobbies = self::fetchModels(Lobby3::class, $detailRows, 'lobby_id');
         $rules = self::fetchModels(Rule3::class, $detailRows, 'rule_id');
@@ -175,7 +175,7 @@ final class DailyReportAction extends Action
         foreach ($days as &$day) {
             usort(
                 $day['rows'],
-                fn (array $a, array $b): int => $a['lobby']->rank <=> $b['lobby']->rank
+                static fn (array $a, array $b): int => $a['lobby']->rank <=> $b['lobby']->rank
                     ?: $a['rule']->rank <=> $b['rule']->rank
                     ?: strnatcasecmp(Yii::t('app-map3', $a['map']->name), Yii::t('app-map3', $b['map']->name))
                     ?: strnatcasecmp(
@@ -269,7 +269,7 @@ final class DailyReportAction extends Action
         /** @var list<array<string, mixed>> */
         return Yii::$app->cache->getOrSet(
             [__METHOD__, $command->rawSql],
-            fn (): array => $command->queryAll(),
+            static fn (): array => $command->queryAll(),
             self::CACHE_DURATION,
         );
     }
@@ -331,7 +331,7 @@ final class DailyReportAction extends Action
     {
         $ids = array_values(
             array_unique(
-                array_map(fn (array $row): int => TypeHelper::int($row[$column]), $rows),
+                array_map(static fn (array $row): int => TypeHelper::int($row[$column]), $rows),
             ),
         );
 

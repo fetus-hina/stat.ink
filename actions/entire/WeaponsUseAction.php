@@ -97,7 +97,7 @@ final class WeaponsUseAction extends Action
             $typeName = Yii::t('app-weapon', $type->name);
             $ret[$typeName] = array_merge(
                 ["@{$type->key}" => Yii::t('app-weapon', 'All of {0}', [$typeName])],
-                (function (WeaponType $type): array {
+                (static function (WeaponType $type): array {
                     $ret = [];
                     foreach ($type->weapons as $weapon) {
                         $ret[$weapon->key] = Yii::t('app-weapon', $weapon->name);
@@ -208,7 +208,7 @@ final class WeaponsUseAction extends Action
             $ret['data'][] = [
                 'legend' => $this->makeLegend($form->{"weapon{$i}"}, $form->{"rule{$i}"}),
                 'data' => array_values(array_map(
-                    function (array $row) use ($columnKey, $bColumnKey): array {
+                    static function (array $row) use ($columnKey, $bColumnKey): array {
                         $battles = TypeHelper::int($row[$bColumnKey]);
                         return [
                             date('Y-m-d', TypeHelper::int(strtotime(sprintf(
@@ -252,7 +252,7 @@ final class WeaponsUseAction extends Action
             ])
             ->orderBy('[[date]] ASC');
 
-        return array_values(array_map(fn (Event $event): array => [
+        return array_values(array_map(static fn (Event $event): array => [
             date('Y-m-d', TypeHelper::int(strtotime(date('o-\WW', TypeHelper::int(strtotime($event->date)))))),
             Yii::t('app-event', $event->name),
             $event->icon,
@@ -265,7 +265,7 @@ final class WeaponsUseAction extends Action
      */
     protected function makeLegend($weapon, $rule): string
     {
-        $weaponName = (function ($key) {
+        $weaponName = (static function ($key) {
             switch (substr($key ?? '', 0, 1)) {
                 case WeaponKeyValidator::PREFIX_WEAPON_GROUP:
                     $type = WeaponType::findOne(['key' => substr($key, 1)]);
@@ -291,7 +291,7 @@ final class WeaponsUseAction extends Action
             }
         })($weapon);
 
-        $ruleName = (function ($key) {
+        $ruleName = (static function ($key) {
             if ($key == '') {
                 return '';
             }

@@ -95,7 +95,7 @@ class UsersAction extends Action
     protected function getCombineds(): array
     {
         $list = array_map(
-            fn (AgentGroup $a): string => $a->name,
+            static fn (AgentGroup $a): string => $a->name,
             AgentGroup::find()->all(),
         );
         usort($list, strnatcasecmp(...));

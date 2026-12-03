@@ -35,7 +35,7 @@ trait Battle3
         return array_combine(
             // keys
             array_map(
-                fn (Lobby3 $lobby): string => $lobby->key,
+                static fn (Lobby3 $lobby): string => $lobby->key,
                 $lobbies,
             ),
             // values
@@ -84,7 +84,7 @@ trait Battle3
         $schedules = Schedule3::find()
             ->with([
                 'rule',
-                'scheduleMap3s' => function (Query $q): void {
+                'scheduleMap3s' => static function (Query $q): void {
                     $q->orderBy(['id' => SORT_ASC]);
                 },
                 'scheduleMap3s.map',

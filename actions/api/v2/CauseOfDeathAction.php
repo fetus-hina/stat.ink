@@ -63,7 +63,7 @@ final class CauseOfDeathAction extends Action
         $db = Yii::$app->db;
         $typeOrder = vsprintf('(CASE %s ELSE %d END)', [
             implode(' ', array_map(
-                fn (int $index, string $typeKey): string => vsprintf('WHEN %s.%s = %s THEN %d', [
+                static fn (int $index, string $typeKey): string => vsprintf('WHEN %s.%s = %s THEN %d', [
                     $db->quoteTableName('death_reason_type2'),
                     $db->quoteColumnName('key'),
                     $db->quoteValue($typeKey),

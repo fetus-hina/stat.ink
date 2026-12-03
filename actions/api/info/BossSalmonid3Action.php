@@ -38,7 +38,7 @@ final class BossSalmonid3Action extends Action
         $sysLang = Yii::$app->language;
         return ArrayHelper::sort(
             Language::find()->standard()->all(),
-            fn (Language $a, Language $b): int => ($a->lang === $sysLang ? -1 : 0)
+            static fn (Language $a, Language $b): int => ($a->lang === $sysLang ? -1 : 0)
                 ?: ($b->lang === $sysLang ? 1 : 0)
                 ?: strnatcasecmp($a->name, $b->name),
         );
@@ -51,7 +51,7 @@ final class BossSalmonid3Action extends Action
     {
         return ArrayHelper::sort(
             SalmonBoss3::find()->with(['salmonBoss3Aliases'])->all(),
-            function (SalmonBoss3 $a, SalmonBoss3 $b): int {
+            static function (SalmonBoss3 $a, SalmonBoss3 $b): int {
                 $na = Yii::t('app-salmon-boss3', $a->name);
                 $nb = Yii::t('app-salmon-boss3', $b->name);
 
@@ -70,7 +70,7 @@ final class BossSalmonid3Action extends Action
     {
         return ArrayHelper::sort(
             SalmonKing3::find()->with(['salmonKing3Aliases'])->all(),
-            function (SalmonKing3 $a, SalmonKing3 $b): int {
+            static function (SalmonKing3 $a, SalmonKing3 $b): int {
                 $na = Yii::t('app-salmon-boss3', $a->name);
                 $nb = Yii::t('app-salmon-boss3', $b->name);
 

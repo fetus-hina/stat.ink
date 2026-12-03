@@ -43,13 +43,13 @@ final class VersionAction extends ViewAction
 
         usort(
             $groups,
-            fn (SplatoonVersionGroup3 $a, SplatoonVersionGroup3 $b): int => version_compare($b->tag, $a->tag)
+            static fn (SplatoonVersionGroup3 $a, SplatoonVersionGroup3 $b): int => version_compare($b->tag, $a->tag)
                 ?: strcmp($b->tag, $a->tag)
                 ?: $b->id <=> $a->id,
         );
 
         return array_map(
-            fn (SplatoonVersionGroup3 $group): array => SplatoonVersionGroupApiFormatter::toJson($group, $full, true),
+            static fn (SplatoonVersionGroup3 $group): array => SplatoonVersionGroupApiFormatter::toJson($group, $full, true),
             $groups,
         );
     }

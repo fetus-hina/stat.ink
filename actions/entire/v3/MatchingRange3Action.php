@@ -74,7 +74,7 @@ final class MatchingRange3Action extends Action
         $ruleKey = Yii::$app->request->get(self::PARAM_RULE_ID);
         $rule = null;
         if (is_string($ruleKey) && $ruleKey !== '') {
-            $rule = array_find($rules, fn (Rule3 $v): bool => $v->key === $ruleKey)
+            $rule = array_find($rules, static fn (Rule3 $v): bool => $v->key === $ruleKey)
                 ?? throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 
@@ -89,7 +89,7 @@ final class MatchingRange3Action extends Action
         }
 
         // Seasons without data are not selectable in the season selector
-        if (!in_array($season->id, array_map(fn (Season3 $v): int => $v->id, $seasons), true)) {
+        if (!in_array($season->id, array_map(static fn (Season3 $v): int => $v->id, $seasons), true)) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 
@@ -105,13 +105,13 @@ final class MatchingRange3Action extends Action
             'spread' => $this->getCountRows($db, StatMatchingRangeSpread3::class, 'spread', 'teams', $season, $rule, $series),
             'mrDiff' => $this->getWinRows($db, StatMatchingRangeDiff3::class, 'mr_diff', 'higher_wins', $season, $rule, $series),
             'spreadDiff' => $this->getWinRows($db, StatMatchingRangeSpreadDiff3::class, 'spread_diff', 'wider_wins', $season, $rule, $series),
-            'ruleUrl' => fn (?Rule3 $rule): string => Url::to(
+            'ruleUrl' => static fn (?Rule3 $rule): string => Url::to(
                 ['entire/matching-range3',
                     self::PARAM_SEASON_ID => $season->id,
                     self::PARAM_RULE_ID => $rule?->key,
                 ],
             ),
-            'seasonUrl' => fn (Season3 $season): string => Url::to(
+            'seasonUrl' => static fn (Season3 $season): string => Url::to(
                 ['entire/matching-range3',
                     self::PARAM_SEASON_ID => $season->id,
                     self::PARAM_RULE_ID => $rule?->key,

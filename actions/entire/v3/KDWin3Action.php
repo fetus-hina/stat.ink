@@ -53,7 +53,7 @@ final class KDWin3Action extends Action
                     ['entire/kd-win3',
                         'filter' => array_filter(
                             $filter->attributes,
-                            fn (mixed $value): bool => trim(TypeHelper::stringOrNull($value) ?? '') !== '',
+                            static fn (mixed $value): bool => trim(TypeHelper::stringOrNull($value) ?? '') !== '',
                         ),
                     ],
                 );
@@ -63,7 +63,7 @@ final class KDWin3Action extends Action
         return $controller->render(
             'v3/kd-win3',
             Yii::$app->db->transaction(
-                fn (Connection $db): array => [
+                static fn (Connection $db): array => [
                     'data' => self::makeData($db, $filter),
                     'filter' => $filter,
                     'lobbies' => self::getLobbies($db),

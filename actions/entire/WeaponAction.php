@@ -103,10 +103,10 @@ final class WeaponAction extends Action
     public function getRules(): array
     {
         $list = Rule::find()->with('mode')->all();
-        array_walk($list, function ($a) {
+        array_walk($list, static function ($a) {
             $a->name = Yii::t('app-rule', $a->name);
         });
-        usort($list, function ($a, $b) {
+        usort($list, static function ($a, $b) {
             if ($a->mode_id !== $b->mode_id) {
                 return $a->mode->key === 'regular' ? -1 : 1;
             }
@@ -129,7 +129,7 @@ final class WeaponAction extends Action
             ->asArray()
             ->all();
         return array_values(array_map(
-            fn (array $a): array => [
+            static fn (array $a): array => [
                 'kill' => TypeHelper::int($a['kill']),
                 'death' => TypeHelper::int($a['death']),
                 'battle' => TypeHelper::int($a['battle']),
@@ -162,13 +162,13 @@ final class WeaponAction extends Action
     public function getMaps(): array
     {
         $ret = array_map(
-            fn (Map $row): array => [
+            static fn (Map $row): array => [
                 'key' => $row->key,
                 'name' => Yii::t('app-map', $row->name),
             ],
             Map::find()->all(),
         );
-        usort($ret, fn ($a, $b) => strnatcasecmp($a['name'], $b['name']));
+        usort($ret, static fn ($a, $b) => strnatcasecmp($a['name'], $b['name']));
         return $ret;
     }
 

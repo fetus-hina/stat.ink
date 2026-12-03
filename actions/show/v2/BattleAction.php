@@ -36,7 +36,7 @@ class BattleAction extends BaseAction
                 'hisTeamPlayers.rank',
             ])
             ->with(ArrayHelper::toFlatten(array_map(
-                fn (string $base): array => [
+                static fn (string $base): array => [
                     "{$base}",
                     "{$base}.primaryAbility",
                     "{$base}.gear",

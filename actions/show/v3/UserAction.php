@@ -177,7 +177,7 @@ final class UserAction extends Action
                     'weapon.weapon3Aliases',
                 ],
                 array_map(
-                    fn (string $base): array => [
+                    static fn (string $base): array => [
                         "battlePlayer3s.{$base}",
                         "battlePlayer3s.{$base}.ability",
                         "battlePlayer3s.{$base}.gearConfigurationSecondary3s",
@@ -195,7 +195,7 @@ final class UserAction extends Action
         $response->format = 'compact-json';
         $response->headers->set('Access-Control-Allow-Origin', '*');
         $response->data = array_map(
-            fn (Battle3 $model): array => $cache->getOrSet(
+            static fn (Battle3 $model): array => $cache->getOrSet(
                 hash_hmac(
                     'sha256',
                     http_build_query([
@@ -206,7 +206,7 @@ final class UserAction extends Action
                     ]),
                     __METHOD__,
                 ),
-                fn (): array => BattleApiFormatter::toJson(
+                static fn (): array => BattleApiFormatter::toJson(
                     model: $model,
                     isAuthenticated: false,
                     fullTranslate: $fullTranslate,

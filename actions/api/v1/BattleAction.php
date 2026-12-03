@@ -155,7 +155,7 @@ class BattleAction extends BaseAction
         $resp = Yii::$app->getResponse();
         $resp->format = 'json';
         return array_map(
-            fn ($model) => $model->toJsonArray(),
+            static fn ($model) => $model->toJsonArray(),
             $list,
         );
         // }}}
@@ -574,12 +574,12 @@ class BattleAction extends BaseAction
     ): array {
         $ret = $battle->toJsonArray();
         $ret['death_reasons'] = array_map(
-            fn ($model): array => $model->toJsonArray(),
+            static fn ($model): array => $model->toJsonArray(),
             $deathReasons,
         );
         $ret['players'] = is_array($players) && $players
             ? array_map(
-                fn ($model): array => $model->toJsonArray(),
+                static fn ($model): array => $model->toJsonArray(),
                 $players,
             )
             : null;

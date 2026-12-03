@@ -81,9 +81,9 @@ trait Salmon3
                         'weapons' => ArrayHelper::getColumn(
                             ArrayHelper::sort(
                                 $sc->salmonScheduleWeapon3s,
-                                fn (SalmonScheduleWeapon3 $a, SalmonScheduleWeapon3 $b): int => $a->id <=> $b->id,
+                                static fn (SalmonScheduleWeapon3 $a, SalmonScheduleWeapon3 $b): int => $a->id <=> $b->id,
                             ),
-                            function (SalmonScheduleWeapon3 $info): array {
+                            static function (SalmonScheduleWeapon3 $info): array {
                                 $w = $info->weapon ?: $info->random;
                                 return [
                                     'key' => $w?->key,

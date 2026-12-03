@@ -46,7 +46,7 @@ final class GearAction extends Action
     {
         $type = $this->getType();
         $gears = array_map(
-            fn (Gear $gear): array => [
+            static fn (Gear $gear): array => [
                 'key' => $gear->key,
                 'name' => Yii::t('app-gear', $gear->name),
                 'names' => Translator::translateToAll('app-gear', $gear->name, [], null),
@@ -58,11 +58,11 @@ final class GearAction extends Action
                 ->andWhere(['type_id' => $type?->id])
                 ->all(),
         );
-        usort($gears, fn (array $a, array $b): int => strnatcasecmp($a['name'], $b['name']));
+        usort($gears, static fn (array $a, array $b): int => strnatcasecmp($a['name'], $b['name']));
 
         $langs = Language::find()->standard()->all();
         $sysLang = Yii::$app->language;
-        usort($langs, function (Language $a, Language $b) use ($sysLang): int {
+        usort($langs, static function (Language $a, Language $b) use ($sysLang): int {
             if ($a->lang === $sysLang) {
                 return -1;
             }

@@ -32,7 +32,7 @@ trait Splatoon1
     {
         $stats = array_values(
             array_map(
-                fn (StatEntireUser $model): array => [
+                static fn (StatEntireUser $model): array => [
                     'date' => $model->date,
                     'battle' => $model->battle_count,
                     'user' => $model->user_count,
@@ -84,7 +84,7 @@ trait Splatoon1
     {
         $list = $this->queryAgentStats();
         $agents = $this->queryAgentDetails(array_map(
-            fn (array $row): int => $row['agent_id'],
+            static fn (array $row): int => $row['agent_id'],
             $list,
         ));
         $t = DateTimeHelper::requestTime();

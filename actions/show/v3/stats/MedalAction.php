@@ -167,7 +167,7 @@ final class MedalAction extends Action
 
         return Yii::$app->cache->getOrSet(
             $cacheKey,
-            function () use ($db, $query): array {
+            static function () use ($db, $query): array {
                 $results = [];
                 foreach ($query->asArray()->all($db) as $row) {
                     $medalKey = TypeHelper::string($row['medal_key']);

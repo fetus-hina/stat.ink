@@ -141,7 +141,7 @@ final class MonthlyReportAction extends Action
 
         return array_values(
             array_map(
-                fn (LobbyGroup3 $group): array => [
+                static fn (LobbyGroup3 $group): array => [
                     'group' => $group,
                     'firstLobby' => $firstLobbies[(int)$group->id] ?? null,
                     'stats' => isset($statsByGroup[(int)$group->id])
@@ -185,11 +185,11 @@ final class MonthlyReportAction extends Action
         }
 
         $lobbies = array_map(
-            fn (array $lobbyInfo): array => [
+            static fn (array $lobbyInfo): array => [
                 'lobby' => $lobbyInfo['lobby'],
                 'rules' => self::sortRules(
                     array_map(
-                        fn (array $ruleInfo): array => [
+                        static fn (array $ruleInfo): array => [
                             'rule' => $ruleInfo['rule'],
                             'stats' => Battle3WinLoseStats::sum($ruleInfo['stats']),
                             'maps' => self::sortMaps($ruleInfo['maps']),
@@ -203,7 +203,7 @@ final class MonthlyReportAction extends Action
 
         usort(
             $lobbies,
-            fn (array $a, array $b): int => $a['lobby']->group->rank <=> $b['lobby']->group->rank
+            static fn (array $a, array $b): int => $a['lobby']->group->rank <=> $b['lobby']->group->rank
                 ?: $a['lobby']->rank <=> $b['lobby']->rank,
         );
 
@@ -221,7 +221,7 @@ final class MonthlyReportAction extends Action
      */
     private static function sortRules(array $rules): array
     {
-        usort($rules, fn (array $a, array $b): int => $a['rule']->rank <=> $b['rule']->rank);
+        usort($rules, static fn (array $a, array $b): int => $a['rule']->rank <=> $b['rule']->rank);
         return $rules;
     }
 
@@ -233,7 +233,7 @@ final class MonthlyReportAction extends Action
     {
         usort(
             $maps,
-            fn (array $a, array $b): int => Battle3WinLoseStats::compareByWinRate($a['stats'], $b['stats'])
+            static fn (array $a, array $b): int => Battle3WinLoseStats::compareByWinRate($a['stats'], $b['stats'])
                 ?: strnatcasecmp(Yii::t('app-map3', $a['map']->name), Yii::t('app-map3', $b['map']->name)),
         );
 
@@ -257,8 +257,8 @@ final class MonthlyReportAction extends Action
                 'id' => array_values(
                     array_unique(
                         array_map(
-                            fn (array $row): int => TypeHelper::int($row['map_id']),
-                            array_filter($rows, fn (array $row): bool => $row['map_id'] !== null),
+                            static fn (array $row): int => TypeHelper::int($row['map_id']),
+                            array_filter($rows, static fn (array $row): bool => $row['map_id'] !== null),
                         ),
                     ),
                 ),
@@ -267,7 +267,7 @@ final class MonthlyReportAction extends Action
             ->all();
 
         return array_map(
-            function (array $row) use ($lobbies, $maps, $rules): array {
+            static function (array $row) use ($lobbies, $maps, $rules): array {
                 $ruleId = TypeHelper::intOrNull($row['rule_id']);
                 $mapId = TypeHelper::intOrNull($row['map_id']);
                 $rule = $ruleId === null
@@ -352,7 +352,7 @@ final class MonthlyReportAction extends Action
         /** @var list<array<string, mixed>> */
         return Yii::$app->cache->getOrSet(
             [__METHOD__, $command->rawSql],
-            fn (): array => $command->queryAll(),
+            static fn (): array => $command->queryAll(),
             self::CACHE_DURATION,
         );
     }

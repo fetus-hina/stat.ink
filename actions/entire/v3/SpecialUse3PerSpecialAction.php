@@ -71,14 +71,14 @@ final class SpecialUse3PerSpecialAction extends Action
             'special' => $specialModel,
             'specials' => $this->getSpecials($db),
 
-            'seasonUrl' => fn (Season3 $season): string => Url::to(
+            'seasonUrl' => static fn (Season3 $season): string => Url::to(
                 ['entire/special-use3-per-special',
                     self::PARAM_SEASON_ID => $season->id,
                     'special' => $specialModel->key,
                 ],
             ),
 
-            'specialUrl' => fn (Special3 $special): string => Url::to(
+            'specialUrl' => static fn (Special3 $special): string => Url::to(
                 ['entire/special-use3-per-special',
                     self::PARAM_SEASON_ID => $season->id,
                     'special' => $special->key,

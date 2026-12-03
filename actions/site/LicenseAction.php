@@ -157,7 +157,7 @@ class LicenseAction extends SimpleAction
             $basename = substr($pathname, strlen($basedir));
             $html = $this->loadPlain(
                 $entry->getPathname(),
-                fn (string $t): bool => (bool)preg_match('/copyright|licen[cs]e/i', $t),
+                static fn (string $t): bool => (bool)preg_match('/copyright|licen[cs]e/i', $t),
             );
             if ($html) {
                 $ret[] = new License(
@@ -196,7 +196,7 @@ class LicenseAction extends SimpleAction
             $basename = substr($pathname, strlen($basedir));
             $html = $this->loadPlain(
                 $entry->getPathname(),
-                fn (string $t): bool => (bool)preg_match('/copyright|licen[cs]e/i', $t),
+                static fn (string $t): bool => (bool)preg_match('/copyright|licen[cs]e/i', $t),
             );
             if ($html) {
                 $ret[] = new License(

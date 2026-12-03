@@ -45,7 +45,7 @@ class SalmonStats2Action extends Action
             throw new NotFoundHttpException();
         }
 
-        return Yii::$app->db->transactionEx(function ($db) use ($user): array {
+        return Yii::$app->db->transactionEx(static function ($db) use ($user): array {
             $query = SalmonStats2::find()
                 ->andWhere(['user_id' => $user->id])
                 ->orderBy(['as_of' => SORT_DESC])

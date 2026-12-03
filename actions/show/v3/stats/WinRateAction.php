@@ -147,7 +147,7 @@ final class WinRateAction extends Action
                 // ナワバリバトル系統なら is_knockout は全て無視されるべき
                 vsprintf('WHEN {{%%battle3}}.[[rule_id]] IN (%s) THEN FALSE', [
                     implode(', ', array_map(
-                        fn (int $id): string => (string)$id,
+                        static fn (int $id): string => (string)$id,
                         self::getNawabariRuleIdList(),
                     )),
                 ]),
@@ -173,7 +173,7 @@ final class WinRateAction extends Action
                     ->innerJoinWith(['group'], false)
                     ->andWhere(['{{%rule_group3}}.[[key]]' => 'nawabari'])
                     ->all(),
-                fn (Rule3 $model): int => (int)$model->id,
+                static fn (Rule3 $model): int => (int)$model->id,
             );
         }
 

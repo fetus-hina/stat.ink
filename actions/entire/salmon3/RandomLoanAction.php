@@ -76,7 +76,7 @@ final class RandomLoanAction extends Action
                     'weapons' => ArrayHelper::map(
                         SalmonWeapon3::find()->all(),
                         'key',
-                        fn (SalmonWeapon3 $model): SalmonWeapon3 => $model,
+                        static fn (SalmonWeapon3 $model): SalmonWeapon3 => $model,
                     ),
                 ]);
             },

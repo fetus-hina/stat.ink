@@ -25,7 +25,7 @@ class RuleAction extends BaseAction
         $response = Yii::$app->getResponse();
         $response->format = 'json';
         return array_map(
-            fn ($rule) => $rule->toJsonArray(),
+            static fn ($rule) => $rule->toJsonArray(),
             Rule::find()->with('mode')->all(),
         );
     }

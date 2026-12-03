@@ -58,7 +58,7 @@ final class GetSingleBattleAction extends Action
                         'battlePlayer3s.weapon.weapon3Aliases',
                     ],
                     array_map(
-                        fn (string $base): array => [
+                        static fn (string $base): array => [
                             "battlePlayer3s.{$base}",
                             "battlePlayer3s.{$base}.ability",
                             "battlePlayer3s.{$base}.gearConfigurationSecondary3s",

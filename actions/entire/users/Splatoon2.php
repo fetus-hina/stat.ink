@@ -41,7 +41,7 @@ trait Splatoon2
     protected function getPostStats2(): array
     {
         $stats = array_map(
-            fn (StatEntireUser2 $model): array => [
+            static fn (StatEntireUser2 $model): array => [
                 'date' => $model->date,
                 'battle' => $model->battle_count,
                 'user' => $model->user_count,
@@ -95,7 +95,7 @@ trait Splatoon2
             ->setTimestamp(DateTimeHelper::requestTime());
         $startAt = $endAt->sub(new DateInterval('PT24H'));
         $list = array_map(
-            fn (array $row): array => [
+            static fn (array $row): array => [
                 'name' => TypeHelper::string($row['name']),
                 'battles' => TypeHelper::int($row['battles']),
                 'users' => TypeHelper::int($row['users']),
@@ -121,7 +121,7 @@ trait Splatoon2
         );
         usort(
             $list,
-            fn (array $a, array $b): int => [$b['battles'], $b['users'], $b['min_id']]
+            static fn (array $a, array $b): int => [$b['battles'], $b['users'], $b['min_id']]
                 <=> [$a['battles'], $a['users'], $a['min_id']],
         );
         return [
@@ -158,7 +158,7 @@ trait Splatoon2
         int $maxId,
     ): array {
         $versions = array_map(
-            fn (array $row): array => [
+            static fn (array $row): array => [
                 'version' => TypeHelper::string($row['version']),
                 'battles' => TypeHelper::int($row['battles']),
                 'users' => TypeHelper::int($row['users']),
@@ -180,7 +180,7 @@ trait Splatoon2
                 ->asArray()
                 ->all(),
         );
-        usort($versions, fn (array $a, array $b): int => version_compare($b['version'], $a['version']));
+        usort($versions, static fn (array $a, array $b): int => version_compare($b['version'], $a['version']));
         return $versions;
     }
 }

@@ -54,7 +54,7 @@ final class CurrentSchedule3Action extends Action
             'start_at' => $startAt,
             'end_at' => $endAt,
             'lobbies' => array_combine(
-                array_map(fn (Lobby3 $lobby): string => $lobby->key, $lobbies),
+                array_map(static fn (Lobby3 $lobby): string => $lobby->key, $lobbies),
                 array_map(
                     fn (Lobby3 $lobby): array => $this->buildLobbyPayload($period, $lobby),
                     $lobbies,
@@ -93,7 +93,7 @@ final class CurrentSchedule3Action extends Action
         $schedule = Schedule3::find()
             ->with([
                 'rule',
-                'scheduleMap3s' => fn (Query $q) => $q->orderBy(['id' => SORT_ASC]),
+                'scheduleMap3s' => static fn (Query $q) => $q->orderBy(['id' => SORT_ASC]),
                 'scheduleMap3s.map',
             ])
             ->andWhere([
@@ -117,7 +117,7 @@ final class CurrentSchedule3Action extends Action
                 'name' => Yii::t('app-rule3', $rule->name),
             ],
             'stages' => array_values(array_map(
-                function (ScheduleMap3 $entry): array {
+                static function (ScheduleMap3 $entry): array {
                     $map = $entry->map;
                     return [
                         'key' => $map?->key,

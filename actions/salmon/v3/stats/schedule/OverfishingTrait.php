@@ -113,7 +113,7 @@ trait OverfishingTrait
         User $user,
         SalmonSchedule3 $schedule,
     ): array {
-        $totalNight = fn (int $n): string => vsprintf(
+        $totalNight = static fn (int $n): string => vsprintf(
             'MAX(CASE WHEN %s.%s <= %d THEN %s.%s ELSE 0 END)',
             [
                 $db->quoteTableName('{{%tmp_salmon3_event_wave_count}}'),

@@ -153,7 +153,7 @@ class MonthAction extends BaseAction
         $ret = [];
         foreach (GameMode::find()->orderBy('id ASC')->all() as $mode) {
             $tmp = $mode->rules;
-            usort($tmp, fn ($a, $b) => strnatcasecmp(
+            usort($tmp, static fn ($a, $b) => strnatcasecmp(
                 Yii::t('app-rule', $a->name),
                 Yii::t('app-rule', $b->name),
             ));
@@ -285,7 +285,7 @@ class MonthAction extends BaseAction
      */
     private static function setTimeZoneToFavorable(): Resource
     {
-        $updateTZ = function (string $timezone): void {
+        $updateTZ = static function (string $timezone): void {
             Yii::$app->timeZone = $timezone;
             Yii::$app->db->createCommand(
                 // そのまま bind しようとすると、
