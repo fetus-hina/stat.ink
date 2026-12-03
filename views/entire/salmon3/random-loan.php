@@ -60,8 +60,6 @@ $dataProvider = Yii::createObject([
   'sort' => false,
 ]);
 
-$dropdownDatePattern = DateTimeHelper::formatDH();
-
 ?>
 <div class="container">
   <?= Html::tag(

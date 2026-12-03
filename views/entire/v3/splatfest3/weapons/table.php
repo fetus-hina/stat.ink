@@ -30,6 +30,7 @@ $samples = array_sum(
   ),
 );
 
+// phpcs:ignore SlevomatCodingStandard.Variables.UnusedVariable -- used by the columns required below
 $maxUseRate = $samples > 0
   ? max(
     0.0,
@@ -40,6 +41,7 @@ $maxUseRate = $samples > 0
   )
   : 0.0;
 
+// phpcs:ignore SlevomatCodingStandard.Variables.UnusedVariable -- used by the columns required below
 $maxWinRate = min(
   0.75,
   max(

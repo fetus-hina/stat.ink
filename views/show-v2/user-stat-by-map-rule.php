@@ -35,7 +35,6 @@ use yii\web\View;
 TableResponsiveForceAsset::register($this);
 StatByMapRuleAsset::register($this);
 
-$assetManager = Yii::$app->assetManager;
 FlotPieAsset::register($this);
 
 $title = Yii::t('app-battle', "{name}'s Battle Stats (by Mode and Stage)", ['name' => $user->name]);
@@ -148,7 +147,7 @@ $_renderKD = static function (int $kill, int $death, int $battles) use ($fmt): s
         <tbody>
           <tr>
             <th></th>
-<?php foreach ($ruleNames as $ruleKey => $ruleName) { ?>
+<?php foreach (array_keys($ruleNames) as $ruleKey) { ?>
             <td>
               <?= Html::tag(
                 'div',
@@ -194,7 +193,7 @@ $_renderKD = static function (int $kill, int $death, int $battles) use ($fmt): s
                 ],
               ) . "\n" ?>
             </th>
-<?php foreach ($ruleNames as $ruleKey => $ruleName) { ?>
+<?php foreach (array_keys($ruleNames) as $ruleKey) { ?>
             <td>
               <?= Html::tag(
                 'div',

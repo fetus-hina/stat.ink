@@ -67,7 +67,6 @@ $permLink = Url::to(
 );
 $this->registerLinkTag(['rel' => 'canonical', 'href' => $permLink]);
 
-$fmt = Yii::$app->formatter;
 $this->title = implode(
   ' | ',
   [

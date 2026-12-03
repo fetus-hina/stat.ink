@@ -207,7 +207,6 @@ use yii\widgets\DetailView;
         if (!$model->special_battle_id || !$model->specialBattle) {
           return null;
         }
-        $sp = $model->specialBattle;
         return Label::widget([
           'content' => Yii::t('app', $model->specialBattle->name),
           'color' => 'primary',

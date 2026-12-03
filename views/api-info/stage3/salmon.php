@@ -27,8 +27,6 @@ use yii\web\View;
 TableResponsiveForceAsset::register($this);
 SortableTableAsset::register($this);
 
-$fmt = Yii::$app->formatter;
-
 ?>
 <h2 id="salmon3">
   <?= Html::encode(Yii::t('app-salmon3', 'Salmon Run')) . "\n" ?>

@@ -20,8 +20,6 @@ use yii\web\View;
  * @var array{map_id: int, battles: int, attacker_wins: int}[] $tricolorStats
  */
 
-$fmt = Yii::$app->formatter;
-
 $totalWins = (int)array_sum(ArrayHelper::getColumn($tricolorStats, 'attacker_wins'));
 $totalBattles = (int)array_sum(ArrayHelper::getColumn($tricolorStats, 'battles'));
 

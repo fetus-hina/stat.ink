@@ -43,7 +43,7 @@ use yii\web\View;
 <?php } ?>
   </tr>
   <tr>
-<?php foreach ($tides as $tide) { ?>
+<?php for ($i = count($tides); $i > 0; --$i) { ?>
     <?= Html::tag(
       'th',
       Html::encode(Yii::t('app-salmon3', 'Occurrence %')),

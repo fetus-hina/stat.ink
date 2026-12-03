@@ -52,7 +52,7 @@ SortableTableAsset::register($this);
         <tr>
           <th data-sort="string"><code>key</code></th>
           <th data-sort="string"><?= Html::encode(Yii::t('app-api-info', 'Aliases')) ?></th>
-<?php foreach ($langs as $i => $lang) { ?>
+<?php foreach ($langs as $lang) { ?>
           <?= Html::tag('th', Html::encode($lang->name), [
             'class' => $lang->htmlClasses,
             'data' => [
@@ -85,7 +85,7 @@ SortableTableAsset::register($this);
               ),
             )),
           ) . "\n" ?>
-<?php foreach ($langs as $j => $lang) { ?>
+<?php foreach ($langs as $lang) { ?>
           <?= Html::tag(
             'td',
             ApiInfoName::widget([

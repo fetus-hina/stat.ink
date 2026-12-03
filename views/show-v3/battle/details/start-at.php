@@ -18,12 +18,6 @@ return [
       return null;
     }
 
-    $dayFrom = new DateTimeImmutable($model->start_at, new DateTimeZone(Yii::$app->timeZone))
-      ->setTime(0, 0, 0); // set to 00:00:00 (midnight)
-    $dayTo = $dayFrom
-      ->add(new DateInterval('P1D')) // move to next day's 00:00:00
-      ->sub(new DateInterval('PT1S')); // back 1 second (23:59:59)
-
     return TimestampColumnWidget::widget([
       'value' => $model->start_at,
       'showRelative' => true,

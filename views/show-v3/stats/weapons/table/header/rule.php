@@ -19,8 +19,6 @@ use yii\web\View;
  * @var View $this
  */
 
-$am = Yii::$app->assetManager;
-
 echo Html::tag(
   'th',
   implode(' ', [

@@ -169,7 +169,7 @@ $this->registerCss(Html::renderCss([
       <tbody>
         <tr>
           <th><?= $this->render('knockout/legends') ?></th>
-<?php foreach ($rules as $_key => $_name) { ?>
+<?php foreach (array_keys($rules) as $_key) { ?>
           <td>
 <?php if ($_total[$_key]['battle'] > 0) { ?>
             <?= Html::tag('div', '', [
@@ -188,7 +188,7 @@ $this->registerCss(Html::renderCss([
             <?= Html::encode($_mapName) ?><br>
             <?= Spl2Stage::img('daytime', $_mapKey, ['class' => 'map-image']) . "\n" ?>
           </th>
-<?php foreach ($rules as $_ruleKey => $_ruleName) { ?>
+<?php foreach (array_keys($rules) as $_ruleKey) { ?>
           <td>
 <?php $_data = $data[$_mapKey][$_ruleKey] ?? null ?>
 <?php if ($_data && $_data['battles'] > 0) { ?>

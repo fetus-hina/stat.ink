@@ -39,6 +39,7 @@ foreach ($provider->getModels() as $model) {
     : throw new LogicException('Unexpected model');
 }
 
+// phpcs:ignore SlevomatCodingStandard.Variables.UnusedVariable -- used by the columns required below
 $maxUseRate = $samples > 0
   ? max(
     0.0,
@@ -49,6 +50,7 @@ $maxUseRate = $samples > 0
   )
   : 0.0;
 
+// phpcs:ignore SlevomatCodingStandard.Variables.UnusedVariable -- used by the columns required below
 $maxWinRate = min(
   0.75,
   max(

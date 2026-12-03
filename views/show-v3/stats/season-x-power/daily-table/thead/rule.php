@@ -7,12 +7,10 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\models\Rule3;
 use app\models\Season3;
 use app\models\User;
 use yii\helpers\Html;
-use yii\web\AssetManager;
 use yii\web\View;
 
 /**
@@ -23,7 +21,6 @@ use yii\web\View;
  * @var View $this
  */
 
-$am = TypeHelper::instanceOf(Yii::$app->assetManager, AssetManager::class);
 echo Html::tag(
   'th',
   Html::a(

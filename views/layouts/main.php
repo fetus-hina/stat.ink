@@ -33,7 +33,6 @@ if ($flashes) {
   BootstrapNotifyAsset::register($this);
   foreach ($flashes as $key => $messages) {
     if (is_array($messages)) {
-      $i = 0;
       foreach ($messages as $message) {
         $this->registerJs(
           sprintf(

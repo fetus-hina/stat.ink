@@ -28,6 +28,7 @@ if (!$data) {
   return;
 }
 
+// phpcs:ignore SlevomatCodingStandard.Variables.UnusedVariable -- used by the columns required below
 $totalBattles = array_sum(
   array_map(
     static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $row): int => $row->battles,
@@ -35,6 +36,7 @@ $totalBattles = array_sum(
   ),
 );
 
+// phpcs:ignore SlevomatCodingStandard.Variables.UnusedVariable -- used by the columns required below
 $maxBattles = max(
   array_map(
     static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $m): int => $m->battles,
@@ -42,6 +44,7 @@ $maxBattles = max(
   ),
 );
 
+// phpcs:ignore SlevomatCodingStandard.Variables.UnusedVariable -- used by the columns required below
 $maxWinRate = max(
   array_map(
     static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $m): float => $m->wins / $m->battles,

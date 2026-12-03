@@ -180,7 +180,7 @@ echo Html::tag(
   ]),
   ['class' => 'bg-' . $teamKey],
 ) . "\n";
-foreach ($players as $i => $player) {
+foreach ($players as $player) {
   echo Html::tag(
     'tr',
     '  ' . implode("\n  ", [

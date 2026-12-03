@@ -43,7 +43,7 @@ TableResponsiveForceAsset::register($this);
       <tr>
         <td><?= Icon::s3Ability($ability) ?></td>
         <td><code><?= Html::encode($ability->key) ?></code></td>
-<?php foreach ($langs as $i => $lang) { ?>
+<?php foreach ($langs as $lang) { ?>
         <?= Html::tag(
           'td',
           ApiInfoName::widget([
