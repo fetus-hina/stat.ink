@@ -177,7 +177,7 @@ final class SplatfestController extends Controller
                 'COALESCE({{b}}.[[lose]], 0) AS [[bravo_lose]]',
                 ':now AS [[summarized_at]]',
             ]) . ' ' .
-            'FROM {{tmp_summary_ts}} AS {{ts}}' .
+            'FROM {{tmp_summary_ts}} AS {{ts}} ' .
             'LEFT JOIN {{tmp_summary_a}} AS {{a}} ON {{ts}}.[[timestamp]] = {{a}}.[[timestamp]] ' .
             'LEFT JOIN {{tmp_summary_b}} AS {{b}} ON {{ts}}.[[timestamp]] = {{b}}.[[timestamp]] ';
         Yii::$app->db
@@ -197,7 +197,7 @@ final class SplatfestController extends Controller
         if ($low < 0) {
             $low += 360;
             return "(({$column} <= {$high}) OR ({$column} >= {$low}))";
-        } elseif ($high > 360) {
+        } elseif ($high >= 360) {
             $high -= 360;
             return "(({$column} >= {$low}) OR ({$column} <= {$high}))";
         } else {
