@@ -44,14 +44,15 @@ trait ModelUtilTrait
     private static function season(Battle3|Salmon3 $battle): string
     {
         if (self::$seasons === null) {
-            self::$seasons = [];
+            $seasons = [];
             foreach (Season3::find()->orderBY(['start_at' => SORT_ASC])->all() as $model) {
-                self::$seasons[] = [
+                $seasons[] = [
                     'start' => strtotime($model->start_at),
                     'end' => strtotime($model->end_at),
                     'name' => $model->name,
                 ];
             }
+            self::$seasons = $seasons;
         }
 
         $t = strtotime($battle->start_at ?? '');

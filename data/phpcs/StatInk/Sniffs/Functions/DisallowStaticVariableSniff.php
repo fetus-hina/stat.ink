@@ -12,18 +12,23 @@ namespace StatInk\Sniffs\Functions;
 use Override;
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;
+use PHP_CodeSniffer\Util\Tokens;
 
-use function array_key_last;
+use function array_reverse;
 use function in_array;
 use function is_array;
 use function is_string;
 
+use const T_ANON_CLASS;
+use const T_CLASS;
 use const T_CLOSURE;
+use const T_ENUM;
 use const T_FN;
 use const T_FUNCTION;
+use const T_INTERFACE;
 use const T_STATIC;
+use const T_TRAIT;
 use const T_VARIABLE;
-use const T_WHITESPACE;
 
 /**
  * Disallows the static variables in the functions (`static $cache = null;`)
@@ -48,7 +53,7 @@ final class DisallowStaticVariableSniff implements Sniff
         $tokens = $phpcsFile->getTokens();
 
         // "static $var", not "static function", "static fn", "static::" or "new static"
-        $next = $phpcsFile->findNext(T_WHITESPACE, $stackPtr + 1, null, true);
+        $next = $phpcsFile->findNext(Tokens::EMPTY_TOKENS, $stackPtr + 1, null, true);
         $variable = $next === false ? null : ($tokens[$next] ?? null);
         if (
             !is_array($variable) ||
@@ -58,14 +63,23 @@ final class DisallowStaticVariableSniff implements Sniff
             return;
         }
 
-        // In a function, not a property of a class
+        // In a function (even in a block in it), not a property of a class
         $static = $tokens[$stackPtr] ?? null;
         $conditions = is_array($static) ? ($static['conditions'] ?? null) : null;
-        if (!is_array($conditions) || !$conditions) {
+        if (!is_array($conditions)) {
             return;
         }
-        $innermost = $conditions[array_key_last($conditions)];
-        if (!in_array($innermost, [T_FUNCTION, T_CLOSURE, T_FN], true)) {
+        $inFunction = false;
+        foreach (array_reverse($conditions) as $code) {
+            if (in_array($code, [T_FUNCTION, T_CLOSURE, T_FN], true)) {
+                $inFunction = true;
+                break;
+            }
+            if (in_array($code, [T_CLASS, T_ANON_CLASS, T_TRAIT, T_ENUM, T_INTERFACE], true)) {
+                break;
+            }
+        }
+        if (!$inFunction) {
             return;
         }
 

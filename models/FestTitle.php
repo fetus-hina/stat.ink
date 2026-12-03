@@ -123,11 +123,12 @@ final class FestTitle extends ActiveRecord
     {
         // フェスの称号は全件とっても大した件数ではないので全部取得してキャッシュする
         if (self::$festTitleGenderCache === null) {
-            self::$festTitleGenderCache = [];
+            $cache = [];
             $models = FestTitleGender::find()->orderBy(['title_id' => SORT_ASC, 'gender_id' => SORT_ASC])->all();
             foreach ($models as $model) {
-                self::$festTitleGenderCache[$model->title_id][$model->gender_id] = $model;
+                $cache[$model->title_id][$model->gender_id] = $model;
             }
+            self::$festTitleGenderCache = $cache;
         }
         return self::$festTitleGenderCache[$this->id][$gender->id] ?? null;
     }
