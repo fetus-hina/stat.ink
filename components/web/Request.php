@@ -14,8 +14,8 @@ use yii\web\Request as Base;
 use yii\web\UnsupportedMediaTypeHttpException;
 
 use function gzdecode;
-use function is_array;
 use function is_object;
+use function is_string;
 use function stripos;
 use function strtoupper;
 
@@ -32,10 +32,12 @@ class Request extends Base
                     stripos($type ?? '', 'application/x-msgpack') !== false
             ) {
                 $params = $this->getBodyParams();
-                if (is_object($params) && isset($params->{$this->methodParam})) {
-                    return strtoupper($params->{$this->methodParam});
-                } elseif (is_array($params) && isset($params[$this->methodParam])) {
-                    return strtoupper($params[$this->methodParam]);
+                $override = is_object($params)
+                    ? ($params->{$this->methodParam} ?? null)
+                    : ($params[$this->methodParam] ?? null);
+                // An override other than a string (an array of JSON, for example) is ignored
+                if (is_string($override)) {
+                    return strtoupper($override);
                 }
             }
         }

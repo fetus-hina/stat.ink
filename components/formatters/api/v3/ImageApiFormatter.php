@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\formatters\api\v3;
 
+use app\components\helpers\TypeHelper;
 use yii\base\Model;
 use yii\helpers\Url;
 
@@ -21,7 +22,7 @@ final class ImageApiFormatter
         return $model && isset($model->filename)
             ? Url::to(
                 vsprintf('@imageurl/%s', [
-                    $model->filename,
+                    TypeHelper::string($model->filename),
                 ]),
                 true,
             )

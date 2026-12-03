@@ -146,7 +146,7 @@ class User extends \yii\web\User
     {
         $value = Yii::$app->getRequest()
             ->getCookies()
-            ->getValue($this->identityCookie['name']);
+            ->getValue(TypeHelper::string($this->identityCookie['name'] ?? null));
         if ($value === null) {
             return null;
         }

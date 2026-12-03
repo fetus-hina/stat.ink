@@ -37,7 +37,7 @@ final class AssetManager extends FWAssetManager
     protected function hash($path)
     {
         if (is_callable($this->hashCallback)) {
-            return call_user_func($this->hashCallback, $path);
+            return TypeHelper::string(call_user_func($this->hashCallback, $path));
         }
 
         $options = [
