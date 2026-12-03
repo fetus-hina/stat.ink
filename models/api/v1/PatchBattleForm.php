@@ -68,10 +68,10 @@ class PatchBattleForm extends Model
             ],
 
             [['link_url'], 'url',
-                'when' => fn ($model, $attr) => $model->$attr !== static::DELETE_MARK,
+                'when' => static fn ($model, $attr) => $model->$attr !== static::DELETE_MARK,
             ],
             [['link_url'], 'safe',
-                'when' => fn ($model, $attr) => $model->$attr === static::DELETE_MARK,
+                'when' => static fn ($model, $attr) => $model->$attr === static::DELETE_MARK,
             ],
             [['note', 'private_note'], 'string'],
             [['note', 'private_note'], 'filter', 'filter' => static function (mixed $value) {

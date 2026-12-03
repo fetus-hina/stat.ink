@@ -95,7 +95,7 @@ final class Salmon3FilterForm extends Model
             [['map'], 'in',
                 'range' => Yii::$app->cache->getOrSet(
                     hash_hmac('sha256', 'map', __FILE__),
-                    fn (): array => array_merge(
+                    static fn (): array => array_merge(
                         self::getKeyList(SalmonMap3::class),
                         self::getBigRunKeys(),
                     ),
@@ -121,7 +121,7 @@ final class Salmon3FilterForm extends Model
             ],
             [['term_from', 'term_to'], 'filter', 'filter' => DateTimeLocal::toFormValue(...)],
             [['term_from', 'term_to'], 'required',
-                'when' => fn (self $model): bool => $model->term === 'term',
+                'when' => static fn (self $model): bool => $model->term === 'term',
             ],
             [['term_from', 'term_to'], 'datetime',
                 'format' => 'php:Y-m-d H:i:s',

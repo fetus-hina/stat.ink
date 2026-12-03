@@ -113,9 +113,9 @@ trait DropdownListTrait
         $list = ArrayHelper::map(
             Result3::find()->all(),
             'key',
-            fn (Result3 $model): string => Yii::t('app-results', $model->name),
+            static fn (Result3 $model): string => Yii::t('app-results', $model->name),
         );
-        uksort($list, function (string $a, string $b) use ($order): int {
+        uksort($list, static function (string $a, string $b) use ($order): int {
             // どちらかがソート順に定義されていないなら、定義されていない方が後
             if (isset($order[$a]) !== isset($order[$b])) {
                 return isset($order[$a]) ? -1 : 1;

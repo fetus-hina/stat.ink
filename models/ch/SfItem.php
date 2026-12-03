@@ -143,7 +143,7 @@ class SfItem extends Model
         return vsprintf('"%s"', [
             preg_replace_callback(
                 '/([\x22\x5c])/',
-                fn (array $match): string => '\\' . $match[1],
+                static fn (array $match): string => '\\' . $match[1],
                 $value,
             ),
         ]);
@@ -179,7 +179,7 @@ class SfItem extends Model
         $params = "(?:(?:;[\\x20\\x09]*{$param})*)";
         $sfItem = "(?:(?<bareItem>{$bareItem})(?<params>{$params}))";
 
-        $parseValue = function (string $encoded) use (
+        $parseValue = static function (string $encoded) use (
             $sfBinary,
             $sfBoolean,
             $sfDecimal,

@@ -136,7 +136,7 @@ class Ability extends ActiveRecord
             ->orderBy(['key' => SORT_ASC])
             ->all();
         return array_values(array_map(
-            fn ($model) => $model->toJsonArray(),
+            static fn ($model) => $model->toJsonArray(),
             $models,
         ));
     }

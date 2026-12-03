@@ -264,7 +264,7 @@ class PostBattleForm extends Model
             // Workaround for https://github.com/hasegaw/IkaLog/commit/c9500c3b54ffe70ba97d49b4167e19c95fee1194
             // And compatibility for https://github.com/fetus-hina/stat.ink/issues/44
             [['fest_title', 'fest_title_after'], 'filter',
-                'filter' => function ($a) {
+                'filter' => static function ($a) {
                     switch ($a) {
                         case 'campion':
                             return 'champion';
@@ -285,13 +285,13 @@ class PostBattleForm extends Model
             [['image_judge', 'image_result', 'image_gear'], 'safe'],
             [['image_judge', 'image_result', 'image_gear'], 'file',
                 'maxSize' => 3 * 1024 * 1024,
-                'when' => fn ($model, $attr) => !is_string($model->$attr),
+                'when' => static fn ($model, $attr) => !is_string($model->$attr),
             ],
             [['image_judge', 'image_result', 'image_gear'], 'validateImageFile',
-                'when' => fn ($model, $attr) => !is_string($model->$attr),
+                'when' => static fn ($model, $attr) => !is_string($model->$attr),
             ],
             [['image_judge', 'image_result', 'image_gear'], 'validateImageString',
-                'when' => fn ($model, $attr) => is_string($model->$attr),
+                'when' => static fn ($model, $attr) => is_string($model->$attr),
             ],
             [['start_at', 'end_at'], 'integer'],
             [['agent'], 'string', 'max' => 64],
@@ -471,7 +471,7 @@ class PostBattleForm extends Model
             }
             $newValues[] = $value;
         }
-        usort($newValues, fn (stdClass $a, stdClass $b): int => $a->at <=> $b->at);
+        usort($newValues, static fn (stdClass $a, stdClass $b): int => $a->at <=> $b->at);
         $this->$attribute = $newValues;
     }
 
@@ -983,10 +983,10 @@ class PostBattleForm extends Model
         // 3. 各要素の左側の "0" を取り去って
         // 4. 取り去った結果空文字列になる可能性があるのでそのときに "0" にするために int 経由して（黒魔術）
         // 5. "." で再結合する
-        $fConvertVersionDate = fn ($version_date) => implode(
+        $fConvertVersionDate = static fn ($version_date) => implode(
             '.',
             array_map(
-                fn ($a) => (string)(int)ltrim($a, '0'),
+                static fn ($a) => (string)(int)ltrim($a, '0'),
                 explode(
                     '.',
                     trim(preg_replace('/[^0-9]+/', '.', trim(TypeHelper::stringOrEmpty($version_date)))

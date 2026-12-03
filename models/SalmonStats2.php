@@ -143,7 +143,7 @@ class SalmonStats2 extends ActiveRecord
      */
     public static function openApiSchema(): array
     {
-        $nullableBigint = fn (
+        $nullableBigint = static fn (
             string $descriptionEn,
             ?int $minValue = null,
             ?int $maxValue = null,
@@ -156,10 +156,10 @@ class SalmonStats2 extends ActiveRecord
                 'nullable' => true,
                 'description' => Html::encode(Yii::t('app-apidoc2', $descriptionEn)),
             ],
-            fn ($value): bool => $value !== null,
+            static fn ($value): bool => $value !== null,
         );
 
-        $timestamp = fn (string $descriptionEn, bool $nullable): array => array_merge(openapi\DateTime::openApiSchema(), [
+        $timestamp = static fn (string $descriptionEn, bool $nullable): array => array_merge(openapi\DateTime::openApiSchema(), [
             'nullable' => $nullable,
             'description' => Html::encode(Yii::t('app-apidoc2', $descriptionEn)),
         ]);
@@ -194,7 +194,7 @@ class SalmonStats2 extends ActiveRecord
      */
     public static function openapiExample(): array
     {
-        $ts = fn (string $timestamp): array => $timestamp |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...);
+        $ts = static fn (string $timestamp): array => $timestamp |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...);
 
         return [
             'work_count' => 388,

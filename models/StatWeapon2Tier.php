@@ -213,7 +213,7 @@ class StatWeapon2Tier extends ActiveRecord
     {
         $list = array_map(
             // The tag and the name of a version group are nullable; show them as empty, as before
-            fn (array $row): array => [
+            static fn (array $row): array => [
                 'vtag' => TypeHelper::stringOrNull($row['vtag']) ?? '',
                 'vname' => TypeHelper::stringOrNull($row['vname']) ?? '',
                 'month' => TypeHelper::string($row['month']),
@@ -237,7 +237,7 @@ class StatWeapon2Tier extends ActiveRecord
                 ->andHaving(['>=', 'MAX({{t}}.[[players_count]])', static::PLAYERS_COUNT_THRESHOLD])
                 ->all(),
         );
-        usort($list, fn (array $a, array $b): int => version_compare($b['vtag'], $a['vtag'])
+        usort($list, static fn (array $a, array $b): int => version_compare($b['vtag'], $a['vtag'])
                 ?: strcmp($b['month'], $a['month']));
         $results = [];
         foreach ($list as $row) {

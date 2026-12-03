@@ -199,7 +199,7 @@ class PostForm extends Model
             [['agent'], 'string', 'max' => 64],
             [['agent_version'], 'string', 'max' => 255],
             [['agent', 'agent_version'], 'required',
-                'when' => fn (self $model, string $attrName): bool => trim(TypeHelper::stringOrEmpty($model->agent)) !== '' ||
+                'when' => static fn (self $model, string $attrName): bool => trim(TypeHelper::stringOrEmpty($model->agent)) !== '' ||
                         trim(TypeHelper::stringOrEmpty($model->agent_version)) !== '',
             ],
             [['stage'], 'exist', 'skipOnError' => true,
@@ -942,7 +942,7 @@ class PostForm extends Model
                         'Hazard Level, 200.0 = "Hazard Level MAX!!"',
                     ),
                 ],
-                'boss_appearances' => (function (): array {
+                'boss_appearances' => (static function (): array {
                     $models = SalmonBoss2::find()->orderBy(['key' => SORT_ASC])->all();
 
                     return [
@@ -988,7 +988,7 @@ class PostForm extends Model
                                 ['splatnet', 'splatnet_str'],
                             ),
                         ]),
-                        'properties' => (function () use ($models): array {
+                        'properties' => (static function () use ($models): array {
                             $ret = [];
                             foreach ($models as $model) {
                                 $ret[$model->key] = [

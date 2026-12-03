@@ -336,7 +336,7 @@ class Player extends Model
             return true;
         }
 
-        return Yii::$app->db->transactionEx(function () use ($player, $specialUses): bool {
+        return Yii::$app->db->transactionEx(static function () use ($player, $specialUses): bool {
             $fmt = Yii::createObject(['class' => ApiInputFormatter::class]);
             for ($i = 0; $i < 3; ++$i) {
                 $data = $specialUses[$i] ?? null;
@@ -366,7 +366,7 @@ class Player extends Model
             return true;
         }
 
-        return Yii::$app->db->transactionEx(function () use ($player, $weapons): bool {
+        return Yii::$app->db->transactionEx(static function () use ($player, $weapons): bool {
             $fmt = Yii::createObject(['class' => ApiInputFormatter::class]);
             for ($i = 0; $i < 3; ++$i) {
                 $data = $weapons[$i] ?? null;
@@ -396,7 +396,7 @@ class Player extends Model
             return true;
         }
 
-        return Yii::$app->db->transactionEx(function () use ($player, $bossKills): bool {
+        return Yii::$app->db->transactionEx(static function () use ($player, $bossKills): bool {
             $fmt = Yii::createObject(['class' => ApiInputFormatter::class]);
             foreach ($bossKills as $bossKey => $count) {
                 if ($count < 1) {
@@ -537,14 +537,14 @@ class Player extends Model
                             Gender::find()
                                 ->orderBy(['id' => SORT_ASC])
                                 ->all(),
-                            fn (Gender $model): string => strtolower($model->name),
+                            static fn (Gender $model): string => strtolower($model->name),
                         ),
                     ]),
                     ArrayHelper::getColumn(
                         Gender::find()
                             ->orderBy(['id' => SORT_ASC])
                             ->all(),
-                        fn (Gender $model): string => strtolower($model->name),
+                        static fn (Gender $model): string => strtolower($model->name),
                         false,
                     ),
                     true, // replace description
@@ -625,7 +625,7 @@ class Player extends Model
                     'properties' => ArrayHelper::map(
                         SalmonBoss2::find()->orderBy(['key' => SORT_ASC])->all(),
                         'key',
-                        fn (SalmonBoss2 $boss): array => [
+                        static fn (SalmonBoss2 $boss): array => [
                             'type' => 'integer',
                             'format' => 'int32',
                             'minimum' => 0,

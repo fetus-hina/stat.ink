@@ -37,7 +37,7 @@ class SfList extends Model
     public function __toString()
     {
         return implode(',', array_map(
-            fn (SfItem $item): string => (string)$item,
+            static fn (SfItem $item): string => (string)$item,
             $this->items,
         ));
     }

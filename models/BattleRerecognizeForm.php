@@ -106,7 +106,7 @@ class BattleRerecognizeForm extends Model
     {
         return array_find(
             $this->players ?? [],
-            fn (array $p): bool => $p['is_me'] === 'yes' && $p['team'] === 'my',
+            static fn (array $p): bool => $p['is_me'] === 'yes' && $p['team'] === 'my',
         );
     }
 

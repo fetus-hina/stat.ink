@@ -110,7 +110,7 @@ class Wave extends Model
         }
 
         return Yii::$app->db->transactionEx(function () use ($work, $waveNumber): bool {
-            $int = function ($value): ?int {
+            $int = static function ($value): ?int {
                 if ($value === '' || $value === null) {
                     return null;
                 }
@@ -123,7 +123,7 @@ class Wave extends Model
                 return $value2;
             };
 
-            $keyValue = function (string $class, ?string $key): ?int {
+            $keyValue = static function (string $class, ?string $key): ?int {
                 if ($key === null) {
                     return null;
                 }

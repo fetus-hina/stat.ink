@@ -129,7 +129,7 @@ final class Battle3FilterForm extends Model
 
             [['term_from', 'term_to'], 'filter', 'filter' => DateTimeLocal::toFormValue(...)],
             [['term_from', 'term_to'], 'required',
-                'when' => fn (self $model): bool => $model->term === 'term',
+                'when' => static fn (self $model): bool => $model->term === 'term',
             ],
             [['term_from', 'term_to'], 'datetime',
                 'format' => 'php:Y-m-d H:i:s',
@@ -210,7 +210,7 @@ final class Battle3FilterForm extends Model
     {
         return ArrayHelper::getColumn(
             $modelClass::find()->orderBy(['key' => SORT_ASC])->all(),
-            fn (ActiveRecord $model): string => $prefix . TypeHelper::string($model->getAttribute('key')),
+            static fn (ActiveRecord $model): string => $prefix . TypeHelper::string($model->getAttribute('key')),
         );
     }
 

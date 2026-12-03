@@ -48,7 +48,7 @@ abstract class BaseGearForm extends Model
                 'class' => SplatnetNumberBehavior::class,
                 'attribute' => 'gear',
                 'tableName' => '{{gear2}}',
-                'modifier' => function (Query $query) use ($type) {
+                'modifier' => static function (Query $query) use ($type) {
                     $query->andWhere(['type_id' => $type?->id]);
                 },
             ],

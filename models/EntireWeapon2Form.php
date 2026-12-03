@@ -90,7 +90,7 @@ class EntireWeapon2Form extends Model
         }
 
         $ret = [];
-        $push = function (string $key, $value) use ($formName, &$ret) {
+        $push = static function (string $key, $value) use ($formName, &$ret) {
             if ($formName != '') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
@@ -126,7 +126,7 @@ class EntireWeapon2Form extends Model
         $groups = SplatoonVersionGroup2::find()->with('versions')->all();
         usort(
             $groups,
-            fn (SplatoonVersionGroup2 $a, SplatoonVersionGroup2 $b): int => version_compare(
+            static fn (SplatoonVersionGroup2 $a, SplatoonVersionGroup2 $b): int => version_compare(
                 (string)$b->tag,
                 (string)$a->tag,
             ),
@@ -150,7 +150,7 @@ class EntireWeapon2Form extends Model
                     ]);
                     usort(
                         $versions,
-                        fn (SplatoonVersion2 $a, SplatoonVersion2 $b): int => version_compare($b->tag, $a->tag),
+                        static fn (SplatoonVersion2 $a, SplatoonVersion2 $b): int => version_compare($b->tag, $a->tag),
                     );
                     $n = count($versions);
                     foreach ($versions as $i => $version) {

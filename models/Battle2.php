@@ -925,7 +925,7 @@ class Battle2 extends ActiveRecord
             return [];
         }
         try {
-            return (function () use ($json): array {
+            return (static function () use ($json): array {
                 $decoded = is_array($json) ? $json : Json::decode($json);
                 if (!is_array($decoded) || !$decoded) {
                     return [];
@@ -1047,7 +1047,7 @@ class Battle2 extends ActiveRecord
             if (is_array($events)) {
                 usort(
                     $events,
-                    fn (mixed $a, mixed $b): int => (TypeHelper::array($a)['at'] ?? null)
+                    static fn (mixed $a, mixed $b): int => (TypeHelper::array($a)['at'] ?? null)
                         <=> (TypeHelper::array($b)['at'] ?? null),
                 );
             } else {
@@ -1118,7 +1118,7 @@ class Battle2 extends ActiveRecord
             'death_reasons' => in_array('death_reasons', $skips, true)
                 ? null
                 : array_map(
-                    fn ($model) => $model->toJsonArray(),
+                    static fn ($model) => $model->toJsonArray(),
                     $this->battleDeathReasons,
                 ),
             'my_point' => $this->my_point,
@@ -1445,7 +1445,7 @@ class Battle2 extends ActiveRecord
     {
         return $this->getPrivateTeamId(array_filter(
             $this->battlePlayersPure,
-            fn ($model): bool => $model->is_my_team === true,
+            static fn ($model): bool => $model->is_my_team === true,
         ));
     }
 
@@ -1453,7 +1453,7 @@ class Battle2 extends ActiveRecord
     {
         return $this->getPrivateTeamId(array_filter(
             $this->battlePlayersPure,
-            fn ($model): bool => $model->is_my_team === false,
+            static fn ($model): bool => $model->is_my_team === false,
         ));
     }
 
@@ -1467,7 +1467,7 @@ class Battle2 extends ActiveRecord
         }
 
         $playerIds = array_map(
-            function ($player): ?string {
+            static function ($player): ?string {
                 $id = trim($player->splatnet_id ?? '');
                 return preg_match('/^[0-9a-f]{16}$/u', $id)
                     ? $id
@@ -1572,7 +1572,7 @@ class Battle2 extends ActiveRecord
             }
         }
 
-        uasort($results, function (Ability2Info $a, Ability2Info $b): int {
+        uasort($results, static function (Ability2Info $a, Ability2Info $b): int {
             // メインにしかつかないやつは後回し
             if ($a->isPrimaryOnly !== $b->isPrimaryOnly) {
                 return $a->isPrimaryOnly ? 1 : -1;
@@ -1592,7 +1592,7 @@ class Battle2 extends ActiveRecord
      */
     public function adjustUserWeapon($weaponIds, ?int $excludeBattle = null): void
     {
-        $weaponIds = array_unique(array_filter((array)$weaponIds, fn ($value) => $value > 0));
+        $weaponIds = array_unique(array_filter((array)$weaponIds, static fn ($value) => $value > 0));
         if (!$weaponIds) {
             return;
         }

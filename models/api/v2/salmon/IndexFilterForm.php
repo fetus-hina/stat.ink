@@ -56,7 +56,7 @@ class IndexFilterForm extends Model
         // {{{
         return [
             [['screen_name'], 'required',
-                'when' => fn (self $model): bool => ($model->only === 'splatnet_number') ||
+                'when' => static fn (self $model): bool => ($model->only === 'splatnet_number') ||
                         ($model->order === 'splatnet_asc') ||
                         ($model->order === 'splatnet_desc'),
             ],
@@ -89,12 +89,12 @@ class IndexFilterForm extends Model
             [['count'], 'integer',
                 'min' => 1,
                 'max' => 50,
-                'when' => fn (self $model): bool => $model->only !== 'splatnet_number',
+                'when' => static fn (self $model): bool => $model->only !== 'splatnet_number',
             ],
             [['count'], 'integer',
                 'min' => 1,
                 'max' => 1000,
-                'when' => fn (self $model): bool => $model->only === 'splatnet_number',
+                'when' => static fn (self $model): bool => $model->only === 'splatnet_number',
             ],
         ];
         // }}}

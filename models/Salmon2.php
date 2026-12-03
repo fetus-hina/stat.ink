@@ -309,7 +309,7 @@ class Salmon2 extends ActiveRecord
             return null;
         }
 
-        return array_find($list, fn (SalmonPlayer2 $player): bool => (bool)$player->is_me);
+        return array_find($list, static fn (SalmonPlayer2 $player): bool => (bool)$player->is_me);
     }
 
     /**
@@ -340,7 +340,7 @@ class Salmon2 extends ActiveRecord
                 return null;
             }
 
-            usort($list, function (SalmonPlayer2 $player1, SalmonPlayer2 $player2): int {
+            usort($list, static function (SalmonPlayer2 $player1, SalmonPlayer2 $player2): int {
                 if ($player1->is_me) {
                     return -1;
                 }
@@ -470,7 +470,7 @@ class Salmon2 extends ActiveRecord
 
         return array_reduce(
             $this->waves,
-            function (?int $carry, SalmonWave2 $item): ?int {
+            static function (?int $carry, SalmonWave2 $item): ?int {
                 if ($carry === null || $item->golden_egg_delivered === null) {
                     return null;
                 }
@@ -512,7 +512,7 @@ class Salmon2 extends ActiveRecord
 
         return array_reduce(
             $this->waves,
-            function (?int $carry, SalmonWave2 $item): ?int {
+            static function (?int $carry, SalmonWave2 $item): ?int {
                 if ($carry === null || $item->power_egg_collected === null) {
                     return null;
                 }
@@ -675,7 +675,7 @@ class Salmon2 extends ActiveRecord
                 'title_after',
                 'title_after',
             ],
-            array_map(fn (int $wave): array => [
+            array_map(static fn (int $wave): array => [
                 "w{$wave}_event",
                 "w{$wave}_event",
                 "w{$wave}_water",
@@ -685,7 +685,7 @@ class Salmon2 extends ActiveRecord
                 "w{$wave}_appearances",
                 "w{$wave}_pwr_eggs",
             ], range(1, 3)),
-            array_map(function (int $i): array {
+            array_map(static function (int $i): array {
                 $prefix = $i === 0 ? 'player' : "mate{$i}";
                 return [
                     "{$prefix}_id",
@@ -707,7 +707,7 @@ class Salmon2 extends ActiveRecord
                     "{$prefix}_power_eggs",
                 ];
             }, range(0, 3)),
-            array_map(function (SalmonBoss2 $boss): array {
+            array_map(static function (SalmonBoss2 $boss): array {
                 $prefix = preg_replace('/[^a-z0-9]+/', '_', strtolower($boss->name));
                 return [
                     "{$prefix}_appearances",
@@ -792,7 +792,7 @@ class Salmon2 extends ActiveRecord
                     $wave->power_egg_collected,
                 ];
             }, range(1, 3)),
-            array_map(function (int $i) use ($players): array {
+            array_map(static function (int $i) use ($players): array {
                 $p = $players[$i] ?? null;
                 $weapons = $p ? $p->weapons : [];
                 $spUses = $p ? $p->specialUses : [];
@@ -817,7 +817,7 @@ class Salmon2 extends ActiveRecord
                     $p->power_egg_collected ?? '',
                 ];
             }, range(0, 3)),
-            array_map(fn (SalmonBoss2 $boss): array => [
+            array_map(static fn (SalmonBoss2 $boss): array => [
                 (int)($bossAppearances[$boss->id] ?? 0),
                 $bossKillMap[0][$boss->id] ?? null,
                 $bossKillMap[1][$boss->id] ?? null,
@@ -849,7 +849,7 @@ class Salmon2 extends ActiveRecord
     {
         // $pks[player_index][boss_id] = count
         return array_map(
-            fn (SalmonPlayer2 $player): array => ArrayHelper::map(
+            static fn (SalmonPlayer2 $player): array => ArrayHelper::map(
                 $player->bossKills,
                 'boss_id',
                 'count',
@@ -931,7 +931,7 @@ class Salmon2 extends ActiveRecord
             $result = parent::delete();
             Yii::endProfile($profile, __METHOD__);
             return $result;
-        }, fn (int|false $result): bool => !$result);
+        }, static fn (int|false $result): bool => !$result);
     }
 
     /**
@@ -1171,7 +1171,7 @@ class Salmon2 extends ActiveRecord
         $bosses = ArrayHelper::map(
             SalmonBoss2::find()->orderBy(['key' => SORT_ASC])->all(),
             'key',
-            fn (SalmonBoss2 $boss): array => $boss->toJsonArray(),
+            static fn (SalmonBoss2 $boss): array => $boss->toJsonArray(),
         );
         $bossAppearances = [
             'drizzler' => 6,
@@ -1196,7 +1196,7 @@ class Salmon2 extends ActiveRecord
                 ->andWhere(['key' => ['splatroller', 'wakaba', 'explosher', 'hydra']])
                 ->all(),
             'key',
-            fn (SalmonMainWeapon2 $weapon): array => $weapon->toJsonArray(),
+            static fn (SalmonMainWeapon2 $weapon): array => $weapon->toJsonArray(),
         );
 
         return [

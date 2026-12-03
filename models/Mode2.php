@@ -94,7 +94,7 @@ class Mode2 extends ActiveRecord
         ];
         if ($withRules) {
             $ret['rules'] = array_map(
-                fn (Rule2 $rule): array => $rule->toJsonArray(),
+                static fn (Rule2 $rule): array => $rule->toJsonArray(),
                 $this->rules,
             );
         }
@@ -148,7 +148,7 @@ class Mode2 extends ActiveRecord
     public static function openapiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::find()
                 ->with(['rules'])
                 ->orderBy(['key' => SORT_ASC])

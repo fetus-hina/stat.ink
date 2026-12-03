@@ -31,7 +31,7 @@ class Salmon2Query extends ActiveQuery
     public function summary(): array
     {
         if ($this->summaryCache === null) {
-            $stats = fn (
+            $stats = static fn (
                 string $suffix, // 'golden' => 'avg_golden'
                 string $attribute, // '{{salmon_player2}}.[[golden_egg_delivered]]
             ): array => [

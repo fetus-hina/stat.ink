@@ -184,7 +184,7 @@ class DeathReason extends ActiveRecord
                 'key' => static::oapiKey(
                     static::oapiKeyValueTable(
                         Yii::t('app-apidoc1', 'Death Reason'),
-                        function (self $model): string {
+                        static function (self $model): string {
                             $map = [
                                 'main' => 'app-weapon',
                                 'sub' => 'app-subweapon',

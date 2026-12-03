@@ -127,7 +127,7 @@ trait Util
                 TypeHelper::stringOrEmpty(self::oapiColumn($item, $valueColumn)),
             );
             $splatnetValues[] = array_map(
-                fn (string $key): string => TypeHelper::stringOrEmpty(self::oapiColumn($item, $key)),
+                static fn (string $key): string => TypeHelper::stringOrEmpty(self::oapiColumn($item, $key)),
                 $splatnetKeys,
             );
         }
@@ -180,11 +180,11 @@ trait Util
         array $splatnetValues,
     ): string {
         return Html::tag('tbody', implode('', array_map(
-            fn (string $key, string $value, array $splatnetValues): string => Html::tag('tr', implode('', [
+            static fn (string $key, string $value, array $splatnetValues): string => Html::tag('tr', implode('', [
                 Html::tag('td', Html::tag('code', Html::encode($key))),
                 Html::tag('td', Html::encode($value)),
                 implode('', array_map(
-                    fn (string $value): string => Html::tag(
+                    static fn (string $value): string => Html::tag(
                         'td',
                         $value === '' ? '' : Html::tag('code', Html::encode($value)),
                     ),

@@ -520,9 +520,9 @@ trait QueryDecoratorTrait
                 $modelClass::find()
                     ->andWhere([$column => $key])
                     ->all(),
-                fn (ActiveRecord $model) => filter_var($model->getAttribute('id'), FILTER_VALIDATE_INT),
+                static fn (ActiveRecord $model) => filter_var($model->getAttribute('id'), FILTER_VALIDATE_INT),
             ),
-            fn ($value): bool => is_int($value), // PHP 8: \is_int(...)
+            static fn ($value): bool => is_int($value), // PHP 8: \is_int(...)
         );
     }
 }
