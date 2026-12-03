@@ -18,19 +18,20 @@ use function ksort;
 final class SalmonBossAppearanceApiFormatter
 {
     /**
+     * @var array<int, SalmonBoss3>|null
+     */
+    private static ?array $bosses = null;
+
+    /**
      * @param SalmonBossAppearance3[] $models
      * @return array<string, array<string, mixed>>
      */
     public static function allToJson(array $models, bool $fullTranslate = false): array
     {
-        /** @var array<int, SalmonBoss3>|null $bosses */
-        static $bosses = null;
-        if ($bosses === null) {
-            $bosses = ArrayHelper::index(
-                SalmonBoss3::find()->with('salmonBoss3Aliases')->all(),
-                'id',
-            );
-        }
+        $bosses = self::$bosses ??= ArrayHelper::index(
+            SalmonBoss3::find()->with('salmonBoss3Aliases')->all(),
+            'id',
+        );
 
         $results = [];
         foreach ($models as $model) {

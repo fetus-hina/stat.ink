@@ -20,6 +20,11 @@ use const SORT_ASC;
 final class NameApiFormatter
 {
     /**
+     * @var string[]|null
+     */
+    private static ?array $availableLanguageCodes = null;
+
+    /**
      * @return array<string, string>|null
      */
     public static function toJson(?string $usName, string $msgCategory, bool $fullTranslate = false): ?array
@@ -59,18 +64,12 @@ final class NameApiFormatter
      */
     private static function getAvailableLanguageCodes(): array
     {
-        /** @var string[]|null $cache */
-        static $cache = null;
-        if ($cache === null) {
-            $cache = array_map(
-                static fn (Language $model): string => $model->lang,
-                Language::find()
-                    ->standard()
-                    ->orderBy(['lang' => SORT_ASC])
-                    ->all(),
-            );
-        }
-
-        return $cache;
+        return self::$availableLanguageCodes ??= array_map(
+            static fn (Language $model): string => $model->lang,
+            Language::find()
+                ->standard()
+                ->orderBy(['lang' => SORT_ASC])
+                ->all(),
+        );
     }
 }

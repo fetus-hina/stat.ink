@@ -31,6 +31,13 @@ use const SORT_ASC;
  */
 final class FestTitle extends ActiveRecord
 {
+    /**
+     * All the gendered names of the titles, by the title ID and the gender ID
+     *
+     * @var array<int, array<int, FestTitleGender>>|null
+     */
+    private static ?array $festTitleGenderCache = null;
+
     #[Override]
     public static function find()
     {
@@ -115,15 +122,14 @@ final class FestTitle extends ActiveRecord
     private function getFestTitleGender(Gender $gender): ?FestTitleGender
     {
         // フェスの称号は全件とっても大した件数ではないので全部取得してキャッシュする
-        /** @var array<int, array<int, FestTitleGender>> $cache */
-        static $cache = [];
-        if (!$cache) {
+        if (self::$festTitleGenderCache === null) {
+            self::$festTitleGenderCache = [];
             $models = FestTitleGender::find()->orderBy(['title_id' => SORT_ASC, 'gender_id' => SORT_ASC])->all();
             foreach ($models as $model) {
-                $cache[$model->title_id][$model->gender_id] = $model;
+                self::$festTitleGenderCache[$model->title_id][$model->gender_id] = $model;
             }
         }
-        return $cache[$this->id][$gender->id] ?? null;
+        return self::$festTitleGenderCache[$this->id][$gender->id] ?? null;
     }
 
     /**

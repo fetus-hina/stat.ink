@@ -74,6 +74,8 @@ final class ApidocController extends Controller
         'zh-hant' => 'zh-TW',
     ];
 
+    private ?string $flagIconCssVersion = null;
+
     public function actionCreate(): int
     {
         $successful = true;
@@ -321,13 +323,13 @@ final class ApidocController extends Controller
 
     private function getFlagIconUrl(string $cc): string
     {
-        /** @var string|false $flagIconCssVersion */
-        static $flagIconCssVersion = false;
-        if ($flagIconCssVersion === false) {
-            if (!$flagIconCssVersion = $this->getFlagIconCssVersion()) {
+        if ($this->flagIconCssVersion === null) {
+            if (!$version = $this->getFlagIconCssVersion()) {
                 throw new Exception('Could not detect the version of flag-icons');
             }
+            $this->flagIconCssVersion = $version;
         }
+        $flagIconCssVersion = $this->flagIconCssVersion;
 
         return preg_replace_callback(
             '/\{\w+\}/',

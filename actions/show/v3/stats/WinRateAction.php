@@ -32,6 +32,11 @@ final class WinRateAction extends Action
     public ?User $user = null;
 
     /**
+     * @var int[]|null
+     */
+    private static ?array $nawabariRuleIds = null;
+
+    /**
      * @inheritdoc
      * @return void
      */
@@ -165,20 +170,12 @@ final class WinRateAction extends Action
      */
     private static function getNawabariRuleIdList(): array
     {
-        /**
-         * @var int[]|null $ret
-         */
-        static $ret = null;
-        if ($ret === null) {
-            $ret = ArrayHelper::getColumn(
-                Rule3::find()
-                    ->innerJoinWith(['group'], false)
-                    ->andWhere(['{{%rule_group3}}.[[key]]' => 'nawabari'])
-                    ->all(),
-                static fn (Rule3 $model): int => (int)$model->id,
-            );
-        }
-
-        return $ret;
+        return self::$nawabariRuleIds ??= ArrayHelper::getColumn(
+            Rule3::find()
+                ->innerJoinWith(['group'], false)
+                ->andWhere(['{{%rule_group3}}.[[key]]' => 'nawabari'])
+                ->all(),
+            static fn (Rule3 $model): int => (int)$model->id,
+        );
     }
 }

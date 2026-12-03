@@ -36,13 +36,17 @@ use const SORT_STRING;
 
 trait ModelUtilTrait
 {
+    /**
+     * @var list<array{start: int|false, end: int|false, name: string}>|null
+     */
+    private static ?array $seasons = null;
+
     private static function season(Battle3|Salmon3 $battle): string
     {
-        /** @var list<array{start: int|false, end: int|false, name: string}> $seasons */
-        static $seasons = [];
-        if (!$seasons) {
+        if (self::$seasons === null) {
+            self::$seasons = [];
             foreach (Season3::find()->orderBY(['start_at' => SORT_ASC])->all() as $model) {
-                $seasons[] = [
+                self::$seasons[] = [
                     'start' => strtotime($model->start_at),
                     'end' => strtotime($model->end_at),
                     'name' => $model->name,
@@ -51,7 +55,7 @@ trait ModelUtilTrait
         }
 
         $t = strtotime($battle->start_at ?? '');
-        foreach ($seasons as $season) {
+        foreach (self::$seasons as $season) {
             if ($season['start'] <= $t && $t < $season['end']) {
                 return $season['name'];
             }
