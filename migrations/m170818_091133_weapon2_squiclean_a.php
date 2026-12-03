@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m170818_091133_weapon2_squiclean_a extends Migration
+final class m170818_091133_weapon2_squiclean_a extends Migration
 {
     use WeaponMigration;
 

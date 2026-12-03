@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m190210_140247_south_american_countries extends Migration
+final class m190210_140247_south_american_countries extends Migration
 {
     public function safeUp()
     {

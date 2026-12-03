@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190626_180253_iidabomb extends Migration
+final class m190626_180253_iidabomb extends Migration
 {
     public function safeUp()
     {

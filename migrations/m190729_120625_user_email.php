@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Expression;
 
-class m190729_120625_user_email extends Migration
+final class m190729_120625_user_email extends Migration
 {
     public function safeUp()
     {

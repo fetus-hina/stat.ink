@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use app\components\db\SalmonWeaponMigration;
 
-class m181103_124811_salmon_scope extends Migration
+final class m181103_124811_salmon_scope extends Migration
 {
     use SalmonWeaponMigration;
 

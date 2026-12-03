@@ -7,7 +7,7 @@ namespace tests\i18n;
 use Codeception\Test\Unit;
 use app\components\i18n\TranslationKeyChecker;
 
-class TranslationKeyCheckerTest extends Unit
+final class TranslationKeyCheckerTest extends Unit
 {
     private const array CATALOGS = [
         'app' => ['Hello' => 'こんにちは', 'Untranslated' => ''],

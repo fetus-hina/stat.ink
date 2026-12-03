@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m170728_091805_weapon_category2_maneuver extends Migration
+final class m170728_091805_weapon_category2_maneuver extends Migration
 {
     public function safeUp()
     {

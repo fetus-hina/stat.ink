@@ -14,7 +14,7 @@ use function array_values;
 use const SORT_FLAG_CASE;
 use const SORT_STRING;
 
-class ArrayHelperSortTest extends Unit
+final class ArrayHelperSortTest extends Unit
 {
     public function testSortUsesTheCallbackAndReturnsAList(): void
     {

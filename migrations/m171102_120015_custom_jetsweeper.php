@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m171102_120015_custom_jetsweeper extends Migration
+final class m171102_120015_custom_jetsweeper extends Migration
 {
     use WeaponMigration;
 

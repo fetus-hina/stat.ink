@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160119_132855_fix_cause_of_d extends Migration
+final class m160119_132855_fix_cause_of_d extends Migration
 {
     public function safeUp()
     {

@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170810_035817_add_ua_attrs extends Migration
+final class m170810_035817_add_ua_attrs extends Migration
 {
     public function safeUp()
     {

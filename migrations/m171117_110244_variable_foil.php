@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m171117_110244_variable_foil extends Migration
+final class m171117_110244_variable_foil extends Migration
 {
     use WeaponMigration;
 

@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m171219_120310_battle2_splatfest extends Migration
+final class m171219_120310_battle2_splatfest extends Migration
 {
     public function up()
     {

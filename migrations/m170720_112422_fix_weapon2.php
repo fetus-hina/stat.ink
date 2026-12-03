@@ -9,7 +9,7 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m170720_112422_fix_weapon2 extends Migration
+final class m170720_112422_fix_weapon2 extends Migration
 {
     public function safeUp()
     {

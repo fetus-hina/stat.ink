@@ -8,7 +8,7 @@
 use app\models\AgentGroup;
 use yii\db\Migration;
 
-class m160802_183350_ua_combine_data extends Migration
+final class m160802_183350_ua_combine_data extends Migration
 {
     public function safeUp()
     {

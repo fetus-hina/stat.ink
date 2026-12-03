@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m191216_105410_add_disconnect_to_battle2 extends Migration
+final class m191216_105410_add_disconnect_to_battle2 extends Migration
 {
     public function safeUp()
     {

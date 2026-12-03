@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m151227_125706_gear_configuration extends Migration
+final class m151227_125706_gear_configuration extends Migration
 {
     public function up()
     {

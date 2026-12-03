@@ -8,7 +8,7 @@
 use app\models\Map;
 use yii\db\Migration;
 
-class m151203_080433_splapi_map extends Migration
+final class m151203_080433_splapi_map extends Migration
 {
     public function up()
     {

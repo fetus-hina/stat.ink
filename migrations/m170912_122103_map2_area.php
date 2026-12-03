@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170912_122103_map2_area extends Migration
+final class m170912_122103_map2_area extends Migration
 {
     public function safeUp()
     {

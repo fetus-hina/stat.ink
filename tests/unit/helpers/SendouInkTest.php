@@ -11,7 +11,7 @@ use app\models\Weapon3Alias;
 
 use function array_map;
 
-class SendouInkTest extends Unit
+final class SendouInkTest extends Unit
 {
     private const array CODES = [
         'ink_saver_main' => 'ISM',

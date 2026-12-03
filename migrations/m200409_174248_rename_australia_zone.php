@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m200409_174248_rename_australia_zone extends Migration
+final class m200409_174248_rename_australia_zone extends Migration
 {
     public function safeUp()
     {

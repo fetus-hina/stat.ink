@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m181105_075126_kensa_201811 extends Migration
+final class m181105_075126_kensa_201811 extends Migration
 {
     use WeaponMigration;
 

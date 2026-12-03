@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m180201_055743_arowana_mall extends Migration
+final class m180201_055743_arowana_mall extends Migration
 {
     public function safeUp()
     {

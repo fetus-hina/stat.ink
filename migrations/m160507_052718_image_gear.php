@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160507_052718_image_gear extends Migration
+final class m160507_052718_image_gear extends Migration
 {
     public function safeUp()
     {

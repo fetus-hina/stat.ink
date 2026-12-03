@@ -11,7 +11,7 @@ use app\components\helpers\DateTimeHelper;
 use function microtime;
 use function time;
 
-class DateTimeHelperTest extends Unit
+final class DateTimeHelperTest extends Unit
 {
     /**
      * @var array<string, mixed>

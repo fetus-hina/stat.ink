@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m220805_012235_korean extends Migration
+final class m220805_012235_korean extends Migration
 {
     /**
      * @inheritdoc

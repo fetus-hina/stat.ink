@@ -10,7 +10,7 @@ use yii\db\Expression;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m170328_133655_weapon2 extends Migration
+final class m170328_133655_weapon2 extends Migration
 {
     public function up()
     {

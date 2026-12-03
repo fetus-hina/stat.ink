@@ -14,7 +14,7 @@ use function json_encode;
 
 use const SORT_REGULAR;
 
-class TypicalGearConfiguration3Test extends Unit
+final class TypicalGearConfiguration3Test extends Unit
 {
     /**
      * Abilities in rank order. Value is the gear type for primary-only abilities.

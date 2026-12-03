@@ -15,7 +15,7 @@ use function random_bytes;
 /**
  * Uses the database; the Yii2 module rolls back each test
  */
-class PasskeyChallengeTest extends Unit
+final class PasskeyChallengeTest extends Unit
 {
     public function testTakeReturnsTheIssuedChallengeOnce(): void
     {

@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m151217_071742_map_release_data extends Migration
+final class m151217_071742_map_release_data extends Migration
 {
     public function safeUp()
     {

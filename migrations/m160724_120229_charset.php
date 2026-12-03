@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160724_120229_charset extends Migration
+final class m160724_120229_charset extends Migration
 {
     public function up()
     {

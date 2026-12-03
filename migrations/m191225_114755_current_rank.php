@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m191225_114755_current_rank extends Migration
+final class m191225_114755_current_rank extends Migration
 {
     public function safeUp()
     {

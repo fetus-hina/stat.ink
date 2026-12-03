@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190819_171707_stat_weapon2_kd_win_rate extends Migration
+final class m190819_171707_stat_weapon2_kd_win_rate extends Migration
 {
     public function safeUp()
     {

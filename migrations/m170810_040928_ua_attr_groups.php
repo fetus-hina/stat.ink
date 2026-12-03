@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m170810_040928_ua_attr_groups extends Migration
+final class m170810_040928_ua_attr_groups extends Migration
 {
     public function safeUp()
     {

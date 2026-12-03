@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170914_062734_weapon2_splatnet extends Migration
+final class m170914_062734_weapon2_splatnet extends Migration
 {
     public function safeUp()
     {

@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160115_130125_knockout extends Migration
+final class m160115_130125_knockout extends Migration
 {
     public function up()
     {

@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m171104_184800_gear2_splatnet extends Migration
+final class m171104_184800_gear2_splatnet extends Migration
 {
     public function up()
     {

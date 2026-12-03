@@ -11,7 +11,7 @@ use app\components\db\Migration;
 use yii\db\Expression;
 use yii\db\Query;
 
-class m200408_130229_hawaii extends Migration
+final class m200408_130229_hawaii extends Migration
 {
     public function safeUp()
     {

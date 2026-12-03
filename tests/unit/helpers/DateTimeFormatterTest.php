@@ -8,7 +8,7 @@ use Codeception\Test\Unit;
 use DateTimeZone;
 use app\components\helpers\DateTimeFormatter;
 
-class DateTimeFormatterTest extends Unit
+final class DateTimeFormatterTest extends Unit
 {
     public function testIntegerUnixtimeUsesSecondPrecisionUtc(): void
     {

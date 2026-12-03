@@ -8,7 +8,7 @@ use Codeception\Test\Unit;
 use app\models\api\v3\postBattle\TypeHelperTrait;
 use stdClass;
 
-class TypeHelperTraitAttributesTest extends Unit
+final class TypeHelperTraitAttributesTest extends Unit
 {
     /**
      * @return array<string, mixed>

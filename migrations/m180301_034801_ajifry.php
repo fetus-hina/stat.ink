@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m180301_034801_ajifry extends Migration
+final class m180301_034801_ajifry extends Migration
 {
     public function safeUp()
     {

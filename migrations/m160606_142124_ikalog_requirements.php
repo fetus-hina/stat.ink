@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160606_142124_ikalog_requirements extends Migration
+final class m160606_142124_ikalog_requirements extends Migration
 {
     public function up()
     {

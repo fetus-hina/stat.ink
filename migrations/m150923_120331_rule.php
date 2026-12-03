@@ -8,7 +8,7 @@
 use app\models\GameMode;
 use yii\db\Migration;
 
-class m150923_120331_rule extends Migration
+final class m150923_120331_rule extends Migration
 {
     public function up()
     {

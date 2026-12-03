@@ -8,7 +8,7 @@ use Codeception\Test\Unit;
 use Override;
 use app\components\helpers\IPHelper;
 
-class IPHelperTest extends Unit
+final class IPHelperTest extends Unit
 {
     /**
      * @var array<string, mixed>

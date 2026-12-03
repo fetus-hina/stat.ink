@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m161110_120346_user_icon extends Migration
+final class m161110_120346_user_icon extends Migration
 {
     public function up()
     {

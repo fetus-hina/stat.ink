@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170906_154159_playerid_map extends Migration
+final class m170906_154159_playerid_map extends Migration
 {
     public function up()
     {

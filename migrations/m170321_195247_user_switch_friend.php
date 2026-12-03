@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m170321_195247_user_switch_friend extends Migration
+final class m170321_195247_user_switch_friend extends Migration
 {
     public function up()
     {

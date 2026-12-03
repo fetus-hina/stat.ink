@@ -8,7 +8,7 @@
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m180722_161858_corocoro_gears extends Migration
+final class m180722_161858_corocoro_gears extends Migration
 {
     use GearMigration;
 

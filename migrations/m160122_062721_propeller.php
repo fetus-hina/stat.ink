@@ -8,7 +8,7 @@
 use app\models\DeathReasonType;
 use yii\db\Migration;
 
-class m160122_062721_propeller extends Migration
+final class m160122_062721_propeller extends Migration
 {
     public function safeUp()
     {

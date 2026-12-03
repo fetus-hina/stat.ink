@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190502_085334_remove_di_from_language extends Migration
+final class m190502_085334_remove_di_from_language extends Migration
 {
     public function safeUp()
     {

@@ -8,7 +8,7 @@
 use app\models\Rule;
 use yii\db\Migration;
 
-class m151203_101156_splapi_rule extends Migration
+final class m151203_101156_splapi_rule extends Migration
 {
     public function up()
     {

@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m150923_125000_rank extends Migration
+final class m150923_125000_rank extends Migration
 {
     public function up()
     {

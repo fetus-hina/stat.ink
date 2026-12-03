@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m200405_202903_mongolia extends Migration
+final class m200405_202903_mongolia extends Migration
 {
     public function safeUp()
     {

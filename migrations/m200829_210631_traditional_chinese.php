@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m200829_210631_traditional_chinese extends Migration
+final class m200829_210631_traditional_chinese extends Migration
 {
     public function safeUp()
     {

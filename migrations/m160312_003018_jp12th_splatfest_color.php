@@ -8,7 +8,7 @@
 use app\models\Splatfest;
 use yii\db\Migration;
 
-class m160312_003018_jp12th_splatfest_color extends Migration
+final class m160312_003018_jp12th_splatfest_color extends Migration
 {
     public function safeUp()
     {

@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170801_110726_fix_dualsweeper extends Migration
+final class m170801_110726_fix_dualsweeper extends Migration
 {
     public function safeUp()
     {

@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m171122_075038_asari extends Migration
+final class m171122_075038_asari extends Migration
 {
     public function up()
     {

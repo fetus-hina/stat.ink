@@ -8,7 +8,7 @@
 use app\models\Region;
 use yii\db\Migration;
 
-class m151219_093250_splatfest extends Migration
+final class m151219_093250_splatfest extends Migration
 {
     public function up()
     {

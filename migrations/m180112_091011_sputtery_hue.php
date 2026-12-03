@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m180112_091011_sputtery_hue extends Migration
+final class m180112_091011_sputtery_hue extends Migration
 {
     use WeaponMigration;
 

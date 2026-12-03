@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181126_131112_new_abilities extends Migration
+final class m181126_131112_new_abilities extends Migration
 {
     public function up()
     {

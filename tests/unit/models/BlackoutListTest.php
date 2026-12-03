@@ -10,7 +10,7 @@ use function count;
 use function is_array;
 use function range;
 
-class BlackoutListTest extends Unit
+final class BlackoutListTest extends Unit
 {
     public function testNoBlackout()
     {

@@ -10,7 +10,7 @@ use app\models\Gear2;
 use yii\db\Expression;
 use yii\helpers\Json;
 
-class m171215_094104_gear2 extends Migration
+final class m171215_094104_gear2 extends Migration
 {
     public function safeUp()
     {

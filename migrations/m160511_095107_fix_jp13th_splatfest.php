@@ -8,7 +8,7 @@
 use app\models\Region;
 use yii\db\Migration;
 
-class m160511_095107_fix_jp13th_splatfest extends Migration
+final class m160511_095107_fix_jp13th_splatfest extends Migration
 {
     public function safeUp()
     {

@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m180101_093333_hokusai_hue extends Migration
+final class m180101_093333_hokusai_hue extends Migration
 {
     use WeaponMigration;
 

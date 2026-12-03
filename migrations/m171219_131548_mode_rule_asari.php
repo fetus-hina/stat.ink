@@ -9,7 +9,7 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m171219_131548_mode_rule_asari extends Migration
+final class m171219_131548_mode_rule_asari extends Migration
 {
     public function safeUp()
     {

@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170801_111420_fix_maneuver_collabo extends Migration
+final class m170801_111420_fix_maneuver_collabo extends Migration
 {
     public function safeUp()
     {

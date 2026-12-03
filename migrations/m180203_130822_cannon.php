@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m180203_130822_cannon extends Migration
+final class m180203_130822_cannon extends Migration
 {
     public function safeUp()
     {

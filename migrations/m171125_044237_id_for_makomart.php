@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m171125_044237_id_for_makomart extends Migration
+final class m171125_044237_id_for_makomart extends Migration
 {
     public function safeUp()
     {

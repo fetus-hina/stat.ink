@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m151203_084007_period_map extends Migration
+final class m151203_084007_period_map extends Migration
 {
     public function up()
     {

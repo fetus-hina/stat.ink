@@ -9,7 +9,7 @@ use app\models\Charset;
 use app\models\Language;
 use yii\db\Migration;
 
-class m160725_063530_utf16le extends Migration
+final class m160725_063530_utf16le extends Migration
 {
     public function safeUp()
     {

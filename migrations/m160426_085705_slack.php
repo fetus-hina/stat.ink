@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160426_085705_slack extends Migration
+final class m160426_085705_slack extends Migration
 {
     public function up()
     {

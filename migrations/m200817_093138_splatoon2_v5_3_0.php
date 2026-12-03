@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use app\components\db\VersionMigration;
 
-class m200817_093138_splatoon2_v5_3_0 extends Migration
+final class m200817_093138_splatoon2_v5_3_0 extends Migration
 {
     use VersionMigration;
 

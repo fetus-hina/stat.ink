@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170720_202004_weapon2_key extends Migration
+final class m170720_202004_weapon2_key extends Migration
 {
     public function up()
     {

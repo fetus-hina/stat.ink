@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170417_070342_ostatus_rsa extends Migration
+final class m170417_070342_ostatus_rsa extends Migration
 {
     public function up()
     {

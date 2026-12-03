@@ -11,7 +11,7 @@ use app\models\SlackAddForm;
 
 use function array_merge;
 
-class SlackAddFormTest extends Unit
+final class SlackAddFormTest extends Unit
 {
     /**
      * @dataProvider webhookUrlData

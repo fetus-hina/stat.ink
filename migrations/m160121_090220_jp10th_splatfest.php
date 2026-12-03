@@ -10,7 +10,7 @@ use app\models\Splatfest;
 use app\models\SplatfestTeam;
 use yii\db\Migration;
 
-class m160121_090220_jp10th_splatfest extends Migration
+final class m160121_090220_jp10th_splatfest extends Migration
 {
     public function safeUp()
     {

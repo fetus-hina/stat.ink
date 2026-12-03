@@ -16,7 +16,7 @@ use function sys_get_temp_dir;
 use function tempnam;
 use function unserialize;
 
-class ResourceTest extends Unit
+final class ResourceTest extends Unit
 {
     public function testGetReturnsTheValue(): void
     {

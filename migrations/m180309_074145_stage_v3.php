@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m180309_074145_stage_v3 extends Migration
+final class m180309_074145_stage_v3 extends Migration
 {
     public function safeUp()
     {

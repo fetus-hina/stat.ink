@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m170924_143044_type_reelgun extends Migration
+final class m170924_143044_type_reelgun extends Migration
 {
     public function up()
     {

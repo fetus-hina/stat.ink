@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160121_084338_anchovy extends Migration
+final class m160121_084338_anchovy extends Migration
 {
     public function safeUp()
     {

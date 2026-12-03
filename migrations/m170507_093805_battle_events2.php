@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170507_093805_battle_events2 extends Migration
+final class m170507_093805_battle_events2 extends Migration
 {
     public function up()
     {

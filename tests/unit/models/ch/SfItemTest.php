@@ -10,7 +10,7 @@ use app\models\ch\SfItem;
 use function base64_encode;
 use function random_bytes;
 
-class SfItemTest extends Unit
+final class SfItemTest extends Unit
 {
     public function testInteger()
     {

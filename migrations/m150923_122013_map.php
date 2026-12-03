@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m150923_122013_map extends Migration
+final class m150923_122013_map extends Migration
 {
     public function up()
     {

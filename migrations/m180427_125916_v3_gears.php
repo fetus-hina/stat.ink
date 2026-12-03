@@ -11,7 +11,7 @@ use app\models\Ability2;
 use app\models\Brand2;
 use yii\helpers\ArrayHelper;
 
-class m180427_125916_v3_gears extends Migration
+final class m180427_125916_v3_gears extends Migration
 {
     use GearMigration;
 

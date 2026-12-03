@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m171104_190602_gear2_splatnet extends Migration
+final class m171104_190602_gear2_splatnet extends Migration
 {
     public function safeUp()
     {

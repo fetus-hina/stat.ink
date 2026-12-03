@@ -9,7 +9,7 @@ use app\components\db\Migration;
 use app\components\helpers\Battle as BattleHelper;
 use yii\db\Query;
 
-class m171108_185946_v1_4_2 extends Migration
+final class m171108_185946_v1_4_2 extends Migration
 {
     public function safeUp()
     {

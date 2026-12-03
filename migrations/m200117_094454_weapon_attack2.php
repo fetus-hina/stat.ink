@@ -11,7 +11,7 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m200117_094454_weapon_attack2 extends Migration
+final class m200117_094454_weapon_attack2 extends Migration
 {
     public function safeUp()
     {

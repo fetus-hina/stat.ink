@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m150930_123505_timezone extends Migration
+final class m150930_123505_timezone extends Migration
 {
     public function up()
     {

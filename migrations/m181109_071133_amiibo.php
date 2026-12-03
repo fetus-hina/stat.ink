@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m181109_071133_amiibo extends Migration
+final class m181109_071133_amiibo extends Migration
 {
     use GearMigration;
 

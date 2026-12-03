@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190623_162603_battle_created_at_index extends Migration
+final class m190623_162603_battle_created_at_index extends Migration
 {
     public function safeUp()
     {

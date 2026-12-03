@@ -11,7 +11,7 @@ use app\models\Subweapon;
 use app\models\WeaponType;
 use yii\db\Migration;
 
-class m151029_085422_weapon extends Migration
+final class m151029_085422_weapon extends Migration
 {
     public function safeUp()
     {

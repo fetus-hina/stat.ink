@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m180223_112003_nova_neo extends Migration
+final class m180223_112003_nova_neo extends Migration
 {
     use WeaponMigration;
 

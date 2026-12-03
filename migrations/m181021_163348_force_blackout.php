@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181021_163348_force_blackout extends Migration
+final class m181021_163348_force_blackout extends Migration
 {
     public function up()
     {

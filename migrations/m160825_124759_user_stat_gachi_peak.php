@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160825_124759_user_stat_gachi_peak extends Migration
+final class m160825_124759_user_stat_gachi_peak extends Migration
 {
     public function up()
     {

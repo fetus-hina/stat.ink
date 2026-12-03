@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\VersionMigration;
 
-class m180119_072140_v2_2_1 extends Migration
+final class m180119_072140_v2_2_1 extends Migration
 {
     use VersionMigration;
 

@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m180403_130748_salmon_schedule extends Migration
+final class m180403_130748_salmon_schedule extends Migration
 {
     public function up()
     {

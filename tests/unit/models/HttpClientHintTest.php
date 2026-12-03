@@ -11,7 +11,7 @@ use app\models\ch\SfItem;
 use app\models\ch\SfList;
 use yii\web\HeaderCollection;
 
-class HttpClientHintTest extends Unit
+final class HttpClientHintTest extends Unit
 {
     public function testCreateFromHeaders()
     {

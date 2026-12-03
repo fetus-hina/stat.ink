@@ -9,7 +9,7 @@ use app\models\Charset;
 use app\models\Language;
 use yii\db\Migration;
 
-class m160724_123800_lang_charset_data extends Migration
+final class m160724_123800_lang_charset_data extends Migration
 {
     public function safeUp()
     {

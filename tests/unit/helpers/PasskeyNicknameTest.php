@@ -12,7 +12,7 @@ use app\components\helpers\PasskeyNickname;
 use function mb_strlen;
 use function str_repeat;
 
-class PasskeyNicknameTest extends Unit
+final class PasskeyNicknameTest extends Unit
 {
     /**
      * @dataProvider isKnownAaguidDataProvider

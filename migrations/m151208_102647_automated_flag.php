@@ -8,7 +8,7 @@
 use yii\db\Migration;
 use yii\db\Query;
 
-class m151208_102647_automated_flag extends Migration
+final class m151208_102647_automated_flag extends Migration
 {
     public function up()
     {

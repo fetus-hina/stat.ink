@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m150928_133252_agent extends Migration
+final class m150928_133252_agent extends Migration
 {
     public function up()
     {

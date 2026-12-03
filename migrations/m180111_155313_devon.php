@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m180111_155313_devon extends Migration
+final class m180111_155313_devon extends Migration
 {
     public function safeUp()
     {

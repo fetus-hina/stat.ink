@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m190211_165543_mx_timezones extends Migration
+final class m190211_165543_mx_timezones extends Migration
 {
     public function safeUp()
     {

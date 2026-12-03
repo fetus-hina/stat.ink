@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190210_135940_fix_timezone_label extends Migration
+final class m190210_135940_fix_timezone_label extends Migration
 {
     public function safeUp()
     {

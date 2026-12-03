@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\AutoKey;
 use app\components\db\Migration;
 
-class m200107_074759_main_power_up extends Migration
+final class m200107_074759_main_power_up extends Migration
 {
     use AutoKey;
 

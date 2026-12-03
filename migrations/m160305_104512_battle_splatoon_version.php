@@ -8,7 +8,7 @@
 use app\models\SplatoonVersion;
 use yii\db\Migration;
 
-class m160305_104512_battle_splatoon_version extends Migration
+final class m160305_104512_battle_splatoon_version extends Migration
 {
     public function safeUp()
     {

@@ -10,7 +10,7 @@ use app\models\User;
 
 use function array_values;
 
-class BlackoutTest extends Unit
+final class BlackoutTest extends Unit
 {
     public function testFalsyMyPositionReturnsEmpty(): void
     {

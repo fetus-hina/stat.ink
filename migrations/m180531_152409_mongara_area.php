@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m180531_152409_mongara_area extends Migration
+final class m180531_152409_mongara_area extends Migration
 {
     public function safeUp()
     {

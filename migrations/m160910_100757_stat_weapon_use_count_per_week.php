@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160910_100757_stat_weapon_use_count_per_week extends Migration
+final class m160910_100757_stat_weapon_use_count_per_week extends Migration
 {
     public function up()
     {

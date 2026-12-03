@@ -8,7 +8,7 @@
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m180616_120011_oldtimyclothes extends Migration
+final class m180616_120011_oldtimyclothes extends Migration
 {
     use GearMigration;
 

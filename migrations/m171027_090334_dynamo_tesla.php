@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m171027_090334_dynamo_tesla extends Migration
+final class m171027_090334_dynamo_tesla extends Migration
 {
     use WeaponMigration;
 

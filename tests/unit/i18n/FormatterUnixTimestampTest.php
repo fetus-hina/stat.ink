@@ -9,7 +9,7 @@ use DateTimeImmutable;
 use InvalidArgumentException;
 use app\components\i18n\Formatter;
 
-class FormatterUnixTimestampTest extends Unit
+final class FormatterUnixTimestampTest extends Unit
 {
     private function createFormatter(): Formatter
     {

@@ -10,7 +10,7 @@ use yii\db\Query;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 
-class m171201_164553_gear_v2 extends Migration
+final class m171201_164553_gear_v2 extends Migration
 {
     public function safeUp()
     {

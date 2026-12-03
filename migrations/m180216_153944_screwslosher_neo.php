@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m180216_153944_screwslosher_neo extends Migration
+final class m180216_153944_screwslosher_neo extends Migration
 {
     use WeaponMigration;
 

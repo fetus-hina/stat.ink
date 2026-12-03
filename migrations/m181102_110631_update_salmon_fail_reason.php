@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181102_110631_update_salmon_fail_reason extends Migration
+final class m181102_110631_update_salmon_fail_reason extends Migration
 {
     public function safeUp()
     {

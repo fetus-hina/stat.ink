@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170930_050801_campingshelter_id extends Migration
+final class m170930_050801_campingshelter_id extends Migration
 {
     public function safeUp()
     {

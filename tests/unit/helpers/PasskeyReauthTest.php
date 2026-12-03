@@ -7,7 +7,7 @@ namespace tests\helpers;
 use Codeception\Test\Unit;
 use app\components\helpers\PasskeyReauth;
 
-class PasskeyReauthTest extends Unit
+final class PasskeyReauthTest extends Unit
 {
     private const int NOW = 1_800_000_000;
 

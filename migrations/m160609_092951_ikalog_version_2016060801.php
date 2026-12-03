@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160609_092951_ikalog_version_2016060801 extends Migration
+final class m160609_092951_ikalog_version_2016060801 extends Migration
 {
     public function safeUp()
     {

@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m190531_093931_friendship_bracelet extends Migration
+final class m190531_093931_friendship_bracelet extends Migration
 {
     use GearMigration;
 

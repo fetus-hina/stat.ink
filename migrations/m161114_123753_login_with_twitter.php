@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m161114_123753_login_with_twitter extends Migration
+final class m161114_123753_login_with_twitter extends Migration
 {
     public function up()
     {

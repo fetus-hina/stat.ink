@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181115_120729_reindex_battle2_userid extends Migration
+final class m181115_120729_reindex_battle2_userid extends Migration
 {
     public function up()
     {

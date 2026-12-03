@@ -8,7 +8,7 @@
 use app\models\RankGroup;
 use yii\db\Migration;
 
-class m160814_145853_rank_group_map extends Migration
+final class m160814_145853_rank_group_map extends Migration
 {
     public function up()
     {

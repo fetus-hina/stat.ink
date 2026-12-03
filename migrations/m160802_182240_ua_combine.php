@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160802_182240_ua_combine extends Migration
+final class m160802_182240_ua_combine extends Migration
 {
     public function up()
     {

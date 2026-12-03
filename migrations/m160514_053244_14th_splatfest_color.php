@@ -9,7 +9,7 @@ use app\models\Splatfest;
 use yii\db\Migration;
 use yii\helpers\ArrayHelper;
 
-class m160514_053244_14th_splatfest_color extends Migration
+final class m160514_053244_14th_splatfest_color extends Migration
 {
     public function safeUp()
     {

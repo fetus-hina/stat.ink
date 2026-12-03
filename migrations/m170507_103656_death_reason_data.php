@@ -9,7 +9,7 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m170507_103656_death_reason_data extends Migration
+final class m170507_103656_death_reason_data extends Migration
 {
     public function safeUp()
     {

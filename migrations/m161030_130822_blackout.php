@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m161030_130822_blackout extends Migration
+final class m161030_130822_blackout extends Migration
 {
     public function up()
     {

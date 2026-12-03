@@ -11,7 +11,7 @@ use yii\base\DynamicModel;
 
 use function var_export;
 
-class NotArrayValidatorTest extends Unit
+final class NotArrayValidatorTest extends Unit
 {
     private function validate(mixed $value): DynamicModel
     {

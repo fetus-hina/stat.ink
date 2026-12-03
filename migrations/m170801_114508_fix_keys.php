@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170801_114508_fix_keys extends Migration
+final class m170801_114508_fix_keys extends Migration
 {
     public function safeUp()
     {

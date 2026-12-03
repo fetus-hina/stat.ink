@@ -13,7 +13,7 @@ use yii\helpers\ArrayHelper;
 
 // ニューカレドニア（フランス領）の国旗が出ない (flag-icon に fc がない) ので、
 // フランスを登録の上、国をフランスに書き換える
-class m200409_172543_new_caledonia extends Migration
+final class m200409_172543_new_caledonia extends Migration
 {
     public function safeUp()
     {

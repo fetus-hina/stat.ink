@@ -11,7 +11,7 @@ use app\components\helpers\WebAuthnHelper;
 use function hex2bin;
 use function str_repeat;
 
-class WebAuthnHelperTest extends Unit
+final class WebAuthnHelperTest extends Unit
 {
     /**
      * @dataProvider binaryToUuidStringProvider

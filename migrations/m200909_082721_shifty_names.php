@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Expression;
 
-class m200909_082721_shifty_names extends Migration
+final class m200909_082721_shifty_names extends Migration
 {
     public function safeUp()
     {

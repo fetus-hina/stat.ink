@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m191112_153426_remove_duplicated_salmon_stats extends Migration
+final class m191112_153426_remove_duplicated_salmon_stats extends Migration
 {
     public function up()
     {

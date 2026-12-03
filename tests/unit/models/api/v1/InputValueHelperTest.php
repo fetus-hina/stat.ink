@@ -8,7 +8,7 @@ use Codeception\Test\Unit;
 use app\models\api\v1\InputValueHelper;
 use stdClass;
 
-class InputValueHelperTest extends Unit
+final class InputValueHelperTest extends Unit
 {
     public function testAttributesOfKeepsStringKeys(): void
     {

@@ -10,7 +10,7 @@ use app\models\Subweapon;
 use app\models\WeaponType;
 use yii\db\Migration;
 
-class m151002_070646_carbon_roller_deco extends Migration
+final class m151002_070646_carbon_roller_deco extends Migration
 {
     public function safeUp()
     {

@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m180920_175337_clout extends Migration
+final class m180920_175337_clout extends Migration
 {
     public function up()
     {

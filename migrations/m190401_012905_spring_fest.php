@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m190401_012905_spring_fest extends Migration
+final class m190401_012905_spring_fest extends Migration
 {
     use GearMigration;
 

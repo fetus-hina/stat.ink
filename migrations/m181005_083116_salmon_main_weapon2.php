@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181005_083116_salmon_main_weapon2 extends Migration
+final class m181005_083116_salmon_main_weapon2 extends Migration
 {
     public function up()
     {

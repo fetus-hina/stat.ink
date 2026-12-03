@@ -8,7 +8,7 @@
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m180713_193549_off_the_hook_gear extends Migration
+final class m180713_193549_off_the_hook_gear extends Migration
 {
     use GearMigration;
 

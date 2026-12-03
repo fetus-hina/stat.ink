@@ -9,7 +9,7 @@ use app\components\i18n\IcuMessageChecker;
 
 use function array_column;
 
-class IcuMessageCheckerTest extends Unit
+final class IcuMessageCheckerTest extends Unit
 {
     public function testValidTranslation(): void
     {

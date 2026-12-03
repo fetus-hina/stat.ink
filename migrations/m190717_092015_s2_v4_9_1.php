@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use app\components\db\VersionMigration;
 
-class m190717_092015_s2_v4_9_1 extends Migration
+final class m190717_092015_s2_v4_9_1 extends Migration
 {
     use VersionMigration;
 
