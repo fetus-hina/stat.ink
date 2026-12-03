@@ -27,7 +27,7 @@ return [
             ],
             'except' => array_merge(
                 array_map(
-                    fn (int $httpStatus): string => sprintf('%s:%03d', HttpException::class, $httpStatus),
+                    static fn (int $httpStatus): string => sprintf('%s:%03d', HttpException::class, $httpStatus),
                     [400, 401, 403, 404, 405, 410, 414],
                 ),
                 [
