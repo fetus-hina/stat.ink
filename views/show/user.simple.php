@@ -204,7 +204,7 @@ if ($battle &&
     </div>
     <div class="col-xs-12 col-sm-4 col-lg-3">
       <?= BattleFilterWidget::widget(['route' => 'show/user', 'screen_name' => $user->screen_name, 'filter' => $filter]) . "\n" ?>
-      <?= $this->render("//includes/user-miniinfo", ["user" => $user]) . "\n" ?>
+      <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
       <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>

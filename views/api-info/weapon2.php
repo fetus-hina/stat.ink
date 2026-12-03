@@ -155,9 +155,7 @@ $icon = Spl2WeaponAsset::register($this);
               : Html::tag('code', Html::encode((string)$weapon['splatnet'])),
             [
               'data' => [
-                'sort-value' => $weapon['splatnet'] === null
-                  ? PHP_INT_MAX
-                  : $weapon['splatnet'],
+                'sort-value' => $weapon['splatnet'] ?? PHP_INT_MAX,
               ],
               'class' => [
                 'text-right',

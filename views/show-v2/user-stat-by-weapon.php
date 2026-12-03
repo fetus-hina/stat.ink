@@ -257,7 +257,7 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
               }
               return [
                 'class' => 'text-right',
-                'data-sort-value' => ($value === null ? -1 : $value),
+                'data-sort-value' => ($value ?? -1),
               ];
             },
             'value' => static function (WeaponRow $row): string {

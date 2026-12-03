@@ -21,7 +21,7 @@ use yii\web\View;
 $icon = AppLinkAsset::register($this);
 $jp = static fn (): string => (string)FlagIcon::fg('jp');
 $eu = static fn (): string => (string)FlagIcon::fg('eu');
-$us = static fn (): string => (String)FlagIcon::fg('us');
+$us = static fn (): string => (string)FlagIcon::fg('us');
 
 $list = [
   [

@@ -73,7 +73,7 @@ return [
             'aria-valuemin' => null,
             'aria-valuenow' => null,
             'style' => [
-              'background-color' => "#ccc",
+              'background-color' => '#ccc',
               'width' => sprintf('%f%%', $err99ci * 2 * 100),
             ],
           ],

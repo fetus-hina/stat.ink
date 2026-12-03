@@ -50,7 +50,7 @@ BlackoutHintAsset::register($this);
   ]) . "\n" ?>
 </div>
 <?php $this->registerJs(sprintf(
-  "updateBlackOutHint(%s,%s);",
+  'updateBlackOutHint(%s,%s);',
   json_encode((string)$conf),
   json_encode('#' . $id),
 )) ?>

@@ -173,7 +173,7 @@ if ($user->twitter != '') {
           if ($model->period !== null && $lastPeriod !== $model->period) {
             $lastPeriod = $model->period;
             $fmt = Yii::$app->formatter;
-            list($from, $to) = BattleHelper::periodToRange2DT($model->period);
+            [$from, $to] = BattleHelper::periodToRange2DT($model->period);
             BattleListGroupHeaderAsset::register($this);
             return Html::tag('tr', Html::tag(
               'td',

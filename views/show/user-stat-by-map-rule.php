@@ -138,7 +138,7 @@ $this->registerCss(implode('', [
         'map' => false,
         'result' => false,
       ]) . "\n" ?>
-      <?= $this->render("//includes/user-miniinfo", ["user" => $user]) . "\n" ?>
+      <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
       <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>

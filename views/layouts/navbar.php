@@ -39,7 +39,7 @@ PaintballAsset::register($this);
               'toggle' => 'collapse',
               'target' => '#bs-example-navbar-collapse-1',
             ],
-            'aria-expanded' => "false",
+            'aria-expanded' => 'false',
           ],
         ) . "\n" ?>
         <?= Html::a(Html::encode(Yii::$app->name), '/', [

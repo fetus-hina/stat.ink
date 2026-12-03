@@ -125,7 +125,7 @@ $this->title = implode(' | ', [
         <?= Html::encode(Yii::t('app-battle', 'If you misuse this feature, you will be banned.')) ?>
       </li>
     </ul>
-    <?php $_ = ActiveForm::begin(['id' => "delete-form", 'action' => ['show/edit-battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id]]); echo "\n" ?>
+    <?php $_ = ActiveForm::begin(['id' => 'delete-form', 'action' => ['show/edit-battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id]]); echo "\n" ?>
       <?= Html::hiddenInput('_action', 'delete') . "\n" ?>
       <?= $_->field($delete, 'agree')
         ->label(Yii::t('app-battle', 'I agree. Delete this battle.'))

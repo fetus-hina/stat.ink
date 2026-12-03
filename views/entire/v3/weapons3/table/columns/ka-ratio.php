@@ -22,7 +22,7 @@ return [
     $kr = $ratio($model);
     return [
       'class' => 'text-right',
-      'data-sort-value' => $kr === null ? '0' : $kr,
+      'data-sort-value' => $kr ?? '0',
     ];
   },
   'format' => ['decimal', 3],

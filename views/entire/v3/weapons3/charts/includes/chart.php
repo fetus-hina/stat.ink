@@ -30,7 +30,7 @@ use yii\web\View;
 
 // Empty statement on purpose: without it, PHPStan attaches the @var block above
 // to the assignment to $data and the right-hand side cannot see $data and the others.
-;
+; // phpcs:ignore SlevomatCodingStandard.PHP.UselessSemicolon.UselessSemicolon
 
 $data = array_values(
   array_filter(

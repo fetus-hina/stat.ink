@@ -32,11 +32,11 @@ use yii\base\View;
         "    'area' => null,",
         "    'splatnet' => null,",
         "    'release_at' => 'YYYY-MM-01T00:00:00+00:00',",
-        "]);",
+        ']);',
     ]),
     'downCode' => implode("\n", [
         "\$this->delete('map2', [",
         "    'key' => '',",
-        "]);",
+        ']);',
     ]),
 ]) ?>
