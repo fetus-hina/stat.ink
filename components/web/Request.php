@@ -9,7 +9,9 @@ namespace app\components\web;
 
 use Override;
 use app\components\helpers\TypeHelper;
+use yii\base\Exception as YiiException;
 use yii\web\BadRequestHttpException;
+use yii\web\HttpException;
 use yii\web\Request as Base;
 use yii\web\UnsupportedMediaTypeHttpException;
 
@@ -31,15 +33,28 @@ class Request extends Base
             // the parser would call this method again from getBodyParams() without end.
             $contentType = explode(';', $this->getContentType(), 2)[0];
             if (
-                in_array($contentType, ['application/json', 'application/x-msgpack'], true) &&
+                in_array($contentType, ['application/json', 'application/msgpack', 'application/x-msgpack'], true) &&
                 isset($this->parsers[$contentType])
             ) {
-                $params = $this->getBodyParams();
+                try {
+                    $params = $this->getBodyParams();
+                } catch (YiiException $e) {
+                    // A broken body is reported where the action reads it. Throwing it here fails the
+                    // error page too, which also asks for the method. (The parsers throw HttpException,
+                    // which getBodyParams() does not declare.)
+                    if (!$e instanceof HttpException) {
+                        throw $e;
+                    }
+
+                    return parent::getMethod();
+                }
+
                 $override = is_object($params)
                     ? ($params->{$this->methodParam} ?? null)
                     : ($params[$this->methodParam] ?? null);
                 // An override other than a string (an array of JSON, for example) is ignored, and so is
-                // one to a read method as the parent does, which would skip the CSRF validation
+                // one to a read method as the parent does for the _method of a form, which would skip
+                // the CSRF validation
                 if (is_string($override)) {
                     $override = strtoupper($override);
                     if (!in_array($override, ['GET', 'HEAD', 'OPTIONS'], true)) {

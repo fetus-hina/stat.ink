@@ -14,6 +14,7 @@ use yii\base\Model;
 
 use function array_filter;
 use function array_map;
+use function array_values;
 
 final class AliasApiFormatter
 {
@@ -24,16 +25,16 @@ final class AliasApiFormatter
 
     /**
      * @param Model[] $models
-     * @return string[]
+     * @return list<string>
      */
     public static function allToJson(array $models, bool $fullTranslate = false): array
     {
-        return array_filter(
+        return array_values(array_filter(
             array_map(
                 fn (Model $model): ?string => self::toJson($model, $fullTranslate),
                 $models,
             ),
             fn (?string $v): bool => $v !== null,
-        );
+        ));
     }
 }
