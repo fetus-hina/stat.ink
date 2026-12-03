@@ -24,11 +24,11 @@ final class GroupStatsTest extends Unit
         $result = GroupStats::aggregate(
             [self::weapon('a', 'Shooter', count: 4, kills: 8, deaths: 4, specials: 2, wins: 2)],
             10,
-            fn (WeaponEntry $w): KeyName => $w->type,
+            static fn (WeaponEntry $w): KeyName => $w->type,
             [new KeyName('Shooter', 'Shooter'), new KeyName('Roller', 'Roller')],
         );
 
-        $this->assertSame(['Shooter', 'Roller'], array_map(fn (GroupStats $g): string => $g->key, $result));
+        $this->assertSame(['Shooter', 'Roller'], array_map(static fn (GroupStats $g): string => $g->key, $result));
 
         $empty = $result[1];
         $this->assertSame(0, $empty->count);
@@ -47,7 +47,7 @@ final class GroupStatsTest extends Unit
                 self::weapon('b', 'Shooter', count: 4, kills: 2, deaths: 8, specials: 4, wins: 1, avgKill: 9.0),
             ],
             20,
-            fn (WeaponEntry $w): KeyName => $w->type,
+            static fn (WeaponEntry $w): KeyName => $w->type,
         );
 
         $this->assertCount(1, $result);
@@ -78,7 +78,7 @@ final class GroupStatsTest extends Unit
                 self::weapon('b', 'Pacifist', count: 1, kills: 0, deaths: 0, specials: 0, wins: 0),
             ],
             2,
-            fn (WeaponEntry $w): KeyName => $w->type,
+            static fn (WeaponEntry $w): KeyName => $w->type,
         );
 
         $this->assertSame(99.99, $result[0]->kill_ratio);
@@ -91,7 +91,7 @@ final class GroupStatsTest extends Unit
         $result = GroupStats::aggregate(
             [self::weapon('a', 'Shooter', count: 4, kills: 8, deaths: 4, specials: 2, wins: 2)],
             0,
-            fn (WeaponEntry $w): KeyName => $w->type,
+            static fn (WeaponEntry $w): KeyName => $w->type,
         );
 
         $this->assertSame(4, $result[0]->count);
@@ -116,12 +116,12 @@ final class GroupStatsTest extends Unit
                 self::weapon('g', 'More players', count: 3, kills: 0, deaths: 2, specials: 0, wins: 0),
             ],
             20,
-            fn (WeaponEntry $w): KeyName => $w->type,
+            static fn (WeaponEntry $w): KeyName => $w->type,
         );
 
         $this->assertSame(
             ['More players', 'Higher wp', 'More kills', 'High deaths', 'Low deaths', 'Name 9', 'Name 10'],
-            array_map(fn (GroupStats $g): string => $g->name, $result),
+            array_map(static fn (GroupStats $g): string => $g->name, $result),
         );
     }
 

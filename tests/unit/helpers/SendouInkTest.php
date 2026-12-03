@@ -86,7 +86,7 @@ class SendouInkTest extends Unit
         $weapon = new Weapon3();
         $weapon->populateRelation(
             'weapon3Aliases',
-            array_map(fn (string $key): Weapon3Alias => new Weapon3Alias(['key' => $key]), $aliases),
+            array_map(static fn (string $key): Weapon3Alias => new Weapon3Alias(['key' => $key]), $aliases),
         );
 
         return $weapon;

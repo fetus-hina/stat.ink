@@ -17,7 +17,7 @@ class ArrayHelperSortTest extends Unit
     {
         $this->assertSame(
             [3, 2, 1],
-            ArrayHelper::sort(['a' => 1, 'b' => 3, 'c' => 2], fn (int $a, int $b): int => $b <=> $a),
+            ArrayHelper::sort(['a' => 1, 'b' => 3, 'c' => 2], static fn (int $a, int $b): int => $b <=> $a),
         );
     }
 
@@ -25,7 +25,7 @@ class ArrayHelperSortTest extends Unit
     {
         $this->assertSame(
             ['b' => 3, 'c' => 2, 'a' => 1],
-            ArrayHelper::asort(['a' => 1, 'b' => 3, 'c' => 2], fn (int $a, int $b): int => $b <=> $a),
+            ArrayHelper::asort(['a' => 1, 'b' => 3, 'c' => 2], static fn (int $a, int $b): int => $b <=> $a),
         );
     }
 

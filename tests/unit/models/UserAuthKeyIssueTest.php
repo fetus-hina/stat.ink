@@ -33,7 +33,7 @@ final class UserAuthKeyIssueTest extends Unit
 
     public function testReturnsTheSameKeyWithinTheInstance(): void
     {
-        $this->stubSave(fn (): bool => true);
+        $this->stubSave(static fn (): bool => true);
         $user = $this->createUser();
 
         $first = $user->getAuthKey();
@@ -45,7 +45,7 @@ final class UserAuthKeyIssueTest extends Unit
     public function testRetriesAfterFailure(): void
     {
         $results = [false, true];
-        $this->stubSave(function () use (&$results): bool {
+        $this->stubSave(static function () use (&$results): bool {
             return (bool)array_shift($results);
         });
         $user = $this->createUser();
@@ -58,7 +58,7 @@ final class UserAuthKeyIssueTest extends Unit
     public function testReturnsNullWhenDatabaseFails(): void
     {
         // Use a connection without a transaction; the test module wraps Yii::$app->db in one
-        $this->stubSave(fn (): bool => throw new DbException('connection lost'), new Connection());
+        $this->stubSave(static fn (): bool => throw new DbException('connection lost'), new Connection());
         $user = $this->createUser();
 
         $this->assertNull($user->getAuthKey());
@@ -66,7 +66,7 @@ final class UserAuthKeyIssueTest extends Unit
 
     public function testRethrowsDatabaseErrorInsideTransaction(): void
     {
-        $this->stubSave(fn (): bool => throw new DbException('connection lost'), Yii::$app->db);
+        $this->stubSave(static fn (): bool => throw new DbException('connection lost'), Yii::$app->db);
         $user = $this->createUser();
 
         $transaction = Yii::$app->db->beginTransaction();
@@ -80,7 +80,7 @@ final class UserAuthKeyIssueTest extends Unit
 
     public function testIssuedKeyIsNotSerialized(): void
     {
-        $this->stubSave(fn (): bool => true);
+        $this->stubSave(static fn (): bool => true);
         $user = $this->createUser();
 
         $key = $user->getAuthKey();
@@ -112,7 +112,7 @@ final class UserAuthKeyIssueTest extends Unit
                     public function save($runValidation = true, $attributeNames = null)
                     {
                         $this->auth_key_raw = 'raw-key-' . self::$counter++;
-                        return ($this->saveHandler ?? fn (): bool => false)();
+                        return ($this->saveHandler ?? static fn (): bool => false)();
                     }
 
                     #[Override]
