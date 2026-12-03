@@ -16,6 +16,7 @@ use Laminas\Feed\Writer\Version;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\FeedEntryContent;
 use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\User;
@@ -202,15 +203,18 @@ final class UserAction extends Action
                 ),
             );
             $entry->setTitle(
-                sprintf(
-                    '%s / %s / %s - %s (#%d)',
-                    $battle->rule ? Yii::t('app-rule', $battle->rule->name, [], $lang) : '???',
-                    $battle->map ? Yii::t('app-map', $battle->map->name, [], $lang) : '???',
-                    $battle->is_win !== null
-                        ? Yii::t('app-results', $battle->is_win ? 'Won' : 'Lost', [], $lang)
-                        : '???',
-                    $user->name,
-                    $battle->id,
+                FeedEntryContent::title(
+                    sprintf(
+                        '%s / %s / %s - %s (#%d)',
+                        $battle->rule ? Yii::t('app-rule', $battle->rule->name, [], $lang) : '???',
+                        $battle->map ? Yii::t('app-map', $battle->map->name, [], $lang) : '???',
+                        $battle->is_win !== null
+                            ? Yii::t('app-results', $battle->is_win ? 'Won' : 'Lost', [], $lang)
+                            : '???',
+                        $user->name,
+                        $battle->id,
+                    ),
+                    $feedType,
                 ),
             );
             $entry->setContent($this->makeEntryContent($battle, $lang));
@@ -229,6 +233,8 @@ final class UserAction extends Action
     protected function makeEntryContent(Battle $battle, string $lang): string
     {
         $html = '';
+        // The img tags are written by hand: Html::img() omits the slash of the void element, and
+        // the Atom renderer of laminas-feed loads the content as XML (unless ext-tidy is loaded)
         if ($battle->battleImageResult || $battle->battleImageJudge) {
             $html .= '<p>';
             if ($battle->battleImageResult) {
@@ -240,30 +246,30 @@ final class UserAction extends Action
             $html .= '</p>';
         }
         $dl = [];
-        $_ = function ($label, $value) use (&$dl) {
+        $addItem = static function (string $label, string $value) use (&$dl): void {
             $dl[] = Html::tag('dt', Html::encode($label));
             $dl[] = Html::tag('dd', Html::encode($value));
         };
-        $__ = function ($label, $value, $category) use ($_, $lang) {
-            $_(
+        $addTranslatedItem = static function (string $label, string $value, string $category) use ($addItem, $lang): void {
+            $addItem(
                 Yii::t('app', $label, [], $lang),
                 Yii::t($category, $value, [], $lang),
             );
         };
         if ($battle->lobby) {
-            $__('Lobby', $battle->lobby->name, 'app-rule');
+            $addTranslatedItem('Lobby', $battle->lobby->name, 'app-rule');
         }
         if ($battle->rule) {
-            $__('Mode', $battle->rule->name, 'app-rule');
+            $addTranslatedItem('Mode', $battle->rule->name, 'app-rule');
         }
         if ($battle->map) {
-            $__('Stage', $battle->map->name, 'app-map');
+            $addTranslatedItem('Stage', $battle->map->name, 'app-map');
         }
         if ($battle->weapon) {
-            $__('Weapon', $battle->weapon->name, 'app-weapon');
+            $addTranslatedItem('Weapon', $battle->weapon->name, 'app-weapon');
         }
         if ($battle->rank || $battle->rankAfter) {
-            $_(
+            $addItem(
                 Yii::t('app', 'Rank', [], $lang),
                 sprintf(
                     '%s → %s',
@@ -285,23 +291,25 @@ final class UserAction extends Action
             );
         }
         if ($battle->level) {
-            $_(Yii::t('app', 'Level', [], $lang), $battle->level);
+            $addItem(Yii::t('app', 'Level', [], $lang), (string)$battle->level);
         }
         if ($battle->is_win !== null) {
-            $_(
+            $addItem(
                 Yii::t('app-results', 'Result', [], $lang),
                 Yii::t('app-results', $battle->is_win ? 'WON' : 'LOST', [], $lang),
             );
             if ($battle->isGachi && $battle->is_knock_out !== null) {
-                $dl[] = '<dt>' . Yii::t('app-results', $battle->is_knock_out ? 'KNOCKOUT!' : 'TIME IS UP', [], $lang) . '</dt>';
+                $dl[] = Html::tag('dt', Html::encode(
+                    Yii::t('app-results', $battle->is_knock_out ? 'KNOCKOUT!' : 'TIME IS UP', [], $lang),
+                ));
             }
         }
         if ($battle->kill !== null && $battle->death !== null) {
-            $_(
+            $addItem(
                 Yii::t('app-results', 'Kills / Deaths', [], $lang),
                 sprintf('%d / %d', $battle->kill, $battle->death),
             );
-            $_(
+            $addItem(
                 Yii::t('app-results', 'Kill Ratio', [], $lang),
                 $battle->kill_ratio === null
                     ? Yii::t('app', 'N/A', [], $lang)
