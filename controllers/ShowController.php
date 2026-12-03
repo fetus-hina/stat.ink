@@ -52,7 +52,7 @@ class ShowController extends Controller
                 ],
                 'ruleConfig' => [
                     'class' => AccessRule::class,
-                    'matchCallback' => fn ($rule, $action) => $action->isEditable,
+                    'matchCallback' => static fn (AccessRule $rule, EditBattleAction $action): bool => $action->getIsEditable(),
                 ],
             ],
         ];

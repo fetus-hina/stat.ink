@@ -27,6 +27,7 @@ use function filter_var;
 use function is_array;
 use function is_int;
 use function is_scalar;
+use function is_string;
 use function preg_match;
 
 use const FILTER_VALIDATE_INT;
@@ -60,7 +61,8 @@ final class CorrectionBadgeAction extends Action
                 if (
                     is_int($v) &&
                     $v !== 0 &&
-                    preg_match('/^(?:rule|series|special|salmon)-/', (string)$k)
+                    is_string($k) &&
+                    preg_match('/^(?:rule|series|special|salmon)-/', $k)
                 ) {
                     $newData[$k] = $v;
                 }
