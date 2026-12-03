@@ -15,6 +15,8 @@ use function base64_decode;
 use function base64_encode;
 use function gzdecode;
 use function gzencode;
+use function is_string;
+use function str_starts_with;
 use function strlen;
 use function substr;
 
@@ -43,15 +45,16 @@ class CompressBehavior extends Behavior
     public function compress(): void
     {
         $attribute = $this->attribute;
-        if (substr($this->owner->$attribute, 0, 2) !== static::PREFIX_PLAIN) {
+        $plain = $this->owner->$attribute;
+        if (!is_string($plain) || !str_starts_with($plain, static::PREFIX_PLAIN)) {
             return;
         }
-        $gz = $this->compressGzip($this->owner->$attribute);
+        $gz = $this->compressGzip($plain);
         if ($gz === null) {
             // 圧縮失敗
             return;
         }
-        if (strlen($gz) >= strlen($this->owner->$attribute)) {
+        if (strlen($gz) >= strlen($plain)) {
             // 圧縮率悪い
             return;
         }
@@ -61,17 +64,14 @@ class CompressBehavior extends Behavior
     public function decompress(): void
     {
         $attribute = $this->attribute;
-        switch (substr($this->owner->$attribute, 0, 2)) {
-            case static::PREFIX_PLAIN:
-            default:
-                return;
+        $compressed = $this->owner->$attribute;
+        if (!is_string($compressed) || !str_starts_with($compressed, static::PREFIX_GZIP)) {
+            return;
+        }
 
-            case static::PREFIX_GZIP:
-                $value = $this->decompressGzip($this->owner->$attribute);
-                if ($value !== null) {
-                    $this->owner->$attribute = $value;
-                }
-                return;
+        $value = $this->decompressGzip($compressed);
+        if ($value !== null) {
+            $this->owner->$attribute = $value;
         }
     }
 

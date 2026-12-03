@@ -11,7 +11,6 @@ namespace app\models;
 
 use Throwable;
 use Yii;
-use yii\base\InvalidParamException;
 use yii\behaviors\AttributeTypecastBehavior;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -23,6 +22,7 @@ use function array_merge;
 use function is_array;
 use function is_object;
 use function is_string;
+use function json_validate;
 
 /**
  * This is the model class for table "battle2_splatnet".
@@ -100,14 +100,10 @@ class Battle2Splatnet extends ActiveRecord
             return;
         }
 
-        if (is_object($this->$attr)) {
-            return;
-        }
-
-        try {
-            Json::decode($this->$attr);
-        } catch (InvalidParamException $e) {
-            $this->addError($attr, Json::$jsonErrorMessages['JSON_ERROR_STATE_MISMATCH']);
+        // Only an object or a JSON string is valid (a number such as 123 is not the data of SplatNet)
+        $value = $this->$attr;
+        if (!is_object($value) && !(is_string($value) && json_validate($value))) {
+            $this->addError($attr, 'Invalid or malformed JSON');
         }
     }
 
