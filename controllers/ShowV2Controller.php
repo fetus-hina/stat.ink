@@ -50,7 +50,7 @@ class ShowV2Controller extends Controller
                 ],
                 'ruleConfig' => [
                     'class' => AccessRule::class,
-                    'matchCallback' => fn (AccessRule $rule, EditBattleAction $action): bool => (bool)$action->isEditable,
+                    'matchCallback' => static fn (AccessRule $rule, EditBattleAction $action): bool => (bool)$action->isEditable,
                 ],
             ],
         ];
