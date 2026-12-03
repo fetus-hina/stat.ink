@@ -148,9 +148,8 @@ class OpenApiSpec extends Component
 
     public function registerSchema(string $className): void
     {
-        $depends = $className::openApiDepends();
-        foreach ($depends as $depClass) {
-            $this->registerSchema($depClass);
+        foreach (TypeHelper::array($className::openApiDepends()) as $depClass) {
+            $this->registerSchema(TypeHelper::string($depClass));
         }
 
         if (!in_array($className, $this->schemas, true)) {

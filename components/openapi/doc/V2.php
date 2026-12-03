@@ -55,6 +55,13 @@ class V2 extends Base
 {
     use OpenApiUtil;
 
+    /**
+     * The standard languages in the order of the codes, which make the name columns of the CSV
+     *
+     * @var list<Language>|null
+     */
+    private ?array $standardLanguages = null;
+
     public function getTitle(): string
     {
         return Yii::t('app-apidoc2', 'stat.ink API for Splatoon 2');
@@ -280,12 +287,8 @@ class V2 extends Base
                                                 ['nullable' => true],
                                             ),
                                         ], (function (): array {
-                                            $langs = Language::find()
-                                                ->standard()
-                                                ->orderBy(['lang' => SORT_ASC])
-                                                ->all();
                                             $ret = [];
-                                            foreach ($langs as $lang) {
+                                            foreach ($this->standardLanguages() as $lang) {
                                                 $ret['[' . $lang->lang . ']'] = [
                                                     'type' => 'string',
                                                     'description' => $lang->name,
@@ -297,13 +300,6 @@ class V2 extends Base
                                 ],
                                 'example' => implode("\n", array_map(
                                     function (Gear2 $gear): string {
-                                        static $langs = null;
-                                        if ($langs === null) {
-                                            $langs = Language::find()
-                                                ->standard()
-                                                ->orderBy(['lang' => SORT_ASC])
-                                                ->all();
-                                        }
                                         $row = [
                                             (string)$gear->type->key,
                                             (string)$gear->brand->key,
@@ -311,7 +307,7 @@ class V2 extends Base
                                             (string)$gear->splatnet,
                                             (string)($gear->ability->key ?? ''),
                                         ];
-                                        foreach ($langs as $lang) {
+                                        foreach ($this->standardLanguages() as $lang) {
                                             $row[] = (string)Yii::$app->i18n->translate(
                                                 'app-gear2',
                                                 $gear->name,
@@ -676,12 +672,8 @@ class V2 extends Base
                                             ),
                                             'splatnet' => static::oapiRef(SplatNet2ID::class),
                                         ], (function (): array {
-                                            $langs = Language::find()
-                                                ->standard()
-                                                ->orderBy(['lang' => SORT_ASC])
-                                                ->all();
                                             $ret = [];
-                                            foreach ($langs as $lang) {
+                                            foreach ($this->standardLanguages() as $lang) {
                                                 $ret['[' . $lang->lang . ']'] = [
                                                     'type' => 'string',
                                                     'description' => $lang->name,
@@ -693,13 +685,6 @@ class V2 extends Base
                                 ],
                                 'example' => implode("\n", array_map(
                                     function (Weapon2 $weapon): string {
-                                        static $langs = null;
-                                        if ($langs === null) {
-                                            $langs = Language::find()
-                                                ->standard()
-                                                ->orderBy(['lang' => SORT_ASC])
-                                                ->all();
-                                        }
                                         $row = [
                                             (string)$weapon->type->category->key,
                                             (string)$weapon->type->key,
@@ -710,7 +695,7 @@ class V2 extends Base
                                             (string)$weapon->canonical->key,
                                             (string)$weapon->splatnet,
                                         ];
-                                        foreach ($langs as $lang) {
+                                        foreach ($this->standardLanguages() as $lang) {
                                             $row[] = (string)Yii::$app->i18n->translate(
                                                 'app-weapon2',
                                                 $weapon->name,
@@ -1460,5 +1445,18 @@ class V2 extends Base
             ],
         ];
         // }}}
+    }
+
+    /**
+     * @return list<Language>
+     */
+    private function standardLanguages(): array
+    {
+        return $this->standardLanguages ??= array_values(
+            Language::find()
+                ->standard()
+                ->orderBy(['lang' => SORT_ASC])
+                ->all(),
+        );
     }
 }
