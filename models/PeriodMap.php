@@ -86,17 +86,10 @@ class PeriodMap extends ActiveRecord
         $currentPeriod = Battle::calcPeriod(
             DateTimeHelper::requestTime(),
         );
-        $ret = (object)[
-            'current' => (object)[
-                't' => Battle::periodToRange($currentPeriod),
-                'regular' => [],
-                'gachi' => [],
-            ],
-            'next' => (object)[
-                't' => Battle::periodToRange($currentPeriod + 1),
-                'regular' => [],
-                'gachi' => [],
-            ],
+        /** @var array<'current'|'next', array<'regular'|'gachi', list<self>>> $maps */
+        $maps = [
+            'current' => ['regular' => [], 'gachi' => []],
+            'next' => ['regular' => [], 'gachi' => []],
         ];
         $list = static::findByModeAndPeriod(
             ['regular', 'gachi'],
@@ -104,9 +97,22 @@ class PeriodMap extends ActiveRecord
         )->all();
         foreach ($list as $o) {
             $key = $o->period == $currentPeriod ? 'current' : 'next';
-            $ret->$key->{$o->rule->mode->key}[] = $o;
+            $mode = $o->rule->mode->key;
+            if ($mode === 'regular' || $mode === 'gachi') {
+                $maps[$key][$mode][] = $o;
+            }
         }
-        return $ret;
+
+        return (object)[
+            'current' => (object)[
+                't' => Battle::periodToRange($currentPeriod),
+                ...$maps['current'],
+            ],
+            'next' => (object)[
+                't' => Battle::periodToRange($currentPeriod + 1),
+                ...$maps['next'],
+            ],
+        ];
     }
 
     /**

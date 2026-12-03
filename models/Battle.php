@@ -1126,7 +1126,7 @@ class Battle extends ActiveRecord
             $this->shoes,
         ];
 
-        $init = fn ($ability) => (object)[
+        $init = static fn (Ability $ability): stdClass => (object)[
             'name' => Yii::t('app-ability', $ability->name),
             'count' => (object)[
                 'main' => 0,

@@ -44,6 +44,11 @@ use function sprintf;
  */
 class UserLoginHistory extends ActiveRecord
 {
+    /**
+     * The last pseudo ID given in the process, which numbers the histories shown in order
+     */
+    private static int $pseudoIdCounter = 0;
+
     public ?string $remote_addr_masked = null;
 
     public static function login(User $user, int $methodId): ?self
@@ -173,12 +178,10 @@ class UserLoginHistory extends ActiveRecord
 
     public function getPseudoId(): ?string
     {
-        static $counter = 0;
-
         if ($this->isNewRecord) {
             return null;
         }
 
-        return (string)(++$counter);
+        return (string)(++self::$pseudoIdCounter);
     }
 }

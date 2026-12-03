@@ -13,6 +13,7 @@ use RuntimeException;
 use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\web\Request as WebRequest;
 
 use function mb_convert_encoding;
 use function preg_last_error_msg;
@@ -32,7 +33,8 @@ class HttpUserAgent extends ActiveRecord
     public static function findOrCreate(?string $ua = null): ?self
     {
         if ($ua === null) {
-            $ua = (string)(Yii::$app->request->userAgent ?? '');
+            $request = Yii::$app->request;
+            $ua = $request instanceof WebRequest ? ($request->userAgent ?? '') : '';
         }
 
         $ua = (string)@mb_convert_encoding($ua, 'UTF-8', 'UTF-8');

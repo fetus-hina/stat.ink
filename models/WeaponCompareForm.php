@@ -8,6 +8,7 @@
 namespace app\models;
 
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\validators\WeaponKeyValidator;
 use yii\base\InvalidParamException;
 use yii\base\Model;
@@ -183,9 +184,9 @@ class WeaponCompareForm extends Model
         foreach (range(1, static::NUMBER) as $i) {
             $weaponKey = "weapon{$i}";
             $ruleKey = "rule{$i}";
-            if (trim($this->$weaponKey) !== '') {
+            if (trim(TypeHelper::stringOrEmpty($this->$weaponKey)) !== '') {
                 $push("weapon{$index}", $this->$weaponKey);
-                if (trim($this->$ruleKey) !== '') {
+                if (trim(TypeHelper::stringOrEmpty($this->$ruleKey)) !== '') {
                     $push("rule{$index}", $this->$ruleKey);
                 }
                 ++$index;

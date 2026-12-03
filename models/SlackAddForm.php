@@ -113,13 +113,11 @@ final class SlackAddForm extends Model
         ];
     }
 
-    /**
-     * @param string $attr
-     * @param mixed $params
-     */
-    public function validateWebhookUrl($attr, $params): void
+    public function validateWebhookUrl(string $attr, mixed $params): void
     {
-        if ($this->hasErrors($attr)) {
+        // The url validator above has reported a value other than a string
+        $url = $this->$attr;
+        if ($this->hasErrors($attr) || !is_string($url)) {
             return;
         }
 
@@ -147,7 +145,7 @@ final class SlackAddForm extends Model
         ];
 
         foreach ($okUrls as $regex) {
-            if (preg_match($regex, $this->$attr)) {
+            if (preg_match($regex, $url)) {
                 return;
             }
         }
