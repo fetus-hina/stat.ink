@@ -31,6 +31,7 @@ use yii\db\ActiveRecord;
  */
 class StatWeapon3Assist extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_weapon3_assist';

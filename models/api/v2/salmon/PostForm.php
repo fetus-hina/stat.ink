@@ -13,6 +13,7 @@ use DateInterval;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use Throwable;
 use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
@@ -173,6 +174,7 @@ class PostForm extends Model
     public $is_found = false;
     private ?string $uuid_formatted = null;
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -180,6 +182,7 @@ class PostForm extends Model
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [

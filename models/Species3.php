@@ -26,6 +26,7 @@ use yii\db\ActiveRecord;
  */
 class Species3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'species3';

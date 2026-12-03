@@ -26,6 +26,7 @@ use yii\db\ActiveRecord;
  */
 class StatXPowerDistribHistogram3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_x_power_distrib_histogram3';

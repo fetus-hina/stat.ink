@@ -7,6 +7,7 @@
 
 namespace app\controllers;
 
+use Override;
 use app\actions\stage\IndexAction;
 use app\actions\stage\MapAction;
 use app\actions\stage\MapDetailAction;
@@ -16,8 +17,10 @@ use app\components\web\Controller;
 
 class StageController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
+    #[Override]
     public function actions()
     {
         return [

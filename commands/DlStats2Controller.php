@@ -53,6 +53,7 @@ class DlStats2Controller extends Controller
 {
     public const string BASE_BATTLE_RESULTS_CSV = '@app/runtime/dl-stats/splatoon-2/battle-results-csv';
 
+    #[Override]
     public $defaultAction = 'create';
 
     #[Override]

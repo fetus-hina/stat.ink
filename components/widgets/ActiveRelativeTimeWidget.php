@@ -8,6 +8,7 @@
 namespace app\components\widgets;
 
 use DateTimeInterface;
+use Override;
 use Yii;
 use app\assets\ActiveReltimeAsset;
 use app\components\helpers\DateTimeHelper;
@@ -25,6 +26,7 @@ class ActiveRelativeTimeWidget extends Widget
     public DateTimeInterface $datetime;
     public string $mode = 'long';
 
+    #[Override]
     public function run()
     {
         ActiveReltimeAsset::register($this->view);

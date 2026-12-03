@@ -58,6 +58,7 @@ final class Label extends Widget
         }
     }
 
+    #[Override]
     public function run()
     {
         BootstrapAsset::register($this->view);

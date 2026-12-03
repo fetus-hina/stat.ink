@@ -25,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class SplatfestCamp3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'splatfest_camp3';

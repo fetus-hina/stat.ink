@@ -29,6 +29,7 @@ use yii\db\ActiveRecord;
  */
 class Knockout3Histogram extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'knockout3_histogram';

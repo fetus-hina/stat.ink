@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3\salmonJob;
 
+use Override;
 use Yii;
 use app\assets\FlexboxAsset;
 use yii\base\Widget;
@@ -32,6 +33,7 @@ final class Block extends Widget
      */
     public $format = 'text';
 
+    #[Override]
     public function run(): string
     {
         $view = $this->view;

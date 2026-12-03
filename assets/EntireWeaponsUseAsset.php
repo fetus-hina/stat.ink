@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use jp3cki\yii2\flot\FlotAsset;
 use jp3cki\yii2\flot\FlotStackAsset;
 use jp3cki\yii2\flot\FlotTimeAsset;
@@ -17,10 +18,13 @@ use yii\web\JqueryAsset;
 
 class EntireWeaponsUseAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'weapons-use.js',
     ];
+    #[Override]
     public $depends = [
         AppAsset::class,
         FlotAsset::class,

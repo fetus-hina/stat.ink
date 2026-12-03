@@ -9,10 +9,12 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 final class DsegAsset extends AssetBundle
 {
+    #[Override]
     public $css = [
         'https://fonts.stats.ink/dseg/dseg7-classic.min.css',
     ];

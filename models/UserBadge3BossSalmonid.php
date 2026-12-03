@@ -25,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class UserBadge3BossSalmonid extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'user_badge3_boss_salmonid';

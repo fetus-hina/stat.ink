@@ -7,6 +7,7 @@
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use yii\base\Widget;
 use yii\helpers\Html;
@@ -17,6 +18,7 @@ use function sprintf;
 
 class WinLoseLegend extends Widget
 {
+    #[Override]
     public function run()
     {
         $base = sprintf('legend-%s', hash('crc32b', self::class . '&' . $this->id));

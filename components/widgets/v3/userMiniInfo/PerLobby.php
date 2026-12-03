@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3\userMiniInfo;
 
+use Override;
 use TypeError;
 use Yii;
 use app\components\helpers\TypeHelper;
@@ -37,6 +38,7 @@ final class PerLobby extends Widget
      */
     public ?array $peakRank = null;
 
+    #[Override]
     public function run(): string
     {
         $user = $this->user;

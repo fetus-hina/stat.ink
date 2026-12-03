@@ -7,6 +7,7 @@
 
 namespace app\controllers;
 
+use Override;
 use Yii;
 use app\actions\site\IndexAction;
 use app\actions\site\LicenseAction;
@@ -35,6 +36,7 @@ use function implode;
 
 class SiteController extends Controller
 {
+    #[Override]
     public function behaviors()
     {
         return [
@@ -51,6 +53,7 @@ class SiteController extends Controller
         ];
     }
 
+    #[Override]
     public function actions()
     {
         return [

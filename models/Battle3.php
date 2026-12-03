@@ -145,6 +145,7 @@ use yii\db\ExpressionInterface;
  */
 class Battle3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'battle3';

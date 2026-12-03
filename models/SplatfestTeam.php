@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -26,6 +27,7 @@ class SplatfestTeam extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'splatfest_team';
@@ -34,6 +36,7 @@ class SplatfestTeam extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -46,6 +49,7 @@ class SplatfestTeam extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

@@ -26,6 +26,7 @@ use function implode;
 
 class ApiV2SalmonController extends Controller
 {
+    #[Override]
     public $enableCsrfValidation = false;
 
     #[Override]
@@ -36,6 +37,7 @@ class ApiV2SalmonController extends Controller
         Yii::$app->timeZone = 'Etc/UTC';
     }
 
+    #[Override]
     public function behaviors()
     {
         return array_merge(parent::behaviors(), [
@@ -74,6 +76,7 @@ class ApiV2SalmonController extends Controller
         ];
     }
 
+    #[Override]
     public function actions()
     {
         return [

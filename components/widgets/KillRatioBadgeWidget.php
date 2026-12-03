@@ -51,6 +51,7 @@ class KillRatioBadgeWidget extends Widget
         }
     }
 
+    #[Override]
     public function run()
     {
         $killRatio = TypeHelper::floatOrNull($this->killRatio);

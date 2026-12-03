@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets\v3;
 
 use LogicException;
+use Override;
 use Yii;
 use app\components\widgets\Icon;
 use app\models\Battle3;
@@ -34,6 +35,7 @@ final class BattlePrevNext extends Widget
      */
     public $nextBattle = null;
 
+    #[Override]
     public function run(): string
     {
         if (

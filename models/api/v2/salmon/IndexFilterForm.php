@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\api\v2\salmon;
 
+use Override;
 use app\models\Salmon2;
 use app\models\SalmonMap2;
 use app\models\User;
@@ -51,6 +52,7 @@ class IndexFilterForm extends Model
      */
     public $count;
 
+    #[Override]
     public function rules()
     {
         // {{{

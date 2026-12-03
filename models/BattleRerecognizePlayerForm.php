@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use yii\base\Model;
 
 /**
@@ -51,6 +52,7 @@ class BattleRerecognizePlayerForm extends Model
      */
     public $point;
 
+    #[Override]
     public function rules()
     {
         return [

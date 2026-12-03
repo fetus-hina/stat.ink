@@ -39,6 +39,7 @@ class BattleEvents extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'battle_events';
@@ -47,6 +48,7 @@ class BattleEvents extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -59,6 +61,7 @@ class BattleEvents extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

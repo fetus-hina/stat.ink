@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use app\models\query\UserWeapon2Query;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -24,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class UserWeapon2 extends ActiveRecord
 {
+    #[Override]
     public static function find(): UserWeapon2Query
     {
         return new UserWeapon2Query(static::class);
@@ -32,6 +34,7 @@ class UserWeapon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'user_weapon2';
@@ -40,6 +43,7 @@ class UserWeapon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -60,6 +64,7 @@ class UserWeapon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

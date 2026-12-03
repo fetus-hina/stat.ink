@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -30,6 +31,7 @@ use const SORT_ASC;
  */
 class FestTitle extends ActiveRecord
 {
+    #[Override]
     public static function find()
     {
         return parent::find()->with('festTitleGenders');
@@ -38,6 +40,7 @@ class FestTitle extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'fest_title';
@@ -46,6 +49,7 @@ class FestTitle extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -60,6 +64,7 @@ class FestTitle extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

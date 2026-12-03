@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\web;
 
+use Override;
 use ParagonIE\ConstantTime\Base32;
 use Yii;
 use app\components\helpers\TypeHelper;
@@ -34,6 +35,7 @@ final class AssetManager extends FWAssetManager
      * @param string $path
      * @return string
      */
+    #[Override]
     protected function hash($path)
     {
         if (is_callable($this->hashCallback)) {

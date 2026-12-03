@@ -27,6 +27,7 @@ use yii\db\ActiveRecord;
  */
 class StatWeapon3XUsageRange extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_weapon3_x_usage_range';

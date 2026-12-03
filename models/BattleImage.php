@@ -41,6 +41,7 @@ class BattleImage extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'battle_image';
@@ -65,6 +66,7 @@ class BattleImage extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -83,6 +85,7 @@ class BattleImage extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [
@@ -123,6 +126,7 @@ class BattleImage extends ActiveRecord
 
     private ?string $deleteFilename = null;
 
+    #[Override]
     public function beforeDelete()
     {
         if (!parent::beforeDelete()) {

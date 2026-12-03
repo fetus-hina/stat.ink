@@ -19,6 +19,7 @@ class Alert extends \yii\bootstrap\Alert
     /**
      * @var array<string, mixed>|false
      */
+    #[Override]
     public $closeButton = false;
 
     #[Override]

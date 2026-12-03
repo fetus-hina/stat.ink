@@ -12,6 +12,7 @@ namespace app\components\web;
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use Yii;
 use app\assets\BootswatchAsset;
 use app\components\helpers\TypeHelper;
@@ -36,6 +37,7 @@ class Theme extends Component
     public string $cookieName = 'theme';
 
     /** @return void */
+    #[Override]
     public function init()
     {
         parent::init();

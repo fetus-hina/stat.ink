@@ -45,6 +45,7 @@ class XPowerHistory extends Widget
         }
     }
 
+    #[Override]
     public function run(): string
     {
         if (!$history = $this->getHistory()) {

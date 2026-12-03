@@ -22,6 +22,7 @@ use function vsprintf;
 
 class NotoSansAsset extends AssetBundle
 {
+    #[Override]
     public $css = [];
 
     #[Override]

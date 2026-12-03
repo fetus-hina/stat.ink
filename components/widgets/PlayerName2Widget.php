@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\IrasutoyaAsset;
 use app\components\helpers\TypeHelper;
@@ -38,6 +39,7 @@ class PlayerName2Widget extends Widget
     public bool $isMyTeam = false; // 自チームかつ4人チームマッチ
     public bool $isPrivate = false;
 
+    #[Override]
     public function run()
     {
         $this->view->registerCss(vsprintf('#%s{%s}', [

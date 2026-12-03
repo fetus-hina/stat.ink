@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\openapi\doc;
 
+use Override;
 use Yii;
 use app\models\Ability;
 use app\models\Brand;
@@ -32,6 +33,7 @@ use const SORT_ASC;
 
 class V1 extends Base
 {
+    #[Override]
     public function getTitle(): string
     {
         return Yii::t('app-apidoc1', 'stat.ink API for Splatoon 1');
@@ -40,6 +42,7 @@ class V1 extends Base
     /**
      * @return array<string, mixed>
      */
+    #[Override]
     public function getPaths(): array
     {
         return [

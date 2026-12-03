@@ -9,11 +9,14 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 class ReactIndexAppAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/react';
+    #[Override]
     public $js = [
         'index-app.js',
     ];

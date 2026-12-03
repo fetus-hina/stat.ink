@@ -49,6 +49,7 @@ class TimestampColumnWidget extends Widget
         }
     }
 
+    #[Override]
     public function run()
     {
         $f = TypeHelper::instanceOf($this->formatter, Formatter::class);

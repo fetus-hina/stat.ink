@@ -9,11 +9,15 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 final class GameModeIconsAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/gamemodes';
+    #[Override]
     public $css = [];
+    #[Override]
     public $js = [];
 }

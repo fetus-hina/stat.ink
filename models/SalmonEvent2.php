@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use app\components\helpers\TypeHelper;
@@ -32,6 +33,7 @@ class SalmonEvent2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'salmon_event2';
@@ -40,6 +42,7 @@ class SalmonEvent2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -54,6 +57,7 @@ class SalmonEvent2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

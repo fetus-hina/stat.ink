@@ -22,6 +22,7 @@ use function sprintf;
 
 class MigrateController extends BaseController
 {
+    #[Override]
     public $templateFile = '@app/views/migration/default_migration.php';
     /**
      * @var string|bool|null
@@ -56,6 +57,7 @@ class MigrateController extends BaseController
         }
     }
 
+    #[Override]
     public function options($actionID)
     {
         return array_merge(

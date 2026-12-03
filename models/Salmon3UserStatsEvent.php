@@ -32,6 +32,7 @@ use yii\db\ActiveRecord;
  */
 class Salmon3UserStatsEvent extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon3_user_stats_event';

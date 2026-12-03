@@ -7,6 +7,7 @@
 
 namespace app\components\widgets;
 
+use Override;
 use yii\base\Widget;
 
 /**
@@ -14,6 +15,7 @@ use yii\base\Widget;
  */
 final class AdWidget extends Widget
 {
+    #[Override]
     public function run(): string
     {
         return '';

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -29,11 +30,13 @@ class LoginMethod extends ActiveRecord
     public const int METHOD_GOOGLE = 5;
     public const int METHOD_DISCORD = 6;
 
+    #[Override]
     public static function tableName()
     {
         return 'login_method';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -45,6 +48,7 @@ class LoginMethod extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

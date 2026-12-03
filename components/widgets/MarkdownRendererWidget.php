@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets;
 
 use LogicException;
+use Override;
 use RuntimeException;
 use Yii;
 use app\components\helpers\TypeHelper;
@@ -43,6 +44,7 @@ final class MarkdownRendererWidget extends Widget
     private ?string $lang = null;
     private bool $translated = false;
 
+    #[Override]
     public function run(): string
     {
         Yii::beginProfile(__METHOD__, __METHOD__);

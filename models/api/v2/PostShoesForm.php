@@ -14,6 +14,7 @@ use function array_merge;
 
 class PostShoesForm extends BaseGearForm
 {
+    #[Override]
     public function behaviors()
     {
         return array_merge(parent::behaviors(), [

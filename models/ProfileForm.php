@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\base\Model;
 
@@ -73,6 +74,7 @@ class ProfileForm extends Model
      */
     public $hide_data_on_toppage;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -136,6 +138,7 @@ class ProfileForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

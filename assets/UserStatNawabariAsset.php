@@ -7,6 +7,7 @@
 
 namespace app\assets;
 
+use Override;
 use jp3cki\yii2\flot\FlotAsset;
 use jp3cki\yii2\flot\FlotResizeAsset;
 use yii\web\AssetBundle;
@@ -14,11 +15,14 @@ use yii\web\JqueryAsset;
 
 class UserStatNawabariAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'user-stat-nawabari-inked.js',
         'user-stat-nawabari-wp.js',
     ];
+    #[Override]
     public $depends = [
         ColorSchemeAsset::class,
         FlotAsset::class,

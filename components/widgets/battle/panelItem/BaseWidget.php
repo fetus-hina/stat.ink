@@ -11,6 +11,7 @@ namespace app\components\widgets\battle\panelItem;
 
 use DateTime;
 use DateTimeImmutable;
+use Override;
 use Yii;
 use app\assets\SimpleBattleListAsset;
 use app\models\Battle;
@@ -67,6 +68,7 @@ abstract class BaseWidget extends Widget
         return null;
     }
 
+    #[Override]
     public function run()
     {
         SimpleBattleListAsset::register($this->view);

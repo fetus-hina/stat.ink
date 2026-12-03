@@ -11,6 +11,8 @@ namespace app\models\ch;
 
 use DomainException;
 use LogicException;
+use Override;
+use Stringable;
 use Yii;
 use yii\base\Model;
 
@@ -40,7 +42,7 @@ use function vsprintf;
 use const PREG_UNMATCHED_AS_NULL;
 use const SORT_STRING;
 
-class SfItem extends Model
+class SfItem extends Model implements Stringable
 {
     /**
      * @var int|float|string|bool|null
@@ -75,6 +77,7 @@ class SfItem extends Model
         return [$obj, $remains];
     }
 
+    #[Override]
     public function __toString()
     {
         return $this->renderBareItem($this->value) . $this->renderParameters($this->params);

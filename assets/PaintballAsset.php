@@ -9,11 +9,14 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 final class PaintballAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'https://fonts.stats.ink/paintball/paintball.min.css',
         'paintball.css',

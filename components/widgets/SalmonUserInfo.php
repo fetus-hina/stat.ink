@@ -45,11 +45,13 @@ class SalmonUserInfo extends Widget
         }
     }
 
+    #[Override]
     public function getId($autoGenerate = true)
     {
         return 'user-miniinfo';
     }
 
+    #[Override]
     public function run()
     {
         return Html::tag(

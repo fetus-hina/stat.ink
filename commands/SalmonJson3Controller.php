@@ -27,6 +27,7 @@ use const STDERR;
 
 final class SalmonJson3Controller extends Controller
 {
+    #[Override]
     public $defaultAction = 'auto-update';
 
     #[Override]

@@ -7,6 +7,7 @@
 
 namespace app\components\widgets;
 
+use Override;
 use yii\base\Widget;
 use yii\helpers\Html;
 
@@ -16,6 +17,7 @@ final class ApiInfoName extends Widget
     public ?string $name = null;
     public ?string $lang = null;
 
+    #[Override]
     public function run(): ?string
     {
         $enName = $this->enName;

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use RuntimeException;
 use Yii;
 use yii\db\ActiveQuery;
@@ -58,11 +59,13 @@ class HttpUserAgent extends ActiveRecord
         });
     }
 
+    #[Override]
     public static function tableName()
     {
         return 'http_user_agent';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -72,6 +75,7 @@ class HttpUserAgent extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

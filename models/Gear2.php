@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use app\components\helpers\TypeHelper;
@@ -40,9 +41,10 @@ class Gear2 extends ActiveRecord
 
     private ?string $translatedName = null;
 
-    /*
+    /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'gear2';
@@ -51,6 +53,7 @@ class Gear2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -78,6 +81,7 @@ class Gear2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

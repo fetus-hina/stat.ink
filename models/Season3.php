@@ -52,6 +52,7 @@ use yii\db\ExpressionInterface;
  */
 class Season3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'season3';

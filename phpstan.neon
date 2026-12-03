@@ -4,6 +4,8 @@ includes:
 
 parameters:
   level: max
+  # #[Override] on the methods that override or implement a parent's (#2129)
+  checkMissingOverrideMethodAttribute: true
   phpVersion: 80500
 
   paths:

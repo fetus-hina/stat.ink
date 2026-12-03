@@ -7,6 +7,7 @@
 
 namespace app\models\api\internal;
 
+use Override;
 use RuntimeException;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
@@ -30,6 +31,7 @@ class PatchBattleForm extends Model
      */
     public $private_note;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -52,6 +54,7 @@ class PatchBattleForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

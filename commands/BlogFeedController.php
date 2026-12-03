@@ -16,6 +16,7 @@ use Laminas\Feed\Reader\Entry\EntryInterface;
 use Laminas\Feed\Reader\Http\ClientInterface as FeedReaderHttpClientInterface;
 use Laminas\Feed\Reader\Http\Psr7ResponseDecorator;
 use Laminas\Feed\Reader\Reader as FeedReader;
+use Override;
 use TypeError;
 use Yii;
 use app\components\helpers\TypeHelper;
@@ -49,6 +50,7 @@ final class BlogFeedController extends Controller
         echo "Fetching feed...\n";
         FeedReader::setHttpClient(
             new class () implements FeedReaderHttpClientInterface {
+                #[Override]
                 public function get($uri)
                 {
                     return new Psr7ResponseDecorator(

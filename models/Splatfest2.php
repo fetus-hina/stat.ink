@@ -11,6 +11,7 @@ namespace app\models;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use RuntimeException;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
@@ -45,11 +46,13 @@ use function vsprintf;
  */
 class Splatfest2 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'splatfest2';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -59,6 +62,7 @@ class Splatfest2 extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

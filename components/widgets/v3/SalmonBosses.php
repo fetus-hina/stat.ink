@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\assets\SalmonBossesAsset;
 use app\components\i18n\Formatter;
@@ -43,6 +44,7 @@ final class SalmonBosses extends Widget
      * @inheritdoc
      * @return void
      */
+    #[Override]
     public function init()
     {
         parent::init();
@@ -61,6 +63,7 @@ final class SalmonBosses extends Widget
         }
     }
 
+    #[Override]
     public function run(): string
     {
         return Html::tag(

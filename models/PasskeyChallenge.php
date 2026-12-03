@@ -53,6 +53,7 @@ class PasskeyChallenge extends ActiveRecord
      */
     public const int TTL = 300;
 
+    #[Override]
     public static function tableName()
     {
         return 'passkey_challenge';

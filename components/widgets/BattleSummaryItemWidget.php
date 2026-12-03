@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\BattleSummaryDialogAsset;
 use yii\base\Widget;
@@ -74,6 +75,7 @@ class BattleSummaryItemWidget extends Widget
     public int $decimalLabel = 2;
     public int $decimalValue = 2;
 
+    #[Override]
     public function run(): string
     {
         if ($this->battles < 1) {

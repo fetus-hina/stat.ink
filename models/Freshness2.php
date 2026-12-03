@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use app\components\helpers\Translator;
 use yii\db\ActiveRecord;
 
@@ -22,11 +23,13 @@ use yii\db\ActiveRecord;
  */
 class Freshness2 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'freshness2';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -37,6 +40,7 @@ class Freshness2 extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

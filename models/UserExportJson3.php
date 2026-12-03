@@ -27,6 +27,7 @@ use yii\db\ExpressionInterface;
  */
 class UserExportJson3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'user_export_json3';

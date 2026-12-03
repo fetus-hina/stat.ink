@@ -8,6 +8,7 @@
 namespace app\models;
 
 use DateTimeImmutable;
+use Override;
 use Throwable;
 use Yii;
 use app\components\behaviors\TimestampBehavior;
@@ -121,6 +122,7 @@ class Salmon2 extends ActiveRecord
         return null;
     }
 
+    #[Override]
     public static function find(): Salmon2Query
     {
         return new Salmon2Query(static::class);
@@ -129,11 +131,13 @@ class Salmon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'salmon2';
     }
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -144,6 +148,7 @@ class Salmon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -189,6 +194,7 @@ class Salmon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [
@@ -902,6 +908,7 @@ class Salmon2 extends ActiveRecord
         return new DateTimeImmutable($this->created_at)->getTimestamp();
     }
 
+    #[Override]
     public function delete()
     {
         return Yii::$app->db->transactionEx(function (): int|false {

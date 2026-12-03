@@ -7,6 +7,7 @@
 
 namespace app\assets;
 
+use Override;
 use Yii;
 use yii\helpers\Html;
 use yii\web\AssetBundle;
@@ -22,7 +23,9 @@ use yii\web\AssetBundle;
  */
 class AppLinkAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/app-link-logos';
+    #[Override]
     public $depends = [
         FontAwesomeAsset::class,
     ];

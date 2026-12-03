@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use app\components\helpers\TypeHelper;
@@ -37,6 +38,7 @@ class DeathReason extends ActiveRecord
 {
     use openapi\Util;
 
+    #[Override]
     public static function find()
     {
         return parent::find()->with('type');
@@ -45,6 +47,7 @@ class DeathReason extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'death_reason';
@@ -53,6 +56,7 @@ class DeathReason extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -68,6 +72,7 @@ class DeathReason extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

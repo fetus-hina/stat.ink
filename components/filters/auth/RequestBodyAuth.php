@@ -7,6 +7,7 @@
 
 namespace app\components\filters\auth;
 
+use Override;
 use yii\filters\auth\AuthMethod;
 
 use function is_string;
@@ -15,6 +16,7 @@ class RequestBodyAuth extends AuthMethod
 {
     public string $tokenParam = 'access-token';
 
+    #[Override]
     public function authenticate($user, $request, $response)
     {
         $accessToken = $request->post($this->tokenParam);

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets\s3PixelIcons\internal;
 
+use Override;
 use app\assets\s3PixelIcons\AssetBundle;
 
 abstract class LobbyRuleIconAsset extends AssetBundle
@@ -16,11 +17,13 @@ abstract class LobbyRuleIconAsset extends AssetBundle
     /**
      * @var string
      */
+    #[Override]
     public $sourcePath = '@s3-pixel-icons/Game Modes & Lobby Icons';
 
     /**
      * @var array<string, string|string[]>
      */
+    #[Override]
     public array $fileNameMap = [
         'Anarchy.png' => [
             'bankara.png',

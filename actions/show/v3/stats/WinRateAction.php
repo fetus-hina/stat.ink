@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\show\v3\stats;
 
 use LogicException;
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\models\Rule3;
@@ -34,6 +35,7 @@ final class WinRateAction extends Action
      * @inheritdoc
      * @return void
      */
+    #[Override]
     public function init()
     {
         parent::init();

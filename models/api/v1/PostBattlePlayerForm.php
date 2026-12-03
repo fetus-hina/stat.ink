@@ -7,6 +7,7 @@
 
 namespace app\models\api\v1;
 
+use Override;
 use app\components\validators\NotArrayValidator;
 use app\models\Rank;
 use app\models\Weapon;
@@ -37,6 +38,7 @@ class PostBattlePlayerForm extends Model
     /** @var mixed */
     public $my_kill;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -63,6 +65,7 @@ class PostBattlePlayerForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

@@ -110,12 +110,14 @@ use yii\db\ExpressionInterface;
  */
 class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$1', $generator->baseClass) . "\n" ?>
 {
+    #[Override]
     public static function tableName()
     {
         return '<?= $generator->generateTableName($tableName) ?>';
     }
 <?php if ($generator->db !== 'db'): ?>
 
+    #[Override]
     public static function getDb()
     {
         return Yii::$app->get('<?= TypeHelper::string($generator->db) ?>');
@@ -149,6 +151,7 @@ class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$1', $g
     $queryClassFullName = $generator->ns === $generator->queryNs ? $queryClassName : '\\' . TypeHelper::string($generator->queryNs) . '\\' . $queryClassName;
     echo "\n";
 ?>
+    #[Override]
     public static function find()
     {
         return new <?= $queryClassFullName ?>(get_called_class());

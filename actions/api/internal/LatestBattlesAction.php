@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal;
 
+use Override;
 use Yii;
 use app\components\helpers\CombinedBattles;
 use app\models\Battle;
@@ -25,6 +26,7 @@ class LatestBattlesAction extends BaseLatestBattlesAction
     /**
      * @return array<Battle|Battle2|Battle3|Salmon2|Salmon3>
      */
+    #[Override]
     protected function fetchBattles(): array
     {
         return Yii::$app->db->transaction(
@@ -35,6 +37,7 @@ class LatestBattlesAction extends BaseLatestBattlesAction
         );
     }
 
+    #[Override]
     protected function getHeading(): string
     {
         return Yii::t('app', 'Recent Battles');

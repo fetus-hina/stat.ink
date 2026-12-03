@@ -7,6 +7,7 @@
 
 namespace app\components\widgets\embedVideo;
 
+use Override;
 use yii\base\Widget;
 use yii\helpers\Html;
 
@@ -17,6 +18,7 @@ use function sprintf;
 
 class Twitch extends Widget
 {
+    #[Override]
     public static $autoIdPrefix = 'w-twitch-';
 
     public ?string $videoId = null;
@@ -24,6 +26,7 @@ class Twitch extends Widget
     public int|float $width = 847;
     public int|float|null $height = null;
 
+    #[Override]
     public function run()
     {
         if ($this->height === null) {

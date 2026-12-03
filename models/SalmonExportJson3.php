@@ -27,6 +27,7 @@ use yii\db\ExpressionInterface;
  */
 class SalmonExportJson3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon_export_json3';

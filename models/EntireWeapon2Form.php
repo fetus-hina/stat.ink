@@ -53,11 +53,13 @@ class EntireWeapon2Form extends Model
         return $latest !== null ? 'v' . $latest->tag : '';
     }
 
+    #[Override]
     public function formName()
     {
         return 'filter';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -72,6 +74,7 @@ class EntireWeapon2Form extends Model
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

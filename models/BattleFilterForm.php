@@ -85,11 +85,13 @@ class BattleFilterForm extends Model
      */
     public $id_to;
 
+    #[Override]
     public function formName()
     {
         return 'filter';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -175,6 +177,7 @@ class BattleFilterForm extends Model
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

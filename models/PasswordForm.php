@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\base\Model;
 
@@ -35,6 +36,7 @@ class PasswordForm extends Model
      */
     public $new_password_repeat;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -56,6 +58,7 @@ class PasswordForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

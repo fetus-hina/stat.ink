@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -22,6 +23,7 @@ use yii\db\ActiveRecord;
  */
 class BattleDeathReason2 extends ActiveRecord
 {
+    #[Override]
     public static function find()
     {
         return parent::find()->with('reason');
@@ -30,6 +32,7 @@ class BattleDeathReason2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'battle_death_reason2';
@@ -38,6 +41,7 @@ class BattleDeathReason2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -57,6 +61,7 @@ class BattleDeathReason2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

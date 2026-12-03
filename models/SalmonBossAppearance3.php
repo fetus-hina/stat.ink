@@ -27,6 +27,7 @@ use yii\db\ActiveRecord;
  */
 class SalmonBossAppearance3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon_boss_appearance3';

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\CriticalSection;
@@ -68,6 +69,7 @@ class TeamNickname2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'team_nickname2';
@@ -76,6 +78,7 @@ class TeamNickname2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -88,6 +91,7 @@ class TeamNickname2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

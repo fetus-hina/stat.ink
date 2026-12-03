@@ -21,6 +21,7 @@ use yii\db\ActiveRecord;
  */
 class StatSalmon3Salmometer extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_salmon3_salmometer';

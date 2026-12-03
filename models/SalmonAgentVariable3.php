@@ -24,6 +24,7 @@ use yii\db\ActiveRecord;
  */
 class SalmonAgentVariable3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon_agent_variable3';

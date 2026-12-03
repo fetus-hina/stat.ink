@@ -25,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class UserStatEggstraWork3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'user_stat_eggstra_work3';

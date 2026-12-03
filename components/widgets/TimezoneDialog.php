@@ -11,6 +11,7 @@ namespace app\components\widgets;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
@@ -43,6 +44,7 @@ final class TimezoneDialog extends Dialog
      * @inheritdoc
      * @return void
      */
+    #[Override]
     public function init()
     {
         parent::init();
@@ -272,6 +274,7 @@ final class TimezoneDialog extends Dialog
         );
     }
 
+    #[Override]
     protected function renderFooter(): string
     {
         $close = Html::tag(

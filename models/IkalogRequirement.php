@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveRecord;
 
 /**
@@ -21,6 +22,7 @@ class IkalogRequirement extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'ikalog_requirement';
@@ -29,6 +31,7 @@ class IkalogRequirement extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -41,6 +44,7 @@ class IkalogRequirement extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

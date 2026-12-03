@@ -25,6 +25,7 @@ use function array_merge;
 
 final class ApiV2Controller extends Controller
 {
+    #[Override]
     public $enableCsrfValidation = false;
 
     #[Override]
@@ -36,6 +37,7 @@ final class ApiV2Controller extends Controller
         parent::init();
     }
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -48,6 +50,7 @@ final class ApiV2Controller extends Controller
         ];
     }
 
+    #[Override]
     public function actions()
     {
         return [

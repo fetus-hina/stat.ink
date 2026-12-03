@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 final class ApiFetchAsset extends AssetBundle
@@ -16,11 +17,13 @@ final class ApiFetchAsset extends AssetBundle
     /**
      * @var string
      */
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
 
     /**
      * @var list<string>
      */
+    #[Override]
     public $js = [
         'api-fetch.js',
     ];

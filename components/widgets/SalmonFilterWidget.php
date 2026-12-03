@@ -13,6 +13,7 @@ use DateInterval;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
@@ -43,6 +44,7 @@ class SalmonFilterWidget extends Widget
     public User $user;
     public Salmon2FilterForm $filter;
 
+    #[Override]
     public function run()
     {
         $this->view->registerCss(Html::renderCss([

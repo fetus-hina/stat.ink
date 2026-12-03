@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use app\components\helpers\TypeHelper;
 use yii\base\Widget;
 use yii\helpers\Html;
@@ -20,6 +21,7 @@ abstract class BaseUAIconWidget extends Widget
     public ?string $ua = null;
     public string $size = '1em';
 
+    #[Override]
     public function run()
     {
         $ua = trim((string)$this->ua);

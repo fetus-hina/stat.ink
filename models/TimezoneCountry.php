@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -23,11 +24,13 @@ use yii\db\ActiveRecord;
  */
 class TimezoneCountry extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'timezone_country';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -50,6 +53,7 @@ class TimezoneCountry extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

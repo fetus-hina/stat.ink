@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use LogicException;
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\models\ch\SfItem;
@@ -76,11 +77,13 @@ class HttpClientHint extends ActiveRecord
         });
     }
 
+    #[Override]
     public static function tableName()
     {
         return 'http_client_hint';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -91,6 +94,7 @@ class HttpClientHint extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

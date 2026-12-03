@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\grid;
 
+use Override;
 use app\models\Battle3;
 use yii\base\Model;
 
@@ -25,6 +26,7 @@ final class CalcKillRatioColumn extends KillRatioColumn
     /**
      * @param Battle3 $model
      */
+    #[Override]
     protected function getKillRatio(Model $model): ?float
     {
         [$k, $d] = $this->getKD($model);
@@ -40,6 +42,7 @@ final class CalcKillRatioColumn extends KillRatioColumn
     /**
      * @param Battle3 $model
      */
+    #[Override]
     protected function getKillRate(Model $model): ?float
     {
         [$k, $d] = $this->getKD($model);

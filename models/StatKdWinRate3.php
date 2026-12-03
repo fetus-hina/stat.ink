@@ -30,6 +30,7 @@ use yii\db\ActiveRecord;
  */
 class StatKdWinRate3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_kd_win_rate3';

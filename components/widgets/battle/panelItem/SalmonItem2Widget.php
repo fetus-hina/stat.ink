@@ -44,6 +44,7 @@ class SalmonItem2Widget extends Widget
         $this->myData = $this->model->myData;
     }
 
+    #[Override]
     public function run()
     {
         return Html::tag(

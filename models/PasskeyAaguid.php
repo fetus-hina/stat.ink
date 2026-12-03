@@ -25,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class PasskeyAaguid extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'passkey_aaguid';

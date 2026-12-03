@@ -7,6 +7,7 @@
 
 namespace app\models\api\v2;
 
+use Override;
 use yii\base\Model;
 
 use function is_array;
@@ -26,6 +27,7 @@ class PostGearsForm extends Model
      */
     public $shoes;
 
+    #[Override]
     public function rules()
     {
         return [

@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
@@ -33,6 +34,7 @@ class StatWeaponMapTrend extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'stat_weapon_map_trend';
@@ -41,6 +43,7 @@ class StatWeaponMapTrend extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -64,6 +67,7 @@ class StatWeaponMapTrend extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

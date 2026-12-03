@@ -9,15 +9,19 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
 class RewriteLinkForIosAppAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'rewrite-link-for-ios-app.js',
     ];
+    #[Override]
     public $depends = [
         JqueryAsset::class,
     ];

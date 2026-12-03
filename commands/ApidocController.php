@@ -12,6 +12,7 @@ namespace app\commands;
 use DateTimeImmutable;
 use DateTimeZone;
 use Exception;
+use Override;
 use RuntimeException;
 use Yii;
 use app\components\helpers\TypeHelper;
@@ -58,7 +59,9 @@ final class ApidocController extends Controller
     private const string FLAGICON_CDN = 'https://cdnjs.cloudflare.com/ajax/libs';
     private const string FLAGICON_URL = '{cdn}/flag-icons/{version}/flags/4x3/{cc}.svg';
 
+    #[Override]
     public $defaultAction = 'create';
+    #[Override]
     public $layout = false;
 
     /**

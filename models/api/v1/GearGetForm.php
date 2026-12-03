@@ -7,6 +7,7 @@
 
 namespace app\models\api\v1;
 
+use Override;
 use app\models\Ability;
 use app\models\Brand;
 use app\models\GearType;
@@ -22,6 +23,7 @@ class GearGetForm extends Model
     /** @var mixed */
     public $ability;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -43,6 +45,7 @@ class GearGetForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

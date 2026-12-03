@@ -47,6 +47,7 @@ class SalmonHazardHistory extends Widget
         }
     }
 
+    #[Override]
     public function run(): string
     {
         $history = Salmon2::find()

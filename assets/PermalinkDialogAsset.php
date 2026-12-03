@@ -7,16 +7,20 @@
 
 namespace app\assets;
 
+use Override;
 use yii\bootstrap\BootstrapPluginAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
 class PermalinkDialogAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'permalink-dialog.js',
     ];
+    #[Override]
     public $depends = [
         JqueryAsset::class,
         BootstrapPluginAsset::class,

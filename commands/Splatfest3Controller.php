@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\commands;
 
 use LogicException;
+use Override;
 use Yii;
 use app\components\helpers\Battle3Helper;
 use app\components\helpers\DateTimeHelper;
@@ -44,6 +45,7 @@ use const SORT_ASC;
 
 final class Splatfest3Controller extends Controller
 {
+    #[Override]
     public $defaultAction = 'update';
 
     public function actionUpdate(bool $force = false): int

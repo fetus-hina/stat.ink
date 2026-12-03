@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\GearAbilityNumberSwitcherAsset;
 use app\assets\Spl2WeaponAsset;
@@ -33,6 +34,7 @@ class Spl2GearAbilitiesSummaryWidget extends Widget
      */
     public ?array $summary = null;
 
+    #[Override]
     public function run()
     {
         $table = $this->renderTable();

@@ -7,6 +7,7 @@
 
 namespace app\models\api\internal;
 
+use Override;
 use yii\base\Model;
 
 final class PatchBattle3UrlForm extends Model
@@ -19,6 +20,7 @@ final class PatchBattle3UrlForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -34,6 +36,7 @@ final class PatchBattle3UrlForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

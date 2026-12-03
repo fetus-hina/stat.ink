@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\models\ch;
 
+use Override;
+use Stringable;
 use Yii;
 use yii\base\Model;
 
@@ -18,7 +20,7 @@ use function preg_match;
 use function strlen;
 use function usort;
 
-class SfList extends Model
+class SfList extends Model implements Stringable
 {
     /**
      * @var list<SfItem>
@@ -34,6 +36,7 @@ class SfList extends Model
         return $obj;
     }
 
+    #[Override]
     public function __toString()
     {
         return implode(',', array_map(

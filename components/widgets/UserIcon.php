@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use app\models\User;
 use yii\base\Widget;
 use yii\helpers\Html;
@@ -25,6 +26,7 @@ class UserIcon extends Widget
      */
     public array $options = [];
 
+    #[Override]
     public function run()
     {
         return implode('', [

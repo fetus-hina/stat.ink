@@ -11,6 +11,7 @@ use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
 use Exception;
+use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
@@ -44,6 +45,7 @@ use const SORT_ASC;
 
 class Splatoon2InkController extends Controller
 {
+    #[Override]
     public $defaultAction = 'update';
 
     public function actionUpdate(): int

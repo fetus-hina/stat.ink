@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\assets\BattleEditAsset;
 use app\components\widgets\Icon;
@@ -26,6 +27,7 @@ final class BattleEditableUrlWidget extends Widget
 {
     public Battle3|Salmon3|null $model = null;
 
+    #[Override]
     public function run(): ?string
     {
         if (!$model = $this->model) {

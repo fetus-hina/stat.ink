@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\kdWin;
 
+use Override;
 use Yii;
 use yii\base\Widget;
 use yii\helpers\Html;
@@ -19,6 +20,7 @@ class LegendWidget extends Widget
 {
     public string $id = 'kdwin-legend';
 
+    #[Override]
     public function run()
     {
         return implode('', [

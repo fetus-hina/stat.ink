@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use DateTime;
+use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
@@ -41,6 +42,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -72,6 +74,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

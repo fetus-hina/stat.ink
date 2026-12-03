@@ -26,6 +26,7 @@ use yii\db\ActiveRecord;
  */
 class Salmon3UserStatsGoldenEggTeamHistogram extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon3_user_stats_golden_egg_team_histogram';

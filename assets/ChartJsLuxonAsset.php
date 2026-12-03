@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 final class ChartJsLuxonAsset extends AssetBundle
@@ -16,11 +17,13 @@ final class ChartJsLuxonAsset extends AssetBundle
     /**
      * @var string
      */
+    #[Override]
     public $sourcePath = '@npm/chartjs-adapter-luxon/dist';
 
     /**
      * @var string[]
      */
+    #[Override]
     public $js = [
         'chartjs-adapter-luxon.umd.min.js',
     ];
@@ -28,6 +31,7 @@ final class ChartJsLuxonAsset extends AssetBundle
     /**
      * @var class-string<AssetBundle>[]
      */
+    #[Override]
     public $depends = [
         ChartJsAsset::class,
         LuxonAsset::class,

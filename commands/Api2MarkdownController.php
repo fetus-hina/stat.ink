@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\commands;
 
 use IntlChar;
+use Override;
 use RuntimeException;
 use Yii;
 use app\components\helpers\TypeHelper;
@@ -56,6 +57,7 @@ use const SORT_DESC;
 
 class Api2MarkdownController extends Controller
 {
+    #[Override]
     public $defaultAction = 'update';
 
     public function actionUpdate(): int

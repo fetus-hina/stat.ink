@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
+use Override;
 use app\actions\show\v2\BattleAction;
 use app\actions\show\v2\EditBattleAction;
 use app\actions\show\v2\UserAction;
@@ -26,8 +27,10 @@ use yii\filters\VerbFilter;
 
 class ShowV2Controller extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -56,6 +59,7 @@ class ShowV2Controller extends Controller
         ];
     }
 
+    #[Override]
     public function actions()
     {
         return [

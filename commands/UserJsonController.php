@@ -64,6 +64,7 @@ use const SEEK_SET;
  */
 class UserJsonController extends Controller
 {
+    #[Override]
     public $defaultAction = 'auto-update';
 
     /**
@@ -91,6 +92,7 @@ class UserJsonController extends Controller
         Yii::setAlias('@web', rtrim(Yii::$app->urlManager->baseUrl, '/'));
     }
 
+    #[Override]
     public function options($actionId)
     {
         $ret = parent::options($actionId);

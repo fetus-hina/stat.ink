@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -23,11 +24,13 @@ use yii\db\ActiveRecord;
  */
 class Splatfest2Region extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'splatfest2_region';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -50,6 +53,7 @@ class Splatfest2Region extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

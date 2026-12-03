@@ -51,6 +51,7 @@ class SalmonPlayers extends Widget
         }
     }
 
+    #[Override]
     public function run(): string
     {
         BootstrapAsset::register($this->view);

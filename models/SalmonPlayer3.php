@@ -42,6 +42,7 @@ use yii\db\ActiveRecord;
  */
 class SalmonPlayer3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon_player3';

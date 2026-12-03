@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\kdWin;
 
+use Override;
 use Yii;
 use app\assets\EntireKDWinAsset;
 use yii\base\Widget;
@@ -24,6 +25,7 @@ class LegendPopulationWidget extends Widget
 {
     public int $numCells = 7;
 
+    #[Override]
     public function run()
     {
         BootstrapAsset::register($this->view);

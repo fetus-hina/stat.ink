@@ -7,6 +7,7 @@
 
 namespace app\commands;
 
+use Override;
 use Random\Randomizer;
 use app\components\helpers\Password;
 use yii\console\Controller;
@@ -22,6 +23,7 @@ class PasswordController extends Controller
 {
     public const int PASSWORD_LENGTH = 32;
 
+    #[Override]
     public $defaultAction = 'generate';
 
     public function actionGenerate(int $num = 1): int

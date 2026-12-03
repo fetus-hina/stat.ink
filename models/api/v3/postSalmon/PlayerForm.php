@@ -7,6 +7,7 @@
 
 namespace app\models\api\v3\postSalmon;
 
+use Override;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\validators\ArrayValidator;
@@ -65,6 +66,7 @@ final class PlayerForm extends Model
     /** @var mixed */
     public $species;
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -75,6 +77,7 @@ final class PlayerForm extends Model
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [

@@ -34,6 +34,7 @@ final class VersionAction extends ViewAction
     /**
      * @return array<int, array<string, mixed>>
      */
+    #[Override]
     public function run(bool $full = false): array
     {
         $groups = SplatoonVersionGroup3::find()

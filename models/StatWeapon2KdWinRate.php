@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use app\models\query\StatWeapon2KdWinRateQuery;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -36,16 +37,19 @@ use function array_merge;
  */
 class StatWeapon2KdWinRate extends ActiveRecord
 {
+    #[Override]
     public static function find(): StatWeapon2KdWinRateQuery
     {
         return new StatWeapon2KdWinRateQuery(static::class);
     }
 
+    #[Override]
     public static function tableName()
     {
         return 'stat_weapon2_kd_win_rate';
     }
 
+    #[Override]
     public function rules()
     {
         $pKeyGroup = [
@@ -90,6 +94,7 @@ class StatWeapon2KdWinRate extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

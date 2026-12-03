@@ -27,6 +27,7 @@ final class ArrayValidator extends EachValidator
      * @inheritdoc
      * @return void
      */
+    #[Override]
     public function init()
     {
         parent::init();

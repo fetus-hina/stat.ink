@@ -32,6 +32,7 @@ use yii\db\ActiveRecord;
  */
 class UserPasswordRecoveryKey extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'user_password_recovery_key';

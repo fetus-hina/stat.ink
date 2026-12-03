@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\commands;
 
 use Exception;
+use Override;
 use Yii;
 use app\commands\splatoon3Ink\EventMessages;
 use app\commands\splatoon3Ink\SplatfestMessages;
@@ -38,6 +39,7 @@ final class Splatoon3InkController extends Controller
     use UpdateSchedule;
     use UpdateSplatfestSchedule;
 
+    #[Override]
     public $defaultAction = 'update';
 
     public function actionUpdate(): int

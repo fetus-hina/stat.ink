@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -37,11 +38,13 @@ use yii\db\ActiveRecord;
  */
 class StatSalmon2ClearRate extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_salmon2_clear_rate';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -68,6 +71,7 @@ class StatSalmon2ClearRate extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

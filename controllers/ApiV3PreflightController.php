@@ -24,12 +24,14 @@ use const SORT_NATURAL;
 
 final class ApiV3PreflightController extends Controller
 {
+    #[Override]
     public $enableCsrfValidation = false;
 
     /**
      * @inheritdoc
      * @return void
      */
+    #[Override]
     public function init()
     {
         Yii::$app->language = 'en-US';

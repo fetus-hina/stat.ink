@@ -36,6 +36,7 @@ use yii\db\ExpressionInterface;
  */
 class Map3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'map3';

@@ -7,9 +7,11 @@
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 class GraphIconAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/graph-icon';
 }

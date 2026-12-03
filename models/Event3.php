@@ -27,6 +27,7 @@ use yii\db\ActiveRecord;
  */
 class Event3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'event3';

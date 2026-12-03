@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets\v3\battleDelete;
 
 use LogicException;
+use Override;
 use Yii;
 use app\models\Battle3;
 use app\models\Salmon3;
@@ -22,6 +23,7 @@ final class ModalBody extends Widget
 {
     public Battle3|Salmon3|null $model = null;
 
+    #[Override]
     public function run(): string
     {
         if (!$this->model) {

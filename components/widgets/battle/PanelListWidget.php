@@ -69,6 +69,7 @@ class PanelListWidget extends Widget
         }
     }
 
+    #[Override]
     public function run()
     {
         $replace = [

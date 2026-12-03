@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\base\Model;
 
@@ -17,6 +18,7 @@ class EmailForm extends Model
     /** @var string|array<mixed>|null */
     public $email;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -28,6 +30,7 @@ class EmailForm extends Model
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

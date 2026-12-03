@@ -9,14 +9,18 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 final class ReactCounterAppAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/react';
+    #[Override]
     public $js = [
         'counter-app.js',
     ];
+    #[Override]
     public $depends = [
         DsegAsset::class,
     ];

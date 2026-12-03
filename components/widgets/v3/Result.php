@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\components\widgets\Label;
 use app\models\Result3;
@@ -25,6 +26,7 @@ final class Result extends Widget
     public ?bool $isKnockout = null;
     public string $separator = ' ';
 
+    #[Override]
     public function run(): ?string
     {
         $result = $this->result;

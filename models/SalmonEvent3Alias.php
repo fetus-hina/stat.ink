@@ -24,6 +24,7 @@ use yii\db\ActiveRecord;
  */
 class SalmonEvent3Alias extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon_event3_alias';

@@ -25,6 +25,7 @@ final class DlStats3Controller extends Controller
     public const string BASE_BATTLE_RESULTS_CSV = '@app/runtime/dl-stats/splatoon-3/battle-results-csv';
     public const string BASE_SALMON_RESULTS_CSV = '@app/runtime/dl-stats/splatoon-3/salmon-results-csv';
 
+    #[Override]
     public $defaultAction = 'create';
 
     #[Override]

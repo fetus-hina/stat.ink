@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use app\components\helpers\TypeHelper;
 use app\models\query\StatWeapon2TierQuery;
 use yii\db\ActiveQuery;
@@ -54,16 +55,19 @@ class StatWeapon2Tier extends ActiveRecord
 {
     public const int PLAYERS_COUNT_THRESHOLD = 50;
 
+    #[Override]
     public static function find(): StatWeapon2TierQuery
     {
         return new StatWeapon2TierQuery(static::class);
     }
 
+    #[Override]
     public static function tableName()
     {
         return 'stat_weapon2_tier';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -128,6 +132,7 @@ class StatWeapon2Tier extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

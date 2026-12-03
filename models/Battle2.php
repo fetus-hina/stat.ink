@@ -270,6 +270,7 @@ class Battle2 extends ActiveRecord
         return null;
     }
 
+    #[Override]
     public static function find(): Battle2Query
     {
         return new Battle2Query(static::class);
@@ -284,6 +285,7 @@ class Battle2 extends ActiveRecord
         }
     }
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -458,6 +460,7 @@ class Battle2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'battle2';
@@ -466,6 +469,7 @@ class Battle2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -588,6 +592,7 @@ class Battle2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

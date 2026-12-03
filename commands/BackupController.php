@@ -8,6 +8,7 @@
 namespace app\commands;
 
 use DirectoryIterator;
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use yii\console\Controller;
@@ -38,6 +39,7 @@ class BackupController extends Controller
 {
     public const int KEEP_ENTRIES = 7;
 
+    #[Override]
     public $defaultAction = 'save';
 
     public function actionSave(bool $cleanup = true): int

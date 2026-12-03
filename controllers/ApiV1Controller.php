@@ -22,6 +22,7 @@ use yii\filters\VerbFilter;
 
 class ApiV1Controller extends Controller
 {
+    #[Override]
     public $enableCsrfValidation = false;
 
     #[Override]
@@ -31,6 +32,7 @@ class ApiV1Controller extends Controller
         parent::init();
     }
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -50,6 +52,7 @@ class ApiV1Controller extends Controller
         ];
     }
 
+    #[Override]
     public function actions()
     {
         return [

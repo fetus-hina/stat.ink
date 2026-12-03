@@ -28,6 +28,7 @@ use yii\db\ActiveRecord;
  */
 class StatStealthJumpEquipment3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_stealth_jump_equipment3';

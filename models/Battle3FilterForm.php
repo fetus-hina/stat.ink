@@ -11,6 +11,7 @@ namespace app\models;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\DateTimeLocal;
@@ -71,6 +72,7 @@ final class Battle3FilterForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function formName()
     {
         return 'f';
@@ -79,6 +81,7 @@ final class Battle3FilterForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -154,6 +157,7 @@ final class Battle3FilterForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

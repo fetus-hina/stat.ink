@@ -115,6 +115,7 @@ class UserIcon extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'user_icon';
@@ -123,6 +124,7 @@ class UserIcon extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -140,6 +142,7 @@ class UserIcon extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

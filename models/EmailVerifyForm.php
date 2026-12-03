@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\base\Model;
 
@@ -39,6 +40,7 @@ class EmailVerifyForm extends Model
     /** @var string|null */
     public $validVerifyCode;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -59,6 +61,7 @@ class EmailVerifyForm extends Model
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

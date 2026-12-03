@@ -7,6 +7,7 @@
 
 namespace app\components\widgets\embedVideo;
 
+use Override;
 use yii\base\Widget;
 use yii\helpers\Html;
 
@@ -21,6 +22,7 @@ use const FILTER_VALIDATE_INT;
 
 class Youtube extends Widget
 {
+    #[Override]
     public static $autoIdPrefix = 'w-youtube-';
 
     public ?string $videoId = null;
@@ -31,6 +33,7 @@ class Youtube extends Widget
     public bool $noCookie = true;
     public bool $rel = false;
 
+    #[Override]
     public function run()
     {
         $params = [];

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\models\Rank3;
 use yii\base\Widget;
@@ -23,6 +24,7 @@ final class Rank extends Widget
     public ?int $splus = null;
     public ?int $pts = null;
 
+    #[Override]
     public function run(): string
     {
         $model = $this->model;

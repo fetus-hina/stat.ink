@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\kdWin;
 
+use Override;
 use Yii;
 use app\assets\EntireKDWinAsset;
 use yii\base\Widget;
@@ -25,6 +26,7 @@ class LegendPercentageWidget extends Widget
     public int $minPct = 10;
     public int $numCells = 7;
 
+    #[Override]
     public function run()
     {
         BootstrapAsset::register($this->view);

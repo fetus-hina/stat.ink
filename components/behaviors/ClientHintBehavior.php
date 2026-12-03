@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\behaviors;
 
+use Override;
 use Throwable;
 use app\models\HttpClientHint;
 use yii\behaviors\AttributeBehavior;
@@ -19,12 +20,14 @@ class ClientHintBehavior extends AttributeBehavior
     /**
      * @var array<string, string[]>
      */
+    #[Override]
     public $attributes = [
         ActiveRecord::EVENT_BEFORE_INSERT => [
             'client_hint_id',
         ],
     ];
 
+    #[Override]
     protected function getValue($event)
     {
         try {

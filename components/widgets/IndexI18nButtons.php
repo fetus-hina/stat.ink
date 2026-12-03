@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\LanguageDialogAsset;
 use app\assets\TimezoneDialogAsset;
@@ -25,6 +26,7 @@ use function vsprintf;
 
 final class IndexI18nButtons extends Widget
 {
+    #[Override]
     public function run()
     {
         return Html::tag(

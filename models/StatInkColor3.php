@@ -22,6 +22,7 @@ use yii\db\ActiveRecord;
  */
 class StatInkColor3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_ink_color3';

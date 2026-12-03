@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use app\components\widgets\Icon;
 use yii\helpers\Html;
 
@@ -16,16 +17,19 @@ use function str_repeat;
 
 final class XProgress extends ChallengeProgress
 {
+    #[Override]
     protected function getMaxWin(): int
     {
         return 5;
     }
 
+    #[Override]
     protected function getMaxLose(): int
     {
         return 5;
     }
 
+    #[Override]
     protected function renderWin(int $win, int $max): string
     {
         return Html::tag(
@@ -38,6 +42,7 @@ final class XProgress extends ChallengeProgress
         );
     }
 
+    #[Override]
     protected function renderLose(int $lose, int $max): string
     {
         return Html::tag(

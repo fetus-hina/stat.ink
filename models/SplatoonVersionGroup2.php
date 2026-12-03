@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use DateTimeImmutable;
+use Override;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -31,6 +32,7 @@ class SplatoonVersionGroup2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'splatoon_version_group2';
@@ -39,6 +41,7 @@ class SplatoonVersionGroup2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -52,6 +55,7 @@ class SplatoonVersionGroup2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

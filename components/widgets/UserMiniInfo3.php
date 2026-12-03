@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\actions\show\v3\stats\RuleTrendAction;
 use app\assets\UserMiniinfoAsset;
@@ -41,6 +42,7 @@ final class UserMiniInfo3 extends Widget
 
     public ?Lobby3 $activeLobby = null;
 
+    #[Override]
     public function run(): string
     {
         $view = $this->view;

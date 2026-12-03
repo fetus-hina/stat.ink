@@ -12,6 +12,7 @@ namespace app\components\widgets\alerts;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use Yii;
 use app\assets\TimezoneDialogAsset;
 use app\components\widgets\Alert;
@@ -29,6 +30,7 @@ use const FILTER_VALIDATE_INT;
 
 class MaintenanceInfo extends Widget
 {
+    #[Override]
     public function run()
     {
         $model = MaintenanceSchedule::find()

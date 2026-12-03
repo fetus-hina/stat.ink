@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models\api\v3\postBattle;
 
 use LogicException;
+use Override;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\helpers\CriticalSection;
@@ -34,6 +35,7 @@ final class GearForm extends Model
     /** @var mixed */
     public $secondary_abilities;
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -44,6 +46,7 @@ final class GearForm extends Model
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [

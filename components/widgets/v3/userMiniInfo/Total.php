@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3\userMiniInfo;
 
+use Override;
 use Yii;
 use app\models\User;
 use app\models\UserStat3;
@@ -27,6 +28,7 @@ final class Total extends Widget
      */
     public array $statsList = [];
 
+    #[Override]
     public function run(): string
     {
         $user = $this->user;

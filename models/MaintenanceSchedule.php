@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use app\models\query\MaintenanceScheduleQuery;
 use yii\db\ActiveRecord;
 
@@ -23,16 +24,19 @@ use yii\db\ActiveRecord;
  */
 class MaintenanceSchedule extends ActiveRecord
 {
+    #[Override]
     public static function find(): MaintenanceScheduleQuery
     {
         return new MaintenanceScheduleQuery(static::class);
     }
 
+    #[Override]
     public static function tableName()
     {
         return 'maintenance_schedule';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -43,6 +47,7 @@ class MaintenanceSchedule extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

@@ -39,6 +39,7 @@ class TrimAttributesBehavior extends Behavior
     /**
      * @return void
      */
+    #[Override]
     public function init()
     {
         parent::init();

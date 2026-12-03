@@ -7,12 +7,15 @@
 
 namespace app\assets;
 
+use Override;
 use jp3cki\yii2\flot\FlotAsset;
 use yii\web\AssetBundle;
 
 class UserStat2NawabariAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'user-stat-2-nawabari-inked.js',
         'user-stat-2-nawabari-stats.js',
@@ -21,6 +24,7 @@ class UserStat2NawabariAsset extends AssetBundle
         // 必ず最後に
         'user-stat-2-nawabari-runner.js',
     ];
+    #[Override]
     public $depends = [
         AppAsset::class,
         BootstrapIconsAsset::class,

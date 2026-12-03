@@ -54,6 +54,7 @@ use yii\db\ExpressionInterface;
  */
 class UserStat3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'user_stat3';

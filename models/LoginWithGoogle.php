@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveQuery;
@@ -32,6 +33,7 @@ final class LoginWithGoogle extends ActiveRecord implements OAuth2LoginLinkInter
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'login_with_google';
@@ -40,6 +42,7 @@ final class LoginWithGoogle extends ActiveRecord implements OAuth2LoginLinkInter
     /**
      * @inheritdoc
      */
+    #[Override]
     public function behaviors()
     {
         return [
@@ -53,6 +56,7 @@ final class LoginWithGoogle extends ActiveRecord implements OAuth2LoginLinkInter
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -74,6 +78,7 @@ final class LoginWithGoogle extends ActiveRecord implements OAuth2LoginLinkInter
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [
@@ -92,6 +97,7 @@ final class LoginWithGoogle extends ActiveRecord implements OAuth2LoginLinkInter
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    #[Override]
     public function login()
     {
         $user = $this->user;

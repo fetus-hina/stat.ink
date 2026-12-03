@@ -24,6 +24,7 @@ use yii\db\ActiveRecord;
  */
 class StatEggstraWorkDistribUserHistogram3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_eggstra_work_distrib_user_histogram3';

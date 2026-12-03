@@ -7,6 +7,7 @@
 
 namespace app\models\api\v2;
 
+use Override;
 use app\components\behaviors\FixAttributesBehavior;
 use app\components\behaviors\SplatnetNumberBehavior;
 use app\components\behaviors\TrimAttributesBehavior;
@@ -98,6 +99,7 @@ class PostBattlePlayerForm extends Model
      */
     public $top_500;
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -130,6 +132,7 @@ class PostBattlePlayerForm extends Model
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -171,6 +174,7 @@ class PostBattlePlayerForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

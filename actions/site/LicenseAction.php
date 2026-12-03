@@ -36,6 +36,7 @@ use function usort;
 
 class LicenseAction extends SimpleAction
 {
+    #[Override]
     public string|false $view = 'license';
     private Markdown $mdParser;
 

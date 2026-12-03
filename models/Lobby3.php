@@ -53,6 +53,7 @@ use yii\db\ActiveRecord;
  */
 class Lobby3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'lobby3';

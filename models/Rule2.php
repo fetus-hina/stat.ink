@@ -8,6 +8,7 @@
 namespace app\models;
 
 use Closure;
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -39,6 +40,7 @@ class Rule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'rule2';
@@ -47,6 +49,7 @@ class Rule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -62,6 +65,7 @@ class Rule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

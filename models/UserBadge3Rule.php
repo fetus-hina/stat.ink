@@ -25,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class UserBadge3Rule extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'user_badge3_rule';

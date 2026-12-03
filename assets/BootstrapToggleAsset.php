@@ -7,17 +7,22 @@
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 class BootstrapToggleAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@node/bootstrap-toggle';
+    #[Override]
     public $js = [
         'js/bootstrap-toggle.min.js',
     ];
+    #[Override]
     public $css = [
         'css/bootstrap-toggle.min.css',
     ];
+    #[Override]
     public $depends = [
         'yii\bootstrap\BootstrapAsset',
         'yii\web\JqueryAsset',

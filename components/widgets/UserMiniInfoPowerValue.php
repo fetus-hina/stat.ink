@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use RuntimeException;
 use Yii;
 use yii\base\Widget;
@@ -22,6 +23,7 @@ final class UserMiniInfoPowerValue extends Widget
 {
     public ?float $value = null;
 
+    #[Override]
     public function run(): string
     {
         $value = $this->value;

@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use app\models\query\StatWeapon2ResultQuery;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -39,6 +40,7 @@ use yii\db\ActiveRecord;
  */
 class StatWeapon2Result extends ActiveRecord
 {
+    #[Override]
     public static function find(): StatWeapon2ResultQuery
     {
         return new StatWeapon2ResultQuery(static::class);
@@ -47,6 +49,7 @@ class StatWeapon2Result extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'stat_weapon2_result';
@@ -55,6 +58,7 @@ class StatWeapon2Result extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -102,6 +106,7 @@ class StatWeapon2Result extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

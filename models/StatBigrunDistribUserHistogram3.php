@@ -24,6 +24,7 @@ use yii\db\ActiveRecord;
  */
 class StatBigrunDistribUserHistogram3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_bigrun_distrib_user_histogram3';

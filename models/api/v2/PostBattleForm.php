@@ -11,6 +11,7 @@ use DateInterval;
 use DateTimeImmutable;
 use Exception;
 use Generator;
+use Override;
 use RuntimeException;
 use Stringable;
 use Throwable;
@@ -421,6 +422,7 @@ class PostBattleForm extends Model
     /** @var UploadedFile|string|null */
     public $image_gear;
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -519,6 +521,7 @@ class PostBattleForm extends Model
         'splatnet_json',
     ];
 
+    #[Override]
     public function rules()
     {
         return [
@@ -685,6 +688,7 @@ class PostBattleForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

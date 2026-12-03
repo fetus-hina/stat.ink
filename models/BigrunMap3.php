@@ -35,6 +35,7 @@ use yii\db\ExpressionInterface;
  */
 class BigrunMap3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'bigrun_map3';

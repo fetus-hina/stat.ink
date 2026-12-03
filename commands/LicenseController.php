@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use Override;
 use app\commands\license\LicenseCheckTrait;
 use app\commands\license\LicenseExtractTrait;
 use yii\console\Controller;
@@ -18,5 +19,6 @@ class LicenseController extends Controller
     use LicenseCheckTrait;
     use LicenseExtractTrait;
 
+    #[Override]
     public $defaultAction = 'check';
 }

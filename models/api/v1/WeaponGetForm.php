@@ -7,6 +7,7 @@
 
 namespace app\models\api\v1;
 
+use Override;
 use app\models\Special;
 use app\models\Subweapon;
 use app\models\Weapon;
@@ -25,6 +26,7 @@ class WeaponGetForm extends Model
     /** @var mixed */
     public $special;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -50,6 +52,7 @@ class WeaponGetForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

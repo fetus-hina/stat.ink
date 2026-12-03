@@ -25,6 +25,7 @@ final class NotArrayValidator extends Validator
     /**
      * @var bool
      */
+    #[Override]
     public $skipOnEmpty = false;
 
     #[Override]

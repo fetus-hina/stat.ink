@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use yii\base\Model;
 
 use function sprintf;
@@ -26,11 +27,13 @@ class Weapon2StageFilterForm extends Model
      */
     public $version;
 
+    #[Override]
     public function formName()
     {
         return 'stages';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -47,6 +50,7 @@ class Weapon2StageFilterForm extends Model
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

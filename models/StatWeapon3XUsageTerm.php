@@ -24,6 +24,7 @@ use yii\db\ActiveRecord;
  */
 class StatWeapon3XUsageTerm extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_weapon3_x_usage_term';

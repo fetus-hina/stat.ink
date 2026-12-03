@@ -9,11 +9,14 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 class LuxonAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@npm/luxon/build/global';
+    #[Override]
     public $js = [
         'luxon.min.js',
     ];

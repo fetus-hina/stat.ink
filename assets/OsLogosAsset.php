@@ -7,9 +7,11 @@
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 class OsLogosAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/os-logos/logos';
 }

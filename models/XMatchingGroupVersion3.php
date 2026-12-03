@@ -26,6 +26,7 @@ use yii\db\ActiveRecord;
  */
 class XMatchingGroupVersion3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'x_matching_group_version3';

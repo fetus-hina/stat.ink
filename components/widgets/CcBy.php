@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use yii\base\Widget;
 use yii\bootstrap\Html;
@@ -17,6 +18,7 @@ use function implode;
 
 final class CcBy extends Widget
 {
+    #[Override]
     public function run(): string
     {
         return Html::tag('p', implode('<br>', [

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\components\i18n\Formatter;
 use app\models\UserStatSalmon3;
@@ -23,6 +24,7 @@ use function vsprintf;
 
 final class SalmonUserInfo3 extends SalmonUserInfo
 {
+    #[Override]
     protected function renderData(): string
     {
         $fmt = Yii::createObject([
@@ -181,6 +183,7 @@ final class SalmonUserInfo3 extends SalmonUserInfo
         );
     }
 
+    #[Override]
     protected function renderLinkToBattles(): string
     {
         return Html::tag(
@@ -207,6 +210,7 @@ final class SalmonUserInfo3 extends SalmonUserInfo
         );
     }
 
+    #[Override]
     protected function renderActivity(): string
     {
         return Html::tag(
@@ -233,6 +237,7 @@ final class SalmonUserInfo3 extends SalmonUserInfo
         );
     }
 
+    #[Override]
     protected function renderLinks(): string
     {
         $user = $this->user;

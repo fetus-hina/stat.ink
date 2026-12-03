@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use app\components\behaviors\TimestampBehavior;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -27,6 +28,7 @@ use yii\db\ActiveRecord;
  */
 class OstatusRsa extends ActiveRecord
 {
+    #[Override]
     public function behaviors()
     {
         return [
@@ -37,6 +39,7 @@ class OstatusRsa extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'ostatus_rsa';
@@ -45,6 +48,7 @@ class OstatusRsa extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -62,6 +66,7 @@ class OstatusRsa extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

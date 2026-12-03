@@ -11,6 +11,7 @@ namespace app\components\widgets;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use Yii;
 use app\assets\IrasutoyaAsset;
 use app\assets\PaintballAsset;
@@ -22,6 +23,7 @@ use function substr;
 
 final class HappyNewYearWidget extends Widget
 {
+    #[Override]
     public function run()
     {
         $now = new DateTimeImmutable(

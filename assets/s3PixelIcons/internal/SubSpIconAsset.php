@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets\s3PixelIcons\internal;
 
+use Override;
 use app\assets\s3PixelIcons\AssetBundle;
 
 abstract class SubSpIconAsset extends AssetBundle
@@ -16,11 +17,13 @@ abstract class SubSpIconAsset extends AssetBundle
     /**
      * @var string
      */
+    #[Override]
     public $sourcePath = '@s3-pixel-icons/Subs & Specials';
 
     /**
      * @var array<string, string|string[]>
      */
+    #[Override]
     public array $fileNameMap = [
         'Special - Big Bubbler.png' => 'greatbarrier.png',
         'Special - Booyah Bomb.png' => 'nicedama.png',
@@ -60,6 +63,7 @@ abstract class SubSpIconAsset extends AssetBundle
     /**
      * @var string[]
      */
+    #[Override]
     public array $dummyFiles = [
     ];
 }

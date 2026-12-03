@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\bootstrap\BootstrapAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
@@ -18,11 +19,13 @@ final class ThemeAsset extends AssetBundle
     /**
      * @var string
      */
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
 
     /**
      * @var list<string>
      */
+    #[Override]
     public $js = [
         'theme.js',
     ];
@@ -30,6 +33,7 @@ final class ThemeAsset extends AssetBundle
     /**
      * @var list<class-string<AssetBundle>>
      */
+    #[Override]
     public $depends = [
         ApiFetchAsset::class,
         AppAsset::class,

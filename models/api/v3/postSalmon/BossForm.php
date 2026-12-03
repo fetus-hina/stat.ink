@@ -7,6 +7,7 @@
 
 namespace app\models\api\v3\postSalmon;
 
+use Override;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\models\Salmon3;
@@ -29,6 +30,7 @@ final class BossForm extends Model
     /** @var mixed */
     public $defeated_by_me;
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -39,6 +41,7 @@ final class BossForm extends Model
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [

@@ -9,15 +9,19 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\bootstrap\BootstrapAsset;
 use yii\web\AssetBundle;
 
 class TableResponsiveForceAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'table-responsive-force.css',
     ];
+    #[Override]
     public $depends = [
         BootstrapAsset::class,
     ];

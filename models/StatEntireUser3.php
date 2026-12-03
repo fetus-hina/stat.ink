@@ -23,6 +23,7 @@ use yii\db\ExpressionInterface;
  */
 class StatEntireUser3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_entire_user3';

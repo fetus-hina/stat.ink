@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\base\Model;
 
@@ -16,6 +17,7 @@ final class RenameScreenNameForm extends Model
 {
     public string|null $screen_name = null;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -44,6 +46,7 @@ final class RenameScreenNameForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use app\models\query\TurfwarWinBonusQuery;
 use yii\db\ActiveRecord;
 
@@ -19,6 +20,7 @@ use yii\db\ActiveRecord;
  */
 class TurfwarWinBonus extends ActiveRecord
 {
+    #[Override]
     public static function find(): TurfwarWinBonusQuery
     {
         return new TurfwarWinBonusQuery(static::class);
@@ -27,6 +29,7 @@ class TurfwarWinBonus extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'turfwar_win_bonus';
@@ -35,6 +38,7 @@ class TurfwarWinBonus extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -47,6 +51,7 @@ class TurfwarWinBonus extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

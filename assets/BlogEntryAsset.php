@@ -9,15 +9,19 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\bootstrap\BootstrapAsset;
 use yii\web\AssetBundle;
 
 class BlogEntryAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'blog-entries.css',
     ];
+    #[Override]
     public $depends = [
         AppAsset::class,
         BootstrapAsset::class,

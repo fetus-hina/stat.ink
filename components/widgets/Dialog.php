@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
+use Stringable;
 use Yii;
 use app\assets\FlexboxAsset;
 use yii\base\Widget;
@@ -20,7 +22,7 @@ use yii\helpers\Html;
 use function implode;
 use function is_string;
 
-class Dialog extends Widget
+class Dialog extends Widget implements Stringable
 {
     public const string FOOTER_OK = '{ok}';
     public const string FOOTER_CLOSE = '{close}';
@@ -42,11 +44,13 @@ class Dialog extends Widget
     public array $headerOptions = [];
     public bool $wrapBody = true;
 
+    #[Override]
     public function __toString()
     {
         return $this->run();
     }
 
+    #[Override]
     public function run(): string
     {
         BootstrapAsset::register($this->view);

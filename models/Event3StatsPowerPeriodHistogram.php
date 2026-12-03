@@ -24,6 +24,7 @@ use yii\db\ActiveRecord;
  */
 class Event3StatsPowerPeriodHistogram extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'event3_stats_power_period_histogram';

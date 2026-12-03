@@ -38,6 +38,7 @@ use function vsprintf;
 
 final class DocCommentController extends Controller
 {
+    #[Override]
     public $defaultAction = 'rewrite-php';
 
     #[Override]

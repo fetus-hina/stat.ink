@@ -49,6 +49,7 @@ use yii\db\ActiveRecord;
  */
 class Salmon3UserStatsGoldenEgg extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon3_user_stats_golden_egg';

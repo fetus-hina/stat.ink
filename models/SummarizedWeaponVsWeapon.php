@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
@@ -149,6 +150,7 @@ class SummarizedWeaponVsWeapon extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [

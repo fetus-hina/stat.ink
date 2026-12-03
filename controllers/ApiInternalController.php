@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
+use Override;
 use app\actions\api\internal\ActivityAction;
 use app\actions\api\internal\BlogEntryAction;
 use app\actions\api\internal\CounterAction;
@@ -30,11 +31,13 @@ final class ApiInternalController extends Controller
     /**
      * @var bool
      */
+    #[Override]
     public $enableCsrfValidation = false;
 
     /**
      * @inheritdoc
      */
+    #[Override]
     public function behaviors()
     {
         return [
@@ -53,6 +56,7 @@ final class ApiInternalController extends Controller
     /**
      * @inheritdoc
      */
+    #[Override]
     public function actions()
     {
         return [

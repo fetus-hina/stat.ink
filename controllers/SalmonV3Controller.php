@@ -23,6 +23,7 @@ use yii\filters\VerbFilter;
 
 final class SalmonV3Controller extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
     /**

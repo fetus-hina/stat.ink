@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
@@ -30,6 +31,7 @@ final class LoginForm extends Model
 
     private User|false|null $user = false;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -50,6 +52,7 @@ final class LoginForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\DataUri;
@@ -39,6 +40,7 @@ final class PasskeyAaguidController extends Controller
 
     private const string AAGUID_REGEX = '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i';
 
+    #[Override]
     public $defaultAction = 'update';
 
     public function actionUpdate(): int

@@ -25,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class BigrunOfficialResult3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'bigrun_official_result3';

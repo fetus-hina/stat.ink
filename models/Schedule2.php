@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use app\components\helpers\Battle;
 use app\components\helpers\DateTimeHelper;
 use stdClass;
@@ -34,6 +35,7 @@ class Schedule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'schedule2';
@@ -42,6 +44,7 @@ class Schedule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -65,6 +68,7 @@ class Schedule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

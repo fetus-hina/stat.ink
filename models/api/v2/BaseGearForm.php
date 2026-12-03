@@ -7,6 +7,7 @@
 
 namespace app\models\api\v2;
 
+use Override;
 use app\components\behaviors\SplatnetNumberBehavior;
 use app\components\helpers\TypeHelper;
 use app\components\validators\NotArrayValidator;
@@ -39,6 +40,7 @@ abstract class BaseGearForm extends Model
     // subclass should return one of "headgear", "clothing" or "shoes".
     abstract public function getType(): string;
 
+    #[Override]
     public function behaviors()
     {
         $type = GearType::findOne(['key' => $this->getType()]);
@@ -55,6 +57,7 @@ abstract class BaseGearForm extends Model
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [
