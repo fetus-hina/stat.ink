@@ -15,12 +15,15 @@ use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version as FeedVersion;
 use Override;
 use Yii;
+use app\components\helpers\CombinedBattles;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\FeedEntryContent;
 use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\models\Salmon3;
 use app\models\Salmon3FeedForm;
 use app\models\SalmonPlayer3;
+use app\models\SalmonTitle3;
 use app\models\User;
 use jp3cki\uuid\NS as UuidNS;
 use jp3cki\uuid\Uuid;
@@ -31,12 +34,14 @@ use yii\helpers\Url;
 
 use function array_filter;
 use function array_map;
+use function array_merge;
 use function array_values;
 use function implode;
 use function rawurlencode;
 use function sprintf;
 use function strtotime;
 use function substr;
+use function trim;
 use function vsprintf;
 
 use const SORT_DESC;
@@ -161,8 +166,9 @@ final class FeedAction extends Action
                 ],
         );
 
-        $models = Salmon3::find()
-            ->orderBy(['start_at' => SORT_DESC, 'id' => SORT_DESC])
+        // The jobs that know when they started are in the order of the index on (user_id, start_at, id),
+        // the few that do not are fetched separately and both are merged by CombinedBattles::getPlayedAt()
+        $query = Salmon3::find()
             ->andWhere([
                 'user_id' => $user->id,
                 'is_deleted' => false,
@@ -170,6 +176,7 @@ final class FeedAction extends Action
             ->with([
                 'bigStage',
                 'failReason',
+                'kingSalmonid',
                 'salmonPlayer3s',
                 'salmonPlayer3s.special',
                 'stage',
@@ -177,15 +184,27 @@ final class FeedAction extends Action
                 'titleBefore',
                 'user',
             ])
-            ->limit(50)
-            ->all();
+            ->limit(50);
+        $models = FeedEntryContent::latestByPlayedAt(
+            array_merge(
+                (clone $query)
+                    ->andWhere(['not', ['start_at' => null]])
+                    ->orderBy(['start_at' => SORT_DESC, 'id' => SORT_DESC])
+                    ->all(),
+                (clone $query)
+                    ->andWhere(['start_at' => null])
+                    ->orderBy(['created_at' => SORT_DESC, 'id' => SORT_DESC])
+                    ->all(),
+            ),
+            50,
+        );
         foreach ($models as $model) {
             $entry = $feed->createEntry();
             $entry->addAuthor([
                 'name' => $user->name,
                 'uri' => Url::to(['salmon-v3/index', 'screen_name' => $user->screen_name], true),
             ]);
-            $entry->setDateCreated(TypeHelper::int(strtotime($model->start_at ?? $model->created_at)));
+            $entry->setDateCreated(TypeHelper::int(CombinedBattles::getPlayedAt($model)));
             $entry->setDateModified(TypeHelper::int(strtotime($model->updated_at)));
             $entry->setId(
                 Uuid::v5(
@@ -210,7 +229,9 @@ final class FeedAction extends Action
                 ),
             );
             $entry->setTitle($this->makeEntryTitle($model, $lang));
-            $entry->setContent($this->makeEntryContent($model, $lang));
+            $items = $this->makeEntryItems($model, $lang);
+            $entry->setDescription(FeedEntryContent::summary($items) ?: 'Salmon Run');
+            $entry->setContent($this->makeEntryContent($model, $lang, $items));
             $feed->addEntry($entry);
         }
 
@@ -259,62 +280,115 @@ final class FeedAction extends Action
         ]);
     }
 
-    private function makeEntryContent(Salmon3 $model, string $lang): string
+    /**
+     * @param list<array{string, string|null}> $items
+     */
+    private function makeEntryContent(Salmon3 $model, string $lang, array $items): string
+    {
+        $html = '';
+        $imageUrl = $this->getEntryImageUrl($model, $lang);
+        // The img tag is written by hand: Html::img() omits the slash of the void element, and the
+        // Atom renderer of laminas-feed loads the content as XML (unless ext-tidy is loaded)
+        if ($imageUrl !== null) {
+            $html .= Html::tag('p', sprintf('<img src="%s" />', Html::encode($imageUrl)));
+        }
+
+        $html .= FeedEntryContent::definitionList($items);
+        return $html ?: '<p>Salmon Run</p>';
+    }
+
+    /**
+     * @return list<array{string, string|null}>
+     */
+    private function makeEntryItems(Salmon3 $model, string $lang): array
     {
         $fmt = Yii::createObject([
             'class' => Formatter::class,
             'language' => $lang,
             'locale' => $lang,
-            'nullDisplay' => '?',
         ]);
 
+        $integer = static fn (?int $value): ?string => $value === null ? null : $fmt->asInteger($value);
         $me = $this->getMyPlayer($model);
 
-        $html = '';
-        $imageUrl = $this->getEntryImageUrl($model, $lang);
-        if ($imageUrl !== null) {
-            $html .= Html::tag('p', sprintf('<img src="%s" />', Html::encode($imageUrl)));
-        }
-
-        $data = [
-            [
-                Yii::t('app', 'Stage', [], $lang),
-                $this->getStageName($model, $lang) ?? '?',
-            ],
+        return [
+            [Yii::t('app', 'Stage', [], $lang), $this->getStageName($model, $lang)],
             [
                 Yii::t('app-salmon2', 'Hazard Level', [], $lang),
                 $model->danger_rate === null
-                    ? '?'
-                    : $fmt->asDecimal((float)$model->danger_rate, 1),
+                    ? null
+                    : sprintf('%s%%', $fmt->asInteger((int)$model->danger_rate)),
             ],
+            [Yii::t('app-results', 'Result', [], $lang), $this->getResult($model, $fmt, $lang)],
+            [Yii::t('app', 'Title', [], $lang), $this->getTitle($model, $fmt, $lang)],
+            [Yii::t('app-salmon2', 'Team total Golden Eggs', [], $lang), $integer($model->golden_eggs)],
+            [Yii::t('app-salmon2', 'Team total Power Eggs', [], $lang), $integer($model->power_eggs)],
             [
                 Yii::t('app', 'Special', [], $lang),
-                Yii::t('app-special3', $me?->special->name ?? '', [], $lang),
+                $me?->special ? Yii::t('app-special3', $me->special->name, [], $lang) : null,
             ],
-            [
-                Yii::t('app-salmon2', 'Golden Eggs', [], $lang),
-                $fmt->asInteger($me->golden_eggs ?? null),
-            ],
-            [
-                Yii::t('app-salmon2', 'Power Eggs', [], $lang),
-                $fmt->asInteger($me->power_eggs ?? null),
-            ],
-            [
-                Yii::t('app-salmon2', 'Rescues', [], $lang),
-                $fmt->asInteger($me->rescue ?? null),
-            ],
-            [
-                Yii::t('app-salmon2', 'Deaths', [], $lang),
-                $fmt->asInteger($me->rescued ?? null),
-            ],
+            [Yii::t('app-salmon2', 'Golden Eggs', [], $lang), $integer($me?->golden_eggs)],
+            [Yii::t('app-salmon2', 'Power Eggs', [], $lang), $integer($me?->power_eggs)],
+            [Yii::t('app-salmon2', 'Rescues', [], $lang), $integer($me?->rescue)],
+            [Yii::t('app-salmon2', 'Deaths', [], $lang), $integer($me?->rescued)],
         ];
+    }
 
-        $html .= Html::tag('dl', implode('', array_map(
-            fn (array $row): string => Html::tag('dt', Html::encode($row[0])) . Html::tag('dd', Html::encode($row[1])),
-            $data,
-        )));
+    /**
+     * Returns the result such as "Cleared / ✓: Cohozuna" or "Failed in wave 2 / Wipe out!"
+     */
+    private function getResult(Salmon3 $model, Formatter $fmt, string $lang): ?string
+    {
+        if ($model->clear_waves === null) {
+            return null;
+        }
 
-        return $html;
+        if ($model->clear_waves < ($model->is_eggstra_work ? 5 : 3)) {
+            $result = [
+                Yii::t('app-salmon2', 'Failed in wave {waveNumber}', [
+                    'waveNumber' => $fmt->asInteger($model->clear_waves + 1),
+                ], $lang),
+            ];
+            if ($model->failReason) {
+                $result[] = Yii::t('app-salmon2', $model->failReason->name, [], $lang);
+            }
+
+            return implode(' / ', $result);
+        }
+
+        $result = [Yii::t('app-salmon2', 'Cleared', [], $lang)];
+        if (!$model->is_eggstra_work && $model->kingSalmonid) {
+            $result[] = vsprintf('%s: %s', [
+                $model->clear_extra === null
+                    ? '?'
+                    : Yii::t('app-salmon2', $model->clear_extra ? '✓' : '✘', [], $lang),
+                Yii::t('app-salmon-boss3', $model->kingSalmonid->name, [], $lang),
+            ]);
+        }
+
+        return implode(' / ', $result);
+    }
+
+    /**
+     * Returns the title before and after the job such as "Eggsecutive VP 999 → Eggsecutive VP 999"
+     */
+    private function getTitle(Salmon3 $model, Formatter $fmt, string $lang): ?string
+    {
+        if (!$model->titleBefore && !$model->titleAfter) {
+            return null;
+        }
+
+        $title = static fn (?SalmonTitle3 $title, ?int $exp): string => $title === null
+            ? '?'
+            : trim(vsprintf('%s %s', [
+                Yii::t('app-salmon-title3', $title->name, [], $lang),
+                $exp === null ? '' : $fmt->asInteger($exp),
+            ]));
+
+        return vsprintf('%s → %s', [
+            $title($model->titleBefore, $model->title_exp_before),
+            $title($model->titleAfter, $model->title_exp_after),
+        ]);
     }
 
     private function getEntryImageUrl(Salmon3 $model, string $lang): ?string
@@ -352,7 +426,7 @@ final class FeedAction extends Action
     {
         $players = array_values(array_filter(
             $model->salmonPlayer3s,
-            fn (SalmonPlayer3 $p): bool => (bool)$p->is_me,
+            static fn (SalmonPlayer3 $p): bool => (bool)$p->is_me,
         ));
         return $players[0] ?? null;
     }
