@@ -34,7 +34,7 @@ class m200829_210631_traditional_chinese extends Migration
             'language_charset',
             ['language_id', 'charset_id', 'is_win_acp'],
             array_map(
-                fn (array $_): array => [$chinese, $_[0], $_[1]],
+                static fn (array $_): array => [$chinese, $_[0], $_[1]],
                 $this->getCharsetIds(),
             ),
         );
@@ -53,7 +53,7 @@ class m200829_210631_traditional_chinese extends Migration
         $this->delete('language_charset', ['language_id' => $chinese]);
         $this->delete('language', ['id' => $chinese]);
         $this->delete('charset', ['id' => array_map(
-            fn (array $_): int => $_[0],
+            static fn (array $_): int => $_[0],
             $this->getChineseCharsetIds(),
         ),
         ]);
@@ -80,7 +80,7 @@ class m200829_210631_traditional_chinese extends Migration
     public function getChineseCharsetIds(): array
     {
         return array_map(
-            fn (array $row): array => [(int)$row['id'], $row['php_name'] === 'CP950'],
+            static fn (array $row): array => [(int)$row['id'], $row['php_name'] === 'CP950'],
             (new Query())
                 ->select('*')
                 ->from('charset')
@@ -93,7 +93,7 @@ class m200829_210631_traditional_chinese extends Migration
     public function getUnicodeCharsetIds(): array
     {
         return array_map(
-            fn ($value): array => [(int)$value, false],
+            static fn ($value): array => [(int)$value, false],
             (new Query())
                 ->select('id')
                 ->from('charset')

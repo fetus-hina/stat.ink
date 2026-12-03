@@ -117,7 +117,7 @@ class m200504_045854_africa extends Migration
     private function upCountries(array $data): array
     {
         $this->batchInsert('country', ['key', 'name'], array_map(
-            fn (string $cctld, array $cInfo): array => [$cctld, $cInfo['name']],
+            static fn (string $cctld, array $cInfo): array => [$cctld, $cInfo['name']],
             array_keys($data),
             array_values($data),
         ));

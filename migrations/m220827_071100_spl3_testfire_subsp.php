@@ -99,7 +99,7 @@ final class m220827_071100_spl3_testfire_subsp extends Migration
         return ArrayHelper::map(
             (new Query())->select(['id', 'key'])->from($tableName)->all(),
             'key',
-            fn (array $row): int => filter_var($row['id'], FILTER_VALIDATE_INT),
+            static fn (array $row): int => filter_var($row['id'], FILTER_VALIDATE_INT),
         );
     }
 }

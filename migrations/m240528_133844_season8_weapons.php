@@ -109,7 +109,7 @@ final class m240528_133844_season8_weapons extends Migration
             setlocale(LC_CTYPE, 'en_US.UTF-8');
 
             return array_map(
-                fn (string $line): array => str_getcsv($line, ',', '"', '\\'),
+                static fn (string $line): array => str_getcsv($line, ',', '"', '\\'),
                 [
                     'blaster,longblaster_custom,longblaster,Custom Range Blaster,221,splashbomb,teioika,!',
                     'charger,bamboo14mk2,bamboo14mk1,Bamboozler 14 Mk II,2051,tansanbomb,decoy,!',

@@ -31,7 +31,7 @@ class m190211_173812_central_america extends Migration
             'country',
             ['key', 'name'],
             array_map(
-                fn (string $cctld, array $data): array => [$cctld, $data['name']],
+                static fn (string $cctld, array $data): array => [$cctld, $data['name']],
                 array_keys($data),
                 array_values($data),
             ),
@@ -80,7 +80,7 @@ class m190211_173812_central_america extends Migration
         }
 
         $list = array_map(
-            fn (array $data): int => (int)$data['id'],
+            static fn (array $data): int => (int)$data['id'],
             (new Query())
                 ->select('id')
                 ->from('timezone')

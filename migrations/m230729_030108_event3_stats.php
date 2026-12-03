@@ -47,7 +47,7 @@ final class m230729_030108_event3_stats extends Migration
         ]);
 
         $db = TypeHelper::instanceOf($this->db, Connection::class);
-        $p = fn (float $p): string => vsprintf(
+        $p = static fn (float $p): string => vsprintf(
             'PERCENTILE_CONT(%.2f) WITHIN GROUP (ORDER BY %s.%s)',
             [
                 $p,

@@ -23,7 +23,7 @@ class m190616_194247_bomb_pitcher extends Migration
 
         $newData = $this->getNewData();
         $this->batchInsert('special2', ['key', 'name'], array_map(
-            fn (string $key, array $values): array => [$key, $values['name']],
+            static fn (string $key, array $values): array => [$key, $values['name']],
             array_keys($newData),
             array_values($newData),
         ));

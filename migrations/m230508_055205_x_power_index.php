@@ -38,7 +38,7 @@ final class m230508_055205_x_power_index extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $column): string => $db->quoteColumnName($column),
+                        static fn (string $column): string => $db->quoteColumnName($column),
                         ['user_id', 'rule_id', 'end_at'],
                     ),
                 ),

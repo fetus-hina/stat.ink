@@ -39,7 +39,7 @@ class m190401_012905_spring_fest extends Migration
     private function getHeadgears(): array
     {
         return array_map(
-            fn (string $name): array => [
+            static fn (string $name): array => [
                 static::name2key($name),
                 $name,
                 'headgear',
@@ -59,7 +59,7 @@ class m190401_012905_spring_fest extends Migration
     private function getShoes(): array
     {
         return array_map(
-            fn (string $name): array => [
+            static fn (string $name): array => [
                 static::name2key($name),
                 $name,
                 'shoes',

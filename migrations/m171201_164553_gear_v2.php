@@ -21,7 +21,7 @@ class m171201_164553_gear_v2 extends Migration
         $brands = $this->brands;
         $abilities = $this->abilities;
         $insert = array_map(
-            fn (array $row): array => [
+            static fn (array $row): array => [
                 $row['key'],
                 $types[$row['type']],
                 $brands[$row['brand']],
@@ -44,7 +44,7 @@ class m171201_164553_gear_v2 extends Migration
         }
         $this->delete('gear2', [
             'key' => array_map(
-                fn (array $row): string => $row['key'],
+                static fn (array $row): string => $row['key'],
                 $data,
             ),
         ]);

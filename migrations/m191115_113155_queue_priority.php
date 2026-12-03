@@ -22,7 +22,7 @@ class m191115_113155_queue_priority extends Migration
         $sql = vsprintf('UPDATE {{queue}} SET [[priority]] = %s', [
             vsprintf('(CASE %s ELSE 1024 END)', [
                 implode(' ', array_map(
-                    fn (string $jobName, int $priority): string => vsprintf('WHEN %s THEN %d', [
+                    static fn (string $jobName, int $priority): string => vsprintf('WHEN %s THEN %d', [
                         sprintf('[[job]] LIKE %s', Yii::$app->db->quoteValue(
                             '%' . $jobName . '%', // 既知の値しか入らないのでエスケープ省略
                         )),

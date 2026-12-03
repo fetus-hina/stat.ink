@@ -92,7 +92,7 @@ final class m221221_221629_stat_s3_knockout extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $columnName) => $db->quoteColumnName($columnName),
+                        static fn (string $columnName) => $db->quoteColumnName($columnName),
                         array_keys($query->select),
                     ),
                 ),
@@ -112,7 +112,7 @@ final class m221221_221629_stat_s3_knockout extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $columnName) => $db->quoteColumnName($columnName),
+                        static fn (string $columnName) => $db->quoteColumnName($columnName),
                         array_keys($query->select),
                     ),
                 ),

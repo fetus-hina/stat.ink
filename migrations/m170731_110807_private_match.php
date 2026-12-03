@@ -27,7 +27,7 @@ class m170731_110807_private_match extends Migration
             ->limit(1)
             ->scalar();
         $this->batchInsert('mode_rule2', ['mode_id', 'rule_id'], array_map(
-            fn ($rule) => [$modeId, $rule['id']],
+            static fn ($rule) => [$modeId, $rule['id']],
             (new Query())
                 ->select('*')
                 ->from('rule2')

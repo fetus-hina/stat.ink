@@ -51,7 +51,7 @@ class m220805_002623_map3 extends Migration
             '{{%map3}}',
             ['key', 'name', 'short_name', 'release_at'],
             array_map(
-                fn (string $key, array $names): array => [$key, $names[0], $names[1], self::S3_LAUNCH],
+                static fn (string $key, array $names): array => [$key, $names[0], $names[1], self::S3_LAUNCH],
                 array_keys($allData),
                 array_values($allData),
             ),

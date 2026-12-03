@@ -37,7 +37,7 @@ class m170922_201548_russian_time extends Migration
             'timezone_country',
             ['timezone_id', 'country_id'],
             array_map(
-                fn (array $row): array => [
+                static fn (array $row): array => [
                     $row['id'],
                     $russia,
                 ],

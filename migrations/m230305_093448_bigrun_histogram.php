@@ -69,7 +69,7 @@ final class m230305_093448_bigrun_histogram extends Migration
             'PRIMARY KEY ([[schedule_id]])',
         ]);
 
-        $percentile = fn (float $pos): string => sprintf(
+        $percentile = static fn (float $pos): string => sprintf(
             'PERCENTILE_DISC(%.2f) WITHIN GROUP (ORDER BY [[golden_eggs]] DESC)',
             $pos,
         );
@@ -80,7 +80,7 @@ final class m230305_093448_bigrun_histogram extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $columnName): string => $db->quoteColumnName($columnName),
+                        static fn (string $columnName): string => $db->quoteColumnName($columnName),
                         [
                             'schedule_id',
                             'users',

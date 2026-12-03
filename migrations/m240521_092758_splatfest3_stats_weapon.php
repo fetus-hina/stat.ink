@@ -70,7 +70,7 @@ final class m240521_092758_splatfest3_stats_weapon extends Migration
 
     private function upData(): void
     {
-        $stats = fn (string $key): array => [
+        $stats = static fn (string $key): array => [
             "avg_{$key}" => "AVG({{battle_player3}}.[[{$key}]])",
             "sd_{$key}" => "STDDEV_SAMP({{battle_player3}}.[[{$key}]])",
             "min_{$key}" => "MIN({{battle_player3}}.[[{$key}]])",

@@ -66,7 +66,7 @@ final class m230205_000149_medal3_canonical extends Migration
             implode(
                 ', ',
                 array_map(
-                    fn (string $c): string => $db->quoteColumnName($c),
+                    static fn (string $c): string => $db->quoteColumnName($c),
                     ['name', 'canonical_id'],
                 ),
             ),

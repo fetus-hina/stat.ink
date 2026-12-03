@@ -18,7 +18,7 @@ class m190209_180024_utc_offset_timezones extends Migration
         $groupEtc = $this->queryId('timezone_group', ['name' => 'Others']);
         $order = 100;
         $data = array_filter(array_map(
-            function (int $offset) use (&$order, $dummyRegionId, $groupEtc): ?array {
+            static function (int $offset) use (&$order, $dummyRegionId, $groupEtc): ?array {
                 if ($offset === 0) {
                     return null;
                 }

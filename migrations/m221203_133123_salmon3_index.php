@@ -20,12 +20,12 @@ final class m221203_133123_salmon3_index extends Migration
         $db = $this->db;
         assert($db instanceof Connection);
 
-        $boolCond = fn (string $columnName, bool $value): string => vsprintf('%s = %s', [
+        $boolCond = static fn (string $columnName, bool $value): string => vsprintf('%s = %s', [
             $db->quoteColumnName($columnName),
             $value ? 'TRUE' : 'FALSE',
         ]);
-        $true = fn (string $columnName): string => $boolCond($columnName, true);
-        $false = fn (string $columnName): string => $boolCond($columnName, false);
+        $true = static fn (string $columnName): string => $boolCond($columnName, true);
+        $false = static fn (string $columnName): string => $boolCond($columnName, false);
 
         $this->execute(
             vsprintf('CREATE INDEX %s ON %s (%s) WHERE ((%s))', [

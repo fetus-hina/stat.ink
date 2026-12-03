@@ -33,7 +33,7 @@ class m200909_082721_shifty_names extends Migration
                 'name' => new Expression(vsprintf('CASE %s %s END', [
                     $db->quoteColumnName('key'),
                     implode(' ', array_map(
-                        fn (string $key, string $name): string => vsprintf('WHEN %s THEN %s', [
+                        static fn (string $key, string $name): string => vsprintf('WHEN %s THEN %s', [
                             $db->quoteValue($key),
                             $db->quoteValue($prefix . $name),
                         ]),

@@ -26,8 +26,8 @@ final class m220829_090529_battle3 extends Migration
                     $tableName,
                     $insertData[0],
                     array_map(
-                        fn (array $row): array => array_map(
-                            fn ($value) => $value instanceof Closure ? $value() : $value,
+                        static fn (array $row): array => array_map(
+                            static fn ($value) => $value instanceof Closure ? $value() : $value,
                             $row,
                         ),
                         $insertData[1],

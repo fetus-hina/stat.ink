@@ -27,7 +27,7 @@ final class m230610_210943_index_salmon3_schedule_id extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $column): string => $db->quoteColumnName($column),
+                        static fn (string $column): string => $db->quoteColumnName($column),
                         [
                             'user_id',
                             'schedule_id',

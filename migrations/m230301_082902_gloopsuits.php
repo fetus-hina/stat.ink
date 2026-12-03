@@ -25,7 +25,7 @@ final class m230301_082902_gloopsuits extends Migration
             '{{%salmon_uniform3}}',
             ['key', 'name', 'rank'],
             array_map(
-                fn (string $name, int $rank): array => [
+                static fn (string $name, int $rank): array => [
                     self::name2key3($name),
                     $name,
                     $rank,
@@ -45,7 +45,7 @@ final class m230301_082902_gloopsuits extends Migration
     {
         $this->delete('{{%salmon_uniform3}}', [
             'key' => array_map(
-                fn (string $name): string => self::name2key3($name),
+                static fn (string $name): string => self::name2key3($name),
                 $this->getData(),
             ),
         ]);
