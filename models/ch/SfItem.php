@@ -11,6 +11,7 @@ namespace app\models\ch;
 
 use DomainException;
 use LogicException;
+use Override;
 use Yii;
 use yii\base\Model;
 
@@ -75,6 +76,7 @@ class SfItem extends Model
         return [$obj, $remains];
     }
 
+    #[Override]
     public function __toString()
     {
         return $this->renderBareItem($this->value) . $this->renderParameters($this->params);

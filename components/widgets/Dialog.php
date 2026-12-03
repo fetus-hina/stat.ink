@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\FlexboxAsset;
 use yii\base\Widget;
@@ -42,11 +43,13 @@ class Dialog extends Widget
     public array $headerOptions = [];
     public bool $wrapBody = true;
 
+    #[Override]
     public function __toString()
     {
         return $this->run();
     }
 
+    #[Override]
     public function run(): string
     {
         BootstrapAsset::register($this->view);

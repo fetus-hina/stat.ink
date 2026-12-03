@@ -44,6 +44,7 @@ class LocationColumnWidget extends Widget
         }
     }
 
+    #[Override]
     public function run()
     {
         return Html::tag(

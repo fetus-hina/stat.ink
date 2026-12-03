@@ -24,6 +24,7 @@ use yii\db\ActiveRecord;
  */
 class TranslateMessage extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'translate_message';

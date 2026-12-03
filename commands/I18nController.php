@@ -43,6 +43,7 @@ final class I18nController extends Controller
     use i18n\GearNameTrait;
     use i18n\WeaponShortNameTrait;
 
+    #[Override]
     public function actions()
     {
         return [

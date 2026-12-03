@@ -27,6 +27,7 @@ use yii\db\ActiveRecord;
  */
 class Mainweapon3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'mainweapon3';

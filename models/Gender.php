@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -36,6 +37,7 @@ class Gender extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'gender';
@@ -44,6 +46,7 @@ class Gender extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -57,6 +60,7 @@ class Gender extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

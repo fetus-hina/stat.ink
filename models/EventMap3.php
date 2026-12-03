@@ -25,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class EventMap3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'event_map3';

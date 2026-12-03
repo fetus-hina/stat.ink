@@ -25,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class EggstraWorkOfficialResult3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'eggstra_work_official_result3';

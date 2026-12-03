@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -24,11 +25,13 @@ use yii\db\ActiveRecord;
  */
 class ShiftyMap2 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'shifty_map2';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -44,6 +47,7 @@ class ShiftyMap2 extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

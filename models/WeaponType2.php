@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -37,6 +38,7 @@ class WeaponType2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'weapon_type2';
@@ -45,6 +47,7 @@ class WeaponType2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -64,6 +67,7 @@ class WeaponType2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

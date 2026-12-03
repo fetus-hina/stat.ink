@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\db;
 
+use Override;
 use Yii;
 use yii\base\InvalidArgumentException;
 use yii\db\ColumnSchemaBuilder;
@@ -35,6 +36,7 @@ class Migration extends BaseMigration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function up()
     {
         $this->beforeUp();
@@ -49,6 +51,7 @@ class Migration extends BaseMigration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function down()
     {
         $this->beforeDown();

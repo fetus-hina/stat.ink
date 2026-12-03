@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Throwable;
 use Yii;
 use yii\behaviors\AttributeTypecastBehavior;
@@ -38,11 +39,13 @@ class Battle2Splatnet extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'battle2_splatnet';
     }
 
+    #[Override]
     public function behaviors()
     {
         return array_merge(parent::behaviors(), [
@@ -62,6 +65,7 @@ class Battle2Splatnet extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -78,6 +82,7 @@ class Battle2Splatnet extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

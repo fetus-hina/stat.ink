@@ -30,6 +30,7 @@ use yii\db\ActiveRecord;
  */
 class StatSalmon3TideEvent extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_salmon3_tide_event';

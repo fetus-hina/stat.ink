@@ -8,6 +8,7 @@
 namespace app\models;
 
 use DateTimeZone;
+use Override;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\Translator;
@@ -44,6 +45,7 @@ final class Map extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'map';
@@ -52,6 +54,7 @@ final class Map extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -68,6 +71,7 @@ final class Map extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

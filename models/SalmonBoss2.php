@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveRecord;
@@ -35,6 +36,7 @@ class SalmonBoss2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'salmon_boss2';
@@ -43,6 +45,7 @@ class SalmonBoss2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -59,6 +62,7 @@ class SalmonBoss2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

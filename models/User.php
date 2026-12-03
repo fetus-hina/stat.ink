@@ -141,6 +141,7 @@ class User extends ActiveRecord implements IdentityInterface
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'user';
@@ -179,6 +180,7 @@ class User extends ActiveRecord implements IdentityInterface
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -250,6 +252,7 @@ class User extends ActiveRecord implements IdentityInterface
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [
@@ -499,25 +502,37 @@ class User extends ActiveRecord implements IdentityInterface
         }
     }
 
-    // IdentityInterface
+    /**
+     * For IdentityInterface
+     */
+    #[Override]
     public static function findIdentity($id)
     {
         return static::findOne(['id' => (int)$id]);
     }
 
-    // IdentityInterface
+    /**
+     * For IdentityInterface
+     */
+    #[Override]
     public static function findIdentityByAccessToken(#[SensitiveParameter] $token, $type = null)
     {
         return static::findOne(['api_key' => trim(TypeHelper::stringOrNull($token) ?? '')]);
     }
 
-    // IdentityInterface
+    /**
+     * For IdentityInterface
+     */
+    #[Override]
     public function getId()
     {
         return $this->id;
     }
 
-    // IdentityInterface
+    /**
+     * For IdentityInterface
+     */
+    #[Override]
     public function getAuthKey()
     {
         // yii\web\User::switchIdentity() calls this for the session and again for the identity cookie.
@@ -573,7 +588,10 @@ class User extends ActiveRecord implements IdentityInterface
         return $newKeyModel->auth_key_raw;
     }
 
-    // IdentityInterface
+    /**
+     * For IdentityInterface
+     */
+    #[Override]
     public function validateAuthKey(#[SensitiveParameter] $authKey)
     {
         $authKey = trim((string)$authKey);

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use TypeError;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
@@ -152,6 +153,7 @@ class UserStat2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'user_stat2';
@@ -160,6 +162,7 @@ class UserStat2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -216,6 +219,7 @@ class UserStat2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [
@@ -269,6 +273,7 @@ class UserStat2 extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function behaviors()
     {
         return [

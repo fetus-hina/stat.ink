@@ -131,11 +131,13 @@ class FA extends Widget
         return $this;
     }
 
+    #[Override]
     public function __toString()
     {
         return $this->renderFA();
     }
 
+    #[Override]
     public function run()
     {
         echo $this->renderFA();

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use DateTime;
+use Override;
 use Yii;
 use app\components\behaviors\TimestampBehavior;
 use app\components\helpers\DateTimeFormatter;
@@ -45,11 +46,13 @@ class SalmonStats2 extends ActiveRecord
 {
     use openapi\Util;
 
+    #[Override]
     public static function tableName()
     {
         return 'salmon_stats2';
     }
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -62,6 +65,7 @@ class SalmonStats2 extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -83,6 +87,7 @@ class SalmonStats2 extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -26,11 +27,13 @@ use yii\db\ActiveRecord;
  */
 class StatSalmon2WeaponClearRate extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_salmon2_weapon_clear_rate';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -54,6 +57,7 @@ class StatSalmon2WeaponClearRate extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

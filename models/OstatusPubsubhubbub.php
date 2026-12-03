@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use app\components\behaviors\TimestampBehavior;
 use app\models\query\OstatusPubsubhubbubQuery;
 use yii\db\ActiveQuery;
@@ -27,6 +28,7 @@ use yii\db\ActiveRecord;
  */
 class OstatusPubsubhubbub extends ActiveRecord
 {
+    #[Override]
     public static function find(): OstatusPubsubhubbubQuery
     {
         $query = new OstatusPubsubhubbubQuery(static::class);
@@ -37,11 +39,13 @@ class OstatusPubsubhubbub extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'ostatus_pubsubhubbub';
     }
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -52,6 +56,7 @@ class OstatusPubsubhubbub extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -70,6 +75,7 @@ class OstatusPubsubhubbub extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

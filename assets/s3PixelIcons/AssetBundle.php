@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets\s3PixelIcons;
 
+use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\TypeHelper;
@@ -41,6 +42,7 @@ abstract class AssetBundle extends BaseAssetBundle
      * @inheritdoc
      * @return void
      */
+    #[Override]
     public function init()
     {
         parent::init();

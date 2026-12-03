@@ -53,6 +53,7 @@ use yii\db\ActiveRecord;
  */
 class BattleTricolorPlayer3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'battle_tricolor_player3';

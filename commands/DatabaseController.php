@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use Override;
 use app\commands\database\VacuumAction;
 use yii\console\Controller;
 
@@ -17,6 +18,7 @@ final class DatabaseController extends Controller
     /**
      * @inheritdoc
      */
+    #[Override]
     public function actions()
     {
         return [

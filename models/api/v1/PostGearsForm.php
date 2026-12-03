@@ -7,6 +7,7 @@
 
 namespace app\models\api\v1;
 
+use Override;
 use yii\base\Model;
 
 class PostGearsForm extends Model
@@ -18,6 +19,7 @@ class PostGearsForm extends Model
     /** @var mixed */
     public $shoes;
 
+    #[Override]
     public function rules()
     {
         return [

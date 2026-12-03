@@ -25,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class UserStatBigrun3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'user_stat_bigrun3';

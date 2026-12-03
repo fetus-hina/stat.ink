@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\assets\FlexboxAsset;
 use app\components\widgets\v3\salmonJob\Block;
@@ -26,6 +27,7 @@ final class SalmonJobPoint extends Widget
     public float $jobRate;
     public int $jobBonus;
 
+    #[Override]
     public function run(): string
     {
         $view = $this->view;

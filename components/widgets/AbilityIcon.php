@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\Spl2AbilityAsset;
 use yii\base\Widget;
@@ -39,6 +40,7 @@ class AbilityIcon extends Widget
         ]);
     }
 
+    #[Override]
     public function run()
     {
         return Html::img(

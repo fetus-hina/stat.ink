@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Exception;
+use Override;
 use app\models\query\LanguageQuery;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -40,16 +41,19 @@ use function vsprintf;
  */
 class Language extends ActiveRecord
 {
+    #[Override]
     public static function find(): LanguageQuery
     {
         return new LanguageQuery(static::class);
     }
 
+    #[Override]
     public static function tableName()
     {
         return 'language';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -67,6 +71,7 @@ class Language extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

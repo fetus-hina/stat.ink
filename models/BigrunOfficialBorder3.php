@@ -25,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class BigrunOfficialBorder3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'bigrun_official_border3';

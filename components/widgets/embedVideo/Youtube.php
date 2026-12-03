@@ -7,6 +7,7 @@
 
 namespace app\components\widgets\embedVideo;
 
+use Override;
 use yii\base\Widget;
 use yii\helpers\Html;
 
@@ -31,6 +32,7 @@ class Youtube extends Widget
     public bool $noCookie = true;
     public bool $rel = false;
 
+    #[Override]
     public function run()
     {
         $params = [];

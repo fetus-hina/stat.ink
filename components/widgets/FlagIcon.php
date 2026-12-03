@@ -98,11 +98,13 @@ final class FlagIcon extends Widget
         return $this;
     }
 
+    #[Override]
     public function __toString()
     {
         return $this->renderIcon();
     }
 
+    #[Override]
     public function run()
     {
         echo $this->renderIcon();

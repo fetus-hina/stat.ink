@@ -79,6 +79,7 @@ class Salmon2FilterForm extends Model
      */
     private array $versions = [];
 
+    #[Override]
     public function formName()
     {
         return 'filter';
@@ -91,6 +92,7 @@ class Salmon2FilterForm extends Model
         $this->versions = $this->initVersions();
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -129,6 +131,7 @@ class Salmon2FilterForm extends Model
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

@@ -25,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class ScheduleMap3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'schedule_map3';

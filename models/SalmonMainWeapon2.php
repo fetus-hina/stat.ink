@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use app\models\query\SalmonMainWeapon2Query;
@@ -36,6 +37,7 @@ class SalmonMainWeapon2 extends ActiveRecord
 {
     use openapi\Util;
 
+    #[Override]
     public static function find(): SalmonMainWeapon2Query
     {
         return new SalmonMainWeapon2Query(static::class);
@@ -44,6 +46,7 @@ class SalmonMainWeapon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'salmon_main_weapon2';
@@ -52,6 +55,7 @@ class SalmonMainWeapon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -71,6 +75,7 @@ class SalmonMainWeapon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

@@ -39,6 +39,7 @@ class UserDetailedStatsCell extends Widget
         $this->f = Yii::$app->formatter;
     }
 
+    #[Override]
     public function run()
     {
         UserDetailedStatsCellAsset::register($this->view);

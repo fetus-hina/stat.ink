@@ -8,6 +8,7 @@
 namespace app\models;
 
 use LogicException;
+use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
@@ -62,6 +63,7 @@ class UserStat extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'user_stat';
@@ -70,6 +72,7 @@ class UserStat extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -88,6 +91,7 @@ class UserStat extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

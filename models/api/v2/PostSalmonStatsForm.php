@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\api\v2;
 
+use Override;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\helpers\DateTimeHelper;
@@ -61,6 +62,7 @@ class PostSalmonStatsForm extends Model
      */
     public $created_id;
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -71,6 +73,7 @@ class PostSalmonStatsForm extends Model
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [

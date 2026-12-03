@@ -113,11 +113,13 @@ class Battle2FilterForm extends Model
     private ?array $filterPeriod = null;
     private ?string $filterWithPrincipalId = null;
 
+    #[Override]
     public function formName()
     {
         return 'filter';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -253,6 +255,7 @@ class Battle2FilterForm extends Model
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

@@ -8,6 +8,7 @@
 namespace app\models;
 
 use DateTimeInterface;
+use Override;
 use app\components\helpers\DateTimeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -50,6 +51,7 @@ class SplatoonVersion2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'splatoon_version2';
@@ -58,6 +60,7 @@ class SplatoonVersion2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -78,6 +81,7 @@ class SplatoonVersion2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

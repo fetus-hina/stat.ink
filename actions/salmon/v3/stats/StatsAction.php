@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\salmon\v3\stats;
 
 use LogicException;
+use Override;
 use Yii;
 use app\actions\salmon\v3\stats\schedule\AbstractTrait;
 use app\actions\salmon\v3\stats\schedule\BossSalmonidTrait;
@@ -51,6 +52,7 @@ final class StatsAction extends Action
      * @inheritdoc
      * @return void
      */
+    #[Override]
     public function init()
     {
         parent::init();

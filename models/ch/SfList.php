@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\ch;
 
+use Override;
 use Yii;
 use yii\base\Model;
 
@@ -34,6 +35,7 @@ class SfList extends Model
         return $obj;
     }
 
+    #[Override]
     public function __toString()
     {
         return implode(',', array_map(

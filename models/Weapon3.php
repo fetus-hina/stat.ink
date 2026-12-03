@@ -64,6 +64,7 @@ use yii\db\ExpressionInterface;
  */
 class Weapon3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'weapon3';

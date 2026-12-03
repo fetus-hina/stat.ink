@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
+use Override;
 use app\actions\api\info\Ability3Action;
 use app\actions\api\info\BossSalmonid3Action;
 use app\actions\api\info\Gear2Action;
@@ -31,6 +32,7 @@ final class ApiInfoController extends Controller
     /**
      * @inheritdoc
      */
+    #[Override]
     public function actions()
     {
         return [

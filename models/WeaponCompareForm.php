@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\components\validators\WeaponKeyValidator;
@@ -95,6 +96,7 @@ class WeaponCompareForm extends Model
         return $this;
     }
 
+    #[Override]
     public function __get($name)
     {
         if ($this->hasAttribute($name)) {
@@ -104,6 +106,7 @@ class WeaponCompareForm extends Model
         }
     }
 
+    #[Override]
     public function __set($name, $value)
     {
         if ($this->hasAttribute($name)) {
@@ -113,6 +116,7 @@ class WeaponCompareForm extends Model
         }
     }
 
+    #[Override]
     public function __isset($name): bool
     {
         if ($this->hasAttribute($name)) {
@@ -122,6 +126,7 @@ class WeaponCompareForm extends Model
         }
     }
 
+    #[Override]
     public function __unset($name)
     {
         if ($this->hasAttribute($name)) {
@@ -131,11 +136,13 @@ class WeaponCompareForm extends Model
         }
     }
 
+    #[Override]
     public function formName()
     {
         return 'cmp';
     }
 
+    #[Override]
     public function rules()
     {
         $weapons = array_map(static fn ($i) => "weapon{$i}", range(1, static::NUMBER));
@@ -153,6 +160,7 @@ class WeaponCompareForm extends Model
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         $ret = [];

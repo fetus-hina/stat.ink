@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use app\components\helpers\TypeHelper;
@@ -41,6 +42,7 @@ final class Weapon extends ActiveRecord
     use SafeFindOneTrait;
     use openapi\Util;
 
+    #[Override]
     public static function find(): WeaponQuery
     {
         return new WeaponQuery(static::class);
@@ -49,6 +51,7 @@ final class Weapon extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'weapon';
@@ -57,6 +60,7 @@ final class Weapon extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -72,6 +76,7 @@ final class Weapon extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

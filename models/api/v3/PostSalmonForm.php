@@ -7,6 +7,7 @@
 
 namespace app\models\api\v3;
 
+use Override;
 use Throwable;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
@@ -149,6 +150,7 @@ final class PostSalmonForm extends Model
     /** @var array<string, string>|null */
     public $agent_variables;
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -159,6 +161,7 @@ final class PostSalmonForm extends Model
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -257,6 +260,7 @@ final class PostSalmonForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

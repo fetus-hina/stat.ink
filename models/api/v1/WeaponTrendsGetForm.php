@@ -7,6 +7,7 @@
 
 namespace app\models\api\v1;
 
+use Override;
 use app\models\Map;
 use app\models\Rule;
 use yii\base\Model;
@@ -22,6 +23,7 @@ class WeaponTrendsGetForm extends Model
     /** @var mixed */
     public $map;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -37,6 +39,7 @@ class WeaponTrendsGetForm extends Model
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

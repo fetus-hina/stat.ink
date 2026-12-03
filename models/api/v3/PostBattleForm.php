@@ -7,6 +7,7 @@
 
 namespace app\models\api\v3;
 
+use Override;
 use Throwable;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
@@ -258,6 +259,7 @@ final class PostBattleForm extends Model
 
     public ?bool $isCreated = null;
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -268,6 +270,7 @@ final class PostBattleForm extends Model
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -396,6 +399,7 @@ final class PostBattleForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

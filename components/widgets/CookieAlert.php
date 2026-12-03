@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets;
 
 use Jaybizzle\CrawlerDetect\CrawlerDetect;
+use Override;
 use Yii;
 use app\assets\CookieAlertAsset;
 use yii\base\Widget;
@@ -20,6 +21,7 @@ use function trim;
 
 class CookieAlert extends Widget
 {
+    #[Override]
     public function run(): string
     {
         Yii::beginProfile(__METHOD__, __METHOD__);

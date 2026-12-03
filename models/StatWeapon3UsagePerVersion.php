@@ -105,6 +105,7 @@ use yii\db\ActiveRecord;
  */
 class StatWeapon3UsagePerVersion extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_weapon3_usage_per_version';

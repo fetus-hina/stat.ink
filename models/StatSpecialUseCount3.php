@@ -29,6 +29,7 @@ use yii\db\ActiveRecord;
  */
 class StatSpecialUseCount3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_special_use_count3';

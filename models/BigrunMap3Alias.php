@@ -24,6 +24,7 @@ use yii\db\ActiveRecord;
  */
 class BigrunMap3Alias extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'bigrun_map3_alias';

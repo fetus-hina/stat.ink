@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use app\assets\JqueryTwemojiAsset;
 use yii\base\Widget;
 use yii\helpers\Html;
@@ -37,6 +38,7 @@ final class Emoji extends Widget
         ]);
     }
 
+    #[Override]
     public function run(): string
     {
         $id = $this->id;

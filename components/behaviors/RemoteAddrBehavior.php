@@ -7,6 +7,7 @@
 
 namespace app\components\behaviors;
 
+use Override;
 use Yii;
 use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveRecord;
@@ -21,6 +22,7 @@ class RemoteAddrBehavior extends AttributeBehavior
         ActiveRecord::EVENT_BEFORE_INSERT => [ 'remote_addr' ],
     ];
 
+    #[Override]
     protected function getValue($event)
     {
         $request = Yii::$app->getRequest();

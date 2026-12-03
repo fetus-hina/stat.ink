@@ -27,6 +27,7 @@ use yii\db\ActiveRecord;
  */
 class Salmon3PlayedWith extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon3_played_with';

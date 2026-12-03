@@ -51,6 +51,7 @@ use yii\db\ExpressionInterface;
  */
 class SalmonSchedule3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon_schedule3';

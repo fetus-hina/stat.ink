@@ -28,6 +28,7 @@ class UserPasswordRecoveryKeyRevokeReason extends ActiveRecord
     public const int REASON_PASSWORD_CHANGED = 2;
     public const int REASON_SET_REGENERATED = 3;
 
+    #[Override]
     public static function tableName()
     {
         return 'user_password_recovery_key_revoke_reason';

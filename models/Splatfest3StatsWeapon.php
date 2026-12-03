@@ -78,6 +78,7 @@ use yii\db\ActiveRecord;
  */
 class Splatfest3StatsWeapon extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'splatfest3_stats_weapon';

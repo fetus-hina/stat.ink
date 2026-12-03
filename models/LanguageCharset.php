@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -22,6 +23,7 @@ use yii\db\ActiveRecord;
  */
 class LanguageCharset extends ActiveRecord
 {
+    #[Override]
     public static function find()
     {
         return parent::find()
@@ -32,6 +34,7 @@ class LanguageCharset extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'language_charset';
@@ -40,6 +43,7 @@ class LanguageCharset extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -60,6 +64,7 @@ class LanguageCharset extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

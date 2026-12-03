@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\base\Model;
 
@@ -17,6 +18,7 @@ class BattleDeleteForm extends Model
      */
     public $agree;
 
+    #[Override]
     public function rules()
     {
         $agreeErrorMessage = Yii::t('app', 'You must agree to the above to delete this battle.');
@@ -33,6 +35,7 @@ class BattleDeleteForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

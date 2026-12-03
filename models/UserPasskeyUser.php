@@ -30,6 +30,7 @@ use yii\db\IntegrityException;
  */
 class UserPasskeyUser extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'user_passkey_user';

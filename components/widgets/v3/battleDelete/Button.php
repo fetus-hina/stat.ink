@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3\battleDelete;
 
+use Override;
 use Yii;
 use app\components\widgets\Icon;
 use yii\base\Widget;
@@ -21,6 +22,7 @@ final class Button extends Widget
 {
     public string $modalSelector = '#modal';
 
+    #[Override]
     public function run(): string
     {
         $view = $this->view;

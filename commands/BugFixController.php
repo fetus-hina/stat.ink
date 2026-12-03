@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use Override;
 use app\commands\bugfix\Btl2SplatnetJsonAction;
 use app\commands\bugfix\EqualsInFilenameAction;
 use app\commands\bugfix\S3sKillAssistAction;
@@ -18,6 +19,7 @@ final class BugFixController extends Controller
 {
     public bool $dryRun = false;
 
+    #[Override]
     public function actions()
     {
         return [
@@ -27,6 +29,7 @@ final class BugFixController extends Controller
         ];
     }
 
+    #[Override]
     public function options($actionID)
     {
         $options = parent::options($actionID);

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\api\v2\salmon;
 
+use Override;
 use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
 use app\components\helpers\ApiInputFormatter;
@@ -103,6 +104,7 @@ class Player extends Model
      */
     public $boss_kills;
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -110,6 +112,7 @@ class Player extends Model
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -135,6 +138,7 @@ class Player extends Model
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

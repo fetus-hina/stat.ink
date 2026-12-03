@@ -34,6 +34,7 @@ final class WeaponAction extends ViewAction
     /**
      * @return list<array<string, mixed>>
      */
+    #[Override]
     public function run(bool $full = false): array
     {
         return array_values(array_map(

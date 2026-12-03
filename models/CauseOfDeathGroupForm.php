@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\base\Model;
 
@@ -15,11 +16,13 @@ class CauseOfDeathGroupForm extends Model
     /** @var string|array<mixed>|null */
     public $level;
 
+    #[Override]
     public function formName()
     {
         return 'group';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -27,6 +30,7 @@ class CauseOfDeathGroupForm extends Model
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

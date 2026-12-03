@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
@@ -48,6 +49,7 @@ final class Salmon3FilterWidget extends Widget
      */
     public string $action = self::ACTION_SEARCH;
 
+    #[Override]
     public function run(): string
     {
         ob_start();

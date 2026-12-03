@@ -23,6 +23,7 @@ use yii\db\ExpressionInterface;
  */
 class StatEntireSalmon3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_entire_salmon3';

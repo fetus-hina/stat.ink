@@ -22,6 +22,7 @@ class BattleItem2Widget extends BaseWidget
      */
     public $model;
 
+    #[Override]
     public function getBattleEndAt(): ?DateTimeImmutable
     {
         if (!$endAt = $this->model->end_at) {
@@ -31,6 +32,7 @@ class BattleItem2Widget extends BaseWidget
             ->setTimezone(new DateTimeZone(Yii::$app->timeZone));
     }
 
+    #[Override]
     public function getIsKO(): ?bool
     {
         if ($this->model->isGachi) {
@@ -39,6 +41,7 @@ class BattleItem2Widget extends BaseWidget
         return null;
     }
 
+    #[Override]
     public function getIsWin(): ?bool
     {
         return $this->model->is_win;
@@ -69,6 +72,7 @@ class BattleItem2Widget extends BaseWidget
         ];
     }
 
+    #[Override]
     public function getMapName(): string
     {
         if (!$map = $this->model->map) {
@@ -77,6 +81,7 @@ class BattleItem2Widget extends BaseWidget
         return Yii::t('app-map2', $map->name);
     }
 
+    #[Override]
     public function getRuleName(): string
     {
         if (!$rule = $this->model->rule) {
@@ -85,6 +90,7 @@ class BattleItem2Widget extends BaseWidget
         return Yii::t('app-rule2', $rule->name);
     }
 
+    #[Override]
     public function getWeaponName(): string
     {
         if (!$weapon = $this->model->weapon) {
@@ -93,6 +99,7 @@ class BattleItem2Widget extends BaseWidget
         return Yii::t('app-weapon2', $weapon->name);
     }
 
+    #[Override]
     protected function renderKillDeathHtml(): string
     {
         if ($this->model->kill_or_assist !== null) {

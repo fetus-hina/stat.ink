@@ -7,6 +7,7 @@
 
 namespace app\models\api\v3\postSalmon;
 
+use Override;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\validators\KeyValidator;
@@ -48,6 +49,7 @@ final class WaveForm extends Model
     /** @var mixed */
     public $danger_rate;
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -58,6 +60,7 @@ final class WaveForm extends Model
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [

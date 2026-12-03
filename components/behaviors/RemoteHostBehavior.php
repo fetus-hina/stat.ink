@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\behaviors;
 
+use Override;
 use Yii;
 use app\components\helpers\IPHelper;
 use yii\behaviors\AttributeBehavior;
@@ -24,6 +25,7 @@ class RemoteHostBehavior extends AttributeBehavior
         ActiveRecord::EVENT_BEFORE_INSERT => [ 'remote_host' ],
     ];
 
+    #[Override]
     protected function getValue($event)
     {
         $request = Yii::$app->getRequest();

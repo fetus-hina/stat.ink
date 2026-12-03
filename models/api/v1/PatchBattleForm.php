@@ -7,6 +7,7 @@
 
 namespace app\models\api\v1;
 
+use Override;
 use RuntimeException;
 use app\components\helpers\TypeHelper;
 use app\components\validators\NotArrayValidator;
@@ -42,6 +43,7 @@ class PatchBattleForm extends Model
     /** @var mixed */
     public $private_note;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -90,6 +92,7 @@ class PatchBattleForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

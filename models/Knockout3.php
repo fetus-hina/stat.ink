@@ -34,6 +34,7 @@ use yii\db\ActiveRecord;
  */
 class Knockout3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'knockout3';

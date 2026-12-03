@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\openapi\doc;
 
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\models\Ability2;
@@ -62,6 +63,7 @@ class V2 extends Base
      */
     private ?array $standardLanguages = null;
 
+    #[Override]
     public function getTitle(): string
     {
         return Yii::t('app-apidoc2', 'stat.ink API for Splatoon 2');
@@ -70,6 +72,7 @@ class V2 extends Base
     /**
      * @return array<string, mixed>
      */
+    #[Override]
     public function getPaths(): array
     {
         return [

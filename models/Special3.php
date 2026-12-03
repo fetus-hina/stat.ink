@@ -37,6 +37,7 @@ use yii\db\ActiveRecord;
  */
 class Special3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'special3';

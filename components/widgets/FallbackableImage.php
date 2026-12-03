@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\FallbackableImageAsset;
 use yii\base\Widget;
@@ -34,6 +35,7 @@ class FallbackableImage extends Widget
      */
     public array $options = [];
 
+    #[Override]
     public function run(): string
     {
         $srcs = array_map(

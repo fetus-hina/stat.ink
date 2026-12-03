@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\components\web\Controller;
@@ -16,6 +17,7 @@ use yii\filters\VerbFilter;
 
 class ApiThemeController extends Controller
 {
+    #[Override]
     public function behaviors()
     {
         return [

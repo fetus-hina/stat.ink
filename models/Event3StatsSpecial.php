@@ -75,6 +75,7 @@ use yii\db\ActiveRecord;
  */
 class Event3StatsSpecial extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'event3_stats_special';

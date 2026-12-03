@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
@@ -38,6 +39,7 @@ final class BigrunPercentile extends Widget
     public ?SalmonSchedule3 $schedule = null;
     private bool $isEggstraWork = false;
 
+    #[Override]
     public function run(): string
     {
         $this->isEggstraWork = $this->schedule->is_eggstra_work ?? false;

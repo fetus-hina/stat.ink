@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\base\Model;
 
@@ -17,6 +18,7 @@ class Knockout2FilterForm extends Model
     /** @var string|array<mixed>|null */
     public $rank;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -37,6 +39,7 @@ class Knockout2FilterForm extends Model
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

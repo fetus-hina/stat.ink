@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -23,6 +24,7 @@ use const SORT_ASC;
  */
 class TimezoneGroup extends ActiveRecord
 {
+    #[Override]
     public static function find()
     {
         return parent::find()
@@ -35,6 +37,7 @@ class TimezoneGroup extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'timezone_group';
@@ -43,6 +46,7 @@ class TimezoneGroup extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -57,6 +61,7 @@ class TimezoneGroup extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

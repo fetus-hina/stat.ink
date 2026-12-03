@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\behaviors;
 
+use Override;
 use app\models\HttpUserAgent;
 use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveRecord;
@@ -22,6 +23,7 @@ class UserAgentBehavior extends AttributeBehavior
         ActiveRecord::EVENT_BEFORE_INSERT => [ 'user_agent_id' ],
     ];
 
+    #[Override]
     protected function getValue($event)
     {
         if (!$model = HttpUserAgent::findOrCreate()) {

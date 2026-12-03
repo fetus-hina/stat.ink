@@ -9,6 +9,7 @@ namespace app\models;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 use yii\base\Model;
@@ -37,11 +38,13 @@ final class Spl2YearMonthForm extends Model
      */
     public ?DateTimeImmutable $now = null;
 
+    #[Override]
     public function formName()
     {
         return '';
     }
 
+    #[Override]
     public function rules()
     {
         $now = $this->getCurrentTimestamp();

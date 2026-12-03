@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\assets\Spl3ChallengeProgressIconAsset;
 use app\components\widgets\Icon;
@@ -28,6 +29,7 @@ class ChallengeProgress extends Widget
     public int $lose = 0;
     public bool $isRankUpBattle = false;
 
+    #[Override]
     public function run(): string
     {
         $view = $this->view;

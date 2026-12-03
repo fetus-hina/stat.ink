@@ -7,6 +7,7 @@
 
 namespace app\components\widgets\embedVideo;
 
+use Override;
 use yii\base\Widget;
 use yii\helpers\Html;
 
@@ -24,6 +25,7 @@ class Twitch extends Widget
     public int|float $width = 847;
     public int|float|null $height = null;
 
+    #[Override]
     public function run()
     {
         if ($this->height === null) {

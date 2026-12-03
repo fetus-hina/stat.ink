@@ -27,6 +27,7 @@ use yii\db\ActiveRecord;
  */
 class Schedule3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'schedule3';

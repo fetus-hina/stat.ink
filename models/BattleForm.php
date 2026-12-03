@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use RuntimeException;
 use Yii;
 use app\components\validators\IdnToPunycodeFilterValidator;
@@ -48,6 +49,7 @@ class BattleForm extends Model
      */
     public $private_note;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -107,6 +109,7 @@ class BattleForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

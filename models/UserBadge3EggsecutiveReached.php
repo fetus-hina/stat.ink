@@ -25,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class UserBadge3EggsecutiveReached extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'user_badge3_eggsecutive_reached';

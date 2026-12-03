@@ -66,6 +66,7 @@ class Request extends Base
         return parent::getMethod();
     }
 
+    #[Override]
     public function getRawBody()
     {
         $rawBody = parent::getRawBody();

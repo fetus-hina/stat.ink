@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\assets\BattleListGroupHeaderAsset;
 use app\components\helpers\TypeHelper;
@@ -33,6 +34,7 @@ final class SalmonIndexRowHeader extends Widget
     private static int|false|null $lastScheduleId = false;
     private static bool|null $lastIsPrivate = null;
 
+    #[Override]
     public function run(): ?string
     {
         $widget = TypeHelper::instanceOf($this->gridView, GridView::class);

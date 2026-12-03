@@ -46,6 +46,7 @@ class ApiV2BattleController extends Controller
         parent::init();
     }
 
+    #[Override]
     public function behaviors()
     {
         return array_merge(parent::behaviors(), [
@@ -89,6 +90,7 @@ class ApiV2BattleController extends Controller
         ];
     }
 
+    #[Override]
     public function actions()
     {
         return [

@@ -13,6 +13,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use LogicException;
+use Override;
 use PDO;
 use Yii;
 use app\commands\stat\Knockout3Trait;
@@ -92,6 +93,7 @@ final class StatController extends Controller
     /**
      * @inheritdoc
      */
+    #[Override]
     public function actions()
     {
         return [

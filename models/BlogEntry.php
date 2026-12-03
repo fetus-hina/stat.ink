@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Throwable;
 use app\models\query\BlogEntryQuery;
 use jp3cki\uuid\Uuid;
@@ -27,6 +28,7 @@ use function is_string;
  */
 class BlogEntry extends ActiveRecord
 {
+    #[Override]
     public static function find(): BlogEntryQuery
     {
         return new BlogEntryQuery(static::class);
@@ -35,6 +37,7 @@ class BlogEntry extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'blog_entry';
@@ -43,6 +46,7 @@ class BlogEntry extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -72,6 +76,7 @@ class BlogEntry extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

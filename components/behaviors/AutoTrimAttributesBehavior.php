@@ -29,6 +29,7 @@ class AutoTrimAttributesBehavior extends TrimAttributesBehavior
         ];
     }
 
+    #[Override]
     public function trim(): void
     {
         $owner = TypeHelper::instanceOf($this->owner, Model::class);

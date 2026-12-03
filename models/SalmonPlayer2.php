@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
@@ -69,11 +70,13 @@ class SalmonPlayer2 extends ActiveRecord
     public bool $top_500 = false; // compat with BattlePlayer2 and used by PlayerName2Widget
     private User|false|null $user = false;
 
+    #[Override]
     public static function tableName()
     {
         return 'salmon_player2';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -106,6 +109,7 @@ class SalmonPlayer2 extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [
@@ -299,6 +303,7 @@ class SalmonPlayer2 extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function delete()
     {
         return Yii::$app->db->transactionEx(function (): int|false {

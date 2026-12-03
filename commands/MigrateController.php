@@ -56,6 +56,7 @@ class MigrateController extends BaseController
         }
     }
 
+    #[Override]
     public function options($actionID)
     {
         return array_merge(

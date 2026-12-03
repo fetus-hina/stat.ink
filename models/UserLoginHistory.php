@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\behaviors\ClientHintBehavior;
 use app\components\behaviors\RemoteAddrBehavior;
@@ -61,6 +62,7 @@ class UserLoginHistory extends ActiveRecord
         return $model->save() ? $model : null;
     }
 
+    #[Override]
     public static function find(): ActiveQuery
     {
         $db = Yii::$app->db;
@@ -89,11 +91,13 @@ class UserLoginHistory extends ActiveRecord
             ]);
     }
 
+    #[Override]
     public static function tableName()
     {
         return 'user_login_history';
     }
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -106,6 +110,7 @@ class UserLoginHistory extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -140,6 +145,7 @@ class UserLoginHistory extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

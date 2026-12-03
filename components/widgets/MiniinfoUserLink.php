@@ -33,6 +33,7 @@ class MiniinfoUserLink extends Widget
         AppLinkAsset::register($this->view);
     }
 
+    #[Override]
     public function run(): string
     {
         $id = $this->id;

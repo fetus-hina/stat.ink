@@ -81,6 +81,7 @@ use yii\db\ActiveRecord;
  */
 class StatAbility3XUsage extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_ability3_x_usage';

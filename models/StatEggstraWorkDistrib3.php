@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -23,11 +24,13 @@ use yii\db\ActiveRecord;
  */
 class StatEggstraWorkDistrib3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_eggstra_work_distrib3';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -39,6 +42,7 @@ class StatEggstraWorkDistrib3 extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

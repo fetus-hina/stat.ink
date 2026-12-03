@@ -91,6 +91,7 @@ class UserJsonController extends Controller
         Yii::setAlias('@web', rtrim(Yii::$app->urlManager->baseUrl, '/'));
     }
 
+    #[Override]
     public function options($actionId)
     {
         $ret = parent::options($actionId);

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\components\widgets\Icon;
 use app\models\SalmonWeapon3;
@@ -25,6 +26,7 @@ final class WeaponName extends Widget
     public bool $showName = true;
     public bool $subInfo = true;
 
+    #[Override]
     public function run(): string
     {
         $model = $this->model;

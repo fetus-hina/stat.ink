@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\db\Now;
 use yii\base\Model;
@@ -40,6 +41,7 @@ final class SlackAddForm extends Model
     /** @var int|null */
     public $language_id;
 
+    #[Override]
     public function rules()
     {
         $discordError = Yii::t('app-user', 'Make empty this field when you are using Discord.');
@@ -102,6 +104,7 @@ final class SlackAddForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

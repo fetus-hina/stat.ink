@@ -7,6 +7,7 @@
 
 namespace app\controllers;
 
+use Override;
 use app\actions\fest\ViewAction;
 use app\components\web\Controller;
 use yii\filters\VerbFilter;
@@ -15,6 +16,7 @@ class FestController extends Controller
 {
     public $layout = 'main';
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -27,6 +29,7 @@ class FestController extends Controller
         ];
     }
 
+    #[Override]
     public function actions()
     {
         return [

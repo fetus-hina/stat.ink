@@ -98,6 +98,7 @@ final class SnsWidget extends Widget
         );
     }
 
+    #[Override]
     public function __set($key, $value)
     {
         $this->init();
@@ -109,6 +110,7 @@ final class SnsWidget extends Widget
         }
     }
 
+    #[Override]
     public function run()
     {
         $replace = [

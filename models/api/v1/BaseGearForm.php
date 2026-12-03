@@ -7,6 +7,7 @@
 
 namespace app\models\api\v1;
 
+use Override;
 use app\components\helpers\TypeHelper;
 use app\components\validators\NotArrayValidator;
 use app\models\Ability;
@@ -30,6 +31,7 @@ abstract class BaseGearForm extends Model
     // subclass should return one of "headgear", "clothing" or "shoes".
     abstract public function getType(): string;
 
+    #[Override]
     public function rules()
     {
         return [

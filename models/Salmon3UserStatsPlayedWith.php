@@ -76,6 +76,7 @@ use yii\db\ActiveRecord;
  */
 class Salmon3UserStatsPlayedWith extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon3_user_stats_played_with';

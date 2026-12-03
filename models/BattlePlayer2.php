@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
@@ -67,6 +68,7 @@ class BattlePlayer2 extends ActiveRecord
 {
     private User|false|null $user = false;
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -80,6 +82,7 @@ class BattlePlayer2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'battle_player2';
@@ -88,6 +91,7 @@ class BattlePlayer2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -132,6 +136,7 @@ class BattlePlayer2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

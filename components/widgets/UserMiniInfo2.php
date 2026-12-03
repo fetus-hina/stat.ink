@@ -11,6 +11,7 @@ namespace app\components\widgets;
 
 use Closure;
 use LogicException;
+use Override;
 use Yii;
 use app\assets\GameModeIconsAsset;
 use app\assets\UserMiniinfoAsset;
@@ -45,6 +46,7 @@ class UserMiniInfo2 extends Widget
     public string $id = 'user-miniinfo';
     public User $user;
 
+    #[Override]
     public function run(): string
     {
         UserMiniinfoAsset::register($this->view);

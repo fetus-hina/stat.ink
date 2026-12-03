@@ -25,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class SplashtagTitle3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'splashtag_title3';

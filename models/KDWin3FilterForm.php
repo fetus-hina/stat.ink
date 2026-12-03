@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\base\Model;
 
 final class KDWin3FilterForm extends Model
@@ -19,6 +20,7 @@ final class KDWin3FilterForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function formName()
     {
         return 'filter';
@@ -27,6 +29,7 @@ final class KDWin3FilterForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -45,6 +48,7 @@ final class KDWin3FilterForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [];

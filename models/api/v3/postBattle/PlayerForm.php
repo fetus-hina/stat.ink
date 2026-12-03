@@ -7,6 +7,7 @@
 
 namespace app\models\api\v3\postBattle;
 
+use Override;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\validators\KeyValidator;
@@ -74,6 +75,7 @@ final class PlayerForm extends Model
      */
     private $gearsForm = null;
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -84,6 +86,7 @@ final class PlayerForm extends Model
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -126,6 +129,7 @@ final class PlayerForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

@@ -28,6 +28,7 @@ use yii\db\ActiveRecord;
  */
 class StatSalmon3MapKing extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_salmon3_map_king';

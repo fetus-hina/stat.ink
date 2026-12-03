@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use app\components\helpers\Battle;
 use app\components\helpers\DateTimeHelper;
 use stdClass;
@@ -118,6 +119,7 @@ class PeriodMap extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'period_map';
@@ -126,6 +128,7 @@ class PeriodMap extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -137,6 +140,7 @@ class PeriodMap extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

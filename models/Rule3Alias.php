@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -23,11 +24,13 @@ use yii\db\ActiveRecord;
  */
 class Rule3Alias extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'rule3_alias';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -40,6 +43,7 @@ class Rule3Alias extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

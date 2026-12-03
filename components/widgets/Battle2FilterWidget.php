@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
@@ -62,6 +63,7 @@ class Battle2FilterWidget extends Widget
     public bool $withTeam = false;
     public string $action = 'search'; // search or summarize
 
+    #[Override]
     public function run()
     {
         ob_start();

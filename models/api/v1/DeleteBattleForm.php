@@ -7,6 +7,7 @@
 
 namespace app\models\api\v1;
 
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\components\validators\NotArrayValidator;
@@ -45,6 +46,7 @@ class DeleteBattleForm extends Model
     /** @var list<array{id: mixed, error: string|null}> */
     public $errorIdList = [];
 
+    #[Override]
     public function rules()
     {
         return [
@@ -63,6 +65,7 @@ class DeleteBattleForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

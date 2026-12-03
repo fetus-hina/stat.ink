@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\assets\SalmonWavesAsset;
 use app\components\i18n\Formatter;
@@ -58,6 +59,7 @@ final class SalmonWaves extends Widget
      * @inheritdoc
      * @return void
      */
+    #[Override]
     public function init()
     {
         parent::init();
@@ -76,6 +78,7 @@ final class SalmonWaves extends Widget
         }
     }
 
+    #[Override]
     public function run(): string
     {
         $isEggstraWork = $this->job->is_eggstra_work;

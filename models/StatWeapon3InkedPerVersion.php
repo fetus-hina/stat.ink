@@ -31,6 +31,7 @@ use yii\db\ActiveRecord;
  */
 class StatWeapon3InkedPerVersion extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_weapon3_inked_per_version';

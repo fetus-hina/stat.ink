@@ -30,6 +30,7 @@ use yii\db\ExpressionInterface;
  */
 class EventPeriod3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'event_period3';

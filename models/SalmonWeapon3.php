@@ -31,6 +31,7 @@ use yii\db\ActiveRecord;
  */
 class SalmonWeapon3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon_weapon3';

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\assets\SalmonPlayersAsset;
 use app\components\helpers\TypeHelper;
@@ -58,6 +59,7 @@ final class SalmonPlayers extends Widget
      * @inheritdoc
      * @return void
      */
+    #[Override]
     public function init()
     {
         parent::init();
@@ -76,6 +78,7 @@ final class SalmonPlayers extends Widget
         }
     }
 
+    #[Override]
     public function run(): string
     {
         return Html::tag(

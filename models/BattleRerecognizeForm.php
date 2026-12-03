@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
 
@@ -49,6 +50,7 @@ class BattleRerecognizeForm extends Model
 
     private bool $playersChanged = false;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -62,6 +64,7 @@ class BattleRerecognizeForm extends Model
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

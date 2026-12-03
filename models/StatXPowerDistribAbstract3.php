@@ -40,6 +40,7 @@ use yii\db\ActiveRecord;
  */
 class StatXPowerDistribAbstract3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_x_power_distrib_abstract3';

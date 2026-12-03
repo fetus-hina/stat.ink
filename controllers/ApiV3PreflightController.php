@@ -30,6 +30,7 @@ final class ApiV3PreflightController extends Controller
      * @inheritdoc
      * @return void
      */
+    #[Override]
     public function init()
     {
         Yii::$app->language = 'en-US';

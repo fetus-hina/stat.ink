@@ -24,6 +24,7 @@ use yii\db\ActiveRecord;
  */
 class ConchClash3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'conch_clash3';

@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
@@ -28,6 +29,7 @@ final class ResetPasswordApikeyForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -59,6 +61,7 @@ final class ResetPasswordApikeyForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

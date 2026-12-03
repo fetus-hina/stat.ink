@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -24,6 +25,7 @@ use const SORT_ASC;
  */
 class GearConfigurationSecondary2 extends ActiveRecord
 {
+    #[Override]
     public static function find()
     {
         return parent::find()->orderBy(['gear_configuration_secondary2.config_id' => SORT_ASC]);
@@ -32,6 +34,7 @@ class GearConfigurationSecondary2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'gear_configuration_secondary2';
@@ -40,6 +43,7 @@ class GearConfigurationSecondary2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -60,6 +64,7 @@ class GearConfigurationSecondary2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

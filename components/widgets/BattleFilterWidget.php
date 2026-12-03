@@ -7,6 +7,7 @@
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\Resource;
@@ -61,6 +62,7 @@ final class BattleFilterWidget extends Widget
     public bool $term = true;
     public string $action = 'search'; // search or summarize
 
+    #[Override]
     public function run()
     {
         ob_start();

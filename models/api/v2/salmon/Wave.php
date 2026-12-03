@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\api\v2\salmon;
 
+use Override;
 use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
 use app\components\helpers\TypeHelper;
@@ -60,6 +61,7 @@ class Wave extends Model
      */
     public $power_egg_collected;
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -67,6 +69,7 @@ class Wave extends Model
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -91,6 +94,7 @@ class Wave extends Model
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

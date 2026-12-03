@@ -31,6 +31,7 @@ use yii\db\ActiveRecord;
  */
 class StatWeapon3DeathPerVersion extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_weapon3_death_per_version';

@@ -39,6 +39,7 @@ use yii\db\ExpressionInterface;
  */
 class UserPasskey extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'user_passkey';

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\AppAsset;
 use yii\base\Widget;
@@ -21,6 +22,7 @@ use function implode;
 
 class BattleSummaryDialog extends Widget
 {
+    #[Override]
     public function run()
     {
         return Html::tag(

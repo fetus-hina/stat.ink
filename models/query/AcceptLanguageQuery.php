@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\query;
 
+use Override;
 use app\models\AcceptLanguage;
 use yii\db\ActiveQuery;
 
@@ -19,6 +20,7 @@ use function usort;
  */
 final class AcceptLanguageQuery extends ActiveQuery
 {
+    #[Override]
     public function all($db = null)
     {
         if ($list = parent::all($db)) {

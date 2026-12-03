@@ -90,6 +90,7 @@ use yii\db\ExpressionInterface;
  */
 class Salmon3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon3';

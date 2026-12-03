@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\components\widgets\v3\battleDelete\Button;
 use app\components\widgets\v3\battleDelete\Modal;
@@ -23,6 +24,7 @@ final class BattleDeleteWidget extends Widget
 {
     public Battle3|Salmon3|null $model = null;
 
+    #[Override]
     public function run(): string
     {
         if (!$this->isEditable()) {

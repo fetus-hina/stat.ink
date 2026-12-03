@@ -26,6 +26,7 @@ use yii\db\ActiveRecord;
  */
 class XMatchingGroupWeapon3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'x_matching_group_weapon3';

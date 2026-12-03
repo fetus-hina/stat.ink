@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use app\models\query\StatWeaponVsWeaponQuery;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -28,6 +29,7 @@ use yii\db\ActiveRecord;
  */
 class StatWeaponVsWeapon extends ActiveRecord
 {
+    #[Override]
     public static function find(): StatWeaponVsWeaponQuery
     {
         return new StatWeaponVsWeaponQuery(static::class);
@@ -36,6 +38,7 @@ class StatWeaponVsWeapon extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'stat_weapon_vs_weapon';
@@ -44,6 +47,7 @@ class StatWeaponVsWeapon extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -71,6 +75,7 @@ class StatWeaponVsWeapon extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

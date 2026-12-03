@@ -163,6 +163,7 @@ class Battle extends ActiveRecord
 {
     public bool $skipSaveHistory = false;
 
+    #[Override]
     public static function find(): BattleQuery
     {
         $query = new BattleQuery(static::class);
@@ -206,6 +207,7 @@ class Battle extends ActiveRecord
         return $total;
     }
 
+    #[Override]
     public function __get($attr)
     {
         switch ($attr) {
@@ -220,6 +222,7 @@ class Battle extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'battle';
@@ -251,6 +254,7 @@ class Battle extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -290,6 +294,7 @@ class Battle extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [
@@ -800,6 +805,7 @@ class Battle extends ActiveRecord
         }
     }
 
+    #[Override]
     public function beforeDelete()
     {
         if (!parent::beforeDelete()) {

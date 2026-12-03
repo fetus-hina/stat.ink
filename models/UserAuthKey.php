@@ -12,6 +12,7 @@ namespace app\models;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use SensitiveParameter;
 use Yii;
 use app\components\behaviors\TimestampBehavior;
@@ -43,12 +44,14 @@ class UserAuthKey extends ActiveRecord
 
     public ?string $auth_key_raw = null;
 
+    #[Override]
     public static function find()
     {
         return parent::find()
             ->andWhere(['>=', 'expires_at', new Now()]);
     }
 
+    #[Override]
     public static function tableName()
     {
         return 'user_auth_key';
@@ -59,6 +62,7 @@ class UserAuthKey extends ActiveRecord
         return UserAuthKeyBehavior::raw2hint($authKey);
     }
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -77,6 +81,7 @@ class UserAuthKey extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -94,6 +99,7 @@ class UserAuthKey extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

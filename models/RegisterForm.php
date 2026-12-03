@@ -47,6 +47,7 @@ class RegisterForm extends Model
         ];
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -76,6 +77,7 @@ class RegisterForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

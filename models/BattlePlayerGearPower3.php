@@ -26,6 +26,7 @@ use yii\db\ActiveRecord;
  */
 class BattlePlayerGearPower3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'battle_player_gear_power3';

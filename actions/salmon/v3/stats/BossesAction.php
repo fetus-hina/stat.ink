@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\salmon\v3\stats;
 
 use LogicException;
+use Override;
 use Yii;
 use app\actions\salmon\v3\stats\bosses\BossStats;
 use app\components\helpers\TypeHelper;
@@ -35,6 +36,7 @@ final class BossesAction extends Action
      * @inheritdoc
      * @return void
      */
+    #[Override]
     public function init()
     {
         parent::init();

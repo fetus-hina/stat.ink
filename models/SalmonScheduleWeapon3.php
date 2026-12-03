@@ -27,6 +27,7 @@ use yii\db\ActiveRecord;
  */
 class SalmonScheduleWeapon3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon_schedule_weapon3';

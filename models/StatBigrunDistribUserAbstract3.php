@@ -34,6 +34,7 @@ use yii\db\ActiveRecord;
  */
 class StatBigrunDistribUserAbstract3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'stat_bigrun_distrib_user_abstract3';

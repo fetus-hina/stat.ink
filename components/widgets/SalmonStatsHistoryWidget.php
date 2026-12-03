@@ -50,6 +50,7 @@ class SalmonStatsHistoryWidget extends Widget
         }
     }
 
+    #[Override]
     public function run()
     {
         SalmonStatsHistoryAsset::register($this->view);

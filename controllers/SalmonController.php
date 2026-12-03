@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
+use Override;
 use Yii;
 use app\actions\salmon\FeedAction;
 use app\components\web\Controller;
@@ -33,6 +34,7 @@ class SalmonController extends Controller
 {
     public $layout = 'main';
 
+    #[Override]
     public function behaviors()
     {
         return [
@@ -76,6 +78,7 @@ class SalmonController extends Controller
         ];
     }
 
+    #[Override]
     public function actions()
     {
         return [

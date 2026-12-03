@@ -25,6 +25,7 @@ use yii\db\ActiveRecord;
  */
 class MedalCanonical3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'medal_canonical3';

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\show\v3\stats;
 
+use Override;
 use Yii;
 use app\components\helpers\Season3Helper;
 use app\components\helpers\TypeHelper;
@@ -37,6 +38,7 @@ final class SeasonXPowerAction extends Action
      * @inheritdoc
      * @return void
      */
+    #[Override]
     public function init()
     {
         parent::init();

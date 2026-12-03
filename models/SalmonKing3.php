@@ -30,6 +30,7 @@ use yii\db\ActiveRecord;
  */
 class SalmonKing3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon_king3';

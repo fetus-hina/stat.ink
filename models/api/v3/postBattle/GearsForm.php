@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models\api\v3\postBattle;
 
 use LogicException;
+use Override;
 use Yii;
 use yii\base\Model;
 
@@ -30,6 +31,7 @@ final class GearsForm extends Model
     public ?GearForm $clothingForm = null;
     public ?GearForm $shoesForm = null;
 
+    #[Override]
     public function rules()
     {
         return [

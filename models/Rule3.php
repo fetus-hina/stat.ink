@@ -65,6 +65,7 @@ use yii\db\ActiveRecord;
  */
 class Rule3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'rule3';

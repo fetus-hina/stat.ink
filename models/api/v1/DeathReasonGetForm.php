@@ -7,6 +7,7 @@
 
 namespace app\models\api\v1;
 
+use Override;
 use app\models\DeathReasonType;
 use yii\base\Model;
 use yii\db\ActiveQuery;
@@ -16,6 +17,7 @@ class DeathReasonGetForm extends Model
     /** @var mixed */
     public $type;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -29,6 +31,7 @@ class DeathReasonGetForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use RuntimeException;
 use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
@@ -96,6 +97,7 @@ class Battle2Form extends Model
      */
     private bool $isXModeInvalid = false;
 
+    #[Override]
     public function behaviors()
     {
         return array_merge(parent::behaviors(), [
@@ -103,6 +105,7 @@ class Battle2Form extends Model
         ]);
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -170,6 +173,7 @@ class Battle2Form extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

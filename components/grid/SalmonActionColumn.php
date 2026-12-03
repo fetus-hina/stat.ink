@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\grid;
 
 use LogicException;
+use Override;
 use Yii;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\Icon;
@@ -31,6 +32,7 @@ final class SalmonActionColumn extends Column
      * @inheritdoc
      * @param Salmon2|Salmon3 $model
      */
+    #[Override]
     protected function renderDataCellContent($model, $key, $index)
     {
         $user = $this->user ?: $model->user;

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Throwable;
 use Uri\WhatWg\Url as WhatWgUrl;
 use Yii;
@@ -30,6 +31,7 @@ class EmbedVideo extends Widget
         return !!static::factory($url);
     }
 
+    #[Override]
     public function run()
     {
         $instance = static::factory($this->url);

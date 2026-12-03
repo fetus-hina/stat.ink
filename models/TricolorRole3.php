@@ -28,6 +28,7 @@ use yii\db\ActiveRecord;
  */
 class TricolorRole3 extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'tricolor_role3';

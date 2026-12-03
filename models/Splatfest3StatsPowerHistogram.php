@@ -24,6 +24,7 @@ use yii\db\ActiveRecord;
  */
 class Splatfest3StatsPowerHistogram extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'splatfest3_stats_power_histogram';

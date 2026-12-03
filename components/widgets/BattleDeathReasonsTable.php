@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\models\BattleDeathReason2;
 use yii\base\Widget;
@@ -26,6 +27,7 @@ final class BattleDeathReasonsTable extends Widget
      */
     public array $reasons = [];
 
+    #[Override]
     public function run(): string
     {
         if (!$reasons = $this->reasons) {

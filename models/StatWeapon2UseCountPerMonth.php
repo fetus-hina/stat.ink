@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -50,6 +51,7 @@ class StatWeapon2UseCountPerMonth extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'stat_weapon2_use_count_per_month';
@@ -58,6 +60,7 @@ class StatWeapon2UseCountPerMonth extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -90,6 +93,7 @@ class StatWeapon2UseCountPerMonth extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

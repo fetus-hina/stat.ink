@@ -9,6 +9,7 @@ namespace app\models\api\v1;
 
 use Exception;
 use Generator;
+use Override;
 use RuntimeException;
 use Stringable;
 use app\components\helpers\CriticalSection;
@@ -219,6 +220,7 @@ class PostBattleForm extends Model
     /** @var mixed */
     public $max_kill_streak;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -337,6 +339,7 @@ class PostBattleForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\budoux\BudouxWebComponentsJaAsset;
 use app\assets\budoux\BudouxWebComponentsZhHansAsset;
@@ -27,6 +28,7 @@ final class Budoux extends Widget
 {
     public ?string $lang = null;
 
+    #[Override]
     public function init(): void
     {
         parent::init();
@@ -37,6 +39,7 @@ final class Budoux extends Widget
      * @inheritdoc
      * @return string
      */
+    #[Override]
     public function run()
     {
         $html = (string)ob_get_clean();

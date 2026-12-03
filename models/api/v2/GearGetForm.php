@@ -7,6 +7,7 @@
 
 namespace app\models\api\v2;
 
+use Override;
 use Yii;
 use app\models\Ability2;
 use app\models\Brand2;
@@ -38,6 +39,7 @@ class GearGetForm extends Model
      */
     public $ability;
 
+    #[Override]
     public function rules()
     {
         return [
@@ -60,6 +62,7 @@ class GearGetForm extends Model
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [

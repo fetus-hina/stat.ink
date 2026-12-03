@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use app\components\helpers\TypeHelper;
@@ -31,11 +32,13 @@ class MainPowerUp2 extends ActiveRecord
 {
     use openapi\Util;
 
+    #[Override]
     public static function tableName()
     {
         return 'main_power_up2';
     }
 
+    #[Override]
     public function rules()
     {
         return [
@@ -46,6 +49,7 @@ class MainPowerUp2 extends ActiveRecord
         ];
     }
 
+    #[Override]
     public function attributeLabels()
     {
         return [

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use yii\base\Widget;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -26,6 +27,7 @@ class MaxmindMessage extends Widget
         'class' => 'very-small',
     ];
 
+    #[Override]
     public function run()
     {
         $opt = $this->options;

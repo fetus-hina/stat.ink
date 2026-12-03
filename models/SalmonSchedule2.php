@@ -7,6 +7,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\TypeHelper;
@@ -32,6 +33,7 @@ use const SORT_ASC;
  */
 class SalmonSchedule2 extends ActiveRecord
 {
+    #[Override]
     public static function find(): SalmonSchedule2Query
     {
         return new SalmonSchedule2Query(static::class);
@@ -40,6 +42,7 @@ class SalmonSchedule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public static function tableName()
     {
         return 'salmon_schedule2';
@@ -48,6 +51,7 @@ class SalmonSchedule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function rules()
     {
         return [
@@ -65,6 +69,7 @@ class SalmonSchedule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
+    #[Override]
     public function attributeLabels()
     {
         return [
@@ -91,6 +96,7 @@ class SalmonSchedule2 extends ActiveRecord
         return $this->start_at |> strtotime(...) |> TypeHelper::int(...) |> BattleHelper::calcPeriod2(...);
     }
 
+    #[Override]
     public function delete()
     {
         return Yii::$app->db->transactionEx(function (): int|false {

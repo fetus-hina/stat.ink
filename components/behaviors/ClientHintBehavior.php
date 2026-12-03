@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\behaviors;
 
+use Override;
 use Throwable;
 use app\models\HttpClientHint;
 use yii\behaviors\AttributeBehavior;
@@ -25,6 +26,7 @@ class ClientHintBehavior extends AttributeBehavior
         ],
     ];
 
+    #[Override]
     protected function getValue($event)
     {
         try {

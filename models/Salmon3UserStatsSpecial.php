@@ -80,6 +80,7 @@ use yii\db\ActiveRecord;
  */
 class Salmon3UserStatsSpecial extends ActiveRecord
 {
+    #[Override]
     public static function tableName()
     {
         return 'salmon3_user_stats_special';
