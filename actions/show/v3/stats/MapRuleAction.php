@@ -12,6 +12,7 @@ namespace app\actions\show\v3\stats;
 use LogicException;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Battle3;
 use app\models\Battle3FilterForm;
 use app\models\Map3;
@@ -119,7 +120,6 @@ final class MapRuleAction extends Action
     private function makeMapStats(Connection $db, User $user, Battle3FilterForm $form): array
     {
         $q = Battle3::find()
-            ->asArray()
             ->innerJoinWith(['lobby', 'map', 'result', 'rule'], false)
             ->andWhere(['and',
                 [
@@ -152,12 +152,12 @@ final class MapRuleAction extends Action
             ]);
         $form->decorateQuery($q);
 
-        return ArrayHelper::map(
-            $q->all($db),
-            'rule_key',
-            fn (array $row): array => $row,
-            'map_key',
-        );
+        $stats = [];
+        foreach ($q->createCommand($db)->queryAll() as $row) {
+            $stats[TypeHelper::string($row['map_key'])][TypeHelper::string($row['rule_key'])] = $row;
+        }
+
+        return $stats;
     }
 
     /**
@@ -166,7 +166,6 @@ final class MapRuleAction extends Action
     private function makeTotalStats(Connection $db, User $user, Battle3FilterForm $form): array
     {
         $q = Battle3::find()
-            ->asArray()
             ->innerJoinWith(['lobby', 'map', 'result', 'rule'], false)
             ->andWhere(['and',
                 [
@@ -196,9 +195,11 @@ final class MapRuleAction extends Action
             ]);
         $form->decorateQuery($q);
 
-        return ArrayHelper::index(
-            $q->all($db),
-            'rule_key',
-        );
+        $stats = [];
+        foreach ($q->createCommand($db)->queryAll() as $row) {
+            $stats[TypeHelper::string($row['rule_key'])] = $row;
+        }
+
+        return $stats;
     }
 }

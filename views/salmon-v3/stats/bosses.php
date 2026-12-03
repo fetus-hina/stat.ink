@@ -27,7 +27,6 @@ use yii\web\View;
  * @var View $this
  * @var array<string, SalmonBoss3> $bosses
  * @var array<string, BossStats> $stats
- * @var array{type: string, key: string, name: string, defeated: int}[] $badges
  */
 
 $permLink = Url::to(

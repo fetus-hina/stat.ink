@@ -880,7 +880,7 @@ class V2 extends Base
                         'schema' => static::oapiKey(
                             '',
                             ArrayHelper::getColumn(
-                                SalmonMap2::find()->orderBy(['key' => SORT_ASC])->asArray()->all(),
+                                SalmonMap2::find()->orderBy(['key' => SORT_ASC])->all(),
                                 'key',
                                 false,
                             ),
@@ -1237,11 +1237,11 @@ class V2 extends Base
         $get = TypeHelper::array($data['get']);
         $get['parameters'] = array_values(array_filter(
             TypeHelper::array($get['parameters']),
-            fn (mixed $param): bool => !is_array($param) || ($param['name'] ?? null) !== 'screen_name',
+            static fn (mixed $param): bool => !is_array($param) || ($param['name'] ?? null) !== 'screen_name',
         ));
-        $data['get'] = $get;
 
-        return $data;
+        // The post operation is unset above, so the get operation is the only one
+        return ['get' => $get];
         // }}}
     }
 

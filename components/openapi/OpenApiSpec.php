@@ -11,6 +11,7 @@ namespace app\components\openapi;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\Component;
 use yii\helpers\Json;
 use yii\helpers\Url;
@@ -119,7 +120,7 @@ class OpenApiSpec extends Component
     {
         $result = [];
         foreach ($this->securitySchemes as $className) {
-            $refName = $className::oapiSecName();
+            $refName = TypeHelper::string($className::oapiSecName());
             $result[$refName] = $className::oapiSecurity();
         }
         return $result;
@@ -139,7 +140,7 @@ class OpenApiSpec extends Component
     {
         $result = [];
         foreach ($this->schemas as $className) {
-            $refName = $className::oapiRefName();
+            $refName = TypeHelper::string($className::oapiRefName());
             $result[$refName] = $className::openApiSchema();
         }
         return $result;

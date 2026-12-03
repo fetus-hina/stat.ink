@@ -16,6 +16,7 @@ use app\models\Rule3;
 use yii\base\Action;
 
 use function array_map;
+use function array_values;
 
 use const SORT_ASC;
 
@@ -31,16 +32,16 @@ final class RuleAction extends Action
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return list<array<string, mixed>>
      */
     public function run(bool $full = false): array
     {
-        return array_map(
-            fn (Rule3 $model): array => RuleApiFormatter::toJson($model, $full),
+        return array_values(array_map(
+            static fn (Rule3 $model): array => RuleApiFormatter::toJson($model, $full),
             Rule3::find()
                 ->with(['rule3Aliases'])
                 ->orderBy(['rank' => SORT_ASC])
                 ->all(),
-        );
+        ));
     }
 }

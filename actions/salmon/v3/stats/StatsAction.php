@@ -125,20 +125,21 @@ final class StatsAction extends Action
      */
     private function getCachingCondition(Connection $db, User $user): array
     {
-        return TypeHelper::array(
-            new Query()
-                ->select([
-                    'max' => 'MAX([[id]])',
-                    'count' => 'COUNT(*)',
-                ])
-                ->from('{{%salmon3}}')
-                ->andWhere([
-                    'is_deleted' => false,
-                    'is_eggstra_work' => false,
-                    'is_private' => false,
-                    'user_id' => $user->id,
-                ])
-                ->one($db),
-        );
+        // An aggregate query without GROUP BY always returns a row
+        $row = new Query()
+            ->select([
+                'max' => 'MAX([[id]])',
+                'count' => 'COUNT(*)',
+            ])
+            ->from('{{%salmon3}}')
+            ->andWhere([
+                'is_deleted' => false,
+                'is_eggstra_work' => false,
+                'is_private' => false,
+                'user_id' => $user->id,
+            ])
+            ->one($db);
+
+        return $row !== false ? $row : throw new LogicException('The aggregate query returned no rows');
     }
 }

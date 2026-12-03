@@ -18,7 +18,7 @@ use yii\web\View;
  * @var SplatfestTeam $alpha
  * @var SplatfestTeam $bravo
  * @var View $this
- * @var array<array{at: int|false, alpha: int, bravo: int}> $results
+ * @var list<array{at: int|false, alpha: int, bravo: int}> $results
  */
 
 $title = "フェス「{$fest->name}」の各チーム勝率";
