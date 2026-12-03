@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\components\widgets\Icon;
 use app\models\Salmon3;
 use yii\helpers\Html;
-use yii\web\View;
 
 return [
   'label' => Yii::t('app-salmon3', 'Scales'),

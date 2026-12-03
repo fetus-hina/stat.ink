@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\widgets\Icon;
-use app\components\widgets\Label;
 use app\models\Battle3;
 use yii\helpers\Html;
 use yii\web\View;

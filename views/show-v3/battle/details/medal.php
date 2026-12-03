@@ -11,7 +11,6 @@ use app\components\widgets\Icon;
 use app\models\Battle3;
 use app\models\BattleMedal3;
 use yii\helpers\Html;
-use yii\web\AssetManager;
 
 return [
   'label' => Yii::t('app-show-v3', 'Medals'),

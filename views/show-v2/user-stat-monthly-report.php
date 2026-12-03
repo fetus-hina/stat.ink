@@ -12,7 +12,6 @@ use app\assets\UserStat2MonthlyReportAsset;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
-use app\models\Battle2;
 use app\models\User;
 use yii\helpers\Html;
 use yii\web\View;

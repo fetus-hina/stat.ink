@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\helpers\StandardError;
 use app\models\Lobby3;
-use app\models\Splatfest3;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;

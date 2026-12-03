@@ -11,7 +11,6 @@ use app\actions\show\v2\userStatSplatfest\FestSummary;
 use app\models\Splatfest2;
 use app\models\User;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\web\View;
 
 /**

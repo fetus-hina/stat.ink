@@ -11,7 +11,6 @@ use app\assets\InlineListAsset;
 use app\components\widgets\Icon;
 use app\models\Rule3;
 use yii\helpers\Html;
-use yii\web\AssetManager;
 use yii\web\View;
 
 /**

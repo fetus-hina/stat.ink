@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\models\Battle3FilterForm;
 use app\models\User;
 use app\models\Weapon3;
 use yii\helpers\Html;

@@ -8,9 +8,7 @@
 declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
-use app\components\widgets\Icon;
 use app\models\Battle3;
-use yii\base\Model;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;

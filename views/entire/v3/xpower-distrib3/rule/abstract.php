@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\assets\TableResponsiveForceAsset;
 use app\components\widgets\Icon;
 use app\models\StatXPowerDistribAbstract3;
 use yii\data\ArrayDataProvider;

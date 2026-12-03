@@ -21,7 +21,6 @@ use app\models\User;
 use yii\bootstrap\Progress;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\web\View;
 use yii\widgets\DetailView;
 

@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\RatioAsset;
 use app\assets\TableResponsiveForceAsset;
 use app\models\Rule3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;

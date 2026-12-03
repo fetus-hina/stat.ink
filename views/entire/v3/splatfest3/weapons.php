@@ -7,8 +7,8 @@
 
 declare(strict_types=1);
 
-use app\models\Splatfest3StatsWeapon;
 use app\models\Splatfest3;
+use app\models\Splatfest3StatsWeapon;
 use yii\bootstrap\Tabs;
 use yii\helpers\Html;
 use yii\web\View;

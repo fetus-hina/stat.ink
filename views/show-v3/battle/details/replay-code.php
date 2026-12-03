@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\models\Battle3;
 
 return [
   'contentOptions' => [

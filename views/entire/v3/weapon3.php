@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\actions\entire\v3\Weapon3Action;
 use app\assets\ChartJsAsset;
 use app\assets\ChartJsErrorBarsAsset;
 use app\assets\ColorSchemeAsset;

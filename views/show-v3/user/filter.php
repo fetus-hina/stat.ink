@@ -7,16 +7,11 @@
 
 declare(strict_types=1);
 
-use app\assets\BattleListAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Battle3FilterWidget;
-use app\components\widgets\SnsWidget;
-use app\components\widgets\UserMiniInfo3;
 use app\models\User;
 use yii\data\BaseDataProvider;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\web\View;
 
 /**

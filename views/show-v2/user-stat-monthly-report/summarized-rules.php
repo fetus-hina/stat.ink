@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\components\helpers\TypeHelper;
 use app\models\Mode2;
 use app\models\Rule2;
-use yii\helpers\Html;
 use yii\web\View;
 
 /**

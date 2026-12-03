@@ -5,10 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
-use app\assets\BattleEditAsset;
 use app\assets\FontAwesomeAsset;
 use app\assets\PhotoSwipeAsset;
-use app\assets\Spl2WeaponAsset;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\BattleDeathReasonsTable;
@@ -21,13 +19,11 @@ use app\components\widgets\LeaguePowerHistory;
 use app\components\widgets\TimestampColumnWidget;
 use app\components\widgets\XPowerHistory;
 use app\models\Battle2;
-use app\models\BattleDeathReason2;
 use app\models\FestTitle;
 use app\models\Rank2;
 use yii\bootstrap\Html;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
-use yii\helpers\Url;
 use yii\i18n\Formatter;
 use yii\web\View;
 use yii\widgets\DetailView;

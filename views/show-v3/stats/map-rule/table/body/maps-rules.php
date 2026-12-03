@@ -11,7 +11,6 @@ use app\models\Map3;
 use app\models\Rule3;
 use app\models\User;
 use yii\helpers\ArrayHelper;
-use yii\helpers\Html;
 use yii\web\View;
 
 /**

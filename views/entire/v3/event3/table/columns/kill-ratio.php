@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\components\widgets\KillRatioBadgeWidget;
 use app\models\Event3StatsSpecial;
 use app\models\Event3StatsWeapon;
-use yii\base\Model;
 use yii\helpers\Html;
 
 return [

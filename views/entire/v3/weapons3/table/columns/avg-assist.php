@@ -13,9 +13,6 @@ use app\models\StatWeapon3Usage;
 use app\models\StatWeapon3UsagePerVersion;
 use app\models\StatWeapon3XUsage;
 use app\models\StatWeapon3XUsagePerVersion;
-use yii\base\Model;
-use yii\grid\GridView;
-use yii\helpers\Html;
 
 return [
   'contentOptions' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [

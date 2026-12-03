@@ -11,16 +11,12 @@ use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\OgpHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
-use app\components\widgets\kdWin\KDWinTable;
 use app\components\widgets\kdWin\LegendWidget;
 use app\models\KDWin3FilterForm;
 use app\models\Lobby3;
 use app\models\Rule3;
 use app\models\Season3;
-use yii\bootstrap\ActiveForm;
-use yii\db\ActiveQuery;
 use yii\helpers\Html;
-use yii\helpers\Json;
 use yii\web\View;
 
 /**

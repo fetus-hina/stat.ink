@@ -18,7 +18,7 @@ use yii\web\View;
 echo Html::tag(
   'p',
   Html::encode(
-    \vsprintf('n = %s', [
+    vsprintf('n = %s', [
       Yii::$app->formatter->asInteger($n),
     ]),
   ),

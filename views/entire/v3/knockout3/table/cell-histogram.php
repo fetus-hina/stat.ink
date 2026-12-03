@@ -13,7 +13,6 @@ use app\assets\JqueryEasyChartjsAsset;
 use app\assets\RatioAsset;
 use app\models\Knockout3Histogram;
 use yii\helpers\Html;
-use yii\helpers\Json;
 use yii\web\JsExpression;
 use yii\web\View;
 

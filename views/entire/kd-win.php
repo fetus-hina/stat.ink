@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\actions\entire\KDWinAction;
 use app\actions\entire\kdWin\RuleKDWin;
-use app\assets\EntireKDWinAsset;
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;

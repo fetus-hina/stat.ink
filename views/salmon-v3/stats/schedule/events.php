@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\actions\salmon\v3\stats\schedule\EventTrait;
 use app\components\widgets\Icon;
 use app\models\Map3;
 use app\models\SalmonEvent3;

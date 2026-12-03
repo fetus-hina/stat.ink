@@ -5,7 +5,6 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
-use app\models\Weapon2;
 use yii\web\View;
 
 /**

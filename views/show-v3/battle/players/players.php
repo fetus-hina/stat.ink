@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\TableResponsiveForceAsset;
 use app\components\widgets\Icon;
-use app\models\Abilities3;
 use app\models\Ability3;
 use app\models\Battle3;
 use app\models\Battle3PlayedWith;

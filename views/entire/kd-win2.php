@@ -20,7 +20,6 @@ use app\models\Rule2;
 use app\models\SplatoonVersionGroup2;
 use app\models\WeaponType2;
 use yii\bootstrap\ActiveForm;
-use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;

@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use yii\bootstrap\NavBar;
 use yii\helpers\Html;
 
 if (YII_ENV === 'prod') {

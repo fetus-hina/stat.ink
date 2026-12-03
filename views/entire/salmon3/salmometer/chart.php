@@ -13,7 +13,6 @@ use app\assets\ColorSchemeAsset;
 use app\assets\JqueryEasyChartjsAsset;
 use app\components\helpers\StandardError;
 use app\models\StatSalmon3Salmometer;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\JsExpression;
 use yii\web\View;

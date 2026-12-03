@@ -16,11 +16,9 @@ use app\components\widgets\FA;
 use app\components\widgets\SnsWidget;
 use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
-use yii\widgets\ActiveForm;
 
 /**
  * @var View $this

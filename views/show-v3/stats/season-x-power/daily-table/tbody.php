@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\actions\show\v3\stats\SeasonXPowerAction;
 use app\models\Rule3;
 use app\models\Season3;
 use app\models\User;

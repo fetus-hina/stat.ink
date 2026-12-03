@@ -14,7 +14,6 @@ use app\components\widgets\SnsWidget;
 use app\models\Map;
 use app\models\StatWeaponMapTrend;
 use statink\yii2\bukiicons\Bukiicons;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\View;

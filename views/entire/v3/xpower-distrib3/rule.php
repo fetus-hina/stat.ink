@@ -14,7 +14,6 @@ use app\models\Season3;
 use app\models\StatXPowerDistribAbstract3;
 use app\models\StatXPowerDistribHistogram3;
 use yii\helpers\ArrayHelper;
-use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
 

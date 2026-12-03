@@ -11,7 +11,6 @@ use app\actions\show\userStatByWeapon\WeaponRow;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
-use app\components\widgets\FA;
 use app\components\widgets\SnsWidget;
 use app\models\BattleFilterForm;
 use app\models\User;
@@ -19,7 +18,6 @@ use statink\yii2\sortableTable\SortableTableAsset;
 use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\web\Controller;
 use yii\web\View;
 

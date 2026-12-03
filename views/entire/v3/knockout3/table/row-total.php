@@ -7,9 +7,6 @@
 
 declare(strict_types=1);
 
-use app\assets\EntireKnockoutAsset;
-use app\components\widgets\AdWidget;
-use app\components\widgets\SnsWidget;
 use app\models\Knockout3;
 use app\models\Knockout3Histogram;
 use app\models\Lobby3;

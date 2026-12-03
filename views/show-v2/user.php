@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\BattleListAsset;
 use app\assets\BattleListGroupHeaderAsset;
-use app\assets\Spl2WeaponAsset;
 use app\components\grid\KillRatioColumn;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
@@ -24,7 +23,6 @@ use app\components\widgets\UserMiniInfo2;
 use app\models\Battle2;
 use app\models\Battle2FilterForm;
 use app\models\User;
-use yii\bootstrap\ActiveForm;
 use yii\data\ActiveDataProvider;
 use yii\grid\GridView;
 use yii\helpers\Html;

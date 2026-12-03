@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\widgets\KillRatioBadgeWidget;
 use app\models\Splatfest3StatsWeapon;
-use yii\base\Model;
 use yii\helpers\Html;
 
 return [

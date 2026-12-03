@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Salmon3UserStatsSpecial;
 use app\models\Special3;

@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\StandardError;
 use yii\web\View;
 
 /**

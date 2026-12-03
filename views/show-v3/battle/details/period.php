@@ -10,9 +10,6 @@ declare(strict_types=1);
 use app\components\helpers\Battle as BattleHelper;
 use app\components\widgets\Icon;
 use app\models\Battle3;
-use app\models\Battle3FilterForm;
-use app\models\Season3;
-use yii\db\Expression as DbExpr;
 use yii\helpers\Html;
 
 return [

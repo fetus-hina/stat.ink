@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\widgets\Icon;
-use yii\helpers\Html;
 
 return [
   '-label' => Yii::t('app-salmon2', 'Team total Golden Eggs'),

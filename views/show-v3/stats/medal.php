@@ -16,7 +16,6 @@ use app\models\Battle3FilterForm;
 use app\models\MedalCanonical3;
 use app\models\Rule3;
 use app\models\User;
-use yii\db\Query;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\View;

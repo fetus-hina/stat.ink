@@ -8,12 +8,10 @@
 declare(strict_types=1);
 
 use app\assets\DownloadsPageAsset;
-use app\components\widgets\FA;
 use app\components\widgets\FlagIcon;
 use app\components\widgets\Icon;
 use app\models\Language;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\web\View;
 
 /**

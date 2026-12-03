@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\assets\InlineListAsset;
-use app\components\Version;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;

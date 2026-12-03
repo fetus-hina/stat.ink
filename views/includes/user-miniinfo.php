@@ -16,7 +16,6 @@ use app\models\Rank;
 use app\models\User;
 use statink\yii2\twitter\webintents\TwitterWebIntentsAsset;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\web\View;
 
 /**

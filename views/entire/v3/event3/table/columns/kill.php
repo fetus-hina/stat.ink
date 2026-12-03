@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\components\widgets\BattleSummaryItemWidget;
 use app\models\Event3StatsSpecial;
 use app\models\Event3StatsWeapon;
-use yii\helpers\Html;
 
 return [
   'contentOptions' => static fn (Event3StatsSpecial|Event3StatsWeapon $model): array => [

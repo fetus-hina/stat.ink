@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\assets\Spl3AbilityAsset;
 use app\components\helpers\SendouInk;
 use app\components\widgets\Icon;
 use app\models\Ability3;

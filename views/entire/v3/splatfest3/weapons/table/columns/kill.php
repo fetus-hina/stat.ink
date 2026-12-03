@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\widgets\BattleSummaryItemWidget;
 use app\models\Splatfest3StatsWeapon;
-use yii\helpers\Html;
 
 return [
   'contentOptions' => static fn (Splatfest3StatsWeapon $model): array => [

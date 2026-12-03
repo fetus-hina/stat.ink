@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\widgets\Icon;
 use app\models\Battle3;
-use yii\helpers\Html;
 
 return [
   '-label' => Yii::t('app', 'Special (Icon)'),

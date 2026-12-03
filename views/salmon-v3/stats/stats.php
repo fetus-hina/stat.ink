@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\actions\salmon\v3\stats\schedule\EventTrait;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;

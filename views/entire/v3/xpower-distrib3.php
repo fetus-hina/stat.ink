@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\assets\NotoSansMathAsset;
 use app\components\helpers\OgpHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;

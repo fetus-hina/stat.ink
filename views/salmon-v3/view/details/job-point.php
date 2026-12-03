@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\widgets\v3\SalmonJobPoint;
 use app\models\Salmon3;
-use yii\web\View;
 
 return [
   'label' => Yii::t('app-salmon3', 'Job Points'),

@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
-use app\models\User;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\i18n\Formatter;

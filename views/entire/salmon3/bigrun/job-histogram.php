@@ -15,7 +15,6 @@ use app\assets\RatioAsset;
 use app\components\helpers\TypeHelper;
 use app\models\StatBigrunDistribJobAbstract3;
 use yii\helpers\Html;
-use yii\helpers\Json;
 use yii\web\JsExpression;
 use yii\web\View;
 

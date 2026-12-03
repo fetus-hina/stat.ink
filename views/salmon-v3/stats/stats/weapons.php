@@ -7,11 +7,9 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Salmon3UserStatsWeapon;
 use app\models\SalmonWeapon3;
-use app\models\User;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;

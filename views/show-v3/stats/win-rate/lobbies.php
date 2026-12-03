@@ -10,9 +10,7 @@ declare(strict_types=1);
 use app\models\Lobby3;
 use app\models\LobbyGroup3;
 use app\models\Rule3;
-use app\models\User;
 use yii\helpers\ArrayHelper;
-use yii\helpers\Html;
 use yii\web\View;
 
 /**

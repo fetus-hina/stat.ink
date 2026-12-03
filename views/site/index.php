@@ -18,7 +18,6 @@ use app\components\widgets\Icon;
 use app\components\widgets\IndexI18nButtons;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\alerts\AccessRestriction;
-use app\components\widgets\alerts\ImportFromSplatnet;
 use app\components\widgets\alerts\MaintenanceInfo;
 use app\components\widgets\alerts\NSOIssue;
 use yii\helpers\ArrayHelper;

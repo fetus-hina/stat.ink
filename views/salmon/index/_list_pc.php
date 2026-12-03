@@ -239,7 +239,7 @@ SalmonWorkListAsset::register($this);
           return null;
         }
         return implode(' - ', array_map(
-          static function (?\stdClass $wave): string {
+          static function (?stdClass $wave): string {
             if ($wave === null) {
               return '?';
             }

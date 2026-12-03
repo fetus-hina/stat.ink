@@ -8,9 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\StandardError;
-use app\components\widgets\Icon;
-use app\models\Map3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 

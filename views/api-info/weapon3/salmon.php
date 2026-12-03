@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\TableResponsiveForceAsset;
 use app\components\widgets\ApiInfoName;
-use app\components\widgets\FA;
 use app\components\widgets\Icon;
 use app\models\Language;
 use app\models\SalmonWeapon3;

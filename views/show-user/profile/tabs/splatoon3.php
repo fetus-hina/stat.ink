@@ -10,12 +10,9 @@ declare(strict_types=1);
 use app\components\helpers\BattleSummarizer;
 use app\components\widgets\battle\PanelListWidget;
 use app\models\Battle3;
-use app\models\Rule3;
-use app\models\RuleGroup3;
 use app\models\Salmon3;
 use app\models\User;
 use yii\db\ActiveQuery;
-use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 /**

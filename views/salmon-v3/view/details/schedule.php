@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\components\widgets\v3\BigrunPercentile;
 use app\models\Salmon3;

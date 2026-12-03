@@ -14,7 +14,6 @@ use app\components\widgets\SnsWidget;
 use app\models\BattleFilterForm;
 use app\models\Language;
 use app\models\User;
-use yii\bootstrap\ActiveForm;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
 use yii\helpers\Url;

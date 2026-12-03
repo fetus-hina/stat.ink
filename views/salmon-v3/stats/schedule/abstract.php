@@ -7,11 +7,9 @@
 
 declare(strict_types=1);
 
-use app\actions\salmon\v3\stats\schedule\OverfishingTrait;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Map3;
-use app\models\Salmon3;
 use app\models\SalmonEvent3;
 use app\models\SalmonMap3;
 use app\models\SalmonSchedule3;

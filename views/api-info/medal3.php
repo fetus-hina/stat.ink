@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\CcBy;
-use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\Language;
 use app\models\MedalCanonical3;

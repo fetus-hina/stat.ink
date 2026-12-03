@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\components\widgets\Label;
 use app\models\Salmon3;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\web\View;
 
 /**

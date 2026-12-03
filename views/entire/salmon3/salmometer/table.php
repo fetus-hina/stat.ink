@@ -11,7 +11,6 @@ use app\components\helpers\StandardError;
 use app\components\widgets\Icon;
 use app\models\StatSalmon3Salmometer;
 use yii\bootstrap\Progress;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 

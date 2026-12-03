@@ -11,7 +11,6 @@ use app\components\widgets\Icon;
 use app\models\SlackAddForm;
 use yii\bootstrap\ActiveForm;
 use yii\bootstrap\Tabs;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 

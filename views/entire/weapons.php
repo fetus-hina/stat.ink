@@ -17,12 +17,10 @@ use app\components\widgets\AdWidget;
 use app\components\widgets\FA;
 use app\components\widgets\SnsWidget;
 use statink\yii2\sortableTable\SortableTableAsset;
-use yii\bootstrap\Nav;
 use yii\bootstrap\Progress;
 use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
 use yii\helpers\Html;
-use yii\helpers\Json;
 use yii\web\Controller;
 use yii\web\View;
 

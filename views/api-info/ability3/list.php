@@ -12,7 +12,6 @@ use app\components\widgets\ApiInfoName;
 use app\components\widgets\Icon;
 use app\models\Ability3;
 use app\models\Language;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 

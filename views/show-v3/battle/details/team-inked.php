@@ -8,12 +8,7 @@
 declare(strict_types=1);
 
 use app\models\Battle3;
-use app\models\User;
-use yii\base\Widget;
 use yii\bootstrap\Html;
-use yii\helpers\ArrayHelper;
-use yii\web\View;
-use yii\widgets\DetailView;
 
 return [
   'label' => Yii::t('app-battle', 'Team Inked'),

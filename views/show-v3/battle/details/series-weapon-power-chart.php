@@ -14,8 +14,6 @@ use app\assets\RatioAsset;
 use app\components\helpers\StepChartHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle3;
-use app\models\Season3;
-use yii\db\Expression as DbExpr;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;

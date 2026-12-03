@@ -8,9 +8,9 @@
 use app\components\ability\effect\Base as AbilityEffect;
 use app\components\helpers\TypeHelper;
 use app\models\Battle;
-use yii\i18n\Formatter;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
+use yii\i18n\Formatter;
 use yii\web\View;
 use yii\widgets\DetailView;
 

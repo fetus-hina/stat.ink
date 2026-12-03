@@ -11,7 +11,6 @@ use app\models\Salmon2;
 use app\models\Salmon2DeleteForm;
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\web\View;
 
 /**
