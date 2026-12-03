@@ -10,6 +10,7 @@ declare(strict_types=1);
 use app\assets\InlineListAsset;
 use app\components\Version;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -24,9 +25,11 @@ InlineListAsset::register($this);
 $params = Yii::$app->params;
 
 $ver = Yii::$app->version;
-$revL = $params['gitRevision']['longHash'] ?? null;
-$revS = $params['gitRevision']['shortHash'] ?? null;
-if ($tmp = ($params['gitRevision']['lastCommitted'] ?? null)) {
+// config/git-revision.php is generated at deployment and may be absent, so the values are checked
+// whether PHPStan knows the file or not
+$revL = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.longHash'));
+$revS = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.shortHash'));
+if ($tmp = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.lastCommitted'))) {
   $committed = new DateTimeImmutable($tmp)->setTimeZone(new DateTimeZone(Yii::$app->timeZone));
 } else {
   $committed = null;
