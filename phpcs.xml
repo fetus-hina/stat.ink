@@ -56,6 +56,27 @@
   <!-- Typed class constants (#2124) -->
   <rule ref="SlevomatCodingStandard.TypeHints.ClassConstantTypeHint"/>
 
+  <!-- Final or abstract classes (#2128) -->
+  <rule ref="SlevomatCodingStandard.Classes.RequireAbstractOrFinal">
+    <!-- Used as they are and extended by other classes -->
+    <exclude-pattern>/actions/site/SimpleAction\.php$</exclude-pattern>
+    <exclude-pattern>/components/ability/effect/v0(205|206|207|208)00\.php$</exclude-pattern>
+    <exclude-pattern>/components/behaviors/TrimAttributesBehavior\.php$</exclude-pattern>
+    <exclude-pattern>/components/grid/KillRatioColumn\.php$</exclude-pattern>
+    <exclude-pattern>/components/widgets/(Alert|Dialog|SalmonUserInfo)\.php$</exclude-pattern>
+    <exclude-pattern>/components/widgets/v3/ChallengeProgress\.php$</exclude-pattern>
+    <exclude-pattern>/models/User\.php$</exclude-pattern>
+    <exclude-pattern>/models/openapi/Name\.php$</exclude-pattern>
+    <!-- Extended by the migrations -->
+    <exclude-pattern>/components/db/Migration\.php$</exclude-pattern>
+    <!-- Replace the classes of Yii through the class map, which the vendors may extend
+         (yii2-bootstrap extends Html) -->
+    <exclude-pattern>/components/overwrite/</exclude-pattern>
+    <!-- Extended by anonymous classes in the tests -->
+    <exclude-pattern>/components/widgets/EmbedVideo\.php$</exclude-pattern>
+    <exclude-pattern>/models/UserAuthKey\.php$</exclude-pattern>
+  </rule>
+
   <!-- Closures: static fn > static function > fn > function (#2113) -->
   <rule ref="SlevomatCodingStandard.Functions.StaticClosure"/>
   <rule ref="SlevomatCodingStandard.Functions.RequireArrowFunction"/>
