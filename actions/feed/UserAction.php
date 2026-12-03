@@ -240,11 +240,11 @@ final class UserAction extends Action
             $html .= '</p>';
         }
         $dl = [];
-        $_ = function ($label, $value) use (&$dl) {
+        $_ = static function (string $label, string $value) use (&$dl): void {
             $dl[] = Html::tag('dt', Html::encode($label));
             $dl[] = Html::tag('dd', Html::encode($value));
         };
-        $__ = function ($label, $value, $category) use ($_, $lang) {
+        $__ = static function (string $label, string $value, string $category) use ($_, $lang): void {
             $_(
                 Yii::t('app', $label, [], $lang),
                 Yii::t($category, $value, [], $lang),
@@ -285,7 +285,7 @@ final class UserAction extends Action
             );
         }
         if ($battle->level) {
-            $_(Yii::t('app', 'Level', [], $lang), $battle->level);
+            $_(Yii::t('app', 'Level', [], $lang), (string)$battle->level);
         }
         if ($battle->is_win !== null) {
             $_(

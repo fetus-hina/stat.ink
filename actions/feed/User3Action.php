@@ -267,11 +267,11 @@ final class User3Action extends Action
         }
 
         $dl = [];
-        $_ = function ($label, $value) use (&$dl) {
+        $_ = static function (string $label, string $value) use (&$dl): void {
             $dl[] = Html::tag('dt', Html::encode($label));
             $dl[] = Html::tag('dd', Html::encode($value));
         };
-        $__ = function ($label, $value, $category) use ($_, $lang) {
+        $__ = static function (string $label, string $value, string $category) use ($_, $lang): void {
             $_(
                 Yii::t('app', $label, [], $lang),
                 Yii::t($category, $value, [], $lang),
