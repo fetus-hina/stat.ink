@@ -59,7 +59,7 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
      * Build (but do not save) a new LoginWithXxx for $user using $userData (the raw
      * resource owner response) and the resolved $externalId.
      *
-     * @param array<string, mixed> $userData
+     * @param array<mixed> $userData
      */
     abstract protected function createNewLink(
         User $user,
