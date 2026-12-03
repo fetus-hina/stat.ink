@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use TypeError;
@@ -716,7 +718,10 @@ class UserStat2 extends ActiveRecord
     public function toJsonArray(): array
     {
         return [
-            'updated_at' => $this->updated_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...),
+            // A new instance for a user without the stats has no time, which gives false as before
+            'updated_at' => (string)$this->updated_at
+                |> strtotime(...)
+                |> DateTimeFormatter::unixTimeToJsonArray(...),
             'entire' => [
                 'battles' => $this->battles,
                 'win_pct' => $this->have_win_lose > 0
@@ -856,8 +861,8 @@ class UserStat2 extends ActiveRecord
     private function rankedRuleForJson(
         ?int $rankPeak,
         ?int $currentRank,
-        ?string $xPowerPeak,
-        ?string $currentXPower,
+        int|float|string|null $xPowerPeak,
+        int|float|string|null $currentXPower,
     ): array {
         return [
             'rank_peak' => $this->rankFormatForJson($rankPeak),

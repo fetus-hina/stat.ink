@@ -29,7 +29,6 @@ use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\IdentityInterface;
 
-use function array_key_exists;
 use function base64_encode;
 use function date;
 use function file_exists;
@@ -129,11 +128,15 @@ class User extends ActiveRecord implements IdentityInterface
     private static ?WeakMap $issuedAuthKeys = null;
 
     /**
-     * The latest Salmon Run stats of the users by their IDs, null for a user without them
+     * The latest Salmon Run stats of the users, false for a user without them
      *
-     * @var array<int, SalmonStats2|null>
+     * They are held for the lifetime of the instance, so that a long-running process neither keeps
+     * them for every user nor returns the stats of the past. A user without them has false, as
+     * WeakMap takes an entry of null as missing.
+     *
+     * @var WeakMap<self, SalmonStats2|false>|null
      */
-    private static array $latestSalmonStats = [];
+    private static ?WeakMap $latestSalmonStats = null;
 
     /**
      * @inheritdoc
@@ -729,14 +732,15 @@ class User extends ActiveRecord implements IdentityInterface
      */
     public function toSalmonJsonArray(): array
     {
-        if (!array_key_exists($this->id, self::$latestSalmonStats)) {
-            self::$latestSalmonStats[$this->id] = SalmonStats2::find()
+        self::$latestSalmonStats ??= new WeakMap();
+        if (!isset(self::$latestSalmonStats[$this])) {
+            self::$latestSalmonStats[$this] = SalmonStats2::find()
                 ->andWhere(['user_id' => $this->id])
                 ->orderBy(['as_of' => SORT_DESC])
                 ->limit(1)
-                ->one();
+                ->one() ?? false;
         }
-        $stats = self::$latestSalmonStats[$this->id];
+        $stats = self::$latestSalmonStats[$this] ?: null;
 
         return [
             'id' => $this->id,
