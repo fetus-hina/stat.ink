@@ -25,7 +25,6 @@ use yii\web\View;
 
 $user = $battle->user;
 
-// head-related
 $title = Yii::t('app-battle', 'Results of {name}\'s Battle', ['name' => $user->name]);
 $canonicalUrl = Url::to(
   ['show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id],

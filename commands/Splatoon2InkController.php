@@ -80,8 +80,6 @@ final class Splatoon2InkController extends Controller
         }
     }
 
-    // スケジュール 実装
-
     /**
      * @param stdClass[] $list
      */
@@ -208,8 +206,6 @@ final class Splatoon2InkController extends Controller
         $transaction->rollBack();
         return 1;
     }
-
-    // スケジュール 実装
 
     /**
      * @param stdClass[] $list
