@@ -115,10 +115,10 @@ class User extends ActiveRecord implements IdentityInterface
 {
     use openapi\Util;
 
-    public const BLACKOUT_NOT_BLACKOUT = 'no';
-    public const BLACKOUT_NOT_PRIVATE = 'not-private';
-    public const BLACKOUT_NOT_FRIEND = 'not-friend';
-    public const BLACKOUT_ALWAYS = 'always';
+    public const string BLACKOUT_NOT_BLACKOUT = 'no';
+    public const string BLACKOUT_NOT_PRIVATE = 'not-private';
+    public const string BLACKOUT_NOT_FRIEND = 'not-friend';
+    public const string BLACKOUT_ALWAYS = 'always';
 
     /**
      * The auth keys issued by getAuthKey(), held outside the instance so that the raw key is not serialized

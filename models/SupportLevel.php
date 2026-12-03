@@ -20,11 +20,11 @@ use yii\db\ActiveRecord;
  */
 class SupportLevel extends ActiveRecord
 {
-    public const FULL = 1;
-    public const ALMOST = 2;
-    public const PARTIAL = 3;
-    public const FEW = 4;
-    public const MACHINE = 5;
+    public const int FULL = 1;
+    public const int ALMOST = 2;
+    public const int PARTIAL = 3;
+    public const int FEW = 4;
+    public const int MACHINE = 5;
 
     /**
      * @inheritdoc

@@ -20,10 +20,10 @@ use function substr;
 
 class WeaponKeyValidator extends Validator
 {
-    public const PREFIX_WEAPON_GROUP = '@';
-    public const PREFIX_MAIN_WEAPON = '~';
-    public const PREFIX_SUB_WEAPON = '+';
-    public const PREFIX_SPECIAL_WEAPON = '*';
+    public const string PREFIX_WEAPON_GROUP = '@';
+    public const string PREFIX_MAIN_WEAPON = '~';
+    public const string PREFIX_SUB_WEAPON = '+';
+    public const string PREFIX_SPECIAL_WEAPON = '*';
 
     public bool $enableWeaponGroup = true;
     public bool $enableMainWeapon = true;

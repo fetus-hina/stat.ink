@@ -38,8 +38,8 @@ use const STDERR;
 
 final class CleanupAction extends Action
 {
-    private const ASSET_PRESERVE_REVISIONS = 2; // 2 revisions
-    private const ASSET_PRESERVE_SECONDS = 3600; // 1 hour
+    private const int ASSET_PRESERVE_REVISIONS = 2; // 2 revisions
+    private const int ASSET_PRESERVE_SECONDS = 3600; // 1 hour
 
     /**
      * @return int

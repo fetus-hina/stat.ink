@@ -32,11 +32,11 @@ use const SORT_DESC;
 
 final class StealthJump3Action extends Action
 {
-    private const PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
-    private const PARAM_RULE_ID = 'rule';
+    private const string PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
+    private const string PARAM_RULE_ID = 'rule';
 
-    private const FALLBACK_XP_AVG = 2000.0;
-    private const FALLBACK_XP_STDDEV = 290.0;
+    private const float FALLBACK_XP_AVG = 2000.0;
+    private const float FALLBACK_XP_STDDEV = 290.0;
 
     public function run(): Response|string
     {

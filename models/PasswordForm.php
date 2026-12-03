@@ -16,7 +16,7 @@ class PasswordForm extends Model
      * Sets a new password for a user who has disabled their password.
      * The current password is not asked (they re-authenticate with a passkey).
      */
-    public const SCENARIO_SET = 'set';
+    public const string SCENARIO_SET = 'set';
 
     /**
      * @var string|null

@@ -43,15 +43,15 @@ use function vsprintf;
  */
 class PasskeyChallenge extends ActiveRecord
 {
-    public const PURPOSE_LOGIN = 'login';
-    public const PURPOSE_REAUTH = 'reauth';
-    public const PURPOSE_REGISTER = 'register';
-    public const PURPOSE_SIGNUP = 'signup';
+    public const string PURPOSE_LOGIN = 'login';
+    public const string PURPOSE_REAUTH = 'reauth';
+    public const string PURPOSE_REGISTER = 'register';
+    public const string PURPOSE_SIGNUP = 'signup';
 
     /**
      * Seconds a challenge stays valid (the browser-side timeout is 60 seconds)
      */
-    public const TTL = 300;
+    public const int TTL = 300;
 
     public static function tableName()
     {

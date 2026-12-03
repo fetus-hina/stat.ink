@@ -36,7 +36,7 @@ use const STDERR;
  */
 trait UpdateSalmonSchedule
 {
-    private const RANDOM_MAP = 'random';
+    private const string RANDOM_MAP = 'random';
 
     /**
      * @param Schedules $schedules

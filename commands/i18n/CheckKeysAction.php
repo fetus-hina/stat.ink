@@ -65,9 +65,9 @@ use const STDOUT;
  */
 final class CheckKeysAction extends Action
 {
-    private const MASTER_LANGUAGE = 'ja';
+    private const string MASTER_LANGUAGE = 'ja';
 
-    private const EXCLUDE_DIRS = [
+    private const array EXCLUDE_DIRS = [
         '.git',
         'messages',
         'node_modules',
@@ -80,7 +80,7 @@ final class CheckKeysAction extends Action
     /**
      * Translations that intentionally drop a placeholder
      */
-    private const ICU_CHECK_EXCEPTIONS = [
+    private const array ICU_CHECK_EXCEPTIONS = [
         // Splatoon 1 Splatfest titles; the French titles do not include the team name
         'fr/fest.php' => [
             '{0} Champion',

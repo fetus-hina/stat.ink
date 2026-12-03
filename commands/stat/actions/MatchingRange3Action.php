@@ -53,7 +53,7 @@ use const STDERR;
  */
 final class MatchingRange3Action extends Action
 {
-    private const TMP_TABLE_NAME = '{{tmp_matching_range_battle3}}';
+    private const string TMP_TABLE_NAME = '{{tmp_matching_range_battle3}}';
 
     public function run(): int
     {

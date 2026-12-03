@@ -24,9 +24,9 @@ use yii\db\ActiveRecord;
  */
 class UserPasswordRecoveryKeyRevokeReason extends ActiveRecord
 {
-    public const REASON_USER_REQUEST = 1;
-    public const REASON_PASSWORD_CHANGED = 2;
-    public const REASON_SET_REGENERATED = 3;
+    public const int REASON_USER_REQUEST = 1;
+    public const int REASON_PASSWORD_CHANGED = 2;
+    public const int REASON_SET_REGENERATED = 3;
 
     public static function tableName()
     {

@@ -17,8 +17,8 @@ use function strtotime;
 
 class IkalogVersion
 {
-    public const V2_7_0_MINIMUM_REVISION = '16bb777';
-    public const V2_8_0_MINIMUM_REVISION = '579408a';
+    public const string V2_7_0_MINIMUM_REVISION = '16bb777';
+    public const string V2_8_0_MINIMUM_REVISION = '579408a';
 
     public static function isOutdated(Battle $battle): bool
     {

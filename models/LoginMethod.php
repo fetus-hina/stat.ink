@@ -22,12 +22,12 @@ use yii\db\ActiveRecord;
  */
 class LoginMethod extends ActiveRecord
 {
-    public const METHOD_PASSWORD = 1;
-    public const METHOD_COOKIE = 2;
-    public const METHOD_TWITTER = 3;
-    public const METHOD_PASSKEY = 4;
-    public const METHOD_GOOGLE = 5;
-    public const METHOD_DISCORD = 6;
+    public const int METHOD_PASSWORD = 1;
+    public const int METHOD_COOKIE = 2;
+    public const int METHOD_TWITTER = 3;
+    public const int METHOD_PASSKEY = 4;
+    public const int METHOD_GOOGLE = 5;
+    public const int METHOD_DISCORD = 6;
 
     public static function tableName()
     {

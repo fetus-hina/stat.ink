@@ -56,11 +56,11 @@ use const STDERR;
 
 final class DepsController extends Controller
 {
-    private const LLM_TIMEOUT = 180;
-    private const LLM_RETRY = 2;
-    private const HTTP_TIMEOUT = 30;
-    private const NOTES_PER_PACKAGE_LIMIT = 1500;
-    private const FALLBACK_BODY = 'This is an automated pull-request';
+    private const int LLM_TIMEOUT = 180;
+    private const int LLM_RETRY = 2;
+    private const int HTTP_TIMEOUT = 30;
+    private const int NOTES_PER_PACKAGE_LIMIT = 1500;
+    private const string FALLBACK_BODY = 'This is an automated pull-request';
 
     public function actionSummarizeChanges(): int
     {

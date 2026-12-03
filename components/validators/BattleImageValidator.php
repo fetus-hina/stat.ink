@@ -23,7 +23,7 @@ use function is_string;
 
 final class BattleImageValidator extends Validator
 {
-    public const FILESIZE_LIMIT = 3 * 1024 * 1024;
+    public const int FILESIZE_LIMIT = 3 * 1024 * 1024;
 
     #[Override]
     public function init(): void

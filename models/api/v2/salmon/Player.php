@@ -48,7 +48,7 @@ class Player extends Model
 {
     use OpenAPIUtil;
 
-    private const ARRAY_ATTRIBUTES = ['special_uses', 'weapons', 'boss_kills'];
+    private const array ARRAY_ATTRIBUTES = ['special_uses', 'weapons', 'boss_kills'];
 
     /**
      * @var mixed

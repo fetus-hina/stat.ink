@@ -25,7 +25,7 @@ use const PHP_INT_MAX;
 
 class PatchBattleForm extends Model
 {
-    public const DELETE_MARK = '<<DELETE>>';
+    public const string DELETE_MARK = '<<DELETE>>';
 
     // API
     /** @var mixed */

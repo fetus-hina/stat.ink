@@ -25,8 +25,8 @@ final class BadgeAction extends Action
 {
     use DataCreator;
 
-    public const ORDER_DEFAULT = '';
-    public const ORDER_NUMBER = 'number';
+    public const string ORDER_DEFAULT = '';
+    public const string ORDER_NUMBER = 'number';
 
     public function run(string $order = self::ORDER_DEFAULT): string
     {

@@ -20,9 +20,9 @@ use yii\db\ActiveRecord;
  */
 class BattleImageType extends ActiveRecord
 {
-    public const ID_JUDGE = 1;
-    public const ID_RESULT = 2;
-    public const ID_GEAR = 3;
+    public const int ID_JUDGE = 1;
+    public const int ID_RESULT = 2;
+    public const int ID_GEAR = 3;
 
     /**
      * @inheritdoc

@@ -55,8 +55,8 @@ use function vsprintf;
 
 final class ApidocController extends Controller
 {
-    private const FLAGICON_CDN = 'https://cdnjs.cloudflare.com/ajax/libs';
-    private const FLAGICON_URL = '{cdn}/flag-icons/{version}/flags/4x3/{cc}.svg';
+    private const string FLAGICON_CDN = 'https://cdnjs.cloudflare.com/ajax/libs';
+    private const string FLAGICON_URL = '{cdn}/flag-icons/{version}/flags/4x3/{cc}.svg';
 
     public $defaultAction = 'create';
     public $layout = false;

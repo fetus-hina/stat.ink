@@ -39,22 +39,22 @@ final class Battle3FilterForm extends Model
     use PermalinkTrait;
     use QueryDecoratorTrait;
 
-    public const PREFIX_WEAPON_MAIN = '~';
-    public const PREFIX_WEAPON_SPECIAL = '*';
-    public const PREFIX_WEAPON_SUB = '+';
-    public const PREFIX_WEAPON_TYPE = '@';
-    public const PREFIX_TERM_SEASON = '@';
+    public const string PREFIX_WEAPON_MAIN = '~';
+    public const string PREFIX_WEAPON_SPECIAL = '*';
+    public const string PREFIX_WEAPON_SUB = '+';
+    public const string PREFIX_WEAPON_TYPE = '@';
+    public const string PREFIX_TERM_SEASON = '@';
 
-    public const RESULT_NOT_DRAW = '~not_draw';
-    public const RESULT_NOT_WIN = '~not_win';
-    public const RESULT_UNKNOWN = '~unknown';
-    public const RESULT_VIRTUAL_LOSE = '~lose';
-    public const RESULT_WIN_OR_LOSE = '~win_lose';
+    public const string RESULT_NOT_DRAW = '~not_draw';
+    public const string RESULT_NOT_WIN = '~not_win';
+    public const string RESULT_UNKNOWN = '~unknown';
+    public const string RESULT_VIRTUAL_LOSE = '~lose';
+    public const string RESULT_WIN_OR_LOSE = '~win_lose';
 
-    public const LOBBY_NOT_PRIVATE = '!private';
+    public const string LOBBY_NOT_PRIVATE = '!private';
 
-    public const PLAYED_WITH_SIDE_GOOD_GUYS = 'good_guys';
-    public const PLAYED_WITH_SIDE_BAD_GUYS = 'bad_guys';
+    public const string PLAYED_WITH_SIDE_GOOD_GUYS = 'good_guys';
+    public const string PLAYED_WITH_SIDE_BAD_GUYS = 'bad_guys';
 
     public ?string $lobby = null;
     public ?string $rule = null;

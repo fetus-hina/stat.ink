@@ -23,7 +23,7 @@ use function is_string;
  */
 final class PasskeyChallengeStore
 {
-    private const SESSION_KEY_PREFIX = 'passkey.challenge.';
+    private const string SESSION_KEY_PREFIX = 'passkey.challenge.';
 
     /**
      * Stores a new challenge, replacing the pending one of the same purpose

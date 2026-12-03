@@ -52,7 +52,7 @@ use function vsprintf;
  */
 class StatWeapon2Tier extends ActiveRecord
 {
-    public const PLAYERS_COUNT_THRESHOLD = 50;
+    public const int PLAYERS_COUNT_THRESHOLD = 50;
 
     public static function find(): StatWeapon2TierQuery
     {

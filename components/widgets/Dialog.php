@@ -22,11 +22,11 @@ use function is_string;
 
 class Dialog extends Widget
 {
-    public const FOOTER_OK = '{ok}';
-    public const FOOTER_CLOSE = '{close}';
-    public const SIZE_SMALL = 'modal-sm';
-    public const SIZE_MEDIUM = '';
-    public const SIZE_LARGE = 'modal-lg';
+    public const string FOOTER_OK = '{ok}';
+    public const string FOOTER_CLOSE = '{close}';
+    public const string SIZE_SMALL = 'modal-sm';
+    public const string SIZE_MEDIUM = '';
+    public const string SIZE_LARGE = 'modal-lg';
 
     public ?string $title = null;
     public bool $hasClose = true;

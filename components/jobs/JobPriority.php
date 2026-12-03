@@ -11,9 +11,9 @@ namespace app\components\jobs;
 
 trait JobPriority
 {
-    private const DEFAULT_JOB_PRIORITY = 1024;
-    private const PRIORITY_LOW = +1;
-    private const PRIORITY_HIGH = -1;
+    private const int DEFAULT_JOB_PRIORITY = 1024;
+    private const int PRIORITY_LOW = +1;
+    private const int PRIORITY_HIGH = -1;
 
     public static function getJobPriority(): int
     {

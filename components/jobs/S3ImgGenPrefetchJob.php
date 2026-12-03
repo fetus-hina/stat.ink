@@ -26,8 +26,8 @@ final class S3ImgGenPrefetchJob extends BaseObject implements JobInterface
 {
     use JobPriority;
 
-    public const TYPE_BATTLE = 'battle';
-    public const TYPE_SALMON = 'salmon';
+    public const string TYPE_BATTLE = 'battle';
+    public const string TYPE_SALMON = 'salmon';
 
     public string $uuid = '00000000-0000-0000-0000-000000000000';
 

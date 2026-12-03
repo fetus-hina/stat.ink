@@ -26,7 +26,7 @@ use function random_bytes;
 
 final class RecoveryKeyCreateAction extends BaseAction
 {
-    public const KEY_LIMIT = 10;
+    public const int KEY_LIMIT = 10;
 
     #[Override]
     public function run(): Response

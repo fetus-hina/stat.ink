@@ -46,19 +46,19 @@ use const OPENSSL_RAW_DATA;
  */
 final class GeoipCipher
 {
-    private const MAGIC = "STGEOIP\x01";
-    private const CIPHER = 'aes-256-gcm';
-    private const KEY_LENGTH = 32;
-    private const SALT_LENGTH = 16;
-    private const IV_LENGTH = 12;
-    private const TAG_LENGTH = 16;
-    private const SECRET_LENGTH = 32;
+    private const string MAGIC = "STGEOIP\x01";
+    private const string CIPHER = 'aes-256-gcm';
+    private const int KEY_LENGTH = 32;
+    private const int SALT_LENGTH = 16;
+    private const int IV_LENGTH = 12;
+    private const int TAG_LENGTH = 16;
+    private const int SECRET_LENGTH = 32;
 
     /**
      * Separates the derived keys from the ones for any other purpose.
      * This is public in the repository, so it does not add any secrecy (it is not a pepper).
      */
-    private const DOMAIN_LABEL = 'stat.ink GeoIP database encryption';
+    private const string DOMAIN_LABEL = 'stat.ink GeoIP database encryption';
 
     public static function generateSecret(): string
     {

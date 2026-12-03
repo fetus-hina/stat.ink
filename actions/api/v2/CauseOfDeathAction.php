@@ -24,9 +24,9 @@ use const SORT_ASC;
 
 final class CauseOfDeathAction extends Action
 {
-    public const FORMAT_DEFAULT = '';
-    public const FORMAT_REDUCED = 'reduced';
-    public const FORMAT_IKALOG = 'ikalog';
+    public const string FORMAT_DEFAULT = '';
+    public const string FORMAT_REDUCED = 'reduced';
+    public const string FORMAT_IKALOG = 'ikalog';
 
     public function run(string $format = self::FORMAT_DEFAULT): Response
     {

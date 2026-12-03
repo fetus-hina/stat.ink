@@ -31,7 +31,7 @@ use const FILTER_VALIDATE_INT;
  */
 final class SendouInk
 {
-    private const UNKNOWN_KEY = 'U';
+    private const string UNKNOWN_KEY = 'U';
 
     public static function getBuildUrl3(
         ?Weapon3 $weapon,

@@ -29,8 +29,8 @@ use function is_string;
 
 final class LoginWithTwitterAction extends Action
 {
-    private const SESSION_KEY_TEMP_CREDS = 'oauth1tempcreds.twitter';
-    private const TWITTER_V2_USERS_ME = 'https://api.twitter.com/2/users/me';
+    private const string SESSION_KEY_TEMP_CREDS = 'oauth1tempcreds.twitter';
+    private const string TWITTER_V2_USERS_ME = 'https://api.twitter.com/2/users/me';
 
     #[Override]
     public function init(): void
