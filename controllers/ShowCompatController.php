@@ -68,7 +68,7 @@ class ShowCompatController extends Controller
 
     public function actionUserStatBy(string $screen_name, string $by): Response
     {
-        $params = array_merge($_GET, ["/show/user-stat-${by}"]);
+        $params = array_merge($_GET, ["/show/user-stat-{$by}"]);
         unset($params['by']);
         return $this->redirect($params);
     }
