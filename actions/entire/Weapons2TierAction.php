@@ -24,7 +24,7 @@ use function substr;
 use const SORT_ASC;
 use const SORT_DESC;
 
-class Weapons2TierAction extends ViewAction
+final class Weapons2TierAction extends ViewAction
 {
     use HttpErrorTrait;
 

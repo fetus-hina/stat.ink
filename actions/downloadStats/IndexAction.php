@@ -10,7 +10,7 @@ namespace app\actions\downloadStats;
 use Override;
 use yii\web\ViewAction;
 
-class IndexAction extends ViewAction
+final class IndexAction extends ViewAction
 {
     #[Override]
     public function run(): string

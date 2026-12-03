@@ -32,7 +32,7 @@ use function sprintf;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
-class CreateAction extends BaseAction
+final class CreateAction extends BaseAction
 {
     /**
      * @return array<string, mixed>|Response

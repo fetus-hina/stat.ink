@@ -23,7 +23,7 @@ use function sprintf;
 
 use const SORT_ASC;
 
-class WeaponAction extends BaseAction
+final class WeaponAction extends BaseAction
 {
     /**
      * @return array<mixed>

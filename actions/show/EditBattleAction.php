@@ -23,7 +23,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function asort;
 
-class EditBattleAction extends BaseAction
+final class EditBattleAction extends BaseAction
 {
     private ?Battle $battle = null;
 

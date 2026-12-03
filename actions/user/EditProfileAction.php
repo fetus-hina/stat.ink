@@ -30,7 +30,7 @@ use function rtrim;
 use function sprintf;
 use function trim;
 
-class EditProfileAction extends BaseAction
+final class EditProfileAction extends BaseAction
 {
     #[Override]
     public function run(): ?string

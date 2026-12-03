@@ -34,7 +34,7 @@ use function usort;
  * @property-read array<string, string> $maps
  * @property-read array<string, string|array<string, string>> $weapons
  */
-class KDWinAction extends BaseAction
+final class KDWinAction extends BaseAction
 {
     public const int KD_LIMIT = 16;
 

@@ -15,7 +15,7 @@ use yii\web\ViewAction;
 
 use const SORT_ASC;
 
-class SalmonClearAction extends ViewAction
+final class SalmonClearAction extends ViewAction
 {
     #[Override]
     public function run(): string

@@ -14,7 +14,7 @@ use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class ClearLoginWithDiscordAction extends BaseAction
+final class ClearLoginWithDiscordAction extends BaseAction
 {
     #[Override]
     public function run(): Response

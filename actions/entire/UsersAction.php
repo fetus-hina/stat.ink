@@ -30,7 +30,7 @@ use function usort;
  * @phpstan-type AgentVersionStats array{version: string, battles: int, users: int}
  * @phpstan-type AgentStats array{name: string, battles: int, users: int, versions: list<AgentVersionStats>}
  */
-class UsersAction extends Action
+final class UsersAction extends Action
 {
     use Salmon3;
     use Splatoon1;

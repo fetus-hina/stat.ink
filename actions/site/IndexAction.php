@@ -11,7 +11,7 @@ use Override;
 use app\components\helpers\DateTimeHelper;
 use yii\web\ViewAction as BaseAction;
 
-class IndexAction extends BaseAction
+final class IndexAction extends BaseAction
 {
     #[Override]
     public function run(): string

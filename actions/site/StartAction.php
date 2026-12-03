@@ -13,7 +13,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function strtolower;
 
-class StartAction extends BaseAction
+final class StartAction extends BaseAction
 {
     #[Override]
     public function run(): string

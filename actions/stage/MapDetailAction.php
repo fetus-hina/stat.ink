@@ -21,7 +21,7 @@ use function array_map;
 use function strnatcasecmp;
 use function uasort;
 
-class MapDetailAction extends BaseAction
+final class MapDetailAction extends BaseAction
 {
     public Map $map;
     public Rule $rule;

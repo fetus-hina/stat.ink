@@ -20,7 +20,7 @@ use function is_scalar;
 
 use const SORT_ASC;
 
-class DownloadSalmon2Action extends ViewAction
+final class DownloadSalmon2Action extends ViewAction
 {
     /**
      * @return array<string, mixed>

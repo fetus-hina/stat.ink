@@ -14,7 +14,7 @@ use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class ClearLoginWithTwitterAction extends BaseAction
+final class ClearLoginWithTwitterAction extends BaseAction
 {
     #[Override]
     public function run(): Response

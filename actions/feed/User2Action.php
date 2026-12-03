@@ -35,7 +35,7 @@ use function vsprintf;
 
 use const SORT_DESC;
 
-class User2Action extends BaseAction
+final class User2Action extends BaseAction
 {
     #[Override]
     public function init(): void

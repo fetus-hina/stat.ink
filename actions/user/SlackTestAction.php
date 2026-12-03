@@ -15,7 +15,7 @@ use yii\web\BadRequestHttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class SlackTestAction extends BaseAction
+final class SlackTestAction extends BaseAction
 {
     /**
      * @return array<string, mixed>

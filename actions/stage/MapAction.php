@@ -29,7 +29,7 @@ use function usort;
 
 use const SORT_DESC;
 
-class MapAction extends BaseAction
+final class MapAction extends BaseAction
 {
     private const int HISTORY_COUNT = 5;
 

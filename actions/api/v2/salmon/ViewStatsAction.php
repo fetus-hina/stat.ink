@@ -22,7 +22,7 @@ use function filter_var;
 use const FILTER_VALIDATE_INT;
 use const SORT_DESC;
 
-class ViewStatsAction extends ViewAction
+final class ViewStatsAction extends ViewAction
 {
     #[Override]
     public function init(): void

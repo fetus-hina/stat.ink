@@ -10,7 +10,7 @@ namespace app\actions\stage;
 use Override;
 use yii\web\ViewAction as BaseAction;
 
-class IndexAction extends BaseAction
+final class IndexAction extends BaseAction
 {
     #[Override]
     public function run(): void

@@ -22,7 +22,7 @@ use function array_slice;
 use function is_array;
 use function time;
 
-class EditEmailAction extends ViewAction
+final class EditEmailAction extends ViewAction
 {
     #[Override]
     public function run(): ?string

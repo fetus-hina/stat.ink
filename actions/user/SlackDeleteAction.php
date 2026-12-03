@@ -14,7 +14,7 @@ use app\models\SlackDeleteForm;
 use yii\web\BadRequestHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class SlackDeleteAction extends BaseAction
+final class SlackDeleteAction extends BaseAction
 {
     /**
      * @return array<string, mixed>

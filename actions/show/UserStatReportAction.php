@@ -27,7 +27,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function usort;
 
-class UserStatReportAction extends BaseAction
+final class UserStatReportAction extends BaseAction
 {
     private User $user;
 

@@ -37,7 +37,7 @@ use function vsprintf;
 
 use const SORT_DESC;
 
-class FeedAction extends Action
+final class FeedAction extends Action
 {
     #[Override]
     public function init(): void

@@ -14,7 +14,7 @@ use app\models\Knockout2;
 use app\models\Knockout2FilterForm;
 use yii\web\ViewAction as BaseAction;
 
-class Knockout2Action extends BaseAction
+final class Knockout2Action extends BaseAction
 {
     #[Override]
     public function run(): string

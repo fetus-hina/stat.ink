@@ -15,7 +15,7 @@ use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class RegenerateApikeyAction extends BaseAction
+final class RegenerateApikeyAction extends BaseAction
 {
     #[Override]
     public function run(): Response

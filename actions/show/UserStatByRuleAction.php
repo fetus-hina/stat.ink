@@ -16,7 +16,7 @@ use yii\db\Query;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class UserStatByRuleAction extends BaseAction
+final class UserStatByRuleAction extends BaseAction
 {
     use UserStatFilterTrait;
 

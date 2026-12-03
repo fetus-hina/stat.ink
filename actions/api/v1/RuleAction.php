@@ -14,7 +14,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_map;
 
-class RuleAction extends BaseAction
+final class RuleAction extends BaseAction
 {
     /**
      * @return array<mixed>

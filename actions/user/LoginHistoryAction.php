@@ -20,7 +20,7 @@ use yii\data\Pagination;
 use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction;
 
-class LoginHistoryAction extends ViewAction
+final class LoginHistoryAction extends ViewAction
 {
     #[Override]
     public function run(): string

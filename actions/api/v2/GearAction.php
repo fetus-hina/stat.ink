@@ -24,7 +24,7 @@ use function sprintf;
 
 use const SORT_ASC;
 
-class GearAction extends BaseAction
+final class GearAction extends BaseAction
 {
     /**
      * @return array<mixed>

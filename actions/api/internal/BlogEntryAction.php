@@ -18,7 +18,7 @@ use app\components\helpers\DateTimeHelper;
 use app\models\BlogEntry;
 use yii\web\ViewAction;
 
-class BlogEntryAction extends ViewAction
+final class BlogEntryAction extends ViewAction
 {
     /**
      * @return array<int, array<string, mixed>>

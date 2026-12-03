@@ -21,7 +21,7 @@ use function usort;
 
 use const SORT_ASC;
 
-class WeaponAction extends BaseAction
+final class WeaponAction extends BaseAction
 {
     #[Override]
     public function run(): string

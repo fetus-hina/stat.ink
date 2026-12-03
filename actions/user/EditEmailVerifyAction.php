@@ -22,7 +22,7 @@ use yii\web\ViewAction;
 use function is_array;
 use function time;
 
-class EditEmailVerifyAction extends ViewAction
+final class EditEmailVerifyAction extends ViewAction
 {
     #[Override]
     public function run(): ?string

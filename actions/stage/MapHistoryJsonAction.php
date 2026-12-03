@@ -17,7 +17,7 @@ use yii\db\Query;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class MapHistoryJsonAction extends BaseAction
+final class MapHistoryJsonAction extends BaseAction
 {
     public ?Map $map = null;
     public ?Rule $rule = null;

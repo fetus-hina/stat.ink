@@ -25,7 +25,7 @@ use yii\web\ViewAction as BaseAction;
 use function array_keys;
 use function array_map;
 
-class UserStatCauseOfDeathAction extends BaseAction
+final class UserStatCauseOfDeathAction extends BaseAction
 {
     use UserStatFilterTrait;
 

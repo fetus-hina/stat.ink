@@ -25,7 +25,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function is_array;
 
-class EditPasswordAction extends BaseAction
+final class EditPasswordAction extends BaseAction
 {
     #[Override]
     public function run(): string|Response

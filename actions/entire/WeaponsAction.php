@@ -40,7 +40,7 @@ use const SORT_ASC;
  * @property-read list<RuleStats> $entireWeapons
  * @property-read list<UserWeapon> $userWeapons
  */
-class WeaponsAction extends ViewAction
+final class WeaponsAction extends ViewAction
 {
     #[Override]
     public function run(): string

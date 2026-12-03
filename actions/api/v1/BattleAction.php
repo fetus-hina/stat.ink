@@ -41,7 +41,7 @@ use function sprintf;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
-class BattleAction extends BaseAction
+final class BattleAction extends BaseAction
 {
     /**
      * @return array<mixed>|null

@@ -24,7 +24,7 @@ use function implode;
 use function sprintf;
 use function uasort;
 
-class UserStatVsWeaponAction extends BaseAction
+final class UserStatVsWeaponAction extends BaseAction
 {
     use UserStatFilterTrait;
 
