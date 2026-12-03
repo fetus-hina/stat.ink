@@ -16,6 +16,7 @@ use function file_get_contents;
 
 class ApiDocAction extends SimpleAction
 {
+    #[Override]
     public string|false $view = 'api.tpl';
 
     #[Override]

@@ -7,17 +7,22 @@
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 class BlackoutHintAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'blackout-hint.css',
     ];
+    #[Override]
     public $js = [
         'blackout-hint.js',
     ];
+    #[Override]
     public $depends = [
         'yii\web\JqueryAsset',
         'yii\bootstrap\BootstrapAsset',

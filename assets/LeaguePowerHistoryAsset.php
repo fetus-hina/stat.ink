@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use jp3cki\yii2\flot\FlotAsset;
 use jp3cki\yii2\flot\FlotResizeAsset;
 use jp3cki\yii2\flot\FlotTimeAsset;
@@ -17,13 +18,17 @@ use yii\web\JqueryAsset;
 
 class LeaguePowerHistoryAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'league-power-history.css',
     ];
+    #[Override]
     public $js = [
         'league-power-history.js',
     ];
+    #[Override]
     public $depends = [
         ColorSchemeAsset::class,
         FlotAsset::class,

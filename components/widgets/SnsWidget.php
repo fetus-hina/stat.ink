@@ -33,6 +33,7 @@ use const PATHINFO_EXTENSION;
  */
 final class SnsWidget extends Widget
 {
+    #[Override]
     public static $autoIdPrefix = 'sns-';
     public string $template;
 

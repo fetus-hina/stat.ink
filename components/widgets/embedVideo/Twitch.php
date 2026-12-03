@@ -18,6 +18,7 @@ use function sprintf;
 
 class Twitch extends Widget
 {
+    #[Override]
     public static $autoIdPrefix = 'w-twitch-';
 
     public ?string $videoId = null;

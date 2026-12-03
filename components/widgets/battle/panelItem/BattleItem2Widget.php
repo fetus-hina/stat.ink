@@ -20,6 +20,7 @@ class BattleItem2Widget extends BaseWidget
     /**
      * @var Battle2
      */
+    #[Override]
     public $model;
 
     #[Override]

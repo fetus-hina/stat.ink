@@ -14,6 +14,7 @@ use yii\filters\VerbFilter;
 
 class FestController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
     #[Override]

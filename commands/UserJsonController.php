@@ -64,6 +64,7 @@ use const SEEK_SET;
  */
 class UserJsonController extends Controller
 {
+    #[Override]
     public $defaultAction = 'auto-update';
 
     /**

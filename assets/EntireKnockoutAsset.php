@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use jp3cki\yii2\flot\FlotAsset;
 use jp3cki\yii2\flot\FlotPieAsset;
 use jp3cki\yii2\flot\FlotResizeAsset;
@@ -17,13 +18,17 @@ use yii\web\JqueryAsset;
 
 class EntireKnockoutAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'knockout.js',
     ];
+    #[Override]
     public $css = [
         'knockout.css',
     ];
+    #[Override]
     public $depends = [
         ColorSchemeAsset::class,
         FlotAsset::class,

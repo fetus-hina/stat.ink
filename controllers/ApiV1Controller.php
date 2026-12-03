@@ -22,6 +22,7 @@ use yii\filters\VerbFilter;
 
 class ApiV1Controller extends Controller
 {
+    #[Override]
     public $enableCsrfValidation = false;
 
     #[Override]

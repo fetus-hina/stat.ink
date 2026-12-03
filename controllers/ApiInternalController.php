@@ -31,6 +31,7 @@ final class ApiInternalController extends Controller
     /**
      * @var bool
      */
+    #[Override]
     public $enableCsrfValidation = false;
 
     /**

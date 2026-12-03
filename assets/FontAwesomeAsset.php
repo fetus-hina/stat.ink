@@ -9,14 +9,18 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 class FontAwesomeAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@node/@fortawesome/fontawesome-free';
+    #[Override]
     public $css = [
         'css/all.min.css',
     ];
+    #[Override]
     public $publishOptions = [
         'only' => [
             'css/*',

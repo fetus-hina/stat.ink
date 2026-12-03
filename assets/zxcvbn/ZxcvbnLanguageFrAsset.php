@@ -9,7 +9,10 @@ declare(strict_types=1);
 
 namespace app\assets\zxcvbn;
 
+use Override;
+
 final class ZxcvbnLanguageFrAsset extends ZxcvbnAsset
 {
+    #[Override]
     public $sourcePath = '@node/@zxcvbn-ts/language-fr/dist';
 }

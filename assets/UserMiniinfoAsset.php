@@ -7,14 +7,18 @@
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 class UserMiniinfoAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'user-miniinfo.css',
     ];
+    #[Override]
     public $depends = [
         AppAsset::class,
     ];

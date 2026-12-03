@@ -7,14 +7,18 @@
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 class FlotIconAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/flot-graph-icon';
+    #[Override]
     public $js = [
         'jquery.flot.icon.js',
     ];
+    #[Override]
     public $depends = [
         'jp3cki\yii2\flot\FlotAsset',
     ];

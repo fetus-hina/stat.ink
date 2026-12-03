@@ -9,16 +9,20 @@ declare(strict_types=1);
 
 namespace app\assets\s3PixelIcons;
 
+use Override;
+
 final class SalmonBossIconAsset extends AssetBundle
 {
     /**
      * @var string
      */
+    #[Override]
     public $sourcePath = '@s3-pixel-icons/Salmon Run Bosses';
 
     /**
      * @var array<string, string|string[]>
      */
+    #[Override]
     public array $fileNameMap = [
         'Big Shot.png' => 'tekkyu.png',
         'Cohozuna.png' => 'yokozuna.png',

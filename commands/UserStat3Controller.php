@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use Override;
 use app\components\helpers\SalmonStatsV3;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\UserStatsV3;
@@ -29,6 +30,7 @@ use const STDERR;
 
 final class UserStat3Controller extends Controller
 {
+    #[Override]
     public $defaultAction = 'update';
 
     public function actionUpdate(string $id): int

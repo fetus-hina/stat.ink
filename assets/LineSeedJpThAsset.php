@@ -9,10 +9,12 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 final class LineSeedJpThAsset extends AssetBundle
 {
+    #[Override]
     public $css = [
         'https://fonts.stats.ink/lineseedjp/lineseedjp-otf-th.min.css',
     ];

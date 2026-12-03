@@ -22,11 +22,13 @@ final class PasswordStrengthAsset extends AssetBundle
     /**
      * @var string
      */
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/react';
 
     /**
      * @var list<string>
      */
+    #[Override]
     public $js = [
         'password-strength.js',
     ];
@@ -38,6 +40,7 @@ final class PasswordStrengthAsset extends AssetBundle
      *
      * @var list<class-string<AssetBundle>>
      */
+    #[Override]
     public $depends = [
         ZxcvbnLanguageCommonAsset::class,
         ZxcvbnLanguageEnAsset::class,

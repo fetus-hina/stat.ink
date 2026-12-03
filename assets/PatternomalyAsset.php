@@ -9,11 +9,14 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 class PatternomalyAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@npm/patternomaly/dist';
+    #[Override]
     public $js = [
         'patternomaly.js',
     ];

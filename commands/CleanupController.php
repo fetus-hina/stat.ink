@@ -12,6 +12,7 @@ namespace app\commands;
 use DateInterval;
 use DateTime;
 use DateTimeImmutable;
+use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 use app\models\UserAuthKey;
@@ -24,6 +25,7 @@ final class CleanupController extends Controller
     /**
      * @var string
      */
+    #[Override]
     public $defaultAction = 'cleanup';
 
     public function actionCleanup(): int

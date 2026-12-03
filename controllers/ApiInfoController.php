@@ -27,6 +27,7 @@ use app\components\web\Controller;
 
 final class ApiInfoController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
     /**

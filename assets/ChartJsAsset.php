@@ -9,11 +9,14 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 class ChartJsAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@npm/chart.js/dist';
+    #[Override]
     public $js = [
         'chart.umd.min.js',
     ];

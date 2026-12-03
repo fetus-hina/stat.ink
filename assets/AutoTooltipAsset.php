@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\bootstrap\BootstrapAsset;
 use yii\bootstrap\BootstrapPluginAsset;
 use yii\web\AssetBundle;
@@ -16,10 +17,13 @@ use yii\web\JqueryAsset;
 
 class AutoTooltipAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'auto-tooltip.js',
     ];
+    #[Override]
     public $depends = [
         BootstrapAsset::class,
         BootstrapPluginAsset::class,

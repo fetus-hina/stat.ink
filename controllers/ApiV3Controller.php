@@ -35,6 +35,7 @@ use yii\filters\auth\HttpBearerAuth;
 
 final class ApiV3Controller extends Controller
 {
+    #[Override]
     public $enableCsrfValidation = false;
 
     #[Override]

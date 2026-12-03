@@ -9,15 +9,19 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
 final class SimpleWinLosePieAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'simple-win-lose-pie.js',
     ];
+    #[Override]
     public $depends = [
         ChartJsAsset::class,
         ChartJsDataLabelsAsset::class,

@@ -25,10 +25,13 @@ use function vsprintf;
 
 class BattleSummaryDialogAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'battle-summary-dialog.js',
     ];
+    #[Override]
     public $depends = [
         AppAsset::class,
         BootstrapAsset::class,

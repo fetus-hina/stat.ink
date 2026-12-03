@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use jp3cki\yii2\flot\FlotAsset;
 use jp3cki\yii2\flot\FlotPieAsset;
 use jp3cki\yii2\flot\FlotStackAsset;
@@ -18,7 +19,9 @@ use yii\web\JqueryAsset;
 
 class EntireWeaponAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'entire-weapon-based-on-k-or-d.js',
         'entire-weapon-kd-stats.js',
@@ -26,6 +29,7 @@ class EntireWeaponAsset extends AssetBundle
         'entire-weapon-stage.js',
         'entire-weapon-usepct.js',
     ];
+    #[Override]
     public $depends = [
         ColorSchemeAsset::class,
         FlotAsset::class,

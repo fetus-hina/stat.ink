@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\commands;
 
 use DirectoryIterator;
+use Override;
 use RuntimeException;
 use Yii;
 use app\components\helpers\TypeHelper;
@@ -41,6 +42,7 @@ final class AuditController extends Controller
 {
     private const string TARGET_DIRECTORY = '@app/data/audit';
 
+    #[Override]
     public $defaultAction = 'audit';
 
     public function actionAudit(): int

@@ -22,6 +22,7 @@ use const FILTER_VALIDATE_INT;
 
 class Youtube extends Widget
 {
+    #[Override]
     public static $autoIdPrefix = 'w-youtube-';
 
     public ?string $videoId = null;

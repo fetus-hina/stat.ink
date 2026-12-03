@@ -50,6 +50,7 @@ use yii\filters\VerbFilter;
 
 final class EntireController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
     /**

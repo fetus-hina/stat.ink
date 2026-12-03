@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets\s3PixelIcons\internal;
 
+use Override;
 use app\assets\s3PixelIcons\AssetBundle;
 
 abstract class UiIconAsset extends AssetBundle
@@ -16,11 +17,13 @@ abstract class UiIconAsset extends AssetBundle
     /**
      * @var string
      */
+    #[Override]
     public $sourcePath = '@s3-pixel-icons/UI Icons';
 
     /**
      * @var array<string, string|string[]>
      */
+    #[Override]
     public array $fileNameMap = [
         '100x Win (Embellished).png' => 'crown_embellished_100x.png',
         '100x Win (Simple).png' => 'crown_100x.png',

@@ -21,6 +21,7 @@ final class BattleItem3Widget extends BaseWidget
     /**
      * @var Battle3
      */
+    #[Override]
     public $model;
 
     #[Override]

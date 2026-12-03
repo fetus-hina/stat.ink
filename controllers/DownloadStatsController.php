@@ -15,6 +15,7 @@ use yii\filters\VerbFilter;
 
 class DownloadStatsController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
     #[Override]

@@ -18,8 +18,11 @@ use function implode;
 
 class IntlPolyfillAsset extends AssetBundle
 {
+    #[Override]
     public $basePath = '@webroot';
+    #[Override]
     public $baseUrl = '@web';
+    #[Override]
     public $js = [];
 
     #[Override]

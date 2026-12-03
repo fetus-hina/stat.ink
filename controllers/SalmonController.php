@@ -32,6 +32,7 @@ use const SORT_DESC;
 
 class SalmonController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
     #[Override]

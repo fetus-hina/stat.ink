@@ -26,6 +26,7 @@ use function implode;
 
 class ApiV2SalmonController extends Controller
 {
+    #[Override]
     public $enableCsrfValidation = false;
 
     #[Override]

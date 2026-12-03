@@ -9,14 +9,18 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 class UserDetailedStatsCellAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'user-stat-by-map-rule-detail.css',
     ];
+    #[Override]
     public $depends = [
         AppAsset::class,
     ];

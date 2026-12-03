@@ -9,16 +9,20 @@ declare(strict_types=1);
 
 namespace app\assets\s3PixelIcons;
 
+use Override;
+
 final class ModeBackgroundAsset extends AssetBundle
 {
     /**
      * @var string
      */
+    #[Override]
     public $sourcePath = '@s3-pixel-icons/Mode Backgrounds';
 
     /**
      * @var array<string, string|string[]>
      */
+    #[Override]
     public array $fileNameMap = [
         'Anarchy.png' => ['bankara_challenge.png', 'bankara_open.png'],
         'Challenge.png' => 'event.png',

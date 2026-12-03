@@ -27,6 +27,7 @@ use const STDERR;
 
 final class UserJson3Controller extends Controller
 {
+    #[Override]
     public $defaultAction = 'auto-update';
 
     #[Override]

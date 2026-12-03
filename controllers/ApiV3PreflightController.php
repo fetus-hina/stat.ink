@@ -24,6 +24,7 @@ use const SORT_NATURAL;
 
 final class ApiV3PreflightController extends Controller
 {
+    #[Override]
     public $enableCsrfValidation = false;
 
     /**

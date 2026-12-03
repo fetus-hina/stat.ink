@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use jp3cki\yii2\flot\FlotAsset;
 use jp3cki\yii2\flot\FlotPieAsset;
 use yii\bootstrap\BootstrapAsset;
@@ -17,10 +18,13 @@ use yii\web\JqueryAsset;
 
 class StatByMapRuleAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'stat-by-map-rule.js',
     ];
+    #[Override]
     public $depends = [
         BootstrapAsset::class,
         ColorSchemeAsset::class,

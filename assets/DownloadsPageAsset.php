@@ -7,14 +7,18 @@
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 class DownloadsPageAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'downloads.css',
     ];
+    #[Override]
     public $depends = [
         'yii\bootstrap\BootstrapAsset',
         AppAsset::class,

@@ -18,6 +18,7 @@ use function sprintf;
 
 class Nicovideo extends Widget
 {
+    #[Override]
     public static $autoIdPrefix = 'w-nico-';
 
     public ?string $videoId = null;

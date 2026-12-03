@@ -9,8 +9,11 @@ declare(strict_types=1);
 
 namespace app\assets\budoux;
 
+use Override;
+
 final class BudouxWebComponentsJaAsset extends BudouxWebComponentsAsset
 {
+    #[Override]
     public $js = [
         'https://unpkg.com/budoux/bundle/budoux-ja.min.js',
     ];

@@ -20,6 +20,7 @@ class ClientHintBehavior extends AttributeBehavior
     /**
      * @var array<string, string[]>
      */
+    #[Override]
     public $attributes = [
         ActiveRecord::EVENT_BEFORE_INSERT => [
             'client_hint_id',

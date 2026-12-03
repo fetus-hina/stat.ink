@@ -29,6 +29,7 @@ use yii\filters\VerbFilter;
 
 class ShowController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
     #[Override]

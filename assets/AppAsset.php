@@ -25,12 +25,15 @@ use function str_ends_with;
 
 class AppAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'main.css',
         'font.css',
         'flot-support.css',
     ];
+    #[Override]
     public $depends = [
         AutoTooltipAsset::class,
         BootstrapAsset::class,

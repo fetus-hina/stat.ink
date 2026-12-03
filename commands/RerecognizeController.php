@@ -7,6 +7,7 @@
 
 namespace app\commands;
 
+use Override;
 use Yii;
 use app\models\BattleRerecognizeForm;
 use yii\base\InvalidParamException;
@@ -24,6 +25,7 @@ use const STDERR;
 
 class RerecognizeController extends Controller
 {
+    #[Override]
     public $defaultAction = 'update';
 
     public function actionUpdate(string $filename): ?int

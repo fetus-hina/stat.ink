@@ -77,6 +77,7 @@ class GeoipController extends Controller
      */
     protected const string ARCHIVE_CONTEXT = 'GeoLite2-City.tar.xz';
 
+    #[Override]
     public $defaultAction = 'update';
 
     // https://dev.maxmind.com/geoip/geoipupdate/#Direct_Downloads

@@ -17,6 +17,7 @@ use app\components\web\Controller;
 
 class StageController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
     #[Override]

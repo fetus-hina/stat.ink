@@ -9,9 +9,11 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 final class Spl3AbilityAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/abilities/spl3';
 }

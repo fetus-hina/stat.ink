@@ -63,6 +63,7 @@ use yii\filters\VerbFilter;
 
 final class UserController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
     #[Override]

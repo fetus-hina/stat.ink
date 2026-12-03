@@ -15,6 +15,7 @@ use function array_merge;
 
 class ShowCompatController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
     /**

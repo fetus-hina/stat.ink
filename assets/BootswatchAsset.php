@@ -16,8 +16,11 @@ use function in_array;
 
 class BootswatchAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@node/bootswatch';
+    #[Override]
     public $css = [];
+    #[Override]
     public $depends = [
         BootstrapPluginAsset::class,
     ];

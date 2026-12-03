@@ -9,14 +9,18 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 final class FlagIconCssAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@vendor/lipis/flag-icons';
+    #[Override]
     public $css = [
         'css/flag-icons.min.css',
     ];
+    #[Override]
     public $publishOptions = [
         'only' => [
             'css/*',
