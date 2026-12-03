@@ -9,16 +9,19 @@ declare(strict_types=1);
 
 namespace yii\helpers;
 
+use Collator;
+use RuntimeException;
+use Yii;
 use yii\base\InvalidArgumentException;
 
 use function asort;
 use function in_array;
+use function intl_get_error_message;
 use function is_array;
 use function uasort;
 use function usort;
 
 use const SORT_FLAG_CASE;
-use const SORT_LOCALE_STRING;
 use const SORT_NATURAL;
 use const SORT_NUMERIC;
 use const SORT_REGULAR;
@@ -81,8 +84,10 @@ class ArrayHelper extends BaseArrayHelper
      *
      * @template TKey of array-key
      * @param array<TKey, string> $array
-     * @param int $flags SORT_REGULAR, SORT_NUMERIC, SORT_STRING, SORT_LOCALE_STRING or SORT_NATURAL,
-     *                   optionally with SORT_FLAG_CASE for SORT_STRING and SORT_NATURAL
+     * SORT_LOCALE_STRING, which PHP 8.6 deprecates, is not supported; use asortLocale() instead.
+     *
+     * @param int $flags SORT_REGULAR, SORT_NUMERIC, SORT_STRING or SORT_NATURAL, optionally with
+     *                   SORT_FLAG_CASE for SORT_STRING and SORT_NATURAL
      * @return array<TKey, string>
      * @throws InvalidArgumentException if the flags are not supported
      */
@@ -92,7 +97,6 @@ class ArrayHelper extends BaseArrayHelper
             SORT_REGULAR,
             SORT_NUMERIC,
             SORT_STRING,
-            SORT_LOCALE_STRING,
             SORT_NATURAL,
             SORT_FLAG_CASE | SORT_STRING,
             SORT_FLAG_CASE | SORT_NATURAL,
@@ -102,6 +106,27 @@ class ArrayHelper extends BaseArrayHelper
         }
 
         asort($array, $flags);
+        return $array;
+    }
+
+    /**
+     * Sorts the strings in the order of the language, keeping the keys
+     *
+     * The order follows the collation of ICU (Collator), which replaces SORT_LOCALE_STRING: that
+     * depends on the locale of the process (LC_COLLATE) instead of the language of the request.
+     *
+     * @template TKey of array-key
+     * @param array<TKey, string> $array
+     * @param string|null $locale the locale such as "ja-JP"; the language of the application when null
+     * @return array<TKey, string>
+     */
+    public static function asortLocale(array $array, ?string $locale = null): array
+    {
+        $collator = new Collator($locale ?? Yii::$app->language);
+        if (!$collator->asort($array)) {
+            throw new RuntimeException(intl_get_error_message());
+        }
+
         return $array;
     }
 }

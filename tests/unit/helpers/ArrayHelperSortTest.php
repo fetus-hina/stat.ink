@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace tests\helpers;
 
 use Codeception\Test\Unit;
+use Yii;
 use yii\base\InvalidArgumentException;
 use yii\helpers\ArrayHelper;
 
@@ -47,6 +48,49 @@ class ArrayHelperSortTest extends Unit
             ['y' => 'a', 'x' => 'B'],
             ArrayHelper::asortStrings(['x' => 'B', 'y' => 'a'], SORT_FLAG_CASE | SORT_STRING),
         );
+    }
+
+    public function testAsortLocaleSortsInTheOrderOfTheLanguage(): void
+    {
+        // Hiragana and katakana in the order of the Japanese syllabary, not of the code points
+        $this->assertSame(
+            ['z' => 'あ', 'y' => 'イ', 'x' => 'う'],
+            ArrayHelper::asortLocale(['x' => 'う', 'y' => 'イ', 'z' => 'あ'], 'ja-JP'),
+        );
+    }
+
+    public function testAsortLocaleDependsOnTheLocale(): void
+    {
+        $array = ['umlaut' => 'ä', 'z' => 'z', 'a' => 'a'];
+
+        // German sorts "ä" with "a", Swedish after "z"
+        $this->assertSame(
+            ['a' => 'a', 'umlaut' => 'ä', 'z' => 'z'],
+            ArrayHelper::asortLocale($array, 'de-DE'),
+        );
+        $this->assertSame(
+            ['a' => 'a', 'z' => 'z', 'umlaut' => 'ä'],
+            ArrayHelper::asortLocale($array, 'sv-SE'),
+        );
+    }
+
+    public function testAsortLocaleUsesTheLanguageOfTheApplicationByDefault(): void
+    {
+        $language = Yii::$app->language;
+        try {
+            Yii::$app->language = 'sv-SE';
+            $this->assertSame(
+                ['a' => 'a', 'z' => 'z', 'umlaut' => 'ä'],
+                ArrayHelper::asortLocale(['umlaut' => 'ä', 'z' => 'z', 'a' => 'a']),
+            );
+        } finally {
+            Yii::$app->language = $language;
+        }
+    }
+
+    public function testAsortLocaleOfAnEmptyArray(): void
+    {
+        $this->assertSame([], ArrayHelper::asortLocale([], 'ja-JP'));
     }
 
     public function testAsortStringsRejectsUnsupportedFlags(): void

@@ -25,7 +25,6 @@ use function vsprintf;
 
 use const SORT_ASC;
 use const SORT_DESC;
-use const SORT_LOCALE_STRING;
 
 trait WeaponDropdownListTrait
 {
@@ -117,10 +116,7 @@ trait WeaponDropdownListTrait
                     Yii::t('app-weapon3', $type->name),
                 ]),
             ],
-            ArrayHelper::asortStrings(
-                $weapons[$type->id] ?? [],
-                SORT_LOCALE_STRING,
-            ),
+            ArrayHelper::asortLocale($weapons[$type->id] ?? []),
         );
     }
 
@@ -138,7 +134,7 @@ trait WeaponDropdownListTrait
         }
 
         return [
-            Yii::t('app', 'Sub Weapon') => ArrayHelper::asortStrings($subs, SORT_LOCALE_STRING),
+            Yii::t('app', 'Sub Weapon') => ArrayHelper::asortLocale($subs),
         ];
     }
 
@@ -156,7 +152,7 @@ trait WeaponDropdownListTrait
         }
 
         return [
-            Yii::t('app', 'Special') => ArrayHelper::asortStrings($specials, SORT_LOCALE_STRING),
+            Yii::t('app', 'Special') => ArrayHelper::asortLocale($specials),
         ];
     }
 }

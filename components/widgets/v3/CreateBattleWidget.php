@@ -32,7 +32,6 @@ use function sprintf;
 
 use const SORT_ASC;
 use const SORT_DESC;
-use const SORT_LOCALE_STRING;
 use const SORT_NATURAL;
 
 final class CreateBattleWidget extends Dialog
@@ -290,7 +289,7 @@ final class CreateBattleWidget extends Dialog
         }
 
         foreach (WeaponType3::find()->orderBy(['rank' => SORT_ASC])->all() as $type) {
-            $typeWeapons = ArrayHelper::asortStrings($weapons[$type->id] ?? [], SORT_LOCALE_STRING);
+            $typeWeapons = ArrayHelper::asortLocale($weapons[$type->id] ?? []);
             if ($typeWeapons !== []) {
                 $result[Yii::t('app-weapon3', $type->name)] = $typeWeapons;
             }
