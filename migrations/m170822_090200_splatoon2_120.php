@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170822_090200_splatoon2_120 extends Migration
+final class m170822_090200_splatoon2_120 extends Migration
 {
     public function safeUp()
     {

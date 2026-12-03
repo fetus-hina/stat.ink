@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m180629_181845_otoro extends Migration
+final class m180629_181845_otoro extends Migration
 {
     public function safeUp()
     {

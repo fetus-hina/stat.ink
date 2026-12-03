@@ -63,7 +63,7 @@ use const SORT_DESC;
  * @property-read string $jdenticonHash
  * @property-read User|null $user
  */
-class SalmonPlayer2 extends ActiveRecord
+final class SalmonPlayer2 extends ActiveRecord
 {
     use openapi\Util;
 

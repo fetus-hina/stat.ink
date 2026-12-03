@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m151116_080511_kinmedai_area extends Migration
+final class m151116_080511_kinmedai_area extends Migration
 {
     public function safeUp()
     {

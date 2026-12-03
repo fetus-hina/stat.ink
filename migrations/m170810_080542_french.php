@@ -9,7 +9,7 @@ use app\components\db\Migration;
 use app\models\Charset;
 use app\models\Language;
 
-class m170810_080542_french extends Migration
+final class m170810_080542_french extends Migration
 {
     public function safeUp()
     {

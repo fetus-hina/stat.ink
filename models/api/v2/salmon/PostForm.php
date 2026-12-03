@@ -55,7 +55,7 @@ use function trim;
 
 use const SORT_ASC;
 
-class PostForm extends Model
+final class PostForm extends Model
 {
     use OpenAPIUtil;
 

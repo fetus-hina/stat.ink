@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190719_123951_fix_mystery_battles extends Migration
+final class m190719_123951_fix_mystery_battles extends Migration
 {
     public function safeUp()
     {

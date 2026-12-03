@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m171030_105641_asian_time extends Migration
+final class m171030_105641_asian_time extends Migration
 {
     public function safeUp()
     {

@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170719_180753_results_screen2 extends Migration
+final class m170719_180753_results_screen2 extends Migration
 {
     public function up()
     {

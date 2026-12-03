@@ -10,7 +10,7 @@ use app\models\Brand;
 use app\models\GearType;
 use yii\db\Migration;
 
-class m151227_094526_gear extends Migration
+final class m151227_094526_gear extends Migration
 {
     public function up()
     {

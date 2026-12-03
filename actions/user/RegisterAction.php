@@ -16,7 +16,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function is_array;
 
-class RegisterAction extends BaseAction
+final class RegisterAction extends BaseAction
 {
     public const string METHOD_PASSKEY = 'passkey';
     public const string METHOD_PASSWORD = 'password';

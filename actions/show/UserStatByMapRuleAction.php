@@ -21,7 +21,7 @@ use yii\web\ViewAction as BaseAction;
 use function array_merge;
 use function asort;
 
-class UserStatByMapRuleAction extends BaseAction
+final class UserStatByMapRuleAction extends BaseAction
 {
     use UserStatFilterTrait;
 

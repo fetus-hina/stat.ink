@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m190331_160257_sheldon extends Migration
+final class m190331_160257_sheldon extends Migration
 {
     use WeaponMigration;
 

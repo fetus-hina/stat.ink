@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m171112_165011_gear_configuration2 extends Migration
+final class m171112_165011_gear_configuration2 extends Migration
 {
     public function up()
     {

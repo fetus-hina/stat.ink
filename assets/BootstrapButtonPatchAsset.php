@@ -17,7 +17,7 @@ use yii\web\JqueryAsset;
 /**
  * Mitigation for CVE-2024-6485 (Bootstrap 3 button plugin XSS)
  */
-class BootstrapButtonPatchAsset extends AssetBundle
+final class BootstrapButtonPatchAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

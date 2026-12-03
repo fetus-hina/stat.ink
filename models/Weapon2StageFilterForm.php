@@ -12,7 +12,7 @@ use yii\base\Model;
 
 use function sprintf;
 
-class Weapon2StageFilterForm extends Model
+final class Weapon2StageFilterForm extends Model
 {
     /**
      * @var string|null

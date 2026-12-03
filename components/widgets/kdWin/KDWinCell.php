@@ -20,7 +20,7 @@ use yii\i18n\Formatter;
 use function implode;
 use function sprintf;
 
-class KDWinCell extends Widget
+final class KDWinCell extends Widget
 {
     public int $battles = 0;
     public int $win = 0;
@@ -36,7 +36,7 @@ class KDWinCell extends Widget
     }
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         BootstrapAsset::register($this->view);
         EntireKDWinAsset::register($this->view);

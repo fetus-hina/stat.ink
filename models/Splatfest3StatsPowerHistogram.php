@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  *
  * @property Splatfest3 $splatfest
  */
-class Splatfest3StatsPowerHistogram extends ActiveRecord
+final class Splatfest3StatsPowerHistogram extends ActiveRecord
 {
     #[Override]
     public static function tableName()

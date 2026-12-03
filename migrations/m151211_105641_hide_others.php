@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m151211_105641_hide_others extends Migration
+final class m151211_105641_hide_others extends Migration
 {
     public function up()
     {

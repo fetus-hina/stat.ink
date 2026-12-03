@@ -21,13 +21,13 @@ use function floor;
 use function hash;
 use function sprintf;
 
-class ActiveRelativeTimeWidget extends Widget
+final class ActiveRelativeTimeWidget extends Widget
 {
     public DateTimeInterface $datetime;
     public string $mode = 'long';
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         ActiveReltimeAsset::register($this->view);
         $this->view->registerJs(

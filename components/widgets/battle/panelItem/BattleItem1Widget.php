@@ -13,7 +13,7 @@ use Override;
 use Yii;
 use app\models\Battle;
 
-class BattleItem1Widget extends BaseWidget
+final class BattleItem1Widget extends BaseWidget
 {
     /**
      * @var Battle

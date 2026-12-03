@@ -41,7 +41,7 @@ use const OPENSSL_RAW_DATA;
 /**
  * @extends \yii\web\User<UserModel>
  */
-class User extends \yii\web\User
+final class User extends \yii\web\User
 {
     public const int CRYPT_KEY_BITS = 256;
     public const string CRYPT_METHOD = 'aes-256-gcm';

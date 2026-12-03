@@ -22,7 +22,7 @@ use yii\helpers\Html;
 use function is_array;
 use function is_string;
 
-class MiniinfoData extends Widget
+final class MiniinfoData extends Widget
 {
     public ?string $label = null;
     public ?string $labelTitle = null;

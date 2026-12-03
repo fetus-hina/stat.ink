@@ -92,7 +92,7 @@ use const SORT_DESC;
  * @property-read list<stdClass|null>|null $teamTotalGoldenEggsPerWave
  * @property-read list<int|null>|null $teamTotalPowerEggsPerWave
  */
-class Salmon2 extends ActiveRecord
+final class Salmon2 extends ActiveRecord
 {
     use openapi\Util;
 

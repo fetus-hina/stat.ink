@@ -9,7 +9,7 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m171103_142752_brand2 extends Migration
+final class m171103_142752_brand2 extends Migration
 {
     public function up()
     {

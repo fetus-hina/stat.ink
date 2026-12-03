@@ -36,7 +36,7 @@ use yii\db\ActiveRecord;
  *
  * @property SalmonMap2 $stage
  */
-class StatSalmon2ClearRate extends ActiveRecord
+final class StatSalmon2ClearRate extends ActiveRecord
 {
     #[Override]
     public static function tableName()

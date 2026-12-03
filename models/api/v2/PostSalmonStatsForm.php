@@ -26,7 +26,7 @@ use function strtotime;
 
 use const SORT_DESC;
 
-class PostSalmonStatsForm extends Model
+final class PostSalmonStatsForm extends Model
 {
     use Util;
 

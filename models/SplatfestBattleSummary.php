@@ -24,7 +24,7 @@ use yii\db\ActiveRecord;
  *
  * @property Splatfest $fest
  */
-class SplatfestBattleSummary extends ActiveRecord
+final class SplatfestBattleSummary extends ActiveRecord
 {
     /**
      * @inheritdoc

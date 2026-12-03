@@ -14,7 +14,7 @@ use app\actions\feed\UserAction;
 use app\components\web\Controller;
 use yii\web\Response;
 
-class FeedController extends Controller
+final class FeedController extends Controller
 {
     public function actionCompatUser(string $screen_name, string $lang, string $type): Response
     {

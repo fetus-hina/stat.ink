@@ -20,7 +20,7 @@ use function sprintf;
 
 use const FILTER_VALIDATE_INT;
 
-class Youtube extends Widget
+final class Youtube extends Widget
 {
     #[Override]
     public static $autoIdPrefix = 'w-youtube-';
@@ -34,7 +34,7 @@ class Youtube extends Widget
     public bool $rel = false;
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         $params = [];
         if (!$this->rel) {

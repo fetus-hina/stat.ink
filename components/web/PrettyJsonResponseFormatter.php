@@ -15,7 +15,7 @@ use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
-class PrettyJsonResponseFormatter extends JsonResponseFormatter
+final class PrettyJsonResponseFormatter extends JsonResponseFormatter
 {
     /**
      * @inheritdoc

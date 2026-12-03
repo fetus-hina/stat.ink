@@ -23,7 +23,7 @@ use yii\queue\JobInterface;
 
 use const SORT_ASC;
 
-class SlackJob extends BaseObject implements JobInterface
+final class SlackJob extends BaseObject implements JobInterface
 {
     use JobPriority;
 

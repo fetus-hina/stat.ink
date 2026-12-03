@@ -14,7 +14,7 @@ use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\web\ViewAction as BaseAction;
 
-class BattleAction extends BaseAction
+final class BattleAction extends BaseAction
 {
     #[Override]
     public function run(): string|Response

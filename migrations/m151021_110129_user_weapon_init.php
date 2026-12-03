@@ -8,7 +8,7 @@
 use yii\db\Migration;
 use yii\db\Query;
 
-class m151021_110129_user_weapon_init extends Migration
+final class m151021_110129_user_weapon_init extends Migration
 {
     public function safeUp()
     {

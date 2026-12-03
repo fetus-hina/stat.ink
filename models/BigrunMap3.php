@@ -33,7 +33,7 @@ use yii\db\ExpressionInterface;
  * @property StatSalmon3MapKing[] $statSalmon3MapKings
  * @property StatSalmon3TideEvent[] $statSalmon3TideEvents
  */
-class BigrunMap3 extends ActiveRecord
+final class BigrunMap3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

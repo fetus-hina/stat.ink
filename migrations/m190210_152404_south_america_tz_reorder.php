@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190210_152404_south_america_tz_reorder extends Migration
+final class m190210_152404_south_america_tz_reorder extends Migration
 {
     public function safeUp()
     {

@@ -8,7 +8,7 @@
 use app\models\Region;
 use yii\db\Migration;
 
-class m151219_091018_timezone_region extends Migration
+final class m151219_091018_timezone_region extends Migration
 {
     public function up()
     {

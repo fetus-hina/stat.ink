@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170329_125104_rank_group2 extends Migration
+final class m170329_125104_rank_group2 extends Migration
 {
     public function up()
     {

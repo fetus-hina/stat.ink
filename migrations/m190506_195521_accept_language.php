@@ -11,7 +11,7 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m190506_195521_accept_language extends Migration
+final class m190506_195521_accept_language extends Migration
 {
     public function safeUp()
     {

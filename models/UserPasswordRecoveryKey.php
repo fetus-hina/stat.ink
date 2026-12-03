@@ -30,7 +30,7 @@ use yii\db\ActiveRecord;
  * @property UserPasswordRecoveryKeyRevokeReason|null $revokedReason
  * @property User $user
  */
-class UserPasswordRecoveryKey extends ActiveRecord
+final class UserPasswordRecoveryKey extends ActiveRecord
 {
     #[Override]
     public static function tableName()

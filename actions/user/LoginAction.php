@@ -16,7 +16,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function is_array;
 
-class LoginAction extends BaseAction
+final class LoginAction extends BaseAction
 {
     #[Override]
     public function run(): string|Response

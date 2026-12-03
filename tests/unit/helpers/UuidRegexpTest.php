@@ -9,7 +9,7 @@ use app\components\helpers\UuidRegexp;
 
 use function preg_match;
 
-class UuidRegexpTest extends Unit
+final class UuidRegexpTest extends Unit
 {
     public function testWrappedReturnsAnchoredRegex(): void
     {

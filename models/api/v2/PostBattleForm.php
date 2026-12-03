@@ -104,7 +104,7 @@ use const JSON_UNESCAPED_UNICODE;
 /**
  * @property-read bool $isTest
  */
-class PostBattleForm extends Model
+final class PostBattleForm extends Model
 {
     public const int SAME_BATTLE_THRESHOLD_TIME = 86400;
 

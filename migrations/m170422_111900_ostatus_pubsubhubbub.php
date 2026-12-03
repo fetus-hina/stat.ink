@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170422_111900_ostatus_pubsubhubbub extends Migration
+final class m170422_111900_ostatus_pubsubhubbub extends Migration
 {
     public function up()
     {

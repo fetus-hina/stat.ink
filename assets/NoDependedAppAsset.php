@@ -12,7 +12,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class NoDependedAppAsset extends AssetBundle
+final class NoDependedAppAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

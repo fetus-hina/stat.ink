@@ -14,7 +14,7 @@ use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\web\ViewAction as BaseAction;
 
-class UserStatWeaponAction extends BaseAction
+final class UserStatWeaponAction extends BaseAction
 {
     #[Override]
     public function run(): Response

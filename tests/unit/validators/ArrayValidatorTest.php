@@ -8,7 +8,7 @@ use Codeception\Test\Unit;
 use app\components\validators\ArrayValidator;
 use yii\base\DynamicModel;
 
-class ArrayValidatorTest extends Unit
+final class ArrayValidatorTest extends Unit
 {
     public function testDefaultMessages(): void
     {

@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  *
  * @property SalmonKing3 $salmonid
  */
-class SalmonKing3Alias extends ActiveRecord
+final class SalmonKing3Alias extends ActiveRecord
 {
     #[Override]
     public static function tableName()

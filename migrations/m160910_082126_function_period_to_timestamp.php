@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160910_082126_function_period_to_timestamp extends Migration
+final class m160910_082126_function_period_to_timestamp extends Migration
 {
     public function up()
     {

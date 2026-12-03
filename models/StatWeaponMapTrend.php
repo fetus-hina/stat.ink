@@ -27,7 +27,7 @@ use function implode;
  * @property Rule $rule
  * @property Weapon $weapon
  */
-class StatWeaponMapTrend extends ActiveRecord
+final class StatWeaponMapTrend extends ActiveRecord
 {
     use openapi\Util;
 

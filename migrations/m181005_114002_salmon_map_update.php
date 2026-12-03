@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181005_114002_salmon_map_update extends Migration
+final class m181005_114002_salmon_map_update extends Migration
 {
     public function up()
     {

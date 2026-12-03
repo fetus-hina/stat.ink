@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m171111_150056_fix_pablo_hue extends Migration
+final class m171111_150056_fix_pablo_hue extends Migration
 {
     public function safeUp()
     {

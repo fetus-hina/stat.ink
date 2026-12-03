@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Expression;
 
-class m190724_173449_freshness extends Migration
+final class m190724_173449_freshness extends Migration
 {
     public function up()
     {

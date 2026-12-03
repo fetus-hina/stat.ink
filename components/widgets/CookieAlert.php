@@ -19,7 +19,7 @@ use yii\helpers\Html;
 use function implode;
 use function trim;
 
-class CookieAlert extends Widget
+final class CookieAlert extends Widget
 {
     #[Override]
     public function run(): string

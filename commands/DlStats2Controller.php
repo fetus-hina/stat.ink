@@ -49,7 +49,7 @@ use function usort;
 use const SEEK_SET;
 use const SORT_ASC;
 
-class DlStats2Controller extends Controller
+final class DlStats2Controller extends Controller
 {
     public const string BASE_BATTLE_RESULTS_CSV = '@app/runtime/dl-stats/splatoon-2/battle-results-csv';
 

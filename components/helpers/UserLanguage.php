@@ -18,7 +18,7 @@ use function is_scalar;
 use function sprintf;
 use function trim;
 
-class UserLanguage
+final class UserLanguage
 {
     public const string PARAMETER_KEY = '_lang_';
     public const string COOKIE_KEY = 'language';

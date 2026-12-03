@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190618_234849_add_index_to_gearconf2 extends Migration
+final class m190618_234849_add_index_to_gearconf2 extends Migration
 {
     public function safeUp()
     {

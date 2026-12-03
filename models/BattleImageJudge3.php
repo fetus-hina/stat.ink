@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property Battle3 $battle
  * @property ImageBucket $bucket
  */
-class BattleImageJudge3 extends ActiveRecord
+final class BattleImageJudge3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

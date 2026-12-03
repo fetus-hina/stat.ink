@@ -11,7 +11,7 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m190616_194247_bomb_pitcher extends Migration
+final class m190616_194247_bomb_pitcher extends Migration
 {
     public function safeUp()
     {

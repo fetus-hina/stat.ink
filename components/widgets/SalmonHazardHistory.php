@@ -32,7 +32,7 @@ use function str_replace;
 
 use const SORT_DESC;
 
-class SalmonHazardHistory extends Widget
+final class SalmonHazardHistory extends Widget
 {
     public User $user;
     public Salmon2 $current;

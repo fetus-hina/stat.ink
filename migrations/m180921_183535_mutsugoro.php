@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m180921_183535_mutsugoro extends Migration
+final class m180921_183535_mutsugoro extends Migration
 {
     public function safeUp()
     {

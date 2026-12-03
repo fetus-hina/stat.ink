@@ -63,7 +63,7 @@ use yii\db\ActiveRecord;
  * @property User[] $users
  * @property User[] $users0
  */
-class Rule3 extends ActiveRecord
+final class Rule3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

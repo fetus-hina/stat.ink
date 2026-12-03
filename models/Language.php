@@ -39,7 +39,7 @@ use function vsprintf;
  * @property-read string $languageCode
  * @property-read string $languageId
  */
-class Language extends ActiveRecord
+final class Language extends ActiveRecord
 {
     #[Override]
     public static function find(): LanguageQuery

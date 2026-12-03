@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170816_111507_schedule2 extends Migration
+final class m170816_111507_schedule2 extends Migration
 {
     public function up()
     {

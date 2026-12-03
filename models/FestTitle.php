@@ -29,7 +29,7 @@ use const SORT_ASC;
  * @property FestTitleGender[] $festTitleGenders
  * @property Gender[] $genders
  */
-class FestTitle extends ActiveRecord
+final class FestTitle extends ActiveRecord
 {
     #[Override]
     public static function find()

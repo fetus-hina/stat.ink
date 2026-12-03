@@ -28,7 +28,7 @@ use const SORT_ASC;
  * @property TimezoneCountry[] $timezoneCountries
  * @property Country[] $countries
  */
-class Timezone extends ActiveRecord
+final class Timezone extends ActiveRecord
 {
     #[Override]
     public static function find()

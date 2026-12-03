@@ -20,7 +20,7 @@ use yii\db\ActiveRecord;
  *
  * @property User $user
  */
-class Splatnet2UserMap extends ActiveRecord
+final class Splatnet2UserMap extends ActiveRecord
 {
     /**
      * @inheritdoc

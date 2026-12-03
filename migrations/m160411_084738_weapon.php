@@ -13,7 +13,7 @@ use app\models\WeaponType;
 use yii\db\Expression;
 use yii\db\Migration;
 
-class m160411_084738_weapon extends Migration
+final class m160411_084738_weapon extends Migration
 {
     public function safeUp()
     {

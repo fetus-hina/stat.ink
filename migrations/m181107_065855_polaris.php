@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181107_065855_polaris extends Migration
+final class m181107_065855_polaris extends Migration
 {
     public function safeUp()
     {

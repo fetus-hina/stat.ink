@@ -35,7 +35,7 @@ use const SORT_DESC;
 /**
  * @property-read string $viewMode
  */
-class UserAction extends BaseAction
+final class UserAction extends BaseAction
 {
     #[Override]
     public function run(): ?string

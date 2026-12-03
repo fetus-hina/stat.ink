@@ -30,7 +30,7 @@ use function vsprintf;
 
 use const SORT_DESC;
 
-class FestPowerHistory extends Widget
+final class FestPowerHistory extends Widget
 {
     public User $user;
     public Battle2 $current;

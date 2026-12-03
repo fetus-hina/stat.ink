@@ -21,7 +21,7 @@ use const NAN;
 /**
  * @property-read float $winPct
  */
-class SummarizedWeaponVsWeapon extends Model
+final class SummarizedWeaponVsWeapon extends Model
 {
     /**
      * @var int|null

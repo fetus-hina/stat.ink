@@ -19,7 +19,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_map;
 
-class BattleAction extends BaseAction
+final class BattleAction extends BaseAction
 {
     #[Override]
     public function run(): string|Response

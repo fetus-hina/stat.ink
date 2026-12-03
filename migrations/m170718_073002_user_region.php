@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m170718_073002_user_region extends Migration
+final class m170718_073002_user_region extends Migration
 {
     public function up()
     {

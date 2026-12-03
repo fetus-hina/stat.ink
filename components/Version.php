@@ -27,7 +27,7 @@ use function trim;
 use function usort;
 use function version_compare;
 
-class Version
+final class Version
 {
     private static string|false|null $revision = null;
     private static string|false|null $shortRevision = null;

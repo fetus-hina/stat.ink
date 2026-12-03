@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160131_094734_url extends Migration
+final class m160131_094734_url extends Migration
 {
     public function up()
     {

@@ -35,7 +35,7 @@ use function array_merge;
  * @property SplatoonVersion2 $versionGroup
  * @property Weapon2 $weapon
  */
-class StatWeapon2KdWinRate extends ActiveRecord
+final class StatWeapon2KdWinRate extends ActiveRecord
 {
     #[Override]
     public static function find(): StatWeapon2KdWinRateQuery

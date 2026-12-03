@@ -34,7 +34,7 @@ use function trim;
  * @property-read bool $isIkaLog
  * @property-read string|null $versionUrl
  */
-class Agent extends ActiveRecord
+final class Agent extends ActiveRecord
 {
     /**
      * @inheritdoc

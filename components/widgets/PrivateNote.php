@@ -25,7 +25,7 @@ use function is_array;
  * @property-read string $buttonId
  * @property-read string $textId
  */
-class PrivateNote extends Widget
+final class PrivateNote extends Widget
 {
     public ?string $text = null;
     /**
@@ -52,7 +52,7 @@ class PrivateNote extends Widget
     }
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         return Html::tag(
             'div',

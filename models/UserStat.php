@@ -49,7 +49,7 @@ use function sprintf;
  *
  * @property User $user
  */
-class UserStat extends ActiveRecord
+final class UserStat extends ActiveRecord
 {
     /**
      * The IDs of the rules by their keys

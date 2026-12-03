@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m180323_085210_splatspinner_collabo extends Migration
+final class m180323_085210_splatspinner_collabo extends Migration
 {
     use WeaponMigration;
 

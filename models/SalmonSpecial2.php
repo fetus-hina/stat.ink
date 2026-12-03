@@ -25,7 +25,7 @@ use yii\db\ActiveRecord;
  *
  * @property Special2 $special
  */
-class SalmonSpecial2 extends ActiveRecord
+final class SalmonSpecial2 extends ActiveRecord
 {
     /**
      * @inheritdoc

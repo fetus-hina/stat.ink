@@ -8,7 +8,7 @@
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m180309_071209_octogears extends Migration
+final class m180309_071209_octogears extends Migration
 {
     use GearMigration;
 

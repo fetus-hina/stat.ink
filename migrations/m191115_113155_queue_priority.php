@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m191115_113155_queue_priority extends Migration
+final class m191115_113155_queue_priority extends Migration
 {
     public function safeUp()
     {

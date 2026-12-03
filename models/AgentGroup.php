@@ -19,7 +19,7 @@ use yii\db\ActiveRecord;
  *
  * @property AgentGroupMap[] $agentGroupMaps
  */
-class AgentGroup extends ActiveRecord
+final class AgentGroup extends ActiveRecord
 {
     /**
      * @inheritdoc

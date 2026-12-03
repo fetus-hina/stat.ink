@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160512_110239_battle_agent_game_version extends Migration
+final class m160512_110239_battle_agent_game_version extends Migration
 {
     public function up()
     {

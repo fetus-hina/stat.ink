@@ -16,7 +16,7 @@ use yii\bootstrap\BootstrapAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class StatByRuleAsset extends AssetBundle
+final class StatByRuleAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

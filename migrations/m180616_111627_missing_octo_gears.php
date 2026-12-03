@@ -9,7 +9,7 @@ use app\components\db\GearMigration;
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m180616_111627_missing_octo_gears extends Migration
+final class m180616_111627_missing_octo_gears extends Migration
 {
     use GearMigration;
 

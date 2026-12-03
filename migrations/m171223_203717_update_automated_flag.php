@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m171223_203717_update_automated_flag extends Migration
+final class m171223_203717_update_automated_flag extends Migration
 {
     public function safeUp()
     {

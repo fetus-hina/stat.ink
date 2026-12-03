@@ -14,7 +14,7 @@ use app\models\User;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class UserStatGachiAction extends BaseAction
+final class UserStatGachiAction extends BaseAction
 {
     private ?User $user = null;
 

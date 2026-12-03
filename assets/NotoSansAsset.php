@@ -20,7 +20,7 @@ use function is_array;
 use function rawurlencode;
 use function vsprintf;
 
-class NotoSansAsset extends AssetBundle
+final class NotoSansAsset extends AssetBundle
 {
     #[Override]
     public $css = [];

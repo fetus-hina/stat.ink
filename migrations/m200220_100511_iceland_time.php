@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m200220_100511_iceland_time extends Migration
+final class m200220_100511_iceland_time extends Migration
 {
     private const string ICELAND_TLD = 'is';
     private const string ICELAND_TZ = 'Atlantic/Reykjavik';

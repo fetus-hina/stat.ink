@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m171007_152403_bamboo14mk1_splatnet extends Migration
+final class m171007_152403_bamboo14mk1_splatnet extends Migration
 {
     public function safeUp()
     {

@@ -11,7 +11,7 @@ use Override;
 use jp3cki\yii2\flot\FlotAsset;
 use yii\web\AssetBundle;
 
-class UserStat2NawabariAsset extends AssetBundle
+final class UserStat2NawabariAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

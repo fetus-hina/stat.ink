@@ -35,7 +35,7 @@ use yii\db\ActiveRecord;
  * @property Season3 $season
  * @property Special3 $special
  */
-class StatSpecialUse3 extends ActiveRecord
+final class StatSpecialUse3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

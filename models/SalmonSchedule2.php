@@ -31,7 +31,7 @@ use const SORT_ASC;
  * @property SalmonWeapon2[] $weapons
  * @property-read int $period
  */
-class SalmonSchedule2 extends ActiveRecord
+final class SalmonSchedule2 extends ActiveRecord
 {
     #[Override]
     public static function find(): SalmonSchedule2Query

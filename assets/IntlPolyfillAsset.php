@@ -16,7 +16,7 @@ use yii\web\AssetBundle;
 use function http_build_query;
 use function implode;
 
-class IntlPolyfillAsset extends AssetBundle
+final class IntlPolyfillAsset extends AssetBundle
 {
     #[Override]
     public $basePath = '@webroot';

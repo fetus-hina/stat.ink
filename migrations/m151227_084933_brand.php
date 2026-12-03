@@ -8,7 +8,7 @@
 use app\models\Ability;
 use yii\db\Migration;
 
-class m151227_084933_brand extends Migration
+final class m151227_084933_brand extends Migration
 {
     public function up()
     {

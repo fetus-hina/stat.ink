@@ -26,7 +26,7 @@ use const SORT_ASC;
  * @property string $name
  * @property string|null $splatnet
  */
-class SalmonWaterLevel2 extends ActiveRecord
+final class SalmonWaterLevel2 extends ActiveRecord
 {
     use openapi\Util;
 

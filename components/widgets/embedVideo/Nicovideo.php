@@ -16,7 +16,7 @@ use function rawurlencode;
 use function round;
 use function sprintf;
 
-class Nicovideo extends Widget
+final class Nicovideo extends Widget
 {
     #[Override]
     public static $autoIdPrefix = 'w-nico-';
@@ -27,7 +27,7 @@ class Nicovideo extends Widget
     public int|float|null $height = null;
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         if ($this->height === null) {
             $this->height = round($this->width / 1.5);

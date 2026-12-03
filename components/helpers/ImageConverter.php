@@ -44,7 +44,7 @@ use function unlink;
 use const PNG_ALL_FILTERS;
 use const PNG_NO_FILTER;
 
-class ImageConverter
+final class ImageConverter
 {
     public const int OUT_WIDTH = 1280;
     public const int OUT_HEIGHT = 720;

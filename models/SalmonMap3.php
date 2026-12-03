@@ -35,7 +35,7 @@ use yii\db\ActiveRecord;
  * @property User[] $users
  * @property User[] $users0
  */
-class SalmonMap3 extends ActiveRecord
+final class SalmonMap3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

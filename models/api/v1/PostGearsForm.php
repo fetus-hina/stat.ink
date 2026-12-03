@@ -10,7 +10,7 @@ namespace app\models\api\v1;
 use Override;
 use yii\base\Model;
 
-class PostGearsForm extends Model
+final class PostGearsForm extends Model
 {
     /** @var mixed */
     public $headgear;

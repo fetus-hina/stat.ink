@@ -12,7 +12,7 @@ use app\actions\fest\ViewAction;
 use app\components\web\Controller;
 use yii\filters\VerbFilter;
 
-class FestController extends Controller
+final class FestController extends Controller
 {
     #[Override]
     public $layout = 'main';

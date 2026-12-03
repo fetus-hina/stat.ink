@@ -8,7 +8,7 @@
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m180501_070903_nonslipsenseis extends Migration
+final class m180501_070903_nonslipsenseis extends Migration
 {
     use GearMigration;
 

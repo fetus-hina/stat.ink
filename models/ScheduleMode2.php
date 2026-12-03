@@ -20,7 +20,7 @@ use yii\db\ActiveRecord;
  *
  * @property Schedule2[] $schedule2s
  */
-class ScheduleMode2 extends ActiveRecord
+final class ScheduleMode2 extends ActiveRecord
 {
     /**
      * @inheritdoc

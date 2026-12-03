@@ -29,7 +29,7 @@ use function trim;
  *
  * @property UserLoginHistory[] $userLoginHistories
  */
-class HttpUserAgent extends ActiveRecord
+final class HttpUserAgent extends ActiveRecord
 {
     public static function findOrCreate(?string $ua = null): ?self
     {

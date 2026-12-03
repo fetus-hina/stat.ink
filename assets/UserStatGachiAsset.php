@@ -13,7 +13,7 @@ use jp3cki\yii2\flot\FlotResizeAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class UserStatGachiAsset extends AssetBundle
+final class UserStatGachiAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

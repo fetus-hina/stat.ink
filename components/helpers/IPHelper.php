@@ -25,7 +25,7 @@ use function in_array;
 use const DNS_A;
 use const DNS_AAAA;
 
-class IPHelper
+final class IPHelper
 {
     public static function getLocationByIP(
         ?string $ipAddr = null,

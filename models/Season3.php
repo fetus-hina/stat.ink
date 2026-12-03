@@ -50,7 +50,7 @@ use yii\db\ExpressionInterface;
  * @property StatXPowerDistribHistogram3[] $statXPowerDistribHistogram3s
  * @property XMatchingGroupVersion3[] $xMatchingGroupVersion3s
  */
-class Season3 extends ActiveRecord
+final class Season3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

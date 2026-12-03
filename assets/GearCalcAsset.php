@@ -10,7 +10,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class GearCalcAsset extends AssetBundle
+final class GearCalcAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/gears';

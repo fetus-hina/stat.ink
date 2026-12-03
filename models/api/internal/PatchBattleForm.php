@@ -16,7 +16,7 @@ use function preg_last_error_msg;
 use function preg_replace;
 use function trim;
 
-class PatchBattleForm extends Model
+final class PatchBattleForm extends Model
 {
     /**
      * @var string|array<mixed>|null

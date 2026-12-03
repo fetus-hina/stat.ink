@@ -31,7 +31,7 @@ use function implode;
 
 use const SORT_ASC;
 
-class V1 extends Base
+final class V1 extends Base
 {
     #[Override]
     public function getTitle(): string

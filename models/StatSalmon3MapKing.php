@@ -26,7 +26,7 @@ use yii\db\ActiveRecord;
  * @property SalmonKing3 $king
  * @property SalmonMap3|null $map
  */
-class StatSalmon3MapKing extends ActiveRecord
+final class StatSalmon3MapKing extends ActiveRecord
 {
     #[Override]
     public static function tableName()

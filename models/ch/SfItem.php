@@ -42,7 +42,7 @@ use function vsprintf;
 use const PREG_UNMATCHED_AS_NULL;
 use const SORT_STRING;
 
-class SfItem extends Model implements Stringable
+final class SfItem extends Model implements Stringable
 {
     /**
      * @var int|float|string|bool|null

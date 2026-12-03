@@ -16,7 +16,7 @@ use function implode;
 use function round;
 use function sprintf;
 
-class Twitch extends Widget
+final class Twitch extends Widget
 {
     #[Override]
     public static $autoIdPrefix = 'w-twitch-';
@@ -27,7 +27,7 @@ class Twitch extends Widget
     public int|float|null $height = null;
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         if ($this->height === null) {
             $this->height = round($this->width * 9 / 16);

@@ -14,7 +14,7 @@ use cebe\markdown\GithubMarkdown as Markdown;
 
 use function file_get_contents;
 
-class ApiDocAction extends SimpleAction
+final class ApiDocAction extends SimpleAction
 {
     #[Override]
     public string|false $view = 'api.tpl';

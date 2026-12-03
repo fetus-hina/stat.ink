@@ -33,7 +33,7 @@ use const SORT_ASC;
  *
  * @property Weapon2|null $weapon
  */
-class SalmonMainWeapon2 extends ActiveRecord
+final class SalmonMainWeapon2 extends ActiveRecord
 {
     use openapi\Util;
 

@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170725_124831_battle_player2_rank extends Migration
+final class m170725_124831_battle_player2_rank extends Migration
 {
     public function up()
     {

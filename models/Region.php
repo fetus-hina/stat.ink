@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  * @property Splatfest[] $splatfests
  * @property Timezone[] $timezones
  */
-class Region extends ActiveRecord
+final class Region extends ActiveRecord
 {
     /**
      * @inheritdoc

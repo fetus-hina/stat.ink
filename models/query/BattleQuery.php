@@ -38,7 +38,7 @@ use function trim;
  *
  * @property-read BattleSummary $summary
  */
-class BattleQuery extends ActiveQuery
+final class BattleQuery extends ActiveQuery
 {
     public function hasResultImage(): self
     {

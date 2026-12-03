@@ -30,7 +30,7 @@ use function array_merge;
  * @property ScheduleMap2[] $scheduleMaps
  * @property Map2[] $maps
  */
-class Schedule2 extends ActiveRecord
+final class Schedule2 extends ActiveRecord
 {
     /**
      * @inheritdoc

@@ -19,7 +19,7 @@ use yii\db\ActiveRecord;
  *
  * @property Rule $rule
  */
-class StatWeaponBattleCount extends ActiveRecord
+final class StatWeaponBattleCount extends ActiveRecord
 {
     /**
      * @inheritdoc

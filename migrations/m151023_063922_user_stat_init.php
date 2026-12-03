@@ -9,7 +9,7 @@ use app\models\User;
 use app\models\UserStat;
 use yii\db\Migration;
 
-class m151023_063922_user_stat_init extends Migration
+final class m151023_063922_user_stat_init extends Migration
 {
     public function safeUp()
     {

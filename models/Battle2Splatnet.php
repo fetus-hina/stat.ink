@@ -34,7 +34,7 @@ use function json_validate;
  *
  * @property Battle2 $battle
  */
-class Battle2Splatnet extends ActiveRecord
+final class Battle2Splatnet extends ActiveRecord
 {
     /**
      * @inheritdoc

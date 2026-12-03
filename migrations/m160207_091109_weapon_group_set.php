@@ -8,7 +8,7 @@
 use app\models\Weapon;
 use yii\db\Migration;
 
-class m160207_091109_weapon_group_set extends Migration
+final class m160207_091109_weapon_group_set extends Migration
 {
     public function safeUp()
     {

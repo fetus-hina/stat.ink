@@ -21,7 +21,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function file_get_contents;
 
-class EditIconAction extends BaseAction
+final class EditIconAction extends BaseAction
 {
     #[Override]
     public function run(): string|Response

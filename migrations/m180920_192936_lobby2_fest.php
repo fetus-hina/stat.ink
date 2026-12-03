@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m180920_192936_lobby2_fest extends Migration
+final class m180920_192936_lobby2_fest extends Migration
 {
     public function safeUp()
     {

@@ -8,7 +8,7 @@
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m180201_053837_add_welding_mask extends Migration
+final class m180201_053837_add_welding_mask extends Migration
 {
     use GearMigration;
 

@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170810_033541_agent_attribute_link extends Migration
+final class m170810_033541_agent_attribute_link extends Migration
 {
     public function up()
     {

@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m170822_092145_prime_collabo extends Migration
+final class m170822_092145_prime_collabo extends Migration
 {
     use WeaponMigration;
 

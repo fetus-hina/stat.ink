@@ -9,7 +9,7 @@ use app\models\Rule;
 use app\models\TurfwarWinBonus;
 use yii\db\Migration;
 
-class m160819_094109_nawabari_bonus_update extends Migration
+final class m160819_094109_nawabari_bonus_update extends Migration
 {
     public function safeUp()
     {

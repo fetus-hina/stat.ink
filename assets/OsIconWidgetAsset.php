@@ -11,7 +11,7 @@ use Override;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class OsIconWidgetAsset extends AssetBundle
+final class OsIconWidgetAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

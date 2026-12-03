@@ -10,7 +10,7 @@ use yii\db\Expression;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m170611_074525_e3_weapons extends Migration
+final class m170611_074525_e3_weapons extends Migration
 {
     public function safeUp()
     {

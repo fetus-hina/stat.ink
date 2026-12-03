@@ -9,7 +9,7 @@ use app\models\Special;
 use app\models\Weapon;
 use yii\db\Migration;
 
-class m150929_064010_special extends Migration
+final class m150929_064010_special extends Migration
 {
     public function up()
     {

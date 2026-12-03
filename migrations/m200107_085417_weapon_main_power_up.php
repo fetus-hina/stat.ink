@@ -12,7 +12,7 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m200107_085417_weapon_main_power_up extends Migration
+final class m200107_085417_weapon_main_power_up extends Migration
 {
     use AutoKey;
 

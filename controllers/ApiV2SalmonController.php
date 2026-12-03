@@ -24,7 +24,7 @@ use yii\web\Response;
 use function array_merge;
 use function implode;
 
-class ApiV2SalmonController extends Controller
+final class ApiV2SalmonController extends Controller
 {
     #[Override]
     public $enableCsrfValidation = false;

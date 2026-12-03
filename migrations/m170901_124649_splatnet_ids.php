@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170901_124649_splatnet_ids extends Migration
+final class m170901_124649_splatnet_ids extends Migration
 {
     public function up()
     {

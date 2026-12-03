@@ -9,7 +9,7 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m171015_172713_timezone_group_data extends Migration
+final class m171015_172713_timezone_group_data extends Migration
 {
     public function up()
     {

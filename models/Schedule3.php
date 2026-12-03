@@ -25,7 +25,7 @@ use yii\db\ActiveRecord;
  * @property Rule3 $rule
  * @property ScheduleMap3[] $scheduleMap3s
  */
-class Schedule3 extends ActiveRecord
+final class Schedule3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

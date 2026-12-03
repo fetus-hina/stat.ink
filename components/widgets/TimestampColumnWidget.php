@@ -22,7 +22,7 @@ use function array_filter;
 use function implode;
 use function is_array;
 
-class TimestampColumnWidget extends Widget
+final class TimestampColumnWidget extends Widget
 {
     public mixed $value = null;
     public bool $showTZ = true;
@@ -50,7 +50,7 @@ class TimestampColumnWidget extends Widget
     }
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         $f = TypeHelper::instanceOf($this->formatter, Formatter::class);
 

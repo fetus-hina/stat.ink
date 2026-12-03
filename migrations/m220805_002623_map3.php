@@ -12,7 +12,7 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m220805_002623_map3 extends Migration
+final class m220805_002623_map3 extends Migration
 {
     use AutoKey;
 

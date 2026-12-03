@@ -7,7 +7,7 @@ namespace tests\helpers;
 use Codeception\Test\Unit;
 use app\components\helpers\StandardError;
 
-class StandardErrorTest extends Unit
+final class StandardErrorTest extends Unit
 {
     public function testReturnsNullWhenSampleTooSmall(): void
     {

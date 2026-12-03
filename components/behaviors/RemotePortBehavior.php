@@ -12,7 +12,7 @@ use app\components\helpers\IPHelper;
 use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveRecord;
 
-class RemotePortBehavior extends AttributeBehavior
+final class RemotePortBehavior extends AttributeBehavior
 {
     /**
      * @var array<string, string[]>

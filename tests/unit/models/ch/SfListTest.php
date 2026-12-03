@@ -7,7 +7,7 @@ namespace tests\models\ch;
 use Codeception\Test\Unit;
 use app\models\ch\SfList;
 
-class SfListTest extends Unit
+final class SfListTest extends Unit
 {
     public function testIntegerList()
     {

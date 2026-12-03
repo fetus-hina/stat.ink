@@ -8,7 +8,7 @@ use Codeception\Test\Unit;
 use DomainException;
 use app\components\helpers\Color;
 
-class ColorTest extends Unit
+final class ColorTest extends Unit
 {
     /**
      * @dataProvider hueDataProvider

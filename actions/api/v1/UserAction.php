@@ -20,7 +20,7 @@ use function count;
 use function gmdate;
 use function is_scalar;
 
-class UserAction extends BaseAction
+final class UserAction extends BaseAction
 {
     /**
      * @return array<mixed>|null

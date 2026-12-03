@@ -25,7 +25,7 @@ use yii\db\ActiveRecord;
  * @property SalmonWave3[] $salmonWave3s
  * @property StatSalmon3TideEvent[] $statSalmon3TideEvents
  */
-class SalmonEvent3 extends ActiveRecord
+final class SalmonEvent3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

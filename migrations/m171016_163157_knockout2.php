@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m171016_163157_knockout2 extends Migration
+final class m171016_163157_knockout2 extends Migration
 {
     public function up()
     {

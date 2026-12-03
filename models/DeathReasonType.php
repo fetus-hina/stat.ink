@@ -28,7 +28,7 @@ use const SORT_ASC;
  *
  * @property DeathReason[] $deathReasons
  */
-class DeathReasonType extends ActiveRecord
+final class DeathReasonType extends ActiveRecord
 {
     use openapi\Util;
 

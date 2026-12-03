@@ -23,7 +23,7 @@ use const SORT_ASC;
  * @property GearConfiguration2 $config
  * @property Ability2|null $ability
  */
-class GearConfigurationSecondary2 extends ActiveRecord
+final class GearConfigurationSecondary2 extends ActiveRecord
 {
     #[Override]
     public static function find()

@@ -10,7 +10,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class BlackoutHintAsset extends AssetBundle
+final class BlackoutHintAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

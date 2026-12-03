@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m190209_180024_utc_offset_timezones extends Migration
+final class m190209_180024_utc_offset_timezones extends Migration
 {
     public function safeUp()
     {

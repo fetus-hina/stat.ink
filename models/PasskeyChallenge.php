@@ -41,7 +41,7 @@ use function vsprintf;
  *
  * @property User|null $user
  */
-class PasskeyChallenge extends ActiveRecord
+final class PasskeyChallenge extends ActiveRecord
 {
     public const string PURPOSE_LOGIN = 'login';
     public const string PURPOSE_REAUTH = 'reauth';

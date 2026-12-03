@@ -19,7 +19,7 @@ use const SORT_ASC;
 /**
  * @property-read array<int|string, string> $linkModes
  */
-class ProfileForm extends Model
+final class ProfileForm extends Model
 {
     /**
      * @var string|null

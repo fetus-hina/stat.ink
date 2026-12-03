@@ -15,7 +15,7 @@ use jp3cki\yii2\flot\FlotErrorbarsAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class EntireFestpower2Asset extends AssetBundle
+final class EntireFestpower2Asset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

@@ -19,7 +19,7 @@ use yii\db\ActiveRecord;
  * @property int $jobs
  * @property int $cleared
  */
-class StatSalmon3Salmometer extends ActiveRecord
+final class StatSalmon3Salmometer extends ActiveRecord
 {
     #[Override]
     public static function tableName()

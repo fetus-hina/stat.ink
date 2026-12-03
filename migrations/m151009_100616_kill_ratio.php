@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m151009_100616_kill_ratio extends Migration
+final class m151009_100616_kill_ratio extends Migration
 {
     public function up()
     {

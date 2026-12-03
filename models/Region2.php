@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property Splatfest2[] $fests
  * @property Splatfest2Region[] $splatfest2Regions
  */
-class Region2 extends ActiveRecord
+final class Region2 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

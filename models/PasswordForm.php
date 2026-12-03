@@ -11,7 +11,7 @@ use Override;
 use Yii;
 use yii\base\Model;
 
-class PasswordForm extends Model
+final class PasswordForm extends Model
 {
     /**
      * Sets a new password for a user who has disabled their password.

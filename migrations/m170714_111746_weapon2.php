@@ -9,7 +9,7 @@ use app\components\db\Migration;
 use yii\db\Expression;
 use yii\db\Query;
 
-class m170714_111746_weapon2 extends Migration
+final class m170714_111746_weapon2 extends Migration
 {
     public function safeUp()
     {

@@ -29,7 +29,7 @@ use yii\db\ActiveRecord;
  * @property Season3 $season
  * @property Weapon3 $weapon
  */
-class StatWeapon3Assist extends ActiveRecord
+final class StatWeapon3Assist extends ActiveRecord
 {
     #[Override]
     public static function tableName()

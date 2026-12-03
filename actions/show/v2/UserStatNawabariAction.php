@@ -13,7 +13,7 @@ use app\models\User;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class UserStatNawabariAction extends BaseAction
+final class UserStatNawabariAction extends BaseAction
 {
     private ?User $user = null;
 

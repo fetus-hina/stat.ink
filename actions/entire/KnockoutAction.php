@@ -21,7 +21,7 @@ use function asort;
 use function strnatcasecmp;
 use function uasort;
 
-class KnockoutAction extends BaseAction
+final class KnockoutAction extends BaseAction
 {
     #[Override]
     public function run(): string

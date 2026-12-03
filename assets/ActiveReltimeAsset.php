@@ -10,7 +10,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class ActiveReltimeAsset extends AssetBundle
+final class ActiveReltimeAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

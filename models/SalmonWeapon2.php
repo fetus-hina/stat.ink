@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property SalmonSchedule2 $schedule
  * @property Weapon2|null $weapon
  */
-class SalmonWeapon2 extends ActiveRecord
+final class SalmonWeapon2 extends ActiveRecord
 {
     /**
      * @inheritdoc

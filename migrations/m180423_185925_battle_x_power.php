@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m180423_185925_battle_x_power extends Migration
+final class m180423_185925_battle_x_power extends Migration
 {
     public function up()
     {

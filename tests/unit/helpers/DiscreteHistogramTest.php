@@ -10,7 +10,7 @@ use app\components\helpers\DiscreteHistogram;
 
 use function sqrt;
 
-class DiscreteHistogramTest extends Unit
+final class DiscreteHistogramTest extends Unit
 {
     public function testSummarizeEmptyReturnsNull(): void
     {

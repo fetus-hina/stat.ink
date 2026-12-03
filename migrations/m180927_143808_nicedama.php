@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m180927_143808_nicedama extends Migration
+final class m180927_143808_nicedama extends Migration
 {
     public function safeUp()
     {

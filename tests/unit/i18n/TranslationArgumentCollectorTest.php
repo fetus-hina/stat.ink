@@ -7,7 +7,7 @@ namespace tests\i18n;
 use Codeception\Test\Unit;
 use app\components\i18n\TranslationArgumentCollector;
 
-class TranslationArgumentCollectorTest extends Unit
+final class TranslationArgumentCollectorTest extends Unit
 {
     public function testCollectsArgumentsPerMessage(): void
     {

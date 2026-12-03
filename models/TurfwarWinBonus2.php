@@ -17,7 +17,7 @@ use yii\db\ActiveRecord;
  * @property int $bonus
  * @property string $start_at
  */
-class TurfwarWinBonus2 extends ActiveRecord
+final class TurfwarWinBonus2 extends ActiveRecord
 {
     /**
      * @inheritdoc

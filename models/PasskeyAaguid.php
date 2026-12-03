@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  *
  * @property PasskeyAaguidIcon[] $passkeyAaguidIcons
  */
-class PasskeyAaguid extends ActiveRecord
+final class PasskeyAaguid extends ActiveRecord
 {
     #[Override]
     public static function tableName()

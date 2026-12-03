@@ -30,7 +30,7 @@ use function array_merge;
  * @property Brand $brand
  * @property GearType $type
  */
-class Gear extends ActiveRecord
+final class Gear extends ActiveRecord
 {
     use openapi\Util;
 

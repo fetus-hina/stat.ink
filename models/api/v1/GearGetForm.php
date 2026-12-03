@@ -14,7 +14,7 @@ use app\models\GearType;
 use yii\base\Model;
 use yii\db\ActiveQuery;
 
-class GearGetForm extends Model
+final class GearGetForm extends Model
 {
     /** @var mixed */
     public $type;

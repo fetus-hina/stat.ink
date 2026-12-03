@@ -8,7 +8,7 @@
 use app\models\Charset;
 use yii\db\Migration;
 
-class m160725_064536_charset_order extends Migration
+final class m160725_064536_charset_order extends Migration
 {
     public function up()
     {

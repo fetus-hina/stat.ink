@@ -12,7 +12,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class LuxonAsset extends AssetBundle
+final class LuxonAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@npm/luxon/build/global';

@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170813_102810_weapon2_splatnet extends Migration
+final class m170813_102810_weapon2_splatnet extends Migration
 {
     public function up()
     {

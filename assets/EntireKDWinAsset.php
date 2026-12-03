@@ -15,7 +15,7 @@ use yii\bootstrap\BootstrapAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class EntireKDWinAsset extends AssetBundle
+final class EntireKDWinAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

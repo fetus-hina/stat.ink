@@ -13,7 +13,7 @@ use Override;
 use Yii;
 use yii\base\Model;
 
-class EmailForm extends Model
+final class EmailForm extends Model
 {
     /** @var string|array<mixed>|null */
     public $email;

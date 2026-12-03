@@ -27,7 +27,7 @@ use function array_map;
 
 use const SORT_ASC;
 
-class Weapon2Action extends ViewAction
+final class Weapon2Action extends ViewAction
 {
     public ?Weapon2 $weapon = null;
     public ?Rule2 $rule = null;

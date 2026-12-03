@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m171208_100736_nzap89 extends Migration
+final class m171208_100736_nzap89 extends Migration
 {
     use WeaponMigration;
 

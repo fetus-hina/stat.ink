@@ -15,7 +15,7 @@ use app\models\Battle2;
 
 use function sprintf;
 
-class BattleItem2Widget extends BaseWidget
+final class BattleItem2Widget extends BaseWidget
 {
     /**
      * @var Battle2

@@ -21,7 +21,7 @@ use yii\web\NotFoundHttpException;
 
 use const SORT_DESC;
 
-class SalmonStats2Action extends Action
+final class SalmonStats2Action extends Action
 {
     #[Override]
     public function init(): void
@@ -31,9 +31,9 @@ class SalmonStats2Action extends Action
     }
 
     /**
-     * @return array<int, array<string, mixed>>|null
+     * @return array<int, array<string, mixed>>
      */
-    public function run(): ?array
+    public function run(): array
     {
         $input = $this->getInputForm();
         if ($input->hasErrors()) {

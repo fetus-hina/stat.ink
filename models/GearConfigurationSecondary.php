@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  * @property Ability|null $ability
  * @property GearConfiguration $config
  */
-class GearConfigurationSecondary extends ActiveRecord
+final class GearConfigurationSecondary extends ActiveRecord
 {
     /**
      * @inheritdoc

@@ -115,7 +115,7 @@ use yii\db\ExpressionInterface;
 <?php endforeach; ?>
 <?php endif; ?>
  */
-class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$1', $generator->baseClass) . "\n" ?>
+final class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$1', $generator->baseClass) . "\n" ?>
 {
     #[Override]
     public static function tableName()

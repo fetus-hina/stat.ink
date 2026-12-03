@@ -14,7 +14,7 @@ use jp3cki\yii2\jqueryColor\JqueryColorAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class KillRatioColumnAsset extends AssetBundle
+final class KillRatioColumnAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

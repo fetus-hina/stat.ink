@@ -23,7 +23,7 @@ use function sprintf;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
-class PostStatsAction extends ViewAction
+final class PostStatsAction extends ViewAction
 {
     #[Override]
     public function init(): void

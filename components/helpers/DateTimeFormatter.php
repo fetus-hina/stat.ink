@@ -15,7 +15,7 @@ use function is_float;
 use function is_int;
 use function sprintf;
 
-class DateTimeFormatter
+final class DateTimeFormatter
 {
     public static function unixTimeToString(mixed $unixtime, ?DateTimeZone $tz = null): string
     {

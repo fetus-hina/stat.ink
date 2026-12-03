@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property Ability3|null $ability
  * @property GearConfiguration3 $config
  */
-class GearConfigurationSecondary3 extends ActiveRecord
+final class GearConfigurationSecondary3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

@@ -26,7 +26,7 @@ use yii\db\ActiveRecord;
  *
  * @property User $topicUser
  */
-class OstatusPubsubhubbub extends ActiveRecord
+final class OstatusPubsubhubbub extends ActiveRecord
 {
     #[Override]
     public static function find(): OstatusPubsubhubbubQuery
@@ -97,7 +97,7 @@ class OstatusPubsubhubbub extends ActiveRecord
         return $this->hasOne(User::class, ['id' => 'topic']);
     }
 
-    public function notify(Battle $battle): ?string
+    public function notify(Battle $battle): null
     {
         return null;
     }

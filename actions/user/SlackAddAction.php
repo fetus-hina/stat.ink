@@ -20,7 +20,7 @@ use function sprintf;
 use function strnatcasecmp;
 use function uasort;
 
-class SlackAddAction extends BaseAction
+final class SlackAddAction extends BaseAction
 {
     #[Override]
     public function run(): ?string

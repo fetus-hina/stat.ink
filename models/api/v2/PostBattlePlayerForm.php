@@ -20,7 +20,7 @@ use yii\base\Model;
 
 use function array_keys;
 
-class PostBattlePlayerForm extends Model
+final class PostBattlePlayerForm extends Model
 {
     /**
      * @var mixed

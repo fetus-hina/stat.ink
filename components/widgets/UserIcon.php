@@ -18,7 +18,7 @@ use yii\helpers\Url;
 use function array_filter;
 use function implode;
 
-class UserIcon extends Widget
+final class UserIcon extends Widget
 {
     public User $user;
     /**
@@ -27,7 +27,7 @@ class UserIcon extends Widget
     public array $options = [];
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         return implode('', [
             FallbackableImage::widget([

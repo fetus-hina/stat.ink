@@ -237,7 +237,7 @@ use const SORT_STRING;
  * @property-read string|null $myTeamIcon
  * @property-read BattlePlayer2[] $myTeamPlayers
  */
-class Battle2 extends ActiveRecord
+final class Battle2 extends ActiveRecord
 {
     protected const string CLIENT_UUID_NAMESPACE = '15de9082-1c7b-11e7-8f94-001b21a098c2';
 

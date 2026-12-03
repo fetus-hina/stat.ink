@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m171015_194127_add_timezone extends Migration
+final class m171015_194127_add_timezone extends Migration
 {
     public function safeUp()
     {

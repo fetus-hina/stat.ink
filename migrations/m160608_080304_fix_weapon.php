@@ -9,7 +9,7 @@ use app\models\Special;
 use app\models\Subweapon;
 use yii\db\Migration;
 
-class m160608_080304_fix_weapon extends Migration
+final class m160608_080304_fix_weapon extends Migration
 {
     public function safeUp()
     {

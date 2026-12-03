@@ -13,7 +13,7 @@ use Override;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class FluidLayoutAsset extends AssetBundle
+final class FluidLayoutAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

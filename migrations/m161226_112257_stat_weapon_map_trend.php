@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m161226_112257_stat_weapon_map_trend extends Migration
+final class m161226_112257_stat_weapon_map_trend extends Migration
 {
     public function up()
     {

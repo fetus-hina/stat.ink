@@ -9,7 +9,7 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m170328_132058_weapon_type2 extends Migration
+final class m170328_132058_weapon_type2 extends Migration
 {
     public function up()
     {

@@ -16,7 +16,7 @@ use function array_map;
 
 use const SORT_ASC;
 
-class StageAction extends BaseAction
+final class StageAction extends BaseAction
 {
     /**
      * @return array<mixed>

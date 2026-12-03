@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m190622_142314_death_reason_inkfurler extends Migration
+final class m190622_142314_death_reason_inkfurler extends Migration
 {
     public function safeUp()
     {

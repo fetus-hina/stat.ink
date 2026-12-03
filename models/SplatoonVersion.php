@@ -26,7 +26,7 @@ use function is_int;
  *
  * @property Battle[] $battles
  */
-class SplatoonVersion extends ActiveRecord
+final class SplatoonVersion extends ActiveRecord
 {
     public static function findCurrentVersion(DateTime|int|string|null $at = null): ?self
     {

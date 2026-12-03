@@ -11,7 +11,7 @@ use Override;
 use Yii;
 use yii\web\ViewAction as BaseAction;
 
-class ProfileAction extends BaseAction
+final class ProfileAction extends BaseAction
 {
     #[Override]
     public function run(): string

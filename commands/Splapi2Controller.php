@@ -29,7 +29,7 @@ use function count;
 use function sprintf;
 use function usort;
 
-class Splapi2Controller extends Controller
+final class Splapi2Controller extends Controller
 {
     public function actionUpdate(): int
     {

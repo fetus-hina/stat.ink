@@ -62,7 +62,7 @@ use const SEEK_SET;
 /**
  * @property-read string $jsonPath
  */
-class UserJsonController extends Controller
+final class UserJsonController extends Controller
 {
     #[Override]
     public $defaultAction = 'auto-update';

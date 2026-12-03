@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m180207_113118_weapon2_use_count_update extends Migration
+final class m180207_113118_weapon2_use_count_update extends Migration
 {
     public function up()
     {

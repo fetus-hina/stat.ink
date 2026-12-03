@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property Map3|null $map
  * @property Schedule3 $schedule
  */
-class ScheduleMap3 extends ActiveRecord
+final class ScheduleMap3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

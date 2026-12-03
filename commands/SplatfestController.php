@@ -27,7 +27,7 @@ use function range;
 use function sprintf;
 use function strtotime;
 
-class SplatfestController extends Controller
+final class SplatfestController extends Controller
 {
     public function actionUpdateAuto(): void
     {

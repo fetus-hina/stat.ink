@@ -28,7 +28,7 @@ use yii\db\IntegrityException;
  * @property User $user
  * @property UserPasskey[] $userPasskeys
  */
-class UserPasskeyUser extends ActiveRecord
+final class UserPasskeyUser extends ActiveRecord
 {
     #[Override]
     public static function tableName()

@@ -16,7 +16,7 @@ use yii\base\Model;
 use function trim;
 use function vsprintf;
 
-class FixAttributesBehavior extends Behavior
+final class FixAttributesBehavior extends Behavior
 {
     // $attributes = [
     //   'attrName' => [

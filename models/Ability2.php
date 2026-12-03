@@ -34,7 +34,7 @@ use const SORT_ASC;
  * @property Brand2[] $weaknessBrands
  * @property Gear2[] $gears
  */
-class Ability2 extends ActiveRecord
+final class Ability2 extends ActiveRecord
 {
     use openapi\Util;
 

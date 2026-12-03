@@ -34,7 +34,7 @@ use yii\db\ExpressionInterface;
  * @property ScheduleMap3[] $scheduleMap3s
  * @property EventSchedule3[] $schedules
  */
-class Map3 extends ActiveRecord
+final class Map3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

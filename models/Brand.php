@@ -32,7 +32,7 @@ use const SORT_ASC;
  * @property Ability|null $strength
  * @property Ability|null $weakness
  */
-class Brand extends ActiveRecord
+final class Brand extends ActiveRecord
 {
     use openapi\Util;
 

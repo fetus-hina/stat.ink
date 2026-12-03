@@ -15,7 +15,7 @@ use app\models\HttpClientHint;
 use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveRecord;
 
-class ClientHintBehavior extends AttributeBehavior
+final class ClientHintBehavior extends AttributeBehavior
 {
     /**
      * @var array<string, string[]>

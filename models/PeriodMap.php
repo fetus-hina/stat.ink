@@ -25,7 +25,7 @@ use yii\db\ActiveRecord;
  * @property Map $map
  * @property Rule $rule
  */
-class PeriodMap extends ActiveRecord
+final class PeriodMap extends ActiveRecord
 {
     public static function findCurrentRegular(): ActiveQuery
     {

@@ -16,7 +16,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function is_scalar;
 
-class Download2Action extends BaseAction
+final class Download2Action extends BaseAction
 {
     private User $user;
 

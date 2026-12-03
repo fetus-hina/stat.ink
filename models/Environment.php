@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  * @property Battle[] $battles
  * @property User[] $users
  */
-class Environment extends ActiveRecord
+final class Environment extends ActiveRecord
 {
     /**
      * @inheritdoc

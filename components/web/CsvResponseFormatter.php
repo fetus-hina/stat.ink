@@ -34,7 +34,7 @@ use function tmpfile;
 
 use const SEEK_SET;
 
-class CsvResponseFormatter extends Component implements ResponseFormatterInterface
+final class CsvResponseFormatter extends Component implements ResponseFormatterInterface
 {
     public const string SEPARATOR_CSV = ',';
     public const string SEPARATOR_TSV = "\t";

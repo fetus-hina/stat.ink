@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m171230_021218_spygadget_id extends Migration
+final class m171230_021218_spygadget_id extends Migration
 {
     public function safeUp()
     {

@@ -40,7 +40,7 @@ use function usort;
  * @property-read string|null $nextMonthUrl
  * @property-read string|null $prevMonthUrl
  */
-class MonthAction extends BaseAction
+final class MonthAction extends BaseAction
 {
     public int $year;
     public int $month;

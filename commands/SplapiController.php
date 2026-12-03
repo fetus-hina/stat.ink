@@ -37,7 +37,7 @@ use function strtotime;
 use function time;
 use function usort;
 
-class SplapiController extends Controller
+final class SplapiController extends Controller
 {
     #[Override]
     public function init(): void

@@ -32,7 +32,7 @@ use const SORT_ASC;
  * @property string|null $color
  * @property string|null $short_name
  */
-class SalmonFailReason2 extends ActiveRecord
+final class SalmonFailReason2 extends ActiveRecord
 {
     use openapi\Util;
 

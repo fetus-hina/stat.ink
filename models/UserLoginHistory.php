@@ -43,7 +43,7 @@ use function sprintf;
  * @property User $user
  * @property HttpUserAgent|null $userAgent
  */
-class UserLoginHistory extends ActiveRecord
+final class UserLoginHistory extends ActiveRecord
 {
     /**
      * The last pseudo ID given in the process, which numbers the histories shown in order

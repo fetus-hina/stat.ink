@@ -45,7 +45,7 @@ use function version_compare;
 
 use const SORT_ASC;
 
-class Battle2FilterWidget extends Widget
+final class Battle2FilterWidget extends Widget
 {
     public string $id = 'filter-form';
     public ?string $route = null;
@@ -64,7 +64,7 @@ class Battle2FilterWidget extends Widget
     public string $action = 'search'; // search or summarize
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         ob_start();
         try {

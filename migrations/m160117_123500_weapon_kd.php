@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160117_123500_weapon_kd extends Migration
+final class m160117_123500_weapon_kd extends Migration
 {
     public function up()
     {

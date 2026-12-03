@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m210316_031242_image_bucket extends Migration
+final class m210316_031242_image_bucket extends Migration
 {
     public function safeUp()
     {

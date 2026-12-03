@@ -34,7 +34,7 @@ use function uasort;
  * @property-read array<string, MapInked> $inkedData
  * @property-read list<WinPctPoint> $wpData
  */
-class UserStatNawabariAction extends BaseAction
+final class UserStatNawabariAction extends BaseAction
 {
     private User $user;
 

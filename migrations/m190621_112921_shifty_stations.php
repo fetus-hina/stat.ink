@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190621_112921_shifty_stations extends Migration
+final class m190621_112921_shifty_stations extends Migration
 {
     public function safeUp()
     {

@@ -20,7 +20,7 @@ use yii\web\ViewAction;
 use function is_string;
 use function preg_match;
 
-class PatchBattleAction extends ViewAction
+final class PatchBattleAction extends ViewAction
 {
     public Battle $battle;
 

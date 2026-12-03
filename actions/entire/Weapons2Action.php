@@ -62,7 +62,7 @@ use const SORT_DESC;
  *   others_pct: int|float|null,
  * }
  */
-class Weapons2Action extends BaseAction
+final class Weapons2Action extends BaseAction
 {
     /**
      * @var Subweapon2[]|null

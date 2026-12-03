@@ -31,7 +31,7 @@ use function vsprintf;
 /**
  * @property-read bool $isDarkTheme
  */
-class Theme extends Component
+final class Theme extends Component
 {
     private ?string $theme = null;
     public string $cookieName = 'theme';

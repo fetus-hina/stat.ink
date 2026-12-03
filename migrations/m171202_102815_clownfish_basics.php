@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m171202_102815_clownfish_basics extends Migration
+final class m171202_102815_clownfish_basics extends Migration
 {
     public function safeUp()
     {

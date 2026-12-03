@@ -10,7 +10,7 @@ namespace app\components\web;
 use Throwable;
 use yii\web\HttpException;
 
-class ServiceUnavailableHttpException extends HttpException
+final class ServiceUnavailableHttpException extends HttpException
 {
     public function __construct($message = null, $code = 0, ?Throwable $previous = null)
     {

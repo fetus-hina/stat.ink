@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  *
  * @property Battle2[] $battles
  */
-class SpecialBattle2 extends ActiveRecord
+final class SpecialBattle2 extends ActiveRecord
 {
     /**
      * @inheritdoc

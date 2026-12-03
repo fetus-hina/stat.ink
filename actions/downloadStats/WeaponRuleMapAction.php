@@ -20,7 +20,7 @@ use function is_string;
 use function ord;
 use function sprintf;
 
-class WeaponRuleMapAction extends BaseAction
+final class WeaponRuleMapAction extends BaseAction
 {
     /**
      * @return array<string, mixed>

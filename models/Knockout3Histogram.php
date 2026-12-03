@@ -27,7 +27,7 @@ use yii\db\ActiveRecord;
  * @property Rule3 $rule
  * @property Season3 $season
  */
-class Knockout3Histogram extends ActiveRecord
+final class Knockout3Histogram extends ActiveRecord
 {
     #[Override]
     public static function tableName()

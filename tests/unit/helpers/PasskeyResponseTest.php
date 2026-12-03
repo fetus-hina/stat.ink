@@ -8,7 +8,7 @@ use Codeception\Test\Unit;
 use app\components\helpers\PasskeyResponse;
 use app\models\RegisterForm;
 
-class PasskeyResponseTest extends Unit
+final class PasskeyResponseTest extends Unit
 {
     public function testFailureHasOnlyTheErrorCode(): void
     {

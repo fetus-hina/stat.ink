@@ -39,13 +39,13 @@ use function vsprintf;
 use const SORT_ASC;
 use const SORT_STRING;
 
-class SalmonFilterWidget extends Widget
+final class SalmonFilterWidget extends Widget
 {
     public User $user;
     public Salmon2FilterForm $filter;
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         $this->view->registerCss(Html::renderCss([
             '#' . $this->id => [

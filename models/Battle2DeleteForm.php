@@ -12,7 +12,7 @@ use Yii;
 use yii\base\Model;
 use yii\web\ServerErrorHttpException;
 
-class Battle2DeleteForm extends Model
+final class Battle2DeleteForm extends Model
 {
     /**
      * @var int|string|null

@@ -43,7 +43,7 @@ use function usort;
 
 use const SORT_ASC;
 
-class Splatoon2InkController extends Controller
+final class Splatoon2InkController extends Controller
 {
     #[Override]
     public $defaultAction = 'update';

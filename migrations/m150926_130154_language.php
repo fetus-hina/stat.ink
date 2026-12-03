@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m150926_130154_language extends Migration
+final class m150926_130154_language extends Migration
 {
     public function up()
     {

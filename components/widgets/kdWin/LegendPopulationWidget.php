@@ -21,12 +21,12 @@ use function floor;
 use function implode;
 use function range;
 
-class LegendPopulationWidget extends Widget
+final class LegendPopulationWidget extends Widget
 {
     public int $numCells = 7;
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         BootstrapAsset::register($this->view);
         EntireKDWinAsset::register($this->view);

@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\StageMigration;
 
-class m171029_122851_map2_area extends Migration
+final class m171029_122851_map2_area extends Migration
 {
     use StageMigration;
 

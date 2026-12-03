@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170807_102118_fix_hero_brush extends Migration
+final class m170807_102118_fix_hero_brush extends Migration
 {
     public function safeUp()
     {

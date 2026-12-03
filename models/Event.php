@@ -18,7 +18,7 @@ use yii\db\ActiveRecord;
  * @property string $name
  * @property string $icon
  */
-class Event extends ActiveRecord
+final class Event extends ActiveRecord
 {
     /**
      * @inheritdoc

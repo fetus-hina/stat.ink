@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m180302_051616_quadhopper_id extends Migration
+final class m180302_051616_quadhopper_id extends Migration
 {
     public function safeUp()
     {

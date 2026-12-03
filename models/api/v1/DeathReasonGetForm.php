@@ -12,7 +12,7 @@ use app\models\DeathReasonType;
 use yii\base\Model;
 use yii\db\ActiveQuery;
 
-class DeathReasonGetForm extends Model
+final class DeathReasonGetForm extends Model
 {
     /** @var mixed */
     public $type;

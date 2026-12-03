@@ -25,7 +25,7 @@ use yii\db\ActiveRecord;
  * @property SplatfestCamp3 $camp
  * @property Splatfest3 $fest
  */
-class SplatfestTeam3 extends ActiveRecord
+final class SplatfestTeam3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

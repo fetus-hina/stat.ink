@@ -29,7 +29,7 @@ use yii\db\ActiveRecord;
  * @property Subweapon2|null $subweapon
  * @property Weapon2|null $weapon
  */
-class DeathReason2 extends ActiveRecord
+final class DeathReason2 extends ActiveRecord
 {
     /**
      * @inheritdoc

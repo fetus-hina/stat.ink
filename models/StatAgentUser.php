@@ -19,7 +19,7 @@ use yii\db\ActiveRecord;
  * @property int $battle_count
  * @property int $user_count
  */
-class StatAgentUser extends ActiveRecord
+final class StatAgentUser extends ActiveRecord
 {
     /**
      * @inheritdoc

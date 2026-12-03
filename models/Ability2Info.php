@@ -32,7 +32,7 @@ use function vsprintf;
  * @property-read bool $isPrimaryOnly
  * @property-read string|null $coefficient
  */
-class Ability2Info extends Model
+final class Ability2Info extends Model
 {
     private const int WEIGHT_LIGHT = 0;
     private const int WEIGHT_MEDIUM = 1;

@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m200220_093050_brexit extends Migration
+final class m200220_093050_brexit extends Migration
 {
     public function safeUp()
     {

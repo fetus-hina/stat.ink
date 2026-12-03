@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m171006_081850_engawa_splatnet extends Migration
+final class m171006_081850_engawa_splatnet extends Migration
 {
     public function safeUp()
     {

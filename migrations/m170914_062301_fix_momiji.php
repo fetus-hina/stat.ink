@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m170914_062301_fix_momiji extends Migration
+final class m170914_062301_fix_momiji extends Migration
 {
     use WeaponMigration;
 

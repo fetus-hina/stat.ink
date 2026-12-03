@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170803_145725_fix_period extends Migration
+final class m170803_145725_fix_period extends Migration
 {
     public function safeUp()
     {

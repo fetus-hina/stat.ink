@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  *
  * @property Battle[] $battles
  */
-class Lobby extends ActiveRecord
+final class Lobby extends ActiveRecord
 {
     /**
      * @inheritdoc

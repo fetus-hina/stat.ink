@@ -8,7 +8,7 @@
 use app\models\SplatoonVersion;
 use yii\db\Migration;
 
-class m160411_135803_weapon_attack extends Migration
+final class m160411_135803_weapon_attack extends Migration
 {
     public function up()
     {

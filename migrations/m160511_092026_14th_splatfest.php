@@ -11,7 +11,7 @@ use yii\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m160511_092026_14th_splatfest extends Migration
+final class m160511_092026_14th_splatfest extends Migration
 {
     public function safeUp()
     {

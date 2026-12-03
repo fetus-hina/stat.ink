@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m170929_121048_campingshelter extends Migration
+final class m170929_121048_campingshelter extends Migration
 {
     use WeaponMigration;
 

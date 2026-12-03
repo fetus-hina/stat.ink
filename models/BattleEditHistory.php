@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  *
  * @property Battle $battle
  */
-class BattleEditHistory extends ActiveRecord
+final class BattleEditHistory extends ActiveRecord
 {
     /**
      * @inheritdoc

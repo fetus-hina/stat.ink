@@ -24,7 +24,7 @@ use yii\bootstrap\Html;
 use function implode;
 use function sprintf;
 
-class SalmonItem2Widget extends Widget
+final class SalmonItem2Widget extends Widget
 {
     public User $user;
     public Salmon2 $model;
@@ -45,7 +45,7 @@ class SalmonItem2Widget extends Widget
     }
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         return Html::tag(
             'tr',

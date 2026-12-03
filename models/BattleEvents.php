@@ -26,7 +26,7 @@ use const FORCE_GZIP;
  * @property int $id
  * @property string $events
  */
-class BattleEvents extends ActiveRecord
+final class BattleEvents extends ActiveRecord
 {
     #[Override]
     public function init(): void

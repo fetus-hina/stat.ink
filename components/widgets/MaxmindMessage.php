@@ -17,7 +17,7 @@ use yii\helpers\Html;
 use function is_string;
 use function vsprintf;
 
-class MaxmindMessage extends Widget
+final class MaxmindMessage extends Widget
 {
     /**
      * @var array<string, mixed>
@@ -28,7 +28,7 @@ class MaxmindMessage extends Widget
     ];
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         $opt = $this->options;
         $tag = ArrayHelper::remove($opt, 'tag', 'div');

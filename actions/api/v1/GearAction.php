@@ -15,7 +15,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_map;
 
-class GearAction extends BaseAction
+final class GearAction extends BaseAction
 {
     /**
      * @return array<mixed>

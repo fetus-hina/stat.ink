@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property SalmonMap3 $stage
  * @property User $user
  */
-class UserBadge3EggsecutiveReached extends ActiveRecord
+final class UserBadge3EggsecutiveReached extends ActiveRecord
 {
     #[Override]
     public static function tableName()

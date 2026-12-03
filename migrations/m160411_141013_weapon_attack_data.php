@@ -9,7 +9,7 @@ use app\models\SplatoonVersion;
 use app\models\Weapon;
 use yii\db\Migration;
 
-class m160411_141013_weapon_attack_data extends Migration
+final class m160411_141013_weapon_attack_data extends Migration
 {
     public function safeUp()
     {

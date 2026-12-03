@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  *
  * @property UserPasswordRecoveryKey[] $userPasswordRecoveryKeys
  */
-class UserPasswordRecoveryKeyRevokeReason extends ActiveRecord
+final class UserPasswordRecoveryKeyRevokeReason extends ActiveRecord
 {
     public const int REASON_USER_REQUEST = 1;
     public const int REASON_PASSWORD_CHANGED = 2;

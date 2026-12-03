@@ -25,7 +25,7 @@ use function version_compare;
 
 use const SORT_DESC;
 
-class EntireWeapon2Form extends Model
+final class EntireWeapon2Form extends Model
 {
     /**
      * @var array<string, string>|null

@@ -13,7 +13,7 @@ use Override;
 use Yii;
 use yii\web\AssetBundle;
 
-class Spl2WeaponAsset extends AssetBundle
+final class Spl2WeaponAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/weapons/spl2';

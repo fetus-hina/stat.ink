@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use yii\db\Expression;
 
-class m171104_130148_ability2_splatnet extends Migration
+final class m171104_130148_ability2_splatnet extends Migration
 {
     public function up()
     {

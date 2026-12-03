@@ -10,7 +10,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class BootstrapToggleAsset extends AssetBundle
+final class BootstrapToggleAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@node/bootstrap-toggle';

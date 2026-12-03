@@ -13,7 +13,7 @@ use function array_filter;
 use function in_array;
 use function range;
 
-class Blackout
+final class Blackout
 {
     /**
      * @return array<int, int>

@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  * @property User $user
  * @property Weapon2 $weapon
  */
-class UserWeapon2 extends ActiveRecord
+final class UserWeapon2 extends ActiveRecord
 {
     #[Override]
     public static function find(): UserWeapon2Query

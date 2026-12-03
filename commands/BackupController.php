@@ -35,7 +35,7 @@ use function stream_get_contents;
 use function time;
 use function unlink;
 
-class BackupController extends Controller
+final class BackupController extends Controller
 {
     public const int KEEP_ENTRIES = 7;
 

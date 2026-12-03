@@ -11,7 +11,7 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m190621_194311_update_old_splatfest_shifty extends Migration
+final class m190621_194311_update_old_splatfest_shifty extends Migration
 {
     public function safeUp()
     {

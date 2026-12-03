@@ -18,7 +18,7 @@ use yii\validators\Validator;
 
 use function substr;
 
-class WeaponKeyValidator extends Validator
+final class WeaponKeyValidator extends Validator
 {
     public const string PREFIX_WEAPON_GROUP = '@';
     public const string PREFIX_MAIN_WEAPON = '~';

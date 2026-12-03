@@ -16,7 +16,7 @@ use yii\db\ActiveRecord;
  * @property string $splatnet_id
  * @property string|null $note
  */
-class ForceBlackout2 extends ActiveRecord
+final class ForceBlackout2 extends ActiveRecord
 {
     /**
      * @inheritdoc

@@ -23,7 +23,7 @@ use function trim;
 
 use const FILTER_VALIDATE_INT;
 
-class SplatnetNumberBehavior extends Behavior
+final class SplatnetNumberBehavior extends Behavior
 {
     public string $trigger = Model::EVENT_BEFORE_VALIDATE;
 

@@ -37,7 +37,7 @@ use yii\db\ExpressionInterface;
  *
  * @property UserPasskeyUser $user
  */
-class UserPasskey extends ActiveRecord
+final class UserPasskey extends ActiveRecord
 {
     #[Override]
     public static function tableName()

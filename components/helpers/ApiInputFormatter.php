@@ -19,7 +19,7 @@ use function trim;
 
 use const FILTER_VALIDATE_INT;
 
-class ApiInputFormatter extends Component
+final class ApiInputFormatter extends Component
 {
     public function asString(mixed $value): ?string
     {

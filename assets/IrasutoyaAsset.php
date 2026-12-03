@@ -13,7 +13,7 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\AssetBundle;
 
-class IrasutoyaAsset extends AssetBundle
+final class IrasutoyaAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/irasutoya';

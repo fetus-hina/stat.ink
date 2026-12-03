@@ -37,7 +37,7 @@ use yii\db\ExpressionInterface;
  * @property Special3[] $specials
  * @property Weapon3[] $weapons
  */
-class EventSchedule3 extends ActiveRecord
+final class EventSchedule3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

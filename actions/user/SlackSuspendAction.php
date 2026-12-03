@@ -15,7 +15,7 @@ use app\models\SlackSuspendForm;
 use yii\web\BadRequestHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class SlackSuspendAction extends BaseAction
+final class SlackSuspendAction extends BaseAction
 {
     /**
      * @return array<string, mixed>

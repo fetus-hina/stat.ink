@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  *
  * @property SalmonPlayer2 $player
  */
-class SalmonPlayerSpecialUse2 extends ActiveRecord
+final class SalmonPlayerSpecialUse2 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

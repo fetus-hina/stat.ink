@@ -23,7 +23,7 @@ use yii\db\ActiveRecord;
  *
  * @property Rank3[] $rank3s
  */
-class RankGroup3 extends ActiveRecord
+final class RankGroup3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

@@ -13,7 +13,7 @@ use Override;
 use Yii;
 use yii\web\AssetBundle;
 
-class Spl2AbilityAsset extends AssetBundle
+final class Spl2AbilityAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/abilities/spl2';

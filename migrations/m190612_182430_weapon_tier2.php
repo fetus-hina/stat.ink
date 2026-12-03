@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190612_182430_weapon_tier2 extends Migration
+final class m190612_182430_weapon_tier2 extends Migration
 {
     public function safeUp()
     {

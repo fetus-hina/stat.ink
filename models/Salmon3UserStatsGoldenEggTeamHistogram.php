@@ -24,7 +24,7 @@ use yii\db\ActiveRecord;
  * @property SalmonMap3 $map
  * @property User $user
  */
-class Salmon3UserStatsGoldenEggTeamHistogram extends ActiveRecord
+final class Salmon3UserStatsGoldenEggTeamHistogram extends ActiveRecord
 {
     #[Override]
     public static function tableName()

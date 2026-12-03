@@ -22,7 +22,7 @@ use function tmpfile;
 use const JSON_UNESCAPED_SLASHES;
 use const SEEK_SET;
 
-class IkalogJsonResponseFormatter extends Component implements ResponseFormatterInterface
+final class IkalogJsonResponseFormatter extends Component implements ResponseFormatterInterface
 {
     #[Override]
     public function format($response): void

@@ -7,6 +7,6 @@
 
 namespace app\components\web;
 
-class Response extends \yii\web\Response
+final class Response extends \yii\web\Response
 {
 }

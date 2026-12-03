@@ -19,7 +19,7 @@ use yii\db\ActiveRecord;
  *
  * @property Language[] $languages
  */
-class SupportLevel extends ActiveRecord
+final class SupportLevel extends ActiveRecord
 {
     public const int FULL = 1;
     public const int ALMOST = 2;

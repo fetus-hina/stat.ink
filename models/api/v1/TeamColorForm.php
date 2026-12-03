@@ -18,7 +18,7 @@ use function array_is_list;
 use function count;
 use function is_array;
 
-class TeamColorForm extends Model
+final class TeamColorForm extends Model
 {
     /** @var mixed */
     public $hue;

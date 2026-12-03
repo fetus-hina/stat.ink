@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m180403_125022_salmon_map extends Migration
+final class m180403_125022_salmon_map extends Migration
 {
     public function up()
     {

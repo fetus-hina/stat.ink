@@ -22,7 +22,7 @@ use yii\db\ActiveRecord;
  * @property Salmon3 $salmon
  * @property AgentVariable3 $variable
  */
-class SalmonAgentVariable3 extends ActiveRecord
+final class SalmonAgentVariable3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

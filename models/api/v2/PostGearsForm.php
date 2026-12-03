@@ -12,7 +12,7 @@ use yii\base\Model;
 
 use function is_array;
 
-class PostGearsForm extends Model
+final class PostGearsForm extends Model
 {
     /**
      * @var PostHeadgearForm|mixed

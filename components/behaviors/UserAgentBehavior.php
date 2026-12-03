@@ -14,7 +14,7 @@ use app\models\HttpUserAgent;
 use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveRecord;
 
-class UserAgentBehavior extends AttributeBehavior
+final class UserAgentBehavior extends AttributeBehavior
 {
     /**
      * @var array<string, string[]>

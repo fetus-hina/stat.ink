@@ -12,7 +12,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class ChartJsAsset extends AssetBundle
+final class ChartJsAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@npm/chart.js/dist';

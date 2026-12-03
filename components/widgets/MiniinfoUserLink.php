@@ -21,7 +21,7 @@ use function implode;
 use function sprintf;
 use function trim;
 
-class MiniinfoUserLink extends Widget
+final class MiniinfoUserLink extends Widget
 {
     public User $user;
 

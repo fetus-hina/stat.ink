@@ -23,7 +23,7 @@ use function implode;
 use function sprintf;
 use function usort;
 
-class UserStatByWeaponAction extends BaseAction
+final class UserStatByWeaponAction extends BaseAction
 {
     use UserStatFilterTrait;
 

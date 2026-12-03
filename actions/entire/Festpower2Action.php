@@ -27,7 +27,7 @@ use function vsprintf;
 
 use const SORT_ASC;
 
-class Festpower2Action extends ViewAction
+final class Festpower2Action extends ViewAction
 {
     public const string MISTAKE_BEGIN = '2018-05-19T04:00:00+00:00';
     public const string MISTAKE_END = '2018-05-20T14:00:00+00:00';

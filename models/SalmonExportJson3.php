@@ -25,7 +25,7 @@ use yii\db\ExpressionInterface;
  * @property Salmon3 $lastBattle
  * @property User $user
  */
-class SalmonExportJson3 extends ActiveRecord
+final class SalmonExportJson3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

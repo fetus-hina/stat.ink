@@ -8,7 +8,7 @@
 use app\models\DeathReasonType;
 use yii\db\Migration;
 
-class m151007_123045_death_reason extends Migration
+final class m151007_123045_death_reason extends Migration
 {
     public function up()
     {

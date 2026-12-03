@@ -28,10 +28,10 @@ use function vsprintf;
 
 use const FILTER_VALIDATE_INT;
 
-class MaintenanceInfo extends Widget
+final class MaintenanceInfo extends Widget
 {
     #[Override]
-    public function run()
+    public function run(): string
     {
         $model = MaintenanceSchedule::find()
             ->enabled()

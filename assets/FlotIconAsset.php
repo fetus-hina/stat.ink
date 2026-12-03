@@ -10,7 +10,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class FlotIconAsset extends AssetBundle
+final class FlotIconAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/flot-graph-icon';

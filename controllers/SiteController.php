@@ -34,7 +34,7 @@ use yii\web\YiiAsset;
 use function defined;
 use function implode;
 
-class SiteController extends Controller
+final class SiteController extends Controller
 {
     #[Override]
     public function behaviors()

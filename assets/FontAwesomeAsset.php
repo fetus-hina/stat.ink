@@ -12,7 +12,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class FontAwesomeAsset extends AssetBundle
+final class FontAwesomeAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@node/@fortawesome/fontawesome-free';

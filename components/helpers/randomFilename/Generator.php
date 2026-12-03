@@ -21,7 +21,7 @@ use function substr;
 use function trim;
 use function vsprintf;
 
-class Generator
+final class Generator
 {
     public static function generate(string $ext, int $level): string
     {

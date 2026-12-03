@@ -10,7 +10,7 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m180616_103147_octo_gears extends Migration
+final class m180616_103147_octo_gears extends Migration
 {
     use GearMigration;
 

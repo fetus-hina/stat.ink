@@ -14,7 +14,7 @@ use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
 use yii\base\Model;
 
-class RegisterForm extends Model
+final class RegisterForm extends Model
 {
     /**
      * Registration without password; the user signs in with the passkey created at the same time

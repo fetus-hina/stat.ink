@@ -19,7 +19,7 @@ use app\models\Salmon2;
 use app\models\Salmon3;
 use yii\db\Transaction;
 
-class LatestBattlesAction extends BaseLatestBattlesAction
+final class LatestBattlesAction extends BaseLatestBattlesAction
 {
     private const int BATTLE_LIMIT = 100;
 

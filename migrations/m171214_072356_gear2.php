@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use yii\db\Expression;
 
-class m171214_072356_gear2 extends Migration
+final class m171214_072356_gear2 extends Migration
 {
     public function safeUp()
     {

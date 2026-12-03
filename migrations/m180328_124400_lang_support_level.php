@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m180328_124400_lang_support_level extends Migration
+final class m180328_124400_lang_support_level extends Migration
 {
     public function up()
     {

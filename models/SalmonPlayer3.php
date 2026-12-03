@@ -40,7 +40,7 @@ use yii\db\ActiveRecord;
  * @property SplashtagTitle3|null $splashtagTitle
  * @property SalmonUniform3|null $uniform
  */
-class SalmonPlayer3 extends ActiveRecord
+final class SalmonPlayer3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

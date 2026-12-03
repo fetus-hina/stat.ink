@@ -45,7 +45,7 @@ use function strtolower;
 
 use const SORT_ASC;
 
-class Player extends Model
+final class Player extends Model
 {
     use OpenAPIUtil;
 

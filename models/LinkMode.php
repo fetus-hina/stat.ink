@@ -21,7 +21,7 @@ use yii\db\ActiveRecord;
  *
  * @property User[] $users
  */
-class LinkMode extends ActiveRecord
+final class LinkMode extends ActiveRecord
 {
     /**
      * @inheritdoc

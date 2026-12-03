@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181109_112822_salmon_fail_badge extends Migration
+final class m181109_112822_salmon_fail_badge extends Migration
 {
     public function up()
     {

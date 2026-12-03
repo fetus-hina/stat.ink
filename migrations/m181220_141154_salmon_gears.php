@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m181220_141154_salmon_gears extends Migration
+final class m181220_141154_salmon_gears extends Migration
 {
     use GearMigration;
 

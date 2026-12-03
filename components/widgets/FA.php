@@ -20,7 +20,7 @@ use yii\helpers\Html;
 use function array_filter;
 use function sprintf;
 
-class FA extends Widget implements Stringable
+final class FA extends Widget implements Stringable
 {
     public string $tag = 'span';
     public bool $isFW = false;

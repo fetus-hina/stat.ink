@@ -16,7 +16,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function time;
 
-class LanguageAction extends BaseAction
+final class LanguageAction extends BaseAction
 {
     private ?string $previousLanguage = null;
 

@@ -9,7 +9,7 @@ namespace app\models\api\v1;
 
 use Override;
 
-class PostHeadgearForm extends BaseGearForm
+final class PostHeadgearForm extends BaseGearForm
 {
     #[Override]
     public function getType(): string

@@ -39,7 +39,7 @@ use const SORT_DESC;
  * @property-read list<stdClass> $recentWPData
  * @property-read UserRankStat|null $userRankStat
  */
-class UserStatGachiAction extends BaseAction
+final class UserStatGachiAction extends BaseAction
 {
     private User $user;
 

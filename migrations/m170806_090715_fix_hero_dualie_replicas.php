@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170806_090715_fix_hero_dualie_replicas extends Migration
+final class m170806_090715_fix_hero_dualie_replicas extends Migration
 {
     public function safeUp()
     {

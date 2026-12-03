@@ -17,7 +17,7 @@ use jp3cki\yii2\flot\FlotTimeAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class EntireWeaponsAsset extends AssetBundle
+final class EntireWeaponsAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

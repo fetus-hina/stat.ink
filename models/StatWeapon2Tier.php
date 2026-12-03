@@ -51,7 +51,7 @@ use function vsprintf;
  * @property SplatoonVersionGroup2 $versionGroup
  * @property Weapon2 $weapon
  */
-class StatWeapon2Tier extends ActiveRecord
+final class StatWeapon2Tier extends ActiveRecord
 {
     public const int PLAYERS_COUNT_THRESHOLD = 50;
 

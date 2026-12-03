@@ -30,7 +30,7 @@ use const SORT_ASC;
  * @property SalmonSchedule2[] $schedules
  * @property string $short_name
  */
-class SalmonMap2 extends ActiveRecord
+final class SalmonMap2 extends ActiveRecord
 {
     use openapi\Util;
 

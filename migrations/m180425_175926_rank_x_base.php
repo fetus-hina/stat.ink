@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m180425_175926_rank_x_base extends Migration
+final class m180425_175926_rank_x_base extends Migration
 {
     public function safeUp()
     {

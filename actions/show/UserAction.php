@@ -23,7 +23,7 @@ use function array_merge;
 use function str_contains;
 use function time;
 
-class UserAction extends BaseAction
+final class UserAction extends BaseAction
 {
     #[Override]
     public function run(): ?string

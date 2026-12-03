@@ -29,7 +29,7 @@ use function sprintf;
 use function strcmp;
 use function usort;
 
-class UserStatReportAction extends BaseAction
+final class UserStatReportAction extends BaseAction
 {
     private User $user;
 

@@ -33,7 +33,7 @@ use yii\db\ActiveRecord;
  * @property Special3[] $specials
  * @property SalmonWaterLevel2|null $tide
  */
-class SalmonWave3 extends ActiveRecord
+final class SalmonWave3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

@@ -15,7 +15,7 @@ use function in_array;
 use function preg_match;
 use function strtotime;
 
-class IkalogVersion
+final class IkalogVersion
 {
     public const string V2_7_0_MINIMUM_REVISION = '16bb777';
     public const string V2_8_0_MINIMUM_REVISION = '579408a';

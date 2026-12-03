@@ -62,7 +62,7 @@ use yii\db\ExpressionInterface;
  * @property Weapon3[] $weapon3s
  * @property XMatchingGroupWeapon3[] $xMatchingGroupWeapon3s
  */
-class Weapon3 extends ActiveRecord
+final class Weapon3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

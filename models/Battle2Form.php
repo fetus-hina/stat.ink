@@ -25,7 +25,7 @@ use function preg_replace;
 use function sprintf;
 use function trim;
 
-class Battle2Form extends Model
+final class Battle2Form extends Model
 {
     /**
      * @var int|string|null

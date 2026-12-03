@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m210123_012406_stat_salmon2_clear_rate extends Migration
+final class m210123_012406_stat_salmon2_clear_rate extends Migration
 {
     public function safeUp()
     {

@@ -19,7 +19,7 @@ use function array_merge;
 use function preg_replace;
 use function sprintf;
 
-class OsIconWidget extends BaseUAIconWidget
+final class OsIconWidget extends BaseUAIconWidget
 {
     /**
      * @param array<string, mixed> $options

@@ -18,7 +18,7 @@ use function filter_var;
 
 use const FILTER_VALIDATE_INT;
 
-class ViewAction extends \yii\web\ViewAction
+final class ViewAction extends \yii\web\ViewAction
 {
     #[Override]
     public function init(): void

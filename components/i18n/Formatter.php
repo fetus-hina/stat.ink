@@ -35,7 +35,7 @@ use function strtoupper;
 use function substr;
 use function vsprintf;
 
-class Formatter extends \yii\i18n\Formatter
+final class Formatter extends \yii\i18n\Formatter
 {
     public function asHtmlDatetime(mixed $value, ?string $format = null): string
     {
@@ -77,7 +77,7 @@ class Formatter extends \yii\i18n\Formatter
         );
     }
 
-    public function asTimestampColumn(mixed $value, bool $withReltime = true): ?string
+    public function asTimestampColumn(mixed $value, bool $withReltime = true): string
     {
         return TimestampColumnWidget::widget([
             'value' => $value,

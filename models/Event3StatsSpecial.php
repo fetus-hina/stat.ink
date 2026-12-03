@@ -73,7 +73,7 @@ use yii\db\ActiveRecord;
  * @property EventSchedule3 $schedule
  * @property Special3 $special
  */
-class Event3StatsSpecial extends ActiveRecord
+final class Event3StatsSpecial extends ActiveRecord
 {
     #[Override]
     public static function tableName()

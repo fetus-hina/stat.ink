@@ -10,7 +10,7 @@ use app\models\Charset;
 use app\models\Language;
 use yii\helpers\ArrayHelper;
 
-class m171125_144954_lang extends Migration
+final class m171125_144954_lang extends Migration
 {
     public function safeUp()
     {

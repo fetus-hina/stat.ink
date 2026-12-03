@@ -15,7 +15,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_map;
 
-class DeathReasonAction extends BaseAction
+final class DeathReasonAction extends BaseAction
 {
     /**
      * @return array<mixed>

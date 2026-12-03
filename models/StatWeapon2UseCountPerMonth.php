@@ -46,7 +46,7 @@ use yii\db\ActiveRecord;
  * @property Weapon2 $weapon
  * @property Map2 $map
  */
-class StatWeapon2UseCountPerMonth extends ActiveRecord
+final class StatWeapon2UseCountPerMonth extends ActiveRecord
 {
     /**
      * @inheritdoc

@@ -29,7 +29,7 @@ use const SORT_ASC;
  * @property Battle2[] $battles
  * @property BattlePlayer2[] $battlePlayers
  */
-class Species2 extends ActiveRecord
+final class Species2 extends ActiveRecord
 {
     use openapi\Util;
 

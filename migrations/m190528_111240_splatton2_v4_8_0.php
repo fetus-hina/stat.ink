@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use app\components\db\VersionMigration;
 
-class m190528_111240_splatton2_v4_8_0 extends Migration
+final class m190528_111240_splatton2_v4_8_0 extends Migration
 {
     use VersionMigration;
 

@@ -17,7 +17,7 @@ use function var_export;
 use const INF;
 use const NAN;
 
-class TypeHelperTest extends Unit
+final class TypeHelperTest extends Unit
 {
     public function testStringFromString(): void
     {

@@ -20,7 +20,7 @@ use app\actions\api\v1\WeaponTrendsAction;
 use app\components\web\Controller;
 use yii\filters\VerbFilter;
 
-class ApiV1Controller extends Controller
+final class ApiV1Controller extends Controller
 {
     #[Override]
     public $enableCsrfValidation = false;

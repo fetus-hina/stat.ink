@@ -24,7 +24,7 @@ use yii\db\ActiveRecord;
  * @property Rule $rule
  * @property Weapon $weapon
  */
-class StatWeaponKillDeath extends ActiveRecord
+final class StatWeaponKillDeath extends ActiveRecord
 {
     /**
      * @inheritdoc

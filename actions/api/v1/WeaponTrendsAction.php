@@ -17,7 +17,7 @@ use yii\web\ViewAction as BaseAction;
 use function implode;
 use function ini_set;
 
-class WeaponTrendsAction extends BaseAction
+final class WeaponTrendsAction extends BaseAction
 {
     #[Override]
     public function init(): void

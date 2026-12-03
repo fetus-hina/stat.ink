@@ -24,7 +24,7 @@ use yii\db\ActiveRecord;
  * @property Battle3[] $battles
  * @property MedalCanonical3|null $canonical
  */
-class Medal3 extends ActiveRecord
+final class Medal3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

@@ -8,7 +8,7 @@
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m180608_184513_swc_logo_tee extends Migration
+final class m180608_184513_swc_logo_tee extends Migration
 {
     use GearMigration;
 

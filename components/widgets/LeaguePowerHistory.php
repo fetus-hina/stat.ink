@@ -33,7 +33,7 @@ use const FILTER_VALIDATE_FLOAT;
 use const SORT_ASC;
 use const SORT_DESC;
 
-class LeaguePowerHistory extends Widget
+final class LeaguePowerHistory extends Widget
 {
     public User $user;
     public Battle2 $current;

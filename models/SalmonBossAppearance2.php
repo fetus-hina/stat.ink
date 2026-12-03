@@ -25,7 +25,7 @@ use yii\db\ActiveRecord;
  * @property Salmon2 $salmon
  * @property SalmonBoss2 $boss
  */
-class SalmonBossAppearance2 extends ActiveRecord
+final class SalmonBossAppearance2 extends ActiveRecord
 {
     use openapi\Util;
 

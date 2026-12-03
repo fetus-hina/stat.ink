@@ -25,7 +25,7 @@ use yii\db\ActiveRecord;
  * @property Salmon3[] $salmon
  * @property SalmonAgentVariable3[] $salmonAgentVariable3s
  */
-class AgentVariable3 extends ActiveRecord
+final class AgentVariable3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

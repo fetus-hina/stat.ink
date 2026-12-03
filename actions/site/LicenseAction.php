@@ -34,7 +34,7 @@ use function substr;
 use function trim;
 use function usort;
 
-class LicenseAction extends SimpleAction
+final class LicenseAction extends SimpleAction
 {
     #[Override]
     public string|false $view = 'license';

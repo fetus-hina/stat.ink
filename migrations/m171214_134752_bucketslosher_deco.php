@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m171214_134752_bucketslosher_deco extends Migration
+final class m171214_134752_bucketslosher_deco extends Migration
 {
     use WeaponMigration;
 

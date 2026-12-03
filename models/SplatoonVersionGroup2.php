@@ -27,7 +27,7 @@ use const SORT_DESC;
  *
  * @property SplatoonVersion2[] $versions
  */
-class SplatoonVersionGroup2 extends ActiveRecord
+final class SplatoonVersionGroup2 extends ActiveRecord
 {
     /**
      * @inheritdoc

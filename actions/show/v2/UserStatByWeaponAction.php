@@ -25,7 +25,7 @@ use function sprintf;
 
 use const SORT_DESC;
 
-class UserStatByWeaponAction extends ViewAction
+final class UserStatByWeaponAction extends ViewAction
 {
     #[Override]
     public function run(): string

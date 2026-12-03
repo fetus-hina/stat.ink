@@ -31,7 +31,7 @@ use yii\db\ActiveRecord;
  * @property Rank|null $rank
  * @property Weapon|null $weapon
  */
-class BattlePlayer extends ActiveRecord
+final class BattlePlayer extends ActiveRecord
 {
     #[Override]
     public static function find()

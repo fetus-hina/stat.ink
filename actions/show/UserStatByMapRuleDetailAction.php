@@ -28,7 +28,7 @@ use function implode;
 use function sprintf;
 use function uasort;
 
-class UserStatByMapRuleDetailAction extends BaseAction
+final class UserStatByMapRuleDetailAction extends BaseAction
 {
     use UserStatFilterTrait;
 

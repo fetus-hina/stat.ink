@@ -10,7 +10,7 @@ use yii\db\Expression as DbExpr;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m171219_110233_fest_theme_table extends Migration
+final class m171219_110233_fest_theme_table extends Migration
 {
     public function up()
     {

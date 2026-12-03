@@ -20,7 +20,7 @@ use yii\db\ActiveRecord;
  *
  * @property IkalogVersion|null $revision
  */
-class WinikalogVersion extends ActiveRecord
+final class WinikalogVersion extends ActiveRecord
 {
     /**
      * @inheritdoc

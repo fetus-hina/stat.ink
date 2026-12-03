@@ -13,7 +13,7 @@ use app\actions\downloadStats\WeaponRuleMapAction;
 use app\components\web\Controller;
 use yii\filters\VerbFilter;
 
-class DownloadStatsController extends Controller
+final class DownloadStatsController extends Controller
 {
     #[Override]
     public $layout = 'main';

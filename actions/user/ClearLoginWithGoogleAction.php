@@ -14,7 +14,7 @@ use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class ClearLoginWithGoogleAction extends BaseAction
+final class ClearLoginWithGoogleAction extends BaseAction
 {
     #[Override]
     public function run(): Response

@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190723_142850_update_stage extends Migration
+final class m190723_142850_update_stage extends Migration
 {
     public function safeUp()
     {

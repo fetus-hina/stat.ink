@@ -52,7 +52,7 @@ use function vsprintf;
 
 use const SORT_ASC;
 
-class V2 extends Base
+final class V2 extends Base
 {
     use OpenApiUtil;
 

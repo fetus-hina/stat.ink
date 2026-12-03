@@ -12,7 +12,7 @@ use yii\db\Expression;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m190622_180334_shifty_map2 extends Migration
+final class m190622_180334_shifty_map2 extends Migration
 {
     public function safeUp()
     {

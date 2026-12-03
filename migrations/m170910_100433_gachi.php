@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170910_100433_gachi extends Migration
+final class m170910_100433_gachi extends Migration
 {
     public function up()
     {

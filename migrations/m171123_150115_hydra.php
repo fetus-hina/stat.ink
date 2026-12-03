@@ -8,7 +8,7 @@
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m171123_150115_hydra extends Migration
+final class m171123_150115_hydra extends Migration
 {
     use WeaponMigration;
 

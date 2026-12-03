@@ -23,7 +23,7 @@ use function array_filter;
 use function min;
 use function trim;
 
-class KDWin2Action extends ViewAction
+final class KDWin2Action extends ViewAction
 {
     public const int KD_LIMIT = 16;
 

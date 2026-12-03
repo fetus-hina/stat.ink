@@ -25,7 +25,7 @@ use const SORT_ASC;
 /**
  * @property-read list<array{at: int|false, alpha: int, bravo: int}> $results
  */
-class ViewAction extends BaseAction
+final class ViewAction extends BaseAction
 {
     public ?Splatfest $fest = null;
     public ?SplatfestTeam $alpha = null;

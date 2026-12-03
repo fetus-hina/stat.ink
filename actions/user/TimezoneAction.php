@@ -16,7 +16,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function time;
 
-class TimezoneAction extends BaseAction
+final class TimezoneAction extends BaseAction
 {
     private ?string $previousTimezone = null;
 

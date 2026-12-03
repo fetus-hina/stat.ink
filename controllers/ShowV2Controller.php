@@ -25,7 +25,7 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\filters\VerbFilter;
 
-class ShowV2Controller extends Controller
+final class ShowV2Controller extends Controller
 {
     #[Override]
     public $layout = 'main';

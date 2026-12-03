@@ -7,7 +7,7 @@ namespace tests\helpers;
 use Codeception\Test\Unit;
 use app\components\helpers\Battle;
 
-class BattleRangeTest extends Unit
+final class BattleRangeTest extends Unit
 {
     public function testRowIsConvertedToTypedRange(): void
     {

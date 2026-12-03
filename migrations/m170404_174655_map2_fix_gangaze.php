@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m170404_174655_map2_fix_gangaze extends Migration
+final class m170404_174655_map2_fix_gangaze extends Migration
 {
     public function safeUp()
     {

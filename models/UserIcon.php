@@ -49,7 +49,7 @@ use const PNG_ALL_FILTERS;
  *
  * @property User $user
  */
-class UserIcon extends ActiveRecord
+final class UserIcon extends ActiveRecord
 {
     public const int ICON_WIDTH = 500;
     public const int ICON_HEIGHT = 500;

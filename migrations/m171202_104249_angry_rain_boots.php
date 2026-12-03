@@ -8,7 +8,7 @@
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m171202_104249_angry_rain_boots extends Migration
+final class m171202_104249_angry_rain_boots extends Migration
 {
     use GearMigration;
 

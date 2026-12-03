@@ -50,7 +50,7 @@ use yii\db\ActiveRecord;
  * @property SplashtagTitle3|null $splashtagTitle
  * @property Weapon3|null $weapon
  */
-class BattlePlayer3 extends ActiveRecord
+final class BattlePlayer3 extends ActiveRecord
 {
     #[Override]
     public static function tableName()

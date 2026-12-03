@@ -22,7 +22,7 @@ use function str_starts_with;
 use function tempnam;
 use function unlink;
 
-class Differ
+final class Differ
 {
     public static function diff(
         string $before,

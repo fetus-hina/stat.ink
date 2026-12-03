@@ -18,7 +18,7 @@ use function preg_last_error_msg;
 use function preg_replace;
 use function trim;
 
-class BattleForm extends Model
+final class BattleForm extends Model
 {
     /**
      * @var int|string|null

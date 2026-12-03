@@ -7,7 +7,7 @@
 
 use app\components\db\Migration;
 
-class m171015_165205_timezone_group extends Migration
+final class m171015_165205_timezone_group extends Migration
 {
     public function up()
     {

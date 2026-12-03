@@ -27,7 +27,7 @@ use function time;
 use const SORT_ASC;
 use const SORT_DESC;
 
-class Battle
+final class Battle
 {
     public static function calcPeriod(int $unixTime): int
     {

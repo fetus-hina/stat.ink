@@ -7,7 +7,7 @@
 
 use yii\db\Migration;
 
-class m160817_073650_nawabari_bonus extends Migration
+final class m160817_073650_nawabari_bonus extends Migration
 {
     public function up()
     {

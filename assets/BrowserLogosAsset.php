@@ -10,7 +10,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class BrowserLogosAsset extends AssetBundle
+final class BrowserLogosAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/browser-logos/logos';

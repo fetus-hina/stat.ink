@@ -26,7 +26,7 @@ use function substr;
 
 use const SORT_ASC;
 
-class UserStatByMapRuleAction extends BaseAction
+final class UserStatByMapRuleAction extends BaseAction
 {
     #[Override]
     public function run(): string

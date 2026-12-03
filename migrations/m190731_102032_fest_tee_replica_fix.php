@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m190731_102032_fest_tee_replica_fix extends Migration
+final class m190731_102032_fest_tee_replica_fix extends Migration
 {
     use GearMigration;
 

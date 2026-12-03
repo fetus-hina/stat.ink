@@ -8,7 +8,7 @@
 use app\models\Lobby;
 use yii\db\Migration;
 
-class m151010_131258_ikalog_workaround2 extends Migration
+final class m151010_131258_ikalog_workaround2 extends Migration
 {
     public function safeUp()
     {

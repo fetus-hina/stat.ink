@@ -22,7 +22,7 @@ use function file_exists;
 use function unlink;
 use function vsprintf;
 
-class ImageOptimizeJob extends BaseObject implements JobInterface
+final class ImageOptimizeJob extends BaseObject implements JobInterface
 {
     use JobPriority;
 

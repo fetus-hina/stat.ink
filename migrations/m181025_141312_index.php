@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181025_141312_index extends Migration
+final class m181025_141312_index extends Migration
 {
     public function up()
     {

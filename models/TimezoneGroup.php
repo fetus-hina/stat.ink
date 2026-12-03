@@ -22,7 +22,7 @@ use const SORT_ASC;
  *
  * @property Timezone[] $timezones
  */
-class TimezoneGroup extends ActiveRecord
+final class TimezoneGroup extends ActiveRecord
 {
     #[Override]
     public static function find()
