@@ -68,8 +68,8 @@ return [
     if ($schedule->is_eggstra_work) {
       $eggstraStats = UserStatEggstraWork3::find()
         ->andWhere([
-           'user_id' => $model->user_id,
-           'schedule_id' => $schedule->id,
+          'user_id' => $model->user_id,
+          'schedule_id' => $schedule->id,
         ])
         ->limit(1)
         ->one();
@@ -88,8 +88,8 @@ return [
     if ($schedule->big_map_id) {
       $bigrunStats = UserStatBigrun3::find()
         ->andWhere([
-           'user_id' => $model->user_id,
-           'schedule_id' => $schedule->id,
+          'user_id' => $model->user_id,
+          'schedule_id' => $schedule->id,
         ])
         ->limit(1)
         ->one();

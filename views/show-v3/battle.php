@@ -148,9 +148,9 @@ BattleDetailAsset::register($this);
   ]) . "\n" ?>
   <?= $this->render('battle/images', [
     'images' => [
-       $model->battleImageJudge3,
-       $model->battleImageResult3,
-       $model->battleImageGear3,
+      $model->battleImageJudge3,
+      $model->battleImageResult3,
+      $model->battleImageGear3,
     ],
     'fallbackImageUrl' => $s3ImgGenUrl,
   ]) . "\n" ?>

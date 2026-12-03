@@ -82,7 +82,7 @@ echo Html::tag('div', '', [
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'offset' => false,
             'title' => [

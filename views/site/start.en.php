@@ -204,8 +204,8 @@ $iconAsset = AppLinkAsset::register($this);
     This website was developed by AIZAWA Hina &lt;hina@fetus.jp&gt; (<?= Icon::twitter() ?> fetus_hina, <?= Icon::github() ?> fetus-hina) as a personal project.&#32;
     This project was not produced in association with Nintendo.&#32;
     Don't ask them about stat.ink or IkaLog, they won't know anything.
-   </p>
-   <p>
+  </p>
+  <p>
     The source code of stat.ink is published as open source, under MIT License.
   </p>
 </div>

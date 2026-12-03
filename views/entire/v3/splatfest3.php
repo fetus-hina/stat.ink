@@ -73,7 +73,7 @@ OgpHelper::default($this, title: $this->title);
           $names,
         )),
       ]) . "\n" ?>
-     </small>
+    </small>
   </h2>
 
   <?= $this->render('splatfest3/vote', compact('colors', 'names', 'votes')) . "\n" ?>

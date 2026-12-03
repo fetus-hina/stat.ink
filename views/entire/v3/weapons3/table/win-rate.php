@@ -105,7 +105,7 @@ $valueData = [
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'max' => 100,
             'min' => 0,

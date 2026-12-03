@@ -210,7 +210,7 @@ if ($chartMax > 0) {
             'scales' => [
               'x' => [
                 'grid' => [
-                   'offset' => false,
+                  'offset' => false,
                 ],
                 'min' => 0,
                 'offset' => true,

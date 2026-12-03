@@ -123,7 +123,7 @@ if (
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'offset' => true,
             'title' => [

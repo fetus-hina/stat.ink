@@ -93,7 +93,7 @@ if (!$datasets) {
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'offset' => true,
             'stacked' => true,

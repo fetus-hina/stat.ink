@@ -86,6 +86,16 @@
     </properties>
   </rule>
 
+  <!-- 2 spaces, for the PHP and the HTML of the templates alike -->
+  <rule ref="./data/phpcs/StatInk/Sniffs/WhiteSpace/IndentUnitSniff.php">
+    <properties>
+      <property name="unit" value="2"/>
+    </properties>
+    <!-- They output the doc comments of the code as they are -->
+    <exclude-pattern>/views/gii/</exclude-pattern>
+    <exclude-pattern>/views/migration/</exclude-pattern>
+  </rule>
+
   <!-- Closures: static fn > static function > fn > function (#2113) -->
   <rule ref="SlevomatCodingStandard.Functions.StaticClosure"/>
 </ruleset>

@@ -37,8 +37,8 @@ $this->registerJs('$(".legend-bg").each(function(){$(this).css("background-color
           'data' => [
             'color' => $color,
           ],
-       ]),
-       Html::encode($text),
+        ]),
+        Html::encode($text),
       ),
     ),
     array_keys($list),

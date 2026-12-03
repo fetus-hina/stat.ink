@@ -165,7 +165,7 @@ $datasetClearedDistrib = $makeWaveDistributionData($abstract, 4, 'clear');
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'min' => 0,
             'offset' => true,

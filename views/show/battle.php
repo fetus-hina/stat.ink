@@ -670,7 +670,7 @@ $specials = Special::find()->asArray()->all();
                     'data' => [
                       'error' => Yii::t('app-battle', 'Could not be updated.'),
                     ],
-                   ],
+                  ],
                 ) . "\n" ?>
               </div>
 <?php } ?>

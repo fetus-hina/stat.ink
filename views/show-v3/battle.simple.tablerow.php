@@ -136,10 +136,10 @@ use yii\web\View;
         ),
         Html::tag(
           'div',
-           Html::encode(
-             $model->end_at
-               ? Yii::$app->formatter->asDatetime($model->end_at, 'short')
-               : '',
+          Html::encode(
+            $model->end_at
+              ? Yii::$app->formatter->asDatetime($model->end_at, 'short')
+              : '',
           ),
           ['class' => 'simple-battle-at'],
         ),
