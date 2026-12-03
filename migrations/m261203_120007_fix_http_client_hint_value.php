@@ -31,6 +31,10 @@ final class m261203_120007_fix_http_client_hint_value extends Migration
     /**
      * Turns the objects back into the JSON strings, as the old code stored them
      *
+     * The strings encode the same JSON but are not the same as the ones the old code stored: jsonb
+     * puts a space after the colons and the commas, and sorts the keys by their lengths. The values
+     * are not read anywhere, and the hashes that find the same hints are kept in another column.
+     *
      * @inheritdoc
      */
     #[Override]
