@@ -14,8 +14,8 @@ final class m240601_055955_triumvirate extends Migration
 {
     use AutoKey;
 
-    private const KEY = 'rengo';
-    private const NAME = 'Triumvirate';
+    private const string KEY = 'rengo';
+    private const string NAME = 'Triumvirate';
 
     /**
      * @inheritdoc

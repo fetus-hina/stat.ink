@@ -21,7 +21,7 @@ use app\components\db\Migration;
  */
 final class m261010_072922_user_password_nullable extends Migration
 {
-    private const FUNCTION_NAME = 'check_user_has_credential';
+    private const string FUNCTION_NAME = 'check_user_has_credential';
 
     /**
      * @inheritdoc

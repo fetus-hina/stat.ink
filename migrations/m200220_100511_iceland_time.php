@@ -12,8 +12,8 @@ use yii\db\Query;
 
 class m200220_100511_iceland_time extends Migration
 {
-    private const ICELAND_TLD = 'is';
-    private const ICELAND_TZ = 'Atlantic/Reykjavik';
+    private const string ICELAND_TLD = 'is';
+    private const string ICELAND_TZ = 'Atlantic/Reykjavik';
 
     public function safeUp()
     {

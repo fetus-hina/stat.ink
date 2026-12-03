@@ -15,7 +15,7 @@ final class m261030_050716_toast_compression_lz4 extends Migration
      * Only newly stored values are compressed with LZ4.
      * Existing values are kept as they are (pglz) and remain readable.
      */
-    private const TARGETS = [
+    private const array TARGETS = [
         '{{%battle2_splatnet}}' => 'json',
         '{{%battle_events}}' => 'events',
         '{{%battle_events2}}' => 'events',

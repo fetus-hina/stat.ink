@@ -12,7 +12,7 @@ use yii\db\Query;
 
 final class m221212_054227_bigrun_official extends Migration
 {
-    private const SKIP_REGISTER = false;
+    private const bool SKIP_REGISTER = false;
 
     /**
      * @inheritdoc

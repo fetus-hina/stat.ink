@@ -9,7 +9,7 @@ use app\components\helpers\PasskeyReauth;
 
 class PasskeyReauthTest extends Unit
 {
-    private const NOW = 1_800_000_000;
+    private const int NOW = 1_800_000_000;
 
     public function testBuildStateRoundTrip(): void
     {

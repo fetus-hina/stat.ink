@@ -14,11 +14,11 @@ final class m240528_111903_ryugu_terminal extends Migration
 {
     use AutoKey;
 
-    private const KEY = 'ryugu';
-    private const NAME = 'Lemuria Hub';
-    private const NAME_SHORT = 'Hub';
-    private const RELEASE_AT = '2024-06-01T00:00:00+00:00';
-    private const ESTIMATED_ID = '24';
+    private const string KEY = 'ryugu';
+    private const string NAME = 'Lemuria Hub';
+    private const string NAME_SHORT = 'Hub';
+    private const string RELEASE_AT = '2024-06-01T00:00:00+00:00';
+    private const string ESTIMATED_ID = '24';
 
     /**
      * @inheritdoc

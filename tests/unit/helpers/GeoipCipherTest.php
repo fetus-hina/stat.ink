@@ -26,8 +26,8 @@ use const OPENSSL_RAW_DATA;
 
 final class GeoipCipherTest extends Unit
 {
-    private const SECRET = 'O3AbjqYVYCnP3SexD2xPV3hmLbNuIoAZlgNqhbRgz4E';
-    private const CONTEXT = 'GeoLite2-City.tar.xz';
+    private const string SECRET = 'O3AbjqYVYCnP3SexD2xPV3hmLbNuIoAZlgNqhbRgz4E';
+    private const string CONTEXT = 'GeoLite2-City.tar.xz';
 
     /**
      * @dataProvider providePlaintext
