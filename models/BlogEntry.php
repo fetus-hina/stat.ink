@@ -14,6 +14,8 @@ use app\models\query\BlogEntryQuery;
 use jp3cki\uuid\Uuid;
 use yii\db\ActiveRecord;
 
+use function is_string;
+
 /**
  * This is the model class for table "blog_entry".
  *
@@ -49,13 +51,14 @@ class BlogEntry extends ActiveRecord
             [['url', 'title'], 'string', 'max' => 256],
             [['uuid'], 'string'],
             [['uuid'],
-                function ($attribute, $params) {
-                    if ($this->hasErrors($attribute)) {
+                function (string $attribute): void {
+                    $value = $this->$attribute;
+                    if ($this->hasErrors($attribute) || !is_string($value)) {
                         return;
                     }
                     // error check and normalize
                     try {
-                        $this->$attribute = new Uuid($this->$attribute)->__toString();
+                        $this->$attribute = new Uuid($value)->__toString();
                     } catch (Throwable $e) {
                         $this->addError($attribute, 'invalid uuid given');
                         return;

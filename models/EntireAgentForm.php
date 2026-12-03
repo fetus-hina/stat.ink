@@ -12,6 +12,7 @@ use ParagonIE\ConstantTime\Base32;
 use RangeException;
 use yii\base\Model;
 
+use function is_string;
 use function mb_check_encoding;
 
 final class EntireAgentForm extends Model
@@ -25,9 +26,15 @@ final class EntireAgentForm extends Model
         return [
             ['b32name', 'required'],
             ['b32name', 'match', 'pattern' => '/^[a-zA-Z2-7]+$/'],
-            ['b32name', function ($attr, $conf) {
+            ['b32name', function (string $attr): void {
+                // The match rule above has passed, as the rule is skipped on its error
+                $value = $this->$attr;
+                if (!is_string($value)) {
+                    return;
+                }
+
                 try {
-                    $decoded = Base32::decode($this->$attr);
+                    $decoded = Base32::decode($value);
                     if ($decoded === '') {
                         $this->addError($attr, 'invalid name');
                         return;
