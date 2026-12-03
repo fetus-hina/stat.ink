@@ -5,13 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\controllers;
 
 use Override;
 use app\components\web\Controller;
 use yii\web\Response;
-
-use function array_merge;
 
 final class ShowCompatController extends Controller
 {
@@ -39,12 +39,12 @@ final class ShowCompatController extends Controller
 
     public function actionUserFromto(string $screen_name, string $id_from, string $id_to): Response
     {
-        return $this->redirect(array_merge($_GET, ['/show/user']));
+        return $this->redirect(['/show/user'] + $_GET);
     }
 
     public function actionUser(string $screen_name): Response
     {
-        return $this->redirect(array_merge($_GET, ['/show/user']));
+        return $this->redirect(['/show/user'] + $_GET);
     }
 
     public function actionUserStatReportY(string $screen_name, int $year): Response
@@ -68,7 +68,7 @@ final class ShowCompatController extends Controller
 
     public function actionUserStatBy(string $screen_name, string $by): Response
     {
-        $params = array_merge($_GET, ["/show/user-stat-{$by}"]);
+        $params = ["/show/user-stat-{$by}"] + $_GET;
         unset($params['by']);
         return $this->redirect($params);
     }
