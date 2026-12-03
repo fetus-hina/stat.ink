@@ -23,7 +23,7 @@ use function strtotime;
 use const SORT_ASC;
 
 /**
- * @property-read array<int, array{at: int|false, alpha: int, bravo: int}> $results
+ * @property-read list<array{at: int|false, alpha: int, bravo: int}> $results
  */
 class ViewAction extends BaseAction
 {

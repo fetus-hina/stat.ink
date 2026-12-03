@@ -57,7 +57,7 @@ $fmt = Yii::$app->formatter;
           <?= Icon::s3Special($special) . "\n" ?>
           <?= Html::encode(Yii::t('app-special3', $special->name)) . "\n" ?>
         </th>
-        <td class="text-center"><?= $fmt->asInteger($row['count']) ?></th>
+        <td class="text-center"><?= $fmt->asInteger($row['count']) ?></td>
         <td class="text-center"><?= $fmt->asPercent($row['cleared'] / $row['count'], 1) ?></td>
         <td class="text-center"><?= $fmt->asDecimal($row['avg_waves'], 2) ?></td>
         <td class="text-center"><?= $fmt->asDecimal($row['avg_golden'], 2) ?></td>
