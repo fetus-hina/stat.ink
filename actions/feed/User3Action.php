@@ -267,31 +267,31 @@ final class User3Action extends Action
         }
 
         $dl = [];
-        $_ = static function (string $label, string $value) use (&$dl): void {
+        $addItem = static function (string $label, string $value) use (&$dl): void {
             $dl[] = Html::tag('dt', Html::encode($label));
             $dl[] = Html::tag('dd', Html::encode($value));
         };
-        $__ = static function (string $label, string $value, string $category) use ($_, $lang): void {
-            $_(
+        $addTranslatedItem = static function (string $label, string $value, string $category) use ($addItem, $lang): void {
+            $addItem(
                 Yii::t('app', $label, [], $lang),
                 Yii::t($category, $value, [], $lang),
             );
         };
 
         if ($battle->lobby) {
-            $__('Lobby', $battle->lobby->name, 'app-lobby3');
+            $addTranslatedItem('Lobby', $battle->lobby->name, 'app-lobby3');
         }
         if ($battle->rule) {
-            $__('Mode', $battle->rule->name, 'app-rule3');
+            $addTranslatedItem('Mode', $battle->rule->name, 'app-rule3');
         }
         if ($battle->map) {
-            $__('Stage', $battle->map->name, 'app-map3');
+            $addTranslatedItem('Stage', $battle->map->name, 'app-map3');
         }
         if ($battle->weapon) {
-            $__('Weapon', $battle->weapon->name, 'app-weapon3');
+            $addTranslatedItem('Weapon', $battle->weapon->name, 'app-weapon3');
         }
         if ($battle->rankBefore || $battle->rankAfter) {
-            $_(
+            $addItem(
                 Yii::t('app', 'Rank', [], $lang),
                 sprintf(
                     '%s → %s',
@@ -313,7 +313,7 @@ final class User3Action extends Action
             );
         }
         if ($battle->level_before !== null || $battle->level_after !== null) {
-            $_(
+            $addItem(
                 Yii::t('app', 'Level', [], $lang),
                 sprintf(
                     '%s → %s',
@@ -323,7 +323,7 @@ final class User3Action extends Action
             );
         }
         if ($battle->result) {
-            $_(
+            $addItem(
                 Yii::t('app-results', 'Result', [], $lang),
                 Yii::t('app-results', $battle->result->is_win ? 'Won' : 'Lost', [], $lang),
             );
@@ -334,19 +334,19 @@ final class User3Action extends Action
             }
         }
         if ($battle->kill !== null && $battle->death !== null) {
-            $_(
+            $addItem(
                 Yii::t('app-results', 'Kills / Deaths', [], $lang),
                 sprintf('%d / %d', $battle->kill, $battle->death),
             );
         }
         if ($battle->assist !== null) {
-            $_(Yii::t('app-results', 'Assist', [], $lang), (string)$battle->assist);
+            $addItem(Yii::t('app-results', 'Assist', [], $lang), (string)$battle->assist);
         }
         if ($battle->special !== null) {
-            $_(Yii::t('app-results', 'Specials', [], $lang), (string)$battle->special);
+            $addItem(Yii::t('app-results', 'Specials', [], $lang), (string)$battle->special);
         }
         if ($battle->inked !== null) {
-            $_(Yii::t('app-results', 'Inked', [], $lang), sprintf('%dp', $battle->inked));
+            $addItem(Yii::t('app-results', 'Inked', [], $lang), sprintf('%dp', $battle->inked));
         }
         if ($dl) {
             $html .= Html::tag('dl', implode('', $dl));
