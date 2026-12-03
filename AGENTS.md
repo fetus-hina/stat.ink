@@ -5,7 +5,7 @@
 - 思考は英語で行い、ユーザーへの応答は日本語で記載すること
 - 変更前にしっかりとコードを読み、既存の実装を十分に理解してから作業に取りかかること
 - ヘルパー関数などのテスト可能な純粋関数を作成するときは、TDD に従いテストを先に作成してから実装に取りかかること。テストは網羅性を追わず、本質的な項目 (関数の責務・想定される代表的な入出力・境界条件・エラー条件) に絞って実施すること
-- PHPStan は level 9 で設定しており、エラーは 0 件である。PHP のコードを変更したら `make phpstan` を実行し、エラーを 0 件に保つこと
+- PHPStan は最大レベル (`level: max`) で設定しており、エラーは 0 件である。PHP のコードを変更したら `make phpstan` を実行し、エラーを 0 件に保つこと。`mixed` の値は `TypeHelper` や `instanceof` などで型を確かめてから使うこと。`phpstan.neon` の `ignoreErrors` は PHPStan の型で表せない正当な理由があるときだけ、理由をコメントに書いて最小の範囲で使い、baseline は使わないこと
 
 ## プロジェクト概要
 
@@ -64,7 +64,7 @@ web/           # Web ドキュメントルート
 ### PHP
 - **規約**: JP3CKI (PSR-12 ベースのカスタム規約)
 - **ツール**: `vendor/bin/phpcs` (`phpcs.xml` で設定)
-- **静的解析**: PHPStan level 9 (`phpstan.neon` で設定)
+- **静的解析**: PHPStan の最大レベル `level: max` (`phpstan.neon` で設定)
 - 4スペースインデント
 - レガシーコード: 緩い比較 (`==`) は許容されている
 - マイグレーションと `components/ability/` では非キャメルケースのクラス名を許可
@@ -90,7 +90,7 @@ web/           # Web ドキュメントルート
 PHP 8.5, 8.6 (8.7 は実験的) と PostgreSQL 15, 18, latest でテスト。チェック項目:
 1. PHP 構文チェック
 2. PHP コーディングスタイル (phpcs)
-3. PHPStan 静的解析 (level 9)
+3. PHPStan 静的解析 (level max)
 4. Author チェック
 5. composer.json の正規化
 6. JS コーディングスタイル (ESLint + neostandard)
