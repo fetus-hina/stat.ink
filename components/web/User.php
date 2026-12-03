@@ -146,7 +146,9 @@ class User extends \yii\web\User
     {
         $value = Yii::$app->getRequest()
             ->getCookies()
-            ->getValue($this->identityCookie['name']);
+            ->getValue(TypeHelper::string(
+                $this->identityCookie['name'] ?? throw new LogicException('The identity cookie has no name'),
+            ));
         if ($value === null) {
             return null;
         }
