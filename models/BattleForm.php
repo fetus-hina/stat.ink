@@ -12,6 +12,7 @@ use Yii;
 use app\components\validators\IdnToPunycodeFilterValidator;
 use yii\base\Model;
 
+use function is_scalar;
 use function preg_last_error_msg;
 use function preg_replace;
 use function trim;
@@ -51,11 +52,21 @@ class BattleForm extends Model
     {
         return [
             [['lobby_id', 'rule_id', 'map_id', 'weapon_id', 'link_url', 'note', 'private_note'], 'filter',
-                'filter' => function ($value) {
+                'filter' => static function (mixed $value): mixed {
+                    // The values other than scalars (an array, for example) are left to the validators
+                    if (!is_scalar($value) && $value !== null) {
+                        return $value;
+                    }
+
                     $value = trim((string)$value);
                     return $value === '' ? null : $value;
                 },
             ],
+            // Checked before the exist validators, which pass the value to the database as it is
+            [['lobby_id', 'rule_id', 'map_id', 'weapon_id'], 'integer', 'min' => 1],
+            // The IDs are INTEGER columns. The upper bound is another rule, which is skipped after an error
+            // of the rule above, as NumberValidator also compares a value that is not a number with it.
+            [['lobby_id', 'rule_id', 'map_id', 'weapon_id'], 'integer', 'max' => 0x7fffffff],
             [['lobby_id'], 'exist',
                 'targetClass' => Lobby::class,
                 'targetAttribute' => 'id',
@@ -75,7 +86,12 @@ class BattleForm extends Model
             [['link_url'], 'url', 'enableIDN' => true],
             [['link_url'], IdnToPunycodeFilterValidator::class],
             [['note', 'private_note'], 'string'],
-            [['link_url', 'note', 'private_note'], 'filter', 'filter' => function ($value) {
+            [['link_url', 'note', 'private_note'], 'filter', 'filter' => static function (mixed $value): mixed {
+                // The values other than scalars are left as they are, which the validators above reject
+                if (!is_scalar($value) && $value !== null) {
+                    return $value;
+                }
+
                 $value = (string)$value;
                 $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                     ?? throw new RuntimeException(preg_last_error_msg());

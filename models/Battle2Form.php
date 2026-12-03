@@ -16,6 +16,8 @@ use yii\base\Model;
 use function array_keys;
 use function array_merge;
 use function is_bool;
+use function is_scalar;
+use function is_string;
 use function preg_last_error_msg;
 use function preg_match;
 use function preg_replace;
@@ -89,6 +91,11 @@ class Battle2Form extends Model
      */
     public $private_note;
 
+    /**
+     * Whether the mode that was set is not one of the modes
+     */
+    private bool $isXModeInvalid = false;
+
     public function behaviors()
     {
         return array_merge(parent::behaviors(), [
@@ -99,10 +106,18 @@ class Battle2Form extends Model
     public function rules()
     {
         return [
-            [['lobby_id', 'mode_id', 'rule_id', 'map_id', 'weapon_id'], 'integer'],
+            [['lobby_id', 'mode_id', 'rule_id', 'map_id', 'weapon_id'], 'integer', 'min' => 1],
             [['kill', 'death', 'kill_or_assist', 'special'], 'integer', 'min' => 0, 'max' => 99],
             [['my_point'], 'integer', 'min' => 0],
-            [['rank_id', 'rank_after_id'], 'integer'],
+            [['rank_id', 'rank_after_id'], 'integer', 'min' => 1],
+            // The IDs and the inked point are INTEGER columns, out of which the exist validators and saving
+            // make a database error. The upper bound is another rule, which is skipped after an error of
+            // the rules above, as NumberValidator also compares a value that is not a number with it.
+            [
+                ['lobby_id', 'mode_id', 'rule_id', 'map_id', 'weapon_id', 'my_point', 'rank_id', 'rank_after_id'],
+                'integer',
+                'max' => 0x7fffffff,
+            ],
             [['result'], 'in', 'range' => ['win', 'lose']],
             [['link_url'], 'url', 'enableIDN' => true],
             [['link_url'], IdnToPunycodeFilterValidator::class],
@@ -131,7 +146,12 @@ class Battle2Form extends Model
                 'targetClass' => Rank2::class,
                 'targetAttribute' => 'id',
             ],
-            [['link_url', 'note', 'private_note'], 'filter', 'filter' => function ($value) {
+            [['link_url', 'note', 'private_note'], 'filter', 'filter' => static function (mixed $value): mixed {
+                // The values other than scalars are left as they are, which the validators above reject
+                if (!is_scalar($value) && $value !== null) {
+                    return $value;
+                }
+
                 $value = (string)$value;
                 $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                     ?? throw new RuntimeException(preg_last_error_msg());
@@ -142,6 +162,8 @@ class Battle2Form extends Model
             },
             ],
             [['xMode'], 'string'],
+            // The value is null for an input that setXMode() could not take, which is checked here
+            [['xMode'], 'validateXMode', 'skipOnEmpty' => false],
         ];
     }
 
@@ -288,11 +310,24 @@ class Battle2Form extends Model
         return null;
     }
 
-    public function setXMode(string $str): void
+    /**
+     * Takes any value as load() gives the input as it is. The IDs are left null for '' (unknown), and
+     * for a value that is not a mode, which validateXMode() reports.
+     */
+    public function setXMode(mixed $str): void
     {
         $this->lobby_id = null;
         $this->mode_id = null;
         $this->rule_id = null;
+        $this->isXModeInvalid = false;
+        if ($str === '' || $str === null) {
+            return;
+        }
+
+        if (!is_string($str)) {
+            $this->isXModeInvalid = true;
+            return;
+        }
 
         $lobbies = '(standard|fest_normal|squad_[24]|private)';
         $modes = '(regular|gachi|fest|private)';
@@ -310,6 +345,17 @@ class Battle2Form extends Model
             if ($_ = Rule2::findOne(['key' => $match[3]])) {
                 $this->rule_id = (int)$_->id;
             }
+        } else {
+            $this->isXModeInvalid = true;
+        }
+    }
+
+    public function validateXMode(string $attribute): void
+    {
+        if ($this->isXModeInvalid) {
+            $this->addError($attribute, Yii::t('yii', '{attribute} is invalid.', [
+                'attribute' => $this->getAttributeLabel($attribute),
+            ]));
         }
     }
 

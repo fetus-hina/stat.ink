@@ -10,6 +10,7 @@ namespace app\models;
 use Yii;
 use yii\base\Model;
 
+use function is_scalar;
 use function trim;
 
 use const SORT_ASC;
@@ -76,7 +77,12 @@ class ProfileForm extends Model
     {
         return [
             [['name', 'nnid', 'twitter', 'ikanakama', 'ikanakama2', 'env'], 'filter',
-                'filter' => function ($value) {
+                'filter' => static function (mixed $value): mixed {
+                    // The values other than scalars (an array, for example) are left to the validators
+                    if (!is_scalar($value) && $value !== null) {
+                        return $value;
+                    }
+
                     $value = trim((string)$value);
                     return $value === '' ? null : $value;
                 },
@@ -104,17 +110,22 @@ class ProfileForm extends Model
                 ],
             ],
             [['hide_data_on_toppage'], 'boolean'],
-            [['default_language_id'], 'integer'],
+            [['default_language_id', 'region_id', 'link_mode_id'], 'integer', 'min' => 1],
+            // The IDs are INTEGER columns, out of which saving and the exist validators make a database
+            // error. The upper bound is another rule, which is skipped after an error of the rules above, as
+            // NumberValidator also compares a value that is not a number with it. The exist validators come
+            // after it.
+            [['ikanakama', 'ikanakama2', 'default_language_id', 'region_id', 'link_mode_id'], 'integer',
+                'max' => 0x7fffffff,
+            ],
             [['default_language_id'], 'exist', 'skipOnError' => true,
                 'targetClass' => Language::class,
                 'targetAttribute' => ['default_language_id' => 'id'],
             ],
-            [['region_id'], 'integer'],
             [['region_id'], 'exist', 'skipOnError' => true,
                 'targetClass' => Region::class,
                 'targetAttribute' => ['region_id' => 'id'],
             ],
-            [['link_mode_id'], 'integer'],
             [['link_mode_id'], 'exist', 'skipOnError' => true,
                 'targetClass' => LinkMode::class,
                 'targetAttribute' => ['link_mode_id' => 'id'],
