@@ -261,7 +261,7 @@ final class User3Action extends Action
         $imageUrls = $this->getEntryImageUrls($battle, $lang);
         if ($imageUrls) {
             $html .= Html::tag('p', implode('', array_map(
-                fn (string $url): string => sprintf('<img src="%s" />', Html::encode($url)),
+                static fn (string $url): string => sprintf('<img src="%s" />', Html::encode($url)),
                 $imageUrls,
             )));
         }

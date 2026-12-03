@@ -293,7 +293,9 @@ final class UserAction extends Action
                 Yii::t('app-results', $battle->is_win ? 'WON' : 'LOST', [], $lang),
             );
             if ($battle->isGachi && $battle->is_knock_out !== null) {
-                $dl[] = '<dt>' . Yii::t('app-results', $battle->is_knock_out ? 'KNOCKOUT!' : 'TIME IS UP', [], $lang) . '</dt>';
+                $dl[] = Html::tag('dt', Html::encode(
+                    Yii::t('app-results', $battle->is_knock_out ? 'KNOCKOUT!' : 'TIME IS UP', [], $lang),
+                ));
             }
         }
         if ($battle->kill !== null && $battle->death !== null) {

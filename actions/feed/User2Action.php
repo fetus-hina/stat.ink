@@ -278,7 +278,7 @@ class User2Action extends BaseAction
         if ($battle->lobby) {
             $addItem(
                 Yii::t('app', 'Lobby', [], $lang),
-                (function () use ($battle, $lang) {
+                (static function () use ($battle, $lang): string {
                     // {{{
                     switch ($battle->mode->key ?? '') {
                         default:
