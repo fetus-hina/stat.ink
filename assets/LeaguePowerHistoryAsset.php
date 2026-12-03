@@ -16,7 +16,7 @@ use jp3cki\yii2\flot\FlotTimeAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class LeaguePowerHistoryAsset extends AssetBundle
+final class LeaguePowerHistoryAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

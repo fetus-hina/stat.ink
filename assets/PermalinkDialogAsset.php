@@ -12,7 +12,7 @@ use yii\bootstrap\BootstrapPluginAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class PermalinkDialogAsset extends AssetBundle
+final class PermalinkDialogAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

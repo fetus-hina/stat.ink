@@ -23,7 +23,7 @@ use function gettype;
 use function sprintf;
 use function str_ends_with;
 
-class AppAsset extends AssetBundle
+final class AppAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

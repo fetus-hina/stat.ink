@@ -15,7 +15,7 @@ use jp3cki\yii2\flot\FlotTimeAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class EntireAgentAsset extends AssetBundle
+final class EntireAgentAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

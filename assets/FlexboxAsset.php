@@ -12,7 +12,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class FlexboxAsset extends AssetBundle
+final class FlexboxAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/flexbox';

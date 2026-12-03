@@ -13,7 +13,7 @@ use Override;
 use yii\bootstrap\BootstrapAsset;
 use yii\web\AssetBundle;
 
-class BootstrapNotifyAsset extends AssetBundle
+final class BootstrapNotifyAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@node/bootstrap-notify';

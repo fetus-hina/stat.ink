@@ -10,7 +10,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class DownloadsPageAsset extends AssetBundle
+final class DownloadsPageAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

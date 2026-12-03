@@ -16,7 +16,7 @@ use jp3cki\yii2\flot\FlotResizeAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class EntireKnockoutAsset extends AssetBundle
+final class EntireKnockoutAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

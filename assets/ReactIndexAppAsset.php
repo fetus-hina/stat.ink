@@ -12,7 +12,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class ReactIndexAppAsset extends AssetBundle
+final class ReactIndexAppAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/react';

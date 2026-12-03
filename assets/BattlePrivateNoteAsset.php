@@ -14,7 +14,7 @@ use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 use yii\web\YiiAsset;
 
-class BattlePrivateNoteAsset extends AssetBundle
+final class BattlePrivateNoteAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

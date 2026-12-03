@@ -18,7 +18,7 @@ use statink\yii2\sortableTable\SortableTableAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class EntireWeapon2Asset extends AssetBundle
+final class EntireWeapon2Asset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

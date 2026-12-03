@@ -14,7 +14,7 @@ use jp3cki\yii2\jqueryColor\JqueryColorAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class UserStatSplatfestAsset extends AssetBundle
+final class UserStatSplatfestAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

@@ -13,7 +13,7 @@ use Override;
 use yii\bootstrap\BootstrapAsset;
 use yii\web\AssetBundle;
 
-class TableResponsiveForceAsset extends AssetBundle
+final class TableResponsiveForceAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

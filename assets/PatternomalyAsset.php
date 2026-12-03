@@ -12,7 +12,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class PatternomalyAsset extends AssetBundle
+final class PatternomalyAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@npm/patternomaly/dist';

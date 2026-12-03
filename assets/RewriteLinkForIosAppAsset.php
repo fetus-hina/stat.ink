@@ -13,7 +13,7 @@ use Override;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class RewriteLinkForIosAppAsset extends AssetBundle
+final class RewriteLinkForIosAppAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

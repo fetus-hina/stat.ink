@@ -15,7 +15,7 @@ use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 use yii\web\YiiAsset;
 
-class BattleTimelineAsset extends AssetBundle
+final class BattleTimelineAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

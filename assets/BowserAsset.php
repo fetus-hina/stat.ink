@@ -19,7 +19,7 @@ use function str_starts_with;
 use function strlen;
 use function substr;
 
-class BowserAsset extends AssetBundle
+final class BowserAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@node/bowser';

@@ -13,7 +13,7 @@ use Override;
 use yii\bootstrap\BootstrapAsset;
 use yii\web\AssetBundle;
 
-class BlogEntryAsset extends AssetBundle
+final class BlogEntryAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';

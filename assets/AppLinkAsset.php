@@ -21,7 +21,7 @@ use yii\web\AssetBundle;
  * @property-read string $inkipedia
  * @property-read string $squidTracks
  */
-class AppLinkAsset extends AssetBundle
+final class AppLinkAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/app-link-logos';

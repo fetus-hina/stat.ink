@@ -12,7 +12,7 @@ namespace app\assets;
 use Override;
 use yii\web\AssetBundle;
 
-class ChartJsDataLabelsAsset extends AssetBundle
+final class ChartJsDataLabelsAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@npm/chartjs-plugin-datalabels/dist';

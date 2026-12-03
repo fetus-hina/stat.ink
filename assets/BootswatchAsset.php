@@ -14,7 +14,7 @@ use yii\web\AssetBundle;
 
 use function in_array;
 
-class BootswatchAsset extends AssetBundle
+final class BootswatchAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@node/bootswatch';

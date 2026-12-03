@@ -23,7 +23,7 @@ use yii\web\View;
 
 use function vsprintf;
 
-class BattleSummaryDialogAsset extends AssetBundle
+final class BattleSummaryDialogAsset extends AssetBundle
 {
     #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
