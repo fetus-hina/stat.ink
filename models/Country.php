@@ -19,7 +19,7 @@ use function substr;
 /**
  * This is the model class for table "country".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *

@@ -22,7 +22,7 @@ use const SORT_ASC;
 /**
  * This is the model class for table "special".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *

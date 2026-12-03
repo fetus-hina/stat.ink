@@ -17,14 +17,14 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "map3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  * @property string $short_name
- * @property integer|null $area
+ * @property int|null $area
  * @property-read string|null $release_at
  * @property-write string|ExpressionInterface|null $release_at
- * @property boolean $bigrun
+ * @property bool $bigrun
  *
  * @property Battle3[] $battle3s
  * @property EventMap3[] $eventMap3s

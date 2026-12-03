@@ -16,10 +16,10 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "salmon_title3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer|null $rank
+ * @property int|null $rank
  *
  * @property Salmon3[] $salmon3s
  * @property Salmon3[] $salmon3s0

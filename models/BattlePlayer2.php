@@ -29,27 +29,27 @@ use const SORT_DESC;
 /**
  * This is the model class for table "battle_player2".
  *
- * @property integer $id
- * @property integer $battle_id
- * @property boolean $is_my_team
- * @property boolean $is_me
- * @property integer|null $weapon_id
- * @property integer|null $level
- * @property integer|null $rank_in_team
- * @property integer|null $kill
- * @property integer|null $death
- * @property integer|null $point
- * @property integer|null $my_kill
- * @property integer|null $kill_or_assist
- * @property integer|null $special
- * @property integer|null $rank_id
+ * @property int $id
+ * @property int $battle_id
+ * @property bool $is_my_team
+ * @property bool $is_me
+ * @property int|null $weapon_id
+ * @property int|null $level
+ * @property int|null $rank_in_team
+ * @property int|null $kill
+ * @property int|null $death
+ * @property int|null $point
+ * @property int|null $my_kill
+ * @property int|null $kill_or_assist
+ * @property int|null $special
+ * @property int|null $rank_id
  * @property string|null $name
- * @property integer|null $gender_id
- * @property integer|null $fest_title_id
+ * @property int|null $gender_id
+ * @property int|null $fest_title_id
  * @property string|null $splatnet_id
- * @property integer|null $star_rank
- * @property boolean|null $top_500
- * @property integer|null $species_id
+ * @property int|null $star_rank
+ * @property bool|null $top_500
+ * @property int|null $species_id
  *
  * @property Battle2 $battle
  * @property FestTitle|null $festTitle

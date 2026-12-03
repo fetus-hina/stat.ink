@@ -16,16 +16,16 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_weapon3_x_usage".
  *
- * @property integer $season_id
- * @property integer $rule_id
- * @property integer $range_id
- * @property integer $weapon_id
- * @property integer $battles
- * @property integer $wins
- * @property integer $seconds
- * @property double $avg_kill
- * @property double|null $sd_kill
- * @property integer $min_kill
+ * @property int $season_id
+ * @property int $rule_id
+ * @property int $range_id
+ * @property int $weapon_id
+ * @property int $battles
+ * @property int $wins
+ * @property int $seconds
+ * @property float $avg_kill
+ * @property float|null $sd_kill
+ * @property int $min_kill
  * @property-read numeric-string|null $p05_kill
  * @property-write float|string|null $p05_kill
  * @property-read numeric-string|null $p25_kill
@@ -36,11 +36,11 @@ use yii\db\ActiveRecord;
  * @property-write float|string|null $p75_kill
  * @property-read numeric-string|null $p95_kill
  * @property-write float|string|null $p95_kill
- * @property integer $max_kill
- * @property integer|null $mode_kill
- * @property double $avg_assist
- * @property double|null $sd_assist
- * @property integer $min_assist
+ * @property int $max_kill
+ * @property int|null $mode_kill
+ * @property float $avg_assist
+ * @property float|null $sd_assist
+ * @property int $min_assist
  * @property-read numeric-string|null $p05_assist
  * @property-write float|string|null $p05_assist
  * @property-read numeric-string|null $p25_assist
@@ -51,11 +51,11 @@ use yii\db\ActiveRecord;
  * @property-write float|string|null $p75_assist
  * @property-read numeric-string|null $p95_assist
  * @property-write float|string|null $p95_assist
- * @property integer $max_assist
- * @property integer|null $mode_assist
- * @property double $avg_death
- * @property double|null $sd_death
- * @property integer $min_death
+ * @property int $max_assist
+ * @property int|null $mode_assist
+ * @property float $avg_death
+ * @property float|null $sd_death
+ * @property int $min_death
  * @property-read numeric-string|null $p05_death
  * @property-write float|string|null $p05_death
  * @property-read numeric-string|null $p25_death
@@ -66,11 +66,11 @@ use yii\db\ActiveRecord;
  * @property-write float|string|null $p75_death
  * @property-read numeric-string|null $p95_death
  * @property-write float|string|null $p95_death
- * @property integer $max_death
- * @property integer|null $mode_death
- * @property double $avg_special
- * @property double|null $sd_special
- * @property integer $min_special
+ * @property int $max_death
+ * @property int|null $mode_death
+ * @property float $avg_special
+ * @property float|null $sd_special
+ * @property int $min_special
  * @property-read numeric-string|null $p05_special
  * @property-write float|string|null $p05_special
  * @property-read numeric-string|null $p25_special
@@ -81,11 +81,11 @@ use yii\db\ActiveRecord;
  * @property-write float|string|null $p75_special
  * @property-read numeric-string|null $p95_special
  * @property-write float|string|null $p95_special
- * @property integer $max_special
- * @property integer|null $mode_special
- * @property double $avg_inked
- * @property double|null $sd_inked
- * @property integer $min_inked
+ * @property int $max_special
+ * @property int|null $mode_special
+ * @property float $avg_inked
+ * @property float|null $sd_inked
+ * @property int $min_inked
  * @property-read numeric-string|null $p05_inked
  * @property-write float|string|null $p05_inked
  * @property-read numeric-string|null $p25_inked
@@ -96,7 +96,7 @@ use yii\db\ActiveRecord;
  * @property-write float|string|null $p75_inked
  * @property-read numeric-string|null $p95_inked
  * @property-write float|string|null $p95_inked
- * @property integer $max_inked
+ * @property int $max_inked
  *
  * @property StatWeapon3XUsageRange $range
  * @property Rule3 $rule

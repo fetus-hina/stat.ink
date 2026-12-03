@@ -31,18 +31,18 @@ use const SORT_DESC;
 /**
  * This is the model class for table "salmon_player2".
  *
- * @property integer $id
- * @property integer $work_id
- * @property boolean $is_me
+ * @property int $id
+ * @property int $work_id
+ * @property bool $is_me
  * @property string|null $splatnet_id
  * @property string|null $name
- * @property integer|null $special_id
- * @property integer|null $rescue
- * @property integer|null $death
- * @property integer|null $golden_egg_delivered
- * @property integer|null $power_egg_collected
- * @property integer|null $species_id
- * @property integer|null $gender_id
+ * @property int|null $special_id
+ * @property int|null $rescue
+ * @property int|null $death
+ * @property int|null $golden_egg_delivered
+ * @property int|null $power_egg_collected
+ * @property int|null $species_id
+ * @property int|null $gender_id
  *
  * @property SalmonBoss2[] $bosses
  * @property Gender|null $gender

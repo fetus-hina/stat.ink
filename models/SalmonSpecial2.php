@@ -17,11 +17,11 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "salmon_special2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer|null $splatnet
- * @property integer $special_id
+ * @property int|null $splatnet
+ * @property int $special_id
  *
  * @property Special2 $special
  */

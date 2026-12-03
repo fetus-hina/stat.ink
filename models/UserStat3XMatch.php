@@ -17,18 +17,18 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "user_stat3_x_match".
  *
- * @property integer $user_id
- * @property integer $rule_id
- * @property integer $battles
- * @property integer $agg_battles
- * @property integer $agg_seconds
- * @property integer $wins
- * @property integer $kills
- * @property integer $assists
- * @property integer $deaths
- * @property integer $specials
- * @property integer $inked
- * @property integer $max_inked
+ * @property int $user_id
+ * @property int $rule_id
+ * @property int $battles
+ * @property int $agg_battles
+ * @property int $agg_seconds
+ * @property int $wins
+ * @property int $kills
+ * @property int $assists
+ * @property int $deaths
+ * @property int $specials
+ * @property int $inked
+ * @property int $max_inked
  * @property-read numeric-string|null $peak_x_power
  * @property-write float|string|null $peak_x_power
  * @property-read string|null $peak_season

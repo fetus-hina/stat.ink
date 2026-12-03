@@ -49,28 +49,28 @@ use const SORT_DESC;
 /**
  * This is the model class for table "salmon2".
  *
- * @property integer $id
- * @property integer $user_id
+ * @property int $id
+ * @property int $user_id
  * @property string $uuid
- * @property integer|null $splatnet_number
- * @property integer|null $stage_id
- * @property integer|null $clear_waves
- * @property integer|null $fail_reason_id
- * @property integer|null $title_before_id
- * @property integer|null $title_before_exp
- * @property integer|null $title_after_id
- * @property integer|null $title_after_exp
+ * @property int|null $splatnet_number
+ * @property int|null $stage_id
+ * @property int|null $clear_waves
+ * @property int|null $fail_reason_id
+ * @property int|null $title_before_id
+ * @property int|null $title_before_exp
+ * @property int|null $title_after_id
+ * @property int|null $title_after_exp
  * @property numeric-string|null $danger_rate
- * @property integer|null $shift_period
+ * @property int|null $shift_period
  * @property string|null $start_at
  * @property string|null $end_at
  * @property string|null $note
  * @property string|null $private_note
  * @property string|null $link_url
- * @property boolean|null $is_automated
- * @property integer|null $agent_id
+ * @property bool|null $is_automated
+ * @property int|null $agent_id
  * @property string|null $remote_addr
- * @property integer|null $remote_port
+ * @property int|null $remote_port
  * @property string $created_at
  * @property string $updated_at
  *

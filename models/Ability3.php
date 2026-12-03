@@ -16,13 +16,13 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "ability3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer $rank
- * @property boolean $primary_only
+ * @property int $rank
+ * @property bool $primary_only
  * @property string $sendouink
- * @property integer|null $gear_type_id
+ * @property int|null $gear_type_id
  *
  * @property GearType|null $gearType
  * @property GearConfiguration3[] $gearConfiguration3s

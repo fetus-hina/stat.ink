@@ -16,8 +16,8 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "battle_image_judge3".
  *
- * @property integer $battle_id
- * @property integer $bucket_id
+ * @property int $battle_id
+ * @property int $bucket_id
  * @property string $filename
  *
  * @property Battle3 $battle

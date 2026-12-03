@@ -16,12 +16,12 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "rule3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  * @property string $short_name
- * @property integer $rank
- * @property integer $group_id
+ * @property int $rank
+ * @property int $group_id
  *
  * @property Battle3[] $battle3s
  * @property EventSchedule3[] $eventSchedule3s

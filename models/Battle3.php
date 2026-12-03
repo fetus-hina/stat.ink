@@ -17,97 +17,97 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "battle3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $uuid
  * @property string $client_uuid
- * @property integer $user_id
- * @property integer|null $lobby_id
- * @property integer|null $rule_id
- * @property integer|null $map_id
- * @property integer|null $weapon_id
- * @property integer|null $result_id
- * @property boolean|null $is_knockout
- * @property integer|null $rank_in_team
- * @property integer|null $kill
- * @property integer|null $assist
- * @property integer|null $kill_or_assist
- * @property integer|null $death
- * @property integer|null $special
- * @property integer|null $inked
- * @property integer|null $our_team_inked
- * @property integer|null $their_team_inked
+ * @property int $user_id
+ * @property int|null $lobby_id
+ * @property int|null $rule_id
+ * @property int|null $map_id
+ * @property int|null $weapon_id
+ * @property int|null $result_id
+ * @property bool|null $is_knockout
+ * @property int|null $rank_in_team
+ * @property int|null $kill
+ * @property int|null $assist
+ * @property int|null $kill_or_assist
+ * @property int|null $death
+ * @property int|null $special
+ * @property int|null $inked
+ * @property int|null $our_team_inked
+ * @property int|null $their_team_inked
  * @property-read numeric-string|null $our_team_percent
  * @property-write float|string|null $our_team_percent
  * @property-read numeric-string|null $their_team_percent
  * @property-write float|string|null $their_team_percent
- * @property integer|null $our_team_count
- * @property integer|null $their_team_count
- * @property integer|null $level_before
- * @property integer|null $level_after
- * @property integer|null $rank_before_id
- * @property integer|null $rank_before_s_plus
- * @property integer|null $rank_before_exp
- * @property integer|null $rank_after_id
- * @property integer|null $rank_after_s_plus
- * @property integer|null $rank_after_exp
- * @property integer|null $cash_before
- * @property integer|null $cash_after
+ * @property int|null $our_team_count
+ * @property int|null $their_team_count
+ * @property int|null $level_before
+ * @property int|null $level_after
+ * @property int|null $rank_before_id
+ * @property int|null $rank_before_s_plus
+ * @property int|null $rank_before_exp
+ * @property int|null $rank_after_id
+ * @property int|null $rank_after_s_plus
+ * @property int|null $rank_after_exp
+ * @property int|null $cash_before
+ * @property int|null $cash_after
  * @property string|null $note
  * @property string|null $private_note
  * @property string|null $link_url
- * @property integer|null $version_id
- * @property integer|null $agent_id
- * @property boolean $is_automated
- * @property boolean $use_for_entire
+ * @property int|null $version_id
+ * @property int|null $agent_id
+ * @property bool $is_automated
+ * @property bool $use_for_entire
  * @property-read string|null $start_at
  * @property-write string|ExpressionInterface|null $start_at
  * @property-read string|null $end_at
  * @property-write string|ExpressionInterface|null $end_at
- * @property integer|null $period
+ * @property int|null $period
  * @property string $remote_addr
- * @property integer $remote_port
+ * @property int $remote_port
  * @property-read string $created_at
  * @property-write string|ExpressionInterface $created_at
  * @property-read string $updated_at
  * @property-write string|ExpressionInterface $updated_at
- * @property boolean $is_deleted
- * @property integer|null $challenge_win
- * @property integer|null $challenge_lose
- * @property integer|null $rank_exp_change
- * @property boolean|null $is_rank_up_battle
- * @property integer|null $clout_before
- * @property integer|null $clout_after
- * @property integer|null $clout_change
- * @property integer|null $fest_dragon_id
+ * @property bool $is_deleted
+ * @property int|null $challenge_win
+ * @property int|null $challenge_lose
+ * @property int|null $rank_exp_change
+ * @property bool|null $is_rank_up_battle
+ * @property int|null $clout_before
+ * @property int|null $clout_after
+ * @property int|null $clout_change
+ * @property int|null $fest_dragon_id
  * @property-read numeric-string|null $fest_power
  * @property-write float|string|null $fest_power
- * @property boolean $has_disconnect
+ * @property bool $has_disconnect
  * @property-read numeric-string|null $x_power_before
  * @property-write float|string|null $x_power_before
  * @property-read numeric-string|null $x_power_after
  * @property-write float|string|null $x_power_after
- * @property integer|null $our_team_role_id
- * @property integer|null $their_team_role_id
- * @property integer|null $third_team_role_id
+ * @property int|null $our_team_role_id
+ * @property int|null $their_team_role_id
+ * @property int|null $third_team_role_id
  * @property string|null $our_team_color
  * @property string|null $their_team_color
  * @property string|null $third_team_color
- * @property integer|null $our_team_theme_id
- * @property integer|null $their_team_theme_id
- * @property integer|null $third_team_theme_id
- * @property integer|null $third_team_inked
+ * @property int|null $our_team_theme_id
+ * @property int|null $their_team_theme_id
+ * @property int|null $third_team_theme_id
+ * @property int|null $third_team_inked
  * @property-read numeric-string|null $third_team_percent
  * @property-write float|string|null $third_team_percent
- * @property integer|null $signal
+ * @property int|null $signal
  * @property string|null $replay_code
  * @property-read numeric-string|null $bankara_power_before
  * @property-write float|string|null $bankara_power_before
  * @property-read numeric-string|null $bankara_power_after
  * @property-write float|string|null $bankara_power_after
- * @property integer|null $event_id
+ * @property int|null $event_id
  * @property-read numeric-string|null $event_power
  * @property-write float|string|null $event_power
- * @property integer|null $conch_clash_id
+ * @property int|null $conch_clash_id
  * @property-read numeric-string|null $series_weapon_power_before
  * @property-write float|string|null $series_weapon_power_before
  * @property-read numeric-string|null $series_weapon_power_after

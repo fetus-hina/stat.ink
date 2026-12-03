@@ -26,10 +26,10 @@ use const SORT_ASC;
 /**
  * This is the model class for table "map".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer|null $area
+ * @property int|null $area
  * @property string|null $release_at
  * @property string $short_name
  *

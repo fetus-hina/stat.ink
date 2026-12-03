@@ -17,8 +17,8 @@ use yii\db\ActiveRecord;
  *
  * @property string $color1
  * @property string $color2
- * @property integer $battles
- * @property integer $wins
+ * @property int $battles
+ * @property int $wins
  */
 class StatInkColor3 extends ActiveRecord
 {

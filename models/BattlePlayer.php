@@ -14,18 +14,18 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "battle_player".
  *
- * @property integer $id
- * @property integer $battle_id
- * @property boolean $is_my_team
- * @property boolean $is_me
- * @property integer|null $weapon_id
- * @property integer|null $rank_id
- * @property integer|null $level
- * @property integer|null $rank_in_team
- * @property integer|null $kill
- * @property integer|null $death
- * @property integer|null $point
- * @property integer|null $my_kill
+ * @property int $id
+ * @property int $battle_id
+ * @property bool $is_my_team
+ * @property bool $is_me
+ * @property int|null $weapon_id
+ * @property int|null $rank_id
+ * @property int|null $level
+ * @property int|null $rank_in_team
+ * @property int|null $kill
+ * @property int|null $death
+ * @property int|null $point
+ * @property int|null $my_kill
  *
  * @property Battle $battle
  * @property Rank|null $rank

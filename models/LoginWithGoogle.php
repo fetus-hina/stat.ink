@@ -19,7 +19,7 @@ use function headers_sent;
 /**
  * This is the model class for table "login_with_google".
  *
- * @property integer $user_id
+ * @property int $user_id
  * @property string $google_id
  * @property string|null $email
  * @property string $name

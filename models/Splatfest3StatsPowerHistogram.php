@@ -16,9 +16,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "splatfest3_stats_power_histogram".
  *
- * @property integer $splatfest_id
- * @property integer $class_value
- * @property integer $battles
+ * @property int $splatfest_id
+ * @property int $class_value
+ * @property int $battles
  *
  * @property Splatfest3 $splatfest
  */

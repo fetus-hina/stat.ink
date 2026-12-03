@@ -16,32 +16,32 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_bigrun_distrib_job_abstract3".
  *
- * @property integer $schedule_id
- * @property integer $users
- * @property integer $jobs
- * @property double $average
- * @property double|null $stddev
- * @property integer $clear_jobs
- * @property double|null $clear_average
- * @property double|null $clear_stddev
- * @property integer|null $min
- * @property integer|null $p05
- * @property integer|null $p25
- * @property integer|null $p50
- * @property integer|null $p75
- * @property integer|null $p80
- * @property integer|null $p95
- * @property integer|null $max
- * @property integer|null $histogram_width
- * @property integer|null $w1_failed_jobs
- * @property double|null $w1_failed_average
- * @property double|null $w1_failed_stddev
- * @property integer|null $w2_failed_jobs
- * @property double|null $w2_failed_average
- * @property double|null $w2_failed_stddev
- * @property integer|null $w3_failed_jobs
- * @property double|null $w3_failed_average
- * @property double|null $w3_failed_stddev
+ * @property int $schedule_id
+ * @property int $users
+ * @property int $jobs
+ * @property float $average
+ * @property float|null $stddev
+ * @property int $clear_jobs
+ * @property float|null $clear_average
+ * @property float|null $clear_stddev
+ * @property int|null $min
+ * @property int|null $p05
+ * @property int|null $p25
+ * @property int|null $p50
+ * @property int|null $p75
+ * @property int|null $p80
+ * @property int|null $p95
+ * @property int|null $max
+ * @property int|null $histogram_width
+ * @property int|null $w1_failed_jobs
+ * @property float|null $w1_failed_average
+ * @property float|null $w1_failed_stddev
+ * @property int|null $w2_failed_jobs
+ * @property float|null $w2_failed_average
+ * @property float|null $w2_failed_stddev
+ * @property int|null $w3_failed_jobs
+ * @property float|null $w3_failed_average
+ * @property float|null $w3_failed_stddev
  *
  * @property SalmonSchedule3 $schedule
  */

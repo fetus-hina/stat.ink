@@ -17,9 +17,9 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "event_schedule3".
  *
- * @property integer $id
- * @property integer $event_id
- * @property integer $rule_id
+ * @property int $id
+ * @property int $event_id
+ * @property int $rule_id
  * @property-read string $start_at
  * @property-write string|ExpressionInterface $start_at
  * @property-read string $end_at

@@ -58,7 +58,7 @@ use const SORT_DESC;
 /**
  * This is the model class for table "user".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  * @property string $screen_name
  * @property string|null $password
@@ -67,18 +67,18 @@ use const SORT_DESC;
  * @property string|null $nnid
  * @property string|null $sw_friend_code
  * @property string|null $twitter
- * @property integer|null $ikanakama
- * @property integer|null $ikanakama2
- * @property integer|null $env_id
+ * @property int|null $ikanakama
+ * @property int|null $ikanakama2
+ * @property int|null $env_id
  * @property string $blackout
  * @property string|null $blackout_list
- * @property integer $default_language_id
- * @property integer $region_id
- * @property integer $link_mode_id
+ * @property int $default_language_id
+ * @property int $region_id
+ * @property int $link_mode_id
  * @property string|null $email
- * @property integer|null $email_lang_id
- * @property boolean $apikey_password_reset
- * @property boolean $hide_data_on_toppage
+ * @property int|null $email_lang_id
+ * @property bool $apikey_password_reset
+ * @property bool $hide_data_on_toppage
  *
  * @property Battle[] $battles
  * @property Battle2[] $battle2s

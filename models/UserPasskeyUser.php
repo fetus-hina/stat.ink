@@ -20,7 +20,7 @@ use yii\db\IntegrityException;
 /**
  * This is the model class for table "user_passkey_user".
  *
- * @property integer $user_id
+ * @property int $user_id
  * @property string $user_handle
  * @property string $created_at
  * @property string $updated_at

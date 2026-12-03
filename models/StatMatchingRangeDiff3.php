@@ -18,14 +18,14 @@ use yii\db\ActiveRecord;
  *
  * Distribution of the |team MR difference| and wins of the higher-MR team.
  *
- * @property integer $season_id
- * @property integer $lobby_id
- * @property integer $x_power_class
- * @property integer $rule_id
+ * @property int $season_id
+ * @property int $lobby_id
+ * @property int $x_power_class
+ * @property int $rule_id
  * @property-read numeric-string $mr_diff
  * @property-write float|string $mr_diff
- * @property integer $battles
- * @property integer|null $higher_wins
+ * @property int $battles
+ * @property int|null $higher_wins
  * @property string $created_at
  * @property string $updated_at
  *

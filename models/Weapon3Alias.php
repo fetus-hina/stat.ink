@@ -16,8 +16,8 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "weapon3_alias".
  *
- * @property integer $id
- * @property integer $weapon_id
+ * @property int $id
+ * @property int $weapon_id
  * @property string $key
  *
  * @property Weapon3 $weapon

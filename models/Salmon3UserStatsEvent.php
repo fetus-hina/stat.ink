@@ -16,14 +16,14 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "salmon3_user_stats_event".
  *
- * @property integer $user_id
- * @property integer $map_id
- * @property integer $tide_id
- * @property integer|null $event_id
- * @property integer $waves
- * @property integer $cleared
- * @property integer $total_quota
- * @property integer $total_delivered
+ * @property int $user_id
+ * @property int $map_id
+ * @property int $tide_id
+ * @property int|null $event_id
+ * @property int $waves
+ * @property int $cleared
+ * @property int $total_quota
+ * @property int $total_delivered
  *
  * @property SalmonEvent3|null $event
  * @property SalmonMap3 $map

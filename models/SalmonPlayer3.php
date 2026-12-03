@@ -16,22 +16,22 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "salmon_player3".
  *
- * @property integer $id
- * @property integer $salmon_id
- * @property boolean $is_me
+ * @property int $id
+ * @property int $salmon_id
+ * @property bool $is_me
  * @property string|null $name
  * @property string|null $number
- * @property integer|null $splashtag_title_id
- * @property integer|null $uniform_id
- * @property integer|null $special_id
- * @property integer|null $golden_eggs
- * @property integer|null $golden_assist
- * @property integer|null $power_eggs
- * @property integer|null $rescue
- * @property integer|null $rescued
- * @property integer|null $defeat_boss
- * @property boolean $is_disconnected
- * @property integer|null $species_id
+ * @property int|null $splashtag_title_id
+ * @property int|null $uniform_id
+ * @property int|null $special_id
+ * @property int|null $golden_eggs
+ * @property int|null $golden_assist
+ * @property int|null $power_eggs
+ * @property int|null $rescue
+ * @property int|null $rescued
+ * @property int|null $defeat_boss
+ * @property bool $is_disconnected
+ * @property int|null $species_id
  *
  * @property Salmon3 $salmon
  * @property SalmonPlayerWeapon3[] $salmonPlayerWeapon3s

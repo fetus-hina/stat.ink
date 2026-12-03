@@ -80,9 +80,4 @@
     <file>*/messages/*</file>
     <exclude name="Generic.Files.LineLength"/>
   </rule>
-
-  <rule ref="JP3CKI">
-    <file>*/model/*</file>
-    <exclude name="SlevomatCodingStandard.TypeHints.LongTypeHints.UsedLongTypeHint"/>
-  </rule>
 </ruleset>

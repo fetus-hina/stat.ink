@@ -16,8 +16,8 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "bigrun_map3_alias".
  *
- * @property integer $id
- * @property integer $map_id
+ * @property int $id
+ * @property int $map_id
  * @property string $key
  *
  * @property BigrunMap3 $map

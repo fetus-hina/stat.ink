@@ -16,10 +16,10 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "eggstra_work_official_result3".
  *
- * @property integer $schedule_id
- * @property integer $gold
- * @property integer $silver
- * @property integer $bronze
+ * @property int $schedule_id
+ * @property int $gold
+ * @property int $silver
+ * @property int $bronze
  *
  * @property SalmonSchedule3 $schedule
  */

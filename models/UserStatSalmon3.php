@@ -16,23 +16,23 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "user_stat_salmon3".
  *
- * @property integer $user_id
- * @property integer $jobs
- * @property integer $agg_jobs
- * @property integer $clear_jobs
- * @property integer $total_waves
- * @property integer $clear_waves
- * @property integer $king_appearances
- * @property integer $king_defeated
- * @property integer $golden_eggs
- * @property integer $power_eggs
- * @property integer $rescues
- * @property integer $rescued
+ * @property int $user_id
+ * @property int $jobs
+ * @property int $agg_jobs
+ * @property int $clear_jobs
+ * @property int $total_waves
+ * @property int $clear_waves
+ * @property int $king_appearances
+ * @property int $king_defeated
+ * @property int $golden_eggs
+ * @property int $power_eggs
+ * @property int $rescues
+ * @property int $rescued
  * @property-read numeric-string|null $peak_danger_rate
  * @property-write float|string|null $peak_danger_rate
- * @property integer|null $peak_title_id
- * @property integer|null $peak_title_exp
- * @property integer|null $boss_defeated
+ * @property int|null $peak_title_id
+ * @property int|null $peak_title_exp
+ * @property int|null $boss_defeated
  *
  * @property SalmonTitle3|null $peakTitle
  * @property User $user

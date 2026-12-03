@@ -18,8 +18,8 @@ use yii\db\ExpressionInterface;
  *
  * @property-read string $date
  * @property-write string|ExpressionInterface $date
- * @property integer $battles
- * @property integer $users
+ * @property int $battles
+ * @property int $users
  */
 class StatEntireUser3 extends ActiveRecord
 {

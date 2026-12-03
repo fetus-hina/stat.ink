@@ -36,6 +36,13 @@ $writeType = static fn (ColumnSchema $column): ?string => match ($column->type) 
   Schema::TYPE_TIMESTAMP => 'string|ExpressionInterface',
   default => null,
 };
+// The native name of the PHP type of a column, which ColumnSchema::$phpType gives as gettype() does
+$nativeTypeName = static fn (string $type): string => match ($type) {
+  'integer' => 'int',
+  'boolean' => 'bool',
+  'double' => 'float',
+  default => $type,
+};
 $nullable = static fn (ColumnSchema $column, ?string $type): ?string => $type !== null && $column->allowNull
   ? $type . '|null'
   : $type;
@@ -93,7 +100,7 @@ use yii\db\ExpressionInterface;
  * This is the model class for table "<?= $generator->generateTableName($tableName) ?>".
  *
 <?php foreach ($tableSchema->columns as $column): ?>
-<?php $columnReadType = $nullable($column, $column->type === Schema::TYPE_DECIMAL ? 'numeric-string' : $column->phpType); ?>
+<?php $columnReadType = $nullable($column, $column->type === Schema::TYPE_DECIMAL ? 'numeric-string' : $nativeTypeName($column->phpType)); ?>
 <?php if (($columnWriteType = $nullable($column, $writeType($column))) === null): ?>
  * @property <?= "{$columnReadType} \${$column->name}\n" ?>
 <?php else: ?>

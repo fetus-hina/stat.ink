@@ -17,14 +17,14 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "bigrun_map3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  * @property string $short_name
- * @property integer|null $area
+ * @property int|null $area
  * @property-read string|null $release_at
  * @property-write string|ExpressionInterface|null $release_at
- * @property boolean $bigrun
+ * @property bool $bigrun
  *
  * @property BigrunMap3Alias[] $bigrunMap3Aliases
  * @property Salmon3[] $salmon3s

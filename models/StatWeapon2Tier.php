@@ -29,22 +29,22 @@ use function vsprintf;
 /**
  * This is the model class for table "stat_weapon2_tier".
  *
- * @property integer $id
- * @property integer $version_group_id
+ * @property int $id
+ * @property int $version_group_id
  * @property string $month
- * @property integer $rule_id
- * @property integer $weapon_id
- * @property integer $players_count
- * @property integer $win_count
- * @property double $win_percent
- * @property double $avg_kill
- * @property double $med_kill
- * @property double $stderr_kill
- * @property double $stddev_kill
- * @property double $avg_death
- * @property double $med_death
- * @property double $stderr_death
- * @property double $stddev_death
+ * @property int $rule_id
+ * @property int $weapon_id
+ * @property int $players_count
+ * @property int $win_count
+ * @property float $win_percent
+ * @property float $avg_kill
+ * @property float $med_kill
+ * @property float $stderr_kill
+ * @property float $stddev_kill
+ * @property float $avg_death
+ * @property float $med_death
+ * @property float $stderr_death
+ * @property float $stddev_death
  * @property string $updated_at
  *
  * @property Rule2 $rule

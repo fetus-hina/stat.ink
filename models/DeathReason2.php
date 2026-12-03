@@ -16,12 +16,12 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "death_reason2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
- * @property integer|null $type_id
- * @property integer|null $weapon_id
- * @property integer|null $subweapon_id
- * @property integer|null $special_id
+ * @property int|null $type_id
+ * @property int|null $weapon_id
+ * @property int|null $subweapon_id
+ * @property int|null $special_id
  * @property string $name
  *
  * @property DeathReasonType2|null $type

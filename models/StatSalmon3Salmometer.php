@@ -15,9 +15,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_salmon3_salmometer".
  *
- * @property integer $king_smell
- * @property integer $jobs
- * @property integer $cleared
+ * @property int $king_smell
+ * @property int $jobs
+ * @property int $cleared
  */
 class StatSalmon3Salmometer extends ActiveRecord
 {

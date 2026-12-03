@@ -16,9 +16,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "user_badge3_king_salmonid".
  *
- * @property integer $user_id
- * @property integer $king_id
- * @property integer $count
+ * @property int $user_id
+ * @property int $king_id
+ * @property int $count
  *
  * @property SalmonKing3 $king
  * @property User $user

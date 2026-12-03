@@ -16,61 +16,61 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "salmon3_user_stats_played_with".
  *
- * @property integer $user_id
+ * @property int $user_id
  * @property string $name
  * @property string $number
- * @property integer $jobs
- * @property integer $clear_jobs
- * @property integer $clear_waves
+ * @property int $jobs
+ * @property int $clear_jobs
+ * @property int $clear_waves
  * @property-read numeric-string|null $max_danger_rate_cleared
  * @property-write float|string|null $max_danger_rate_cleared
  * @property-read numeric-string|null $max_danger_rate_played
  * @property-write float|string|null $max_danger_rate_played
- * @property double|null $team_golden_egg_avg
- * @property double|null $team_golden_egg_sd
- * @property integer|null $team_golden_egg_max
- * @property integer|null $team_golden_egg_95
- * @property integer|null $team_golden_egg_75
- * @property integer|null $team_golden_egg_50
- * @property integer|null $team_golden_egg_25
- * @property integer|null $team_golden_egg_05
- * @property integer|null $team_golden_egg_min
- * @property double|null $golden_egg_avg
- * @property double|null $golden_egg_sd
- * @property integer|null $golden_egg_max
- * @property integer|null $golden_egg_95
- * @property integer|null $golden_egg_75
- * @property integer|null $golden_egg_50
- * @property integer|null $golden_egg_25
- * @property integer|null $golden_egg_05
- * @property integer|null $golden_egg_min
- * @property double|null $rescue_avg
- * @property double|null $rescue_sd
- * @property integer|null $rescue_max
- * @property integer|null $rescue_95
- * @property integer|null $rescue_75
- * @property integer|null $rescue_50
- * @property integer|null $rescue_25
- * @property integer|null $rescue_05
- * @property integer|null $rescue_min
- * @property double|null $rescued_avg
- * @property double|null $rescued_sd
- * @property integer|null $rescued_max
- * @property integer|null $rescued_95
- * @property integer|null $rescued_75
- * @property integer|null $rescued_50
- * @property integer|null $rescued_25
- * @property integer|null $rescued_05
- * @property integer|null $rescued_min
- * @property double|null $defeat_boss_avg
- * @property double|null $defeat_boss_sd
- * @property integer|null $defeat_boss_max
- * @property integer|null $defeat_boss_95
- * @property integer|null $defeat_boss_75
- * @property integer|null $defeat_boss_50
- * @property integer|null $defeat_boss_25
- * @property integer|null $defeat_boss_05
- * @property integer|null $defeat_boss_min
+ * @property float|null $team_golden_egg_avg
+ * @property float|null $team_golden_egg_sd
+ * @property int|null $team_golden_egg_max
+ * @property int|null $team_golden_egg_95
+ * @property int|null $team_golden_egg_75
+ * @property int|null $team_golden_egg_50
+ * @property int|null $team_golden_egg_25
+ * @property int|null $team_golden_egg_05
+ * @property int|null $team_golden_egg_min
+ * @property float|null $golden_egg_avg
+ * @property float|null $golden_egg_sd
+ * @property int|null $golden_egg_max
+ * @property int|null $golden_egg_95
+ * @property int|null $golden_egg_75
+ * @property int|null $golden_egg_50
+ * @property int|null $golden_egg_25
+ * @property int|null $golden_egg_05
+ * @property int|null $golden_egg_min
+ * @property float|null $rescue_avg
+ * @property float|null $rescue_sd
+ * @property int|null $rescue_max
+ * @property int|null $rescue_95
+ * @property int|null $rescue_75
+ * @property int|null $rescue_50
+ * @property int|null $rescue_25
+ * @property int|null $rescue_05
+ * @property int|null $rescue_min
+ * @property float|null $rescued_avg
+ * @property float|null $rescued_sd
+ * @property int|null $rescued_max
+ * @property int|null $rescued_95
+ * @property int|null $rescued_75
+ * @property int|null $rescued_50
+ * @property int|null $rescued_25
+ * @property int|null $rescued_05
+ * @property int|null $rescued_min
+ * @property float|null $defeat_boss_avg
+ * @property float|null $defeat_boss_sd
+ * @property int|null $defeat_boss_max
+ * @property int|null $defeat_boss_95
+ * @property int|null $defeat_boss_75
+ * @property int|null $defeat_boss_50
+ * @property int|null $defeat_boss_25
+ * @property int|null $defeat_boss_05
+ * @property int|null $defeat_boss_min
  *
  * @property User $user
  */

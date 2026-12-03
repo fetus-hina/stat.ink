@@ -16,9 +16,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "user_stat_eggstra_work3".
  *
- * @property integer $user_id
- * @property integer $schedule_id
- * @property integer $golden_eggs
+ * @property int $user_id
+ * @property int $schedule_id
+ * @property int $golden_eggs
  *
  * @property SalmonSchedule3 $schedule
  * @property User $user

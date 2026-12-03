@@ -16,7 +16,7 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "translate_message".
  *
- * @property integer $id
+ * @property int $id
  * @property string $language
  * @property string $translation
  *

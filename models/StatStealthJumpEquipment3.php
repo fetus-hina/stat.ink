@@ -16,12 +16,12 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_stealth_jump_equipment3".
  *
- * @property integer $season_id
- * @property integer $rule_id
+ * @property int $season_id
+ * @property int $rule_id
  * @property-read numeric-string $x_power
  * @property-write float|string $x_power
- * @property integer $players
- * @property integer $equipments
+ * @property int $players
+ * @property int $equipments
  *
  * @property Rule3 $rule
  * @property Season3 $season

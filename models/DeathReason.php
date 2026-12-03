@@ -22,11 +22,11 @@ use const SORT_ASC;
 /**
  * This is the model class for table "death_reason".
  *
- * @property integer $id
- * @property integer|null $type_id
+ * @property int $id
+ * @property int|null $type_id
  * @property string $key
  * @property string $name
- * @property integer|null $weapon_id
+ * @property int|null $weapon_id
  *
  * @property BattleDeathReason[] $battleDeathReasons
  * @property Battle[] $battles

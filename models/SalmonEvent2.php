@@ -21,7 +21,7 @@ use const SORT_ASC;
 /**
  * This is the model class for table "salmon_event2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  * @property string|null $splatnet

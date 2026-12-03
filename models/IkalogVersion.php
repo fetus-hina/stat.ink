@@ -17,7 +17,7 @@ use function sprintf;
 /**
  * This is the model class for table "ikalog_version".
  *
- * @property integer $id
+ * @property int $id
  * @property string $revision
  * @property string|null $summary
  * @property string $at

@@ -16,11 +16,11 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "salmon_boss3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property boolean $has_badge
- * @property integer $rank
+ * @property bool $has_badge
+ * @property int $rank
  *
  * @property Salmon3[] $salmon
  * @property SalmonBoss3Alias[] $salmonBoss3Aliases

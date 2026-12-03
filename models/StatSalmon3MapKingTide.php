@@ -16,12 +16,12 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_salmon3_map_king_tide".
  *
- * @property integer|null $map_id
- * @property integer|null $big_map_id
- * @property integer $king_id
- * @property integer $tide_id
- * @property integer $jobs
- * @property integer $cleared
+ * @property int|null $map_id
+ * @property int|null $big_map_id
+ * @property int $king_id
+ * @property int $tide_id
+ * @property int $jobs
+ * @property int $cleared
  *
  * @property BigrunMap3|null $bigMap
  * @property SalmonKing3 $king

@@ -23,11 +23,11 @@ use const SORT_ASC;
 /**
  * This is the model class for table "brand2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer|null $strength_id
- * @property integer|null $weakness_id
+ * @property int|null $strength_id
+ * @property int|null $weakness_id
  *
  * @property Ability2|null $strength
  * @property Ability2|null $weakness

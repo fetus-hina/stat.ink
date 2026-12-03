@@ -16,10 +16,10 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "salmon_schedule_weapon3".
  *
- * @property integer $id
- * @property integer $schedule_id
- * @property integer|null $weapon_id
- * @property integer|null $random_id
+ * @property int $id
+ * @property int $schedule_id
+ * @property int|null $weapon_id
+ * @property int|null $random_id
  *
  * @property SalmonRandom3|null $random
  * @property SalmonSchedule3 $schedule

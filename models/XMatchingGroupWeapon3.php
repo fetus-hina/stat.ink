@@ -16,9 +16,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "x_matching_group_weapon3".
  *
- * @property integer $version_id
- * @property integer $weapon_id
- * @property integer $group_id
+ * @property int $version_id
+ * @property int $weapon_id
+ * @property int $group_id
  *
  * @property XMatchingGroup3 $group
  * @property XMatchingGroupVersion3 $version

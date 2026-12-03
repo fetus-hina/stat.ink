@@ -16,9 +16,9 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "salmon_special_use3".
  *
- * @property integer $wave_id
- * @property integer $special_id
- * @property integer $count
+ * @property int $wave_id
+ * @property int $special_id
+ * @property int $count
  *
  * @property Special3 $special
  * @property SalmonWave3 $wave
