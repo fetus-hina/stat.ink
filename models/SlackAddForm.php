@@ -63,7 +63,7 @@ final class SlackAddForm extends Model
                 'notEqual' => $discordError,
                 'tooLong' => $discordError,
                 'tooShort' => $discordError,
-                'when' => fn (self $model): bool => str_contains(strtolower((string)$model->webhook_url), '//discord'),
+                'when' => static fn (self $model): bool => str_contains(strtolower((string)$model->webhook_url), '//discord'),
                 'whenClient' => '()=>$("#slackaddform-webhook_url").val().toLowerCase().includes("//discord")',
             ],
 
@@ -71,11 +71,11 @@ final class SlackAddForm extends Model
                 'pattern' => '/^[a-zA-Z0-9._-]{1,21}$/',
             ],
             [['icon'], 'match', 'pattern' => '/^:[a-zA-Z0-9+._-]+:$/',
-                'when' => fn (self $model): bool => is_string($model->icon) && !str_contains($model->icon, '//'),
+                'when' => static fn (self $model): bool => is_string($model->icon) && !str_contains($model->icon, '//'),
                 'whenClient' => '()=>!$("#slackaddform-icon").val().includes("//")',
             ],
             [['icon'], 'url',
-                'when' => fn (self $model): bool => is_string($model->icon) && str_contains($model->icon, '//'),
+                'when' => static fn (self $model): bool => is_string($model->icon) && str_contains($model->icon, '//'),
                 'whenClient' => '()=>$("#slackaddform-icon").val().includes("//")',
             ],
             [['channel'], 'match',
@@ -86,6 +86,11 @@ final class SlackAddForm extends Model
                     ]),
                 ]),
             ],
+            // Checked before the exist validator, which passes the value to the database as it is
+            [['language_id'], 'integer', 'min' => 1],
+            // The ID is an INTEGER column. The upper bound is another rule, which is skipped after an error
+            // of the rule above, as NumberValidator also compares a value that is not a number with it.
+            [['language_id'], 'integer', 'max' => 0x7fffffff],
             [['language_id'], 'exist',
                 'targetClass' => Language::class,
                 'targetAttribute' => 'id',
@@ -117,7 +122,7 @@ final class SlackAddForm extends Model
             return;
         }
 
-        $quote = fn (string $regex): string => preg_quote($regex, '/');
+        $quote = static fn (string $regex): string => preg_quote($regex, '/');
         $okUrls = [
             // Slack
             sprintf(
