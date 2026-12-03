@@ -114,7 +114,7 @@ final class Splatoon3InkController extends Controller
     {
         return Yii::$app->cache->getOrSet(
             [__METHOD__, $url, $data],
-            function () use ($url, $data): array {
+            static function () use ($url, $data): array {
                 echo "Querying {$url} ...\n";
                 $client = Yii::createObject([
                     'class' => HttpClient::class,

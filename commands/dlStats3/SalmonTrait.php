@@ -101,8 +101,8 @@ trait SalmonTrait
         }
 
         try {
-            $waveColumns = fn (?int $waveNumber): array => array_map(
-                fn (string $column) => vsprintf('%s-%s', [
+            $waveColumns = static fn (?int $waveNumber): array => array_map(
+                static fn (string $column) => vsprintf('%s-%s', [
                     $waveNumber === null ? 'xtrawave' : "wave-{$waveNumber}",
                     $column,
                 ]),
@@ -117,8 +117,8 @@ trait SalmonTrait
                 ],
             );
 
-            $playerColumns = fn (int $number): array => array_map(
-                fn (string $column) => "player-{$number}-{$column}",
+            $playerColumns = static fn (int $number): array => array_map(
+                static fn (string $column) => "player-{$number}-{$column}",
                 [
                     'special',
                     'golden-egg',
@@ -136,7 +136,7 @@ trait SalmonTrait
                 ],
             );
 
-            $notNull = fn (string $identifier): array => ['not', [$identifier => null]];
+            $notNull = static fn (string $identifier): array => ['not', [$identifier => null]];
             $query = Salmon3::find()
                 ->innerJoinWith([
                     'schedule',
@@ -305,7 +305,7 @@ trait SalmonTrait
                 // players
                 $players = ArrayHelper::sort(
                     $battle->salmonPlayer3s,
-                    function (SalmonPlayer3 $a, SalmonPlayer3 $b): int {
+                    static function (SalmonPlayer3 $a, SalmonPlayer3 $b): int {
                         if ($a->is_me !== $b->is_me) {
                             return $a->is_me ? -1 : 1;
                         }
@@ -448,7 +448,7 @@ trait SalmonTrait
 
         $weapons = ArrayHelper::sort(
             $player->salmonPlayerWeapon3s,
-            fn (SalmonPlayerWeapon3 $a, SalmonPlayerWeapon3 $b): int => $a->wave <=> $b->wave,
+            static fn (SalmonPlayerWeapon3 $a, SalmonPlayerWeapon3 $b): int => $a->wave <=> $b->wave,
         );
 
         $isEggstra = $battle->is_eggstra_work;

@@ -95,7 +95,7 @@ final class InkColor3Action extends Action
             implode(
                 ', ',
                 array_map(
-                    fn (string $columnName): string => $db->quoteColumnName($columnName),
+                    static fn (string $columnName): string => $db->quoteColumnName($columnName),
                     array_keys($select->select ?? throw new LogicException('No columns selected')),
                 ),
             ),

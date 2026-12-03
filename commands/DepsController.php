@@ -153,7 +153,7 @@ final class DepsController extends Controller
                 ? DepsLockfileDiff::findNpmDowngrades($oldData, $newData)
                 : array_filter(
                     DepsLockfileDiff::diffComposerPackages($oldData, $newData),
-                    fn (array $c): bool => DepsLockfileDiff::isDowngrade($c['oldVersion'], $c['newVersion']),
+                    static fn (array $c): bool => DepsLockfileDiff::isDowngrade($c['oldVersion'], $c['newVersion']),
                 );
             foreach ($downgrades as $change) {
                 $lines[] = vsprintf('- `%s` (%s): %s -> %s', [

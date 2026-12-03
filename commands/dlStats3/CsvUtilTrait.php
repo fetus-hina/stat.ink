@@ -35,7 +35,7 @@ trait CsvUtilTrait
         return implode(
             ',',
             array_map(
-                fn (string $col): string => self::isCsvNeedQuote($col)
+                static fn (string $col): string => self::isCsvNeedQuote($col)
                     ? sprintf('"%s"', str_replace('"', '""', $col))
                     : $col,
                 $cols,
@@ -56,7 +56,7 @@ trait CsvUtilTrait
     {
         return array_values(
             array_map(
-                function ($value): string {
+                static function ($value): string {
                     if (
                         $value === null ||
                         is_string($value) ||

@@ -134,7 +134,7 @@ final class KDWinRate3Action extends Action
             implode(
                 ', ',
                 array_map(
-                    fn (string $columnName): string => vsprintf('%2$s = %1$s.%2$s', [
+                    static fn (string $columnName): string => vsprintf('%2$s = %1$s.%2$s', [
                         $db->quoteTableName('excluded'),
                         $db->quoteColumnName($columnName),
                     ]),
@@ -152,7 +152,7 @@ final class KDWinRate3Action extends Action
         return implode(
             ', ',
             array_map(
-                fn (string $column): string => $db->quoteColumnName($column),
+                static fn (string $column): string => $db->quoteColumnName($column),
                 $list,
             ),
         );

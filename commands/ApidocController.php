@@ -283,7 +283,7 @@ final class ApidocController extends Controller
                                     16,
                                     round(16 * 4 / 3),
                                     implode('', array_map(
-                                        fn (int $codepoint): string => sprintf('&#x%x;', $codepoint),
+                                        static fn (int $codepoint): string => sprintf('&#x%x;', $codepoint),
                                         $country->regionalIndicatorSymbols ?? [],
                                     )),
                                 ]),
@@ -328,7 +328,7 @@ final class ApidocController extends Controller
 
         return preg_replace_callback(
             '/\{\w+\}/',
-            function (array $match) use ($flagIconCssVersion, $cc): string {
+            static function (array $match) use ($flagIconCssVersion, $cc): string {
                 switch ($match[0]) {
                     case '{cdn}':
                         return static::FLAGICON_CDN;
@@ -378,12 +378,12 @@ final class ApidocController extends Controller
             }
             $versions = array_filter(
                 $versions,
-                fn (mixed $v): bool => is_string($v) && preg_match('/^v\d+/', $v),
+                static fn (mixed $v): bool => is_string($v) && preg_match('/^v\d+/', $v),
             );
             if (!$versions) {
                 throw new Exception('No flag-icons versions found');
             }
-            usort($versions, fn (string $a, string $b): int => version_compare($b, $a));
+            usort($versions, static fn (string $a, string $b): int => version_compare($b, $a));
 
             // Composer reports the version with a "v" prefix (e.g., "v7.6.0"),
             // but cdnjs publishes it without the prefix (e.g., "7.6.0").

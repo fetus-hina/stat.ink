@@ -163,7 +163,7 @@ final class StatController extends Controller
                 StatEntireUser::tableName(),
                 ['date', 'battle_count', 'user_count'],
                 array_map(
-                    fn ($row) => [
+                    static fn ($row) => [
                         $row['date'],
                         $row['battle_count'],
                         $row['user_count'],
@@ -241,7 +241,7 @@ final class StatController extends Controller
     private function upsertEntireUsage3(string $tableName, string $sourceTable, string $countColumn): void
     {
         Yii::$app->db->transaction(
-            function (Connection $db) use ($tableName, $sourceTable, $countColumn): void {
+            static function (Connection $db) use ($tableName, $sourceTable, $countColumn): void {
                 $db->createCommand("SET LOCAL TIMEZONE TO 'Etc/UTC'")->execute();
 
                 // 今日の 00:00:00 UTC。これより前 (= 昨日まで) を集計対象とする。
@@ -278,7 +278,7 @@ final class StatController extends Controller
                     implode(
                         ', ',
                         array_map(
-                            fn (string $c): string => $db->quoteColumnName($c),
+                            static fn (string $c): string => $db->quoteColumnName($c),
                             array_keys($select->select ?? throw new LogicException('No columns selected')),
                         ),
                     ),
@@ -288,7 +288,7 @@ final class StatController extends Controller
                         ', ',
                         array_filter(
                             array_map(
-                                fn (string $c): ?string => $c !== 'date'
+                                static fn (string $c): ?string => $c !== 'date'
                                     ? vsprintf('%1$s = %2$s.%1$s', [
                                         $db->quoteColumnName($c),
                                         $db->quoteTableName('excluded'),
@@ -296,7 +296,7 @@ final class StatController extends Controller
                                     : null,
                                 array_keys($select->select ?? throw new LogicException('No columns selected')),
                             ),
-                            fn (?string $v): bool => $v !== null,
+                            static fn (?string $v): bool => $v !== null,
                         ),
                     ),
                 ]);
@@ -336,7 +336,7 @@ final class StatController extends Controller
             ->add(new DateInterval('P1D')); // +1 day
 
         $insertList = array_map(
-            fn ($row) => [
+            static fn ($row) => [
                 $row['agent'],
                 $row['date'],
                 $row['battle_count'],
@@ -536,7 +536,7 @@ final class StatController extends Controller
             'INSERT INTO {{%s}} ( %s ) %s',
             StatWeaponKDWinRate::tableName(),
             implode(', ', array_map(
-                fn ($col) => "[[{$col}]]",
+                static fn ($col) => "[[{$col}]]",
                 array_keys($select->select ?? throw new LogicException('No columns selected')),
             )),
             $select->createCommand()->rawSql,
@@ -554,7 +554,7 @@ final class StatController extends Controller
     public function actionUpdateWeaponVsWeapon(): void
     {
         $db = Yii::$app->db;
-        $constraintName = (function () use ($db): string {
+        $constraintName = (static function () use ($db): string {
             $select = new Query()
                 ->select(['constraint_name'])
                 ->from('{{information_schema}}.{{table_constraints}}')
@@ -609,7 +609,7 @@ final class StatController extends Controller
             implode(
                 ', ',
                 array_map(
-                    fn (string $a): string => sprintf('[[%s]]', $a),
+                    static fn (string $a): string => sprintf('[[%s]]', $a),
                     array_keys($select->select ?? throw new LogicException('No columns selected')),
                 ),
             ),
@@ -697,7 +697,7 @@ final class StatController extends Controller
             'INSERT INTO {{%s}} ( %s ) %s',
             StatWeaponUseCount::tablename(),
             implode(', ', array_map(
-                fn (string $a): string => "[[{$a}]]",
+                static fn (string $a): string => "[[{$a}]]",
                 array_keys($select->select ?? throw new LogicException('No columns selected')),
             )),
             $select->createCommand()->rawSql,
@@ -739,7 +739,7 @@ final class StatController extends Controller
                     ['>=', $isoWeek, $maxWeek['isoweek']],
                 ],
             ]);
-        $constraintName = (function () use ($db): string {
+        $constraintName = (static function () use ($db): string {
             $select = new Query()
                 ->select(['constraint_name'])
                 ->from('{{information_schema}}.{{table_constraints}}')
@@ -753,7 +753,7 @@ final class StatController extends Controller
             'INSERT INTO {{%s}} ( %s ) %s ON CONFLICT ON CONSTRAINT [[%s]] DO UPDATE SET %s',
             StatWeaponUseCountPerWeek::tableName(),
             implode(', ', array_map(
-                fn (string $a): string => "[[{$a}]]",
+                static fn (string $a): string => "[[{$a}]]",
                 array_keys($selectWeek->select ?? throw new LogicException('No columns selected')),
             )),
             $selectWeek->createCommand()->rawSql,
@@ -1017,7 +1017,7 @@ final class StatController extends Controller
             'INSERT INTO {{%s}} ( %s ) %s',
             StatWeapon2UseCount::tablename(),
             implode(', ', array_map(
-                fn (string $a): string => "[[{$a}]]",
+                static fn (string $a): string => "[[{$a}]]",
                 array_keys($select->select ?? throw new LogicException('No columns selected')),
             )),
             $select->createCommand()->rawSql,
@@ -1025,11 +1025,11 @@ final class StatController extends Controller
         $insert .= sprintf(
             ' ON CONFLICT ( %s ) DO UPDATE SET %s',
             implode(', ', array_map(
-                fn ($column) => '[[' . $column . ']]',
+                static fn ($column) => '[[' . $column . ']]',
                 ['period', 'rule_id', 'weapon_id', 'map_id'],
             )),
             implode(', ', array_map(
-                fn ($column) => sprintf('[[%1$s]] = {{excluded}}.[[%1$s]]', $column),
+                static fn ($column) => sprintf('[[%1$s]] = {{excluded}}.[[%1$s]]', $column),
                 [
                     'battles',
                     'wins',
@@ -1112,8 +1112,8 @@ final class StatController extends Controller
                 ],
                 ArrayHelper::map(
                     $columns,
-                    fn (string $colName): string => $colName,
-                    fn (string $colName): string => "SUM({{t}}.[[{$colName}]])",
+                    static fn (string $colName): string => $colName,
+                    static fn (string $colName): string => "SUM({{t}}.[[{$colName}]])",
                 ),
             ))
             ->from(sprintf('{{%s}} {{t}}', StatWeapon2UseCount::tableName()))
@@ -1135,12 +1135,12 @@ final class StatController extends Controller
             'INSERT INTO {{%s}} ( %s ) %s ON CONFLICT ( %s ) DO UPDATE SET %s',
             StatWeapon2UseCountPerWeek::tableName(),
             implode(', ', array_map(
-                fn (string $a): string => "[[{$a}]]",
+                static fn (string $a): string => "[[{$a}]]",
                 array_keys($selectWeek->select ?? throw new LogicException('No columns selected')),
             )),
             $selectWeek->createCommand()->rawSql,
-            implode(', ', array_map(fn (string $a): string => "[[{$a}]]", ['isoyear', 'isoweek', 'rule_id', 'weapon_id', 'map_id'])),
-            implode(', ', array_map(fn (string $a): string => sprintf('[[%1$s]] = {{excluded}}.[[%1$s]]', $a), ['battles', 'wins'])),
+            implode(', ', array_map(static fn (string $a): string => "[[{$a}]]", ['isoyear', 'isoweek', 'rule_id', 'weapon_id', 'map_id'])),
+            implode(', ', array_map(static fn (string $a): string => sprintf('[[%1$s]] = {{excluded}}.[[%1$s]]', $a), ['battles', 'wins'])),
         );
         // }}}
 
@@ -1160,8 +1160,8 @@ final class StatController extends Controller
                 ],
                 ArrayHelper::map(
                     $columns,
-                    fn (string $colName): string => $colName,
-                    fn (string $colName): string => "SUM({{t}}.[[{$colName}]])",
+                    static fn (string $colName): string => $colName,
+                    static fn (string $colName): string => "SUM({{t}}.[[{$colName}]])",
                 ),
             ))
             ->from(sprintf('{{%s}} {{t}}', StatWeapon2UseCount::tableName()))
@@ -1176,12 +1176,12 @@ final class StatController extends Controller
             'INSERT INTO {{%s}} ( %s ) %s ON CONFLICT ( %s ) DO UPDATE SET %s',
             StatWeapon2UseCountPerMonth::tableName(),
             implode(', ', array_map(
-                fn (string $a): string => "[[{$a}]]",
+                static fn (string $a): string => "[[{$a}]]",
                 array_keys($selectMonth->select ?? throw new LogicException('No columns selected')),
             )),
             $selectMonth->createCommand()->rawSql,
-            implode(', ', array_map(fn (string $a): string => "[[{$a}]]", ['year_month', 'rule_id', 'weapon_id', 'map_id'])),
-            implode(', ', array_map(fn (string $a): string => sprintf('[[%1$s]] = {{excluded}}.[[%1$s]]', $a), $columns)),
+            implode(', ', array_map(static fn (string $a): string => "[[{$a}]]", ['year_month', 'rule_id', 'weapon_id', 'map_id'])),
+            implode(', ', array_map(static fn (string $a): string => sprintf('[[%1$s]] = {{excluded}}.[[%1$s]]', $a), $columns)),
         );
         // }}}
 
@@ -1266,7 +1266,7 @@ final class StatController extends Controller
         $insertTrend = sprintf(
             'INSERT INTO {{stat_weapon_map_trend}} ( %s ) %s',
             implode(', ', array_map(
-                fn (string $a): string => "[[{$a}]]",
+                static fn (string $a): string => "[[{$a}]]",
                 array_keys($select->select ?? throw new LogicException('No columns selected')),
             )),
             $select->createCommand()->rawSql,
@@ -1320,7 +1320,7 @@ final class StatController extends Controller
                 'id',
             );
             $month = $this->createPeriodToMonthColumnForSplatoon2();
-            $per5min = function (string $column): string {
+            $per5min = static function (string $column): string {
                 $battleSec = 'EXTRACT(EPOCH FROM {{battle2}}.[[end_at]] - {{battle2}}.[[start_at]])';
                 return vsprintf('(%s::float * 300.0 / %s)', [
                     $column,
@@ -1467,7 +1467,7 @@ final class StatController extends Controller
     {
         $data = $this->getMonthlyPeriodRangeForSplatoon2();
         return sprintf('(CASE %s END)', implode(' ', array_map(
-            fn (string $month, array $period): string => vsprintf('WHEN {{battle2}}.[[period]] >= %d THEN %s', [
+            static fn (string $month, array $period): string => vsprintf('WHEN {{battle2}}.[[period]] >= %d THEN %s', [
                 $period[0],
                 Yii::$app->db->quoteValue($month),
             ]),
@@ -1519,7 +1519,7 @@ final class StatController extends Controller
                 ->andWhere(['<', '{{splatoon_version2}}.[[released_at]]', new Now()])
                 ->orderBy(['{{splatoon_version2}}.[[released_at]]' => SORT_ASC])
                 ->all(),
-            fn (SplatoonVersion2 $version): bool => !!version_compare($version->tag, '1.0', '>='),
+            static fn (SplatoonVersion2 $version): bool => !!version_compare($version->tag, '1.0', '>='),
         );
         // }}}
     }

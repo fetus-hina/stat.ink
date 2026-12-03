@@ -98,7 +98,7 @@ class DlStats2Controller extends Controller
             return false;
         }
         try {
-            $playerColumns = fn (string $prefix): array => [
+            $playerColumns = static fn (string $prefix): array => [
                 $prefix . '-weapon',
                 $prefix . '-kill-assist',
                 $prefix . '-kill',
@@ -109,12 +109,12 @@ class DlStats2Controller extends Controller
                 $prefix . '-rank',
                 $prefix . '-level',
             ];
-            $playerCsv = function (Battle2 $b, ?BattlePlayer2 $p): array {
+            $playerCsv = static function (Battle2 $b, ?BattlePlayer2 $p): array {
                 if (!$p) {
                     return ['', '', '', '', '', '', '', '', ''];
                 }
 
-                $inked = function (?int $point) use ($b, $p): ?int {
+                $inked = static function (?int $point) use ($b, $p): ?int {
                     if ($point === null) {
                         return null;
                     }
@@ -206,7 +206,7 @@ class DlStats2Controller extends Controller
                     ]);
 
                     $team = $battle->myTeamPlayers;
-                    usort($team, function ($a, $b) {
+                    usort($team, static function ($a, $b) {
                         if ($a->is_me) {
                             return -1;
                         } elseif ($b->is_me) {
@@ -317,7 +317,7 @@ class DlStats2Controller extends Controller
     private static function csvRow(array $cols): string
     {
         return implode(',', array_map(
-            function (string $col): string {
+            static function (string $col): string {
                 if (
                     !str_contains($col, ',') &&
                     !str_contains($col, "\n") &&

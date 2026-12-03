@@ -99,7 +99,7 @@ final class CleanupAction extends Action
 
         uasort(
             $results,
-            fn (DateTimeImmutable $a, DateTimeImmutable $b): int => $b <=> $a,
+            static fn (DateTimeImmutable $a, DateTimeImmutable $b): int => $b <=> $a,
         );
 
         return $results;
@@ -124,7 +124,7 @@ final class CleanupAction extends Action
 
         return array_filter(
             $directories,
-            fn (DateTimeImmutable $time): bool => $time < $threshold,
+            static fn (DateTimeImmutable $time): bool => $time < $threshold,
         );
     }
 

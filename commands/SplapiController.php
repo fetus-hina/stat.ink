@@ -51,7 +51,7 @@ class SplapiController extends Controller
         PeriodMap::deleteAll();
         SplatfestMap::deleteAll([
             'splatfest_id' => array_map(
-                fn (Splatfest $fest) => $fest->id,
+                static fn (Splatfest $fest) => $fest->id,
                 Splatfest::find()
                     ->innerJoinWith(['region'])
                     ->andWhere(['{{region}}.[[key]]' => 'jp'])
@@ -230,7 +230,7 @@ class SplapiController extends Controller
                 'in',
                 'rule_id',
                 array_map(
-                    fn ($a) => $a->id,
+                    static fn ($a) => $a->id,
                     $gameMode->rules,
                 ),
             ])

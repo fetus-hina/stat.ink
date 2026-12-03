@@ -22,7 +22,7 @@ trait Salmon2Trait
 
     private function makeStatSalmon2ClearRate(): void
     {
-        Yii::$app->db->transaction(function (Connection $db): void {
+        Yii::$app->db->transaction(static function (Connection $db): void {
             $db
                 ->createCommand(<<<'SQL_END'
                     CREATE TEMPORARY TABLE {{tmp_salmon2_stats}} AS
@@ -149,7 +149,7 @@ trait Salmon2Trait
 
     private function makeStatSalmon2WeaponClearRate(): void
     {
-        Yii::$app->db->transaction(function (Connection $db): void {
+        Yii::$app->db->transaction(static function (Connection $db): void {
             $db
                 ->createCommand(<<<'SQL_END'
                     INSERT INTO {{stat_salmon2_weapon_clear_rate}}

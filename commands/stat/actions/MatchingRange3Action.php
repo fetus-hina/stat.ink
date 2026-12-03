@@ -142,10 +142,10 @@ final class MatchingRange3Action extends Action
 
         return array_filter(
             array_map(
-                fn (string $tag): ?int => $versions[$tag] ?? null,
+                static fn (string $tag): ?int => $versions[$tag] ?? null,
                 MatchingRange3Helper::MIN_VERSIONS,
             ),
-            fn (?int $v): bool => $v !== null,
+            static fn (?int $v): bool => $v !== null,
         );
     }
 
@@ -203,12 +203,12 @@ final class MatchingRange3Action extends Action
         $minStartAt = max(
             min($minReleases),
             min(array_map(
-                fn (Season3 $season): int => TypeHelper::int(strtotime($season->start_at)),
+                static fn (Season3 $season): int => TypeHelper::int(strtotime($season->start_at)),
                 $seasons,
             )),
         );
 
-        $ts = fn (int $t): string => $db->quoteValue(
+        $ts = static fn (int $t): string => $db->quoteValue(
             new DateTimeImmutable()
                 ->setTimezone(new DateTimeZone('Etc/UTC'))
                 ->setTimestamp($t)
@@ -316,7 +316,7 @@ final class MatchingRange3Action extends Action
                 $db->quoteTableName(self::TMP_TABLE_NAME),
                 MatchingRange3Helper::X_POWER_THRESHOLD,
                 $ts($minStartAt),
-                implode(', ', array_map(fn (Season3 $season): string => (string)$season->id, $seasons)),
+                implode(', ', array_map(static fn (Season3 $season): string => (string)$season->id, $seasons)),
                 implode(' OR ', $lobbyConds),
             ],
         );
@@ -342,7 +342,7 @@ final class MatchingRange3Action extends Action
         ];
 
         // both teams of each battle as separate rows
-        $teams = fn (string $column): Query => new Query()
+        $teams = static fn (string $column): Query => new Query()
             ->select([...$keys, 'value' => "{{t}}.[[our_{$column}]]"])
             ->from(['t' => self::TMP_TABLE_NAME])
             ->union(
@@ -352,7 +352,7 @@ final class MatchingRange3Action extends Action
                 true,
             );
 
-        $teamDistrib = fn (string $column, string $valueColumn): callable => fn (Now $now): Query => new Query()
+        $teamDistrib = static fn (string $column, string $valueColumn): callable => static fn (Now $now): Query => new Query()
             ->select([
                 ...$keys,
                 $valueColumn => '{{t}}.[[value]]',
@@ -363,7 +363,7 @@ final class MatchingRange3Action extends Action
             ->from(['t' => $teams($column)])
             ->groupBy([...array_values($keys), '{{t}}.[[value]]']);
 
-        $battleDiff = fn (string $column, string $valueColumn, string $winsColumn): callable => fn (Now $now): Query => new Query()
+        $battleDiff = static fn (string $column, string $valueColumn, string $winsColumn): callable => static fn (Now $now): Query => new Query()
             ->select([
                 ...$keys,
                 $valueColumn => "ABS({{t}}.[[our_{$column}]] - {{t}}.[[their_{$column}]])",

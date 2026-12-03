@@ -40,7 +40,7 @@ final class Event3StatsUpdator
     {
         $db = TypeHelper::instanceOf(Yii::$app->db, Connection::class);
         $db->transaction(
-            fn (Connection $db) => self::doUpdate($db),
+            static fn (Connection $db) => self::doUpdate($db),
             Transaction::REPEATABLE_READ,
         );
         self::vacuumTables($db);
@@ -176,7 +176,7 @@ final class Event3StatsUpdator
                 "max_{$name}" => "MAX($srcColumn)",
                 "mode_{$name}" => $mode ? "MODE() WITHIN GROUP (ORDER BY $srcColumn)" : null,
             ],
-            fn (?string $v): bool => $v !== null,
+            static fn (?string $v): bool => $v !== null,
         );
     }
 
@@ -186,7 +186,7 @@ final class Event3StatsUpdator
 
         $lobby = TypeHelper::instanceOf(Lobby3::findOne(['key' => 'event']), Lobby3::class);
 
-        $p = fn (float $p): string => vsprintf(
+        $p = static fn (float $p): string => vsprintf(
             'PERCENTILE_CONT(%.2f) WITHIN GROUP (ORDER BY %s.%s)',
             [
                 $p,
@@ -349,7 +349,7 @@ final class Event3StatsUpdator
 
         $lobby = TypeHelper::instanceOf(Lobby3::findOne(['key' => 'event']), Lobby3::class);
 
-        $p = fn (float $p): string => vsprintf(
+        $p = static fn (float $p): string => vsprintf(
             'PERCENTILE_CONT(%.2f) WITHIN GROUP (ORDER BY %s.%s)',
             [
                 $p,

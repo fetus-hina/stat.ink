@@ -96,7 +96,7 @@ final class S3sKillAssistAction extends Action
         return array_values(
             array_filter(
                 array_map(
-                    function (Agent $model): ?int {
+                    static function (Agent $model): ?int {
                         if (
                             version_compare(
                                 ltrim($model->version, 'v'),
@@ -116,7 +116,7 @@ final class S3sKillAssistAction extends Action
                     },
                     $models,
                 ),
-                fn (?int $id): bool => $id !== null,
+                static fn (?int $id): bool => $id !== null,
             ),
         );
     }

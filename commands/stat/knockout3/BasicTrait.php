@@ -87,7 +87,7 @@ trait BasicTrait
             implode(
                 ', ',
                 array_map(
-                    fn (string $columnName) => $db->quoteColumnName($columnName),
+                    static fn (string $columnName) => $db->quoteColumnName($columnName),
                     array_keys($select->select ?? throw new LogicException('No columns selected')),
                 ),
             ),
@@ -104,7 +104,7 @@ trait BasicTrait
                 implode(
                     ', ',
                     array_map(
-                        fn (string $name): string => vsprintf('%1$s = {{excluded}}.%1$s', [
+                        static fn (string $name): string => vsprintf('%1$s = {{excluded}}.%1$s', [
                             $db->quoteColumnName($name),
                         ]),
                         [
