@@ -62,7 +62,7 @@ foreach (Language::find()->standard()->all() as $lang) {
       ],
       true,
     ),
-    'hreflang'  => $lang->lang,
+    'hreflang' => $lang->lang,
   ]);
   $this->registerLinkTag([
     'rel' => 'alternate',
@@ -76,7 +76,7 @@ foreach (Language::find()->standard()->all() as $lang) {
       ],
       true,
     ),
-    'hreflang'  => $lang->lang,
+    'hreflang' => $lang->lang,
   ]);
 }
 
@@ -329,7 +329,7 @@ if ($battle &&
     'text' => Yii::t('app', 'Relative Time'),
   ],
 ] ?>
-<?php foreach ($_list as $_item): ?>
+<?php foreach ($_list as $_item) : ?>
         <?= Html::tag(
           'div',
           Html::tag('label', implode(' ', [

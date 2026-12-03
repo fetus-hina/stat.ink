@@ -87,7 +87,7 @@ $iconAsset = AppLinkAsset::register($this);
               Html::encode('【Splatoon3】s3sを立てて戦績をstat.inkに自動アップする'),
               'https://zenn.dev/hibikine/articles/1febb4eb03b604',
               ['target' => '_blank'],
-            ). "\n" ?>
+            ) . "\n" ?>
           </li>
         </ul>
         <hr>

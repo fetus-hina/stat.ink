@@ -54,7 +54,7 @@ SortableTableAsset::register($this);
   <div class="row">
     <div class="col-xs-12 col-sm-8 col-lg-9">
 <?php
-$dataColumn = static function (string $label, string $colKey, ?string $longLabel = null) : array {
+$dataColumn = static function (string $label, string $colKey, ?string $longLabel = null): array {
   // {{{
   if ($longLabel === null) {
     $longLabel = $label;
@@ -77,23 +77,23 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
         return '';
       }
 
-      $f = static fn (?float $value, int $dec) : string => $value === null
+      $f = static fn (?float $value, int $dec): string => $value === null
         ? '?'
         : Yii::$app->formatter->asDecimal($value, $dec);
 
       return BattleSummaryItemWidget::widget([
-        'battles'   => $stats->count,
-        'total'     => $stats->sum,
-        'min'       => $stats->min,
-        'max'       => $stats->max,
-        'q1'        => $stats->q1,
-        'q3'        => $stats->q3,
-        'median'    => $stats->med,
-        'pct5'      => $stats->p5,
-        'pct95'     => $stats->p95,
-        'stddev'    => $stats->sd,
+        'battles' => $stats->count,
+        'total' => $stats->sum,
+        'min' => $stats->min,
+        'max' => $stats->max,
+        'q1' => $stats->q1,
+        'q3' => $stats->q3,
+        'median' => $stats->med,
+        'pct5' => $stats->p5,
+        'pct95' => $stats->p95,
+        'stddev' => $stats->sd,
         'tooltipText' => null,
-        'summary'   => vsprintf('%s - %s', [
+        'summary' => vsprintf('%s - %s', [
           $row->weapon_name,
           Yii::t('app-results', $longLabel),
         ]),

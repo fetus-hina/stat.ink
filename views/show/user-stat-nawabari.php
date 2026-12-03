@@ -126,9 +126,9 @@ UserStatNawabariAsset::register($this);
   Json::encode('#stat-wp-legend'),
   Json::encode($wp),
   Json::encode([
-    'wp'    => Yii::t('app-battle', 'Winning Percentage'),
-    'wp20'  => Yii::t('app-battle', 'Win % ({0} Battles)', [20]),
-    'wp50'  => Yii::t('app-battle', 'Win % ({0} Battles)', [50]),
+    'wp' => Yii::t('app-battle', 'Winning Percentage'),
+    'wp20' => Yii::t('app-battle', 'Win % ({0} Battles)', [20]),
+    'wp50' => Yii::t('app-battle', 'Win % ({0} Battles)', [50]),
   ]),
 ])) ?>
     </div>

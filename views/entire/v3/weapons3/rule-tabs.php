@@ -46,7 +46,7 @@ use yii\web\View;
           ),
           [
             'role' => 'presentation',
-            'class' => $item->key === $rule->key ? 'active': null,
+            'class' => $item->key === $rule->key ? 'active' : null,
           ],
         ),
         $rules,

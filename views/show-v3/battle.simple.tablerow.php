@@ -106,7 +106,7 @@ use yii\web\View;
                             ? Yii::$app->formatter->asInteger($model->special)
                             : '?',
                         ),
-                        (static function (int $k, int $d) : string {
+                        (static function (int $k, int $d): string {
                           if ($k === $d) {
                             return Html::tag('span', Html::encode('='), ['class' => 'label label-default']);
                           } elseif ($k > $d) {

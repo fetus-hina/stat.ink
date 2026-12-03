@@ -58,9 +58,9 @@ $this->title = implode(' | ', [
       )
       ->dropDownList([
         User::BLACKOUT_NOT_BLACKOUT => Yii::t('app-user', 'No black out'),
-        User::BLACKOUT_NOT_PRIVATE  => Yii::t('app-user', 'Black out except private battle'),
-        User::BLACKOUT_NOT_FRIEND   => Yii::t('app-user', 'Black out except private battle and teammate on squad battle (tri or quad)'),
-        User::BLACKOUT_ALWAYS       => Yii::t('app-user', 'Black out other players'),
+        User::BLACKOUT_NOT_PRIVATE => Yii::t('app-user', 'Black out except private battle'),
+        User::BLACKOUT_NOT_FRIEND => Yii::t('app-user', 'Black out except private battle and teammate on squad battle (tri or quad)'),
+        User::BLACKOUT_ALWAYS => Yii::t('app-user', 'Black out other players'),
       ]) . "\n"
     ?>
 
@@ -88,9 +88,9 @@ JS,
       )
       ->dropDownList([
         User::BLACKOUT_NOT_BLACKOUT => Yii::t('app-user', 'No black out'),
-        User::BLACKOUT_NOT_PRIVATE  => Yii::t('app-user', 'Black out except private battle'),
-        User::BLACKOUT_NOT_FRIEND   => Yii::t('app-user', 'Black out except private battle and teammate on league battle (4 players)'),
-        User::BLACKOUT_ALWAYS       => Yii::t('app-user', 'Black out other players'),
+        User::BLACKOUT_NOT_PRIVATE => Yii::t('app-user', 'Black out except private battle'),
+        User::BLACKOUT_NOT_FRIEND => Yii::t('app-user', 'Black out except private battle and teammate on league battle (4 players)'),
+        User::BLACKOUT_ALWAYS => Yii::t('app-user', 'Black out other players'),
       ]) . "\n"
     ?>
 
@@ -149,7 +149,7 @@ JS,
 
     <?= $_
       ->field(
-        $form, 
+        $form,
         'twitter',
         [
           'inputTemplate' => Html::tag(

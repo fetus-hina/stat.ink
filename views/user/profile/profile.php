@@ -230,7 +230,7 @@ $f = Yii::$app->formatter;
     [
       'attribute' => 'sw_friend_code',
       'visible' => (trim((string)$user->sw_friend_code) !== ''),
-      'value' => static function () use ($user) : string {
+      'value' => static function () use ($user): string {
         $id = trim((string)$user->sw_friend_code);
         return implode('-', [
           'SW',

@@ -96,7 +96,7 @@ echo Html::tag(
         'chart' => [
           'plugins' => [
             new JsExpression('window.ChartDataLabels'),
-          ],   
+          ],
           'type' => 'pie',
           'data' => [
             'labels' => [

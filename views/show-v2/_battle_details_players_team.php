@@ -267,12 +267,12 @@ foreach ($players as $i => $player) {
           'td',
           implode('', [
             Html::tag(
-              'span',  
+              'span',
               Html::encode($player->point === null ? '' : $fmt->asInteger($player->point)),
               ['class' => 'col-point-point'],
             ),
             Html::tag(
-              'span',  
+              'span',
               Html::encode(
                 $player->point === null
                   ? ''
@@ -289,7 +289,7 @@ foreach ($players as $i => $player) {
         ? Html::tag(
           'td',
           Html::tag(
-            'span',  
+            'span',
             Html::encode(
               $player->point === null
                 ? ''
@@ -301,7 +301,7 @@ foreach ($players as $i => $player) {
         )
         : '',
       Html::tag('td', Html::encode(sprintf(
-        '%s %s / %s', 
+        '%s %s / %s',
         $player->kill_or_assist === null ? '?' : $fmt->asInteger($player->kill_or_assist),
         $player->kill_or_assist !== null && $player->kill !== null
           ? sprintf('(%s)', $fmt->asInteger($player->kill_or_assist - $player->kill))

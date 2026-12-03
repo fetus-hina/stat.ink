@@ -27,22 +27,22 @@ BlackoutHintAsset::register($this);
       <tr>
         <th><?= Html::encode(Yii::t('app-rule', 'Solo Queue')) ?></th>
         <th>
-<?php if ($_mode === 'splatoon2'): ?>
+<?php if ($_mode === 'splatoon2') : ?>
           <?= Html::encode(Yii::t('app-rule2', 'League Battle (Twin)')) . "\n" ?>
-<?php elseif ($_mode === 'splatoon1'): ?>
+<?php elseif ($_mode === 'splatoon1') : ?>
           <?= Html::encode(Yii::t('app-rule', 'Squad Battle (Twin)')) . "\n" ?>
-<?php else: ?>
+<?php else : ?>
           <?= Html::encode(Yii::t('app-rule2', 'League Battle (Twin)')) ?><br>
           <?= Html::encode(Yii::t('app-rule', 'Squad Battle (Twin)')) . "\n" ?>
 <?php endif ?>
         </th>
         <th>
-<?php if ($_mode === 'splatoon2'): ?>
+<?php if ($_mode === 'splatoon2') : ?>
           <?= Html::encode(Yii::t('app-rule2', 'League Battle (Quad)')) . "\n" ?>
-<?php elseif ($_mode === 'splatoon1'): ?>
+<?php elseif ($_mode === 'splatoon1') : ?>
           <?= Html::encode(Yii::t('app-rule', 'Squad Battle (Tri)')) ?><br>
           <?= Html::encode(Yii::t('app-rule', 'Squad Battle (Quad)')) . "\n" ?>
-<?php else: ?>
+<?php else : ?>
           <?= Html::encode(Yii::t('app-rule2', 'League Battle (Quad)')) ?><br>
           <?= Html::encode(Yii::t('app-rule', 'Squad Battle (Tri)')) ?><br>
           <?= Html::encode(Yii::t('app-rule', 'Squad Battle (Quad)')) . "\n" ?>
@@ -58,12 +58,12 @@ BlackoutHintAsset::register($this);
   'good-guys' => Yii::t('app', 'Good Guys'),
   'bad-guys' => Yii::t('app', 'Bad Guys'),
 ] ?>
-<?php foreach (['standard', 'squad_2', 'squad_4', 'private'] as $_mode): ?>
+<?php foreach (['standard', 'squad_2', 'squad_4', 'private'] as $_mode) : ?>
         <td>
           <?= implode(
             '<br>',
             array_map(
-              static fn ($category, $name) : string => implode('', [
+              static fn ($category, $name): string => implode('', [
                 Html::tag('span', '', [
                   'class' => 'blackout-info-icon far fa-square',
                   'data' => [

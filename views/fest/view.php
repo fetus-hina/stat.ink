@@ -42,7 +42,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     <?= Html::encode(Yii::$app->name) ?>へ投稿されたデータからチームを推測し、勝率を計算したデータです。利用者の偏りから正確な勝率を表していません。
   </p>
 
-<?php if ($fest->region->key === 'jp'): ?>
+<?php if ($fest->region->key === 'jp') : ?>
     <p>
       <a href="https://fest.ink/<?= Html::encode((string)$fest->order) ?>">
         公式サイトから取得したデータを基に推測した勝率はイカフェスレートで確認できます。

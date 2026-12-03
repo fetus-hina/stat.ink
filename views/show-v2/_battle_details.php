@@ -61,7 +61,7 @@ use yii\widgets\DetailView;
         '{label}' => TypeHelper::string($attribute['label']),
         '{value}' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $format),
         '{captionOptions}' => $captionOptions,
-        '{contentOptions}' =>  $contentOptions,
+        '{contentOptions}' => $contentOptions,
       ],
     );
     // }}}
@@ -69,7 +69,7 @@ use yii\widgets\DetailView;
   'attributes' => [
     [
       'label' => Yii::t('app-show-v2', 'SplatNet Battle #'),
-      'value' => static function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model): ?string {
         $value = trim((string)$model->splatnet_number);
         if ($value === '') {
           return null;
@@ -142,12 +142,12 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'rank_id', // {{{
-      'value' => static function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model): ?string {
         if ($model->rank_id === null && $model->rank_after_id === null) {
           return null;
         }
 
-        $renderRank = static function (?Rank2 $rank, ?int $rankExp, ?string $xPower) : string {
+        $renderRank = static function (?Rank2 $rank, ?int $rankExp, ?string $xPower): string {
             // {{{
             switch ($rank->key ?? '') {
                 case '':
@@ -187,7 +187,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'level', // {{{
       'format' => 'raw',
-      'value' => static function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model): ?string {
         if ($model->level === null && $model->level_after === null) {
           return null;
         }
@@ -212,7 +212,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'special_battle_id', // {{{
       'format' => 'raw',
-      'value' => static function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model): ?string {
         if (!$model->special_battle_id || !$model->specialBattle) {
           return null;
         }
@@ -226,7 +226,7 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'fest_title_id', // {{{
-      'value' => static function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model): ?string {
         $title1 = $model->festTitle;
         $title2 = $model->festTitleAfter;
         if (!$title1 && !$title2) {
@@ -255,7 +255,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'clout', // {{{
       'format' => 'raw',
-      'value' => static function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model): ?string {
         if ($model->clout === null &&
             $model->total_clout === null &&
             $model->total_clout_after === null
@@ -325,7 +325,7 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'league_point', // {{{
-      'value' => static function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model): ?string {
         if ($model->league_point < 1) {
           return null;
         }
@@ -336,7 +336,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'league_point', // {{{
       'format' => 'raw',
-      'value' => static function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model): ?string {
         $html = LeaguePowerHistory::widget([
           'current' => $model,
         ]);
@@ -346,7 +346,7 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'estimate_x_power', // {{{
-      'value' => static function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model): ?string {
         if ($model->estimate_x_power === null) {
           return null;
         }
@@ -358,7 +358,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'x_power', // {{{
       'format' => 'raw',
-      'value' => static function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model): ?string {
         if ($model->x_power < 1) {
           if ($model->x_power_after < 1) {
             return null;
@@ -388,7 +388,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'estimate_gachi_power', // {{{
       'format' => 'raw',
-      'value' => static function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model): ?string {
         if ($model->estimate_gachi_power < 1) {
           return null;
         }
@@ -421,7 +421,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'my_team_estimate_league_point', // {{{
       'format' => 'raw',
-      'value' => static function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model): ?string {
         if ($model->my_team_estimate_league_point < 1) {
           return null;
         }
@@ -454,7 +454,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'his_team_estimate_league_point', // {{{
       'format' => 'raw',
-      'value' => static function (Battle2 $model) : ?string {
+      'value' => static function (Battle2 $model): ?string {
         if ($model->his_team_estimate_league_point < 1) {
           return null;
         }
@@ -754,7 +754,7 @@ use yii\widgets\DetailView;
         ),
       ),
       'format' => 'raw',
-      'value' => function (Battle2 $model) : ?string {
+      'value' => function (Battle2 $model): ?string {
         if (
           $model->headgear_id === null &&
           $model->clothing_id === null &&

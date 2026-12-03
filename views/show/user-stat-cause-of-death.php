@@ -57,10 +57,10 @@ $total = array_sum(array_map(static fn (DeathCount $row): int => $row->count, $l
         <nav class="mb-3">
           <ul class="nav nav-tabs"><?php
             $_groups = [
-              ''            => Yii::t('app-show', 'Don\'t group'),
-              'canonical'   => Yii::t('app-show', 'Group by reskins'),
+              '' => Yii::t('app-show', 'Don\'t group'),
+              'canonical' => Yii::t('app-show', 'Group by reskins'),
               'main-weapon' => Yii::t('app-show', 'Group by main weapon'),
-              'type'        => Yii::t('app-show', 'Group by weapon type'),
+              'type' => Yii::t('app-show', 'Group by weapon type'),
             ];
             $_selected = $group->hasErrors() ? '' : $group->level;
             echo implode('', array_map(

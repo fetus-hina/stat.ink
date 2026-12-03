@@ -59,7 +59,7 @@ $list = [
   ],
   [
     // S2 official {{{
-    'name' => implode(' ',[
+    'name' => implode(' ', [
       Icon::splatoon2(),
       Html::encode(Yii::t('app-layouts', '{title} Official Website', [
         'title' => Yii::t('app', 'Splatoon 2'),
@@ -92,7 +92,7 @@ $list = [
   ],
   [
     // S1 official {{{
-    'name' => implode(' ',[
+    'name' => implode(' ', [
       Icon::splatoon1(),
       Html::encode(Yii::t('app-layouts', '{title} Official Website', [
         'title' => Yii::t('app', 'Splatoon'),

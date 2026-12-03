@@ -38,7 +38,7 @@ return [
     $err99ci = $stderr * 2.58;
     $min = $rate - $err99ci;
     $max = $rate + $err99ci;
-    
+
     return $min > 0.5 || $max < 0.5
       ? Html::tag('span', Icon::check(), ['class' => 'text-success'])
       : '';

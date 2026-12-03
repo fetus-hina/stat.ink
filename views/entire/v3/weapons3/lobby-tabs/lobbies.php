@@ -42,7 +42,7 @@ echo implode(
       ),
       [
         'role' => 'presentation',
-        'class' => $item->key === $lobby->key ? 'active': null,
+        'class' => $item->key === $lobby->key ? 'active' : null,
       ],
     ),
     $lobbies,

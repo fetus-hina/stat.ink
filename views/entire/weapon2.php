@@ -138,7 +138,7 @@ $this->registerCss(implode('', [
           'url' => Url::to(['weapon2', 'rule' => $rule->key, 'weapon' => 'WEAPON_KEY'], true),
         ],
       ],
-    ). "\n" ?>
+    ) . "\n" ?>
   </p>
 
   <p>

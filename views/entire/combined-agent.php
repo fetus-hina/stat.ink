@@ -62,7 +62,7 @@ $this->registerCss('#graph{height:300px}');
   </p>
 
   <ul>
-<?php foreach ($group->agentGroupMaps as $_): ?>
+<?php foreach ($group->agentGroupMaps as $_) : ?>
     <li>
       <?= Html::a(
         Html::encode($_->agent_name),

@@ -25,7 +25,7 @@ if (!$effects = $battle->abilityEffects) {
 
 $f = Yii::$app->formatter;
 
-$percent = static function ($value, $number = 1) use ($f) : string {
+$percent = static function ($value, $number = 1) use ($f): string {
   if ($value === null) {
     return '';
   }
@@ -178,7 +178,7 @@ $percent = static function ($value, $number = 1) use ($f) : string {
           return '';
         }
 
-        $_ = static fn (float $sec, ?string $label) : string => Html::tag(
+        $_ = static fn (float $sec, ?string $label): string => Html::tag(
           'span',
           Html::encode(Yii::t('app-show', '{sec} seconds', ['sec' => $f->asDecimal($sec, 2)])),
           $label !== null

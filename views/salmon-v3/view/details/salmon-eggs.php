@@ -23,7 +23,7 @@ return [
       'golden-egg' => $model->golden_eggs,
       'power-egg' => $model->power_eggs,
     ];
-    
+
     return implode('', array_map(
       static fn (string $key, ?int $count): string => Html::tag(
         'span',

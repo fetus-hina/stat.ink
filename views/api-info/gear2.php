@@ -53,7 +53,7 @@ $inkipediaIcon = $icon->inkipedia;
   <?= Html::tag(
     'ul',
     implode('', array_map(
-      static fn (GearType $_type) : string => $_type->id == $type->id
+      static fn (GearType $_type): string => $_type->id == $type->id
         ? Html::tag(
           'li',
           Html::a(Html::encode(Yii::t('app-gear', $_type->name)), '#'),
@@ -79,7 +79,7 @@ $inkipediaIcon = $icon->inkipedia;
       ]),
       ['api-v2/gear', 'type' => $type->key],
       ['class' => 'label label-default'],
-    ) ."\n" ?>
+    ) . "\n" ?>
     <?= Html::a(
       implode('', [
         Icon::fileCsv(),
@@ -87,7 +87,7 @@ $inkipediaIcon = $icon->inkipedia;
       ]),
       ['api-v2/gear', 'type' => $type->key, 'format' => 'csv'],
       ['class' => 'label label-default'],
-    ) ."\n" ?>
+    ) . "\n" ?>
   </p>
   <div class="table-responsive table-responsive-force" style="margin-top:15px":>
     <table class="table table-striped table-condensed table-sortable">
@@ -158,7 +158,7 @@ $inkipediaIcon = $icon->inkipedia;
               ),
             ],
             array_map(
-              static function (Language $lang) use ($_gear) : string {
+              static function (Language $lang) use ($_gear): string {
                 $text = Yii::$app->i18n->translate('app-gear2', $_gear->name, [], $lang->lang);
                 return Html::tag(
                   'td',

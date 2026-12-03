@@ -97,7 +97,7 @@ UserStat2NawabariAsset::register($this);
       <div class="stage-inked">
         <div class="graph stat-inked"></div>
       </div>
-<?php foreach (Map2::getSortedMap() as $key => $name): ?>
+<?php foreach (Map2::getSortedMap() as $key => $name) : ?>
       <?= Html::beginTag('div', ['class' => 'stage-inked', 'id' => 'inked-' . $key]) . "\n" ?>
         <h3>
           <?= Html::tag('a', Html::tag('span', '', ['class' => 'fas fa-link']), [

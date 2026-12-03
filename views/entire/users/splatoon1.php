@@ -35,7 +35,7 @@ use yii\web\View;
 <?php if ($combineds) { ?>
 <p>
   <?= implode(' | ', array_map(
-    static fn (string $name) : string => Html::a(
+    static fn (string $name): string => Html::a(
       Html::encode(mb_strimwidth($name, 0, 20, '…', 'UTF-8')),
       ['entire/combined-agent', 'b32name' => Base32::encodeUnpadded($name)],
     ),
@@ -46,7 +46,7 @@ use yii\web\View;
 <?php if ($agentNames) { ?>
 <p>
   <?= implode(' | ', array_map(
-    static fn (string $name) : string => Html::a(
+    static fn (string $name): string => Html::a(
       Html::encode(mb_strimwidth($name, 0, 20, '…', 'UTF-8')),
       ['entire/agent', 'b32name' => Base32::encodeUnpadded($name)],
     ),

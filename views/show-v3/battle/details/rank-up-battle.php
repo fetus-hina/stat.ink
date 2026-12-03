@@ -16,7 +16,7 @@ return [
   'value' => static function (Battle3 $model): ?string {
     if (
       $model->lobby?->key === 'xmatch' ||
-      $model->is_rank_up_battle !== true || 
+      $model->is_rank_up_battle !== true ||
       $model->challenge_win === null ||
       $model->challenge_lose === null
     ) {

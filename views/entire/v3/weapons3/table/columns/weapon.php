@@ -20,7 +20,7 @@ $weaponUrl = static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3X
   'entire/weapon3',
   'lobby' => ArrayHelper::getValue($getParams, 'lobby'),
   'rule' => ArrayHelper::getValue($getParams, 'rule'),
-  'season' =>ArrayHelper::getValue($getParams, 'season'),
+  'season' => ArrayHelper::getValue($getParams, 'season'),
   'version' => ArrayHelper::getValue($getParams, 'version'),
   'weapon' => ArrayHelper::getValue($model, 'weapon.key'),
 ];

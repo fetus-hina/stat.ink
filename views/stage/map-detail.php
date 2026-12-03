@@ -61,7 +61,7 @@ $this->registerCss(
   <p class="form-inline">
     <select class="form-control change-map" disabled>
       <?= implode('', array_map(
-        static fn ($key, $value) : string => Html::tag(
+        static fn ($key, $value): string => Html::tag(
           'option',
           Html::encode($value),
           [
@@ -75,7 +75,7 @@ $this->registerCss(
     </select>
     <select class="form-control change-map" disabled>
       <?= implode('', array_map(
-        static fn ($key, $value) : string => Html::tag(
+        static fn ($key, $value): string => Html::tag(
           'option',
           Html::encode($value),
           [
@@ -122,11 +122,11 @@ JS,
   static fn ($_) => $_->battles,
   $weapons,
 )) ?>
-<?php foreach ($weapons as $_): ?>
+<?php foreach ($weapons as $_) : ?>
             <tr>
               <td><?= Html::encode(Yii::t('app-weapon', $_->weapon->name)) ?></td>
               <td>
-<?php if ($max > 0 && $total > 0): ?>
+<?php if ($max > 0 && $total > 0) : ?>
                 <div class="progress"><?= Html::tag(
                   'div',
                   Html::encode($formatter->asPercent($_->battles / $total, 2)),
@@ -160,10 +160,10 @@ JS,
             </tr>
           </thead>
           <tbody>
-<?php foreach ($history as $_h): ?>
+<?php foreach ($history as $_h) : ?>
             <tr>
               <?= Html::tag('td', Html::encode(
-                (static function (int $start, int $end) use ($now, $formatter) : string {
+                (static function (int $start, int $end) use ($now, $formatter): string {
                   if ($start > $now) {
                     return Yii::t('app-stage', 'Scheduled');
                   } elseif ($end > $now) {

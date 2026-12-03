@@ -106,7 +106,7 @@ UserStat2NawabariAsset::register($this);
         ]) . "\n" ?>
         <?= Html::encode(Yii::t('app', 'Stages')) . "\n" ?>
       </h2>
-<?php foreach (Map2::getSortedMap() as $key => $name): ?>
+<?php foreach (Map2::getSortedMap() as $key => $name) : ?>
       <?= Html::beginTag('div', ['class' => 'stage-inked', 'id' => 'stage-' . $key]) . "\n" ?>
         <h3>
           <?= Html::tag('a', Html::tag('span', '', ['class' => 'fas fa-link']), [
@@ -168,18 +168,18 @@ $_query = Battle2::find()
   ->orderBy(['id' => SORT_ASC]);
 echo "\n[\n";
 $rankMap = [
-    'c-'    => 0,
-    'c'     => 1,
-    'c+'    => 2,
-    'b-'    => 3,
-    'b'     => 4,
-    'b+'    => 5,
-    'a-'    => 6,
-    'a'     => 7,
-    'a+'    => 8,
-    's'     => 9,
-    's+'    => 10,
-    'x'     => 20,
+    'c-' => 0,
+    'c' => 1,
+    'c+' => 2,
+    'b-' => 3,
+    'b' => 4,
+    'b+' => 5,
+    'a-' => 6,
+    'a' => 7,
+    'a+' => 8,
+    's' => 9,
+    's+' => 10,
+    'x' => 20,
 ];
 foreach ($_query->batch(200) as $_i => $_rows) {
   if ($_i > 0) {

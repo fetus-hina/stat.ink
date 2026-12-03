@@ -22,7 +22,7 @@ $this->registerJs('$(".legend-bg").each(function(){$(this).css("background-color
 <?= Html::tag(
   'div',
   implode('', array_map(
-    static fn ($color, $text) : string => Html::tag(
+    static fn ($color, $text): string => Html::tag(
       'div',
       sprintf(
         '%s %s',

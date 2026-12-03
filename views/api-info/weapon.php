@@ -57,8 +57,8 @@ SortableTableAsset::register($this);
         </tr>
       </thead>
       <tbody>
-<?php foreach ($types as $i => $type): ?>
-<?php foreach ($type['weapons'] as $weapon): ?>
+<?php foreach ($types as $i => $type) : ?>
+<?php foreach ($type['weapons'] as $weapon) : ?>
         <tr>
           <?= Html::tag(
             'td',
@@ -70,7 +70,7 @@ SortableTableAsset::register($this);
             Html::tag('code', Html::encode($weapon['key'])),
             ['data-sort-value' => $weapon['key']],
           ) . "\n" ?>
-<?php foreach ($langs as $lang): ?>
+<?php foreach ($langs as $lang) : ?>
           <td>
             <?= Html::encode(
               $weapon['names'][str_replace('-', '_', $lang->lang)] ?? '',

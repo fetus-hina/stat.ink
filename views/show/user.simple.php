@@ -73,7 +73,7 @@ foreach (Language::find()->standard()->all() as $lang) {
       ],
       true,
     ),
-    'hreflang'  => $lang->lang,
+    'hreflang' => $lang->lang,
   ]);
 }
 

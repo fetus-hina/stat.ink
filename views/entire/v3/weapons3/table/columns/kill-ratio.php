@@ -40,7 +40,7 @@ return [
     if ($kr === null) {
       return '';
     }
-      
+
     return implode(' ', [
       Html::encode(Yii::$app->formatter->asDecimal($kr, 3)),
       KillRatioBadgeWidget::widget(['killRatio' => $kr]),

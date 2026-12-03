@@ -23,7 +23,7 @@ echo Html::tag(
   'h2',
   implode('', [
     Html::tag(
-      'small', 
+      'small',
       Html::tag(
         'a',
         Icon::permalink(),

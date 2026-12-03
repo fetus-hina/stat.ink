@@ -167,7 +167,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
           if ($w->count < 1) {
             return Yii::$app->formatter->asInteger(0);
           }
-          
+
           return Html::tag('span', Yii::$app->formatter->asInteger($w->count), [
             'class' => 'auto-tooltip',
             'title' => Yii::$app->formatter->asPercent($w->count / $rule->data->player_count, 2),
@@ -273,7 +273,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
           if ($w->count < 1) {
             return Yii::$app->formatter->asInteger(0);
           }
-          
+
           return Html::tag('span', Yii::$app->formatter->asInteger($w->count), [
             'class' => 'auto-tooltip',
             'title' => Yii::$app->formatter->asPercent($w->count / $rule->data->player_count, 2),
@@ -377,7 +377,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
           if ($w->count < 1) {
             return Yii::$app->formatter->asInteger(0);
           }
-          
+
           return Html::tag('span', Yii::$app->formatter->asInteger($w->count), [
             'class' => 'auto-tooltip',
             'title' => Yii::$app->formatter->asPercent($w->count / $rule->data->player_count, 2),

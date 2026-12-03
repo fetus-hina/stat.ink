@@ -17,7 +17,7 @@ return [
   'label' => Yii::t('app-results', 'k') . '/' . Yii::t('app-results', 'd'),
   'value' => static fn (Battle3 $model): string => implode(' ', [
     Html::tag(
-      'span', 
+      'span',
       $model->kill === null
         ? Html::encode('?')
         : ($model->death !== null && $model->kill >= $model->death
@@ -28,7 +28,7 @@ return [
     ),
     '/',
     Html::tag(
-      'span', 
+      'span',
       $model->death === null
         ? Html::encode('?')
         : ($model->kill !== null && $model->kill <= $model->death

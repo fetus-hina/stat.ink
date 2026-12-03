@@ -29,7 +29,7 @@ $fmt = Yii::$app->formatter;
       <?= Html::encode($headingText) . "\n" ?>
     </div>
   </div>
-<?php }  ?>
+<?php } ?>
   <div class="col-xs-4 col-md-2">
     <div class="user-label">
       <?= Html::encode(Yii::t('app', 'Battles')) . "\n" ?>
@@ -133,10 +133,10 @@ $fmt = Yii::$app->formatter;
     </div>
     <div class="user-number">
 <?php if ($summary->kd_present > 0) { ?>
-<?php   if ($summary->total_death == 0) { ?>
-<?php     if ($summary->total_kill == 0) { ?>
+<?php if ($summary->total_death == 0) { ?>
+<?php if ($summary->total_kill == 0) { ?>
       <?= Html::encode(Yii::t('app', 'N/A')) . "\n" ?>
-<?php     } else { ?>
+<?php } else { ?>
       <?= Html::tag(
         'span',
         Html::encode('∞'),
@@ -149,8 +149,8 @@ $fmt = Yii::$app->formatter;
           ),
         ],
       ) . "\n" ?>
-<?php     } ?>
-<?php   } else { ?>
+<?php } ?>
+<?php } else { ?>
       <?= Html::tag(
         'span',
         Html::encode(
@@ -171,7 +171,7 @@ $fmt = Yii::$app->formatter;
           ),
         ],
       ) . "\n" ?>
-<?php   } ?>
+<?php } ?>
 <?php } else { ?>
         -
 <?php } ?>

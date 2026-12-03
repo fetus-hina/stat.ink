@@ -121,11 +121,11 @@ $this->registerCss(Html::renderCss([
     <?= $_form->field($form, 'lobby')
       ->label(false)
       ->dropDownList([
-        ''          => Yii::t('app-rule2', 'Any Lobby'),
-        'standard'  => Yii::t('app-rule2', 'Ranked Battle (Solo)'),
-        'squad'     => Yii::t('app-rule2', 'League Battle'),
-        'squad_2'   => '┣ ' . Yii::t('app-rule2', 'League Battle (Twin)'),
-        'squad_4'   => '┗ ' . Yii::t('app-rule2', 'League Battle (Quad)'),
+        '' => Yii::t('app-rule2', 'Any Lobby'),
+        'standard' => Yii::t('app-rule2', 'Ranked Battle (Solo)'),
+        'squad' => Yii::t('app-rule2', 'League Battle'),
+        'squad_2' => '┣ ' . Yii::t('app-rule2', 'League Battle (Twin)'),
+        'squad_4' => '┗ ' . Yii::t('app-rule2', 'League Battle (Quad)'),
       ], [
         'onchange' => 'document.getElementById("filter-form").submit()',
       ]) . "\n"

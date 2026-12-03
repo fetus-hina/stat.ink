@@ -75,7 +75,7 @@ $icon = Spl2WeaponAsset::register($this);
       ]),
       ['api-v2/weapon'],
       ['class' => 'label label-default'],
-    ) ."\n" ?>
+    ) . "\n" ?>
     <?= Html::a(
       implode(' ', [
         Icon::fileCsv(),
@@ -83,7 +83,7 @@ $icon = Spl2WeaponAsset::register($this);
       ]),
       ['api-v2/weapon', 'format' => 'csv'],
       ['class' => 'label label-default'],
-    ) ."\n" ?>
+    ) . "\n" ?>
   </p>
   <div class="table-responsive table-responsive-force">
     <table class="table table-striped table-condensed table-sortable">

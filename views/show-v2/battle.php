@@ -109,9 +109,9 @@ BattleDetailAsset::register($this);
   <div class="row">
     <div class="col-xs-12 col-sm-8 col-lg-9">
 <?php /* 前/次のバトルへのリンク {{{ */ ?>
-<?php if ($battle->previousBattle || $battle->nextBattle): ?>
+<?php if ($battle->previousBattle || $battle->nextBattle) : ?>
       <div class="row" style="margin-bottom:15px">
-<?php if ($battle->previousBattle): ?>
+<?php if ($battle->previousBattle) : ?>
         <div class="col-xs-6">
           <?= Html::a(
             implode(' ', [
@@ -123,7 +123,7 @@ BattleDetailAsset::register($this);
           ) . "\n" ?>
         </div>
 <?php endif; ?>
-<?php if ($battle->nextBattle): ?>
+<?php if ($battle->nextBattle) : ?>
         <div class="col-xs-6 pull-right text-right">
           <?= Html::a(
             implode(' ', [
@@ -139,13 +139,13 @@ BattleDetailAsset::register($this);
 <?php endif; ?>
 <?php /* }}} */ ?>
 <?php /* 埋め込み動画 {{{ */ ?>
-<?php if ($battle->link_url && EmbedVideo::isSupported($battle->link_url)): ?>
+<?php if ($battle->link_url && EmbedVideo::isSupported($battle->link_url)) : ?>
       <?= EmbedVideo::widget(['url' => $battle->link_url]) . "\n" ?>
 <?php $this->registerCss('.video{margin-bottom:15px}'); ?>
 <?php endif; ?>
 <?php /* }}} */ ?>
 <?php /* 編集 {{{ */ ?>
-<?php if (Yii::$app->user->getIdentity()?->id === $user->id): ?> 
+<?php if (Yii::$app->user->getIdentity()?->id === $user->id) : ?> 
       <p class="text-right">
         <?= Html::a(
           Html::encode(Yii::t('app', 'Edit')),
@@ -158,13 +158,13 @@ BattleDetailAsset::register($this);
       <?= $this->render('_battle_details', [
         'battle' => $battle,
       ]) . "\n" ?>
-<?php if ($battle->getBattlePlayers()->exists()): ?>
+<?php if ($battle->getBattlePlayers()->exists()) : ?>
       <?= $this->render('_battle_details_players', [
         'battle' => $battle,
       ]) . "\n" ?>
 <?php endif; ?>
 <?php /* 編集 {{{ */ ?>
-<?php if (Yii::$app->user->getIdentity()?->id === $user->id): ?>
+<?php if (Yii::$app->user->getIdentity()?->id === $user->id) : ?>
       <p class="text-right">
         <?= Html::a(
           Html::encode(Yii::t('app', 'Edit')),
@@ -175,9 +175,9 @@ BattleDetailAsset::register($this);
 <?php endif; ?>
 <?php /* }}} */ ?>
 <?php /* 前/次のバトルへのリンク {{{ */ ?>
-<?php if ($battle->previousBattle || $battle->nextBattle): ?>
+<?php if ($battle->previousBattle || $battle->nextBattle) : ?>
       <div class="row" style="margin-bottom:15px">
-<?php if ($battle->previousBattle): ?>
+<?php if ($battle->previousBattle) : ?>
         <div class="col-xs-6">
           <?= Html::a(
             implode(' ', [
@@ -189,7 +189,7 @@ BattleDetailAsset::register($this);
           ) . "\n" ?>
         </div>
 <?php endif; ?>
-<?php if ($battle->nextBattle): ?>
+<?php if ($battle->nextBattle) : ?>
         <div class="col-xs-6 pull-right text-right">
           <?= Html::a(
             implode('', [

@@ -92,7 +92,7 @@ $am = TypeHelper::instanceOf(Yii::$app->assetManager, AssetManager::class);
               Yii::t(
                 'app-map3',
                 match (true) {
-                  $model->is_random_map_big_run	=> 'Multiple Sites',
+                  $model->is_random_map_big_run => 'Multiple Sites',
                   $model->bigMap !== null => $model->bigMap->name,
                   default=> '?',
                 },

@@ -54,12 +54,12 @@ $f = Yii::$app->formatter;
         ['show-user/profile', 'screen_name' => $user->screen_name],
       ) . "\n" ?>
     </h2>
-<?php if ($stat): ?>
-<?php $boxEx = static fn (string $label, string $value) : string => Html::tag('div', implode('', [
+<?php if ($stat) : ?>
+<?php $boxEx = static fn (string $label, string $value): string => Html::tag('div', implode('', [
   Html::tag('div', $label, ['class' => 'user-label']),
   Html::tag('div', $value, ['class' => 'user-number']),
 ]), ['class' => 'col-xs-4']) ?>
-<?php $box = static fn (string $label, string $value, ?string $tooltip = null) : string => $boxEx(
+<?php $box = static fn (string $label, string $value, ?string $tooltip = null): string => $boxEx(
   Html::tag(
     'span',
     Html::encode($label),
@@ -317,8 +317,8 @@ $f = Yii::$app->formatter;
     'text' => Yii::t('app-user-mini-info', 'Daily Report'),
   ],
 ] ?>
-<?php foreach ($list as $item): ?>
-<?php if ($item['prefix'] ?? null): ?>
+<?php foreach ($list as $item) : ?>
+<?php if ($item['prefix'] ?? null) : ?>
       <?= Html::tag(
         'span',
         implode(' ', [
@@ -330,7 +330,7 @@ $f = Yii::$app->formatter;
         ]),
         ['style' => 'margin-left:1em'],
       ) . "<br>\n"?>
-<?php else: ?>
+<?php else : ?>
       <?= Html::a(
         implode(' ', [
           Icon::stats(),
@@ -342,7 +342,7 @@ $f = Yii::$app->formatter;
 <?php endforeach ?>
     </p>
 <?php endif // have $stat ?>
-<?php if ($user->mainWeapon): ?>
+<?php if ($user->mainWeapon) : ?>
     <div class="miniinfo-databox">
       <?= Html::encode(Yii::t('app-user-mini-info', 'Favorite Weapon')) . ":\n" ?>
       <?= Html::encode(Yii::t('app-weapon', $user->mainWeapon->name)) ?><br>
@@ -350,7 +350,7 @@ $f = Yii::$app->formatter;
     </div>
 <?php endif ?>
     <div class="miniinfo-databox">
-<?php if ($user->twitter): ?>
+<?php if ($user->twitter) : ?>
 <?php TwitterWebIntentsAsset::register($this) ?>
       <div>
         <?= Icon::twitter() . "\n" ?>
@@ -361,7 +361,7 @@ $f = Yii::$app->formatter;
         ) . "\n" ?>
       </div>
 <?php endif ?>
-<?php if ($user->sw_friend_code): ?>
+<?php if ($user->sw_friend_code) : ?>
       <div>
         <span class="fa"></span>
         <span style="white-space:nowrap"><?= implode('-', [

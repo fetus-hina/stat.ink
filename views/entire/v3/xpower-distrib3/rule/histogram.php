@@ -52,7 +52,7 @@ $datasetNormalDistrib = $normalDistribData
   ? [
     'backgroundColor' => [new JsExpression('window.colorScheme.graph1')],
     'borderColor' => [new JsExpression('window.colorScheme.graph1')],
-    'borderWidth' =>  2,
+    'borderWidth' => 2,
     'data' => $normalDistribData,
     'label' => Yii::t('app-statistics', 'Normal Distribution'),
     'pointRadius' => 0,
@@ -90,7 +90,7 @@ $datasetNormalDistrib = $normalDistribData
             'scales' => [
               'x' => [
                 'grid' => ['offset' => false],
-                'offset' =>  true,
+                'offset' => true,
                 'ticks' => [
                   'stepSize' => $abstract->histogram_width ?? 100,
                 ],

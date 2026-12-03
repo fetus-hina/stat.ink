@@ -200,7 +200,7 @@ $datasetEquipError = [
               'grid' => [
                 'offset' => false,
               ],
-              'offset' =>  true,
+              'offset' => true,
               'ticks' => [
                 'stepSize' => 100,
               ],
@@ -244,7 +244,7 @@ $datasetEquipError = [
   ]) . "\n" ?>
   <div class="text-end text-right mb-3">
     <p class="small">
-      <?= Html::encode(Yii::t('app-entire', 'Error bars: 95% confidence interval (estimated)'). "\n") ?>
+      <?= Html::encode(Yii::t('app-entire', 'Error bars: 95% confidence interval (estimated)') . "\n") ?>
     </p>
     <p class="small">
       <?= Yii::t('app-entire', 'Idea: {source}', [

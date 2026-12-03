@@ -51,7 +51,7 @@ $langs = Language::find()
             ]),
           ),
           [$route,
-            'lang' => $lang->lang, 
+            'lang' => $lang->lang,
             'charset' => $charset->php_name,
           ],
           [

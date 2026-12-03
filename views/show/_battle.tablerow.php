@@ -31,7 +31,7 @@ $f = Yii::$app->formatter;
       ['/show/battle', 'screen_name' => $model->user->screen_name, 'battle' => $model->id],
       ['class' => 'btn btn-primary btn-xs'],
     ) . "\n" ?>
-<?php if ($model->link_url): ?>
+<?php if ($model->link_url) : ?>
     <?= Html::a(
       Html::tag('span', '', ['class' => [
         'fas',
@@ -136,7 +136,7 @@ $f = Yii::$app->formatter;
       ),
   ])) ?></td>
   <td class="cell-kd nobr">
-<?php $kd = static function ($value, $otherValue) use ($f) : string {
+<?php $kd = static function ($value, $otherValue) use ($f): string {
   if ($value === null) {
     return Html::encode('?');
   }
@@ -178,9 +178,9 @@ $f = Yii::$app->formatter;
   <td class="cell-point"><?= Html::encode((string)($model->my_point ? ($model->inked ?? '?') : '')) ?></td> 
   <td class="cell-rank-in-team"><?= Html::encode((string)$model->rank_in_team) ?></td>
   <td class="cell-datetime">
-<?php if ($model->end_at === null): ?>
+<?php if ($model->end_at === null) : ?>
     <?= Html::encode(Yii::t('app', 'N/A')) . "\n" ?>
-<?php else: ?>
+<?php else : ?>
 <?php $t = new DateTimeImmutable($model->end_at, new DateTimeZone(Yii::$app->timeZone)) ?>
     <?= Html::tag(
       'time',
@@ -192,9 +192,9 @@ $f = Yii::$app->formatter;
 <?php endif ?>
   </td>
   <td class="cell-reltime">
-<?php if ($model->end_at === null): ?>
+<?php if ($model->end_at === null) : ?>
     <?= Html::encode(Yii::t('app', 'N/A')) . "\n" ?>
-<?php else: ?>
+<?php else : ?>
     <?= Html::tag(
       'time',
       Html::encode($f->asRelativeTime($t, DateTimeHelper::requestTime())),

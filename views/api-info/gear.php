@@ -60,13 +60,13 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
           <th data-sort="string"><?= Html::encode(Yii::t('app', 'Brand')) ?></th>
           <th data-sort="string"><?= Html::encode(Yii::t('app', 'Primary Ability')) ?></th>
           <th data-sort="string"><code>key</code></th>
-<?php foreach ($langs as $lang): ?>
+<?php foreach ($langs as $lang) : ?>
           <th data-sort="string"><?= Html::encode($lang->name) ?></th>
 <?php endforeach ?>
         </tr>
       </thead>
       <tbody>
-<?php foreach ($gears as $_gear): ?>
+<?php foreach ($gears as $_gear) : ?>
         <tr>
           <?= Html::tag('td', Html::encode($_gear['brand']), ['data-sort-value' => $_gear['brand']]) . "\n" ?>
           <?= Html::tag('td', Html::encode($_gear['ability']), ['data-sort-value' => $_gear['ability']]) . "\n" ?>
@@ -74,7 +74,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
             Html::tag('code', Html::encode($_gear['key'])),
             ['data-sort-value' => $_gear['key']],
           ) . "\n" ?>
-<?php foreach ($langs as $lang): ?>
+<?php foreach ($langs as $lang) : ?>
           <?= Html::tag('td', Html::encode($_gear['names'][str_replace('-', '_', $lang->lang)])) . "\n" ?>
 <?php endforeach ?>
         </tr>

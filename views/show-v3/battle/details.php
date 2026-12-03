@@ -48,7 +48,7 @@ echo DetailView::widget([
         '{label}' => $attribute['label'],
         '{value}' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $format),
         '{captionOptions}' => $captionOptions,
-        '{contentOptions}' =>  $contentOptions,
+        '{contentOptions}' => $contentOptions,
       ],
     );
   },

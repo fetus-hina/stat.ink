@@ -117,7 +117,7 @@ $namePartInner = trim(implode(' ', [
           'title' => Yii::t('app', 'Anonymized'),
           'class' => 'auto-tooltip anonymize',
           'data' => [
-            'anonymize' => (static fn (string $raw) : string => substr(
+            'anonymize' => (static fn (string $raw): string => substr(
               hash(
                 'sha256',
                 preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $raw, $match)

@@ -36,7 +36,7 @@ return [
       'silver' => $model->silver_scale,
       'bronze' => $model->bronze_scale,
     ];
-    
+
     return implode(
       '', // mb_chr(0x2003, 'UTF-8'), // em-space
       array_filter(

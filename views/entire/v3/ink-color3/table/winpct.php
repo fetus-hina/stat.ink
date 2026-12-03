@@ -56,7 +56,7 @@ return [
             'class' => 'auto-tooltip',
             'style' => [
               'background-color' => "#{$model->color1}",
-              'width' => sprintf('%f%%', ($rate1 - $err99ci) * 100), 
+              'width' => sprintf('%f%%', ($rate1 - $err99ci) * 100),
             ],
             'title' => vsprintf('%s: %s～%s', [
               Yii::t('app-entire', '{pct}% CI', ['pct' => 99]),

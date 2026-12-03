@@ -54,8 +54,8 @@ foreach ($specials as $special) {
     'adjust' => $badgeAdjust[$key] ?? 0,
     'badgePath' => 'specials/' . $special->key,
     'steps' => [
-      [   0,   30, 0, 1],
-      [  30,  180, 1, 2],
+      [ 0, 30, 0, 1],
+      [ 30, 180, 1, 2],
       [ 180, 1200, 2, 3],
       [1200, null, 3, 3],
     ],

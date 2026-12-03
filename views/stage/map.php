@@ -57,7 +57,7 @@ $hasTrend = false;
   <p class="form-inline">
     <select class="form-control" id="change-map" disabled>
       <?= implode('', array_map(
-        static fn ($key, $value) : string => Html::tag(
+        static fn ($key, $value): string => Html::tag(
           'option',
           Html::encode($value),
           [
@@ -93,7 +93,7 @@ JS,
   </p>
 
   <div class="row">
-<?php foreach ($data as $__rule): ?>
+<?php foreach ($data as $__rule) : ?>
 <?php $_rule = $__rule->rule ?>
 <?php $_data = $__rule->history ?>
     <?= Html::beginTag('div', ['id' => $_rule->key, 'class' => 'col-xs-12 col-sm-6']) . "\n" ?>
@@ -104,7 +104,7 @@ JS,
         ) . "\n" ?>
       </h2>
 
-<?php if ($__rule->trends && $__rule->trendTotalBattles > 0): ?>
+<?php if ($__rule->trends && $__rule->trendTotalBattles > 0) : ?>
 <?php $this->registerCss(<<<'CSS'
 .trends ul{list-style-type:none;display:block;overflow:hidden;margin:0;padding:0}
 .trends ul li{display:inline-block;width:20%;margin:0;padding:0}
@@ -147,10 +147,10 @@ CSS,
           </tr>
         </thead>
         <tbody>
-<?php foreach ($_data as $_h): ?>
+<?php foreach ($_data as $_h) : ?>
           <tr>
             <?= Html::tag('td', Html::encode(
-              (static function (int $start, int $end) use ($now, $formatter) : string {
+              (static function (int $start, int $end) use ($now, $formatter): string {
                 if ($start > $now) {
                   return Yii::t('app-stage', 'Scheduled');
                 } elseif ($end > $now) {
@@ -182,7 +182,7 @@ CSS,
             ?></td>
           </tr>
 <?php endforeach ?>
-<?php if (count($_data) >= 5): ?>
+<?php if (count($_data) >= 5) : ?>
           <tr>
             <td class="text-right" colspan="5">
               <?= Html::a(
@@ -197,7 +197,7 @@ CSS,
     </div>
 <?php endforeach ?>
   </div>
-<?php if ($hasTrend): ?>
+<?php if ($hasTrend) : ?>
   <p class="text-right">
     <?= Html::encode(Yii::t('app-stage', "Weapons' icon were created by {0}.", ['Stylecase'])) . "\n" ?>
   </p>

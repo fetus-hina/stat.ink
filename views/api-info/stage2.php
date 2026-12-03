@@ -53,18 +53,18 @@ $fmt = Yii::$app->formatter;
       ]),
       ['api-v2/stage'],
       ['class' => 'label label-default'],
-    ) ."\n" ?>
+    ) . "\n" ?>
   </p>
   <div class="table-responsive table-responsive-force">
     <table class="table table-striped table-condensed table-sortable">
       <thead>
         <tr>
-<?php foreach ($langs as $i => $lang): ?>
+<?php foreach ($langs as $i => $lang) : ?>
           <?= Html::tag('th', Html::encode($lang->name), [
             'data-sort' => 'string',
             'lang' => $lang->lang,
           ]) . "\n" ?>
-<?php if ($i === 0): ?>
+<?php if ($i === 0) : ?>
           <th data-sort="string"><code>key</code></th>
           <th data-sort="int"><?= Html::encode(Yii::t('app-api-info', 'SplatNet 2')) ?></th>
           <th data-sort="int"><?= Html::encode(Yii::t('app', 'Area')) ?></th>
@@ -74,15 +74,15 @@ $fmt = Yii::$app->formatter;
         </tr>
       </thead>
       <tbody>
-<?php foreach ($stages as $stage): ?>
+<?php foreach ($stages as $stage) : ?>
         <tr>
-<?php foreach ($langs as $i => $lang): ?>
+<?php foreach ($langs as $i => $lang) : ?>
           <?= Html::tag(
             'td',
             Html::encode(Yii::t('app-map2', $stage->name, [], $lang->lang)),
             ['lang' => $lang->lang],
           ) . "\n" ?>
-<?php if ($i === 0): ?>
+<?php if ($i === 0) : ?>
           <td><code><?= Html::encode($stage->key) ?></code></td>
           <?= Html::tag(
             'td',

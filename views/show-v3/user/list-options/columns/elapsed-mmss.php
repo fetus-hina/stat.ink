@@ -13,7 +13,7 @@ $t = static function (?string $start, ?string $end): ?int {
   if ($start === null || $end === null) {
     return null;
   }
-  
+
   $tS = @strtotime($start);
   $tE = @strtotime($end);
   return (is_int($tS) && is_int($tE) && $tE > $tS) ? $tE - $tS : null;

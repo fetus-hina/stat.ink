@@ -271,7 +271,7 @@ if ($user->twitter != '') {
 
                     case 'squad_4':
                       return Yii::t('app-rule2', 'Splatfest (Team)');
-                  
+
                     default:
                       return Yii::t('app-rule2', 'Splatfest');
                   }
@@ -527,7 +527,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-sub-weapon'],
             'contentOptions' => ['class' => 'cell-sub-weapon'],
             'format' => ['translated', 'app-subweapon2'],
-            // }}} 
+            // }}}
           ],
           [
             // special weapon {{{
@@ -790,7 +790,7 @@ if ($user->twitter != '') {
             'format' => 'raw',
             'value' => static fn (Battle2 $model): string => implode(' ', [
               Html::tag(
-                'span', 
+                'span',
                 $model->kill === null
                   ? Html::encode('?')
                   : ($model->death !== null && $model->kill >= $model->death
@@ -801,7 +801,7 @@ if ($user->twitter != '') {
               ),
               '/',
               Html::tag(
-                'span', 
+                'span',
                 $model->death === null
                   ? Html::encode('?')
                   : ($model->kill !== null && $model->kill <= $model->death
@@ -1030,48 +1030,48 @@ if ($user->twitter != '') {
       </div>
       <div class="row"><?php
         $_list = [
-          'cell-splatnet'             => Yii::t('app-show-v2', 'SplatNet Battle #'),
-          'cell-lobby'                => Yii::t('app', 'Lobby'),
-          'cell-room'                 => Yii::t('app-show-v2', 'Room info (Private)'),
-          'cell-rule'                 => Yii::t('app', 'Mode'),
-          'cell-rule-short'           => Yii::t('app-battle', 'Mode (Short)'),
-          'cell-special-battle'       => Yii::t('app-show-v2', 'Special Battle (Fest)'),
-          'cell-map'                  => Yii::t('app', 'Stage'),
-          'cell-map-short'            => Yii::t('app', 'Stage (Short)'),
-          'cell-main-weapon'          => Yii::t('app', 'Weapon'),
-          'cell-main-weapon-short'    => Yii::t('app', 'Weapon (Short)'),
-          'cell-freshness'            => Yii::t('app-battle', 'Freshness'),
-          'cell-sub-weapon'           => Yii::t('app', 'Sub Weapon'),
-          'cell-special'              => Yii::t('app', 'Special'),
-          'cell-team-icon'            => Yii::t('app-show-v2', 'Team Icon'),
-          'cell-team-id'              => Yii::t('app', 'Team ID'),
-          'cell-rank'                 => Yii::t('app', 'Rank'),
-          'cell-rank-after'           => Yii::t('app', 'Rank (After)'),
-          'cell-x-power'              => Yii::t('app', 'X Power'),
-          'cell-gachi-power'          => Yii::t('app', 'Power Level'),
-          'cell-league-power'         => Yii::t('app', 'League Power'),
-          'cell-fest-power'           => Yii::t('app', 'Splatfest Power'),
-          'cell-fest-title'           => Yii::t('app-battle', 'Splatfest Title'),
-          'cell-fest-title-after'     => Yii::t('app-show-v2', 'Splatfest Title (After)'),
-          'cell-level'                => Yii::t('app', 'Level'),
-          'cell-judge'                => Yii::t('app-battle', 'Judge'),
-          'cell-result'               => Yii::t('app-results', 'Result'),
-          'cell-kd'                   => Yii::t('app-results', 'k') . '/' . Yii::t('app-results', 'd'),
-          'cell-kill-min'             => Yii::t('app-results', 'Kills/min'),
-          'cell-death-min'            => Yii::t('app-results', 'Deaths/min'),
-          'cell-kill-ratio'           => Yii::t('app-results', 'Kill Ratio'),
-          'cell-kill-rate'            => Yii::t('app-results', 'Kill Rate'),
-          'cell-kill-or-assist'       => Yii::t('app-results', 'Kill or Assist'),
-          'cell-specials'             => Yii::t('app-results', 'Specials'),
-          'cell-specials-min'         => Yii::t('app-results', 'Specials/min'),
-          'cell-point'                => Yii::t('app-results', 'Turf Inked'),
-          'cell-inked-min'            => Yii::t('app-results', 'Inked/min'),
-          'cell-rank-in-team'         => Yii::t('app-battle', 'Rank in Team'),
-          'cell-elapsed'              => Yii::t('app-battle', 'Elapsed Time'),
-          'cell-elapsed-sec'          => Yii::t('app-battle', 'Elapsed Time (seconds)'),
-          'cell-datetime'             => Yii::t('app', 'Date Time'),
-          'cell-datetime-timezone'    => Yii::t('app', 'Time Zone'),
-          'cell-reltime'              => Yii::t('app', 'Relative Time'),
+          'cell-splatnet' => Yii::t('app-show-v2', 'SplatNet Battle #'),
+          'cell-lobby' => Yii::t('app', 'Lobby'),
+          'cell-room' => Yii::t('app-show-v2', 'Room info (Private)'),
+          'cell-rule' => Yii::t('app', 'Mode'),
+          'cell-rule-short' => Yii::t('app-battle', 'Mode (Short)'),
+          'cell-special-battle' => Yii::t('app-show-v2', 'Special Battle (Fest)'),
+          'cell-map' => Yii::t('app', 'Stage'),
+          'cell-map-short' => Yii::t('app', 'Stage (Short)'),
+          'cell-main-weapon' => Yii::t('app', 'Weapon'),
+          'cell-main-weapon-short' => Yii::t('app', 'Weapon (Short)'),
+          'cell-freshness' => Yii::t('app-battle', 'Freshness'),
+          'cell-sub-weapon' => Yii::t('app', 'Sub Weapon'),
+          'cell-special' => Yii::t('app', 'Special'),
+          'cell-team-icon' => Yii::t('app-show-v2', 'Team Icon'),
+          'cell-team-id' => Yii::t('app', 'Team ID'),
+          'cell-rank' => Yii::t('app', 'Rank'),
+          'cell-rank-after' => Yii::t('app', 'Rank (After)'),
+          'cell-x-power' => Yii::t('app', 'X Power'),
+          'cell-gachi-power' => Yii::t('app', 'Power Level'),
+          'cell-league-power' => Yii::t('app', 'League Power'),
+          'cell-fest-power' => Yii::t('app', 'Splatfest Power'),
+          'cell-fest-title' => Yii::t('app-battle', 'Splatfest Title'),
+          'cell-fest-title-after' => Yii::t('app-show-v2', 'Splatfest Title (After)'),
+          'cell-level' => Yii::t('app', 'Level'),
+          'cell-judge' => Yii::t('app-battle', 'Judge'),
+          'cell-result' => Yii::t('app-results', 'Result'),
+          'cell-kd' => Yii::t('app-results', 'k') . '/' . Yii::t('app-results', 'd'),
+          'cell-kill-min' => Yii::t('app-results', 'Kills/min'),
+          'cell-death-min' => Yii::t('app-results', 'Deaths/min'),
+          'cell-kill-ratio' => Yii::t('app-results', 'Kill Ratio'),
+          'cell-kill-rate' => Yii::t('app-results', 'Kill Rate'),
+          'cell-kill-or-assist' => Yii::t('app-results', 'Kill or Assist'),
+          'cell-specials' => Yii::t('app-results', 'Specials'),
+          'cell-specials-min' => Yii::t('app-results', 'Specials/min'),
+          'cell-point' => Yii::t('app-results', 'Turf Inked'),
+          'cell-inked-min' => Yii::t('app-results', 'Inked/min'),
+          'cell-rank-in-team' => Yii::t('app-battle', 'Rank in Team'),
+          'cell-elapsed' => Yii::t('app-battle', 'Elapsed Time'),
+          'cell-elapsed-sec' => Yii::t('app-battle', 'Elapsed Time (seconds)'),
+          'cell-datetime' => Yii::t('app', 'Date Time'),
+          'cell-datetime-timezone' => Yii::t('app', 'Time Zone'),
+          'cell-reltime' => Yii::t('app', 'Relative Time'),
         ];
         foreach ($_list as $k => $v) {
           echo Html::tag(
