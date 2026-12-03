@@ -7,7 +7,6 @@
   };
   let rankPeak = 10;
   const convertToWPData = (bigJson, isRanked) => {
-    // {{{
     const strings = JSON.parse($('#json-strings').text());
     const icons = {
       left1: '<span class="bi bi-chevron-left"></span>',
@@ -104,10 +103,8 @@
       color: colors.graph1
     });
     return data;
-    // }}}
   };
   const drawWPGraph = ($containers, data) => {
-    // {{{
     // const strings = JSON.parse($('#json-strings').text());
     const ranks = [
       'C-', 'C', 'C+', 'B-', 'B', 'B+', 'A-', 'A', 'A+', 'S', 'S+'
@@ -173,7 +170,6 @@
         }
       });
     });
-    // }}}
   };
 
   global.convertToWPData = convertToWPData;

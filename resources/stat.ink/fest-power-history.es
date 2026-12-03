@@ -47,7 +47,7 @@
         : null;
     })();
 
-    const makeData = (legend, list, color, lineWidth) => ({ // {{{
+    const makeData = (legend, list, color, lineWidth) => ({
       label: legend,
       color,
       data: list.map((value, index, list) => ([
@@ -61,9 +61,9 @@
       points: {
         show: false
       }
-    }); // }}}
+    });
 
-    const makeWinLose = (legend, list, festPowers, onlyThisValue, color) => ({ // {{{
+    const makeWinLose = (legend, list, festPowers, onlyThisValue, color) => ({
       label: legend,
       color,
       data: list.map((value, index, list) => ([
@@ -82,7 +82,7 @@
       points: {
         show: true
       }
-    }); // }}}
+    });
 
     $.plot(
       this,

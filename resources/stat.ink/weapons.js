@@ -1,7 +1,6 @@
 ((window, $) => {
   $(() => {
     const updateTrends = () => {
-      // {{{
       const stack = !!$('#stack-trends').prop('checked');
       const formatDate = date => {
         function zero (n) {
@@ -85,7 +84,6 @@
           );
         }, 1);
       });
-      // }}}
     };
 
     const updateInkPerformance = () => {
@@ -241,7 +239,6 @@
             .show();
         });
       });
-      // }}}
     };
 
     let timerId = null;

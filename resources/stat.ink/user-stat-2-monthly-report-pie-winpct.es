@@ -29,7 +29,6 @@ jQuery($ => {
     const chart = new window.Chart(
       ctx,
       {
-        // {{{
         plugins: [
           window.ChartDataLabels
         ],
@@ -88,7 +87,6 @@ jQuery($ => {
             }
           }
         }
-        // }}}
       }
     );
   });

@@ -6,7 +6,7 @@
       $graph.height(Math.max(150, $graph.width() * 9 / 16));
     });
 
-    // Kills, Deaths, Specials and Assisted {{{
+    // Kills, Deaths, Specials and Assisted
     ($charts => {
       const formatValues = json => {
         const data = JSON.parse(json);
@@ -19,7 +19,7 @@
 
       $charts.each((i, el) => {
         const $this = $(el);
-        $.plot( // {{{
+        $.plot(
           $this,
           [
             {
@@ -31,7 +31,7 @@
             }
           ],
           {
-            xaxis: (type => { // {{{
+            xaxis: (type => {
               switch (type) {
                 case 'inked':
                   return {
@@ -46,7 +46,7 @@
                     minTickSize: 1
                   };
               }
-            })($this.attr('data-type')), // }}}
+            })($this.attr('data-type')),
             yaxis: {
               min: 0,
               minTickSize: 1,
@@ -59,7 +59,7 @@
               show: false
             }
           }
-        ); // }}}
+        );
       });
     })($charts.filter((i, el) => {
       switch ($(el).attr('data-type')) {
@@ -73,7 +73,6 @@
           return false;
       }
     }));
-    // }}}
   };
 
   // Update all graph data on resized a window, or init phase.

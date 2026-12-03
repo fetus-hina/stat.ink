@@ -37,7 +37,7 @@
 
       return results;
     };
-    const splitRules = json => { // {{{
+    const splitRules = json => {
       const ret = {
         area: [],
         yagura: [],
@@ -57,7 +57,7 @@
         prevValue = data.totalWP;
       });
       return ret;
-    }; // }}}
+    };
 
     $elements.each(function () {
       const $graph = $(this);
