@@ -101,9 +101,7 @@ if (
 echo Html::tag(
   'div',
   implode('', array_map(
-    function (string $html): string {
-      return Html::tag('div', $html);
-    },
+    fn (string $html): string => Html::tag('div', $html),
     $rows
   ))
 );

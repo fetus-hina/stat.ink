@@ -57,12 +57,10 @@ UserStatNawabariAsset::register($this);
         <nav>
 <?php InlineListAsset::register($this) ?>
           <ul class="inline-list"><?= implode('', array_map(
-            static function (MapInked $map): string {
-              return Html::tag('li', Html::a(
-                Html::encode($map->name),
-                sprintf('#inked-%s', $map->key)
-              ));
-            },
+            static fn (MapInked $map): string => Html::tag('li', Html::a(
+              Html::encode($map->name),
+              sprintf('#inked-%s', $map->key)
+            )),
             $inked
           )) ?></ul>
         </nav>

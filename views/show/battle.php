@@ -1097,9 +1097,7 @@ $this->registerJs($js, View::POS_BEGIN);
 $this->registerJsVar('specialNames', ArrayHelper::map(
   Special::find()->orderBy('key')->all(),
   'key',
-  function (Special $sp): string {
-    return Yii::t('app-special', $sp->name);
-  }
+  fn (Special $sp): string => Yii::t('app-special', $sp->name)
 ));
 $this->registerJsVar('timelineTranslates', [
   'badGuys' => Yii::t('app', 'Bad Guys'),

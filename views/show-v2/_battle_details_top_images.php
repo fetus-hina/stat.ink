@@ -41,9 +41,7 @@ $parts = array_filter(
     },
     $images
   ),
-  function (?string $html) : bool {
-    return $html !== null;
-  }
+  fn (?string $html) : bool => $html !== null
 );
 
 if ($parts) {

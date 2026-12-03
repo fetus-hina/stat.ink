@@ -36,21 +36,19 @@ use yii\web\View;
 
 $f = Yii::$app->formatter;
 
-$total = function (string $attrName) use ($players): ?int {
-  return array_reduce(
-    array_map(
-      function (BattlePlayer3|BattleTricolorPlayer3 $model) use ($attrName): ?int {
-        $v = filter_var($model->{$attrName} ?? null, FILTER_VALIDATE_INT);
-        return is_int($v) ? $v : null;
-      },
-      $players
-    ),
-    fn (?int $carry, ?int $item): ?int => ($carry !== null && $item !== null)
-      ? $carry + $item
-      : null,
-    0
-  );
-};
+$total = fn (string $attrName): ?int => array_reduce(
+  array_map(
+    function (BattlePlayer3|BattleTricolorPlayer3 $model) use ($attrName): ?int {
+      $v = filter_var($model->{$attrName} ?? null, FILTER_VALIDATE_INT);
+      return is_int($v) ? $v : null;
+    },
+    $players
+  ),
+  fn (?int $carry, ?int $item): ?int => ($carry !== null && $item !== null)
+    ? $carry + $item
+    : null,
+  0
+);
 
 $totalK = $total('kill');
 $totalD = $total('death');

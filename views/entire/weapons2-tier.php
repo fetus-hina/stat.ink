@@ -50,32 +50,30 @@ $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:description', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 
-$kdCell = function (StatWeapon2Tier $model, string $column): string {
-  return implode('<br>', [
-    vsprintf('%s=%s±%s', [
-      Html::tag('span', Html::encode('μ'), [
-        'title' => Yii::t('app-statistics', 'Average'),
-        'class' => 'auto-tooltip',
-      ]),
-      Yii::$app->formatter->asDecimal($model->{"avg_{$column}"}, 2),
-      Yii::$app->formatter->asDecimal((TypeHelper::floatOrNull($model->getAttribute("stderr_{$column}")) ?? 0.0) * 2, 2),
+$kdCell = fn (StatWeapon2Tier $model, string $column): string => implode('<br>', [
+  vsprintf('%s=%s±%s', [
+    Html::tag('span', Html::encode('μ'), [
+      'title' => Yii::t('app-statistics', 'Average'),
+      'class' => 'auto-tooltip',
     ]),
-    vsprintf('%s=%s', [
-      Html::tag('span', Html::encode('Med'), [
-        'title' => Yii::t('app-statistics', 'Median'),
-        'class' => 'auto-tooltip',
-      ]),
-      Yii::$app->formatter->asDecimal($model->{"med_{$column}"}, 1),
+    Yii::$app->formatter->asDecimal($model->{"avg_{$column}"}, 2),
+    Yii::$app->formatter->asDecimal((TypeHelper::floatOrNull($model->getAttribute("stderr_{$column}")) ?? 0.0) * 2, 2),
+  ]),
+  vsprintf('%s=%s', [
+    Html::tag('span', Html::encode('Med'), [
+      'title' => Yii::t('app-statistics', 'Median'),
+      'class' => 'auto-tooltip',
     ]),
-    vsprintf('%s=%s', [
-      Html::tag('span', Html::encode('σ'), [
-        'title' => Yii::t('app-statistics', 'Standard Deviation'),
-        'class' => 'auto-tooltip',
-      ]),
-      Yii::$app->formatter->asDecimal($model->{"stddev_{$column}"}, 3),
+    Yii::$app->formatter->asDecimal($model->{"med_{$column}"}, 1),
+  ]),
+  vsprintf('%s=%s', [
+    Html::tag('span', Html::encode('σ'), [
+      'title' => Yii::t('app-statistics', 'Standard Deviation'),
+      'class' => 'auto-tooltip',
     ]),
-  ]);
-};
+    Yii::$app->formatter->asDecimal($model->{"stddev_{$column}"}, 3),
+  ]),
+]);
 ?>
 <div class="container">
   <h1><?= Html::encode(vsprintf('%s (%s, %s) - %s (alpha)', [
@@ -138,24 +136,22 @@ $kdCell = function (StatWeapon2Tier $model, string $column): string {
     'options' => ['class' => 'nav-tabs'],
     'encodeLabels' => false,
     'items' => array_map(
-      function (string $key, array $data) use ($versionGroup, $month, $rule): array {
-        return [
-          'label' => implode(' ', [
-            Html::encode(Yii::t('app-rule2', $data['name'])),
+      fn (string $key, array $data): array => [
+        'label' => implode(' ', [
+          Html::encode(Yii::t('app-rule2', $data['name'])),
+        ]),
+        'url' => ['entire/weapons2-tier',
+          'version' => $versionGroup->tag,
+          'month' => $month,
+          'rule' => $key,
+        ],
+        'active' => $key === $rule->key,
+        'options' => [
+          'class' => array_filter([
+            $data['enabled'] ? null : 'disabled',
           ]),
-          'url' => ['entire/weapons2-tier',
-            'version' => $versionGroup->tag,
-            'month' => $month,
-            'rule' => $key,
-          ],
-          'active' => $key === $rule->key,
-          'options' => [
-            'class' => array_filter([
-              $data['enabled'] ? null : 'disabled',
-            ]),
-          ],
-        ];
-      },
+        ],
+      ],
       array_keys($rules),
       array_values($rules),
     ),
@@ -164,28 +160,26 @@ $kdCell = function (StatWeapon2Tier $model, string $column): string {
   <nav class="mb-2">
     <div class="form-group mb-0">
       <select id="versionChanger" class="form-control"><?= implode('', array_map(
-        function (array $version) use ($month, $versionGroup, $rule): string {
-          return Html::tag(
-            'option',
-            vsprintf('%s, %s', [
-              substr($version['month'], 0, 7),
-              Yii::t('app', 'Version {0}', [
-                Yii::t('app-version2', $version['vName']),
-              ]),
+        fn (array $version): string => Html::tag(
+          'option',
+          vsprintf('%s, %s', [
+            substr($version['month'], 0, 7),
+            Yii::t('app', 'Version {0}', [
+              Yii::t('app-version2', $version['vName']),
             ]),
-            [
-              'selected' => substr($version['month'], 0, 7) === substr($month, 0, 7) &&
-                $version['vTag'] === $versionGroup->tag,
-              'data' => [
-                'url' => Url::to(['entire/weapons2-tier',
-                  'version' => $version['vTag'],
-                  'month' => substr($version['month'], 0, 7),
-                  'rule' => $rule->key,
-                ], true),
-              ],
-            ]
-          );
-        },
+          ]),
+          [
+            'selected' => substr($version['month'], 0, 7) === substr($month, 0, 7) &&
+              $version['vTag'] === $versionGroup->tag,
+            'data' => [
+              'url' => Url::to(['entire/weapons2-tier',
+                'version' => $version['vTag'],
+                'month' => substr($version['month'], 0, 7),
+                'rule' => $rule->key,
+              ], true),
+            ],
+          ]
+        ),
         $versions
       )) ?></select>
 <?php $this->registerJs(sprintf(
@@ -352,9 +346,7 @@ $kdCell = function (StatWeapon2Tier $model, string $column): string {
         'contentOptions' => ['class' => 'align-middle'],
         'headerOptions' => ['style' => ['width' => 'calc(7em + 16px)']],
         'format' => 'raw',
-        'value' => function (StatWeapon2Tier $model) use ($kdCell): string {
-          return $kdCell($model, 'kill');
-        },
+        'value' => fn (StatWeapon2Tier $model): string => $kdCell($model, 'kill'),
         // }}}
       ],
       [
@@ -362,9 +354,7 @@ $kdCell = function (StatWeapon2Tier $model, string $column): string {
         'contentOptions' => ['class' => 'align-middle'],
         'headerOptions' => ['style' => ['width' => 'calc(7em + 16px)']],
         'format' => 'raw',
-        'value' => function (StatWeapon2Tier $model) use ($kdCell): string {
-          return $kdCell($model, 'death');
-        },
+        'value' => fn (StatWeapon2Tier $model): string => $kdCell($model, 'death'),
         // }}}
       ],
       [
@@ -375,9 +365,7 @@ $kdCell = function (StatWeapon2Tier $model, string $column): string {
           'style' => ['width' => 'calc(4em + 16px)'],
         ],
         'format' => ['decimal', 3],
-        'value' => function (StatWeapon2Tier $model): ?float {
-          return $model->avg_death > 0 ? ($model->avg_kill / $model->avg_death) : null;
-        },
+        'value' => fn (StatWeapon2Tier $model): ?float => $model->avg_death > 0 ? ($model->avg_kill / $model->avg_death) : null,
         // }}}
       ],
       [

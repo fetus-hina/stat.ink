@@ -69,13 +69,11 @@ $css = [
   ],
 ];
 $this->registerCss(implode('', array_map(
-  function ($key, $value) {
-      return sprintf(
-      '%s{%s}',
-      $key,
-      Html::cssStyleFromArray($value)
-    );
-  },
+  fn ($key, $value) => sprintf(
+    '%s{%s}',
+    $key,
+    Html::cssStyleFromArray($value)
+  ),
   array_keys($css),
   array_values($css)
 )));

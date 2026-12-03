@@ -74,20 +74,18 @@ $this->registerCss(implode('', [
           <tr>
             <th><?= WinLoseLegend::widget() ?></th>
             <?= implode('', array_map(
-              function (string $key, string $name) use ($user): string {
-                return Html::tag(
-                  'th',
-                  Html::a(
-                    Html::encode($name),
-                    ['show/user',
-                      'screen_name' => $user->screen_name,
-                      'filter' => [
-                        'rule' => $key,
-                      ],
-                    ]
-                  )
-                );
-              },
+              fn (string $key, string $name): string => Html::tag(
+                'th',
+                Html::a(
+                  Html::encode($name),
+                  ['show/user',
+                    'screen_name' => $user->screen_name,
+                    'filter' => [
+                      'rule' => $key,
+                    ],
+                  ]
+                )
+              ),
               array_keys($ruleNames),
               array_values($ruleNames)
             )) . "\n" ?>
@@ -106,24 +104,22 @@ $this->registerCss(implode('', [
               ]
             ) ?></th>
             <?= implode('', array_map(
-              function (string $ruleKey, string $ruleName) use ($mapKey, $user, $data): string {
-                return Html::tag(
-                  'td',
-                  Html::tag('div', '', [
-                    'class' => 'pie-flot-container',
-                    'data' => [
-                      'json' => Json::encode($data[$mapKey][$ruleKey]),
-                      'click-href' => Url::to(['show/user',
-                        'screen_name' => $user->screen_name,
-                        'filter' => [
-                          'rule' => $ruleKey,
-                          'map' => $mapKey,
-                        ],
-                      ]),
-                    ],
-                  ])
-                );
-              },
+              fn (string $ruleKey, string $ruleName): string => Html::tag(
+                'td',
+                Html::tag('div', '', [
+                  'class' => 'pie-flot-container',
+                  'data' => [
+                    'json' => Json::encode($data[$mapKey][$ruleKey]),
+                    'click-href' => Url::to(['show/user',
+                      'screen_name' => $user->screen_name,
+                      'filter' => [
+                        'rule' => $ruleKey,
+                        'map' => $mapKey,
+                      ],
+                    ]),
+                  ],
+                ])
+              ),
               array_keys($ruleNames),
               array_values($ruleNames)
             )) . "\n" ?>

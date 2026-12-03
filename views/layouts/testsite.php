@@ -25,9 +25,7 @@ if (YII_ENV === 'prod') {
               : vsprintf('This is a development environment. Database: %s', [
                 Html::tag('code', Html::encode(preg_replace_callback(
                   '/^.*?dbname=([\w-]+)\b.*$/',
-                  function (array $match): string {
-                    return $match[1];
-                  },
+                  fn (array $match): string => $match[1],
                   Yii::$app->db->dsn
                 ) ?? throw new RuntimeException(preg_last_error_msg()))),
               ])

@@ -145,14 +145,12 @@ $this->registerCss(implode('', [
     <?= implode(
       ' | ',
       array_map(
-        function (Rule2 $tmp) use ($rule, $weapon): string {
-          return ($tmp->key === $rule->key)
-            ? Html::encode(Yii::t('app-rule2', $tmp->name))
-            : Html::a(
-              Html::encode(Yii::t('app-rule2', $tmp->name)),
-              ['weapon2', 'weapon' => $weapon->key, 'rule' => $tmp->key]
-            );
-        },
+        fn (Rule2 $tmp): string => ($tmp->key === $rule->key)
+          ? Html::encode(Yii::t('app-rule2', $tmp->name))
+          : Html::a(
+            Html::encode(Yii::t('app-rule2', $tmp->name)),
+            ['weapon2', 'weapon' => $weapon->key, 'rule' => $tmp->key]
+          ),
         Rule2::find()->orderBy(['id' => SORT_ASC])->all()
       )
     ) . "\n" ?>
@@ -204,16 +202,14 @@ $this->registerCss(implode('', [
   ) . "\n"
   ?>
 <?php
-$sum = function (string $column) use ($weapon): string {
-    return sprintf(
-        'SUM(CASE %s ELSE 0 END)',
-        sprintf(
-            'WHEN [[weapon_id]] = %d THEN [[%s]]',
-            $weapon->id,
-            $column
-        )
-    );
-};
+$sum = fn (string $column): string => sprintf(
+    'SUM(CASE %s ELSE 0 END)',
+    sprintf(
+        'WHEN [[weapon_id]] = %d THEN [[%s]]',
+        $weapon->id,
+        $column
+    )
+);
 $q = StatWeapon2UseCountPerWeek::find()
     ->andWhere(['and',
         ['rule_id' => $rule->id],
@@ -335,9 +331,7 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
         ArrayHelper::map(
           RankGroup2::find()->orderBy(['rank' => SORT_DESC])->asArray()->all(),
           'key',
-          function (array $group): string {
-            return Yii::t('app-rank2', TypeHelper::string($group['name']));
-          }
+          fn (array $group): string => Yii::t('app-rank2', TypeHelper::string($group['name']))
         )
       )) . "\n"
     ?>
@@ -350,13 +344,9 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
           $list = ArrayHelper::map(
             SplatoonVersion2::find()->asArray()->all(),
             'tag',
-            function (array $version): string {
-              return Yii::t('app-version2', TypeHelper::string($version['name']));
-            }
+            fn (array $version): string => Yii::t('app-version2', TypeHelper::string($version['name']))
           );
-          uksort($list, function (string $a, string $b): int {
-            return version_compare($b, $a);
-          });
+          uksort($list, fn (string $a, string $b): int => version_compare($b, $a));
           return $list;
         })()
       )) . "\n"
@@ -367,68 +357,66 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
   <?= WinLoseLegend::widget() . "\n" ?>
 
   <div class="table-responsive table-responsive-force">
-<?php $_dataColumn = function (string $label, string $type, array $data): array {
-  return [
-    'label' => Html::encode($label),
-    'format' => 'raw',
-    'value' => function (KeyName $map) use ($type, $data): string {
-      $dist = $data[$map->key] ?? null;
-      if (!$dist instanceof Distribution) {
-        return '';
-      }
+<?php $_dataColumn = fn (string $label, string $type, array $data): array => [
+  'label' => Html::encode($label),
+  'format' => 'raw',
+  'value' => function (KeyName $map) use ($type, $data): string {
+    $dist = $data[$map->key] ?? null;
+    if (!$dist instanceof Distribution) {
+      return '';
+    }
 
-      $battles = $dist->battles();
-      $additional = [];
-      if ($battles > 0) {
-        $additional[Yii::t('app-statistics', 'Average')] = $dist->average();
-        $additional[Yii::t('app-statistics', 'Minimum')] = $dist->min();
-        if ($battles > 4) {
-          $additional['Q 1/4'] = $dist->quantile((int)round($battles / 4));
-          $additional[Yii::t('app-statistics', 'Median')] = $dist->quantile((int)round($battles / 2));
-          $additional['Q 3/4'] = $dist->quantile((int)round(3 * $battles / 4));
-        }
-        $additional[Yii::t('app-statistics', 'Maximum')] = $dist->max();
-        $additional['σ'] = $dist->stddev();
+    $battles = $dist->battles();
+    $additional = [];
+    if ($battles > 0) {
+      $additional[Yii::t('app-statistics', 'Average')] = $dist->average();
+      $additional[Yii::t('app-statistics', 'Minimum')] = $dist->min();
+      if ($battles > 4) {
+        $additional['Q 1/4'] = $dist->quantile((int)round($battles / 4));
+        $additional[Yii::t('app-statistics', 'Median')] = $dist->quantile((int)round($battles / 2));
+        $additional['Q 3/4'] = $dist->quantile((int)round(3 * $battles / 4));
       }
+      $additional[Yii::t('app-statistics', 'Maximum')] = $dist->max();
+      $additional['σ'] = $dist->stddev();
+    }
 
-      return implode('', [
-        Html::tag('div', '', [
-          'class' => 'bar-flot-container',
-          'data' => [
-            'type' => $type,
-            'json' => Json::encode($dist->rows),
-          ],
-        ]),
-        Html::tag('div', implode('<br>', array_filter(array_map(
-          function (string $key, int|float|null $value): ?string {
-            if ($value === null || is_nan($value)) {
-              return null;
-            }
-            if (is_int($value)) {
-              $value = Yii::$app->formatter->asInteger($value);
-            } else {
-              $value = Yii::$app->formatter->asDecimal($value, 2);
-            }
-            return Html::encode(sprintf('%s: %s', $key, $value));
-          },
-          array_keys($additional),
-          array_values($additional)
-        )))),
-      ]);
-    },
-    'headerOptions' => ['data' => ['sort' => 'float']],
-    'contentOptions' => function (KeyName $map) use ($data): array {
-      $dist = $data[$map->key] ?? null;
-      if (!$dist instanceof Distribution) {
-        return ['data' => ['sort-value' => '-1.0']];
-      }
-      $battles = $dist->battles();
-      return ['data' => [
-        'sort-value' => sprintf('%f', $battles > 0 ? ($dist->total() / $battles) : -0.1),
-      ]];
-    },
-  ];
-} ?>
+    return implode('', [
+      Html::tag('div', '', [
+        'class' => 'bar-flot-container',
+        'data' => [
+          'type' => $type,
+          'json' => Json::encode($dist->rows),
+        ],
+      ]),
+      Html::tag('div', implode('<br>', array_filter(array_map(
+        function (string $key, int|float|null $value): ?string {
+          if ($value === null || is_nan($value)) {
+            return null;
+          }
+          if (is_int($value)) {
+            $value = Yii::$app->formatter->asInteger($value);
+          } else {
+            $value = Yii::$app->formatter->asDecimal($value, 2);
+          }
+          return Html::encode(sprintf('%s: %s', $key, $value));
+        },
+        array_keys($additional),
+        array_values($additional)
+      )))),
+    ]);
+  },
+  'headerOptions' => ['data' => ['sort' => 'float']],
+  'contentOptions' => function (KeyName $map) use ($data): array {
+    $dist = $data[$map->key] ?? null;
+    if (!$dist instanceof Distribution) {
+      return ['data' => ['sort-value' => '-1.0']];
+    }
+    $battles = $dist->battles();
+    return ['data' => [
+      'sort-value' => sprintf('%f', $battles > 0 ? ($dist->total() / $battles) : -0.1),
+    ]];
+  },
+] ?>
     <?= GridView::widget([
       'dataProvider' => new ArrayDataProvider([
         'allModels' => array_map(
@@ -447,20 +435,16 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
         [
           'label' => Html::encode(Yii::t('app', 'Stage')), // {{{
           'format' => 'raw',
-          'value' => function (KeyName $map): string {
-            return implode('<br>', [
-              Html::tag('strong', Html::encode($map->name)),
-              Spl2Stage::img('daytime', $map->key, ['style' => [
-                'max-width' => '100%',
-              ]]),
-            ]);
-          },
+          'value' => fn (KeyName $map): string => implode('<br>', [
+            Html::tag('strong', Html::encode($map->name)),
+            Spl2Stage::img('daytime', $map->key, ['style' => [
+              'max-width' => '100%',
+            ]]),
+          ]),
           'headerOptions' => ['data' => ['sort' => 'int']],
-          'contentOptions' => function ($model, $key, $index, $column): array {
-            return ['data' => [
-              'sort-value' => $index,
-            ]];
-          },
+          'contentOptions' => fn ($model, $key, $index, $column): array => ['data' => [
+            'sort-value' => $index,
+          ]],
           // }}}
         ],
         [

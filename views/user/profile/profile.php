@@ -261,12 +261,10 @@ $f = Yii::$app->formatter;
       'attribute' => 'ikanakama2',
       'visible' => (trim((string)$user->ikanakama2) !== ''),
       'format' => 'raw',
-      'value' => function () use ($user): string {
-        return Html::a(
-          '#' . Html::encode((string)$user->ikanakama2),
-          sprintf('https://ikanakama.ink/users/%s', rawurlencode((string)$user->ikanakama2))
-        );
-      },
+      'value' => fn (): string => Html::a(
+        '#' . Html::encode((string)$user->ikanakama2),
+        sprintf('https://ikanakama.ink/users/%s', rawurlencode((string)$user->ikanakama2))
+      ),
     ],
     [
       'label' => implode(' ', [

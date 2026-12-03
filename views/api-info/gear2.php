@@ -53,22 +53,20 @@ $inkipediaIcon = $icon->inkipedia;
   <?= Html::tag(
     'ul',
     implode('', array_map(
-      function (GearType $_type) use ($type) : string {
-        return ($_type->id == $type->id)
-          ? Html::tag(
-            'li',
-            Html::a(Html::encode(Yii::t('app-gear', $_type->name)), '#'),
-            ['role' => 'presentation', 'class' => 'active']
-          )
-          : Html::tag(
-            'li',
-            Html::a(
-              Html::encode(Yii::t('app-gear', $_type->name)),
-              ['api-info/gear2-' . $_type->key]
-            ),
-            ['role' => 'presentation']
-          );
-      },
+      fn (GearType $_type) : string => ($_type->id == $type->id)
+        ? Html::tag(
+          'li',
+          Html::a(Html::encode(Yii::t('app-gear', $_type->name)), '#'),
+          ['role' => 'presentation', 'class' => 'active']
+        )
+        : Html::tag(
+          'li',
+          Html::a(
+            Html::encode(Yii::t('app-gear', $_type->name)),
+            ['api-info/gear2-' . $_type->key]
+          ),
+          ['role' => 'presentation']
+        ),
       GearType::find()->orderBy(['id' => SORT_ASC])->all()
     )),
     ['class' => 'nav nav-pills', 'style' => 'margin-bottom:15px']

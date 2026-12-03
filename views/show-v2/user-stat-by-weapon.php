@@ -64,14 +64,12 @@ $dataColumn = function (string $label, string $colKey, ?string $longLabel = null
     'headerOptions' => [
       'data-sort' => 'float',
     ],
-    'contentOptions' => static function (WeaponRow $row) use ($colKey): array {
-      return [
-        'class' => 'text-right',
-        'data' => [
-          'sort-value' => $row->distribution($colKey)->avg ?? '-1',
-        ],
-      ];
-    },
+    'contentOptions' => static fn (WeaponRow $row): array => [
+      'class' => 'text-right',
+      'data' => [
+        'sort-value' => $row->distribution($colKey)->avg ?? '-1',
+      ],
+    ],
     'format' => 'raw',
     'value' => static function (WeaponRow $row) use ($colKey, $longLabel): string {
       $stats = $row->distribution($colKey);
@@ -79,11 +77,9 @@ $dataColumn = function (string $label, string $colKey, ?string $longLabel = null
         return '';
       }
 
-      $f = function (?float $value, int $dec) : string {
-        return $value === null
-          ? '?'
-          : Yii::$app->formatter->asDecimal($value, $dec);
-      };
+      $f = fn (?float $value, int $dec) : string => $value === null
+        ? '?'
+        : Yii::$app->formatter->asDecimal($value, $dec);
 
       return BattleSummaryItemWidget::widget([
         'battles'   => $stats->count,
@@ -128,11 +124,9 @@ $dataColumn = function (string $label, string $colKey, ?string $longLabel = null
             'headerOptions' => [
               'data-sort' => 'string',
             ],
-            'contentOptions' => static function (WeaponRow $model): array {
-              return [
-                'data-sort-value' => $model->weapon_name,
-              ];
-            },
+            'contentOptions' => static fn (WeaponRow $model): array => [
+              'data-sort-value' => $model->weapon_name,
+            ],
             'format' => 'raw',
             'value' => function (WeaponRow $model): string {
               $asset = Spl2WeaponAsset::register($this);
@@ -197,21 +191,17 @@ $dataColumn = function (string $label, string $colKey, ?string $longLabel = null
             ]),
             'headerOptions' => [ 'data-sort' => 'int' ],
             'format' => 'raw',
-            'contentOptions' => static function (WeaponRow $row): array {
-              return [
-                'class' => 'text-right',
-                'data-sort-value' => (string)$row->battles,
-              ];
-            },
-            'value' => static function (WeaponRow $row) use ($user, $filter): string {
-              return Html::a(Html::encode(
-                Yii::$app->formatter->asInteger($row->battles)
-              ), [
-                'show-v2/user',
-                'screen_name' => $user->screen_name,
-                'filter' => array_merge($filter->toQueryParams(''), ['weapon' => $row->weapon_key]),
-              ]);
-            }
+            'contentOptions' => static fn (WeaponRow $row): array => [
+              'class' => 'text-right',
+              'data-sort-value' => (string)$row->battles,
+            ],
+            'value' => static fn (WeaponRow $row): string => Html::a(Html::encode(
+              Yii::$app->formatter->asInteger($row->battles)
+            ), [
+              'show-v2/user',
+              'screen_name' => $user->screen_name,
+              'filter' => array_merge($filter->toQueryParams(''), ['weapon' => $row->weapon_key]),
+            ])
             // }}}
           ],
           [
@@ -221,35 +211,31 @@ $dataColumn = function (string $label, string $colKey, ?string $longLabel = null
               'data-sort' => 'float',
               'style' => ['min-width' => '150px'],
             ],
-            'contentOptions' => static function (WeaponRow $row): array {
-              return [
-                'data-sort-value' => $row->win_rate,
-              ];
-            },
+            'contentOptions' => static fn (WeaponRow $row): array => [
+              'data-sort-value' => $row->win_rate,
+            ],
             'format' => 'raw',
-            'value' => static function (WeaponRow $row): string {
-              return Html::tag(
+            'value' => static fn (WeaponRow $row): string => Html::tag(
+              'div',
+              Html::tag(
                 'div',
-                Html::tag(
-                  'div',
-                  Html::encode(Yii::$app->formatter->asPercent($row->win_rate, 1)),
-                  [
-                    'class' => 'progress-bar',
-                    'role' => 'progress',
-                    'aria-valuenow' => $row->win_rate,
-                    'aria-valuemin' => '0',
-                    'aria-valuemax' => '1',
-                    'style' => [
-                      'width' => ($row->win_rate * 100) . '%',
-                    ],
-                  ]
-                ),
+                Html::encode(Yii::$app->formatter->asPercent($row->win_rate, 1)),
                 [
-                  'class' => 'progress',
-                  'style' => ['margin-bottom' => '0'],
+                  'class' => 'progress-bar',
+                  'role' => 'progress',
+                  'aria-valuenow' => $row->win_rate,
+                  'aria-valuemin' => '0',
+                  'aria-valuemax' => '1',
+                  'style' => [
+                    'width' => ($row->win_rate * 100) . '%',
+                  ],
                 ]
-              );
-            },
+              ),
+              [
+                'class' => 'progress',
+                'style' => ['margin-bottom' => '0'],
+              ]
+            ),
             // }}}
           ],
           $dataColumn('k', 'kill', 'Kills'),

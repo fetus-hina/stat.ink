@@ -117,18 +117,16 @@ $namePartInner = trim(implode(' ', [
           'title' => Yii::t('app', 'Anonymized'),
           'class' => 'auto-tooltip anonymize',
           'data' => [
-            'anonymize' => (function (string $raw) : string {
-              return substr(
-                hash(
-                  'sha256',
-                  (preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $raw, $match))
-                    ? TypeHelper::string(hex2bin($match[1]))
-                    : $raw
-                ),
-                0,
-                40
-              );
-            })($player->anonymizeSeed),
+            'anonymize' => (fn (string $raw) : string => substr(
+              hash(
+                'sha256',
+                (preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $raw, $match))
+                  ? TypeHelper::string(hex2bin($match[1]))
+                  : $raw
+              ),
+              0,
+              40
+            ))($player->anonymizeSeed),
           ],
         ]
       );

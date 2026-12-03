@@ -24,28 +24,26 @@ $draw = function (
     ?string $lhsTitle = null,
     ?string $rhsTitle = null,
 ): string {
-    $bar = function (
+    $bar = fn (
         float $curValue,
         float $otherValue,
         string $class,
         string $string,
         ?string $title = null,
-    ): string {
-        return ($curValue > 0)
-            ? Html::tag('div', Html::encode($string), [
-                'class' => [
-                    'progress-bar',
-                    $class,
-                    $title === null ? '' : 'auto-tooltip',
-                ],
-                'style' => [
-                    'width' => sprintf('%.f%%', $curValue * 100 / ($curValue + $otherValue)),
-                    'font-weight' => ($curValue >= $otherValue) ? '700' : '400',
-                ],
-                'title' => $title ?? '',
-            ])
-            : '';
-    };
+    ): string => ($curValue > 0)
+        ? Html::tag('div', Html::encode($string), [
+            'class' => [
+                'progress-bar',
+                $class,
+                $title === null ? '' : 'auto-tooltip',
+            ],
+            'style' => [
+                'width' => sprintf('%.f%%', $curValue * 100 / ($curValue + $otherValue)),
+                'font-weight' => ($curValue >= $otherValue) ? '700' : '400',
+            ],
+            'title' => $title ?? '',
+        ])
+        : '';
     return Html::tag(
         'div',
         implode('', [

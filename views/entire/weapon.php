@@ -93,18 +93,16 @@ EOF
   <nav>
 <?php InlineListAsset::register($this) ?>
     <ul class="inline-list"><?= implode('', array_map(
-      function (Rule $_rule) use ($rule, $weapon): string {
-        return Html::tag('li', ($_rule->key === $rule->key)
-          ? Html::encode($_rule->name)
-          : Html::a(
-            Html::encode($_rule->name),
-            ['entire/weapon',
-                'weapon' => $weapon->key,
-                'rule' => $_rule->key,
-            ],
-          )
-        );
-      },
+      fn (Rule $_rule): string => Html::tag('li', ($_rule->key === $rule->key)
+        ? Html::encode($_rule->name)
+        : Html::a(
+          Html::encode($_rule->name),
+          ['entire/weapon',
+              'weapon' => $weapon->key,
+              'rule' => $_rule->key,
+          ],
+        )
+      ),
       $rules
     )) ?></ul>
   </nav>
@@ -248,19 +246,17 @@ EOF
   </h3>
   <?= WinLoseLegend::widget() . "\n" ?>
   <div class="row"><?= implode('', array_map(
-    function (array $map) use ($mapWP): string {
-      return Html::tag(
-        'div',
-        implode('', [
-          Html::tag('h4', Html::encode($map['name'])),
-          Html::tag('div', '', [
-            'class' => 'graph stat-map-wp',
-            'data-data' => Json::encode($mapWP[$map['key']] ?? []),
-          ]),
+    fn (array $map): string => Html::tag(
+      'div',
+      implode('', [
+        Html::tag('h4', Html::encode($map['name'])),
+        Html::tag('div', '', [
+          'class' => 'graph stat-map-wp',
+          'data-data' => Json::encode($mapWP[$map['key']] ?? []),
         ]),
-        ['class' => 'col-12 col-xs-12 col-sm-4 col-md-3']
-      );
-    },
+      ]),
+      ['class' => 'col-12 col-xs-12 col-sm-4 col-md-3']
+    ),
     $maps
   )) ?></div>
 
@@ -305,9 +301,7 @@ EOF
             'class' => 'text-right',
           ],
           'format' => 'integer',
-          'value' => function (SummarizedWeaponVsWeapon $model): int {
-            return (int)$model->battle_count;
-          },
+          'value' => fn (SummarizedWeaponVsWeapon $model): int => (int)$model->battle_count,
         ],
         [
           'label' => Yii::t('app-results', 'Win %'),

@@ -90,18 +90,14 @@ OgpHelper::default($this, Url::to(['site/index'], true));
 
 <?php InlineListAsset::register($this) ?>
   <nav class="mb-3"><?= implode('', array_map(
-    function (array $line): string {
-      return Html::tag(
-        'ul',
-        implode('', array_map(
-          function (string $html): string {
-            return Html::tag('li', $html);
-          },
-          $line
-        )),
-        ['class' => 'inline-list mb-1']
-      );
-    },
+    fn (array $line): string => Html::tag(
+      'ul',
+      implode('', array_map(
+        fn (string $html): string => Html::tag('li', $html),
+        $line
+      )),
+      ['class' => 'inline-list mb-1']
+    ),
     [
       array_filter([
         $identity === null

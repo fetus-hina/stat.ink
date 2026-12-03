@@ -89,13 +89,11 @@ SalmonWorkListAsset::register($this);
     'nullDisplay' => '',
   ],
   'tableOptions' => ['class' => 'table table-striped table-condensed'],
-  'rowOptions' => function (Salmon2 $model): array {
-    return [
-      'class' => [
-        'battle-row',
-      ],
-    ];
-  },
+  'rowOptions' => fn (Salmon2 $model): array => [
+    'class' => [
+      'battle-row',
+    ],
+  ],
   'columns' => [
     [
       'class' => SalmonActionColumn::class,
@@ -113,22 +111,18 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-map'],
       'contentOptions' => ['class' => 'cell-map'],
       'label' => Yii::t('app', 'Stage'),
-      'value' => function (Salmon2 $model): ?string {
-        return $model->stage_id
-          ? Yii::t('app-salmon-map2', $model->stage->name ?? '')
-          : null;
-      },
+      'value' => fn (Salmon2 $model): ?string => $model->stage_id
+        ? Yii::t('app-salmon-map2', $model->stage->name ?? '')
+        : null,
     ],
     [
       'attribute' => 'stage_id',
       'headerOptions' => ['class' => 'cell-map-short'],
       'contentOptions' => ['class' => 'cell-map-short'],
       'label' => Yii::t('app', 'Stage'),
-      'value' => function (Salmon2 $model): ?string {
-        return $model->stage_id
-          ? Yii::t('app-salmon-map2', $model->stage->short_name ?? '')
-          : null;
-      },
+      'value' => fn (Salmon2 $model): ?string => $model->stage_id
+        ? Yii::t('app-salmon-map2', $model->stage->short_name ?? '')
+        : null,
     ],
     [
       'attribute' => 'myData.special_id',
@@ -362,18 +356,16 @@ SalmonWorkListAsset::register($this);
     [
       'label' => Yii::t('app-salmon2', 'Hazard Level'),
       'headerOptions' => ['class' => 'cell-danger-rate'],
-      'contentOptions' => function (Salmon2 $model, $key, $index, Column $column): array {
-        return [
-          'class' => array_filter([
-            'cell-danger-rate',
-            ($model->danger_rate === null ? null : 'danger-rate-bg'),
-            'text-center',
-          ]),
-          'data' => [
-            'danger-rate' => $model->danger_rate,
-          ],
-        ];
-      },
+      'contentOptions' => fn (Salmon2 $model, $key, $index, Column $column): array => [
+        'class' => array_filter([
+          'cell-danger-rate',
+          ($model->danger_rate === null ? null : 'danger-rate-bg'),
+          'text-center',
+        ]),
+        'data' => [
+          'danger-rate' => $model->danger_rate,
+        ],
+      ],
       'format' => ['decimal', 1],
       'attribute' => 'danger_rate',
     ],

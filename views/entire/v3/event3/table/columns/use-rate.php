@@ -42,12 +42,10 @@ return [
       ],
     ]);
   },
-  'contentOptions' => function (Model $model): array {
-    return [
-      'class' => 'text-right',
-      'data' => [
-        'sort-value' => TypeHelper::int(ArrayHelper::getValue($model, 'battles', -1)),
-      ],
-    ];
-  },
+  'contentOptions' => fn (Model $model): array => [
+    'class' => 'text-right',
+    'data' => [
+      'sort-value' => TypeHelper::int(ArrayHelper::getValue($model, 'battles', -1)),
+    ],
+  ],
 ];

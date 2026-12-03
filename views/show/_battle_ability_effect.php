@@ -178,15 +178,13 @@ $percent = function ($value, $number = 1) use ($f) : string {
           return '';
         }
 
-        $_ = function (float $sec, ?string $label) use ($f) : string {
-          return Html::tag(
-            'span',
-            Html::encode(Yii::t('app-show', '{sec} seconds', ['sec' => $f->asDecimal($sec, 2)])),
-            $label !== null
-              ? ['class' => 'auto-tooltip', 'title' => $label]
-              : []
-          );
-        };
+        $_ = fn (float $sec, ?string $label) : string => Html::tag(
+          'span',
+          Html::encode(Yii::t('app-show', '{sec} seconds', ['sec' => $f->asDecimal($sec, 2)])),
+          $label !== null
+            ? ['class' => 'auto-tooltip', 'title' => $label]
+            : []
+        );
 
         return vsprintf('%s + %s + %s + %s = %s', [
           $_($values['prepare'], Yii::t('app-gearstat', 'Prepare')),

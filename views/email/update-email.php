@@ -21,13 +21,11 @@ use yii\web\View;
  */
 
 $req = Yii::$app->request;
-$t = function (
+$t = fn (
   string $message,
   array $params = [],
   string $category = 'app-email'
-) use ($lang): string {
-  return Yii::t($category, $message, $params, $lang);
-};
+): string => Yii::t($category, $message, $params, $lang);
 
 echo implode("\n", [
   $t('Your email address has been changed.'),

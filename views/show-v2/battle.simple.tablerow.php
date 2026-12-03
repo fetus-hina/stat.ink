@@ -70,9 +70,7 @@ use yii\web\View;
                         ])
                         : null,
                     ],
-                    function (?string $value): bool {
-                      return $value !== null;
-                    }
+                    fn (?string $value): bool => $value !== null
                   )),
                   ['class' => 'simple-battle-rule omit']
                 ),

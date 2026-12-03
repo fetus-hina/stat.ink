@@ -63,18 +63,16 @@ BlackoutHintAsset::register($this);
           <?= implode(
             '<br>',
             array_map(
-              function ($category, $name) use ($_mode) : string {
-                return implode('', [
-                  Html::tag('span', '', [
-                    'class' => 'blackout-info-icon far fa-square',
-                    'data' => [
-                      'mode' => $_mode,
-                      'category' => $category,
-                    ],
-                  ]),
-                  Html::encode($name),
-                ]);
-              },
+              fn ($category, $name) : string => implode('', [
+                Html::tag('span', '', [
+                  'class' => 'blackout-info-icon far fa-square',
+                  'data' => [
+                    'mode' => $_mode,
+                    'category' => $category,
+                  ],
+                ]),
+                Html::encode($name),
+              ]),
               array_keys($_categories),
               array_values($_categories)
             )

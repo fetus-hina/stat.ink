@@ -164,14 +164,12 @@ if ($user->twitter != '') {
         'tableOptions' => [
           'class' => 'table table-striped table-condensed'
         ],
-        'rowOptions' => function (Battle2 $model): array {
-          return [
-            'class' => [
-              'battle-row',
-              $model->getHasDisconnectedPlayer() ? 'disconnected' : '',
-            ],
-          ];
-        },
+        'rowOptions' => fn (Battle2 $model): array => [
+          'class' => [
+            'battle-row',
+            $model->getHasDisconnectedPlayer() ? 'disconnected' : '',
+          ],
+        ],
         'beforeRow' => function (Battle2 $model, int $key, int $index, GridView $widget): ?string {
           static $lastPeriod = null;
           if ($model->period !== null && $lastPeriod !== $model->period) {
@@ -219,22 +217,20 @@ if ($user->twitter != '') {
           [
             // button {{{
             'format' => 'raw',
-            'value' => function (Battle2 $model): string {
-              return trim(implode(' ', [
-                Html::a(
-                  Yii::t('app', 'Detail'),
-                  ['show-v2/battle', 'screen_name' => $model->user->screen_name, 'battle' => $model->id],
-                  ['class' => 'btn btn-primary btn-xs']
+            'value' => fn (Battle2 $model): string => trim(implode(' ', [
+              Html::a(
+                Yii::t('app', 'Detail'),
+                ['show-v2/battle', 'screen_name' => $model->user->screen_name, 'battle' => $model->id],
+                ['class' => 'btn btn-primary btn-xs']
+              ),
+              (!$model->link_url)
+                ? ''
+                : Html::a(
+                  (string)FA::fas(EmbedVideo::isSupported($model->link_url) ? 'video' : 'link')->fw(),
+                  $model->link_url,
+                  ['class' => 'btn btn-default btn-xs', 'rel' => 'nofollow']
                 ),
-                (!$model->link_url)
-                  ? ''
-                  : Html::a(
-                    (string)FA::fas(EmbedVideo::isSupported($model->link_url) ? 'video' : 'link')->fw(),
-                    $model->link_url,
-                    ['class' => 'btn btn-default btn-xs', 'rel' => 'nofollow']
-                  ),
-              ]));
-            },
+            ])),
             'contentOptions' => ['class' => 'nobr'],
             // }}}
           ],
@@ -352,19 +348,17 @@ if ($user->twitter != '') {
               return implode(
                 ' ',
                 array_map(
-                  function (string $id): string {
-                    return Html::img(
-                      sprintf('%s/%s.svg', Yii::getAlias('@jdenticon'), rawurlencode($id)),
-                      [
-                        'title' => substr($id, 0, 16),
-                        'class' => 'auto-tooltip',
-                        'style' => [
-                          'width' => 'auto',
-                          'height' => '1.5em',
-                        ],
-                      ]
-                    );
-                  },
+                  fn (string $id): string => Html::img(
+                    sprintf('%s/%s.svg', Yii::getAlias('@jdenticon'), rawurlencode($id)),
+                    [
+                      'title' => substr($id, 0, 16),
+                      'class' => 'auto-tooltip',
+                      'style' => [
+                        'width' => 'auto',
+                        'height' => '1.5em',
+                      ],
+                    ]
+                  ),
                   [$id1, $id2]
                 )
               );
@@ -386,16 +380,14 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-rule-short'],
             'contentOptions' => ['class' => 'cell-rule-short'],
             'format' => 'raw',
-            'value' => function (Battle2 $model): string {
-              return Html::tag(
-                'span',
-                Html::encode(Yii::t('app-rule2', $model->rule->short_name ?? '?')),
-                [
-                  'class' => 'auto-tooltip',
-                  'title' => Yii::t('app-rule2', $model->rule->name ?? '?'),
-                ]
-              );
-            },
+            'value' => fn (Battle2 $model): string => Html::tag(
+              'span',
+              Html::encode(Yii::t('app-rule2', $model->rule->short_name ?? '?')),
+              [
+                'class' => 'auto-tooltip',
+                'title' => Yii::t('app-rule2', $model->rule->name ?? '?'),
+              ]
+            ),
             // }}}
           ],
           [
@@ -430,16 +422,14 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-map-short'],
             'contentOptions' => ['class' => 'cell-map-short'],
             'format' => 'raw',
-            'value' => function (Battle2 $model): string {
-              return Html::tag(
-                'span',
-                Html::encode(Yii::t('app-map2', $model->map->short_name ?? '?')),
-                [
-                  'class' => 'auto-tooltip',
-                  'title' => Yii::t('app-map2', $model->map->name ?? '?'),
-                ]
-              );
-            },
+            'value' => fn (Battle2 $model): string => Html::tag(
+              'span',
+              Html::encode(Yii::t('app-map2', $model->map->short_name ?? '?')),
+              [
+                'class' => 'auto-tooltip',
+                'title' => Yii::t('app-map2', $model->map->name ?? '?'),
+              ]
+            ),
             // }}}
           ],
           [
@@ -588,19 +578,17 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-team-id'],
             'contentOptions' => ['class' => 'cell-team-id'],
             'format' => 'raw',
-            'value' => function (Battle2 $model): ?string {
-              return trim((string)$model->my_team_id) === ''
-                ? null
-                : Html::a(
-                  Html::tag('code', ((string)$model->my_team_id) |> trim(...) |> Html::encode(...)),
-                  ['show-v2/user',
-                    'screen_name' => $model->user->screen_name,
-                    'filter' => [
-                      'filter' => "team:{$model->my_team_id}",
-                    ],
-                  ]
-                );
-            },
+            'value' => fn (Battle2 $model): ?string => trim((string)$model->my_team_id) === ''
+              ? null
+              : Html::a(
+                Html::tag('code', ((string)$model->my_team_id) |> trim(...) |> Html::encode(...)),
+                ['show-v2/user',
+                  'screen_name' => $model->user->screen_name,
+                  'filter' => [
+                    'filter' => "team:{$model->my_team_id}",
+                  ],
+                ]
+              ),
             // }}}
           ],
           [
@@ -744,9 +732,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-fest-power'],
             'contentOptions' => ['class' => 'cell-fest-power text-right'],
             'format' => ['decimal', 1],
-            'value' => function (Battle2 $model): ?float {
-              return $model->fest_power < 0.1 ? null : (float)$model->fest_power;
-            },
+            'value' => fn (Battle2 $model): ?float => $model->fest_power < 0.1 ? null : (float)$model->fest_power,
             // }}}
           ],
           [
@@ -764,9 +750,7 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-judge'],
             'contentOptions' => ['class' => 'cell-judge'],
             'format' => 'raw',
-            'value' => function (Battle2 $model): string {
-              return $this->render('_battle_judge', ['model' => $model]);
-            },
+            'value' => fn (Battle2 $model): string => $this->render('_battle_judge', ['model' => $model]),
             // }}}
           ],
           [
@@ -796,9 +780,7 @@ if ($user->twitter != '') {
                   )
                   : ''
               ];
-              return implode('&nbsp', array_filter($parts, function (string $value): bool {
-                return trim((string)$value) !== '';
-              }));
+              return implode('&nbsp', array_filter($parts, fn (string $value): bool => trim((string)$value) !== ''));
             },
             // }}}
           ],
@@ -808,44 +790,42 @@ if ($user->twitter != '') {
             'headerOptions' => ['class' => 'cell-kd'],
             'contentOptions' => ['class' => 'cell-kd nobr'],
             'format' => 'raw',
-            'value' => function (Battle2 $model): string {
-              return implode(' ', [
-                Html::tag(
-                  'span', 
-                  $model->kill === null
-                    ? Html::encode('?')
-                    : ($model->death !== null && $model->kill >= $model->death
-                      ? Html::tag('strong', Html::encode((string)$model->kill))
-                      : Html::encode((string)$model->kill)
-                    ),
-                  ['class' => 'kill']
-                ),
-                '/',
-                Html::tag(
-                  'span', 
-                  $model->death === null
-                    ? Html::encode('?')
-                    : ($model->kill !== null && $model->kill <= $model->death
-                      ? Html::tag('strong', Html::encode((string)$model->death))
-                      : Html::encode((string)$model->death)
-                    ),
-                  ['class' => 'death']
-                ),
-                $model->kill !== null && $model->death !== null
-                  ? (
-                    (function (int $k, int $d) {
-                      if ($k > $d) {
-                        return Html::tag('span', Html::encode('>'), ['class' => 'label label-success']);
-                      } elseif ($k < $d) {
-                        return Html::tag('span', Html::encode('<'), ['class' => 'label label-danger']);
-                      } else {
-                        return Html::tag('span', Html::encode('='), ['class' => 'label label-default']);
-                      }
-                    })($model->kill, $model->death)
-                  )
-                  : '',
-              ]);
-            },
+            'value' => fn (Battle2 $model): string => implode(' ', [
+              Html::tag(
+                'span', 
+                $model->kill === null
+                  ? Html::encode('?')
+                  : ($model->death !== null && $model->kill >= $model->death
+                    ? Html::tag('strong', Html::encode((string)$model->kill))
+                    : Html::encode((string)$model->kill)
+                  ),
+                ['class' => 'kill']
+              ),
+              '/',
+              Html::tag(
+                'span', 
+                $model->death === null
+                  ? Html::encode('?')
+                  : ($model->kill !== null && $model->kill <= $model->death
+                    ? Html::tag('strong', Html::encode((string)$model->death))
+                    : Html::encode((string)$model->death)
+                  ),
+                ['class' => 'death']
+              ),
+              $model->kill !== null && $model->death !== null
+                ? (
+                  (function (int $k, int $d) {
+                    if ($k > $d) {
+                      return Html::tag('span', Html::encode('>'), ['class' => 'label label-success']);
+                    } elseif ($k < $d) {
+                      return Html::tag('span', Html::encode('<'), ['class' => 'label label-danger']);
+                    } else {
+                      return Html::tag('span', Html::encode('='), ['class' => 'label label-default']);
+                    }
+                  })($model->kill, $model->death)
+                )
+                : '',
+            ]),
             // }}}
           ],
           [

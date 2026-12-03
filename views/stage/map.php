@@ -58,16 +58,14 @@ $hasTrend = false;
   <p class="form-inline">
     <select class="form-control" id="change-map" disabled>
       <?= implode('', array_map(
-        function ($key, $value) use ($map) : string {
-          return Html::tag(
-            'option',
-            Html::encode($value),
-            [
-              'value' => Url::to(['stage/map', 'map' => $key]),
-              'selected' => $key === $map->key,
-            ]
-          );
-        },
+        fn ($key, $value) : string => Html::tag(
+          'option',
+          Html::encode($value),
+          [
+            'value' => Url::to(['stage/map', 'map' => $key]),
+            'selected' => $key === $map->key,
+          ]
+        ),
         array_keys($maps),
         array_values($maps)
       )) . "\n" ?>

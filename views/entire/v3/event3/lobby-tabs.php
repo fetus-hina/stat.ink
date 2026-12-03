@@ -34,28 +34,26 @@ echo Html::tag(
     'ul',
     implode('', [
       implode('', array_map(
-        function (Lobby3 $lobby) : string {
-          return Html::tag(
-            'li',
-            Html::a(
-              trim(
-                implode(' ', [
-                  Icon::s3Lobby($lobby),
-                  Html::tag(
-                    'span',
-                    Html::encode(Yii::t('app-lobby3', $lobby->name)),
-                    ['class' => 'd-none d-sm-inline'],
-                  ),
-                ]),
-              ),
-              ['entire/weapons3',
-                'lobby' => $lobby->key,
-                'rule' => $lobby->key === 'regular' ? 'nawabari' : 'area',
-              ],
-              ['role' => 'presentation']
+        fn (Lobby3 $lobby) : string => Html::tag(
+          'li',
+          Html::a(
+            trim(
+              implode(' ', [
+                Icon::s3Lobby($lobby),
+                Html::tag(
+                  'span',
+                  Html::encode(Yii::t('app-lobby3', $lobby->name)),
+                  ['class' => 'd-none d-sm-inline'],
+                ),
+              ]),
             ),
-          );
-        },
+            ['entire/weapons3',
+              'lobby' => $lobby->key,
+              'rule' => $lobby->key === 'regular' ? 'nawabari' : 'area',
+            ],
+            ['role' => 'presentation']
+          ),
+        ),
         $lobbies,
       )),
       Html::tag(

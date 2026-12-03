@@ -32,7 +32,7 @@ $draw = function (
   ?string $theirColor = null,
   ?string $thirdColor = null,
 ): string {
-  $bar = function (
+  $bar = fn (
     ?float $curValue,
     ?float $otherValue1,
     ?float $otherValue2,
@@ -40,28 +40,26 @@ $draw = function (
     string $string,
     ?string $title = null,
     ?string $color = null,
-  ): string {
-    return ($curValue > 0)
-      ? Html::tag('div', Html::encode($string), [
-        'class' => [
-          'progress-bar',
-          $class,
-          $title === null ? '' : 'auto-tooltip',
+  ): string => ($curValue > 0)
+    ? Html::tag('div', Html::encode($string), [
+      'class' => [
+        'progress-bar',
+        $class,
+        $title === null ? '' : 'auto-tooltip',
+      ],
+      'style' => array_merge(
+        [
+          'width' => sprintf('%.f%%', $curValue * 100 / ($curValue + $otherValue1 + $otherValue2)),
+          'font-weight' => ($curValue === max($curValue, $otherValue1, $otherValue2))
+            ? '700'
+            : '400',
         ],
-        'style' => array_merge(
-          [
-            'width' => sprintf('%.f%%', $curValue * 100 / ($curValue + $otherValue1 + $otherValue2)),
-            'font-weight' => ($curValue === max($curValue, $otherValue1, $otherValue2))
-              ? '700'
-              : '400',
-          ],
-          // $color ? ['background-color' => "#{$color}"] : [],
-          [],
-        ),
-        'title' => $title ?? '',
-      ])
-      : '';
-  };
+        // $color ? ['background-color' => "#{$color}"] : [],
+        [],
+      ),
+      'title' => $title ?? '',
+    ])
+    : '';
   return Html::tag(
     'div',
     implode('', [

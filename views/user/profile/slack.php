@@ -49,22 +49,20 @@ echo GridView::widget([
     [
       'label' => Yii::t('app', 'Enabled'),
       'format' => 'raw',
-      'value' => function (Slack $model) : string {
-        return Html::checkbox(
-          sprintf('slack-%d', $model->id),
-          !$model->suspended,
-          [
-            "class" => [ "slack-toggle-enable" ],
-            "data" => [
-              "toggle" => "toggle",
-              "on" => Yii::t('app', 'Enabled'),
-              "off" => Yii::t('app-user', 'Disabled'),
-              "id" => $model->id
-            ],
-            "disabled" => true
-          ]
-        );
-      },
+      'value' => fn (Slack $model) : string => Html::checkbox(
+        sprintf('slack-%d', $model->id),
+        !$model->suspended,
+        [
+          "class" => [ "slack-toggle-enable" ],
+          "data" => [
+            "toggle" => "toggle",
+            "on" => Yii::t('app', 'Enabled'),
+            "off" => Yii::t('app-user', 'Disabled'),
+            "id" => $model->id
+          ],
+          "disabled" => true
+        ]
+      ),
     ],
     [
       'label' => '',

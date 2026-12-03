@@ -64,23 +64,21 @@ $total = array_sum(array_map(static fn (DeathCount $row): int => $row->count, $l
             ];
             $_selected = $group->hasErrors() ? '' : $group->level;
             echo implode('', array_map(
-              function (string $key, string $text) use ($_selected, $filter, $user): string {
-                return Html::tag(
-                  'li',
-                  Html::a(
-                    Html::encode($text),
-                    ['show/user-stat-cause-of-death',
-                      'screen_name' => $user->screen_name,
-                      'filter' => $filter->attributes,
-                      'group' => ['level' => $key],
-                    ]
-                  ),
-                  [
-                    'class' => ($key == $_selected) ? 'active' : '',
-                    'role' => 'presentation',
+              fn (string $key, string $text): string => Html::tag(
+                'li',
+                Html::a(
+                  Html::encode($text),
+                  ['show/user-stat-cause-of-death',
+                    'screen_name' => $user->screen_name,
+                    'filter' => $filter->attributes,
+                    'group' => ['level' => $key],
                   ]
-                );
-              },
+                ),
+                [
+                  'class' => ($key == $_selected) ? 'active' : '',
+                  'role' => 'presentation',
+                ]
+              ),
               array_keys($_groups),
               array_values($_groups),
             ));

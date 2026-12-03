@@ -102,12 +102,10 @@ UserStatGachiAsset::register($this);
         <nav>
 <?php InlineListAsset::register($this) ?>
           <ul class="inline-list"><?= implode('', array_map(
-            function (string $key, string $name): string {
-              return Html::tag('li', Html::a(
-                Html::encode($name),
-                '#wp-' . $key
-              ));
-            },
+            fn (string $key, string $name): string => Html::tag('li', Html::a(
+              Html::encode($name),
+              '#wp-' . $key
+            )),
             array_keys($maps),
             array_values($maps)
           )) ?></ul>

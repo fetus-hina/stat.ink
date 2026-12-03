@@ -110,23 +110,21 @@ UserStatReportAsset::register($this);
       [
         'label' => '',
         'format' => 'raw',
-        'value' => static function (ReportRow $row) use ($user): string {
-          return Html::a(
-            Icon::search(),
-            ['show/user',
-              'screen_name' => $user->screen_name,
-              'filter' => [
-                'lobby' => $row->lobby_key,
-                'rule' => $row->rule_key,
-                'map' => $row->map_key,
-                'weapon' => $row->weapon_key,
-                'term' => 'term',
-                'term_from' => $row->date->format('Y-m-d') . ' 00:00:00',
-                'term_to' => $row->date->format('Y-m-d') . ' 23:59:59',
-              ],
-            ]
-          );
-        },
+        'value' => static fn (ReportRow $row): string => Html::a(
+          Icon::search(),
+          ['show/user',
+            'screen_name' => $user->screen_name,
+            'filter' => [
+              'lobby' => $row->lobby_key,
+              'rule' => $row->rule_key,
+              'map' => $row->map_key,
+              'weapon' => $row->weapon_key,
+              'term' => 'term',
+              'term_from' => $row->date->format('Y-m-d') . ' 00:00:00',
+              'term_to' => $row->date->format('Y-m-d') . ' 23:59:59',
+            ],
+          ]
+        ),
       ],
       [
         'label' => Yii::t('app', 'Lobby'),
@@ -148,50 +146,40 @@ UserStatReportAsset::register($this);
         'label' => Yii::t('app', 'Battles'),
         'attribute' => 'battles',
         'format' => 'integer',
-        'contentOptions' => static function (ReportRow $row): array {
-          return [
-            'class' => 'text-right',
-          ];
-        },
+        'contentOptions' => static fn (ReportRow $row): array => [
+          'class' => 'text-right',
+        ],
       ],
       [
         'label' => Yii::t('app-results', 'Win %'),
         'format' => ['percent', 1],
-        'contentOptions' => static function (ReportRow $row): array {
-          return [
-            'class' => 'text-right',
-          ];
-        },
+        'contentOptions' => static fn (ReportRow $row): array => [
+          'class' => 'text-right',
+        ],
         'value' => static fn (ReportRow $row): ?float => $row->winRate(),
       ],
       [
         'label' => Yii::t('app-results', 'Kills'),
         'format' => ['decimal', 2],
-        'contentOptions' => static function (ReportRow $row): array {
-          return [
-            'class' => 'text-right',
-          ];
-        },
+        'contentOptions' => static fn (ReportRow $row): array => [
+          'class' => 'text-right',
+        ],
         'value' => static fn (ReportRow $row): ?float => $row->killsPerBattle(),
       ],
       [
         'label' => Yii::t('app-results', 'Deaths'),
         'format' => ['decimal', 2],
-        'contentOptions' => static function (ReportRow $row): array {
-          return [
-            'class' => 'text-right',
-          ];
-        },
+        'contentOptions' => static fn (ReportRow $row): array => [
+          'class' => 'text-right',
+        ],
         'value' => static fn (ReportRow $row): ?float => $row->deathsPerBattle(),
       ],
       [
         'label' => Yii::t('app-results', 'KR'),
         'format' => ['decimal', 3],
-        'contentOptions' => static function (ReportRow $row): array {
-          return [
-            'class' => 'text-right',
-          ];
-        },
+        'contentOptions' => static fn (ReportRow $row): array => [
+          'class' => 'text-right',
+        ],
         'value' => static fn (ReportRow $row): ?float => $row->killRatio(),
       ],
     ],

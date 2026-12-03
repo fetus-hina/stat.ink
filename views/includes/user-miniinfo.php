@@ -56,24 +56,20 @@ $f = Yii::$app->formatter;
       ) . "\n" ?>
     </h2>
 <?php if ($stat): ?>
-<?php $boxEx = function (string $label, string $value) : string {
-  return Html::tag('div', implode('', [
-    Html::tag('div', $label, ['class' => 'user-label']),
-    Html::tag('div', $value, ['class' => 'user-number']),
-  ]), ['class' => 'col-xs-4']);
-} ?>
-<?php $box = function (string $label, string $value, ?string $tooltip = null) use ($boxEx) : string {
-  return $boxEx(
-    Html::tag(
-      'span',
-      Html::encode($label),
-      ['class' => 'auto-tooltip', 'title' => $label]
-    ),
-    $tooltip !== null
-      ? Html::tag('span', Html::encode($value), ['class' => 'auto-tooltip', 'title' => $tooltip])
-      : Html::encode($value)
-  );
-} ?>
+<?php $boxEx = fn (string $label, string $value) : string => Html::tag('div', implode('', [
+  Html::tag('div', $label, ['class' => 'user-label']),
+  Html::tag('div', $value, ['class' => 'user-number']),
+]), ['class' => 'col-xs-4']) ?>
+<?php $box = fn (string $label, string $value, ?string $tooltip = null) : string => $boxEx(
+  Html::tag(
+    'span',
+    Html::encode($label),
+    ['class' => 'auto-tooltip', 'title' => $label]
+  ),
+  $tooltip !== null
+    ? Html::tag('span', Html::encode($value), ['class' => 'auto-tooltip', 'title' => $tooltip])
+    : Html::encode($value)
+) ?>
 <?php $na = Yii::t('app', 'N/A') ?>
     <div class="row">
       <?= $boxEx(

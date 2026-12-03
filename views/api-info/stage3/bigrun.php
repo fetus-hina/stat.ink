@@ -75,9 +75,7 @@ $fmt = Yii::$app->formatter;
         <td><code><?= Html::encode($stage->key) ?></code></td>
         <td>
           <?= implode(', ', array_map(
-            function (BigrunMap3Alias $alias): string {
-              return Html::tag('code', Html::encode($alias->key));
-            },
+            fn (BigrunMap3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
             ArrayHelper::sort(
               $stage->bigrunMap3Aliases,
               fn (BigrunMap3Alias $a, BigrunMap3Alias $b): int => strnatcasecmp($a->key, $b->key),

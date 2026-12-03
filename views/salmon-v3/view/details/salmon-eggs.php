@@ -25,29 +25,27 @@ return [
     ];
     
     return implode('', array_map(
-      function (string $key, ?int $count): string {
-        return Html::tag(
-          'span',
-          vsprintf('%s %s', [
-            match ($key) {
-              'golden-egg' => Icon::goldenEgg(),
-              'power-egg' => Icon::powerEgg(),
-            },
-            Html::tag(
-              'span',
-              Html::encode($count === null ? '-' : Yii::$app->formatter->asInteger($count)),
-              [
-                'class' => 'auto-tooltip',
-                'title' => match ($key) {
-                  'golden-egg' => Yii::t('app-salmon2', 'Golden Eggs'),
-                  'power-egg' => Yii::t('app-salmon2', 'Power Eggs'),
-                },
-              ],
-            ),
-          ]),
-          ['class' => 'mr-2'],
-        );
-      },
+      fn (string $key, ?int $count): string => Html::tag(
+        'span',
+        vsprintf('%s %s', [
+          match ($key) {
+            'golden-egg' => Icon::goldenEgg(),
+            'power-egg' => Icon::powerEgg(),
+          },
+          Html::tag(
+            'span',
+            Html::encode($count === null ? '-' : Yii::$app->formatter->asInteger($count)),
+            [
+              'class' => 'auto-tooltip',
+              'title' => match ($key) {
+                'golden-egg' => Yii::t('app-salmon2', 'Golden Eggs'),
+                'power-egg' => Yii::t('app-salmon2', 'Power Eggs'),
+              },
+            ],
+          ),
+        ]),
+        ['class' => 'mr-2'],
+      ),
       array_keys($data),
       array_values($data),
     ));

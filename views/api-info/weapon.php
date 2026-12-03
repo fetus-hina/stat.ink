@@ -51,9 +51,7 @@ SortableTableAsset::register($this);
           <th data-sort="int"><?= Html::encode(Yii::t('app', 'Category')) . "\n" ?></th>
           <th data-sort="string"><code>key</code></th>
           <?= implode('', array_map(
-            function (Language $lang): string {
-              return Html::tag('th', Html::encode($lang->name), ['data-sort' => 'string']);
-            },
+            fn (Language $lang): string => Html::tag('th', Html::encode($lang->name), ['data-sort' => 'string']),
             $langs
           )) . "\n" ?>
         </tr>

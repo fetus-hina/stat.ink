@@ -61,32 +61,28 @@ $this->registerCss(
   <p class="form-inline">
     <select class="form-control change-map" disabled>
       <?= implode('', array_map(
-        function ($key, $value) use ($map, $rule) : string {
-          return Html::tag(
-            'option',
-            Html::encode($value),
-            [
-              'value' => Url::to(['stage/map-detail', 'map' => $key, 'rule' => $rule->key]),
-              'selected' => $map->key === $key,
-            ]
-          );
-        },
+        fn ($key, $value) : string => Html::tag(
+          'option',
+          Html::encode($value),
+          [
+            'value' => Url::to(['stage/map-detail', 'map' => $key, 'rule' => $rule->key]),
+            'selected' => $map->key === $key,
+          ]
+        ),
         array_keys($maps),
         array_values($maps)
       )) . "\n" ?>
     </select>
     <select class="form-control change-map" disabled>
       <?= implode('', array_map(
-        function ($key, $value) use ($map, $rule) : string {
-          return Html::tag(
-            'option',
-            Html::encode($value),
-            [
-              'value' => Url::to(['stage/map-detail', 'map' => $map->key, 'rule' => $key]),
-              'selected' => $rule->key === $key,
-            ]
-          );
-        },
+        fn ($key, $value) : string => Html::tag(
+          'option',
+          Html::encode($value),
+          [
+            'value' => Url::to(['stage/map-detail', 'map' => $map->key, 'rule' => $key]),
+            'selected' => $rule->key === $key,
+          ]
+        ),
         array_keys($rules),
         array_values($rules)
       )) . "\n" ?>
@@ -119,15 +115,11 @@ JS
           </thead>
           <tbody>
 <?php $total = array_sum(array_map(
-  function ($_) {
-    return $_->battles;
-  },
+  fn ($_) => $_->battles,
   $weapons
 )) ?>
 <?php $max = count($weapons) === 0 ? 0 : max(array_map(
-  function ($_) {
-    return $_->battles;
-  },
+  fn ($_) => $_->battles,
   $weapons
 )) ?>
 <?php foreach ($weapons as $_): ?>

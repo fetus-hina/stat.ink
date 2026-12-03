@@ -100,19 +100,15 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'map_id', // {{{
-      'value' => function (Battle2 $model) {
-        return Yii::t('app-map2', $model->map->name ?? '?');
-      },
+      'value' => fn (Battle2 $model) => Yii::t('app-map2', $model->map->name ?? '?'),
       // }}}
     ],
     [
       'attribute' => 'weapon_id', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model): string {
-        return $this->render('_battle_details_weapon_name', [
-          'battle' => $model,
-        ]);
-      },
+      'value' => fn (Battle2 $model): string => $this->render('_battle_details_weapon_name', [
+        'battle' => $model,
+      ]),
       // }}}
     ],
     [
@@ -287,9 +283,7 @@ use yii\widgets\DetailView;
         if ($model->total_clout === null && $model->total_clout_after === null) {
           $text = sprintf('+%s', Yii::$app->formatter->asInteger($model->clout));
         } else {
-          $int = function (?int $value): string {
-            return ($value === null) ? '?' : Yii::$app->formatter->asInteger($value);
-          };
+          $int = fn (?int $value): string => ($value === null) ? '?' : Yii::$app->formatter->asInteger($value);
           $text = sprintf('%s → %s', $int($model->total_clout), $int($model->total_clout_after));
         }
 
@@ -303,29 +297,23 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'fest_power', // {{{
       'format' => ['decimal', 1],
-      'value' => function (Battle2 $model): ?float {
-        return $model->fest_power < 1 ? null : (float)$model->fest_power;
-      },
+      'value' => fn (Battle2 $model): ?float => $model->fest_power < 1 ? null : (float)$model->fest_power,
       // }}}
     ],
     [
       'attribute' => 'my_team_estimate_fest_power', // {{{
       'format' => 'integer',
-      'value' => function (Battle2 $model): ?int {
-        return $model->my_team_estimate_fest_power < 1
-            ? null
-            : (int)$model->my_team_estimate_fest_power;
-      },
+      'value' => fn (Battle2 $model): ?int => $model->my_team_estimate_fest_power < 1
+          ? null
+          : (int)$model->my_team_estimate_fest_power,
       // }}}
     ],
     [
       'attribute' => 'his_team_estimate_fest_power', // {{{
       'format' => 'integer',
-      'value' => function (Battle2 $model): ?int {
-        return $model->his_team_estimate_fest_power < 1
-            ? null
-            : (int)$model->his_team_estimate_fest_power;
-      },
+      'value' => fn (Battle2 $model): ?int => $model->his_team_estimate_fest_power < 1
+          ? null
+          : (int)$model->his_team_estimate_fest_power,
       // }}}
     ],
     [
@@ -659,14 +647,12 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-results', 'Kills / Deaths'), // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model) {
-        return BattleKillDeathColumn::widget([
-          'assist' => $model->assist,
-          'death' => $model->death,
-          'kill' => $model->kill,
-          'kill_or_assist' => $model->kill_or_assist,
-        ]);
-      },
+      'value' => fn (Battle2 $model) => BattleKillDeathColumn::widget([
+        'assist' => $model->assist,
+        'death' => $model->death,
+        'kill' => $model->kill,
+        'kill_or_assist' => $model->kill_or_assist,
+      ]),
       // }}}
     ],
     'special:integer',
@@ -768,9 +754,7 @@ use yii\widgets\DetailView;
               })()
               : null,
           ],
-          function (?string $value): bool {
-            return $value !== null && $value !== '' && trim($value) !== '';
-          }
+          fn (?string $value): bool => $value !== null && $value !== '' && trim($value) !== ''
         )
       ),
       'format' => 'raw',
@@ -866,12 +850,10 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'end_at', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model): string {
-        return TimestampColumnWidget::widget([
-          'value' => $model->end_at,
-          'showRelative' => true,
-        ]);
-      },
+      'value' => fn (Battle2 $model): string => TimestampColumnWidget::widget([
+        'value' => $model->end_at,
+        'showRelative' => true,
+      ]),
       // }}}
     ],
     [
@@ -892,12 +874,10 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'created_at', // {{{
       'format' => 'raw',
-      'value' => function (Battle2 $model): string {
-        return TimestampColumnWidget::widget([
-          'value' => $model->created_at,
-          'showRelative' => true,
-        ]);
-      },
+      'value' => fn (Battle2 $model): string => TimestampColumnWidget::widget([
+        'value' => $model->created_at,
+        'showRelative' => true,
+      ]),
       // }}}
     ],
     [
@@ -993,9 +973,7 @@ use yii\widgets\DetailView;
     ],
     [
       'label' => Yii::t('app', 'Game Version'), // {{{
-      'value' => function (Battle2 $model) {
-        return $model->version->name ?? Yii::t('app', 'Unknown');
-      },
+      'value' => fn (Battle2 $model) => $model->version->name ?? Yii::t('app', 'Unknown'),
       // }}}
     ],
     [
@@ -1018,15 +996,13 @@ use yii\widgets\DetailView;
           ]);
         }
 
-        $f = function (string $label, bool $value): string {
-          return vsprintf('%s: %s%s', [
-            Html::encode($label),
-            $value
-              ? Html::tag('span', (string)FA::fas('check')->fw(), ['class' => 'text-success'])
-              : Html::tag('span', (string)FA::fas('times')->fw(), ['class' => 'text-danger']),
-            Html::encode(Yii::t('yii', $value ? 'Yes' : 'No')),
-          ]);
-        };
+        $f = fn (string $label, bool $value): string => vsprintf('%s: %s%s', [
+          Html::encode($label),
+          $value
+            ? Html::tag('span', (string)FA::fas('check')->fw(), ['class' => 'text-success'])
+            : Html::tag('span', (string)FA::fas('times')->fw(), ['class' => 'text-danger']),
+          Html::encode(Yii::t('yii', $value ? 'Yes' : 'No')),
+        ]);
         return implode('<br>', [
           $f(Yii::t('app-battle', 'Automated'), $model->is_automated),
           $f(Yii::t('app-battle', 'Used in global stats'), $model->is_automated && $model->use_for_entire),

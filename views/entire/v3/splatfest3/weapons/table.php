@@ -76,22 +76,20 @@ TableResponsiveForceAsset::register($this);
   </p>
   <?= Yii::$app->cache->getOrSet(
     $cacheId,
-    function () use ($models, $maxUseRate, $maxWinRate, $samples): string {
-      return GridView::widget([
-        'dataProvider' => Yii::createObject([
-          'class' => ArrayDataProvider::class,
-          'allModels' => $models,
-          'pagination' => false,
-          'sort' => false,
-        ]),
-        'columns' => require __DIR__ . '/table/columns-weapon.php',
-        'emptyCell' => '',
-        'emptyText' => '',
-        'layout' => '{items}',
-        'options' => ['class' => 'grid-view mb-2 table-responsive table-responsive-force'],
-        'tableOptions' => ['class' => 'mb-0 table table-condensed table-hover table-sortable table-striped'],
-      ]);
-    },
+    fn (): string => GridView::widget([
+      'dataProvider' => Yii::createObject([
+        'class' => ArrayDataProvider::class,
+        'allModels' => $models,
+        'pagination' => false,
+        'sort' => false,
+      ]),
+      'columns' => require __DIR__ . '/table/columns-weapon.php',
+      'emptyCell' => '',
+      'emptyText' => '',
+      'layout' => '{items}',
+      'options' => ['class' => 'grid-view mb-2 table-responsive table-responsive-force'],
+      'tableOptions' => ['class' => 'mb-0 table table-condensed table-hover table-sortable table-striped'],
+    ]),
     3600,
   ) . "\n" ?>
   <?= Html::tag(

@@ -16,16 +16,12 @@ use yii\base\View;
  */
 
 $ability = implode(', ', array_map(
-    function (Ability2 $model): string {
-        return $model->key;
-    },
+    fn (Ability2 $model): string => $model->key,
     Ability2::find()->orderBy(['key' => SORT_ASC])->all()
 ));
 
 $brand = implode(', ', array_map(
-    function (Brand2 $model): string {
-        return $model->key;
-    },
+    fn (Brand2 $model): string => $model->key,
     Brand2::find()->orderBy(['key' => SORT_ASC])->all()
 ));
 ?>
