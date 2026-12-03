@@ -197,6 +197,11 @@ final class FeedAction extends Action
             ),
             50,
         );
+        $fmt = Yii::createObject([
+            'class' => Formatter::class,
+            'language' => $lang,
+            'locale' => $lang,
+        ]);
         foreach ($models as $model) {
             $entry = $feed->createEntry();
             $entry->addAuthor([
@@ -227,8 +232,8 @@ final class FeedAction extends Action
                     true,
                 ),
             );
-            $entry->setTitle(FeedEntryContent::title($this->makeEntryTitle($model, $lang), $feedType));
-            $items = $this->makeEntryItems($model, $lang);
+            $entry->setTitle(FeedEntryContent::title($this->makeEntryTitle($model, $fmt, $lang), $feedType));
+            $items = $this->makeEntryItems($model, $fmt, $lang);
             $entry->setDescription(FeedEntryContent::summary($items) ?: 'Salmon Run');
             $entry->setContent($this->makeEntryContent($model, $lang, $items));
             $feed->addEntry($entry);
@@ -246,25 +251,10 @@ final class FeedAction extends Action
         return $feed->export($feedType);
     }
 
-    private function makeEntryTitle(Salmon3 $model, string $lang): string
+    private function makeEntryTitle(Salmon3 $model, Formatter $fmt, string $lang): string
     {
-        $result = [];
-        if ($model->clear_waves !== null) {
-            $cleared = $model->is_eggstra_work
-                ? $model->clear_waves >= 5
-                : $model->clear_waves >= 3;
-            if ($cleared) {
-                $result[] = Yii::t('app-salmon2', 'Cleared', [], $lang);
-            } else {
-                $result[] = Yii::t('app-salmon2', 'Failed in wave {waveNumber}', [
-                    'waveNumber' => $model->clear_waves + 1,
-                ], $lang);
-                if ($model->failReason) {
-                    $result[] = Yii::t('app-salmon2', $model->failReason->name, [], $lang);
-                }
-            }
-        }
-
+        // The King Salmonid is left out of the title to keep it short
+        $result = $this->getResultParts($model, $fmt, $lang, withKing: false);
         $stageName = $this->getStageName($model, $lang);
         $jobLabel = $this->getJobLabel($model, $lang);
 
@@ -299,14 +289,8 @@ final class FeedAction extends Action
     /**
      * @return list<array{string, string|null}>
      */
-    private function makeEntryItems(Salmon3 $model, string $lang): array
+    private function makeEntryItems(Salmon3 $model, Formatter $fmt, string $lang): array
     {
-        $fmt = Yii::createObject([
-            'class' => Formatter::class,
-            'language' => $lang,
-            'locale' => $lang,
-        ]);
-
         $integer = static fn (?int $value): ?string => $value === null ? null : $fmt->asInteger($value);
         $me = $this->getMyPlayer($model);
 
@@ -338,26 +322,37 @@ final class FeedAction extends Action
      */
     private function getResult(Salmon3 $model, Formatter $fmt, string $lang): ?string
     {
+        $parts = $this->getResultParts($model, $fmt, $lang, withKing: true);
+        return $parts ? implode(' / ', $parts) : null;
+    }
+
+    /**
+     * Returns the parts of the result, or [] if it is not known
+     *
+     * @return list<string>
+     */
+    private function getResultParts(Salmon3 $model, Formatter $fmt, string $lang, bool $withKing): array
+    {
         if ($model->clear_waves === null) {
-            return null;
+            return [];
         }
 
         if ($model->clear_waves < ($model->is_eggstra_work ? 5 : 3)) {
-            $result = [
+            $parts = [
                 Yii::t('app-salmon2', 'Failed in wave {waveNumber}', [
                     'waveNumber' => $fmt->asInteger($model->clear_waves + 1),
                 ], $lang),
             ];
             if ($model->failReason) {
-                $result[] = Yii::t('app-salmon2', $model->failReason->name, [], $lang);
+                $parts[] = Yii::t('app-salmon2', $model->failReason->name, [], $lang);
             }
 
-            return implode(' / ', $result);
+            return $parts;
         }
 
-        $result = [Yii::t('app-salmon2', 'Cleared', [], $lang)];
-        if (!$model->is_eggstra_work && $model->kingSalmonid) {
-            $result[] = vsprintf('%s: %s', [
+        $parts = [Yii::t('app-salmon2', 'Cleared', [], $lang)];
+        if ($withKing && !$model->is_eggstra_work && $model->kingSalmonid) {
+            $parts[] = vsprintf('%s: %s', [
                 $model->clear_extra === null
                     ? '?'
                     : Yii::t('app-salmon2', $model->clear_extra ? '✓' : '✘', [], $lang),
@@ -365,7 +360,7 @@ final class FeedAction extends Action
             ]);
         }
 
-        return implode(' / ', $result);
+        return $parts;
     }
 
     /**

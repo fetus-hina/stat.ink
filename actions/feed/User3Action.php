@@ -337,6 +337,14 @@ final class User3Action extends Action
                 $battle->fest_power === null ? null : $fmt->asPower($battle->fest_power),
             ],
             [
+                Yii::t('app', 'Challenge Power', [], $lang),
+                $battle->event_power === null ? null : $fmt->asPower($battle->event_power),
+            ],
+            [
+                Yii::t('app-show-v3', 'Series Weapon Power', [], $lang),
+                self::getPowerChange($fmt, $battle->series_weapon_power_before, $battle->series_weapon_power_after),
+            ],
+            [
                 Yii::t('app', 'Level', [], $lang),
                 $battle->level_before === null && $battle->level_after === null
                     ? null

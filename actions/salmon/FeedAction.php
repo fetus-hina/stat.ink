@@ -16,6 +16,7 @@ use Laminas\Feed\Writer\Version as FeedVersion;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\FeedEntryContent;
 use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\models\Salmon2;
@@ -200,7 +201,7 @@ class FeedAction extends Action
                     true,
                 ),
             );
-            $entry->setTitle($this->makeEntryTitle($model, $lang));
+            $entry->setTitle(FeedEntryContent::title($this->makeEntryTitle($model, $lang), $feedType));
             $entry->setContent($this->makeEntryContent($model, $lang));
             $feed->addEntry($entry);
         }
