@@ -62,7 +62,7 @@ final class UpdateLoginWithDiscordAction extends AbstractOAuth2UpdateLoginAction
     }
 
     /**
-     * @param array<string, mixed> $userData
+     * @param array<mixed> $userData
      */
     #[Override]
     protected function createNewLink(User $user, int|string $externalId, array $userData): LoginWithDiscord
