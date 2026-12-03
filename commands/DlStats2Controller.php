@@ -92,7 +92,6 @@ final class DlStats2Controller extends Controller
 
     private function createBattleResultsCsv(DateTimeImmutable $date, string $outPath): bool
     {
-        // {{{
         $header = false;
         if (!$fh = tmpfile()) {
             echo "tmpfile() failed\n";
@@ -250,12 +249,10 @@ final class DlStats2Controller extends Controller
         } finally {
             fclose($fh);
         }
-        // }}}
     }
 
     private function createBattleResultsCsvZip(): bool
     {
-        // {{{
         if (!$tmpFile = tempnam('/tmp', 'zip-')) {
             return false;
         }
@@ -293,7 +290,6 @@ final class DlStats2Controller extends Controller
         } finally {
             unlink($tmpFile);
         }
-        // }}}
     }
 
     private static function startDay(): DateTimeImmutable

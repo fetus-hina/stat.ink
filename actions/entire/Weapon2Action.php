@@ -58,7 +58,6 @@ final class Weapon2Action extends ViewAction
         $stageFilter->load($_GET) && $stageFilter->validate();
 
         $winRate = ArrayHelper::map(
-            // {{{
             StatWeapon2Result::find()
                 ->innerJoinWith('map', false)
                 ->andWhere([
@@ -79,7 +78,6 @@ final class Weapon2Action extends ViewAction
                 'win' => TypeHelper::int($row['wins']),
                 'lose' => TypeHelper::int($row['battles']) - TypeHelper::int($row['wins']),
             ],
-            // }}}
         );
 
         $kills = $this->getDistributions('kill', $stageFilter);

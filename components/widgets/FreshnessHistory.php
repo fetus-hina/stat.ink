@@ -87,7 +87,6 @@ final class FreshnessHistory extends Widget
      */
     public function getHistory(): ?array
     {
-        // {{{
         if (!$ruleTW = Rule2::findOne(['key' => 'nawabari'])) {
             return null;
         }
@@ -132,6 +131,5 @@ final class FreshnessHistory extends Widget
 
         // old -> new
         return array_reverse($history);
-        // }}}
     }
 }

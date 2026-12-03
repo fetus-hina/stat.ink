@@ -106,7 +106,6 @@ final class XPowerHistory extends Widget
      */
     public function getHistory(): ?array
     {
-        // {{{
         if (!$rankX = Rank2::findOne(['key' => 'x'])) {
             return null;
         }
@@ -172,6 +171,5 @@ final class XPowerHistory extends Widget
 
         // old -> new
         return array_reverse($history);
-        // }}}
     }
 }

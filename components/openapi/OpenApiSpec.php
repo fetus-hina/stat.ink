@@ -59,7 +59,6 @@ final class OpenApiSpec extends Component
     #[Override]
     public function init(): void
     {
-        // {{{
         parent::init();
 
         if (!$this->info) {
@@ -91,7 +90,6 @@ final class OpenApiSpec extends Component
                 ],
             ];
         }
-        // }}}
     }
 
     public function renderJson(): string

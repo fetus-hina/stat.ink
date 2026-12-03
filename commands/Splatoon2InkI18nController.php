@@ -99,7 +99,6 @@ final class Splatoon2InkI18nController extends Controller
 
     public function actionDownloadAll(bool $force = false): int
     {
-        // {{{
         foreach ($this->localeMap as $lang => $s2inkLang) {
             $path = $this->getCacheFilePath($s2inkLang);
             if (!FileHelper::createDirectory(dirname($path))) {
@@ -118,12 +117,10 @@ final class Splatoon2InkI18nController extends Controller
         }
 
         return 0;
-        // }}}
     }
 
     public function actionDownload(string $locale, string $outPath): int
     {
-        // {{{
         $locales = $this->localeMap;
         if (!isset($locales[$locale])) {
             fwrite(STDERR, "Unknown locale \"{$locale}\".\n");
@@ -170,7 +167,6 @@ final class Splatoon2InkI18nController extends Controller
         fwrite($fh, $body);
         fclose($fh);
         return 0;
-        // }}}
     }
 
     public function actionUpdateAll(): int
@@ -327,7 +323,6 @@ final class Splatoon2InkI18nController extends Controller
         string $jsonKey, // "weapons"
         array $englishData, // [0 => "Sploosh-o-matic"]
     ): bool {
-        // {{{
         if (!$shortLocale = $this->localeMap[$locale] ?? null) {
             fprintf(STDERR, "Unknown locale %s\n", $locale);
             return false;
@@ -375,7 +370,6 @@ final class Splatoon2InkI18nController extends Controller
         fwrite(STDERR, "  => UPDATED.\n");
 
         return true;
-        // }}}
     }
 
     private static function normalize(string $string): string

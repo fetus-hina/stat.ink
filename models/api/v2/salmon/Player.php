@@ -147,7 +147,6 @@ final class Player extends Model
 
     public function validateSpecialUses(): void
     {
-        // {{{
         if ($this->hasErrors('special_uses')) {
             return;
         }
@@ -190,12 +189,10 @@ final class Player extends Model
                 continue;
             }
         }
-        // }}}
     }
 
     public function validateWeapons(): void
     {
-        // {{{
         if ($this->hasErrors('weapons')) {
             return;
         }
@@ -237,12 +234,10 @@ final class Player extends Model
                 continue;
             }
         }
-        // }}}
     }
 
     public function validateBossKills(): void
     {
-        // {{{
         if ($this->hasErrors('boss_kills')) {
             return;
         }
@@ -280,7 +275,6 @@ final class Player extends Model
                 continue;
             }
         }
-        // }}}
     }
 
     public function save(Salmon2 $work): bool

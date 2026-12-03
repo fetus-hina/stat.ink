@@ -285,7 +285,6 @@ final class User2Action extends BaseAction
             $addItem(
                 Yii::t('app', 'Lobby', [], $lang),
                 (static function () use ($battle, $lang): string {
-                    // {{{
                     switch ($battle->mode->key ?? '') {
                         default:
                             return '?';
@@ -329,7 +328,6 @@ final class User2Action extends BaseAction
                         case 'private':
                             return Yii::t('app-rule2', 'Private Battle', [], $lang);
                     }
-                    // }}}
                 })(),
             );
         }

@@ -114,7 +114,6 @@ final class PlayerName2Widget extends Widget
 
     private function renderName(?User $playerUser): string
     {
-        // {{{
         $anonymize = $this->shouldAnonymize($playerUser);
         if ($anonymize) {
             AnonymizerAsset::register($this->view);
@@ -150,13 +149,11 @@ final class PlayerName2Widget extends Widget
         } else {
             return ($this->player->name ?? '') |> trim(...) |> Html::encode(...);
         }
-        // }}}
     }
 
     private function shouldAnonymize(?User $playerUser): bool
     {
         //TODO: $playerUser->link_mode_id を見て匿名化するか決める
-        // {{{
         if ($this->player?->is_me) {
             // プレーヤーのデータは常時表示
             return false;
@@ -196,7 +193,6 @@ final class PlayerName2Widget extends Widget
             default:
                 return true;
         }
-        // }}}
     }
 
     private function renderSpeciesPart(): string

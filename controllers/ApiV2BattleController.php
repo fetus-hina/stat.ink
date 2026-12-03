@@ -180,7 +180,6 @@ final class ApiV2BattleController extends Controller
         } else {
             $query->withFreshness()
                 ->with([
-                    // {{{
                     'agent',
                     'agentGameVersion',
                     'battleDeathReasons',
@@ -227,7 +226,6 @@ final class ApiV2BattleController extends Controller
                     'weapon.subweapon',
                     'weapon.type',
                     'weapon.type.category',
-                    // }}}
                 ]);
 
             foreach (['headgear', 'clothing', 'shoes'] as $_) {

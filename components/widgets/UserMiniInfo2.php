@@ -138,7 +138,6 @@ final class UserMiniInfo2 extends Widget
 
     private function renderStatsTotal(?UserStat2 $model): ?string
     {
-        // {{{
         if (!$model) {
             return null;
         }
@@ -253,12 +252,10 @@ final class UserMiniInfo2 extends Widget
             ]),
             ['class' => 'row'],
         );
-        // }}}
     }
 
     private function renderStatsRegular(?UserStat2 $model): ?string
     {
-        // {{{
         if (!$model) {
             return null;
         }
@@ -387,12 +384,10 @@ final class UserMiniInfo2 extends Widget
             ]),
             ['class' => 'row'],
         );
-        // }}}
     }
 
     private function renderStatsRanked(?UserStat2 $model): ?string
     {
-        // {{{
         if (!$model) {
             return null;
         }
@@ -414,7 +409,6 @@ final class UserMiniInfo2 extends Widget
                     'options' => ['tag' => 'div'],
                     'model' => $model,
                     'template' => static function (array $attribute, int $index, DetailView $widget): string {
-                        // {{{
                         $html = Html::tag(
                             'div',
                             implode('', [
@@ -427,7 +421,6 @@ final class UserMiniInfo2 extends Widget
                             ['class' => 'col-4 col-xs-4'],
                         );
                         return self::fillTemplate($html, $attribute, $widget);
-                        // }}}
                     },
                     'attributes' => [
                         [
@@ -540,12 +533,10 @@ final class UserMiniInfo2 extends Widget
             ]),
             ['class' => 'row'],
         );
-        // }}}
     }
 
     private function renderStatsRankedCurrent(UserStat2 $model): string
     {
-        // {{{
         $am = Yii::$app->assetManager;
         $asset = $am->getBundle(GameModeIconsAsset::class);
         $rules = [
@@ -592,7 +583,6 @@ final class UserMiniInfo2 extends Widget
                 'options' => ['tag' => 'div'],
                 'model' => $model,
                 'template' => static function (array $attribute, int $index, DetailView $widget): string {
-                    // {{{
                     $html = Html::tag(
                         'div',
                         implode('', [
@@ -604,7 +594,6 @@ final class UserMiniInfo2 extends Widget
                         ['class' => 'col-3 col-xs-3'],
                     );
                     return self::fillTemplate($html, $attribute, $widget);
-                    // }}}
                 },
                 'attributes' => array_map(
                     static fn (array $info): array => [
@@ -650,12 +639,10 @@ final class UserMiniInfo2 extends Widget
         }
 
         return implode('', $rows);
-        // }}}
     }
 
     private function renderStatsRankedPeak(UserStat2 $model): string
     {
-        // {{{
         $am = Yii::$app->assetManager;
         $asset = $am->getBundle(GameModeIconsAsset::class);
         $rules = [
@@ -702,7 +689,6 @@ final class UserMiniInfo2 extends Widget
                 'options' => ['tag' => 'div'],
                 'model' => $model,
                 'template' => static function (array $attribute, int $index, DetailView $widget): string {
-                    // {{{
                     $html = Html::tag(
                         'div',
                         implode('', [
@@ -714,7 +700,6 @@ final class UserMiniInfo2 extends Widget
                         ['class' => 'col-3 col-xs-3'],
                     );
                     return self::fillTemplate($html, $attribute, $widget);
-                    // }}}
                 },
                 'attributes' => array_map(
                     static fn (array $info): array => [
@@ -760,7 +745,6 @@ final class UserMiniInfo2 extends Widget
         }
 
         return implode('', $rows);
-        // }}}
     }
 
     private function renderActivity(): string

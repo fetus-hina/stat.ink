@@ -71,7 +71,6 @@ final class Battle2Query extends ActiveQuery
             $and[] = ['{{user}}.[[screen_name]]' => $form->screen_name];
         }
         if ($form->rule != '') {
-            // {{{
             $parts = explode('-', $form->rule);
             if (count($parts) === 3) {
                 $this->innerJoinWith(['lobby', 'mode', 'rule']);
@@ -101,7 +100,6 @@ final class Battle2Query extends ActiveQuery
                         break;
                 }
             }
-            // }}}
         }
         if ($form->map != '') {
             if ($form->map !== 'mystery') {
@@ -120,7 +118,6 @@ final class Battle2Query extends ActiveQuery
             }
         }
         if ($form->weapon != '') {
-            // {{{
             switch (substr($form->weapon, 0, 1)) {
                 default:
                     $weapon = Weapon2::findOne(['key' => $form->weapon]);
@@ -151,7 +148,6 @@ final class Battle2Query extends ActiveQuery
                     $and[] = ['weapon2.special_id' => $sp?->id];
                     break;
             }
-            // }}}
         }
         if ($form->rank != '') {
             $this->innerJoinWith(['rank', 'rank.group']);

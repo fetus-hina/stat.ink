@@ -284,7 +284,7 @@ final class UserStatMonthlyReportAction extends BaseAction
     //         'WHEN {{battle2}}.[[period]] IS NOT NULL THEN PERIOD2_TO_TIMESTAMP({{battle2}}.[[period]])',
     //         "ELSE {{battle2}}.[[created_at]] - '4 minutes'::interval",
     //     ]));
-    //     $query = Battle2::find() // {{{
+    //     $query = Battle2::find()
     //         ->innerJoinWith([
     //             'lobby',
     //             'mode',
@@ -363,7 +363,6 @@ final class UserStatMonthlyReportAction extends BaseAction
     //             'mod_death'         => 'MODE() WITHIN GROUP (ORDER BY {{battle2}}.[[death]])',
     //             'mod_special'       => 'MODE() WITHIN GROUP (ORDER BY {{battle2}}.[[special]])',
     //         ]);
-    //     // }}}
     //     $list = array_map(
     //         function (array $row): array {
     //             $row['rule_name']   = Yii::t('app-rule2', $row['rule_name']);

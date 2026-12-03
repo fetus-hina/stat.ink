@@ -109,7 +109,6 @@ final class UserIcon extends ActiveRecord
             $inSize,
         );
         return $out;
-        // }}}
     }
 
     /**

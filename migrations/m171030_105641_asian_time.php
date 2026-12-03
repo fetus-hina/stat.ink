@@ -22,7 +22,7 @@ final class m171030_105641_asian_time extends Migration
         $this->downKorea();
     }
 
-    // korea {{{
+    // korea
     private function upKorea(): void
     {
         $this->update('timezone', ['name' => 'Japan & Korea Time'], ['identifier' => 'Asia/Tokyo']);
@@ -43,9 +43,7 @@ final class m171030_105641_asian_time extends Migration
         $this->update('timezone', ['name' => 'Japan Time'], ['identifier' => 'Asia/Tokyo']);
     }
 
-    // }}}
-
-    // china and taiwan {{{
+    // china and taiwan
     private function upChina(): void
     {
         $this->batchInsert('country', ['key', 'name'], [['cn', 'China'], ['tw', 'Taiwan']]);
@@ -72,9 +70,7 @@ final class m171030_105641_asian_time extends Migration
         $this->delete('country', ['key' => ['cn', 'tw']]);
     }
 
-    // }}}
-
-    // get id {{{
+    // get id
     private function timezone(string $key): int
     {
         return $this->getIdByKey('timezone', $key, 'identifier');
@@ -112,6 +108,4 @@ final class m171030_105641_asian_time extends Migration
         }
         return (int)$ret;
     }
-
-    // }}}
 }

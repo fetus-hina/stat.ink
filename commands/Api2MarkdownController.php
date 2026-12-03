@@ -70,7 +70,6 @@ final class Api2MarkdownController extends Controller
 
     public function actionUpdateBattle(): int
     {
-        // {{{
         $path = Yii::getAlias('@app/doc/api-2/post-battle.md');
 
         $actionMap = [
@@ -102,12 +101,10 @@ final class Api2MarkdownController extends Controller
         file_put_contents($path, $markdown);
         echo "Updated $path\n";
         return 0;
-        // }}}
     }
 
     public function actionUpdateSalmon(): int
     {
-        // {{{
         $path = Yii::getAlias('@app/doc/api-2/post-salmon.md');
 
         $actionMap = [
@@ -142,12 +139,10 @@ final class Api2MarkdownController extends Controller
         file_put_contents($path, $markdown);
         echo "Updated $path\n";
         return 0;
-        // }}}
     }
 
     public function actionWeapon(): int
     {
-        // {{{
         /** @var array<string, string|list<string>> $compats */
         $compats = [
             'maneuver_collabo' => 'manueuver_collabo',
@@ -210,12 +205,10 @@ final class Api2MarkdownController extends Controller
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionStage(): int
     {
-        // {{{
         /** @var array<string, string|list<string>> $compats */
         $compats = [
             'kombu' => 'combu',
@@ -251,7 +244,6 @@ final class Api2MarkdownController extends Controller
             ],
         ];
         foreach ($maps as $map) {
-            // {{{
             $colRemarks = $remarks[$map->key] ?? [];
             if (isset($compats[$map->key])) {
                 $colRemarks[] = sprintf(
@@ -278,16 +270,13 @@ final class Api2MarkdownController extends Controller
                 ]),
                 implode('<br>', $colRemarks),
             ];
-            // }}}
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionAbility(): int
     {
-        // {{{
         /** @var array<string, string|list<string>> $compats */
         $compats = [];
         /** @var array<string, list<string>> $remarks */
@@ -303,7 +292,6 @@ final class Api2MarkdownController extends Controller
             ],
         ];
         foreach ($abilities as $ability) {
-            // {{{
             $colRemarks = $remarks[$ability->key] ?? [];
             if (isset($compats[$ability->key])) {
                 $colRemarks[] = sprintf(
@@ -330,16 +318,13 @@ final class Api2MarkdownController extends Controller
                 ]),
                 implode('<br>', $colRemarks),
             ];
-            // }}}
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionDeathReason(): int
     {
-        // {{{
         $db = Yii::$app->db;
         $typeOrder = sprintf('(CASE {{death_reason_type2}}.[[key]] %s END)', implode(' ', [
             sprintf('WHEN %s THEN 0', $db->quoteValue('oob')),
@@ -364,7 +349,6 @@ final class Api2MarkdownController extends Controller
             ],
         ];
         foreach ($reasons as $reason) {
-            // {{{
             $data[] = [
                 sprintf('`%s`', $reason->key),
                 implode('<br>', [
@@ -372,16 +356,13 @@ final class Api2MarkdownController extends Controller
                     $reason->name,
                 ]),
             ];
-            // }}}
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionSalmonTitle(): int
     {
-        // {{{
         /** @var array<string, string|list<string>> $compats */
         $compats = [];
         /** @var array<string, list<string>> $remarks */
@@ -397,7 +378,6 @@ final class Api2MarkdownController extends Controller
             ],
         ];
         foreach ($titles as $title) {
-            // {{{
             $colRemarks = $remarks[$title->key] ?? [];
             if (isset($compats[$title->key])) {
                 $colRemarks[] = sprintf(
@@ -424,16 +404,13 @@ final class Api2MarkdownController extends Controller
                 ]),
                 implode('<br>', $colRemarks),
             ];
-            // }}}
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionSalmonBoss(): int
     {
-        // {{{
         /** @var array<string, string|list<string>> $compats */
         $compats = [];
         /** @var array<string, list<string>> $remarks */
@@ -449,7 +426,6 @@ final class Api2MarkdownController extends Controller
             ],
         ];
         foreach ($titles as $title) {
-            // {{{
             $colRemarks = $remarks[$title->key] ?? [];
             if (isset($compats[$title->key])) {
                 $colRemarks[] = sprintf(
@@ -483,16 +459,13 @@ final class Api2MarkdownController extends Controller
                 ]),
                 implode('<br>', $colRemarks),
             ];
-            // }}}
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionSalmonWaterLevel(): int
     {
-        // {{{
         /** @var array<string, string|list<string>> $compats */
         $compats = [];
         /** @var array<string, list<string>> $remarks */
@@ -508,7 +481,6 @@ final class Api2MarkdownController extends Controller
             ],
         ];
         foreach ($rows as $row) {
-            // {{{
             $colRemarks = $remarks[$row->key] ?? [];
             if (isset($compats[$row->key])) {
                 $colRemarks[] = sprintf(
@@ -535,16 +507,13 @@ final class Api2MarkdownController extends Controller
                 ]),
                 implode('<br>', $colRemarks),
             ];
-            // }}}
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionSalmonEvent(): int
     {
-        // {{{
         /** @var array<string, string|list<string>> $compats */
         $compats = [];
         /** @var array<string, list<string>> $remarks */
@@ -560,7 +529,6 @@ final class Api2MarkdownController extends Controller
             ],
         ];
         foreach ($rows as $row) {
-            // {{{
             $colRemarks = $remarks[$row->key] ?? [];
             if (isset($compats[$row->key])) {
                 $colRemarks[] = sprintf(
@@ -587,16 +555,13 @@ final class Api2MarkdownController extends Controller
                 ]),
                 implode('<br>', $colRemarks),
             ];
-            // }}}
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionSalmonWeapon(): int
     {
-        // {{{
         /** @var array<string, string|list<string>> $compats */
         $compats = [];
         $data = [
@@ -648,12 +613,10 @@ final class Api2MarkdownController extends Controller
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionSalmonSpecial(): int
     {
-        // {{{
         /** @var array<string, string|list<string>> $compats */
         $compats = [];
         $data = [
@@ -699,12 +662,10 @@ final class Api2MarkdownController extends Controller
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionSalmonStage(): int
     {
-        // {{{
         $data = [
             [
                 '指定文字列<br>Key String',
@@ -729,10 +690,9 @@ final class Api2MarkdownController extends Controller
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
-    // Markdown Table {{{
+    // Markdown Table
 
     /**
      * @param array<array<string>> $rows
@@ -752,7 +712,6 @@ final class Api2MarkdownController extends Controller
 
     private static function calcStringWidth(string $text, int $minWidth = 1): int
     {
-        // {{{
         $lines = preg_split('/\x0d\x0a|\x0d|\x0a/s', $text) ?: throw new RuntimeException(preg_last_error_msg());
         return array_reduce(
             array_map(
@@ -762,7 +721,6 @@ final class Api2MarkdownController extends Controller
             static fn (int $a, int $b): int => max($a, $b),
             $minWidth,
         );
-        // }}}
     }
 
     /**
@@ -770,7 +728,6 @@ final class Api2MarkdownController extends Controller
      */
     private static function createTable(array $rows): string
     {
-        // {{{
         $widths = self::calcWidths($rows);
 
         $result = '';
@@ -784,7 +741,6 @@ final class Api2MarkdownController extends Controller
             }
         }
         return $result;
-        // }}}
     }
 
     /**
@@ -827,6 +783,4 @@ final class Api2MarkdownController extends Controller
         }
         return $width;
     }
-
-    // }}}
 }

@@ -30,7 +30,6 @@ final class m171015_172713_timezone_group_data extends Migration
     private function upData(): void
     {
         $list = [
-            // {{{
             'East Asia' => [
                 'Asia/Tokyo',
             ],
@@ -77,7 +76,6 @@ final class m171015_172713_timezone_group_data extends Migration
             'Others' => [
                 'Etc/UTC',
             ],
-            // }}}
         ];
         $groups = $this->getGroups();
         foreach ($list as $groupName => $timeZones) {

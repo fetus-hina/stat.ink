@@ -34,10 +34,9 @@ trait Weapon2Trait
 
     private function makeStatWeapon2Result(): void
     {
-        // {{{
         $pointNormalize = 50;
         $dummyRank = TypeHelper::instanceOf(Rank2::findOne(['key' => 'c-']), Rank2::class)->id;
-        $select = Battle2::find() // {{{
+        $select = Battle2::find()
             ->select([
                 'weapon_id' => 'battle_player2.weapon_id',
                 'rule_id' => 'battle2.rule_id',
@@ -148,9 +147,7 @@ trait Weapon2Trait
                 ],
             ])
             ->orderBy(null);
-        // }}}
         $insert = sprintf(
-            // {{{
             'INSERT INTO stat_weapon2_result ( %s ) %s %s',
             implode(', ', array_map(
                 static fn (string $column): string => "[[{$column}]]",
@@ -171,13 +168,11 @@ trait Weapon2Trait
                     ['battles', 'wins'],
                 )),
             ),
-            // }}}
         );
         echo "Updating stat_weapon2_result...\n";
         Yii::$app->db->createCommand($insert)->execute();
         echo "Vacuum...\n";
         Yii::$app->db->createCommand('VACUUM ANALYZE stat_weapon2_result')->execute();
-        // }}}
     }
 
     private function makeStatWeapon2KDWinRate(): void

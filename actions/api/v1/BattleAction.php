@@ -68,7 +68,6 @@ final class BattleAction extends BaseAction
      */
     private function runGet(): ?array
     {
-        // {{{
         $request = Yii::$app->getRequest();
         $model = ApiV1BattleListForm::validateData(
             [
@@ -158,7 +157,6 @@ final class BattleAction extends BaseAction
             static fn ($model) => $model->toJsonArray(),
             $list,
         );
-        // }}}
     }
 
     /**
@@ -166,7 +164,6 @@ final class BattleAction extends BaseAction
      */
     private function runPost(): array
     {
-        // {{{
         $request = Yii::$app->getRequest();
         $form = new PostBattleForm();
         $params = $request->getBodyParams();
@@ -261,7 +258,6 @@ final class BattleAction extends BaseAction
         $this->registerBackgroundJob($battle);
 
         return $this->runGetImpl($battle);
-        // }}}
     }
 
     /**
@@ -269,7 +265,6 @@ final class BattleAction extends BaseAction
      */
     private function saveData(PostBattleForm $form): Battle|array
     {
-        // {{{
         if (!$user = $form->getUser()) {
             throw new ServerErrorHttpException();
         }
@@ -478,7 +473,6 @@ final class BattleAction extends BaseAction
         }
 
         return $battle;
-        // }}}
     }
 
     /**
