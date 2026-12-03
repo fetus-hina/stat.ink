@@ -88,8 +88,8 @@ use const SORT_DESC;
  * @property-read bool $isEditable
  * @property-read SalmonPlayer2|null $myData
  * @property-read list<int>|null $quota
- * @property-read array<int, stdClass|null>|null $teamTotalGoldenEggsPerWave
- * @property-read array<int, int|null>|null $teamTotalPowerEggsPerWave
+ * @property-read list<stdClass|null>|null $teamTotalGoldenEggsPerWave
+ * @property-read list<int|null>|null $teamTotalPowerEggsPerWave
  */
 class Salmon2 extends ActiveRecord
 {
@@ -306,7 +306,7 @@ class Salmon2 extends ActiveRecord
     }
 
     /**
-     * @return array<int, SalmonPlayer2>|null
+     * @return list<SalmonPlayer2>|null
      */
     public function getTeamMates(): ?array
     {
@@ -314,7 +314,7 @@ class Salmon2 extends ActiveRecord
             return null;
         }
 
-        return array_filter($list, fn (SalmonPlayer2 $player): bool => !$player->is_me);
+        return array_values(array_filter($list, static fn (SalmonPlayer2 $player): bool => !$player->is_me));
     }
 
     /**
@@ -474,7 +474,7 @@ class Salmon2 extends ActiveRecord
     }
 
     /**
-     * @return array<int, stdClass|null>|null
+     * @return list<stdClass|null>|null
      */
     public function getTeamTotalGoldenEggsPerWave(): ?array
     {
@@ -483,7 +483,7 @@ class Salmon2 extends ActiveRecord
         }
 
         return array_map(
-            function (SalmonWave2 $item): ?stdClass {
+            static function (SalmonWave2 $item): ?stdClass {
                 if ($item->golden_egg_delivered === null) {
                     return null;
                 }
@@ -493,7 +493,7 @@ class Salmon2 extends ActiveRecord
                     'delivered' => $item->golden_egg_delivered,
                 ];
             },
-            $this->waves,
+            array_values($this->waves),
         );
     }
 
@@ -516,7 +516,7 @@ class Salmon2 extends ActiveRecord
     }
 
     /**
-     * @return array<int, int|null>|null
+     * @return list<int|null>|null
      */
     public function getTeamTotalPowerEggsPerWave(): ?array
     {
@@ -525,8 +525,8 @@ class Salmon2 extends ActiveRecord
         }
 
         return array_map(
-            fn (SalmonWave2 $item): ?int => $item->power_egg_collected,
-            $this->waves,
+            static fn (SalmonWave2 $item): ?int => $item->power_egg_collected,
+            array_values($this->waves),
         );
     }
 
@@ -822,7 +822,7 @@ class Salmon2 extends ActiveRecord
     }
 
     /**
-     * @return array<int, array<string, mixed>>|null
+     * @return list<array<string, mixed>>|null
      */
     public function getBossAppearancesMap(): ?array
     {
@@ -831,8 +831,8 @@ class Salmon2 extends ActiveRecord
         }
 
         return array_map(
-            fn (SalmonBossAppearance2 $bossAppearance): array => $bossAppearance->toJsonArray(),
-            $this->bossAppearances,
+            static fn (SalmonBossAppearance2 $bossAppearance): array => $bossAppearance->toJsonArray(),
+            array_values($this->bossAppearances),
         );
     }
 
@@ -853,7 +853,7 @@ class Salmon2 extends ActiveRecord
     }
 
     /**
-     * @return array<int, array<string, mixed>>|null
+     * @return list<array<string, mixed>>|null
      */
     public function getWavesMap(): ?array
     {
@@ -862,8 +862,8 @@ class Salmon2 extends ActiveRecord
         }
 
         return array_map(
-            fn (SalmonWave2 $wave): array => $wave->toJsonArray(),
-            $this->waves,
+            static fn (SalmonWave2 $wave): array => $wave->toJsonArray(),
+            array_values($this->waves),
         );
     }
 
@@ -877,8 +877,8 @@ class Salmon2 extends ActiveRecord
         }
 
         return array_map(
-            fn (SalmonPlayer2 $player): array => $player->toJsonArray(),
-            array_values($list),
+            static fn (SalmonPlayer2 $player): array => $player->toJsonArray(),
+            $list,
         );
     }
 

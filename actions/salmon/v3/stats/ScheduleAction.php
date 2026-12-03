@@ -148,20 +148,21 @@ final class ScheduleAction extends Action
         User $user,
         SalmonSchedule3 $schedule,
     ): array {
-        return TypeHelper::array(
-            new Query()
-                ->select([
-                    'max' => 'MAX([[id]])',
-                    'count' => 'COUNT(*)',
-                ])
-                ->from('{{%salmon3}}')
-                ->andWhere([
-                    'is_deleted' => false,
-                    'is_private' => false,
-                    'schedule_id' => $schedule->id,
-                    'user_id' => $user->id,
-                ])
-                ->one($db),
-        );
+        // An aggregate query without GROUP BY always returns a row
+        $row = new Query()
+            ->select([
+                'max' => 'MAX([[id]])',
+                'count' => 'COUNT(*)',
+            ])
+            ->from('{{%salmon3}}')
+            ->andWhere([
+                'is_deleted' => false,
+                'is_private' => false,
+                'schedule_id' => $schedule->id,
+                'user_id' => $user->id,
+            ])
+            ->one($db);
+
+        return $row !== false ? $row : throw new LogicException('The aggregate query returned no rows');
     }
 }

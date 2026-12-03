@@ -16,6 +16,7 @@ use app\models\Lobby3;
 use yii\base\Action;
 
 use function array_map;
+use function array_values;
 
 use const SORT_ASC;
 
@@ -31,15 +32,15 @@ final class LobbyAction extends Action
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return list<array<string, mixed>>
      */
     public function run(bool $full = false): array
     {
-        return array_map(
-            fn (Lobby3 $model): array => LobbyApiFormatter::toJson($model, $full),
+        return array_values(array_map(
+            static fn (Lobby3 $model): array => LobbyApiFormatter::toJson($model, $full),
             Lobby3::find()
                 ->orderBy(['rank' => SORT_ASC])
                 ->all(),
-        );
+        ));
     }
 }

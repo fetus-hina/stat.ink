@@ -16,6 +16,7 @@ use app\models\Map3;
 use yii\base\Action;
 
 use function array_map;
+use function array_values;
 
 use const SORT_ASC;
 
@@ -31,16 +32,16 @@ final class StageAction extends Action
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return list<array<string, mixed>>
      */
     public function run(bool $full = false): array
     {
-        return array_map(
-            fn (Map3 $model): array => StageApiFormatter::toJson($model, $full),
+        return array_values(array_map(
+            static fn (Map3 $model): array => StageApiFormatter::toJson($model, $full),
             Map3::find()
                 ->with(['map3Aliases'])
                 ->orderBy(['id' => SORT_ASC])
                 ->all(),
-        );
+        ));
     }
 }

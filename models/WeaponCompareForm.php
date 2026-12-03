@@ -173,7 +173,7 @@ class WeaponCompareForm extends Model
 
         $ret = [];
         $index = 1;
-        $push = function ($key, $value) use ($formName, &$ret) {
+        $push = static function (string $key, mixed $value) use ($formName, &$ret): void {
             if ($formName != '') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }

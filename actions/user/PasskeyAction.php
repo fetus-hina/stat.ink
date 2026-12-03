@@ -11,6 +11,7 @@ namespace app\actions\user;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\UserPasskey;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
@@ -69,6 +70,15 @@ final class PasskeyAction extends BaseAction
             ->andWhere(['{{pa}}.[[aaguid]]' => $aaguids])
             ->all();
 
-        return ArrayHelper::index($rows, 'aaguid');
+        $info = [];
+        foreach ($rows as $row) {
+            $info[TypeHelper::string($row['aaguid'])] = [
+                'name' => TypeHelper::string($row['name']),
+                'mime_type' => TypeHelper::stringOrNull($row['mime_type']),
+                'base64_data' => TypeHelper::stringOrNull($row['base64_data']),
+            ];
+        }
+
+        return $info;
     }
 }

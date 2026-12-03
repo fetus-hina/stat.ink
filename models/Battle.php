@@ -1091,7 +1091,13 @@ class Battle extends ActiveRecord
                 if (is_array($event)) {
                     $event = (object)$event;
                 }
-                if (is_object($event) && isset($event->type) && isset($event->reason) && $event->type === 'dead') {
+                if (
+                    is_object($event) &&
+                    isset($event->type) &&
+                    $event->type === 'dead' &&
+                    isset($event->reason) &&
+                    is_string($event->reason)
+                ) {
                     $ret[$event->reason] = null;
                 }
             }

@@ -11,7 +11,6 @@ namespace app\actions\salmon\v3\stats;
 
 use LogicException;
 use Yii;
-use app\actions\salmon\v3\stats\bosses\BadgeStats;
 use app\actions\salmon\v3\stats\bosses\BossStats;
 use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
@@ -30,8 +29,6 @@ use function assert;
 
 final class BossesAction extends Action
 {
-    use BadgeStats;
-
     public ?User $user = null;
 
     /**
@@ -79,7 +76,6 @@ final class BossesAction extends Action
                     ->one($db);
 
                 return [
-                    'badges' => $this->makeStatsForBadge($db, $user, $cacheCondition),
                     'bosses' => $this->getBosses($db),
                     'filter' => $filter,
                     'stats' => $this->makeStats($db, $user, $filter, $cacheCondition),
