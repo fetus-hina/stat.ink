@@ -9,6 +9,8 @@ use Yii;
 use yii\base\InvalidArgumentException;
 use yii\helpers\ArrayHelper;
 
+use function array_values;
+
 use const SORT_FLAG_CASE;
 use const SORT_STRING;
 
@@ -88,6 +90,28 @@ class ArrayHelperSortTest extends Unit
         }
     }
 
+    public function testAsortLocaleComparesTheNumbersInTheNamesAsNumbers(): void
+    {
+        $this->assertSame(
+            ['b' => '4Kスコープ', 'a' => '14式竹筒銃・甲'],
+            ArrayHelper::asortLocale(['a' => '14式竹筒銃・甲', 'b' => '4Kスコープ'], 'ja-JP'),
+        );
+        $this->assertSame(
+            ['y' => 'item2', 'x' => 'item10'],
+            ArrayHelper::asortLocale(['x' => 'item10', 'y' => 'item2'], 'en-US'),
+        );
+    }
+
+    public function testAsortLocaleDoesNotDependOnTheOrderOfTheInput(): void
+    {
+        // Collator::SORT_REGULAR compares two numeric strings as numbers and the others by ICU,
+        // which made "9" < "10" < "1a" < "9" a cycle
+        $expected = ['1a', '9', '10'];
+        foreach ([['9', '10', '1a'], ['1a', '10', '9'], ['10', '1a', '9']] as $input) {
+            $this->assertSame($expected, array_values(ArrayHelper::asortLocale($input, 'en-US')));
+        }
+    }
+
     public function testAsortLocaleOfAnEmptyArray(): void
     {
         $this->assertSame([], ArrayHelper::asortLocale([], 'ja-JP'));
@@ -97,5 +121,12 @@ class ArrayHelperSortTest extends Unit
     {
         $this->expectException(InvalidArgumentException::class);
         ArrayHelper::asortStrings(['a'], 12345);
+    }
+
+    public function testAsortStringsRejectsSortLocaleString(): void
+    {
+        // The value of SORT_LOCALE_STRING, whose constant PHP 8.6 deprecates
+        $this->expectException(InvalidArgumentException::class);
+        ArrayHelper::asortStrings(['a'], 5);
     }
 }
