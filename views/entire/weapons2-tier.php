@@ -199,7 +199,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
     'layout' => '{items}',
     'columns' => [
       [
-        // smile icon {{{
+        // smile icon
         'label' => '',
         'contentOptions' => ['class' => 'text-center align-middle'],
         'headerOptions' => ['style' => ['width' => 'calc(3em + 16px)']],
@@ -215,10 +215,9 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
           }
           return '';
         },
-        // }}}
       ],
       [
-        // Weapon {{{
+        // Weapon
         'label' => Html::tag('span', Html::encode(Yii::t('app', 'Weapon')), ['class' => 'sr-only']),
         'encodeLabel' => false,
         'contentOptions' => ['class' => 'text-center align-middle'],
@@ -254,10 +253,9 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
             ]),
           ]);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Win %'), // {{{
+        'label' => Yii::t('app-results', 'Win %'),
         'contentOptions' => ['class' => 'align-middle'],
         'headerOptions' => ['style' => ['min-width' => '300px']],
         'format' => 'raw',
@@ -267,7 +265,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
           }
 
           if ($rate[0] === null) {
-            // when cannot calc error {{{
+            // when cannot calc error
             return implode('', [
               Html::tag(
                 'div',
@@ -290,7 +288,6 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
                 Yii::$app->formatter->decimalSeparator ?: '.',
               ]),
             ]);
-            // }}}
           }
 
           return implode('', [
@@ -338,26 +335,23 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
             ]),
           ]);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Kills'), // {{{
+        'label' => Yii::t('app-results', 'Kills'),
         'contentOptions' => ['class' => 'align-middle'],
         'headerOptions' => ['style' => ['width' => 'calc(7em + 16px)']],
         'format' => 'raw',
         'value' => static fn (StatWeapon2Tier $model): string => $kdCell($model, 'kill'),
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Deaths'), // {{{
+        'label' => Yii::t('app-results', 'Deaths'),
         'contentOptions' => ['class' => 'align-middle'],
         'headerOptions' => ['style' => ['width' => 'calc(7em + 16px)']],
         'format' => 'raw',
         'value' => static fn (StatWeapon2Tier $model): string => $kdCell($model, 'death'),
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'KR'), // {{{
+        'label' => Yii::t('app-results', 'KR'),
         'contentOptions' => ['class' => 'text-right align-middle'],
         'headerOptions' => [
           'class' => 'text-right',
@@ -365,10 +359,9 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
         ],
         'format' => ['decimal', 3],
         'value' => static fn (StatWeapon2Tier $model): ?float => $model->avg_death > 0 ? $model->avg_kill / $model->avg_death : null,
-        // }}}
       ],
       [
-        'label' => 'n', // {{{
+        'label' => 'n',
         'contentOptions' => ['class' => 'text-right align-middle'],
         'headerOptions' => [
           'class' => 'text-right',
@@ -376,7 +369,6 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
         ],
         'format' => 'integer',
         'attribute' => 'players_count',
-        // }}}
       ],
     ],
   ]) ?></div>

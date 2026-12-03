@@ -25,7 +25,7 @@ use yii\web\View;
 
 $user = $battle->user;
 
-// head-related {{{
+// head-related
 $title = Yii::t('app-battle', 'Results of {name}\'s Battle', ['name' => $user->name]);
 $canonicalUrl = Url::to(
   ['show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id],
@@ -78,7 +78,6 @@ if ($battle->nextBattle) {
     ),
   ]);
 }
-// }}}
 
 BattleDetailAsset::register($this);
 ?>
@@ -97,7 +96,7 @@ BattleDetailAsset::register($this);
         'format' => 'pretty',
     ],
   ]) . "\n" ?>
-<?php /* トップ画像 {{{ */ ?>
+<?php /* トップ画像 */ ?>
   <?= $this->render('_battle_details_top_images', [
     'images' => [
       $battle->battleImageJudge,
@@ -105,10 +104,9 @@ BattleDetailAsset::register($this);
       $battle->battleImageGear,
     ],
   ]) . "\n" ?>
-<?php /* }}} */ ?>
   <div class="row">
     <div class="col-xs-12 col-sm-8 col-lg-9">
-<?php /* 前/次のバトルへのリンク {{{ */ ?>
+<?php /* 前/次のバトルへのリンク */ ?>
 <?php if ($battle->previousBattle || $battle->nextBattle) : ?>
       <div class="row" style="margin-bottom:15px">
 <?php if ($battle->previousBattle) : ?>
@@ -137,14 +135,12 @@ BattleDetailAsset::register($this);
 <?php endif; ?>
       </div>
 <?php endif; ?>
-<?php /* }}} */ ?>
-<?php /* 埋め込み動画 {{{ */ ?>
+<?php /* 埋め込み動画 */ ?>
 <?php if ($battle->link_url && EmbedVideo::isSupported($battle->link_url)) : ?>
       <?= EmbedVideo::widget(['url' => $battle->link_url]) . "\n" ?>
 <?php $this->registerCss('.video{margin-bottom:15px}'); ?>
 <?php endif; ?>
-<?php /* }}} */ ?>
-<?php /* 編集 {{{ */ ?>
+<?php /* 編集 */ ?>
 <?php if (Yii::$app->user->getIdentity()?->id === $user->id) : ?> 
       <p class="text-right">
         <?= Html::a(
@@ -154,7 +150,6 @@ BattleDetailAsset::register($this);
         ) . "\n" ?>
       </p>
 <?php endif; ?>
-<?php /* }}} */ ?>
       <?= $this->render('_battle_details', [
         'battle' => $battle,
       ]) . "\n" ?>
@@ -163,7 +158,7 @@ BattleDetailAsset::register($this);
         'battle' => $battle,
       ]) . "\n" ?>
 <?php endif; ?>
-<?php /* 編集 {{{ */ ?>
+<?php /* 編集 */ ?>
 <?php if (Yii::$app->user->getIdentity()?->id === $user->id) : ?>
       <p class="text-right">
         <?= Html::a(
@@ -173,8 +168,7 @@ BattleDetailAsset::register($this);
         ) . "\n" ?>
       </p>
 <?php endif; ?>
-<?php /* }}} */ ?>
-<?php /* 前/次のバトルへのリンク {{{ */ ?>
+<?php /* 前/次のバトルへのリンク */ ?>
 <?php if ($battle->previousBattle || $battle->nextBattle) : ?>
       <div class="row" style="margin-bottom:15px">
 <?php if ($battle->previousBattle) : ?>
@@ -203,7 +197,6 @@ BattleDetailAsset::register($this);
 <?php endif; ?>
       </div>
 <?php endif; ?>
-<?php /* }}} */ ?>
     </div>
     <div class="col-xs-12 col-sm-4 col-lg-3">
       <?= UserMiniInfo2::widget(['user' => $user]) . "\n" ?>

@@ -59,7 +59,7 @@ TableResponsiveForceAsset::register($this);
     <li><?= Html::a('Splatoon', ['entire/kd-win']) ?></li>
   </ul>
 
-<?php // filter {{{ ?>
+<?php // filter ?>
 <?php $this->registerCss('.help-block{display:none}') ?>
   <?php $_form = ActiveForm::begin([
     'id' => 'filter-form',
@@ -133,7 +133,6 @@ TableResponsiveForceAsset::register($this);
       ['class' => 'form-group'],
     ) . "\n" ?>
   <?php ActiveForm::end(); echo "\n" ?>
-<?php // }}} ?>
 
   <?= LegendWidget::widget() . "\n" ?>
 

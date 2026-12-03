@@ -206,7 +206,7 @@ foreach ($players as $i => $player) {
         $player->weapon
           ? implode(' ', [
             (static function () use ($player): string {
-              // top player {{{
+              // top player
               if (!$player->top_500) {
                 return '';
               }
@@ -214,7 +214,6 @@ foreach ($players as $i => $player) {
               return Html::tag('span', '', [
                 'class' => 'fas fa-chess-queen',
               ]);
-              // }}}
             })(),
             Html::tag(
               'span',

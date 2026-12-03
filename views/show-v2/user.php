@@ -211,9 +211,9 @@ if ($user->twitter != '') {
           }
           return null;
         },
-        'columns' => [ // {{{
+        'columns' => [
           [
-            // button {{{
+            // button
             'format' => 'raw',
             'value' => static fn (Battle2 $model): string => trim(implode(' ', [
               Html::a(
@@ -230,19 +230,17 @@ if ($user->twitter != '') {
                 ),
             ])),
             'contentOptions' => ['class' => 'nobr'],
-            // }}}
           ],
           [
-            // battle # {{{
+            // battle #
             'label' => Yii::t('app', '#'),
             'attribute' => 'splatnet_number',
             'headerOptions' => ['class' => 'cell-splatnet'],
             'contentOptions' => ['class' => 'cell-splatnet'],
             'format' => 'integer',
-            // }}}
           ],
           [
-            // lobby {{{
+            // lobby
             'label' => Yii::t('app', 'Lobby'),
             'headerOptions' => ['class' => 'cell-lobby'],
             'contentOptions' => ['class' => 'cell-lobby'],
@@ -295,10 +293,9 @@ if ($user->twitter != '') {
                   return Yii::t('app-rule2', 'Private Battle');
               }
             },
-            // }}}
           ],
           [
-            // private room id (icon) {{{
+            // private room id (icon)
             'label' => Yii::t('app-show-v2', 'Room'),
             'headerOptions' => ['class' => 'cell-room cell-room-id'],
             'contentOptions' => ['class' => 'cell-room cell-room-id text-center'],
@@ -324,10 +321,9 @@ if ($user->twitter != '') {
                 ],
               );
             },
-            // }}}
           ],
           [
-            // private room id (icon) {{{
+            // private room id (icon)
             'label' => Yii::t('app', 'Team'),
             'headerOptions' => ['class' => 'cell-room cell-room-team'],
             'contentOptions' => ['class' => 'cell-room cell-room-team text-center'],
@@ -361,19 +357,17 @@ if ($user->twitter != '') {
                 ),
               );
             },
-            // }}}
           ],
           [
-            // mode {{{
+            // mode
             'label' => Yii::t('app', 'Mode'),
             'attribute' => 'rule.name',
             'headerOptions' => ['class' => 'cell-rule'],
             'contentOptions' => ['class' => 'cell-rule'],
             'format' => ['translated', 'app-rule2'],
-            // }}}
           ],
           [
-            // mode (short) {{{
+            // mode (short)
             'label' => Yii::t('app', 'Mode'),
             'headerOptions' => ['class' => 'cell-rule-short'],
             'contentOptions' => ['class' => 'cell-rule-short'],
@@ -386,10 +380,9 @@ if ($user->twitter != '') {
                 'title' => Yii::t('app-rule2', $model->rule->name ?? '?'),
               ],
             ),
-            // }}}
           ],
           [
-            // special battle {{{
+            // special battle
             'label' => Yii::t('app-battle', 'Special Battle'),
             'headerOptions' => ['class' => 'cell-special-battle'],
             'contentOptions' => ['class' => 'cell-special-battle'],
@@ -403,19 +396,17 @@ if ($user->twitter != '') {
                 'color' => 'default',
               ]);
             },
-            // }}}
           ],
           [
-            // stage {{{
+            // stage
             'label' => Yii::t('app', 'Stage'),
             'attribute' => 'map.name',
             'headerOptions' => ['class' => 'cell-map'],
             'contentOptions' => ['class' => 'cell-map'],
             'format' => ['translated', 'app-map2'],
-            // }}}
           ],
           [
-            // stage (short) {{{
+            // stage (short)
             'label' => Yii::t('app', 'Stage'),
             'headerOptions' => ['class' => 'cell-map-short'],
             'contentOptions' => ['class' => 'cell-map-short'],
@@ -428,10 +419,9 @@ if ($user->twitter != '') {
                 'title' => Yii::t('app-map2', $model->map->name ?? '?'),
               ],
             ),
-            // }}}
           ],
           [
-            // weapon {{{
+            // weapon
             'label' => Yii::t('app', 'Weapon'),
             'headerOptions' => ['class' => 'cell-main-weapon'],
             'contentOptions' => ['class' => 'cell-main-weapon'],
@@ -453,10 +443,9 @@ if ($user->twitter != '') {
                 ['class' => 'auto-tooltip', 'title' => $title],
               );
             },
-            // }}}
           ],
           [
-            // weapon (short) {{{
+            // weapon (short)
             'label' => Yii::t('app', 'Weapon'),
             'headerOptions' => ['class' => 'cell-main-weapon-short'],
             'contentOptions' => ['class' => 'cell-main-weapon-short'],
@@ -484,10 +473,9 @@ if ($user->twitter != '') {
                 ],
               );
             },
-            // }}}
           ],
           [
-            // freshness {{{
+            // freshness
             'label' => Yii::t('app-battle', 'Freshness'),
             'headerOptions' => ['class' => 'cell-freshness'],
             'contentOptions' => ['class' => 'cell-freshness nobr'],
@@ -518,28 +506,25 @@ if ($user->twitter != '') {
                 Html::encode(Yii::$app->formatter->asDecimal($model->freshness, 1)),
               ]));
             },
-            // }}}
           ],
           [
-            // sub weapon {{{
+            // sub weapon
             'label' => Yii::t('app', 'Sub Weapon'),
             'attribute' => 'weapon.subweapon.name',
             'headerOptions' => ['class' => 'cell-sub-weapon'],
             'contentOptions' => ['class' => 'cell-sub-weapon'],
             'format' => ['translated', 'app-subweapon2'],
-            // }}}
           ],
           [
-            // special weapon {{{
+            // special weapon
             'label' => Yii::t('app', 'Special'),
             'attribute' => 'weapon.special.name',
             'headerOptions' => ['class' => 'cell-special'],
             'contentOptions' => ['class' => 'cell-special'],
             'format' => ['translated', 'app-special2'],
-            // }}}
           ],
           [
-            // team id (icon) {{{
+            // team id (icon)
             'label' => Yii::t('app', 'Team'),
             'headerOptions' => ['class' => 'cell-team-icon'],
             'contentOptions' => ['class' => 'cell-team-icon text-center'],
@@ -568,10 +553,9 @@ if ($user->twitter != '') {
                   ],
                 );
             },
-            // }}}
           ],
           [
-            // team id {{{
+            // team id
             'label' => Yii::t('app', 'Team ID'),
             'headerOptions' => ['class' => 'cell-team-id'],
             'contentOptions' => ['class' => 'cell-team-id'],
@@ -587,10 +571,9 @@ if ($user->twitter != '') {
                   ],
                 ],
               ),
-            // }}}
           ],
           [
-            // rank {{{
+            // rank
             'label' => Yii::t('app', 'Rank'),
             'headerOptions' => ['class' => 'cell-rank'],
             'contentOptions' => ['class' => 'cell-rank'],
@@ -607,10 +590,9 @@ if ($user->twitter != '') {
               }
               return Yii::t('app-rank2', $rank->name);
             },
-            // }}}
           ],
           [
-            // x power {{{
+            // x power
             'label' => Yii::t('app', 'X Power'),
             'headerOptions' => ['class' => 'cell-x-power'],
             'contentOptions' => ['class' => 'cell-x-power'],
@@ -622,10 +604,9 @@ if ($user->twitter != '') {
 
               return null;
             },
-            // }}}
           ],
           [
-            // rank (after) {{{
+            // rank (after)
             'label' => Yii::t('app', 'Rank (After)'),
             'headerOptions' => ['class' => 'cell-rank-after'],
             'contentOptions' => ['class' => 'cell-rank-after'],
@@ -642,10 +623,9 @@ if ($user->twitter != '') {
               }
               return Yii::t('app-rank2', $rank->name);
             },
-            // }}}
           ],
           [
-            // x power (after) {{{
+            // x power (after)
             'label' => Yii::t('app', 'X Power (after)'),
             'headerOptions' => ['class' => 'cell-x-power'],
             'contentOptions' => ['class' => 'cell-x-power'],
@@ -657,10 +637,9 @@ if ($user->twitter != '') {
 
               return null;
             },
-            // }}}
           ],
           [
-            // gachi power {{{
+            // gachi power
             'label' => Yii::t('app', 'Power Level'),
             'headerOptions' => ['class' => 'cell-gachi-power'],
             'contentOptions' => ['class' => 'cell-gachi-power text-right'],
@@ -671,10 +650,9 @@ if ($user->twitter != '') {
               }
               return (int)$model->estimate_gachi_power;
             },
-            // }}}
           ],
           [
-            // league power {{{
+            // league power
             'label' => Yii::t('app', 'League Power'),
             'headerOptions' => ['class' => 'cell-league-power'],
             'contentOptions' => ['class' => 'cell-league-power text-right'],
@@ -684,10 +662,9 @@ if ($user->twitter != '') {
               }
               return $model->league_point;
             },
-            // }}}
           ],
           [
-            // fest title {{{
+            // fest title
             'label' => Yii::t('app-battle', 'Splatfest Title'),
             'headerOptions' => ['class' => 'cell-fest-title'],
             'contentOptions' => ['class' => 'cell-fest-title'],
@@ -703,10 +680,9 @@ if ($user->twitter != '') {
                 ? $name
                 : "{$name} {$model->fest_exp}";
             },
-            // }}}
           ],
           [
-            // fest title (after) {{{
+            // fest title (after)
             'label' => Yii::t('app-show-v2', 'Splatfest Title (After)'),
             'headerOptions' => ['class' => 'cell-fest-title-after'],
             'contentOptions' => ['class' => 'cell-fest-title-after'],
@@ -722,37 +698,33 @@ if ($user->twitter != '') {
                 ? $name
                 : "{$name} {$model->fest_exp_after}";
             },
-            // }}}
           ],
           [
-            // fest power {{{
+            // fest power
             'label' => Yii::t('app', 'Splatfest Power'),
             'headerOptions' => ['class' => 'cell-fest-power'],
             'contentOptions' => ['class' => 'cell-fest-power text-right'],
             'format' => ['decimal', 1],
             'value' => static fn (Battle2 $model): ?float => $model->fest_power < 0.1 ? null : (float)$model->fest_power,
-            // }}}
           ],
           [
-            // level {{{
+            // level
             'label' => Yii::t('app', 'Level'),
             'headerOptions' => ['class' => 'cell-level'],
             'contentOptions' => ['class' => 'cell-level'],
             'format' => 'integer',
             'attribute' => 'level',
-            // }}}
           ],
           [
-            // judge {{{
+            // judge
             'label' => Yii::t('app-battle', 'Judge'),
             'headerOptions' => ['class' => 'cell-judge'],
             'contentOptions' => ['class' => 'cell-judge'],
             'format' => 'raw',
             'value' => fn (Battle2 $model): string => $this->render('_battle_judge', ['model' => $model]),
-            // }}}
           ],
           [
-            // result {{{
+            // result
             'label' => Yii::t('app-results', 'Result'),
             'headerOptions' => ['class' => 'cell-result'],
             'contentOptions' => ['class' => 'cell-result'],
@@ -780,10 +752,9 @@ if ($user->twitter != '') {
               ];
               return implode('&nbsp', array_filter($parts, static fn (string $value): bool => trim((string)$value) !== ''));
             },
-            // }}}
           ],
           [
-            // K/D {{{
+            // K/D
             'label' => Yii::t('app-results', 'k') . '/' . Yii::t('app-results', 'd'),
             'headerOptions' => ['class' => 'cell-kd'],
             'contentOptions' => ['class' => 'cell-kd nobr'],
@@ -824,10 +795,9 @@ if ($user->twitter != '') {
                 )
                 : '',
             ]),
-            // }}}
           ],
           [
-            // kills/min {{{
+            // kills/min
             'label' => Yii::t('app-show-v2', 'K/min'),
             'headerOptions' => ['class' => 'cell-kill-min'],
             'contentOptions' => ['class' => 'cell-kill-min text-right'],
@@ -843,10 +813,9 @@ if ($user->twitter != '') {
                 ? Html::tag('strong', Html::encode($value))
                 : Html::encode($value);
             },
-            // }}}
           ],
           [
-            // deaths/min {{{
+            // deaths/min
             'label' => Yii::t('app-show-v2', 'D/min'),
             'headerOptions' => ['class' => 'cell-death-min'],
             'contentOptions' => ['class' => 'cell-death-min text-right'],
@@ -862,40 +831,35 @@ if ($user->twitter != '') {
                 ? Html::tag('strong', Html::encode($value))
                 : Html::encode($value);
             },
-            // }}}
           ],
           [
-            // kill ratio {{{
+            // kill ratio
             'class' => KillRatioColumn::class,
             'killRate' => false,
-            // }}}
           ],
           [
-            // kill rate {{{
+            // kill rate
             'class' => KillRatioColumn::class,
             'killRate' => true,
-            // }}}
           ],
           [
-            // kill or assist {{{
+            // kill or assist
             'label' => Yii::t('app-results', 'Kill or Assist'),
             'attribute' => 'kill_or_assist',
             'headerOptions' => ['class' => 'cell-kill-or-assist'],
             'contentOptions' => ['class' => 'cell-kill-or-assist'],
             'format' => 'integer',
-            // }}}
           ],
           [
-            // specials {{{
+            // specials
             'label' => Yii::t('app-results', 'Specials'),
             'attribute' => 'special',
             'headerOptions' => ['class' => 'cell-specials'],
             'contentOptions' => ['class' => 'cell-specials text-right'],
             'format' => 'integer',
-            // }}}
           ],
           [
-            // specials/min {{{
+            // specials/min
             'label' => Yii::t('app-show-v2', 'S/min'),
             'headerOptions' => ['class' => 'cell-specials-min'],
             'contentOptions' => ['class' => 'cell-specials-min text-right'],
@@ -907,19 +871,17 @@ if ($user->twitter != '') {
                 ? null
                 : ($specials * 60 / $time);
             },
-            // }}}
           ],
           [
-            // inked {{{
+            // inked
             'label' => Yii::t('app-results', 'Inked'),
             'attribute' => 'inked',
             'headerOptions' => ['class' => 'cell-point'],
             'contentOptions' => ['class' => 'cell-point text-right'],
             'format' => 'integer',
-            // }}}
           ],
           [
-            // inked/min {{{
+            // inked/min
             'label' => Yii::t('app-results', 'Inked/min'),
             'headerOptions' => ['class' => 'cell-inked-min'],
             'contentOptions' => ['class' => 'cell-inked-min text-right'],
@@ -931,19 +893,17 @@ if ($user->twitter != '') {
                 ? null
                 : ($inked * 60 / $time);
             },
-            // }}}
           ],
           [
-            // rank in team {{{
+            // rank in team
             'label' => Yii::t('app-battle', 'Rank in Team'),
             'attribute' => 'rank_in_team',
             'headerOptions' => ['class' => 'cell-rank-in-team'],
             'contentOptions' => ['class' => 'cell-rank-in-team'],
             'format' => 'integer',
-            // }}}
           ],
           [
-            // elapsed (mm:ss) {{{
+            // elapsed (mm:ss)
             'label' => Yii::t('app-battle', 'Elapsed'),
             'headerOptions' => ['class' => 'cell-elapsed'],
             'contentOptions' => ['class' => 'cell-elapsed text-right'],
@@ -956,45 +916,40 @@ if ($user->twitter != '') {
                 $value % 60,
               ]);
             },
-            // }}}
           ],
           [
-            // elapsed (sec) {{{
+            // elapsed (sec)
             'label' => Yii::t('app-battle', 'Elapsed'),
             'headerOptions' => ['class' => 'cell-elapsed-sec'],
             'contentOptions' => ['class' => 'cell-elapsed-sec text-right'],
             'format' => 'integer',
             'attribute' => 'elapsedTime',
-            // }}}
           ],
           [
-            // datetime {{{
+            // datetime
             'label' => Yii::t('app', 'Date Time'),
             'attribute' => 'end_at',
             'headerOptions' => ['class' => 'cell-datetime'],
             'contentOptions' => ['class' => 'cell-datetime'],
             'format' => ['htmlDatetime', 'short'],
-            // }}}
           ],
           [
-            // timezone {{{
+            // timezone
             'label' => Yii::t('app-battle', 'TZ'),
             'attribute' => 'end_at',
             'headerOptions' => ['class' => 'cell-datetime-timezone'],
             'contentOptions' => ['class' => 'cell-datetime-timezone'],
             'format' => ['datetime', 'zzz'],
-            // }}}
           ],
           [
-            // reltime {{{
+            // reltime
             'label' => Yii::t('app', 'Relative Time'),
             'attribute' => 'end_at',
             'headerOptions' => ['class' => 'cell-reltime'],
             'contentOptions' => ['class' => 'cell-reltime'],
             'format' => 'htmlRelative',
-            // }}}
           ],
-        ], // }}}
+        ],
       ]) . "\n" ?>
       <div class="text-center">
         <?= ListView::widget([

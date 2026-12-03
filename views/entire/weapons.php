@@ -127,7 +127,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     ],
     'columns' => array_filter([
       [
-        'label' => Yii::t('app', 'Weapon'), // {{{
+        'label' => Yii::t('app', 'Weapon'),
         'headerOptions' => ['data-sort' => 'string'],
         'contentOptions' => static fn (WeaponEntry $w): array => ['data-sort-value' => $w->name],
         'format' => 'raw',
@@ -148,10 +148,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
             ]),
           ],
         ),
-        // }}}
       ],
       [
-        // Players {{{
+        // Players
         'label' => implode(' ', [
           Html::encode(Yii::t('app', 'Players')),
           Html::tag('span', (string)FA::fas('angle-down'), ['class' => 'arrow']),
@@ -173,10 +172,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
             'title' => Yii::$app->formatter->asPercent($w->count / $rule->data->player_count, 2),
           ]);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Kills'), // {{{
+        'label' => Yii::t('app-results', 'Avg Kills'),
         'headerOptions' => ['data-sort' => 'float'],
         'contentOptions' => static fn (WeaponEntry $w): array => [
           'class' => 'text-right',
@@ -184,10 +182,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ],
         'format' => ['decimal', 2],
         'attribute' => 'avg_kill',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Deaths'), // {{{
+        'label' => Yii::t('app-results', 'Avg Deaths'),
         'headerOptions' => ['data-sort' => 'float'],
         'contentOptions' => static fn (WeaponEntry $w): array => [
           'class' => 'text-right',
@@ -195,10 +192,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ],
         'format' => ['decimal', 2],
         'attribute' => 'avg_death',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg KR'), // {{{
+        'label' => Yii::t('app-results', 'Avg KR'),
         'headerOptions' => ['data-sort' => 'float'],
         'contentOptions' => static fn (WeaponEntry $w): array => [
           'class' => 'text-right',
@@ -206,11 +202,10 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ],
         'format' => ['decimal', 2],
         'attribute' => 'kr',
-        // }}}
       ],
       $rule->key === 'nawabari'
         ? [
-          'label' => Yii::t('app-results', 'Avg Inked'), // {{{
+          'label' => Yii::t('app-results', 'Avg Inked'),
           'headerOptions' => ['data-sort' => 'float'],
           'contentOptions' => static fn (WeaponEntry $w): array => [
             'class' => 'text-right',
@@ -218,11 +213,10 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
           ],
           'format' => ['decimal', 1],
           'attribute' => 'avg_inked',
-          // }}}
         ]
         : null,
       [
-        'label' => Yii::t('app-results', 'Win %'), // {{{
+        'label' => Yii::t('app-results', 'Win %'),
         'headerOptions' => ['data-sort' => 'float'],
         'contentOptions' => static fn (WeaponEntry $w): array => [
           'class' => 'text-right',
@@ -230,7 +224,6 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ],
         'format' => ['percent', 2],
         'attribute' => 'wp',
-        // }}}
       ],
     ]),
   ]) . "\n" ?>
@@ -251,13 +244,12 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     ],
     'columns' => [
       [
-        'label' => Yii::t('app', 'Sub Weapon'), // {{{
+        'label' => Yii::t('app', 'Sub Weapon'),
         'headerOptions' => ['data-sort' => 'string'],
         'attribute' => 'name',
-        // }}}
       ],
       [
-        // Players {{{
+        // Players
         'label' => implode(' ', [
           Html::encode(Yii::t('app', 'Players')),
           Html::tag('span', (string)FA::fas('angle-down'), ['class' => 'arrow']),
@@ -279,10 +271,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
             'title' => Yii::$app->formatter->asPercent($w->count / $rule->data->player_count, 2),
           ]);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Kills'), // {{{
+        'label' => Yii::t('app-results', 'Avg Kills'),
         'headerOptions' => ['data-sort' => 'float'],
         'contentOptions' => static fn (GroupStats $w): array => [
           'class' => 'text-right',
@@ -290,10 +281,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ],
         'format' => ['decimal', 2],
         'attribute' => 'avg_kill',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Deaths'), // {{{
+        'label' => Yii::t('app-results', 'Avg Deaths'),
         'headerOptions' => ['data-sort' => 'float'],
         'contentOptions' => static fn (GroupStats $w): array => [
           'class' => 'text-right',
@@ -301,10 +291,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ],
         'format' => ['decimal', 2],
         'attribute' => 'avg_death',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg KR'), // {{{
+        'label' => Yii::t('app-results', 'Avg KR'),
         'headerOptions' => ['data-sort' => 'float'],
         'contentOptions' => static fn (GroupStats $w): array => [
           'class' => 'text-right',
@@ -312,10 +301,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ],
         'format' => ['decimal', 2],
         'attribute' => 'kr',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Win %'), // {{{
+        'label' => Yii::t('app-results', 'Win %'),
         'headerOptions' => ['data-sort' => 'float'],
         'contentOptions' => static fn (GroupStats $w): array => [
           'class' => 'text-right',
@@ -323,10 +311,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ],
         'format' => ['percent', 2],
         'attribute' => 'wp',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-entire', 'Encounter Ratio'), // {{{
+        'label' => Yii::t('app-entire', 'Encounter Ratio'),
         'headerOptions' => ['data-sort' => 'float'],
         'contentOptions' => static fn (GroupStats $w): array => [
           'class' => 'text-right',
@@ -334,7 +321,6 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ],
         'format' => ['percent', 2],
         'attribute' => 'encounter_4',
-        // }}}
       ],
     ],
   ]) . "\n" ?>
@@ -355,13 +341,12 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     ],
     'columns' => [
       [
-        'label' => Yii::t('app', 'Special'), // {{{
+        'label' => Yii::t('app', 'Special'),
         'headerOptions' => ['data-sort' => 'string'],
         'attribute' => 'name',
-        // }}}
       ],
       [
-        // Players {{{
+        // Players
         'label' => implode(' ', [
           Html::encode(Yii::t('app', 'Players')),
           Html::tag('span', (string)FA::fas('angle-down'), ['class' => 'arrow']),
@@ -383,10 +368,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
             'title' => Yii::$app->formatter->asPercent($w->count / $rule->data->player_count, 2),
           ]);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Kills'), // {{{
+        'label' => Yii::t('app-results', 'Avg Kills'),
         'headerOptions' => ['data-sort' => 'float'],
         'contentOptions' => static fn (GroupStats $w): array => [
           'class' => 'text-right',
@@ -394,10 +378,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ],
         'format' => ['decimal', 2],
         'attribute' => 'avg_kill',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Deaths'), // {{{
+        'label' => Yii::t('app-results', 'Avg Deaths'),
         'headerOptions' => ['data-sort' => 'float'],
         'contentOptions' => static fn (GroupStats $w): array => [
           'class' => 'text-right',
@@ -405,10 +388,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ],
         'format' => ['decimal', 2],
         'attribute' => 'avg_death',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg KR'), // {{{
+        'label' => Yii::t('app-results', 'Avg KR'),
         'headerOptions' => ['data-sort' => 'float'],
         'contentOptions' => static fn (GroupStats $w): array => [
           'class' => 'text-right',
@@ -416,10 +398,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ],
         'format' => ['decimal', 2],
         'attribute' => 'kr',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Win %'), // {{{
+        'label' => Yii::t('app-results', 'Win %'),
         'headerOptions' => ['data-sort' => 'float'],
         'contentOptions' => static fn (GroupStats $w): array => [
           'class' => 'text-right',
@@ -427,10 +408,9 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ],
         'format' => ['percent', 2],
         'attribute' => 'wp',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-entire', 'Encounter Ratio'), // {{{
+        'label' => Yii::t('app-entire', 'Encounter Ratio'),
         'headerOptions' => ['data-sort' => 'float'],
         'contentOptions' => static fn (GroupStats $w): array => [
           'class' => 'text-right',
@@ -438,7 +418,6 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         ],
         'format' => ['percent', 2],
         'attribute' => 'encounter_4',
-        // }}}
       ],
     ],
   ]) . "\n" ?>

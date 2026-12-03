@@ -55,7 +55,6 @@ SortableTableAsset::register($this);
     <div class="col-xs-12 col-sm-8 col-lg-9">
 <?php
 $dataColumn = static function (string $label, string $colKey, ?string $longLabel = null): array {
-  // {{{
   if ($longLabel === null) {
     $longLabel = $label;
   }
@@ -100,7 +99,6 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
       ]);
     },
   ];
-  // }}}
 };
 ?>
       <?= GridView::widget([
@@ -120,7 +118,7 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
         ],
         'columns' => [
           [
-            'label' => Yii::t('app', 'Weapon'), // {{{
+            'label' => Yii::t('app', 'Weapon'),
             'headerOptions' => [
               'data-sort' => 'string',
             ],
@@ -139,10 +137,9 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
                 Html::encode($model->weapon_name),
               ]);
             },
-            // }}}
           ],
           [
-            // Sub Weapon {{{
+            // Sub Weapon
             'label' => Html::tag(
               'span',
               Html::encode(Yii::t('app', 'Sub Weapon')),
@@ -160,10 +157,9 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
                 'class' => 'auto-tooltip',
               ]);
             },
-            // }}}
           ],
           [
-            // Special {{{
+            // Special
             'label' => Html::tag(
               'span',
               Html::encode(Yii::t('app', 'Special')),
@@ -181,10 +177,9 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
                 'class' => 'auto-tooltip',
               ]);
             },
-            // }}}
           ],
           [
-            // Battles {{{
+            // Battles
             'header' => implode(' ', [
               Html::encode(Yii::t('app', 'Battles')),
               Html::tag('span', '', ['class' => 'arrow fa fa-angle-down']),
@@ -202,10 +197,9 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
               'screen_name' => $user->screen_name,
               'filter' => array_merge($filter->toQueryParams(''), ['weapon' => $row->weapon_key]),
             ]),
-            // }}}
           ],
           [
-            // Win % {{{
+            // Win %
             'label' => Yii::t('app-results', 'Win %'),
             'headerOptions' => [
               'data-sort' => 'float',
@@ -236,14 +230,13 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
                 'style' => ['margin-bottom' => '0'],
               ],
             ),
-            // }}}
           ],
           $dataColumn('k', 'kill', 'Kills'),
           $dataColumn('d', 'death', 'Deaths'),
           $dataColumn('k+a', 'ka', 'Kill or Assist'),
           $dataColumn('sp', 'sp', 'Specials'),
           [
-            // Kill Ratio {{{
+            // Kill Ratio
             'label' => Yii::t('app', 'Ratio'),
             'headerOptions' => [ 'data-sort' => 'float' ],
             'contentOptions' => static function (WeaponRow $row): array {
@@ -271,7 +264,6 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
               }
               return Yii::$app->formatter->asDecimal($row->kill->avg / $row->death->avg, 2);
             },
-            // }}}
           ],
         ],
       ]) . "\n" ?>

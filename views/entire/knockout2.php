@@ -59,7 +59,7 @@ foreach ($_query->all() as $_map) {
 }
 asort($maps);
 
-// ルール別の合計データを作成する {{{
+// ルール別の合計データを作成する
 $_total = [];
 foreach ($rules as $_key => $_name) {
   $_total[$_key] = [
@@ -76,7 +76,6 @@ foreach ($data as $_map) {
     ];
   }
 }
-// }}}
 
 $this->registerCss(Html::renderCss([
   'table' => [
