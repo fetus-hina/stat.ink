@@ -48,8 +48,8 @@ use const SORT_NUMERIC;
  */
 final class MatchingRange3Action extends Action
 {
-    private const PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
-    private const PARAM_RULE_ID = 'rule';
+    private const string PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
+    private const string PARAM_RULE_ID = 'rule';
 
     public function run(): Response|string
     {

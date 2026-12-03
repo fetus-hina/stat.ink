@@ -20,8 +20,8 @@ use function vsprintf;
 
 final class OgpHelper
 {
-    private const NAME_WITH_SLOGAN = 'stat.ink -- Go Deeper, Have More Fun.';
-    private const DEFAULT_DESCRIPTION = 'stat.ink saves and analyzes your Splatoon results.';
+    private const string NAME_WITH_SLOGAN = 'stat.ink -- Go Deeper, Have More Fun.';
+    private const string DEFAULT_DESCRIPTION = 'stat.ink saves and analyzes your Splatoon results.';
 
     public static function default(
         View $view,

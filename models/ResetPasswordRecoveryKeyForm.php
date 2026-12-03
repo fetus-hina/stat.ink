@@ -27,7 +27,7 @@ use function strtolower;
 
 final class ResetPasswordRecoveryKeyForm extends Model
 {
-    public const RECOVERY_KEY_PATTERN =
+    public const string RECOVERY_KEY_PATTERN =
         '/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\.([A-Za-z0-9_-]{43})$/';
 
     public string|null $screen_name = null;

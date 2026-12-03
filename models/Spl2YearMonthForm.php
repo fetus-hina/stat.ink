@@ -18,7 +18,7 @@ use function substr;
 
 final class Spl2YearMonthForm extends Model
 {
-    private const SPLATOON2_RELEASE_DATE = '2017-07-21';
+    private const string SPLATOON2_RELEASE_DATE = '2017-07-21';
 
     /**
      * @var int|string|null

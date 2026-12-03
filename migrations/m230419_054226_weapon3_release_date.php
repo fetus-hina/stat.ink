@@ -11,7 +11,7 @@ use app\components\db\Migration;
 
 final class m230419_054226_weapon3_release_date extends Migration
 {
-    private const LAUNCH = '2022-01-01T00:00:00+00:00';
+    private const string LAUNCH = '2022-01-01T00:00:00+00:00';
 
     /**
      * @inheritdoc

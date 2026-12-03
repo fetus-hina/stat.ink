@@ -12,18 +12,18 @@ use yii\db\Query;
 
 final class m261125_080413_accept_language_zh_script extends Migration
 {
-    private const CHECK_NAME = 'accept_language_rule_check';
+    private const string CHECK_NAME = 'accept_language_rule_check';
 
-    private const CHECK_PATTERNS_BASE = [
+    private const array CHECK_PATTERNS_BASE = [
         "[[rule]] = '*'",
         "[[rule]] ~ '^[a-z]{1,8}\\*?$'", // "ja" or "ja*"
         "[[rule]] ~ '^[a-z]{1,8}-(?:\\*|[a-z0-9]{1,8})$'", // "ja-*" or "ja-jp"
     ];
 
     // "zh-hant-*", "zh-hant-tw" or "es-latn-419" (language-script-region, max 8+1+4+1+3=17 chars)
-    private const CHECK_PATTERN_SCRIPT = "[[rule]] ~ '^[a-z]{1,8}-[a-z]{4}-(?:\\*|[a-z]{2}|[0-9]{3})$'";
+    private const string CHECK_PATTERN_SCRIPT = "[[rule]] ~ '^[a-z]{1,8}-[a-z]{4}-(?:\\*|[a-z]{2}|[0-9]{3})$'";
 
-    private const RULES = [
+    private const array RULES = [
         'zh-hans' => 'zh-CN',
         'zh-hans-*' => 'zh-CN',
         'zh-hant' => 'zh-TW',

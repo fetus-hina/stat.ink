@@ -27,7 +27,7 @@ use function substr;
 
 final class WebAuthnHelper
 {
-    private const ALLOWED_TRANSPORTS = ['usb', 'nfc', 'ble', 'internal', 'hybrid', 'smart-card'];
+    private const array ALLOWED_TRANSPORTS = ['usb', 'nfc', 'ble', 'internal', 'hybrid', 'smart-card'];
 
     public static function create(): WebAuthn
     {

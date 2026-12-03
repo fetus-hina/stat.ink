@@ -16,7 +16,7 @@ class m220805_002623_map3 extends Migration
 {
     use AutoKey;
 
-    private const S3_LAUNCH = '2022-09-09T00:00:00+09:00';
+    private const string S3_LAUNCH = '2022-09-09T00:00:00+09:00';
 
     /**
      * @inheritdoc

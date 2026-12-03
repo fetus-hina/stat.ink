@@ -39,7 +39,7 @@ use function vsprintf;
 
 final class AuditController extends Controller
 {
-    private const TARGET_DIRECTORY = '@app/data/audit';
+    private const string TARGET_DIRECTORY = '@app/data/audit';
 
     public $defaultAction = 'audit';
 

@@ -19,7 +19,7 @@ class RegisterForm extends Model
     /**
      * Registration without password; the user signs in with the passkey created at the same time
      */
-    public const SCENARIO_PASSKEY = 'passkey';
+    public const string SCENARIO_PASSKEY = 'passkey';
 
     /**
      * @var string|null

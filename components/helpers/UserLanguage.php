@@ -20,8 +20,8 @@ use function trim;
 
 class UserLanguage
 {
-    public const PARAMETER_KEY = '_lang_';
-    public const COOKIE_KEY = 'language';
+    public const string PARAMETER_KEY = '_lang_';
+    public const string COOKIE_KEY = 'language';
 
     public static function guess(bool $getDefault = true): ?Language
     {

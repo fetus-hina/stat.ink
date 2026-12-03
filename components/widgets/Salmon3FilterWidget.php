@@ -30,8 +30,8 @@ use function vsprintf;
 
 final class Salmon3FilterWidget extends Widget
 {
-    public const ACTION_SEARCH = 'search';
-    public const ACTION_SUMMARIZE = 'summarize';
+    public const string ACTION_SEARCH = 'search';
+    public const string ACTION_SUMMARIZE = 'summarize';
 
     public string $id = 'filter-form';
     public string|null $route = null;

@@ -26,7 +26,7 @@ use const SORT_DESC;
 
 final class Season3Helper
 {
-    public const DEFAULT_SEASON_PARAM_NAME = 'season';
+    public const string DEFAULT_SEASON_PARAM_NAME = 'season';
 
     public static function getUrlTargetSeason(
         string $paramName = self::DEFAULT_SEASON_PARAM_NAME,

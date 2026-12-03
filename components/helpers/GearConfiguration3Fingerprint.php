@@ -20,7 +20,7 @@ use function count;
 
 final class GearConfiguration3Fingerprint
 {
-    private const NS_UUID = '7b4f7ada-5b54-11ed-b954-7085c2ac6926';
+    private const string NS_UUID = '7b4f7ada-5b54-11ed-b954-7085c2ac6926';
 
     /**
      * @param null $gear

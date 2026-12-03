@@ -16,8 +16,8 @@ use function array_key_exists;
  */
 final class TranslationKeyChecker
 {
-    public const REASON_MISSING_KEY = 'missing_key';
-    public const REASON_MISSING_CATALOG = 'missing_catalog';
+    public const string REASON_MISSING_KEY = 'missing_key';
+    public const string REASON_MISSING_CATALOG = 'missing_catalog';
 
     /**
      * @template T of array{category: string, message: string}

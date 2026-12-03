@@ -9,7 +9,7 @@ use app\components\i18n\TranslationKeyChecker;
 
 class TranslationKeyCheckerTest extends Unit
 {
-    private const CATALOGS = [
+    private const array CATALOGS = [
         'app' => ['Hello' => 'こんにちは', 'Untranslated' => ''],
         'app-email' => ['Logged in' => 'ログインしました'],
         'app-missing-file' => null,

@@ -26,7 +26,7 @@ use function sqrt;
  */
 final class DiscreteHistogram
 {
-    private const PRECISION = 6;
+    private const int PRECISION = 6;
 
     /**
      * @param array<array{float, int}> $rows list of [value, count]

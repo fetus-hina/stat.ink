@@ -25,7 +25,7 @@ final class MyLatestBattlesAction extends BaseLatestBattlesAction
 {
     use UserFormatter;
 
-    private const BATTLE_LIMIT = 12;
+    private const int BATTLE_LIMIT = 12;
 
     protected function isPrecheckOK(): bool
     {

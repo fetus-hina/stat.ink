@@ -17,7 +17,7 @@ final class MatchingRange3Helper
     /**
      * The first version that uses the MR-based team division for each lobby (lobby key => version tag)
      */
-    public const MIN_VERSIONS = [
+    public const array MIN_VERSIONS = [
         'xmatch' => '11.1.0',
         'bankara_challenge' => '12.0.0',
     ];
@@ -25,5 +25,5 @@ final class MatchingRange3Helper
     /**
      * Battles in X Battle are classified by the uploader's X Power with this threshold
      */
-    public const X_POWER_THRESHOLD = 2000;
+    public const int X_POWER_THRESHOLD = 2000;
 }

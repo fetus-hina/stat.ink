@@ -11,10 +11,10 @@ use app\components\db\Migration;
 
 final class m261125_055836_language_support_level_full extends Migration
 {
-    private const FULL = 1;
-    private const ALMOST = 2;
-    private const PARTIAL = 3;
-    private const FEW = 4;
+    private const int FULL = 1;
+    private const int ALMOST = 2;
+    private const int PARTIAL = 3;
+    private const int FEW = 4;
 
     /**
      * @inheritdoc

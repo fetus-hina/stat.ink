@@ -24,20 +24,20 @@ use function strtotime;
  */
 final class Battle3EntireStatsHelper
 {
-    public const REASON_NOT_AUTOMATED = 'not-automated';
-    public const REASON_INCOMPLETE_DATA = 'incomplete-data';
-    public const REASON_NO_START_TIME = 'no-start-time';
-    public const REASON_FUTURE_START_TIME = 'future-start-time';
-    public const REASON_UPLOADED_TOO_LATE = 'uploaded-too-late';
-    public const REASON_UNKNOWN_EVENT = 'unknown-event';
-    public const REASON_INVALID_PLAYERS = 'invalid-players';
+    public const string REASON_NOT_AUTOMATED = 'not-automated';
+    public const string REASON_INCOMPLETE_DATA = 'incomplete-data';
+    public const string REASON_NO_START_TIME = 'no-start-time';
+    public const string REASON_FUTURE_START_TIME = 'future-start-time';
+    public const string REASON_UPLOADED_TOO_LATE = 'uploaded-too-late';
+    public const string REASON_UNKNOWN_EVENT = 'unknown-event';
+    public const string REASON_INVALID_PLAYERS = 'invalid-players';
 
     /**
      * 以前の最大許容遅延時間 (秒)
      */
-    private const LEGACY_MAX_DELAY = 86400;
+    private const int LEGACY_MAX_DELAY = 86400;
 
-    private const PAIR_CUP_EVENT_ID = 'TGVhZ3VlTWF0Y2hFdmVudC1QYWlyQ3Vw';
+    private const string PAIR_CUP_EVENT_ID = 'TGVhZ3VlTWF0Y2hFdmVudC1QYWlyQ3Vw';
 
     /**
      * @return list<string>

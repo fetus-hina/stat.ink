@@ -30,9 +30,9 @@ final class UserStatsJob extends BaseObject implements RetryableJobInterface
 {
     use JobPriority;
 
-    private const TTR_SEC = 300;
-    private const MAX_ATTEMPTS = 5;
-    private const LOCK_TIMEOUT_SEC = 60;
+    private const int TTR_SEC = 300;
+    private const int MAX_ATTEMPTS = 5;
+    private const int LOCK_TIMEOUT_SEC = 60;
 
     public int|string|null $user = null;
     public ?int $version = null;

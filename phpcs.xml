@@ -53,6 +53,9 @@
     <exclude name="Squiz.NamingConventions.ValidVariableName"/><!-- like $screen_name -->
   </rule>
 
+  <!-- Typed class constants (#2124) -->
+  <rule ref="SlevomatCodingStandard.TypeHints.ClassConstantTypeHint"/>
+
   <!-- Closures: static fn > static function > fn > function (#2113) -->
   <rule ref="SlevomatCodingStandard.Functions.StaticClosure"/>
   <rule ref="SlevomatCodingStandard.Functions.RequireArrowFunction"/>

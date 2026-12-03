@@ -20,7 +20,7 @@ use yii\db\Transaction;
 
 class LatestBattlesAction extends BaseLatestBattlesAction
 {
-    private const BATTLE_LIMIT = 100;
+    private const int BATTLE_LIMIT = 100;
 
     /**
      * @return array<Battle|Battle2|Battle3|Salmon2|Salmon3>

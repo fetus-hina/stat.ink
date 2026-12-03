@@ -18,8 +18,8 @@ use function is_array;
 
 class RegisterAction extends BaseAction
 {
-    public const METHOD_PASSKEY = 'passkey';
-    public const METHOD_PASSWORD = 'password';
+    public const string METHOD_PASSKEY = 'passkey';
+    public const string METHOD_PASSWORD = 'password';
 
     #[Override]
     public function run(): string|Response

@@ -20,12 +20,12 @@ use function is_int;
  */
 final class PasskeyReauth
 {
-    public const SESSION_KEY_STATE = 'passkey.reauth.state';
+    public const string SESSION_KEY_STATE = 'passkey.reauth.state';
 
     /**
      * Seconds the re-authentication stays valid
      */
-    public const TTL = 300;
+    public const int TTL = 300;
 
     /**
      * @return array{user_id: int, at: int}

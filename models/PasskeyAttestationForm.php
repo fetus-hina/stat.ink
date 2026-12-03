@@ -33,10 +33,10 @@ final class PasskeyAttestationForm extends Model
     // Rough upper bounds for the base64url-encoded payload:
     //   - clientDataJSON is a tiny JSON object (a few hundred bytes)
     //   - attestationObject depends on the attestation format; even packed/tpm rarely exceeds a few KB
-    private const MAX_CLIENT_DATA_LEN = 4096;
-    private const MAX_ATTESTATION_OBJECT_LEN = 16384;
+    private const int MAX_CLIENT_DATA_LEN = 4096;
+    private const int MAX_ATTESTATION_OBJECT_LEN = 16384;
 
-    private const BASE64URL_PATTERN = '/\A[A-Za-z0-9_-]+\z/';
+    private const string BASE64URL_PATTERN = '/\A[A-Za-z0-9_-]+\z/';
 
     public string $client_data_json = '';
     public string $attestation_object = '';

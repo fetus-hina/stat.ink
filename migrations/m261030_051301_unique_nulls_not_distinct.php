@@ -11,7 +11,7 @@ use app\components\db\Migration;
 
 final class m261030_051301_unique_nulls_not_distinct extends Migration
 {
-    private const TARGETS = [
+    private const array TARGETS = [
         // map_id と big_map_id はどちらか一方が必ず NULL (CHECK 制約) なので、
         // NULLS DISTINCT のままでは一意性が全く担保されていなかった
         'stat_salmon3_map_king' => [

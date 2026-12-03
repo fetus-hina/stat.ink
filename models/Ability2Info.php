@@ -34,9 +34,9 @@ use function vsprintf;
  */
 class Ability2Info extends Model
 {
-    private const WEIGHT_LIGHT = 0;
-    private const WEIGHT_MEDIUM = 1;
-    private const WEIGHT_HEAVY = 2;
+    private const int WEIGHT_LIGHT = 0;
+    private const int WEIGHT_MEDIUM = 1;
+    private const int WEIGHT_HEAVY = 2;
 
     /** @var Weapon2|null */
     public $weapon;

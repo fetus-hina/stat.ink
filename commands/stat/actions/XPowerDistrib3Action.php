@@ -31,7 +31,7 @@ use const STDERR;
 
 final class XPowerDistrib3Action extends Action
 {
-    private const TMP_USER_XPOWER_TABLE_NAME = '{{tmp_user_xpower}}';
+    private const string TMP_USER_XPOWER_TABLE_NAME = '{{tmp_user_xpower}}';
 
     public function run(): int
     {

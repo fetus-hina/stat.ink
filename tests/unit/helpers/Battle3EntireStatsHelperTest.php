@@ -11,8 +11,8 @@ use function array_merge;
 
 final class Battle3EntireStatsHelperTest extends Unit
 {
-    private const START_AT = 1_700_000_000;
-    private const PAIR_CUP = 'TGVhZ3VlTWF0Y2hFdmVudC1QYWlyQ3Vw';
+    private const int START_AT = 1_700_000_000;
+    private const string PAIR_CUP = 'TGVhZ3VlTWF0Y2hFdmVudC1QYWlyQ3Vw';
 
     /**
      * @dataProvider provideCases

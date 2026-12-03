@@ -21,7 +21,7 @@ final class SalmonExportJson3Job extends BaseObject implements RetryableJobInter
 {
     use JobPriority;
 
-    private const LOCK_TIMEOUT_SEC = 180;
+    private const int LOCK_TIMEOUT_SEC = 180;
 
     public int $user;
 

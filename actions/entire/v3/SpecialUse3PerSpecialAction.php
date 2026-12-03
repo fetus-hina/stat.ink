@@ -31,7 +31,7 @@ use const SORT_ASC;
 
 final class SpecialUse3PerSpecialAction extends Action
 {
-    private const PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
+    private const string PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
 
     public function run(string $special): Response|string
     {

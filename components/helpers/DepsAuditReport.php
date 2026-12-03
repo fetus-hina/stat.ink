@@ -48,7 +48,7 @@ use const PHP_URL_PATH;
  */
 final class DepsAuditReport
 {
-    private const SEVERITY_RANK = [
+    private const array SEVERITY_RANK = [
         'critical' => 4,
         'high' => 3,
         'moderate' => 2,

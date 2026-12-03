@@ -42,7 +42,7 @@ use const STDERR;
 
 final class EqualsInFilenameAction extends Action
 {
-    private const TARGETS = [
+    private const array TARGETS = [
         [
             'label' => 'battle_image',
             'modelClass' => BattleImage::class,

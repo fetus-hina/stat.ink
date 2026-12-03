@@ -32,7 +32,7 @@ use const SORT_ASC;
 
 final class Knockout3Action extends Action
 {
-    private const PARAM_SEASON_ID = 'season';
+    private const string PARAM_SEASON_ID = 'season';
 
     public function run(): Response|string
     {
