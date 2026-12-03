@@ -30,6 +30,8 @@
     <exclude name="SlevomatCodingStandard.Commenting.InlineDocCommentDeclaration"/>
     <exclude name="PSR1.Files.SideEffects"/>
     <exclude name="Squiz.Functions.GlobalFunction"/>
+    <!-- "<?php ActiveForm::end(); echo "\n"; ?>": "?>" eats the line break after it -->
+    <exclude name="Generic.Formatting.DisallowMultipleStatements"/>
 
     <!-- strict_types changes the behavior of the calls in the file -->
     <exclude name="SlevomatCodingStandard.TypeHints.DeclareStrictTypes"/>

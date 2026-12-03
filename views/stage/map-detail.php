@@ -96,8 +96,7 @@ $this->registerCss(
       .prop('disabled',!1)
   })
 })(jQuery);
-JS,
-) ?>
+JS) ?>
   </p>
 
   <div class="row">

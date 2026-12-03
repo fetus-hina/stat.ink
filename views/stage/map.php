@@ -78,8 +78,7 @@ $hasTrend = false;
      .prop('disabled',!1)
   })
 })(jQuery);
-JS,
-) ?>
+JS) ?>
   </p>
 
   <p>
@@ -109,8 +108,7 @@ JS,
 .trends ul{list-style-type:none;display:block;overflow:hidden;margin:0;padding:0}
 .trends ul li{display:inline-block;width:20%;margin:0;padding:0}
 .trends img{width:100%;height:auto}
-CSS,
-) ?>
+CSS) ?>
 <?php $hasTrend = true ?>
       <h3><?= Html::Encode(Yii::t('app', 'Trends')) ?></h3>
       <div class="trends">

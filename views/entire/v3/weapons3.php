@@ -112,10 +112,13 @@ $this->render('weapons3/charts/includes/chart-runner', []);
   </div>
 <?php } ?>
 <?php
-  if ($disableCache || $this->beginCache(__FILE__, [
-    'duration' => 48 * 3600,
-    'variations' => $cacheVariations,
-  ])) {
+  if (
+    $disableCache ||
+    $this->beginCache(__FILE__, [
+      'duration' => 48 * 3600,
+      'variations' => $cacheVariations,
+    ])
+  ) {
     echo implode('', [
       $this->render('weapons3/summary', compact('data', 'rule')),
       $this->render('weapons3/table', compact('data')),

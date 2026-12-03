@@ -216,5 +216,4 @@ $this->registerJs(<<<'EoJS'
     $(window).resize();
   });
 })(jQuery);
-EoJS,
-);
+EoJS);

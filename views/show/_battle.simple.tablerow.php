@@ -24,20 +24,18 @@ SimpleBattleListAsset::register($this);
 $f = Yii::$app->formatter;
 ?>
 <?= Html::beginTag('li', [
-    'class' => 'simple-battle-row',
-    'data' => [
-      'period' => $model->period,
-    ],
+  'class' => 'simple-battle-row',
+  'data' => [
+    'period' => $model->period,
   ],
-) . "\n" ?>
+]) . "\n" ?>
   <?= Html::beginTag('a', [
-      'href' => Url::to([
-        'show/battle',
-          'screen_name' => $model->user->screen_name,
-          'battle' => $model->id,
-      ]),
-    ],
-  ) . "\n" ?>
+    'href' => Url::to([
+      'show/battle',
+      'screen_name' => $model->user->screen_name,
+      'battle' => $model->id,
+    ]),
+  ]) . "\n" ?>
     <div class="simple-battle-row-impl">
       <div class="simple-battle-row-impl-main">
 <?php if ($model->is_win === null) { ?>

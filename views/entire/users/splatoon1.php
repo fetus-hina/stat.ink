@@ -50,7 +50,8 @@ use yii\web\View;
       Html::encode(mb_strimwidth($name, 0, 20, '…', 'UTF-8')),
       ['entire/agent', 'b32name' => Base32::encodeUnpadded($name)],
     ),
-    $agentNames)) . "\n" ?>
+    $agentNames,
+  )) . "\n" ?>
 </p>
 <?php } ?>
 <h2>

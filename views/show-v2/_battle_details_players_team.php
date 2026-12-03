@@ -315,7 +315,8 @@ foreach ($players as $i => $player) {
       )), ['class' => ['col-kd', 'text-center']]),
       !$hasKD
         ? ''
-        : Html::tag('td',
+        : Html::tag(
+          'td',
           implode(Html::tag('br'), [
             Html::encode($player->getFormattedKillRatio() ?? ''),
             Html::tag(

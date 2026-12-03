@@ -144,10 +144,13 @@ echo $this->render('weapon3/chart-runner');
     </p>
   </div>
 <?php
-  if ($disableCache || $this->beginCache(__FILE__, [
-    'duration' => 48 * 3600,
-    'variations' => $cacheVariations,
-  ])) {
+  if (
+    $disableCache ||
+    $this->beginCache(__FILE__, [
+      'duration' => 48 * 3600,
+      'variations' => $cacheVariations,
+    ])
+  ) {
     echo Html::tag(
       'div',
       implode('', [

@@ -70,7 +70,8 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         <tr>
           <?= Html::tag('td', Html::encode($_gear['brand']), ['data-sort-value' => $_gear['brand']]) . "\n" ?>
           <?= Html::tag('td', Html::encode($_gear['ability']), ['data-sort-value' => $_gear['ability']]) . "\n" ?>
-          <?= Html::tag('td',
+          <?= Html::tag(
+            'td',
             Html::tag('code', Html::encode($_gear['key'])),
             ['data-sort-value' => $_gear['key']],
           ) . "\n" ?>

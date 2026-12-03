@@ -141,5 +141,4 @@ $this->title = implode(' | ', [
 th{width:15em}
 @media(max-width:30em){th{width:auto}}
 .image-container{margin-bottom:15px}
-CSS,
-) ?>
+CSS) ?>

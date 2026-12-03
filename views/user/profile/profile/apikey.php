@@ -62,6 +62,5 @@ $this->registerJs(<<<'JS'
     $(this).select();
   });
 })(jQuery);
-JS,
-);
+JS);
 ?>

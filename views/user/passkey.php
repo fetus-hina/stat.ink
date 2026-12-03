@@ -83,7 +83,7 @@ $transportsOf = static function (UserPasskey $p): array {
       )) . "\n" ?>
     </p>
   <?php endif ?>
-  <?php if (empty($passkeys)) : ?>
+  <?php if ($passkeys === []) : ?>
     <p class="text-muted">
       <?= Html::encode(Yii::t('app-passkey', 'No passkeys registered yet.')) . "\n" ?>
     </p>

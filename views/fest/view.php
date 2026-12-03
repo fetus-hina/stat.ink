@@ -131,5 +131,4 @@ $this->registerJs(<<<'JS'
     }
   });
 })(jQuery, window.fest);
-JS,
-);
+JS);

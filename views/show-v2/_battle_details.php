@@ -256,11 +256,12 @@ use yii\widgets\DetailView;
       'attribute' => 'clout', // {{{
       'format' => 'raw',
       'value' => static function (Battle2 $model): ?string {
-        if ($model->clout === null &&
-            $model->total_clout === null &&
-            $model->total_clout_after === null
+        if (
+          $model->clout === null &&
+          $model->total_clout === null &&
+          $model->total_clout_after === null
         ) {
-            return null;
+          return null;
         }
 
         $synergy = '';

@@ -15,7 +15,7 @@ use yii\helpers\StringHelper;
  * The following variables are available in this view:
  *
  * @var string $className the new migration class name without namespace
- * @var string $namespace the new migration class namespace
+ * @var string|null $namespace the new migration class namespace
  * @var string[]|null $traits
  * @var bool $inTransaction
  * @var string|null $upCode
@@ -63,7 +63,7 @@ echo " */\n";
 echo "\n";
 echo "declare(strict_types=1);\n";
 
-if (!empty($namespace)) {
+if ($namespace !== null && $namespace !== '') {
     echo "\n";
     echo "namespace {$namespace};\n";
 }

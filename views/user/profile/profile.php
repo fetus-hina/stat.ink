@@ -282,8 +282,7 @@ tbody th{width:10em}
 .profile-icon-container{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline}
 .profile-icon{align-self:center;display:inline-block;border:1px solid #ccc;border-radius:4px;background-color:#fff;margin-right:1ex;line-height:1px}
 .profile-icon-text{margin-right:1ex}
-CSS,
-);
+CSS);
 $this->registerJs(<<<'JS'
 (function($){
   "use strict";
@@ -292,6 +291,5 @@ $this->registerJs(<<<'JS'
     $('#apikey').show();
   });
 })(jQuery);
-JS,
-);
+JS);
 ?>

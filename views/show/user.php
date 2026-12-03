@@ -87,10 +87,11 @@ $f = Yii::$app->formatter;
   <h1><?= Html::encode($title) ?></h1>
   
 <?php
-if ($battle &&
-    $battle->agent &&
-    $battle->agent->isIkaLog &&
-    $battle->agent->getIsOldIkalogAsAtTheTime($battle->at)
+if (
+  $battle &&
+  $battle->agent &&
+  $battle->agent->isIkaLog &&
+  $battle->agent->getIsOldIkalogAsAtTheTime($battle->at)
 ) { ?>
 <?php $this->registerCss('.old-ikalog{font-weight:bold;color:#f00}') ?>
   <p class="old-ikalog">

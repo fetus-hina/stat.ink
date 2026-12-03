@@ -94,7 +94,8 @@ $total = array_sum(array_map(static fn (DeathCount $row): int => $row->count, $l
             <tr>
               <td><?= Html::encode(Yii::t('app', 'There are no data.')) ?></td>
             </tr>
-<?php } else foreach ($list as $i => $row) { ?>
+<?php } else { ?>
+<?php foreach ($list as $i => $row) { ?>
             <?= Html::beginTag('tr', [
               'class' => 'cause-of-death',
               'data' => [
@@ -120,6 +121,7 @@ $total = array_sum(array_map(static fn (DeathCount $row): int => $row->count, $l
                 $total > 0 ? Yii::$app->formatter->asPercent($row->count / $total, 3) : '',
               ) ?></td>
             </tr>
+<?php } ?>
 <?php } ?>
           </tbody>
         </table>

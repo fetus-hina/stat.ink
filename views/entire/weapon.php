@@ -87,21 +87,19 @@ jQuery('#change-weapon').change(function(){
     return encodeURIComponent($select.val());
   });
 });
-EOF,
-); ?>
+EOF); ?>
 
   <nav>
 <?php InlineListAsset::register($this) ?>
     <ul class="inline-list"><?= implode('', array_map(
-      static fn (Rule $_rule): string => Html::tag('li', $_rule->key === $rule->key
-        ? Html::encode($_rule->name)
-        : Html::a(
-          Html::encode($_rule->name),
-          ['entire/weapon',
-              'weapon' => $weapon->key,
-              'rule' => $_rule->key,
-          ],
-        ),
+      static fn (Rule $_rule): string => Html::tag(
+        'li',
+        $_rule->key === $rule->key
+          ? Html::encode($_rule->name)
+          : Html::a(
+            Html::encode($_rule->name),
+            ['entire/weapon', 'weapon' => $weapon->key, 'rule' => $_rule->key],
+          ),
       ),
       $rules,
     )) ?></ul>

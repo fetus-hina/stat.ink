@@ -31,9 +31,11 @@ if (!$maps) {
   return;
 }
 
-usort($maps, static fn ($a, $b) => $b['wins'] / $b['battles'] <=> $a['wins'] / $a['battles']
-  ?: $b['battles'] <=> $a['battles']
-  ?: strcmp($a['name'], $b['name']),
+usort(
+  $maps,
+  static fn ($a, $b) => $b['wins'] / $b['battles'] <=> $a['wins'] / $a['battles']
+    ?: $b['battles'] <=> $a['battles']
+    ?: strcmp($a['name'], $b['name']),
 );
 
 ?>

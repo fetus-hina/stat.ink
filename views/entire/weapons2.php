@@ -184,7 +184,8 @@ EntireWeaponsAsset::register($this);
         ],
       ) . "\n" ?>
   <?php ActiveForm::end(); echo "\n"; ?>
-<?php foreach ($entire as $rule) if ($rule->data->player_count > 0) { ?>
+<?php foreach ($entire as $rule) { ?>
+<?php if ($rule->data->player_count > 0) { ?>
   <?= Html::tag(
     'h4',
     implode(' ', [
@@ -1104,5 +1105,6 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
     ],
     // }}}
   ]) . "\n" ?>
+<?php } ?>
 <?php } ?>
 </div>

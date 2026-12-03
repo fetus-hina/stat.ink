@@ -71,7 +71,7 @@ $canCreate = $activeCount < RecoveryKeyCreateAction::KEY_LIMIT;
   <?php endif ?>
 
   <h2><?= Html::encode(Yii::t('app-recovery-key', 'Active Recovery Keys')) ?></h2>
-  <?php if (empty($recoveryKeys)) : ?>
+  <?php if ($recoveryKeys === []) : ?>
     <p class="text-muted">
       <?= Html::encode(Yii::t('app-recovery-key', 'No active recovery keys.')) . "\n" ?>
     </p>

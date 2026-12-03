@@ -74,8 +74,7 @@ $this->title = implode(' | ', [
     updateBlackOutHint($(this).val(),'#blackout-info')
   }).change();
 })(jQuery);
-JS,
-); ?>
+JS); ?>
       </div>
     </div>
 
@@ -107,8 +106,7 @@ JS,
     updateBlackOutHint($(this).val(),'#blackout-info2')
   }).change();
 })(jQuery);
-JS,
-) ?>
+JS) ?>
       </div>
     </div>
 
