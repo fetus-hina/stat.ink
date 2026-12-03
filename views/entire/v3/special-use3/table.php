@@ -29,8 +29,6 @@ use yii\web\View;
 
 TableResponsiveForceAsset::register($this);
 
-$fmt = Yii::$app->formatter;
-
 ?>
 <div class="mb-3">
   <?= $this->render('../includes/rule-header', [

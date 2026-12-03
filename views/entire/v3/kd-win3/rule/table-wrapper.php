@@ -40,8 +40,6 @@ if ($rule->key === 'nawabari') {
 RatioAsset::register($this);
 TableResponsiveForceAsset::register($this);
 
-$fmt = Yii::$app->formatter;
-
 $width = 100.0 / (20 + 1);
 
 $this->registerCss(

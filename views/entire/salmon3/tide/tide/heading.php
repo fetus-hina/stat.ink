@@ -38,7 +38,6 @@ if ($map) {
     ],
   );
 } elseif ($bigMap) {
-  $am = Yii::$app->assetManager;
   echo Html::tag(
     'h3',
     implode(' ', [

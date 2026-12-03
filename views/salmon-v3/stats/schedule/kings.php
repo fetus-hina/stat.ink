@@ -34,12 +34,6 @@ if (!$kingStats) {
 
 $fmt = Yii::$app->formatter;
 
-$renderScale = static fn (string $icon, int $number): string => Html::tag(
-  'span',
-  sprintf('%s %s', $icon, $fmt->asInteger($number)),
-  ['class' => 'nobr mr-3'],
-);
-
 ?>
 <h3><?= Html::encode(Yii::t('app-salmon3', 'King Salmonids')) ?></h3>
 <div class="table-responsive">

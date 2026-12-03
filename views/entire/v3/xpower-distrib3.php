@@ -41,8 +41,6 @@ $abstracts = ArrayHelper::map(
   static fn (StatXPowerDistribAbstract3 $v): StatXPowerDistribAbstract3 => $v,
 );
 
-$fmt = Yii::$app->formatter;
-
 ?>
 <div class="container">
   <h1>

@@ -18,8 +18,6 @@ use yii\web\View;
  * @var View $this
  */
 
-$am = Yii::$app->assetManager;
-
 echo Html::tag(
   'h3',
   implode(' ', [

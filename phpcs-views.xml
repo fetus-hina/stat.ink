@@ -45,9 +45,6 @@
     <exclude name="SlevomatCodingStandard.TypeHints.ReturnTypeHint"/>
     <exclude name="SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable"/>
     <exclude name="Squiz.NamingConventions.ValidVariableName"/>
-
-    <!-- TODO: the unused keys of foreach and so on, which phpcbf does not fix -->
-    <exclude name="SlevomatCodingStandard.Variables.UnusedVariable"/>
   </rule>
 
   <!--

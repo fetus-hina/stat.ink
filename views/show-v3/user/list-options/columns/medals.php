@@ -43,8 +43,6 @@ return [
       return null;
     }
 
-    $am = Yii::$app->assetManager;
-
     $items = [];
     foreach ($medals as $medal) {
       $canonical = $medal->canonical;

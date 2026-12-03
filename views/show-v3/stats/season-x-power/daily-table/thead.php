@@ -30,7 +30,7 @@ use yii\web\View;
 <?php } ?>
   </tr>
   <tr>
-<?php foreach ($rules as $rule) { ?>
+<?php for ($i = count($rules); $i > 0; --$i) { ?>
     <th class="text-center"><?= Icon::number() ?></th>
     <th class="text-center"><?= Icon::lowerBound() ?></th>
     <th class="text-center"><?= Icon::upperBound() ?></th>

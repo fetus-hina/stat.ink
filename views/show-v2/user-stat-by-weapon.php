@@ -76,10 +76,6 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
         return '';
       }
 
-      $f = static fn (?float $value, int $dec): string => $value === null
-        ? '?'
-        : Yii::$app->formatter->asDecimal($value, $dec);
-
       return BattleSummaryItemWidget::widget([
         'battles' => $stats->count,
         'total' => $stats->sum,

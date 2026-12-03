@@ -117,7 +117,7 @@ TableResponsiveForceAsset::register($this);
                 ],
               ],
             ) ?></th>
-<?php foreach ($ruleNames as $ruleKey => $ruleName) { ?>
+<?php foreach (array_keys($ruleNames) as $ruleKey) { ?>
             <td class="detail-data"><?= UserDetailedStatsCell::widget([
               'rule' => $ruleKey,
               'data' => $data[$mapKey][$ruleKey],

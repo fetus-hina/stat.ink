@@ -29,8 +29,6 @@ use yii\web\View;
 
 TableResponsiveForceAsset::register($this);
 
-$fmt = Yii::$app->formatter;
-
 /**
  * @var array<int, array<int, StatSpecialUse3>> $data2
  */
@@ -90,7 +88,7 @@ $total2 = ArrayHelper::index($total, 'special_id');
                 'maxAvgUses' => $maxAvgUses,
               ]),
             ) . "\n" ?>
-<?php foreach ($rules as $rId => $rule) { ?>
+<?php foreach (array_keys($rules) as $rId) { ?>
             <?= Html::tag(
               'td',
               $this->render('avg-uses', [

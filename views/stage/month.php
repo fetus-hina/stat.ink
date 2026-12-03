@@ -24,7 +24,6 @@ use yii\web\View;
 
 $formatter = Yii::$app->formatter;
 
-$date = $month->format('Y-m');
 $title = sprintf(
   '%s - %s',
   Yii::t('app', 'Stages'),

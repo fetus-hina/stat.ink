@@ -96,7 +96,7 @@ $ruleTotal = static function (string $ruleKey) use ($data): ?array {
       <tbody>
         <tr>
           <th><?= $this->render('knockout/legends') ?></th>
-<?php foreach ($rules as $ruleKey => $ruleName) { ?>
+<?php foreach (array_keys($rules) as $ruleKey) { ?>
           <td><?php
             if ($json = $ruleTotal($ruleKey)) {
               echo Html::tag('div', '', [
@@ -116,7 +116,7 @@ $ruleTotal = static function (string $ruleKey) use ($data): ?array {
             echo Html::encode($map->name) . '<br>';
             echo Spl1Stage::img('daytime', $map->key, ['class' => 'map-image']);
           ?></th>
-<?php foreach ($rules as $ruleKey => $ruleName) { ?>
+<?php foreach (array_keys($rules) as $ruleKey) { ?>
           <td><?php
             $tmp = $_->rules[$ruleKey] ?? null;
             if ($tmp && $tmp->battles > 0) {

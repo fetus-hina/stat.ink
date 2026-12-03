@@ -105,7 +105,6 @@ $this->registerCss(implode('', [
   '.image-container{margin-bottom:15px}',
 ]));
 
-$specials = Special::find()->asArray()->all();
 ?>
 <div itemscope itemtype="http://schema.org/BlogPosting" class="container">
   <span itemscope itemtype="http://schema.org/BreadcrumbList">

@@ -43,7 +43,7 @@ TableResponsiveForceAsset::register($this);
         <td>
           <?= ($medal->gold ? Icon::s3GoldMedal() : Icon::s3SilverMedal()) . "\n" ?>
         </td>
-<?php foreach ($langs as $i => $lang) { ?>
+<?php foreach ($langs as $lang) { ?>
         <?= Html::tag(
           'td',
           ApiInfoName::widget([

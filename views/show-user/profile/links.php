@@ -18,7 +18,7 @@ use yii\web\View;
  * @var User $user
  */
 
-$asset = AppLinkAsset::register($this);
+AppLinkAsset::register($this);
 
 $css = [
   '#person-box ul, #person-box li' => [

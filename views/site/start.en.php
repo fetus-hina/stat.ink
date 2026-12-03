@@ -25,6 +25,7 @@ $title = implode(' | ', [
     Yii::$app->name,
     Yii::t('app-site', 'Getting Started'),
 ]);
+$this->title = $title;
 TypeHelper::instanceOf($this->context, Controller::class)->layout = 'main';
 
 $aboutAsset = AboutAsset::register($this);

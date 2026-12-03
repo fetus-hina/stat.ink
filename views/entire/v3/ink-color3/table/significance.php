@@ -26,7 +26,6 @@ return [
   ],
   'label' => Yii::t('app-entire', 'Significant?'),
   'value' => static function (StatInkColor3 $model): string {
-    $f = Yii::$app->formatter;
     $battles = $model->battles;
     if ($battles < 1) {
       return '';

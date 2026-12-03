@@ -24,7 +24,7 @@ use yii\web\View;
  */
 
 UserMiniinfoAsset::register($this);
-$icons = AppLinkAsset::register($this);
+AppLinkAsset::register($this);
 
 $stat = $user->userStat;
 

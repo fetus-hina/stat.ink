@@ -18,8 +18,6 @@ use yii\web\View;
 
 FlexboxAsset::register($this);
 
-$am = Yii::$app->assetManager;
-
 echo Html::tag(
   'div',
   implode('', [
