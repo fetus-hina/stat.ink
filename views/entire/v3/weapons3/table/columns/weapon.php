@@ -16,24 +16,24 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
 $getParams = Yii::$app->request->get();
-$weaponUrl = fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
+$weaponUrl = static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
   'entire/weapon3',
   'lobby' => ArrayHelper::getValue($getParams, 'lobby'),
   'rule' => ArrayHelper::getValue($getParams, 'rule'),
-  'season' =>ArrayHelper::getValue($getParams, 'season'),
+  'season' => ArrayHelper::getValue($getParams, 'season'),
   'version' => ArrayHelper::getValue($getParams, 'version'),
   'weapon' => ArrayHelper::getValue($model, 'weapon.key'),
 ];
 
 return [
-  'contentOptions' => fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
+  'contentOptions' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
     'data-sort-value' => Yii::t('app-weapon3', $model->weapon->name),
   ],
   'filter' => Html::encode(Yii::t('app-entire', 'Correlation with Win %')),
   'format' => 'raw',
   'headerOptions' => ['data-sort' => 'string'],
   'label' => Yii::t('app', 'Weapon'),
-  'value' => fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string => Html::a(
+  'value' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string => Html::a(
     WeaponName::widget([
       'model' => $model->weapon,
       'showName' => true,

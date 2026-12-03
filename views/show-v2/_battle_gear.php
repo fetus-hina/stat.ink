@@ -40,26 +40,22 @@ $gears = [
       <tr>
         <th scope="row"><?= Html::encode(Yii::t('app-battle', 'Gear')) ?></th>
         <?= implode('', array_map(
-          function (?GearConfiguration2 $gear): string {
-            return Html::tag('td', Html::encode(Yii::t('app-gear2', $gear->gear->name ?? '?')));
-          },
-          $gears
+          static fn (?GearConfiguration2 $gear): string => Html::tag('td', Html::encode(Yii::t('app-gear2', $gear->gear->name ?? '?'))),
+          $gears,
         )) . "\n" ?>
       </tr>
 <?php } ?>
       <tr>
         <th scope="row"><?= Html::encode(Yii::t('app', 'Primary Ability')) ?></th>
         <?= implode('', array_map(
-          function (?GearConfiguration2 $gear): string {
-            return Html::tag(
-              'td',
-              $this->render('_battle_gear_ability', [
-                'ability' => $gear->primaryAbility ?? null,
-                'lockedIfNull' => false,
-              ])
-            );
-          },
-          $gears
+          fn (?GearConfiguration2 $gear): string => Html::tag(
+            'td',
+            $this->render('_battle_gear_ability', [
+              'ability' => $gear->primaryAbility ?? null,
+              'lockedIfNull' => false,
+            ]),
+          ),
+          $gears,
         )) . "\n" ?>
       </tr>
       <tr>
@@ -67,22 +63,18 @@ $gears = [
           <?= Html::encode(Yii::t('app-battle', 'Secondary Abilities')) . "\n" ?>
         </th>
         <?= implode('', array_map(
-          function (?GearConfiguration2 $gear): string {
-            return Html::tag(
-              'td',
-              implode(' ', array_map(
-                function (int $i) use ($gear): string {
-                  return (string)$this->render('_battle_gear_ability', [
-                    'ability' => $gear->secondaries[$i]->ability ?? null,
-                    'lockedIfNull' => count($gear->secondaries ?? []) >= $i,
-                  ]);
-                },
-                range(0, 2)
-              )),
-              ['class' => 'sub-ability']
-            );
-          },
-          $gears
+          fn (?GearConfiguration2 $gear): string => Html::tag(
+            'td',
+            implode(' ', array_map(
+              fn (int $i): string => (string)$this->render('_battle_gear_ability', [
+                'ability' => $gear->secondaries[$i]->ability ?? null,
+                'lockedIfNull' => count($gear->secondaries ?? []) >= $i,
+              ]),
+              range(0, 2),
+            )),
+            ['class' => 'sub-ability'],
+          ),
+          $gears,
         )) . "\n" ?>
       </tr>
     </tbody>

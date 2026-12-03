@@ -9,13 +9,12 @@ declare(strict_types=1);
 
 use app\components\widgets\Icon;
 use app\models\Salmon3;
-use yii\bootstrap\Progress;
 use yii\helpers\Html;
 
 return [
   'label' => Yii::t('app-salmon3', 'Salmometer'),
   'format' => 'raw',
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     if (
         $model->is_eggstra_work ||
         $model->is_private ||

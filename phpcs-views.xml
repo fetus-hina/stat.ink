@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ruleset name="stat.ink views">
+  <description>The coding standard of the view templates, which phpcs.xml excludes</description>
+
+  <ini name="memory_limit" value="-1"/>
+  <config name="php_version" value="80500"/>
+  <arg name="extensions" value="php"/>
+  <arg value="p"/><!-- progress -->
+  <arg value="s"/><!-- show sniff -->
+
+  <file>views/</file>
+
+  <rule ref="JP3CKI">
+    <!--
+      Indentation (2 spaces in the views): the spaces before "<?php" and "<?=" are inline HTML for
+      the tokenizer, so these sniffs measure the indentation from the column 0 instead of the
+      indentation of the template, and their fixes break it
+    -->
+    <exclude name="Generic.WhiteSpace.ScopeIndent"/>
+    <exclude name="Generic.Arrays.ArrayIndent"/>
+    <exclude name="PSR2.Methods.FunctionCallSignature.Indent"/>
+    <exclude name="Squiz.Functions.MultiLineFunctionDeclaration.Indent"/>
+    <exclude name="PSR12.ControlStructures.ControlStructureSpacing.LineIndent"/>
+    <exclude name="PSR2.ControlStructures.SwitchDeclaration.BreakIndent"/>
+    <exclude name="Squiz.WhiteSpace.ScopeClosingBrace.Indent"/>
+
+    <!-- Templates: lines of HTML, "?>" at the end, the "@var View $this" doc of the file -->
+    <exclude name="Generic.Files.LineLength"/>
+    <exclude name="PSR2.Files.ClosingTag"/>
+    <exclude name="SlevomatCodingStandard.Commenting.InlineDocCommentDeclaration"/>
+    <exclude name="PSR1.Files.SideEffects"/>
+    <exclude name="Squiz.Functions.GlobalFunction"/>
+    <!-- "<?php ActiveForm::end(); echo "\n"; ?>": "?>" eats the line break after it -->
+    <exclude name="Generic.Formatting.DisallowMultipleStatements"/>
+
+    <!-- strict_types changes the behavior of the calls in the file -->
+    <exclude name="SlevomatCodingStandard.TypeHints.DeclareStrictTypes"/>
+
+    <!-- The same as phpcs.xml -->
+    <exclude name="SlevomatCodingStandard.Operators.DisallowEqualOperators"/>
+    <exclude name="Universal.Operators.StrictComparisons.LooseEqual"/>
+    <exclude name="Universal.Operators.StrictComparisons.LooseNotEqual"/>
+    <exclude name="SlevomatCodingStandard.TypeHints.ParameterTypeHint"/>
+    <exclude name="SlevomatCodingStandard.TypeHints.PropertyTypeHint"/>
+    <exclude name="SlevomatCodingStandard.TypeHints.ReturnTypeHint"/>
+    <exclude name="SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable"/>
+    <exclude name="Squiz.NamingConventions.ValidVariableName"/>
+
+    <!-- TODO: the unused keys of foreach and so on, which phpcbf does not fix -->
+    <exclude name="SlevomatCodingStandard.Variables.UnusedVariable"/>
+  </rule>
+
+  <!--
+    The templates that generate code output their whitespace as it is ("?>" eats only the line break
+    right after it), so the whitespace and the control structures of them are left as they are
+  -->
+  <rule ref="Squiz.WhiteSpace.SuperfluousWhitespace">
+    <exclude-pattern>/views/gii/</exclude-pattern>
+    <exclude-pattern>/views/migration/</exclude-pattern>
+  </rule>
+  <rule ref="Squiz.ControlStructures.ControlSignature">
+    <exclude-pattern>/views/gii/</exclude-pattern>
+    <exclude-pattern>/views/migration/</exclude-pattern>
+  </rule>
+  <rule ref="Squiz.WhiteSpace.ControlStructureSpacing">
+    <exclude-pattern>/views/gii/</exclude-pattern>
+    <exclude-pattern>/views/migration/</exclude-pattern>
+  </rule>
+
+  <!-- A long union type may break the line around "|" -->
+  <rule ref="SlevomatCodingStandard.TypeHints.DNFTypeHintFormat.DisallowedWhitespaceAroundOperator">
+    <severity>0</severity>
+  </rule>
+
+  <!-- The parentheses of a complex condition of a ternary operator help to read a template -->
+  <rule ref="SlevomatCodingStandard.PHP.UselessParentheses">
+    <properties>
+      <property name="ignoreComplexTernaryConditions" value="true"/>
+    </properties>
+  </rule>
+
+  <!-- A long arrow function may break the line after "=>" -->
+  <rule ref="SlevomatCodingStandard.Functions.ArrowFunctionDeclaration">
+    <properties>
+      <property name="allowMultiLine" value="true"/>
+    </properties>
+  </rule>
+
+  <!-- 2 spaces, for the PHP and the HTML of the templates alike -->
+  <rule ref="./data/phpcs/StatInk/Sniffs/WhiteSpace/IndentUnitSniff.php">
+    <properties>
+      <property name="unit" value="2"/>
+    </properties>
+    <!-- They output the doc comments of the code as they are -->
+    <exclude-pattern>/views/gii/</exclude-pattern>
+    <exclude-pattern>/views/migration/</exclude-pattern>
+  </rule>
+
+  <!-- Closures: static fn > static function > fn > function (#2113) -->
+  <rule ref="SlevomatCodingStandard.Functions.StaticClosure"/>
+</ruleset>

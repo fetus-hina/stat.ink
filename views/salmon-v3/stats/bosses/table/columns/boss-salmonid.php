@@ -55,7 +55,7 @@ return [
     return $boss instanceof SalmonBoss3
       ? implode(' ', [
         Icon::s3BossSalmonid($boss),
-        Html::encode(Yii::t('app-salmon-boss3', $boss->name))
+        Html::encode(Yii::t('app-salmon-boss3', $boss->name)),
       ])
       : '(' . Html::encode($key) . ')';
   },

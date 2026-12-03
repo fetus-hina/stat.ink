@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\assets\InlineListAsset;
-use app\components\Version;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
@@ -48,15 +47,15 @@ if (!is_string($discordInviteCode)) {
       <?= implode(', ', array_filter([
         sprintf(
           'Version %s',
-          Html::encode($ver)
+          Html::encode($ver),
         ),
         ($revL && $revS)
           ? sprintf(
             'Revision %s',
             Html::a(
               Html::encode($revS),
-              'https://github.com/fetus-hina/stat.ink/tree/' . $revL
-            )
+              'https://github.com/fetus-hina/stat.ink/tree/' . $revL,
+            ),
           )
           : null,
         $committed
@@ -65,21 +64,21 @@ if (!is_string($discordInviteCode)) {
             Html::encode(
               Yii::$app->formatter->asRelativeTime(
                 $committed,
-                DateTimeHelper::requestTime()
-              )
+                DateTimeHelper::requestTime(),
+              ),
             ),
             [
               'datetime' => $committed->setTimeZone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
-            ]
+            ],
           )
-          : null
+          : null,
       ])) . "\n" ?>
     </div>
     <div class="footer-author">
       <?= implode(' ', [
         Html::encode(sprintf(
           'Copyright © 2015-%d AIZAWA Hina.',
-          $committed ? $committed->format('Y') : 2017
+          $committed ? $committed->format('Y') : 2017,
         )),
         Html::a(
           Icon::github(),
@@ -87,7 +86,7 @@ if (!is_string($discordInviteCode)) {
           [
             'title' => 'GitHub: fetus-hina',
             'class' => 'auto-tooltip',
-          ]
+          ],
         ),
         Html::a(
           Icon::twitter(),
@@ -95,7 +94,7 @@ if (!is_string($discordInviteCode)) {
           [
             'title' => 'Twitter: fetus_hina',
             'class' => 'auto-tooltip',
-          ]
+          ],
         ),
         Html::a(
           Icon::mastodon(),
@@ -103,7 +102,7 @@ if (!is_string($discordInviteCode)) {
           [
             'title' => 'Fediverse: @fetus_hina@don.fetus.jp',
             'class' => 'auto-tooltip',
-          ]
+          ],
         ),
         Html::a(
           Icon::bluesky(),
@@ -121,7 +120,7 @@ if (!is_string($discordInviteCode)) {
         implode(
           '',
           array_map(
-            fn (?string $html): ?string => is_string($html) ? Html::tag('li', $html) : null,
+            static fn (?string $html): ?string => is_string($html) ? Html::tag('li', $html) : null,
             array_filter(
               [
                 Html::a(
@@ -141,11 +140,11 @@ if (!is_string($discordInviteCode)) {
                 ),
                 Html::a(
                   Html::encode(Yii::t('app-privacy', 'Privacy Policy')),
-                  ['/site/privacy']
+                  ['/site/privacy'],
                 ),
                 Html::a(
                   Html::encode(Yii::t('app-site', 'Open Source Licenses')),
-                  ['/site/license']
+                  ['/site/license'],
                 ),
                 $discordInviteCode
                   ? Html::a(
@@ -164,7 +163,7 @@ if (!is_string($discordInviteCode)) {
                   )
                   : null,
               ],
-              fn (?string $v): bool => $v !== null,
+              static fn (?string $v): bool => $v !== null,
             ),
           ),
         ),
@@ -174,28 +173,28 @@ if (!is_string($discordInviteCode)) {
     <div class="footer-notice">
       <?= implode('<br>', [
         Html::encode(
-          Yii::t('app-layouts', 'This website is an UNOFFICIAL SERVICE. It is not related to the Splatoon development team or Nintendo.')
+          Yii::t('app-layouts', 'This website is an UNOFFICIAL SERVICE. It is not related to the Splatoon development team or Nintendo.'),
         ),
         implode(' ', [
           Html::encode(
-            Yii::t('app-layouts', 'This website is an open source project. It is under the MIT License. The source code is available on GitHub.')
+            Yii::t('app-layouts', 'This website is an open source project. It is under the MIT License. The source code is available on GitHub.'),
           ),
           Html::a(
             Icon::github(),
-            'https://github.com/fetus-hina/stat.ink'
+            'https://github.com/fetus-hina/stat.ink',
           ),
         ]),
         implode(' ', [
           Html::encode(
-            Yii::t('app-layouts', 'Feedback or suggestions are welcome. Please contact me via GitHub or Twitter.')
+            Yii::t('app-layouts', 'Feedback or suggestions are welcome. Please contact me via GitHub or Twitter.'),
           ),
           Html::a(
             Icon::github(),
-            'https://github.com/fetus-hina/stat.ink'
+            'https://github.com/fetus-hina/stat.ink',
           ),
           Html::a(
             Icon::twitter(),
-            'https://twitter.com/fetus_hina'
+            'https://twitter.com/fetus_hina',
           ),
         ]),
         implode(' ', [
@@ -217,17 +216,17 @@ if (!is_string($discordInviteCode)) {
         Html::encode(Yii::t('app-layouts', 'Powered by')),
         Html::a(
           Html::encode('Yii Framework ' . Yii::getVersion()),
-          'http://www.yiiframework.com/'
+          'http://www.yiiframework.com/',
         ),
         Html::a(
           Html::encode('PHP ' . phpversion()),
-          'http://php.net/'
-        )
+          'http://php.net/',
+        ),
       ) . "\n" ?>
       <?= sprintf(
         '%s %s.',
         Html::encode(Yii::t('app-layouts', 'Served by')),
-        Html::encode(php_uname('n'))
+        Html::encode(php_uname('n')),
       ) . "\n" ?>
     </div>
   </div>

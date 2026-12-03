@@ -16,7 +16,7 @@ return [
     'title' => Yii::t('app', 'Try to secure the Ultra Signal'),
   ]),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     if ($model->signal === null) {
       return null;
     }

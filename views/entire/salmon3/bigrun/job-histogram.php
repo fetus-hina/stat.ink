@@ -15,7 +15,6 @@ use app\assets\RatioAsset;
 use app\components\helpers\TypeHelper;
 use app\models\StatBigrunDistribJobAbstract3;
 use yii\helpers\Html;
-use yii\helpers\Json;
 use yii\web\JsExpression;
 use yii\web\View;
 
@@ -49,7 +48,7 @@ $datasetHistogram = [
   'borderWidth' => 1,
   'categoryPercentage' => 1.0,
   'data' => array_map(
-    fn (int $x, int $y): array => compact('x', 'y'),
+    static fn (int $x, int $y): array => compact('x', 'y'),
     array_keys($histogram),
     array_values($histogram),
   ),
@@ -57,7 +56,7 @@ $datasetHistogram = [
   'type' => 'bar',
 ];
 
-$makeDistributionData = function (float $average, float $stddev, int $samples, int $dataStep): array {
+$makeDistributionData = static function (float $average, float $stddev, int $samples, int $dataStep): array {
   $results = [];
   $makeStep = 2;
   $nd = new NormalDistribution($average, $stddev);
@@ -72,7 +71,7 @@ $makeDistributionData = function (float $average, float $stddev, int $samples, i
   return $results;
 };
 
-$makeWaveDistributionData = function (
+$makeWaveDistributionData = static function (
   StatBigrunDistribJobAbstract3 $abstract,
   int $failedWave,
   string $prefix,
@@ -166,7 +165,7 @@ $datasetClearedDistrib = $makeWaveDistributionData($abstract, 4, 'clear');
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'min' => 0,
             'offset' => true,

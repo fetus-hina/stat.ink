@@ -30,7 +30,7 @@ use yii\web\View;
 
 // Empty statement on purpose: without it, PHPStan attaches the @var block above
 // to the assignment to $data and the right-hand side cannot see $data and the others.
-;
+; // phpcs:ignore SlevomatCodingStandard.PHP.UselessSemicolon.UselessSemicolon
 
 $data = array_values(
   array_filter(
@@ -81,7 +81,7 @@ $datasetPoints = [
   'type' => 'scatter',
   'label' => Yii::t('app-results', 'Win %'),
   'labels' => array_map(
-    function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string {
+    static function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string {
       $weaponName = Yii::t('app-weapon3', $model->weapon->name ?? '?');
       $err = StandardError::winpct($model->wins, $model->battles);
       $f = Yii::$app->formatter;
@@ -214,7 +214,7 @@ echo Html::tag(
               $regression ? $regression->getEquation() : Yii::t('app', 'N/A'),
             ]),
           ),
-          ['class' => 'small text-muted text-right mb-1']
+          ['class' => 'small text-muted text-right mb-1'],
         ),
       ]),
       ['class' => 'panel-body pb-2'],

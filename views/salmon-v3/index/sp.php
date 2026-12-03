@@ -33,7 +33,7 @@ SimpleBattleListAsset::register($this);
     ],
     'layout' => '{pager}',
     'pager' => [
-      'maxButtonCount' => 5
+      'maxButtonCount' => 5,
     ],
   ]) . "\n" ?>
 </div>
@@ -53,7 +53,7 @@ SimpleBattleListAsset::register($this);
       ['salmon-v3/index',
         'screen_name' => $user->screen_name,
         'v' => 'standard',
-      ]
+      ],
     ),
     [
       'class' => 'btn btn-default',
@@ -91,7 +91,7 @@ SimpleBattleListAsset::register($this);
     ],
     'layout' => '{pager}',
     'pager' => [
-      'maxButtonCount' => 5
+      'maxButtonCount' => 5,
     ],
   ]) . "\n" ?>
 </div>

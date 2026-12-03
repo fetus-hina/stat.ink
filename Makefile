@@ -221,6 +221,7 @@ check-style: check-style-js check-style-css check-style-php
 
 check-style-php: vendor
 	php vendor/bin/phpcs -p
+	php vendor/bin/phpcs -p --standard=phpcs-views.xml
 
 .PHONY: phpstan
 phpstan: vendor deploy/vendor $(SIMPLE_CONFIG_TARGETS) config/cookie-secret.php config/db.php
@@ -236,6 +237,7 @@ check-style-css: node_modules
 fix-style: vendor node_modules
 	npx updates -u --minor bootstrap,bootswatch
 	vendor/bin/phpcbf -p
+	vendor/bin/phpcbf -p --standard=phpcs-views.xml
 	npx eslint --fix 'resources/**/*.{es,js,ts,tsx}'
 
 clean: clean-resource

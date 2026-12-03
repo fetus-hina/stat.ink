@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use MathPHP\Probability\Distribution\Continuous\Normal as NormalDistribution;
-use app\assets\NotoSansMathAsset;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
@@ -17,7 +16,6 @@ use app\components\widgets\SnsWidget;
 use app\models\SalmonSchedule3;
 use app\models\StatBigrunDistribJobAbstract3;
 use app\models\StatBigrunDistribUserAbstract3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\AssetManager;
@@ -87,14 +85,14 @@ $am = TypeHelper::instanceOf(Yii::$app->assetManager, AssetManager::class);
     <?= Html::tag(
       'select',
       implode('', array_map(
-        fn (SalmonSchedule3 $model): string => Html::tag(
+        static fn (SalmonSchedule3 $model): string => Html::tag(
           'option',
           Html::encode(
             vsprintf('%s (%s)', [
               Yii::t(
                 'app-map3',
                 match (true) {
-                  $model->is_random_map_big_run	=> 'Multiple Sites',
+                  $model->is_random_map_big_run => 'Multiple Sites',
                   $model->bigMap !== null => $model->bigMap->name,
                   default=> '?',
                 },

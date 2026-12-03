@@ -15,9 +15,6 @@ use app\assets\RatioAsset;
 use app\models\Salmon3UserStatsGoldenEgg;
 use app\models\Salmon3UserStatsGoldenEggIndividualHistogram;
 use app\models\Salmon3UserStatsGoldenEggTeamHistogram;
-use app\models\SalmonMap3;
-use app\models\User;
-use yii\bootstrap\Tabs;
 use yii\helpers\Html;
 use yii\web\JsExpression;
 use yii\web\View;
@@ -87,7 +84,7 @@ if ($abstract->shifts >= 10 && count($data) >= 5) {
                 new JsExpression('window.colorScheme.graph1'),
               ],
               'borderWidth' => 2,
-              'data' => (function (NormalDistribution $dist, int $records, int $histogramWidth): array {
+              'data' => (static function (NormalDistribution $dist, int $records, int $histogramWidth): array {
                 $results = [];
                 $makeStep = 1;
                 $chartMin = 0;
@@ -128,7 +125,7 @@ if ($abstract->shifts >= 10 && count($data) >= 5) {
               'categoryPercentage' => 1.0,
               'data' => array_values(
                 array_map(
-                  fn (Salmon3UserStatsGoldenEggTeamHistogram|Salmon3UserStatsGoldenEggIndividualHistogram $row): array => [
+                  static fn (Salmon3UserStatsGoldenEggTeamHistogram|Salmon3UserStatsGoldenEggIndividualHistogram $row): array => [
                     'x' => $row->class_value,
                     'y' => $row->count,
                   ],

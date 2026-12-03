@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\models\Event3;
-use app\models\EventSchedule3;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
@@ -30,8 +29,8 @@ $placeholder = '--id--';
     (string)$event->id,
     ArrayHelper::map(
       $events,
-      fn (Event3 $event): string => (string)$event->id,
-      fn (Event3 $event): string => Yii::t('db/event3', $event->name),
+      static fn (Event3 $event): string => (string)$event->id,
+      static fn (Event3 $event): string => Yii::t('db/event3', $event->name),
     ),
     [
       'class' => 'form-control mb-0',

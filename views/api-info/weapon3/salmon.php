@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\TableResponsiveForceAsset;
 use app\components\widgets\ApiInfoName;
-use app\components\widgets\FA;
 use app\components\widgets\Icon;
 use app\models\Language;
 use app\models\SalmonWeapon3;
@@ -87,15 +86,15 @@ SortableTableAsset::register($this);
             'data' => [
               'sort-value' => $weapon->key,
             ],
-          ]
+          ],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
           implode(', ', array_map(
-            fn (SalmonWeapon3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
+            static fn (SalmonWeapon3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
             ArrayHelper::sort(
               $weapon->salmonWeapon3Aliases,
-              fn (SalmonWeapon3Alias $a, SalmonWeapon3Alias $b): int => strcmp($a->key, $b->key),
+              static fn (SalmonWeapon3Alias $a, SalmonWeapon3Alias $b): int => strcmp($a->key, $b->key),
             ),
           )),
         ) . "\n" ?>
@@ -110,7 +109,7 @@ SortableTableAsset::register($this);
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php } ?>
 <?php } ?>

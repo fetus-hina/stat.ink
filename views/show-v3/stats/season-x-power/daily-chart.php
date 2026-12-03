@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\actions\show\v3\stats\SeasonXPowerAction;
 use app\assets\ChartJsLuxonAsset;
 use app\assets\ColorSchemeAsset;
 use app\assets\JqueryEasyChartjsAsset;
@@ -54,7 +53,7 @@ ColorSchemeAsset::register($this);
 JqueryEasyChartjsAsset::register($this);
 RatioAsset::register($this);
 
-$date = fn (string $at, string $offset = 'P0D'): string => new DateTimeImmutable($at)
+$date = static fn (string $at, string $offset = 'P0D'): string => new DateTimeImmutable($at)
   ->setTimezone(new DateTimeZone('Etc/UTC'))
   ->sub(new DateInterval($offset))
   ->format('Y-m-d');

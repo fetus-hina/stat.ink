@@ -168,7 +168,7 @@ SortableTableAsset::register($this);
         'action' => 'summarize',
         'result' => false,
       ]) . "\n" ?>
-      <?= $this->render("//includes/user-miniinfo", ["user" => $user]) . "\n" ?>
+      <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
       <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>

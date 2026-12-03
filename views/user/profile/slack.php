@@ -43,33 +43,31 @@ echo GridView::widget([
   'dataProvider' => new ActiveDataProvider([
     'query' => $user->getSlacks()->with('language'),
     'pagination' => false,
-    'sort' => false
+    'sort' => false,
   ]),
   'columns' => [
     [
       'label' => Yii::t('app', 'Enabled'),
       'format' => 'raw',
-      'value' => function (Slack $model) : string {
-        return Html::checkbox(
-          sprintf('slack-%d', $model->id),
-          !$model->suspended,
-          [
-            "class" => [ "slack-toggle-enable" ],
-            "data" => [
-              "toggle" => "toggle",
-              "on" => Yii::t('app', 'Enabled'),
-              "off" => Yii::t('app-user', 'Disabled'),
-              "id" => $model->id
-            ],
-            "disabled" => true
-          ]
-        );
-      },
+      'value' => static fn (Slack $model): string => Html::checkbox(
+        sprintf('slack-%d', $model->id),
+        !$model->suspended,
+        [
+          'class' => [ 'slack-toggle-enable' ],
+          'data' => [
+            'toggle' => 'toggle',
+            'on' => Yii::t('app', 'Enabled'),
+            'off' => Yii::t('app-user', 'Disabled'),
+            'id' => $model->id,
+          ],
+          'disabled' => true,
+        ],
+      ),
     ],
     [
       'label' => '',
       'format' => 'raw',
-      'value' => fn (Slack $model): string => match (true) {
+      'value' => static fn (Slack $model): string => match (true) {
         str_contains($model->webhook_url, '//hooks.slack.com/') => Icon::slack(),
         str_contains($model->webhook_url, '//discord') => Icon::discord(),
         default => Icon::unknown(),
@@ -77,7 +75,7 @@ echo GridView::widget([
     ],
     [
       'label' => Yii::t('app-user', 'User Name'),
-      'value' => function (Slack $model): string {
+      'value' => static function (Slack $model): string {
         $value = trim((string)$model->username);
 
         if ($value === '') {
@@ -90,7 +88,7 @@ echo GridView::widget([
     [
       'label' => Yii::t('app', 'Icon'),
       'format' => 'raw',
-      'value' => function (Slack $model): string {
+      'value' => static function (Slack $model): string {
         $value = trim((string)$model->icon);
 
         if ($value === '') {
@@ -114,7 +112,7 @@ echo GridView::widget([
     ],
     [
       'label' => Yii::t('app', 'Channel'),
-      'value' => function (Slack $model): string {
+      'value' => static function (Slack $model): string {
         $value = trim((string)$model->channel);
         if ($value === '') {
           return Yii::t('app-user', '(default)');
@@ -130,7 +128,7 @@ echo GridView::widget([
     [
       'label' => '',
       'format' => 'raw',
-      'value' => fn (Slack $model): string => implode(' ', [
+      'value' => static fn (Slack $model): string => implode(' ', [
         Html::tag(
           'button',
           Html::encode(Yii::t('app-user', 'Test')),
@@ -140,7 +138,7 @@ echo GridView::widget([
               'id' => $model->id,
             ],
             'disabled' => true,
-          ]
+          ],
         ),
         Html::tag(
           'button',
@@ -151,7 +149,7 @@ echo GridView::widget([
               'id' => $model->id,
             ],
             'disabled ' => true,
-          ]
+          ],
         ),
       ]),
     ],

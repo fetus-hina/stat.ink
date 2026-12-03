@@ -43,7 +43,7 @@ if ($user->twitter) {
       [
         'rel' => 'nofollow noopener',
         'target' => '_blank',
-      ]
+      ],
     ),
   ]);
 }
@@ -61,19 +61,17 @@ if ($user->sw_friend_code) {
 
 if ($links) {
   $this->registerCss(implode('', array_map(
-    function ($key, $value) {
-        return sprintf(
-        '%s{%s}',
-        $key,
-        Html::cssStyleFromArray(array_map(strval(...), $value))
-      );
-    },
+    static fn ($key, $value) => sprintf(
+      '%s{%s}',
+      $key,
+      Html::cssStyleFromArray(array_map(strval(...), $value)),
+    ),
     array_keys($css),
-    array_values($css)
+    array_values($css),
   )));
 
   echo Html::tag('ul', implode('', array_map(
-    fn (string $html): string => Html::tag('li', $html),
-    $links
+    static fn (string $html): string => Html::tag('li', $html),
+    $links,
   )));
 }

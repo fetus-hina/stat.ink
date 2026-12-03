@@ -13,11 +13,9 @@ use app\models\Battle3;
 return [
   'label' => Yii::t('app-results', 'Result'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): string {
-    return Result::widget([
-      'isKnockout' => $model->is_knockout,
-      'result' => $model->result,
-      'rule' => $model->rule,
-    ]);
-  },
+  'value' => static fn (Battle3 $model): string => Result::widget([
+    'isKnockout' => $model->is_knockout,
+    'result' => $model->result,
+    'rule' => $model->rule,
+  ]),
 ];

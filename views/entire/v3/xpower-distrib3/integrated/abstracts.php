@@ -40,7 +40,7 @@ use yii\web\View;
         'label' => Yii::t('app', 'Mode'),
         'headerOptions' => ['class' => 'text-center'],
         'format' => 'raw',
-        'value' => fn (Rule3 $model): string => Html::a(
+        'value' => static fn (Rule3 $model): string => Html::a(
           implode(' ', [
             Icon::s3Rule($model),
             Html::encode(Yii::t('app-rule3', $model->name)),
@@ -56,14 +56,14 @@ use yii\web\View;
         ]),
         'headerOptions' => ['class' => 'text-center'],
         'format' => 'integer',
-        'value' => fn (Rule3 $model): ?int => $abstracts[$model->id]->users ?? null,
+        'value' => static fn (Rule3 $model): ?int => $abstracts[$model->id]->users ?? null,
         'contentOptions' => ['class' => 'text-right'],
       ],
       [
         'label' => Yii::t('app-statistics', 'Average'),
         'headerOptions' => ['class' => 'text-center'],
         'format' => ['decimal', 1],
-        'value' => fn (Rule3 $model): ?float => TypeHelper::floatOrNull(
+        'value' => static fn (Rule3 $model): ?float => TypeHelper::floatOrNull(
           $abstracts[$model->id]->average ?? null,
         ),
         'contentOptions' => ['class' => 'text-right fw-bold'],
@@ -72,7 +72,7 @@ use yii\web\View;
         'label' => Yii::t('app-statistics', 'Std Dev'),
         'headerOptions' => ['class' => 'text-center'],
         'format' => ['decimal', 1],
-        'value' => fn (Rule3 $model): ?float => TypeHelper::floatOrNull(
+        'value' => static fn (Rule3 $model): ?float => TypeHelper::floatOrNull(
           $abstracts[$model->id]->stddev ?? null,
         ),
         'contentOptions' => ['class' => 'text-right'],
@@ -81,7 +81,7 @@ use yii\web\View;
         'label' => Yii::t('app-statistics', 'Top {percentile}%', ['percentile' => 5]),
         'headerOptions' => ['class' => 'text-center'],
         'format' => ['decimal', 1],
-        'value' => fn (Rule3 $model): ?float => TypeHelper::floatOrNull(
+        'value' => static fn (Rule3 $model): ?float => TypeHelper::floatOrNull(
           $abstracts[$model->id]->pct95 ?? null,
         ),
         'contentOptions' => ['class' => 'text-right fw-bold'],
@@ -90,7 +90,7 @@ use yii\web\View;
         'label' => Yii::t('app-statistics', 'Top {percentile}%', ['percentile' => 20]),
         'headerOptions' => ['class' => 'text-center'],
         'format' => ['decimal', 1],
-        'value' => fn (Rule3 $model): ?float => TypeHelper::floatOrNull(
+        'value' => static fn (Rule3 $model): ?float => TypeHelper::floatOrNull(
           $abstracts[$model->id]->pct80 ?? null,
         ),
         'contentOptions' => ['class' => 'text-right fw-bold'],
@@ -99,7 +99,7 @@ use yii\web\View;
         'label' => Yii::t('app-statistics', 'Top {percentile}%', ['percentile' => 25]),
         'headerOptions' => ['class' => 'text-center'],
         'format' => ['decimal', 1],
-        'value' => fn (Rule3 $model): ?float => TypeHelper::floatOrNull(
+        'value' => static fn (Rule3 $model): ?float => TypeHelper::floatOrNull(
           $abstracts[$model->id]->pct75 ?? null,
         ),
         'contentOptions' => ['class' => 'text-right'],
@@ -108,7 +108,7 @@ use yii\web\View;
         'label' => Yii::t('app-statistics', 'Top {percentile}%', ['percentile' => 50]),
         'headerOptions' => ['class' => 'text-center'],
         'format' => ['decimal', 1],
-        'value' => fn (Rule3 $model): ?float => TypeHelper::floatOrNull(
+        'value' => static fn (Rule3 $model): ?float => TypeHelper::floatOrNull(
           $abstracts[$model->id]->median ?? null,
         ),
         'contentOptions' => ['class' => 'text-right fw-bold'],
@@ -117,7 +117,7 @@ use yii\web\View;
         'label' => Yii::t('app-statistics', 'Top {percentile}%', ['percentile' => 75]),
         'headerOptions' => ['class' => 'text-center'],
         'format' => ['decimal', 1],
-        'value' => fn (Rule3 $model): ?float => TypeHelper::floatOrNull(
+        'value' => static fn (Rule3 $model): ?float => TypeHelper::floatOrNull(
           $abstracts[$model->id]->pct25 ?? null,
         ),
         'contentOptions' => ['class' => 'text-right'],

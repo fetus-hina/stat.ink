@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\PhotoSwipeAsset;
 use app\models\BattleImage2;
 use yii\bootstrap\Html;
-use yii\helpers\Url;
 use yii\web\View;
 
 /**
@@ -20,7 +19,7 @@ use yii\web\View;
 
 $parts = array_filter(
   array_map(
-    function ($image) : ?string {
+    static function ($image): ?string {
       if (!$image || !$image->url) {
         return null;
       }
@@ -32,18 +31,16 @@ $parts = array_filter(
             ['style' => [
               'width' => '100%',
               'height' => 'auto',
-            ]]
+            ]],
           ),
-          $image->url
+          $image->url,
         ),
-        ['class' => 'col-xs-12 col-md-6 image-container']
+        ['class' => 'col-xs-12 col-md-6 image-container'],
       );
     },
-    $images
+    $images,
   ),
-  function (?string $html) : bool {
-    return $html !== null;
-  }
+  static fn (?string $html): bool => $html !== null,
 );
 
 if ($parts) {
@@ -54,6 +51,6 @@ if ($parts) {
     [
       'class' => 'row',
       'data-pswp' => '',
-    ]
+    ],
   );
 }

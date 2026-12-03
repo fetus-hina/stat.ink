@@ -53,25 +53,23 @@ $inkipediaIcon = $icon->inkipedia;
   <?= Html::tag(
     'ul',
     implode('', array_map(
-      function (GearType $_type) use ($type) : string {
-        return ($_type->id == $type->id)
-          ? Html::tag(
-            'li',
-            Html::a(Html::encode(Yii::t('app-gear', $_type->name)), '#'),
-            ['role' => 'presentation', 'class' => 'active']
-          )
-          : Html::tag(
-            'li',
-            Html::a(
-              Html::encode(Yii::t('app-gear', $_type->name)),
-              ['api-info/gear2-' . $_type->key]
-            ),
-            ['role' => 'presentation']
-          );
-      },
-      GearType::find()->orderBy(['id' => SORT_ASC])->all()
+      static fn (GearType $_type): string => $_type->id == $type->id
+        ? Html::tag(
+          'li',
+          Html::a(Html::encode(Yii::t('app-gear', $_type->name)), '#'),
+          ['role' => 'presentation', 'class' => 'active'],
+        )
+        : Html::tag(
+          'li',
+          Html::a(
+            Html::encode(Yii::t('app-gear', $_type->name)),
+            ['api-info/gear2-' . $_type->key],
+          ),
+          ['role' => 'presentation'],
+        ),
+      GearType::find()->orderBy(['id' => SORT_ASC])->all(),
     )),
-    ['class' => 'nav nav-pills', 'style' => 'margin-bottom:15px']
+    ['class' => 'nav nav-pills', 'style' => 'margin-bottom:15px'],
   ) . "\n" ?>
   <p>
     <?= Html::a(
@@ -80,16 +78,16 @@ $inkipediaIcon = $icon->inkipedia;
         Html::encode(Yii::t('app-api-info', 'JSON format')),
       ]),
       ['api-v2/gear', 'type' => $type->key],
-      ['class' => 'label label-default']
-    ) ."\n" ?>
+      ['class' => 'label label-default'],
+    ) . "\n" ?>
     <?= Html::a(
       implode('', [
         Icon::fileCsv(),
         Html::encode(Yii::t('app-api-info', 'CSV format')),
       ]),
       ['api-v2/gear', 'type' => $type->key, 'format' => 'csv'],
-      ['class' => 'label label-default']
-    ) ."\n" ?>
+      ['class' => 'label label-default'],
+    ) . "\n" ?>
   </p>
   <div class="table-responsive table-responsive-force" style="margin-top:15px":>
     <table class="table table-striped table-condensed table-sortable">
@@ -99,28 +97,28 @@ $inkipediaIcon = $icon->inkipedia;
           <?= Html::tag(
             'th',
             Html::encode(Yii::t('app', 'Brand')),
-            ['data-sort' => 'string']
+            ['data-sort' => 'string'],
           ) . "\n" ?>
           <?= Html::tag(
             'th',
             Html::encode(Yii::t('app', 'Primary Ability')),
-            ['data-sort' => 'string']
+            ['data-sort' => 'string'],
           ) . "\n" ?>
           <?= Html::tag(
             'th',
             Html::tag('code', Html::encode('key')),
-            ['data-sort' => 'string']
+            ['data-sort' => 'string'],
           ) . "\n" ?>
           <?= Html::tag(
             'th',
             Html::encode(Yii::t('app-api-info', 'SplatNet')),
-            ['data-sort' => 'int']
+            ['data-sort' => 'int'],
           ) . "\n" ?>
 <?php foreach ($langs as $lang) { ?>
           <?= Html::tag(
             'th',
             Html::encode($lang->name),
-            ['data-sort' => 'string']
+            ['data-sort' => 'string'],
           ) . "\n" ?>
 <?php } ?>
         </tr>
@@ -135,42 +133,42 @@ $inkipediaIcon = $icon->inkipedia;
                 'td',
                 Html::linkInkipedia(
                   $inkipediaIcon,
-                  $_gear->name
-                )
+                  $_gear->name,
+                ),
               ),
               Html::tag(
                 'td',
                 Html::encode(Yii::t('app-brand2', $_gear->brand->name)),
-                ['data-sort-value' => Yii::t('app-brand2', $_gear->brand->name)]
+                ['data-sort-value' => Yii::t('app-brand2', $_gear->brand->name)],
               ),
               Html::tag(
                 'td',
                 Html::encode(Yii::t('app-ability2', $_gear->ability->name ?? '')),
-                ['data-sort-value' => Yii::t('app-ability2', $_gear->ability->name ?? '')]
+                ['data-sort-value' => Yii::t('app-ability2', $_gear->ability->name ?? '')],
               ),
               Html::tag(
                 'td',
                 Html::tag('code', Html::encode($_gear->key)),
-                ['data-sort-value' => $_gear->key]
+                ['data-sort-value' => $_gear->key],
               ),
               Html::tag(
                 'td',
                 $_gear->splatnet === null ? '' : Html::tag('code', Html::encode((string)$_gear->splatnet)),
-                ['data-sort-value' => $_gear->splatnet ?? -1]
+                ['data-sort-value' => $_gear->splatnet ?? -1],
               ),
             ],
             array_map(
-              function (Language $lang) use ($_gear) : string {
+              static function (Language $lang) use ($_gear): string {
                 $text = Yii::$app->i18n->translate('app-gear2', $_gear->name, [], $lang->lang);
                 return Html::tag(
                   'td',
                   Html::encode($text),
-                  ['data-sort-value' => $text]
+                  ['data-sort-value' => $text],
                 );
               },
-              $langs
-            )
-          ))
+              $langs,
+            ),
+          )),
         ) . "\n" ?>
         </tr>
 <?php } ?>

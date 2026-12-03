@@ -338,12 +338,12 @@ $this->registerJs(vsprintf('(%s)(%s);', [
   json_encode(
     [
       'abilityIcons' => array_combine(
-        array_map(fn (Ability3 $ability): string => $ability->key, $abilities),
-        array_map(fn (Ability3 $ability): string => Icon::s3Ability($ability) ?? '', $abilities),
+        array_map(static fn (Ability3 $ability): string => $ability->key, $abilities),
+        array_map(static fn (Ability3 $ability): string => Icon::s3Ability($ability) ?? '', $abilities),
       ),
       'abilityNames' => array_combine(
-        array_map(fn (Ability3 $ability): string => $ability->key, $abilities),
-        array_map(fn (Ability3 $ability): string => Yii::t('app-ability3', $ability->name), $abilities),
+        array_map(static fn (Ability3 $ability): string => $ability->key, $abilities),
+        array_map(static fn (Ability3 $ability): string => Yii::t('app-ability3', $ability->name), $abilities),
       ),
       'analyzerLabel' => implode(' ', [
         Icon::popup(),
@@ -351,23 +351,23 @@ $this->registerJs(vsprintf('(%s)(%s);', [
       ]),
       'dialog' => '#' . $typicalGearDialogId,
       'specials' => (object)ArrayHelper::map(
-        array_filter(array_map(fn (Weapon3 $weapon): ?Special3 => $weapon->special, $weapons)),
+        array_filter(array_map(static fn (Weapon3 $weapon): ?Special3 => $weapon->special, $weapons)),
         'key',
-        fn (Special3 $special): array => [
+        static fn (Special3 $special): array => [
           'icon' => Icon::s3Special($special) ?? '',
           'name' => Yii::t('app-special3', $special->name),
         ],
       ),
       'subweapons' => (object)ArrayHelper::map(
-        array_filter(array_map(fn (Weapon3 $weapon): ?Subweapon3 => $weapon->subweapon, $weapons)),
+        array_filter(array_map(static fn (Weapon3 $weapon): ?Subweapon3 => $weapon->subweapon, $weapons)),
         'key',
-        fn (Subweapon3 $sub): array => [
+        static fn (Subweapon3 $sub): array => [
           'icon' => Icon::s3Subweapon($sub) ?? '',
           'name' => Yii::t('app-subweapon3', $sub->name),
         ],
       ),
       'labels' => array_map(
-        fn (int $n): string => Yii::t('app-entire', 'Example Gear Setup {number}', ['number' => $n]),
+        static fn (int $n): string => Yii::t('app-entire', 'Example Gear Setup {number}', ['number' => $n]),
         $maxCandidates > 0 ? range(1, $maxCandidates) : [],
       ),
     ],

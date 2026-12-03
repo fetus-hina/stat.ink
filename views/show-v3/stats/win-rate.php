@@ -38,7 +38,7 @@ if ($user->twitter != '') {
 
 $lobbyGroups = LobbyGroup3::find()
   ->with([
-    'lobby3s' => function (Query $query): void {
+    'lobby3s' => static function (Query $query): void {
       $query->orderBy(['{{%lobby3}}.[[rank]]' => SORT_ASC]);
     },
   ])
@@ -60,7 +60,7 @@ $lobbyGroups = LobbyGroup3::find()
           'lobbyGroup' => $lobbyGroup,
           'stats' => array_filter(
             $stats,
-            fn (array $info): bool => $info['lobby_group_id'] === $lobbyGroup->id,
+            static fn (array $info): bool => $info['lobby_group_id'] === $lobbyGroup->id,
           ),
         ]) . "\n" ?>
       </div>

@@ -58,15 +58,15 @@ SortableTableAsset::register($this);
             'data' => [
               'sort-value' => $salmonid->key,
             ],
-          ]
+          ],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
           implode(', ', array_map(
-            fn (SalmonBoss3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
+            static fn (SalmonBoss3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
             ArrayHelper::sort(
               $salmonid->salmonBoss3Aliases,
-              fn (SalmonBoss3Alias $a, SalmonBoss3Alias $b): int => strcmp($a->key, $b->key),
+              static fn (SalmonBoss3Alias $a, SalmonBoss3Alias $b): int => strcmp($a->key, $b->key),
             ),
           )),
         ) . "\n" ?>
@@ -81,7 +81,7 @@ SortableTableAsset::register($this);
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php } ?>
 <?php } ?>

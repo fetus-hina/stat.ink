@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\models\Season3;
 use app\models\SplatoonVersion3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 

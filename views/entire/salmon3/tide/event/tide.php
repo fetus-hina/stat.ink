@@ -36,15 +36,15 @@ RatioAsset::register($this);
  */
 $values = ArrayHelper::map(
   $stats,
-  fn (StatSalmon3TideEvent $model): string => (string)(int)$model->event_id,
-  fn (StatSalmon3TideEvent $model): int => $model->jobs,
+  static fn (StatSalmon3TideEvent $model): string => (string)(int)$model->event_id,
+  static fn (StatSalmon3TideEvent $model): int => $model->jobs,
 );
 
 /**
  * @var array<string, string> $labels
  */
 $labels = array_map(
-  fn (SalmonEvent3 $model): string => Yii::t('app-salmon-event3', $model->name),
+  static fn (SalmonEvent3 $model): string => Yii::t('app-salmon-event3', $model->name),
   $events,
 );
 $labels['0'] = Yii::t('app-salmon-event3', '(Normal)');

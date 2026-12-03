@@ -86,7 +86,7 @@ $query = new Query()
     'is_v4' => "BOOL_OR(LOWER(splatfest2.term) >= '{$s2v4releasedAt}')",
     'clout_normal' => sprintf('MAX(%s)', $clout('fest_normal')),
     'clout_pro' => sprintf('MAX(%s)', $clout('standard')),
-    'fest_power_v1' =>  sprintf('MAX(CASE %s END)', implode(' ', [
+    'fest_power_v1' => sprintf('MAX(CASE %s END)', implode(' ', [
       "WHEN LOWER(splatfest2.term) >= '{$s2v4releasedAt}' THEN NULL", // skip if v4-
       'WHEN battle2.fest_power IS NULL OR battle2.fest_power < 1 THEN NULL',
       "WHEN lobby2.key IN ('standard', 'squad_4') THEN battle2.fest_power",

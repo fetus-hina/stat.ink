@@ -61,15 +61,15 @@ SortableTableAsset::register($this);
             'data' => [
               'sort-value' => $sub->key,
             ],
-          ]
+          ],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
           implode(', ', array_map(
-            fn (Subweapon3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
+            static fn (Subweapon3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
             ArrayHelper::sort(
               $sub->subweapon3Aliases,
-              fn (Subweapon3Alias $a, Subweapon3Alias $b): int => strcmp($a->key, $b->key),
+              static fn (Subweapon3Alias $a, Subweapon3Alias $b): int => strcmp($a->key, $b->key),
             ),
           )),
         ) . "\n" ?>
@@ -84,7 +84,7 @@ SortableTableAsset::register($this);
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php } ?>
 <?php } ?>

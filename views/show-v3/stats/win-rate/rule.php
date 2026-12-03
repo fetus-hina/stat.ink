@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\models\Lobby3;
 use app\models\LobbyGroup3;
 use app\models\Rule3;
-use yii\helpers\Html;
 use yii\web\View;
 
 /**
@@ -43,11 +42,11 @@ if ($canKnockout) {
   echo $this->render('battle-time', [
     'battles' => array_reduce(
       array_map(
-        fn (string $key, int $value): int => preg_match('/^(?:win|lose)_/', $key) ? $value : 0,
+        static fn (string $key, int $value): int => preg_match('/^(?:win|lose)_/', $key) ? $value : 0,
         array_keys($stats),
         array_values($stats),
       ),
-      fn (int $carry, int $value): int => $carry + $value,
+      static fn (int $carry, int $value): int => $carry + $value,
       0,
     ),
     'seconds' => $stats['total_seconds'],

@@ -34,13 +34,13 @@ $f = Yii::$app->formatter;
       'value' => sprintf(
         '#%s (%s)',
         $f->asInteger($user->id),
-        $f->asDateTime($user->join_at, 'short')
+        $f->asDateTime($user->join_at, 'short'),
       ),
     ],
     [
       'label' => Yii::t('app', 'Icon'),
       'format' => 'raw',
-      'value' => function () use ($user): string {
+      'value' => static function () use ($user): string {
         // {{{
         $icon = null;
         $text = null;
@@ -65,10 +65,10 @@ $f = Yii::$app->formatter;
                 Html::encode(Yii::t('app-user', 'Change Icon')),
               ]),
               ['edit-icon'],
-              ['class' => 'btn btn-default']
+              ['class' => 'btn btn-default'],
             ),
           ]),
-          ['class' => 'profile-icon-container']
+          ['class' => 'profile-icon-container'],
         );
         // }}}
       },
@@ -80,7 +80,7 @@ $f = Yii::$app->formatter;
       'attribute' => 'screen_name',
       'label' => Yii::t('app', 'Screen Name'),
       'format' => 'raw',
-      'value' => fn (): string => implode(' ', [
+      'value' => static fn (): string => implode(' ', [
         Html::tag('code', Html::encode($user->screen_name)),
         Html::a(
           implode('', [
@@ -95,7 +95,7 @@ $f = Yii::$app->formatter;
     [
       'attribute' => 'password',
       'format' => 'raw',
-      'value' => function () use ($user): string {
+      'value' => static function () use ($user): string {
         if (!$user->hasPassword()) {
           return implode(' ', [
             Html::encode(Yii::t('app-user', '(Disabled. Sign in with your passkey.)')),
@@ -118,7 +118,7 @@ $f = Yii::$app->formatter;
               Html::encode(Yii::t('app-user', 'Change Password')),
             ]),
             ['edit-password'],
-            ['class' => 'btn btn-default']
+            ['class' => 'btn btn-default'],
           ),
           $user->canDisablePassword()
             ? Html::a(
@@ -133,7 +133,7 @@ $f = Yii::$app->formatter;
     [
       'label' => Yii::t('app-passkey', 'Passkeys'),
       'format' => 'raw',
-      'value' => function () use ($user): string {
+      'value' => static function () use ($user): string {
         $count = (int)$user->getUserPasskeys()->count();
         $parts = [];
         $parts[] = Html::encode(
@@ -230,7 +230,7 @@ $f = Yii::$app->formatter;
     [
       'attribute' => 'sw_friend_code',
       'visible' => (trim((string)$user->sw_friend_code) !== ''),
-      'value' => function () use ($user) : string {
+      'value' => static function () use ($user): string {
         $id = trim((string)$user->sw_friend_code);
         return implode('-', [
           'SW',
@@ -253,7 +253,7 @@ $f = Yii::$app->formatter;
           ]),
           'https://twitter.com/intent/user?' . http_build_query([
             'screen_name' => $user->twitter,
-          ])
+          ]),
         );
       },
     ],
@@ -261,12 +261,10 @@ $f = Yii::$app->formatter;
       'attribute' => 'ikanakama2',
       'visible' => (trim((string)$user->ikanakama2) !== ''),
       'format' => 'raw',
-      'value' => function () use ($user): string {
-        return Html::a(
-          '#' . Html::encode((string)$user->ikanakama2),
-          sprintf('https://ikanakama.ink/users/%s', rawurlencode((string)$user->ikanakama2))
-        );
-      },
+      'value' => static fn (): string => Html::a(
+        '#' . Html::encode((string)$user->ikanakama2),
+        sprintf('https://ikanakama.ink/users/%s', rawurlencode((string)$user->ikanakama2)),
+      ),
     ],
     [
       'label' => implode(' ', [
@@ -284,8 +282,7 @@ tbody th{width:10em}
 .profile-icon-container{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline}
 .profile-icon{align-self:center;display:inline-block;border:1px solid #ccc;border-radius:4px;background-color:#fff;margin-right:1ex;line-height:1px}
 .profile-icon-text{margin-right:1ex}
-CSS
-);
+CSS);
 $this->registerJs(<<<'JS'
 (function($){
   "use strict";
@@ -294,6 +291,5 @@ $this->registerJs(<<<'JS'
     $('#apikey').show();
   });
 })(jQuery);
-JS
-);
+JS);
 ?>

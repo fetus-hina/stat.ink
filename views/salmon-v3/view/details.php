@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
-use app\models\User;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\i18n\Formatter;
@@ -27,7 +26,7 @@ echo DetailView::widget([
   'options' => [
     'class' => ['table', 'table-striped'],
   ],
-  'template' => function (array $attribute, $index, DetailView $widget): ?string {
+  'template' => static function (array $attribute, $index, DetailView $widget): ?string {
     if ($attribute['value'] === null) {
       return null;
     }
@@ -36,10 +35,10 @@ echo DetailView::widget([
       throw new LogicException('Unexpected format');
     }
     $captionOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', []))
+      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
     );
     $contentOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', []))
+      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
     );
     return strtr(
       '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>',
@@ -47,8 +46,8 @@ echo DetailView::widget([
         '{label}' => $attribute['label'],
         '{value}' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $format),
         '{captionOptions}' => $captionOptions,
-        '{contentOptions}' =>  $contentOptions,
-      ]
+        '{contentOptions}' => $contentOptions,
+      ],
     );
   },
   'attributes' => [

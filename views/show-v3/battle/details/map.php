@@ -15,7 +15,7 @@ return [
   'attribute' => 'map_id',
   'format' => 'raw',
   'label' => Yii::t('app', 'Stage'),
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     if (!$map = $model->map) {
       return null;
     }
@@ -28,7 +28,7 @@ return [
           'f' => [
             'map' => $map->key,
           ],
-        ]
+        ],
       ),
       Html::encode(Yii::t('app-map3', $map->name)),
     ]);

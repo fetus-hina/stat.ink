@@ -53,7 +53,7 @@ UserStat2NawabariAsset::register($this);
       <ul class="nav nav-tabs">
         <li role="presentation"><?= Html::a(
           Html::encode(Yii::t('app-rule2', 'Turf War')),
-          ['show-v2/user-stat-nawabari', 'screen_name' => $user->screen_name]
+          ['show-v2/user-stat-nawabari', 'screen_name' => $user->screen_name],
         ) ?></li>
 <?php $_rules = [] ?>
 <?php foreach (Rule2::find()->where(['not', ['key' => 'nawabari']])->all() as $_rule) { ?>
@@ -65,12 +65,12 @@ UserStat2NawabariAsset::register($this);
           'li',
           Html::a(
             Html::encode($_n),
-            ['show-v2/user-stat-gachi', 'screen_name' => $user->screen_name, 'rule' => $_k]
+            ['show-v2/user-stat-gachi', 'screen_name' => $user->screen_name, 'rule' => $_k],
           ),
           [
             'role' => 'presentation',
             'class' => $_k === $rule->key ? 'active' : '',
-          ]
+          ],
         ) ?></li>
 <?php } ?>
       </ul>
@@ -106,7 +106,7 @@ UserStat2NawabariAsset::register($this);
         ]) . "\n" ?>
         <?= Html::encode(Yii::t('app', 'Stages')) . "\n" ?>
       </h2>
-<?php foreach (Map2::getSortedMap() as $key => $name): ?>
+<?php foreach (Map2::getSortedMap() as $key => $name) : ?>
       <?= Html::beginTag('div', ['class' => 'stage-inked', 'id' => 'stage-' . $key]) . "\n" ?>
         <h3>
           <?= Html::tag('a', Html::tag('span', '', ['class' => 'fas fa-link']), [
@@ -168,18 +168,18 @@ $_query = Battle2::find()
   ->orderBy(['id' => SORT_ASC]);
 echo "\n[\n";
 $rankMap = [
-    'c-'    => 0,
-    'c'     => 1,
-    'c+'    => 2,
-    'b-'    => 3,
-    'b'     => 4,
-    'b+'    => 5,
-    'a-'    => 6,
-    'a'     => 7,
-    'a+'    => 8,
-    's'     => 9,
-    's+'    => 10,
-    'x'     => 20,
+    'c-' => 0,
+    'c' => 1,
+    'c+' => 2,
+    'b-' => 3,
+    'b' => 4,
+    'b+' => 5,
+    'a-' => 6,
+    'a' => 7,
+    'a+' => 8,
+    's' => 9,
+    's+' => 10,
+    'x' => 20,
 ];
 foreach ($_query->batch(200) as $_i => $_rows) {
   if ($_i > 0) {
@@ -187,7 +187,7 @@ foreach ($_query->batch(200) as $_i => $_rows) {
   }
   echo trim(
     Json::encode(array_map(
-      function ($battle) use ($rankMap) {
+      static function ($battle) use ($rankMap) {
         $rank = null;
         if ($battle->rank) {
           $rank = $rankMap[$battle->rank->key] ?? null;
@@ -201,21 +201,21 @@ foreach ($_query->batch(200) as $_i => $_rows) {
           'k' => $battle->kill,
           'd' => $battle->death,
           'as' => ($battle->kill !== null && $battle->kill_or_assist !== null)
-            ? ($battle->kill_or_assist - $battle->kill)
+            ? $battle->kill_or_assist - $battle->kill
             : null,
           'sp' => $battle->special,
           'sta' => $battle->map->key ?? null,
           'wea' => $battle->weapon->key ?? null,
           'ver' => $battle->version->tag ?? null,
           'r' => $rank,
-          'x' => (($battle->rank->key ?? null) === 'x')
+          'x' => ($battle->rank->key ?? null) === 'x'
             ? ($battle->x_power ?? $battle->x_power_after ?? null)
             : null,
         ];
       },
-      $_rows
+      $_rows,
     )),
-    '[]'
+    '[]',
   );
 }
 echo "]\n";

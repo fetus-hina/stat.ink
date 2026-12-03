@@ -34,7 +34,7 @@ echo Html::tag(
           'map' => $map?->key,
           'result' => '~win_lose',
         ],
-      ]
+      ],
     ),
     Html::encode(Yii::$app->formatter->asInteger($n)),
   ]),

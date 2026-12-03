@@ -12,7 +12,7 @@ use app\models\Event3StatsWeapon;
 
 return [
   'label' => Yii::t('app', 'Special'),
-  'value' => fn (Event3StatsSpecial|Event3StatsWeapon $model): string => Yii::t(
+  'value' => static fn (Event3StatsSpecial|Event3StatsWeapon $model): string => Yii::t(
     'app-special3',
     match (true) {
       $model instanceof Event3StatsSpecial => $model->special->name,

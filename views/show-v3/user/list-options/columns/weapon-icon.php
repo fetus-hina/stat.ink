@@ -16,5 +16,5 @@ return [
   'format' => 'raw',
   'headerOptions' => ['class' => 'cell-weapon-icon'],
   'label' => '',
-  'value' => fn (Battle3 $model): string => Icon::s3Weapon($model->weapon) ?? Icon::unknown(),
+  'value' => static fn (Battle3 $model): string => Icon::s3Weapon($model->weapon) ?? Icon::unknown(),
 ];

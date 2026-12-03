@@ -14,7 +14,6 @@ use app\assets\JqueryEasyChartjsAsset;
 use app\assets\RatioAsset;
 use app\models\StatEggstraWorkDistribUserAbstract3;
 use yii\helpers\Html;
-use yii\helpers\Json;
 use yii\web\JsExpression;
 use yii\web\View;
 
@@ -46,7 +45,7 @@ $datasetHistogram = [
   'borderWidth' => 1,
   'categoryPercentage' => 1.0,
   'data' => array_map(
-    fn (int $x, int $y): array => compact('x', 'y'),
+    static fn (int $x, int $y): array => compact('x', 'y'),
     array_keys($histogram),
     array_values($histogram),
   ),
@@ -54,7 +53,7 @@ $datasetHistogram = [
   'type' => 'bar',
 ];
 
-$makeDistributionData = function (NormalDistribution $nd) use ($abstract, $chartMax): array {
+$makeDistributionData = static function (NormalDistribution $nd) use ($abstract, $chartMax): array {
   assert($abstract !== null);
   assert($chartMax > 0);
 
@@ -140,7 +139,7 @@ if (!$datasetEstimatedDistrib && $ruleOfThumbDistrib && $abstract && $chartMax >
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'min' => 0,
             'offset' => true,
@@ -175,7 +174,7 @@ if (!$datasetEstimatedDistrib && $ruleOfThumbDistrib && $abstract && $chartMax >
       Html::encode(Yii::t('app-entire', 'The estimated distribution of the overall game, as estimated from the official results.')),
       Html::encode(Yii::t('app-entire', 'Just scaled for easy contrast, the Y-axis value does not directly indicate the number of people.')),
     ]),
-    sprintf('(μ=%.2f, σ=%.2f)', $estimatedDistrib->mean(), sqrt($estimatedDistrib->variance()))
+    sprintf('(μ=%.2f, σ=%.2f)', $estimatedDistrib->mean(), sqrt($estimatedDistrib->variance())),
   ]) . "\n" ?>
 </p>
 <?php } ?>
@@ -189,7 +188,7 @@ if (!$datasetEstimatedDistrib && $ruleOfThumbDistrib && $abstract && $chartMax >
       Html::encode(Yii::t('app-entire', 'The data contains a large error margins.')),
       Html::tag('b', Html::encode(Yii::t('app-entire', 'This data is basically not informative.'))),
     ]),
-    sprintf('(μ=%.2f, σ=%.2f)', $ruleOfThumbDistrib->mean(), sqrt($ruleOfThumbDistrib->variance()))
+    sprintf('(μ=%.2f, σ=%.2f)', $ruleOfThumbDistrib->mean(), sqrt($ruleOfThumbDistrib->variance())),
   ]) . "\n" ?>
 </p>
 <?php } ?>

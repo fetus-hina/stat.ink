@@ -20,7 +20,7 @@ use yii\web\View;
 echo Html::tag(
   'h2',
   Html::encode(Yii::t('app-rule2', $modeName)),
-  ['id' => $modeKey]
+  ['id' => $modeKey],
 ) . "\n";
 
 echo $this->render('//show-v2/user-stat-monthly-report/summarized-rules', ['data' => $data]) . "\n";

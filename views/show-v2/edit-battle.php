@@ -37,21 +37,21 @@ $this->registerCss(implode('', [
   <h1>
     <?= Html::encode($title) . "\n" ?>
   </h1>
-<?php if ($battle->battleImageJudge || $battle->battleImageResult): ?>
+<?php if ($battle->battleImageJudge || $battle->battleImageResult) : ?>
   <div class="row">
-<?php if ($battle->battleImageJudge): ?>
+<?php if ($battle->battleImageJudge) : ?>
     <div class="col-xs-12 col-md-6 image-container">
       <?= Html::img(
         $battle->battleImageJudge->url,
-        ['style' => ['max-width' => '100%', 'height' => 'auto']]
+        ['style' => ['max-width' => '100%', 'height' => 'auto']],
       ) . "\n" ?>
     </div>
 <?php endif; ?>
-<?php if ($battle->battleImageResult): ?>
+<?php if ($battle->battleImageResult) : ?>
     <div class="col-xs-12 col-md-6 image-container">
       <?= Html::img(
         $battle->battleImageResult->url,
-        ['style' => ['max-width' => '100%', 'height' => 'auto']]
+        ['style' => ['max-width' => '100%', 'height' => 'auto']],
       ) . "\n" ?>
     </div>
 <?php endif; ?>
@@ -81,12 +81,12 @@ $this->registerCss(implode('', [
         Html::tag(
           'label',
           Html::encode(Yii::t('app-results', 'Kill or Assist')),
-          ['class' => 'control-label', 'for' => 'battle2form-kill_or_assist']
+          ['class' => 'control-label', 'for' => 'battle2form-kill_or_assist'],
         ),
         Html::tag(
           'label',
           Html::encode(Yii::t('app-results', 'Specials')),
-          ['class' => 'control-label', 'for' => 'battle2form-special']
+          ['class' => 'control-label', 'for' => 'battle2form-special'],
         ),
       ]) . "\n"
     ?>
@@ -102,12 +102,12 @@ $this->registerCss(implode('', [
         Html::tag(
           'label',
           Html::encode(Yii::t('app-results', 'Kills')),
-          ['class' => 'control-label', 'for' => 'battle2form-kill']
+          ['class' => 'control-label', 'for' => 'battle2form-kill'],
         ),
         Html::tag(
           'label',
           Html::encode(Yii::t('app-results', 'Deaths')),
-          ['class' => 'control-label', 'for' => 'battle2form-death']
+          ['class' => 'control-label', 'for' => 'battle2form-death'],
         ),
       ]) . "\n"
     ?>
@@ -121,7 +121,7 @@ $this->registerCss(implode('', [
     </div>
     <?= $_->field($form, 'my_point')
       ->hint(Html::encode(
-        sprintf('(%s)', Yii::t('app-rule2', 'Turf War'))
+        sprintf('(%s)', Yii::t('app-rule2', 'Turf War')),
       )) . "\n"
     ?>
     <label><?=
@@ -143,9 +143,9 @@ $this->registerCss(implode('', [
       ->hint(
         Html::encode(
           Yii::t('app-battle', 'e.g. YouTube video, like "{0}"', [
-            'https://www.youtube.com/watch?v=TjLbFFPF904'
-          ])
-        )
+            'https://www.youtube.com/watch?v=TjLbFFPF904',
+          ]),
+        ),
       ) . "\n"
     ?>
     <?= $_->field($form, 'note')
@@ -156,14 +156,14 @@ $this->registerCss(implode('', [
     ?>
     <?= Html::submitButton(
         Yii::t('app', 'Update'),
-        ['class' => 'btn btn-primary btn-block']
+        ['class' => 'btn btn-primary btn-block'],
     ) . "\n" ?>
   <?php ActiveForm::end(); echo "\n"; ?>
   <div style="margin-top:15px">
     <?= Html::a(
       Yii::t('app', 'Back'),
       ['show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id],
-      ['class' => 'btn btn-default btn-block']
+      ['class' => 'btn btn-default btn-block'],
     ) . "\n" ?>
   </div>
   <hr>
@@ -199,7 +199,7 @@ $this->registerCss(implode('', [
       ?>
       <?= Html::submitButton(
         Html::encode(Yii::t('app', 'Delete')),
-        ['class' => 'btn btn-lg btn-danger btn-block']
+        ['class' => 'btn btn-lg btn-danger btn-block'],
       ) . "\n" ?>
     <?php ActiveForm::end(); echo "\n"; ?>
   </div>

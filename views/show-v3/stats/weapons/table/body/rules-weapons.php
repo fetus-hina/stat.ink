@@ -7,9 +7,9 @@
 
 declare(strict_types=1);
 
-use app\models\Weapon3;
 use app\models\Rule3;
 use app\models\User;
+use app\models\Weapon3;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -23,7 +23,7 @@ use yii\web\View;
 
 // Empty statement on purpose: without it, PHPStan attaches the @var block above
 // to the foreach and the closures in the loop cannot see $this and the others.
-;
+; // phpcs:ignore SlevomatCodingStandard.PHP.UselessSemicolon.UselessSemicolon
 
 foreach ($weapons as $weaponKey => $weapon) {
   $weaponStats = $stats[$weaponKey] ?? null;

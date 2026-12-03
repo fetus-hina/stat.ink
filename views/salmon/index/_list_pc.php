@@ -46,7 +46,7 @@ SalmonWorkListAsset::register($this);
     'itemOptions' => [ 'tag' => false ],
     'layout' => '{pager}',
     'pager' => [
-      'maxButtonCount' => 5
+      'maxButtonCount' => 5,
     ],
   ]) . "\n" ?>
 </div>
@@ -60,7 +60,7 @@ SalmonWorkListAsset::register($this);
       Html::encode(Yii::t('app', 'View Settings')),
     ]),
     '#table-config',
-    ['class' => 'btn btn-default']
+    ['class' => 'btn btn-default'],
   ) . "\n" ?>
   <?= Html::a(
     implode(' ', [
@@ -72,9 +72,9 @@ SalmonWorkListAsset::register($this);
       ['salmon/index',
         'screen_name' => $user->screen_name,
         'v' => 'simple',
-      ]
+      ],
     ),
-    ['class' => 'btn btn-default', 'rel' => 'nofollow']
+    ['class' => 'btn btn-default', 'rel' => 'nofollow'],
   ) . "\n" ?>
 </p>
 <?= GridView::widget([
@@ -89,13 +89,11 @@ SalmonWorkListAsset::register($this);
     'nullDisplay' => '',
   ],
   'tableOptions' => ['class' => 'table table-striped table-condensed'],
-  'rowOptions' => function (Salmon2 $model): array {
-    return [
-      'class' => [
-        'battle-row',
-      ],
-    ];
-  },
+  'rowOptions' => static fn (Salmon2 $model): array => [
+    'class' => [
+      'battle-row',
+    ],
+  ],
   'columns' => [
     [
       'class' => SalmonActionColumn::class,
@@ -113,29 +111,25 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-map'],
       'contentOptions' => ['class' => 'cell-map'],
       'label' => Yii::t('app', 'Stage'),
-      'value' => function (Salmon2 $model): ?string {
-        return $model->stage_id
-          ? Yii::t('app-salmon-map2', $model->stage->name ?? '')
-          : null;
-      },
+      'value' => static fn (Salmon2 $model): ?string => $model->stage_id
+        ? Yii::t('app-salmon-map2', $model->stage->name ?? '')
+        : null,
     ],
     [
       'attribute' => 'stage_id',
       'headerOptions' => ['class' => 'cell-map-short'],
       'contentOptions' => ['class' => 'cell-map-short'],
       'label' => Yii::t('app', 'Stage'),
-      'value' => function (Salmon2 $model): ?string {
-        return $model->stage_id
-          ? Yii::t('app-salmon-map2', $model->stage->short_name ?? '')
-          : null;
-      },
+      'value' => static fn (Salmon2 $model): ?string => $model->stage_id
+        ? Yii::t('app-salmon-map2', $model->stage->short_name ?? '')
+        : null,
     ],
     [
       'attribute' => 'myData.special_id',
       'headerOptions' => ['class' => 'cell-special'],
       'contentOptions' => ['class' => 'cell-special'],
       'label' => Yii::t('app', 'Special'),
-      'value' => function (Salmon2 $model): ?string {
+      'value' => static function (Salmon2 $model): ?string {
         if (!$myData = $model->myData) {
           return null;
         }
@@ -150,7 +144,7 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-result'],
       'contentOptions' => ['class' => 'cell-result nobr'],
       'format' => 'raw',
-      'value' => function (Salmon2 $model, $key, $index, Column $column): ?string {
+      'value' => static function (Salmon2 $model, $key, $index, Column $column): ?string {
         $isCleared = $model->getIsCleared();
         if ($isCleared === null) {
           return null;
@@ -188,7 +182,7 @@ SalmonWorkListAsset::register($this);
         [
           'class' => 'auto-tooltip',
           'title' => Yii::t('app-salmon2', 'Golden Eggs'),
-        ]
+        ],
       ),
       'encodeLabel' => false,
       'headerOptions' => ['class' => 'cell-golden'],
@@ -203,7 +197,7 @@ SalmonWorkListAsset::register($this);
         [
           'class' => 'auto-tooltip',
           'title' => Yii::t('app-salmon2', 'Golden Eggs per Wave'),
-        ]
+        ],
       ),
       'encodeLabel' => false,
       'headerOptions' => ['class' => 'cell-golden-wave'],
@@ -218,7 +212,7 @@ SalmonWorkListAsset::register($this);
         [
           'class' => 'auto-tooltip',
           'title' => Yii::t('app-salmon2', 'Team total Golden Eggs'),
-        ]
+        ],
       ),
       'encodeLabel' => false,
       'headerOptions' => ['class' => 'cell-golden-total'],
@@ -233,19 +227,19 @@ SalmonWorkListAsset::register($this);
         [
           'class' => 'auto-tooltip',
           'title' => Yii::t('app-salmon2', 'Team total Golden Eggs'),
-        ]
+        ],
       ),
       'encodeLabel' => false,
       'headerOptions' => ['class' => 'cell-golden-total-wave'],
       'contentOptions' => ['class' => 'cell-golden-total-wave'],
       'format' => 'raw',
-      'value' => function (Salmon2 $model): ?string {
+      'value' => static function (Salmon2 $model): ?string {
         $waves = $model->teamTotalGoldenEggsPerWave;
         if ($waves === null) {
           return null;
         }
         return implode(' - ', array_map(
-          function (?\stdClass $wave): string {
+          static function (?stdClass $wave): string {
             if ($wave === null) {
               return '?';
             }
@@ -264,10 +258,10 @@ SalmonWorkListAsset::register($this);
                   $f->asInteger($wave->delivered),
                   $f->asInteger($wave->quota),
                 ]),
-              ]
+              ],
             );
           },
-          $waves
+          $waves,
         ));
       },
     ],
@@ -278,7 +272,7 @@ SalmonWorkListAsset::register($this);
         [
           'class' => 'auto-tooltip',
           'title' => Yii::t('app-salmon2', 'Power Eggs'),
-        ]
+        ],
       ),
       'encodeLabel' => false,
       'headerOptions' => ['class' => 'cell-power'],
@@ -293,7 +287,7 @@ SalmonWorkListAsset::register($this);
         [
           'class' => 'auto-tooltip',
           'title' => Yii::t('app-salmon2', 'Power Eggs per Wave'),
-        ]
+        ],
       ),
       'encodeLabel' => false,
       'headerOptions' => ['class' => 'cell-power-wave'],
@@ -308,7 +302,7 @@ SalmonWorkListAsset::register($this);
         [
           'class' => 'auto-tooltip',
           'title' => Yii::t('app-salmon2', 'Team total Power Eggs'),
-        ]
+        ],
       ),
       'encodeLabel' => false,
       'headerOptions' => ['class' => 'cell-power-total'],
@@ -323,25 +317,25 @@ SalmonWorkListAsset::register($this);
         [
           'class' => 'auto-tooltip',
           'title' => Yii::t('app-salmon2', 'Team total Power Eggs per Wave'),
-        ]
+        ],
       ),
       'encodeLabel' => false,
       'headerOptions' => ['class' => 'cell-power-total-wave'],
       'contentOptions' => ['class' => 'cell-power-total-wave'],
-      'value' => function (Salmon2 $model): ?string {
+      'value' => static function (Salmon2 $model): ?string {
         $waves = $model->teamTotalPowerEggsPerWave;
         if ($waves === null) {
           return null;
         }
         return implode(' - ', array_map(
-          function (?int $wave): string {
+          static function (?int $wave): string {
             if ($wave === null) {
               return '?';
             }
 
             return Yii::$app->formatter->asInteger($wave);
           },
-          $waves
+          $waves,
         ));
       },
     ],
@@ -362,18 +356,16 @@ SalmonWorkListAsset::register($this);
     [
       'label' => Yii::t('app-salmon2', 'Hazard Level'),
       'headerOptions' => ['class' => 'cell-danger-rate'],
-      'contentOptions' => function (Salmon2 $model, $key, $index, Column $column): array {
-        return [
-          'class' => array_filter([
-            'cell-danger-rate',
-            ($model->danger_rate === null ? null : 'danger-rate-bg'),
-            'text-center',
-          ]),
-          'data' => [
-            'danger-rate' => $model->danger_rate,
-          ],
-        ];
-      },
+      'contentOptions' => static fn (Salmon2 $model, $key, $index, Column $column): array => [
+        'class' => array_filter([
+          'cell-danger-rate',
+          ($model->danger_rate === null ? null : 'danger-rate-bg'),
+          'text-center',
+        ]),
+        'data' => [
+          'danger-rate' => $model->danger_rate,
+        ],
+      ],
       'format' => ['decimal', 1],
       'attribute' => 'danger_rate',
     ],
@@ -381,7 +373,7 @@ SalmonWorkListAsset::register($this);
       'label' => Yii::t('app', 'Title'),
       'headerOptions' => ['class' => 'cell-title'],
       'contentOptions' => ['class' => 'cell-title'],
-      'value' => function (Salmon2 $model): ?string {
+      'value' => static function (Salmon2 $model): ?string {
         if (!$model->title_before_id) {
           return null;
         }
@@ -398,7 +390,7 @@ SalmonWorkListAsset::register($this);
       'label' => Yii::t('app', 'Title (After)'),
       'headerOptions' => ['class' => 'cell-title-after'],
       'contentOptions' => ['class' => 'cell-title-after'],
-      'value' => function (Salmon2 $model): ?string {
+      'value' => static function (Salmon2 $model): ?string {
         if (!$model->title_after_id) {
           return null;
         }
@@ -430,7 +422,7 @@ SalmonWorkListAsset::register($this);
     Salmon2 $model,
     int $key,
     int $index,
-    GridView $widget
+    GridView $widget,
   ) use ($user): ?string {
     static $lastPeriod = null;
     if ($lastPeriod !== $model->shift_period) {
@@ -467,12 +459,12 @@ SalmonWorkListAsset::register($this);
                     (array)($_GET['filter'] ?? []),
                     ['filter' => sprintf('rotation:%d', $shift->period)],
                   ),
-                ]
+                ],
               ),
               $fmt->asHtmlDatetimeEx($from, 'medium', 'short'),
               $fmt->asHtmlDatetimeEx($shift->end_at, 'medium', 'short'),
               implode(' ', array_map(
-                function (?Weapon2 $weapon) use ($asset): string {
+                static function (?Weapon2 $weapon) use ($asset): string {
                   if (!$weapon) {
                     return Html::tag('span', (string)FA::fas('question')->fw(), [
                       'class' => 'auto-tooltip',
@@ -486,14 +478,14 @@ SalmonWorkListAsset::register($this);
                       'style' => ['height' => '1.2em'],
                       'title' => Yii::t('app-weapon2', $weapon->name),
                       'class' => 'auto-tooltip',
-                    ]
+                    ],
                   );
                 },
                 array_slice(
                   array_merge($weapons, [null, null, null, null]),
                   0,
-                  4
-                )
+                  4,
+                ),
               )),
             ]);
           }
@@ -507,7 +499,7 @@ SalmonWorkListAsset::register($this);
         [
           'class' => 'battle-row-group-header',
           'colspan' => (string)count($widget->columns),
-        ]
+        ],
       ));
     }
     return null;
@@ -519,7 +511,7 @@ SalmonWorkListAsset::register($this);
     'itemOptions' => [ 'tag' => false ],
     'layout' => '{pager}',
     'pager' => [
-      'maxButtonCount' => 5
-    ]
+      'maxButtonCount' => 5,
+    ],
   ]) . "\n" ?>
 </div>

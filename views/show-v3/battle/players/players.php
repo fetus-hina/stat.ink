@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\TableResponsiveForceAsset;
 use app\components\widgets\Icon;
-use app\models\Abilities3;
 use app\models\Ability3;
 use app\models\Battle3;
 use app\models\Battle3PlayedWith;
@@ -135,7 +134,7 @@ if ($isTricolor) {
           Icon::s3Kill(),
           Html::encode(Yii::t('app-results', 'k')),
         ]) ?></th>
-        <th class="text-nowrap text-center col-death"><?= implode(' ' , [
+        <th class="text-nowrap text-center col-death"><?= implode(' ', [
           Icon::s3Death(),
           Html::encode(Yii::t('app-results', 'd')),
         ]) ?></th>

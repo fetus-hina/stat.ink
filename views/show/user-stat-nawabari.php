@@ -57,13 +57,11 @@ UserStatNawabariAsset::register($this);
         <nav>
 <?php InlineListAsset::register($this) ?>
           <ul class="inline-list"><?= implode('', array_map(
-            static function (MapInked $map): string {
-              return Html::tag('li', Html::a(
-                Html::encode($map->name),
-                sprintf('#inked-%s', $map->key)
-              ));
-            },
-            $inked
+            static fn (MapInked $map): string => Html::tag('li', Html::a(
+              Html::encode($map->name),
+              sprintf('#inked-%s', $map->key),
+            )),
+            $inked,
           )) ?></ul>
         </nav>
       </aside>
@@ -79,13 +77,13 @@ UserStatNawabariAsset::register($this);
                   'rule' => 'nawabari',
                   'map' => $map->key,
                 ],
-              ]
+              ],
             ),
             $map->area
               ? Html::encode(sprintf('(%sp)', Yii::$app->formatter->asInteger($map->area)))
               : null,
           ])),
-          ['id' => sprintf('inked-%s', $map->key)]
+          ['id' => sprintf('inked-%s', $map->key)],
         ) . "\n" ?>
         <p><?= vsprintf('%s %s', [
           Html::encode(Yii::t('app-statistics', 'Average:')),
@@ -128,9 +126,9 @@ UserStatNawabariAsset::register($this);
   Json::encode('#stat-wp-legend'),
   Json::encode($wp),
   Json::encode([
-    'wp'    => Yii::t('app-battle', 'Winning Percentage'),
-    'wp20'  => Yii::t('app-battle', 'Win % ({0} Battles)', [20]),
-    'wp50'  => Yii::t('app-battle', 'Win % ({0} Battles)', [50]),
+    'wp' => Yii::t('app-battle', 'Winning Percentage'),
+    'wp20' => Yii::t('app-battle', 'Win % ({0} Battles)', [20]),
+    'wp50' => Yii::t('app-battle', 'Win % ({0} Battles)', [50]),
   ]),
 ])) ?>
     </div>

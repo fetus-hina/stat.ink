@@ -63,8 +63,8 @@ $myData = $model->myData;
             : ($model->clear_waves >= 3
               ? 'simple-battle-result-won'
               : 'simple-battle-result-lost'
-            )
-        ]]
+            ),
+        ]],
       ) . "\n" ?>
       <div class="simple-battle-data">
         <div class="simple-battle-rule omit">
@@ -73,8 +73,8 @@ $myData = $model->myData;
               'app-salmon-map2',
               ($model->stage_id
                 ? $model->stage?->name
-                : '?') ?? ''
-            )
+                : '?') ?? '',
+            ),
           ) . "\n" ?>
         </div>
         <div class="simple-battle-weapon omit">
@@ -83,15 +83,15 @@ $myData = $model->myData;
               'app-special2',
               ($myData && $myData->special_id
                 ? $myData->special?->name
-                : '?') ?? ''
-            )
+                : '?') ?? '',
+            ),
           ) . "\n" ?>
         </div>
         <div class="simple-battle-rule omit">
           <?= Html::encode(sprintf(
             '%s: %s',
             Yii::t('app-salmon2', 'Hazard Level'),
-            $formatter->asDecimal($model->danger_rate, 1)
+            $formatter->asDecimal($model->danger_rate, 1),
           )) . "\n" ?> 
         </div>
         <div class="simple-battle-kill-death omit">
@@ -100,7 +100,7 @@ $myData = $model->myData;
             Yii::t('app-salmon2', 'Golden Eggs'),
             $formatter->asInteger($myData->golden_egg_delivered ?? null),
             Yii::t('app-salmon2', 'Power Eggs'),
-            $formatter->asInteger($myData->power_egg_collected ?? null)
+            $formatter->asInteger($myData->power_egg_collected ?? null),
           )) . "\n" ?>
         </div>
       </div>
@@ -108,7 +108,7 @@ $myData = $model->myData;
     <div class="simple-battle-at">
       <?= $formatter->asHtmlDatetime(
         $model->start_at ?? $model->end_at ?? $model->created_at ?? null,
-        'medium'
+        'medium',
       ) . "\n" ?>
     </div>
   </div>

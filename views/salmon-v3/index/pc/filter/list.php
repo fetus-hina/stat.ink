@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\web\View;
 
 /**
@@ -66,7 +65,7 @@ foreach ($columns as $column) {
             Html::encode($label),
           ]),
         ),
-        ['class' => 'col-xs-6 col-sm-4 col-lg-3']
+        ['class' => 'col-xs-6 col-sm-4 col-lg-3'],
       );
     }
   }

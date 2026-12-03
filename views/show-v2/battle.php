@@ -29,7 +29,7 @@ $user = $battle->user;
 $title = Yii::t('app-battle', 'Results of {name}\'s Battle', ['name' => $user->name]);
 $canonicalUrl = Url::to(
   ['show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id],
-  true
+  true,
 );
 
 $this->title = sprintf('%s | %s', Yii::$app->name, $title);
@@ -52,7 +52,7 @@ if ($battle->map) {
   $summary[] = Yii::t('app-map2', $battle->map->name);
 }
 if ($battle->is_win !== null) {
-  $summary[] = ($battle->is_win)
+  $summary[] = $battle->is_win
     ? Yii::t('app-results', 'Won')
     : Yii::t('app-results', 'Lost');
 }
@@ -65,7 +65,7 @@ if ($battle->previousBattle) {
     'rel' => 'prev',
     'href' => Url::to(
       ['show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->previousBattle->id],
-      true
+      true,
     ),
   ]);
 }
@@ -74,7 +74,7 @@ if ($battle->nextBattle) {
     'rel' => 'next',
     'href' => Url::to(
       ['show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->nextBattle->id],
-      true
+      true,
     ),
   ]);
 }
@@ -87,7 +87,7 @@ BattleDetailAsset::register($this);
     <?= Yii::t('app-battle', 'Results of {name}\'s Battle', [
       'name' => Html::a(
         Html::encode($user->name),
-        ['show-v2/user', 'screen_name' => $user->screen_name]
+        ['show-v2/user', 'screen_name' => $user->screen_name],
       ),
     ]) . "\n" ?>
   </h1>
@@ -109,9 +109,9 @@ BattleDetailAsset::register($this);
   <div class="row">
     <div class="col-xs-12 col-sm-8 col-lg-9">
 <?php /* 前/次のバトルへのリンク {{{ */ ?>
-<?php if ($battle->previousBattle || $battle->nextBattle): ?>
+<?php if ($battle->previousBattle || $battle->nextBattle) : ?>
       <div class="row" style="margin-bottom:15px">
-<?php if ($battle->previousBattle): ?>
+<?php if ($battle->previousBattle) : ?>
         <div class="col-xs-6">
           <?= Html::a(
             implode(' ', [
@@ -119,11 +119,11 @@ BattleDetailAsset::register($this);
               Html::encode(Yii::t('app-battle', 'Prev. Battle')),
             ]),
             ['/show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->previousBattle->id],
-            ['class' => 'btn btn-default']
+            ['class' => 'btn btn-default'],
           ) . "\n" ?>
         </div>
 <?php endif; ?>
-<?php if ($battle->nextBattle): ?>
+<?php if ($battle->nextBattle) : ?>
         <div class="col-xs-6 pull-right text-right">
           <?= Html::a(
             implode(' ', [
@@ -131,7 +131,7 @@ BattleDetailAsset::register($this);
               Icon::nextPage(),
             ]),
             ['/show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->nextBattle->id],
-            ['class' => 'btn btn-default']
+            ['class' => 'btn btn-default'],
           ) . "\n" ?>
         </div>
 <?php endif; ?>
@@ -139,18 +139,18 @@ BattleDetailAsset::register($this);
 <?php endif; ?>
 <?php /* }}} */ ?>
 <?php /* 埋め込み動画 {{{ */ ?>
-<?php if ($battle->link_url && EmbedVideo::isSupported($battle->link_url)): ?>
+<?php if ($battle->link_url && EmbedVideo::isSupported($battle->link_url)) : ?>
       <?= EmbedVideo::widget(['url' => $battle->link_url]) . "\n" ?>
 <?php $this->registerCss('.video{margin-bottom:15px}'); ?>
 <?php endif; ?>
 <?php /* }}} */ ?>
 <?php /* 編集 {{{ */ ?>
-<?php if (Yii::$app->user->getIdentity()?->id === $user->id): ?> 
+<?php if (Yii::$app->user->getIdentity()?->id === $user->id) : ?> 
       <p class="text-right">
         <?= Html::a(
           Html::encode(Yii::t('app', 'Edit')),
           ['/show-v2/edit-battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id],
-          ['class' => 'btn btn-default']
+          ['class' => 'btn btn-default'],
         ) . "\n" ?>
       </p>
 <?php endif; ?>
@@ -158,26 +158,26 @@ BattleDetailAsset::register($this);
       <?= $this->render('_battle_details', [
         'battle' => $battle,
       ]) . "\n" ?>
-<?php if ($battle->getBattlePlayers()->exists()): ?>
+<?php if ($battle->getBattlePlayers()->exists()) : ?>
       <?= $this->render('_battle_details_players', [
         'battle' => $battle,
       ]) . "\n" ?>
 <?php endif; ?>
 <?php /* 編集 {{{ */ ?>
-<?php if (Yii::$app->user->getIdentity()?->id === $user->id): ?>
+<?php if (Yii::$app->user->getIdentity()?->id === $user->id) : ?>
       <p class="text-right">
         <?= Html::a(
           Html::encode(Yii::t('app', 'Edit')),
           ['/show-v2/edit-battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id],
-          ['class' => 'btn btn-default']
+          ['class' => 'btn btn-default'],
         ) . "\n" ?>
       </p>
 <?php endif; ?>
 <?php /* }}} */ ?>
 <?php /* 前/次のバトルへのリンク {{{ */ ?>
-<?php if ($battle->previousBattle || $battle->nextBattle): ?>
+<?php if ($battle->previousBattle || $battle->nextBattle) : ?>
       <div class="row" style="margin-bottom:15px">
-<?php if ($battle->previousBattle): ?>
+<?php if ($battle->previousBattle) : ?>
         <div class="col-xs-6">
           <?= Html::a(
             implode(' ', [
@@ -185,11 +185,11 @@ BattleDetailAsset::register($this);
               Html::encode(Yii::t('app-battle', 'Prev. Battle')),
             ]),
             ['/show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->previousBattle->id],
-            ['class' => 'btn btn-default']
+            ['class' => 'btn btn-default'],
           ) . "\n" ?>
         </div>
 <?php endif; ?>
-<?php if ($battle->nextBattle): ?>
+<?php if ($battle->nextBattle) : ?>
         <div class="col-xs-6 pull-right text-right">
           <?= Html::a(
             implode('', [
@@ -197,7 +197,7 @@ BattleDetailAsset::register($this);
               Icon::nextPage(),
             ]),
             ['/show-v2/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->nextBattle->id],
-            ['class' => 'btn btn-default']
+            ['class' => 'btn btn-default'],
           ) . "\n" ?>
         </div>
 <?php endif; ?>

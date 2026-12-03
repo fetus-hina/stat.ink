@@ -17,7 +17,7 @@ return [
     'data-sort' => 'string',
     'data-sort-default' => 'asc',
   ],
-  'contentOptions' => fn (Splatfest3StatsWeapon $model): array => [
+  'contentOptions' => static fn (Splatfest3StatsWeapon $model): array => [
     'class' => 'auto-tooltip',
     'title' => vsprintf('%s %s / %s %s', [
       Yii::t('app', 'Sub:'),
@@ -30,7 +30,7 @@ return [
     ],
   ],
   'format' => 'raw',
-  'value' => fn (Splatfest3StatsWeapon $model): string => implode(' ', [
+  'value' => static fn (Splatfest3StatsWeapon $model): string => implode(' ', [
     Icon::s3Weapon($model->weapon),
     Html::encode(Yii::t('app-weapon3', $model->weapon->name)),
   ]),

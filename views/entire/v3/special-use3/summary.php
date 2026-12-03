@@ -13,7 +13,6 @@ use app\models\Rule3;
 use app\models\Season3;
 use app\models\Special3;
 use app\models\StatSpecialUse3;
-use yii\bootstrap\Progress;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
@@ -38,7 +37,7 @@ $fmt = Yii::$app->formatter;
 $data2 = ArrayHelper::map(
   ArrayHelper::toFlatten($data),
   'rule_id',
-  fn (StatSpecialUse3 $v): StatSpecialUse3 => $v,
+  static fn (StatSpecialUse3 $v): StatSpecialUse3 => $v,
   'special_id',
 );
 

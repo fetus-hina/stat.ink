@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\actions\salmon\v3\stats\schedule\OverfishingTrait;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\SalmonEvent3;
@@ -44,7 +43,7 @@ if (!$stats) {
     ),
     [
       'rowspan' => (string)count($stats),
-      'class' => 'text-center'
+      'class' => 'text-center',
     ],
   ) . "\n" ?>
 <?php } ?>

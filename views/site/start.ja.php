@@ -87,7 +87,7 @@ $iconAsset = AppLinkAsset::register($this);
               Html::encode('【Splatoon3】s3sを立てて戦績をstat.inkに自動アップする'),
               'https://zenn.dev/hibikine/articles/1febb4eb03b604',
               ['target' => '_blank'],
-            ). "\n" ?>
+            ) . "\n" ?>
           </li>
         </ul>
         <hr>
@@ -170,7 +170,7 @@ $iconAsset = AppLinkAsset::register($this);
               'width' => '100%',
               'max-width' => '530px',
             ],
-          ]
+          ],
         ) . "\n" ?>
         <p>
           アプリケーションが動作していれば自動的・正確に多数のデータが<?= Html::encode(Yii::$app->name) ?>に送信されてきます。
@@ -193,7 +193,7 @@ $iconAsset = AppLinkAsset::register($this);
         <p>
           <?= Html::a(
             'IkaLogと組み合わせてよく使われるAVT-C875"神うｐ"の接続が（よく使われる割に特殊な接続になるので）わかりづらいと思われるので簡単に説明を書きました。',
-            ['site/kamiup']
+            ['site/kamiup'],
           ) . "\n" ?>
         </p>
         <hr>

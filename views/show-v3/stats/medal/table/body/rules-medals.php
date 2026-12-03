@@ -23,7 +23,7 @@ use yii\web\View;
 
 // Empty statement on purpose: without it, PHPStan attaches the @var block above
 // to the foreach and the closures in the loop cannot see $this and the others.
-;
+; // phpcs:ignore SlevomatCodingStandard.PHP.UselessSemicolon.UselessSemicolon
 
 foreach ($medals as $medalKey => $medal) {
   $medalStats = $stats[$medalKey] ?? null;

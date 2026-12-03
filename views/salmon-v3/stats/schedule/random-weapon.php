@@ -7,13 +7,8 @@
 
 declare(strict_types=1);
 
-use app\actions\salmon\v3\stats\schedule\WeaponTrait;
-use app\components\helpers\TypeHelper;
-use app\components\widgets\Icon;
 use app\models\SalmonSchedule3;
-use app\models\SalmonScheduleWeapon3;
 use app\models\SalmonWeapon3;
-use app\models\User;
 use yii\helpers\Html;
 use yii\web\View;
 

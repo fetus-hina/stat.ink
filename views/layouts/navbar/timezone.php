@@ -25,5 +25,5 @@ use yii\helpers\Html;
     'role' => 'button',
     'aria-haspopup' => 'true',
     'aria-expanded' => 'false',
-  ]
+  ],
 ) . "\n" ?>

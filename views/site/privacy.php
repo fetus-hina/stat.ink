@@ -52,7 +52,7 @@ $this->title = $title;
 <?php } ?>
   </ul>
   <p><?= Html::encode(
-    Yii::t('app-privacy', 'This website uses cookies to track your session or save your configuration (e.g., language / time zone settings).')
+    Yii::t('app-privacy', 'This website uses cookies to track your session or save your configuration (e.g., language / time zone settings).'),
   ) ?></p>
   <p>
     <?= Html::encode(Yii::t('app-privacy', 'We don\'t release your collected information, like your IP address. However, statistical information will be released.')) . "\n" ?>
@@ -145,16 +145,14 @@ $this->title = $title;
         <tr>
           <td><?= Html::encode('.stat.ink') ?></td>
           <td><?= implode('<br>', array_map(
-            function (string $name): string {
-              return Html::tag('code', Html::encode($name));
-            },
+            static fn (string $name): string => Html::tag('code', Html::encode($name)),
             [
               '_cf_bm',
               '_cfduid',
               '_cflb',
               'cf_ob_info',
               'cf_use_ob',
-            ]
+            ],
           )) ?></td>
           <td><?= Html::encode(Yii::t('app-cookie', '(3rd party defined)')) ?></td>
           <td>
@@ -168,14 +166,14 @@ $this->title = $title;
                       'description' => Html::a(
                           Html::encode(Yii::t('app-cookie', 'descriptions')),
                           'https://support.cloudflare.com/hc/en-us/articles/200170156-Understanding-the-Cloudflare-Cookies',
-                          ['rel' => 'nofollow external']
+                          ['rel' => 'nofollow external'],
                       ),
                       'privacy' => Html::a(
                           Html::encode(Yii::t('app-cookie', 'privacy policy')),
                           'https://www.cloudflare.com/privacypolicy/',
-                          ['rel' => 'nofollow external']
+                          ['rel' => 'nofollow external'],
                       ),
-                  ]
+                  ],
                 ) . "\n" ?>
               </li>
             </ul>
@@ -184,16 +182,14 @@ $this->title = $title;
         <tr>
           <td><?= Html::encode(Yii::t('app-cookie', '(Twitter)')) ?></td>
           <td><?= implode('<br>', array_map(
-            function (string $name): string {
-              return Html::tag('code', Html::encode($name));
-            },
+            static fn (string $name): string => Html::tag('code', Html::encode($name)),
             [
               'eu_cn',
               'external_referer',
               'guest_id',
               'personalization_id',
               'tfw_exp',
-            ]
+            ],
           )) ?></td>
           <td><?= Html::encode(Yii::t('app-cookie', '(3rd party defined)')) ?></td>
           <td>
@@ -202,7 +198,7 @@ $this->title = $title;
               <li><?= Html::a(
                 Html::encode(Yii::t('app-cookie', 'Their privacy policy')),
                 'https://twitter.com/en/privacy',
-                ['rel' => 'external']
+                ['rel' => 'external'],
               ) ?></li>
             </ul>
           </td>

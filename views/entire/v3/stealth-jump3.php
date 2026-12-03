@@ -62,7 +62,7 @@ $datasetPlayers = [
   ],
   'borderWidth' => 1,
   'data' => array_map(
-    fn (StatStealthJumpEquipment3 $v): array => [
+    static fn (StatStealthJumpEquipment3 $v): array => [
       'x' => (int)$v->x_power,
       'y' => (int)$v->players,
     ],
@@ -84,7 +84,7 @@ $datasetEquipment = [
   'borderWidth' => 1,
   'categoryPercentage' => 1.0,
   'data' => array_map(
-    fn (StatStealthJumpEquipment3 $v): array => [
+    static fn (StatStealthJumpEquipment3 $v): array => [
       'x' => (int)$v->x_power,
       'y' => 100 * (int)$v->equipments / (int)$v->players,
     ],
@@ -97,7 +97,7 @@ $datasetEquipError = [
   'type' => 'scatterWithErrorBars',
   'data' => array_values(array_filter(
     array_map(
-      function (StatStealthJumpEquipment3 $row): ?array {
+      static function (StatStealthJumpEquipment3 $row): ?array {
         if (!$err = StandardError::winpct($row->equipments, $row->players)) {
           return null;
         }
@@ -110,7 +110,7 @@ $datasetEquipError = [
       },
       $data,
     ),
-    fn (?array $v): bool => $v !== null,
+    static fn (?array $v): bool => $v !== null,
   )),
   'backgroundColor' => 'rgba(50, 50, 50, 0.75)',
   'borderColor' => 'rgba(50, 50, 50, 0.75)',
@@ -200,7 +200,7 @@ $datasetEquipError = [
               'grid' => [
                 'offset' => false,
               ],
-              'offset' =>  true,
+              'offset' => true,
               'ticks' => [
                 'stepSize' => 100,
               ],
@@ -244,7 +244,7 @@ $datasetEquipError = [
   ]) . "\n" ?>
   <div class="text-end text-right mb-3">
     <p class="small">
-      <?= Html::encode(Yii::t('app-entire', 'Error bars: 95% confidence interval (estimated)'). "\n") ?>
+      <?= Html::encode(Yii::t('app-entire', 'Error bars: 95% confidence interval (estimated)') . "\n") ?>
     </p>
     <p class="small">
       <?= Yii::t('app-entire', 'Idea: {source}', [

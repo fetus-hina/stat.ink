@@ -8,8 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
-use app\models\Battle3FilterForm;
-use app\models\Rule3;
 use app\models\User;
 use app\models\Weapon3;
 use yii\helpers\ArrayHelper;

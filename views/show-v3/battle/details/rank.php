@@ -13,7 +13,7 @@ use app\models\Battle3;
 use app\models\Rank3;
 use yii\helpers\Html;
 
-$renderRank = function (?Rank3 $rank, ?int $splusNum, ?int $pts): string {
+$renderRank = static function (?Rank3 $rank, ?int $splusNum, ?int $pts): string {
   $html = Rank::widget([
     'model' => $rank,
     'splus' => $splusNum,
@@ -22,7 +22,7 @@ $renderRank = function (?Rank3 $rank, ?int $splusNum, ?int $pts): string {
   return $html ?: Html::encode('?');
 };
 
-$renderPointChange = function (?int $pts): ?string {
+$renderPointChange = static function (?int $pts): ?string {
   if (!$pts) {
     return null;
   }
@@ -38,7 +38,7 @@ $renderPointChange = function (?int $pts): ?string {
 return [
   'label' => Yii::t('app', 'Rank'),
   'format' => 'raw',
-  'value' => function (Battle3 $model) use ($renderRank, $renderPointChange): ?string {
+  'value' => static function (Battle3 $model) use ($renderRank, $renderPointChange): ?string {
     $rankBefore = $model->rankBefore;
     $rankAfter = $model->rankAfter;
     $change = $renderPointChange($model->rank_exp_change);

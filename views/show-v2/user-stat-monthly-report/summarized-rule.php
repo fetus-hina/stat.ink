@@ -26,20 +26,22 @@ if (!$maps) {
   echo Html::tag(
     'div',
     Html::encode(Yii::t('app', 'No Data')),
-    ['class' => 'text-muted']
+    ['class' => 'text-muted'],
   ) . "\n";
   return;
 }
 
-usort($maps, fn($a, $b) => ($b['wins'] / $b['battles']) <=> ($a['wins'] / $a['battles'])
-  ?: $b['battles'] <=> $a['battles']
-  ?: strcmp($a['name'], $b['name'])
+usort(
+  $maps,
+  static fn ($a, $b) => $b['wins'] / $b['battles'] <=> $a['wins'] / $a['battles']
+    ?: $b['battles'] <=> $a['battles']
+    ?: strcmp($a['name'], $b['name']),
 );
 
 ?>
 <?= $this->render('//show-v2/user-stat-monthly-report/win-pct', [
-  'battles' => array_sum(array_map(fn($a) => $a['battles'], $maps)),
-  'wins' => array_sum(array_map(fn($a) => $a['wins'], $maps)),
+  'battles' => array_sum(array_map(static fn ($a) => $a['battles'], $maps)),
+  'wins' => array_sum(array_map(static fn ($a) => $a['wins'], $maps)),
 ]) . "\n" ?>
 
 <?php foreach ($maps as $map) { ?>

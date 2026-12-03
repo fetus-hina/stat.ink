@@ -5,13 +5,12 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
-use app\models\Weapon2;
 use yii\web\View;
 
 /**
  * @var View $this
  * @var string $className the new migration class name without namespace
- * @var string $namespace the new migration class namespace
+ * @var string|null $namespace the new migration class namespace
  */
 ?>
 <?= $this->renderFile(__DIR__ . '/migration.php', [

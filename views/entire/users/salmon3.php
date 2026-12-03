@@ -19,5 +19,5 @@ use yii\helpers\Html;
       'label-battle' => Yii::t('app-salmon2', 'Jobs'),
       'label-user' => Yii::t('app', 'Users'),
     ],
-  ]
+  ],
 ) . "\n" ?>

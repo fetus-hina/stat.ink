@@ -23,7 +23,7 @@ BlackoutHintAsset::register($this);
 ?>
 <p>
   <?= Html::encode(
-    (function () use ($conf) : string {
+    (static function () use ($conf): string {
       switch ($conf) {
         case User::BLACKOUT_NOT_BLACKOUT:
           return Yii::t('app-user', 'No black out');
@@ -40,7 +40,7 @@ BlackoutHintAsset::register($this);
         default:
           return "({$conf})";
       }
-    })()
+    })(),
   ) . "\n" ?>
 </p>
 <div>
@@ -50,7 +50,7 @@ BlackoutHintAsset::register($this);
   ]) . "\n" ?>
 </div>
 <?php $this->registerJs(sprintf(
-  "updateBlackOutHint(%s,%s);",
-  \json_encode((string)$conf),
-  \json_encode('#' . $id)
+  'updateBlackOutHint(%s,%s);',
+  json_encode((string)$conf),
+  json_encode('#' . $id),
 )) ?>

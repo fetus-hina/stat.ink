@@ -32,7 +32,7 @@ use yii\web\View;
       'titleLink' => ['/show/user',
         'screen_name' => $user->screen_name,
         'filter' => [
-          'rule' => 'nawabari'
+          'rule' => 'nawabari',
         ],
       ],
       'titleLinkText' => Yii::t('app', 'List'),
@@ -52,7 +52,7 @@ use yii\web\View;
       'titleLink' => ['/show/user',
         'screen_name' => $user->screen_name,
         'filter' => [
-          'rule' => '@gachi'
+          'rule' => '@gachi',
         ],
       ],
       'titleLinkText' => Yii::t('app', 'List'),

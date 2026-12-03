@@ -11,7 +11,6 @@ use app\components\widgets\Icon;
 use app\models\User;
 use yii\helpers\Html;
 use yii\web\View;
-use yii\widgets\DetailView;
 
 /**
  * @var User $user

@@ -44,5 +44,5 @@ echo Html::tag(
   )),
   [
     'class' => 'row',
-  ]
+  ],
 );

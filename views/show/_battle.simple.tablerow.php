@@ -24,20 +24,18 @@ SimpleBattleListAsset::register($this);
 $f = Yii::$app->formatter;
 ?>
 <?= Html::beginTag('li', [
-    'class' => 'simple-battle-row',
-    'data' => [
-      'period' => $model->period,
-    ],
-  ]
-) . "\n" ?>
+  'class' => 'simple-battle-row',
+  'data' => [
+    'period' => $model->period,
+  ],
+]) . "\n" ?>
   <?= Html::beginTag('a', [
-      'href' => Url::to([
-        'show/battle',
-          'screen_name' => $model->user->screen_name,
-          'battle' => $model->id,
-      ]),
-    ]
-  ) . "\n" ?>
+    'href' => Url::to([
+      'show/battle',
+      'screen_name' => $model->user->screen_name,
+      'battle' => $model->id,
+    ]),
+  ]) . "\n" ?>
     <div class="simple-battle-row-impl">
       <div class="simple-battle-row-impl-main">
 <?php if ($model->is_win === null) { ?>
@@ -56,7 +54,7 @@ $f = Yii::$app->formatter;
             $model->is_win
               ? 'simple-battle-result-won'
               : 'simple-battle-result-lost',
-          ]]
+          ]],
         ) . "\n" ?>
 <?php } ?>
         <div class="simple-battle-data">
@@ -74,14 +72,14 @@ $f = Yii::$app->formatter;
               Html::encode(sprintf(
                 '%sK / %sD',
                 $model->kill === null ? '?' : $f->asInteger($model->kill),
-                $model->death === null ? '?' : $f->asInteger($model->death)
+                $model->death === null ? '?' : $f->asInteger($model->death),
               )),
               ($model->kill !== null && $model->death !== null)
                 ? KillRatioBadgeWidget::widget([
                   'kill' => $model->kill,
                   'death' => $model->death,
                 ])
-                : null
+                : null,
             ]))
           ?></div>
         </div>

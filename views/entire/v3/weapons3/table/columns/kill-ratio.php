@@ -15,16 +15,16 @@ use app\models\StatWeapon3XUsage;
 use app\models\StatWeapon3XUsagePerVersion;
 use yii\helpers\Html;
 
-$ratio = fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): ?float => $model->avg_death > 0
+$ratio = static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): ?float => $model->avg_death > 0
   ? $model->avg_kill / $model->avg_death
   : null;
 
 return [
-  'contentOptions' => function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model) use ($ratio): array {
+  'contentOptions' => static function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model) use ($ratio): array {
     $kr = $ratio($model);
     return [
       'class' => 'text-right',
-      'data-sort-value' => $kr === null ? '0' : $kr,
+      'data-sort-value' => $kr ?? '0',
     ];
   },
   'format' => 'raw',
@@ -35,12 +35,12 @@ return [
   'filter' => WinRateCorrelationFilter::create($ratio),
   'filterOptions' => ['class' => 'text-right'],
   'label' => Yii::t('app-results', 'Kill Ratio'),
-  'value' => function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model) use ($ratio): string {
+  'value' => static function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model) use ($ratio): string {
     $kr = $ratio($model);
     if ($kr === null) {
       return '';
     }
-      
+
     return implode(' ', [
       Html::encode(Yii::$app->formatter->asDecimal($kr, 3)),
       KillRatioBadgeWidget::widget(['killRatio' => $kr]),

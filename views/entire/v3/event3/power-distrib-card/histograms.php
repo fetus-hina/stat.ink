@@ -59,7 +59,7 @@ if (count($periods) > 1 && $periodHistogram) {
   foreach ($periods as $i => $period) {
     $thisHistogram = array_filter(
       $periodHistogram,
-      fn ($v): bool => $v->period_id === $period->id,
+      static fn ($v): bool => $v->period_id === $period->id,
     );
     if ($thisHistogram) {
       $items[] = [

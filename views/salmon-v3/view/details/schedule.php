@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\components\widgets\v3\BigrunPercentile;
 use app\models\Salmon3;
@@ -19,7 +18,7 @@ use yii\helpers\Html;
 return [
   'label' => Yii::t('app-salmon2', 'Rotation'),
   'format' => 'raw',
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     if ($model->is_private) {
       return Html::encode(
         Yii::t('app-salmon3', 'Private Job'),
@@ -69,8 +68,8 @@ return [
     if ($schedule->is_eggstra_work) {
       $eggstraStats = UserStatEggstraWork3::find()
         ->andWhere([
-           'user_id' => $model->user_id,
-           'schedule_id' => $schedule->id,
+          'user_id' => $model->user_id,
+          'schedule_id' => $schedule->id,
         ])
         ->limit(1)
         ->one();
@@ -89,8 +88,8 @@ return [
     if ($schedule->big_map_id) {
       $bigrunStats = UserStatBigrun3::find()
         ->andWhere([
-           'user_id' => $model->user_id,
-           'schedule_id' => $schedule->id,
+          'user_id' => $model->user_id,
+          'schedule_id' => $schedule->id,
         ])
         ->limit(1)
         ->one();

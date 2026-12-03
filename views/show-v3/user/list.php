@@ -25,7 +25,7 @@ foreach (TypeHelper::array(require __DIR__ . '/list-options/columns.php') as $co
 }
 
 echo GridView::widget([
-  'beforeRow' => require __DIR__  . '/list-options/before-row.php',
+  'beforeRow' => require __DIR__ . '/list-options/before-row.php',
   'columns' => $columns,
   'dataProvider' => $battleDataProvider,
   'layout' => '{items}',

@@ -83,8 +83,8 @@ $ruleMap = [
 
 $fmt = Yii::$app->formatter;
 
-$_renderKD = function (int $kill, int $death, int $battles) use ($fmt): string {
-  $kr = ($death > 0) ? ($kill / $death) : ($kill > 0 ? 99.99 : 1.00);
+$_renderKD = static function (int $kill, int $death, int $battles) use ($fmt): string {
+  $kr = $death > 0 ? $kill / $death : ($kill > 0 ? 99.99 : 1.00);
   return implode('', [
     Html::tag(
       'div',
@@ -92,7 +92,7 @@ $_renderKD = function (int $kill, int $death, int $battles) use ($fmt): string {
         'title' => Yii::t('app-results', 'Kill Ratio'),
         'class' => 'auto-tooltip',
       ]),
-      ['class' => 'text-center']
+      ['class' => 'text-center'],
     ),
     Html::tag(
       'div',
@@ -103,7 +103,7 @@ $_renderKD = function (int $kill, int $death, int $battles) use ($fmt): string {
           [
             'title' => Yii::t('app-results', 'Kills'),
             'class' => 'auto-tooltip',
-          ]
+          ],
         ),
         Html::tag(
           'span',
@@ -111,10 +111,10 @@ $_renderKD = function (int $kill, int $death, int $battles) use ($fmt): string {
           [
             'title' => Yii::t('app-results', 'Deaths'),
             'class' => 'auto-tooltip',
-          ]
+          ],
         ),
       ]),
-      ['class' => 'text-center small text-muted']
+      ['class' => 'text-center small text-muted'],
     ),
   ]);
 };
@@ -139,7 +139,7 @@ $_renderKD = function (int $kill, int $death, int $battles) use ($fmt): string {
                   'filter' => [
                     'rule' => $ruleMap[$ruleKey],
                   ],
-                ]
+                ],
               ) . "\n" ?>
             </th>
 <?php } ?>
@@ -164,13 +164,13 @@ $_renderKD = function (int $kill, int $death, int $battles) use ($fmt): string {
                       ],
                     ]),
                   ],
-                ]
+                ],
               ) . "\n" ?>
 <?php if ($data['total'][$ruleKey]['kd_battle'] > 0) { ?>
               <?= $_renderKD(
                 (int)$data['total'][$ruleKey]['kill'],
                 (int)$data['total'][$ruleKey]['death'],
-                $data['total'][$ruleKey]['kd_battle']
+                $data['total'][$ruleKey]['kd_battle'],
               ) . "\n" ?>
 <?php } ?>
             </td>
@@ -191,7 +191,7 @@ $_renderKD = function (int $kill, int $death, int $battles) use ($fmt): string {
                   'filter' => [
                     'map' => $mapKey,
                   ],
-                ]
+                ],
               ) . "\n" ?>
             </th>
 <?php foreach ($ruleNames as $ruleKey => $ruleName) { ?>
@@ -211,13 +211,13 @@ $_renderKD = function (int $kill, int $death, int $battles) use ($fmt): string {
                       ],
                     ]),
                   ],
-                ]
+                ],
               ) . "\n" ?>
 <?php if ($data[$mapKey][$ruleKey]['kd_battle'] > 0) { ?>
               <?= $_renderKD(
                 (int)$data[$mapKey][$ruleKey]['kill'],
                 (int)$data[$mapKey][$ruleKey]['death'],
-                $data[$mapKey][$ruleKey]['kd_battle']
+                $data[$mapKey][$ruleKey]['kd_battle'],
               ) . "\n" ?>
 <?php } ?>
             </td>

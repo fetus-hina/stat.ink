@@ -13,7 +13,7 @@ return [
   'contentOptions' => ['class' => 'cell-special'],
   'headerOptions' => ['class' => 'cell-special'],
   'label' => Yii::t('app', 'Special'),
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     $players = $model->salmonPlayer3s;
     if (!$players) {
       return null;

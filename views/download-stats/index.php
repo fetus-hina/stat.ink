@@ -16,7 +16,7 @@ use yii\helpers\Html;
 use yii\web\Controller;
 use yii\web\View;
 
-/** 
+/**
  * @var View $this
  */
 

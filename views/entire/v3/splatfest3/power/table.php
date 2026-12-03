@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\widgets\Icon;
 use app\models\Splatfest3StatsPower;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 

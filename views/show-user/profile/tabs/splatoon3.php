@@ -10,12 +10,9 @@ declare(strict_types=1);
 use app\components\helpers\BattleSummarizer;
 use app\components\widgets\battle\PanelListWidget;
 use app\models\Battle3;
-use app\models\Rule3;
-use app\models\RuleGroup3;
 use app\models\Salmon3;
 use app\models\User;
 use yii\db\ActiveQuery;
-use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 /**
@@ -31,7 +28,7 @@ use yii\web\View;
       ->andWhere([
         'user_id' => $user->id,
         'is_deleted' => false,
-      ])
+      ]),
   ),
   'link' => ['show-v3/user', 'screen_name' => $user->screen_name],
 ]) . "\n" ?>
@@ -90,7 +87,7 @@ use yii\web\View;
           'stage',
           'titleAfter',
           'user',
-          'salmonPlayer3s' => function (ActiveQuery $query): void {
+          'salmonPlayer3s' => static function (ActiveQuery $query): void {
             $query->onCondition(['{{%salmon_player3}}.[[is_me]]' => true]);
           },
         ])

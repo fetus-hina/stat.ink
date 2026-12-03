@@ -12,9 +12,7 @@ use app\components\widgets\ApiInfoName;
 use app\components\widgets\Icon;
 use app\models\Language;
 use app\models\MedalCanonical3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
-use yii\web\AssetManager;
 use yii\web\View;
 
 /**
@@ -56,7 +54,7 @@ TableResponsiveForceAsset::register($this);
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php } ?>
       </tr>

@@ -54,26 +54,26 @@ $f = Yii::$app->formatter;
     </tr>
   </thead>
   <tbody>
-<?php foreach (range(0, 3) as $defMain): ?>
+<?php foreach (range(0, 3) as $defMain) : ?>
     <tr>
-<?php if ($defMain === 0): ?>
+<?php if ($defMain === 0) : ?>
       <th scope="row" rowspan="4"><?= Html::encode(Yii::t('app', 'Primary Ability')) ?></th>
 <?php endif ?>
       <th scope="row" class="text-center"><?= Html::encode($f->asInteger($defMain)) ?></th>
-<?php foreach (range(0, 9) as $defSub): ?>
+<?php foreach (range(0, 9) as $defSub) : ?>
 <?php $damage = $effects->calcDamage($attack->damage, $defMain, $defSub) ?>
 <?php $hit2kill = ceil(100 / $damage) ?>
-<?php if ($damage > $damageCap): ?>
+<?php if ($damage > $damageCap) : ?>
         <?= Html::tag(
           'td',
           Html::encode($f->asDecimal($damageCap, 1)),
-          ['class' => 'text-right auto-tooltip success', 'title' => $f->asDecimal($damage), 'style' => 'font-style:italic']
+          ['class' => 'text-right auto-tooltip success', 'title' => $f->asDecimal($damage), 'style' => 'font-style:italic'],
         ) . "\n" ?>
-<?php else: ?>
+<?php else : ?>
         <?= Html::tag(
           'td',
           Html::encode($f->asDecimal($damage, 1)),
-          ['class' => ($hit2kill > $baseHit2Kill) ? 'text-right danger' : 'text-right']
+          ['class' => $hit2kill > $baseHit2Kill ? 'text-right danger' : 'text-right'],
         ) . "\n" ?>
 <?php endif ?>
 <?php endforeach ?>
@@ -95,26 +95,26 @@ $f = Yii::$app->formatter;
     </tr>
   </thead>
   <tbody>
-<?php foreach (range(0, 9) as $defSub): ?>
+<?php foreach (range(0, 9) as $defSub) : ?>
     <tr>
-<?php if ($defSub === 0): ?>
+<?php if ($defSub === 0) : ?>
       <th scope="row" rowspan="10"><?= Html::encode(Yii::t('app-battle', 'Secondary Abilities')) ?></th>
 <?php endif ?>
       <th scope="row" class="text-center"><?= Html::encode($f->asInteger($defSub)) ?></th>
-<?php foreach (range(0, 3) as $defMain): ?>
+<?php foreach (range(0, 3) as $defMain) : ?>
 <?php $damage = $effects->calcDamage($attack->damage, $defMain, $defSub) ?>
 <?php $hit2kill = ceil(100 / $damage) ?>
-<?php if ($damage > $damageCap): ?>
+<?php if ($damage > $damageCap) : ?>
         <?= Html::tag(
           'td',
           Html::encode($f->asDecimal($damageCap, 1)),
-          ['class' => 'text-right auto-tooltip success', 'title' => $f->asDecimal($damage), 'style' => 'font-style:italic']
+          ['class' => 'text-right auto-tooltip success', 'title' => $f->asDecimal($damage), 'style' => 'font-style:italic'],
         ) . "\n" ?>
-<?php else: ?>
+<?php else : ?>
         <?= Html::tag(
           'td',
           Html::encode($f->asDecimal($damage, 1)),
-          ['class' => ($hit2kill > $baseHit2Kill) ? 'text-right danger' : 'text-right']
+          ['class' => $hit2kill > $baseHit2Kill ? 'text-right danger' : 'text-right'],
         ) . "\n" ?>
 <?php endif ?>
 <?php endforeach ?>

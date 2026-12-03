@@ -29,19 +29,17 @@ $this->title = $title;
 $aboutAsset = AboutAsset::register($this);
 $assetMgr = Yii::$app->assetManager;
 
-$img = function (string $filename, int $width) use ($aboutAsset, $assetMgr): string {
-  return Html::img(
-    $assetMgr->getAssetUrl($aboutAsset, $filename),
-    [
-      'alt' => '',
-      'title' => '',
-      'style' => [
-        'width' => '100%',
-        'max-width' => "{$width}px",
-      ]
-    ]
-  );
-};
+$img = static fn (string $filename, int $width): string => Html::img(
+  $assetMgr->getAssetUrl($aboutAsset, $filename),
+  [
+    'alt' => '',
+    'title' => '',
+    'style' => [
+      'width' => '100%',
+      'max-width' => "{$width}px",
+    ],
+  ],
+);
 ?>
 <div class="container">
   <h1>

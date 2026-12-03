@@ -69,15 +69,13 @@ $css = [
   ],
 ];
 $this->registerCss(implode('', array_map(
-  function ($key, $value) {
-      return sprintf(
-      '%s{%s}',
-      $key,
-      Html::cssStyleFromArray($value)
-    );
-  },
+  static fn ($key, $value) => sprintf(
+    '%s{%s}',
+    $key,
+    Html::cssStyleFromArray($value),
+  ),
   array_keys($css),
-  array_values($css)
+  array_values($css),
 )));
 ?>
 <div id="person-box" class="col-xs-12 col-md-3" itemscope itemtype="http://schema.org/Person">
@@ -112,7 +110,7 @@ $this->registerCss(implode('', array_map(
           $latestPlayer3->number,
         ]),
       ],
-      fn (?string $text): bool => $text !== null,
+      static fn (?string $text): bool => $text !== null,
     )),
     ['class' => 'splashtag'],
   ) . "\n" ?>
@@ -125,7 +123,7 @@ $this->registerCss(implode('', array_map(
     <?= Html::a(
       Yii::t('app', 'Edit'),
       ['/user/profile'],
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ) . "\n" ?>
   </div>
 <?php } ?>

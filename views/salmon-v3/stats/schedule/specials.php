@@ -7,9 +7,7 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
-use app\models\Map3;
 use app\models\Special3;
 use app\models\User;
 use yii\helpers\Html;

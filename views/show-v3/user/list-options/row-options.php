@@ -14,12 +14,12 @@ use yii\web\View;
  * @var View $this
  */
 
-return fn (Battle3 $model): array => [
+return static fn (Battle3 $model): array => [
   'class' => array_filter(
     [
       'battle-row',
       $model->has_disconnect ? 'disconnected' : null,
     ],
-    fn (?string $v): bool => $v !== null,
+    static fn (?string $v): bool => $v !== null,
   ),
 ];

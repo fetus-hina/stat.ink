@@ -12,7 +12,6 @@ use app\components\widgets\Icon;
 use app\models\User;
 use app\models\UserIcon;
 use statink\yii2\jdenticon\Jdenticon;
-use yii\bootstrap\ActiveForm;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -57,7 +56,7 @@ $this->title = implode(' | ', [
             Html::encode(Yii::t('app', 'Back')),
           ]),
           ['user/profile'],
-          ['class' => 'btn btn-default']
+          ['class' => 'btn btn-default'],
         ) . "\n" ?>
       </div>
       <div class="panel panel-default">
@@ -70,12 +69,12 @@ $this->title = implode(' | ', [
             <ul>
               <li>
                 <?= Html::encode(
-                  Yii::t('app-user', 'PNG/JPEG file up to {0}', ['2 MiB'])
+                  Yii::t('app-user', 'PNG/JPEG file up to {0}', ['2 MiB']),
                 ) . "\n" ?>
               </li>
               <li>
                 <?= Html::encode(
-                  Yii::t('app-user', '{0}×{1} or less resolution', [2000, 2000])
+                  Yii::t('app-user', '{0}×{1} or less resolution', [2000, 2000]),
                 ) . "\n" ?>
               </li>
             </ul>
@@ -87,7 +86,7 @@ $this->title = implode(' | ', [
                 Html::tag('span', '', ['class' => 'fa fa-upload']),
                 Html::encode(Yii::t('app-user', 'Upload icon')),
               ]),
-              ['class' => 'btn btn-info btn-block']
+              ['class' => 'btn btn-info btn-block'],
             ) . "\n" ?>
           <?= Html::endForm() . "\n" ?>
         </div>
@@ -102,7 +101,7 @@ $this->title = implode(' | ', [
             <input type="hidden" name="action" value="delete">
             <p>
               <?= Html::encode(
-                Yii::t('app-user', 'Your current image will be deleted and reset to auto-generated image.')
+                Yii::t('app-user', 'Your current image will be deleted and reset to auto-generated image.'),
               ) . "\n" ?>
             </p>
             <p>
@@ -119,7 +118,7 @@ $this->title = implode(' | ', [
                   Html::tag('span', '', ['class' => 'fa fa-undo']),
                   Html::encode(Yii::t('app-user', 'Reset icon')),
                 ]),
-                ['class' => 'btn btn-danger btn-block']
+                ['class' => 'btn btn-danger btn-block'],
               ) . "\n" ?>
             </p>
           <?= Html::endForm() . "\n" ?>
@@ -133,7 +132,7 @@ $this->title = implode(' | ', [
             Html::encode(Yii::t('app', 'Back')),
           ]),
           ['/user/profile'],
-          ['class' => 'btn btn-default']
+          ['class' => 'btn btn-default'],
         ) . "\n" ?>
       </div>
     </div>

@@ -121,11 +121,11 @@ $this->registerCss(Html::renderCss([
     <?= $_form->field($form, 'lobby')
       ->label(false)
       ->dropDownList([
-        ''          => Yii::t('app-rule2', 'Any Lobby'),
-        'standard'  => Yii::t('app-rule2', 'Ranked Battle (Solo)'),
-        'squad'     => Yii::t('app-rule2', 'League Battle'),
-        'squad_2'   => '┣ ' . Yii::t('app-rule2', 'League Battle (Twin)'),
-        'squad_4'   => '┗ ' . Yii::t('app-rule2', 'League Battle (Quad)'),
+        '' => Yii::t('app-rule2', 'Any Lobby'),
+        'standard' => Yii::t('app-rule2', 'Ranked Battle (Solo)'),
+        'squad' => Yii::t('app-rule2', 'League Battle'),
+        'squad_2' => '┣ ' . Yii::t('app-rule2', 'League Battle (Twin)'),
+        'squad_4' => '┗ ' . Yii::t('app-rule2', 'League Battle (Quad)'),
       ], [
         'onchange' => 'document.getElementById("filter-form").submit()',
       ]) . "\n"
@@ -150,7 +150,7 @@ $this->registerCss(Html::renderCss([
     <table class="table table-condensed graph-container">
       <thead>
         <tr>
-<?php $_width = (100 / (count($rules) + 1)) ?>
+<?php $_width = 100 / (count($rules) + 1) ?>
           <?= Html::tag('th', '', [
             'style' => [
               'width' => $_width . '%',
@@ -211,11 +211,11 @@ $this->registerCss(Html::renderCss([
                 'Avg. game in {time}',
                 [
                   'time' => sprintf('%d:%02d', floor($_t / 60), $_t % 60),
-                ]
+                ],
               )),
               [
                 'class' => 'text-center small m-0',
-              ]
+              ],
             ) . "\n" ?>
 <?php } ?>
 <?php $_t = (int)round((float)($_data['avg_knockout_time'] ?? 300)); ?>
@@ -227,11 +227,11 @@ $this->registerCss(Html::renderCss([
                 'Avg. K.O. in {time}',
                 [
                   'time' => sprintf('%d:%02d', floor($_t / 60), $_t % 60),
-                ]
+                ],
               )),
               [
                 'class' => 'text-center small m-0',
-              ]
+              ],
             ) . "\n" ?>
 <?php } ?>
 <?php } ?>

@@ -20,7 +20,7 @@ return [
     ],
   ],
   'label' => Yii::t('app-results', 'Win %'),
-  'value' => function (StatInkColor3 $model): string {
+  'value' => static function (StatInkColor3 $model): string {
     $f = Yii::$app->formatter;
     $battles = $model->battles;
     if ($battles < 1) {
@@ -56,7 +56,7 @@ return [
             'class' => 'auto-tooltip',
             'style' => [
               'background-color' => "#{$model->color1}",
-              'width' => sprintf('%f%%', ($rate1 - $err99ci) * 100), 
+              'width' => sprintf('%f%%', ($rate1 - $err99ci) * 100),
             ],
             'title' => vsprintf('%s: %s～%s', [
               Yii::t('app-entire', '{pct}% CI', ['pct' => 99]),
@@ -73,7 +73,7 @@ return [
             'aria-valuemin' => null,
             'aria-valuenow' => null,
             'style' => [
-              'background-color' => "#ccc",
+              'background-color' => '#ccc',
               'width' => sprintf('%f%%', $err99ci * 2 * 100),
             ],
           ],

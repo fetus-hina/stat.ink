@@ -26,7 +26,7 @@ use yii\web\View;
 if ($order === BadgeAction::ORDER_NUMBER) {
   usort(
     $kings,
-    function (SalmonKing3 $a, SalmonKing3 $b) use ($badgeAdjust, $badgeKings): int {
+    static function (SalmonKing3 $a, SalmonKing3 $b) use ($badgeAdjust, $badgeKings): int {
       $aCount = array_sum([
         $badgeKings[$a->key]->count ?? 0,
         $badgeAdjust["salmon-king-{$a->key}"] ?? 0,
@@ -55,12 +55,12 @@ foreach ($kings as $king) {
     'badgePath' => 'salmonids/' . $king->key,
     'steps' => match ($king->key) {
       'rengo' => [
-        [0,    1, 0, 1],
+        [0, 1, 0, 1],
         [1, null, 1, 1],
       ],
       default => [
-        [   0,   10, 0, 1],
-        [  10,  100, 1, 2],
+        [ 0, 10, 0, 1],
+        [ 10, 100, 1, 2],
         [ 100, 1000, 2, 3],
         [1000, null, 3, 3],
       ],

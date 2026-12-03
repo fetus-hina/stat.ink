@@ -17,7 +17,6 @@ use app\models\Map3;
 use app\models\Rule3;
 use app\models\User;
 use app\models\Weapon3;
-use yii\db\Query;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\View;

@@ -19,7 +19,7 @@ use yii\bootstrap\Progress;
  */
 
 return [
-  'contentOptions' => fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
+  'contentOptions' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
     'data-sort-value' => (string)(100.0 * $model->wins / $model->battles),
   ],
   'format' => 'raw',
@@ -28,7 +28,7 @@ return [
     'data-sort-default' => 'desc',
   ],
   'label' => Yii::t('app-results', 'Win %'),
-  'value' => function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model) use ($maxWinRate): string {
+  'value' => static function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model) use ($maxWinRate): string {
     $fmt = Yii::$app->formatter;
     $stderr = StandardError::winpct($model->wins, $model->battles);
 
@@ -47,7 +47,7 @@ return [
           ])
           : '',
       ],
-      'percent' => 100 * (($model->wins / $model->battles) / $maxWinRate),
+      'percent' => 100 * $model->wins / $model->battles / $maxWinRate,
     ]);
   },
 ];

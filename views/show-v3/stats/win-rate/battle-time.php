@@ -30,6 +30,6 @@ if ($battles > 0) {
     ]),
     [
       'class' => 'small mt-2 mb-0 omit',
-    ]
+    ],
   );
 }

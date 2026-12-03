@@ -57,10 +57,10 @@ SalmonWorkListConfigAsset::register($this);
             sprintf(
               '%s %s',
               Html::tag('input', '', ['type' => 'checkbox', 'class' => 'table-config-chk', 'data-klass' => $k]),
-              Html::encode($v)
-            )
+              Html::encode($v),
+            ),
           ),
-          ['class' => 'col-xs-6 col-sm-4 col-lg-3']
+          ['class' => 'col-xs-6 col-sm-4 col-lg-3'],
         );
       }
     ?></div>

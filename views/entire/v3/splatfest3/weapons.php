@@ -7,8 +7,8 @@
 
 declare(strict_types=1);
 
-use app\models\Splatfest3StatsWeapon;
 use app\models\Splatfest3;
+use app\models\Splatfest3StatsWeapon;
 use yii\bootstrap\Tabs;
 use yii\helpers\Html;
 use yii\web\View;
@@ -88,11 +88,11 @@ if (!$weaponsChallenge && !$weaponsOpen) {
                 : null,
             ],
           ],
-          fn (array $item): bool => $item['content'] !== null,
+          static fn (array $item): bool => $item['content'] !== null,
         ),
       ),
       'tabContentOptions' => [
-        'class' => 'mt-3 tab-content'
+        'class' => 'mt-3 tab-content',
       ],
     ]) . "\n" ?>
   </div>

@@ -66,15 +66,15 @@ SortableTableAsset::register($this);
             'data' => [
               'sort-value' => $sp->key,
             ],
-          ]
+          ],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
           implode(', ', array_map(
-            fn (Special3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
+            static fn (Special3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
             ArrayHelper::sort(
               $sp->special3Aliases,
-              fn (Special3Alias $a, Special3Alias $b): int => strcmp($a->key, $b->key),
+              static fn (Special3Alias $a, Special3Alias $b): int => strcmp($a->key, $b->key),
             ),
           )),
         ) . "\n" ?>
@@ -89,7 +89,7 @@ SortableTableAsset::register($this);
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php } ?>
 <?php } ?>

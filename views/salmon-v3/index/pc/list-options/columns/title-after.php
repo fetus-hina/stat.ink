@@ -13,7 +13,7 @@ return [
   'contentOptions' => ['class' => 'cell-title-after'],
   'headerOptions' => ['class' => 'cell-title-after'],
   'label' => Yii::t('app', 'Title (After)'),
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     if (!$model->title_after_id) {
       return null;
     }

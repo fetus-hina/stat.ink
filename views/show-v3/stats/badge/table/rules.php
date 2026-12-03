@@ -33,7 +33,7 @@ $icon = RuleIconAsset::register($this);
 if ($order === BadgeAction::ORDER_NUMBER) {
   usort(
     $rules,
-    function (Rule3 $a, Rule3 $b) use ($badgeAdjust, $badgeRules): int {
+    static function (Rule3 $a, Rule3 $b) use ($badgeAdjust, $badgeRules): int {
       $aCount = array_sum([
         $badgeRules[$a->key]->count ?? 0,
         $badgeAdjust["rule-{$a->key}"] ?? 0,
@@ -49,7 +49,7 @@ if ($order === BadgeAction::ORDER_NUMBER) {
 
   usort(
     $roles,
-    function (TricolorRole3 $a, TricolorRole3 $b) use ($badgeAdjust, $badgeTricolor): int {
+    static function (TricolorRole3 $a, TricolorRole3 $b) use ($badgeAdjust, $badgeTricolor): int {
       $aCount = array_sum([
         $badgeTricolor[$a->key]->count ?? 0,
         $badgeAdjust["rule-tricolor-{$a->key}"] ?? 0,
@@ -77,13 +77,13 @@ foreach ($rules as $rule) {
     'badgePath' => 'rules/' . $rule->key,
     'steps' => match ($rule->key) {
       'nawabari' => [
-        [   0,   50, 0, 1],
-        [  50,  250, 1, 2],
+        [ 0, 50, 0, 1],
+        [ 50, 250, 1, 2],
         [ 250, 1200, 2, 3],
         [1200, null, 3, 3],
       ],
       default => [
-        [   0,  100, 0, 1],
+        [ 0, 100, 0, 1],
         [ 100, 1000, 1, 2],
         [1000, null, 2, 2],
       ],

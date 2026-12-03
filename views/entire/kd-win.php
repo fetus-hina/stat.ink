@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\actions\entire\KDWinAction;
 use app\actions\entire\kdWin\RuleKDWin;
-use app\assets\EntireKDWinAsset;
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
@@ -49,7 +48,7 @@ TableResponsiveForceAsset::register($this);
   <h1><?= Html::encode($title) ?></h1>
   <p><?= Html::encode(Yii::t(
     'app-entire',
-    'This website has color-blind support. Please check "Color-Blind Support" in the "Username/Guest" menu of the navbar to enable it.'
+    'This website has color-blind support. Please check "Color-Blind Support" in the "Username/Guest" menu of the navbar to enable it.',
   )) ?></p>
 
   <?= AdWidget::widget() . "\n" ?>
@@ -80,7 +79,7 @@ TableResponsiveForceAsset::register($this);
       $_->field($filter, 'weapon')->dropDownList($weapons)->label(false),
       Html::submitButton(
         Yii::t('app', 'Summarize'),
-        ['class' => 'btn btn-primary']
+        ['class' => 'btn btn-primary'],
       ),
     ]) . "\n" ?>
   <?php ActiveForm::end(); echo "\n" ?>
@@ -93,7 +92,7 @@ TableResponsiveForceAsset::register($this);
       <?= Html::tag(
         'h2',
         Html::encode($rule->name),
-        ['class' => $rule->key, 'id' => $rule->key]
+        ['class' => $rule->key, 'id' => $rule->key],
       ) . "\n" ?>
       <div class="table-responsive table-responsive-force">
         <?= KDWinTable::widget([

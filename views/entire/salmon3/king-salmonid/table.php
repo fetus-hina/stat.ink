@@ -47,14 +47,14 @@ $this->registerCss(
 $results = ArrayHelper::index(
   $data,
   'king_id',
-  [fn (StatSalmon3MapKing $model): int => $model->map_id ?? (0x100 + $model->big_map_id)],
+  [static fn (StatSalmon3MapKing $model): int => $model->map_id ?? 0x100 + $model->big_map_id],
 );
 
 $resultsTide = ArrayHelper::index(
   $dataWithTide,
   'tide_id',
   [
-    fn (StatSalmon3MapKingTide $model): int => $model->map_id ?? (0x100 + $model->big_map_id),
+    static fn (StatSalmon3MapKingTide $model): int => $model->map_id ?? 0x100 + $model->big_map_id,
     'king_id',
   ],
 );
@@ -132,12 +132,12 @@ $resultsTide = ArrayHelper::index(
         ) . "\n" ?>
 <?php foreach ($kings as $king) { ?>
 <?php $model = ArrayHelper::getValue($results, [
-  $map instanceof SalmonMap3 ? $map->id : ($map->id + 0x100),
+  $map instanceof SalmonMap3 ? $map->id : $map->id + 0x100,
   $king->id,
 ]) ?>
 <?php $model = $model instanceof StatSalmon3MapKing ? $model : null ?>
 <?php $tideModels = ArrayHelper::getValue($resultsTide, [
-  $map instanceof SalmonMap3 ? $map->id : ($map->id + 0x100),
+  $map instanceof SalmonMap3 ? $map->id : $map->id + 0x100,
   $king->id,
 ]); ?>
         <?= $this->render('./table/cell', [

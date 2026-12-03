@@ -65,7 +65,7 @@ UserStatGachiAsset::register($this);
         </div>
       </div>
       <p><?= Html::encode(
-        Yii::t('app-show', 'Excluded: Private Battles and Squad Battles (when Rank S or S+)')
+        Yii::t('app-show', 'Excluded: Private Battles and Squad Battles (when Rank S or S+)'),
       ) ?></p>
 
 <?php $this->registerJs(vsprintf('$(%s).rankHistory($(%s), $(%s), %s, %s);', [
@@ -102,14 +102,12 @@ UserStatGachiAsset::register($this);
         <nav>
 <?php InlineListAsset::register($this) ?>
           <ul class="inline-list"><?= implode('', array_map(
-            function (string $key, string $name): string {
-              return Html::tag('li', Html::a(
-                Html::encode($name),
-                '#wp-' . $key
-              ));
-            },
+            static fn (string $key, string $name): string => Html::tag('li', Html::a(
+              Html::encode($name),
+              '#wp-' . $key,
+            )),
             array_keys($maps),
-            array_values($maps)
+            array_values($maps),
           )) ?></ul>
         </nav>
       </aside>
@@ -135,10 +133,10 @@ UserStatGachiAsset::register($this);
                 'rule' => '@gachi',
                 'map' => $mapKey,
               ],
-            ]
+            ],
           ),
         ]),
-        ['id' => 'wp-' . $mapKey]
+        ['id' => 'wp-' . $mapKey],
       ) . "\n" ?>
 <?php foreach ([null, 200] as $limit) { ?>
       <?= Html::tag('div', '', [
@@ -164,7 +162,7 @@ UserStatGachiAsset::register($this);
 ])) ?>
     </div>
     <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
-      <?= $this->render("//includes/user-miniinfo", ["user" => $user]) . "\n" ?>
+      <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
       <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>

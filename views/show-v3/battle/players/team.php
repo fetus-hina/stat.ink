@@ -36,21 +36,19 @@ use yii\web\View;
 
 $f = Yii::$app->formatter;
 
-$total = function (string $attrName) use ($players): ?int {
-  return array_reduce(
-    array_map(
-      function (BattlePlayer3|BattleTricolorPlayer3 $model) use ($attrName): ?int {
-        $v = filter_var($model->{$attrName} ?? null, FILTER_VALIDATE_INT);
-        return is_int($v) ? $v : null;
-      },
-      $players
-    ),
-    fn (?int $carry, ?int $item): ?int => ($carry !== null && $item !== null)
-      ? $carry + $item
-      : null,
-    0
-  );
-};
+$total = static fn (string $attrName): ?int => array_reduce(
+  array_map(
+    static function (BattlePlayer3|BattleTricolorPlayer3 $model) use ($attrName): ?int {
+      $v = filter_var($model->{$attrName} ?? null, FILTER_VALIDATE_INT);
+      return is_int($v) ? $v : null;
+    },
+    $players,
+  ),
+  static fn (?int $carry, ?int $item): ?int => ($carry !== null && $item !== null)
+    ? $carry + $item
+    : null,
+  0,
+);
 
 $totalK = $total('kill');
 $totalD = $total('death');
@@ -59,14 +57,14 @@ $avgMR = null;
 if ($useXMatchingRange && count($players) > 0) {
   $tmpTotal = array_reduce(
     array_map(
-      fn (BattlePlayer3|BattleTricolorPlayer3 $model): ?float => filter_var(
+      static fn (BattlePlayer3|BattleTricolorPlayer3 $model): ?float => filter_var(
         $model->weapon?->mainweapon?->matching_range,
         FILTER_VALIDATE_FLOAT,
         FILTER_NULL_ON_FAILURE,
       ),
-      $players
+      $players,
     ),
-    fn (?float $carry, ?float $item): ?float => ($carry !== null && $item !== null)
+    static fn (?float $carry, ?float $item): ?float => ($carry !== null && $item !== null)
       ? $carry + $item
       : null,
     0.0,

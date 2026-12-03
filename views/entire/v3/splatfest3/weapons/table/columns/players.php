@@ -20,12 +20,10 @@ return [
     'data-sort-default' => 'desc',
     'data-sort-onload' => 'yes',
   ],
-  'contentOptions' => function (Model $model): array {
-    return [
-      'class' => 'text-right',
-      'data' => [
-        'sort-value' => TypeHelper::int(ArrayHelper::getValue($model, 'battles', -1)),
-      ],
-    ];
-  },
+  'contentOptions' => static fn (Model $model): array => [
+    'class' => 'text-right',
+    'data' => [
+      'sort-value' => TypeHelper::int(ArrayHelper::getValue($model, 'battles', -1)),
+    ],
+  ],
 ];

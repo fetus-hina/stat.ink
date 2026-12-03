@@ -11,7 +11,6 @@ use app\models\Map3;
 use app\models\Rule3;
 use app\models\User;
 use yii\helpers\ArrayHelper;
-use yii\helpers\Html;
 use yii\web\View;
 
 /**
@@ -24,7 +23,7 @@ use yii\web\View;
 
 // Empty statement on purpose: without it, PHPStan attaches the @var block above
 // to the foreach and the closures in the loop cannot see $this and the others.
-;
+; // phpcs:ignore SlevomatCodingStandard.PHP.UselessSemicolon.UselessSemicolon
 
 foreach ($maps as $mapKey => $map) {
   echo '<tr>';

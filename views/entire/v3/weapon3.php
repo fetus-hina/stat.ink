@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\actions\entire\v3\Weapon3Action;
 use app\assets\ChartJsAsset;
 use app\assets\ChartJsErrorBarsAsset;
 use app\assets\ColorSchemeAsset;
@@ -135,7 +134,7 @@ echo $this->render('weapon3/chart-runner');
           Yii::$app->formatter->asInteger(
             array_sum(
               array_map(
-                fn (Model $v): int => $v->battles,
+                static fn (Model $v): int => $v->battles,
                 $data['kill'],
               ),
             ),
@@ -145,10 +144,13 @@ echo $this->render('weapon3/chart-runner');
     </p>
   </div>
 <?php
-  if ($disableCache || $this->beginCache(__FILE__, [
-    'duration' => 48 * 3600,
-    'variations' => $cacheVariations,
-  ])) {
+  if (
+    $disableCache ||
+    $this->beginCache(__FILE__, [
+      'duration' => 48 * 3600,
+      'variations' => $cacheVariations,
+    ])
+  ) {
     echo Html::tag(
       'div',
       implode('', [

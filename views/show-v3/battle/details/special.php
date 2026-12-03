@@ -13,7 +13,7 @@ use yii\helpers\Html;
 return [
   'label' => Yii::t('app-results', 'Specials'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     if ($model->special === null) {
       return null;
     }

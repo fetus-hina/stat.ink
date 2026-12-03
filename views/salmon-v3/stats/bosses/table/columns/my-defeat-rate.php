@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\actions\salmon\v3\stats\bosses\BossStats;
 use app\models\User;
 use yii\helpers\Html;
-use yii\web\AssetManager;
 use yii\web\View;
 
 /**

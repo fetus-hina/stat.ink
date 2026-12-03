@@ -14,7 +14,6 @@ use app\components\widgets\SnsWidget;
 use app\models\Map;
 use app\models\StatWeaponMapTrend;
 use statink\yii2\bukiicons\Bukiicons;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\View;
@@ -32,7 +31,7 @@ $now = DateTimeHelper::requestTime();
 $title = sprintf(
   '%s - %s',
   Yii::t('app', 'Stages'),
-  Yii::t('app-map', $map->name)
+  Yii::t('app-map', $map->name),
 );
 
 $this->title = implode(' | ', [
@@ -58,18 +57,16 @@ $hasTrend = false;
   <p class="form-inline">
     <select class="form-control" id="change-map" disabled>
       <?= implode('', array_map(
-        function ($key, $value) use ($map) : string {
-          return Html::tag(
-            'option',
-            Html::encode($value),
-            [
-              'value' => Url::to(['stage/map', 'map' => $key]),
-              'selected' => $key === $map->key,
-            ]
-          );
-        },
+        static fn ($key, $value): string => Html::tag(
+          'option',
+          Html::encode($value),
+          [
+            'value' => Url::to(['stage/map', 'map' => $key]),
+            'selected' => $key === $map->key,
+          ],
+        ),
         array_keys($maps),
-        array_values($maps)
+        array_values($maps),
       )) . "\n" ?>
     </select>
 <?php $this->registerJs(<<<'JS'
@@ -81,39 +78,37 @@ $hasTrend = false;
      .prop('disabled',!1)
   })
 })(jQuery);
-JS
-) ?>
+JS) ?>
   </p>
 
   <p>
     <?= implode(' | ', array_map(
       static fn (RuleData $rule): string => Html::a(
         Html::encode(Yii::t('app-rule', $rule->rule->name)),
-        '#' . $rule->rule->key
+        '#' . $rule->rule->key,
       ),
-      $data
+      $data,
     )) . "\n" ?>
   </p>
 
   <div class="row">
-<?php foreach ($data as $__rule): ?>
+<?php foreach ($data as $__rule) : ?>
 <?php $_rule = $__rule->rule ?>
 <?php $_data = $__rule->history ?>
     <?= Html::beginTag('div', ['id' => $_rule->key, 'class' => 'col-xs-12 col-sm-6']) . "\n" ?>
       <h2>
         <?= Html::a(
           Html::encode(Yii::t('app-rule', $_rule->name)),
-          ['stage/map-detail', 'rule' => $_rule->key, 'map' => $map->key]
+          ['stage/map-detail', 'rule' => $_rule->key, 'map' => $map->key],
         ) . "\n" ?>
       </h2>
 
-<?php if ($__rule->trends && $__rule->trendTotalBattles > 0): ?>
+<?php if ($__rule->trends && $__rule->trendTotalBattles > 0) : ?>
 <?php $this->registerCss(<<<'CSS'
 .trends ul{list-style-type:none;display:block;overflow:hidden;margin:0;padding:0}
 .trends ul li{display:inline-block;width:20%;margin:0;padding:0}
 .trends img{width:100%;height:auto}
-CSS
-) ?>
+CSS) ?>
 <?php $hasTrend = true ?>
       <h3><?= Html::Encode(Yii::t('app', 'Trends')) ?></h3>
       <div class="trends">
@@ -125,16 +120,16 @@ CSS
               'title' => sprintf(
                 '%s / %s',
                 Yii::t('app-weapon', $trend->weapon->name),
-                $formatter->asPercent(($trend->battles / $__rule->trendTotalBattles), 2)
+                $formatter->asPercent($trend->battles / $__rule->trendTotalBattles, 2),
               ),
             ])),
-            $__rule->trends
+            $__rule->trends,
           )) . "\n" ?>
         </ul>
         <p class="text-right">
           <?= Html::a(
             Html::encode(Yii::t('app', 'Details')),
-            ['stage/map-detail', 'rule' => $_rule->key, 'map' => $map->key, '#' => 'weapons']
+            ['stage/map-detail', 'rule' => $_rule->key, 'map' => $map->key, '#' => 'weapons'],
           ) . "\n" ?>
         </p>
       </div>
@@ -150,10 +145,10 @@ CSS
           </tr>
         </thead>
         <tbody>
-<?php foreach ($_data as $_h): ?>
+<?php foreach ($_data as $_h) : ?>
           <tr>
             <?= Html::tag('td', Html::encode(
-              (function (int $start, int $end) use ($now, $formatter) : string {
+              (static function (int $start, int $end) use ($now, $formatter): string {
                 if ($start > $now) {
                   return Yii::t('app-stage', 'Scheduled');
                 } elseif ($end > $now) {
@@ -161,18 +156,18 @@ CSS
                 } else {
                   return $formatter->asRelativeTime($end, $now);
                 }
-              })($_h->start, $_h->end)
+              })($_h->start, $_h->end),
             )) . "\n" ?>
             <td class="text-right"><?= Html::tag(
               'time',
               Html::encode($formatter->asDatetime($_h->start)),
-              ['datetime' => gmdate(DateTime::ATOM, $_h->start)]
+              ['datetime' => gmdate(DateTime::ATOM, $_h->start)],
             ) ?></td>
             <td class="range">-</td>
             <td class="text-left"><?= Html::tag(
               'time',
               Html::encode($formatter->asDatetime($_h->end)),
-              ['datetime' => gmdate(DateTime::ATOM, $_h->end)]
+              ['datetime' => gmdate(DateTime::ATOM, $_h->end)],
             ) . "\n" ?></td>
             <td class="text-left"><?php
               if ($_h->interval === null) {
@@ -185,12 +180,12 @@ CSS
             ?></td>
           </tr>
 <?php endforeach ?>
-<?php if (count($_data) >= 5): ?>
+<?php if (count($_data) >= 5) : ?>
           <tr>
             <td class="text-right" colspan="5">
               <?= Html::a(
                 Html::encode(Yii::t('app-stage', 'more...')),
-                ['stage/map-detail', 'rule' => $_rule->key, 'map' => $map->key, '#' => 'history']
+                ['stage/map-detail', 'rule' => $_rule->key, 'map' => $map->key, '#' => 'history'],
               ) . "\n" ?>
             </td>
           </tr>
@@ -200,7 +195,7 @@ CSS
     </div>
 <?php endforeach ?>
   </div>
-<?php if ($hasTrend): ?>
+<?php if ($hasTrend) : ?>
   <p class="text-right">
     <?= Html::encode(Yii::t('app-stage', "Weapons' icon were created by {0}.", ['Stylecase'])) . "\n" ?>
   </p>

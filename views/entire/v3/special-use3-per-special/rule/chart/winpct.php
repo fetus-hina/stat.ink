@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\StandardError;
 use yii\web\View;
 
 /**
@@ -18,7 +17,7 @@ use yii\web\View;
 return [
   'data' => array_filter(
     array_map(
-      function (int $uses, array $row): ?array {
+      static function (int $uses, array $row): ?array {
         $battles = (int)$row['battles'];
         if ($battles < 1) {
           return null;
@@ -33,7 +32,7 @@ return [
       array_keys($data),
       array_values($data),
     ),
-    fn (?array $v): bool => $v !== null,
+    static fn (?array $v): bool => $v !== null,
   ),
   'label' => Yii::t('app-results', 'Win %'),
   'pointBackgroundColor' => '#f5a101',

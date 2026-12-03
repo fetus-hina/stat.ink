@@ -66,7 +66,7 @@ if ($user->twitter != '') {
   <?= SnsWidget::widget([
     'feedUrl' => ['salmon/feed',
       'screen_name' => $user->screen_name,
-      'lang' => preg_replace('/@.+$/', '',Yii::$app->language),
+      'lang' => preg_replace('/@.+$/', '', Yii::$app->language),
       'type' => 'rss',
     ],
     'tweetText' => $humanReadableSummary,
@@ -81,7 +81,7 @@ if ($user->twitter != '') {
             '<span class="fas fa-angle-right"></span>',
           ]),
           ['show-v2/user', 'screen_name' => $user->screen_name],
-          ['class' => 'btn btn-default btn-xs']
+          ['class' => 'btn btn-default btn-xs'],
         ) . "\n" ?>
       </p>
 <?php if ($spMode) { ?>

@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\widgets\Icon;
 use app\models\Rule3;
 use app\models\User;
 use yii\helpers\Html;

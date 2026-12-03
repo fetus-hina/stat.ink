@@ -14,7 +14,7 @@ use app\models\Battle3;
 return [
   'label' => Yii::t('app', 'X Power'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     $before = $model->x_power_before;
     $after = $model->x_power_after;
     if ($before === null && $after === null) {

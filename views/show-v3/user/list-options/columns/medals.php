@@ -18,10 +18,10 @@ return [
   'format' => 'raw',
   'headerOptions' => ['class' => 'cell-medal'],
   'label' => Yii::t('app-show-v3', 'Medals'),
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     $medals = ArrayHelper::sort(
       $model->medals,
-      function (Medal3 $a, Medal3 $b): int {
+      static function (Medal3 $a, Medal3 $b): int {
         $ca = $a->canonical;
         $cb = $b->canonical;
         if ((bool)$ca !== (bool)$cb) { // どちらかが canonical データがない

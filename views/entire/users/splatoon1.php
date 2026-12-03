@@ -30,31 +30,28 @@ use yii\web\View;
       'label-battle' => Yii::t('app', 'Battles'),
       'label-user' => Yii::t('app', 'Users'),
     ],
-  ]
+  ],
 ) . "\n" ?>
 <?php if ($combineds) { ?>
 <p>
   <?= implode(' | ', array_map(
-    function (string $name) : string {
-      return Html::a(
-        Html::encode(mb_strimwidth($name, 0, 20, '…', 'UTF-8')),
-        ['entire/combined-agent', 'b32name' => Base32::encodeUnpadded($name)],
-      );
-    },
-    $combineds
+    static fn (string $name): string => Html::a(
+      Html::encode(mb_strimwidth($name, 0, 20, '…', 'UTF-8')),
+      ['entire/combined-agent', 'b32name' => Base32::encodeUnpadded($name)],
+    ),
+    $combineds,
   )) . "\n" ?>
 </p>
 <?php } ?>
 <?php if ($agentNames) { ?>
 <p>
   <?= implode(' | ', array_map(
-    function (string $name) : string {
-      return Html::a(
-        Html::encode(mb_strimwidth($name, 0, 20, '…', 'UTF-8')),
-        ['entire/agent', 'b32name' => Base32::encodeUnpadded($name)],
-      );
-    },
-    $agentNames)) . "\n" ?>
+    static fn (string $name): string => Html::a(
+      Html::encode(mb_strimwidth($name, 0, 20, '…', 'UTF-8')),
+      ['entire/agent', 'b32name' => Base32::encodeUnpadded($name)],
+    ),
+    $agentNames,
+  )) . "\n" ?>
 </p>
 <?php } ?>
 <h2>
@@ -87,17 +84,15 @@ use yii\web\View;
     [
       'label' => Yii::t('app', 'User Agent'),
       'format' => 'raw',
-      'value' => static function (AgentStatsRow $model): string {
-        return sprintf(
-          '%s / %s',
-          $model->agent_prod_url
-            ? Html::a(Html::encode($model->agent_name), $model->agent_prod_url)
-            : Html::encode($model->agent_name),
-          $model->agent_rev_url
-            ? Html::a(Html::encode($model->agent_version), $model->agent_rev_url)
-            : Html::encode($model->agent_version)
-        );
-      },
+      'value' => static fn (AgentStatsRow $model): string => sprintf(
+        '%s / %s',
+        $model->agent_prod_url
+          ? Html::a(Html::encode($model->agent_name), $model->agent_prod_url)
+          : Html::encode($model->agent_name),
+        $model->agent_rev_url
+          ? Html::a(Html::encode($model->agent_version), $model->agent_rev_url)
+          : Html::encode($model->agent_version),
+      ),
     ],
   ],
 ]) . "\n" ?>

@@ -7,9 +7,7 @@
 
 declare(strict_types=1);
 
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
-use yii\web\View;
 
 /**
  * @var int|null $cleared

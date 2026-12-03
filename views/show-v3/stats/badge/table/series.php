@@ -32,8 +32,8 @@ $items = [
     'icon' => 'bankara.png',
     'label' => Yii::t('app-lobby3', 'Anarchy Battle (Series)'),
     'steps' => [
-      [  0,  10, 0, 1],
-      [ 10,  50, 1, 2],
+      [ 0, 10, 0, 1],
+      [ 10, 50, 1, 2],
       [ 50, 250, 2, 3],
       [250, null, 3, 3],
     ],
@@ -46,8 +46,8 @@ $items = [
       'xPower' => (string)Battle3SeriesWin::XMATCH_MIN_X_POWER,
     ]),
     'steps' => [
-      [  0,  15, 0, 1],
-      [ 15,  70, 1, 2],
+      [ 0, 15, 0, 1],
+      [ 15, 70, 1, 2],
       [ 70, 350, 2, 3],
       [350, null, 3, 3],
     ],

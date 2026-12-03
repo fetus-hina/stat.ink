@@ -33,7 +33,7 @@ $datasets = [];
 foreach ($periods as $i => $period) {
   $thisHistogram = array_filter(
     $histogram,
-    fn (Event3StatsPowerPeriodHistogram $it) => $it->period_id === $period->id,
+    static fn (Event3StatsPowerPeriodHistogram $it) => $it->period_id === $period->id,
   );
 
   if ($thisHistogram) {
@@ -49,7 +49,7 @@ foreach ($periods as $i => $period) {
       'categoryPercentage' => 1.0,
       'data' => array_values(
         array_map(
-          fn (Event3StatsPowerPeriodHistogram $model): array => [
+          static fn (Event3StatsPowerPeriodHistogram $model): array => [
             'x' => $model->class_value,
             'y' => $model->battles,
           ],
@@ -93,7 +93,7 @@ if (!$datasets) {
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'offset' => true,
             'stacked' => true,

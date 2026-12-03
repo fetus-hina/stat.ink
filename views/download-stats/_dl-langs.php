@@ -8,12 +8,10 @@
 declare(strict_types=1);
 
 use app\assets\DownloadsPageAsset;
-use app\components\widgets\FA;
 use app\components\widgets\FlagIcon;
 use app\components\widgets\Icon;
 use app\models\Language;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\web\View;
 
 /**
@@ -39,7 +37,7 @@ $langs = Language::find()
         (string)(substr($lang->lang, 3, 2) |> strtolower(...) |> FlagIcon::fg(...)),
         Html::encode($lang->name),
       ]),
-      ['class' => 'lang']
+      ['class' => 'lang'],
     ) . "\n" ?>
     <span class="charsets">
 <?php foreach ($lang->languageCharsets as $_charset) { ?>
@@ -53,13 +51,13 @@ $langs = Language::find()
             ]),
           ),
           [$route,
-            'lang' => $lang->lang, 
+            'lang' => $lang->lang,
             'charset' => $charset->php_name,
           ],
           [
             'hreflang' => $lang->lang,
             'rel' => 'nofollow',
-          ]
+          ],
         ) . "\n" ?>
       </span>
 <?php if ($charset->name === 'UTF-8') { ?>
@@ -74,7 +72,7 @@ $langs = Language::find()
             [
               'hreflang' => $lang->lang,
               'rel' => 'nofollow',
-            ]
+            ],
           ) . "\n" ?>
         </span>
 <?php } elseif ($charset->name === 'UTF-16LE') { ?>
@@ -89,7 +87,7 @@ $langs = Language::find()
             [
               'hreflang' => $lang->lang,
               'rel' => 'nofollow',
-            ]
+            ],
           ) . "\n" ?>
         </span>
 <?php } ?>

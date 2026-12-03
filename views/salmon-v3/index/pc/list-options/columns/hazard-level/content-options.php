@@ -13,7 +13,7 @@ use yii\grid\Column;
 
 SalmonWorkListAsset::register(Yii::$app->view);
 
-return fn (Salmon3 $model, $key, $index, Column $column): array => [
+return static fn (Salmon3 $model, $key, $index, Column $column): array => [
   'class' => array_filter([
     'cell-danger-rate',
     ($model->danger_rate === null ? null : 'danger-rate-bg'),

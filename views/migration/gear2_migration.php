@@ -12,21 +12,17 @@ use yii\base\View;
 /**
  * @var View $this
  * @var string $className the new migration class name without namespace
- * @var string $namespace the new migration class namespace
+ * @var string|null $namespace the new migration class namespace
  */
 
 $ability = implode(', ', array_map(
-    function (Ability2 $model): string {
-        return $model->key;
-    },
-    Ability2::find()->orderBy(['key' => SORT_ASC])->all()
+    static fn (Ability2 $model): string => $model->key,
+    Ability2::find()->orderBy(['key' => SORT_ASC])->all(),
 ));
 
 $brand = implode(', ', array_map(
-    function (Brand2 $model): string {
-        return $model->key;
-    },
-    Brand2::find()->orderBy(['key' => SORT_ASC])->all()
+    static fn (Brand2 $model): string => $model->key,
+    Brand2::find()->orderBy(['key' => SORT_ASC])->all(),
 ));
 ?>
 <?= $this->renderFile(__DIR__ . '/migration.php', [
@@ -37,31 +33,31 @@ $brand = implode(', ', array_map(
         'app\components\db\GearMigration',
     ],
     'upCode' => implode("\n", [
-        "foreach (\$this->getGears() as \$gearData) {",
-        "    \$this->upGear2(...\$gearData);",
-        "}",
+        'foreach ($this->getGears() as $gearData) {',
+        '    $this->upGear2(...$gearData);',
+        '}',
     ]),
     'downCode' => implode("\n", [
-        "foreach (\$this->getGears() as \$gearData) {",
-        "    \$this->downGear2(\$gearData[0]);",
-        "}",
+        'foreach ($this->getGears() as $gearData) {',
+        '    $this->downGear2($gearData[0]);',
+        '}',
     ]),
     'extraCode' => implode("\n", [
-        "public function getGears(): array",
-        "{",
-        "    // types: headgear, clothing, shoes",
+        'public function getGears(): array',
+        '{',
+        '    // types: headgear, clothing, shoes',
         "    // brands: {$brand}",
         "    // abilities: {$ability}",
-        "    return [",
-        "        [",
+        '    return [',
+        '        [',
         "            static::name2key('Name'),",
         "            'Name',",
         "            'type',",
         "            'brand',",
         "            'ability',",
-        "            null, // splatnet ID",
-        "        ],",
-        "    ];",
-        "}",
+        '            null, // splatnet ID',
+        '        ],',
+        '    ];',
+        '}',
     ]),
 ]) ?>

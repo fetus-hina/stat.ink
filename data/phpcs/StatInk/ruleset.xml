@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ruleset name="StatInk">
+  <description>The sniffs of stat.ink</description>
+</ruleset>

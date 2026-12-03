@@ -48,7 +48,7 @@ use yii\web\View;
             'confirm' => Yii::t('app-user', 'Are you sure you want to regenerate your API token?'),
             'method' => 'post',
           ],
-        ]
+        ],
       ) . "\n" ?>
     </span>
   </div>
@@ -62,6 +62,5 @@ $this->registerJs(<<<'JS'
     $(this).select();
   });
 })(jQuery);
-JS
-);
+JS);
 ?>

@@ -23,7 +23,7 @@ echo implode(
   '',
   ArrayHelper::getColumn(
     $seasons,
-    fn (Season3 $model): string => Html::tag(
+    static fn (Season3 $model): string => Html::tag(
       'option',
       Html::encode(Yii::t('app-season3', $model->name)),
       [

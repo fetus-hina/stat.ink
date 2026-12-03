@@ -58,7 +58,7 @@ UserStat2NawabariAsset::register($this);
 <?php foreach ($_rules as $_k => $_n) { ?>
         <li role="presentation"><?= Html::a(
           Html::encode($_n),
-          ['show-v2/user-stat-gachi', 'screen_name' => $user->screen_name, 'rule' => $_k]
+          ['show-v2/user-stat-gachi', 'screen_name' => $user->screen_name, 'rule' => $_k],
         ) ?></li>
 <?php } ?>
       </ul>
@@ -97,7 +97,7 @@ UserStat2NawabariAsset::register($this);
       <div class="stage-inked">
         <div class="graph stat-inked"></div>
       </div>
-<?php foreach (Map2::getSortedMap() as $key => $name): ?>
+<?php foreach (Map2::getSortedMap() as $key => $name) : ?>
       <?= Html::beginTag('div', ['class' => 'stage-inked', 'id' => 'inked-' . $key]) . "\n" ?>
         <h3>
           <?= Html::tag('a', Html::tag('span', '', ['class' => 'fas fa-link']), [
@@ -160,24 +160,22 @@ foreach ($_query->batch(200) as $_i => $_rows) {
   }
   echo trim(
     Json::encode(array_map(
-      function ($battle) {
-        return [
-          'win' => $battle->is_win,
-          'ink' => $battle->inked,
-          'k' => $battle->kill,
-          'd' => $battle->death,
-          'as' => ($battle->kill !== null && $battle->kill_or_assist !== null)
-            ? ($battle->kill_or_assist - $battle->kill)
-            : null,
-          'sp' => $battle->special,
-          'sta' => $battle->map->key ?? null,
-          'wea' => $battle->weapon->key ?? null,
-          'ver' => $battle->version->tag ?? null,
-        ];
-      },
-      $_rows
+      static fn ($battle) => [
+        'win' => $battle->is_win,
+        'ink' => $battle->inked,
+        'k' => $battle->kill,
+        'd' => $battle->death,
+        'as' => ($battle->kill !== null && $battle->kill_or_assist !== null)
+          ? $battle->kill_or_assist - $battle->kill
+          : null,
+        'sp' => $battle->special,
+        'sta' => $battle->map->key ?? null,
+        'wea' => $battle->weapon->key ?? null,
+        'ver' => $battle->version->tag ?? null,
+      ],
+      $_rows,
     )),
-    '[]'
+    '[]',
   );
 }
 echo "]\n";

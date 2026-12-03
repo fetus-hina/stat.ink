@@ -25,7 +25,7 @@ use yii\web\View;
 
 $samples = array_sum(
   array_map(
-    fn (Splatfest3StatsWeapon $model): int => $model->battles,
+    static fn (Splatfest3StatsWeapon $model): int => $model->battles,
     $models,
   ),
 );
@@ -34,7 +34,7 @@ $maxUseRate = $samples > 0
   ? max(
     0.0,
     ...array_map(
-      fn (Splatfest3StatsWeapon $model): float => $model->battles / $samples,
+      static fn (Splatfest3StatsWeapon $model): float => $model->battles / $samples,
       $models,
     ),
   )
@@ -46,14 +46,14 @@ $maxWinRate = min(
     0.0,
     ...array_filter(
       array_map(
-        function (Splatfest3StatsWeapon $model): ?float {
+        static function (Splatfest3StatsWeapon $model): ?float {
           $wins = $model->wins;
           $battles = $model->battles;
           return $battles > 0 ? $wins / $battles : null;
         },
         $models,
       ),
-      fn (?float $v): bool => $v !== null,
+      static fn (?float $v): bool => $v !== null,
     ),
   ),
 );
@@ -76,22 +76,20 @@ TableResponsiveForceAsset::register($this);
   </p>
   <?= Yii::$app->cache->getOrSet(
     $cacheId,
-    function () use ($models, $maxUseRate, $maxWinRate, $samples): string {
-      return GridView::widget([
-        'dataProvider' => Yii::createObject([
-          'class' => ArrayDataProvider::class,
-          'allModels' => $models,
-          'pagination' => false,
-          'sort' => false,
-        ]),
-        'columns' => require __DIR__ . '/table/columns-weapon.php',
-        'emptyCell' => '',
-        'emptyText' => '',
-        'layout' => '{items}',
-        'options' => ['class' => 'grid-view mb-2 table-responsive table-responsive-force'],
-        'tableOptions' => ['class' => 'mb-0 table table-condensed table-hover table-sortable table-striped'],
-      ]);
-    },
+    static fn (): string => GridView::widget([
+      'dataProvider' => Yii::createObject([
+        'class' => ArrayDataProvider::class,
+        'allModels' => $models,
+        'pagination' => false,
+        'sort' => false,
+      ]),
+      'columns' => require __DIR__ . '/table/columns-weapon.php',
+      'emptyCell' => '',
+      'emptyText' => '',
+      'layout' => '{items}',
+      'options' => ['class' => 'grid-view mb-2 table-responsive table-responsive-force'],
+      'tableOptions' => ['class' => 'mb-0 table table-condensed table-hover table-sortable table-striped'],
+    ]),
     3600,
   ) . "\n" ?>
   <?= Html::tag(

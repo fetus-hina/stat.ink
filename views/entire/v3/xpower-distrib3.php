@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\assets\NotoSansMathAsset;
 use app\components\helpers\OgpHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
@@ -39,7 +38,7 @@ $abstracts = ArrayHelper::map(
     ->andWhere(['season_id' => $season->id])
     ->all(),
   'rule_id',
-  fn (StatXPowerDistribAbstract3 $v): StatXPowerDistribAbstract3 => $v,
+  static fn (StatXPowerDistribAbstract3 $v): StatXPowerDistribAbstract3 => $v,
 );
 
 $fmt = Yii::$app->formatter;

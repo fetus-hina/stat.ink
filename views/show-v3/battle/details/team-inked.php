@@ -8,17 +8,12 @@
 declare(strict_types=1);
 
 use app\models\Battle3;
-use app\models\User;
-use yii\base\Widget;
 use yii\bootstrap\Html;
-use yii\helpers\ArrayHelper;
-use yii\web\View;
-use yii\widgets\DetailView;
 
 return [
   'label' => Yii::t('app-battle', 'Team Inked'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     if ($model->our_team_count !== null && $model->their_team_count !== null) {
       return null;
     }
@@ -70,7 +65,7 @@ return [
                     : [],
                 ),
                 'title' => $ourPoint,
-              ]
+              ],
             ),
             Html::tag(
               'div',
@@ -84,7 +79,7 @@ return [
                     : [],
                 ),
                 'title' => $theirPoint,
-              ]
+              ],
             ),
             $model->rule?->key === 'tricolor'
               ? Html::tag(
@@ -106,7 +101,7 @@ return [
           [
             'class' => 'progress',
             'style' => 'width:100%;max-width:400px',
-          ]
+          ],
         );
       }
     }
@@ -137,7 +132,7 @@ return [
                     ? ['background-color' => "#{$model->our_team_color}"]
                     : [],
                 ),
-              ]
+              ],
             ),
             Html::tag(
               'div',
@@ -151,7 +146,7 @@ return [
                     : [],
                 ),
                 'title' => $theirPoint,
-              ]
+              ],
             ),
             $model->rule?->key === 'tricolor'
               ? Html::tag(
@@ -166,14 +161,14 @@ return [
                       : [],
                   ),
                   'title' => $thirdPoint,
-                ]
+                ],
               )
               : '',
           ]),
           [
             'class' => 'progress',
             'style' => 'width:100%;max-width:400px',
-          ]
+          ],
         );
       }
     }

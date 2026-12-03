@@ -19,15 +19,9 @@ use yii\web\View;
  */
 
 $icon = AppLinkAsset::register($this);
-$jp = function (): string {
-  return (string)FlagIcon::fg('jp');
-};
-$eu = function (): string {
-  return (string)FlagIcon::fg('eu');
-};
-$us = function (): string {
-  return (String)FlagIcon::fg('us');
-};
+$jp = static fn (): string => (string)FlagIcon::fg('jp');
+$eu = static fn (): string => (string)FlagIcon::fg('eu');
+$us = static fn (): string => (string)FlagIcon::fg('us');
 
 $list = [
   [
@@ -65,7 +59,7 @@ $list = [
   ],
   [
     // S2 official {{{
-    'name' => implode(' ',[
+    'name' => implode(' ', [
       Icon::splatoon2(),
       Html::encode(Yii::t('app-layouts', '{title} Official Website', [
         'title' => Yii::t('app', 'Splatoon 2'),
@@ -98,7 +92,7 @@ $list = [
   ],
   [
     // S1 official {{{
-    'name' => implode(' ',[
+    'name' => implode(' ', [
       Icon::splatoon1(),
       Html::encode(Yii::t('app-layouts', '{title} Official Website', [
         'title' => Yii::t('app', 'Splatoon'),
@@ -398,7 +392,7 @@ $renderEntry = static function (array $entry) use (&$renderEntry): string {
       Html::a(
         TypeHelper::string($entry['name']),
         $url,
-        $sub ? ['data-toggle' => 'dropdown'] : []
+        $sub ? ['data-toggle' => 'dropdown'] : [],
       ),
       $sub
         ? Html::tag(
@@ -407,11 +401,11 @@ $renderEntry = static function (array $entry) use (&$renderEntry): string {
             static fn (mixed $subEntry): string => $renderEntry(TypeHelper::array($subEntry)),
             $sub,
           )),
-          ['class' => 'dropdown-menu']
+          ['class' => 'dropdown-menu'],
         )
-        : ''
+        : '',
     ]),
-    ['class' => $sub ? 'dropdown-submenu' : '']
+    ['class' => $sub ? 'dropdown-submenu' : ''],
   );
 };
 ?>
@@ -431,6 +425,6 @@ $renderEntry = static function (array $entry) use (&$renderEntry): string {
     'role' => 'button',
     'aria-haspopup' => 'true',
     'aria-expanded' => 'false',
-  ]
+  ],
 ) . "\n" ?>
 <?= Html::tag('ul', implode('', array_map($renderEntry, $list)), ['class' => 'dropdown-menu']) ?>

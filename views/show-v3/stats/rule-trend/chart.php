@@ -28,11 +28,11 @@ ColorSchemeAsset::register($this);
 JqueryEasyChartjsAsset::register($this);
 RatioAsset::register($this);
 
-$color = fn (string $expr): JsExpression => new JsExpression("window.colorScheme.{$expr}");
+$color = static fn (string $expr): JsExpression => new JsExpression("window.colorScheme.{$expr}");
 
-$hasValue = fn (string $key): bool => array_filter(
+$hasValue = static fn (string $key): bool => array_filter(
   $series[$key],
-  fn ($v): bool => $v !== null,
+  static fn ($v): bool => $v !== null,
 ) !== [];
 
 // [series key, label, color, y axis, extra options]
@@ -91,7 +91,7 @@ if (!$datasets) {
   return;
 }
 
-$maxRank = max([10, ...array_filter($series['rank'], fn ($v): bool => $v !== null)]);
+$maxRank = max([10, ...array_filter($series['rank'], static fn ($v): bool => $v !== null)]);
 $rankLabels = [];
 for ($i = 0; $i <= $maxRank; ++$i) {
   $rankLabels[$i] = Rank3Helper::toLabel($i);

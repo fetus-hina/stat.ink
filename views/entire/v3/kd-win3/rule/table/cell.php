@@ -36,7 +36,7 @@ echo Html::tag(
     [
       'class' => 'auto-tooltip ratio ratio-1x1',
       'title' => $battles > 0
-        ? vsprintf("%s (%s): %s / %s", [
+        ? vsprintf('%s (%s): %s / %s', [
           $fmt->asPercent((int)$wins / (int)$battles, 2),
           $stderr
             ? Yii::t('app', '{from} - {to}', [

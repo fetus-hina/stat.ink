@@ -9,9 +9,7 @@ declare(strict_types=1);
 
 use app\components\widgets\Icon;
 use app\models\MedalCanonical3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
-use yii\web\AssetManager;
 use yii\web\View;
 
 /**

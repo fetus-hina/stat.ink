@@ -16,7 +16,7 @@ use yii\web\View;
  * @var int $version
  */
 
-$label = fn (int $version, string $name): string => trim(
+$label = static fn (int $version, string $name): string => trim(
   implode(' ', [
     match ($version) {
       1 => Icon::splatoon1(),
@@ -48,7 +48,7 @@ $data = [
 
 $items = [];
 foreach ($data as $item) {
-  $items[] = ($version === $item['version'])
+  $items[] = $version === $item['version']
     ? Html::tag(
       'li',
       Html::tag('a', $item['label']),

@@ -16,7 +16,7 @@ return [
   '-label' => Yii::t('app', 'Special (Icon)'),
   'label' => '',
   'format' => 'raw',
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     $players = $model->salmonPlayer3s;
     if (!$players) {
       return null;

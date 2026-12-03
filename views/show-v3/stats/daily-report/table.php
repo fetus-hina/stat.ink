@@ -62,7 +62,7 @@ $headers = [
 ];
 $colspan = count($headers);
 
-$shortLabel = fn (string $short, string $full): string => $short === $full
+$shortLabel = static fn (string $short, string $full): string => $short === $full
   ? Html::encode($full)
   : Html::tag('span', Html::encode($short), [
     'class' => 'auto-tooltip',
@@ -72,7 +72,7 @@ $shortLabel = fn (string $short, string $full): string => $short === $full
 /**
  * @param array<string, string> $filter
  */
-$searchLink = fn (string $date, array $filter): string => Html::a(
+$searchLink = static fn (string $date, array $filter): string => Html::a(
   Icon::search(),
   [
     'show-v3/user',

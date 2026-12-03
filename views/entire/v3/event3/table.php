@@ -12,7 +12,6 @@ use app\components\helpers\TypeHelper;
 use app\models\Event3StatsSpecial;
 use app\models\Event3StatsWeapon;
 use statink\yii2\sortableTable\SortableTableAsset;
-use yii\base\InvalidConfigException;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\grid\GridView;
@@ -63,7 +62,7 @@ $maxWinRate = min(
         },
         $models,
       ),
-      fn (?float $v): bool => $v !== null,
+      static fn (?float $v): bool => $v !== null,
     ),
   ),
 );

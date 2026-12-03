@@ -27,7 +27,7 @@ use yii\web\View;
 
 $namePartInner = trim(implode(' ', [
   // identicon {{{
-  (function () use ($player): string {
+  (static function () use ($player): string {
     if (!$url = $player->iconUrl) {
       return '';
     }
@@ -35,19 +35,19 @@ $namePartInner = trim(implode(' ', [
       $url,
       [
         'class' => 'auto-tooltip',
-        'title' => (trim((string)$player->splatnet_id) !== '')
+        'title' => trim((string)$player->splatnet_id) !== ''
           ? sprintf('ID: %s', $player->splatnet_id)
           : '',
         'style' => [
           'width' => '1.2em',
           'height' => 'auto',
         ],
-      ]
+      ],
     );
   })(),
   // }}}
   // top player {{{
-  (function () use ($player): string {
+  (static function () use ($player): string {
     if (!$player->top_500) {
       return '';
     }
@@ -117,20 +117,18 @@ $namePartInner = trim(implode(' ', [
           'title' => Yii::t('app', 'Anonymized'),
           'class' => 'auto-tooltip anonymize',
           'data' => [
-            'anonymize' => (function (string $raw) : string {
-              return substr(
-                hash(
-                  'sha256',
-                  (preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $raw, $match))
-                    ? TypeHelper::string(hex2bin($match[1]))
-                    : $raw
-                ),
-                0,
-                40
-              );
-            })($player->anonymizeSeed),
+            'anonymize' => (static fn (string $raw): string => substr(
+              hash(
+                'sha256',
+                preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $raw, $match)
+                  ? TypeHelper::string(hex2bin($match[1]))
+                  : $raw,
+              ),
+              0,
+              40,
+            ))($player->anonymizeSeed),
           ],
-        ]
+        ],
       );
     }
   })(),
@@ -185,7 +183,7 @@ if (
         'n' => $historyCount,
         'nFormatted' => Yii::$app->formatter->asInteger($historyCount),
       ]),
-    ]
+    ],
   );
 }
 
@@ -204,5 +202,5 @@ echo Html::tag(
       'align-items' => 'center',
       'justify-content' => 'space-between',
     ],
-  ]
+  ],
 );

@@ -63,7 +63,7 @@ TableResponsiveForceAsset::register($this);
         Html::encode(Yii::t('app', 'Back')),
       ]),
       ['show/user-stat-by-map-rule', 'screen_name' => $user->screen_name],
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ),
     Html::a(
       implode(' ', [
@@ -75,7 +75,7 @@ TableResponsiveForceAsset::register($this);
         'visible-xs-inline',
         'btn',
         'btn-info',
-      ]]
+      ]],
     ),
   ]) ?></p>
   <div class="row">
@@ -92,7 +92,7 @@ TableResponsiveForceAsset::register($this);
                 'filter' => [
                   'rule' => $ruleKey,
                 ],
-              ]
+              ],
             ) ?></th>
 <?php } ?>
           </tr>
@@ -115,7 +115,7 @@ TableResponsiveForceAsset::register($this);
                 'filter' => [
                   'map' => $mapKey,
                 ],
-              ]
+              ],
             ) ?></th>
 <?php foreach ($ruleNames as $ruleKey => $ruleName) { ?>
             <td class="detail-data"><?= UserDetailedStatsCell::widget([
@@ -138,7 +138,7 @@ TableResponsiveForceAsset::register($this);
         'map' => false,
         'result' => false,
       ]) . "\n" ?>
-      <?= $this->render("//includes/user-miniinfo", ["user" => $user]) . "\n" ?>
+      <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
       <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>

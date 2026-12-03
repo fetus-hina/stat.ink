@@ -35,8 +35,8 @@ if (!$models) {
 
 $models = ArrayHelper::sort(
   $models,
-  fn (Event3StatsWeapon|Event3StatsSpecial $a, Event3StatsWeapon|Event3StatsSpecial $b): int =>
-    ($b->wins / $b->battles) <=> ($a->wins / $a->battles)
+  static fn (Event3StatsWeapon|Event3StatsSpecial $a, Event3StatsWeapon|Event3StatsSpecial $b): int =>
+    $b->wins / $b->battles <=> $a->wins / $a->battles
     ?: $a->battles <=> $b->battles,
 );
 
@@ -51,7 +51,7 @@ $valueData = [
   'backgroundColor' => new JsExpression('window.colorScheme.graph1'),
   'borderColor' => new JsExpression('window.colorScheme.graph1'),
   'data' => array_map(
-    function (Event3StatsWeapon|Event3StatsSpecial $model, int $i): array {
+    static function (Event3StatsWeapon|Event3StatsSpecial $model, int $i): array {
       $data = StandardError::winpct($model->wins, $model->battles);
       return $data
         ? [
@@ -88,7 +88,7 @@ $valueData = [
           $valueData,
         ],
         'labels' => array_map(
-          fn (Event3StatsWeapon|Event3StatsSpecial $model): string => vsprintf('%s (%s)', [
+          static fn (Event3StatsWeapon|Event3StatsSpecial $model): string => vsprintf('%s (%s)', [
             match (true) {
               $model instanceof Event3StatsWeapon => Yii::t('app-weapon3', $model->weapon->name),
               $model instanceof Event3StatsSpecial => Yii::t('app-special3', $model->special->name),
@@ -115,7 +115,7 @@ $valueData = [
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'max' => 100,
             'min' => 0,

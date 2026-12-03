@@ -30,21 +30,21 @@ if (!$data) {
 
 $totalBattles = array_sum(
   array_map(
-    fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $row): int => $row->battles,
+    static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $row): int => $row->battles,
     $data,
   ),
 );
 
 $maxBattles = max(
   array_map(
-    fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $m): int => $m->battles,
+    static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $m): int => $m->battles,
     $data,
   ),
 );
 
 $maxWinRate = max(
   array_map(
-    fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $m): float => $m->wins / $m->battles,
+    static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $m): float => $m->wins / $m->battles,
     $data,
   ),
 );

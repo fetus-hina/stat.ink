@@ -34,14 +34,14 @@ echo Html::tag(
     ),
     items: ArrayHelper::map(
       $seasons,
-      fn (Season3 $current): string => Url::to(
+      static fn (Season3 $current): string => Url::to(
         ['show-v3/stats-season-x-power',
           'screen_name' => $user->screen_name,
           'season' => $current->id,
         ],
         true,
       ),
-      fn (Season3 $current): string => Yii::t('app-season3', $current->name),
+      static fn (Season3 $current): string => Yii::t('app-season3', $current->name),
     ),
     options: [
       'class' => ['form-control', 'm-0'],

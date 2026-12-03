@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\actions\show\v3\stats\SeasonXPowerAction;
 use app\models\Rule3;
 use app\models\Season3;
 use app\models\User;
@@ -30,7 +29,7 @@ $tEnd = new DateTimeImmutable($season->end_at)->setTimezone($tz);
 $tInterval = new DateInterval('P1D');
 
 // format-pattern string for "month and day"
-$dateFormat = IntlDatePatternGenerator::create(Yii::$app->getLocale()) ?->getBestPattern('MMM d') ?: 'd MMM';
+$dateFormat = IntlDatePatternGenerator::create(Yii::$app->getLocale())?->getBestPattern('MMM d') ?: 'd MMM';
 
 $data = ArrayHelper::index($dailyData, 'rule_id', 'date');
 

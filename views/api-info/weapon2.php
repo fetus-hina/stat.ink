@@ -74,16 +74,16 @@ $icon = Spl2WeaponAsset::register($this);
         Html::encode(Yii::t('app-api-info', 'JSON format')),
       ]),
       ['api-v2/weapon'],
-      ['class' => 'label label-default']
-    ) ."\n" ?>
+      ['class' => 'label label-default'],
+    ) . "\n" ?>
     <?= Html::a(
       implode(' ', [
         Icon::fileCsv(),
         Html::encode(Yii::t('app-api-info', 'CSV format')),
       ]),
       ['api-v2/weapon', 'format' => 'csv'],
-      ['class' => 'label label-default']
-    ) ."\n" ?>
+      ['class' => 'label label-default'],
+    ) . "\n" ?>
   </p>
   <div class="table-responsive table-responsive-force">
     <table class="table table-striped table-condensed table-sortable">
@@ -155,14 +155,12 @@ $icon = Spl2WeaponAsset::register($this);
               : Html::tag('code', Html::encode((string)$weapon['splatnet'])),
             [
               'data' => [
-                'sort-value' => $weapon['splatnet'] === null
-                  ? PHP_INT_MAX
-                  : $weapon['splatnet'],
+                'sort-value' => $weapon['splatnet'] ?? PHP_INT_MAX,
               ],
               'class' => [
                 'text-right',
               ],
-            ]
+            ],
           ) . "\n" ?>
           <td><?= Html::img($icon->getIconUrl($weapon['key']), [
             'style' => [
@@ -193,7 +191,7 @@ $icon = Spl2WeaponAsset::register($this);
               ]),
               Html::encode($weapon['sub']),
             ]),
-            ['data-sort-value' => $weapon['sub']]
+            ['data-sort-value' => $weapon['sub']],
           ) . "\n" ?>
           <?= Html::tag(
             'td',
@@ -205,7 +203,7 @@ $icon = Spl2WeaponAsset::register($this);
               ]),
               Html::encode($weapon['special']),
             ]),
-            ['data-sort-value' => $weapon['special']]
+            ['data-sort-value' => $weapon['special']],
           ) . "\n" ?>
           <td data-sort-value="<?= Html::encode($weapon['mainReference']) ?>"><?= implode(' ', [
             Html::img($icon->getIconUrl($weapon['mainReferenceKey']), [
