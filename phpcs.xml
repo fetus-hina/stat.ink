@@ -81,6 +81,9 @@
   <rule ref="SlevomatCodingStandard.Functions.StaticClosure"/>
   <rule ref="SlevomatCodingStandard.Functions.RequireArrowFunction"/>
 
+  <!-- Typed properties instead of the static variables of the functions (#2131) -->
+  <rule ref="./data/phpcs/StatInk/Sniffs/Functions/DisallowStaticVariableSniff.php"/>
+
   <!-- Codeception hooks such as _before() -->
   <rule ref="PSR2.Methods.MethodDeclaration.Underscore">
     <exclude-pattern>/tests/unit/</exclude-pattern><!-- rule-specific patterns are always absolute -->
