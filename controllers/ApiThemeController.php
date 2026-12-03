@@ -15,7 +15,7 @@ use app\components\helpers\TypeHelper;
 use app\components\web\Controller;
 use yii\filters\VerbFilter;
 
-class ApiThemeController extends Controller
+final class ApiThemeController extends Controller
 {
     #[Override]
     public function behaviors()

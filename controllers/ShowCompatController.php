@@ -13,7 +13,7 @@ use yii\web\Response;
 
 use function array_merge;
 
-class ShowCompatController extends Controller
+final class ShowCompatController extends Controller
 {
     #[Override]
     public $layout = 'main';

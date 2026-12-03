@@ -15,7 +15,7 @@ use app\actions\stage\MapHistoryJsonAction;
 use app\actions\stage\MonthAction;
 use app\components\web\Controller;
 
-class StageController extends Controller
+final class StageController extends Controller
 {
     #[Override]
     public $layout = 'main';

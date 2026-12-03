@@ -34,7 +34,7 @@ use function preg_match;
 use const SORT_ASC;
 use const SORT_DESC;
 
-class ApiV2BattleController extends Controller
+final class ApiV2BattleController extends Controller
 {
     #[Override]
     public $enableCsrfValidation = false;

@@ -12,7 +12,7 @@ use app\actions\showUser\ProfileAction;
 use app\components\web\Controller;
 use yii\filters\VerbFilter;
 
-class ShowUserController extends Controller
+final class ShowUserController extends Controller
 {
     #[Override]
     public $layout = 'main';
