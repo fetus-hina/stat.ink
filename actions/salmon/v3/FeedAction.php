@@ -32,10 +32,8 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
-use function array_filter;
-use function array_map;
+use function array_find;
 use function array_merge;
-use function array_values;
 use function implode;
 use function rawurlencode;
 use function sprintf;
@@ -270,11 +268,11 @@ final class FeedAction extends Action
         $jobLabel = $this->getJobLabel($model, $lang);
 
         return vsprintf('%s - %s (#%s)', [
-            implode(' / ', array_map(TypeHelper::string(...), ArrayHelper::toFlatten([
+            implode(' / ', [
                 $jobLabel,
                 $stageName ?? '?',
-                $result ?: '?',
-            ]))),
+                ...($result ?: ['?']),
+            ]),
             $model->user->name,
             substr($model->uuid, 0, 8),
         ]);
@@ -424,10 +422,9 @@ final class FeedAction extends Action
 
     private function getMyPlayer(Salmon3 $model): ?SalmonPlayer3
     {
-        $players = array_values(array_filter(
+        return array_find(
             $model->salmonPlayer3s,
             static fn (SalmonPlayer3 $p): bool => (bool)$p->is_me,
-        ));
-        return $players[0] ?? null;
+        );
     }
 }
