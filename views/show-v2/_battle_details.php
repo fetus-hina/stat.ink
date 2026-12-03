@@ -567,7 +567,6 @@ use yii\widgets\DetailView;
                   [
                     'class' => ['progress-bar', 'progress-bar-danger', 'text-right'],
                     'style' => ['width' => sprintf('%.2f%%', 100 - $myDrawPct)],
-                    'title' => $hisPoint,
                   ],
                 ),
               ]),

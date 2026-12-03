@@ -102,7 +102,7 @@ UserStat2NawabariAsset::register($this);
       <div class="graph stat-stats"></div>
       <div class="graph stat-stats" data-limit="200"></div>
 
-      <h2 id="inked">
+      <h2 id="stages">
         <?= Html::tag('a', Html::tag('span', '', ['class' => 'fas fa-link']), [
           'href' => '#stages',
         ]) . "\n" ?>
