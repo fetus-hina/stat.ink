@@ -213,7 +213,7 @@ final class UserAction extends Action
                 ),
                 duration: 7200,
             ),
-            $battleDataProvider->getModels(),
+            TypeHelper::arrayOf($battleDataProvider->getModels(), Battle3::class),
         );
 
         return $response;

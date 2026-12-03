@@ -19,6 +19,7 @@ use app\models\AgentGroup;
 use app\models\EntireAgentForm;
 use app\models\StatAgentUser;
 use yii\base\Action;
+use yii\db\ActiveQuery;
 use yii\web\NotFoundHttpException;
 
 use function array_keys;
@@ -125,7 +126,7 @@ final class AgentAction extends Action
         try {
             return AgentGroup::find()
                 ->innerJoinWith([
-                    'agentGroupMaps' => function ($q) {
+                    'agentGroupMaps' => static function (ActiveQuery $q): void {
                         $q->orderBy(null);
                     },
                 ], false)
