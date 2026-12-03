@@ -17,7 +17,7 @@
 
   $.fn.rankHistory = function ($legends, $chkMovingAvgEnabled, rawData, texts) {
     const $elements = this;
-    const splitRules = data => { // {{{
+    const splitRules = data => {
       const ret = {
         area: [],
         yagura: [],
@@ -37,7 +37,7 @@
         prevValue = item.exp;
       });
       return ret;
-    }; // }}}
+    };
     const dataRules = splitRules(rawData);
     const redraw = () => {
       const data = [

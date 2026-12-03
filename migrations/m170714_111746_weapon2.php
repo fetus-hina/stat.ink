@@ -25,7 +25,6 @@ final class m170714_111746_weapon2 extends Migration
 
     private function upSpecial()
     {
-        // {{{
         // 名前間違ってた
         $this->update(
             'special2',
@@ -52,12 +51,10 @@ final class m170714_111746_weapon2 extends Migration
                 ->where(['key' => 'bubble'])
                 ->scalar(),
         ]);
-        // }}}
     }
 
     private function downSpecial()
     {
-        // {{{
         $bubble = (new Query())
             ->select('id')
             ->from('special2')
@@ -72,12 +69,10 @@ final class m170714_111746_weapon2 extends Migration
             ['name' => 'Bubble Blower'],
             ['key' => 'pitcher'],
         );
-        // }}}
     }
 
     private function upSushikora()
     {
-        // {{{
         $shooter = (new Query())
             ->select('id')
             ->from('weapon_type2')
@@ -124,12 +119,10 @@ final class m170714_111746_weapon2 extends Migration
             'type_id' => (new Query())->select('id')->from('death_reason_type2')->where(['key' => 'main'])->scalar(),
             'weapon_id' => $weapon,
         ]);
-        // }}}
     }
 
     private function downSushikora()
     {
-        // {{{
         $weapon = (new Query())
             ->select('id')
             ->from('weapon2')
@@ -137,6 +130,5 @@ final class m170714_111746_weapon2 extends Migration
             ->scalar();
         $this->delete('death_reason2', ['weapon_id' => $weapon]);
         $this->delete('weapon2', ['id' => $weapon]);
-        // }}}
     }
 }

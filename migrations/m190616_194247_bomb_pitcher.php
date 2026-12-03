@@ -64,7 +64,6 @@ final class m190616_194247_bomb_pitcher extends Migration
 
     public function getNewData(): array
     {
-        // {{{
         return [
             'curlingbomb_pitcher' => [
                 'name' => 'Curling-Bomb Launcher',
@@ -108,7 +107,6 @@ final class m190616_194247_bomb_pitcher extends Migration
                 ],
             ],
         ];
-        // }}}
     }
 
     public function getSpecialIDs(): array

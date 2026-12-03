@@ -44,7 +44,6 @@ final class m171206_113614_gear2id extends Migration
 
     public function getUpdateData(): array
     {
-        // {{{
         return [
             'amber_sea_slug_hi_tops' => 2023,
             'annaki_habaneros' => 8010,
@@ -136,7 +135,6 @@ final class m171206_113614_gear2id extends Migration
             'zapfish_satin_jacket' => 5015,
             'zombie_hi_horses' => 2024,
         ];
-        // }}}
     }
 }
 

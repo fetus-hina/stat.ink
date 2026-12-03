@@ -26,7 +26,7 @@ use yii\web\View;
  */
 
 $namePartInner = trim(implode(' ', [
-  // identicon {{{
+  // identicon
   (static function () use ($player): string {
     if (!$url = $player->iconUrl) {
       return '';
@@ -45,8 +45,7 @@ $namePartInner = trim(implode(' ', [
       ],
     );
   })(),
-  // }}}
-  // top player {{{
+  // top player
   (static function () use ($player): string {
     if (!$player->top_500) {
       return '';
@@ -56,8 +55,7 @@ $namePartInner = trim(implode(' ', [
       'class' => 'fas fa-chess-queen',
     ]);
   })(),
-  // }}}
-  // name {{{
+  // name
   (function () use ($battle, $player, $teamKey): string {
     $anonymize = false;
     if ($player->is_me) {
@@ -132,7 +130,6 @@ $namePartInner = trim(implode(' ', [
       );
     }
   })(),
-  // }}}
 ]));
 
 $user = $player->getUser();

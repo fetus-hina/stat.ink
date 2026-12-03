@@ -62,7 +62,7 @@ final class EditEmailAction extends ViewAction
                     return null;
                 }
 
-                // Generate verify code {{{
+                // Generate verify code
                 $verifyCode = AddressUpdatedEmailSender::generateVerifyCode();
                 $session = Yii::$app->session->get(EmailVerifyForm::SESSION_KEY);
                 if (!is_array($session)) {
@@ -84,9 +84,8 @@ final class EditEmailAction extends ViewAction
                     preserve_keys: true,
                 );
                 Yii::$app->session->set(EmailVerifyForm::SESSION_KEY, $session);
-                // }}}
 
-                // Send verify code to user's email address {{{
+                // Send verify code to user's email address
                 $mail = Yii::$app->mailer->compose(
                     ['text' => '@app/views/email/update-email-verify'],
                     [
@@ -108,7 +107,6 @@ final class EditEmailAction extends ViewAction
                     ))
                     ->send();
                 unset($mail);
-                // }}}
 
                 // TODO: Warning email
 

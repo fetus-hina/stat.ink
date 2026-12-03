@@ -55,7 +55,6 @@ final class IndexFilterForm extends Model
     #[Override]
     public function rules()
     {
-        // {{{
         return [
             [['screen_name'], 'required',
                 'when' => static fn (self $model): bool => ($model->only === 'splatnet_number') ||
@@ -99,7 +98,6 @@ final class IndexFilterForm extends Model
                 'when' => static fn (self $model): bool => $model->only === 'splatnet_number',
             ],
         ];
-        // }}}
     }
 
     public function find(): ?ActiveQuery
@@ -137,7 +135,7 @@ final class IndexFilterForm extends Model
         return $query;
     }
 
-    // decorateQueryByBlabla {{{
+    // decorateQueryByBlabla
     protected function decorateQueryByUser(ActiveQuery $query): void
     {
         if ($this->screen_name == '') {
@@ -220,6 +218,4 @@ final class IndexFilterForm extends Model
         $count = (int)$this->count > 0 ? (int)$this->count : 50;
         $query->limit($count);
     }
-
-    // }}}
 }

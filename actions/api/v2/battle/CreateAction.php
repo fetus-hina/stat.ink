@@ -40,7 +40,6 @@ final class CreateAction extends BaseAction
     #[Override]
     public function run(): array|Response
     {
-        // {{{
         $request = Yii::$app->getRequest();
         $form = new PostBattleForm();
         $params = $request->getBodyParams();
@@ -104,7 +103,6 @@ final class CreateAction extends BaseAction
         $this->registerBackgroundJob($battle);
 
         return $this->created($battle);
-        // }}}
     }
 
     /**
@@ -112,7 +110,6 @@ final class CreateAction extends BaseAction
      */
     private function saveData(PostBattleForm $form): Battle2|array
     {
-        // {{{
         $battle = $form->toBattle();
         if (!$battle->isMeaningful) {
             $this->logError([
@@ -305,7 +302,6 @@ final class CreateAction extends BaseAction
         }
 
         return $battle;
-        // }}}
     }
 
     private function registerBackgroundJob(Battle2 $battle): void

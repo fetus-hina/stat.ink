@@ -235,7 +235,6 @@ $maxWP = max(0.0, ...array_map(
 ));
 ?>
   <?= GridView::widget([
-    // {{{
     'options' => ['class' => 'table-responsive table-responsive-force'],
     'tableOptions' => ['class' => 'table table-striped table-condensed table-sortable'],
     'layout' => '{items}',
@@ -247,7 +246,7 @@ $maxWP = max(0.0, ...array_map(
     'columns' => array_merge(
       [
         [
-          'label' => Yii::t('app', 'Weapon'), // {{{
+          'label' => Yii::t('app', 'Weapon'),
           'headerOptions' => [
             'data-sort' => 'string',
           ],
@@ -272,10 +271,9 @@ $maxWP = max(0.0, ...array_map(
               ['weapon2', 'weapon' => $model->key, 'rule' => $rule->key],
             );
           },
-          // }}}
         ],
         [
-          // Sub {{{
+          // Sub
           'label' => Html::tag(
             'span',
             Html::encode(Yii::t('app', 'Sub Weapon')),
@@ -294,10 +292,9 @@ $maxWP = max(0.0, ...array_map(
               ],
             ]);
           },
-          // }}}
         ],
         [
-          // Special {{{
+          // Special
           'label' => Html::tag(
             'span',
             Html::encode(Yii::t('app', 'Special')),
@@ -316,10 +313,9 @@ $maxWP = max(0.0, ...array_map(
               ],
             ]);
           },
-          // }}}
         ],
         [
-          'label' => Yii::t('app', 'Players'), // {{{
+          'label' => Yii::t('app', 'Players'),
           'headerOptions' => [
             'data-sort' => 'int',
           ],
@@ -336,10 +332,9 @@ $maxWP = max(0.0, ...array_map(
               'title' => Yii::$app->formatter->asPercent($weapon->count / $rule->data->player_count, 2),
             ],
           ),
-          // }}}
         ],
         [
-          'label' => Yii::t('app-results', 'Win %'), // {{{
+          'label' => Yii::t('app-results', 'Win %'),
           'headerOptions' => [
             'data-sort' => 'float',
           ],
@@ -372,10 +367,9 @@ $maxWP = max(0.0, ...array_map(
               ],
             ],
           ),
-          // }}}
         ],
         [
-          'label' => Yii::t('app-results', 'Avg Kills'), // {{{
+          'label' => Yii::t('app-results', 'Avg Kills'),
           'headerOptions' => [
             'data-sort' => 'float',
           ],
@@ -384,10 +378,9 @@ $maxWP = max(0.0, ...array_map(
             'data-sort-value' => $model->avg_kill,
           ],
           'value' => static fn (WeaponEntry $model): string => Yii::$app->formatter->asDecimal($model->avg_kill, 2),
-          // }}}
         ],
         [
-          'label' => Yii::t('app-results', 'Avg Deaths'), // {{{
+          'label' => Yii::t('app-results', 'Avg Deaths'),
           'headerOptions' => [
             'data-sort' => 'float',
           ],
@@ -396,10 +389,9 @@ $maxWP = max(0.0, ...array_map(
             'data-sort-value' => $model->avg_death,
           ],
           'value' => static fn (WeaponEntry $model): string => Yii::$app->formatter->asDecimal($model->avg_death, 2),
-          // }}}
         ],
         [
-          'label' => Yii::t('app-results', 'Kill Ratio'), // {{{
+          'label' => Yii::t('app-results', 'Kill Ratio'),
           'headerOptions' => [
             'data-sort' => 'float',
           ],
@@ -420,10 +412,9 @@ $maxWP = max(0.0, ...array_map(
               ]),
             ]);
           },
-          // }}}
         ],
         [
-          'label' => Yii::t('app-results', 'Kills/min'), // {{{
+          'label' => Yii::t('app-results', 'Kills/min'),
           'headerOptions' => [
             'data-sort' => 'float',
           ],
@@ -432,10 +423,9 @@ $maxWP = max(0.0, ...array_map(
             'data-sort-value' => $model->kill_per_min,
           ],
           'value' => static fn (WeaponEntry $model): string => Yii::$app->formatter->asDecimal($model->kill_per_min, 3),
-          // }}}
         ],
         [
-          'label' => Yii::t('app-results', 'Deaths/min'), // {{{
+          'label' => Yii::t('app-results', 'Deaths/min'),
           'headerOptions' => [
             'data-sort' => 'float',
           ],
@@ -444,10 +434,9 @@ $maxWP = max(0.0, ...array_map(
             'data-sort-value' => $model->death_per_min,
           ],
           'value' => static fn (WeaponEntry $model): string => Yii::$app->formatter->asDecimal($model->death_per_min, 3),
-          // }}}
         ],
         [
-          'label' => Yii::t('app-results', 'Avg Specials'), // {{{
+          'label' => Yii::t('app-results', 'Avg Specials'),
           'headerOptions' => [
             'data-sort' => 'float',
           ],
@@ -456,10 +445,9 @@ $maxWP = max(0.0, ...array_map(
             'data-sort-value' => $model->avg_special,
           ],
           'value' => static fn (WeaponEntry $model): string => Yii::$app->formatter->asDecimal($model->avg_special, 2),
-          // }}}
         ],
         [
-          'label' => Yii::t('app-results', 'Specials/min'), // {{{
+          'label' => Yii::t('app-results', 'Specials/min'),
           'headerOptions' => [
             'data-sort' => 'float',
           ],
@@ -468,10 +456,9 @@ $maxWP = max(0.0, ...array_map(
             'data-sort-value' => $model->special_per_min,
           ],
           'value' => static fn (WeaponEntry $model): string => Yii::$app->formatter->asDecimal($model->special_per_min, 3),
-          // }}}
         ],
         [
-          'label' => Yii::t('app-results', 'Avg Inked'), // {{{
+          'label' => Yii::t('app-results', 'Avg Inked'),
           'headerOptions' => [
             'data-sort' => 'float',
           ],
@@ -480,10 +467,9 @@ $maxWP = max(0.0, ...array_map(
             'data-sort-value' => $model->avg_inked,
           ],
           'value' => static fn (WeaponEntry $model): string => Yii::$app->formatter->asDecimal($model->avg_inked, 1),
-          // }}}
         ],
         [
-          'label' => Yii::t('app-results', 'Inked/min'), // {{{
+          'label' => Yii::t('app-results', 'Inked/min'),
           'headerOptions' => [
             'data-sort' => 'float',
           ],
@@ -492,13 +478,12 @@ $maxWP = max(0.0, ...array_map(
             'data-sort-value' => $model->inked_per_min,
           ],
           'value' => static fn (WeaponEntry $model): string => Yii::$app->formatter->asDecimal($model->inked_per_min, 2),
-          // }}}
         ],
       ],
       $rule->key === 'nawabari'
         ? [
           [
-            'label' => Yii::t('app-entire', 'Inking Performance'), // {{{
+            'label' => Yii::t('app-entire', 'Inking Performance'),
             'headerOptions' => [
               'data-sort' => 'float',
             ],
@@ -507,13 +492,11 @@ $maxWP = max(0.0, ...array_map(
               'data-sort-value' => (float)$model->ink_performance,
             ],
             'value' => static fn (WeaponEntry $model): string => Yii::$app->formatter->asDecimal($model->ink_performance, 3),
-            // }}}
           ],
         ]
         : [
         ],
     ),
-    // }}}
   ]) . "\n" ?>
 <?php if ($rule->key === 'nawabari') { ?>
   <p class="text-right">
@@ -559,7 +542,6 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
   </div>
 <?php } ?>
   <?= GridView::widget([
-    // {{{
     'options' => ['class' => 'table-responsive table-responsive-force'],
     'tableOptions' => ['class' => 'table table-striped table-condensed table-sortable'],
     'layout' => '{items}',
@@ -570,15 +552,14 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
     ]),
     'columns' => [
       [
-        'label' => Yii::t('app', 'Category'), // {{{
+        'label' => Yii::t('app', 'Category'),
         'attribute' => 'name',
         'headerOptions' => [
           'data-sort' => 'string',
         ],
-        // }}}
       ],
       [
-        'label' => Yii::t('app', 'Players'), // {{{
+        'label' => Yii::t('app', 'Players'),
         'attribute' => 'count',
         'format' => 'integer',
         'headerOptions' => [
@@ -589,10 +570,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'title' => Yii::$app->formatter->asPercent($model->count / $rule->data->player_count, 2),
           'data-sort-value' => $model->count,
         ],
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Win %'), // {{{
+        'label' => Yii::t('app-results', 'Win %'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -601,10 +581,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'data-sort-value' => $model->wp,
         ],
         'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent($model->wp / 100, 2),
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Kills'), // {{{
+        'label' => Yii::t('app-results', 'Avg Kills'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -618,10 +597,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           }
           return Yii::$app->formatter->asDecimal($model->avg_kill, 2);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Deaths'), // {{{
+        'label' => Yii::t('app-results', 'Avg Deaths'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -635,10 +613,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           }
           return Yii::$app->formatter->asDecimal($model->avg_death, 2);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Kill Ratio'), // {{{
+        'label' => Yii::t('app-results', 'Kill Ratio'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -659,10 +636,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
             ]),
           ]);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Specials'), // {{{
+        'label' => Yii::t('app-results', 'Avg Specials'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -676,13 +652,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           }
           return Yii::$app->formatter->asDecimal($model->avg_special, 2);
         },
-        // }}}
       ],
     ],
-    // }}}
   ]) . "\n" ?>
   <?= GridView::widget([
-    // {{{
     'options' => ['class' => 'table-responsive table-responsive-force'],
     'tableOptions' => ['class' => 'table table-striped table-condensed table-sortable'],
     'layout' => '{items}',
@@ -693,15 +666,14 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
     ]),
     'columns' => [
       [
-        'label' => Yii::t('app', 'Category'), // {{{
+        'label' => Yii::t('app', 'Category'),
         'attribute' => 'name',
         'headerOptions' => [
           'data-sort' => 'string',
         ],
-        // }}}
       ],
       [
-        'label' => Yii::t('app', 'Players'), // {{{
+        'label' => Yii::t('app', 'Players'),
         'attribute' => 'count',
         'format' => 'integer',
         'headerOptions' => [
@@ -712,10 +684,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'title' => Yii::$app->formatter->asPercent($model->count / $rule->data->player_count, 2),
           'data-sort-value' => $model->count,
         ],
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Win %'), // {{{
+        'label' => Yii::t('app-results', 'Win %'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -724,10 +695,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'data-sort-value' => $model->wp,
         ],
         'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent($model->wp / 100, 2),
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Kills'), // {{{
+        'label' => Yii::t('app-results', 'Avg Kills'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -741,10 +711,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           }
           return Yii::$app->formatter->asDecimal($model->avg_kill, 2);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Deaths'), // {{{
+        'label' => Yii::t('app-results', 'Avg Deaths'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -758,10 +727,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           }
           return Yii::$app->formatter->asDecimal($model->avg_death, 2);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Kill Ratio'), // {{{
+        'label' => Yii::t('app-results', 'Kill Ratio'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -781,10 +749,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
             ]),
           ]);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Specials'), // {{{
+        'label' => Yii::t('app-results', 'Avg Specials'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -798,13 +765,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           }
           return Yii::$app->formatter->asDecimal($model->avg_special, 2);
         },
-        // }}}
       ],
     ],
-    // }}}
   ]) . "\n" ?>
   <?= GridView::widget([
-    // {{{
     'options' => ['class' => 'table-responsive table-responsive-force'],
     'tableOptions' => ['class' => 'table table-striped table-condensed table-sortable'],
     'layout' => '{items}',
@@ -815,7 +779,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
     ]),
     'columns' => [
       [
-        'label' => Yii::t('app', 'Special'), // {{{
+        'label' => Yii::t('app', 'Special'),
         'headerOptions' => [
           'data-sort' => 'string',
         ],
@@ -837,10 +801,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
             Html::encode($model->name),
           ]);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app', 'Players'), // {{{
+        'label' => Yii::t('app', 'Players'),
         'attribute' => 'count',
         'format' => 'integer',
         'headerOptions' => [
@@ -851,10 +814,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'title' => Yii::$app->formatter->asPercent($model->count / $rule->data->player_count, 2),
           'data-sort-value' => $model->count,
         ],
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Win %'), // {{{
+        'label' => Yii::t('app-results', 'Win %'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -863,10 +825,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'data-sort-value' => $model->wp,
         ],
         'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent($model->wp / 100, 2),
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Kills'), // {{{
+        'label' => Yii::t('app-results', 'Avg Kills'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -880,10 +841,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           }
           return Yii::$app->formatter->asDecimal($model->avg_kill, 2);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Deaths'), // {{{
+        'label' => Yii::t('app-results', 'Avg Deaths'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -897,10 +857,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           }
           return Yii::$app->formatter->asDecimal($model->avg_death, 2);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Kill Ratio'), // {{{
+        'label' => Yii::t('app-results', 'Kill Ratio'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -920,10 +879,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
             ]),
           ]);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Specials'), // {{{
+        'label' => Yii::t('app-results', 'Avg Specials'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -937,10 +895,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           }
           return Yii::$app->formatter->asDecimal($model->avg_special, 2);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-entire', 'Encounter Ratio'), // {{{
+        'label' => Yii::t('app-entire', 'Encounter Ratio'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -949,13 +906,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'data-sort-value' => $model->encounter_4,
         ],
         'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent($model->encounter_4 / 100, 2),
-        // }}}
       ],
     ],
-    // }}}
   ]) . "\n" ?>
   <?= GridView::widget([
-    // {{{
     'options' => ['class' => 'table-responsive table-responsive-force'],
     'tableOptions' => ['class' => 'table table-striped table-condensed table-sortable'],
     'layout' => '{items}',
@@ -966,7 +920,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
     ]),
     'columns' => [
       [
-        'label' => Yii::t('app', 'Sub Weapon'), // {{{
+        'label' => Yii::t('app', 'Sub Weapon'),
         'headerOptions' => [
           'data-sort' => 'string',
         ],
@@ -988,10 +942,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
             Html::encode($model->name),
           ]);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app', 'Players'), // {{{
+        'label' => Yii::t('app', 'Players'),
         'attribute' => 'count',
         'format' => 'integer',
         'headerOptions' => [
@@ -1002,10 +955,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'title' => Yii::$app->formatter->asPercent($model->count / $rule->data->player_count, 2),
           'data-sort-value' => $model->count,
         ],
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Win %'), // {{{
+        'label' => Yii::t('app-results', 'Win %'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -1014,10 +966,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'data-sort-value' => $model->wp,
         ],
         'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent($model->wp / 100, 2),
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Kills'), // {{{
+        'label' => Yii::t('app-results', 'Avg Kills'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -1031,10 +982,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           }
           return Yii::$app->formatter->asDecimal($model->avg_kill, 2);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Deaths'), // {{{
+        'label' => Yii::t('app-results', 'Avg Deaths'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -1048,10 +998,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           }
           return Yii::$app->formatter->asDecimal($model->avg_death, 2);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Kill Ratio'), // {{{
+        'label' => Yii::t('app-results', 'Kill Ratio'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -1071,10 +1020,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
             ]),
           ]);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Specials'), // {{{
+        'label' => Yii::t('app-results', 'Avg Specials'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -1088,10 +1036,9 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           }
           return Yii::$app->formatter->asDecimal($model->avg_special, 2);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-entire', 'Encounter Ratio'), // {{{
+        'label' => Yii::t('app-entire', 'Encounter Ratio'),
         'headerOptions' => [
           'data-sort' => 'float',
         ],
@@ -1100,10 +1047,8 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'data-sort-value' => $model->encounter_4,
         ],
         'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent($model->encounter_4 / 100, 2),
-        // }}}
       ],
     ],
-    // }}}
   ]) . "\n" ?>
 <?php } ?>
 <?php } ?>

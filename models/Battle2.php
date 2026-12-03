@@ -1601,7 +1601,7 @@ final class Battle2 extends ActiveRecord
         if (!$weaponIds) {
             return;
         }
-        // $list: [weapon_id => attrs, ...] {{{
+        // $list: [weapon_id => attrs, ...]
         $query = new Query()
             ->select([
                 'weapon_id',
@@ -1625,7 +1625,6 @@ final class Battle2 extends ActiveRecord
                 'last_used_at' => TypeHelper::string($row['last_used_at']),
             ];
         }
-        // }}}
         foreach ($weaponIds as $weapon_id) {
             if (isset($list[$weapon_id])) {
                 if (!$model = UserWeapon2::findOne(['user_id' => $this->user_id, 'weapon_id' => $weapon_id])) {

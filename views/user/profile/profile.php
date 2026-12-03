@@ -41,7 +41,6 @@ $f = Yii::$app->formatter;
       'label' => Yii::t('app', 'Icon'),
       'format' => 'raw',
       'value' => static function () use ($user): string {
-        // {{{
         $icon = null;
         $text = null;
         if ($user->userIcon) {
@@ -70,7 +69,6 @@ $f = Yii::$app->formatter;
           ]),
           ['class' => 'profile-icon-container'],
         );
-        // }}}
       },
     ],
     [

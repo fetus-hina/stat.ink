@@ -3,7 +3,6 @@
   const $graph = $('#graph');
 
   const drawGraph = () => {
-    // {{{
     const dateToUnixTime = d => {
       return (new Date(d + 'T00:00:00Z')).getTime();
     };
@@ -56,7 +55,6 @@
         position: 'nw'
       }
     });
-    // }}}
   };
 
   let timerId = null;

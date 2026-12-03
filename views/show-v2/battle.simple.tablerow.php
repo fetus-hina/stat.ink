@@ -25,7 +25,7 @@ use yii\web\View;
         Html::tag(
           'div',
           implode('', [
-            // 勝敗表示 {{{
+            // 勝敗表示
             (static function () use ($model) {
               if ($model->is_win === null) {
                 return Html::tag(
@@ -48,7 +48,6 @@ use yii\web\View;
                 ]],
               );
             })(),
-            // }}}
             // 詳細
             Html::tag(
               'div',

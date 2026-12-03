@@ -92,7 +92,7 @@ final class m181119_120843_timezone extends Migration
         ];
     }
 
-    // get id {{{
+    // get id
     private function timezone(string $key): int
     {
         return $this->getIdByKey('timezone', $key, 'identifier');
@@ -130,6 +130,4 @@ final class m181119_120843_timezone extends Migration
         }
         return (int)$ret;
     }
-
-    // }}}
 }

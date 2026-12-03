@@ -64,7 +64,6 @@ final class V1 extends Base
      */
     protected function getPathInfoGear(): array
     {
-        // {{{
         $this->registerSchema(Gear::class);
         $this->registerTag('general');
         return [
@@ -180,7 +179,6 @@ final class V1 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -188,7 +186,6 @@ final class V1 extends Base
      */
     protected function getPathInfoMap(): array
     {
-        // {{{
         $this->registerSchema(Map::class);
         $this->registerTag('general');
         return [
@@ -218,7 +215,6 @@ final class V1 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -226,7 +222,6 @@ final class V1 extends Base
      */
     protected function getPathInfoRule(): array
     {
-        // {{{
         $this->registerSchema(Rule::class);
         $this->registerTag('general');
         return [
@@ -256,7 +251,6 @@ final class V1 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -264,7 +258,6 @@ final class V1 extends Base
      */
     protected function getPathInfoWeapon(): array
     {
-        // {{{
         $this->registerSchema(Weapon::class);
         $this->registerTag('general');
         return [
@@ -408,7 +401,6 @@ final class V1 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -416,7 +408,6 @@ final class V1 extends Base
      */
     protected function getPathInfoDeathReason(): array
     {
-        // {{{
         $this->registerSchema(DeathReason::class);
         $this->registerTag('statink');
         return [
@@ -476,7 +467,6 @@ final class V1 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -484,7 +474,6 @@ final class V1 extends Base
      */
     protected function getPathInfoWeaponTrends(): array
     {
-        // {{{
         $this->registerSchema(StatWeaponMapTrend::class);
         $this->registerTag('statink');
         return [
@@ -560,7 +549,6 @@ final class V1 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -568,11 +556,9 @@ final class V1 extends Base
      */
     protected function getPathInfoBattle(): array
     {
-        // {{{
         return [
             'delete' => $this->getPathInfoBattleDelete(),
         ];
-        //}}}
     }
 
     /**
@@ -580,7 +566,6 @@ final class V1 extends Base
      */
     protected function getPathInfoBattleDelete(): array
     {
-        // {{{
         $this->registerSchema(DeleteBattleForm::class);
         $this->registerTag('battle');
         return [
@@ -708,6 +693,5 @@ final class V1 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 }

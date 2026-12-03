@@ -44,7 +44,6 @@ final class MapAction extends BaseAction
 
     private function prepare(): void
     {
-        // {{{
         $req = Yii::$app->request;
 
         $model = StageMapForm::validateData(['map' => $req->get('map')]);
@@ -58,7 +57,6 @@ final class MapAction extends BaseAction
             self::http404();
         }
         $this->map = $map;
-        // }}}
     }
 
     #[Override]
@@ -82,7 +80,6 @@ final class MapAction extends BaseAction
      */
     private function buildData(): array
     {
-        // {{{
         $rules = [];
         foreach (GameMode::find()->orderBy('id ASC')->all() as $mode) {
             $tmp = array_map(
@@ -126,7 +123,6 @@ final class MapAction extends BaseAction
             $rules = array_merge($rules, $tmp);
         }
         return $rules;
-        // }}}
     }
 
     private static function http404(): never

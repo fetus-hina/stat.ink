@@ -150,7 +150,6 @@ final class StatController extends Controller
 
     private function updateEntireUser1(): void
     {
-        // {{{
         // 集計対象期間を計算する
         $today = new DateTime(sprintf('@%d', DateTimeHelper::requestTime()), null)
             ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
@@ -185,12 +184,10 @@ final class StatController extends Controller
             )
             ->execute();
         $transaction->commit();
-        // }}}
     }
 
     private function updateEntireUser2(): void
     {
-        // {{{
         // 集計対象期間を計算する
         $today = new DateTimeImmutable()
             ->setTimestamp(DateTimeHelper::requestTime())
@@ -216,7 +213,6 @@ final class StatController extends Controller
             )
             ->bindValue(':today', $today->format(DateTime::ATOM), PDO::PARAM_STR);
         $cmd->execute();
-        // }}}
     }
 
     private function updateEntireUser3(): void
@@ -320,7 +316,6 @@ final class StatController extends Controller
 
     private function updateAgentUser1(): void
     {
-        // {{{
         // 集計対象期間を計算する
         $today = new DateTime(sprintf('@%d', DateTimeHelper::requestTime()), null)
             ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
@@ -372,12 +367,10 @@ final class StatController extends Controller
             )
             ->execute();
         $transaction->commit();
-        // }}}
     }
 
     private function updateAgentUser2(): void
     {
-        // {{{
         // 集計対象期間を計算する
         $today = new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
@@ -427,7 +420,6 @@ final class StatController extends Controller
 
         $cmd->execute();
         $transaction->commit();
-        // }}}
     }
 
     /**
@@ -642,7 +634,6 @@ final class StatController extends Controller
 
     private function updateWeaponUseCount1(): void
     {
-        // {{{
         $db = Yii::$app->db;
         $select = new Query()
             ->select([
@@ -779,13 +770,11 @@ final class StatController extends Controller
 
         echo "Commiting...\n";
         $transaction->commit();
-        // }}}
     }
 
     private function updateWeaponUseCount2(): void
     {
         $db = Yii::$app->db;
-        // {{{
         // $maxCreatedPeriod = (int)StatWeapon2UseCount::find()->max('period');
         $select = Battle2::find()
             ->select([
@@ -1059,9 +1048,7 @@ final class StatController extends Controller
                 ],
             )),
         );
-        // }}}
 
-        // {{{
         $isoYear = "TO_CHAR(PERIOD2_TO_TIMESTAMP({{t}}.[[period]]), 'IYYY')::integer";
         $isoWeek = "TO_CHAR(PERIOD2_TO_TIMESTAMP({{t}}.[[period]]), 'IW')::integer";
         $maxWeek = StatWeapon2UseCountPerWeek::find()
@@ -1144,9 +1131,7 @@ final class StatController extends Controller
             implode(', ', array_map(static fn (string $a): string => "[[{$a}]]", ['isoyear', 'isoweek', 'rule_id', 'weapon_id', 'map_id'])),
             implode(', ', array_map(static fn (string $a): string => sprintf('[[%1$s]] = {{excluded}}.[[%1$s]]', $a), ['battles', 'wins'])),
         );
-        // }}}
 
-        // {{{
         $yearMonth = "TO_CHAR(PERIOD2_TO_TIMESTAMP({{t}}.[[period]]) AT TIME ZONE 'UTC', 'YYYYMM')::integer";
         $maxMonth = TypeHelper::intOrNull(StatWeapon2UseCountPerMonth::find()->max('[[year_month]]')) ?? 0;
         if ($maxMonth <= 0) {
@@ -1185,7 +1170,6 @@ final class StatController extends Controller
             implode(', ', array_map(static fn (string $a): string => "[[{$a}]]", ['year_month', 'rule_id', 'weapon_id', 'map_id'])),
             implode(', ', array_map(static fn (string $a): string => sprintf('[[%1$s]] = {{excluded}}.[[%1$s]]', $a), $columns)),
         );
-        // }}}
 
         $transaction = $db->beginTransaction();
         $db->createCommand("SET timezone TO 'Asia/Tokyo'")->execute();
@@ -1209,7 +1193,6 @@ final class StatController extends Controller
         $db->createCommand('VACUUM ANALYZE {{stat_weapon2_use_count}}')->execute();
         $db->createCommand('VACUUM ANALYZE {{stat_weapon2_use_count_per_week}}')->execute();
         $db->createCommand('VACUUM ANALYZE {{stat_weapon2_use_count_per_month}}')->execute();
-        // }}}
     }
 
     /**
@@ -1329,7 +1312,7 @@ final class StatController extends Controller
                     $battleSec,
                 ]);
             };
-            $query = (new Query()) // {{{
+            $query = (new Query())
                 ->from('battle2')
                 ->andWhere(['and',
                     [
@@ -1416,7 +1399,6 @@ final class StatController extends Controller
                     ),
                     'updated_at' => 'NOW()',
                 ]);
-            // }}}
             $db->createCommand('DELETE FROM {{stat_weapon2_tier}}')->execute();
             $db->createCommand()->insert('stat_weapon2_tier', $query)->execute();
         });
@@ -1428,7 +1410,6 @@ final class StatController extends Controller
      */
     private function createHighestRankFilter(): array
     {
-        // {{{
         $result = ['or'];
         foreach ($this->getHighestRankMap() as $rankId => $versionIds) {
             $result[] = ['and', [
@@ -1438,7 +1419,6 @@ final class StatController extends Controller
             ];
         }
         return $result;
-        // }}}
     }
 
     /**
@@ -1446,7 +1426,6 @@ final class StatController extends Controller
      */
     private function getHighestRankMap(): array
     {
-        // {{{
         $rankSP = TypeHelper::instanceOf(Rank2::findOne(['key' => 's+']), Rank2::class);
         $rankX = TypeHelper::instanceOf(Rank2::findOne(['key' => 'x']), Rank2::class);
         $xVersions = [];
@@ -1462,7 +1441,6 @@ final class StatController extends Controller
             $rankSP->id => $spVersions,
             $rankX->id => $xVersions,
         ];
-        // }}}
     }
 
     private function createPeriodToMonthColumnForSplatoon2(): string
@@ -1483,7 +1461,6 @@ final class StatController extends Controller
      */
     private function getMonthlyPeriodRangeForSplatoon2(): array
     {
-        // {{{
         $now = new DateTimeImmutable('now', new DateTimeZone('Etc/UTC'));
         $yMax = (int)$now->format('Y');
         $mMax = (int)$now->format('n');
@@ -1507,7 +1484,6 @@ final class StatController extends Controller
         }
 
         return $results;
-        // }}}
     }
 
     /**
@@ -1515,7 +1491,6 @@ final class StatController extends Controller
      */
     private function getReleasedVersions(): array
     {
-        // {{{
         return array_filter(
             SplatoonVersion2::find()
                 ->andWhere(['<', '{{splatoon_version2}}.[[released_at]]', new Now()])
@@ -1523,7 +1498,6 @@ final class StatController extends Controller
                 ->all(),
             static fn (SplatoonVersion2 $version): bool => !!version_compare($version->tag, '1.0', '>='),
         );
-        // }}}
     }
 
     public function actionUpdateEntireSalmon2(): int

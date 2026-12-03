@@ -103,7 +103,6 @@ final class V2 extends Base
      */
     protected function getPathInfoGear(): array
     {
-        // {{{
         $this->registerSchema(Gear2::class);
         $this->registerTag('general');
         return [
@@ -153,7 +152,6 @@ final class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -161,7 +159,6 @@ final class V2 extends Base
      */
     protected function getPathInfoGearCsv(): array
     {
-        // {{{
         $this->registerSchema(SplatNet2ID::class);
         $this->registerTag('general');
         return [
@@ -352,7 +349,6 @@ final class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -360,7 +356,6 @@ final class V2 extends Base
      */
     protected function getPathInfoMode(): array
     {
-        // {{{
         $this->registerSchema(Mode2::class);
         $this->registerTag('general');
         return [
@@ -390,7 +385,6 @@ final class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -398,7 +392,6 @@ final class V2 extends Base
      */
     protected function getPathInfoStage(): array
     {
-        // {{{
         $this->registerSchema(Map2::class);
         $this->registerTag('general');
         return [
@@ -434,7 +427,6 @@ final class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -442,7 +434,6 @@ final class V2 extends Base
      */
     protected function getPathInfoWeapon(): array
     {
-        // {{{
         $this->registerSchema(Weapon2::class);
         $this->registerTag('general');
         return [
@@ -478,7 +469,6 @@ final class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -486,7 +476,6 @@ final class V2 extends Base
      */
     protected function getPathInfoWeaponCsv(): array
     {
-        // {{{
         $this->registerSchema(SplatNet2ID::class);
         $this->registerTag('general');
         return [
@@ -743,7 +732,6 @@ final class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -751,7 +739,6 @@ final class V2 extends Base
      */
     protected function getPathInfoUserStats(): array
     {
-        // {{{
         $this->registerSchema(UserStat2::class);
         $this->registerTag('battle');
         return [
@@ -780,7 +767,6 @@ final class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -799,7 +785,6 @@ final class V2 extends Base
      */
     protected function getPathInfoSalmonGet(): array
     {
-        // {{{
         $this->registerSchema(Salmon2::class);
         $this->registerTag('salmon');
         return [
@@ -1025,7 +1010,6 @@ final class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -1033,7 +1017,6 @@ final class V2 extends Base
      */
     private function getPathInfoSalmonPost(): array
     {
-        // {{{
         $this->registerSecurityScheme(ApiToken::class);
         $this->registerTag('salmon');
         $this->registerSchema(PostSalmonForm::class);
@@ -1137,7 +1120,6 @@ final class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -1145,7 +1127,6 @@ final class V2 extends Base
      */
     protected function getPathInfoSalmonWithID(): array
     {
-        // {{{
         $this->registerSchema(Salmon2::class);
         $this->registerTag('salmon');
         return [
@@ -1186,7 +1167,6 @@ final class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -1194,7 +1174,6 @@ final class V2 extends Base
      */
     protected function getPathInfoUserSalmon(): array
     {
-        // {{{
         $data = ArrayHelper::merge(static::getPathInfoSalmon(), [
             'get' => [
                 'operationId' => 'getUserSalmon',
@@ -1230,7 +1209,6 @@ final class V2 extends Base
 
         // The post operation is unset above, so the get operation is the only one
         return ['get' => $get];
-        // }}}
     }
 
     /**
@@ -1249,7 +1227,6 @@ final class V2 extends Base
      */
     private function getPathInfoSalmonStatsGet(): array
     {
-        // {{{
         $this->registerSchema(SalmonStats2::class);
         $this->registerSecurityScheme(ApiToken::class);
         $this->registerTag('salmon');
@@ -1324,7 +1301,6 @@ final class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -1332,7 +1308,6 @@ final class V2 extends Base
      */
     private function getPathInfoSalmonStatsPost(): array
     {
-        // {{{
         $this->registerSecurityScheme(ApiToken::class);
         $this->registerTag('salmon');
         $this->registerSchema(PostSalmonStatsForm::class);
@@ -1405,7 +1380,6 @@ final class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -1413,7 +1387,6 @@ final class V2 extends Base
      */
     protected function getPathInfoMap(): array
     {
-        // {{{
         $this->registerTag('general');
         $this->registerTag('obsoleted');
         return [
@@ -1447,7 +1420,6 @@ final class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**

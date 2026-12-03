@@ -80,8 +80,6 @@ final class Splatoon2InkController extends Controller
         }
     }
 
-    // スケジュール 実装 {{{
-
     /**
      * @param stdClass[] $list
      */
@@ -190,8 +188,6 @@ final class Splatoon2InkController extends Controller
         $this->stderr("  => updated\n");
     }
 
-    // }}}
-
     public function actionUpdateCoopSchedule(): int
     {
         $json = $this->queryJson('https://splatoon2.ink/data/coop-schedules.json');
@@ -210,8 +206,6 @@ final class Splatoon2InkController extends Controller
         $transaction->rollBack();
         return 1;
     }
-
-    // スケジュール 実装 {{{
 
     /**
      * @param stdClass[] $list
@@ -340,8 +334,6 @@ final class Splatoon2InkController extends Controller
 
         return true;
     }
-
-    // }}}
 
     /**
      * @param array<string, mixed> $data

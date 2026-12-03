@@ -110,7 +110,6 @@ $this->registerCss(implode('', [
       false,
       $weapon->key,
       (static function () use ($query): array {
-        // {{{
         $ret = [];
         foreach ($query->all() as $category) {
           foreach ($category->weaponTypes as $type) {
@@ -129,7 +128,6 @@ $this->registerCss(implode('', [
           }
         }
         return $ret;
-        // }}}
       })(),
       [
         'id' => 'change-weapon',
@@ -433,7 +431,7 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
       'summary' => '',
       'columns' => [
         [
-          'label' => Html::encode(Yii::t('app', 'Stage')), // {{{
+          'label' => Html::encode(Yii::t('app', 'Stage')),
           'format' => 'raw',
           'value' => static fn (KeyName $map): string => implode('<br>', [
             Html::tag('strong', Html::encode($map->name)),
@@ -445,10 +443,9 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
           'contentOptions' => static fn ($model, $key, $index, $column): array => ['data' => [
             'sort-value' => $index,
           ]],
-          // }}}
         ],
         [
-          'label' => Html::encode(Yii::t('app-results', 'Win %')), // {{{
+          'label' => Html::encode(Yii::t('app-results', 'Win %')),
           'format' => 'raw',
           'value' => static function (KeyName $map) use ($winRate): string {
             if (!isset($winRate[$map->key])) {
@@ -471,7 +468,6 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
               'sort-value' => sprintf('%f', ($data['win'] * 100.0 / ($data['win'] + $data['lose']))),
             ]];
           },
-          // }}}
         ],
         $_dataColumn(Yii::t('app-results', 'Kills'), 'kill', $kills),
         $_dataColumn(Yii::t('app-results', 'Deaths'), 'death', $deaths),

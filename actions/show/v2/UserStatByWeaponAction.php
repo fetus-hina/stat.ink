@@ -55,7 +55,6 @@ final class UserStatByWeaponAction extends ViewAction
      */
     public function getList(User $user, Battle2FilterForm $filter): array
     {
-        // {{{
         $kill = sprintf('(CASE %s END)', implode(' ', [
             'WHEN {{battle2}}.[[kill]] IS NULL THEN NULL',
             'WHEN {{battle2}}.[[death]] IS NULL THEN NULL',
@@ -82,7 +81,7 @@ final class UserStatByWeaponAction extends ViewAction
             "sd_{$name}" => "STDDEV_POP({$param})",
         ];
 
-        $query = Battle2::find() // {{{
+        $query = Battle2::find()
             ->innerJoinWith([
                 'weapon',
                 'weapon.subweapon',
@@ -119,7 +118,6 @@ final class UserStatByWeaponAction extends ViewAction
                 $mkColumns('ka', '{{battle2}}.[[kill_or_assist]]'),
                 $mkColumns('sp', '{{battle2}}.[[special]]'),
             ));
-        // }}}
 
         if (!$filter->hasErrors()) {
             $query->applyFilter($filter);
@@ -131,6 +129,5 @@ final class UserStatByWeaponAction extends ViewAction
         }
 
         return $list;
-        // }}}
     }
 }

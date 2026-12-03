@@ -86,7 +86,6 @@ final class ActiveRelativeTimeWidget extends Widget
      */
     protected function getFormats(): array
     {
-        // {{{
         return [
             'short' => [
                 'one' => [
@@ -129,6 +128,5 @@ final class ActiveRelativeTimeWidget extends Widget
                 ],
             ],
         ];
-        // }}}
     }
 }

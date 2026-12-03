@@ -25,7 +25,7 @@ $us = static fn (): string => (string)FlagIcon::fg('us');
 
 $list = [
   [
-    // S3 official {{{
+    // S3 official
     'name' => implode(' ', [
       Icon::splatoon3(),
       Html::encode(Yii::t('app-layouts', '{title} Official Website', [
@@ -55,10 +55,9 @@ $list = [
         ]),
       ],
     ],
-    // }}}
   ],
   [
-    // S2 official {{{
+    // S2 official
     'name' => implode(' ', [
       Icon::splatoon2(),
       Html::encode(Yii::t('app-layouts', '{title} Official Website', [
@@ -88,10 +87,9 @@ $list = [
         ]),
       ],
     ],
-    // }}}
   ],
   [
-    // S1 official {{{
+    // S1 official
     'name' => implode(' ', [
       Icon::splatoon1(),
       Html::encode(Yii::t('app-layouts', '{title} Official Website', [
@@ -121,10 +119,9 @@ $list = [
         ]),
       ],
     ],
-    // }}}
   ],
   [
-    // Twitter {{{
+    // Twitter
     'name' => implode(' ', [
       Icon::twitter(),
       Html::encode(Yii::t('app-layouts', 'Official Twitter')),
@@ -169,10 +166,9 @@ $list = [
         ]),
       ],
     ],
-    // }}}
   ],
   [
-    // Splatoon Base website {{{
+    // Splatoon Base website
     'name' => Html::encode(Yii::t('app-layouts', 'Splatoon Base Official Website')),
     'sub' => [
       [
@@ -190,10 +186,9 @@ $list = [
         ]),
       ],
     ],
-    // }}}
   ],
   [
-    // Official app {{{
+    // Official app
     'name' => Html::encode(Yii::t('app-layouts', 'Nintendo Switch Online app')),
     'sub' => [
       [
@@ -211,7 +206,6 @@ $list = [
         ]),
       ],
     ],
-    // }}}
   ],
   [],
   [

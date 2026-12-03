@@ -74,7 +74,7 @@ final class Ability2Info extends Model
     public function getCoefficient(bool $raw = false): array|float|string|null
     {
         switch ($this->ability->key ?? null) {
-            case 'ink_resistance_up': // {{{
+            case 'ink_resistance_up':
                 if (!$values = $this->getInkResistanceUpCoefficient()) {
                     return null;
                 }
@@ -132,9 +132,8 @@ final class Ability2Info extends Model
                 }
 
                 return implode("\n", $rows);
-                // }}}
 
-            case 'ink_saver_main': // {{{
+            case 'ink_saver_main':
                 if (!$value = $this->getInkSaverMainCoefficient()) {
                     return null;
                 }
@@ -143,9 +142,8 @@ final class Ability2Info extends Model
                     : Yii::t('app-ability2', 'Default×{pct}', [
                         'pct' => Yii::$app->formatter->asPercent($value, 2),
                     ]);
-                // }}}
 
-            case 'ink_saver_sub': // {{{
+            case 'ink_saver_sub':
                 if (!$value = $this->getInkSaverSubCoefficient()) {
                     return null;
                 }
@@ -154,7 +152,6 @@ final class Ability2Info extends Model
                     : Yii::t('app-ability2', 'Default×{pct}', [
                         'pct' => Yii::$app->formatter->asPercent($value, 2),
                     ]);
-                // }}}
 
             case 'main_power_up':
                 if (!$values = $this->getMainPowerUpCoefficient()) {
@@ -217,7 +214,7 @@ final class Ability2Info extends Model
 
                 return implode("\n", $rows);
 
-            case 'run_speed_up': // {{{
+            case 'run_speed_up':
                 if (!$values = $this->getRunSpeedUpCoefficient()) {
                     return null;
                 }
@@ -243,9 +240,8 @@ final class Ability2Info extends Model
                 }
 
                 return implode("\n", $rows);
-                // }}}
 
-            case 'special_charge_up': // {{{
+            case 'special_charge_up':
                 if (!$value = $this->getSpecialChargeUpCoefficient()) {
                     return null;
                 }
@@ -254,9 +250,8 @@ final class Ability2Info extends Model
                     : Yii::t('app-ability2', 'Default×{pct}', [
                         'pct' => Yii::$app->formatter->asPercent($value, 2),
                     ]);
-                // }}}
 
-            case 'special_power_up': // {{{
+            case 'special_power_up':
                 if (!$values = $this->getSpecialPowerUpCoefficient()) {
                     return null;
                 }
@@ -327,9 +322,8 @@ final class Ability2Info extends Model
                 }
 
                 return implode("\n", $rows);
-                // }}}
 
-            case 'swim_speed_up': // {{{
+            case 'swim_speed_up':
                 if (!$values = $this->getSwimSpeedUpCoefficient()) {
                     return null;
                 }
@@ -361,7 +355,6 @@ final class Ability2Info extends Model
                 }
 
                 return implode("\n", $rows);
-                // }}}
 
             default:
                 return null;
@@ -373,7 +366,6 @@ final class Ability2Info extends Model
      */
     private function getInkResistanceUpCoefficient(): ?array
     {
-        // {{{
         if (!$gp = $this->get57Format()) {
             return null;
         }
@@ -385,7 +377,6 @@ final class Ability2Info extends Model
 
         $vTag = $this->version->tag ?? '9999.999.999';
         $slipIgnoreFrame = (static function () use ($gp, $vTag): ?int {
-            // {{{
             switch (true) {
                 case version_compare($vTag, '4.3.0', '<'):
                     return null;
@@ -396,28 +387,22 @@ final class Ability2Info extends Model
                 default:
                     return (int)ceil(self::calcCoefficient($gp, 39, 0, 2 / 3) ?? 0.0);
             }
-            // }}}
         })();
         $runSpeed = (static function () use ($gp, $vTag): float {
-            // {{{
             if (version_compare($vTag, '4.6.0', '<')) {
                 return self::calcCoefficient($gp, 0.72, 0.24, 0.5) / 0.24;
             }
 
             return self::calcCoefficient($gp, 0.769, 0.24, 0.6) / 0.24;
-            // }}}
         })();
         $runSpeedShoot = (static function () use ($gp, $vTag): float {
-            // {{{
             if (version_compare($vTag, '4.6.0', '<')) {
                 return self::calcCoefficient($gp, 0.40, 0.12, 0.5) / 0.12;
             }
 
             return self::calcCoefficient($gp, 0.42, 0.12, 0.7) / 0.12;
-            // }}}
         })();
         $runSpeedCharge = (function () use ($gp): ?float {
-            // {{{
             if (!$this->weapon) {
                 return null;
             }
@@ -438,7 +423,6 @@ final class Ability2Info extends Model
             }
 
             return null;
-            // }}}
         })();
 
         return [
@@ -449,12 +433,10 @@ final class Ability2Info extends Model
             'runSpeedShoot' => $runSpeedShoot,
             'runSpeedCharge' => $runSpeedCharge,
         ];
-        // }}}
     }
 
     private function getInkSaverMainCoefficient(): ?float
     {
-        // {{{
         if (!$this->weapon) {
             return null;
         }
@@ -483,12 +465,10 @@ final class Ability2Info extends Model
             default:
                 return self::calcCoefficient($gp, 0.55, 1, 0.5);
         }
-        // }}}
     }
 
     private function getInkSaverSubCoefficient(): ?float
     {
-        // {{{
         if (!$this->weapon) {
             return null;
         }
@@ -525,7 +505,6 @@ final class Ability2Info extends Model
             default:
                 return self::calcCoefficient($gp, 0.65, 1.0, 0.5);
         }
-        // }}}
     }
 
     /**
@@ -699,7 +678,6 @@ final class Ability2Info extends Model
      */
     private function getRunSpeedUpCoefficient(): ?array
     {
-        // {{{
         if (!$this->weapon) {
             return null;
         }
@@ -735,18 +713,15 @@ final class Ability2Info extends Model
         // TODO: 射撃中速度計算
 
         return $results;
-        // }}}
     }
 
     private function getSpecialChargeUpCoefficient(): ?float
     {
-        // {{{
         if (!$gp = $this->get57Format()) {
             return null;
         }
 
         return 1 / self::calcCoefficient($gp, 1.3, 1.0);
-        // }}}
     }
 
     /**
@@ -886,7 +861,6 @@ final class Ability2Info extends Model
      */
     private function getSwimSpeedUpCoefficient(): ?array
     {
-        // {{{
         if (!$this->weapon) {
             return null;
         }
@@ -954,7 +928,6 @@ final class Ability2Info extends Model
         }
 
         return null;
-        // }}}
     }
 
     private static function calcCoefficient(

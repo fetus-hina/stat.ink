@@ -111,7 +111,6 @@ final class UserStat2 extends ActiveRecord
      */
     public static function getLock(int $userId, float $timeout = 10.0, bool $autoRelease = true): bool|Resource
     {
-        // {{{
         $mutex = Yii::$app->pgMutex;
         $lockName = http_build_query([
             'method' => __METHOD__,
@@ -147,7 +146,6 @@ final class UserStat2 extends ActiveRecord
             Yii::$app instanceof Application ? 'webapp' : 'console',
         ));
         return false;
-        // }}}
     }
 
     /**
@@ -325,7 +323,6 @@ final class UserStat2 extends ActiveRecord
         // integer validation. The columns are TIMESTAMP(0), so the cast loses nothing.
         $timestamp = static fn (string $column): string => sprintf('EXTRACT(EPOCH FROM %s)::BIGINT', $column);
         $gachiRankPeak = function (string $ruleKey) use ($excludePrivate): string {
-            // {{{
             $db = $this->getDb();
             return sprintf('MAX(CASE %s END)', implode(' ', array_merge(
                 $excludePrivate,
@@ -355,10 +352,8 @@ final class UserStat2 extends ActiveRecord
                     ),
                 ],
             )));
-            // }}}
         };
         $xPowerPeak = function (string $ruleKey) use ($excludePrivate): string {
-            // {{{
             $db = $this->getDb();
             return sprintf('NULLIF(MAX(CASE %s END), 0.0)', implode(' ', array_merge(
                 $excludePrivate,
@@ -374,11 +369,10 @@ final class UserStat2 extends ActiveRecord
                     ]),
                 ],
             )));
-            // }}}
         };
         $query = new Query()
             ->select([
-                // 総合 {{{
+                // 総合
                 'battles' => 'COUNT(*)',
                 'have_win_lose' => sprintf('SUM(CASE %s END)', implode(' ', array_merge(
                     $excludeHaventWinLose,
@@ -441,8 +435,7 @@ final class UserStat2 extends ActiveRecord
                         ),
                     ],
                 ))),
-                // }}}
-                // ナワバリ {{{
+                // ナワバリ
                 'turf_battles' => sprintf('SUM(CASE %s END)', implode(' ', array_merge(
                     $excludePrivate,
                     $excludeNonTurfWar,
@@ -517,8 +510,7 @@ final class UserStat2 extends ActiveRecord
                         'ELSE {{battle2}}.[[my_point]]',
                     ],
                 ))),
-                // }}}
-                // ガチ {{{
+                // ガチ
                 'gachi_battles' => sprintf('SUM(CASE %s END)', implode(' ', array_merge(
                     $excludePrivate,
                     $excludeNonGachi,
@@ -615,7 +607,6 @@ final class UserStat2 extends ActiveRecord
                 'yagura_x_power_peak' => $xPowerPeak('yagura'),
                 'hoko_x_power_peak' => $xPowerPeak('hoko'),
                 'asari_x_power_peak' => $xPowerPeak('asari'),
-                // }}}
             ])
             ->from('battle2')
             ->leftJoin('lobby2', '{{battle2}}.[[lobby_id]] = {{lobby2}}.[[id]]')

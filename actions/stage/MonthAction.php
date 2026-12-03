@@ -56,7 +56,6 @@ final class MonthAction extends BaseAction
 
     private function prepare(): void
     {
-        // {{{
         $req = Yii::$app->request;
 
         $year = $req->get('year');
@@ -75,7 +74,6 @@ final class MonthAction extends BaseAction
         $this->month = (int)$month;
 
         [$this->periodS, $this->periodE] = self::periodRange($this->year, $this->month);
-        // }}}
     }
 
     #[Override]
@@ -129,7 +127,6 @@ final class MonthAction extends BaseAction
      */
     public function getMaps(): array
     {
-        // {{{
         $q = Map::find()
             ->andWhere(['<=', 'release_at', date(
                 'Y-m-d\TH:i:sP',
@@ -141,7 +138,6 @@ final class MonthAction extends BaseAction
             $ret[$_->id] = $_;
         }
         return $ret;
-        // }}}
     }
 
     /**
@@ -149,7 +145,6 @@ final class MonthAction extends BaseAction
      */
     public function getRules(): array
     {
-        // {{{
         $ret = [];
         foreach (GameMode::find()->orderBy('id ASC')->all() as $mode) {
             $tmp = $mode->rules;
@@ -162,7 +157,6 @@ final class MonthAction extends BaseAction
             }
         }
         return $ret;
-        // }}}
     }
 
     /**
@@ -170,7 +164,6 @@ final class MonthAction extends BaseAction
      */
     public function getCountData(): array
     {
-        // {{{
         $query = new Query()
             ->select([
                 'rule_id' => '{{period_map}}.[[rule_id]]',
@@ -186,7 +179,6 @@ final class MonthAction extends BaseAction
             $ret[TypeHelper::int($row['rule_id'])][TypeHelper::int($row['map_id'])] = TypeHelper::int($row['count']);
         }
         return $ret;
-        // }}}
     }
 
     public function getPrevMonthUrl(): ?string
@@ -201,14 +193,12 @@ final class MonthAction extends BaseAction
 
     public function getRelativeMonthUrl(int $rel): ?string
     {
-        // {{{
         $t = TypeHelper::int(mktime(0, 0, 0, $this->month + $rel, 1, $this->year));
         $y = (int)date('Y', $t);
         $m = (int)date('n', $t);
         return self::isValidMonth($y, $m)
             ? Url::to(['stage/month', 'year' => $y, 'month' => $m])
             : null;
-        // }}}
     }
 
     /**
@@ -235,13 +225,11 @@ final class MonthAction extends BaseAction
 
     private static function hasStageData(int $periodS, int $periodE): bool
     {
-        // {{{
         return !!PeriodMap::find()
             ->select(['id' => '{{period_map}}.[[id]]'])
             ->andWhere(['between', '{{period_map}}.[[period]]', $periodS, $periodE])
             ->asArray()
             ->one();
-        // }}}
     }
 
     private static function http404(): never
@@ -251,7 +239,6 @@ final class MonthAction extends BaseAction
 
     private static function isValidMonth(int $year, int $month): bool
     {
-        // {{{
         $now = DateTimeHelper::requestTime();
 
         if (
@@ -274,7 +261,6 @@ final class MonthAction extends BaseAction
         // データ持ってないかも (集計と同じ範囲で調べる)
         [$periodS, $periodE] = self::periodRange($year, $month);
         return self::hasStageData($periodS, $periodE);
-        // }}}
     }
 
     /**

@@ -129,7 +129,6 @@ final class Slack extends ActiveRecord
 
     private function sendSplatoon1(Battle $battle, bool $realSend = true): ?string
     {
-        // {{{
         $lang = $this->language->lang ?? 'en-US';
         $i18n = Yii::$app->i18n;
         $formatter = Yii::$app->formatter;
@@ -218,12 +217,10 @@ final class Slack extends ActiveRecord
                 $attachment,
             ],
         ], $realSend);
-        // }}}
     }
 
     private function sendSplatoon2(Battle2 $battle, bool $realSend = true): ?string
     {
-        // {{{
         $lang = $this->language->lang ?? 'en-US';
         $i18n = Yii::$app->i18n;
         $formatter = Yii::$app->formatter;
@@ -318,7 +315,6 @@ final class Slack extends ActiveRecord
                 $attachment,
             ],
         ], $realSend);
-        // }}}
     }
 
     private function sendSplatoon3(Battle3 $battle, bool $realSend = true): ?string
