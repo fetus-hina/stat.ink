@@ -8,6 +8,7 @@
 namespace app\models;
 
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -44,8 +45,8 @@ final class LoginWithTwitter extends ActiveRecord
         return [
             [['user_id', 'twitter_id', 'screen_name', 'name'], 'trim'],
             [['name'], 'filter',
-                'filter' => function ($value) {
-                    $value = trim(mb_substr($value, 0, 32, 'UTF-8'));
+                'filter' => function (mixed $value): string {
+                    $value = trim(mb_substr(TypeHelper::stringOrEmpty($value), 0, 32, 'UTF-8'));
                     return $value == ''
                         ? sprintf('@%s', $this->screen_name)
                         : $value;

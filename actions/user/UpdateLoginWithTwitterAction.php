@@ -26,6 +26,7 @@ use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
 use function is_array;
+use function is_string;
 
 final class UpdateLoginWithTwitterAction extends Action
 {
@@ -136,12 +137,14 @@ final class UpdateLoginWithTwitterAction extends Action
 
     private function restoreTemporaryCredentials(mixed $stored): ?TemporaryCredentials
     {
-        if (!is_array($stored) || !isset($stored['identifier'], $stored['secret'])) {
+        $identifier = is_array($stored) ? ($stored['identifier'] ?? null) : null;
+        $secret = is_array($stored) ? ($stored['secret'] ?? null) : null;
+        if (!is_string($identifier) || !is_string($secret)) {
             return null;
         }
         $tempCreds = new TemporaryCredentials();
-        $tempCreds->setIdentifier((string)$stored['identifier']);
-        $tempCreds->setSecret((string)$stored['secret']);
+        $tempCreds->setIdentifier($identifier);
+        $tempCreds->setSecret($secret);
         return $tempCreds;
     }
 
