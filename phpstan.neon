@@ -25,6 +25,10 @@ parameters:
 
   scanDirectories:
     - deploy/vendor/deployer/deployer/src/
+    # PHP_CodeSniffer for the sniffs in data/phpcs/, which Composer does not autoload. Its
+    # autoloader is not used as a bootstrap file, since it comes before the class map of Yii and
+    # loads yii\helpers\ArrayHelper of the vendor in the tests that run PHPStan.
+    - vendor/squizlabs/php_codesniffer/src/
 
   ignoreErrors:
     -
@@ -171,9 +175,6 @@ parameters:
 
   bootstrapFiles:
     - vendor/autoload.php
-    # PHP_CodeSniffer, for the sniffs in data/phpcs/: its own autoloader, and its token constants
-    - vendor/squizlabs/php_codesniffer/autoload.php
-    - vendor/squizlabs/php_codesniffer/src/Util/Tokens.php
     - vendor/yiisoft/yii2/Yii.php
     - config/web-bootstrap.php
     - data/phpstan/bootstrap-deployer.php
