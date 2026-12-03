@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Splatfest;
@@ -105,7 +107,6 @@ $this->registerJs(<<<'JS'
 
   $('.total-rate').each(function(){
     var v = wp[$(this).attr('data-team')];
-    console.log(v);
     if (v === undefined || Number.isNaN(v)) {
       $(this).text('???');
     } else {

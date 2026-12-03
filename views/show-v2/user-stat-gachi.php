@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\assets\UserStat2NawabariAsset;
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
@@ -71,7 +73,7 @@ UserStat2NawabariAsset::register($this);
             'role' => 'presentation',
             'class' => $_k === $rule->key ? 'active' : '',
           ],
-        ) ?></li>
+        ) ?>
 <?php } ?>
       </ul>
       <h2 id="wp">
@@ -100,7 +102,7 @@ UserStat2NawabariAsset::register($this);
       <div class="graph stat-stats"></div>
       <div class="graph stat-stats" data-limit="200"></div>
 
-      <h2 id="inked">
+      <h2 id="stages">
         <?= Html::tag('a', Html::tag('span', '', ['class' => 'fas fa-link']), [
           'href' => '#stages',
         ]) . "\n" ?>

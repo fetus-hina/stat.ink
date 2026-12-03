@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\assets\BattleListAsset;
 use app\components\helpers\battleSummarizer\BattleSummary;
 use app\components\widgets\AdWidget;
@@ -245,7 +247,7 @@ if (
       <div>
         <label>
           <input type="checkbox" id="table-hscroll" value="1"> <?= Html::encode(Yii::t('app', 'Always enable horizontal scroll')) . "\n" ?>
-        <label>
+        </label>
       </div>
       <div class="row">
 <?php $_list = [

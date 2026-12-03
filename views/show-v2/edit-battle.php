@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\models\Battle2;
 use app\models\Battle2DeleteForm;
 use app\models\Battle2Form;
@@ -190,7 +192,7 @@ $this->registerCss(implode('', [
     </ul>
     <?php $_ = ActiveForm::begin([
       'action' => ['show-v2/edit-battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id],
-      'id' => 'edit-form',
+      'id' => 'delete-form',
     ]); echo "\n"; ?>
       <?= Html::hiddenInput('_action', 'delete') . "\n" ?>
       <?= $_->field($delete, 'agree')

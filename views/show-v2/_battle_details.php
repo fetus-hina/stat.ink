@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\assets\FontAwesomeAsset;
 use app\assets\PhotoSwipeAsset;
 use app\components\helpers\Battle as BattleHelper;
@@ -565,7 +567,6 @@ use yii\widgets\DetailView;
                   [
                     'class' => ['progress-bar', 'progress-bar-danger', 'text-right'],
                     'style' => ['width' => sprintf('%.2f%%', 100 - $myDrawPct)],
-                    'title' => $hisPoint,
                   ],
                 ),
               ]),

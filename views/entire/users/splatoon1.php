@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use ParagonIE\ConstantTime\Base32;
 use app\actions\entire\users\AgentStatsRow;
 use yii\data\ArrayDataProvider;
