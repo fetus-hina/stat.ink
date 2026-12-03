@@ -194,7 +194,7 @@ final class SplatfestController extends Controller
         $hue = (int)$hue;
         $low = $hue - $permitError;
         $high = $hue + $permitError;
-        if ($low < 0) {
+        if ($low <= 0) {
             $low += 360;
             return "(({$column} <= {$high}) OR ({$column} >= {$low}))";
         } elseif ($high >= 360) {

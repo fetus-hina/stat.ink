@@ -46,16 +46,16 @@ final class Splapi2Controller extends Controller
     public function actionUpdate(): int
     {
         $json = $this->queryJson('https://splapi2.stat.ink/schedule');
-        $transaction = Yii::$app->db->beginTransaction();
-        foreach ((array)TypeHelper::instanceOf($json, stdClass::class) as $modeKey => $json_) {
-            if (!$mode = ScheduleMode2::findOne(['key' => $modeKey])) {
-                $this->stderr("Unknown mode \"$modeKey\", skip...\n");
-                continue;
+        Yii::$app->db->transaction(function () use ($json): void {
+            foreach ((array)TypeHelper::instanceOf($json, stdClass::class) as $modeKey => $json_) {
+                if (!$mode = ScheduleMode2::findOne(['key' => $modeKey])) {
+                    $this->stderr("Unknown mode \"$modeKey\", skip...\n");
+                    continue;
+                }
+                $this->stderr('Process ' . $mode->name . "...\n");
+                $this->importSchedules($mode, TypeHelper::arrayOf($json_, stdClass::class));
             }
-            $this->stderr('Process ' . $mode->name . "...\n");
-            $this->importSchedules($mode, TypeHelper::arrayOf($json_, stdClass::class));
-        }
-        $transaction->commit();
+        });
         return 0;
     }
 

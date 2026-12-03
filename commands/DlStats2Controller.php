@@ -281,15 +281,18 @@ final class DlStats2Controller extends Controller
             if (!$zip->close()) {
                 return false;
             }
-            copy(
-                $tmpFile,
-                implode('/', [
-                    Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV),
-                    basename(Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV)) . '.zip',
-                ]),
-            );
+            $outPath = implode('/', [
+                Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV),
+                basename(Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV)) . '.zip',
+            ]);
+            if (!copy($tmpFile, $outPath)) {
+                $this->stderr("Could not copy the zip file to {$outPath}\n");
+                return false;
+            }
             return true;
         } finally {
+            // Discard the archive first: if it is still open, its destructor writes it to $tmpFile again
+            unset($zip);
             unlink($tmpFile);
         }
     }
