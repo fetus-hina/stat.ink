@@ -11,7 +11,6 @@ namespace app\commands;
 
 use Normalizer;
 use Override;
-use Throwable;
 use Yii;
 use app\components\helpers\I18n as I18nHelper;
 use app\components\helpers\TypeHelper;
@@ -38,6 +37,7 @@ use function fwrite;
 use function implode;
 use function is_array;
 use function is_string;
+use function json_validate;
 use function mb_convert_kana;
 use function sprintf;
 use function trim;
@@ -152,9 +152,7 @@ class Splatoon2InkI18nController extends Controller
             return 1;
         }
         $body = $response->content;
-        try {
-            Json::decode($body);
-        } catch (Throwable $e) {
+        if (!json_validate($body)) {
             fwrite(STDERR, "JSON decode failed\n");
             return 1;
         }
