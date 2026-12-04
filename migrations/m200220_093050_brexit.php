@@ -29,7 +29,7 @@ final class m200220_093050_brexit extends Migration
     public function safeDown()
     {
         $uk = $this->getUKId();
-        $this->delete('timezone_county', [
+        $this->delete('timezone_country', [
             'timezone_id' => $this->getUKTimeZone(),
             'country_id' => $uk,
         ]);
