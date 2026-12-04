@@ -620,7 +620,7 @@ final class Battle extends ActiveRecord
                 return true;
             }
         }
-        return true;
+        return false;
     }
 
     // compat
