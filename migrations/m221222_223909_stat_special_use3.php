@@ -52,7 +52,7 @@ final class m221222_223909_stat_special_use3 extends Migration
                     ', ',
                     array_map(
                         static fn (string $column): string => $db->quoteColumnName($column),
-                        array_keys($select->select),
+                        array_keys($select->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $select->createCommand($db)->rawSql,

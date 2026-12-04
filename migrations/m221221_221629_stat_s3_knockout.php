@@ -92,7 +92,7 @@ final class m221221_221629_stat_s3_knockout extends Migration
                     ', ',
                     array_map(
                         static fn (string $columnName) => $db->quoteColumnName($columnName),
-                        array_keys($query->select),
+                        array_keys($query->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $query->createCommand($db)->rawSql,
@@ -112,7 +112,7 @@ final class m221221_221629_stat_s3_knockout extends Migration
                     ', ',
                     array_map(
                         static fn (string $columnName) => $db->quoteColumnName($columnName),
-                        array_keys($query->select),
+                        array_keys($query->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $query->createCommand($db)->rawSql,

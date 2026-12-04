@@ -77,7 +77,7 @@ final class m240831_165541_stat_salmon3_map_king extends Migration
                 '{{%stat_salmon3_map_king}}',
                 implode(', ', array_map(
                     $this->db->quoteColumnName(...),
-                    array_keys($select->select),
+                    array_keys($select->select ?? throw new LogicException('No columns selected')),
                 )),
                 $select->createCommand()->rawSql,
             ]),

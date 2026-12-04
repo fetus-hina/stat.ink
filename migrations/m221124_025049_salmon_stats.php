@@ -95,7 +95,7 @@ final class m221124_025049_salmon_stats extends Migration
             ->groupBy(['{{%salmon3}}.[[user_id]]']);
         $this->execute(
             vsprintf('INSERT INTO {{%%user_stat_salmon3}} (%s) %s', [
-                implode(', ', array_keys($query->select)),
+                implode(', ', array_keys($query->select ?? throw new LogicException('No columns selected'))),
                 $query->createCommand($this->db)->rawSql,
             ]),
         );

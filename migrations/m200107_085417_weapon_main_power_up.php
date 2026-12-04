@@ -165,8 +165,8 @@ final class m200107_085417_weapon_main_power_up extends Migration
     // See m200107_074759_main_power_up
     private function getKeyFromName(string $name): string
     {
-        $name = preg_replace('/^Increases?\b/i', ' ', $name);
-        $name = preg_replace('/\bbrella\b/i', ' ', $name);
+        $name = preg_replace('/^Increases?\b/i', ' ', $name) ?? throw new RuntimeException(preg_last_error_msg());
+        $name = preg_replace('/\bbrella\b/i', ' ', $name) ?? throw new RuntimeException(preg_last_error_msg());
         return static::name2key($name);
     }
 }

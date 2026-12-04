@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Query;
 
 final class m200220_093050_brexit extends Migration
 {
@@ -39,27 +38,11 @@ final class m200220_093050_brexit extends Migration
 
     private function getUKTimeZone(): int
     {
-        return filter_var(
-            (new Query())
-                ->select('id')
-                ->from('timezone')
-                ->andWhere(['timezone.identifier' => 'Europe/London'])
-                ->limit(1)
-                ->scalar(),
-            FILTER_VALIDATE_INT,
-        );
+        return $this->key2id('timezone', 'Europe/London', 'identifier');
     }
 
     private function getUKId(): int
     {
-        return filter_var(
-            (new Query())
-                ->select('id')
-                ->from('country')
-                ->andWhere(['country.key' => 'gb'])
-                ->limit(1)
-                ->scalar(),
-            FILTER_VALIDATE_INT,
-        );
+        return $this->key2id('country', 'gb', 'key');
     }
 }

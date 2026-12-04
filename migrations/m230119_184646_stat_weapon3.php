@@ -48,7 +48,7 @@ final class m230119_184646_stat_weapon3 extends Migration
                     ', ',
                     array_map(
                         static fn (string $name): string => $db->quoteColumnName($name),
-                        array_keys($select->select),
+                        array_keys($select->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $select->createCommand($db)->rawSql,

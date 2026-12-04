@@ -78,7 +78,7 @@ final class m231129_122649_stat_weapon3_x_usage extends Migration
                     ', ',
                     array_map(
                         static fn (string $name): string => "[[{$name}]]",
-                        array_keys($select->select),
+                        array_keys($select->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $select->createCommand()->rawSql,
