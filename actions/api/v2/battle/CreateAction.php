@@ -82,6 +82,7 @@ final class CreateAction extends BaseAction
         try {
             $battle = $this->saveData($form);
             if (!$battle instanceof Battle2) {
+                $transaction->rollBack();
                 return $battle;
             }
             $transaction->commit();
