@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v3;
 
 use Override;
@@ -544,7 +546,8 @@ final class PostSalmonForm extends Model
 
                 $form = Yii::createObject(BossForm::class);
                 $form->attributes = self::attributesVal($data);
-                if (!$form->save($battle, $key)) {
+                // A numeric key of the JSON, such as "4", is an int key of the PHP array
+                if (!$form->save($battle, (string)$key)) {
                     return false;
                 }
             }
