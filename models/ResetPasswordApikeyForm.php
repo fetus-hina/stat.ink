@@ -20,13 +20,16 @@ use yii\helpers\ArrayHelper;
 use yii\httpclient\Client;
 use yii\httpclient\CurlTransport;
 
+use function is_string;
+
 final class ResetPasswordApikeyForm extends Model
 {
-    public string|null $screen_name = null;
-    public string|null $api_key = null;
-    public string|null $password = null;
-    public string|null $password_repeat = null;
-    public string|null $cf_turnstile_response = null;
+    // The values come from the request as they are, so an array can come; the rules reject it
+    public mixed $screen_name = null;
+    public mixed $api_key = null;
+    public mixed $password = null;
+    public mixed $password_repeat = null;
+    public mixed $cf_turnstile_response = null;
 
     /**
      * @inheritdoc
@@ -56,7 +59,10 @@ final class ResetPasswordApikeyForm extends Model
             [['api_key'], 'validateApiKey'],
 
             [['password'], 'string', 'min' => 10],
-            [['password_repeat'], 'compare', 'compareAttribute' => 'password'],
+            [['password_repeat'], 'compare', 'compareAttribute' => 'password',
+                // CompareValidator converts the values to strings, which an array cannot be
+                'when' => fn (): bool => is_string($this->password),
+            ],
         ];
     }
 
@@ -170,7 +176,7 @@ final class ResetPasswordApikeyForm extends Model
             // clients, so they are not trusted enough to re-enable a password.
             $this->user = User::find()
                 ->andWhere([
-                    '{{user}}.[[screen_name]]' => (string)$this->screen_name,
+                    '{{user}}.[[screen_name]]' => TypeHelper::stringOrEmpty($this->screen_name),
                     '{{user}}.[[apikey_password_reset]]' => true,
                 ])
                 ->andWhere(['not', ['{{user}}.[[password]]' => null]])
