@@ -243,6 +243,7 @@ final class BattleAction extends BaseAction
             $transaction->rollback();
             $this->logError([
                 'system' => [ $e->getMessage() ],
+                'stackTrace' => $e->getTraceAsString(),
             ]);
             // The message can hold the SQL and the values of a database error; it is kept in the log only
             return $this->formatError([
