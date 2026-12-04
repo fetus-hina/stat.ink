@@ -31,7 +31,7 @@ final class m181109_071133_amiibo extends Migration
     }
 
     /**
-     * @return array<int, array{string, string, string, string, ?string, ?int}>
+     * @return array<int, array{string, string, string, string, string, int}>
      */
     public function getGears(): array
     {
