@@ -60,7 +60,7 @@ final class DownloadAction extends BaseAction
     private function runIkaLogCsv(): array
     {
         $resp = Yii::$app->response;
-        $resp->setDownloadHeaders('statink-ikalog.csv', 'text/cvs; charset=Shift_JIS', false, null);
+        $resp->setDownloadHeaders('statink-ikalog.csv', 'text/csv; charset=Shift_JIS', false, null);
         $resp->format = 'csv';
         $battles = $this->user->getBattles()
             ->with(['rule', 'map'])

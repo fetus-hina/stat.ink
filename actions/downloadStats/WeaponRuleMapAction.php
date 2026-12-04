@@ -38,7 +38,7 @@ final class WeaponRuleMapAction extends BaseAction
         $charset = Charset::findOne(['php_name' => $this->config?->charset ?: 'UTF-8']);
 
         $resp = Yii::$app->response;
-        $resp->setDownloadHeaders('weapon-rule-map.csv', 'text/cvs', false, null);
+        $resp->setDownloadHeaders('weapon-rule-map.csv', 'text/csv', false, null);
         $resp->format = 'csv';
         return [
             'separator' => ($this->config->tsv ?? '0') == '1'
