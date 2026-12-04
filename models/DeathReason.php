@@ -116,7 +116,7 @@ final class DeathReason extends ActiveRecord
      */
     public function getWeapon()
     {
-        return $this->hasOne(Weapon::class, ['id' => 'type_id']);
+        return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);
     }
 
     /**
