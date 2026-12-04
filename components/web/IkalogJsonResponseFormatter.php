@@ -21,6 +21,7 @@ use function is_iterable;
 use function json_encode;
 use function tmpfile;
 
+use const JSON_THROW_ON_ERROR;
 use const JSON_UNESCAPED_SLASHES;
 use const SEEK_SET;
 
@@ -46,8 +47,8 @@ final class IkalogJsonResponseFormatter extends Component implements ResponseFor
     /**
      * @param array<mixed> $row
      */
-    protected function formatRow(array $row): string|false
+    protected function formatRow(array $row): string
     {
-        return json_encode($row, JSON_UNESCAPED_SLASHES);
+        return json_encode($row, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
     }
 }
