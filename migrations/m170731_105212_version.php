@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Query;
 
 final class m170731_105212_version extends Migration
 {
@@ -38,11 +37,6 @@ final class m170731_105212_version extends Migration
 
     private function getid(string $tag): int
     {
-        return (new Query())
-            ->select('id')
-            ->from('splatoon_version2')
-            ->where(['tag' => $tag])
-            ->limit(1)
-            ->scalar();
+        return $this->key2id('splatoon_version2', $tag, 'tag');
     }
 }

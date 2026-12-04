@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Region;
 use app\models\Splatfest;
 use yii\db\Migration;
@@ -20,21 +21,21 @@ final class m160722_075551_16th_splatfest extends Migration
     {
         $this->batchInsert('splatfest', ['region_id', 'name', 'start_at', 'end_at', 'order'], [
             [
-                'region_id' => Region::findOne(['key' => 'jp'])->id,
+                'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id,
                 'name' => 'アオリ vs ホタル',
                 'start_at' => '2016-07-22 12:00:00+09',
                 'end_at' => '2016-07-24 12:00:00+09',
                 'order' => 16,
             ],
             [
-                'region_id' => Region::findOne(['key' => 'eu'])->id,
+                'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'eu']), Region::class)->id,
                 'name' => 'Callie vs Marie',
                 'start_at' => '2016-07-22 12:00:00+09',
                 'end_at' => '2016-07-24 12:00:00+09',
                 'order' => 16,
             ],
             [
-                'region_id' => Region::findOne(['key' => 'na'])->id,
+                'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'na']), Region::class)->id,
                 'name' => 'Callie vs Marie',
                 'start_at' => '2016-07-22 12:00:00+09',
                 'end_at' => '2016-07-24 12:00:00+09',

@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\RankGroup;
 use yii\db\Migration;
 
@@ -25,7 +26,7 @@ final class m160814_145853_rank_group_map extends Migration
         foreach ($map as $groupKey => $rankKeys) {
             $this->update(
                 'rank',
-                ['group_id' => RankGroup::findOne(['key' => $groupKey])->id],
+                ['group_id' => TypeHelper::instanceOf(RankGroup::findOne(['key' => $groupKey]), RankGroup::class)->id],
                 ['key' => $rankKeys],
             );
         }

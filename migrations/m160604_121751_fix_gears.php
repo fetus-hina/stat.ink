@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Ability;
 use app\models\Brand;
 use app\models\GearType;
@@ -84,7 +85,7 @@ final class m160604_121751_fix_gears extends Migration
 
     private function upHeadgear()
     {
-        $type = GearType::findOne(['key' => 'headgear'])->id;
+        $type = TypeHelper::instanceOf(GearType::findOne(['key' => 'headgear']), GearType::class)->id;
         $a = $this->abilities;
         $b = $this->brands;
         $this->batchInsert('gear', ['type_id', 'key', 'brand_id', 'name', 'ability_id'], [
@@ -100,7 +101,7 @@ final class m160604_121751_fix_gears extends Migration
 
     private function upClothing()
     {
-        $type = GearType::findOne(['key' => 'clothing'])->id;
+        $type = TypeHelper::instanceOf(GearType::findOne(['key' => 'clothing']), GearType::class)->id;
         $a = $this->abilities;
         $b = $this->brands;
         $this->batchInsert('gear', ['type_id', 'key', 'brand_id', 'name', 'ability_id'], [
@@ -126,7 +127,7 @@ final class m160604_121751_fix_gears extends Migration
 
     private function upShoes()
     {
-        $type = GearType::findOne(['key' => 'shoes'])->id;
+        $type = TypeHelper::instanceOf(GearType::findOne(['key' => 'shoes']), GearType::class)->id;
         $a = $this->abilities;
         $b = $this->brands;
         $this->batchInsert('gear', ['type_id', 'key', 'brand_id', 'name', 'ability_id'], [

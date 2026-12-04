@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Special;
 use app\models\Subweapon;
 use app\models\WeaponType;
@@ -18,11 +19,11 @@ final class m151002_070646_carbon_roller_deco extends Migration
     public function safeUp()
     {
         $this->insert('weapon', [
-            'type_id' => WeaponType::findOne(['key' => 'roller'])->id,
+            'type_id' => TypeHelper::instanceOf(WeaponType::findOne(['key' => 'roller']), WeaponType::class)->id,
             'key' => 'carbon_deco',
             'name' => 'Carbon Roller Deco',
-            'subweapon_id' => Subweapon::findOne(['key' => 'chasebomb'])->id,
-            'special_id' => Special::findOne(['key' => 'bombrush'])->id,
+            'subweapon_id' => TypeHelper::instanceOf(Subweapon::findOne(['key' => 'chasebomb']), Subweapon::class)->id,
+            'special_id' => TypeHelper::instanceOf(Special::findOne(['key' => 'bombrush']), Special::class)->id,
         ]);
     }
 

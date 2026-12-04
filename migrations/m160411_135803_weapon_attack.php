@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\SplatoonVersion;
 use yii\db\Migration;
 
@@ -19,7 +20,7 @@ final class m160411_135803_weapon_attack extends Migration
             'id' => $this->primaryKey(),
             'main_weapon_id' => $this->integer()->notNull(),
             'version_id' => $this->integer()->notNull()->defaultValue(
-                SplatoonVersion::findOne(['tag' => '1.0.0'])->id,
+                TypeHelper::instanceOf(SplatoonVersion::findOne(['tag' => '1.0.0']), SplatoonVersion::class)->id,
             ),
             'damage' => $this->decimal(4, 1)->notNull(), // 999.9
         ]);

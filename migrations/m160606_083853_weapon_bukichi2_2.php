@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\DeathReasonType;
 use app\models\Special;
 use app\models\Subweapon;
@@ -26,28 +27,28 @@ final class m160606_083853_weapon_bukichi2_2 extends Migration
             [
                 [
                     new Expression("nextval('weapon_id_seq'::regclass)"),
-                    WeaponType::findOne(['key' => 'shooter'])->id,
+                    TypeHelper::instanceOf(WeaponType::findOne(['key' => 'shooter']), WeaponType::class)->id,
                     'h3reelgun_cherry',
                     'Cherry H-3 Nozzlenose',
-                    Subweapon::findOne(['key' => 'splashshield'])->id,
-                    Special::findOne(['key' => 'barrier'])->id,
+                    TypeHelper::instanceOf(Subweapon::findOne(['key' => 'splashshield']), Subweapon::class)->id,
+                    TypeHelper::instanceOf(Special::findOne(['key' => 'barrier']), Special::class)->id,
                     new Expression("currval('weapon_id_seq'::regclass)"),
-                    Weapon::findOne(['key' => 'h3reelgun'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'h3reelgun']), Weapon::class)->id,
                 ],
                 [
                     new Expression("nextval('weapon_id_seq'::regclass)"),
-                    WeaponType::findOne(['key' => 'shooter'])->id,
+                    TypeHelper::instanceOf(WeaponType::findOne(['key' => 'shooter']), WeaponType::class)->id,
                     'bold_7',
                     'Sploosh-o-matic 7',
-                    Subweapon::findOne(['key' => 'splashbomb'])->id,
-                    Special::findOne(['key' => 'supershot'])->id,
+                    TypeHelper::instanceOf(Subweapon::findOne(['key' => 'splashbomb']), Subweapon::class)->id,
+                    TypeHelper::instanceOf(Special::findOne(['key' => 'supershot']), Special::class)->id,
                     new Expression("currval('weapon_id_seq'::regclass)"),
-                    Weapon::findOne(['key' => 'bold'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'bold']), Weapon::class)->id,
                 ],
             ],
         );
 
-        $type = DeathReasonType::findOne(['key' => 'main'])->id;
+        $type = TypeHelper::instanceOf(DeathReasonType::findOne(['key' => 'main']), DeathReasonType::class)->id;
         $this->batchInsert(
             'death_reason',
             ['type_id', 'key', 'name', 'weapon_id'],
@@ -56,13 +57,13 @@ final class m160606_083853_weapon_bukichi2_2 extends Migration
                     $type,
                     'h3reelgun_cherry',
                     'Cherry H-3 Nozzlenose',
-                    Weapon::findOne(['key' => 'h3reelgun_cherry'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'h3reelgun_cherry']), Weapon::class)->id,
                 ],
                 [
                     $type,
                     'bold_7',
                     'Sploosh-o-matic 7',
-                    Weapon::findOne(['key' => 'bold'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'bold']), Weapon::class)->id,
                 ],
             ],
         );

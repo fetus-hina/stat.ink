@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Region;
 use app\models\Splatfest;
 use yii\db\Migration;
@@ -36,7 +37,7 @@ final class m151223_123831_splatfest_team extends Migration
         $this->addForeignKey('fk_splatfest_team_1', 'splatfest_team', 'fest_id', 'splatfest', 'id');
         $this->addForeignKey('fk_splatfest_team_2', 'splatfest_team', 'team_id', 'team', 'id');
 
-        $jp = Region::findOne(['key' => 'jp'])->id;
+        $jp = TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id;
         $this->batchInsert(
             'splatfest_team',
             ['fest_id', 'team_id', 'name', 'color_hue'],
@@ -66,6 +67,6 @@ final class m151223_123831_splatfest_team extends Migration
             'region_id' => $regionId,
             'order' => $festOrder,
         ];
-        return Splatfest::findOne($cond)->id;
+        return TypeHelper::instanceOf(Splatfest::findOne($cond), Splatfest::class)->id;
     }
 }

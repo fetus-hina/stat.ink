@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use app\models\Charset;
 use app\models\Language;
 use yii\helpers\ArrayHelper;
@@ -29,8 +30,8 @@ final class m171125_144954_lang extends Migration
             'order' => 13,
         ]);
 
-        $nl = Language::findOne(['lang' => 'nl-NL'])->id;
-        $ru = Language::findOne(['lang' => 'ru-RU'])->id;
+        $nl = TypeHelper::instanceOf(Language::findOne(['lang' => 'nl-NL']), Language::class)->id;
+        $ru = TypeHelper::instanceOf(Language::findOne(['lang' => 'ru-RU']), Language::class)->id;
 
         $c = ArrayHelper::map(
             Charset::find()->asArray()->all(),
@@ -51,8 +52,8 @@ final class m171125_144954_lang extends Migration
     #[Override]
     public function safeDown()
     {
-        $nl = Language::findOne(['lang' => 'nl-NL'])->id;
-        $ru = Language::findOne(['lang' => 'ru-RU'])->id;
+        $nl = TypeHelper::instanceOf(Language::findOne(['lang' => 'nl-NL']), Language::class)->id;
+        $ru = TypeHelper::instanceOf(Language::findOne(['lang' => 'ru-RU']), Language::class)->id;
 
         $this->delete('language_charset', ['language_id' => [$nl, $ru]]);
         $this->delete('language', ['id' => [$nl, $ru]]);

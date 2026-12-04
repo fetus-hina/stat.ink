@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
 final class m200408_205810_guam extends Migration
@@ -21,11 +22,13 @@ final class m200408_205810_guam extends Migration
             ->where(['timezone_group.name' => 'Micronesia'])
             ->scalar();
 
-        $saipanOrder = (new Query())
-            ->select('[[order]]')
-            ->from('timezone')
-            ->where(['timezone.identifier' => 'Pacific/Saipan'])
-            ->scalar();
+        $saipanOrder = TypeHelper::int(
+            (new Query())
+                ->select('[[order]]')
+                ->from('timezone')
+                ->where(['timezone.identifier' => 'Pacific/Saipan'])
+                ->scalar(),
+        );
 
         // 北マリアナ諸島を1つ後ろにずらす
         $this->update(

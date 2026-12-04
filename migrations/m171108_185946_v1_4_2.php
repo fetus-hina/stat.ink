@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 use app\components\helpers\Battle as BattleHelper;
-use yii\db\Query;
 
 final class m171108_185946_v1_4_2 extends Migration
 {
@@ -45,11 +44,6 @@ final class m171108_185946_v1_4_2 extends Migration
 
     private function getId(string $tag): int
     {
-        return (new Query())
-            ->select('id')
-            ->from('splatoon_version2')
-            ->where(['tag' => $tag])
-            ->limit(1)
-            ->scalar();
+        return $this->key2id('splatoon_version2', $tag, 'tag');
     }
 }

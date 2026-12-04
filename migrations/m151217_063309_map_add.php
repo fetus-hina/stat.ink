@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Map;
 use yii\db\Migration;
 
@@ -24,8 +25,8 @@ final class m151217_063309_map_add extends Migration
             'splapi_map',
             ['map_id', 'name'],
             [
-                [ Map::findOne(['key' => 'shottsuru'])->id, 'ショッツル鉱山' ],
-                [ Map::findOne(['key' => 'anchovy'])->id, 'アンチョビットゲームズ' ],
+                [ TypeHelper::instanceOf(Map::findOne(['key' => 'shottsuru']), Map::class)->id, 'ショッツル鉱山' ],
+                [ TypeHelper::instanceOf(Map::findOne(['key' => 'anchovy']), Map::class)->id, 'アンチョビットゲームズ' ],
             ],
         );
     }

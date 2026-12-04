@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Splatfest;
 use yii\db\Migration;
 
@@ -15,14 +16,17 @@ final class m160312_003018_jp12th_splatfest_color extends Migration
     #[Override]
     public function safeUp()
     {
-        $fest = Splatfest::find()
-            ->joinWith('region')
-            ->where([
-                'region.key' => 'jp',
-                'splatfest.order' => 12,
-            ])
-            ->limit(1)
-            ->one();
+        $fest = TypeHelper::instanceOf(
+            Splatfest::find()
+                ->joinWith('region')
+                ->where([
+                    'region.key' => 'jp',
+                    'splatfest.order' => 12,
+                ])
+                ->limit(1)
+                ->one(),
+            Splatfest::class,
+        );
 
         $this->update(
             'splatfest_team',
@@ -43,14 +47,17 @@ final class m160312_003018_jp12th_splatfest_color extends Migration
     #[Override]
     public function safeDown()
     {
-        $fest = Splatfest::find()
-            ->joinWith('region')
-            ->where([
-                'region.key' => 'jp',
-                'splatfest.order' => 12,
-            ])
-            ->limit(1)
-            ->one();
+        $fest = TypeHelper::instanceOf(
+            Splatfest::find()
+                ->joinWith('region')
+                ->where([
+                    'region.key' => 'jp',
+                    'splatfest.order' => 12,
+                ])
+                ->limit(1)
+                ->one(),
+            Splatfest::class,
+        );
 
         $this->update(
             'splatfest_team',

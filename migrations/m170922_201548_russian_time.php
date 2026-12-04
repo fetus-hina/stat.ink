@@ -93,11 +93,6 @@ final class m170922_201548_russian_time extends Migration
 
     private function getRussiaId(): int
     {
-        return (new Query())
-            ->select(['id'])
-            ->from('country')
-            ->where(['key' => 'ru'])
-            ->limit(1)
-            ->scalar();
+        return $this->key2id('country', 'ru');
     }
 }

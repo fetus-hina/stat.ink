@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Expression;
 use yii\db\Query;
 
@@ -22,11 +23,13 @@ final class m200408_130229_hawaii extends Migration
             ->where(['timezone_group.name' => 'Polynesia'])
             ->scalar();
 
-        $pitcairnOrder = (new Query())
-            ->select('[[order]]')
-            ->from('timezone')
-            ->where(['timezone.identifier' => 'Pacific/Pitcairn'])
-            ->scalar();
+        $pitcairnOrder = TypeHelper::int(
+            (new Query())
+                ->select('[[order]]')
+                ->from('timezone')
+                ->where(['timezone.identifier' => 'Pacific/Pitcairn'])
+                ->scalar(),
+        );
 
         // 目的の場所以上の order を持つタイムゾーンを一つずつずらす
         $this->update(
@@ -75,17 +78,21 @@ final class m200408_130229_hawaii extends Migration
             ->where(['timezone_group.name' => 'Australia/Oceania'])
             ->scalar();
 
-        $hawaiiOldOrder = (new Query())
-            ->select('order')
-            ->from('timezone')
-            ->where(['identifier' => 'Pacific/Honolulu'])
-            ->scalar();
+        $hawaiiOldOrder = TypeHelper::int(
+            (new Query())
+                ->select('order')
+                ->from('timezone')
+                ->where(['identifier' => 'Pacific/Honolulu'])
+                ->scalar(),
+        );
 
-        $guamOrder = (new Query())
-            ->select('order')
-            ->from('timezone')
-            ->where(['identifier' => 'Pacific/Guam'])
-            ->scalar();
+        $guamOrder = TypeHelper::int(
+            (new Query())
+                ->select('order')
+                ->from('timezone')
+                ->where(['identifier' => 'Pacific/Guam'])
+                ->scalar(),
+        );
 
         $this->update(
             'timezone',

@@ -65,7 +65,7 @@ final class m200117_094454_weapon_attack2 extends Migration
             static fn (array $row): bool => version_compare($row['tag'], '1.0.0', '>='),
         );
         usort($versions, static fn (array $a, array $b): int => version_compare($a['tag'], $b['tag']));
-        return (int)array_shift($versions)['id'];
+        return (int)(array_shift($versions) ?? throw new LogicException('No versions found'))['id'];
     }
 
     protected function getData(): array

@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Region;
 use yii\db\Migration;
 
@@ -15,7 +16,7 @@ final class m160108_135055_tz extends Migration
     #[Override]
     public function safeUp()
     {
-        $regionNA = Region::findOne(['key' => 'na'])->id;
+        $regionNA = TypeHelper::instanceOf(Region::findOne(['key' => 'na']), Region::class)->id;
         $this->batchInsert(
             'timezone',
             ['identifier', 'name', 'order', 'region_id'],
