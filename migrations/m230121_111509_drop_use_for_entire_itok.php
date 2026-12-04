@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -21,7 +20,6 @@ final class m230121_111509_drop_use_for_entire_itok extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $agentIds = ArrayHelper::getColumn(
             (new Query())

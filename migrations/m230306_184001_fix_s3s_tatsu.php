@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m230306_184001_fix_s3s_tatsu extends Migration
 {
@@ -19,7 +18,6 @@ final class m230306_184001_fix_s3s_tatsu extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $params = [
             ':tatsu' => $this->key2id('{{%salmon_king3}}', 'tatsu'),

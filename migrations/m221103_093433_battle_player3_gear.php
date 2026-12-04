@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m221103_093433_battle_player3_gear extends Migration
 {
@@ -19,7 +18,6 @@ final class m221103_093433_battle_player3_gear extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->execute(vsprintf('ALTER TABLE %s %s', [
             $db->quoteTableName('{{%battle_player3}}'),
@@ -42,7 +40,6 @@ final class m221103_093433_battle_player3_gear extends Migration
     public function safeDown()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->execute(vsprintf('ALTER TABLE %s %s', [
             $db->quoteTableName('{{%battle_player3}}'),

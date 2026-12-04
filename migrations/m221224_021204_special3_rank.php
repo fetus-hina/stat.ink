@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Expression;
 
 final class m221224_021204_special3_rank extends Migration
@@ -20,7 +19,6 @@ final class m221224_021204_special3_rank extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $map = [
             'ultrashot' => 100,

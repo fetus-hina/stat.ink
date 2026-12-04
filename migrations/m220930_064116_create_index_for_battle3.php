@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m220930_064116_create_index_for_battle3 extends Migration
 {
@@ -59,10 +58,12 @@ final class m220930_064116_create_index_for_battle3 extends Migration
         ];
     }
 
+    /**
+     * @param list<string> $list
+     */
     private function buildQueryForCreate(string $name, array $list): string
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         return vsprintf('CREATE INDEX CONCURRENTLY %s ON %s ( %s ) WHERE %s', [
             $db->quoteColumnName($name),

@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Command;
 use yii\db\Query;
 
 final class m230123_091646_stat_entire_user3 extends Migration
@@ -20,7 +19,6 @@ final class m230123_091646_stat_entire_user3 extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Command);
 
         $this->execute(
             vsprintf('SET LOCAL timezone TO %s', [

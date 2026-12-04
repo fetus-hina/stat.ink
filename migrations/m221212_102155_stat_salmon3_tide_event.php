@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m221212_102155_stat_salmon3_tide_event extends Migration
@@ -29,7 +28,6 @@ final class m221212_102155_stat_salmon3_tide_event extends Migration
         ]);
 
         $db = $this->db;
-        assert($db instanceof Connection);
         $select = (new Query())
             ->select([
                 'stage_id' => '{{%salmon3}}.[[stage_id]]',

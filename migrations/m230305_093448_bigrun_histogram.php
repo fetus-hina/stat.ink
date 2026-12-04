@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m230305_093448_bigrun_histogram extends Migration
@@ -20,7 +19,6 @@ final class m230305_093448_bigrun_histogram extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->createTable('{{%stat_bigrun_distrib3}}', [
             'schedule_id' => $this->pkRef('{{%salmon_schedule3}}')->notNull(),

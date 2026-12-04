@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\db\AutoKey;
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Expression;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
@@ -60,7 +59,6 @@ final class m220820_015712_weapon3_copy extends Migration
     private function upMainWeapon(): void
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $select = (new Query())
             ->select([
@@ -106,7 +104,6 @@ final class m220820_015712_weapon3_copy extends Migration
         ];
 
         $db = $this->db;
-        assert($db instanceof Connection);
 
         return vsprintf('(CASE %s %s END)', [
             vsprintf('%s.%s', [
@@ -127,7 +124,6 @@ final class m220820_015712_weapon3_copy extends Migration
     private function upWeapon(): void
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         // ローンチ時点では、Splatoon 2 の「基本となるメインウェポン」と少数の追加ブキが使用可能
         // upMainWeapon で「基本となるメインウェポン」を mainweapon3 にコピーしてあるので

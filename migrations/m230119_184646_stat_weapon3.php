@@ -21,7 +21,6 @@ final class m230119_184646_stat_weapon3 extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->createTable('{{%stat_weapon3_usage}}', array_merge(
             [
