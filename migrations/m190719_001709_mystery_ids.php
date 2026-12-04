@@ -21,7 +21,7 @@ final class m190719_001709_mystery_ids extends Migration
             implode(' ', array_map(
                 static fn (string $key, int $id): string => vsprintf('WHEN %s THEN %s', [
                     $db->quoteValue($key),
-                    $db->quoteValue($id),
+                    $id,
                 ]),
                 array_keys($data),
                 array_values($data),

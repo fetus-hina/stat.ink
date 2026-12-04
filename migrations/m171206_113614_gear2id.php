@@ -23,7 +23,7 @@ final class m171206_113614_gear2id extends Migration
                 fn (string $key, int $value): string => sprintf(
                     'WHEN %s THEN %s',
                     $this->db->quoteValue($key),
-                    $this->db->quoteValue($value),
+                    $value,
                 ),
                 array_keys($data),
                 array_values($data),

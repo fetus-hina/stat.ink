@@ -51,7 +51,7 @@ final class m231124_010248_subweapon_rank extends Migration
                         array_map(
                             static fn (string $key, int $value): string => vsprintf('WHEN %s THEN %s', [
                                 $db->quoteValue($key),
-                                (string)$db->quoteValue($value),
+                                (string)$value,
                             ]),
                             array_keys($ranks),
                             array_values($ranks),
