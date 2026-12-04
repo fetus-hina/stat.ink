@@ -8,7 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\ColumnSchema;
+use yii\db\ColumnSchemaBuilder;
 
 final class m240804_133844_stat_weapon3_x_usage_per_version extends Migration
 {
@@ -67,7 +67,7 @@ final class m240804_133844_stat_weapon3_x_usage_per_version extends Migration
     }
 
     /**
-     * @return array<string, ColumnSchema>
+     * @return array<string, ColumnSchemaBuilder>
      */
     private function makeStatsColumns(string $name, int $precision = 3): array
     {

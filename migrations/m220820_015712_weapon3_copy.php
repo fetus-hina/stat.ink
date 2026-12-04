@@ -170,7 +170,7 @@ final class m220820_015712_weapon3_copy extends Migration
         $existKeys = ArrayHelper::getColumn($weapons, 'key');
 
         /**
-         * @phpstan-var array{int, string} $inserts
+         * @var list<array{int, string}> $inserts
          */
         $inserts = [];
         foreach ($weapons as $w) {

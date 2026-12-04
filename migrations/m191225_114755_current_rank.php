@@ -23,6 +23,9 @@ final class m191225_114755_current_rank extends Migration
         $this->dropColumns('user_stat2', array_keys($this->getColumns()));
     }
 
+    /**
+     * @return array<string, string>
+     */
     private function getColumns(): array
     {
         $rules = ['area', 'yagura', 'hoko', 'asari'];

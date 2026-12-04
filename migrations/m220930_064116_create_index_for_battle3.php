@@ -47,6 +47,9 @@ final class m220930_064116_create_index_for_battle3 extends Migration
         ];
     }
 
+    /**
+     * @return array<string, list<string>>
+     */
     public function getData(): array
     {
         return [

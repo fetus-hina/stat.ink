@@ -81,7 +81,7 @@ final class m221124_025049_salmon_stats extends Migration
                 'power_eggs' => $agg(null, '{{%salmon_player3}}.[[power_eggs]]'),
                 'rescues' => $agg(null, '{{%salmon_player3}}.[[rescue]]'),
                 'rescued' => $agg(null, '{{%salmon_player3}}.[[rescued]]'),
-                'peak_danger_rate' => vsprintf('MAX(CASE %s END)', [
+                'peak_danger_rate' => vsprintf('MAX(CASE %s %s END)', [
                     "WHEN {$cond} AND {{%salmon3}}.[[clear_waves]] >= 3 THEN {{%salmon3}}.[[danger_rate]]",
                     'ELSE NULL',
                 ]),

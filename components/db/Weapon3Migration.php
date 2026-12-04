@@ -24,12 +24,13 @@ use function preg_match;
  * @phpstan-type sub3_string2 'poisonmist'|'quickbomb'|'robotbomb'|'splashbomb'|'splashshield'
  * @phpstan-type sub3_string3 'sprinkler'|'tansanbomb'|'torpedo'|'trap'
  * @phpstan-type sp3_string1 'amefurashi'|'energystand'|'greatbarrier'|'hopsonar'|'jetpack'
- * @phpstan-type sp3_string2 'kanitank'|'kyuinki'|'megaphone'|'missile'|'nicedama'|'sameride'
+ * @phpstan-type sp3_string2 'kanitank'|'kyuinki'|'megaphone'|'megaphone51'|'missile'|'nicedama'|'sameride'
  * @phpstan-type sp3_string3 'shokuwander'|'tripletornado'|'ultrahanko'|'ultrashot'|'teioika'|'decoy'
+ * @phpstan-type sp3_string4 'suminagasheet'|'ultra_chakuchi'
  *
  * @phpstan-type type3_string type3_string1|type3_string2
  * @phpstan-type sub3_string sub3_string1|sub3_string2|sub3_string3
- * @phpstan-type sp3_string sp3_string1|sp3_string2|sp3_string3
+ * @phpstan-type sp3_string sp3_string1|sp3_string2|sp3_string3|sp3_string4
  */
 trait Weapon3Migration
 {
@@ -167,7 +168,7 @@ trait Weapon3Migration
     }
 
     /**
-     * @phpstan-param type3-string $type
+     * @phpstan-param type3_string $type
      */
     private function upMainWeapon3(string $key, string $type, string $name): int
     {
@@ -183,8 +184,8 @@ trait Weapon3Migration
     /**
      * @phpstan-param non-empty-string $key
      * @phpstan-param non-empty-string $name
-     * @phpstan-param sub3-string|null $sub
-     * @phpstan-param sp3-string|null $special
+     * @phpstan-param sub3_string|null $sub
+     * @phpstan-param sp3_string|null $special
      * @phpstan-param non-empty-string|null $canonical
      */
     private function upWeapon3Impl(
