@@ -55,7 +55,6 @@ final class UserStatReportAction extends BaseAction
     #[Override]
     public function run(): string|Response
     {
-        $now = DateTimeHelper::requestTime();
         $request = Yii::$app->request;
 
         $form = Yii::createObject(Spl2YearMonthForm::class);
