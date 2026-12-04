@@ -15,6 +15,7 @@ final class m221203_133123_salmon3_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -64,6 +65,7 @@ final class m221203_133123_salmon3_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('salmon_schedule_weapon3_random_weapon', '{{%salmon_schedule_weapon3}}');
@@ -72,6 +74,7 @@ final class m221203_133123_salmon3_index extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -14,6 +14,7 @@ final class m230615_150947_bukichi_cup extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $lobbyId = (int)$this->key2id('{{%lobby3}}', 'event');
@@ -42,6 +43,7 @@ final class m230615_150947_bukichi_cup extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('battle3_event_id', '{{%battle3}}');

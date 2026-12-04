@@ -14,6 +14,7 @@ final class m221117_011848_remove_salmon3_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->dropColumn('{{%salmon3}}', 'weapon_id');
@@ -24,6 +25,7 @@ final class m221117_011848_remove_salmon3_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->addColumn(
@@ -35,6 +37,7 @@ final class m221117_011848_remove_salmon3_weapon extends Migration
         return true;
     }
 
+    #[Override]
     public function vacuumTables(): array
     {
         return ['{{%salmon3}}'];

@@ -14,6 +14,7 @@ final class m171215_094600_corocoro_gears extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upGear2(
@@ -42,6 +43,7 @@ final class m171215_094600_corocoro_gears extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $list = [

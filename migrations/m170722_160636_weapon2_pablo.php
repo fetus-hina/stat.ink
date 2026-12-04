@@ -13,11 +13,13 @@ use yii\db\Query;
 
 final class m170722_160636_weapon2_pablo extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon('pablo', 'Inkbrush', 'brush', 'splashbomb', 'chakuchi');
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2', ['key' => 'pablo']);

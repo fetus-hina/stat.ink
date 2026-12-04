@@ -13,6 +13,7 @@ use yii\db\Migration;
 
 final class m160725_063530_utf16le extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('charset', [
@@ -30,6 +31,7 @@ final class m160725_063530_utf16le extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $id = Charset::findOne(['php_name' => 'UTF-16LE'])->id;

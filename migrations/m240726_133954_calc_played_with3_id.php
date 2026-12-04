@@ -16,6 +16,7 @@ final class m240726_133954_calc_played_with3_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -45,6 +46,7 @@ final class m240726_133954_calc_played_with3_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->execute('DROP FUNCTION [[calc_played_with3_id]] (TEXT, TEXT)');

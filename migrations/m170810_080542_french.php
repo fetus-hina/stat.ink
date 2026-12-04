@@ -13,6 +13,7 @@ use app\models\Language;
 
 final class m170810_080542_french extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('language', ['lang', 'name', 'name_en'], [
@@ -36,6 +37,7 @@ final class m170810_080542_french extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $frFr = Language::findOne(['name' => 'fr-FR'])->id;

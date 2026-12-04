@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151113_050948_map extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('map', ['key', 'name'], [
@@ -19,6 +20,7 @@ final class m151113_050948_map extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('map', ['key' => ['kinmedai', 'mahimahi']]);

@@ -14,6 +14,7 @@ final class m171208_100736_nzap89 extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m171208_100736_nzap89 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('nzap89');

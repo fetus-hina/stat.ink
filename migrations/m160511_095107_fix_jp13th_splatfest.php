@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m160511_095107_fix_jp13th_splatfest extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -24,6 +25,7 @@ final class m160511_095107_fix_jp13th_splatfest extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
     }

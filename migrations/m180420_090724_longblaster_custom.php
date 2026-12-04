@@ -14,6 +14,7 @@ final class m180420_090724_longblaster_custom extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m180420_090724_longblaster_custom extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('longblaster_custom');

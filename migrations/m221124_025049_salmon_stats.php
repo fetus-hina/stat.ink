@@ -15,6 +15,7 @@ final class m221124_025049_salmon_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%user_stat_salmon3}}', [
@@ -105,6 +106,7 @@ final class m221124_025049_salmon_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%user_stat_salmon3}}');
@@ -112,6 +114,7 @@ final class m221124_025049_salmon_stats extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return ['{{%user_stat_salmon3}}'];

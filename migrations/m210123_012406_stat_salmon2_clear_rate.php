@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m210123_012406_stat_salmon2_clear_rate extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->createTable('stat_salmon2_clear_rate', [
@@ -135,6 +136,7 @@ final class m210123_012406_stat_salmon2_clear_rate extends Migration
         SQL_END);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('stat_salmon2_clear_rate');

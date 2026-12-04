@@ -14,6 +14,7 @@ final class m180406_083523_clashblaster_neo extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m180406_083523_clashblaster_neo extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('clashblaster_neo');

@@ -14,6 +14,7 @@ final class m171102_120015_custom_jetsweeper extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m171102_120015_custom_jetsweeper extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('jetsweeper_custom');

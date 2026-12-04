@@ -14,6 +14,7 @@ final class m230410_222131_badge_adjust extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%user_badge3_adjust}}', [
@@ -29,6 +30,7 @@ final class m230410_222131_badge_adjust extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%user_badge3_adjust}}');

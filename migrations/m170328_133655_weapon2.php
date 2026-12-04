@@ -14,6 +14,7 @@ use yii\helpers\ArrayHelper;
 
 final class m170328_133655_weapon2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('weapon2', [
@@ -31,6 +32,7 @@ final class m170328_133655_weapon2 extends Migration
         $transaction->commit();
     }
 
+    #[Override]
     public function safeUp()
     {
         $type = $this->getTypes();
@@ -74,6 +76,7 @@ final class m170328_133655_weapon2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('weapon2');

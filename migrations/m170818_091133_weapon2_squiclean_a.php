@@ -14,11 +14,13 @@ final class m170818_091133_weapon2_squiclean_a extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon('squiclean_a', 'Classic Squiffer', 'charger', 'pointsensor', 'armor');
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('squiclean_a');

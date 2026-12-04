@@ -19,6 +19,7 @@ final class m231130_052651_season6_medals extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -69,6 +70,7 @@ final class m231130_052651_season6_medals extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         foreach (array_keys($this->getData()) as $canonicalName) {
@@ -90,6 +92,7 @@ final class m231130_052651_season6_medals extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

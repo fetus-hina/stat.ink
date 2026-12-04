@@ -17,6 +17,7 @@ final class m230518_164431_painbrush extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -40,6 +41,7 @@ final class m230518_164431_painbrush extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('fincent', salmon: true);
@@ -50,6 +52,7 @@ final class m230518_164431_painbrush extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

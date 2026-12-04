@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160419_133036_battle_edit_history extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('battle_edit_history', [
@@ -22,6 +23,7 @@ final class m160419_133036_battle_edit_history extends Migration
         $this->createIndex('ix_battle_edit_history_1', 'battle_edit_history', 'battle_id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('battle_edit_history');

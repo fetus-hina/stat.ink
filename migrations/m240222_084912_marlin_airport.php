@@ -14,6 +14,7 @@ final class m240222_084912_marlin_airport extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%map3}}', [
@@ -38,6 +39,7 @@ final class m240222_084912_marlin_airport extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%map3}}', 'kajiki');
@@ -50,6 +52,7 @@ final class m240222_084912_marlin_airport extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -35,6 +35,7 @@ final class m231001_065951_golden_egg_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumns(
@@ -48,6 +49,7 @@ final class m231001_065951_golden_egg_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns(
@@ -61,6 +63,7 @@ final class m231001_065951_golden_egg_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

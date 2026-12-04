@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m181027_155926_fix_salmon_main_weapon extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -26,6 +27,7 @@ final class m181027_155926_fix_salmon_main_weapon extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

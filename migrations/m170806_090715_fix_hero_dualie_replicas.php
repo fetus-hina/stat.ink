@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170806_090715_fix_hero_dualie_replicas extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -20,6 +21,7 @@ final class m170806_090715_fix_hero_dualie_replicas extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

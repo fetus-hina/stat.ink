@@ -14,6 +14,7 @@ final class m180914_064925_becchu_weapons extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getWeapons() as $weaponData) {
@@ -21,6 +22,7 @@ final class m180914_064925_becchu_weapons extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->getWeapons() as $weaponData) {

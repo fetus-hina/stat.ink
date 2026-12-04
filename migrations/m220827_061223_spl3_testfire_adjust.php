@@ -17,6 +17,7 @@ final class m220827_061223_spl3_testfire_adjust extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('{{%subweapon3}}', ['key', 'name'], [
@@ -39,6 +40,7 @@ final class m220827_061223_spl3_testfire_adjust extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%subweapon3_alias}}', [
@@ -62,6 +64,7 @@ final class m220827_061223_spl3_testfire_adjust extends Migration
         return true;
     }
 
+    #[Override]
     public function vacuumTables(): array
     {
         return [

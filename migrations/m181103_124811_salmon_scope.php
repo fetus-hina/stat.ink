@@ -14,6 +14,7 @@ final class m181103_124811_salmon_scope extends Migration
 {
     use SalmonWeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upSalmonWeapons2([
@@ -22,6 +23,7 @@ final class m181103_124811_salmon_scope extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downSalmonWeapons2([

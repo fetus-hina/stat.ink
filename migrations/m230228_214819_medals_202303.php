@@ -18,6 +18,7 @@ final class m230228_214819_medals_202303 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -69,6 +70,7 @@ final class m230228_214819_medals_202303 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         foreach (array_keys($this->getData()) as $canonicalName) {
@@ -90,6 +92,7 @@ final class m230228_214819_medals_202303 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

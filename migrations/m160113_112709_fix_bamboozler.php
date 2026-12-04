@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160113_112709_fix_bamboozler extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -20,6 +21,7 @@ final class m160113_112709_fix_bamboozler extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

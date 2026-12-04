@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m190506_195521_accept_language extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->createTable('accept_language', [
@@ -43,6 +44,7 @@ final class m190506_195521_accept_language extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('accept_language');

@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m200220_093050_brexit extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('country', [
@@ -25,6 +26,7 @@ final class m200220_093050_brexit extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $uk = $this->getUKId();

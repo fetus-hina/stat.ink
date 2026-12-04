@@ -15,6 +15,7 @@ final class m240901_134334_coop_bowl_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%bigrun_map3_alias}}', [
@@ -32,6 +33,7 @@ final class m240901_134334_coop_bowl_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%bigrun_map3_alias}}', ['key' => '107']);
@@ -42,6 +44,7 @@ final class m240901_134334_coop_bowl_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

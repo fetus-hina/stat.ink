@@ -11,11 +11,13 @@ use app\components\db\Migration;
 
 final class m180531_152409_mongara_area extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('map2', ['area' => 2338], ['key' => 'mongara']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('map2', ['area' => null], ['key' => 'mongara']);

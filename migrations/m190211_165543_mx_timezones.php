@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m190211_165543_mx_timezones extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('country', [
@@ -39,6 +40,7 @@ final class m190211_165543_mx_timezones extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach (array_keys($this->getData()) as $ident) {

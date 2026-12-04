@@ -17,6 +17,7 @@ final class m221126_192346_new_variants_202212 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -88,6 +89,7 @@ final class m221126_192346_new_variants_202212 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('promodeler_rg', salmon: false);
@@ -101,6 +103,7 @@ final class m221126_192346_new_variants_202212 extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

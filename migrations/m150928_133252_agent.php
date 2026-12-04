@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m150928_133252_agent extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('agent', [
@@ -43,6 +44,7 @@ final class m150928_133252_agent extends Migration
         $this->dropColumn('battle', 'agent_version');
     }
 
+    #[Override]
     public function down()
     {
         echo "m150928_133252_agent cannot be reverted.\n";

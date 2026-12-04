@@ -21,6 +21,7 @@ final class m220810_233430_stage3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $data = $this->getData();
@@ -64,6 +65,7 @@ final class m220810_233430_stage3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $ids = $this->getMapIds();

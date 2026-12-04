@@ -14,6 +14,7 @@ final class m190730_091930_fest_tee_replica extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getGears() as $gearData) {
@@ -21,6 +22,7 @@ final class m190730_091930_fest_tee_replica extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->getGears() as $gearData) {

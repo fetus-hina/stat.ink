@@ -11,12 +11,14 @@ use app\components\db\Migration;
 
 final class m181205_064208_s2_v4_3_abilities extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('ability2', ['splatnet' => 200], ['key' => 'bomb_defense_up_dx']);
         $this->update('ability2', ['splatnet' => 201], ['key' => 'main_power_up']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('ability2', ['splatnet' => null], ['key' => [

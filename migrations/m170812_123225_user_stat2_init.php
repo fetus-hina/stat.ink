@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170812_123225_user_stat2_init extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $select = file_get_contents(__FILE__, false, null, __COMPILER_HALT_OFFSET__);
@@ -18,6 +19,7 @@ final class m170812_123225_user_stat2_init extends Migration
         $this->execute($insert);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('user_stat2');

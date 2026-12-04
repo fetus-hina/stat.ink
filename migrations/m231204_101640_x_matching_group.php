@@ -16,6 +16,7 @@ final class m231204_101640_x_matching_group extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%x_matching_group_version3}}', [
@@ -42,6 +43,7 @@ final class m231204_101640_x_matching_group extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%x_matching_group_weapon3}}', [
@@ -67,6 +69,7 @@ final class m231204_101640_x_matching_group extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

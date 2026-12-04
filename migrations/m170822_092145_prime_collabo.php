@@ -14,11 +14,13 @@ final class m170822_092145_prime_collabo extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon('prime_collabo', 'Forge Splattershot Pro', 'shooter', 'kyubanbomb', 'bubble', 'prime');
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('prime_collabo');

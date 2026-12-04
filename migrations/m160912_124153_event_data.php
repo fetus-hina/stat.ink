@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160912_124153_event_data extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('event', ['date', 'name', 'icon'], [
@@ -67,6 +68,7 @@ final class m160912_124153_event_data extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('event');

@@ -14,6 +14,7 @@ final class m190331_170409_splatoon2_4_6_0 extends Migration
 {
     use VersionMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upVersion2(
@@ -25,6 +26,7 @@ final class m190331_170409_splatoon2_4_6_0 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downVersion2('4.6.0', '4.5.1');

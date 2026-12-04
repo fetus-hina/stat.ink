@@ -15,6 +15,7 @@ final class m220805_012235_korean extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%language}}', [
@@ -52,6 +53,7 @@ final class m220805_012235_korean extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $korean = $this->getKoreanLanguageId();

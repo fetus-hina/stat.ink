@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m180425_200012_rank_x extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->addColumn(
@@ -25,6 +26,7 @@ final class m180425_200012_rank_x extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('battle2', 'estimate_x_power');

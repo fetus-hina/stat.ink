@@ -17,6 +17,7 @@ final class m230227_080753_s3_3_0_0 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upVersion3(
@@ -33,6 +34,7 @@ final class m230227_080753_s3_3_0_0 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downVersion3('3.0.0', '2.1.1');
@@ -43,6 +45,7 @@ final class m230227_080753_s3_3_0_0 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

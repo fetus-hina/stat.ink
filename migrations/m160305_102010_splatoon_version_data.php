@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160305_102010_splatoon_version_data extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('splatoon_version', ['tag', 'name', 'released_at'], [
@@ -27,6 +28,7 @@ final class m160305_102010_splatoon_version_data extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('splatoon_version');

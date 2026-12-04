@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160825_115642_user_stat_gachi_per_min extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{user_stat}} ' . implode(', ', [
@@ -21,6 +22,7 @@ final class m160825_115642_user_stat_gachi_per_min extends Migration
         ]));
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{user_stat}} ' . implode(', ', [

@@ -14,6 +14,7 @@ final class m171214_134752_bucketslosher_deco extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m171214_134752_bucketslosher_deco extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('bucketslosher_deco');

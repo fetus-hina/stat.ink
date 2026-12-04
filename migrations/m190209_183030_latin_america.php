@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m190209_183030_latin_america extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->delete('timezone_group', ['name' => 'Latin America']);
@@ -20,6 +21,7 @@ final class m190209_183030_latin_america extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('timezone_group', ['name' => [

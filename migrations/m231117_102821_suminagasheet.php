@@ -17,6 +17,7 @@ final class m231117_102821_suminagasheet extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%special3}}', [
@@ -36,6 +37,7 @@ final class m231117_102821_suminagasheet extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%special3}}', 'suminagasheet');
@@ -48,6 +50,7 @@ final class m231117_102821_suminagasheet extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

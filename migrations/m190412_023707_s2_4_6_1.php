@@ -14,6 +14,7 @@ final class m190412_023707_s2_4_6_1 extends Migration
 {
     use VersionMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upVersion2(
@@ -25,6 +26,7 @@ final class m190412_023707_s2_4_6_1 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downVersion2('4.6.1', '4.6.0');

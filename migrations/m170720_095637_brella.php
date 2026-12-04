@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m170720_095637_brella extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('weapon_category2', [
@@ -29,6 +30,7 @@ final class m170720_095637_brella extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('weapon_type2', ['key' => 'brella']);

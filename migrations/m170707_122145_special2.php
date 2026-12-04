@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170707_122145_special2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('special2', ['key', 'name'], [
@@ -20,6 +21,7 @@ final class m170707_122145_special2 extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('special2', [

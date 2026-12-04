@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m180424_175751_update_map extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -31,6 +32,7 @@ final class m180424_175751_update_map extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

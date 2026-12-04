@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m181025_130916_salmon_player extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('salmon_player2', [
@@ -47,6 +48,7 @@ final class m181025_130916_salmon_player extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTables(array_reverse([

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m171112_165011_gear_configuration2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('gear_configuration2', [
@@ -35,6 +36,7 @@ final class m171112_165011_gear_configuration2 extends Migration
         )));
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle2}} ' . implode(', ', array_map(

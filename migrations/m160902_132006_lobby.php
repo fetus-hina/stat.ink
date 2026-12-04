@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160902_132006_lobby extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getData() as $key => $names) {
@@ -18,6 +19,7 @@ final class m160902_132006_lobby extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->getData() as $key => $names) {

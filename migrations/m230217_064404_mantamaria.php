@@ -14,6 +14,7 @@ final class m230217_064404_mantamaria extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%map3}}', [
@@ -35,6 +36,7 @@ final class m230217_064404_mantamaria extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%map3}}', 'manta');
@@ -47,6 +49,7 @@ final class m230217_064404_mantamaria extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

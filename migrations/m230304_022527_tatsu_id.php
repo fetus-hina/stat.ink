@@ -14,6 +14,7 @@ final class m230304_022527_tatsu_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%salmon_king3_alias}}', [
@@ -27,6 +28,7 @@ final class m230304_022527_tatsu_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%salmon_king3_alias}}', [
@@ -39,6 +41,7 @@ final class m230304_022527_tatsu_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

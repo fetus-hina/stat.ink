@@ -14,6 +14,7 @@ final class m220910_091032_update_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function vacuumTables(): array
     {
         return [
@@ -24,6 +25,7 @@ final class m220910_091032_update_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%subweapon3}}', [
@@ -50,6 +52,7 @@ final class m220910_091032_update_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update(

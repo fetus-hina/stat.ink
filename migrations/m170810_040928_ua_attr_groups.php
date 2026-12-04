@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m170810_040928_ua_attr_groups extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('agent_group', ['name' => 'SquidTracks']);
@@ -26,6 +27,7 @@ final class m170810_040928_ua_attr_groups extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('agent_group_map', [

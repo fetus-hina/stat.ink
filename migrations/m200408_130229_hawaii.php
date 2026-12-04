@@ -13,6 +13,7 @@ use yii\db\Query;
 
 final class m200408_130229_hawaii extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $polynesia = (new Query())
@@ -64,6 +65,7 @@ final class m200408_130229_hawaii extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         // ハワイを元の位置に戻す

@@ -16,6 +16,7 @@ final class m230419_054226_weapon3_release_date extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -73,6 +74,7 @@ final class m230419_054226_weapon3_release_date extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%weapon3}}', 'release_at');
@@ -83,6 +85,7 @@ final class m230419_054226_weapon3_release_date extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -14,6 +14,7 @@ final class m190417_105843_mecha_gears extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getGears() as $gearData) {
@@ -21,6 +22,7 @@ final class m190417_105843_mecha_gears extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->getGears() as $gearData) {

@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m150923_125000_rank extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('rank', [
@@ -33,6 +34,7 @@ final class m150923_125000_rank extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('rank');

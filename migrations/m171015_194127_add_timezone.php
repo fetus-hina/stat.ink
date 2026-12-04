@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m171015_194127_add_timezone extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $regionNA = (new Query())
@@ -50,6 +51,7 @@ final class m171015_194127_add_timezone extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $tz = (new Query())

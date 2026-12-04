@@ -14,6 +14,7 @@ final class m240608_062522_fix_triumvirate_splatnet_key extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         // https://github.com/fetus-hina/stat.ink/issues/1297
@@ -29,6 +30,7 @@ final class m240608_062522_fix_triumvirate_splatnet_key extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update(
@@ -43,6 +45,7 @@ final class m240608_062522_fix_triumvirate_splatnet_key extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

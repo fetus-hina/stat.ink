@@ -14,6 +14,7 @@ final class m240602_071327_big_run_random_stage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -28,6 +29,7 @@ final class m240602_071327_big_run_random_stage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%salmon_schedule3}}', 'is_random_map_big_run');
@@ -38,6 +40,7 @@ final class m240602_071327_big_run_random_stage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

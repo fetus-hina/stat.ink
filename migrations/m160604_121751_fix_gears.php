@@ -14,6 +14,7 @@ use yii\db\Migration;
 
 final class m160604_121751_fix_gears extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->upHeadgear();
@@ -21,6 +22,7 @@ final class m160604_121751_fix_gears extends Migration
         $this->upShoes();
     }
 
+    #[Override]
     public function safeDown()
     {
         $keys = [

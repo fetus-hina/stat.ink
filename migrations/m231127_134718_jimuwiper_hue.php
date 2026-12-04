@@ -17,6 +17,7 @@ final class m231127_134718_jimuwiper_hue extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -38,6 +39,7 @@ final class m231127_134718_jimuwiper_hue extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('jimuwiper_hue', salmon: false);
@@ -48,6 +50,7 @@ final class m231127_134718_jimuwiper_hue extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -16,6 +16,7 @@ final class m230830_223858_salmon3_user_stats_event extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon3_user_stats_event}}', [
@@ -54,6 +55,7 @@ final class m230830_223858_salmon3_user_stats_event extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%salmon3_user_stats_event}}');

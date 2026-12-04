@@ -14,6 +14,7 @@ use yii\helpers\ArrayHelper;
 
 final class m171125_144954_lang extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('language', ['lang', 'name', 'name_en'], [
@@ -47,6 +48,7 @@ final class m171125_144954_lang extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $nl = Language::findOne(['lang' => 'nl-NL'])->id;

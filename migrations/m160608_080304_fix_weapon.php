@@ -13,6 +13,7 @@ use yii\db\Migration;
 
 final class m160608_080304_fix_weapon extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -27,6 +28,7 @@ final class m160608_080304_fix_weapon extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

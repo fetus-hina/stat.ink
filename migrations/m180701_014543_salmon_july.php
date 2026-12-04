@@ -14,6 +14,7 @@ final class m180701_014543_salmon_july extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upGear2(
@@ -26,6 +27,7 @@ final class m180701_014543_salmon_july extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downGear2(

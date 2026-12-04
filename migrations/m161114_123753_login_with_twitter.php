@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m161114_123753_login_with_twitter extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('login_with_twitter', [
@@ -21,6 +22,7 @@ final class m161114_123753_login_with_twitter extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('login_with_twitter');

@@ -17,6 +17,7 @@ final class m221209_040348_s3_v201 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upVersion3(
@@ -33,6 +34,7 @@ final class m221209_040348_s3_v201 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downVersion3('2.0.1', '2.0.0');

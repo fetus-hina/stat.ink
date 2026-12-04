@@ -15,6 +15,7 @@ final class m240831_165541_stat_salmon3_map_king extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%stat_salmon3_map_king}}', [
@@ -88,6 +89,7 @@ final class m240831_165541_stat_salmon3_map_king extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_salmon3_map_king}}');
@@ -98,6 +100,7 @@ final class m240831_165541_stat_salmon3_map_king extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

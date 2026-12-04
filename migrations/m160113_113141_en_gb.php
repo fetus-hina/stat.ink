@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160113_113141_en_gb extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('language', [
@@ -26,6 +27,7 @@ final class m160113_113141_en_gb extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('language', ['lang' => 'en-GB']);

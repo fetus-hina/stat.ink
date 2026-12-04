@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m190719_123951_fix_mystery_battles extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $startPeriod = (int)floor(strtotime('2019-07-18T21:00:00+09:00') / 7200) - 1;
@@ -45,6 +46,7 @@ final class m190719_123951_fix_mystery_battles extends Migration
         $this->execute("DROP INDEX {$index}");
     }
 
+    #[Override]
     public function safeDown()
     {
     }

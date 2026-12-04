@@ -14,6 +14,7 @@ final class m230901_112831_umami_bigrun extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%map3_alias}}', [
@@ -27,6 +28,7 @@ final class m230901_112831_umami_bigrun extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%map3_alias}}', [
@@ -39,6 +41,7 @@ final class m230901_112831_umami_bigrun extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

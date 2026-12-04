@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m181107_065855_polaris extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -20,6 +21,7 @@ final class m181107_065855_polaris extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

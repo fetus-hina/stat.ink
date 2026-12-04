@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m160411_135803_weapon_attack extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('weapon_attack', [
@@ -27,6 +28,7 @@ final class m160411_135803_weapon_attack extends Migration
         $this->addForeignKey('fk_weapon_attack_2', 'weapon_attack', 'version_id', 'splatoon_version', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('weapon_attack');

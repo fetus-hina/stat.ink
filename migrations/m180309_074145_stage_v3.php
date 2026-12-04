@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m180309_074145_stage_v3 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('map2', ['key', 'name', 'short_name'], [
@@ -20,6 +21,7 @@ final class m180309_074145_stage_v3 extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->batchInsert('map2', ['key' => ['shottsuru', 'mongara', 'sumeshi']]);

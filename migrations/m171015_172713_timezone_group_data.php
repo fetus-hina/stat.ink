@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m171015_172713_timezone_group_data extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->addColumn(
@@ -24,6 +25,7 @@ final class m171015_172713_timezone_group_data extends Migration
         $this->execute('ALTER TABLE {{timezone}} ALTER COLUMN [[group_id]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('timezone', 'group_id');

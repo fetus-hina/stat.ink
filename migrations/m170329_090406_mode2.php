@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170329_090406_mode2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('mode2', [
@@ -24,6 +25,7 @@ final class m170329_090406_mode2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('mode2');

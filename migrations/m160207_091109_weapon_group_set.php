@@ -12,12 +12,14 @@ use yii\db\Migration;
 
 final class m160207_091109_weapon_group_set extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->updateMainGroupId();
         $this->updateCanonicalId();
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->execute('UPDATE {{weapon}} SET [[canonical_id]] = [[id]], [[main_group_id]] = [[id]]');

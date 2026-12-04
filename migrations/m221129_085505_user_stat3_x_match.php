@@ -14,6 +14,7 @@ final class m221129_085505_user_stat3_x_match extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%user_stat3_x_match}}', [
@@ -44,6 +45,7 @@ final class m221129_085505_user_stat3_x_match extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%user_stat3_x_match}}');

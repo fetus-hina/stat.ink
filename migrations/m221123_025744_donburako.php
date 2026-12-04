@@ -17,6 +17,7 @@ final class m221123_025744_donburako extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%salmon_map3}}', [
@@ -36,6 +37,7 @@ final class m221123_025744_donburako extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%salmon_map3}}', 'donburako');
@@ -46,6 +48,7 @@ final class m221123_025744_donburako extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

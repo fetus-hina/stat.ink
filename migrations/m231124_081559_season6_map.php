@@ -17,6 +17,7 @@ final class m231124_081559_season6_map extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('{{%map3}}', ['key', 'name', 'short_name', 'release_at', 'bigrun'], [
@@ -61,6 +62,7 @@ final class m231124_081559_season6_map extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $ids = [
@@ -76,6 +78,7 @@ final class m231124_081559_season6_map extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

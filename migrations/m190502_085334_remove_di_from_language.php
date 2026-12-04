@@ -11,11 +11,13 @@ use app\components\db\Migration;
 
 final class m190502_085334_remove_di_from_language extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->execute('ALTER TABLE {{language}} DROP COLUMN [[di]]');
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->execute('ALTER TABLE {{language}} ADD COLUMN [[di]] JSONB NULL');

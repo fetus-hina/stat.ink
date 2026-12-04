@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151001_100307_fix_timezone extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -20,6 +21,7 @@ final class m151001_100307_fix_timezone extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m171103_142752_brand2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('brand2', [
@@ -46,6 +47,7 @@ final class m171103_142752_brand2 extends Migration
         $this->analyze('brand2');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('brand2');

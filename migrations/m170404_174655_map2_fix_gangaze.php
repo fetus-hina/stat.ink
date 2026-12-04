@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170404_174655_map2_fix_gangaze extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -25,6 +26,7 @@ final class m170404_174655_map2_fix_gangaze extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

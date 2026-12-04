@@ -17,6 +17,7 @@ final class m230823_112003_add_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -101,6 +102,7 @@ final class m230823_112003_add_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('examiner', salmon: true);
@@ -116,6 +118,7 @@ final class m230823_112003_add_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

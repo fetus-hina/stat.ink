@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m180423_184707_rank_x extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('rank_group2', [
@@ -33,6 +34,7 @@ final class m180423_184707_rank_x extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('rank2', ['key' => 'x']);

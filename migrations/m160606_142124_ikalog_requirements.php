@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160606_142124_ikalog_requirements extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('ikalog_requirement', [
@@ -23,6 +24,7 @@ final class m160606_142124_ikalog_requirements extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('ikalog_requirement');

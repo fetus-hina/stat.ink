@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m160514_053244_14th_splatfest_color extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -27,6 +28,7 @@ final class m160514_053244_14th_splatfest_color extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

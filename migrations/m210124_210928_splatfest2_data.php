@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m210124_210928_splatfest2_data extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $anHour = new DateInterval('PT1H');
@@ -38,6 +39,7 @@ final class m210124_210928_splatfest2_data extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach (['splatfest2_region', 'splatfest2'] as $tableName) {
@@ -51,6 +53,7 @@ final class m210124_210928_splatfest2_data extends Migration
         $this->doVacuumTables();
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170918_095311_weapon2_use_count_update extends Migration
 {
+    #[Override]
     public function up()
     {
         foreach (['stat_weapon2_use_count', 'stat_weapon2_use_count_per_week'] as $table) {
@@ -41,6 +42,7 @@ final class m170918_095311_weapon2_use_count_update extends Migration
         }
     }
 
+    #[Override]
     public function down()
     {
         foreach (['stat_weapon2_use_count', 'stat_weapon2_use_count_per_week'] as $table) {

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170813_144240_fest_title extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle2}} ' . implode(', ', [
@@ -26,6 +27,7 @@ final class m170813_144240_fest_title extends Migration
         ]));
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle2}} ' . implode(', ', [

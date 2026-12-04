@@ -14,6 +14,7 @@ final class m180301_024840_crustwear_xxl extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upGear2(
@@ -26,6 +27,7 @@ final class m180301_024840_crustwear_xxl extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downGear2(

@@ -15,6 +15,7 @@ final class m230405_174400_user_badge3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upBossSalmonid();
@@ -264,6 +265,7 @@ final class m230405_174400_user_badge3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables($this->vacuumTables());
@@ -274,6 +276,7 @@ final class m230405_174400_user_badge3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

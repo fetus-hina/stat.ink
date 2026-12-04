@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170329_084919_splatoon_version2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('splatoon_version2', [
@@ -26,6 +27,7 @@ final class m170329_084919_splatoon_version2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('splatoon_version2');

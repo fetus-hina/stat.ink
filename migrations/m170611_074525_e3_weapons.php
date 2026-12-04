@@ -14,6 +14,7 @@ use yii\helpers\ArrayHelper;
 
 final class m170611_074525_e3_weapons extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->registerWeapons(
@@ -23,6 +24,7 @@ final class m170611_074525_e3_weapons extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->unregisterWeapons();

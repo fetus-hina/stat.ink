@@ -14,6 +14,7 @@ final class m180301_103246_quadhopper_black extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -25,6 +26,7 @@ final class m180301_103246_quadhopper_black extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('quadhopper_black');

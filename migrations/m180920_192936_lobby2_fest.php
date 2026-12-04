@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m180920_192936_lobby2_fest extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('lobby2', [
@@ -19,6 +20,7 @@ final class m180920_192936_lobby2_fest extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('lobby2', ['key' => 'fest_normal']);

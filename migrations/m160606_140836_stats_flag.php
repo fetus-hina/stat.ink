@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160606_140836_stats_flag extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [
@@ -19,6 +20,7 @@ final class m160606_140836_stats_flag extends Migration
         $this->execute('UPDATE {{battle}} SET [[use_for_entire]] = TRUE WHERE [[is_automated]] = TRUE');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[use_for_entire]]');

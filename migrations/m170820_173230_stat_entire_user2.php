@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170820_173230_stat_entire_user2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('stat_entire_user2', [
@@ -20,6 +21,7 @@ final class m170820_173230_stat_entire_user2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_entire_user2');

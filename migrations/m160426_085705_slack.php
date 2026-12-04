@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160426_085705_slack extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('slack', [
@@ -29,6 +30,7 @@ final class m160426_085705_slack extends Migration
         $this->addForeignKey('fk_slack_2', 'slack', 'language_id', 'language', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('slack');

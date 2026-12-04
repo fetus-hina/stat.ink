@@ -16,6 +16,7 @@ final class m220313_011825_death_reason_rolonium extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function up()
     {
         if (parent::up() === false) {
@@ -30,6 +31,7 @@ final class m220313_011825_death_reason_rolonium extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->getConnection();
@@ -41,6 +43,7 @@ final class m220313_011825_death_reason_rolonium extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $db = $this->getConnection();

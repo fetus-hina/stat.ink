@@ -19,6 +19,7 @@ final class m221004_112533_salmon_weapon3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon_random3}}', [
@@ -104,6 +105,7 @@ final class m221004_112533_salmon_weapon3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -115,6 +117,7 @@ final class m221004_112533_salmon_weapon3 extends Migration
         return true;
     }
 
+    #[Override]
     public function vacuumTables(): array
     {
         return [

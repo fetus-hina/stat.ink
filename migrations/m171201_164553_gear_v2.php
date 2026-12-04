@@ -14,6 +14,7 @@ use yii\helpers\Json;
 
 final class m171201_164553_gear_v2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         if (!$data = $this->getData()) {
@@ -39,6 +40,7 @@ final class m171201_164553_gear_v2 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         if (!$data = $this->getData()) {

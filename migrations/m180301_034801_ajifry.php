@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m180301_034801_ajifry extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('map2', [
@@ -22,6 +23,7 @@ final class m180301_034801_ajifry extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => 'ajifry']);

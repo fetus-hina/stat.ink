@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170810_033541_agent_attribute_link extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->addColumn('agent_attribute', 'link_url', 'VARCHAR(256)');
@@ -26,6 +27,7 @@ final class m170810_033541_agent_attribute_link extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('agent_attribute', 'link_url');

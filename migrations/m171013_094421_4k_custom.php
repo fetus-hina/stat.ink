@@ -14,6 +14,7 @@ final class m171013_094421_4k_custom extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -38,6 +39,7 @@ final class m171013_094421_4k_custom extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('liter4k_custom');

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m190612_182430_weapon_tier2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->createTable('stat_weapon2_tier', [
@@ -35,6 +36,7 @@ final class m190612_182430_weapon_tier2 extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('stat_weapon2_tier');

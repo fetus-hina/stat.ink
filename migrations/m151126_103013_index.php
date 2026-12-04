@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151126_103013_index extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createIndex('ix_battle_1', 'battle', 'user_id');
@@ -19,6 +20,7 @@ final class m151126_103013_index extends Migration
         $this->createIndex('ix_battle_player_1', 'battle_player', 'battle_id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropIndex('ix_battle_1', 'battle');

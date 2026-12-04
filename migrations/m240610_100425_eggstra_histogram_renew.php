@@ -14,6 +14,7 @@ final class m240610_100425_eggstra_histogram_renew extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%stat_eggstra_work_distrib_user_abstract3}}', [
@@ -48,6 +49,7 @@ final class m240610_100425_eggstra_histogram_renew extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -61,6 +63,7 @@ final class m240610_100425_eggstra_histogram_renew extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

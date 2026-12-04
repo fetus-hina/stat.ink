@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m151203_080433_splapi_map extends Migration
 {
+    #[Override]
     public function up()
     {
         $map = []; // [ 'arowana' => 42, ... ]
@@ -49,6 +50,7 @@ final class m151203_080433_splapi_map extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('splapi_map');

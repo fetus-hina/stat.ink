@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m151010_131258_ikalog_workaround2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $lobbyStandard = Lobby::findOne(['key' => 'standard'])->id;
@@ -28,6 +29,7 @@ final class m151010_131258_ikalog_workaround2 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
     }

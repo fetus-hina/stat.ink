@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m180203_130822_cannon extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $type = (new Query())
@@ -29,6 +30,7 @@ final class m180203_130822_cannon extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2', ['key' => 'cannon']);

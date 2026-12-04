@@ -14,6 +14,7 @@ final class m170811_110211_weapon2_parashelter extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon('parashelter', 'Splat Brella', 'brella', 'sprinkler', 'amefurashi');
@@ -28,6 +29,7 @@ final class m170811_110211_weapon2_parashelter extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('heroshelter_replica');

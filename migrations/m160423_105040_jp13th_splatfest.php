@@ -13,6 +13,7 @@ use yii\db\Migration;
 
 final class m160423_105040_jp13th_splatfest extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('splatfest', [
@@ -36,6 +37,7 @@ final class m160423_105040_jp13th_splatfest extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $fest = Splatfest::find()

@@ -16,6 +16,7 @@ final class m221212_102155_stat_salmon3_tide_event extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%stat_salmon3_tide_event}}', [
@@ -86,6 +87,7 @@ final class m221212_102155_stat_salmon3_tide_event extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_salmon3_tide_event}}');
@@ -93,6 +95,7 @@ final class m221212_102155_stat_salmon3_tide_event extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -15,6 +15,7 @@ final class m230306_184001_fix_s3s_tatsu extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -57,6 +58,7 @@ final class m230306_184001_fix_s3s_tatsu extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         // can't reverted the changes

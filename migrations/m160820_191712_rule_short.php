@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160820_191712_rule_short extends Migration
 {
+    #[Override]
     public function up()
     {
         $data = [
@@ -27,6 +28,7 @@ final class m160820_191712_rule_short extends Migration
         $this->execute('ALTER TABLE {{rule}} ALTER COLUMN [[short_name]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{rule}} DROP COLUMN [[short_name]]');

@@ -14,6 +14,7 @@ final class m240208_113247_knockout3_histogram extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->execute(
@@ -62,6 +63,7 @@ final class m240208_113247_knockout3_histogram extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%knockout3_histogram}}');
@@ -77,6 +79,7 @@ final class m240208_113247_knockout3_histogram extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

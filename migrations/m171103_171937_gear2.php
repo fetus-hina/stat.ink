@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m171103_171937_gear2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $t = $this->getList('gear_type');
@@ -290,6 +291,7 @@ final class m171103_171937_gear2 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('gear2');

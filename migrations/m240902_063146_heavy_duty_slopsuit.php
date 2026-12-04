@@ -17,6 +17,7 @@ final class m240902_063146_heavy_duty_slopsuit extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%salmon_uniform3}}', [
@@ -39,6 +40,7 @@ final class m240902_063146_heavy_duty_slopsuit extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%salmon_uniform3}}', self::name2key3('Heavy-Duty Slopsuit'));
@@ -51,6 +53,7 @@ final class m240902_063146_heavy_duty_slopsuit extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

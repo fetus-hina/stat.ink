@@ -13,6 +13,7 @@ use yii\db\Migration;
 
 final class m160724_123800_lang_charset_data extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $langs = $this->getLanguages();
@@ -33,6 +34,7 @@ final class m160724_123800_lang_charset_data extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('language_charset');

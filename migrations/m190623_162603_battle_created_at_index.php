@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m190623_162603_battle_created_at_index extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->createIndex('battle_at', 'battle', 'at');
@@ -18,6 +19,7 @@ final class m190623_162603_battle_created_at_index extends Migration
         $this->createIndex('salmon2_created_at', 'salmon2', 'created_at');
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('battle_at', 'battle');

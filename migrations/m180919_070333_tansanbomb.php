@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m180919_070333_tansanbomb extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('subweapon2', [
@@ -19,6 +20,7 @@ final class m180919_070333_tansanbomb extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('subweapon2', ['key' => 'tansanbomb']);

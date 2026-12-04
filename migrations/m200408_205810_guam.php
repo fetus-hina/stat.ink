@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m200408_205810_guam extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $micronesia = (new Query())
@@ -61,6 +62,7 @@ final class m200408_205810_guam extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         // めんどくさいので down は未サポート

@@ -11,11 +11,13 @@ use app\components\db\Migration;
 
 final class m181025_141312_index extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createIndex('ix_salmon_player2_work_id', 'salmon_player2', 'work_id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropIndex('ix_salmon_player2_work_id', 'salmon_player2');

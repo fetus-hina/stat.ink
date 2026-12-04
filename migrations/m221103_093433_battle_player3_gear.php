@@ -15,6 +15,7 @@ final class m221103_093433_battle_player3_gear extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -37,6 +38,7 @@ final class m221103_093433_battle_player3_gear extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $db = $this->db;

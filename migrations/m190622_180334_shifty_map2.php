@@ -14,6 +14,7 @@ use yii\helpers\ArrayHelper;
 
 final class m190622_180334_shifty_map2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->createTable('shifty_map2', [
@@ -51,6 +52,7 @@ final class m190622_180334_shifty_map2 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('shifty_map2');

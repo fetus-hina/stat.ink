@@ -14,6 +14,7 @@ final class m220929_151400_area extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getData() as $key => $area) {
@@ -30,6 +31,7 @@ final class m220929_151400_area extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update(

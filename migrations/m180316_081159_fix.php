@@ -14,6 +14,7 @@ final class m180316_081159_fix extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -26,6 +27,7 @@ final class m180316_081159_fix extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

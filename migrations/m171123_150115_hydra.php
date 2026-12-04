@@ -14,6 +14,7 @@ final class m171123_150115_hydra extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m171123_150115_hydra extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('hydra');

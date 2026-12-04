@@ -13,6 +13,7 @@ use yii\db\Migration;
 
 final class m150929_064010_special extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('special', [
@@ -44,6 +45,7 @@ final class m150929_064010_special extends Migration
         $this->execute('ALTER TABLE {{weapon}} ALTER COLUMN [[special_id]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{weapon}} DROP COLUMN [[special_id]]');

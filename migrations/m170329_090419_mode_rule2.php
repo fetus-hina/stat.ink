@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m170329_090419_mode_rule2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('mode_rule2', [
@@ -28,6 +29,7 @@ final class m170329_090419_mode_rule2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('mode_rule2');

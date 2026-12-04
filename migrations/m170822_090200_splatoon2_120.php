@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170822_090200_splatoon2_120 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('splatoon_version2', ['tag', 'name', 'released_at'], [
@@ -18,6 +19,7 @@ final class m170822_090200_splatoon2_120 extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

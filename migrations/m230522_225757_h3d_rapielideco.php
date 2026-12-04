@@ -17,6 +17,7 @@ final class m230522_225757_h3d_rapielideco extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -51,6 +52,7 @@ final class m230522_225757_h3d_rapielideco extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('h3reelgun_d', salmon: false);
@@ -62,6 +64,7 @@ final class m230522_225757_h3d_rapielideco extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

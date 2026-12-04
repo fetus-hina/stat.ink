@@ -16,6 +16,7 @@ final class m230610_210943_index_salmon3_schedule_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -49,6 +50,7 @@ final class m230610_210943_index_salmon3_schedule_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('salmon3_user_id_schedule_id', '{{%salmon3}}');

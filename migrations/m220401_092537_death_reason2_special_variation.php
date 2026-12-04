@@ -23,6 +23,7 @@ final class m220401_092537_death_reason2_special_variation extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $typeIdSpecial = $this->findIdByKey('death_reason_type2', self::TYPE_KEY_SPECIAL);
@@ -48,6 +49,7 @@ final class m220401_092537_death_reason2_special_variation extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete(

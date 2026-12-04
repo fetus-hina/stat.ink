@@ -14,6 +14,7 @@ final class m231115_152134_drop_stat_x_power_distrib3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->dropTable('{{%stat_x_power_distrib3}}');
@@ -24,6 +25,7 @@ final class m231115_152134_drop_stat_x_power_distrib3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->createTable('{{%stat_x_power_distrib3}}', [

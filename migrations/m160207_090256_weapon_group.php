@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160207_090256_weapon_group extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{weapon}} ' . implode(', ', [
@@ -26,6 +27,7 @@ final class m160207_090256_weapon_group extends Migration
         $this->addForeignKey('fk_weapon_4', 'weapon', 'main_group_id', 'weapon', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{weapon}} DROP COLUMN [[canonical_id]], DROP COLUMN [[main_group_id]]');

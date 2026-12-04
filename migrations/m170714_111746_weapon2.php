@@ -13,12 +13,14 @@ use yii\db\Query;
 
 final class m170714_111746_weapon2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->upSpecial();
         $this->upSushikora();
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downSpecial();

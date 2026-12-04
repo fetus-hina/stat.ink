@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151130_110619_ikalog extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('ikalog_version', [
@@ -28,6 +29,7 @@ final class m151130_110619_ikalog extends Migration
         $this->addForeignKey('fk_winikalog_version_1', 'winikalog_version', 'revision_id', 'ikalog_version', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('winikalog_version');

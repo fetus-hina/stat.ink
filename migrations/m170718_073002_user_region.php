@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m170718_073002_user_region extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->addColumn(
@@ -28,6 +29,7 @@ final class m170718_073002_user_region extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('user', 'region_id');

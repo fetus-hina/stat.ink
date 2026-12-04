@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m170425_165119_user_lang extends Migration
 {
+    #[Override]
     public function up()
     {
         $langId = (new Query())
@@ -27,6 +28,7 @@ final class m170425_165119_user_lang extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{user}} ' . implode(', ', [

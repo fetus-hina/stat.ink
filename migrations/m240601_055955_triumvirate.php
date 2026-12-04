@@ -20,6 +20,7 @@ final class m240601_055955_triumvirate extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%salmon_king3}}', [
@@ -39,6 +40,7 @@ final class m240601_055955_triumvirate extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%salmon_king3}}', self::KEY);
@@ -51,6 +53,7 @@ final class m240601_055955_triumvirate extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

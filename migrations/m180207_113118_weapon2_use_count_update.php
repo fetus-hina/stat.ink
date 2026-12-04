@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m180207_113118_weapon2_use_count_update extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('TRUNCATE TABLE {{stat_weapon2_use_count}}');
@@ -29,6 +30,7 @@ final class m180207_113118_weapon2_use_count_update extends Migration
         ]));
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('TRUNCATE TABLE {{stat_weapon2_use_count}}');

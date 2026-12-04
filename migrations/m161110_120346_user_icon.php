@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m161110_120346_user_icon extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('user_icon', [
@@ -19,6 +20,7 @@ final class m161110_120346_user_icon extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('user_icon');

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m181126_131112_new_abilities extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{ability2}} ALTER COLUMN [[splatnet]] DROP NOT NULL');
@@ -20,6 +21,7 @@ final class m181126_131112_new_abilities extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->delete('ability2', ['key' => ['bomb_defense_up_dx', 'main_power_up']]);

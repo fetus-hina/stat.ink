@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160609_092951_ikalog_version_2016060801 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('ikalog_requirement', [
@@ -19,6 +20,7 @@ final class m160609_092951_ikalog_version_2016060801 extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('ikalog_requirement', ['from' => '2016-06-09 00:55:08+09:00']);

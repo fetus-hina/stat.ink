@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160523_132159_battle_combo extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [
@@ -19,6 +20,7 @@ final class m160523_132159_battle_combo extends Migration
         ]));
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [

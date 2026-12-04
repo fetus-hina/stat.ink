@@ -15,6 +15,7 @@ final class m220829_090529_battle3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         foreach ($this->tableData() as $tableName => $data) {
@@ -42,6 +43,7 @@ final class m220829_090529_battle3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables(

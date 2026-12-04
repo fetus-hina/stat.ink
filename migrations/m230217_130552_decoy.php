@@ -14,6 +14,7 @@ final class m230217_130552_decoy extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%special3}}', [
@@ -33,6 +34,7 @@ final class m230217_130552_decoy extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%special3}}', 'decoy');
@@ -45,6 +47,7 @@ final class m230217_130552_decoy extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

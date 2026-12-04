@@ -14,6 +14,7 @@ final class m230718_061719_bigrun_stage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -40,6 +41,7 @@ final class m230718_061719_bigrun_stage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%map3}}', 'bigrun');
@@ -50,6 +52,7 @@ final class m230718_061719_bigrun_stage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

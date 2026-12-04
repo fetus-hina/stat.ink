@@ -18,6 +18,7 @@ final class m230727_102117_event_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         return $this->upTables() && $this->initWeaponStats() && $this->initSpecialStats();
@@ -159,6 +160,7 @@ final class m230727_102117_event_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -172,6 +174,7 @@ final class m230727_102117_event_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m170709_184454_mode2_fest extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('mode2', [
@@ -32,6 +33,7 @@ final class m170709_184454_mode2_fest extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $modeId = (new Query())

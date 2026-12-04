@@ -14,6 +14,7 @@ final class m221130_094314_guessed_weapon_ids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('{{%weapon3_alias}}', ['weapon_id', 'key'], [
@@ -28,6 +29,7 @@ final class m221130_094314_guessed_weapon_ids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%weapon3_alias}}', ['key' => ['100', '1040', '2070']]);
@@ -35,6 +37,7 @@ final class m221130_094314_guessed_weapon_ids extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

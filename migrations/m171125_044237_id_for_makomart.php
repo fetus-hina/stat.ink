@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m171125_044237_id_for_makomart extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -20,6 +21,7 @@ final class m171125_044237_id_for_makomart extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

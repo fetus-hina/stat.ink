@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170402_090433_map2_combu extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('map2', [
@@ -22,6 +23,7 @@ final class m170402_090433_map2_combu extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => 'combu']);

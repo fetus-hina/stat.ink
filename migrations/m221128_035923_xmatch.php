@@ -14,6 +14,7 @@ final class m221128_035923_xmatch extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%lobby_group3}}', [
@@ -41,6 +42,7 @@ final class m221128_035923_xmatch extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%lobby3}}', ['key' => 'xmatch']);
@@ -51,6 +53,7 @@ final class m221128_035923_xmatch extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

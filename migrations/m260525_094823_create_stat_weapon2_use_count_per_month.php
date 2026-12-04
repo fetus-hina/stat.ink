@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m260525_094823_create_stat_weapon2_use_count_per_month extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%stat_weapon2_use_count_per_month}}', [
@@ -105,11 +106,13 @@ final class m260525_094823_create_stat_weapon2_use_count_per_month extends Migra
         ]));
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_weapon2_use_count_per_month}}');
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

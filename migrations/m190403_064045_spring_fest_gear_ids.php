@@ -12,6 +12,7 @@ use yii\db\Expression;
 
 final class m190403_064045_spring_fest_gear_ids extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $data = $this->getData();
@@ -33,6 +34,7 @@ final class m190403_064045_spring_fest_gear_ids extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

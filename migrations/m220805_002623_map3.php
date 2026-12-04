@@ -21,6 +21,7 @@ final class m220805_002623_map3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%map3}}', [
@@ -75,6 +76,7 @@ final class m220805_002623_map3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([

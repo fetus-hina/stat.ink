@@ -12,6 +12,7 @@ use yii\db\Expression;
 
 final class m171104_130148_ability2_splatnet extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->addColumn('ability2', 'splatnet', 'INTEGER UNIQUE NULL');
@@ -21,6 +22,7 @@ final class m171104_130148_ability2_splatnet extends Migration
         $this->execute('ALTER TABLE {{ability2}} ALTER COLUMN [[splatnet]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('ability2', 'splatnet');

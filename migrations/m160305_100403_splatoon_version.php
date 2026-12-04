@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160305_100403_splatoon_version extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('splatoon_version', [
@@ -26,6 +27,7 @@ final class m160305_100403_splatoon_version extends Migration
         ]));
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[version_id]]');

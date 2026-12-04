@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m150923_122013_map extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('map', [
@@ -34,6 +35,7 @@ final class m150923_122013_map extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('map');

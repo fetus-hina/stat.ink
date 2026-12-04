@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m181006_113209_salmon_weapons extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getData() as $k => $v) {
@@ -22,6 +23,7 @@ final class m181006_113209_salmon_weapons extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

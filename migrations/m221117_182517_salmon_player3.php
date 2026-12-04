@@ -14,6 +14,7 @@ final class m221117_182517_salmon_player3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon_player3}}', [
@@ -50,6 +51,7 @@ final class m221117_182517_salmon_player3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([

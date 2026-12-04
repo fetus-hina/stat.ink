@@ -14,6 +14,7 @@ final class m231130_112736_fix_special3_order extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->update('{{%special3}}', ['rank' => 265], ['key' => 'ultra_chakuchi']);
@@ -24,6 +25,7 @@ final class m231130_112736_fix_special3_order extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update('{{%special3}}', ['rank' => 280], ['key' => 'ultra_chakuchi']);
@@ -34,6 +36,7 @@ final class m231130_112736_fix_special3_order extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

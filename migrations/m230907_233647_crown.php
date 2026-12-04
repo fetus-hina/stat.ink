@@ -14,6 +14,7 @@ final class m230907_233647_crown extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%crown3}}', [
@@ -46,6 +47,7 @@ final class m230907_233647_crown extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $tables = [
@@ -66,6 +68,7 @@ final class m230907_233647_crown extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

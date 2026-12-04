@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170329_092025_bonus2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('turfwar_win_bonus2', [
@@ -24,6 +25,7 @@ final class m170329_092025_bonus2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('turfwar_win_bonus2');

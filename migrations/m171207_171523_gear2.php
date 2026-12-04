@@ -12,6 +12,7 @@ use yii\db\Expression;
 
 final class m171207_171523_gear2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $data = $this->getUpdateData();
@@ -40,6 +41,7 @@ final class m171207_171523_gear2 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

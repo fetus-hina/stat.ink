@@ -13,6 +13,7 @@ use app\models\Language;
 
 final class m170916_153557_i18n_de extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('language', ['lang', 'name', 'name_en'], [
@@ -31,6 +32,7 @@ final class m170916_153557_i18n_de extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $deDe = Language::findOne(['name' => 'de-DE'])->id;

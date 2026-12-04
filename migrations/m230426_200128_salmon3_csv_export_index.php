@@ -14,6 +14,7 @@ final class m230426_200128_salmon3_csv_export_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->execute(
@@ -46,6 +47,7 @@ final class m230426_200128_salmon3_csv_export_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('{{%salmon3_csv_export_index}}', '{{%salmon3}}');
@@ -56,6 +58,7 @@ final class m230426_200128_salmon3_csv_export_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return ['{{%salmon3}}'];

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170329_125104_rank_group2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('rank_group2', [
@@ -27,6 +28,7 @@ final class m170329_125104_rank_group2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('rank_group2');

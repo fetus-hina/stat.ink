@@ -13,6 +13,7 @@ use yii\db\Migration;
 
 final class m160417_103225_weapon_attack_hydra extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $version = SplatoonVersion::findOne(['tag' => '2.7.0'])->id;
@@ -24,6 +25,7 @@ final class m160417_103225_weapon_attack_hydra extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $version = SplatoonVersion::findOne(['tag' => '2.7.0'])->id;

@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m150923_120331_rule extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('game_mode', [
@@ -42,6 +43,7 @@ final class m150923_120331_rule extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('rule');

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m171103_185043_gear2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getData() as $d) {
@@ -18,6 +19,7 @@ final class m171103_185043_gear2 extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->getData() as $d) {

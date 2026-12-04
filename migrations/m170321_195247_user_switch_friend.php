@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m170321_195247_user_switch_friend extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{user}} ' . implode(', ', [
@@ -18,6 +19,7 @@ final class m170321_195247_user_switch_friend extends Migration
         ]));
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{user}} ' . implode(', ', [

@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m191216_111834_update_disconnect extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $select = (new Query())
@@ -25,6 +26,7 @@ final class m191216_111834_update_disconnect extends Migration
         $this->update('battle2', ['has_disconnect' => true], ['id' => $select]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('battle2', ['has_disconnect' => false]);

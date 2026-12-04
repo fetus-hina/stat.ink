@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m161030_130822_blackout extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute(
@@ -35,6 +36,7 @@ final class m161030_130822_blackout extends Migration
         $this->execute('ALTER TABLE {{user}} DROP COLUMN [[is_black_out_others]]');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{user}} ADD COLUMN [[is_black_out_others]] BOOLEAN NOT NULL DEFAULT FALSE');

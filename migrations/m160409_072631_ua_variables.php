@@ -11,11 +11,13 @@ use yii\db\Migration;
 
 final class m160409_072631_ua_variables extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ADD COLUMN [[ua_variables]] jsonb');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[ua_variables]]');

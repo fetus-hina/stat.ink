@@ -14,6 +14,7 @@ final class m220920_132046_battle3_ua_variable extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%agent_variable3}}', [
@@ -35,6 +36,7 @@ final class m220920_132046_battle3_ua_variable extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%battle_agent_variable3}}');

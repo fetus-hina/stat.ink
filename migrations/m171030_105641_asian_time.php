@@ -12,12 +12,14 @@ use yii\db\Query;
 
 final class m171030_105641_asian_time extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->upKorea();
         $this->upChina();
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downChina();

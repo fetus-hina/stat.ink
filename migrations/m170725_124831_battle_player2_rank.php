@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170725_124831_battle_player2_rank extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute(
@@ -19,6 +20,7 @@ final class m170725_124831_battle_player2_rank extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle_player2}} DROP COLUMN [[rank_id]]');

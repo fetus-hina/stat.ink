@@ -12,11 +12,13 @@ use yii\db\Expression;
 
 final class m200909_082721_shifty_names extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->updateName('');
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->updateName('Shifty: ');

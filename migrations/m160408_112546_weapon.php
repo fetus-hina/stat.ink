@@ -17,6 +17,7 @@ use yii\db\Migration;
 
 final class m160408_112546_weapon extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert(
@@ -46,6 +47,7 @@ final class m160408_112546_weapon extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason', ['key' => 'pablo_permanent']);

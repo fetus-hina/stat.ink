@@ -16,6 +16,7 @@ final class m200107_085417_weapon_main_power_up extends Migration
 {
     use AutoKey;
 
+    #[Override]
     public function up()
     {
         $status = parent::up();
@@ -25,6 +26,7 @@ final class m200107_085417_weapon_main_power_up extends Migration
         return $status;
     }
 
+    #[Override]
     public function safeUp()
     {
         $this->addColumns('weapon2', [
@@ -36,6 +38,7 @@ final class m200107_085417_weapon_main_power_up extends Migration
         $this->alterColumn('weapon2', 'main_power_up_id', $this->integer()->notNull());
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('weapon2', [

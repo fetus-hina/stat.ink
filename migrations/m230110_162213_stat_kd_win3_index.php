@@ -14,6 +14,7 @@ final class m230110_162213_stat_kd_win3_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createIndex(
@@ -28,6 +29,7 @@ final class m230110_162213_stat_kd_win3_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex(
@@ -38,6 +40,7 @@ final class m230110_162213_stat_kd_win3_index extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

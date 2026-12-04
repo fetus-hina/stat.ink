@@ -14,6 +14,7 @@ final class m220928_080506_s3_1_1_2 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%splatoon_version3}}', [
@@ -29,6 +30,7 @@ final class m220928_080506_s3_1_1_2 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%splatoon_version3}}', [

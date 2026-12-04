@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160704_123222_stat_weapon_vs_weapon extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute(sprintf(
@@ -29,6 +30,7 @@ final class m160704_123222_stat_weapon_vs_weapon extends Migration
         ));
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon_vs_weapon');

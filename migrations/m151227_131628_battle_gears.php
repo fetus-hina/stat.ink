@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151227_131628_battle_gears extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [
@@ -23,6 +24,7 @@ final class m151227_131628_battle_gears extends Migration
         $this->addForeignKey('fk_battle_15', 'battle', 'shoes_id', 'gear_configuration', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [

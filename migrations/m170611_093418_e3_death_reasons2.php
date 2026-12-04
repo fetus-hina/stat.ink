@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m170611_093418_e3_death_reasons2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->registerWeapons();
@@ -19,6 +20,7 @@ final class m170611_093418_e3_death_reasons2 extends Migration
         $this->registerSpecials();
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->unregisterSpecials();

@@ -14,6 +14,7 @@ final class m230711_190248_xgroup_sblast extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->updateGroup('D+');
@@ -24,6 +25,7 @@ final class m230711_190248_xgroup_sblast extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->updateGroup('D-');
@@ -34,6 +36,7 @@ final class m230711_190248_xgroup_sblast extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

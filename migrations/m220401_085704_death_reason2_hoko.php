@@ -21,6 +21,7 @@ final class m220401_085704_death_reason2_hoko extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('death_reason_type2', [
@@ -42,6 +43,7 @@ final class m220401_085704_death_reason2_hoko extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $typeHoko = $this->getHokoTypeId();

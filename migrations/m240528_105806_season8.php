@@ -22,6 +22,7 @@ final class m240528_105806_season8 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -47,6 +48,7 @@ final class m240528_105806_season8 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%season3}}', ['key' => self::KEY]);
@@ -57,6 +59,7 @@ final class m240528_105806_season8 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

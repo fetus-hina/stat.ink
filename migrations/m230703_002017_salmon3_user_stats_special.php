@@ -18,6 +18,7 @@ final class m230703_002017_salmon3_user_stats_special extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon3_user_stats_special}}', array_merge(
@@ -111,6 +112,7 @@ final class m230703_002017_salmon3_user_stats_special extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -123,6 +125,7 @@ final class m230703_002017_salmon3_user_stats_special extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

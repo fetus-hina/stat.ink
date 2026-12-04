@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160724_120229_charset extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('charset', [
@@ -26,6 +27,7 @@ final class m160724_120229_charset extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('charset');

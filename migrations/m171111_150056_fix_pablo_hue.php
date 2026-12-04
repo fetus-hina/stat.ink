@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m171111_150056_fix_pablo_hue extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -25,6 +26,7 @@ final class m171111_150056_fix_pablo_hue extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160117_123500_weapon_kd extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('stat_weapon_kill_death', [
@@ -31,6 +32,7 @@ final class m160117_123500_weapon_kd extends Migration
         $this->addForeignKey('fk_stat_weapon_kill_death_2', 'stat_weapon_kill_death', 'rule_id', 'rule', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon_kill_death');

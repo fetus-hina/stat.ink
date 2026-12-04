@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160201_113528_blog_entry extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('blog_entry', [
@@ -22,6 +23,7 @@ final class m160201_113528_blog_entry extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('blog_entry');

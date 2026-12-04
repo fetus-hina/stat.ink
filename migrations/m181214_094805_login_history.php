@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m181214_094805_login_history extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('login_method', [
@@ -41,6 +42,7 @@ final class m181214_094805_login_history extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTables([

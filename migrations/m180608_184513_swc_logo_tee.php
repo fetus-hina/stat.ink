@@ -14,6 +14,7 @@ final class m180608_184513_swc_logo_tee extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upGear2(
@@ -26,6 +27,7 @@ final class m180608_184513_swc_logo_tee extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downGear2(

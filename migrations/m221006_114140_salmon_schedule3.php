@@ -16,6 +16,7 @@ final class m221006_114140_salmon_schedule3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -63,6 +64,7 @@ final class m221006_114140_salmon_schedule3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([

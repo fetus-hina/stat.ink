@@ -14,6 +14,7 @@ final class m240610_022108_salmon_weapon3_sort extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         // fix data
@@ -49,6 +50,7 @@ final class m240610_022108_salmon_weapon3_sort extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%salmon_weapon3}}', 'rank');
@@ -63,6 +65,7 @@ final class m240610_022108_salmon_weapon3_sort extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

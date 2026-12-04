@@ -14,6 +14,7 @@ final class m240519_102931_privacy_dont_show_top extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -28,6 +29,7 @@ final class m240519_102931_privacy_dont_show_top extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{user}}', 'hide_data_on_toppage');
@@ -38,6 +40,7 @@ final class m240519_102931_privacy_dont_show_top extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170810_035817_add_ua_attrs extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('agent_attribute', ['name', 'is_automated', 'link_url'], [
@@ -23,6 +24,7 @@ final class m170810_035817_add_ua_attrs extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('agent_attribute', [

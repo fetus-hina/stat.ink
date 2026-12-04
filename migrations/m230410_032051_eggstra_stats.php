@@ -17,6 +17,7 @@ final class m230410_032051_eggstra_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%user_stat_eggstra_work3}}', [
@@ -174,6 +175,7 @@ final class m230410_032051_eggstra_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -189,6 +191,7 @@ final class m230410_032051_eggstra_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

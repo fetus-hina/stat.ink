@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m181109_112822_salmon_fail_badge extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->addColumns('salmon_fail_reason2', [
@@ -20,6 +21,7 @@ final class m181109_112822_salmon_fail_badge extends Migration
         return $this->db->transaction(fn (): bool => $this->safeUp());
     }
 
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -35,6 +37,7 @@ final class m181109_112822_salmon_fail_badge extends Migration
         return true;
     }
 
+    #[Override]
     public function down()
     {
         $status = $this->db->transaction(fn (): bool => $this->safeDown());
@@ -47,6 +50,7 @@ final class m181109_112822_salmon_fail_badge extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

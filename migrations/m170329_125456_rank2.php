@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m170329_125456_rank2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('rank2', [
@@ -45,6 +46,7 @@ final class m170329_125456_rank2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('rank2');

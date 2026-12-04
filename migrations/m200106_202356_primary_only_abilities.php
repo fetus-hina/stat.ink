@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m200106_202356_primary_only_abilities extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->addColumns('ability2', [
@@ -38,6 +39,7 @@ final class m200106_202356_primary_only_abilities extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('ability2', ['primary_only']);

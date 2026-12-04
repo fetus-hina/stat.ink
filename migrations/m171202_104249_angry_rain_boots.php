@@ -14,6 +14,7 @@ final class m171202_104249_angry_rain_boots extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upGear2(
@@ -26,6 +27,7 @@ final class m171202_104249_angry_rain_boots extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downGear2(

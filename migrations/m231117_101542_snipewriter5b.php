@@ -17,6 +17,7 @@ final class m231117_101542_snipewriter5b extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -38,6 +39,7 @@ final class m231117_101542_snipewriter5b extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('rpen_5b', salmon: false);
@@ -48,6 +50,7 @@ final class m231117_101542_snipewriter5b extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

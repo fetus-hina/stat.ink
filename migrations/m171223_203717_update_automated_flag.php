@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m171223_203717_update_automated_flag extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $sql = implode(' ', [
@@ -37,6 +38,7 @@ final class m171223_203717_update_automated_flag extends Migration
         $this->execute($sql);
     }
 
+    #[Override]
     public function safeDown()
     {
     }

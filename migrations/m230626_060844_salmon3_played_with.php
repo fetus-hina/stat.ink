@@ -17,6 +17,7 @@ final class m230626_060844_salmon3_played_with extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon3_user_stats_played_with}}', [
@@ -174,6 +175,7 @@ final class m230626_060844_salmon3_played_with extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -186,6 +188,7 @@ final class m230626_060844_salmon3_played_with extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

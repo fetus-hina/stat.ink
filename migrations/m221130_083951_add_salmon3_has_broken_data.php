@@ -14,6 +14,7 @@ final class m221130_083951_add_salmon3_has_broken_data extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumns('{{%salmon3}}', [
@@ -26,6 +27,7 @@ final class m221130_083951_add_salmon3_has_broken_data extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%salmon3}}', 'has_broken_data');
@@ -33,6 +35,7 @@ final class m221130_083951_add_salmon3_has_broken_data extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

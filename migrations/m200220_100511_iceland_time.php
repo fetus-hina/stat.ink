@@ -15,6 +15,7 @@ final class m200220_100511_iceland_time extends Migration
     private const string ICELAND_TLD = 'is';
     private const string ICELAND_TZ = 'Atlantic/Reykjavik';
 
+    #[Override]
     public function safeUp()
     {
         $uktz = $this->getUKTimeZone();
@@ -35,6 +36,7 @@ final class m200220_100511_iceland_time extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $country = $this->getIcelandID();

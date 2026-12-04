@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m170924_143044_type_reelgun extends Migration
 {
+    #[Override]
     public function up()
     {
         $list = [
@@ -56,6 +57,7 @@ final class m170924_143044_type_reelgun extends Migration
         $this->createIndex('ix_weapon_type2_1', 'weapon_type2', ['category_id', 'rank'], true);
     }
 
+    #[Override]
     public function down()
     {
         $this->update(

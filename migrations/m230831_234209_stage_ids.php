@@ -14,6 +14,7 @@ final class m230831_234209_stage_ids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('{{%map3_alias}}', ['map_id', 'key'], [
@@ -40,6 +41,7 @@ final class m230831_234209_stage_ids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%salmon_map3_alias}}', ['key' => '4']);
@@ -51,6 +53,7 @@ final class m230831_234209_stage_ids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

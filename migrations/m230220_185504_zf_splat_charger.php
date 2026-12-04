@@ -17,6 +17,7 @@ final class m230220_185504_zf_splat_charger extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -53,6 +54,7 @@ final class m230220_185504_zf_splat_charger extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('splatcharger_collabo', salmon: false);
@@ -61,6 +63,7 @@ final class m230220_185504_zf_splat_charger extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

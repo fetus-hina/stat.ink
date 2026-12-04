@@ -14,6 +14,7 @@ final class m181101_073835_splatoon2_v4_2 extends Migration
 {
     use VersionMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upVersion2('4.2', '4.2.x', '4.2.0', '4.2.0', new DateTimeImmutable('2018-11-07T11:00:00+09:00'));
@@ -27,6 +28,7 @@ final class m181101_073835_splatoon2_v4_2 extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('subweapon2', ['key' => 'torpedo']);

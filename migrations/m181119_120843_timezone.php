@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m181119_120843_timezone extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach ($this->namesTable() as $ident => $upd) {
@@ -35,6 +36,7 @@ final class m181119_120843_timezone extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete(

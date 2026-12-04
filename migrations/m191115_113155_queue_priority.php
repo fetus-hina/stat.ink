@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m191115_113155_queue_priority extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         if (!$this->hasQueueTable()) {
@@ -36,6 +37,7 @@ final class m191115_113155_queue_priority extends Migration
         $this->execute($sql);
     }
 
+    #[Override]
     public function safeDown()
     {
         if (!$this->hasQueueTable()) {

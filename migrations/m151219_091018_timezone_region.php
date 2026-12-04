@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m151219_091018_timezone_region extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{timezone}} ADD COLUMN [[region_id]] INTEGER');
@@ -56,6 +57,7 @@ final class m151219_091018_timezone_region extends Migration
         $this->execute('ALTER TABLE {{timezone}} ALTER COLUMN [[region_id]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{timezone}} DROP COLUMN [[region_id]]');

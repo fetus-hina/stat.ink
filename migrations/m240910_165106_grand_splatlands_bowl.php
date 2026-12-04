@@ -14,6 +14,7 @@ final class m240910_165106_grand_splatlands_bowl extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%map3}}', [
@@ -35,6 +36,7 @@ final class m240910_165106_grand_splatlands_bowl extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%map3}}', 'grand_arena');
@@ -48,6 +50,7 @@ final class m240910_165106_grand_splatlands_bowl extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

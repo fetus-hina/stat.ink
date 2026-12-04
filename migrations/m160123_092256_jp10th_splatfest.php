@@ -13,6 +13,7 @@ use yii\db\Migration;
 
 final class m160123_092256_jp10th_splatfest extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $festId = Splatfest::findOne([
@@ -24,6 +25,7 @@ final class m160123_092256_jp10th_splatfest extends Migration
         $this->update('splatfest_team', ['color_hue' => 22], ['fest_id' => $festId, 'team_id' => 2]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $festId = Splatfest::findOne([

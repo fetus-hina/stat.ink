@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151004_101338_australia extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('timezone', ['identifier', 'name', 'order'], [
@@ -22,6 +23,7 @@ final class m151004_101338_australia extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('timezone', 'name LIKE :like', [':like' => 'Australia%']);

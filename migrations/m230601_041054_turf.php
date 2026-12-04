@@ -16,6 +16,7 @@ final class m230601_041054_turf extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -51,6 +52,7 @@ final class m230601_041054_turf extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -101,6 +103,7 @@ final class m230601_041054_turf extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

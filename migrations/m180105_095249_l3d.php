@@ -14,6 +14,7 @@ final class m180105_095249_l3d extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m180105_095249_l3d extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('l3reelgun_d');

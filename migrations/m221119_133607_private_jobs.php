@@ -14,6 +14,7 @@ final class m221119_133607_private_jobs extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -29,6 +30,7 @@ final class m221119_133607_private_jobs extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%salmon3}}', 'is_private');

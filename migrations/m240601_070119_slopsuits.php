@@ -17,6 +17,7 @@ final class m240601_070119_slopsuits extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getData() as [$name, $splatnet, $rank]) {
@@ -40,6 +41,7 @@ final class m240601_070119_slopsuits extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         foreach ($this->getData() as [$name]) {
@@ -55,6 +57,7 @@ final class m240601_070119_slopsuits extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

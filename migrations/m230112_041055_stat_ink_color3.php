@@ -16,6 +16,7 @@ final class m230112_041055_stat_ink_color3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -77,6 +78,7 @@ final class m230112_041055_stat_ink_color3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_ink_color3}}');
@@ -84,6 +86,7 @@ final class m230112_041055_stat_ink_color3 extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

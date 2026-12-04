@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m180403_130748_salmon_schedule extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('salmon_schedule2', [
@@ -29,6 +30,7 @@ final class m180403_130748_salmon_schedule extends Migration
         $this->createIndex('ix_weapon2_splatnet', 'weapon2', 'splatnet', true);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropIndex('ix_weapon2_splatnet', 'weapon2');

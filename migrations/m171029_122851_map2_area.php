@@ -14,11 +14,13 @@ final class m171029_122851_map2_area extends Migration
 {
     use StageMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->setArea($this->getList());
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m181115_115058_reindex_battle_userid extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->dropIndex('ix_battle_1', 'battle');
@@ -18,6 +19,7 @@ final class m181115_115058_reindex_battle_userid extends Migration
         $this->execute('VACUUM ANALYZE {{battle}}');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropIndex('ix_battle_1', 'battle');

@@ -14,6 +14,7 @@ final class m220912_001343_battle_player3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%battle_player3}}', [
@@ -42,6 +43,7 @@ final class m220912_001343_battle_player3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%battle_player3}}');

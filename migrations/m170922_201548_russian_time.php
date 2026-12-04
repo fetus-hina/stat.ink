@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m170922_201548_russian_time extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('country', ['key' => 'ru', 'name' => 'Russia']);
@@ -67,6 +68,7 @@ final class m170922_201548_russian_time extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $russia = $this->getRussiaId();

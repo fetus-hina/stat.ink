@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m200408_114358_polynesia extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->alterColumn('timezone', 'name', $this->string(64)->notNull());
@@ -44,6 +45,7 @@ final class m200408_114358_polynesia extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $data = $this->getData();

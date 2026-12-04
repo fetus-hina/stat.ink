@@ -14,6 +14,7 @@ final class m230601_080311_lobby_event extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%lobby_group3}}', [
@@ -36,6 +37,7 @@ final class m230601_080311_lobby_event extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%lobby3}}', ['key' => 'event']);
@@ -47,6 +49,7 @@ final class m230601_080311_lobby_event extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

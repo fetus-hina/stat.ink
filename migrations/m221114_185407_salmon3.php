@@ -14,6 +14,7 @@ final class m221114_185407_salmon3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon3}}', [
@@ -92,6 +93,7 @@ final class m221114_185407_salmon3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables(['{{%salmon_agent_variable}}', '{{%salmon3}}']);

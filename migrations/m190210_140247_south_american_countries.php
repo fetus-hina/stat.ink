@@ -12,12 +12,14 @@ use yii\db\Query;
 
 final class m190210_140247_south_american_countries extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         return $this->upCountries() &&
             $this->upTimezones();
     }
 
+    #[Override]
     public function safeDown()
     {
         return $this->downTimezones() &&

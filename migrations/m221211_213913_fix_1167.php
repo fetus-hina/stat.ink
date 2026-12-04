@@ -20,6 +20,7 @@ final class m221211_213913_fix_1167 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -64,11 +65,13 @@ final class m221211_213913_fix_1167 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

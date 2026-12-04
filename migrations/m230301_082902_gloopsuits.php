@@ -17,6 +17,7 @@ final class m230301_082902_gloopsuits extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $data = $this->getData();
@@ -41,6 +42,7 @@ final class m230301_082902_gloopsuits extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%salmon_uniform3}}', [
@@ -56,6 +58,7 @@ final class m230301_082902_gloopsuits extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

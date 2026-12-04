@@ -17,6 +17,7 @@ final class m230729_030108_event3_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%event3_stats_power}}', [
@@ -194,6 +195,7 @@ final class m230729_030108_event3_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -207,6 +209,7 @@ final class m230729_030108_event3_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

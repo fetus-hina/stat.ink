@@ -12,11 +12,13 @@ use yii\db\Query;
 
 final class m200504_005145_fix_australian_dst extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         return $this->swapTimezones();
     }
 
+    #[Override]
     public function safeDown()
     {
         return $this->swapTimezones();

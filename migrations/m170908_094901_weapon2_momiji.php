@@ -14,11 +14,13 @@ final class m170908_094901_weapon2_momiji extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon('momiji', 'Custom Splattershot Jr.', 'shooter', 'robotbomb', 'amefurashi');
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('momiji');

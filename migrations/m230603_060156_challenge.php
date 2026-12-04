@@ -14,6 +14,7 @@ final class m230603_060156_challenge extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumns('{{%battle3}}', [
@@ -27,6 +28,7 @@ final class m230603_060156_challenge extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('{{%battle3}}', [
@@ -40,6 +42,7 @@ final class m230603_060156_challenge extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

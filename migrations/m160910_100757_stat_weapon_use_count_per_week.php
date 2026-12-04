@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160910_100757_stat_weapon_use_count_per_week extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('CREATE TABLE {{stat_weapon_use_count_per_week}} (' . implode(', ', [
@@ -24,6 +25,7 @@ final class m160910_100757_stat_weapon_use_count_per_week extends Migration
         ]) . ')');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon_use_count_per_week');

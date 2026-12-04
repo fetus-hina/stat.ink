@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m190209_180024_utc_offset_timezones extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $dummyRegionId = $this->queryId('region', ['key' => 'eu']);
@@ -40,6 +41,7 @@ final class m190209_180024_utc_offset_timezones extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('timezone', "identifier LIKE 'Etc/GMT%'");
