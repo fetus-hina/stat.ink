@@ -244,8 +244,9 @@ final class BattleAction extends BaseAction
             $this->logError([
                 'system' => [ $e->getMessage() ],
             ]);
+            // The message can hold the SQL and the values of a database error; it is kept in the log only
             return $this->formatError([
-                'system' => [ $e->getMessage() ],
+                'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle']) ],
             ], 500);
         }
         unset($userLock);
