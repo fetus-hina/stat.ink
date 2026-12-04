@@ -39,7 +39,7 @@ final class SecretController extends Controller
         $key = substr(strtr(base64_encode($binary), '+/=', '_-.'), 0, $length);
         file_put_contents(
             __DIR__ . '/../config/cookie-secret.php',
-            sprintf("<?php\nreturn '%s';\n", $key),
+            sprintf("<?php\n\ndeclare(strict_types=1);\n\nreturn '%s';\n", $key),
         );
         $this->stdout("Done.\n", Console::FG_GREEN);
     }
@@ -53,7 +53,7 @@ final class SecretController extends Controller
         $key = substr(strtr(base64_encode($binary), '+/=', '_-.'), 0, $length);
         file_put_contents(
             __DIR__ . '/../config/authkey-secret.php',
-            sprintf("<?php\nreturn '%s';\n", $key),
+            sprintf("<?php\n\ndeclare(strict_types=1);\n\nreturn '%s';\n", $key),
         );
         $this->stdout("Done.\n", Console::FG_GREEN);
     }
@@ -120,7 +120,7 @@ final class SecretController extends Controller
             'schemaCache' => 'schemaCache',
         ];
 
-        $file = "<?php\n";
+        $file = "<?php\n\ndeclare(strict_types=1);\n\n";
         $file .= "return [\n";
         foreach ($options as $k => $v) {
             if (is_bool($v)) {
