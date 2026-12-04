@@ -89,10 +89,10 @@ final class CreateAction extends BaseAction
             $transaction->rollback();
             $this->logError([
                 'system' => [ $e->getMessage() ],
+                'stackTrace' => $e->getTraceAsString(),
             ]);
             return $this->formatError([
                 'system' => [ $e->getMessage() ],
-                'stackTrace' => $e->getTraceAsString(),
             ], 500);
         }
         unset($userLock);
