@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\v1;
 
 use Override;
@@ -38,6 +40,7 @@ use function is_string;
 use function json_encode;
 use function sprintf;
 
+use const JSON_INVALID_UTF8_SUBSTITUTE;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
@@ -233,6 +236,7 @@ final class BattleAction extends BaseAction
         try {
             $battle = $this->saveData($form);
             if (!$battle instanceof Battle) {
+                $transaction->rollBack();
                 return $battle;
             }
             $transaction->commit();
@@ -240,9 +244,11 @@ final class BattleAction extends BaseAction
             $transaction->rollback();
             $this->logError([
                 'system' => [ $e->getMessage() ],
+                'stackTrace' => $e->getTraceAsString(),
             ]);
+            // The message can hold the SQL and the values of a database error; it is kept in the log only
             return $this->formatError([
-                'system' => [ $e->getMessage() ],
+                'system' => [ Yii::t('app-api', 'Could not save {0}', ['battle']) ],
             ], 500);
         }
         unset($userLock);
@@ -290,11 +296,11 @@ final class BattleAction extends BaseAction
                 if (!$agent->save()) {
                     $this->logError([
                         'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['agent']) ],
-                        'system_' => $battle->getErrors(),
+                        'system_' => $agent->getErrors(),
                     ]);
                     return $this->formatError([
                         'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['agent']) ],
-                        'system_' => $battle->getErrors(),
+                        'system_' => $agent->getErrors(),
                     ], 500);
                 }
             }
@@ -314,11 +320,11 @@ final class BattleAction extends BaseAction
             if (!$events->save()) {
                 $this->logError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_events']) ],
-                    'system_' => $battle->getErrors(),
+                    'system_' => $events->getErrors(),
                 ]);
                 return $this->formatError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_events']) ],
-                    'system_' => $battle->getErrors(),
+                    'system_' => $events->getErrors(),
                 ], 500);
             }
         }
@@ -622,7 +628,7 @@ final class BattleAction extends BaseAction
     {
         $output = json_encode(
             ['error' => $errors],
-            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE,
+            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE,
         );
         $text = sprintf(
             'API/Battle Error: RemoteAddr=[%s], Data=%s',

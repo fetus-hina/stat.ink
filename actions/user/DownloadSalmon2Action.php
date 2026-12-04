@@ -54,7 +54,7 @@ final class DownloadSalmon2Action extends ViewAction
         }
 
         $resp = Yii::$app->response;
-        $resp->setDownloadHeaders('salmon.csv', 'text/cvs; charset=UTF-8', false, null);
+        $resp->setDownloadHeaders('salmon.csv', 'text/csv; charset=UTF-8', false, null);
         $resp->format = 'csv';
         $query = $user->getSalmonResults()
             ->with([

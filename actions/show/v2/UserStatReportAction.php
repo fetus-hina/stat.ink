@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\show\v2;
 
 use DateInterval;
@@ -53,7 +55,6 @@ final class UserStatReportAction extends BaseAction
     #[Override]
     public function run(): string|Response
     {
-        $now = DateTimeHelper::requestTime();
         $request = Yii::$app->request;
 
         $form = Yii::createObject(Spl2YearMonthForm::class);
