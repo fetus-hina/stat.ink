@@ -296,6 +296,24 @@ final class Battle2FilterForm extends Model
     }
 
     /**
+     * Drops the values from the request that are not scalars, such as filter[rule][]=x: the filter
+     * reads every attribute as a string, so an array would fail it, even after a failed validation
+     *
+     * @param array<mixed> $values
+     */
+    #[Override]
+    public function setAttributes($values, $safeOnly = true): void
+    {
+        parent::setAttributes(
+            array_filter(
+                $values,
+                static fn (mixed $value): bool => $value === null || is_scalar($value),
+            ),
+            $safeOnly,
+        );
+    }
+
+    /**
      * @param array{modelClass: class-string<ActiveRecord>} $params
      */
     public function validateWeapon(string $attr, mixed $params): void

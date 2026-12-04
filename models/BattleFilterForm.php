@@ -19,6 +19,7 @@ use app\components\helpers\TypeHelper;
 use yii\base\Model;
 use yii\db\ActiveRecord;
 
+use function array_filter;
 use function array_map;
 use function array_merge;
 use function date;
@@ -213,6 +214,24 @@ final class BattleFilterForm extends Model
             }
         }
         return parent::load($data, $formName);
+    }
+
+    /**
+     * Drops the values from the request that are not scalars, such as filter[rule][]=x: the filter
+     * reads every attribute as a string, so an array would fail it, even after a failed validation
+     *
+     * @param array<mixed> $values
+     */
+    #[Override]
+    public function setAttributes($values, $safeOnly = true): void
+    {
+        parent::setAttributes(
+            array_filter(
+                $values,
+                static fn (mixed $value): bool => $value === null || is_scalar($value),
+            ),
+            $safeOnly,
+        );
     }
 
     public function validateGameMode(string $attr, mixed $params): void
