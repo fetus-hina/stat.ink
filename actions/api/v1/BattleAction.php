@@ -292,11 +292,11 @@ final class BattleAction extends BaseAction
                 if (!$agent->save()) {
                     $this->logError([
                         'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['agent']) ],
-                        'system_' => $battle->getErrors(),
+                        'system_' => $agent->getErrors(),
                     ]);
                     return $this->formatError([
                         'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['agent']) ],
-                        'system_' => $battle->getErrors(),
+                        'system_' => $agent->getErrors(),
                     ], 500);
                 }
             }
@@ -316,11 +316,11 @@ final class BattleAction extends BaseAction
             if (!$events->save()) {
                 $this->logError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_events']) ],
-                    'system_' => $battle->getErrors(),
+                    'system_' => $events->getErrors(),
                 ]);
                 return $this->formatError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_events']) ],
-                    'system_' => $battle->getErrors(),
+                    'system_' => $events->getErrors(),
                 ], 500);
             }
         }
