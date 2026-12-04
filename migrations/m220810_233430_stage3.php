@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\AutoKey;
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -79,7 +80,7 @@ final class m220810_233430_stage3 extends Migration
     }
 
     /**
-     * @return array<string, array{string, string, string[]|null}>
+     * @return array<string, array{0: string, 1: string, 2?: string[]}>
      */
     private function getData(): array
     {
@@ -101,8 +102,8 @@ final class m220810_233430_stage3 extends Migration
     {
         return ArrayHelper::map(
             (new Query())->select(['key', 'id'])->from('{{%map3}}')->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 }

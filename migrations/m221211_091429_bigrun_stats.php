@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m221211_091429_bigrun_stats extends Migration
@@ -28,7 +27,6 @@ final class m221211_091429_bigrun_stats extends Migration
         ]);
 
         $db = $this->db;
-        assert($db instanceof Connection);
         $this->execute(
             vsprintf('INSERT INTO %s ( %s ) %s', [
                 $db->quoteTableName('{{%user_stat_bigrun3}}'),

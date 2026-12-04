@@ -99,7 +99,7 @@ final class m230703_002017_salmon3_user_stats_special extends Migration
                     ', ',
                     array_map(
                         $db->quoteColumnName(...),
-                        array_keys($query->select),
+                        array_keys($query->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $query->createCommand($db)->rawSql,

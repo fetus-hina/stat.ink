@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m221203_133123_salmon3_index extends Migration
 {
@@ -19,7 +18,6 @@ final class m221203_133123_salmon3_index extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $boolCond = static fn (string $columnName, bool $value): string => vsprintf('%s = %s', [
             $db->quoteColumnName($columnName),

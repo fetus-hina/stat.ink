@@ -59,12 +59,10 @@ final class m220812_003551_subweapon3 extends Migration
     private function upData(): void
     {
         $data = $this->getData();
-        $this->batchInsert('{{%subweapon3}}', ['key', 'name'], array_values(
-            array_map(
-                static fn (string $key, string $name): array => [$key, $name],
-                array_keys($data),
-                array_values($data),
-            ),
+        $this->batchInsert('{{%subweapon3}}', ['key', 'name'], array_map(
+            static fn (string $key, string $name): array => [$key, $name],
+            array_keys($data),
+            array_values($data),
         ));
 
         $this->batchInsert('{{%subweapon3_alias}}', ['subweapon_id', 'key'], array_values(

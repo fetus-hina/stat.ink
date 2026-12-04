@@ -48,8 +48,8 @@ final class m200107_074759_main_power_up extends Migration
         return array_map(
             static function (string $name): array {
                 $name4key = $name;
-                $name4key = preg_replace('/^Increases?\b/i', ' ', $name4key);
-                $name4key = preg_replace('/\bbrella\b/i', ' ', $name4key);
+                $name4key = preg_replace('/^Increases?\b/i', ' ', $name4key) ?? throw new RuntimeException(preg_last_error_msg());
+                $name4key = preg_replace('/\bbrella\b/i', ' ', $name4key) ?? throw new RuntimeException(preg_last_error_msg());
                 return [
                     static::name2key($name4key),
                     $name,

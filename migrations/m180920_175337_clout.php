@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use yii\db\ColumnSchemaBuilder;
 
 final class m180920_175337_clout extends Migration
 {
@@ -23,6 +24,9 @@ final class m180920_175337_clout extends Migration
         $this->dropColumns('battle2', array_keys($this->getColumns()));
     }
 
+    /**
+     * @return array<string, ColumnSchemaBuilder>
+     */
     public function getColumns(): array
     {
         return [

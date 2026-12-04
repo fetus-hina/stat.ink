@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m260426_155619_user_password_recovery_key extends Migration
 {
@@ -19,7 +18,6 @@ final class m260426_155619_user_password_recovery_key extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->createTable('{{%user_password_recovery_key_revoke_reason}}', [
             'id' => $this->integer()->notNull(),

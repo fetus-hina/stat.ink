@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m230216_111234_sendouink_ability3 extends Migration
 {
@@ -39,7 +38,6 @@ final class m230216_111234_sendouink_ability3 extends Migration
     private function getUpdateSql(): string
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $data = $this->getData();
 

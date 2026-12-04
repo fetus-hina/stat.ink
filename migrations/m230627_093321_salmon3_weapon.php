@@ -130,7 +130,7 @@ final class m230627_093321_salmon3_weapon extends Migration
                     ', ',
                     array_map(
                         $db->quoteColumnName(...),
-                        array_keys($select->select),
+                        array_keys($select->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $select->createCommand($db)->rawSql,

@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m221006_114140_salmon_schedule3 extends Migration
@@ -20,7 +19,6 @@ final class m221006_114140_salmon_schedule3 extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->createTable('{{%salmon_schedule3}}', [
             'id' => $this->primaryKey(),

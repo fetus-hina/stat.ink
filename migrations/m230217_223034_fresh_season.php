@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Expression;
 
 final class m230217_223034_fresh_season extends Migration
@@ -20,7 +19,6 @@ final class m230217_223034_fresh_season extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->insert('{{%season3}}', [
             'key' => 'season202303',

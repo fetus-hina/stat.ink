@@ -108,16 +108,14 @@ final class m221103_031333_ability3 extends Migration
      */
     private function abilityNamesToData(array $names, int $baseRank, bool $primaryOnly): array
     {
-        return array_values(
-            array_map(
-                fn (string $name, int $i): array => $this->abilityNameToData(
-                    $name,
-                    $baseRank + $i * 10,
-                    $primaryOnly,
-                ),
-                array_values($names),
-                range(0, count($names) - 1),
+        return array_map(
+            fn (string $name, int $i): array => $this->abilityNameToData(
+                $name,
+                $baseRank + $i * 10,
+                $primaryOnly,
             ),
+            array_values($names),
+            range(0, count($names) - 1),
         );
     }
 

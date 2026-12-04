@@ -59,23 +59,19 @@ final class m220811_063106_special3 extends Migration
     private function upData(): void
     {
         $data = $this->getData();
-        $this->batchInsert('{{%special3}}', ['key', 'name'], array_values(
-            array_map(
-                static fn (string $key, string $name): array => [$key, $name],
-                array_keys($data),
-                array_values($data),
-            ),
+        $this->batchInsert('{{%special3}}', ['key', 'name'], array_map(
+            static fn (string $key, string $name): array => [$key, $name],
+            array_keys($data),
+            array_values($data),
         ));
 
-        $this->batchInsert('{{%special3_alias}}', ['special_id', 'key'], array_values(
-            array_map(
-                fn (string $key, string $name): array => [
-                    $this->key2id('{{%special3}}', $key),
-                    self::name2key3($name),
-                ],
-                array_keys($data),
-                array_values($data),
-            ),
+        $this->batchInsert('{{%special3_alias}}', ['special_id', 'key'], array_map(
+            fn (string $key, string $name): array => [
+                $this->key2id('{{%special3}}', $key),
+                self::name2key3($name),
+            ],
+            array_keys($data),
+            array_values($data),
         ));
     }
 

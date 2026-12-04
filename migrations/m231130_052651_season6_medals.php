@@ -108,7 +108,7 @@ final class m231130_052651_season6_medals extends Migration
                 '/^#(\d) (.+)$/',
                 '$2 No.$1',
                 $name,
-            ),
+            ) ?? throw new RuntimeException(preg_last_error_msg()),
         );
     }
 

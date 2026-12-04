@@ -154,7 +154,8 @@ final class m230203_005352_medal_canonical3 extends Migration
                     '/[^a-z0-9]+/',
                     '_',
                     strtolower(
-                        preg_replace('/^#(\d)\s+(.+)$/', '$2 No.$1', $name),
+                        preg_replace('/^#(\d)\s+(.+)$/', '$2 No.$1', $name)
+                            ?? throw new RuntimeException(preg_last_error_msg()),
                     ),
                 ),
                 '_',

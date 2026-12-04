@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m230110_105341_stats_kd_win3 extends Migration
@@ -20,7 +19,6 @@ final class m230110_105341_stats_kd_win3 extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->createTable('{{%stat_kd_win_rate3}}', [
             'season_id' => $this->pkRef('{{%season3}}')->notNull(),

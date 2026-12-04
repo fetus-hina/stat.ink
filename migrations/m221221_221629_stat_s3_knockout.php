@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m221221_221629_stat_s3_knockout extends Migration
@@ -20,7 +19,6 @@ final class m221221_221629_stat_s3_knockout extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->createTable('{{%knockout3}}', [
             'id' => $this->primaryKey(),
@@ -94,7 +92,7 @@ final class m221221_221629_stat_s3_knockout extends Migration
                     ', ',
                     array_map(
                         static fn (string $columnName) => $db->quoteColumnName($columnName),
-                        array_keys($query->select),
+                        array_keys($query->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $query->createCommand($db)->rawSql,
@@ -114,7 +112,7 @@ final class m221221_221629_stat_s3_knockout extends Migration
                     ', ',
                     array_map(
                         static fn (string $columnName) => $db->quoteColumnName($columnName),
-                        array_keys($query->select),
+                        array_keys($query->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $query->createCommand($db)->rawSql,

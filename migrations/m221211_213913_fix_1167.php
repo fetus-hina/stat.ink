@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 /**
@@ -24,7 +23,6 @@ final class m221211_213913_fix_1167 extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $tmpTblSelect = (new Query())
             ->select([

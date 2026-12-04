@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m230205_000149_medal3_canonical extends Migration
 {
@@ -54,7 +53,6 @@ final class m230205_000149_medal3_canonical extends Migration
     private function createInsertSQL(): string
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $insertDataList = [];
         foreach ($this->getData() as $key => $textList) {

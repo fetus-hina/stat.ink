@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m221222_223909_stat_special_use3 extends Migration
@@ -20,7 +19,6 @@ final class m221222_223909_stat_special_use3 extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->createTable('{{%stat_special_use3}}', [
             'id' => $this->primaryKey(),
@@ -54,7 +52,7 @@ final class m221222_223909_stat_special_use3 extends Migration
                     ', ',
                     array_map(
                         static fn (string $column): string => $db->quoteColumnName($column),
-                        array_keys($select->select),
+                        array_keys($select->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $select->createCommand($db)->rawSql,

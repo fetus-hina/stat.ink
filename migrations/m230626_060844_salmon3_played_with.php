@@ -162,7 +162,7 @@ final class m230626_060844_salmon3_played_with extends Migration
                     ', ',
                     array_map(
                         static fn (string $column): string => $db->quoteColumnName($column), // PHP 8.1
-                        array_keys($query->select),
+                        array_keys($query->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $query->createCommand($db)->rawSql,

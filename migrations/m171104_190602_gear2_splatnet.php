@@ -20,7 +20,7 @@ final class m171104_190602_gear2_splatnet extends Migration
             false,
             null,
             __COMPILER_HALT_OFFSET__,
-        );
+        ) ?: throw new RuntimeException('Could not read ' . __FILE__);
         preg_match_all(
             '/^\s+#?\s+(\d+)\s*:\s*\'(\w+)\'/m',
             $code,

@@ -154,7 +154,7 @@ final class m240521_092758_splatfest3_stats_weapon extends Migration
                 ', ',
                 array_map(
                     $this->db->quoteColumnName(...),
-                    array_keys($query->select),
+                    array_keys($query->select ?? throw new LogicException('No columns selected')),
                 ),
             ),
             $query->createCommand()->rawSql,

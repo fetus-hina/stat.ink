@@ -74,6 +74,7 @@ final class m241130_140301_seasons extends Migration
                     6 => 'Sizzle',
                     9 => 'Drizzle',
                     12 => 'Chill',
+                    default => throw new LogicException('A season does not start in this month'),
                 },
                 (int)$start->format('Y'),
             ]),

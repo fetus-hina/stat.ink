@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\db\AutoKey;
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m221004_112533_salmon_weapon3 extends Migration
@@ -47,7 +46,6 @@ final class m221004_112533_salmon_weapon3 extends Migration
         ]);
 
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $sql = vsprintf('INSERT INTO %s ( %s ) %s', [
             $db->quoteTableName('{{%salmon_weapon3}}'),

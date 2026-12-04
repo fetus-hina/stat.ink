@@ -57,6 +57,8 @@ final class m240829_013653_season extends Migration
     #[Override]
     public function safeDown()
     {
+        $db = $this->db;
+
         $this->delete('{{%season3}}', ['key' => 'season202409']);
 
         $this->update(

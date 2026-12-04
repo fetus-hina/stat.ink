@@ -1,0 +1,41 @@
+<?php
+
+namespace yii\db;
+
+// Types $db as the connection that init() makes of it, and lets the column methods take the
+// ColumnSchemaBuilder of $this->string() and others, which QueryBuilder::getColumnType() accepts.
+//
+// PHPStan takes the PHPDoc from this stub and the rest from the real class (see Connection.stub).
+class Migration
+{
+    /**
+     * @var Connection
+     */
+    public $db = 'db';
+
+    /**
+     * @param string $table
+     * @param string $column
+     * @param string|ColumnSchemaBuilder $type
+     * @return void
+     */
+    public function addColumn($table, $column, $type)
+    {
+    }
+
+    /**
+     * @param string $table
+     * @param string $column
+     * @param string|ColumnSchemaBuilder $type
+     * @return void
+     */
+    public function alterColumn($table, $column, $type)
+    {
+    }
+}
+
+// Declared so that the stub validation, which sees only the stubs, knows the class. Without
+// PHPDoc, it changes nothing of the real class.
+class ColumnSchemaBuilder
+{
+}

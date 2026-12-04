@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m220922_101308_bankara_series extends Migration
 {
@@ -19,7 +18,6 @@ final class m220922_101308_bankara_series extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->execute(vsprintf('ALTER TABLE %s %s', [
             $db->quoteTableName('{{%battle3}}'),

@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\db\AutoKey;
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m230228_214819_medals_202303 extends Migration
 {
@@ -22,7 +21,6 @@ final class m230228_214819_medals_202303 extends Migration
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         foreach ($this->getData() as $canonicalName => $names) {
             $key = self::canonicalName2Key($canonicalName);
@@ -108,7 +106,7 @@ final class m230228_214819_medals_202303 extends Migration
                 '/^#(\d) (.+)$/',
                 '$2 No.$1',
                 $name,
-            ),
+            ) ?? throw new RuntimeException(preg_last_error_msg()),
         );
     }
 

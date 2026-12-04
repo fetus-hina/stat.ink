@@ -66,7 +66,6 @@ final class m221114_185407_salmon3 extends Migration
         ]);
 
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->execute(vsprintf('CREATE UNIQUE INDEX %s ON %s (%s) WHERE %s', [
             $db->quoteColumnName('salmon3_user_id_client_uuid'),

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -96,10 +97,10 @@ final class m210124_210928_splatfest2_data extends Migration
 
     private function readData()
     {
-        $locale = setlocale(LC_CTYPE, '0');
+        $locale = TypeHelper::string(setlocale(LC_CTYPE, '0'));
         setlocale(LC_CTYPE, ['en_US.utf8', 'ja_JP.utf8', 'C']);
         try {
-            $fh = fopen(__FILE__, 'rt');
+            $fh = fopen(__FILE__, 'rt') ?: throw new RuntimeException('Could not open ' . __FILE__);
             fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
             try {
                 while (!feof($fh)) {
@@ -109,7 +110,7 @@ final class m210124_210928_splatfest2_data extends Migration
                     }
                     $line = trim((string)$line);
                     if ($line !== '') {
-                        $data = str_getcsv($line, ',', '"', '');
+                        $data = array_map(TypeHelper::string(...), str_getcsv($line, ',', '"', ''));
                         if (count($data) === 5) {
                             $start = new DateTimeImmutable($data[1], new DateTimeZone('Etc/UTC'));
                             yield (object)[

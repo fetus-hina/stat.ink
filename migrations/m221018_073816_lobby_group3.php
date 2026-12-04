@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -78,7 +77,6 @@ final class m221018_073816_lobby_group3 extends Migration
         );
 
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $sql = vsprintf('UPDATE %s SET [[group_id]] = %s', [
             $db->quoteTableName('{{%lobby3}}'),

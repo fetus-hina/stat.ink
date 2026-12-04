@@ -56,9 +56,7 @@ final class m220313_011825_death_reason_rolonium extends Migration
 
     private function getConnection(): Connection
     {
-        $db = $this->db;
-        assert($db instanceof Connection);
-        return $db;
+        return $this->db;
     }
 
     /**

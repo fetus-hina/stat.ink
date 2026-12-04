@@ -6,6 +6,7 @@ parameters:
     - stubs/Connection.stub
     - stubs/Query.stub
     - stubs/Command.stub
+    - stubs/Migration.stub
 
 services:
   -
