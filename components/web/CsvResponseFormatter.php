@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\web;
 
 use LogicException;
 use Override;
+use RuntimeException;
 use TypeError;
 use Yii;
 use app\components\helpers\Resource;
@@ -67,7 +70,7 @@ final class CsvResponseFormatter extends Component implements ResponseFormatterI
         );
         mb_substitute_character($this->substituteCharacter);
 
-        $tmpfile = tmpfile();
+        $tmpfile = tmpfile() ?: throw new RuntimeException('Could not create a temporary file');
         if ($this->appendBOM && in_array($this->outputCharset, ['UTF-8', 'UTF-16', 'UTF-32'])) {
             fwrite($tmpfile, mb_convert_encoding("\xfe\xff", $this->outputCharset, 'UTF-16BE'));
         }

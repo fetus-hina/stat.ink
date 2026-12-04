@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\validators;
 
 use Override;
@@ -93,7 +95,7 @@ final class SalmonBoss3Validator extends Validator
 
             $boss = self::getBossByKey((string)$k);
             if (!$boss) {
-                return ["{attribute} is invalid. unknown boss {$boss}"];
+                return ["{attribute} is invalid. unknown boss \"{$k}\""];
             }
 
             if (in_array($boss->key, $exists, true)) {

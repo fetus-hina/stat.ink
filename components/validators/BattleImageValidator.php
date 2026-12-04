@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\validators;
 
 use Override;
@@ -14,6 +16,7 @@ use yii\validators\Validator;
 use yii\web\UploadedFile;
 
 use function file_get_contents;
+use function getimagesizefromstring;
 use function imagecreatefromstring;
 use function imagesx;
 use function imagesy;
@@ -74,8 +77,8 @@ final class BattleImageValidator extends Validator
             if (
                 $value->hasError ||
                 $value->size > self::FILESIZE_LIMIT ||
-                is_file($value->tempName) ||
-                is_readable($value->tempName)
+                !is_file($value->tempName) ||
+                !is_readable($value->tempName)
             ) {
                 return false;
             }
@@ -86,6 +89,13 @@ final class BattleImageValidator extends Validator
         }
 
         if (!is_string($value)) {
+            return false;
+        }
+
+        // Read the size from the header before decoding: a small file can hold an image so large that
+        // decoding it exhausts the memory. A format whose size is unknown here is left to the checks below.
+        $size = @getimagesizefromstring($value);
+        if ($size !== false && ($size[0] > 3840 || $size[1] > 2160)) {
             return false;
         }
 
