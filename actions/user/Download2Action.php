@@ -61,15 +61,15 @@ final class Download2Action extends BaseAction
     private function runIkaLogCsv(): array
     {
         $charsets = [
-            'de-DE' => [ 'ISO-8859-1', 'Latin-1' ],
-            'es-ES' => [ 'ISO-8859-1', 'Latin-1' ],
-            'es-MX' => [ 'ISO-8859-1', 'Latin-1' ],
-            'fr-CA' => [ 'ISO-8859-1', 'Latin-1' ],
-            'fr-FR' => [ 'ISO-8859-1', 'Latin-1' ],
-            'it-IT' => [ 'ISO-8859-1', 'Latin-1' ],
+            'de-DE' => [ 'ISO-8859-1', 'ISO-8859-1' ],
+            'es-ES' => [ 'ISO-8859-1', 'ISO-8859-1' ],
+            'es-MX' => [ 'ISO-8859-1', 'ISO-8859-1' ],
+            'fr-CA' => [ 'ISO-8859-1', 'ISO-8859-1' ],
+            'fr-FR' => [ 'ISO-8859-1', 'ISO-8859-1' ],
+            'it-IT' => [ 'ISO-8859-1', 'ISO-8859-1' ],
             'ja-JP' => [ 'CP932', 'Shift_JIS' ],
-            'ko-KR' => [ 'CP949', 'ks_c_5601' ],
-            'nl-NL' => [ 'ISO-8859-1', 'Latin-1' ],
+            'ko-KR' => [ 'CP949', 'EUC-KR' ],
+            'nl-NL' => [ 'ISO-8859-1', 'ISO-8859-1' ],
             'ru-RU' => [ 'CP1251', 'Windows-1251' ],
             'zh-CN' => [ 'CP936', 'gb2312' ],
             'zh-TW' => [ 'BIG-5', 'big5' ],
