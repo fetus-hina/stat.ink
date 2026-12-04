@@ -16,6 +16,7 @@ use yii\validators\Validator;
 use yii\web\UploadedFile;
 
 use function file_get_contents;
+use function getimagesizefromstring;
 use function imagecreatefromstring;
 use function imagesx;
 use function imagesy;
@@ -88,6 +89,13 @@ final class BattleImageValidator extends Validator
         }
 
         if (!is_string($value)) {
+            return false;
+        }
+
+        // Read the size from the header before decoding: a small file can hold an image so large that
+        // decoding it exhausts the memory. A format whose size is unknown here is left to the checks below.
+        $size = @getimagesizefromstring($value);
+        if ($size !== false && ($size[0] > 3840 || $size[1] > 2160)) {
             return false;
         }
 
