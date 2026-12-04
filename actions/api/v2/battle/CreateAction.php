@@ -95,7 +95,7 @@ final class CreateAction extends BaseAction
             ]);
             // The message can hold the SQL and the values of a database error; it is kept in the log only
             return $this->formatError([
-                'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle']) ],
+                'system' => [ Yii::t('app-api', 'Could not save {0}', ['battle']) ],
             ], 500);
         }
         unset($userLock);
