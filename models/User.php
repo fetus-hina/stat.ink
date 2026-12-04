@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use DateTime;
@@ -24,6 +26,7 @@ use app\models\query\Battle2Query;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\Exception as DbException;
+use yii\db\ExpressionInterface;
 use yii\db\Query;
 use yii\helpers\Json;
 use yii\helpers\Url;
@@ -63,7 +66,8 @@ use const SORT_DESC;
  * @property string $screen_name
  * @property string|null $password
  * @property string $api_key
- * @property string $join_at
+ * @property-read string $join_at
+ * @property-write string|ExpressionInterface $join_at
  * @property string|null $nnid
  * @property string|null $sw_friend_code
  * @property string|null $twitter

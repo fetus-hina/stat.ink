@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Override;
@@ -114,7 +116,7 @@ final class DeathReason extends ActiveRecord
      */
     public function getWeapon()
     {
-        return $this->hasOne(Weapon::class, ['id' => 'type_id']);
+        return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);
     }
 
     /**

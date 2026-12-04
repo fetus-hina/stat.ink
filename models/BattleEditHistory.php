@@ -5,11 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "battle_edit_history".
@@ -17,9 +20,10 @@ use yii\db\ActiveRecord;
  * @property int $id
  * @property int $battle_id
  * @property string $diff
- * @property string|null $at
+ * @property-read string|null $at
+ * @property-write string|ExpressionInterface|null $at
  *
- * @property Battle $battle
+ * @property Battle|null $battle
  */
 final class BattleEditHistory extends ActiveRecord
 {
@@ -65,6 +69,6 @@ final class BattleEditHistory extends ActiveRecord
      */
     public function getBattle()
     {
-        return $this->hasMany(Battle::class, ['id' => 'battle_id']);
+        return $this->hasOne(Battle::class, ['id' => 'battle_id']);
     }
 }

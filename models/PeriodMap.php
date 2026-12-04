@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Override;
@@ -38,26 +40,6 @@ final class PeriodMap extends ActiveRecord
     }
 
     public static function findCurrentGachi(): ActiveQuery
-    {
-        return static::findByModeAndPeriod(
-            'gachi',
-            Battle::calcPeriod(
-                DateTimeHelper::requestTime(),
-            ),
-        );
-    }
-
-    public static function findNextRegular(): ActiveQuery
-    {
-        return static::findByModeAndPeriod(
-            'regular',
-            Battle::calcPeriod(
-                DateTimeHelper::requestTime(),
-            ),
-        );
-    }
-
-    public static function findNextGachi(): ActiveQuery
     {
         return static::findByModeAndPeriod(
             'gachi',

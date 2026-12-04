@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Override;
@@ -17,10 +19,12 @@ use app\components\helpers\TypeHelper;
 use yii\base\Model;
 use yii\db\ActiveRecord;
 
+use function array_filter;
 use function array_map;
 use function array_merge;
 use function date;
 use function in_array;
+use function is_array;
 use function is_scalar;
 use function mktime;
 use function preg_match;
@@ -211,6 +215,29 @@ final class BattleFilterForm extends Model
             }
         }
         return parent::load($data, $formName);
+    }
+
+    /**
+     * Drops the values from the request that are not scalars, such as filter[rule][]=x: the filter
+     * reads every attribute as a string, so an array would fail it, even after a failed validation
+     *
+     * @param mixed $values
+     */
+    #[Override]
+    public function setAttributes($values, $safeOnly = true): void
+    {
+        // load() passes filter=x as it is; the parent ignores a value that is not an array
+        if (!is_array($values)) {
+            return;
+        }
+
+        parent::setAttributes(
+            array_filter(
+                $values,
+                static fn (mixed $value): bool => $value === null || is_scalar($value),
+            ),
+            $safeOnly,
+        );
     }
 
     public function validateGameMode(string $attr, mixed $params): void

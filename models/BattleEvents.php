@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Override;
@@ -31,6 +33,8 @@ final class BattleEvents extends ActiveRecord
     #[Override]
     public function init(): void
     {
+        parent::init();
+
         $this->on(self::EVENT_AFTER_FIND, $this->decodeEvents(...));
         $this->on(self::EVENT_BEFORE_INSERT, $this->encodeEvents(...));
         $this->on(self::EVENT_BEFORE_UPDATE, $this->encodeEvents(...));

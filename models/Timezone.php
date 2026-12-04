@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Override;
@@ -60,7 +62,7 @@ final class Timezone extends ActiveRecord
             [['identifier', 'name'], 'string', 'max' => 32],
             [['identifier'], 'unique'],
             [['name'], 'unique'],
-            [['"order"'], 'unique'],
+            [['order'], 'unique'],
             [['region_id'], 'exist', 'skipOnError' => true,
                 'targetClass' => Region::class,
                 'targetAttribute' => ['region_id' => 'id'],

@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use DateInterval;
@@ -454,7 +456,7 @@ final class Battle2 extends ActiveRecord
         ) {
             return strtolower(trim($value, '{}'));
         }
-        return Uuid::v5(static::CLIENT_UUID_NAMESPACE, $value);
+        return Uuid::v5(static::CLIENT_UUID_NAMESPACE, $value)->formatAsString();
     }
 
     /**
@@ -1009,7 +1011,9 @@ final class Battle2 extends ActiveRecord
             return new DateTimeImmutable($this->end_at)
                 ->sub(new DateInterval('PT3M'));
         }
-        return new DateTimeImmutable($this->created_at)
+        // A new record has no created_at yet unless one is given: TimestampBehavior sets it when the
+        // record is inserted
+        return new DateTimeImmutable($this->created_at ?: 'now')
             ->sub(new DateInterval('PT3M15S'));
     }
 

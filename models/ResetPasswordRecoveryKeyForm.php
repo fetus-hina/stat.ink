@@ -23,6 +23,7 @@ use yii\httpclient\Client;
 use yii\httpclient\CurlTransport;
 
 use function date;
+use function is_string;
 use function preg_match;
 use function strtolower;
 
@@ -31,11 +32,12 @@ final class ResetPasswordRecoveryKeyForm extends Model
     public const string RECOVERY_KEY_PATTERN =
         '/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\.([A-Za-z0-9_-]{43})$/';
 
-    public string|null $screen_name = null;
-    public string|null $recovery_key = null;
-    public string|null $password = null;
-    public string|null $password_repeat = null;
-    public string|null $cf_turnstile_response = null;
+    // The values come from the request as they are, so an array can come; the rules reject it
+    public mixed $screen_name = null;
+    public mixed $recovery_key = null;
+    public mixed $password = null;
+    public mixed $password_repeat = null;
+    public mixed $cf_turnstile_response = null;
 
     private ?UserPasswordRecoveryKey $foundKey = null;
 
@@ -67,7 +69,10 @@ final class ResetPasswordRecoveryKeyForm extends Model
             [['recovery_key'], 'validateRecoveryKey'],
 
             [['password'], 'string', 'min' => 10],
-            [['password_repeat'], 'compare', 'compareAttribute' => 'password'],
+            [['password_repeat'], 'compare', 'compareAttribute' => 'password',
+                // CompareValidator converts the values to strings, which an array cannot be
+                'when' => fn (): bool => is_string($this->password),
+            ],
         ];
     }
 
@@ -91,7 +96,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
             return;
         }
 
-        if (!preg_match(self::RECOVERY_KEY_PATTERN, (string)$this->recovery_key, $m)) {
+        if (!preg_match(self::RECOVERY_KEY_PATTERN, TypeHelper::stringOrEmpty($this->recovery_key), $m)) {
             $this->addInvalidError($attribute);
             return;
         }
@@ -109,7 +114,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
             ->one();
 
         $isValid = false;
-        if ($key && $key->user->screen_name === (string)$this->screen_name) {
+        if ($key && $key->user->screen_name === TypeHelper::stringOrEmpty($this->screen_name)) {
             $isValid = Password::verify($secret, $key->secret_hash);
         } else {
             // Mitigate timing attacks by always running the slow verify
@@ -135,10 +140,13 @@ final class ResetPasswordRecoveryKeyForm extends Model
                 ArrayHelper::getValue(Yii::$app->params, 'cloudflareTurnstile.secretKey'),
             ),
             'response' => $this->cf_turnstile_response,
-            'remoteip' => TypeHelper::string(
-                ArrayHelper::getValue(Yii::$app->request->headers, 'CF-Connecting-IP'),
-            ),
         ];
+
+        // The header is there only when the request comes through Cloudflare; the remote IP is optional
+        $remoteIp = TypeHelper::stringOrNull(Yii::$app->request->headers->get('CF-Connecting-IP'));
+        if ($remoteIp !== null) {
+            $cfData['remoteip'] = $remoteIp;
+        }
 
         try {
             $client = Yii::createObject(Client::class);
@@ -187,7 +195,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
                     throw new RuntimeException('Failed to mark recovery key as used');
                 }
 
-                if (!$user->changePassword((string)$this->password)) {
+                if (!$user->changePassword(TypeHelper::string($this->password))) {
                     throw new RuntimeException('Failed to change password');
                 }
             });

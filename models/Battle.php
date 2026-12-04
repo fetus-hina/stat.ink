@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Override;
@@ -21,6 +23,7 @@ use app\models\query\BattleQuery;
 use stdClass;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 use yii\db\Query;
 use yii\helpers\Json;
 use yii\helpers\Url;
@@ -65,8 +68,10 @@ use const SORT_STRING;
  * @property int|null $kill
  * @property int|null $death
  * @property string|null $start_at
- * @property string|null $end_at
- * @property string $at
+ * @property-read string|null $end_at
+ * @property-write string|ExpressionInterface|null $end_at
+ * @property-read string $at
+ * @property-write string|ExpressionInterface $at
  * @property int|null $agent_id
  * @property int|null $level_after
  * @property int|null $rank_after_id
@@ -615,7 +620,7 @@ final class Battle extends ActiveRecord
                 return true;
             }
         }
-        return true;
+        return false;
     }
 
     // compat
