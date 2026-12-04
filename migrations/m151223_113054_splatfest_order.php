@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m151223_113054_splatfest_order extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{splatfest}} ADD COLUMN [[order]] INTEGER');
@@ -40,6 +41,7 @@ final class m151223_113054_splatfest_order extends Migration
         $this->createIndex('ix_splatfest_1', 'splatfest', ['region_id', 'order'], true);
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{splatfest}} DROP COLUMN [[order]]');

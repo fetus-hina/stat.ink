@@ -12,6 +12,7 @@ use yii\db\Expression;
 
 final class m190729_120625_user_email extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->addColumns('user', [
@@ -29,6 +30,7 @@ final class m190729_120625_user_email extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('user', [

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m171125_112304_devon extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('map2', [
@@ -20,6 +21,7 @@ final class m171125_112304_devon extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => 'devon']);

@@ -14,6 +14,7 @@ final class m221001_072215_vsstage_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('{{%map3_alias}}', ['map_id', 'key'], array_map(
@@ -28,6 +29,7 @@ final class m221001_072215_vsstage_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%map3_alias}}', [

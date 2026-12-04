@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m190417_164517_update_lang_for_japanese_era extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->execute('ALTER TABLE {{language}} ' . implode(', ', [
@@ -34,6 +35,7 @@ final class m190417_164517_update_lang_for_japanese_era extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('language', ['lang' => 'ja-JP@calendar=japanese']);

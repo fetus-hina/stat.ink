@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m151219_093250_splatfest extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('splatfest', [
@@ -37,6 +38,7 @@ final class m151219_093250_splatfest extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('splatfest');

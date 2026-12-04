@@ -14,6 +14,7 @@ final class m230814_072757_splatfest3_stats_power extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%splatfest3_stats_power}}', [
@@ -69,6 +70,7 @@ final class m230814_072757_splatfest3_stats_power extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->execute(

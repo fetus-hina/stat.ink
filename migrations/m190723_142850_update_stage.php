@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m190723_142850_update_stage extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('map2', ['area' => 2642], ['key' => 'anchovy']);
@@ -25,6 +26,7 @@ final class m190723_142850_update_stage extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('map2', ['area' => null, 'release_at' => null], ['key' => 'mutsugoro']);

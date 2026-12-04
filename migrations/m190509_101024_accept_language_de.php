@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m190509_101024_accept_language_de extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('accept_language', [
@@ -24,6 +25,7 @@ final class m190509_101024_accept_language_de extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('accept_language', [

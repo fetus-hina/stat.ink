@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m190209_173023_au_lord_howe extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('timezone', [
@@ -27,6 +28,7 @@ final class m190209_173023_au_lord_howe extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $id = $this->queryId('timezone', ['identifier' => 'Australia/Lord_Howe']);

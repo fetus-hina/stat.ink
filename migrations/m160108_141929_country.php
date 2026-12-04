@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160108_141929_country extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('country', [
@@ -27,6 +28,7 @@ final class m160108_141929_country extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('country');

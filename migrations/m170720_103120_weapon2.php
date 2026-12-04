@@ -13,6 +13,7 @@ use yii\db\Query;
 
 final class m170720_103120_weapon2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon('wakaba', 'Splattershot Jr.', 'shooter', 'splashbomb', 'armor');
@@ -21,6 +22,7 @@ final class m170720_103120_weapon2 extends Migration
         $this->upWeapon('soytuber', 'Goo Tuber', 'charger', 'kyubanbomb', 'chakuchi');
     }
 
+    #[Override]
     public function safeDown()
     {
         $keys = [

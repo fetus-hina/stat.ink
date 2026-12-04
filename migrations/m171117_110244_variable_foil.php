@@ -14,6 +14,7 @@ final class m171117_110244_variable_foil extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m171117_110244_variable_foil extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('variableroller_foil');

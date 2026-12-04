@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m170720_112422_fix_weapon2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->fix('manueuver', 'quickbomb', 'missile');
@@ -20,6 +21,7 @@ final class m170720_112422_fix_weapon2 extends Migration
         $this->fix('splatroller', 'curlingbomb', null);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->fix('manueuver', 'curlingbomb', 'jetpack');

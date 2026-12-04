@@ -14,6 +14,7 @@ final class m240823_151231_bigrun_map3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         // fix forgotten migration
@@ -56,6 +57,7 @@ final class m240823_151231_bigrun_map3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -69,6 +71,7 @@ final class m240823_151231_bigrun_map3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

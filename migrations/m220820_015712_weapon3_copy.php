@@ -21,6 +21,7 @@ final class m220820_015712_weapon3_copy extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upMainWeapon();
@@ -33,6 +34,7 @@ final class m220820_015712_weapon3_copy extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [
@@ -45,6 +47,7 @@ final class m220820_015712_weapon3_copy extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%weapon3_alias}}');

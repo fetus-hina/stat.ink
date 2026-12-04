@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170803_145725_fix_period extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $guessBattleStart = sprintf(
@@ -32,6 +33,7 @@ final class m170803_145725_fix_period extends Migration
         ));
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('{{battle2}}', ['period' => null]);

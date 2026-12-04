@@ -14,6 +14,7 @@ final class m240307_165550_gaen_long extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -28,6 +29,7 @@ final class m240307_165550_gaen_long extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update(
@@ -42,6 +44,7 @@ final class m240307_165550_gaen_long extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

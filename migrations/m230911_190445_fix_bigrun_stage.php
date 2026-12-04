@@ -14,6 +14,7 @@ final class m230911_190445_fix_bigrun_stage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->update('{{%map3}}', ['bigrun' => true], ['key' => 'nampla']);
@@ -24,6 +25,7 @@ final class m230911_190445_fix_bigrun_stage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update('{{%map3}}', ['bigrun' => false], ['key' => 'nampla']);
@@ -34,6 +36,7 @@ final class m230911_190445_fix_bigrun_stage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

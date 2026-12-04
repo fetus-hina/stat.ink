@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m200405_202903_mongolia extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $region = (new Query())
@@ -67,6 +68,7 @@ final class m200405_202903_mongolia extends Migration
         ));
     }
 
+    #[Override]
     public function safeDown()
     {
         $country = (new Query())

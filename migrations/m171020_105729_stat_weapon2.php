@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m171020_105729_stat_weapon2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('stat_weapon2_result', [
@@ -45,6 +46,7 @@ final class m171020_105729_stat_weapon2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon2_result');

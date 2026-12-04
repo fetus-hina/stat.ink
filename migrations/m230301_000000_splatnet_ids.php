@@ -17,6 +17,7 @@ final class m230301_000000_splatnet_ids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('{{%map3_alias}}', ['map_id', 'key'], [
@@ -36,6 +37,7 @@ final class m230301_000000_splatnet_ids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete(

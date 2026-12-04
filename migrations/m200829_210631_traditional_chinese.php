@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m200829_210631_traditional_chinese extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('language', [
@@ -46,6 +47,7 @@ final class m200829_210631_traditional_chinese extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $chinese = $this->getChineseLanguageId();

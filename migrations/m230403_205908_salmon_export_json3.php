@@ -14,6 +14,7 @@ final class m230403_205908_salmon_export_json3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon_export_json3}}', [
@@ -30,6 +31,7 @@ final class m230403_205908_salmon_export_json3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%salmon_export_json3}}');

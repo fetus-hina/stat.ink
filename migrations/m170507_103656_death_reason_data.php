@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m170507_103656_death_reason_data extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert(
@@ -97,6 +98,7 @@ final class m170507_103656_death_reason_data extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2');

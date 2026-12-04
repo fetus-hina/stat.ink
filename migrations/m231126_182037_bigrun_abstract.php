@@ -14,6 +14,7 @@ final class m231126_182037_bigrun_abstract extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumns('{{%stat_bigrun_distrib_job_abstract3}}', $this->getColumns());
@@ -24,6 +25,7 @@ final class m231126_182037_bigrun_abstract extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns(
@@ -55,6 +57,7 @@ final class m231126_182037_bigrun_abstract extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

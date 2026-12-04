@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m170707_123117_special2_death extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $typeId = (int)(new Query())
@@ -32,6 +33,7 @@ final class m170707_123117_special2_death extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2', ['key' => 'sphere']);

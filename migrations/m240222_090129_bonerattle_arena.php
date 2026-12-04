@@ -14,6 +14,7 @@ final class m240222_090129_bonerattle_arena extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%salmon_map3}}', [
@@ -36,6 +37,7 @@ final class m240222_090129_bonerattle_arena extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%salmon_map3}}', 'donpiko');
@@ -48,6 +50,7 @@ final class m240222_090129_bonerattle_arena extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

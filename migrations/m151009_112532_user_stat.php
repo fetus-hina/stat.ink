@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151009_112532_user_stat extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('user_stat', [
@@ -32,6 +33,7 @@ final class m151009_112532_user_stat extends Migration
         $this->addForeignKey('fk_user_stat_1', 'user_stat', 'user_id', 'user', 'id', 'CASCADE');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('user_stat');

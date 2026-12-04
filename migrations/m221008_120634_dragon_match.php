@@ -14,6 +14,7 @@ final class m221008_120634_dragon_match extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%dragon_match3}}', [
@@ -52,6 +53,7 @@ final class m221008_120634_dragon_match extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%battle3}}', 'fest_dragon_id');

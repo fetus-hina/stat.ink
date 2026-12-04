@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m190527_121013_fix_promodeler extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $w = static::getWeapons();
@@ -23,6 +24,7 @@ final class m190527_121013_fix_promodeler extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $w = static::getWeapons();

@@ -11,11 +11,13 @@ use app\components\db\Migration;
 
 final class m191225_114755_current_rank extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->addColumns('user_stat2', $this->getColumns());
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('user_stat2', array_keys($this->getColumns()));

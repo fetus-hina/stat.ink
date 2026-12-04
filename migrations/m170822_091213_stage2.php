@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170822_091213_stage2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('map2', [
@@ -21,6 +22,7 @@ final class m170822_091213_stage2 extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => 'manta']);

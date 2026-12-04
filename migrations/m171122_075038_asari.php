@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m171122_075038_asari extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->insert('rule2', [
@@ -24,6 +25,7 @@ final class m171122_075038_asari extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{user_stat2}} DROP COLUMN [[asari_rank_peak]]');

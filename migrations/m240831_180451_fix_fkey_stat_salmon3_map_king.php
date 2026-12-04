@@ -14,6 +14,7 @@ final class m240831_180451_fix_fkey_stat_salmon3_map_king extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->execute(
@@ -32,6 +33,7 @@ final class m240831_180451_fix_fkey_stat_salmon3_map_king extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->execute(
@@ -50,6 +52,7 @@ final class m240831_180451_fix_fkey_stat_salmon3_map_king extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

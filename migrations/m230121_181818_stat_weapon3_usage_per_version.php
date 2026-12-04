@@ -17,6 +17,7 @@ final class m230121_181818_stat_weapon3_usage_per_version extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -61,6 +62,7 @@ final class m230121_181818_stat_weapon3_usage_per_version extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_weapon3_usage_per_version}}');
@@ -203,6 +205,7 @@ final class m230121_181818_stat_weapon3_usage_per_version extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

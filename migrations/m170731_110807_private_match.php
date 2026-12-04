@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m170731_110807_private_match extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('lobby2', [
@@ -38,6 +39,7 @@ final class m170731_110807_private_match extends Migration
         ));
     }
 
+    #[Override]
     public function safeDown()
     {
         $modeId = (new Query())

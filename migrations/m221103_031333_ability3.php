@@ -15,6 +15,7 @@ final class m221103_031333_ability3 extends Migration
 {
     use AutoKey;
 
+    #[Override]
     public function vacuumTables(): array
     {
         return ['{{%ability3}}'];
@@ -23,6 +24,7 @@ final class m221103_031333_ability3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%ability3}}', [
@@ -53,6 +55,7 @@ final class m221103_031333_ability3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%ability3}}');

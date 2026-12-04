@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151227_082610_ability extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('ability', [
@@ -46,6 +47,7 @@ final class m151227_082610_ability extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('ability');

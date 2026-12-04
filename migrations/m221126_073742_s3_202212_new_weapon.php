@@ -17,6 +17,7 @@ final class m221126_073742_s3_202212_new_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -42,6 +43,7 @@ final class m221126_073742_s3_202212_new_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('spaceshooter');
@@ -49,6 +51,7 @@ final class m221126_073742_s3_202212_new_weapon extends Migration
         $this->downWeapon3('rpen_5h');
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

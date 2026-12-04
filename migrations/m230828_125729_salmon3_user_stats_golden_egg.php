@@ -14,6 +14,7 @@ final class m230828_125729_salmon3_user_stats_golden_egg extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon3_user_stats_golden_egg}}', [
@@ -54,6 +55,7 @@ final class m230828_125729_salmon3_user_stats_golden_egg extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([

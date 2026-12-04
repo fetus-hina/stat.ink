@@ -14,6 +14,7 @@ final class m230102_073642_user_json3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%user_export_json3}}', [
@@ -30,6 +31,7 @@ final class m230102_073642_user_json3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%user_export_json3}}');

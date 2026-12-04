@@ -17,6 +17,7 @@ final class m230827_080337_stage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('{{%map3}}', ['key', 'name', 'short_name', 'release_at'], [
@@ -70,6 +71,7 @@ final class m230827_080337_stage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete(
@@ -103,6 +105,7 @@ final class m230827_080337_stage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

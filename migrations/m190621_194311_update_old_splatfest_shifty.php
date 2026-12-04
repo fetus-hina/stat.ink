@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m190621_194311_update_old_splatfest_shifty extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $db = Yii::$app->db;
@@ -45,6 +46,7 @@ final class m190621_194311_update_old_splatfest_shifty extends Migration
         ]));
     }
 
+    #[Override]
     public function safeDown()
     {
         $stages = $this->getStages();

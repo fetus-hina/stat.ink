@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170720_084633_splatoon2_map_init extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -25,6 +26,7 @@ final class m170720_084633_splatoon2_map_init extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

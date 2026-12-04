@@ -16,6 +16,7 @@ final class m220827_071100_spl3_testfire_subsp extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $subs = $this->getIdMap('{{%subweapon3}}');
@@ -41,6 +42,7 @@ final class m220827_071100_spl3_testfire_subsp extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update('{{%weapon3}}', ['subweapon_id' => null, 'special_id' => null], '1 = 1');

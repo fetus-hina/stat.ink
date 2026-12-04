@@ -19,6 +19,7 @@ final class m240528_133844_season8_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getData() as $row) {
@@ -73,6 +74,7 @@ final class m240528_133844_season8_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         foreach (array_reverse($this->getData()) as $row) {
@@ -88,6 +90,7 @@ final class m240528_133844_season8_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

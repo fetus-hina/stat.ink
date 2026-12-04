@@ -23,6 +23,7 @@ final class m240528_111903_ryugu_terminal extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%map3}}', [
@@ -46,6 +47,7 @@ final class m240528_111903_ryugu_terminal extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%map3}}', self::KEY);
@@ -59,6 +61,7 @@ final class m240528_111903_ryugu_terminal extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

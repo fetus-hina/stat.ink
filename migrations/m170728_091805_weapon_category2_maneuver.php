@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m170728_091805_weapon_category2_maneuver extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('weapon_type2', [
@@ -40,6 +41,7 @@ final class m170728_091805_weapon_category2_maneuver extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

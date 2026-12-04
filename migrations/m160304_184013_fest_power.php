@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160304_184013_fest_power extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [
@@ -20,6 +21,7 @@ final class m160304_184013_fest_power extends Migration
         ]));
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [

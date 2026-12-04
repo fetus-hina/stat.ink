@@ -14,6 +14,7 @@ final class m221015_063018_user_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createIndex('rank3_rank_key', '{{%rank3}}', 'rank', true);
@@ -52,6 +53,7 @@ final class m221015_063018_user_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%user_stat3}}');

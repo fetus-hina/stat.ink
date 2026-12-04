@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151016_080823_gachi extends Migration
 {
+    #[Override]
     public function up()
     {
         $sql = 'ALTER TABLE {{battle}} ' . implode(', ', [
@@ -35,6 +36,7 @@ final class m151016_080823_gachi extends Migration
         $this->dropTable('battle_gachi');
     }
 
+    #[Override]
     public function down()
     {
         echo "m151016_080823_gachi cannot be reverted.\n";

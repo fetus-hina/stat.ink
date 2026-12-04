@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m180629_181845_otoro extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('map2', [
@@ -22,6 +23,7 @@ final class m180629_181845_otoro extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => 'otoro']);

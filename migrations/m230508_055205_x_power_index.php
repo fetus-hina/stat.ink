@@ -16,6 +16,7 @@ final class m230508_055205_x_power_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -58,6 +59,7 @@ final class m230508_055205_x_power_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('battle3_xpower_key', '{{%battle3}}');
@@ -68,6 +70,7 @@ final class m230508_055205_x_power_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

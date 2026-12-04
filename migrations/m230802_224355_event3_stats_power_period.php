@@ -14,6 +14,7 @@ final class m230802_224355_event3_stats_power_period extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%event3_stats_power_period}}', [
@@ -49,6 +50,7 @@ final class m230802_224355_event3_stats_power_period extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -62,6 +64,7 @@ final class m230802_224355_event3_stats_power_period extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

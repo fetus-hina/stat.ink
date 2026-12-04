@@ -14,6 +14,7 @@ final class m240721_161019_conch_clash extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%conch_clash3}}', [
@@ -40,6 +41,7 @@ final class m240721_161019_conch_clash extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%battle3}}', 'conch_clash_id');
@@ -51,6 +53,7 @@ final class m240721_161019_conch_clash extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

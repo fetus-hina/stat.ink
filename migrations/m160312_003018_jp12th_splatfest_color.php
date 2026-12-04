@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m160312_003018_jp12th_splatfest_color extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $fest = Splatfest::find()
@@ -39,6 +40,7 @@ final class m160312_003018_jp12th_splatfest_color extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $fest = Splatfest::find()

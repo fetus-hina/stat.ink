@@ -17,6 +17,7 @@ final class m221119_161349_kuma extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('{{%salmon_weapon3}}', ['key', 'name'], [
@@ -42,6 +43,7 @@ final class m221119_161349_kuma extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $newIds = [
@@ -65,6 +67,7 @@ final class m221119_161349_kuma extends Migration
         return true;
     }
 
+    #[Override]
     public function vacuumTables(): array
     {
         return [

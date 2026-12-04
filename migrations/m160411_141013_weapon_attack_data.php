@@ -13,6 +13,7 @@ use yii\db\Migration;
 
 final class m160411_141013_weapon_attack_data extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $w = $this->getWeapons();
@@ -76,6 +77,7 @@ final class m160411_141013_weapon_attack_data extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('weapon_attack');

@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m170710_121531_gachi2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('lobby2', ['key', 'name'], [
@@ -46,6 +47,7 @@ final class m170710_121531_gachi2 extends Migration
         ));
     }
 
+    #[Override]
     public function safeDown()
     {
         $rules = (new Query())

@@ -14,6 +14,7 @@ final class m221020_061202_user_weapon3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%user_weapon3}}', [
@@ -31,6 +32,7 @@ final class m221020_061202_user_weapon3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%user_weapon3}}');

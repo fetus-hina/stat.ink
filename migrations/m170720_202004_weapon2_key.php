@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170720_202004_weapon2_key extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute(
@@ -23,6 +24,7 @@ final class m170720_202004_weapon2_key extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->execute(

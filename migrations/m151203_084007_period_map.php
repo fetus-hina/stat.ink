@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151203_084007_period_map extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('period_map', [
@@ -24,6 +25,7 @@ final class m151203_084007_period_map extends Migration
         $this->addForeignKey('fk_period_map_2', 'period_map', 'map_id', 'map', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('period_map');

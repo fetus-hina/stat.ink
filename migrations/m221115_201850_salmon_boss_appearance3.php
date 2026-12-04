@@ -14,6 +14,7 @@ final class m221115_201850_salmon_boss_appearance3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon_boss_appearance3}}', [
@@ -32,6 +33,7 @@ final class m221115_201850_salmon_boss_appearance3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%salmon_boss_appearance3}}');

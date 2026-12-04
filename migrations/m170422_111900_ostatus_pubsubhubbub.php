@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170422_111900_ostatus_pubsubhubbub extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('ostatus_pubsubhubbub', [
@@ -24,6 +25,7 @@ final class m170422_111900_ostatus_pubsubhubbub extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('ostatus_pubsubhubbub');

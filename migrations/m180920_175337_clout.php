@@ -11,11 +11,13 @@ use app\components\db\Migration;
 
 final class m180920_175337_clout extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->addColumns('battle2', $this->getColumns());
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumns('battle2', array_keys($this->getColumns()));

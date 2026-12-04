@@ -14,6 +14,7 @@ final class m231201_004735_stage_ids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('{{%map3_alias}}', ['map_id', 'key'], [
@@ -33,6 +34,7 @@ final class m231201_004735_stage_ids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%map3_alias}}', ['key' => ['21', '22']]);
@@ -43,6 +45,7 @@ final class m231201_004735_stage_ids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

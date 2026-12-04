@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160101_024720_shottsuru_area extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('map', [
@@ -21,6 +22,7 @@ final class m160101_024720_shottsuru_area extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('map', [

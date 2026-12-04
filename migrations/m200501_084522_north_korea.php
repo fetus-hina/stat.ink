@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m200501_084522_north_korea extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $krID = (int)(new Query())->select('id')->from('country')->where(['key' => 'kr'])->scalar();
@@ -55,6 +56,7 @@ final class m200501_084522_north_korea extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $krID = (int)(new Query())->select('id')->from('country')->where(['key' => 'kr'])->scalar();

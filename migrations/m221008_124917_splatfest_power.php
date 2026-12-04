@@ -14,6 +14,7 @@ final class m221008_124917_splatfest_power extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -28,6 +29,7 @@ final class m221008_124917_splatfest_power extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%battle3}}', 'fest_power');

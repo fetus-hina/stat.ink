@@ -14,6 +14,7 @@ final class m171006_082501_bamboo14mk1 extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -25,6 +26,7 @@ final class m171006_082501_bamboo14mk1 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('bamboo14mk1');

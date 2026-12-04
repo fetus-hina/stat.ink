@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m160108_135055_tz extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $regionNA = Region::findOne(['key' => 'na'])->id;
@@ -44,6 +45,7 @@ final class m160108_135055_tz extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('timezone', [

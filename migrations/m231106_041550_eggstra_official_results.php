@@ -15,6 +15,7 @@ final class m231106_041550_eggstra_official_results extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $id = filter_var(
@@ -45,6 +46,7 @@ final class m231106_041550_eggstra_official_results extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = filter_var(

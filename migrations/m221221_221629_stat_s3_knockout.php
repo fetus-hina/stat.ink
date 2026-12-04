@@ -16,6 +16,7 @@ final class m221221_221629_stat_s3_knockout extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -126,6 +127,7 @@ final class m221221_221629_stat_s3_knockout extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%knockout3}}');
@@ -133,6 +135,7 @@ final class m221221_221629_stat_s3_knockout extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

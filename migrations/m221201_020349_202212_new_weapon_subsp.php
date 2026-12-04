@@ -14,6 +14,7 @@ final class m221201_020349_202212_new_weapon_subsp extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -36,6 +37,7 @@ final class m221201_020349_202212_new_weapon_subsp extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update('{{%weapon3}}', ['subweapon_id' => null], ['key' => 'wideroller']);
@@ -44,6 +46,7 @@ final class m221201_020349_202212_new_weapon_subsp extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

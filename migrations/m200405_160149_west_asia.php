@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m200405_160149_west_asia extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $tzGroupId = $this->upTzGroup();
@@ -42,6 +43,7 @@ final class m200405_160149_west_asia extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $data = $this->getData();

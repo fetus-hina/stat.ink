@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160211_092602_batttle_events extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('battle_events', [
@@ -28,6 +29,7 @@ final class m160211_092602_batttle_events extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->execute(

@@ -17,6 +17,7 @@ final class m231210_114616_x_matching_group_version3_season extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -62,6 +63,7 @@ final class m231210_114616_x_matching_group_version3_season extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%x_matching_group_version3}}', 'minimum_season_id');
@@ -72,6 +74,7 @@ final class m231210_114616_x_matching_group_version3_season extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

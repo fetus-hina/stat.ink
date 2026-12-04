@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m190819_171707_stat_weapon2_kd_win_rate extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->createTable('stat_weapon2_kd_win_rate', [
@@ -42,6 +43,7 @@ final class m190819_171707_stat_weapon2_kd_win_rate extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('stat_weapon2_kd_win_rate');

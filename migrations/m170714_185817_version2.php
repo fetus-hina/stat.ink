@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170714_185817_version2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('splatoon_version2', [
@@ -20,6 +21,7 @@ final class m170714_185817_version2 extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('splatoon_version2', ['tag' => '0.1.0']);

@@ -11,11 +11,13 @@ use yii\db\Migration;
 
 final class m151120_183237_events extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ADD COLUMN {{events}} JSONB');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN {{events}}');

@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160724_122248_lang_charset extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('language_charset', [
@@ -23,6 +24,7 @@ final class m160724_122248_lang_charset extends Migration
         $this->addForeignKey('fk_language_charset_2', 'language_charset', 'charset_id', 'charset', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('language_charset');

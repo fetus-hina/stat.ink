@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m190209_184509_brazilian_timezones extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('country', ['key' => 'br', 'name' => 'Brazil']);
@@ -43,6 +44,7 @@ final class m190209_184509_brazilian_timezones extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $countryId = $this->queryId('country', ['key' => 'br']);

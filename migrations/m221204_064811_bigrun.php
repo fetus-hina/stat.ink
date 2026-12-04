@@ -14,6 +14,7 @@ final class m221204_064811_bigrun extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->execute(
@@ -32,6 +33,7 @@ final class m221204_064811_bigrun extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->execute(
@@ -47,6 +49,7 @@ final class m221204_064811_bigrun extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -17,6 +17,7 @@ final class m230213_124516_s2_v5_5_1 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upVersion2(
@@ -31,6 +32,7 @@ final class m230213_124516_s2_v5_5_1 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downVersion2('5.5.1', '5.5.0');

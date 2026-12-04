@@ -14,6 +14,7 @@ final class m170915_102639_barrelspinner_deco extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -26,6 +27,7 @@ final class m170915_102639_barrelspinner_deco extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('barrelspinner_deco');

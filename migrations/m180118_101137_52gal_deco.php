@@ -14,6 +14,7 @@ final class m180118_101137_52gal_deco extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m180118_101137_52gal_deco extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('52gal_deco');

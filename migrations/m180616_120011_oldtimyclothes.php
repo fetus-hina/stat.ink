@@ -14,6 +14,7 @@ final class m180616_120011_oldtimyclothes extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upGear2(
@@ -26,6 +27,7 @@ final class m180616_120011_oldtimyclothes extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downGear2(static::name2key('Old-Timey Clothes'));

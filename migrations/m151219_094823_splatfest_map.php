@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151219_094823_splatfest_map extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('splatfest_map', [
@@ -22,6 +23,7 @@ final class m151219_094823_splatfest_map extends Migration
         $this->addForeignKey('fk_splatfest_map_2', 'splatfest_map', 'map_id', 'map', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('splatfest_map');

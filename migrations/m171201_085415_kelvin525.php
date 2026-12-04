@@ -14,6 +14,7 @@ final class m171201_085415_kelvin525 extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -25,6 +26,7 @@ final class m171201_085415_kelvin525 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('kelvin525');

@@ -17,6 +17,7 @@ final class m231129_033200_season6_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -51,6 +52,7 @@ final class m231129_033200_season6_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('maneuver_collabo', salmon: false);
@@ -62,6 +64,7 @@ final class m231129_033200_season6_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

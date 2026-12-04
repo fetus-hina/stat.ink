@@ -17,6 +17,7 @@ final class m220910_105227_point_sensor_alias extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%subweapon3_alias}}', [
@@ -30,6 +31,7 @@ final class m220910_105227_point_sensor_alias extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%subweapon3_alias}}', [

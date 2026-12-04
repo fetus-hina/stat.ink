@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m160814_145853_rank_group_map extends Migration
 {
+    #[Override]
     public function up()
     {
         $map = [
@@ -32,6 +33,7 @@ final class m160814_145853_rank_group_map extends Migration
         $this->addForeignKey('fk_rank_1', 'rank', 'group_id', 'rank_group', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{rank}} DROP COLUMN [[group_id]]');

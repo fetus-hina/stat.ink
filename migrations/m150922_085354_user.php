@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m150922_085354_user extends Migration
 {
+    #[Override]
     public function up()
     {
         $sha256HashLength = (int)ceil(256 / 8 * 4 / 3);
@@ -24,6 +25,7 @@ final class m150922_085354_user extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('user');

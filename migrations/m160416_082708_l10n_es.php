@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160416_082708_l10n_es extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('language', ['lang', 'name', 'name_en'], [
@@ -19,6 +20,7 @@ final class m160416_082708_l10n_es extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('language', ['lang' => ['es-ES', 'es-MX']]);

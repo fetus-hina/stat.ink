@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m181102_110631_update_salmon_fail_reason extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getMap() as $old => $new) {
@@ -22,6 +23,7 @@ final class m181102_110631_update_salmon_fail_reason extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->getMap() as $old => $new) {

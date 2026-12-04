@@ -14,6 +14,7 @@ final class m180223_112003_nova_neo extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m180223_112003_nova_neo extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('nova_neo');

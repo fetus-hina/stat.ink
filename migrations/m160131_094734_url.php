@@ -11,11 +11,13 @@ use yii\db\Migration;
 
 final class m160131_094734_url extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ADD COLUMN [[link_url]] TEXT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[link_url]]');

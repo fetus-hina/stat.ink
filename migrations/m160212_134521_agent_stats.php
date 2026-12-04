@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160212_134521_agent_stats extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('stat_agent_user', [
@@ -23,6 +24,7 @@ final class m160212_134521_agent_stats extends Migration
         $this->createIndex('ix_stat_agent_user_1', 'stat_agent_user', ['agent', 'date'], true);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_agent_user');

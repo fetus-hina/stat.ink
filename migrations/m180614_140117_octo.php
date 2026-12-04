@@ -14,6 +14,7 @@ final class m180614_140117_octo extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $list = [
@@ -51,6 +52,7 @@ final class m180614_140117_octo extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $list = [

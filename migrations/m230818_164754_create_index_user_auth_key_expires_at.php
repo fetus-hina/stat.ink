@@ -14,6 +14,7 @@ final class m230818_164754_create_index_user_auth_key_expires_at extends Migrati
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createIndex(
@@ -29,6 +30,7 @@ final class m230818_164754_create_index_user_auth_key_expires_at extends Migrati
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex(

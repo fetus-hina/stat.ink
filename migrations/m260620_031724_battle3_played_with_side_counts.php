@@ -14,6 +14,7 @@ final class m260620_031724_battle3_played_with_side_counts extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumns('{{%battle3_played_with}}', [
@@ -27,6 +28,7 @@ final class m260620_031724_battle3_played_with_side_counts extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('{{%battle3_played_with}}', [
@@ -40,6 +42,7 @@ final class m260620_031724_battle3_played_with_side_counts extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

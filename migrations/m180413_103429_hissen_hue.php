@@ -14,6 +14,7 @@ final class m180413_103429_hissen_hue extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m180413_103429_hissen_hue extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('hissen_hue');

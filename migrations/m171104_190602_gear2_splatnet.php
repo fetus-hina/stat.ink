@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m171104_190602_gear2_splatnet extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $code = file_get_contents(
@@ -42,6 +43,7 @@ final class m171104_190602_gear2_splatnet extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('gear2', ['splatnet' => null]);

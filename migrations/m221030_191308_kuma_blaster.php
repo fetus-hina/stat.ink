@@ -17,6 +17,7 @@ final class m221030_191308_kuma_blaster extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%salmon_weapon3}}', [
@@ -35,6 +36,7 @@ final class m221030_191308_kuma_blaster extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = self::name2key3('Grizzco Blaster');

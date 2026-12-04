@@ -45,6 +45,7 @@ final class m250611_182733_s3_v10_0_0 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

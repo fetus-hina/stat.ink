@@ -14,6 +14,7 @@ final class m221116_033350_salmon_wave3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon_wave3}}', [
@@ -43,6 +44,7 @@ final class m221116_033350_salmon_wave3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables(['{{%salmon_special_use3}}', '{{%salmon_wave3}}']);

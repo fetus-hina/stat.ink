@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151021_105443_user_weapon extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('user_weapon', [
@@ -23,6 +24,7 @@ final class m151021_105443_user_weapon extends Migration
         $this->addPrimaryKey('pk_user_weapon', 'user_weapon', ['user_id', 'weapon_id']);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('user_weapon');

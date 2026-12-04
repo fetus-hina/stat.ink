@@ -16,6 +16,7 @@ final class m230115_093323_stat_special_use_count3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -105,6 +106,7 @@ final class m230115_093323_stat_special_use_count3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_special_use_count3}}');
@@ -115,6 +117,7 @@ final class m230115_093323_stat_special_use_count3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function vacuumTables(): array
     {
         return [

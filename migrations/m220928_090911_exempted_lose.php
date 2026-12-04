@@ -14,6 +14,7 @@ final class m220928_090911_exempted_lose extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%result3}}', [
@@ -31,6 +32,7 @@ final class m220928_090911_exempted_lose extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%result3}}', ['key' => 'exempted_lose']);

@@ -14,6 +14,7 @@ final class m230813_065059_splatfest3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%splatfest3}}', [
@@ -53,6 +54,7 @@ final class m230813_065059_splatfest3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -67,6 +69,7 @@ final class m230813_065059_splatfest3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

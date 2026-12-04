@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m200504_045854_africa extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $regionId = $this->getRegionId();
@@ -45,6 +46,7 @@ final class m200504_045854_africa extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $tzIdentifiers = [];

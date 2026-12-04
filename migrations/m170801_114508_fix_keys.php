@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170801_114508_fix_keys extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('map2', ['key' => 'kombu'], ['key' => 'combu']);
@@ -20,6 +21,7 @@ final class m170801_114508_fix_keys extends Migration
         $this->update('death_reason2', ['key' => 'maneuver_collabo'], ['key' => 'manueuver_collabo']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('map2', ['key' => 'combu'], ['key' => 'kombu']);

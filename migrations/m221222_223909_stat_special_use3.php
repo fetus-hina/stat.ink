@@ -16,6 +16,7 @@ final class m221222_223909_stat_special_use3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -68,6 +69,7 @@ final class m221222_223909_stat_special_use3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_special_use3}}');
@@ -75,6 +77,7 @@ final class m221222_223909_stat_special_use3 extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

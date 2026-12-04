@@ -17,6 +17,7 @@ final class m231115_115658_xpower_distrib_histogram extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -51,6 +52,7 @@ final class m231115_115658_xpower_distrib_histogram extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_x_power_distrib_histogram3}}');
@@ -62,6 +64,7 @@ final class m231115_115658_xpower_distrib_histogram extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m190210_152404_south_america_tz_reorder extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getData() as $ident => $_) {
@@ -31,6 +32,7 @@ final class m190210_152404_south_america_tz_reorder extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->getData() as $ident => $_) {

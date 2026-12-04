@@ -14,6 +14,7 @@ final class m221022_051323_fix_52gal_sub extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -28,6 +29,7 @@ final class m221022_051323_fix_52gal_sub extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update(

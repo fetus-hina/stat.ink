@@ -17,6 +17,7 @@ final class m221130_231218_kuma_wiper extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%salmon_weapon3}}', [
@@ -37,6 +38,7 @@ final class m221130_231218_kuma_wiper extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%salmon_weapon3}}', 'kuma_wiper');
@@ -46,6 +48,7 @@ final class m221130_231218_kuma_wiper extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

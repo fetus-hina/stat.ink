@@ -14,6 +14,7 @@ final class m221216_140330_x_match_crown extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumns('{{%battle_player3}}', [
@@ -26,6 +27,7 @@ final class m221216_140330_x_match_crown extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('{{%battle_player3}}', [

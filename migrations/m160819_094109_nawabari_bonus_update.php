@@ -13,6 +13,7 @@ use yii\db\Migration;
 
 final class m160819_094109_nawabari_bonus_update extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $nawabari = Rule::findOne(['key' => 'nawabari'])->id;
@@ -39,6 +40,7 @@ final class m160819_094109_nawabari_bonus_update extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[bonus_id]]');

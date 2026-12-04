@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m190621_141258_splatfest_weapons extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $type = (new Query())
@@ -27,6 +28,7 @@ final class m190621_141258_splatfest_weapons extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2', ['key' => ['senpaicannon', 'iidabomb']]);

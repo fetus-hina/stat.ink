@@ -13,6 +13,7 @@ use yii\db\Migration;
 
 final class m151023_063922_user_stat_init extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach (User::find()->orderBy('id')->all() as $user) {
@@ -25,6 +26,7 @@ final class m151023_063922_user_stat_init extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('user_stat');

@@ -14,6 +14,7 @@ use yii\helpers\ArrayHelper;
 
 final class m221018_073816_lobby_group3 extends Migration
 {
+    #[Override]
     protected function vacuumTables(): array
     {
         return [
@@ -25,6 +26,7 @@ final class m221018_073816_lobby_group3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upTable();
@@ -104,6 +106,7 @@ final class m221018_073816_lobby_group3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%lobby3}}', 'group_id');

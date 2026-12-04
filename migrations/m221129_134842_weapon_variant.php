@@ -17,6 +17,7 @@ final class m221129_134842_weapon_variant extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -36,6 +37,7 @@ final class m221129_134842_weapon_variant extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('prime_collabo', salmon: false);
@@ -43,6 +45,7 @@ final class m221129_134842_weapon_variant extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

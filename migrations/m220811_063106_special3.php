@@ -17,6 +17,7 @@ final class m220811_063106_special3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upTables();
@@ -28,6 +29,7 @@ final class m220811_063106_special3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([

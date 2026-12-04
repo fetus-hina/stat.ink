@@ -11,11 +11,13 @@ use app\components\db\Migration;
 
 final class m180111_155313_devon extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('map2', ['splatnet' => 12], ['key' => 'devon']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('map2', ['splatnet' => null], ['key' => 'devon']);

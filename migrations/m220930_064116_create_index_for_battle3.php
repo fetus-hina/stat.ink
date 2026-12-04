@@ -15,6 +15,7 @@ final class m220930_064116_create_index_for_battle3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function up()
     {
         foreach ($this->getData() as $indexName => $columns) {
@@ -29,6 +30,7 @@ final class m220930_064116_create_index_for_battle3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function down()
     {
         foreach (array_keys($this->getData()) as $indexName) {
@@ -38,6 +40,7 @@ final class m220930_064116_create_index_for_battle3 extends Migration
         return true;
     }
 
+    #[Override]
     public function vacuumTables(): array
     {
         return [

@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151009_133316_fest extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('gender', [
@@ -69,6 +70,7 @@ final class m151009_133316_fest extends Migration
         $this->addForeignKey('fk_battle_10', 'battle', 'fest_title_id', 'fest_title', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute(

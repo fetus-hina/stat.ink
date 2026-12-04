@@ -14,6 +14,7 @@ use yii\db\Migration;
 
 final class m151002_070646_carbon_roller_deco extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('weapon', [
@@ -25,6 +26,7 @@ final class m151002_070646_carbon_roller_deco extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('weapon', 'key = :key', [':key' => 'carbon_deco']);

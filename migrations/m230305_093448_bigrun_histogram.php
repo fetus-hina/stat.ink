@@ -16,6 +16,7 @@ final class m230305_093448_bigrun_histogram extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -123,6 +124,7 @@ final class m230305_093448_bigrun_histogram extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -136,6 +138,7 @@ final class m230305_093448_bigrun_histogram extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160825_124015_rank2int extends Migration
 {
+    #[Override]
     public function up()
     {
         $list = ['c-', 'c', 'c+', 'b-', 'b', 'b+', 'a-', 'a', 'a+', 's', 's+'];
@@ -21,6 +22,7 @@ final class m160825_124015_rank2int extends Migration
         $this->execute('ALTER TABLE {{rank}} ALTER COLUMN [[int_base]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{rank}} DROP COLUMN [[int_base]]');

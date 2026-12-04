@@ -17,6 +17,7 @@ final class m180427_125916_v3_gears extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         foreach ($this->upEach() as $item) {
@@ -24,6 +25,7 @@ final class m180427_125916_v3_gears extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->upEach() as $item) {

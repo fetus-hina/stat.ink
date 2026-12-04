@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170914_062734_weapon2_splatnet extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getList() as $key => $id) {
@@ -18,6 +19,7 @@ final class m170914_062734_weapon2_splatnet extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('weapon2', ['splatnet' => null], ['key' => array_keys($this->getList())]);

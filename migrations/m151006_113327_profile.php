@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151006_113327_profile extends Migration
 {
+    #[Override]
     public function up()
     {
         $sql = sprintf(
@@ -24,6 +25,7 @@ final class m151006_113327_profile extends Migration
         $this->execute($sql);
     }
 
+    #[Override]
     public function down()
     {
         $sql = sprintf(

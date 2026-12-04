@@ -14,6 +14,7 @@ final class m221210_010230_sumeshi_alias extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%map3_alias}}', [
@@ -27,6 +28,7 @@ final class m221210_010230_sumeshi_alias extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%map3_alias}}', ['key' => '100']);

@@ -17,6 +17,7 @@ use yii\db\Migration;
 
 final class m160607_015542_weapon_bukichi2_3 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert(
@@ -67,6 +68,7 @@ final class m160607_015542_weapon_bukichi2_3 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $keys = [

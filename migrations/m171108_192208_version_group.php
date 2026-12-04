@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m171108_192208_version_group extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute(
@@ -36,6 +37,7 @@ final class m171108_192208_version_group extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('splatoon_version2', 'group_id');

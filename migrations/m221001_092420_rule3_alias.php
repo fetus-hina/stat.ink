@@ -19,6 +19,7 @@ final class m221001_092420_rule3_alias extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%rule3_alias}}', [
@@ -52,6 +53,7 @@ final class m221001_092420_rule3_alias extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%rule3_alias}}');

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m181005_114002_salmon_map_update extends Migration
 {
+    #[Override]
     public function up()
     {
         $data = [
@@ -29,6 +30,7 @@ final class m181005_114002_salmon_map_update extends Migration
         });
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('salmon_map2', 'splatnet_hint');

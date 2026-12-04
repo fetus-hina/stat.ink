@@ -14,6 +14,7 @@ final class m230603_151845_db_message extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%translate_source_message}}', [
@@ -48,6 +49,7 @@ final class m230603_151845_db_message extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([

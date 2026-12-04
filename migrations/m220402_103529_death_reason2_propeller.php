@@ -15,6 +15,7 @@ final class m220402_103529_death_reason2_propeller extends Migration
     private const string KEY_STRING = 'propeller';
     private const string TYPE_GADGET = 'gadget';
 
+    #[Override]
     public function safeUp()
     {
         $this->insert('death_reason2', [
@@ -26,6 +27,7 @@ final class m220402_103529_death_reason2_propeller extends Migration
         return true;
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2', ['key' => self::KEY_STRING]);

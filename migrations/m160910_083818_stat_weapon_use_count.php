@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160910_083818_stat_weapon_use_count extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('CREATE TABLE {{stat_weapon_use_count}} (' . implode(', ', [
@@ -23,6 +24,7 @@ final class m160910_083818_stat_weapon_use_count extends Migration
         ]) . ')');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon_use_count');

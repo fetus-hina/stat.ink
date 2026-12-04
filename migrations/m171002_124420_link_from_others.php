@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m171002_124420_link_from_others extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('link_mode', [
@@ -50,6 +51,7 @@ final class m171002_124420_link_from_others extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('{{user}}', 'link_mode_id');

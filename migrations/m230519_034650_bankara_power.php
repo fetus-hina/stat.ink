@@ -14,6 +14,7 @@ final class m230519_034650_bankara_power extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumns('{{%battle3}}', [
@@ -27,6 +28,7 @@ final class m230519_034650_bankara_power extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('{{%battle3}}', ['bankara_power_before', 'bankara_power_after']);

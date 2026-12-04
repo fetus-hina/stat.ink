@@ -11,17 +11,20 @@ use yii\db\Migration;
 
 final class m151112_123028_map_area extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{map}} ADD COLUMN [[area]] INTEGER');
         parent::up();
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{map}} DROP COLUMN [[area]]');
     }
 
+    #[Override]
     public function safeUp()
     {
         $list = [

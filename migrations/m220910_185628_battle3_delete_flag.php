@@ -14,6 +14,7 @@ final class m220910_185628_battle3_delete_flag extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn('{{%battle3}}', 'is_deleted', 'BOOLEAN NOT NULL DEFAULT FALSE');
@@ -24,6 +25,7 @@ final class m220910_185628_battle3_delete_flag extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%battle3}}', 'is_deleted');

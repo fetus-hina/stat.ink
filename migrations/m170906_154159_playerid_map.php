@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170906_154159_playerid_map extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('splatnet2_user_map', [
@@ -33,6 +34,7 @@ final class m170906_154159_playerid_map extends Migration
         $this->execute('VACUUM ANALYZE {{splatnet2_user_map}}');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('splatnet2_user_map');

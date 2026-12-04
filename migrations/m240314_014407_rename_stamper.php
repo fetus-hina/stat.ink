@@ -18,6 +18,7 @@ final class m240314_014407_rename_stamper extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $id = $this->key2id('{{%weapon3}}', 'jimuwiper_hue');
@@ -39,6 +40,7 @@ final class m240314_014407_rename_stamper extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update(
@@ -58,6 +60,7 @@ final class m240314_014407_rename_stamper extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

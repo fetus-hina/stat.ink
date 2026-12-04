@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170917_152407_stat_weapon2_use_count_per_week extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute(
@@ -53,6 +54,7 @@ final class m170917_152407_stat_weapon2_use_count_per_week extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon2_use_count_per_week');

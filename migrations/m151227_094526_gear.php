@@ -14,6 +14,7 @@ use yii\db\Migration;
 
 final class m151227_094526_gear extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('gear_type', [
@@ -44,6 +45,7 @@ final class m151227_094526_gear extends Migration
         $this->upShoes();
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('gear');

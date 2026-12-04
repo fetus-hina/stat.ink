@@ -14,6 +14,7 @@ final class m221018_080656_lobby_splatfest_rank extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->update('{{%lobby3}}', ['rank' => 710], ['key' => 'splatfest_challenge']);
@@ -25,6 +26,7 @@ final class m221018_080656_lobby_splatfest_rank extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update('{{%lobby3}}', ['rank' => 120], ['key' => 'splatfest_challenge']);

@@ -14,6 +14,7 @@ final class m180208_090239_soytuber_custom extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m180208_090239_soytuber_custom extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('soytuber_custom');

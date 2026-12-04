@@ -13,6 +13,7 @@ use yii\db\Migration;
 
 final class m160108_142541_tz_country extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('timezone_country', [
@@ -57,6 +58,7 @@ final class m160108_142541_tz_country extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('timezone_country');

@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m170731_105212_version extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('splatoon_version2', ['tag', 'name', 'released_at'], [
@@ -24,6 +25,7 @@ final class m170731_105212_version extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

@@ -17,6 +17,7 @@ final class m241010_034216_stat_ability3_x_usage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $columns = [
@@ -121,6 +122,7 @@ final class m241010_034216_stat_ability3_x_usage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_ability3_x_usage}}');
@@ -131,6 +133,7 @@ final class m241010_034216_stat_ability3_x_usage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

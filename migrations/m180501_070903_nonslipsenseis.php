@@ -14,6 +14,7 @@ final class m180501_070903_nonslipsenseis extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upGear2(
@@ -26,6 +27,7 @@ final class m180501_070903_nonslipsenseis extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downGear2(

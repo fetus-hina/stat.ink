@@ -14,6 +14,7 @@ final class m221111_094236_salmon_uniform3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon_uniform3}}', [
@@ -39,6 +40,7 @@ final class m221111_094236_salmon_uniform3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%salmon_uniform3}}');

@@ -14,6 +14,7 @@ final class m180329_111017_sorella_brella extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m180329_111017_sorella_brella extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('parashelter_sorella');

@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160817_073650_nawabari_bonus extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('turfwar_win_bonus', [
@@ -24,6 +25,7 @@ final class m160817_073650_nawabari_bonus extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('turfwar_win_bonus');

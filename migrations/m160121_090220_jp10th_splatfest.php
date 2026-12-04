@@ -14,6 +14,7 @@ use yii\db\Migration;
 
 final class m160121_090220_jp10th_splatfest extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $model = new Splatfest();
@@ -49,6 +50,7 @@ final class m160121_090220_jp10th_splatfest extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $fest = Splatfest::findOne([

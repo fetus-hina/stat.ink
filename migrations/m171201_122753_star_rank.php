@@ -11,12 +11,14 @@ use app\components\db\Migration;
 
 final class m171201_122753_star_rank extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->addColumn('battle2', 'star_rank', 'INTEGER');
         $this->addColumn('battle_player2', 'star_rank', 'INTEGER');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('battle_player2', 'star_rank');

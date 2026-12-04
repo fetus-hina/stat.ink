@@ -14,6 +14,7 @@ final class m170914_062301_fix_momiji extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->update('weapon2', [
@@ -23,6 +24,7 @@ final class m170914_062301_fix_momiji extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('weapon2', [

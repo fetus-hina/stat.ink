@@ -14,6 +14,7 @@ final class m180323_085210_splatspinner_collabo extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m180323_085210_splatspinner_collabo extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('splatspinner_collabo');

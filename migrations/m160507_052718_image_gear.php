@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160507_052718_image_gear extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('battle_image_type', [
@@ -19,6 +20,7 @@ final class m160507_052718_image_gear extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('battle_image_type', ['id' => 3]);

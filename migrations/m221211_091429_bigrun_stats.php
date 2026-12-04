@@ -16,6 +16,7 @@ final class m221211_091429_bigrun_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%user_stat_bigrun3}}', [
@@ -69,6 +70,7 @@ final class m221211_091429_bigrun_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%user_stat_bigrun3}}');
@@ -76,6 +78,7 @@ final class m221211_091429_bigrun_stats extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

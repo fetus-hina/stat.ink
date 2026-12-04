@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m151007_123045_death_reason extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('death_reason_type', [
@@ -65,6 +66,7 @@ final class m151007_123045_death_reason extends Migration
         $this->addForeignKey('fk_battle_death_reason_2', 'battle_death_reason', 'reason_id', 'death_reason', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('battle_death_reason');

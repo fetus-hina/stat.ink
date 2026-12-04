@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m180330_181021_pit_splatnet extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -23,6 +24,7 @@ final class m180330_181021_pit_splatnet extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

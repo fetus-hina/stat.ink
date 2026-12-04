@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m181106_083644_fix_jetsweeper_special extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -21,6 +22,7 @@ final class m181106_083644_fix_jetsweeper_special extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

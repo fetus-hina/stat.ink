@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170507_093805_battle_events2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('battle_events2', [
@@ -19,6 +20,7 @@ final class m170507_093805_battle_events2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('battle_events2');

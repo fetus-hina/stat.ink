@@ -15,6 +15,7 @@ final class m231203_145309_bigrun_official_border extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%bigrun_official_border3}}', [
@@ -49,6 +50,7 @@ final class m231203_145309_bigrun_official_border extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%bigrun_official_border3}}');
@@ -59,6 +61,7 @@ final class m231203_145309_bigrun_official_border extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

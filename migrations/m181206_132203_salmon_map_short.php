@@ -12,6 +12,7 @@ use yii\db\Expression as DbExpr;
 
 final class m181206_132203_salmon_map_short extends Migration
 {
+    #[Override]
     public function up()
     {
         $names = $this->getShortNames();
@@ -38,6 +39,7 @@ final class m181206_132203_salmon_map_short extends Migration
         $this->execute('ALTER TABLE {{salmon_map2}} ALTER COLUMN [[short_name]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('salmon_map2', 'short_name');

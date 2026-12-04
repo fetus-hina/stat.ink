@@ -15,6 +15,7 @@ final class m230216_111234_sendouink_ability3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn('{{%ability3}}', 'sendouink', (string)$this->string(3)->unique());
@@ -27,6 +28,7 @@ final class m230216_111234_sendouink_ability3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%ability3}}', 'sendouink');

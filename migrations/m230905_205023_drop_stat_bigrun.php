@@ -14,6 +14,7 @@ final class m230905_205023_drop_stat_bigrun extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->dropTables([
@@ -27,6 +28,7 @@ final class m230905_205023_drop_stat_bigrun extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         echo "m230905_205023_drop_stat_bigrun cannot be reverted.\n";

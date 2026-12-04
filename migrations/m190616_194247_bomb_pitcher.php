@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m190616_194247_bomb_pitcher extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->alterColumn(
@@ -42,6 +43,7 @@ final class m190616_194247_bomb_pitcher extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $ids = $this->getSpecialIDs();

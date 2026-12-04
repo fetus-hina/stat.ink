@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m200827_205403_chinese extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('support_level', [
@@ -51,6 +52,7 @@ final class m200827_205403_chinese extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $chinese = $this->getChineseLanguageId();

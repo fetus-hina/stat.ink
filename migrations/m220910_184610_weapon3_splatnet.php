@@ -14,6 +14,7 @@ final class m220910_184610_weapon3_splatnet extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('{{%weapon3_alias}}', ['weapon_id', 'key'], [
@@ -29,6 +30,7 @@ final class m220910_184610_weapon3_splatnet extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%weapon3_alias}}', ['key' => ['7010', '7020', '8000', '8010']]);

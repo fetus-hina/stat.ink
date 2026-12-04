@@ -14,6 +14,7 @@ final class m171027_090334_dynamo_tesla extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m171027_090334_dynamo_tesla extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('dynamo_tesla');

@@ -14,6 +14,7 @@ final class m171221_093028_bottlegeyser extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -25,6 +26,7 @@ final class m171221_093028_bottlegeyser extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('bottlegeyser');

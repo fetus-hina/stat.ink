@@ -14,6 +14,7 @@ final class m200107_074759_main_power_up extends Migration
 {
     use AutoKey;
 
+    #[Override]
     public function up()
     {
         $status = parent::up();
@@ -22,6 +23,7 @@ final class m200107_074759_main_power_up extends Migration
         }
     }
 
+    #[Override]
     public function safeUp()
     {
         $this->createTable('main_power_up2', [
@@ -35,6 +37,7 @@ final class m200107_074759_main_power_up extends Migration
         $this->batchInsert('main_power_up2', ['key', 'name'], $data);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('main_power_up2');

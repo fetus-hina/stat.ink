@@ -17,6 +17,7 @@ final class m230121_111509_drop_use_for_entire_itok extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -43,6 +44,7 @@ final class m230121_111509_drop_use_for_entire_itok extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         return true;

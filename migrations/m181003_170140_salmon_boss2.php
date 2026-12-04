@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m181003_170140_salmon_boss2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('salmon_boss2', [
@@ -33,6 +34,7 @@ final class m181003_170140_salmon_boss2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('salmon_boss2');

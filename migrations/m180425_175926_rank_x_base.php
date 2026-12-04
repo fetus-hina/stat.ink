@@ -11,11 +11,13 @@ use app\components\db\Migration;
 
 final class m180425_175926_rank_x_base extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('rank2', ['int_base' => 1100], ['key' => 'x']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('rank2', ['int_base' => 1010], ['key' => 'x']);

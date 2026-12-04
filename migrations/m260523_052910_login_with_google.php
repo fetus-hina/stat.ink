@@ -14,6 +14,7 @@ final class m260523_052910_login_with_google extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%login_method}}', [
@@ -37,6 +38,7 @@ final class m260523_052910_login_with_google extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%login_with_google}}');

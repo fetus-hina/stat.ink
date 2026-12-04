@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m180423_185925_battle_x_power extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle2}} ' . implode(', ', [
@@ -19,6 +20,7 @@ final class m180423_185925_battle_x_power extends Migration
         ]));
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle2}} ' . implode(', ', [

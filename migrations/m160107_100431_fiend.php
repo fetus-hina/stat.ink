@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160107_100431_fiend extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -30,6 +31,7 @@ final class m160107_100431_fiend extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151123_181256_fix30 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         // https://github.com/fetus-hina/stat.ink/issues/30
@@ -22,7 +23,10 @@ final class m151123_181256_fix30 extends Migration
         );
     }
 
-    // このコードは絶対に必要ない
+    /**
+     * このコードは絶対に必要ない
+     */
+    #[Override]
     public function safeDown()
     {
         $this->update(

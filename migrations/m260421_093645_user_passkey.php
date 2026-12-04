@@ -14,6 +14,7 @@ final class m260421_093645_user_passkey extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%login_method}}', [
@@ -62,6 +63,7 @@ final class m260421_093645_user_passkey extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%user_passkey}}');

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m181008_190719_salmon2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('salmon_fail_reason2', [
@@ -67,6 +68,7 @@ final class m181008_190719_salmon2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $tables = [

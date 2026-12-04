@@ -14,6 +14,7 @@ final class m170922_092151_rapid_elite extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -25,6 +26,7 @@ final class m170922_092151_rapid_elite extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('rapid_elite');

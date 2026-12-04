@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m151217_063309_map_add extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('map', ['key', 'name'], [
@@ -29,6 +30,7 @@ final class m151217_063309_map_add extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('splapi_map', [

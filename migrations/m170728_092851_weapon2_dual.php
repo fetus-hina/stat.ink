@@ -13,11 +13,13 @@ use yii\db\Query;
 
 final class m170728_092851_weapon2_dual extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon('dualsweeper', 'Dual Squelcher', 'maneuver', 'pointsensor', 'missile');
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2', ['key' => 'dualsweeper']);

@@ -14,6 +14,7 @@ final class m171110_122525_pablo_hue extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m171110_122525_pablo_hue extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('publo_hue');

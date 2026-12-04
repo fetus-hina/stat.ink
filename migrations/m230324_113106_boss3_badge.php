@@ -14,6 +14,7 @@ final class m230324_113106_boss3_badge extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn('{{%salmon_boss3}}', 'has_badge', (string)$this->boolean());
@@ -41,6 +42,7 @@ final class m230324_113106_boss3_badge extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%salmon_boss3}}', 'has_badge');
@@ -51,6 +53,7 @@ final class m230324_113106_boss3_badge extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

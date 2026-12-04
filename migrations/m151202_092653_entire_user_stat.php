@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151202_092653_entire_user_stat extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('stat_entire_user', [
@@ -20,6 +21,7 @@ final class m151202_092653_entire_user_stat extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_entire_user');

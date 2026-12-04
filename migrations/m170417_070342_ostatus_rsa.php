@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170417_070342_ostatus_rsa extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('ostatus_rsa', [
@@ -25,6 +26,7 @@ final class m170417_070342_ostatus_rsa extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('ostatus_rsa');

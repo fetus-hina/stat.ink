@@ -15,6 +15,7 @@ final class m230408_190231_eggstra_schedule extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -49,6 +50,7 @@ final class m230408_190231_eggstra_schedule extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('salmon_schedule3_eggstra_start_at', '{{%salmon_schedule3}}');
@@ -65,6 +67,7 @@ final class m230408_190231_eggstra_schedule extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

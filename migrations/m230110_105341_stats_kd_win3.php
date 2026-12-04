@@ -16,6 +16,7 @@ final class m230110_105341_stats_kd_win3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -95,6 +96,7 @@ final class m230110_105341_stats_kd_win3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables(['{{%stat_kd_win_rate3}}']);
@@ -102,6 +104,7 @@ final class m230110_105341_stats_kd_win3 extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

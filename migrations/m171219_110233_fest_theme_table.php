@@ -14,6 +14,7 @@ use yii\helpers\ArrayHelper;
 
 final class m171219_110233_fest_theme_table extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('splatfest2_theme', [
@@ -23,6 +24,7 @@ final class m171219_110233_fest_theme_table extends Migration
         $this->batchInsert('splatfest2_theme', ['name'], $this->createData());
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('splatfest2_theme');

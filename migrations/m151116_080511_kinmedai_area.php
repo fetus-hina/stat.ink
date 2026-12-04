@@ -11,11 +11,13 @@ use yii\db\Migration;
 
 final class m151116_080511_kinmedai_area extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('map', ['area' => 2443], ['key' => 'kinmedai']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('map', ['area' => null], ['key' => 'kinmedai']);

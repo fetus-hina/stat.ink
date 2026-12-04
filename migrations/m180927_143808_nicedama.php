@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m180927_143808_nicedama extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('special2', [
@@ -19,6 +20,7 @@ final class m180927_143808_nicedama extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('special2', [

@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m160122_062721_propeller extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('death_reason_type', [
@@ -26,6 +27,7 @@ final class m160122_062721_propeller extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason', ['key' => 'propeller']);

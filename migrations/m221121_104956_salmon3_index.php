@@ -14,6 +14,7 @@ final class m221121_104956_salmon3_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         // UNIQUE INDEX -> INDEX
@@ -35,6 +36,7 @@ final class m221121_104956_salmon3_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('salmon3_user_id_start_at', '{{%salmon3}}');

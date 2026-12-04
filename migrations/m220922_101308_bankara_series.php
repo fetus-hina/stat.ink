@@ -15,6 +15,7 @@ final class m220922_101308_bankara_series extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -40,6 +41,7 @@ final class m220922_101308_bankara_series extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%battle3}}', 'challenge_lose');

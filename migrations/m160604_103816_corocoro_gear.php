@@ -14,6 +14,7 @@ use yii\db\Migration;
 
 final class m160604_103816_corocoro_gear extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $zekko = Brand::findOne(['key' => 'zekko'])->id;
@@ -35,6 +36,7 @@ final class m160604_103816_corocoro_gear extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('gear', [

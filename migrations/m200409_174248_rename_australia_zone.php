@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m200409_174248_rename_australia_zone extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -20,6 +21,7 @@ final class m200409_174248_rename_australia_zone extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

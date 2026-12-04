@@ -15,6 +15,7 @@ use yii\helpers\ArrayHelper;
 // フランスを登録の上、国をフランスに書き換える
 final class m200409_172543_new_caledonia extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('country', [
@@ -29,6 +30,7 @@ final class m200409_172543_new_caledonia extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $cc = $this->getCountryIds();

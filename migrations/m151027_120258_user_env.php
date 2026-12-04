@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151027_120258_user_env extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('environment', [
@@ -26,6 +27,7 @@ final class m151027_120258_user_env extends Migration
         $this->addForeignKey('fk_battle_11', 'battle', 'env_id', 'environment', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[env_id]]');

@@ -17,6 +17,7 @@ final class m230627_093321_salmon3_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon3_user_stats_weapon}}', [
@@ -142,6 +143,7 @@ final class m230627_093321_salmon3_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -154,6 +156,7 @@ final class m230627_093321_salmon3_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

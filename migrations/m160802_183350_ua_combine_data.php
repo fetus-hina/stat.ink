@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m160802_183350_ua_combine_data extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('agent_group', ['name'], [
@@ -31,6 +32,7 @@ final class m160802_183350_ua_combine_data extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('agent_group_map');

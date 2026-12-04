@@ -15,6 +15,7 @@ use yii\helpers\ArrayHelper;
 
 final class m160511_092026_14th_splatfest extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('splatfest', ['region_id', 'name', 'start_at', 'end_at', 'order'], [
@@ -67,6 +68,7 @@ final class m160511_092026_14th_splatfest extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $ids = ArrayHelper::getColumn(

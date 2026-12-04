@@ -17,6 +17,7 @@ final class m230905_113827_stat_bigrun_job_distrib extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -214,6 +215,7 @@ final class m230905_113827_stat_bigrun_job_distrib extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -229,6 +231,7 @@ final class m230905_113827_stat_bigrun_job_distrib extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

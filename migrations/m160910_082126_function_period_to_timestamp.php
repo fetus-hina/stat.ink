@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160910_082126_function_period_to_timestamp extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute(
@@ -25,6 +26,7 @@ final class m160910_082126_function_period_to_timestamp extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('DROP FUNCTION {{period_to_timestamp}} ( IN INTEGER )');

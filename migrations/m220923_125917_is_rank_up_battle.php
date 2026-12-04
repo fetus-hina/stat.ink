@@ -14,6 +14,7 @@ final class m220923_125917_is_rank_up_battle extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -28,6 +29,7 @@ final class m220923_125917_is_rank_up_battle extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%battle3}}', 'is_rank_up_battle');

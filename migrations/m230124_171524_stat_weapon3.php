@@ -14,6 +14,7 @@ final class m230124_171524_stat_weapon3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         foreach (['season', 'version'] as $period) {
@@ -49,6 +50,7 @@ final class m230124_171524_stat_weapon3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $tables = [];

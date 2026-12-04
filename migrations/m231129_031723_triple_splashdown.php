@@ -17,6 +17,7 @@ final class m231129_031723_triple_splashdown extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%special3}}', [
@@ -36,6 +37,7 @@ final class m231129_031723_triple_splashdown extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%special3}}', 'ultra_chakuchi');
@@ -48,6 +50,7 @@ final class m231129_031723_triple_splashdown extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

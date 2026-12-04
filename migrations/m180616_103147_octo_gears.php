@@ -16,6 +16,7 @@ final class m180616_103147_octo_gears extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $abilities = $this->abilities();
@@ -32,6 +33,7 @@ final class m180616_103147_octo_gears extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->updateList() as $name => $data) {

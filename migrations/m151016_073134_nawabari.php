@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151016_073134_nawabari extends Migration
 {
+    #[Override]
     public function up()
     {
         $sql = 'ALTER TABLE {{battle}} ' . implode(', ', [
@@ -39,6 +40,7 @@ final class m151016_073134_nawabari extends Migration
         $this->dropTable('battle_nawabari');
     }
 
+    #[Override]
     public function down()
     {
         echo "m151016_073134_nawabari cannot be reverted.\n";

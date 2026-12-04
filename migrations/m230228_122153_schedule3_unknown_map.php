@@ -14,6 +14,7 @@ final class m230228_122153_schedule3_unknown_map extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->alterColumn(
@@ -28,6 +29,7 @@ final class m230228_122153_schedule3_unknown_map extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->alterColumn(

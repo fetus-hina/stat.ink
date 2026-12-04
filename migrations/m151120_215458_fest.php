@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151120_215458_fest extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute(
@@ -23,6 +24,7 @@ final class m151120_215458_fest extends Migration
         $this->addForeignKey('fk_battle_12', 'battle', 'fest_title_after_id', 'fest_title', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute(

@@ -14,6 +14,7 @@ final class m221129_135900_weapon_variant_subsp extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -28,6 +29,7 @@ final class m221129_135900_weapon_variant_subsp extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update(
@@ -39,6 +41,7 @@ final class m221129_135900_weapon_variant_subsp extends Migration
         return true;
     }
 
+    #[Override]
     public function vacuumTables(): array
     {
         return [

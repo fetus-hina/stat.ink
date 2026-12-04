@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m150926_130154_language extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('language', [
@@ -25,6 +26,7 @@ final class m150926_130154_language extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('language');

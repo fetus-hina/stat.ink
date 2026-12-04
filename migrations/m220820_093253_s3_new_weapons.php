@@ -19,6 +19,7 @@ final class m220820_093253_s3_new_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upMainWeapon();
@@ -31,6 +32,7 @@ final class m220820_093253_s3_new_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%weapon3_alias}}', [

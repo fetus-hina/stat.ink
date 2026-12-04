@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m171219_131548_mode_rule_asari extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $modes = $this->getModes();
@@ -24,6 +25,7 @@ final class m171219_131548_mode_rule_asari extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $rules = $this->getRules();

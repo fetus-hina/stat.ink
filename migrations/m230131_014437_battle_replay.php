@@ -14,6 +14,7 @@ final class m230131_014437_battle_replay extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -34,6 +35,7 @@ final class m230131_014437_battle_replay extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%battle3}}', 'replay_code');

@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m200117_094454_weapon_attack2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->createTable('weapon_attack2', [
@@ -48,6 +49,7 @@ final class m200117_094454_weapon_attack2 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('weapon_attack2');

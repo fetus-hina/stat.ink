@@ -15,6 +15,7 @@ final class m230401_084855_battle3_aggregate_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -43,6 +44,7 @@ final class m230401_084855_battle3_aggregate_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('battle3_aggregatable', '{{%battle3}}');
@@ -53,6 +55,7 @@ final class m230401_084855_battle3_aggregate_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return ['{{%battle3}}'];

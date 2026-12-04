@@ -15,6 +15,7 @@ final class m230205_000149_medal3_canonical extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -31,6 +32,7 @@ final class m230205_000149_medal3_canonical extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%medal3}}', 'canonical_id');
@@ -41,6 +43,7 @@ final class m230205_000149_medal3_canonical extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

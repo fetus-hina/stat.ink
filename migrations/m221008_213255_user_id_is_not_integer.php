@@ -15,6 +15,7 @@ final class m221008_213255_user_id_is_not_integer extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -39,6 +40,7 @@ final class m221008_213255_user_id_is_not_integer extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $db = $this->db;

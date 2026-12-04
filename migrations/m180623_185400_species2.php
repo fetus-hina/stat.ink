@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m180623_185400_species2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('{{species2}}', [
@@ -35,6 +36,7 @@ final class m180623_185400_species2 extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle2}} DROP COLUMN [[species_id]]');

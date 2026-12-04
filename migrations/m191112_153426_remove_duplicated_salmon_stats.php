@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m191112_153426_remove_duplicated_salmon_stats extends Migration
 {
+    #[Override]
     public function up()
     {
         Yii::$app->db->transaction(function () {
@@ -38,6 +39,7 @@ final class m191112_153426_remove_duplicated_salmon_stats extends Migration
         $this->execute('VACUUM FULL {{salmon_stats2}}');
     }
 
+    #[Override]
     public function down()
     {
     }

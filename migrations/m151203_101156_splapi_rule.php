@@ -12,6 +12,7 @@ use yii\db\Migration;
 
 final class m151203_101156_splapi_rule extends Migration
 {
+    #[Override]
     public function up()
     {
         $rule = []; // [ 'arowana' => 42, ... ]
@@ -39,6 +40,7 @@ final class m151203_101156_splapi_rule extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('splapi_rule');

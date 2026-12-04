@@ -17,6 +17,7 @@ final class m230517_121947_sblast92 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -39,6 +40,7 @@ final class m230517_121947_sblast92 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('sblast92', salmon: true);
@@ -49,6 +51,7 @@ final class m230517_121947_sblast92 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

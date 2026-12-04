@@ -15,6 +15,7 @@ final class m231204_065936_bigrun_official_results extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $id = (new Query())
@@ -40,6 +41,7 @@ final class m231204_065936_bigrun_official_results extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = (new Query())
@@ -60,6 +62,7 @@ final class m231204_065936_bigrun_official_results extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

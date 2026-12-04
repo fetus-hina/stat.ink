@@ -15,6 +15,7 @@ final class m241130_140301_seasons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $data = [];
@@ -38,6 +39,7 @@ final class m241130_140301_seasons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete(
@@ -90,6 +92,7 @@ final class m241130_140301_seasons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

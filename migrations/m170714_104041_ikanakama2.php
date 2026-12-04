@@ -11,11 +11,13 @@ use app\components\db\Migration;
 
 final class m170714_104041_ikanakama2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->addColumn('user', 'ikanakama2', $this->integer());
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('user', 'ikanakama2');

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m171016_163157_knockout2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->dropTable('knockout2');
@@ -27,6 +28,7 @@ final class m171016_163157_knockout2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('knockout2');

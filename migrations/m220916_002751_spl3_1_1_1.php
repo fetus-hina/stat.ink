@@ -16,6 +16,7 @@ final class m220916_002751_spl3_1_1_1 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%splatoon_version3}}', [
@@ -31,6 +32,7 @@ final class m220916_002751_spl3_1_1_1 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $versionId = $this->getVersionId('1.1.1');

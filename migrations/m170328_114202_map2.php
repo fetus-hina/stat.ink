@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170328_114202_map2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('map2', [
@@ -46,6 +47,7 @@ final class m170328_114202_map2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('map2');

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m190719_054921_mystery_ids extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $db = Yii::$app->db;
@@ -39,6 +40,7 @@ final class m190719_054921_mystery_ids extends Migration
         $this->execute($sql);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

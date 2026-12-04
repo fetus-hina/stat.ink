@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m170329_090411_rule2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('rule2', [
@@ -26,6 +27,7 @@ final class m170329_090411_rule2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('rule2');

@@ -17,6 +17,7 @@ final class m220910_080437_weapon3_splatnetids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -53,6 +54,7 @@ final class m220910_080437_weapon3_splatnetids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%weapon3_alias}}', ['and',

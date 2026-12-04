@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m171006_081850_engawa_splatnet extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('map2', [
@@ -19,6 +20,7 @@ final class m171006_081850_engawa_splatnet extends Migration
         ], ['key' => 'engawa']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('map2', [

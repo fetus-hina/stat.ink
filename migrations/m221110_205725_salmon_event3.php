@@ -14,6 +14,7 @@ final class m221110_205725_salmon_event3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon_event3}}', [
@@ -50,6 +51,7 @@ final class m221110_205725_salmon_event3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables(['{{%salmon_event3_alias}}', '{{%salmon_event3}}']);

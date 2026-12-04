@@ -14,6 +14,7 @@ final class m220916_020814_s3_111_time extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -28,6 +29,7 @@ final class m220916_020814_s3_111_time extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update(

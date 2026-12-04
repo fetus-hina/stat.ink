@@ -14,6 +14,7 @@ final class m240223_132357_unverified_weapon_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%weapon3_alias}}', [
@@ -27,6 +28,7 @@ final class m240223_132357_unverified_weapon_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete(
@@ -40,6 +42,7 @@ final class m240223_132357_unverified_weapon_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

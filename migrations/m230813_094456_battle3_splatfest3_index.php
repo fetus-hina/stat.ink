@@ -14,6 +14,7 @@ final class m230813_094456_battle3_splatfest3_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->execute(
@@ -52,6 +53,7 @@ final class m230813_094456_battle3_splatfest3_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('battle3_entire_splatfest3', '{{%battle3}}');

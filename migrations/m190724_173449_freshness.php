@@ -12,6 +12,7 @@ use yii\db\Expression;
 
 final class m190724_173449_freshness extends Migration
 {
+    #[Override]
     public function up()
     {
         $s = parent::up();
@@ -21,6 +22,7 @@ final class m190724_173449_freshness extends Migration
         return $s;
     }
 
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -45,6 +47,7 @@ final class m190724_173449_freshness extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('freshness2');

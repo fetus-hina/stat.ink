@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m150923_123420_weapon_type extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('weapon_type', [
@@ -27,6 +28,7 @@ final class m150923_123420_weapon_type extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('weapon_type');

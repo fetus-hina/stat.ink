@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m210316_031242_image_bucket extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->createTable('image_bucket', [
@@ -37,6 +38,7 @@ final class m210316_031242_image_bucket extends Migration
         return true;
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('battle_image2', 'bucket_id');

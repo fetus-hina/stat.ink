@@ -14,6 +14,7 @@ final class m190731_102032_fest_tee_replica_fix extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -23,6 +24,7 @@ final class m190731_102032_fest_tee_replica_fix extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

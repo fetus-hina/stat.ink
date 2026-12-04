@@ -14,6 +14,7 @@ final class m180614_211329_octoshot extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -28,6 +29,7 @@ final class m180614_211329_octoshot extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('octoshooter_replica');

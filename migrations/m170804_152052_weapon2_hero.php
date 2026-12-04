@@ -14,6 +14,7 @@ final class m170804_152052_weapon2_hero extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -90,6 +91,7 @@ final class m170804_152052_weapon2_hero extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('heroshooter_replica');

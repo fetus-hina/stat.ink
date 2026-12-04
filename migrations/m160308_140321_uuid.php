@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160308_140321_uuid extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [
@@ -19,6 +20,7 @@ final class m160308_140321_uuid extends Migration
         $this->createIndex('ix_battle_client_uuid', 'battle', ['user_id', 'client_uuid']);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropIndex('ix_battle_client_uuid', 'battle');

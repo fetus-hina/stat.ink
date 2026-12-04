@@ -14,6 +14,7 @@ final class m221019_042702_rule_group extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%rule_group3}}', [
@@ -58,6 +59,7 @@ final class m221019_042702_rule_group extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%rule3}}', 'group_id');
@@ -66,6 +68,7 @@ final class m221019_042702_rule_group extends Migration
         return true;
     }
 
+    #[Override]
     public function vacuumTables(): array
     {
         return [

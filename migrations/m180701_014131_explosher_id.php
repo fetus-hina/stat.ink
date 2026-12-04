@@ -11,11 +11,13 @@ use app\components\db\Migration;
 
 final class m180701_014131_explosher_id extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('weapon2', ['splatnet' => 3040], ['key' => 'explosher']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('weapon2', ['splatnet' => 3030], ['key' => 'explosher']);

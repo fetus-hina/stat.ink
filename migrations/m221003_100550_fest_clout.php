@@ -14,6 +14,7 @@ final class m221003_100550_fest_clout extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumns('{{%battle3}}', [
@@ -28,6 +29,7 @@ final class m221003_100550_fest_clout extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('{{%battle3}}', ['clout_before', 'clout_after', 'clout_change']);

@@ -15,6 +15,7 @@ final class m240521_092758_splatfest3_stats_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upTable();
@@ -26,6 +27,7 @@ final class m240521_092758_splatfest3_stats_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%splatfest3_stats_weapon}}');
@@ -164,6 +166,7 @@ final class m240521_092758_splatfest3_stats_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

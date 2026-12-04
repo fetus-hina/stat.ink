@@ -13,6 +13,7 @@ use yii\helpers\ArrayHelper;
 
 final class m170328_140403_playstyle extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->upNSMode();
@@ -77,6 +78,7 @@ final class m170328_140403_playstyle extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('playstyle2');

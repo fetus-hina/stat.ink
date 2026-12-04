@@ -12,6 +12,7 @@ use yii\db\Query;
 
 final class m151021_110129_user_weapon_init extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $select = (new Query())
@@ -29,6 +30,7 @@ final class m151021_110129_user_weapon_init extends Migration
         $this->execute($insert);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('user_stat');

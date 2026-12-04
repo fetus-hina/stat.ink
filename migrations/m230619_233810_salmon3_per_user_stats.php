@@ -14,6 +14,7 @@ final class m230619_233810_salmon3_per_user_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->execute(
@@ -39,6 +40,7 @@ final class m230619_233810_salmon3_per_user_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('salmon3_per_user_stats', '{{%salmon3}}');
@@ -49,6 +51,7 @@ final class m230619_233810_salmon3_per_user_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

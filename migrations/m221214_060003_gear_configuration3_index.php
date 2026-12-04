@@ -14,6 +14,7 @@ final class m221214_060003_gear_configuration3_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createIndex(
@@ -29,6 +30,7 @@ final class m221214_060003_gear_configuration3_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex(
@@ -39,6 +41,7 @@ final class m221214_060003_gear_configuration3_index extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

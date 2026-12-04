@@ -15,6 +15,7 @@ use yii\db\Migration;
 
 final class m151016_062505_weapon extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('weapon', [
@@ -33,6 +34,7 @@ final class m151016_062505_weapon extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason', ['key' => 'rapid_elite']);

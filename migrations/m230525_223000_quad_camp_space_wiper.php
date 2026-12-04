@@ -17,6 +17,7 @@ final class m230525_223000_quad_camp_space_wiper extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -74,6 +75,7 @@ final class m230525_223000_quad_camp_space_wiper extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('quadhopper_white', salmon: false);
@@ -87,6 +89,7 @@ final class m230525_223000_quad_camp_space_wiper extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

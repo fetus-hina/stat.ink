@@ -14,6 +14,7 @@ final class m240309_050405_gonzui_bigrun extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%map3_alias}}', [
@@ -27,6 +28,7 @@ final class m240309_050405_gonzui_bigrun extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%map3_alias}}', ['key' => '106']);
@@ -37,6 +39,7 @@ final class m240309_050405_gonzui_bigrun extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

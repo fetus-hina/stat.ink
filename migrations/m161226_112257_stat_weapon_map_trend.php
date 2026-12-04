@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m161226_112257_stat_weapon_map_trend extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('stat_weapon_map_trend', [
@@ -23,6 +24,7 @@ final class m161226_112257_stat_weapon_map_trend extends Migration
         $this->createIndex('ix_stat_weapon_map_trend_1', 'stat_weapon_map_trend', ['rule_id', 'map_id', 'battles']);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon_map_trend');

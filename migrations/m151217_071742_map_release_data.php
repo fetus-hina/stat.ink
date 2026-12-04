@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151217_071742_map_release_data extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $data = [
@@ -52,6 +53,7 @@ final class m151217_071742_map_release_data extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('map', ['release_at' => null]);

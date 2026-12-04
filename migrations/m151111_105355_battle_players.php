@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m151111_105355_battle_players extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('battle_player', [
@@ -31,6 +32,7 @@ final class m151111_105355_battle_players extends Migration
         $this->addForeignKey('fk_battle_players_3', 'battle_player', 'rank_id', 'rank', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('battle_player');

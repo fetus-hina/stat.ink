@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m160512_110239_battle_agent_game_version extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [
@@ -20,6 +21,7 @@ final class m160512_110239_battle_agent_game_version extends Migration
         $this->addForeignKey('fk_battle_16', 'battle', 'agent_game_version_id', 'splatoon_version', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [

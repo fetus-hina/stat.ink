@@ -14,6 +14,7 @@ final class m170929_121048_campingshelter extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -25,6 +26,7 @@ final class m170929_121048_campingshelter extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('campingshelter');

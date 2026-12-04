@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m171015_165205_timezone_group extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('timezone_group', [
@@ -29,6 +30,7 @@ final class m171015_165205_timezone_group extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('timezone_group');

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m221115_073901_fix_fog_rog extends Migration
 {
+    #[Override]
     public function vacuumTables(): array
     {
         return ['{{%salmon_event3}}'];
@@ -19,6 +20,7 @@ final class m221115_073901_fix_fog_rog extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -33,6 +35,7 @@ final class m221115_073901_fix_fog_rog extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update(

@@ -14,6 +14,7 @@ final class m241006_073608_player_gps extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $tableMap = [
@@ -37,6 +38,7 @@ final class m241006_073608_player_gps extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -50,6 +52,7 @@ final class m241006_073608_player_gps extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

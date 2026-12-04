@@ -14,6 +14,7 @@ final class m221001_112140_schedule3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%schedule3}}', [
@@ -38,6 +39,7 @@ final class m221001_112140_schedule3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables(['{{%schedule_map3}}', '{{%schedule3}}']);

@@ -11,6 +11,7 @@ use app\components\db\Migration;
 
 final class m190621_112921_shifty_stations extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->alterColumn('map2', 'name', $this->string(48)->notNull());
@@ -214,6 +215,7 @@ final class m190621_112921_shifty_stations extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('map2', [

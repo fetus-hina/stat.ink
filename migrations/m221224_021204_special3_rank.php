@@ -16,6 +16,7 @@ final class m221224_021204_special3_rank extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -74,6 +75,7 @@ final class m221224_021204_special3_rank extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%special3}}', 'rank');

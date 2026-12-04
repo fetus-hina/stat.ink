@@ -11,6 +11,7 @@ use yii\db\Migration;
 
 final class m150923_174015_battle_image extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('battle_image_type', [
@@ -33,6 +34,7 @@ final class m150923_174015_battle_image extends Migration
         $this->addForeignKey('fk_battle_image_2', 'battle_image', 'type_id', 'battle_image_type', 'id', 'RESTRICT');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('battle_image');

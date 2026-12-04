@@ -13,6 +13,7 @@ use app\models\Language;
 
 final class m170922_182635_i18n_it extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('language', ['lang', 'name', 'name_en'], [
@@ -31,6 +32,7 @@ final class m170922_182635_i18n_it extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $itIt = Language::findOne(['name' => 'it-IT'])->id;
