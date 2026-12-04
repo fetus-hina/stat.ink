@@ -135,10 +135,13 @@ final class ResetPasswordRecoveryKeyForm extends Model
                 ArrayHelper::getValue(Yii::$app->params, 'cloudflareTurnstile.secretKey'),
             ),
             'response' => $this->cf_turnstile_response,
-            'remoteip' => TypeHelper::string(
-                ArrayHelper::getValue(Yii::$app->request->headers, 'CF-Connecting-IP'),
-            ),
         ];
+
+        // The header is there only when the request comes through Cloudflare; the remote IP is optional
+        $remoteIp = TypeHelper::stringOrNull(Yii::$app->request->headers->get('CF-Connecting-IP'));
+        if ($remoteIp !== null) {
+            $cfData['remoteip'] = $remoteIp;
+        }
 
         try {
             $client = Yii::createObject(Client::class);
