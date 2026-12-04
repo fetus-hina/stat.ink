@@ -49,26 +49,6 @@ final class PeriodMap extends ActiveRecord
         );
     }
 
-    public static function findNextRegular(): ActiveQuery
-    {
-        return static::findByModeAndPeriod(
-            'regular',
-            Battle::calcPeriod(
-                DateTimeHelper::requestTime(),
-            ),
-        );
-    }
-
-    public static function findNextGachi(): ActiveQuery
-    {
-        return static::findByModeAndPeriod(
-            'gachi',
-            Battle::calcPeriod(
-                DateTimeHelper::requestTime(),
-            ),
-        );
-    }
-
     /**
      * @param string|string[] $mode
      * @param int|int[] $period
