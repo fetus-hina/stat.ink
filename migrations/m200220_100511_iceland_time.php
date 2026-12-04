@@ -63,14 +63,16 @@ final class m200220_100511_iceland_time extends Migration
 
     private function getUKTimeZone(): stdClass
     {
-        return (object)(
-            (new Query())
-                ->select('*')
-                ->from('timezone')
-                ->andWhere(['timezone.identifier' => 'Europe/London'])
-                ->limit(1)
-                ->one()
-        );
+        $row = (new Query())
+            ->select('*')
+            ->from('timezone')
+            ->andWhere(['timezone.identifier' => 'Europe/London'])
+            ->limit(1)
+            ->one();
+
+        return is_array($row)
+            ? (object)$row
+            : throw new RuntimeException('Could not find the timezone Europe/London');
     }
 
     private function createTimezoneOrderNear(int $refId): int

@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Query;
 
 final class m170822_090200_splatoon2_120 extends Migration
 {
@@ -31,13 +30,8 @@ final class m170822_090200_splatoon2_120 extends Migration
         $this->delete('splatoon_version2', ['tag' => '1.2.0']);
     }
 
-    private function getid(string $tag): int
+    private function getId(string $tag): int
     {
-        return (new Query())
-            ->select('id')
-            ->from('splatoon_version2')
-            ->where(['tag' => $tag])
-            ->limit(1)
-            ->scalar();
+        return $this->key2id('splatoon_version2', $tag, 'tag');
     }
 }
