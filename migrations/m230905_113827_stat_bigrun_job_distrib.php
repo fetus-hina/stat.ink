@@ -223,7 +223,7 @@ final class m230905_113827_stat_bigrun_job_distrib extends Migration
             '{{%stat_bigrun_distrib_job_abstract3}}',
         ]);
 
-        $db->dropIndex('ix_salmon3_bigrun_stats', '{{%salmon3}}');
+        $this->dropIndex('ix_salmon3_bigrun_stats', '{{%salmon3}}');
 
         return true;
     }

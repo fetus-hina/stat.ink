@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use yii\db\Query;
 
 final class m170904_111014_version2_1_3_0 extends Migration
 {

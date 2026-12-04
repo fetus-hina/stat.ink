@@ -24,6 +24,6 @@ final class m180309_074145_stage_v3 extends Migration
     #[Override]
     public function safeDown()
     {
-        $this->batchInsert('map2', ['key' => ['shottsuru', 'mongara', 'sumeshi']]);
+        $this->delete('map2', ['key' => ['shottsuru', 'mongara', 'sumeshi']]);
     }
 }

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use yii\db\Query;
 
 final class m170822_090200_splatoon2_120 extends Migration
 {
