@@ -23,7 +23,7 @@ use yii\db\ExpressionInterface;
  * @property-read string|null $at
  * @property-write string|ExpressionInterface|null $at
  *
- * @property Battle $battle
+ * @property Battle|null $battle
  */
 final class BattleEditHistory extends ActiveRecord
 {
@@ -69,6 +69,6 @@ final class BattleEditHistory extends ActiveRecord
      */
     public function getBattle()
     {
-        return $this->hasMany(Battle::class, ['id' => 'battle_id']);
+        return $this->hasOne(Battle::class, ['id' => 'battle_id']);
     }
 }
