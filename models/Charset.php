@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Override;
@@ -20,39 +22,34 @@ use yii\db\ActiveRecord;
  * @property int $substitute
  * @property bool $is_unicode
  * @property int $order
+ * @property string $http_name
  *
  * @property LanguageCharset[] $languageCharsets
  * @property Language[] $languages
  */
 final class Charset extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public static function tableName()
     {
         return 'charset';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules()
     {
         return [
-            [['name', 'php_name', 'order'], 'required'],
+            [['substitute'], 'default', 'value' => 63],
+            [['is_unicode'], 'default', 'value' => 0],
+            [['name', 'php_name', 'order', 'http_name'], 'required'],
+            [['substitute', 'order'], 'default', 'value' => null],
             [['substitute', 'order'], 'integer'],
             [['is_unicode'], 'boolean'],
-            [['name', 'php_name'], 'string', 'max' => 32],
+            [['name', 'php_name', 'http_name'], 'string', 'max' => 32],
             [['order'], 'unique'],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels()
     {
@@ -63,23 +60,17 @@ final class Charset extends ActiveRecord
             'substitute' => 'Substitute',
             'is_unicode' => 'Is Unicode',
             'order' => 'Order',
+            'http_name' => 'Http Name',
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLanguageCharsets()
+    public function getLanguageCharsets(): ActiveQuery
     {
         return $this->hasMany(LanguageCharset::class, ['charset_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLanguages()
+    public function getLanguages(): ActiveQuery
     {
-        return $this->hasMany(Language::class, ['id' => 'language_id'])
-            ->viaTable('language_charset', ['charset_id' => 'id']);
+        return $this->hasMany(Language::class, ['id' => 'language_id'])->viaTable('language_charset', ['charset_id' => 'id']);
     }
 }
