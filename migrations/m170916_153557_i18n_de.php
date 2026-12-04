@@ -36,7 +36,7 @@ final class m170916_153557_i18n_de extends Migration
     #[Override]
     public function safeDown()
     {
-        $deDe = TypeHelper::instanceOf(Language::findOne(['name' => 'de-DE']), Language::class)->id;
+        $deDe = TypeHelper::instanceOf(Language::findOne(['lang' => 'de-DE']), Language::class)->id;
         $this->delete('language_charset', ['language_id' => $deDe]);
         $this->delete('language', ['id' => $deDe]);
     }

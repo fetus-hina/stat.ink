@@ -41,8 +41,8 @@ final class m170810_080542_french extends Migration
     #[Override]
     public function safeDown()
     {
-        $frFr = TypeHelper::instanceOf(Language::findOne(['name' => 'fr-FR']), Language::class)->id;
-        $frCa = TypeHelper::instanceOf(Language::findOne(['name' => 'fr-CA']), Language::class)->id;
+        $frFr = TypeHelper::instanceOf(Language::findOne(['lang' => 'fr-FR']), Language::class)->id;
+        $frCa = TypeHelper::instanceOf(Language::findOne(['lang' => 'fr-CA']), Language::class)->id;
         $this->delete('language_charset', ['language_id' => [$frFr, $frCa]]);
         $this->delete('language', ['id' => [$frFr, $frCa]]);
     }

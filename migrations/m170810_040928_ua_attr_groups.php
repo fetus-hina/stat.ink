@@ -30,7 +30,7 @@ final class m170810_040928_ua_attr_groups extends Migration
     public function safeDown()
     {
         $this->delete('agent_group_map', [
-            'name' => [
+            'agent_name' => [
                 'IkaRec2',
                 'SquidTracks',
                 'SplatTrack',
