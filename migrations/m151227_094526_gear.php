@@ -53,7 +53,7 @@ final class m151227_094526_gear extends Migration
         $this->dropTable('gear_type');
     }
 
-    public function getAbilities()
+    public function getAbilities(): stdClass
     {
         $ret = [];
         foreach (Ability::find()->all() as $o) {
@@ -62,7 +62,7 @@ final class m151227_094526_gear extends Migration
         return (object)$ret;
     }
 
-    public function getBrands()
+    public function getBrands(): stdClass
     {
         $ret = [];
         foreach (Brand::find()->all() as $o) {
@@ -71,7 +71,7 @@ final class m151227_094526_gear extends Migration
         return (object)$ret;
     }
 
-    private function upHeadgear()
+    private function upHeadgear(): void
     {
         $type = TypeHelper::instanceOf(GearType::findOne(['key' => 'headgear']), GearType::class)->id;
         $a = $this->abilities;
@@ -142,7 +142,7 @@ final class m151227_094526_gear extends Migration
         ]);
     }
 
-    private function upClothing()
+    private function upClothing(): void
     {
         $type = TypeHelper::instanceOf(GearType::findOne(['key' => 'clothing']), GearType::class)->id;
         $a = $this->abilities;
@@ -251,7 +251,7 @@ final class m151227_094526_gear extends Migration
         ]);
     }
 
-    private function upShoes()
+    private function upShoes(): void
     {
         $type = TypeHelper::instanceOf(GearType::findOne(['key' => 'shoes']), GearType::class)->id;
         $a = $this->abilities;

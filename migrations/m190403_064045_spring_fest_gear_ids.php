@@ -44,6 +44,9 @@ final class m190403_064045_spring_fest_gear_ids extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getData(): array
     {
         return [

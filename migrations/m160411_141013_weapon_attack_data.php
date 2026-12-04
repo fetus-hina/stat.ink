@@ -84,7 +84,10 @@ final class m160411_141013_weapon_attack_data extends Migration
         $this->delete('weapon_attack');
     }
 
-    public function getWeapons()
+    /**
+     * @return array<string, int>
+     */
+    public function getWeapons(): array
     {
         $list = Weapon::find()
             ->andWhere('{{weapon}}.[[id]] = {{weapon}}.[[main_group_id]]')

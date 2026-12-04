@@ -33,9 +33,12 @@ final class m180427_125916_v3_gears extends Migration
         }
     }
 
-    // generator
-    // [ str $key, str $name, str $type, str $brand, ?str $ability, ?int $splatnet ]
-    protected function upEach()
+    /**
+     * [ str $key, str $name, str $type, str $brand, ?str $ability, ?int $splatnet ]
+     *
+     * @return Generator<int, array{string, string, string|null, mixed, mixed, int}, mixed, void>
+     */
+    protected function upEach(): Generator
     {
         $brands = ArrayHelper::map(
             Brand2::find()->asArray()->all(),

@@ -38,7 +38,10 @@ final class m160618_002838_jp15th_splatfest_color extends Migration
         );
     }
 
-    public function getFestIdList()
+    /**
+     * @return list<int>
+     */
+    public function getFestIdList(): array
     {
         return ArrayHelper::getColumn(
             Splatfest::find()

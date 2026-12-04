@@ -101,6 +101,9 @@ final class m170611_093418_e3_death_reasons2 extends Migration
         $this->unregister(['amefurashi']);
     }
 
+    /**
+     * @param list<string> $keys
+     */
     private function register(int $typeId, string $table, array $keys, string $idCol): void
     {
         $this->batchInsert(
@@ -128,6 +131,9 @@ final class m170611_093418_e3_death_reasons2 extends Migration
         );
     }
 
+    /**
+     * @param list<string> $key
+     */
     private function unregister(array $key): void
     {
         $this->delete('death_reason2', ['key' => $key]);

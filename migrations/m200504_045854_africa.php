@@ -116,6 +116,10 @@ final class m200504_045854_africa extends Migration
             ->scalar();
     }
 
+    /**
+     * @param array<string, array{name: string, tz: array<string, string>}> $data
+     * @return array<string, int>
+     */
     private function upCountries(array $data): array
     {
         $this->batchInsert('country', ['key', 'name'], array_map(
@@ -131,6 +135,9 @@ final class m200504_045854_africa extends Migration
         );
     }
 
+    /**
+     * @return array<string, array<string, array{name: string, tz: array<string, string>}>>
+     */
     private function getData(): array
     {
         return [

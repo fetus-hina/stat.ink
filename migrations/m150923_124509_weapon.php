@@ -100,7 +100,7 @@ final class m150923_124509_weapon extends Migration
         $this->dropTable('weapon');
     }
 
-    private function getType($key)
+    private function getType(string $key): int
     {
         return TypeHelper::instanceOf(WeaponType::findOne(['key' => $key]), WeaponType::class)->id;
     }

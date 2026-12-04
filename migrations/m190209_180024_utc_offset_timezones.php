@@ -47,6 +47,9 @@ final class m190209_180024_utc_offset_timezones extends Migration
         $this->delete('timezone', "identifier LIKE 'Etc/GMT%'");
     }
 
+    /**
+     * @param array<string, string> $where
+     */
     private function queryId(string $table, array $where): int
     {
         $query = (new Query())

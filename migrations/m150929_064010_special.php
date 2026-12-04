@@ -53,7 +53,10 @@ final class m150929_064010_special extends Migration
         $this->dropTable('special');
     }
 
-    public function makeUpdate()
+    /**
+     * @return Generator<int, array{int, int|null}, mixed, void>
+     */
+    public function makeUpdate(): Generator
     {
         $currentSpecialId = null;
         $fh = fopen(__FILE__, 'rt') ?: throw new RuntimeException('Could not open ' . __FILE__);

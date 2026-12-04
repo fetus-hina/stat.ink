@@ -103,6 +103,9 @@ final class m200405_160149_west_asia extends Migration
             ->scalar();
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function upCountries(): array
     {
         $data = $this->getData();
@@ -119,6 +122,9 @@ final class m200405_160149_west_asia extends Migration
         );
     }
 
+    /**
+     * @return array<string, array{name: string, tz: array<string, string>}>
+     */
     private function getData(): array
     {
         return [

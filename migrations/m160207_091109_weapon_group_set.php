@@ -26,7 +26,7 @@ final class m160207_091109_weapon_group_set extends Migration
         $this->execute('UPDATE {{weapon}} SET [[canonical_id]] = [[id]], [[main_group_id]] = [[id]]');
     }
 
-    protected function updateMainGroupId()
+    protected function updateMainGroupId(): void
     {
         $list = [
             '52gal' => ['52gal_deco'],
@@ -73,7 +73,7 @@ final class m160207_091109_weapon_group_set extends Migration
         }
     }
 
-    protected function updateCanonicalId()
+    protected function updateCanonicalId(): void
     {
         $list = [
             'splatcharger' => 'herocharger_replica',

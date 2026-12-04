@@ -94,6 +94,9 @@ final class m190210_140247_south_american_countries extends Migration
         return true;
     }
 
+    /**
+     * @return array<string, array{name: string, timezones: array<string, string>}>
+     */
     private function getCountries(): array
     {
         return [
@@ -168,6 +171,9 @@ final class m190210_140247_south_american_countries extends Migration
         ];
     }
 
+    /**
+     * @param array<string, string> $where
+     */
     private function queryId(string $table, array $where): int
     {
         $query = (new Query())

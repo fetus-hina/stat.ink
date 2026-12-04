@@ -127,6 +127,9 @@ final class m220908_012012_lact450 extends Migration
         ));
     }
 
+    /**
+     * @return list<array{key: string, type: string, name: string}>
+     */
     private function getWeaponData(): array
     {
         return [

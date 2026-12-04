@@ -56,7 +56,10 @@ final class m150928_122509_subweapon extends Migration
         $this->dropTable('subweapon');
     }
 
-    public function makeUpdate()
+    /**
+     * @return Generator<int, array{int, int|null}, mixed, void>
+     */
+    public function makeUpdate(): Generator
     {
         $currentSubweaponId = null;
         $fh = fopen(__FILE__, 'rt') ?: throw new RuntimeException('Could not open ' . __FILE__);

@@ -46,7 +46,10 @@ final class m180616_103147_octo_gears extends Migration
         }
     }
 
-    public function updateList()
+    /**
+     * @return array<string, array{oldid: int, newid: int, ability: string|null}>
+     */
+    public function updateList(): array
     {
         return [
             // headgear
@@ -117,7 +120,10 @@ final class m180616_103147_octo_gears extends Migration
         ];
     }
 
-    public function abilities()
+    /**
+     * @return array<mixed>
+     */
+    public function abilities(): array
     {
         $query = (new Query())
             ->select(['id', 'key'])

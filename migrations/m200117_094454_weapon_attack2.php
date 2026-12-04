@@ -68,6 +68,9 @@ final class m200117_094454_weapon_attack2 extends Migration
         return (int)(array_shift($versions) ?? throw new LogicException('No versions found'))['id'];
     }
 
+    /**
+     * @return array<string, float|list<float|null>>
+     */
     protected function getData(): array
     {
         return [
@@ -122,6 +125,9 @@ final class m200117_094454_weapon_attack2 extends Migration
         ];
     }
 
+    /**
+     * @return list<int>
+     */
     private function getWeaponIdsFromMainKey(string $key): array
     {
         $q = (new Query())

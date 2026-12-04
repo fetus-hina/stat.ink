@@ -30,6 +30,9 @@ final class m190626_171338_gears extends Migration
         }
     }
 
+    /**
+     * @return list<array{string, string, string, string, string|null, int|null}>
+     */
     public function getGears(): array
     {
         return [

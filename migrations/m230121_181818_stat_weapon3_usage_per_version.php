@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use yii\db\ColumnSchemaBuilder;
 use yii\db\Connection;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
@@ -69,6 +70,9 @@ final class m230121_181818_stat_weapon3_usage_per_version extends Migration
         return true;
     }
 
+    /**
+     * @return array<string, ColumnSchemaBuilder>
+     */
     private function metrics(string $baseName, int $intPartSize = 2, int $decPartSize = 1, bool $mode = true): array
     {
         $size1 = $intPartSize + $decPartSize;
@@ -174,6 +178,9 @@ final class m230121_181818_stat_weapon3_usage_per_version extends Migration
             ->groupBy(array_values($selectPkey));
     }
 
+    /**
+     * @return array<string, string>
+     */
     private function selectMetrics(string $baseName, string $column, bool $mode = true): array
     {
         $columns = [

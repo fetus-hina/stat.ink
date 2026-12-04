@@ -45,6 +45,9 @@ final class m181206_132203_salmon_map_short extends Migration
         $this->dropColumn('salmon_map2', 'short_name');
     }
 
+    /**
+     * @return array<string, string>
+     */
     private function getShortNames(): array
     {
         return [

@@ -64,7 +64,10 @@ final class m160108_142541_tz_country extends Migration
         $this->dropTable('timezone_country');
     }
 
-    public function getTimezones()
+    /**
+     * @return array<string, int>
+     */
+    public function getTimezones(): array
     {
         $ret = [];
         foreach (Timezone::find()->all() as $tz) {
@@ -73,7 +76,10 @@ final class m160108_142541_tz_country extends Migration
         return $ret;
     }
 
-    public function getCountries()
+    /**
+     * @return array<string, int>
+     */
+    public function getCountries(): array
     {
         $ret = [];
         foreach (Country::find()->all() as $cc) {

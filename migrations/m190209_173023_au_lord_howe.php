@@ -36,6 +36,9 @@ final class m190209_173023_au_lord_howe extends Migration
         $this->delete('timezone', ['id' => $id]);
     }
 
+    /**
+     * @param array<string, string> $where
+     */
     private function queryId(string $table, array $where): int
     {
         $query = (new Query())

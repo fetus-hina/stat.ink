@@ -94,6 +94,9 @@ final class m171015_172713_timezone_group_data extends Migration
         }
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function getGroups(): array
     {
         return ArrayHelper::map(

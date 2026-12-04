@@ -42,7 +42,7 @@ final class m170720_103120_weapon2 extends Migration
         string $special,
         ?string $main = null,
         ?string $canonical = null,
-    ) {
+    ): void {
         $this->insert('weapon2', [
             'key' => $key,
             'name' => $name,

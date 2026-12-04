@@ -81,6 +81,9 @@ final class m220805_012235_korean extends Migration
         );
     }
 
+    /**
+     * @return array<array{int, bool}>
+     */
     public function getCharsetIds(): array
     {
         return array_merge(
@@ -89,6 +92,9 @@ final class m220805_012235_korean extends Migration
         );
     }
 
+    /**
+     * @return array<array{int, bool}>
+     */
     public function getKoreanCharsetIds(): array
     {
         return array_map(
@@ -102,6 +108,9 @@ final class m220805_012235_korean extends Migration
         );
     }
 
+    /**
+     * @return array<array{int, bool}>
+     */
     public function getUnicodeCharsetIds(): array
     {
         return array_map(

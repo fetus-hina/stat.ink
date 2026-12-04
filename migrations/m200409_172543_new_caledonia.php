@@ -51,6 +51,9 @@ final class m200409_172543_new_caledonia extends Migration
             ->scalar();
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function getCountryIds(): array
     {
         return ArrayHelper::map(

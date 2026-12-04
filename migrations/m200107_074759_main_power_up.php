@@ -43,6 +43,9 @@ final class m200107_074759_main_power_up extends Migration
         $this->dropTable('main_power_up2');
     }
 
+    /**
+     * @return list<array{string, string}>
+     */
     public function getInsertData(): array
     {
         return array_map(

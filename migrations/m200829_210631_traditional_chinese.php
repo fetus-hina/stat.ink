@@ -71,6 +71,9 @@ final class m200829_210631_traditional_chinese extends Migration
         );
     }
 
+    /**
+     * @return array<array{int, bool}>
+     */
     public function getCharsetIds(): array
     {
         return array_merge(
@@ -79,6 +82,9 @@ final class m200829_210631_traditional_chinese extends Migration
         );
     }
 
+    /**
+     * @return array<array{int, bool}>
+     */
     public function getChineseCharsetIds(): array
     {
         return array_map(
@@ -92,6 +98,9 @@ final class m200829_210631_traditional_chinese extends Migration
         );
     }
 
+    /**
+     * @return array<array{int, bool}>
+     */
     public function getUnicodeCharsetIds(): array
     {
         return array_map(

@@ -61,7 +61,7 @@ final class m151223_123831_splatfest_team extends Migration
         $this->dropTable('team');
     }
 
-    private function fest($regionId, $festOrder)
+    private function fest(int $regionId, int $festOrder): int
     {
         $cond = [
             'region_id' => $regionId,

@@ -27,7 +27,7 @@ final class m170714_111746_weapon2 extends Migration
         $this->downSushikora();
     }
 
-    private function upSpecial()
+    private function upSpecial(): void
     {
         // 名前間違ってた
         $this->update(
@@ -57,7 +57,7 @@ final class m170714_111746_weapon2 extends Migration
         ]);
     }
 
-    private function downSpecial()
+    private function downSpecial(): void
     {
         $bubble = (new Query())
             ->select('id')
@@ -75,7 +75,7 @@ final class m170714_111746_weapon2 extends Migration
         );
     }
 
-    private function upSushikora()
+    private function upSushikora(): void
     {
         $shooter = (new Query())
             ->select('id')
@@ -125,7 +125,7 @@ final class m170714_111746_weapon2 extends Migration
         ]);
     }
 
-    private function downSushikora()
+    private function downSushikora(): void
     {
         $weapon = (new Query())
             ->select('id')

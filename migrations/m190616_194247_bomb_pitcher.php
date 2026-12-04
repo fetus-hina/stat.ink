@@ -64,6 +64,9 @@ final class m190616_194247_bomb_pitcher extends Migration
         );
     }
 
+    /**
+     * @return array<string, array{name: string, weapons: list<string>}>
+     */
     public function getNewData(): array
     {
         return [
@@ -111,6 +114,9 @@ final class m190616_194247_bomb_pitcher extends Migration
         ];
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getSpecialIDs(): array
     {
         // safeDown の実装でこの値の一覧に該当するものを全て pitcher に戻すので
@@ -124,6 +130,9 @@ final class m190616_194247_bomb_pitcher extends Migration
         );
     }
 
+    /**
+     * @param list<string> $weaponKeys
+     */
     protected function checkCurrentSpecial(array $weaponKeys, int $requiredId): bool
     {
         $current = ArrayHelper::map(

@@ -86,6 +86,9 @@ final class m200107_085417_weapon_main_power_up extends Migration
         return true;
     }
 
+    /**
+     * @return array<string, list<string>>
+     */
     public function getUpdateTasks(): array
     {
         return [

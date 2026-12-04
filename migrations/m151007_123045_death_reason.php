@@ -75,7 +75,7 @@ final class m151007_123045_death_reason extends Migration
         $this->dropTable('death_reason_type');
     }
 
-    private function makeDeathReason($type_key, $table)
+    private function makeDeathReason(string $type_key, string $table): void
     {
         $typeId = TypeHelper::instanceOf(DeathReasonType::findOne(['key' => $type_key]), DeathReasonType::class)->id;
         $select = "SELECT {$typeId} AS [[type_id]], [[key]], [[name]] FROM {{{$table}}} ORDER BY [[id]]";

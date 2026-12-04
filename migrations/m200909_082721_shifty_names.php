@@ -48,6 +48,9 @@ final class m200909_082721_shifty_names extends Migration
         );
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getData(): array
     {
         return [

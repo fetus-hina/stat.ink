@@ -53,6 +53,9 @@ final class m190210_152404_south_america_tz_reorder extends Migration
         }
     }
 
+    /**
+     * @return array<string, array{int, int}>
+     */
     private function getData(): array
     {
         return [

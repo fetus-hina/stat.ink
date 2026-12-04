@@ -127,6 +127,9 @@ final class m220820_093253_s3_new_weapons extends Migration
         ));
     }
 
+    /**
+     * @return list<array{key: string, type: string, name: string}>
+     */
     private function getWeaponData(): array
     {
         return [

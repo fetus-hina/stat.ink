@@ -51,6 +51,9 @@ final class m190211_165543_mx_timezones extends Migration
         $this->delete('country', ['key' => 'mx']);
     }
 
+    /**
+     * @return array<string, string>
+     */
     private function getData(): array
     {
         return [
@@ -62,6 +65,9 @@ final class m190211_165543_mx_timezones extends Migration
         ];
     }
 
+    /**
+     * @param array<string, string> $where
+     */
     private function queryId(string $table, array $where): int
     {
         $query = (new Query())

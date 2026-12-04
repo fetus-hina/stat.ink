@@ -25,6 +25,9 @@ final class m170914_062734_weapon2_splatnet extends Migration
         $this->update('weapon2', ['splatnet' => null], ['key' => array_keys($this->getList())]);
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function getList(): array
     {
         return [
