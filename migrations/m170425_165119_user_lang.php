@@ -8,18 +8,13 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Query;
 
 final class m170425_165119_user_lang extends Migration
 {
     #[Override]
     public function up()
     {
-        $langId = (new Query())
-            ->select(['id'])
-            ->from('language')
-            ->where(['lang' => 'ja-JP'])
-            ->scalar();
+        $langId = $this->key2id('language', 'ja-JP', 'lang');
 
         $this->execute(
             'ALTER TABLE {{user}} ' .

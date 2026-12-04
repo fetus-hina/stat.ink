@@ -15,17 +15,9 @@ final class m200405_202903_mongolia extends Migration
     #[Override]
     public function safeUp()
     {
-        $region = (new Query())
-            ->select('id')
-            ->from('region')
-            ->where(['key' => 'jp'])
-            ->scalar();
+        $region = $this->key2id('region', 'jp');
 
-        $tzGroup = (new Query())
-            ->select('id')
-            ->from('timezone_group')
-            ->where(['name' => 'East Asia'])
-            ->scalar();
+        $tzGroup = $this->key2id('timezone_group', 'East Asia', 'name');
 
         $order = (new Query())
             ->select('MAX([[order]])')
@@ -52,11 +44,7 @@ final class m200405_202903_mongolia extends Migration
 
         $this->insert('country', ['key' => 'mn', 'name' => 'Mongolia']);
 
-        $country = (new Query())
-            ->select('id')
-            ->from('country')
-            ->where(['key' => 'mn'])
-            ->scalar();
+        $country = $this->key2id('country', 'mn');
 
         $this->batchInsert('timezone_country', ['timezone_id', 'country_id'], array_map(
             static fn (array $row): array => [(int)$row['id'], (int)$country],
@@ -71,11 +59,7 @@ final class m200405_202903_mongolia extends Migration
     #[Override]
     public function safeDown()
     {
-        $country = (new Query())
-            ->select('id')
-            ->from('country')
-            ->where(['key' => 'mn'])
-            ->scalar();
+        $country = $this->key2id('country', 'mn');
 
         $this->delete('timezone_country', ['country_id' => (int)$country]);
         $this->delete('timezone', ['identifier' => ['Asia/Ulaanbaatar', 'Asia/Hovd']]);

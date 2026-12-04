@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Query;
 
 final class m180423_184707_rank_x extends Migration
 {
@@ -20,11 +19,7 @@ final class m180423_184707_rank_x extends Migration
             'key' => 'x',
             'name' => 'X zone',
         ]);
-        $groupId = (new Query())
-            ->select('id')
-            ->from('rank_group2')
-            ->where(['key' => 'x'])
-            ->scalar();
+        $groupId = $this->key2id('rank_group2', 'x');
         $this->insert('rank2', [
             'group_id' => $groupId,
             'rank' => 50,

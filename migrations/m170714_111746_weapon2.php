@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 use yii\db\Expression;
-use yii\db\Query;
 
 final class m170714_111746_weapon2 extends Migration
 {
@@ -44,26 +43,14 @@ final class m170714_111746_weapon2 extends Migration
         $this->insert('death_reason2', [
             'key' => 'bubble',
             'name' => 'Bubble Blower',
-            'type_id' => (new Query())
-                ->select('id')
-                ->from('death_reason_type2')
-                ->where(['key' => 'special'])
-                ->scalar(),
-            'special_id' => (new Query())
-                ->select('id')
-                ->from('special2')
-                ->where(['key' => 'bubble'])
-                ->scalar(),
+            'type_id' => $this->key2id('death_reason_type2', 'special'),
+            'special_id' => $this->key2id('special2', 'bubble'),
         ]);
     }
 
     private function downSpecial(): void
     {
-        $bubble = (new Query())
-            ->select('id')
-            ->from('special2')
-            ->where(['key' => 'bubble'])
-            ->scalar();
+        $bubble = $this->key2id('special2', 'bubble');
         $this->delete('death_reason2', ['special_id' => $bubble]);
         $this->delete('special2', ['id' => $bubble]);
 
@@ -77,29 +64,13 @@ final class m170714_111746_weapon2 extends Migration
 
     private function upSushikora(): void
     {
-        $shooter = (new Query())
-            ->select('id')
-            ->from('weapon_type2')
-            ->where(['key' => 'shooter'])
-            ->scalar();
+        $shooter = $this->key2id('weapon_type2', 'shooter');
 
-        $bomb = (new Query())
-            ->select('id')
-            ->from('subweapon2')
-            ->where(['key' => 'splashbomb'])
-            ->scalar();
+        $bomb = $this->key2id('subweapon2', 'splashbomb');
 
-        $jetpack = (new Query())
-            ->select('id')
-            ->from('special2')
-            ->where(['key' => 'jetpack'])
-            ->scalar();
+        $jetpack = $this->key2id('special2', 'jetpack');
 
-        $sshooter = (new Query())
-            ->select('id')
-            ->from('weapon2')
-            ->where(['key' => 'sshooter'])
-            ->scalar();
+        $sshooter = $this->key2id('weapon2', 'sshooter');
 
         $this->insert('weapon2', [
             'key' => 'sshooter_collabo',
@@ -111,27 +82,19 @@ final class m170714_111746_weapon2 extends Migration
             'main_group_id' => $sshooter,
         ]);
 
-        $weapon = (new Query())
-            ->select('id')
-            ->from('weapon2')
-            ->where(['key' => 'sshooter_collabo'])
-            ->scalar();
+        $weapon = $this->key2id('weapon2', 'sshooter_collabo');
 
         $this->insert('death_reason2', [
             'key' => 'sshooter_collabo',
             'name' => 'Tentatek Splattershot',
-            'type_id' => (new Query())->select('id')->from('death_reason_type2')->where(['key' => 'main'])->scalar(),
+            'type_id' => $this->key2id('death_reason_type2', 'main'),
             'weapon_id' => $weapon,
         ]);
     }
 
     private function downSushikora(): void
     {
-        $weapon = (new Query())
-            ->select('id')
-            ->from('weapon2')
-            ->where(['key' => 'sshooter_collabo'])
-            ->scalar();
+        $weapon = $this->key2id('weapon2', 'sshooter_collabo');
         $this->delete('death_reason2', ['weapon_id' => $weapon]);
         $this->delete('weapon2', ['id' => $weapon]);
     }

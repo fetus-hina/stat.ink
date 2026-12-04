@@ -73,11 +73,7 @@ final class m220805_012235_korean extends Migration
 
     public function getKoreanLanguageId(): int
     {
-        return (int)((new Query())
-            ->select('id')
-            ->from('language')
-            ->where(['lang' => 'ko-KR'])
-            ->scalar()
+        return (int)($this->key2id('language', 'ko-KR', 'lang')
         );
     }
 

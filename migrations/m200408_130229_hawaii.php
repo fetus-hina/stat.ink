@@ -17,11 +17,7 @@ final class m200408_130229_hawaii extends Migration
     #[Override]
     public function safeUp()
     {
-        $polynesia = (new Query())
-            ->select('id')
-            ->from('timezone_group')
-            ->where(['timezone_group.name' => 'Polynesia'])
-            ->scalar();
+        $polynesia = $this->key2id('timezone_group', 'Polynesia', 'name');
 
         $pitcairnOrder = TypeHelper::int(
             (new Query())
@@ -72,11 +68,7 @@ final class m200408_130229_hawaii extends Migration
     public function safeDown()
     {
         // ハワイを元の位置に戻す
-        $oceania = (new Query())
-            ->select('id')
-            ->from('timezone_group')
-            ->where(['timezone_group.name' => 'Australia/Oceania'])
-            ->scalar();
+        $oceania = $this->key2id('timezone_group', 'Australia/Oceania', 'name');
 
         $hawaiiOldOrder = TypeHelper::int(
             (new Query())

@@ -17,12 +17,7 @@ final class m170922_201548_russian_time extends Migration
     {
         $this->insert('country', ['key' => 'ru', 'name' => 'Russia']);
         $russia = $this->getRussiaId();
-        $euRegion = (new Query())
-            ->select(['id'])
-            ->from('region')
-            ->where(['key' => 'eu'])
-            ->limit(1)
-            ->scalar();
+        $euRegion = $this->key2id('region', 'eu');
         $this->batchInsert('timezone', ['identifier', 'name', 'order', 'region_id'], [
             [ 'Europe/Kaliningrad', 'Russia Time (Kaliningrad)', 51, $euRegion ],
             [ 'Europe/Moscow', 'Russia Time (Moscow)', 52, $euRegion ],

@@ -154,11 +154,7 @@ final class m170611_074525_e3_weapons extends Migration
             'subweapon_id' => $subs['splashbomb'],
             'special_id' => $specials['presser'],
             'canonical_id' => new Expression("currval('weapon2_id_seq'::regclass)"),
-            'main_group_id' => (new Query())
-                ->select('id')
-                ->from('weapon2')
-                ->where(['key' => 'splatcharger'])
-                ->scalar(),
+            'main_group_id' => $this->key2id('weapon2', 'splatcharger'),
         ]);
         $this->insert('weapon2', [
             'key' => 'bucketslosher',
@@ -204,11 +200,7 @@ final class m170611_074525_e3_weapons extends Migration
         $this->insert('weapon_type2', [
             'key' => 'slosher',
             'name' => 'Sloshers',
-            'category_id' => (new Query())
-                ->select('id')
-                ->from('weapon_category2')
-                ->where(['key' => 'slosher'])
-                ->scalar(),
+            'category_id' => $this->key2id('weapon_category2', 'slosher'),
         ]);
         return ArrayHelper::map(
             (new Query())->select(['id', 'key'])->from('weapon_type2')->all(),

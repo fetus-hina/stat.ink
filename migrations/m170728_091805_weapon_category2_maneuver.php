@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Query;
 
 final class m170728_091805_weapon_category2_maneuver extends Migration
 {
@@ -18,20 +17,12 @@ final class m170728_091805_weapon_category2_maneuver extends Migration
         $this->insert('weapon_type2', [
             'key' => 'maneuver',
             'name' => 'Dualies',
-            'category_id' => (new Query())
-                ->select('id')
-                ->from('weapon_category2')
-                ->where(['key' => 'shooter'])
-                ->scalar(),
+            'category_id' => $this->key2id('weapon_category2', 'shooter'),
         ]);
         $this->update(
             'weapon2',
             [
-                'type_id' => (new Query())
-                    ->select('id')
-                    ->from('weapon_type2')
-                    ->where(['key' => 'maneuver'])
-                    ->scalar(),
+                'type_id' => $this->key2id('weapon_type2', 'maneuver'),
             ],
             [
                 'key' => [
@@ -47,18 +38,10 @@ final class m170728_091805_weapon_category2_maneuver extends Migration
         $this->update(
             'weapon2',
             [
-                'type_id' => (new Query())
-                    ->select('id')
-                    ->from('weapon_type2')
-                    ->where(['key' => 'shooter'])
-                    ->scalar(),
+                'type_id' => $this->key2id('weapon_type2', 'shooter'),
             ],
             [
-                'type_id' => (new Query())
-                    ->select('id')
-                    ->from('weapon_type2')
-                    ->where(['key' => 'maneuver'])
-                    ->scalar(),
+                'type_id' => $this->key2id('weapon_type2', 'maneuver'),
             ],
         );
         $this->delete('weapon_type2', ['key' => 'maneuver']);

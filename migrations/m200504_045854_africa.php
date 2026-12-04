@@ -34,11 +34,7 @@ final class m200504_045854_africa extends Migration
                         'group_id' => $tzGroupId,
                     ]);
                     $this->insert('timezone_country', [
-                        'timezone_id' => (int)(new Query())
-                            ->select('id')
-                            ->from('timezone')
-                            ->where(['identifier' => $tzIdStr])
-                            ->scalar(),
+                        'timezone_id' => $this->key2id('timezone', $tzIdStr, 'identifier'),
                         'country_id' => $tldIdMap[$cctld],
                     ]);
                 }
@@ -100,20 +96,12 @@ final class m200504_045854_africa extends Migration
 
     private function getTzGroupId(string $name): int
     {
-        return (int)(new Query())
-            ->select('id')
-            ->from('timezone_group')
-            ->where(['name' => $name])
-            ->scalar();
+        return $this->key2id('timezone_group', $name, 'name');
     }
 
     private function getRegionId(): int
     {
-        return (int)(new Query())
-            ->select('id')
-            ->from('region')
-            ->where(['key' => 'eu'])
-            ->scalar();
+        return $this->key2id('region', 'eu');
     }
 
     /**

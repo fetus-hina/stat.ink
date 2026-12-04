@@ -16,11 +16,7 @@ final class m200408_205810_guam extends Migration
     #[Override]
     public function safeUp()
     {
-        $micronesia = (new Query())
-            ->select('id')
-            ->from('timezone_group')
-            ->where(['timezone_group.name' => 'Micronesia'])
-            ->scalar();
+        $micronesia = $this->key2id('timezone_group', 'Micronesia', 'name');
 
         $saipanOrder = TypeHelper::int(
             (new Query())
@@ -38,11 +34,7 @@ final class m200408_205810_guam extends Migration
         );
 
         // グアムの移籍
-        $guam = (new Query())
-            ->select('id')
-            ->from('timezone')
-            ->where(['timezone.identifier' => 'Pacific/Guam'])
-            ->scalar();
+        $guam = $this->key2id('timezone', 'Pacific/Guam', 'identifier');
 
         $this->update(
             'timezone',
@@ -57,11 +49,7 @@ final class m200408_205810_guam extends Migration
         $this->delete('timezone_country', ['timezone_id' => $guam]);
         $this->insert('timezone_country', [
             'timezone_id' => $guam,
-            'country_id' => (new Query())
-                ->select('id')
-                ->from('country')
-                ->where(['key' => 'gu'])
-                ->scalar(),
+            'country_id' => $this->key2id('country', 'gu'),
         ]);
     }
 

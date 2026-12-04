@@ -32,11 +32,7 @@ final class m200403_120737_southeast_asia extends Migration
                     'group_id' => $tzGroupId,
                 ]);
                 $this->insert('timezone_country', [
-                    'timezone_id' => (int)(new Query())
-                        ->select('id')
-                        ->from('timezone')
-                        ->where(['identifier' => $tzIdStr])
-                        ->scalar(),
+                    'timezone_id' => $this->key2id('timezone', $tzIdStr, 'identifier'),
                     'country_id' => $tldIdMap[$cctld],
                 ]);
             }
@@ -87,20 +83,12 @@ final class m200403_120737_southeast_asia extends Migration
 
     private function getTzGroupId(): int
     {
-        return (int)(new Query())
-            ->select('id')
-            ->from('timezone_group')
-            ->where(['name' => 'Southeast Asia'])
-            ->scalar();
+        return $this->key2id('timezone_group', 'Southeast Asia', 'name');
     }
 
     private function getRegionId(): int
     {
-        return (int)(new Query())
-            ->select('id')
-            ->from('region')
-            ->where(['key' => 'jp'])
-            ->scalar();
+        return $this->key2id('region', 'jp');
     }
 
     /**

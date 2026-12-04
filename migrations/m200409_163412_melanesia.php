@@ -32,11 +32,7 @@ final class m200409_163412_melanesia extends Migration
                     'group_id' => $tzGroupId,
                 ]);
                 $this->insert('timezone_country', [
-                    'timezone_id' => (int)(new Query())
-                        ->select('id')
-                        ->from('timezone')
-                        ->where(['identifier' => $tzIdStr])
-                        ->scalar(),
+                    'timezone_id' => $this->key2id('timezone', $tzIdStr, 'identifier'),
                     'country_id' => $tldIdMap[$cctld],
                 ]);
             }
@@ -89,20 +85,12 @@ final class m200409_163412_melanesia extends Migration
 
     private function getTzGroupId(): int
     {
-        return (int)(new Query())
-            ->select('id')
-            ->from('timezone_group')
-            ->where(['name' => 'Melanesia'])
-            ->scalar();
+        return $this->key2id('timezone_group', 'Melanesia', 'name');
     }
 
     private function getRegionId(): int
     {
-        return (int)(new Query())
-            ->select('id')
-            ->from('region')
-            ->where(['key' => 'eu'])
-            ->scalar();
+        return $this->key2id('region', 'eu');
     }
 
     /**

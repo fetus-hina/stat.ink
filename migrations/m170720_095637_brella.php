@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Query;
 
 final class m170720_095637_brella extends Migration
 {
@@ -22,11 +21,7 @@ final class m170720_095637_brella extends Migration
         $this->insert('weapon_type2', [
             'key' => 'brella',
             'name' => 'Brellas',
-            'category_id' => (new Query())
-                ->select('id')
-                ->from('weapon_category2')
-                ->where(['key' => 'brella'])
-                ->scalar(),
+            'category_id' => $this->key2id('weapon_category2', 'brella'),
         ]);
     }
 

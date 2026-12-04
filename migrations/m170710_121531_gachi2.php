@@ -32,11 +32,7 @@ final class m170710_121531_gachi2 extends Migration
             ['hoko', 'Rainmaker', 'RM'],
         ]);
 
-        $modeId = (new Query())
-            ->select('id')
-            ->from('mode2')
-            ->where(['key' => 'gachi'])
-            ->scalar();
+        $modeId = $this->key2id('mode2', 'gachi');
         $this->batchInsert('mode_rule2', ['mode_id', 'rule_id'], array_map(
             static fn (int $ruleId): array => [(int)$modeId, $ruleId],
             (new Query())

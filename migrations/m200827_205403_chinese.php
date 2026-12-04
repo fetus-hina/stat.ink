@@ -73,11 +73,7 @@ final class m200827_205403_chinese extends Migration
 
     public function getChineseLanguageId(): int
     {
-        return (int)((new Query())
-            ->select('id')
-            ->from('language')
-            ->where(['lang' => 'zh-CN'])
-            ->scalar()
+        return (int)($this->key2id('language', 'zh-CN', 'lang')
         );
     }
 
