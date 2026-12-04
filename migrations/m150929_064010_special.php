@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\models\Special;
 use app\models\Weapon;
 use yii\db\Migration;
@@ -54,7 +56,7 @@ final class m150929_064010_special extends Migration
         $fh = fopen(__FILE__, 'rt');
         fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
         while (!feof($fh)) {
-            $line = rtrim(fgets($fh));
+            $line = rtrim((string)fgets($fh));
             if ($line != '') {
                 if (substr($line, 0, 1) !== ' ') {
                     $currentSpecialId = Special::findOne(['key' => $line])->id;

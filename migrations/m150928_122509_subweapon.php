@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\models\Subweapon;
 use app\models\Weapon;
 use yii\db\Migration;
@@ -57,7 +59,7 @@ final class m150928_122509_subweapon extends Migration
         $fh = fopen(__FILE__, 'rt');
         fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
         while (!feof($fh)) {
-            $line = rtrim(fgets($fh));
+            $line = rtrim((string)fgets($fh));
             if ($line != '') {
                 if (substr($line, 0, 1) !== ' ') {
                     $currentSubweaponId = Subweapon::findOne(['key' => $line])->id;

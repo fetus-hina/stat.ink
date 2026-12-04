@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 use app\models\Ability2;
@@ -56,7 +58,7 @@ final class m180427_125916_v3_gears extends Migration
             }
 
             while (!feof($fh)) {
-                $line = trim(fgets($fh));
+                $line = trim((string)fgets($fh));
                 if ($line === '' || substr($line, 0, 1) === '#') {
                     continue;
                 }
