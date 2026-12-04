@@ -33,9 +33,6 @@
     <!-- "<?php ActiveForm::end(); echo "\n"; ?>": "?>" eats the line break after it -->
     <exclude name="Generic.Formatting.DisallowMultipleStatements"/>
 
-    <!-- strict_types changes the behavior of the calls in the file -->
-    <exclude name="SlevomatCodingStandard.TypeHints.DeclareStrictTypes"/>
-
     <!-- The same as phpcs.xml -->
     <exclude name="SlevomatCodingStandard.Operators.DisallowEqualOperators"/>
     <exclude name="Universal.Operators.StrictComparisons.LooseEqual"/>

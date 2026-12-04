@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\helpers\GitHelper;
 use app\components\helpers\TypeHelper;
 use yii\db\ColumnSchema;

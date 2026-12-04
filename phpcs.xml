@@ -40,7 +40,6 @@
 
   <rule ref="JP3CKI">
     <exclude name="SlevomatCodingStandard.Operators.DisallowEqualOperators"/><!-- "==" -> "==="; this project has legacy code... -->
-    <exclude name="SlevomatCodingStandard.TypeHints.DeclareStrictTypes"/>
     <exclude name="SlevomatCodingStandard.TypeHints.ParameterTypeHint"/>
     <exclude name="SlevomatCodingStandard.TypeHints.PropertyTypeHint"/>
     <exclude name="SlevomatCodingStandard.TypeHints.ReturnTypeHint"/>
