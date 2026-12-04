@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
@@ -58,7 +60,7 @@ final class m171201_164553_gear_v2 extends Migration
         }
         fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
         while (!feof($fh)) {
-            $line = trim(fgets($fh));
+            $line = trim((string)fgets($fh));
             if ($line != '') {
                 $result[] = Json::decode($line);
             }
