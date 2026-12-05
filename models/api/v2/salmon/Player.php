@@ -271,11 +271,11 @@ final class Player extends Model
                 'golden_egg_delivered' => $fmt->asInteger($this->golden_egg_delivered),
                 'power_egg_collected' => $fmt->asInteger($this->power_egg_collected),
                 'species_id' => $fmt->asKeyId($this->species, Species2::class),
-                'gender_id' => (fn (): ?int => match ($fmt->asString($this->gender)) {
-                        'boy' => 1,
-                        'girl' => 2,
-                        default => null,
-                })(),
+                'gender_id' => match ($fmt->asString($this->gender)) {
+                    'boy' => 1,
+                    'girl' => 2,
+                    default => null,
+                },
             ]);
             return $model->save() ? $model : null;
         });

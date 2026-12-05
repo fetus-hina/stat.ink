@@ -113,12 +113,12 @@ final class WeaponAttack extends ActiveRecord
 
     public function getDamageCap(): ?float
     {
-        return match ((int)$this->getHitToKill()) {
-            1 => 999.9,
-            2 => 99.9,
-            3 => 49.9,
-            4 => 33.3,
-            5 => 24.9,
+        return match ($this->getHitToKill()) {
+            1.0 => 999.9,
+            2.0 => 99.9,
+            3.0 => 49.9,
+            4.0 => 33.3,
+            5.0 => 24.9,
             default => null,
         };
     }

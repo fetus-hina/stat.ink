@@ -63,21 +63,21 @@ final class SalmonStatsHistoryWidget extends Widget
         return preg_replace_callback(
             '/\{(\w+)\}/',
             fn (array $match): string => match ($match[1]) {
-                    'id' => Html::encode($this->id ?? ''),
-                    'apiUrl' => Html::encode(
-                        Url::to(
-                            ['api-internal/salmon-stats2',
-                                'screen_name' => $this->user->screen_name,
-                            ],
-                            true,
-                        ),
+                'id' => Html::encode($this->id ?? ''),
+                'apiUrl' => Html::encode(
+                    Url::to(
+                        ['api-internal/salmon-stats2',
+                            'screen_name' => $this->user->screen_name,
+                        ],
+                        true,
                     ),
-                    'close' => Yii::t('app', 'Close'),
-                    'closeIcon' => (string)FA::fas('times'),
-                    'title' => Html::encode(Yii::t('app-salmon2', 'Grizzco Point Card')),
-                    'tabs' => $this->renderTabs(),
-                    'body' => $this->renderBody(),
-                    default => $match[0],
+                ),
+                'close' => Yii::t('app', 'Close'),
+                'closeIcon' => (string)FA::fas('times'),
+                'title' => Html::encode(Yii::t('app-salmon2', 'Grizzco Point Card')),
+                'tabs' => $this->renderTabs(),
+                'body' => $this->renderBody(),
+                default => $match[0],
             },
             $this->html,
         ) ?? throw new RuntimeException(preg_last_error_msg());

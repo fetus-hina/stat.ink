@@ -187,7 +187,7 @@ class v020500 extends Base
     protected function getSpecialChargeDefaultPoint(): ?int
     {
         return match ($this->battle->weapon->special->key ?? null) {
-            null => null,
+            null, '' => null,
             'supershot' => 220,
             'supersensor' => 200,
             'daioika' => 200,
@@ -199,7 +199,7 @@ class v020500 extends Base
     protected function getSpecialDurationDefaultSec(): int|float|null
     {
         return match ($this->battle->weapon->special->key ?? null) {
-            null => null,
+            null, '' => null,
             'barrier' => 5,
             'supersensor' => 12,
             default => 6,
