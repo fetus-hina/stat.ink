@@ -96,10 +96,10 @@ use Yii;
 use app\components\helpers\TypeHelper;
 <?php endif; ?>
 use yii\db\ActiveQuery;
+use <?= ltrim($generator->baseClass, '\\') ?>;
 <?php if ($generator->db !== 'db'): ?>
 use yii\db\Connection;
 <?php endif; ?>
-use <?= ltrim($generator->baseClass, '\\') ?>;
 <?php if ($useExpressionInterface): ?>
 use yii\db\ExpressionInterface;
 <?php endif; ?>
