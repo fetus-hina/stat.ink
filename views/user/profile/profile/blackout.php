@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\BlackoutHintAsset;
+use app\enums\BlackoutMode;
 use app\models\User;
 use yii\helpers\Html;
 use yii\web\View;
@@ -23,13 +24,7 @@ BlackoutHintAsset::register($this);
 ?>
 <p>
   <?= Html::encode(
-    match ($conf) {
-      User::BLACKOUT_NOT_BLACKOUT => Yii::t('app-user', 'No black out'),
-      User::BLACKOUT_NOT_PRIVATE => Yii::t('app-user', 'Black out except private battle'),
-      User::BLACKOUT_NOT_FRIEND => Yii::t('app-user', 'Black out except private battle and teammate on squad battle (tri or quad)'),
-      User::BLACKOUT_ALWAYS => Yii::t('app-user', 'Black out other players'),
-      default => "({$conf})",
-    },
+    BlackoutMode::tryFrom((string)$conf)?->imageLabel() ?? "({$conf})",
   ) . "\n" ?>
 </p>
 <div>

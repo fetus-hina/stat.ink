@@ -8,9 +8,10 @@
 declare(strict_types=1);
 
 use app\components\widgets\Icon;
+use app\enums\BlackoutMode;
 use app\models\ProfileForm;
-use app\models\User;
 use yii\bootstrap\ActiveForm;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -56,12 +57,11 @@ $this->title = implode(' | ', [
           Html::encode(Yii::t('app-user', 'Black out other players from the result image')),
         ]),
       )
-      ->dropDownList([
-        User::BLACKOUT_NOT_BLACKOUT => Yii::t('app-user', 'No black out'),
-        User::BLACKOUT_NOT_PRIVATE => Yii::t('app-user', 'Black out except private battle'),
-        User::BLACKOUT_NOT_FRIEND => Yii::t('app-user', 'Black out except private battle and teammate on squad battle (tri or quad)'),
-        User::BLACKOUT_ALWAYS => Yii::t('app-user', 'Black out other players'),
-      ]) . "\n"
+      ->dropDownList(ArrayHelper::map(
+        BlackoutMode::cases(),
+        static fn (BlackoutMode $mode): string => $mode->value,
+        static fn (BlackoutMode $mode): string => $mode->imageLabel(),
+      )) . "\n"
     ?>
 
     <div class="row">
@@ -85,12 +85,11 @@ JS); ?>
           Html::encode(Yii::t('app-user', 'Black out other players from the details list')),
         ]),
       )
-      ->dropDownList([
-        User::BLACKOUT_NOT_BLACKOUT => Yii::t('app-user', 'No black out'),
-        User::BLACKOUT_NOT_PRIVATE => Yii::t('app-user', 'Black out except private battle'),
-        User::BLACKOUT_NOT_FRIEND => Yii::t('app-user', 'Black out except private battle and teammate on league battle (4 players)'),
-        User::BLACKOUT_ALWAYS => Yii::t('app-user', 'Black out other players'),
-      ]) . "\n"
+      ->dropDownList(ArrayHelper::map(
+        BlackoutMode::cases(),
+        static fn (BlackoutMode $mode): string => $mode->value,
+        static fn (BlackoutMode $mode): string => $mode->listLabel(),
+      )) . "\n"
     ?>
 
     <div class="row">
