@@ -6,6 +6,7 @@ namespace tests\helpers;
 
 use Codeception\Test\Unit;
 use app\components\helpers\Battle3EntireStatsHelper as H;
+use app\enums\EntireStatsExclusionReason3 as Reason;
 
 use function array_merge;
 
@@ -17,7 +18,7 @@ final class Battle3EntireStatsHelperTest extends Unit
     /**
      * @dataProvider provideCases
      * @param array<string, mixed> $override
-     * @param list<string> $expected
+     * @param list<Reason> $expected
      */
     public function testDetectExclusionReasons(array $override, array $expected): void
     {
@@ -40,7 +41,7 @@ final class Battle3EntireStatsHelperTest extends Unit
     }
 
     /**
-     * @return array<string, array{array<string, mixed>, list<string>}>
+     * @return array<string, array{array<string, mixed>, list<Reason>}>
      */
     public function provideCases(): array
     {
@@ -50,35 +51,35 @@ final class Battle3EntireStatsHelperTest extends Unit
             'usable' => [[], []],
             'not automated' => [
                 ['isAutomated' => false],
-                [H::REASON_NOT_AUTOMATED],
+                [Reason::NotAutomated],
             ],
             'no rule' => [
                 ['ruleKey' => null],
-                [H::REASON_INCOMPLETE_DATA],
+                [Reason::IncompleteData],
             ],
             'no start time' => [
                 ['startAt' => null],
-                [H::REASON_NO_START_TIME],
+                [Reason::NoStartTime],
             ],
             'start time after upload' => [
                 ['uploadedAt' => self::START_AT - 1],
-                [H::REASON_FUTURE_START_TIME],
+                [Reason::FutureStartTime],
             ],
             'just at the max delay with another reason' => [
                 ['uploadedAt' => self::START_AT + 7 * $day, 'isAutomated' => false],
-                [H::REASON_NOT_AUTOMATED],
+                [Reason::NotAutomated],
             ],
             'over the max delay with another reason' => [
                 ['uploadedAt' => self::START_AT + 7 * $day + 1, 'isAutomated' => false],
-                [H::REASON_NOT_AUTOMATED, H::REASON_UPLOADED_TOO_LATE],
+                [Reason::NotAutomated, Reason::UploadedTooLate],
             ],
             'over 24h without other reasons (legacy limit)' => [
                 ['uploadedAt' => self::START_AT + $day + 1],
-                [H::REASON_UPLOADED_TOO_LATE],
+                [Reason::UploadedTooLate],
             ],
             'over 24h with another reason' => [
                 ['uploadedAt' => self::START_AT + $day + 1, 'teamPlayerCounts' => [4, 3, 0]],
-                [H::REASON_INVALID_PLAYERS],
+                [Reason::InvalidPlayers],
             ],
             'just 24h without other reasons' => [
                 ['uploadedAt' => self::START_AT + $day],
@@ -86,19 +87,19 @@ final class Battle3EntireStatsHelperTest extends Unit
             ],
             'missing players' => [
                 ['teamPlayerCounts' => [4, 0, 0]],
-                [H::REASON_INVALID_PLAYERS],
+                [Reason::InvalidPlayers],
             ],
             'no me' => [
                 ['ourTeamMeCount' => 0],
-                [H::REASON_INVALID_PLAYERS],
+                [Reason::InvalidPlayers],
             ],
             'me in other team' => [
                 ['otherTeamsMeCount' => 1],
-                [H::REASON_INVALID_PLAYERS],
+                [Reason::InvalidPlayers],
             ],
             'unexpected third team' => [
                 ['teamPlayerCounts' => [4, 4, 4]],
-                [H::REASON_INVALID_PLAYERS],
+                [Reason::InvalidPlayers],
             ],
             'tricolor' => [
                 [
@@ -114,7 +115,7 @@ final class Battle3EntireStatsHelperTest extends Unit
                     'ruleKey' => 'tricolor',
                     'teamPlayerCounts' => [4, 2, 1],
                 ],
-                [H::REASON_INVALID_PLAYERS],
+                [Reason::InvalidPlayers],
             ],
             'event' => [
                 ['lobbyKey' => 'event', 'eventInternalId' => 'dummy'],
@@ -122,7 +123,7 @@ final class Battle3EntireStatsHelperTest extends Unit
             ],
             'unknown event' => [
                 ['lobbyKey' => 'event', 'teamPlayerCounts' => [4, 0, 0]],
-                [H::REASON_UNKNOWN_EVENT],
+                [Reason::UnknownEvent],
             ],
             'pair cup' => [
                 [
@@ -134,12 +135,19 @@ final class Battle3EntireStatsHelperTest extends Unit
             ],
             'pair cup with 4v4' => [
                 ['lobbyKey' => 'event', 'eventInternalId' => self::PAIR_CUP],
-                [H::REASON_INVALID_PLAYERS],
+                [Reason::InvalidPlayers],
             ],
             'multiple reasons' => [
                 ['isAutomated' => false, 'startAt' => null, 'teamPlayerCounts' => [0, 0, 0]],
-                [H::REASON_NOT_AUTOMATED, H::REASON_NO_START_TIME, H::REASON_INVALID_PLAYERS],
+                [Reason::NotAutomated, Reason::NoStartTime, Reason::InvalidPlayers],
             ],
         ];
+    }
+
+    public function testEveryReasonHasALabel(): void
+    {
+        foreach (Reason::cases() as $reason) {
+            $this->assertNotSame('', $reason->label(), $reason->name);
+        }
     }
 }

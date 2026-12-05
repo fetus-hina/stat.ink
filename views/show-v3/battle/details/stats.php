@@ -11,6 +11,7 @@ use app\assets\AutoTooltipAsset;
 use app\components\helpers\Battle3EntireStatsHelper;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
+use app\enums\EntireStatsExclusionReason3;
 use app\models\Battle3;
 use yii\bootstrap\Html;
 use yii\web\View;
@@ -69,43 +70,13 @@ return [
       ]);
     }
 
-    $f = static function (string $label, bool $value, string ...$reasons) use ($tooltip): string {
+    $f = static function (string $label, bool $value, EntireStatsExclusionReason3 ...$reasons) use ($tooltip): string {
       $text = Html::encode(Yii::t('yii', $value ? 'Yes' : 'No'));
       if ($reasons) {
         $text = $tooltip(
           $text,
           ...array_map(
-            static fn (string $reason): string => match ($reason) {
-              Battle3EntireStatsHelper::REASON_NOT_AUTOMATED => Yii::t(
-                'app-battle',
-                'Only battles uploaded automatically are used.',
-              ),
-              Battle3EntireStatsHelper::REASON_INCOMPLETE_DATA => Yii::t(
-                'app-battle',
-                'Some required data, such as the mode, is missing.',
-              ),
-              Battle3EntireStatsHelper::REASON_NO_START_TIME => Yii::t(
-                'app-battle',
-                'The battle start time is unknown.',
-              ),
-              Battle3EntireStatsHelper::REASON_FUTURE_START_TIME => Yii::t(
-                'app-battle',
-                'The battle start time is later than the upload time.',
-              ),
-              Battle3EntireStatsHelper::REASON_UPLOADED_TOO_LATE => Yii::t(
-                'app-battle',
-                'The battle was uploaded too long after it was played.',
-              ),
-              Battle3EntireStatsHelper::REASON_UNKNOWN_EVENT => Yii::t(
-                'app-battle',
-                'The challenge could not be identified.',
-              ),
-              Battle3EntireStatsHelper::REASON_INVALID_PLAYERS => Yii::t(
-                'app-battle',
-                'The player data is missing or incomplete.',
-              ),
-              default => $reason,
-            },
+            static fn (EntireStatsExclusionReason3 $reason): string => $reason->label(),
             $reasons,
           ),
         );
