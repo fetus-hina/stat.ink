@@ -11,6 +11,7 @@ namespace app\actions\api\v2\salmon;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\SalmonStats2;
 use yii\web\BadRequestHttpException;
 use yii\web\NotFoundHttpException;
@@ -49,7 +50,7 @@ final class ViewStatsAction extends ViewAction
             ->limit(1);
 
         $id = Yii::$app->request->get('id');
-        if ($id != '') {
+        if (!TypeHelper::isBlank($id)) {
             $intId = filter_var($id, FILTER_VALIDATE_INT);
             if ($intId === false) {
                 throw new BadRequestHttpException('Bad Request: id');

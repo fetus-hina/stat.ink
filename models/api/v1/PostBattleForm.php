@@ -315,7 +315,7 @@ final class PostBattleForm extends Model
             return;
         }
         $value = $this->$attribute;
-        if ($value == '') {
+        if (TypeHelper::isBlank($value)) {
             $this->$attribute = [];
             return;
         }
@@ -495,7 +495,7 @@ final class PostBattleForm extends Model
             return;
         }
         $value = $this->$attribute;
-        if ($value == '') {
+        if (TypeHelper::isBlank($value)) {
             $this->$attribute = null;
             return;
         }
@@ -588,7 +588,7 @@ final class PostBattleForm extends Model
 
     public function getIsTest(): bool
     {
-        return $this->test != '';
+        return !TypeHelper::isBlank($this->test);
     }
 
     public function toBattle(): Battle
@@ -642,19 +642,19 @@ final class PostBattleForm extends Model
         $o->my_team_color_rgb = InputValueHelper::teamColorRgb($this->my_team_color);
         $o->his_team_color_hue = InputValueHelper::teamColorHue($this->his_team_color);
         $o->his_team_color_rgb = InputValueHelper::teamColorRgb($this->his_team_color);
-        $o->start_at = $this->start_at != ''
+        $o->start_at = !TypeHelper::isBlank($this->start_at)
             ? gmdate('Y-m-d H:i:sP', (int)TypeHelper::stringOrEmpty($this->start_at))
             : null;
-        $o->end_at = $this->end_at != ''
+        $o->end_at = !TypeHelper::isBlank($this->end_at)
             ? gmdate('Y-m-d H:i:sP', (int)TypeHelper::stringOrEmpty($this->end_at))
             : new Now();
         $o->agent_id = null;
         $o->ua_custom = InputValueHelper::optionalString($this->agent_custom);
         $o->ua_variables = $this->agent_variables ? json_encode($this->agent_variables, JSON_FORCE_OBJECT | JSON_THROW_ON_ERROR) : null;
-        $o->agent_game_version_id = $this->agent_game_version != ''
+        $o->agent_game_version_id = !TypeHelper::isBlank($this->agent_game_version)
             ? (SplatoonVersion::findOne(['tag' => $this->agent_game_version])->id ?? null)
             : null;
-        $o->agent_game_version_date = $this->agent_game_version_date != ''
+        $o->agent_game_version_date = !TypeHelper::isBlank($this->agent_game_version_date)
             ? TypeHelper::stringOrNull($this->agent_game_version_date)
             : null;
         $o->client_uuid = InputValueHelper::optionalString($this->uuid);
@@ -751,11 +751,11 @@ final class PostBattleForm extends Model
                     throw new Exception('Logic error: assert: instanceof PostBattlePlayerForm');
                 }
 
-                $weapon = $form->weapon == ''
+                $weapon = TypeHelper::isBlank($form->weapon)
                     ? null
                     : Weapon::findOne(['key' => $form->weapon]);
 
-                $rank = $form->rank == ''
+                $rank = TypeHelper::isBlank($form->rank)
                     ? null
                     : Rank::findOne(['key' => $form->rank]);
 
@@ -801,7 +801,7 @@ final class PostBattleForm extends Model
         if ($this->getIsTest()) {
             return null;
         }
-        if (!$this->$attr instanceof UploadedFile && $this->$attr == '') {
+        if (!$this->$attr instanceof UploadedFile && TypeHelper::isBlank($this->$attr)) {
             return null;
         }
         $o = new BattleImage();
@@ -822,7 +822,7 @@ final class PostBattleForm extends Model
         }
 
         $this->automated = 'no';
-        if ($this->agent != '') {
+        if (!TypeHelper::isBlank($this->agent)) {
             $attr = AgentAttribute::findOne(['name' => TypeHelper::stringOrEmpty($this->agent)]);
             if ($attr && $attr->is_automated) {
                 $this->automated = 'yes';
@@ -851,7 +851,7 @@ final class PostBattleForm extends Model
         $secondaryAbilityIdList = [];
         if (is_array($gearForm->secondary_abilities)) {
             foreach ($gearForm->secondary_abilities as $aKey) {
-                if ($aKey == '') {
+                if (TypeHelper::isBlank($aKey)) {
                     $secondaryAbilityIdList[] = null;
                 } else {
                     if ($a = Ability::findOne(['key' => $aKey])) {

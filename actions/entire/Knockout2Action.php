@@ -38,7 +38,7 @@ final class Knockout2Action extends BaseAction
             ]);
 
         if ($form->load($_GET) && $form->validate()) {
-            if ($form->lobby != '') {
+            if (!TypeHelper::isBlank($form->lobby)) {
                 $query
                     ->innerJoinWith('lobby', false)
                     ->andWhere([
@@ -49,7 +49,7 @@ final class Knockout2Action extends BaseAction
                         })(TypeHelper::string($form->lobby)),
                     ]);
             }
-            if ($form->rank != '') {
+            if (!TypeHelper::isBlank($form->rank)) {
                 $query
                     ->innerJoinWith('rank.group', false)
                     ->andWhere(['{{rank_group2}}.[[key]]' => $form->rank]);

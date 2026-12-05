@@ -65,7 +65,7 @@ $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:url', 'content' => $canonicalUrl]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 $this->registerMetaTag(['name' => 'twitter:description', 'content' => implode(' | ', $summary)]);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag([
     'name' => 'twitter:creator',
     'content' => sprintf('@%s', $user->twitter),
@@ -627,7 +627,7 @@ $this->registerCss(implode('', [
           </tr>
 <?php } ?>
 <?php $_editable = Yii::$app->user->getIdentity()?->id === $battle->user_id ?>
-<?php if ($battle->link_url != '' || $_editable) { ?>
+<?php if (!TypeHelper::isBlank($battle->link_url) || $_editable) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Link')) ?></th>
             <td id="link-cell">
@@ -638,7 +638,7 @@ $this->registerCss(implode('', [
                   'url' => $battle->link_url,
                 ],
               ]) . "\n" ?>
-<?php if ($battle->link_url != '') { ?>
+<?php if (!TypeHelper::isBlank($battle->link_url)) { ?>
                 <?= Html::a(
                   Html::encode($battle->link_url), //TODO: decode IDN
                   $battle->link_url,
@@ -757,14 +757,14 @@ $this->registerCss(implode('', [
             </td>
           </tr>
 <?php } ?>
-<?php if ($battle->note != '') { ?>
+<?php if (!TypeHelper::isBlank($battle->note)) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Note')) ?></th>
             <td><?= $battle->note |> Html::encode(...) |> nl2br(...) ?></td>
           </tr>
 <?php } ?>
 <?php if (
-  $battle->private_note != '' &&
+  !TypeHelper::isBlank($battle->private_note) &&
   Yii::$app->user->getIdentity()?->id === $user->id
 ) { ?>
 <?php BattlePrivateNoteAsset::register($this) ?>

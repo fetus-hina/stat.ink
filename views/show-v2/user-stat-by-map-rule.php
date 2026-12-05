@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\assets\StatByMapRuleAsset;
 use app\assets\TableResponsiveForceAsset;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Battle2FilterWidget;
 use app\components\widgets\SnsWidget;
@@ -48,7 +49,7 @@ $this->registerMetaTag([
     'name' => 'twitter:image',
     'content' => $user->userIcon->absUrl ?? $user->jdenticonPngUrl,
 ]);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
     $this->registerMetaTag([
         'name' => 'twitter:creator',
         'content' => sprintf('@%s', $user->twitter),

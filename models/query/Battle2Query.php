@@ -68,11 +68,11 @@ final class Battle2Query extends ActiveQuery
     public function applyFilter(Battle2FilterForm $form): self
     {
         $and = ['and'];
-        if ($form->screen_name != '') {
+        if (!TypeHelper::isBlank($form->screen_name)) {
             $this->innerJoinWith('user');
             $and[] = ['{{user}}.[[screen_name]]' => $form->screen_name];
         }
-        if ($form->rule != '') {
+        if (!TypeHelper::isBlank($form->rule)) {
             $parts = explode('-', $form->rule);
             if (count($parts) === 3) {
                 $this->innerJoinWith(['lobby', 'mode', 'rule']);
@@ -103,7 +103,7 @@ final class Battle2Query extends ActiveQuery
                 }
             }
         }
-        if ($form->map != '') {
+        if (!TypeHelper::isBlank($form->map)) {
             if ($form->map !== 'mystery') {
                 $this->innerJoinWith(['map']);
                 $and[] = ['{{map2}}.[[key]]' => (string)$form->map];
@@ -119,7 +119,7 @@ final class Battle2Query extends ActiveQuery
                 ];
             }
         }
-        if ($form->weapon != '') {
+        if (!TypeHelper::isBlank($form->weapon)) {
             switch (substr($form->weapon, 0, 1)) {
                 default:
                     $weapon = Weapon2::findOne(['key' => $form->weapon]);
@@ -151,7 +151,7 @@ final class Battle2Query extends ActiveQuery
                     break;
             }
         }
-        if ($form->rank != '') {
+        if (!TypeHelper::isBlank($form->rank)) {
             $this->innerJoinWith(['rank', 'rank.group']);
             if (substr($form->rank, 0, 1) === '~') { // group
                 $and[] = ['rank_group2.key' => substr($form->rank, 1)];
@@ -159,19 +159,19 @@ final class Battle2Query extends ActiveQuery
                 $and[] = ['rank2.key' => $form->rank];
             }
         }
-        if ($form->result != '' || is_bool($form->result)) {
+        if (!TypeHelper::isBlank($form->result) || is_bool($form->result)) {
             $and[] = [
                 'battle2.is_win' => ($form->result === 'win' || $form->result === true),
             ];
         }
-        if ($form->has_disconnect != '' || is_bool($form->has_disconnect)) {
+        if (!TypeHelper::isBlank($form->has_disconnect) || is_bool($form->has_disconnect)) {
             $value = $form->has_disconnect === 'yes' || $form->has_disconnect === true;
             $and[] = ['battle2.has_disconnect' => $value];
         }
-        if ($form->id_from != '' && $form->id_from > 0) {
+        if (!TypeHelper::isBlank($form->id_from) && $form->id_from > 0) {
             $and[] = ['>=', 'battle2.id', (int)$form->id_from];
         }
-        if ($form->id_to != '' && $form->id_to > 0) {
+        if (!TypeHelper::isBlank($form->id_to) && $form->id_to > 0) {
             $and[] = ['<=', 'battle2.id', (int)$form->id_to];
         }
         if ($form->getFilterTeam()) {
@@ -204,7 +204,7 @@ final class Battle2Query extends ActiveQuery
         if (count($and) > 1) {
             $this->andWhere($and);
         }
-        if ($form->term != '') {
+        if (!TypeHelper::isBlank($form->term)) {
             $this->filterTerm($form->term, [
                 'from' => $form->term_from,
                 'to' => $form->term_to,

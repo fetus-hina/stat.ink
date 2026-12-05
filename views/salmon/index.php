@@ -49,7 +49,7 @@ $this->registerMetaTag([
   'name' => 'twitter:image',
   'content' => $user->iconUrl,
 ]);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => sprintf('@%s', $user->twitter)]);
 }
 ?>

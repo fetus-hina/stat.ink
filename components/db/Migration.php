@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\components\db;
 
 use Override;
-use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\InvalidArgumentException;
 use yii\db\ColumnSchemaBuilder;
 use yii\db\Migration as BaseMigration;
@@ -294,7 +294,7 @@ class Migration extends BaseMigration
 
     public function isTableExists(string $table, string $schema = 'public'): bool
     {
-        $db = Yii::$app->db;
+        $db = $this->getDb();
         $sql = sprintf(
             'SELECT to_regclass(%s)',
             $db->quoteValue(sprintf(
@@ -304,6 +304,6 @@ class Migration extends BaseMigration
             )),
         );
         $result = $db->createCommand($sql)->queryScalar();
-        return $result != '';
+        return !TypeHelper::isBlank($result);
     }
 }

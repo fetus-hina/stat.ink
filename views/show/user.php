@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\BattleListAsset;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
 use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
@@ -47,7 +48,7 @@ $this->registerMetaTag(['name' => 'twitter:url', 'content' => $permLink]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 $this->registerMetaTag(['name' => 'twitter:image', 'content' => $user->iconUrl]);
 
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => '@' . $user->twitter]);
 }
 

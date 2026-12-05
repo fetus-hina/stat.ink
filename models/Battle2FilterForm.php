@@ -372,7 +372,7 @@ final class Battle2FilterForm extends Model
     public function validateTimezone(string $attr, mixed $params): void
     {
         $value = $this->$attr;
-        if (is_scalar($value) && $value != '') {
+        if (is_scalar($value) && !TypeHelper::isBlank($value)) {
             $exist = Timezone::find()->where(['identifier' => $value])->orderBy(null)->exists();
             if ($exist) {
                 return;

@@ -12,6 +12,7 @@ namespace app\actions\api\v1;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\User;
 use yii\db\Query;
@@ -35,7 +36,7 @@ final class UserAction extends BaseAction
         $screenName = $request->get('screen_name');
 
         $user = null;
-        if ($screenName != '') {
+        if (!TypeHelper::isBlank($screenName)) {
             if (
                 !is_scalar($screenName) ||
                 !($user = User::findOne(['screen_name' => $screenName]))

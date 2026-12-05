@@ -905,7 +905,7 @@ use yii\widgets\DetailView;
       'attribute' => 'private_note',
       'format' => 'raw',
       'value' => function (Battle2 $model): ?string {
-        if ($model->private_note == '') {
+        if (TypeHelper::isBlank($model->private_note)) {
           return null;
         }
         if (Yii::$app->user->getIdentity()?->id !== $model->user_id) {

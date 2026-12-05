@@ -257,7 +257,7 @@ final class PostBattleForm extends Model
                             return $this->freshness;
                         }
 
-                        if ($this->splatnet_json == '') {
+                        if (TypeHelper::isBlank($this->splatnet_json)) {
                             return null;
                         }
 
@@ -770,15 +770,15 @@ final class PostBattleForm extends Model
                     throw new Exception('Logic error: assert: instanceof PostBattlePlayerForm');
                 }
 
-                $weapon = $form->weapon == ''
+                $weapon = TypeHelper::isBlank($form->weapon)
                     ? null
                     : Weapon2::findOne(['key' => $form->weapon]);
 
-                $rank = $form->rank == ''
+                $rank = TypeHelper::isBlank($form->rank)
                     ? null
                     : Rank2::findOne(['key' => $form->rank]);
 
-                $species = $form->species == ''
+                $species = TypeHelper::isBlank($form->species)
                     ? null
                     : Species2::findOne(['key' => $form->species]);
 
@@ -788,7 +788,7 @@ final class PostBattleForm extends Model
                     default => null,
                 };
 
-                $festTitle = $form->fest_title == ''
+                $festTitle = TypeHelper::isBlank($form->fest_title)
                     ? null
                     : FestTitle::findOne(['key' => $form->fest_title]);
 
@@ -848,7 +848,7 @@ final class PostBattleForm extends Model
         if ($this->getIsTest()) {
             return null;
         }
-        if (!$this->$attr instanceof UploadedFile && $this->$attr == '') {
+        if (!$this->$attr instanceof UploadedFile && TypeHelper::isBlank($this->$attr)) {
             return null;
         }
         return Yii::createObject([
@@ -870,7 +870,7 @@ final class PostBattleForm extends Model
         }
 
         $this->automated = 'no';
-        if ($this->agent != '') {
+        if (!TypeHelper::isBlank($this->agent)) {
             $attr = AgentAttribute::findOne(['name' => TypeHelper::stringOrEmpty($this->agent)]);
             if ($attr && $attr->is_automated) {
                 $this->automated = 'yes';
@@ -896,7 +896,7 @@ final class PostBattleForm extends Model
         $secondaryAbilityIdList = [];
         if (is_array($gearForm->secondary_abilities)) {
             foreach ($gearForm->secondary_abilities as $aKey) {
-                if ($aKey == '') {
+                if (TypeHelper::isBlank($aKey)) {
                     $secondaryAbilityIdList[] = null;
                 } else {
                     if ($a = Ability2::findOne(['key' => $aKey])) {
@@ -1000,7 +1000,7 @@ final class PostBattleForm extends Model
         }
 
         if (!is_array($this->$attribute)) {
-            if ($this->$attribute == '') {
+            if (TypeHelper::isBlank($this->$attribute)) {
                 $this->$attribute = null;
             } else {
                 $this->addError($attribute, "{$attribute} must be an array.");
@@ -1036,7 +1036,7 @@ final class PostBattleForm extends Model
             return;
         }
         $value = $this->$attribute;
-        if ($value == '') {
+        if (TypeHelper::isBlank($value)) {
             $this->$attribute = null;
             return;
         }
@@ -1144,7 +1144,7 @@ final class PostBattleForm extends Model
             return;
         }
         $value = $this->$attribute;
-        if ($value == '') {
+        if (TypeHelper::isBlank($value)) {
             $this->$attribute = [];
             return;
         }
@@ -1247,7 +1247,7 @@ final class PostBattleForm extends Model
                 if (
                     $form instanceof PostBattlePlayerForm &&
                     $form->point < 1 &&
-                    $form->point != ''
+                    !TypeHelper::isBlank($form->point)
                 ) {
                     return true;
                 }

@@ -630,10 +630,10 @@ final class Salmon2 extends ActiveRecord
                     BattleHelper::periodToRange2($this->shift_period)[0],
                 )
                 : null,
-            'start_at' => $this->start_at != ''
+            'start_at' => !TypeHelper::isBlank($this->start_at)
                 ? ($this->start_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...))
                 : null,
-            'end_at' => $this->end_at != ''
+            'end_at' => !TypeHelper::isBlank($this->end_at)
                 ? ($this->end_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...))
                 : null,
             'register_at' => $this->created_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...),

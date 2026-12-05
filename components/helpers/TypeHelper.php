@@ -56,6 +56,23 @@ final class TypeHelper
         return self::stringOrNull($value) ?? '';
     }
 
+    /**
+     * Returns whether the value is null, false or '' (or a Stringable that gives ''), as $value == '' tells
+     *
+     * It replaces the loose comparison with '', which matches these values together, and only these:
+     * 0, '0' and [] do not match it in PHP 8.
+     *
+     * @phpstan-assert-if-true =false|''|Stringable|null $value
+     * @phpstan-assert-if-false !=(false|''|null) $value
+     */
+    public static function isBlank(mixed $value): bool
+    {
+        return $value === null
+            || $value === false
+            || $value === ''
+            || ($value instanceof Stringable && (string)$value === '');
+    }
+
     public static function int(mixed $value): int
     {
         $value = self::intOrNull($value);

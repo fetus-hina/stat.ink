@@ -110,7 +110,7 @@ final class PatchBattleForm extends Model
             throw new ServerErrorHttpException();
         }
 
-        if ($this->link_url != '') {
+        if (!TypeHelper::isBlank($this->link_url)) {
             $battle->link_url = $this->link_url === static::DELETE_MARK
                 ? null
                 : TypeHelper::stringOrNull($this->link_url);
@@ -118,7 +118,7 @@ final class PatchBattleForm extends Model
 
         $keys = ['note', 'private_note'];
         foreach ($keys as $key) {
-            if ($this->$key != '') {
+            if (!TypeHelper::isBlank($this->$key)) {
                 $battle->$key = $this->$key === static::DELETE_MARK
                     ? null
                     : TypeHelper::stringOrNull($this->$key);

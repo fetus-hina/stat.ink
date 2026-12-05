@@ -307,7 +307,7 @@ final class BattleFilterForm extends Model
     public function validateTimezone(string $attr, mixed $params): void
     {
         $value = $this->$attr;
-        if (is_scalar($value) && $value != '') {
+        if (is_scalar($value) && !TypeHelper::isBlank($value)) {
             $c = Timezone::find()->where(['identifier' => $value])->orderBy(null)->count();
             if ($c == 1) {
                 return;

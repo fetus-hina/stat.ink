@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\actions\salmon\v3\stats\bosses\BossStats;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Salmon3FilterWidget;
 use app\components\widgets\SalmonUserInfo3;
@@ -51,7 +52,7 @@ $this->registerMetaTag([
   'name' => 'twitter:image',
   'content' => $user->iconUrl,
 ]);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => sprintf('@%s', $user->twitter)]);
 }
 

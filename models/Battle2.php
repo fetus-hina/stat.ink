@@ -919,7 +919,7 @@ final class Battle2 extends ActiveRecord
     public function getExtraData(): array
     {
         $json = $this->ua_variables;
-        if ($json == '') {
+        if (TypeHelper::isBlank($json)) {
             return [];
         }
         try {
@@ -1250,10 +1250,10 @@ final class Battle2 extends ActiveRecord
             'nawabari_bonus' => ($this->rule->key ?? null) === 'nawabari'
                 ? 1000
                 : null,
-            'start_at' => $this->start_at != ''
+            'start_at' => !TypeHelper::isBlank($this->start_at)
                 ? ($this->start_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...))
                 : null,
-            'end_at' => $this->end_at != ''
+            'end_at' => !TypeHelper::isBlank($this->end_at)
                 ? ($this->end_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...))
                 : null,
             'register_at' => $this->created_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...),
