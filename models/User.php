@@ -11,6 +11,7 @@ namespace app\models;
 
 use DateTime;
 use DateTimeZone;
+use LogicException;
 use Override;
 use RuntimeException;
 use SensitiveParameter;
@@ -487,11 +488,15 @@ class User extends ActiveRecord implements IdentityInterface
 
     /**
      * For IdentityInterface
+     *
+     * @throws LogicException if the user has no ID, before it is saved
      */
     #[Override]
     public function getId(): int
     {
-        return $this->id;
+        $id = $this->getAttribute('id');
+
+        return is_int($id) ? $id : throw new LogicException('The user has no ID before it is saved');
     }
 
     /**
