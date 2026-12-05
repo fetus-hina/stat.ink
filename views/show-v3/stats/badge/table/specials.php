@@ -7,14 +7,14 @@
 
 declare(strict_types=1);
 
-use app\actions\show\v3\stats\BadgeAction;
 use app\components\widgets\Icon;
+use app\enums\BadgeOrder3;
 use app\models\Special3;
 use app\models\UserBadge3Special;
 use yii\web\View;
 
 /**
- * @var BadgeAction::ORDER_* $order
+ * @var BadgeOrder3 $order
  * @var Special3[] $specials
  * @var View $this
  * @var array<string, UserBadge3Special> $badgeSpecials
@@ -23,7 +23,7 @@ use yii\web\View;
  */
 
 // reorder $specials for display
-if ($order === BadgeAction::ORDER_NUMBER) {
+if ($order === BadgeOrder3::Number) {
   usort(
     $specials,
     static function (Special3 $a, Special3 $b) use ($badgeAdjust, $badgeSpecials): int {

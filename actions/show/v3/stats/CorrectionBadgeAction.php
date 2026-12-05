@@ -12,6 +12,7 @@ namespace app\actions\show\v3\stats;
 use Yii;
 use app\actions\show\v3\stats\badge\DataCreator;
 use app\components\helpers\TypeHelper;
+use app\enums\BadgeOrder3;
 use app\models\User;
 use app\models\UserBadge3Adjust;
 use yii\base\Action;
@@ -100,7 +101,7 @@ final class CorrectionBadgeAction extends Action
                 array_merge($this->createData($user), [
                     'isEditable' => true,
                     'isEditing' => true,
-                    'order' => BadgeAction::ORDER_DEFAULT,
+                    'order' => BadgeOrder3::Default,
                 ]),
             );
     }

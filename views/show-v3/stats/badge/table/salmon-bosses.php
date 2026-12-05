@@ -7,14 +7,14 @@
 
 declare(strict_types=1);
 
-use app\actions\show\v3\stats\BadgeAction;
 use app\components\widgets\Icon;
+use app\enums\BadgeOrder3;
 use app\models\SalmonBoss3;
 use app\models\UserBadge3BossSalmonid;
 use yii\web\View;
 
 /**
- * @var BadgeAction::ORDER_* $order
+ * @var BadgeOrder3 $order
  * @var SalmonBoss3[] $bosses
  * @var View $this
  * @var array<string, UserBadge3BossSalmonid> $badgeBosses
@@ -23,7 +23,7 @@ use yii\web\View;
  */
 
 // reorder $kings for display
-if ($order === BadgeAction::ORDER_NUMBER) {
+if ($order === BadgeOrder3::Number) {
   usort(
     $bosses,
     static function (SalmonBoss3 $a, SalmonBoss3 $b) use ($badgeAdjust, $badgeBosses): int {
