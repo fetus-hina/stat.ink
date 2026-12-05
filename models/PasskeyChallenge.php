@@ -14,10 +14,12 @@ use RuntimeException;
 use Yii;
 use app\components\behaviors\TimestampBehavior;
 use app\components\helpers\WebAuthnHelper;
+use app\enums\PasskeyPurpose;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\Expression;
 
+use function array_column;
 use function implode;
 use function is_array;
 use function random_bytes;
@@ -43,11 +45,6 @@ use function vsprintf;
  */
 final class PasskeyChallenge extends ActiveRecord
 {
-    public const string PURPOSE_LOGIN = 'login';
-    public const string PURPOSE_REAUTH = 'reauth';
-    public const string PURPOSE_REGISTER = 'register';
-    public const string PURPOSE_SIGNUP = 'signup';
-
     /**
      * Seconds a challenge stays valid (the browser-side timeout is 60 seconds)
      */
@@ -67,7 +64,7 @@ final class PasskeyChallenge extends ActiveRecord
      * @param array<string, mixed>|null $payload data to restore on take()
      */
     public static function create(
-        string $purpose,
+        PasskeyPurpose $purpose,
         string $challenge,
         ?int $userId,
         ?array $payload = null,
@@ -75,7 +72,7 @@ final class PasskeyChallenge extends ActiveRecord
         $model = Yii::createObject([
             'class' => self::class,
             'token' => WebAuthnHelper::base64UrlEncode(random_bytes(32)),
-            'purpose' => $purpose,
+            'purpose' => $purpose->value,
             'user_id' => $userId,
             'challenge' => WebAuthnHelper::base64UrlEncode($challenge),
             'payload' => $payload,
@@ -97,7 +94,7 @@ final class PasskeyChallenge extends ActiveRecord
      * Returns null if there is no such challenge, it has expired, or it was
      * issued for another purpose or user.
      */
-    public static function take(string $token, string $purpose, ?int $userId): ?self
+    public static function take(string $token, PasskeyPurpose $purpose, ?int $userId): ?self
     {
         $db = static::getDb();
         $row = $db
@@ -113,7 +110,7 @@ final class PasskeyChallenge extends ActiveRecord
                 ]),
                 [
                     ':token' => $token,
-                    ':purpose' => $purpose,
+                    ':purpose' => $purpose->value,
                     ':user_id' => $userId,
                 ],
             )
@@ -147,12 +144,7 @@ final class PasskeyChallenge extends ActiveRecord
             [['token', 'purpose', 'challenge', 'expires_at'], 'required'],
             [['token', 'purpose', 'challenge'], 'string'],
             [['purpose'], 'in',
-                'range' => [
-                    self::PURPOSE_LOGIN,
-                    self::PURPOSE_REAUTH,
-                    self::PURPOSE_REGISTER,
-                    self::PURPOSE_SIGNUP,
-                ],
+                'range' => array_column(PasskeyPurpose::cases(), 'value'),
             ],
             [['user_id'], 'default', 'value' => null],
             [['user_id'], 'integer'],

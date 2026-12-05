@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\helpers;
 
 use Yii;
+use app\enums\PasskeyPurpose;
 use app\models\PasskeyChallenge;
 
 use function is_string;
@@ -33,7 +34,7 @@ final class PasskeyChallengeStore
      * @param array<string, mixed>|null $payload data to restore on take()
      */
     public static function issue(
-        string $purpose,
+        PasskeyPurpose $purpose,
         string $challenge,
         ?int $userId,
         ?array $payload = null,
@@ -45,7 +46,7 @@ final class PasskeyChallengeStore
         PasskeyChallenge::deleteExpired();
 
         $model = PasskeyChallenge::create($purpose, $challenge, $userId, $payload);
-        Yii::$app->session->set(self::SESSION_KEY_PREFIX . $purpose, $model->token);
+        Yii::$app->session->set(self::SESSION_KEY_PREFIX . $purpose->value, $model->token);
     }
 
     /**
@@ -54,7 +55,7 @@ final class PasskeyChallengeStore
      * Returns null if there is no pending challenge, it has expired, or it
      * was issued for another user.
      */
-    public static function take(string $purpose, ?int $userId): ?PasskeyChallenge
+    public static function take(PasskeyPurpose $purpose, ?int $userId): ?PasskeyChallenge
     {
         $token = self::pullToken($purpose);
         return $token !== null
@@ -65,11 +66,11 @@ final class PasskeyChallengeStore
     /**
      * Removes the token of the purpose from the session and returns it
      */
-    private static function pullToken(string $purpose): ?string
+    private static function pullToken(PasskeyPurpose $purpose): ?string
     {
         $session = Yii::$app->session;
-        $token = $session->get(self::SESSION_KEY_PREFIX . $purpose);
-        $session->remove(self::SESSION_KEY_PREFIX . $purpose);
+        $token = $session->get(self::SESSION_KEY_PREFIX . $purpose->value);
+        $session->remove(self::SESSION_KEY_PREFIX . $purpose->value);
         return is_string($token) && $token !== '' ? $token : null;
     }
 }

@@ -15,9 +15,9 @@ use Throwable;
 use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyResponse;
+use app\enums\PasskeyPurpose;
 use app\models\LoginMethod;
 use app\models\PasskeyAttestationForm;
-use app\models\PasskeyChallenge;
 use app\models\RegisterForm;
 use app\models\User;
 use app\models\UserLoginHistory;
@@ -49,7 +49,7 @@ final class PasskeySignupFinishAction extends BaseAction
         $resp->format = 'json';
 
         // The challenge is single-use; take it before anything can fail
-        $challenge = PasskeyChallengeStore::take(PasskeyChallenge::PURPOSE_SIGNUP, null);
+        $challenge = PasskeyChallengeStore::take(PasskeyPurpose::Signup, null);
         $pending = $challenge?->payload;
         if (
             !$challenge ||

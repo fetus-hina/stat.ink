@@ -14,8 +14,8 @@ use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyReauth;
 use app\components\helpers\PasskeyResponse;
+use app\enums\PasskeyPurpose;
 use app\models\PasskeyAssertionForm;
-use app\models\PasskeyChallenge;
 use app\models\UserPasskey;
 use yii\web\BadRequestHttpException;
 use yii\web\ViewAction as BaseAction;
@@ -45,7 +45,7 @@ final class PasskeyReauthFinishAction extends BaseAction
         Yii::$app->session->remove(PasskeyReauth::SESSION_KEY_STATE);
 
         // The challenge is single-use; take it before anything can fail
-        $challenge = PasskeyChallengeStore::take(PasskeyChallenge::PURPOSE_REAUTH, (int)$ident->id);
+        $challenge = PasskeyChallengeStore::take(PasskeyPurpose::Reauth, (int)$ident->id);
         if (!$challenge) {
             return PasskeyResponse::failure('no_challenge');
         }

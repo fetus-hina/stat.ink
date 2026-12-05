@@ -13,7 +13,7 @@ use Override;
 use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\WebAuthnHelper;
-use app\models\PasskeyChallenge;
+use app\enums\PasskeyPurpose;
 use app\models\UserPasskey;
 use app\models\UserPasskeyUser;
 use stdClass;
@@ -56,7 +56,7 @@ final class PasskeyRegisterStartAction extends BaseAction
         );
 
         PasskeyChallengeStore::issue(
-            PasskeyChallenge::PURPOSE_REGISTER,
+            PasskeyPurpose::Register,
             $webAuthn->getChallenge()->getBinaryString(),
             (int)$ident->id,
         );
