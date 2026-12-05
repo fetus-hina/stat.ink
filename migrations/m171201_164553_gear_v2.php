@@ -20,9 +20,9 @@ final class m171201_164553_gear_v2 extends Migration
         if (!$data = $this->getData()) {
             return false;
         }
-        $types = $this->types;
-        $brands = $this->brands;
-        $abilities = $this->abilities;
+        $types = $this->getTypes();
+        $brands = $this->getBrands();
+        $abilities = $this->getAbilities();
         $insert = array_map(
             static fn (array $row): array => [
                 $row['key'],
