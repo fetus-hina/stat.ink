@@ -70,7 +70,7 @@ final class SummarizedWeaponVsWeapon extends Model
                 $wid2 = TypeHelper::int($row['wid2']);
                 $wins = TypeHelper::int($row['win_count']);
                 $battles = TypeHelper::int($row['battle_count']);
-                if ($weapon_id == $wid1) {
+                if ($weapon_id === $wid1) {
                     $o->lhs_weapon_id = $wid1;
                     $o->rhs_weapon_id = $wid2;
                     $o->win_count = $wins;

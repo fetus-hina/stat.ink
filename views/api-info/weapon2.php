@@ -177,7 +177,7 @@ $icon = Spl2WeaponAsset::register($this);
 <?php if ($j === 0) { ?>
           <td>
 <?php $short = $shortener->get($name) ?>
-<?php if ($short != '' && $short !== $name) { ?>
+<?php if ($short !== '' && $short !== $name) { ?>
             <?= Html::encode($shortener->get($name)) . "\n" ?>
 <?php } ?>
           </td>

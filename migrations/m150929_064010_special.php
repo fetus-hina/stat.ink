@@ -63,7 +63,7 @@ final class m150929_064010_special extends Migration
         fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
         while (!feof($fh)) {
             $line = rtrim((string)fgets($fh));
-            if ($line != '') {
+            if ($line !== '') {
                 if (substr($line, 0, 1) !== ' ') {
                     $currentSpecialId = TypeHelper::instanceOf(Special::findOne(['key' => $line]), Special::class)->id;
                 } else {

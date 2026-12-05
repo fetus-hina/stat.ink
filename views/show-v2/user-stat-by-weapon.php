@@ -238,8 +238,8 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
             'contentOptions' => static function (WeaponRow $row): array {
               $value = null;
               if ($row->kill->avg !== null && $row->death->avg !== null) {
-                if ($row->death->avg == 0.0) {
-                  $value = ($row->kill->avg == 0.0 ? null : 100);
+                if ($row->death->avg === 0.0) {
+                  $value = ($row->kill->avg === 0.0 ? null : 100);
                 } else {
                   $value = $row->kill->avg / $row->death->avg;
                 }
@@ -253,8 +253,8 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
               if ($row->kill->avg === null || $row->death->avg === null) {
                 return '';
               }
-              if ($row->death->avg == 0.0) {
-                return $row->kill->avg == 0.0
+              if ($row->death->avg === 0.0) {
+                return $row->kill->avg === 0.0
                   ? Yii::t('app', 'N/A')
                   : Yii::$app->formatter->asDecimal(99.99, 2);
               }

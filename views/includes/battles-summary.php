@@ -25,7 +25,7 @@ AppAsset::register($this);
 $fmt = Yii::$app->formatter;
 ?>
 <div class="row battles-summary mb-3">
-<?php if (isset($headingText) && $headingText != '') { ?>
+<?php if (isset($headingText) && $headingText !== '') { ?>
   <div class="col-xs-12">
     <div class="user-label">
       <?= Html::encode($headingText) . "\n" ?>

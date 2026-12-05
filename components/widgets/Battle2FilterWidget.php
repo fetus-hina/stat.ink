@@ -501,7 +501,7 @@ final class Battle2FilterWidget extends Widget
             foreach ($groups as $group) {
                 $groupVersions = $group->versions;
                 $n = count($groupVersions);
-                if ($n == 1) {
+                if ($n === 1) {
                     $version = $groupVersions[0];
                     $result['v' . $version->tag] = Yii::t(
                         'app',

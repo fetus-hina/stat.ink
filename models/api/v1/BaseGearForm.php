@@ -104,7 +104,7 @@ abstract class BaseGearForm extends Model
             }
 
             $value = (string)$value;
-            if ($value == '') {
+            if ($value === '') {
                 continue;
             }
             $ability = Ability::findOne(['key' => $value]);

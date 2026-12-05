@@ -469,7 +469,7 @@ final class Battle2FilterForm extends Model
 
         $ret = [];
         $push = static function (string $key, mixed $value) use ($formName, &$ret): void {
-            if ($formName != '') {
+            if ($formName !== '') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
             $ret[$key] = $value;
@@ -477,7 +477,7 @@ final class Battle2FilterForm extends Model
 
         $pushFilter = static function (string $key, int|string $value) use ($formName, &$ret): void {
             $formKey = 'filter';
-            if ($formName != '') {
+            if ($formName !== '') {
                 $formKey = sprintf('%s[filter]', $formName);
             }
 
@@ -650,7 +650,7 @@ final class Battle2FilterForm extends Model
 
         $ret = [];
         $push = static function (string $key, mixed $value) use ($formName, &$ret): void {
-            if ($formName != '' && $key !== 'screen_name') {
+            if ($formName !== '' && $key !== 'screen_name') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
             $ret[$key] = $value;

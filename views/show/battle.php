@@ -924,10 +924,10 @@ foreach ($battle->$attr as $player) {
                   ]))
               ?></td>
               <td class="text-right"><?=
-                ($hasNull || ($totalDeath == 0) && ($totalKill == 0))
+                ($hasNull || ($totalDeath === 0) && ($totalKill === 0))
                   ? ''
                   : Html::encode(Yii::$app->formatter->asDecimal(
-                    $totalDeath == 0
+                    $totalDeath === 0
                       ? 99.99
                       : $totalKill / $totalDeath,
                     2,

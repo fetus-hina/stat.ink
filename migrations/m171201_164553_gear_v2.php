@@ -67,7 +67,7 @@ final class m171201_164553_gear_v2 extends Migration
         fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
         while (!feof($fh)) {
             $line = trim((string)fgets($fh));
-            if ($line != '') {
+            if ($line !== '') {
                 $row = TypeHelper::array(Json::decode($line));
                 $result[] = [
                     'key' => TypeHelper::string($row['key']),

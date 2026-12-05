@@ -73,7 +73,7 @@ final class Weapon2StageFilterForm extends Model
 
         $ret = [];
         $push = static function (string $key, mixed $value) use ($formName, &$ret): void {
-            if ($formName != '') {
+            if ($formName !== '') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
             $ret[$key] = $value;
