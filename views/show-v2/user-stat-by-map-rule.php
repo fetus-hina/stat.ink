@@ -15,6 +15,7 @@ use app\components\widgets\Battle2FilterWidget;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo2;
 use app\components\widgets\WinLoseLegend;
+use app\enums\FilterWidgetAction;
 use app\models\Battle2FilterForm;
 use app\models\User;
 use jp3cki\yii2\flot\FlotPieAsset;
@@ -232,7 +233,7 @@ $_renderKD = static function (int $kill, int $death, int $battles) use ($fmt): s
         'route' => 'show-v2/user-stat-by-map-rule',
         'screen_name' => $user->screen_name,
         'filter' => $filter,
-        'action' => 'summarize',
+        'action' => FilterWidgetAction::Summarize,
         'rule' => false,
         'map' => false,
         'result' => false,

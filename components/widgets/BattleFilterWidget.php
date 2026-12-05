@@ -15,6 +15,7 @@ use app\components\helpers\DateTimeLocal;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
+use app\enums\FilterWidgetAction;
 use app\models\BattleFilterForm;
 use app\models\GameMode;
 use app\models\Lobby;
@@ -62,7 +63,7 @@ final class BattleFilterWidget extends Widget
     public bool $rank = true;
     public bool $result = true;
     public bool $term = true;
-    public string $action = 'search'; // search or summarize
+    public FilterWidgetAction $action = FilterWidgetAction::Search;
 
     #[Override]
     public function run(): string
@@ -118,7 +119,7 @@ final class BattleFilterWidget extends Widget
             );
         }
         $ret[] = match ($this->action) {
-            'summarize' => Html::tag(
+            FilterWidgetAction::Summarize => Html::tag(
                 'button',
                 Yii::t('app', 'Summarize'),
                 [
@@ -126,7 +127,7 @@ final class BattleFilterWidget extends Widget
                     'class' => [ 'btn', 'btn-primary' ],
                 ],
             ),
-            default => Html::tag(
+            FilterWidgetAction::Search => Html::tag(
                 'button',
                 implode(' ', [
                     Icon::search(),

@@ -13,6 +13,7 @@ use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\WinLoseLegend;
+use app\enums\FilterWidgetAction;
 use app\models\BattleFilterForm;
 use app\models\User;
 use yii\helpers\Html;
@@ -63,7 +64,7 @@ $this->registerCss('.pie-flot-container{height:200px}');
         'route' => 'show/user-stat-by-map',
         'screen_name' => $user->screen_name,
         'filter' => $filter,
-        'action' => 'summarize',
+        'action' => FilterWidgetAction::Summarize,
         'map' => false,
         'result' => false,
       ]) . "\n" ?>
