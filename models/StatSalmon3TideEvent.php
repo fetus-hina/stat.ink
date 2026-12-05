@@ -31,13 +31,13 @@ use yii\db\ActiveRecord;
 final class StatSalmon3TideEvent extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_salmon3_tide_event';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['stage_id', 'big_stage_id', 'event_id'], 'default', 'value' => null],
@@ -52,7 +52,7 @@ final class StatSalmon3TideEvent extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'stage_id' => 'Stage ID',

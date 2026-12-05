@@ -24,11 +24,8 @@ use yii\db\ActiveRecord;
  */
 final class WinikalogVersion extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'winikalog_version';
     }
@@ -37,7 +34,7 @@ final class WinikalogVersion extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['revision_id'], 'integer'],
@@ -50,7 +47,7 @@ final class WinikalogVersion extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -59,10 +56,7 @@ final class WinikalogVersion extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRevision()
+    public function getRevision(): ActiveQuery
     {
         return $this->hasOne(IkalogVersion::class, ['id' => 'revision_id']);
     }

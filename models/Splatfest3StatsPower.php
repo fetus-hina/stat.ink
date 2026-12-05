@@ -40,13 +40,13 @@ use yii\db\ExpressionInterface;
 final class Splatfest3StatsPower extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splatfest3_stats_power';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['average', 'stddev', 'minimum', 'p05', 'p25', 'p50', 'p75', 'p80', 'p95', 'maximum', 'histogram_width'], 'default', 'value' => null],
@@ -61,7 +61,7 @@ final class Splatfest3StatsPower extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'splatfest_id' => 'Splatfest ID',

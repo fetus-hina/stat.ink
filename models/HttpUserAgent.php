@@ -60,13 +60,13 @@ final class HttpUserAgent extends ActiveRecord
     }
 
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'http_user_agent';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_agent'], 'required'],
@@ -76,7 +76,7 @@ final class HttpUserAgent extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

@@ -21,11 +21,8 @@ use yii\db\ActiveRecord;
  */
 final class StatEntireUser2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_entire_user2';
     }
@@ -34,7 +31,7 @@ final class StatEntireUser2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['date', 'battle_count', 'user_count'], 'required'],
@@ -47,7 +44,7 @@ final class StatEntireUser2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'date' => 'Date',

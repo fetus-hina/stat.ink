@@ -40,13 +40,13 @@ use yii\db\ActiveRecord;
 final class UserStatSalmon3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_stat_salmon3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['peak_danger_rate', 'peak_title_id', 'peak_title_exp', 'boss_defeated'], 'default', 'value' => null],
@@ -61,7 +61,7 @@ final class UserStatSalmon3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

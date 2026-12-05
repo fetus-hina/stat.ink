@@ -22,7 +22,7 @@ final class UserTimezoneForm extends Model
     public $timezone;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['timezone'], 'required'],

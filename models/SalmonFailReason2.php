@@ -36,11 +36,8 @@ final class SalmonFailReason2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_fail_reason2';
     }
@@ -49,7 +46,7 @@ final class SalmonFailReason2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -63,7 +60,7 @@ final class SalmonFailReason2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -72,10 +69,7 @@ final class SalmonFailReason2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSalmon2s()
+    public function getSalmon2s(): ActiveQuery
     {
         return $this->hasMany(Salmon2::class, ['fail_reason_id' => 'id']);
     }

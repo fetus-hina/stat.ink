@@ -66,7 +66,7 @@ final class PasskeyAttestationForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['client_data_json', 'attestation_object'], 'required'],

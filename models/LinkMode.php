@@ -25,11 +25,8 @@ use yii\db\ActiveRecord;
  */
 final class LinkMode extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'link_mode';
     }
@@ -38,7 +35,7 @@ final class LinkMode extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name', 'rank'], 'required'],
@@ -55,7 +52,7 @@ final class LinkMode extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -65,10 +62,7 @@ final class LinkMode extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUsers()
+    public function getUsers(): ActiveQuery
     {
         return $this->hasMany(User::class, ['link_mode_id' => 'id']);
     }

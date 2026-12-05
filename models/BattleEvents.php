@@ -40,11 +40,8 @@ final class BattleEvents extends ActiveRecord
         $this->on(self::EVENT_BEFORE_UPDATE, $this->encodeEvents(...));
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'battle_events';
     }
@@ -53,7 +50,7 @@ final class BattleEvents extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id', 'events'], 'required'],
@@ -66,7 +63,7 @@ final class BattleEvents extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

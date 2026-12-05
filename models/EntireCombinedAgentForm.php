@@ -25,7 +25,7 @@ final class EntireCombinedAgentForm extends Model
     private ?AgentGroup $agentGroup = null;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             ['b32name', 'required'],

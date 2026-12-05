@@ -25,13 +25,13 @@ use yii\db\ActiveRecord;
 final class SalmonEvent3Alias extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_event3_alias';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'event_id'], 'required'],
@@ -44,7 +44,7 @@ final class SalmonEvent3Alias extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

@@ -26,7 +26,7 @@ final class SlackSuspendForm extends Model
     public $suspend;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id'], 'exist', 'targetClass' => Slack::class, 'targetAttribute' => 'id'],

@@ -41,13 +41,13 @@ use yii\db\ActiveRecord;
 final class StatXPowerDistribAbstract3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_x_power_distrib_abstract3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['stddev', 'median', 'pct5', 'pct25', 'pct75', 'pct80', 'pct95', 'histogram_width'], 'default', 'value' => null],
@@ -62,7 +62,7 @@ final class StatXPowerDistribAbstract3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'season_id' => 'Season ID',

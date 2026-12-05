@@ -38,11 +38,8 @@ final class Brand extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'brand';
     }
@@ -51,7 +48,7 @@ final class Brand extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -65,7 +62,7 @@ final class Brand extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -76,18 +73,12 @@ final class Brand extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getStrength()
+    public function getStrength(): ActiveQuery
     {
         return $this->hasOne(Ability::class, ['id' => 'strength_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeakness()
+    public function getWeakness(): ActiveQuery
     {
         return $this->hasOne(Ability::class, ['id' => 'weakness_id']);
     }
@@ -158,7 +149,7 @@ final class Brand extends ActiveRecord
             ->orderBy(['key' => SORT_ASC])
             ->all();
         return array_values(array_map(
-            static fn ($model) => $model->toJsonArray(),
+            static fn ($model): array => $model->toJsonArray(),
             $models,
         ));
     }

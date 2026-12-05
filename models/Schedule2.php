@@ -34,11 +34,8 @@ use function array_merge;
  */
 final class Schedule2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'schedule2';
     }
@@ -47,7 +44,7 @@ final class Schedule2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['period', 'mode_id', 'rule_id'], 'required'],
@@ -71,7 +68,7 @@ final class Schedule2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -81,34 +78,22 @@ final class Schedule2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMode()
+    public function getMode(): ActiveQuery
     {
         return $this->hasOne(ScheduleMode2::class, ['id' => 'mode_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getScheduleMaps()
+    public function getScheduleMaps(): ActiveQuery
     {
         return $this->hasMany(ScheduleMap2::class, ['schedule_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMaps()
+    public function getMaps(): ActiveQuery
     {
         return $this->hasMany(Map2::class, ['id' => 'map_id'])->viaTable('schedule_map2', ['schedule_id' => 'id']);
     }
@@ -126,7 +111,7 @@ final class Schedule2 extends ActiveRecord
                         ->with(['mode', 'rule', 'maps'])
                         ->all(),
                 'mode.key',
-                static fn (self $model) => (object)[
+                static fn (self $model): stdClass => (object)[
                     'rule' => $model->rule,
                     'maps' => $model->maps,
                 ],

@@ -36,7 +36,7 @@ final class UserStatReportForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['year'], 'required'],

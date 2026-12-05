@@ -23,13 +23,13 @@ use yii\db\ActiveRecord;
 final class StatInkColor3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_ink_color3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['color1', 'color2', 'battles', 'wins'], 'required'],
@@ -41,7 +41,7 @@ final class StatInkColor3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'color1' => 'Color1',

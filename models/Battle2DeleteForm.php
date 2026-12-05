@@ -26,7 +26,7 @@ final class Battle2DeleteForm extends Model
     public $agree;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         $agreeErrorMessage = Yii::t('app', 'You must agree to the above to delete this battle.');
         return [
@@ -43,7 +43,7 @@ final class Battle2DeleteForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'agree' => Yii::t('app', 'Agreement'),

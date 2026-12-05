@@ -49,7 +49,7 @@ final class AcceptLanguage extends ActiveRecord
     }
 
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'accept_language';
     }
@@ -80,7 +80,7 @@ final class AcceptLanguage extends ActiveRecord
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['rule', 'language_id'], 'required'],
@@ -96,7 +96,7 @@ final class AcceptLanguage extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

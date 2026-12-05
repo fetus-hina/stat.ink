@@ -80,7 +80,7 @@ final class Salmon2FilterForm extends Model
     private array $versions = [];
 
     #[Override]
-    public function formName()
+    public function formName(): string
     {
         return 'filter';
     }
@@ -93,7 +93,7 @@ final class Salmon2FilterForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['stage', 'special', 'result', 'reason', 'term', 'filter'], 'string'],
@@ -132,7 +132,7 @@ final class Salmon2FilterForm extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'stage' => Yii::t('app', 'Stage'),

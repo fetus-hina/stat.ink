@@ -22,11 +22,8 @@ use yii\db\ActiveRecord;
  */
 final class Event extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'event';
     }
@@ -35,7 +32,7 @@ final class Event extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['date', 'name', 'icon'], 'required'],
@@ -49,7 +46,7 @@ final class Event extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

@@ -26,11 +26,8 @@ use yii\db\ActiveRecord;
  */
 final class Knockout extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'knockout';
     }
@@ -39,7 +36,7 @@ final class Knockout extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['map_id', 'rule_id', 'battles', 'knockouts'], 'required'],
@@ -51,7 +48,7 @@ final class Knockout extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'map_id' => 'Map ID',
@@ -61,18 +58,12 @@ final class Knockout extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMap()
+    public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map::class, ['id' => 'map_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }

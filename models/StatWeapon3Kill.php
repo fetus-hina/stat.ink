@@ -32,13 +32,13 @@ use yii\db\ActiveRecord;
 final class StatWeapon3Kill extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_weapon3_kill';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['season_id', 'lobby_id', 'rule_id', 'weapon_id', 'kill', 'battles', 'wins'], 'required'],
@@ -53,7 +53,7 @@ final class StatWeapon3Kill extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'season_id' => 'Season ID',

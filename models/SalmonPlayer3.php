@@ -43,13 +43,13 @@ use yii\db\ActiveRecord;
 final class SalmonPlayer3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_player3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['name', 'number', 'splashtag_title_id', 'uniform_id', 'special_id', 'golden_eggs', 'golden_assist', 'power_eggs', 'rescue', 'rescued', 'defeat_boss', 'species_id'], 'default', 'value' => null],
@@ -68,7 +68,7 @@ final class SalmonPlayer3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

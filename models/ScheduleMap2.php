@@ -24,11 +24,8 @@ use yii\db\ActiveRecord;
  */
 final class ScheduleMap2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'schedule_map2';
     }
@@ -37,7 +34,7 @@ final class ScheduleMap2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['schedule_id', 'map_id'], 'required'],
@@ -57,7 +54,7 @@ final class ScheduleMap2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'schedule_id' => 'Schedule ID',
@@ -65,18 +62,12 @@ final class ScheduleMap2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMap()
+    public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map2::class, ['id' => 'map_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSchedule()
+    public function getSchedule(): ActiveQuery
     {
         return $this->hasOne(Schedule2::class, ['id' => 'schedule_id']);
     }

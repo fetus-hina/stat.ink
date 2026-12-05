@@ -44,11 +44,8 @@ final class Map extends ActiveRecord
     use SafeFindOneTrait;
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'map';
     }
@@ -57,7 +54,7 @@ final class Map extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name', 'short_name'], 'required'],
@@ -74,7 +71,7 @@ final class Map extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -86,10 +83,7 @@ final class Map extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['map_id' => 'id']);
     }
@@ -97,15 +91,12 @@ final class Map extends ActiveRecord
     /**
      * @return ActiveQuery<PeriodMap>
      */
-    public function getPeriodMaps()
+    public function getPeriodMaps(): ActiveQuery
     {
         return $this->hasMany(PeriodMap::class, ['map_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSplapiMaps()
+    public function getSplapiMaps(): ActiveQuery
     {
         return $this->hasMany(SplapiMap::class, ['map_id' => 'id']);
     }

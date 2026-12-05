@@ -31,13 +31,13 @@ final class MaintenanceSchedule extends ActiveRecord
     }
 
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'maintenance_schedule';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['reason', 'start_at', 'end_at'], 'required'],
@@ -48,7 +48,7 @@ final class MaintenanceSchedule extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

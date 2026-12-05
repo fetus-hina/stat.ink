@@ -46,7 +46,7 @@ final class PatchBattleForm extends Model
     public $private_note;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             // Every attribute takes a scalar
@@ -72,13 +72,13 @@ final class PatchBattleForm extends Model
             ],
 
             [['link_url'], 'url',
-                'when' => static fn ($model, $attr) => $model->$attr !== static::DELETE_MARK,
+                'when' => static fn ($model, $attr): bool => $model->$attr !== static::DELETE_MARK,
             ],
             [['link_url'], 'safe',
-                'when' => static fn ($model, $attr) => $model->$attr === static::DELETE_MARK,
+                'when' => static fn ($model, $attr): bool => $model->$attr === static::DELETE_MARK,
             ],
             [['note', 'private_note'], 'string'],
-            [['note', 'private_note'], 'filter', 'filter' => static function (mixed $value) {
+            [['note', 'private_note'], 'filter', 'filter' => static function (mixed $value): ?string {
                 $value = TypeHelper::stringOrEmpty($value);
                 $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                     ?? throw new RuntimeException(preg_last_error_msg());
@@ -95,7 +95,7 @@ final class PatchBattleForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];

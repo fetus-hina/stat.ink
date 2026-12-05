@@ -25,11 +25,8 @@ use yii\db\ActiveRecord;
  */
 final class NsMode2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'ns_mode2';
     }
@@ -38,7 +35,7 @@ final class NsMode2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -53,7 +50,7 @@ final class NsMode2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -62,18 +59,12 @@ final class NsMode2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getPlaystyles()
+    public function getPlaystyles(): ActiveQuery
     {
         return $this->hasMany(Playstyle2::class, ['ns_mode_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getControllerModes()
+    public function getControllerModes(): ActiveQuery
     {
         return $this->hasMany(ControllerMode2::class, ['id' => 'controller_mode_id'])
             ->viaTable('playstyle2', ['ns_mode_id' => 'id']);

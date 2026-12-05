@@ -25,11 +25,8 @@ use yii\db\ActiveRecord;
  */
 final class Region extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'region';
     }
@@ -38,7 +35,7 @@ final class Region extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -52,7 +49,7 @@ final class Region extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -61,18 +58,12 @@ final class Region extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSplatfests()
+    public function getSplatfests(): ActiveQuery
     {
         return $this->hasMany(Splatfest::class, ['region_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTimezones()
+    public function getTimezones(): ActiveQuery
     {
         return $this->hasMany(Timezone::class, ['region_id' => 'id']);
     }

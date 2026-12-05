@@ -28,13 +28,13 @@ use yii\db\ActiveRecord;
 final class SplatfestTeam3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splatfest_team3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['fest_id', 'camp_id', 'name', 'color'], 'required'],
@@ -49,7 +49,7 @@ final class SplatfestTeam3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

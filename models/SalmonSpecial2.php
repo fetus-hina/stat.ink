@@ -27,11 +27,8 @@ use yii\db\ActiveRecord;
  */
 final class SalmonSpecial2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_special2';
     }
@@ -40,7 +37,7 @@ final class SalmonSpecial2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name', 'special_id'], 'required'],
@@ -60,7 +57,7 @@ final class SalmonSpecial2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -71,10 +68,7 @@ final class SalmonSpecial2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSpecial()
+    public function getSpecial(): ActiveQuery
     {
         return $this->hasOne(Special2::class, ['id' => 'special_id']);
     }

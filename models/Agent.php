@@ -38,11 +38,8 @@ use function trim;
  */
 final class Agent extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'agent';
     }
@@ -51,7 +48,7 @@ final class Agent extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['name', 'version'], 'required'],
@@ -68,7 +65,7 @@ final class Agent extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -77,10 +74,7 @@ final class Agent extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['agent_id' => 'id']);
     }

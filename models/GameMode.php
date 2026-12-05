@@ -32,11 +32,8 @@ final class GameMode extends ActiveRecord
     use SafeFindOneTrait;
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'game_mode';
     }
@@ -45,7 +42,7 @@ final class GameMode extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -60,7 +57,7 @@ final class GameMode extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -69,10 +66,7 @@ final class GameMode extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRules()
+    public function getRules(): ActiveQuery
     {
         return $this->hasMany(Rule::class, ['mode_id' => 'id']);
     }

@@ -53,13 +53,13 @@ use yii\db\ActiveRecord;
 final class BattlePlayer3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'battle_player3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['rank_in_team', 'name', 'weapon_id', 'inked', 'kill', 'assist', 'kill_or_assist', 'death', 'special', 'is_disconnected', 'splashtag_title_id', 'number', 'headgear_id', 'clothing_id', 'shoes_id', 'is_crowned', 'species_id', 'crown_id'], 'default', 'value' => null],
@@ -81,7 +81,7 @@ final class BattlePlayer3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

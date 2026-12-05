@@ -41,7 +41,7 @@ final class RegisterForm extends Model
     public $name;
 
     #[Override]
-    public function scenarios()
+    public function scenarios(): array
     {
         return [
             self::SCENARIO_DEFAULT => ['screen_name', 'password', 'password_repeat', 'name'],
@@ -50,7 +50,7 @@ final class RegisterForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['screen_name', 'password', 'password_repeat'], 'required'],
@@ -80,7 +80,7 @@ final class RegisterForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'screen_name' => Yii::t('app-user', 'Screen Name (Login Name)'),

@@ -62,11 +62,8 @@ final class UserStat extends ActiveRecord
 
     private static ?int $privateLobbyId = null;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_stat';
     }
@@ -75,7 +72,7 @@ final class UserStat extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id'], 'required'],
@@ -94,7 +91,7 @@ final class UserStat extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',
@@ -115,10 +112,7 @@ final class UserStat extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }

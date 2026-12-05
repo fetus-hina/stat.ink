@@ -28,7 +28,7 @@ final class TeamColorForm extends Model
     public $rgb;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['hue'], NotArrayValidator::class],
@@ -45,7 +45,7 @@ final class TeamColorForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];

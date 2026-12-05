@@ -19,7 +19,7 @@ final class EmailForm extends Model
     public $email;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['email'], 'trim'],
@@ -31,7 +31,7 @@ final class EmailForm extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'email' => Yii::t('app', 'Email'),

@@ -21,7 +21,7 @@ final class Knockout2FilterForm extends Model
     public $rank;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['lobby', 'rank'], 'string'],
@@ -42,7 +42,7 @@ final class Knockout2FilterForm extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'lobby' => Yii::t('app', 'Lobby'),

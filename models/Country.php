@@ -31,11 +31,8 @@ use function substr;
  */
 final class Country extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'country';
     }
@@ -44,7 +41,7 @@ final class Country extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -58,7 +55,7 @@ final class Country extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -67,18 +64,12 @@ final class Country extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTimezoneCountries()
+    public function getTimezoneCountries(): ActiveQuery
     {
         return $this->hasMany(TimezoneCountry::class, ['country_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTimezones()
+    public function getTimezones(): ActiveQuery
     {
         return $this->hasMany(Timezone::class, ['id' => 'timezone_id'])
             ->viaTable('timezone_country', ['country_id' => 'id']);

@@ -130,17 +130,14 @@ final class Salmon2 extends ActiveRecord
         return new Salmon2Query(static::class);
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon2';
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             TimestampBehavior::class,
@@ -151,7 +148,7 @@ final class Salmon2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'uuid'], 'required'],
@@ -197,7 +194,7 @@ final class Salmon2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -227,42 +224,27 @@ final class Salmon2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getAgent()
+    public function getAgent(): ActiveQuery
     {
         return $this->hasOne(Agent::class, ['id' => 'agent_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getFailReason()
+    public function getFailReason(): ActiveQuery
     {
         return $this->hasOne(SalmonFailReason2::class, ['id' => 'fail_reason_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getStage()
+    public function getStage(): ActiveQuery
     {
         return $this->hasOne(SalmonMap2::class, ['id' => 'stage_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTitleBefore()
+    public function getTitleBefore(): ActiveQuery
     {
         return $this->hasOne(SalmonTitle2::class, ['id' => 'title_before_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTitleAfter()
+    public function getTitleAfter(): ActiveQuery
     {
         return $this->hasOne(SalmonTitle2::class, ['id' => 'title_after_id']);
     }
@@ -911,7 +893,7 @@ final class Salmon2 extends ActiveRecord
     }
 
     #[Override]
-    public function delete()
+    public function delete(): int|false
     {
         return Yii::$app->db->transactionEx(function (): int|false {
             $profile = "Delete salmon2 (id={$this->id})";

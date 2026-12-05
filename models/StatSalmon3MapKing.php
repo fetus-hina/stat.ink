@@ -29,13 +29,13 @@ use yii\db\ActiveRecord;
 final class StatSalmon3MapKing extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_salmon3_map_king';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['map_id', 'big_map_id'], 'default', 'value' => null],
@@ -50,7 +50,7 @@ final class StatSalmon3MapKing extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'map_id' => 'Map ID',

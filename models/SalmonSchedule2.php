@@ -41,11 +41,8 @@ final class SalmonSchedule2 extends ActiveRecord
         return new SalmonSchedule2Query(static::class);
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_schedule2';
     }
@@ -54,7 +51,7 @@ final class SalmonSchedule2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['map_id', 'start_at', 'end_at'], 'required'],
@@ -72,7 +69,7 @@ final class SalmonSchedule2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -99,7 +96,7 @@ final class SalmonSchedule2 extends ActiveRecord
     }
 
     #[Override]
-    public function delete()
+    public function delete(): int|false
     {
         return Yii::$app->db->transactionEx(function (): int|false {
             foreach ($this->weapons as $weapon) {

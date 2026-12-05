@@ -35,13 +35,13 @@ use yii\db\ActiveRecord;
 final class Knockout3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'knockout3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['map_id', 'avg_battle_time', 'stddev_battle_time', 'avg_knockout_time', 'stddev_knockout_time', 'histogram_width'], 'default', 'value' => null],
@@ -57,7 +57,7 @@ final class Knockout3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

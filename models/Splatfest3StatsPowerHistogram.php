@@ -25,13 +25,13 @@ use yii\db\ActiveRecord;
 final class Splatfest3StatsPowerHistogram extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splatfest3_stats_power_histogram';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['splatfest_id', 'class_value', 'battles'], 'required'],
@@ -43,7 +43,7 @@ final class Splatfest3StatsPowerHistogram extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'splatfest_id' => 'Splatfest ID',

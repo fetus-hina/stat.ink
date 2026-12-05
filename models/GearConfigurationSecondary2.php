@@ -28,16 +28,13 @@ use const SORT_ASC;
 final class GearConfigurationSecondary2 extends ActiveRecord
 {
     #[Override]
-    public static function find()
+    public static function find(): ActiveQuery
     {
         return parent::find()->orderBy(['gear_configuration_secondary2.config_id' => SORT_ASC]);
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'gear_configuration_secondary2';
     }
@@ -46,7 +43,7 @@ final class GearConfigurationSecondary2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['config_id'], 'required'],
@@ -67,7 +64,7 @@ final class GearConfigurationSecondary2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -76,18 +73,12 @@ final class GearConfigurationSecondary2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getConfig()
+    public function getConfig(): ActiveQuery
     {
         return $this->hasOne(GearConfiguration2::class, ['id' => 'config_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getAbility()
+    public function getAbility(): ActiveQuery
     {
         return $this->hasOne(Ability2::class, ['id' => 'ability_id']);
     }

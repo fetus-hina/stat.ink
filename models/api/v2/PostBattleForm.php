@@ -424,7 +424,7 @@ final class PostBattleForm extends Model
     public $image_gear;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -473,7 +473,7 @@ final class PostBattleForm extends Model
                 'attributes' => [
                     Model::EVENT_BEFORE_VALIDATE => 'freshness',
                 ],
-                'value' => function ($event) {
+                'value' => function ($event): mixed {
                     try {
                         if ($this->freshness) {
                             return $this->freshness;
@@ -523,7 +523,7 @@ final class PostBattleForm extends Model
     ];
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [
@@ -583,7 +583,7 @@ final class PostBattleForm extends Model
             [['agent'], 'string', 'max' => 64],
             [['agent_version'], 'string', 'max' => 255],
             [['agent', 'agent_version'], 'required',
-                'when' => fn ($model, $attr) => TypeHelper::stringOrEmpty($this->agent) !== '' || TypeHelper::stringOrEmpty($this->agent_version) !== '',
+                'when' => fn ($model, $attr): bool => TypeHelper::stringOrEmpty($this->agent) !== '' || TypeHelper::stringOrEmpty($this->agent_version) !== '',
             ],
             [['agent_custom'], 'string'],
             [['uuid'], 'string', 'max' => 64],
@@ -648,7 +648,7 @@ final class PostBattleForm extends Model
             [['link_url'], 'url'],
             [['note', 'private_note'], 'string'],
             [['note', 'private_note'], 'filter',
-                'filter' => static function ($value) {
+                'filter' => static function ($value): ?string {
                     $value = TypeHelper::stringOrEmpty($value);
                     $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                         ?? throw new RuntimeException(preg_last_error_msg());
@@ -662,13 +662,13 @@ final class PostBattleForm extends Model
             [['image_judge', 'image_result', 'image_gear'], 'safe'],
             [['image_judge', 'image_result', 'image_gear'], 'file',
                 'maxSize' => 3 * 1024 * 1024,
-                'when' => static fn ($model, $attr) => !is_string($model->$attr),
+                'when' => static fn ($model, $attr): bool => !is_string($model->$attr),
             ],
             [['image_judge', 'image_result', 'image_gear'], 'validateImageFile',
-                'when' => static fn ($model, $attr) => !is_string($model->$attr),
+                'when' => static fn ($model, $attr): bool => !is_string($model->$attr),
             ],
             [['image_judge', 'image_result', 'image_gear'], 'validateImageString',
-                'when' => static fn ($model, $attr) => is_string($model->$attr),
+                'when' => static fn ($model, $attr): bool => is_string($model->$attr),
             ],
             [['map'], 'safe'],
             [['splatnet_number'], 'integer', 'min' => 1],
@@ -690,7 +690,7 @@ final class PostBattleForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];
@@ -824,7 +824,7 @@ final class PostBattleForm extends Model
         $battle->rule_id = $key2id($this->rule, Rule2::class);
         $battle->map_id = $map ? $map->id : null;
         $battle->weapon_id = $key2id($this->weapon, Weapon2::class);
-        $battle->is_win = (static function ($value) {
+        $battle->is_win = (static function ($value): ?bool {
             switch (TypeHelper::stringOrEmpty($value)) {
                 case 'win':
                     return true;
@@ -834,7 +834,7 @@ final class PostBattleForm extends Model
                     return null;
             }
         })($this->result);
-        $battle->is_knockout = (static function ($value) {
+        $battle->is_knockout = (static function ($value): ?bool {
             switch (TypeHelper::stringOrEmpty($value)) {
                 case 'yes':
                     return true;
@@ -1268,7 +1268,7 @@ final class PostBattleForm extends Model
             }
             $newValues[] = $value;
         }
-        usort($newValues, static fn ($a, $b) => $a->at <=> $b->at);
+        usort($newValues, static fn ($a, $b): int => $a->at <=> $b->at);
         $this->$attribute = $newValues;
     }
 

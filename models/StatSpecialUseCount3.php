@@ -30,13 +30,13 @@ use yii\db\ActiveRecord;
 final class StatSpecialUseCount3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_special_use_count3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['season_id', 'special_id', 'rule_id', 'use_count', 'sample_size', 'win'], 'required'],
@@ -50,7 +50,7 @@ final class StatSpecialUseCount3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'season_id' => 'Season ID',

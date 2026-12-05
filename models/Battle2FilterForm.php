@@ -117,13 +117,13 @@ final class Battle2FilterForm extends Model
     private ?string $filterWithPrincipalId = null;
 
     #[Override]
-    public function formName()
+    public function formName(): string
     {
         return 'filter';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['screen_name'], 'exist',
@@ -207,7 +207,7 @@ final class Battle2FilterForm extends Model
                 'when' => fn (): bool => substr($this->rank ?? '', 0, 1) !== '~',
             ],
             [['rank'], 'validateRankGroup',
-                'when' => fn () => substr($this->rank ?? '', 0, 1) === '~',
+                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) === '~',
             ],
             [['result'], 'boolean',
                 'trueValue' => 'win',
@@ -259,7 +259,7 @@ final class Battle2FilterForm extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'screen_name' => Yii::t('app', 'Screen Name'),
@@ -283,7 +283,7 @@ final class Battle2FilterForm extends Model
      * @param array<mixed> $data
      */
     #[Override]
-    public function load($data, $formName = null)
+    public function load($data, $formName = null): bool
     {
         foreach (['id_from', 'id_to'] as $key) {
             if (isset($data[$key])) {

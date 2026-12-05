@@ -23,13 +23,13 @@ use yii\db\ActiveRecord;
 final class AgentAttribute extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'agent_attribute';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['name', 'is_automated'], 'required'],
@@ -41,7 +41,7 @@ final class AgentAttribute extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

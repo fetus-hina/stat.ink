@@ -30,13 +30,13 @@ use yii\db\ActiveRecord;
 final class Charset extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'charset';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['substitute'], 'default', 'value' => 63],
@@ -51,7 +51,7 @@ final class Charset extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

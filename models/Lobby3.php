@@ -54,13 +54,13 @@ use yii\db\ActiveRecord;
 final class Lobby3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'lobby3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name', 'rank', 'group_id', 'short_name'], 'required'],
@@ -74,7 +74,7 @@ final class Lobby3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

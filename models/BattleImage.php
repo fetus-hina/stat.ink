@@ -40,11 +40,8 @@ use function unlink;
  */
 final class BattleImage extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'battle_image';
     }
@@ -69,7 +66,7 @@ final class BattleImage extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['bucket_id'], 'default', 'value' => null],
@@ -88,7 +85,7 @@ final class BattleImage extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'battle_id' => 'Battle ID',
@@ -99,10 +96,7 @@ final class BattleImage extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle()
+    public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle::class, ['id' => 'battle_id']);
     }
@@ -112,10 +106,7 @@ final class BattleImage extends ActiveRecord
         return $this->hasOne(ImageBucket::class, ['id' => 'bucket_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getType()
+    public function getType(): ActiveQuery
     {
         return $this->hasOne(BattleImageType::class, ['id' => 'type_id']);
     }
@@ -129,7 +120,7 @@ final class BattleImage extends ActiveRecord
     private ?string $deleteFilename = null;
 
     #[Override]
-    public function beforeDelete()
+    public function beforeDelete(): bool
     {
         if (!parent::beforeDelete()) {
             return false;

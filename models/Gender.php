@@ -36,11 +36,8 @@ final class Gender extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'gender';
     }
@@ -49,7 +46,7 @@ final class Gender extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id', 'name'], 'required'],
@@ -63,7 +60,7 @@ final class Gender extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -71,26 +68,17 @@ final class Gender extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['gender_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getFestTitleGenders()
+    public function getFestTitleGenders(): ActiveQuery
     {
         return $this->hasMany(FestTitleGender::class, ['gender_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTitles()
+    public function getTitles(): ActiveQuery
     {
         return $this
             ->hasMany(FestTitle::class, ['id' => 'title_id'])

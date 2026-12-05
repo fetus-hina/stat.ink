@@ -46,13 +46,13 @@ use yii\db\ExpressionInterface;
 final class UserStat3XMatch extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_stat3_x_match';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['peak_x_power', 'peak_season', 'current_x_power', 'current_season'], 'default', 'value' => null],
@@ -68,7 +68,7 @@ final class UserStat3XMatch extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

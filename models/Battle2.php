@@ -288,7 +288,7 @@ final class Battle2 extends ActiveRecord
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             TimestampBehavior::class,
@@ -459,11 +459,8 @@ final class Battle2 extends ActiveRecord
         return Uuid::v5(static::CLIENT_UUID_NAMESPACE, $value)->formatAsString();
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'battle2';
     }
@@ -472,7 +469,7 @@ final class Battle2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id'], 'required'],
@@ -595,7 +592,7 @@ final class Battle2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -687,10 +684,7 @@ final class Battle2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getAgent()
+    public function getAgent(): ActiveQuery
     {
         return $this->hasOne(Agent::class, ['id' => 'agent_id']);
     }
@@ -1127,7 +1121,7 @@ final class Battle2 extends ActiveRecord
             'death_reasons' => in_array('death_reasons', $skips, true)
                 ? null
                 : array_map(
-                    static fn ($model) => $model->toJsonArray(),
+                    static fn ($model): array => $model->toJsonArray(),
                     $this->battleDeathReasons,
                 ),
             'my_point' => $this->my_point,
@@ -1219,7 +1213,7 @@ final class Battle2 extends ActiveRecord
                     'shoes' => $this->shoes_id ? $this->shoes?->toJsonArray() : null,
                 ],
             'period' => $this->period,
-            'period_range' => (function () {
+            'period_range' => (function (): ?string {
                 if (!$this->period) {
                     return null;
                 }
@@ -1233,7 +1227,7 @@ final class Battle2 extends ActiveRecord
             'players' => in_array('players', $skips, true) || count($this->battlePlayers) === 0
                 ? null
                 : array_map(
-                    fn ($model) => $model->toJsonArray($this),
+                    fn ($model): array => $model->toJsonArray($this),
                     $this->battlePlayers,
                 ),
             'events' => $events,
@@ -1601,7 +1595,7 @@ final class Battle2 extends ActiveRecord
      */
     public function adjustUserWeapon($weaponIds, ?int $excludeBattle = null): void
     {
-        $weaponIds = array_unique(array_filter((array)$weaponIds, static fn ($value) => $value > 0));
+        $weaponIds = array_unique(array_filter((array)$weaponIds, static fn ($value): bool => $value > 0));
         if (!$weaponIds) {
             return;
         }

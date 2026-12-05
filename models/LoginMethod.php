@@ -31,13 +31,13 @@ final class LoginMethod extends ActiveRecord
     public const int METHOD_DISCORD = 6;
 
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'login_method';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id', 'name'], 'required'],
@@ -49,7 +49,7 @@ final class LoginMethod extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

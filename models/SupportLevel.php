@@ -29,11 +29,8 @@ final class SupportLevel extends ActiveRecord
     public const int FEW = 4;
     public const int MACHINE = 5;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'support_level';
     }
@@ -42,7 +39,7 @@ final class SupportLevel extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id', 'name'], 'required'],
@@ -57,7 +54,7 @@ final class SupportLevel extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -65,10 +62,7 @@ final class SupportLevel extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLanguages()
+    public function getLanguages(): ActiveQuery
     {
         return $this->hasMany(Language::class, ['support_level_id' => 'id']);
     }

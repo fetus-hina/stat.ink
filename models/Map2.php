@@ -52,11 +52,8 @@ final class Map2 extends ActiveRecord
         return new Map2Query(static::class);
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'map2';
     }
@@ -95,7 +92,7 @@ final class Map2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name', 'short_name'], 'required'],
@@ -113,7 +110,7 @@ final class Map2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

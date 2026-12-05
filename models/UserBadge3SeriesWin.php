@@ -28,13 +28,13 @@ use yii\db\ActiveRecord;
 final class UserBadge3SeriesWin extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_badge3_series_win';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'lobby_id', 'count', 'created_at', 'updated_at'], 'required'],
@@ -48,7 +48,7 @@ final class UserBadge3SeriesWin extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

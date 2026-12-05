@@ -24,11 +24,8 @@ use yii\db\ActiveRecord;
  */
 final class ScheduleMode2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'schedule_mode2';
     }
@@ -37,7 +34,7 @@ final class ScheduleMode2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -51,7 +48,7 @@ final class ScheduleMode2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -60,10 +57,7 @@ final class ScheduleMode2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSchedule2s()
+    public function getSchedule2s(): ActiveQuery
     {
         return $this->hasMany(Schedule2::class, ['mode_id' => 'id']);
     }

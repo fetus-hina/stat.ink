@@ -28,7 +28,7 @@ final class ApiV1BattleListForm extends Model
     public $older_than;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id'], 'exist',

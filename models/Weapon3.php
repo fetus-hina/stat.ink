@@ -65,13 +65,13 @@ use yii\db\ExpressionInterface;
 final class Weapon3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'weapon3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['subweapon_id', 'special_id'], 'default', 'value' => null],
@@ -93,7 +93,7 @@ final class Weapon3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

@@ -28,11 +28,8 @@ use yii\db\ActiveRecord;
  */
 final class StatWeaponKillDeath extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_weapon_kill_death';
     }
@@ -41,7 +38,7 @@ final class StatWeaponKillDeath extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['weapon_id', 'rule_id', 'kill', 'death', 'battle', 'win'], 'required'],
@@ -53,7 +50,7 @@ final class StatWeaponKillDeath extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'weapon_id' => 'Weapon ID',
@@ -65,18 +62,12 @@ final class StatWeaponKillDeath extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);
     }

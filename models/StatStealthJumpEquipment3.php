@@ -29,13 +29,13 @@ use yii\db\ActiveRecord;
 final class StatStealthJumpEquipment3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_stealth_jump_equipment3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['season_id', 'rule_id', 'x_power', 'players', 'equipments'], 'required'],
@@ -49,7 +49,7 @@ final class StatStealthJumpEquipment3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'season_id' => 'Season ID',

@@ -26,18 +26,15 @@ use yii\db\ActiveRecord;
 final class LanguageCharset extends ActiveRecord
 {
     #[Override]
-    public static function find()
+    public static function find(): ActiveQuery
     {
         return parent::find()
             ->innerJoinWith('charset')
             ->orderBy('{{charset}}.[[order]] ASC');
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'language_charset';
     }
@@ -46,7 +43,7 @@ final class LanguageCharset extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['language_id', 'charset_id', 'is_win_acp'], 'required'],
@@ -67,7 +64,7 @@ final class LanguageCharset extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'language_id' => 'Language ID',
@@ -76,18 +73,12 @@ final class LanguageCharset extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getCharset()
+    public function getCharset(): ActiveQuery
     {
         return $this->hasOne(Charset::class, ['id' => 'charset_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLanguage()
+    public function getLanguage(): ActiveQuery
     {
         return $this->hasOne(Language::class, ['id' => 'language_id']);
     }

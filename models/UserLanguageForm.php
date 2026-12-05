@@ -22,7 +22,7 @@ final class UserLanguageForm extends Model
     public $language;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['language'], 'required'],

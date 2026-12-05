@@ -25,11 +25,8 @@ use yii\db\ActiveRecord;
  */
 final class SplatfestMap extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splatfest_map';
     }
@@ -38,7 +35,7 @@ final class SplatfestMap extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['splatfest_id', 'map_id'], 'required'],
@@ -50,7 +47,7 @@ final class SplatfestMap extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -59,18 +56,12 @@ final class SplatfestMap extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMap()
+    public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map::class, ['id' => 'map_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSplatfest()
+    public function getSplatfest(): ActiveQuery
     {
         return $this->hasOne(Splatfest::class, ['id' => 'splatfest_id']);
     }

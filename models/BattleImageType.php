@@ -27,11 +27,8 @@ final class BattleImageType extends ActiveRecord
     public const int ID_RESULT = 2;
     public const int ID_GEAR = 3;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'battle_image_type';
     }
@@ -40,7 +37,7 @@ final class BattleImageType extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id', 'name'], 'required'],
@@ -54,7 +51,7 @@ final class BattleImageType extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -62,10 +59,7 @@ final class BattleImageType extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattleImages()
+    public function getBattleImages(): ActiveQuery
     {
         return $this->hasMany(BattleImage::class, ['type_id' => 'id']);
     }

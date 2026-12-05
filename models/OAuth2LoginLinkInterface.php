@@ -19,5 +19,5 @@ interface OAuth2LoginLinkInterface
      *
      * @return bool
      */
-    public function login();
+    public function login(): bool;
 }

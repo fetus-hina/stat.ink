@@ -25,13 +25,13 @@ use yii\db\ActiveRecord;
 final class BattleAgentVariable3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'battle_agent_variable3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['battle_id', 'variable_id'], 'required'],
@@ -44,7 +44,7 @@ final class BattleAgentVariable3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'battle_id' => 'Battle ID',

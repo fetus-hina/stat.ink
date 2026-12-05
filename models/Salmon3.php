@@ -91,13 +91,13 @@ use yii\db\ExpressionInterface;
 final class Salmon3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['stage_id', 'big_stage_id', 'danger_rate', 'clear_waves', 'fail_reason_id', 'king_smell', 'king_salmonid_id', 'clear_extra', 'title_before_id', 'title_exp_before', 'title_after_id', 'title_exp_after', 'golden_eggs', 'power_eggs', 'gold_scale', 'silver_scale', 'bronze_scale', 'job_point', 'job_score', 'job_rate', 'job_bonus', 'note', 'private_note', 'link_url', 'version_id', 'agent_id', 'start_at', 'end_at', 'schedule_id', 'scenario_code'], 'default', 'value' => null],
@@ -125,7 +125,7 @@ final class Salmon3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

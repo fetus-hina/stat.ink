@@ -29,13 +29,13 @@ final class SalmonPlayerBossKill2 extends ActiveRecord
     use openapi\Util;
 
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_player_boss_kill2';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['player_id', 'boss_id', 'count'], 'required'],
@@ -54,7 +54,7 @@ final class SalmonPlayerBossKill2 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'player_id' => 'Player ID',

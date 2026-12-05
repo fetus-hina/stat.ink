@@ -36,11 +36,8 @@ final class SalmonWave2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_wave2';
     }
@@ -49,7 +46,7 @@ final class SalmonWave2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['salmon_id', 'wave'], 'required'],
@@ -81,7 +78,7 @@ final class SalmonWave2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'salmon_id' => 'Salmon ID',
@@ -95,26 +92,17 @@ final class SalmonWave2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSalmon()
+    public function getSalmon(): ActiveQuery
     {
         return $this->hasOne(Salmon2::class, ['id' => 'salmon_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getEvent()
+    public function getEvent(): ActiveQuery
     {
         return $this->hasOne(SalmonEvent2::class, ['id' => 'event_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWater()
+    public function getWater(): ActiveQuery
     {
         return $this->hasOne(SalmonWaterLevel2::class, ['id' => 'water_id']);
     }

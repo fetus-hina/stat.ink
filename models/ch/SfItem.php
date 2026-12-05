@@ -78,7 +78,7 @@ final class SfItem extends Model implements Stringable
     }
 
     #[Override]
-    public function __toString()
+    public function __toString(): string
     {
         return $this->renderBareItem($this->value) . $this->renderParameters($this->params);
     }
@@ -188,7 +188,7 @@ final class SfItem extends Model implements Stringable
             $sfDecimal,
             $sfInteger,
             $sfString
-        ) {
+        ): float|int|string|bool|null {
             if (preg_match("/\\A{$sfDecimal}\\z/", $encoded, $match)) {
                 return floatval($match[0]);
             } elseif (preg_match("/\\A{$sfInteger}\\z/", $encoded, $match)) {

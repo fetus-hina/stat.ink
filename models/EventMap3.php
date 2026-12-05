@@ -26,13 +26,13 @@ use yii\db\ActiveRecord;
 final class EventMap3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'event_map3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['schedule_id', 'map_id'], 'required'],
@@ -45,7 +45,7 @@ final class EventMap3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

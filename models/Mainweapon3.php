@@ -28,13 +28,13 @@ use yii\db\ActiveRecord;
 final class Mainweapon3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'mainweapon3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['matching_range'], 'default', 'value' => null],
@@ -51,7 +51,7 @@ final class Mainweapon3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

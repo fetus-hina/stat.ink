@@ -34,13 +34,13 @@ final class PatchBattleForm extends Model
     public $private_note;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['link_url'], 'url'],
             [['note', 'private_note'], 'string'],
             [['note', 'private_note'], 'filter',
-                'filter' => static function (mixed $value) {
+                'filter' => static function (mixed $value): ?string {
                     $value = TypeHelper::stringOrEmpty($value);
                     $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                         ?? throw new RuntimeException(preg_last_error_msg());
@@ -57,7 +57,7 @@ final class PatchBattleForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];

@@ -39,7 +39,7 @@ final class PasswordForm extends Model
     public $new_password_repeat;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['screen_name', 'new_password', 'new_password_repeat'], 'required'],
@@ -61,7 +61,7 @@ final class PasswordForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'screen_name' => Yii::t('app-user', 'Screen Name (Login Name)'),

@@ -30,13 +30,13 @@ use yii\db\ActiveRecord;
 final class Knockout3Histogram extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'knockout3_histogram';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['map_id'], 'default', 'value' => null],
@@ -51,7 +51,7 @@ final class Knockout3Histogram extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

@@ -29,11 +29,8 @@ use yii\db\ActiveRecord;
  */
 final class Rank2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'rank2';
     }
@@ -42,7 +39,7 @@ final class Rank2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['group_id', 'rank', 'key', 'name', 'int_base'], 'required'],
@@ -63,7 +60,7 @@ final class Rank2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -75,18 +72,12 @@ final class Rank2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['rank_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGroup()
+    public function getGroup(): ActiveQuery
     {
         return $this->hasOne(RankGroup2::class, ['id' => 'group_id']);
     }

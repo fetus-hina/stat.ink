@@ -28,13 +28,13 @@ use yii\db\ActiveRecord;
 final class SplatoonVersion3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splatoon_version3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['tag', 'group_id', 'name', 'release_at'], 'required'],
@@ -48,7 +48,7 @@ final class SplatoonVersion3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

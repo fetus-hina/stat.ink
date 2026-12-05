@@ -26,16 +26,13 @@ use yii\db\ActiveRecord;
 final class BattleDeathReason extends ActiveRecord
 {
     #[Override]
-    public static function find()
+    public static function find(): ActiveQuery
     {
         return parent::find()->with('reason');
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'battle_death_reason';
     }
@@ -44,7 +41,7 @@ final class BattleDeathReason extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['battle_id', 'reason_id', 'count'], 'required'],
@@ -56,7 +53,7 @@ final class BattleDeathReason extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'battle_id' => 'Battle ID',
@@ -65,18 +62,12 @@ final class BattleDeathReason extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle()
+    public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle::class, ['id' => 'battle_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getReason()
+    public function getReason(): ActiveQuery
     {
         return $this->hasOne(DeathReason::class, ['id' => 'reason_id']);
     }

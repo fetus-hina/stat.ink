@@ -71,13 +71,13 @@ final class SalmonPlayer2 extends ActiveRecord
     private User|false|null $user = false;
 
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_player2';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['work_id', 'is_me'], 'required'],
@@ -110,7 +110,7 @@ final class SalmonPlayer2 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -284,19 +284,19 @@ final class SalmonPlayer2 extends ActiveRecord
                 : null,
             'special_uses' => $this->specialUses
                 ? array_map(
-                    static fn ($model) => (int)$model->count,
+                    static fn ($model): int => (int)$model->count,
                     $this->specialUses,
                 )
                 : null,
             'weapons' => $this->weapons
                 ? array_map(
-                    static fn ($model) => $model->weapon->toJsonArray(),
+                    static fn ($model): array => $model->weapon->toJsonArray(),
                     $this->weapons,
                 )
                 : null,
             'boss_kills' => $this->bossKills
                 ? array_map(
-                    static fn ($model) => $model->toJsonArray(),
+                    static fn ($model): array => $model->toJsonArray(),
                     $this->bossKills,
                 )
                 : null,
@@ -304,7 +304,7 @@ final class SalmonPlayer2 extends ActiveRecord
     }
 
     #[Override]
-    public function delete()
+    public function delete(): int|false
     {
         return Yii::$app->db->transactionEx(function (): int|false {
             $profile = "Delete salmon_player2 (id={$this->id})";

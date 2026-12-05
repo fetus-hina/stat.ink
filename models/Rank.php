@@ -35,11 +35,8 @@ final class Rank extends ActiveRecord
 {
     use SafeFindOneTrait;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'rank';
     }
@@ -48,7 +45,7 @@ final class Rank extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name', 'int_base'], 'required'],
@@ -63,7 +60,7 @@ final class Rank extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -72,18 +69,12 @@ final class Rank extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['rank_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGroup()
+    public function getGroup(): ActiveQuery
     {
         return $this->hasOne(RankGroup::class, ['id' => 'group_id']);
     }

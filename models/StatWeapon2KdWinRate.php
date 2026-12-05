@@ -44,13 +44,13 @@ final class StatWeapon2KdWinRate extends ActiveRecord
     }
 
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_weapon2_kd_win_rate';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         $pKeyGroup = [
             'rule_id',
@@ -95,7 +95,7 @@ final class StatWeapon2KdWinRate extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'rule_id' => 'Rule ID',

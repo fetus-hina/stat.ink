@@ -41,13 +41,13 @@ final class Spl2YearMonthForm extends Model
     public ?DateTimeImmutable $now = null;
 
     #[Override]
-    public function formName()
+    public function formName(): string
     {
         return '';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         $now = $this->getCurrentTimestamp();
 

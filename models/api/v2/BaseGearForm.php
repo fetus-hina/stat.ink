@@ -43,7 +43,7 @@ abstract class BaseGearForm extends Model
     abstract public function getType(): string;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         $type = GearType::findOne(['key' => $this->getType()]);
 
@@ -52,7 +52,7 @@ abstract class BaseGearForm extends Model
                 'class' => SplatnetNumberBehavior::class,
                 'attribute' => 'gear',
                 'tableName' => '{{gear2}}',
-                'modifier' => static function (Query $query) use ($type) {
+                'modifier' => static function (Query $query) use ($type): void {
                     $query->andWhere(['type_id' => $type?->id]);
                 },
             ],
@@ -60,7 +60,7 @@ abstract class BaseGearForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['gear', 'primary_ability'], NotArrayValidator::class],

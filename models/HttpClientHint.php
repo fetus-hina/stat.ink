@@ -80,13 +80,13 @@ final class HttpClientHint extends ActiveRecord
     }
 
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'http_client_hint';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['hash', 'value'], 'required'],
@@ -97,7 +97,7 @@ final class HttpClientHint extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

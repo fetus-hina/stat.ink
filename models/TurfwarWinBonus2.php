@@ -21,11 +21,8 @@ use yii\db\ActiveRecord;
  */
 final class TurfwarWinBonus2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'turfwar_win_bonus2';
     }
@@ -34,7 +31,7 @@ final class TurfwarWinBonus2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['bonus', 'start_at'], 'required'],
@@ -47,7 +44,7 @@ final class TurfwarWinBonus2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

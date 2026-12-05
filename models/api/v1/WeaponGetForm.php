@@ -29,7 +29,7 @@ final class WeaponGetForm extends Model
     public $special;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['weapon'], 'exist',
@@ -55,7 +55,7 @@ final class WeaponGetForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];

@@ -33,7 +33,7 @@ final class BossForm extends Model
     public $defeated_by_me;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -44,7 +44,7 @@ final class BossForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['appearances', 'defeated', 'defeated_by_me'], 'required'],

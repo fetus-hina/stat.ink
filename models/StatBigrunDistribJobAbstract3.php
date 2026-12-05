@@ -48,13 +48,13 @@ use yii\db\ActiveRecord;
 final class StatBigrunDistribJobAbstract3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_bigrun_distrib_job_abstract3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['stddev', 'clear_average', 'clear_stddev', 'min', 'p05', 'p25', 'p50', 'p75', 'p80', 'p95', 'max', 'histogram_width', 'w1_failed_jobs', 'w1_failed_average', 'w1_failed_stddev', 'w2_failed_jobs', 'w2_failed_average', 'w2_failed_stddev', 'w3_failed_jobs', 'w3_failed_average', 'w3_failed_stddev'], 'default', 'value' => null],
@@ -68,7 +68,7 @@ final class StatBigrunDistribJobAbstract3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'schedule_id' => 'Schedule ID',

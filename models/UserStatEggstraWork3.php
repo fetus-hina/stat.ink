@@ -26,13 +26,13 @@ use yii\db\ActiveRecord;
 final class UserStatEggstraWork3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_stat_eggstra_work3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'schedule_id', 'golden_eggs'], 'required'],
@@ -45,7 +45,7 @@ final class UserStatEggstraWork3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

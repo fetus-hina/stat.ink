@@ -24,13 +24,13 @@ final class KDWin2FilterForm extends Model
     public $version;
 
     #[Override]
-    public function formName()
+    public function formName(): string
     {
         return 'filter';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['map', 'weapon', 'rank', 'version'], 'string'],
@@ -59,7 +59,7 @@ final class KDWin2FilterForm extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];

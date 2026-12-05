@@ -25,13 +25,13 @@ use yii\db\ActiveRecord;
 final class TranslateSourceMessage extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'translate_source_message';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['category', 'message'], 'required'],
@@ -41,7 +41,7 @@ final class TranslateSourceMessage extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

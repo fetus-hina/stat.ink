@@ -36,13 +36,13 @@ use yii\db\ActiveRecord;
 final class Event3StatsPowerPeriod extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'event3_stats_power_period';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['stddev', 'minimum', 'p05', 'p25', 'p50', 'p75', 'p80', 'p95', 'maximum'], 'default', 'value' => null],
@@ -56,7 +56,7 @@ final class Event3StatsPowerPeriod extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'period_id' => 'Period ID',

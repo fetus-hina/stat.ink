@@ -51,11 +51,8 @@ final class Weapon2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'weapon2';
     }
@@ -64,7 +61,7 @@ final class Weapon2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'type_id', 'subweapon_id', 'special_id', 'name', 'canonical_id'], 'required'],
@@ -118,7 +115,7 @@ final class Weapon2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

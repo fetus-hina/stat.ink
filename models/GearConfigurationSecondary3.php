@@ -26,13 +26,13 @@ use yii\db\ActiveRecord;
 final class GearConfigurationSecondary3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'gear_configuration_secondary3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['config_id'], 'required'],
@@ -44,7 +44,7 @@ final class GearConfigurationSecondary3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

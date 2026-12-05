@@ -52,7 +52,7 @@ final class BattleForm extends Model
     public $private_note;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['lobby_id', 'rule_id', 'map_id', 'weapon_id', 'link_url', 'note', 'private_note'], 'filter',
@@ -112,7 +112,7 @@ final class BattleForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'lobby_id' => Yii::t('app', 'Lobby'),

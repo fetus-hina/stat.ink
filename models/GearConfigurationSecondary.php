@@ -25,11 +25,8 @@ use yii\db\ActiveRecord;
  */
 final class GearConfigurationSecondary extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'gear_configuration_secondary';
     }
@@ -38,7 +35,7 @@ final class GearConfigurationSecondary extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['config_id'], 'required'],
@@ -50,7 +47,7 @@ final class GearConfigurationSecondary extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -59,18 +56,12 @@ final class GearConfigurationSecondary extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getAbility()
+    public function getAbility(): ActiveQuery
     {
         return $this->hasOne(Ability::class, ['id' => 'ability_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getConfig()
+    public function getConfig(): ActiveQuery
     {
         return $this->hasOne(GearConfiguration::class, ['id' => 'config_id']);
     }

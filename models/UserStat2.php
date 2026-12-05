@@ -132,7 +132,7 @@ final class UserStat2 extends ActiveRecord
                 if ($autoRelease) {
                     return true;
                 } else {
-                    return new Resource($lockName, static function ($lockName) {
+                    return new Resource($lockName, static function ($lockName): void {
                         $mutex = Yii::$app->pgMutex;
                         $mutex->release($lockName);
                     });
@@ -148,11 +148,8 @@ final class UserStat2 extends ActiveRecord
         return false;
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_stat2';
     }
@@ -161,7 +158,7 @@ final class UserStat2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id'], 'required'],
@@ -218,7 +215,7 @@ final class UserStat2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',
@@ -272,7 +269,7 @@ final class UserStat2 extends ActiveRecord
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -281,15 +278,12 @@ final class UserStat2 extends ActiveRecord
                     ActiveRecord::EVENT_BEFORE_INSERT => ['updated_at'],
                     ActiveRecord::EVENT_BEFORE_UPDATE => ['updated_at'],
                 ],
-                'value' => static fn () => new Now(),
+                'value' => static fn (): Now => new Now(),
             ],
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }

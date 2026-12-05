@@ -29,11 +29,8 @@ use const SORT_DESC;
  */
 final class SplatoonVersionGroup2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splatoon_version_group2';
     }
@@ -42,7 +39,7 @@ final class SplatoonVersionGroup2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['tag'], 'string', 'max' => 16],
@@ -56,7 +53,7 @@ final class SplatoonVersionGroup2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -65,10 +62,7 @@ final class SplatoonVersionGroup2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getVersions()
+    public function getVersions(): ActiveQuery
     {
         return $this->hasMany(SplatoonVersion2::class, ['group_id' => 'id']);
     }

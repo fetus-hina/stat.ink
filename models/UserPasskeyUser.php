@@ -31,7 +31,7 @@ use yii\db\IntegrityException;
 final class UserPasskeyUser extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_passkey_user';
     }
@@ -66,7 +66,7 @@ final class UserPasskeyUser extends ActiveRecord
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             TimestampBehavior::class,
@@ -74,7 +74,7 @@ final class UserPasskeyUser extends ActiveRecord
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'user_handle'], 'required'],
@@ -89,7 +89,7 @@ final class UserPasskeyUser extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

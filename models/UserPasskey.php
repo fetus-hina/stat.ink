@@ -40,13 +40,13 @@ use yii\db\ExpressionInterface;
 final class UserPasskey extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_passkey';
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             TimestampBehavior::class,
@@ -54,7 +54,7 @@ final class UserPasskey extends ActiveRecord
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['last_used_at'], 'default', 'value' => null],
@@ -75,7 +75,7 @@ final class UserPasskey extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

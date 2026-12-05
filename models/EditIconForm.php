@@ -21,7 +21,7 @@ final class EditIconForm extends Model
     public $image;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['image'], 'required', 'message' => 'Please upload a file.'],

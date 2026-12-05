@@ -28,11 +28,8 @@ use yii\db\ActiveRecord;
  */
 final class SplatfestBattleSummary extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splatfest_battle_summary';
     }
@@ -41,7 +38,7 @@ final class SplatfestBattleSummary extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['fest_id', 'timestamp', 'alpha_win', 'alpha_lose', 'bravo_win', 'bravo_lose'], 'required'],
@@ -55,7 +52,7 @@ final class SplatfestBattleSummary extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'fest_id' => 'Fest ID',
@@ -68,10 +65,7 @@ final class SplatfestBattleSummary extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getFest()
+    public function getFest(): ActiveQuery
     {
         return $this->hasOne(Splatfest::class, ['id' => 'fest_id']);
     }

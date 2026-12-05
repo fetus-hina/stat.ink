@@ -33,13 +33,13 @@ use yii\db\ActiveRecord;
 final class Salmon3UserStatsEvent extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon3_user_stats_event';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['event_id'], 'default', 'value' => null],
@@ -56,7 +56,7 @@ final class Salmon3UserStatsEvent extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

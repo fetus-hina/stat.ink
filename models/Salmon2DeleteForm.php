@@ -26,7 +26,7 @@ final class Salmon2DeleteForm extends Model
     public $agree;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         $agreeErrorMessage = Yii::t('app-salmon2', 'You must agree to the above to delete this job.');
         return [
@@ -37,7 +37,7 @@ final class Salmon2DeleteForm extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'agree' => Yii::t('app', 'Agreement'),

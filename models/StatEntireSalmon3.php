@@ -24,13 +24,13 @@ use yii\db\ExpressionInterface;
 final class StatEntireSalmon3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_entire_salmon3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['date', 'jobs', 'users'], 'required'],
@@ -42,7 +42,7 @@ final class StatEntireSalmon3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'date' => 'Date',

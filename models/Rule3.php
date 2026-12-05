@@ -66,13 +66,13 @@ use yii\db\ActiveRecord;
 final class Rule3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'rule3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name', 'short_name', 'rank', 'group_id'], 'required'],
@@ -85,7 +85,7 @@ final class Rule3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

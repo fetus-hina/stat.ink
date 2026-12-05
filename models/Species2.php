@@ -35,11 +35,8 @@ final class Species2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'species2';
     }
@@ -48,7 +45,7 @@ final class Species2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -62,7 +59,7 @@ final class Species2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -71,18 +68,12 @@ final class Species2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['species_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattlePlayers()
+    public function getBattlePlayers(): ActiveQuery
     {
         return $this->hasMany(BattlePlayer2::class, ['species_id' => 'id']);
     }

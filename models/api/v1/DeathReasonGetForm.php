@@ -20,7 +20,7 @@ final class DeathReasonGetForm extends Model
     public $type;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['type'], 'exist',
@@ -34,7 +34,7 @@ final class DeathReasonGetForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];

@@ -102,7 +102,7 @@ final class PostBattlePlayerForm extends Model
     public $top_500;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -135,7 +135,7 @@ final class PostBattlePlayerForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             // Every attribute takes a scalar
@@ -177,7 +177,7 @@ final class PostBattlePlayerForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];

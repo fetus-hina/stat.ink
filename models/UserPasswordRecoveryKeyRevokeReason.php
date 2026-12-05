@@ -29,13 +29,13 @@ final class UserPasswordRecoveryKeyRevokeReason extends ActiveRecord
     public const int REASON_SET_REGENERATED = 3;
 
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_password_recovery_key_revoke_reason';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id', 'key', 'name'], 'required'],
@@ -49,7 +49,7 @@ final class UserPasswordRecoveryKeyRevokeReason extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

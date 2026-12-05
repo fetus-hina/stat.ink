@@ -28,13 +28,13 @@ use yii\db\ActiveRecord;
 final class WeaponAttack2 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'weapon_attack2';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['weapon_id', 'version_id', 'damage'], 'required'],
@@ -58,7 +58,7 @@ final class WeaponAttack2 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'weapon_id' => 'Weapon ID',

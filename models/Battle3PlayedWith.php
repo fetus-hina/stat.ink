@@ -30,13 +30,13 @@ use yii\db\ActiveRecord;
 final class Battle3PlayedWith extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'battle3_played_with';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'name', 'number', 'ref_id', 'count', 'disconnect'], 'required'],
@@ -51,7 +51,7 @@ final class Battle3PlayedWith extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',
