@@ -17,15 +17,15 @@ final class ApiV1BattleListForm extends Model
     use ValidateDataTrait;
 
     /** @var string|array<mixed>|null */
-    public $id;
+    public mixed $id = null;
     /** @var string|array<mixed>|null */
-    public $screen_name;
+    public mixed $screen_name = null;
     /** @var int|string|array<mixed>|null */
-    public $count;
+    public mixed $count = null;
     /** @var string|array<mixed>|null */
-    public $newer_than;
+    public mixed $newer_than = null;
     /** @var string|array<mixed>|null */
-    public $older_than;
+    public mixed $older_than = null;
 
     #[Override]
     public function rules(): array

@@ -17,13 +17,13 @@ final class DownloadStatsForm extends Model
     use ValidateDataTrait;
 
     /** @var string|array<mixed>|null */
-    public $lang;
+    public mixed $lang = null;
     /** @var string|array<mixed>|null */
-    public $charset;
+    public mixed $charset = null;
     /** @var string|array<mixed>|null */
-    public $bom;
+    public mixed $bom = null;
     /** @var string|array<mixed>|null */
-    public $tsv;
+    public mixed $tsv = null;
 
     #[Override]
     public function rules(): array

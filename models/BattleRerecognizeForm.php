@@ -32,23 +32,23 @@ final class BattleRerecognizeForm extends Model
     /**
      * @var int|string|null
      */
-    public $id;
+    public mixed $id = null;
     /**
      * @var array<int|string, array<string, mixed>>|null
      */
-    public $players;
+    public mixed $players = null;
     /**
      * @var string|null
      */
-    public $agent;
+    public mixed $agent = null;
     /**
      * @var string|null
      */
-    public $agent_version;
+    public mixed $agent_version = null;
     /**
      * @var int|string|null
      */
-    public $recognition_at;
+    public mixed $recognition_at = null;
 
     private bool $playersChanged = false;
 

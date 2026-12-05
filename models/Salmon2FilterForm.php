@@ -40,35 +40,32 @@ use const SORT_DESC;
 
 final class Salmon2FilterForm extends Model
 {
-    /**
-     * @var mixed
-     */
-    public $user;
+    public mixed $user = null;
 
     /**
      * @var string|null
      */
-    public $stage;
+    public mixed $stage = null;
     /**
      * @var string|null
      */
-    public $special;
+    public mixed $special = null;
     /**
      * @var string|null
      */
-    public $result;
+    public mixed $result = null;
     /**
      * @var string|null
      */
-    public $reason;
+    public mixed $reason = null;
     /**
      * @var string|null
      */
-    public $term;
+    public mixed $term = null;
     /**
      * @var string|null
      */
-    public $filter;
+    public mixed $filter = null;
 
     /**
      * @var array{int, int}|null

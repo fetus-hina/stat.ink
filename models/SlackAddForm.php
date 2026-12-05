@@ -27,19 +27,19 @@ use function vsprintf;
 final class SlackAddForm extends Model
 {
     /** @var string|null */
-    public $webhook_url;
+    public mixed $webhook_url = null;
 
     /** @var string|null */
-    public $username;
+    public mixed $username = null;
 
     /** @var string|null */
-    public $icon;
+    public mixed $icon = null;
 
     /** @var string|null */
-    public $channel;
+    public mixed $channel = null;
 
     /** @var int|null */
-    public $language_id;
+    public mixed $language_id = null;
 
     #[Override]
     public function rules(): array

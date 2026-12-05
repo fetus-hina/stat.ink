@@ -19,15 +19,15 @@ final class Weapon2StageFilterForm extends Model
     /**
      * @var string|null
      */
-    public $result;
+    public mixed $result = null;
     /**
      * @var string|null
      */
-    public $rank;
+    public mixed $rank = null;
     /**
      * @var string|null
      */
-    public $version;
+    public mixed $version = null;
 
     #[Override]
     public function formName(): string

@@ -19,7 +19,7 @@ final class SlackDeleteForm extends Model
     /**
      * @var int|string|null
      */
-    public $id;
+    public mixed $id = null;
 
     #[Override]
     public function rules(): array

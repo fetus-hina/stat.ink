@@ -18,7 +18,7 @@ final class BattleDeleteForm extends Model
     /**
      * @var string|null
      */
-    public $agree;
+    public mixed $agree = null;
 
     #[Override]
     public function rules(): array

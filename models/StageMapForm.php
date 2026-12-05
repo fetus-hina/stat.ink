@@ -19,7 +19,7 @@ final class StageMapForm extends Model
     /**
      * @var string|null
      */
-    public $map;
+    public mixed $map = null;
 
     #[Override]
     public function rules(): array

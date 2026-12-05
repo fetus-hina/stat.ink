@@ -26,11 +26,11 @@ final class Spl2YearMonthForm extends Model
     /**
      * @var int|string|null
      */
-    public $year;
+    public mixed $year = null;
     /**
      * @var int|string|null
      */
-    public $month;
+    public mixed $month = null;
 
     public ?DateTimeZone $timeZone = null;
 

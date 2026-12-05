@@ -19,15 +19,15 @@ final class UserFeedForm extends Model
     /**
      * @var string|null
      */
-    public $lang;
+    public mixed $lang = null;
     /**
      * @var string|null
      */
-    public $screen_name;
+    public mixed $screen_name = null;
     /**
      * @var string|null
      */
-    public $type;
+    public mixed $type = null;
 
     #[Override]
     public function rules(): array

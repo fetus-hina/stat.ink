@@ -26,55 +26,55 @@ final class ProfileForm extends Model
     /**
      * @var string|null
      */
-    public $name;
+    public mixed $name = null;
     /**
      * @var string|null
      */
-    public $nnid;
+    public mixed $nnid = null;
     /**
      * @var string|null
      */
-    public $sw_friend_code;
+    public mixed $sw_friend_code = null;
     /**
      * @var string|null
      */
-    public $twitter;
+    public mixed $twitter = null;
     /**
      * @var int|string|null
      */
-    public $ikanakama;
+    public mixed $ikanakama = null;
     /**
      * @var int|string|null
      */
-    public $ikanakama2;
+    public mixed $ikanakama2 = null;
     /**
      * @var string|null
      */
-    public $env;
+    public mixed $env = null;
     /**
      * @var string|null
      */
-    public $blackout;
+    public mixed $blackout = null;
     /**
      * @var string|null
      */
-    public $blackout_list;
+    public mixed $blackout_list = null;
     /**
      * @var int|string|null
      */
-    public $default_language_id;
+    public mixed $default_language_id = null;
     /**
      * @var int|string|null
      */
-    public $region_id;
+    public mixed $region_id = null;
     /**
      * @var int|string|null
      */
-    public $link_mode_id;
+    public mixed $link_mode_id = null;
     /**
      * @var bool|int|string|null
      */
-    public $hide_data_on_toppage;
+    public mixed $hide_data_on_toppage = null;
 
     #[Override]
     public function rules(): array

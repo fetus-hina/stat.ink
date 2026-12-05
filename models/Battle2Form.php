@@ -32,67 +32,67 @@ final class Battle2Form extends Model
     /**
      * @var int|string|null
      */
-    public $lobby_id;
+    public mixed $lobby_id = null;
     /**
      * @var int|string|null
      */
-    public $mode_id;
+    public mixed $mode_id = null;
     /**
      * @var int|string|null
      */
-    public $rule_id;
+    public mixed $rule_id = null;
     /**
      * @var int|string|null
      */
-    public $map_id;
+    public mixed $map_id = null;
     /**
      * @var int|string|null
      */
-    public $weapon_id;
+    public mixed $weapon_id = null;
     /**
      * @var string|null
      */
-    public $result;
+    public mixed $result = null;
     /**
      * @var int|string|null
      */
-    public $kill;
+    public mixed $kill = null;
     /**
      * @var int|string|null
      */
-    public $death;
+    public mixed $death = null;
     /**
      * @var int|string|null
      */
-    public $kill_or_assist;
+    public mixed $kill_or_assist = null;
     /**
      * @var int|string|null
      */
-    public $special;
+    public mixed $special = null;
     /**
      * @var int|string|null
      */
-    public $rank_id;
+    public mixed $rank_id = null;
     /**
      * @var int|string|null
      */
-    public $rank_after_id;
+    public mixed $rank_after_id = null;
     /**
      * @var int|string|null
      */
-    public $my_point;
+    public mixed $my_point = null;
     /**
      * @var string|null
      */
-    public $link_url;
+    public mixed $link_url = null;
     /**
      * @var string|null
      */
-    public $note;
+    public mixed $note = null;
     /**
      * @var string|null
      */
-    public $private_note;
+    public mixed $private_note = null;
 
     /**
      * Whether the mode that was set is not one of the modes

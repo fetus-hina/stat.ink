@@ -19,11 +19,11 @@ final class Battle2DeleteForm extends Model
     /**
      * @var int|string|null
      */
-    public $battle;
+    public mixed $battle = null;
     /**
      * @var string|null
      */
-    public $agree;
+    public mixed $agree = null;
 
     #[Override]
     public function rules(): array

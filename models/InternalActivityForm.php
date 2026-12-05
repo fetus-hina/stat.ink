@@ -17,9 +17,9 @@ final class InternalActivityForm extends Model
     use ValidateDataTrait;
 
     /** @var string|array<mixed>|null */
-    public $screen_name;
+    public mixed $screen_name = null;
     /** @var string|array<mixed>|null */
-    public $only;
+    public mixed $only = null;
 
     #[Override]
     public function rules(): array

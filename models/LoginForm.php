@@ -21,15 +21,15 @@ final class LoginForm extends Model
     /**
      * @var string|null
      */
-    public $screen_name;
+    public mixed $screen_name = null;
     /**
      * @var string|null
      */
-    public $password;
+    public mixed $password = null;
     /**
      * @var bool|int|string|null
      */
-    public $remember_me;
+    public mixed $remember_me = null;
 
     private User|false|null $user = false;
 

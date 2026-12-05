@@ -16,14 +16,11 @@ use yii\web\ServerErrorHttpException;
 
 final class Salmon2DeleteForm extends Model
 {
-    /**
-     * @var Salmon2|null
-     */
-    public $model;
+    public ?Salmon2 $model = null;
     /**
      * @var string|null
      */
-    public $agree;
+    public mixed $agree = null;
 
     #[Override]
     public function rules(): array

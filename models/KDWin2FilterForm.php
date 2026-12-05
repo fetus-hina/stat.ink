@@ -15,13 +15,13 @@ use yii\base\Model;
 final class KDWin2FilterForm extends Model
 {
     /** @var string|array<mixed>|null */
-    public $map;
+    public mixed $map = null;
     /** @var string|array<mixed>|null */
-    public $weapon;
+    public mixed $weapon = null;
     /** @var string|array<mixed>|null */
-    public $rank;
+    public mixed $rank = null;
     /** @var string|array<mixed>|null */
-    public $version;
+    public mixed $version = null;
 
     #[Override]
     public function formName(): string

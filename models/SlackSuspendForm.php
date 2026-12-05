@@ -19,11 +19,11 @@ final class SlackSuspendForm extends Model
     /**
      * @var int|string|null
      */
-    public $id;
+    public mixed $id = null;
     /**
      * @var string|null
      */
-    public $suspend;
+    public mixed $suspend = null;
 
     #[Override]
     public function rules(): array
