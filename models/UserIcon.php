@@ -21,7 +21,6 @@ use yii\helpers\FileHelper;
 use yii\helpers\Url;
 
 use function dirname;
-use function file_exists;
 use function imagealphablending;
 use function imagecopyresampled;
 use function imagecreatefromstring;
@@ -88,6 +87,7 @@ final class UserIcon extends ActiveRecord
 
     protected static function resizeImage(string $binary): GdImage
     {
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
         if (!$in = @imagecreatefromstring($binary)) {
             throw new Exception();
         }
@@ -193,9 +193,8 @@ final class UserIcon extends ActiveRecord
             case 'delete':
                 if ($this->filename) {
                     $realPath = Yii::getAlias('@app/web/profile-images') . '/' . $this->filename;
-                    if (file_exists($realPath)) {
-                        @unlink($realPath);
-                    }
+                    // phpcs:ignore Generic.PHP.NoSilencedErrors -- another request may remove the file first, which is fine
+                    @unlink($realPath);
                 }
                 break;
         }

@@ -13,7 +13,6 @@ use Exception;
 use Yii;
 
 use function escapeshellarg;
-use function exec;
 use function file_exists;
 use function file_put_contents;
 use function gmdate;
@@ -40,10 +39,10 @@ final class Differ
             escapeshellarg($fBefore->get()),
             escapeshellarg($fAfter->get()),
         );
-        $status = $lines = null;
-        @exec($cmdline, $lines, $status);
-        if ($status != 1) {
-            if ($status == 0) {
+        $result = ShellCommand::run($cmdline);
+        $lines = $result->lines;
+        if ($result->status !== 1) {
+            if ($result->status === 0) {
                 return null;
             }
             throw new Exception('Could not create diff');
@@ -80,7 +79,9 @@ final class Differ
         $ret = new Resource(
             $path,
             static function ($path): void {
-                @unlink($path);
+                if (file_exists($path)) {
+                    unlink($path);
+                }
             },
         );
         if (file_put_contents($path, $data) === false) {

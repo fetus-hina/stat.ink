@@ -74,7 +74,9 @@ use function floor;
 use function hash_hmac;
 use function in_array;
 use function is_array;
+use function is_file;
 use function is_int;
+use function is_readable;
 use function is_string;
 use function rtrim;
 use function strtolower;
@@ -836,9 +838,13 @@ final class PostBattleForm extends Model
         }
 
         $value = $this->$attribute;
-        $binary = $value instanceof UploadedFile
-            ? (string)@file_get_contents($value->tempName)
-            : (is_string($value) ? $value : false);
+        $binary = match (true) {
+            $value instanceof UploadedFile => is_file($value->tempName) && is_readable($value->tempName)
+                ? file_get_contents($value->tempName)
+                : false,
+            is_string($value) => $value,
+            default => false,
+        };
 
         if (
             !ImageConverter::convert(

@@ -63,6 +63,7 @@ final class BackupController extends Controller
             ['pipe', 'w'],
         ];
         $pipes = [];
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- proc_open() warns when it cannot start the process; the result tells it
         $proc = @proc_open(
             $execinfo['cmdline'],
             $descriptorspec,
@@ -118,7 +119,9 @@ final class BackupController extends Controller
             $targets = array_reverse(array_slice($files, static::KEEP_ENTRIES));
             foreach ($targets as $path) {
                 $this->stderr("DELETE {$path}\n");
-                @unlink($path);
+                if (file_exists($path)) {
+                    unlink($path);
+                }
             }
         }
 

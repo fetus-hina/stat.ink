@@ -79,7 +79,7 @@ final class CompressBehavior extends Behavior
 
     protected function compressGzip(string $plain): ?string
     {
-        $compressed = @gzencode($plain, 9, FORCE_GZIP);
+        $compressed = gzencode($plain, 9, FORCE_GZIP);
         if ($compressed === false) {
             return null;
         }
@@ -92,6 +92,7 @@ final class CompressBehavior extends Behavior
         if ($compressed === false) {
             return null;
         }
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a broken gzip body warns; the result tells it
         $decoded = @gzdecode($compressed);
         if ($decoded === false) {
             return null;

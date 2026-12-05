@@ -17,7 +17,6 @@ use Yii;
 use function chmod;
 use function dirname;
 use function escapeshellarg;
-use function exec;
 use function file_exists;
 use function filesize;
 use function imagealphablending;
@@ -32,6 +31,7 @@ use function imagesy;
 use function in_array;
 use function is_array;
 use function is_executable;
+use function is_file;
 use function max;
 use function min;
 use function mkdir;
@@ -73,17 +73,22 @@ final class ImageConverter
         }
         $leptonMode = Yii::$app->params['lepton']['mode'] ?? 'none';
         if (!self::copyJpeg($tmpName->get(), $outPathJpeg)) {
-            @unlink($outPathJpeg);
+            if (file_exists($outPathJpeg)) {
+                unlink($outPathJpeg);
+            }
             return false;
         }
         if ($leptonMode === 'both' || $leptonMode === 'only') {
             if (self::copyLepton($outPathJpeg)) {
                 if ($leptonMode === 'only') {
-                    @unlink($outPathJpeg);
+                    if (file_exists($outPathJpeg)) {
+                        unlink($outPathJpeg);
+                    }
                 }
             }
         }
         if ($outPathArchivePng !== null) {
+            // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
             $in = @imagecreatefromstring($binary);
             if ($in) {
                 self::mkdir(dirname($outPathArchivePng));
@@ -100,6 +105,7 @@ final class ImageConverter
     protected static function convertImpl(string $binary, array $blackoutPosList): Resource|false
     {
         try {
+            // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
             $in = @imagecreatefromstring($binary);
             if (!$in) {
                 throw new Exception();
@@ -191,11 +197,10 @@ final class ImageConverter
             ),
         ];
         foreach ($cmdlines as $cmdline) {
-            $lines = [];
-            $status = -1;
-            @exec($cmdline, $lines, $status);
-            if ($status != 0) {
-                @unlink($outPath);
+            if (!ShellCommand::run($cmdline)->isSuccessful()) {
+                if (file_exists($outPath)) {
+                    unlink($outPath);
+                }
                 return false;
             }
         }
@@ -217,13 +222,13 @@ final class ImageConverter
             escapeshellarg($jpegPath),
             escapeshellarg($leptonPath),
         );
-        $lines = [];
-        $status = -1;
-        @exec($cmdline, $lines, $status);
-        if ($status != 0 || @filesize($leptonPath) < 100) {
-            @unlink($leptonPath);
+        if (!ShellCommand::run($cmdline)->isSuccessful() || !is_file($leptonPath) || filesize($leptonPath) < 100) {
+            if (file_exists($leptonPath)) {
+                unlink($leptonPath);
+            }
             return false;
         }
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- chmod() warns when it cannot change the mode, which is not worth failing for
         @chmod($leptonPath, 0644);
         return true;
     }

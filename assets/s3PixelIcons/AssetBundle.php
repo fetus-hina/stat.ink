@@ -112,6 +112,7 @@ abstract class AssetBundle extends BaseAssetBundle
         Yii::beginProfile("symlink({$from}, {$to})", __METHOD__);
         try {
             $cwd = TypeHelper::string(getcwd());
+            // phpcs:ignore Generic.PHP.NoSilencedErrors -- a directory that cannot be entered warns; the result tells it
             if (!@chdir($directory)) {
                 throw new ServerErrorHttpException(
                     "Could not chdir to {$directory}",
@@ -134,6 +135,7 @@ abstract class AssetBundle extends BaseAssetBundle
                     throw $e;
                 }
             } finally {
+                // phpcs:ignore Generic.PHP.NoSilencedErrors -- the previous directory may be gone; nothing can be done
                 @chdir($cwd);
             }
         } finally {

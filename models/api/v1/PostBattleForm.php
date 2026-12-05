@@ -474,6 +474,7 @@ final class PostBattleForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
         if ($binary === false || !@imagecreatefromstring($binary)) {
             $this->addError($attribute, 'Could not decode binary that contained an image data.');
             return;

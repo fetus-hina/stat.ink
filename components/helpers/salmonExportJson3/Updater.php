@@ -74,6 +74,7 @@ trait Updater
         if ($updated) {
             FileHelper::createDirectory(dirname($jsonPath));
 
+            // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
             if (!$fh = @fopen($jsonPath, 'cb')) {
                 throw new RuntimeException('Failed to open json file');
             }

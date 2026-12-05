@@ -75,6 +75,7 @@ final class Request extends Base
         $contentEncoding = $this->headers->get('Content-Encoding', 'identity');
         switch ($contentEncoding) {
             case 'gzip':
+                // phpcs:ignore Generic.PHP.NoSilencedErrors -- a broken gzip body warns; the result tells it
                 $rawBody = @gzdecode($rawBody);
                 if ($rawBody !== false) {
                     return $rawBody;

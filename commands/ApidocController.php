@@ -15,14 +15,13 @@ use Exception;
 use Override;
 use RuntimeException;
 use Yii;
-use app\components\helpers\TypeHelper;
+use app\components\helpers\ShellCommand;
 use app\components\openapi\doc\V1 as V1Generator;
 use app\components\openapi\doc\V2 as V2Generator;
 use app\models\Country;
 use app\models\Timezone;
 use app\models\TimezoneGroup;
 use yii\console\Controller;
-use yii\console\ExitCode;
 use yii\helpers\ArrayHelper;
 use yii\helpers\FileHelper;
 use yii\helpers\Html;
@@ -31,13 +30,10 @@ use yii\helpers\Json;
 use function array_filter;
 use function array_first;
 use function array_map;
-use function chdir;
 use function count;
 use function dirname;
 use function escapeshellarg;
-use function exec;
 use function file_put_contents;
-use function getcwd;
 use function implode;
 use function is_array;
 use function is_string;
@@ -113,6 +109,7 @@ final class ApidocController extends Controller
         ]);
         FileHelper::createDirectory(dirname($jsonPath));
         $json = $generator->render();
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be written warns; the result tells it
         if (@file_put_contents($jsonPath, $json) === false) {
             $this->stderr(__METHOD__ . "(): {$langCode}: Failed to create a json file!\n");
             return false;
@@ -124,11 +121,11 @@ final class ApidocController extends Controller
         //     escapeshellarg('speccy'),
         //     escapeshellarg($jsonPath),
         // ]);
-        // @exec($cmdline, $lines, $status);
-        // if ($status !== 0) {
-        //     $this->stderr(__METHOD__ . "(): {$langCode}: Lint failed (status={$status}).\n");
+        // $result = ShellCommand::run($cmdline);
+        // if (!$result->isSuccessful()) {
+        //     $this->stderr(__METHOD__ . "(): {$langCode}: Lint failed (status={$result->status}).\n");
         //     $this->stderr("json: {$jsonPath}\n");
-        //     $this->stderr(implode("\n", $lines) . "\n");
+        //     $this->stderr(implode("\n", $result->lines) . "\n");
         //     return false;
         // }
 
@@ -143,11 +140,11 @@ final class ApidocController extends Controller
             escapeshellarg(Yii::t('app-apidoc2', 'stat.ink API for Splatoon 2')),
             escapeshellarg($jsonPath),
         ]);
-        @exec($cmdline, $lines, $status);
-        if ($status !== 0) {
-            $this->stderr(__METHOD__ . "(): {$langCode}: Create failed (status={$status}).\n");
+        $result = ShellCommand::run($cmdline);
+        if (!$result->isSuccessful()) {
+            $this->stderr(__METHOD__ . "(): {$langCode}: Create failed (status={$result->status}).\n");
             $this->stderr("json: {$jsonPath}\n");
-            $this->stderr(implode("\n", $lines) . "\n");
+            $this->stderr(implode("\n", $result->lines) . "\n");
             return false;
         }
         $this->stderr(__METHOD__ . "(): OK\n");
@@ -172,6 +169,7 @@ final class ApidocController extends Controller
         ]);
         FileHelper::createDirectory(dirname($jsonPath));
         $json = $generator->render();
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be written warns; the result tells it
         if (@file_put_contents($jsonPath, $json) === false) {
             $this->stderr(__METHOD__ . "(): {$langCode}: Failed to create a json file!\n");
             return false;
@@ -183,11 +181,11 @@ final class ApidocController extends Controller
         //     escapeshellarg('speccy'),
         //     escapeshellarg($jsonPath),
         // ]);
-        // @exec($cmdline, $lines, $status);
-        // if ($status !== 0) {
-        //     $this->stderr(__METHOD__ . "(): {$langCode}: Lint failed (status={$status}).\n");
+        // $result = ShellCommand::run($cmdline);
+        // if (!$result->isSuccessful()) {
+        //     $this->stderr(__METHOD__ . "(): {$langCode}: Lint failed (status={$result->status}).\n");
         //     $this->stderr("json: {$jsonPath}\n");
-        //     $this->stderr(implode("\n", $lines) . "\n");
+        //     $this->stderr(implode("\n", $result->lines) . "\n");
         //     return false;
         // }
 
@@ -203,11 +201,11 @@ final class ApidocController extends Controller
             escapeshellarg(Yii::t('app-apidoc1', 'stat.ink API for Splatoon 1')),
             escapeshellarg($jsonPath),
         ]);
-        @exec($cmdline, $lines, $status);
-        if ($status !== 0) {
-            $this->stderr(__METHOD__ . "(): {$langCode}: Create failed (status={$status}).\n");
+        $result = ShellCommand::run($cmdline);
+        if (!$result->isSuccessful()) {
+            $this->stderr(__METHOD__ . "(): {$langCode}: Create failed (status={$result->status}).\n");
             $this->stderr("json: {$jsonPath}\n");
-            $this->stderr(implode("\n", $lines) . "\n");
+            $this->stderr(implode("\n", $result->lines) . "\n");
             return false;
         }
         $this->stderr(__METHOD__ . "(): OK\n");
@@ -354,47 +352,41 @@ final class ApidocController extends Controller
 
     private function getFlagIconCssVersion(): string
     {
-        $cwd = TypeHelper::string(getcwd());
-        try {
-            chdir(dirname(__DIR__));
-            $cmdline = implode(' ', [
-                '/usr/bin/env',
-                escapeshellarg('php'),
-                escapeshellarg('composer.phar'),
-                escapeshellarg('show'),
-                '--locked',
-                '--format=' . escapeshellarg('json'),
-                escapeshellarg('lipis/flag-icons'),
-            ]);
+        $cmdline = implode(' ', [
+            '/usr/bin/env',
+            escapeshellarg('php'),
+            escapeshellarg('composer.phar'),
+            escapeshellarg('show'),
+            '--locked',
+            '--format=' . escapeshellarg('json'),
+            escapeshellarg('lipis/flag-icons'),
+        ]);
 
-            @exec($cmdline, $lines, $status);
-            if ($status !== ExitCode::OK) {
-                throw new Exception('Failed to execute composer to get flag-icons version');
-            }
-
-            $json = Json::decode(implode("\n", $lines));
-            if (!is_array($json)) {
-                throw new Exception('Failed to parse json that has flag-icons version');
-            }
-
-            $versions = ArrayHelper::getValue($json, 'versions');
-            if (!is_array($versions)) {
-                throw new Exception('Failed to get versions from json that has flag-icons version');
-            }
-            $versions = array_filter(
-                $versions,
-                static fn (mixed $v): bool => is_string($v) && preg_match('/^v\d+/', $v),
-            );
-            if (!$versions) {
-                throw new Exception('No flag-icons versions found');
-            }
-            usort($versions, static fn (string $a, string $b): int => version_compare($b, $a));
-
-            // Composer reports the version with a "v" prefix (e.g., "v7.6.0"),
-            // but cdnjs publishes it without the prefix (e.g., "7.6.0").
-            return ltrim(array_first($versions), 'v');
-        } finally {
-            @chdir($cwd);
+        $result = ShellCommand::run($cmdline);
+        if (!$result->isSuccessful()) {
+            throw new Exception('Failed to execute composer to get flag-icons version');
         }
+
+        $json = Json::decode(implode("\n", $result->lines));
+        if (!is_array($json)) {
+            throw new Exception('Failed to parse json that has flag-icons version');
+        }
+
+        $versions = ArrayHelper::getValue($json, 'versions');
+        if (!is_array($versions)) {
+            throw new Exception('Failed to get versions from json that has flag-icons version');
+        }
+        $versions = array_filter(
+            $versions,
+            static fn (mixed $v): bool => is_string($v) && preg_match('/^v\d+/', $v),
+        );
+        if (!$versions) {
+            throw new Exception('No flag-icons versions found');
+        }
+        usort($versions, static fn (string $a, string $b): int => version_compare($b, $a));
+
+        // Composer reports the version with a "v" prefix (e.g., "v7.6.0"),
+        // but cdnjs publishes it without the prefix (e.g., "7.6.0").
+        return ltrim(array_first($versions), 'v');
     }
 }

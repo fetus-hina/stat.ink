@@ -13,6 +13,7 @@ use DirectoryIterator;
 use Override;
 use RuntimeException;
 use Yii;
+use app\components\helpers\ShellCommand;
 use app\components\helpers\TypeHelper;
 use yii\console\Controller;
 use yii\console\ExitCode;
@@ -23,14 +24,11 @@ use function array_map;
 use function array_merge;
 use function array_values;
 use function basename;
-use function chdir;
 use function escapeshellarg;
-use function exec;
 use function fclose;
 use function feof;
 use function fgets;
 use function fopen;
-use function getcwd;
 use function implode;
 use function in_array;
 use function natsort;
@@ -110,7 +108,7 @@ final class AuditController extends Controller
                 }
             }
         } finally {
-            @fclose($fh);
+            fclose($fh);
         }
 
         return $ok;
@@ -185,38 +183,16 @@ final class AuditController extends Controller
      */
     private function execCommand(array $command): string
     {
-        $pwd = TypeHelper::string(getcwd());
-        try {
-            chdir(TypeHelper::string(Yii::getAlias('@app')));
-
-            $output = [];
-            $status = ExitCode::OK;
-            TypeHelper::string(
-                exec(
-                    implode(
-                        ' ',
-                        array_map(
-                            escapeshellarg(...),
-                            $command,
-                        ),
-                    ),
-                    $output,
-                    $status,
-                ),
+        $result = ShellCommand::run(implode(' ', array_map(escapeshellarg(...), $command)));
+        if (!$result->isSuccessful()) {
+            throw new RuntimeException(
+                vsprintf('Command failed with status %d: %s', [
+                    $result->status,
+                    implode(' ', $command),
+                ]),
             );
-
-            if ($status !== ExitCode::OK) {
-                throw new RuntimeException(
-                    vsprintf('Command failed with status %d: %s', [
-                        $status,
-                        implode(' ', $command),
-                    ]),
-                );
-            }
-
-            return implode("\n", $output) . "\n";
-        } finally {
-            @chdir($pwd);
         }
+
+        return implode("\n", $result->lines) . "\n";
     }
 }

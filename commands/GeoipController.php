@@ -15,6 +15,8 @@ use RuntimeException;
 use Throwable;
 use Yii;
 use app\components\helpers\GeoipCipher;
+use app\components\helpers\Resource;
+use app\components\helpers\ShellCommand;
 use yii\console\Controller;
 use yii\helpers\FileHelper;
 use yii\httpclient\Client as HttpClient;
@@ -26,7 +28,6 @@ use function basename;
 use function bin2hex;
 use function dirname;
 use function escapeshellarg;
-use function exec;
 use function fclose;
 use function file_exists;
 use function file_get_contents;
@@ -41,6 +42,7 @@ use function ini_get;
 use function ini_parse_quantity;
 use function ini_set;
 use function is_file;
+use function is_readable;
 use function is_string;
 use function is_writable;
 use function preg_last_error_msg;
@@ -147,24 +149,24 @@ final class GeoipController extends Controller
             return 1;
         }
 
-        $archivePath = $outPath . '.archive.tmp';
-        $tmpPath = $outPath . '.tmp';
+        // The temporary files go however this ends; the one renamed into place is gone by then
+        $archiveFile = new Resource($outPath . '.archive.tmp', self::removeFile(...));
+        $tmpFile = new Resource($outPath . '.tmp', self::removeFile(...));
         try {
             fwrite(STDERR, "Creating the archive\n");
             $cmdline = vsprintf('/usr/bin/env %s -cJf %s --owner=0 --group=0 --numeric-owner -C %s %s', [
                 escapeshellarg('tar'),
-                escapeshellarg($archivePath),
+                escapeshellarg($archiveFile->get()),
                 escapeshellarg($baseDir),
                 implode(' ', array_map(escapeshellarg(...), self::ARCHIVE_FILES)),
             ]);
-            @exec($cmdline, $line, $status);
-            if ($status !== 0) {
+            if (!ShellCommand::run($cmdline)->isSuccessful()) {
                 fwrite(STDERR, "Archive error. cmdline={$cmdline}\n");
                 return 1;
             }
 
             fwrite(STDERR, "Encrypting the archive\n");
-            $archive = file_get_contents($archivePath);
+            $archive = file_get_contents($archiveFile->get());
             if ($archive === false) {
                 fwrite(STDERR, "Failed to read the archive.\n");
                 return 1;
@@ -176,7 +178,7 @@ final class GeoipController extends Controller
             // Make sure that it can be decrypted before replacing the committed file
             GeoipCipher::decrypt($encrypted, $secret, static::ARCHIVE_CONTEXT);
 
-            if (file_put_contents($tmpPath, $encrypted) !== strlen($encrypted) || !rename($tmpPath, $outPath)) {
+            if (file_put_contents($tmpFile->get(), $encrypted) !== strlen($encrypted) || !rename($tmpFile->get(), $outPath)) {
                 fwrite(STDERR, "Failed to write {$outPath}\n");
                 return 1;
             }
@@ -189,9 +191,6 @@ final class GeoipController extends Controller
         } catch (Throwable $e) {
             fprintf(STDERR, "Catch an Exception! (%s)\n", $e->getMessage());
             return 1;
-        } finally {
-            @unlink($archivePath);
-            @unlink($tmpPath);
         }
     }
 
@@ -228,10 +227,15 @@ final class GeoipController extends Controller
 
         // Extract into a sibling directory, and then move the files, so that the application does
         // not see partially written files
-        $workDir = vsprintf('%s.%s.tmp', [$baseDir, bin2hex(random_bytes(8))]);
+        $workDir = new Resource(
+            vsprintf('%s.%s.tmp', [$baseDir, bin2hex(random_bytes(8))]),
+            self::removeDirectory(...),
+        );
         try {
             fwrite(STDERR, "Decrypting {$encryptedPath}\n");
-            $encrypted = @file_get_contents($encryptedPath);
+            $encrypted = is_file($encryptedPath) && is_readable($encryptedPath)
+                ? file_get_contents($encryptedPath)
+                : false;
             if ($encrypted === false) {
                 fwrite(STDERR, "Failed to read {$encryptedPath}\n");
                 return 1;
@@ -240,12 +244,12 @@ final class GeoipController extends Controller
             $archive = GeoipCipher::decrypt($encrypted, $secret, static::ARCHIVE_CONTEXT);
             unset($encrypted);
 
-            if (!FileHelper::createDirectory($workDir, 0755, true)) {
+            if (!FileHelper::createDirectory($workDir->get(), 0755, true)) {
                 fwrite(STDERR, "Failed to create the directory.\n");
                 return 1;
             }
 
-            $archivePath = $workDir . '/archive.tar.xz';
+            $archivePath = $workDir->get() . '/archive.tar.xz';
             if (file_put_contents($archivePath, $archive) !== strlen($archive)) {
                 fwrite(STDERR, "Failed to write the archive.\n");
                 return 1;
@@ -255,11 +259,10 @@ final class GeoipController extends Controller
             $cmdline = vsprintf('/usr/bin/env %s -xJf %s --no-same-owner -C %s %s', [
                 escapeshellarg('tar'),
                 escapeshellarg($archivePath),
-                escapeshellarg($workDir),
+                escapeshellarg($workDir->get()),
                 implode(' ', array_map(escapeshellarg(...), self::ARCHIVE_FILES)),
             ]);
-            @exec($cmdline, $line, $status);
-            if ($status !== 0) {
+            if (!ShellCommand::run($cmdline)->isSuccessful()) {
                 fwrite(STDERR, "Extract error. cmdline={$cmdline}\n");
                 return 1;
             }
@@ -272,14 +275,14 @@ final class GeoipController extends Controller
             }
 
             foreach (self::ARCHIVE_FILES as $fileName) {
-                if (!is_file($workDir . '/' . $fileName)) {
+                if (!is_file($workDir->get() . '/' . $fileName)) {
                     fwrite(STDERR, "{$fileName} is not found in the archive.\n");
                     return 1;
                 }
             }
 
             foreach (self::ARCHIVE_FILES as $fileName) {
-                if (!rename($workDir . '/' . $fileName, $baseDir . '/' . $fileName)) {
+                if (!rename($workDir->get() . '/' . $fileName, $baseDir . '/' . $fileName)) {
                     fwrite(STDERR, "Failed to move {$fileName} into {$baseDir}\n");
                     return 1;
                 }
@@ -290,10 +293,6 @@ final class GeoipController extends Controller
         } catch (Throwable $e) {
             fprintf(STDERR, "Catch an Exception! (%s)\n", $e->getMessage());
             return 1;
-        } finally {
-            if (file_exists($workDir)) {
-                FileHelper::removeDirectory($workDir);
-            }
         }
     }
 
@@ -358,6 +357,7 @@ final class GeoipController extends Controller
                     basename($savePath),
                 ]);
 
+                // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be removed warns; the result tells it
                 if (!@unlink($savePath)) {
                     fwrite(STDERR, "Failed to remove the old file.\n");
                     return false;
@@ -376,7 +376,9 @@ final class GeoipController extends Controller
 
             if (!$this->downloadTo($url, $savePath)) {
                 fwrite(STDERR, "Could not download from {$maskedUrl}\n");
-                @unlink($savePath);
+                if (file_exists($savePath)) {
+                    unlink($savePath);
+                }
                 return false;
             }
 
@@ -419,8 +421,7 @@ final class GeoipController extends Controller
                 $files,
             )),
         ]);
-        @exec($cmdline, $line, $status);
-        if ($status !== 0) {
+        if (!ShellCommand::run($cmdline)->isSuccessful()) {
             fwrite(STDERR, "Extract error. cmdline={$cmdline}\n");
             return false;
         }
@@ -481,6 +482,20 @@ final class GeoipController extends Controller
             return false;
         } finally {
             fclose($fh);
+        }
+    }
+
+    private static function removeFile(string $path): void
+    {
+        if (file_exists($path)) {
+            unlink($path);
+        }
+    }
+
+    private static function removeDirectory(string $path): void
+    {
+        if (file_exists($path)) {
+            FileHelper::removeDirectory($path);
         }
     }
 }

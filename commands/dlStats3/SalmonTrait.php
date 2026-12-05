@@ -94,6 +94,7 @@ trait SalmonTrait
     private function createSalmonResultsCsv(DateTimeImmutable $date, string $outPath): bool
     {
         $header = false;
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- tmpfile() warns when it cannot create the file; the result tells it
         if (!$fh = @tmpfile()) {
             fwrite(STDERR, "tmpfile() failed\n");
 

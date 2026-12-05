@@ -71,16 +71,18 @@ final class UserAgentHelper
             ['pipe', 'w'],
         ];
         $pipes = null;
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- proc_open() warns when it cannot start the process; the result tells it
         $handle = @proc_open($cmdline, $descSpec, $pipes);
         if (!$handle) {
             return null;
         }
-        fwrite($pipes[0], $userAgent);
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a process that ends early breaks the pipe; its status tells it
+        @fwrite($pipes[0], $userAgent);
         fclose($pipes[0]);
 
-        $json = @stream_get_contents($pipes[1]);
+        $json = stream_get_contents($pipes[1]);
         fclose($pipes[1]);
-        $status = @proc_close($handle);
+        $status = proc_close($handle);
         if ($status != 0) {
             return null;
         }

@@ -15,6 +15,7 @@ use TypeError;
 use app\components\helpers\I18n;
 
 use function array_keys;
+use function file_exists;
 use function file_put_contents;
 use function sys_get_temp_dir;
 use function tempnam;
@@ -29,7 +30,9 @@ final class I18nTranslateTableTest extends Unit
     protected function _after(): void
     {
         if ($this->path !== null) {
-            @unlink($this->path);
+            if (file_exists($this->path)) {
+                unlink($this->path);
+            }
             $this->path = null;
         }
     }

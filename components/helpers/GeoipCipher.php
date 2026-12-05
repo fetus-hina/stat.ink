@@ -16,15 +16,18 @@ use RuntimeException;
 use function base64_decode;
 use function base64_encode;
 use function hash_hkdf;
+use function in_array;
 use function openssl_cipher_iv_length;
 use function openssl_cipher_key_length;
 use function openssl_decrypt;
 use function openssl_encrypt;
+use function openssl_get_cipher_methods;
 use function preg_match;
 use function random_bytes;
 use function rtrim;
 use function str_starts_with;
 use function strlen;
+use function strtolower;
 use function strtr;
 use function substr;
 use function vsprintf;
@@ -140,8 +143,13 @@ final class GeoipCipher
      */
     private static function assertCipherParameters(string $cipher): void
     {
-        $keyLength = @openssl_cipher_key_length($cipher);
-        $ivLength = @openssl_cipher_iv_length($cipher);
+        // openssl_cipher_*_length() warn about a cipher that OpenSSL does not support
+        if (!in_array(strtolower($cipher), openssl_get_cipher_methods(), true)) {
+            throw new LogicException("OpenSSL does not support {$cipher}");
+        }
+
+        $keyLength = openssl_cipher_key_length($cipher);
+        $ivLength = openssl_cipher_iv_length($cipher);
         if ($keyLength === false || $ivLength === false) {
             throw new LogicException("OpenSSL does not support {$cipher}");
         }

@@ -14,6 +14,7 @@ use LogicException;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\ShellCommand;
 use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\User;
@@ -28,7 +29,6 @@ use function count;
 use function date;
 use function dirname;
 use function escapeshellarg;
-use function exec;
 use function fclose;
 use function fgets;
 use function file_exists;
@@ -339,6 +339,7 @@ final class UserJsonController extends Controller
             }
         }
 
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
         if (!$fh = @fopen($path, 'cb')) {
             throw new Exception('Could not open file in "c" mode: ' . $path);
         }
@@ -362,6 +363,7 @@ final class UserJsonController extends Controller
         }
 
         // 書き換えを防ぐためにロックする
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
         if (!$fh = @fopen($mainPath, 'r+')) {
             throw new Exception('Could not open file in "r+" mode: ' . $mainPath);
         }
@@ -377,9 +379,10 @@ final class UserJsonController extends Controller
             escapeshellarg($mainPath),
             escapeshellarg($tmpPath),
         );
-        exec($cmdline, $lines, $status);
-        if ($status !== 0) {
-            @unlink($tmpPath);
+        if (!ShellCommand::run($cmdline)->isSuccessful()) {
+            if (file_exists($tmpPath)) {
+                unlink($tmpPath);
+            }
             flock($fh, LOCK_UN);
             fclose($fh);
             throw new Exception('Could not recompress file');

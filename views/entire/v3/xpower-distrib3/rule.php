@@ -68,7 +68,7 @@ $this->registerJs(vsprintf('$(%s).easyChartJs();', [
       __FILE__,
       __LINE__,
       Yii::$app->language,
-      @hash_file('sha256', __DIR__ . '/rule/abstract.php'),
+      hash_file('sha256', __DIR__ . '/rule/abstract.php'),
       $abstract?->attributes,
     ],
     fn (): string => $this->render('rule/abstract', ['model' => $abstract]),
@@ -80,7 +80,7 @@ $this->registerJs(vsprintf('$(%s).easyChartJs();', [
       __LINE__,
       $assetRevision,
       Yii::$app->language,
-      @hash_file('sha256', __DIR__ . '/rule/histogram.php'),
+      hash_file('sha256', __DIR__ . '/rule/histogram.php'),
       $histogramDataId,
     ],
     fn (): string => $this->render(

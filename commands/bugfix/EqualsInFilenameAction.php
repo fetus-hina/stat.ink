@@ -294,6 +294,7 @@ final class EqualsInFilenameAction extends Action
         // if the DB update fails afterwards.
         $movedOrder = [];
         foreach ($moves as $ext => $pair) {
+            // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be renamed warns; the result tells it
             if (!@rename($pair['old'], $pair['new'])) {
                 vfprintf(STDERR, "[Error] %s: failed to rename %s -> %s\n", [
                     $target['label'],
@@ -337,6 +338,7 @@ final class EqualsInFilenameAction extends Action
     {
         foreach (array_reverse($movedOrder) as $ext) {
             $pair = $moves[$ext];
+            // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be renamed warns; the result tells it
             if (!@rename($pair['new'], $pair['old'])) {
                 vfprintf(STDERR, "[Error] rollback failed: %s -> %s (manual cleanup needed)\n", [
                     $pair['new'],
