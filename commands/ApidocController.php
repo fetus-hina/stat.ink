@@ -109,6 +109,7 @@ final class ApidocController extends Controller
         ]);
         FileHelper::createDirectory(dirname($jsonPath));
         $json = $generator->render();
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be written warns; the result tells it
         if (@file_put_contents($jsonPath, $json) === false) {
             $this->stderr(__METHOD__ . "(): {$langCode}: Failed to create a json file!\n");
             return false;
@@ -168,6 +169,7 @@ final class ApidocController extends Controller
         ]);
         FileHelper::createDirectory(dirname($jsonPath));
         $json = $generator->render();
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be written warns; the result tells it
         if (@file_put_contents($jsonPath, $json) === false) {
             $this->stderr(__METHOD__ . "(): {$langCode}: Failed to create a json file!\n");
             return false;

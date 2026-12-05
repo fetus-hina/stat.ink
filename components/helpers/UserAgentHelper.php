@@ -71,6 +71,7 @@ final class UserAgentHelper
             ['pipe', 'w'],
         ];
         $pipes = null;
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- proc_open() warns when it cannot start the process; the result tells it
         $handle = @proc_open($cmdline, $descSpec, $pipes);
         if (!$handle) {
             return null;

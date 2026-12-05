@@ -63,6 +63,7 @@ final class BackupController extends Controller
             ['pipe', 'w'],
         ];
         $pipes = [];
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- proc_open() warns when it cannot start the process; the result tells it
         $proc = @proc_open(
             $execinfo['cmdline'],
             $descriptorspec,

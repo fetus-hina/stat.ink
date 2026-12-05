@@ -159,6 +159,7 @@ final class Splatoon2InkI18nController extends Controller
             return 0;
         }
 
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
         if (!$fh = @fopen($outPath, 'wb')) {
             fwrite(STDERR, "Couldn't open output file\n");
             return 1;

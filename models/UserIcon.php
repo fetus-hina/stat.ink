@@ -88,6 +88,7 @@ final class UserIcon extends ActiveRecord
 
     protected static function resizeImage(string $binary): GdImage
     {
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
         if (!$in = @imagecreatefromstring($binary)) {
             throw new Exception();
         }

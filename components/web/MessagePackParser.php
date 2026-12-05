@@ -34,6 +34,7 @@ final class MessagePackParser implements RequestParserInterface
 
         ini_set('msgpack.php_only', '0');
 
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a broken body warns; the result tells it
         $unpacked = @msgpack_unpack($rawBody);
         if ($unpacked === null && $rawBody !== chr(0xc0)) {
             throw new BadRequestHttpException('Invalid MsgPack data in request body');

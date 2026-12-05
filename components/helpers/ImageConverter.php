@@ -88,6 +88,7 @@ final class ImageConverter
             }
         }
         if ($outPathArchivePng !== null) {
+            // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
             $in = @imagecreatefromstring($binary);
             if ($in) {
                 self::mkdir(dirname($outPathArchivePng));
@@ -104,6 +105,7 @@ final class ImageConverter
     protected static function convertImpl(string $binary, array $blackoutPosList): Resource|false
     {
         try {
+            // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
             $in = @imagecreatefromstring($binary);
             if (!$in) {
                 throw new Exception();
@@ -226,6 +228,7 @@ final class ImageConverter
             }
             return false;
         }
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- chmod() warns when it cannot change the mode, which is not worth failing for
         @chmod($leptonPath, 0644);
         return true;
     }

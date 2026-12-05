@@ -339,6 +339,7 @@ final class UserJsonController extends Controller
             }
         }
 
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
         if (!$fh = @fopen($path, 'cb')) {
             throw new Exception('Could not open file in "c" mode: ' . $path);
         }
@@ -362,6 +363,7 @@ final class UserJsonController extends Controller
         }
 
         // 書き換えを防ぐためにロックする
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
         if (!$fh = @fopen($mainPath, 'r+')) {
             throw new Exception('Could not open file in "r+" mode: ' . $mainPath);
         }

@@ -357,6 +357,7 @@ final class GeoipController extends Controller
                     basename($savePath),
                 ]);
 
+                // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be removed warns; the result tells it
                 if (!@unlink($savePath)) {
                     fwrite(STDERR, "Failed to remove the old file.\n");
                     return false;

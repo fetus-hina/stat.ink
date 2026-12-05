@@ -260,7 +260,7 @@ final class User extends \yii\web\User
                 return null;
             }
 
-            $decoded = @openssl_decrypt(
+            $decoded = openssl_decrypt(
                 $value,
                 static::CRYPT_METHOD,
                 $this->generateIdentityEncodeKey($keySaltBinary),

@@ -32,6 +32,7 @@ final class RerecognizeController extends Controller
 
     public function actionUpdate(string $filename): ?int
     {
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
         if (!$fh = @fopen($filename, 'rt')) {
             fwrite(STDERR, "Could not open $filename\n");
             return 1;

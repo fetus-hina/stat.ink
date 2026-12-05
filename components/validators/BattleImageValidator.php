@@ -91,11 +91,13 @@ final class BattleImageValidator extends Validator
 
         // Read the size from the header before decoding: a small file can hold an image so large that
         // decoding it exhausts the memory. A format whose size is unknown here is left to the checks below.
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
         $size = @getimagesizefromstring($value);
         if ($size !== false && ($size[0] > 3840 || $size[1] > 2160)) {
             return false;
         }
 
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
         if (!$gd = @imagecreatefromstring($value)) {
             return false;
         }
