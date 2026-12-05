@@ -11,7 +11,7 @@ namespace app\models\battle3FilterForm;
 
 use Yii;
 use app\components\helpers\TypeHelper;
-use app\models\Battle3FilterForm;
+use app\enums\BattleResultFilter3;
 use app\models\Lobby3;
 use app\models\Map3;
 use app\models\Result3;
@@ -22,6 +22,7 @@ use app\models\battle3FilterForm\dropdownList\WeaponDropdownListTrait;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 
+use function array_filter;
 use function array_merge;
 use function count;
 use function sprintf;
@@ -125,14 +126,16 @@ trait DropdownListTrait
                 : strcmp($a, $b);
         });
 
-        $list[Yii::t('app-filter', 'Advanced Options')] = [
-            Battle3FilterForm::RESULT_NOT_WIN => Yii::t('app-filter', 'Not Winning'),
-            Battle3FilterForm::RESULT_WIN_OR_LOSE => Yii::t('app-filter', 'Victory or Defeat'),
-            Battle3FilterForm::RESULT_VIRTUAL_LOSE => Yii::t('app-filter', 'Consider to be Defeated'),
-            Battle3FilterForm::RESULT_NOT_DRAW => Yii::t('app-filter', 'Not Draws'),
-        ];
-
-        $list[Battle3FilterForm::RESULT_UNKNOWN] = Yii::t('app-filter', 'Unknown Result');
+        // "Unknown Result" follows the group of the other virtual results, outside of it
+        $list[Yii::t('app-filter', 'Advanced Options')] = ArrayHelper::map(
+            array_filter(
+                BattleResultFilter3::cases(),
+                static fn (BattleResultFilter3 $result): bool => $result !== BattleResultFilter3::Unknown,
+            ),
+            static fn (BattleResultFilter3 $result): string => $result->value,
+            static fn (BattleResultFilter3 $result): string => $result->label(),
+        );
+        $list[BattleResultFilter3::Unknown->value] = BattleResultFilter3::Unknown->label();
 
         return [
             $list,

@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\enums\BattleResultFilter3;
 use app\models\Map3;
 use app\models\User;
 use yii\helpers\Html;
@@ -39,7 +40,7 @@ echo Html::tag(
       'screen_name' => $user->screen_name,
       'f' => [
         'map' => $map->key,
-        'result' => '~win_lose',
+        'result' => BattleResultFilter3::WinOrLose->value,
       ],
     ],
   ),
