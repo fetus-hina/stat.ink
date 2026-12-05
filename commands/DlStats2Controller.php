@@ -141,7 +141,7 @@ final class DlStats2Controller extends Controller
                     (string)$p->special,
                     (string)$inked($p->point),
                     $p->rank ? $p->rank->key : '',
-                    (string)(((int)$p->star_rank * 99) + $p->level),
+                    $p->level === null ? '' : (string)(((int)$p->star_rank * 99) + $p->level),
                 ];
             };
 
