@@ -81,7 +81,7 @@ $label = static fn (string $text): string => Html::tag(
   <div class="col-xs-4 col-md-2 mb-3">
     <?= $label(Yii::t('app-results', 'Kill Ratio')) . "\n" ?>
     <div class="user-number"><?php
-      if ($summary->death->total == 0) {
+      if (($summary->death->total ?? 0) === 0) {
         if ($summary->kill->total > 0) {
           echo $f->asDecimal(99.99, 2);
         } else {

@@ -396,8 +396,8 @@ final class Weapons2Action extends BaseAction
                     avg_death: $avgDeath,
                     sum_death: self::toInt($model['sum_death']),
                     death_per_min: self::toFloat($model['death_per_min']),
-                    kill_ratio: $avgDeath == 0
-                        ? ($avgKill == 0 ? null : 99.99)
+                    kill_ratio: $avgDeath === 0.0
+                        ? ($avgKill === 0.0 ? null : 99.99)
                         : $avgKill / $avgDeath,
                     wp: self::toFloat($model['wp']),
                     win_count: self::toInt($model['win_count']),

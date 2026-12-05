@@ -96,7 +96,7 @@ final class SecretController extends Controller
     public function actionDb(string $host = 'localhost', ?string $password = null): void
     {
         $this->stdout('Creating "config/db.php"... ', Console::FG_YELLOW);
-        if ($password == '') {
+        if (($password ?? '') === '') {
             $passwordBits = 128;
             $length = max(1, (int)ceil($passwordBits / 8));
             $binary = random_bytes($length); // PHP 7 native random_bytes() or compat-lib's one

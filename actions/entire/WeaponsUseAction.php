@@ -289,7 +289,7 @@ final class WeaponsUseAction extends Action
         })($weapon);
 
         $ruleName = (static function ($key): string {
-            if ($key == '') {
+            if (($key ?? '') === '') {
                 return '';
             }
             if (str_starts_with($key, '@')) {

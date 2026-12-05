@@ -135,8 +135,8 @@ $fmt = Yii::$app->formatter;
     </div>
     <div class="user-number">
 <?php if ($summary->kd_present > 0) { ?>
-<?php if ($summary->total_death == 0) { ?>
-<?php if ($summary->total_kill == 0) { ?>
+<?php if (($summary->total_death ?? 0) === 0) { ?>
+<?php if (($summary->total_kill ?? 0) === 0) { ?>
       <?= Html::encode(Yii::t('app', 'N/A')) . "\n" ?>
 <?php } else { ?>
       <?= Html::tag(
