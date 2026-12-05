@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\SalmonUserInfo;
 use app\components\widgets\SnsWidget;
@@ -36,7 +37,7 @@ $this->registerMetaTag(['name' => 'twitter:card', 'content' => 'photo']);
 $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:url', 'content' => $canonicalUrl]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
     $this->registerMetaTag([
         'name' => 'twitter:creator',
         'content' => sprintf('@%s', $user->twitter),

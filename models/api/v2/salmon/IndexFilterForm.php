@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models\api\v2\salmon;
 
 use Override;
+use app\components\helpers\TypeHelper;
 use app\models\Salmon2;
 use app\models\SalmonMap2;
 use app\models\User;
@@ -138,7 +139,7 @@ final class IndexFilterForm extends Model
     // decorateQueryByBlabla
     protected function decorateQueryByUser(ActiveQuery $query): void
     {
-        if ($this->screen_name == '') {
+        if (TypeHelper::isBlank($this->screen_name)) {
             return;
         }
 
@@ -152,7 +153,7 @@ final class IndexFilterForm extends Model
 
     protected function decorateQueryByOnly(ActiveQuery $query): void
     {
-        if ($this->only == '') {
+        if (TypeHelper::isBlank($this->only)) {
             return;
         }
 
@@ -166,7 +167,7 @@ final class IndexFilterForm extends Model
 
     protected function decorateQueryByStage(ActiveQuery $query): void
     {
-        if ($this->stage == '') {
+        if (TypeHelper::isBlank($this->stage)) {
             return;
         }
 

@@ -116,11 +116,11 @@ final class KDWinAction extends BaseAction
             ->groupBy(["{{{$t}}}.[[kill]]", "{{{$t}}}.[[death]]"]);
 
         if (!$filter->hasErrors()) {
-            if ($filter->map != '') {
+            if (!TypeHelper::isBlank($filter->map)) {
                 $query->innerJoin('map', "{{{$t}}}.[[map_id]] = {{map}}.[[id]]")
                     ->andWhere(['{{map}}.[[key]]' => $filter->map]);
             }
-            if ($filter->weapon != '') {
+            if (!TypeHelper::isBlank($filter->weapon)) {
                 $query->innerJoin('weapon', "{{{$t}}}.[[weapon_id]] = {{weapon}}.[[id]]");
                 switch (substr($filter->weapon, 0, 1)) {
                     default:

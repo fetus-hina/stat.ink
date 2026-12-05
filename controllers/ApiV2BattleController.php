@@ -125,7 +125,7 @@ final class ApiV2BattleController extends Controller
             return $model->getErrors();
         }
         return $this->createList(
-            $model->screen_name != ''
+            !TypeHelper::isBlank($model->screen_name)
                 ? User::findOne(['screen_name' => $model->screen_name])
                 : null,
             $model,
@@ -243,13 +243,13 @@ final class ApiV2BattleController extends Controller
         if ($user) {
             $query->andWhere(['{{battle2}}.[[user_id]]' => $user->id]);
         }
-        if ($model->newer_than != '') {
+        if (!TypeHelper::isBlank($model->newer_than)) {
             $query->andWhere(['>', '{{battle2}}.[[id]]', (int)$model->newer_than]);
         }
-        if ($model->older_than != '') {
+        if (!TypeHelper::isBlank($model->older_than)) {
             $query->andWhere(['<', '{{battle2}}.[[id]]', (int)$model->older_than]);
         }
-        if ($model->order != '') {
+        if (!TypeHelper::isBlank($model->order)) {
             switch ($model->order) {
                 case 'asc':
                 case 'desc':
@@ -266,7 +266,7 @@ final class ApiV2BattleController extends Controller
                     break;
             }
         }
-        if ($model->count != '') {
+        if (!TypeHelper::isBlank($model->count)) {
             $query->limit((int)$model->count);
         }
         $res = Yii::$app->response;

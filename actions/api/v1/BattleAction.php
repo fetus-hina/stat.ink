@@ -136,10 +136,10 @@ final class BattleAction extends BaseAction
             ]);
         }
 
-        if ($model->id != '') {
+        if (!TypeHelper::isBlank($model->id)) {
             $query->andWhere(['{{battle}}.[[id]]' => $model->id]);
         }
-        if ($model->screen_name != '') {
+        if (!TypeHelper::isBlank($model->screen_name)) {
             $query->andWhere(['{{user}}.[[screen_name]]' => $model->screen_name]);
         }
         if ($model->newer_than > 0) {
@@ -150,7 +150,7 @@ final class BattleAction extends BaseAction
         }
 
         $list = $query->all();
-        if ($model->id != '') {
+        if (!TypeHelper::isBlank($model->id)) {
             return $list ? $this->runGetImpl(array_shift($list)) : null;
         }
 
@@ -172,7 +172,7 @@ final class BattleAction extends BaseAction
         $params = $request->getBodyParams();
         $form->load(is_array($params) ? $params : [], '');
         foreach (['image_judge', 'image_result', 'image_gear'] as $key) {
-            if ($form->$key == '') {
+            if (TypeHelper::isBlank($form->$key)) {
                 $form->$key = UploadedFile::getInstanceByName($key);
             }
         }
@@ -210,7 +210,7 @@ final class BattleAction extends BaseAction
                 $players[] = $player;
             }
             $agent = null;
-            if ($form->agent != '' || $form->agent_version != '') {
+            if (!TypeHelper::isBlank($form->agent) || !TypeHelper::isBlank($form->agent_version)) {
                 $agent = new Agent();
                 $agent->name = TypeHelper::stringOrNull($form->agent) ?? '';
                 $agent->version = TypeHelper::stringOrNull($form->agent_version) ?? '';
@@ -284,7 +284,7 @@ final class BattleAction extends BaseAction
                 'system' => [ Yii::t('app-api', 'Please send meaningful data.') ],
             ], 400);
         }
-        if ($form->agent != '' || $form->agent_version != '') {
+        if (!TypeHelper::isBlank($form->agent) || !TypeHelper::isBlank($form->agent_version)) {
             $agent = Agent::findOne([
                 'name' => TypeHelper::stringOrNull($form->agent) ?? '',
                 'version' => TypeHelper::stringOrNull($form->agent_version) ?? '',
@@ -400,7 +400,7 @@ final class BattleAction extends BaseAction
                 && $form->rank_in_team <= 4)
                     && ($form->result === 'win'
                     || $form->result === 'lose')
-                    && ($form->lobby != '')
+                    && (!TypeHelper::isBlank($form->lobby))
             ) {
                 $blackoutList = Blackout::getBlackoutTargetList(
                     $form->lobby,

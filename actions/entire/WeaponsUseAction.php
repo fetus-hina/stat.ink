@@ -341,7 +341,7 @@ final class WeaponsUseAction extends Action
             $when = [];
             $whenRule = [];
             $weapon = $form->{"weapon{$i}"};
-            if ($weapon == '') {
+            if (TypeHelper::isBlank($weapon)) {
                 continue;
             }
             switch (substr($weapon, 0, 1)) {
@@ -367,7 +367,7 @@ final class WeaponsUseAction extends Action
             }
 
             $rule = $form->{"rule{$i}"};
-            if ($rule != '') {
+            if (!TypeHelper::isBlank($rule)) {
                 if (substr($rule, 0, 1) === '@') {
                     $when[] = '{{game_mode}}.[[key]] = ' . $db->quoteValue(substr($rule, 1));
                     $whenRule[] = '{{game_mode}}.[[key]] = ' . $db->quoteValue(substr($rule, 1));

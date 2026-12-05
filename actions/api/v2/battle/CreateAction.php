@@ -48,7 +48,7 @@ final class CreateAction extends BaseAction
         $params = $request->getBodyParams();
         $form->load(is_array($params) ? $params : [], '');
         foreach (['image_judge', 'image_result', 'image_gear'] as $key) {
-            if ($form->$key == '') {
+            if (TypeHelper::isBlank($form->$key)) {
                 $form->$key = UploadedFile::getInstanceByName($key);
             }
         }

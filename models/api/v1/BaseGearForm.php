@@ -119,7 +119,7 @@ abstract class BaseGearForm extends Model
     public function getGearModel(): ?Gear
     {
         if ($this->gearModel === false) {
-            $this->gearModel = $this->gear == ''
+            $this->gearModel = TypeHelper::isBlank($this->gear)
                 ? null
                 : Gear::findOne(['key' => TypeHelper::stringOrEmpty($this->gear)]);
         }

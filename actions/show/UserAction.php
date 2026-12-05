@@ -11,6 +11,7 @@ namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\BattleFilterForm;
 use app\models\User;
@@ -37,7 +38,7 @@ final class UserAction extends BaseAction
         }
 
         // リスト表示モード切替
-        if ($request->get('v') != '') {
+        if (!TypeHelper::isBlank($request->get('v'))) {
             $view = $request->get('v');
             if ($view === 'simple' || $view === 'standard') {
                 Yii::$app->response->cookies->add(

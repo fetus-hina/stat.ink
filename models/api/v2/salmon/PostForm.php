@@ -248,7 +248,7 @@ final class PostForm extends Model
             return;
         }
 
-        if ($this->$attribute === null || $this->$attribute == '') {
+        if ($this->$attribute === null || TypeHelper::isBlank($this->$attribute)) {
             $this->$attribute = null;
             return;
         }
@@ -262,7 +262,7 @@ final class PostForm extends Model
             return;
         }
 
-        if ($this->$attribute === null || $this->$attribute == '') {
+        if ($this->$attribute === null || TypeHelper::isBlank($this->$attribute)) {
             $this->$attribute = null;
             return;
         }
@@ -406,22 +406,22 @@ final class PostForm extends Model
                     TypeHelper::stringOrNull($this->title_after),
                 ),
                 'title_after_exp' => $this->title_exp_after,
-                'danger_rate' => $this->danger_rate == ''
+                'danger_rate' => TypeHelper::isBlank($this->danger_rate)
                     ? null
                     : sprintf('%.1f', (float)TypeHelper::stringOrEmpty($this->danger_rate)),
-                'shift_period' => $this->shift_start_at == ''
+                'shift_period' => TypeHelper::isBlank($this->shift_start_at)
                     ? null
                     : BattleHelper::calcPeriod2((int)TypeHelper::stringOrEmpty($this->shift_start_at)),
-                'start_at' => $this->start_at == ''
+                'start_at' => TypeHelper::isBlank($this->start_at)
                     ? null
                     : gmdate(DateTime::ATOM, (int)TypeHelper::stringOrEmpty($this->start_at)),
-                'end_at' => $this->end_at == ''
+                'end_at' => TypeHelper::isBlank($this->end_at)
                     ? null
                     : gmdate(DateTime::ATOM, (int)TypeHelper::stringOrEmpty($this->end_at)),
                 'note' => $this->note,
                 'private_note' => $this->private_note,
                 'link_url' => $this->link_url,
-                'is_automated' => $this->automated == ''
+                'is_automated' => TypeHelper::isBlank($this->automated)
                     ? ($agent ? $agent->getIsAutomatedByDefault() : null)
                     : ($this->automated === 'yes'),
                 'agent_id' => $agent->id ?? null,
@@ -587,7 +587,7 @@ final class PostForm extends Model
 
     private function getAgent(): ?Agent
     {
-        if ($this->agent == '' || $this->agent_version == '') {
+        if (TypeHelper::isBlank($this->agent) || TypeHelper::isBlank($this->agent_version)) {
             return null;
         }
 

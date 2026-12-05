@@ -12,6 +12,7 @@ namespace app\controllers;
 use Override;
 use Yii;
 use app\actions\salmon\FeedAction;
+use app\components\helpers\TypeHelper;
 use app\components\web\Controller;
 use app\models\Salmon2;
 use app\models\Salmon2DeleteForm;
@@ -96,7 +97,7 @@ final class SalmonController extends Controller
 
         // リスト表示モード切替
         $request = Yii::$app->getRequest();
-        if ($request->get('v') != '') {
+        if (!TypeHelper::isBlank($request->get('v'))) {
             $view = $request->get('v');
             if ($view === 'simple' || $view === 'standard') {
                 Yii::$app->response->cookies->add(

@@ -11,6 +11,7 @@ use app\assets\BattleListAsset;
 use app\assets\BattleListGroupHeaderAsset;
 use app\components\grid\KillRatioColumn;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Battle2FilterWidget;
@@ -54,7 +55,7 @@ $this->registerMetaTag([
   'name' => 'twitter:image',
   'content' => $user->iconUrl,
 ]);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => sprintf('@%s', $user->twitter)]);
 }
 ?>
@@ -961,7 +962,7 @@ if ($user->twitter != '') {
         'screen_name' => $user->screen_name,
         'connectivity' => true,
         'filter' => $filter,
-        'filterText' => $filter->filter != '',
+        'filterText' => !TypeHelper::isBlank($filter->filter),
         'withTeam' => true,
       ]) . "\n" ?>
       <?= UserMiniInfo2::widget(['user' => $user]) . "\n" ?>

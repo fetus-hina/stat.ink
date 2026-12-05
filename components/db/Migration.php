@@ -11,6 +11,7 @@ namespace app\components\db;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\InvalidArgumentException;
 use yii\db\ColumnSchemaBuilder;
 use yii\db\Migration as BaseMigration;
@@ -304,6 +305,6 @@ class Migration extends BaseMigration
             )),
         );
         $result = $db->createCommand($sql)->queryScalar();
-        return $result != '';
+        return !TypeHelper::isBlank($result);
     }
 }

@@ -173,7 +173,7 @@ class User extends ActiveRecord implements IdentityInterface
     {
         parent::init();
         $this->on(ActiveRecord::EVENT_BEFORE_VALIDATE, function ($event): void {
-            if ($this->api_key == '') {
+            if (TypeHelper::isBlank($this->api_key)) {
                 $this->api_key = self::generateNewApiKey();
             }
         });
@@ -756,7 +756,7 @@ class User extends ActiveRecord implements IdentityInterface
                         substr((string)$this->sw_friend_code, 8, 4),
                     ])
                     : null,
-                'twitter' => (string)$this->twitter != '' ? $this->twitter : null,
+                'twitter' => !TypeHelper::isBlank((string)$this->twitter) ? $this->twitter : null,
                 'ikanakama' => null,
                 'ikanakama2' => (string)$this->ikanakama2
                     ? sprintf('https://ikanakama.ink/users/%d', $this->ikanakama2)

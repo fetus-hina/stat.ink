@@ -12,6 +12,7 @@ namespace app\models;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\ExpressionInterface;
@@ -458,7 +459,7 @@ final class Slack extends ActiveRecord
      */
     protected function buildRealQuery(array $params): array
     {
-        if (!isset($params['username']) && $this->username != '') {
+        if (!isset($params['username']) && !TypeHelper::isBlank($this->username)) {
             $params['username'] = $this->username;
         }
 

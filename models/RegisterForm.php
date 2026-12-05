@@ -95,7 +95,7 @@ final class RegisterForm extends Model
         $screenName = TypeHelper::string($this->screen_name);
 
         $u = new User();
-        $u->name = $this->name == '' ? $screenName : TypeHelper::string($this->name);
+        $u->name = TypeHelper::isBlank($this->name) ? $screenName : TypeHelper::string($this->name);
         $u->screen_name = $screenName;
         $u->password = $this->scenario === self::SCENARIO_PASSKEY
             ? null

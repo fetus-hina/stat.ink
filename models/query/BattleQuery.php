@@ -271,10 +271,10 @@ final class BattleQuery extends ActiveQuery
 
     public function filterByIdRange(int|string|null $idFrom, int|string|null $idTo): self
     {
-        if ($idFrom != '' && $idFrom > 0) {
+        if (!TypeHelper::isBlank($idFrom) && $idFrom > 0) {
             $this->andWhere(['>=', '{{battle}}.[[id]]', (int)$idFrom]);
         }
-        if ($idTo != '' && $idTo > 0) {
+        if (!TypeHelper::isBlank($idTo) && $idTo > 0) {
             $this->andWhere(['<=', '{{battle}}.[[id]]', (int)$idTo]);
         }
         return $this;

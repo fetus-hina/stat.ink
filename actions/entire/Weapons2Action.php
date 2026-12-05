@@ -288,7 +288,7 @@ final class Weapons2Action extends BaseAction
             if ($form->hasErrors()) {
                 throw new Exception();
             }
-            if ($form->map != '') {
+            if (!TypeHelper::isBlank($form->map)) {
                 $query->innerJoinWith('map');
                 $query->andWhere([
                     '{{map2}}.[[key]]' => $form->map,
