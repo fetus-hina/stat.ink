@@ -18,7 +18,7 @@ final class EditIconForm extends Model
     use ValidateDataTrait;
 
     /** @var UploadedFile|null */
-    public $image;
+    public mixed $image = null;
 
     #[Override]
     public function rules(): array

@@ -17,7 +17,7 @@ final class InternalSalmonStats2Form extends Model
     use ValidateDataTrait;
 
     /** @var string|array<mixed>|null */
-    public $screen_name;
+    public mixed $screen_name = null;
 
     #[Override]
     public function rules(): array

@@ -24,19 +24,19 @@ final class PasswordForm extends Model
     /**
      * @var string|null
      */
-    public $screen_name;
+    public mixed $screen_name = null;
     /**
      * @var string|null
      */
-    public $password;
+    public mixed $password = null;
     /**
      * @var string|null
      */
-    public $new_password;
+    public mixed $new_password = null;
     /**
      * @var string|null
      */
-    public $new_password_repeat;
+    public mixed $new_password_repeat = null;
 
     #[Override]
     public function rules(): array

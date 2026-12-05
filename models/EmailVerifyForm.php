@@ -34,11 +34,10 @@ final class EmailVerifyForm extends Model
     public const int SESSION_MAX_ENTRIES = 10;
 
     /** @var string|array<mixed>|null */
-    public $email;
+    public mixed $email = null;
     /** @var string|array<mixed>|null */
-    public $verifyCode;
-    /** @var string|null */
-    public $validVerifyCode;
+    public mixed $verifyCode = null;
+    public ?string $validVerifyCode = null;
 
     #[Override]
     public function rules(): array

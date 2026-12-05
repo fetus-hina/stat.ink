@@ -25,31 +25,31 @@ final class BattleForm extends Model
     /**
      * @var int|string|null
      */
-    public $lobby_id;
+    public mixed $lobby_id = null;
     /**
      * @var int|string|null
      */
-    public $rule_id;
+    public mixed $rule_id = null;
     /**
      * @var int|string|null
      */
-    public $map_id;
+    public mixed $map_id = null;
     /**
      * @var int|string|null
      */
-    public $weapon_id;
+    public mixed $weapon_id = null;
     /**
      * @var string|null
      */
-    public $link_url;
+    public mixed $link_url = null;
     /**
      * @var string|null
      */
-    public $note;
+    public mixed $note = null;
     /**
      * @var string|null
      */
-    public $private_note;
+    public mixed $private_note = null;
 
     #[Override]
     public function rules(): array

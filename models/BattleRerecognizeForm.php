@@ -11,6 +11,7 @@ namespace app\models;
 
 use Override;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\IntegerRange;
 use yii\base\Model;
 
 use function array_find;
@@ -32,23 +33,23 @@ final class BattleRerecognizeForm extends Model
     /**
      * @var int|string|null
      */
-    public $id;
+    public mixed $id = null;
     /**
      * @var array<int|string, array<string, mixed>>|null
      */
-    public $players;
+    public mixed $players = null;
     /**
      * @var string|null
      */
-    public $agent;
+    public mixed $agent = null;
     /**
      * @var string|null
      */
-    public $agent_version;
+    public mixed $agent_version = null;
     /**
      * @var int|string|null
      */
-    public $recognition_at;
+    public mixed $recognition_at = null;
 
     private bool $playersChanged = false;
 
@@ -56,6 +57,10 @@ final class BattleRerecognizeForm extends Model
     public function rules(): array
     {
         return [
+            [['id', 'players'], 'required'],
+            [['id'], 'integer'],
+            // The upper bound is another rule, skipped after an error of the rule above
+            [['id'], 'integer', 'max' => IntegerRange::BIGINT_MAX],
             [['id'], 'exist',
                 'targetClass' => Battle::class,
                 'targetAttribute' => 'id',

@@ -19,7 +19,7 @@ final class UserTimezoneForm extends Model
     /**
      * @var string|null
      */
-    public $timezone;
+    public mixed $timezone = null;
 
     #[Override]
     public function rules(): array

@@ -16,7 +16,7 @@ use yii\base\Model;
 final class CauseOfDeathGroupForm extends Model
 {
     /** @var string|array<mixed>|null */
-    public $level;
+    public mixed $level = null;
 
     #[Override]
     public function formName(): string

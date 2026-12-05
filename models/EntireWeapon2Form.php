@@ -35,9 +35,9 @@ final class EntireWeapon2Form extends Model
     private ?array $termList = null;
 
     /** @var string|array<mixed>|null */
-    public $term;
+    public mixed $term = null;
     /** @var string|array<mixed>|null */
-    public $map;
+    public mixed $map = null;
 
     #[Override]
     public function init(): void

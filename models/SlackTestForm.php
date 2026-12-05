@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\components\helpers\db\IntegerRange;
 use yii\base\Model;
 
 final class SlackTestForm extends Model
@@ -19,12 +20,15 @@ final class SlackTestForm extends Model
     /**
      * @var int|string|null
      */
-    public $id;
+    public mixed $id = null;
 
     #[Override]
     public function rules(): array
     {
         return [
+            [['id'], 'integer'],
+            // The upper bound is another rule, skipped after an error of the rule above
+            [['id'], 'integer', 'max' => IntegerRange::INTEGER_MAX],
             [['id'], 'exist', 'targetClass' => Slack::class, 'targetAttribute' => 'id'],
         ];
     }

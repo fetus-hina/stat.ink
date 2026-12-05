@@ -16,7 +16,7 @@ use yii\base\Model;
 final class EmailForm extends Model
 {
     /** @var string|array<mixed>|null */
-    public $email;
+    public mixed $email = null;
 
     #[Override]
     public function rules(): array

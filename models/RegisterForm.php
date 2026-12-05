@@ -26,19 +26,19 @@ final class RegisterForm extends Model
     /**
      * @var string|null
      */
-    public $screen_name;
+    public mixed $screen_name = null;
     /**
      * @var string|null
      */
-    public $password;
+    public mixed $password = null;
     /**
      * @var string|null
      */
-    public $password_repeat;
+    public mixed $password_repeat = null;
     /**
      * @var string|null
      */
-    public $name;
+    public mixed $name = null;
 
     #[Override]
     public function scenarios(): array

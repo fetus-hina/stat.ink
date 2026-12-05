@@ -46,64 +46,64 @@ final class Battle2FilterForm extends Model
     /**
      * @var string|null
      */
-    public $screen_name;
+    public mixed $screen_name = null;
 
     /**
      * @var string|null
      */
-    public $rule;
+    public mixed $rule = null;
     /**
      * @var string|null
      */
-    public $map;
+    public mixed $map = null;
     /**
      * @var string|null
      */
-    public $weapon;
+    public mixed $weapon = null;
     /**
      * @var string|null
      */
-    public $rank;
+    public mixed $rank = null;
     /**
      * @var string|bool|null
      */
-    public $result;
+    public mixed $result = null;
     /**
      * @var string|bool|null
      */
-    public $has_disconnect;
+    public mixed $has_disconnect = null;
     /**
      * @var string|null
      */
-    public $term;
+    public mixed $term = null;
     /**
      * @var string|null
      */
-    public $term_from;
+    public mixed $term_from = null;
     /**
      * @var string|null
      */
-    public $term_to;
+    public mixed $term_to = null;
     /**
      * @var string|null
      */
-    public $timezone;
+    public mixed $timezone = null;
     /**
      * @var string|null old, for compatibility. Use filterIdRange.
      */
-    public $id_from;
+    public mixed $id_from = null;
     /**
      * @var string|null old, for compatibility. Use filterIdRange.
      */
-    public $id_to;
+    public mixed $id_to = null;
     /**
      * @var string|null
      */
-    public $filter;
+    public mixed $filter = null;
     /**
      * @var string|null "good" or "bad", refs $filterWithPrincipalId
      */
-    public $with_team;
+    public mixed $with_team = null;
 
     private ?string $filterTeam = null;
     /**

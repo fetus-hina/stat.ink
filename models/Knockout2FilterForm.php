@@ -16,9 +16,9 @@ use yii\base\Model;
 final class Knockout2FilterForm extends Model
 {
     /** @var string|array<mixed>|null */
-    public $lobby;
+    public mixed $lobby = null;
     /** @var string|array<mixed>|null */
-    public $rank;
+    public mixed $rank = null;
 
     #[Override]
     public function rules(): array
