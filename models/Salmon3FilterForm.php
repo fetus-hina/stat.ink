@@ -16,6 +16,7 @@ use Throwable;
 use Yii;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
+use app\enums\SalmonLobbyFilter3;
 use app\models\salmon3FilterForm\DropdownListTrait;
 use app\models\salmon3FilterForm\PermalinkTrait;
 use app\models\salmon3FilterForm\QueryDecoratorTrait;
@@ -23,6 +24,7 @@ use yii\base\Model;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 
+use function array_column;
 use function array_map;
 use function array_merge;
 use function filter_var;
@@ -41,13 +43,6 @@ final class Salmon3FilterForm extends Model
     use DropdownListTrait;
     use PermalinkTrait;
     use QueryDecoratorTrait;
-
-    public const string LOBBY_ALL = '';
-    public const string LOBBY_BIG_RUN = 'bigrun';
-    public const string LOBBY_EGGSTRA_WORK = 'eggstra';
-    public const string LOBBY_NORMAL = 'normal';
-    public const string LOBBY_NOT_PRIVATE = '!private';
-    public const string LOBBY_PRIVATE = 'private';
 
     public const string RESULT_CLEARED = 'cleared';
     public const string RESULT_CLEARED_KING_APPEAR = 'cleared-king-appear';
@@ -83,14 +78,7 @@ final class Salmon3FilterForm extends Model
             [['lobby', 'map', 'result', 'term', 'term_from', 'term_to'], 'string'],
 
             [['lobby'], 'in',
-                'range' => [
-                    // self::LOBBY_ALL,
-                    self::LOBBY_BIG_RUN,
-                    self::LOBBY_EGGSTRA_WORK,
-                    self::LOBBY_NORMAL,
-                    self::LOBBY_NOT_PRIVATE,
-                    self::LOBBY_PRIVATE,
-                ],
+                'range' => array_column(SalmonLobbyFilter3::cases(), 'value'),
             ],
             [['map'], 'in',
                 'range' => Yii::$app->cache->getOrSet(

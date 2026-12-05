@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
+use app\enums\SalmonLobbyFilter3;
 use app\models\Map3;
 use app\models\SalmonEvent3;
 use app\models\SalmonMap3;
@@ -129,11 +130,11 @@ echo DetailView::widget([
             ['salmon-v3/index',
               'screen_name' => $user->screen_name,
               'f' => [
-                'lobby' => match (true) {
-                  $schedule?->big_map_id !== null => 'bigrun',
-                  $schedule?->is_eggstra_work => 'eggstra',
-                  default => 'normal',
-                },
+                'lobby' => (match (true) {
+                  $schedule?->big_map_id !== null => SalmonLobbyFilter3::BigRun,
+                  $schedule?->is_eggstra_work => SalmonLobbyFilter3::EggstraWork,
+                  default => SalmonLobbyFilter3::Normal,
+                })->value,
                 'term' => $schedule ? 'term' : null,
                 'term_from' => $schedule ? sprintf('@%d', strtotime($schedule->start_at)) : null,
                 'term_to' => $schedule ? sprintf('@%d', strtotime($schedule->end_at)) : null,
