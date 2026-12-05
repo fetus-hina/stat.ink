@@ -18,6 +18,7 @@ use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
+use app\enums\BattleResultFilter3;
 use app\enums\PlayedWithSide3;
 use app\models\Battle3FilterForm;
 use app\models\Battle3PlayedWith;
@@ -170,60 +171,49 @@ trait QueryDecoratorTrait
             return;
         }
 
-        switch ($key) {
-            case Battle3FilterForm::RESULT_NOT_DRAW:
-                $query->andWhere([
-                    '{{%battle3}}.[[result_id]]' => ArrayHelper::getColumn(
-                        Result3::find()
-                            ->andWhere(['not', ['key' => 'draw']])
-                            ->all(),
-                        'id',
-                    ),
-                ]);
-                return;
-
-            case Battle3FilterForm::RESULT_NOT_WIN:
-                $query->andWhere([
-                    '{{%battle3}}.[[result_id]]' => ArrayHelper::getColumn(
-                        Result3::find()
-                            ->andWhere(['not', ['key' => 'win']])
-                            ->all(),
-                        'id',
-                    ),
-                ]);
-                return;
-
-            case Battle3FilterForm::RESULT_UNKNOWN:
-                $query->andWhere(['{{%battle3}}.[[result_id]]' => null]);
-                return;
-
-            case Battle3FilterForm::RESULT_VIRTUAL_LOSE:
-                $query->andWhere([
-                    '{{%battle3}}.[[result_id]]' => self::findIdsByKey(
-                        Result3::class,
-                        ['lose', 'exempted_lose'],
-                    ),
-                ]);
-                return;
-
-            case Battle3FilterForm::RESULT_WIN_OR_LOSE:
-                $query->andWhere([
-                    '{{%battle3}}.[[result_id]]' => self::findIdsByKey(
-                        Result3::class,
-                        ['win', 'lose'],
-                    ),
-                ]);
-                return;
-
-            default:
-                $this->decorateSimpleFilter(
-                    $query,
-                    '{{%battle3}}.[[result_id]]',
-                    $key,
-                    Result3::class,
-                );
-                return;
+        $result = BattleResultFilter3::tryFrom($key);
+        if ($result === null) {
+            // Not a virtual result, so a key of result3
+            $this->decorateSimpleFilter(
+                $query,
+                '{{%battle3}}.[[result_id]]',
+                $key,
+                Result3::class,
+            );
+            return;
         }
+
+        $query->andWhere(match ($result) {
+            BattleResultFilter3::NotDraw => [
+                '{{%battle3}}.[[result_id]]' => ArrayHelper::getColumn(
+                    Result3::find()
+                        ->andWhere(['not', ['key' => 'draw']])
+                        ->all(),
+                    'id',
+                ),
+            ],
+            BattleResultFilter3::NotWin => [
+                '{{%battle3}}.[[result_id]]' => ArrayHelper::getColumn(
+                    Result3::find()
+                        ->andWhere(['not', ['key' => 'win']])
+                        ->all(),
+                    'id',
+                ),
+            ],
+            BattleResultFilter3::Unknown => ['{{%battle3}}.[[result_id]]' => null],
+            BattleResultFilter3::VirtualLose => [
+                '{{%battle3}}.[[result_id]]' => self::findIdsByKey(
+                    Result3::class,
+                    ['lose', 'exempted_lose'],
+                ),
+            ],
+            BattleResultFilter3::WinOrLose => [
+                '{{%battle3}}.[[result_id]]' => self::findIdsByKey(
+                    Result3::class,
+                    ['win', 'lose'],
+                ),
+            ],
+        });
     }
 
     private function decorateKnockoutFilter(ActiveQuery $query, ?string $key): void

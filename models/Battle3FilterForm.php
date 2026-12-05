@@ -16,6 +16,7 @@ use Throwable;
 use Yii;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
+use app\enums\BattleResultFilter3;
 use app\enums\PlayedWithSide3;
 use app\models\battle3FilterForm\DropdownListTrait;
 use app\models\battle3FilterForm\PermalinkTrait;
@@ -47,12 +48,6 @@ final class Battle3FilterForm extends Model
     public const string PREFIX_WEAPON_SUB = '+';
     public const string PREFIX_WEAPON_TYPE = '@';
     public const string PREFIX_TERM_SEASON = '@';
-
-    public const string RESULT_NOT_DRAW = '~not_draw';
-    public const string RESULT_NOT_WIN = '~not_win';
-    public const string RESULT_UNKNOWN = '~unknown';
-    public const string RESULT_VIRTUAL_LOSE = '~lose';
-    public const string RESULT_WIN_OR_LOSE = '~win_lose';
 
     public const string LOBBY_NOT_PRIVATE = '!private';
 
@@ -111,13 +106,10 @@ final class Battle3FilterForm extends Model
                 ),
             ],
             [['result'], 'in',
-                'range' => array_merge(self::getKeyList(Result3::class), [
-                    self::RESULT_NOT_DRAW,
-                    self::RESULT_NOT_WIN,
-                    self::RESULT_UNKNOWN,
-                    self::RESULT_VIRTUAL_LOSE,
-                    self::RESULT_WIN_OR_LOSE,
-                ]),
+                'range' => array_merge(
+                    self::getKeyList(Result3::class),
+                    array_column(BattleResultFilter3::cases(), 'value'),
+                ),
             ],
             [['knockout'], 'in',
                 'range' => ['yes', 'no'],
