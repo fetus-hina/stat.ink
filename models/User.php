@@ -756,7 +756,7 @@ class User extends ActiveRecord implements IdentityInterface
                         substr((string)$this->sw_friend_code, 8, 4),
                     ])
                     : null,
-                'twitter' => !TypeHelper::isBlank((string)$this->twitter) ? $this->twitter : null,
+                'twitter' => (string)$this->twitter !== '' ? $this->twitter : null,
                 'ikanakama' => null,
                 'ikanakama2' => (string)$this->ikanakama2
                     ? sprintf('https://ikanakama.ink/users/%d', $this->ikanakama2)

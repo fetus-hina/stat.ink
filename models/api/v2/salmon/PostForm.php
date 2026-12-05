@@ -248,7 +248,7 @@ final class PostForm extends Model
             return;
         }
 
-        if ($this->$attribute === null || TypeHelper::isBlank($this->$attribute)) {
+        if (TypeHelper::isBlank($this->$attribute)) {
             $this->$attribute = null;
             return;
         }
@@ -262,7 +262,7 @@ final class PostForm extends Model
             return;
         }
 
-        if ($this->$attribute === null || TypeHelper::isBlank($this->$attribute)) {
+        if (TypeHelper::isBlank($this->$attribute)) {
             $this->$attribute = null;
             return;
         }

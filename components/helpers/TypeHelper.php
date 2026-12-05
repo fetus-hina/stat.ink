@@ -62,9 +62,8 @@ final class TypeHelper
      * It replaces the loose comparison with '', which matches these values together, and only these:
      * 0, '0' and [] do not match it in PHP 8.
      *
-     * The assertion leaves Stringable out, so that a Stringable stays one after a false result.
-     *
-     * @phpstan-assert-if-true false|''|null $value
+     * @phpstan-assert-if-true =false|''|Stringable|null $value
+     * @phpstan-assert-if-false !=(false|''|null) $value
      */
     public static function isBlank(mixed $value): bool
     {

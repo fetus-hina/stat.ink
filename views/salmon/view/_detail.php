@@ -241,7 +241,7 @@ $widget = Yii::createObject([
       'attribute' => 'private_note',
       'format' => 'raw',
       'value' => static function (Salmon2 $model, DetailView $widget): ?string {
-        if ($model->private_note === null || TypeHelper::isBlank($model->private_note)) {
+        if (TypeHelper::isBlank($model->private_note)) {
           return null;
         }
 
