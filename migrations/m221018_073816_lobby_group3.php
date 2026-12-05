@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -56,17 +57,17 @@ final class m221018_073816_lobby_group3 extends Migration
     {
         $idMap = ArrayHelper::map(
             (new Query())->select(['id', 'key'])->from('{{%lobby_group3}}')->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
 
         $updateMap = [
-            'bankara_challenge' => (int)$idMap['bankara'],
-            'bankara_open' => (int)$idMap['bankara'],
-            'private' => (int)$idMap['private'],
-            'regular' => (int)$idMap['regular'],
-            'splatfest_challenge' => (int)$idMap['splatfest'],
-            'splatfest_open' => (int)$idMap['splatfest'],
+            'bankara_challenge' => $idMap['bankara'],
+            'bankara_open' => $idMap['bankara'],
+            'private' => $idMap['private'],
+            'regular' => $idMap['regular'],
+            'splatfest_challenge' => $idMap['splatfest'],
+            'splatfest_open' => $idMap['splatfest'],
         ];
         unset($idMap);
 

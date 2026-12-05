@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\AutoKey;
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -77,7 +78,7 @@ final class m200107_085417_weapon_main_power_up extends Migration
         if ($nullWeapons) {
             fwrite(STDERR, "BUG! main_power_up_id IS NULL. weapons:\n");
             foreach ($nullWeapons as $weapon) {
-                fwrite(STDERR, "  - {$weapon['key']}\n");
+                fwrite(STDERR, '  - ' . TypeHelper::string($weapon['key']) . "\n");
             }
 
             return false;

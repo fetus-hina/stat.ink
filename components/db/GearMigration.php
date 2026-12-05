@@ -38,6 +38,9 @@ trait GearMigration
         $this->delete('gear2', ['key' => $key]);
     }
 
+    /**
+     * @return array{string, string, string, string, null, int|null}
+     */
     protected static function salmonGear2(string $name, string $type, ?int $splatnet): array
     {
         return [

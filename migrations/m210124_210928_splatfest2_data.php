@@ -21,21 +21,21 @@ final class m210124_210928_splatfest2_data extends Migration
 
         foreach ($this->createDataset() as $row) {
             $this->insert('splatfest2', [
-                'name_a' => $row->alpha,
-                'name_b' => $row->bravo,
+                'name_a' => $row['alpha'],
+                'name_b' => $row['bravo'],
                 'term' => vsprintf('[%s, %s)', [
-                    $row->start->format(DateTime::ATOM),
-                    $row->end->format(DateTime::ATOM),
+                    $row['start']->format(DateTime::ATOM),
+                    $row['end']->format(DateTime::ATOM),
                 ]),
                 'query_term' => vsprintf('[%s, %s)', [
-                    $row->start->sub($anHour)->format(DateTime::ATOM),
-                    $row->end->add($anHour)->format(DateTime::ATOM),
+                    $row['start']->sub($anHour)->format(DateTime::ATOM),
+                    $row['end']->add($anHour)->format(DateTime::ATOM),
                 ]),
             ]);
             $id = (int)$this->db->lastInsertID;
             $this->batchInsert('splatfest2_region', ['fest_id', 'region_id'], array_map(
                 static fn (int $regionID): array => [$id, $regionID],
-                $row->regions,
+                $row['regions'],
             ));
         }
     }
@@ -64,20 +64,26 @@ final class m210124_210928_splatfest2_data extends Migration
     }
 
     /**
-     * @return list<stdClass>
+     * @return list<array{
+     *   start: DateTimeImmutable,
+     *   end: DateTimeImmutable,
+     *   alpha: string,
+     *   bravo: string,
+     *   regions: list<int>,
+     * }>
      */
     private function createDataset(): array
     {
         $regions = ArrayHelper::map(
             (new Query())->select('*')->from('region2')->orderBy(['key' => SORT_ASC])->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
 
         $results = [];
         foreach ($this->readData() as $row) {
             if (!isset($results[$row->rowid])) {
-                $results[$row->rowid] = (object)[
+                $results[$row->rowid] = [
                     'start' => $row->start,
                     'end' => $row->end,
                     'alpha' => $row->alpha,
@@ -86,14 +92,15 @@ final class m210124_210928_splatfest2_data extends Migration
                 ];
             }
 
-            $results[$row->rowid]->regions[] = $regions[$row->region];
-            sort($results[$row->rowid]->regions, SORT_NUMERIC);
+            $results[$row->rowid]['regions'][] = $regions[$row->region]
+                ?? throw new LogicException('Unknown region: ' . $row->region);
+            sort($results[$row->rowid]['regions'], SORT_NUMERIC);
         }
 
-        usort($results, static fn (stdClass $a, stdClass $b): int => $a->start->getTimestamp() <=> $b->start->getTimestamp()
-                ?: strnatcasecmp(implode(',', $a->regions), implode(',', $b->regions))
-                ?: strcasecmp($a->alpha, $b->alpha)
-                ?: strcasecmp($a->bravo, $b->bravo));
+        usort($results, static fn (array $a, array $b): int => $a['start']->getTimestamp() <=> $b['start']->getTimestamp()
+                ?: strnatcasecmp(implode(',', $a['regions']), implode(',', $b['regions']))
+                ?: strcasecmp($a['alpha'], $b['alpha'])
+                ?: strcasecmp($a['bravo'], $b['bravo']));
 
         return $results;
     }

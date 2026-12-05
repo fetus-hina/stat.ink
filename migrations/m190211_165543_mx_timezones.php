@@ -32,7 +32,7 @@ final class m190211_165543_mx_timezones extends Migration
                 'region_id' => $regionId,
                 'group_id' => $groupId,
             ]);
-            $id = $this->db->lastInsertId;
+            $id = $this->db->getLastInsertID();
             $this->insert('timezone_country', [
                 'timezone_id' => $id,
                 'country_id' => $countryId,

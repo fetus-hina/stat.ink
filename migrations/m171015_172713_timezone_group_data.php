@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -104,8 +105,8 @@ final class m171015_172713_timezone_group_data extends Migration
                 ->select(['id', 'name'])
                 ->from('timezone_group')
                 ->all(),
-            'name',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['name']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 }

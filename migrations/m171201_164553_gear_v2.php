@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
@@ -67,7 +68,14 @@ final class m171201_164553_gear_v2 extends Migration
         while (!feof($fh)) {
             $line = trim((string)fgets($fh));
             if ($line != '') {
-                $result[] = Json::decode($line);
+                $row = TypeHelper::array(Json::decode($line));
+                $result[] = [
+                    'key' => TypeHelper::string($row['key']),
+                    'type' => TypeHelper::string($row['type']),
+                    'brand' => TypeHelper::string($row['brand']),
+                    'name' => TypeHelper::string($row['name']),
+                    'ability' => TypeHelper::string($row['ability']),
+                ];
             }
         }
         fclose($fh);
@@ -81,8 +89,8 @@ final class m171201_164553_gear_v2 extends Migration
     {
         return ArrayHelper::map(
             (new Query())->select(['id', 'key'])->from('gear_type')->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 
@@ -93,8 +101,8 @@ final class m171201_164553_gear_v2 extends Migration
     {
         return ArrayHelper::map(
             (new Query())->select(['id', 'key'])->from('brand2')->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 
@@ -105,8 +113,8 @@ final class m171201_164553_gear_v2 extends Migration
     {
         return ArrayHelper::map(
             (new Query())->select(['id', 'key'])->from('ability2')->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 }

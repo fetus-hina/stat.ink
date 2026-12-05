@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
 final class m200405_202903_mongolia extends Migration
@@ -47,7 +48,7 @@ final class m200405_202903_mongolia extends Migration
         $country = $this->key2id('country', 'mn');
 
         $this->batchInsert('timezone_country', ['timezone_id', 'country_id'], array_map(
-            static fn (array $row): array => [(int)$row['id'], $country],
+            static fn (array $row): array => [TypeHelper::int($row['id']), $country],
             (new Query())
                 ->select('*')
                 ->from('timezone')

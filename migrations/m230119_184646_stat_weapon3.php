@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\ColumnSchemaBuilder;
 use yii\db\Connection;
 use yii\db\Query;
@@ -99,8 +100,8 @@ final class m230119_184646_stat_weapon3 extends Migration
     {
         $lobbies = ArrayHelper::map(
             (new Query())->select('*')->from('{{%lobby3}}')->all($db),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
 
         $selectPkey = [

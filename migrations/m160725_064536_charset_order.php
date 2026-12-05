@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Charset;
 use yii\db\Migration;
 
@@ -27,7 +28,7 @@ final class m160725_064536_charset_order extends Migration
             'CP932' => 12,
         ];
         foreach (Charset::find()->asArray()->all() as $charset) {
-            $name = $charset['php_name'];
+            $name = TypeHelper::string($charset['php_name']);
             $this->update(
                 'charset',
                 [

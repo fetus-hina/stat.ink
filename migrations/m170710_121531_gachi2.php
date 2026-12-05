@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
 final class m170710_121531_gachi2 extends Migration
@@ -34,7 +35,7 @@ final class m170710_121531_gachi2 extends Migration
 
         $modeId = $this->key2id('mode2', 'gachi');
         $this->batchInsert('mode_rule2', ['mode_id', 'rule_id'], array_map(
-            static fn (int $ruleId): array => [$modeId, $ruleId],
+            static fn (mixed $ruleId): array => [$modeId, TypeHelper::int($ruleId)],
             (new Query())
                 ->select('id')
                 ->from('rule2')

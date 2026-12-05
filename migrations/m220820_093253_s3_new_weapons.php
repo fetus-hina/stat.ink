@@ -36,9 +36,9 @@ final class m220820_093253_s3_new_weapons extends Migration
     public function safeDown()
     {
         $this->delete('{{%weapon3_alias}}', [
-            'key' => ArrayHelper::getColumn(
-                $this->getWeaponData(),
+            'key' => array_map(
                 static fn (array $data): string => self::name2key3($data['name']),
+                $this->getWeaponData(),
             ),
         ]);
 

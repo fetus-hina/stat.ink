@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Splatfest;
 use yii\db\Migration;
 use yii\helpers\ArrayHelper;
@@ -39,7 +40,7 @@ final class m160514_053244_14th_splatfest_color extends Migration
     }
 
     /**
-     * @return list<int>
+     * @return array<int>
      */
     public function getFestIdList(): array
     {
@@ -48,7 +49,7 @@ final class m160514_053244_14th_splatfest_color extends Migration
                 ->where(['{{splatfest}}.[[order]]' => 14])
                 ->asArray()
                 ->all(),
-            'id',
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 }

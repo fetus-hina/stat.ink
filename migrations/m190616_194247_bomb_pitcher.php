@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -115,7 +116,7 @@ final class m190616_194247_bomb_pitcher extends Migration
     }
 
     /**
-     * @return array<mixed>
+     * @return array<string, int>
      */
     public function getSpecialIDs(): array
     {
@@ -125,8 +126,8 @@ final class m190616_194247_bomb_pitcher extends Migration
         $keys = array_merge(array_keys($this->getNewData()), ['pitcher']);
         return ArrayHelper::map(
             (new Query())->select('*')->from('special2')->andWhere(['key' => $keys])->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 
@@ -137,8 +138,8 @@ final class m190616_194247_bomb_pitcher extends Migration
     {
         $current = ArrayHelper::map(
             (new Query())->select('*')->from('weapon2')->andWhere(['key' => $weaponKeys])->all(),
-            'key',
-            'special_id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): ?int => TypeHelper::intOrNull($row['special_id']),
         );
         $results = true;
         foreach ($weaponKeys as $key) {

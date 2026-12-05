@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Expression;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
@@ -46,8 +47,8 @@ final class m170611_074525_e3_weapons extends Migration
                 ->select(['id', 'key'])
                 ->from('special2')
                 ->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 
@@ -75,8 +76,8 @@ final class m170611_074525_e3_weapons extends Migration
                 ->select(['id', 'key'])
                 ->from('subweapon2')
                 ->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 
@@ -204,8 +205,8 @@ final class m170611_074525_e3_weapons extends Migration
         ]);
         return ArrayHelper::map(
             (new Query())->select(['id', 'key'])->from('weapon_type2')->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 

@@ -95,7 +95,7 @@ final class m160411_141013_weapon_attack_data extends Migration
             ->all();
         $ret = [];
         foreach ($list as $weapon) {
-            $ret[$weapon['key']] = $weapon['id'];
+            $ret[TypeHelper::string($weapon['key'])] = TypeHelper::int($weapon['id']);
         }
         return $ret;
     }
