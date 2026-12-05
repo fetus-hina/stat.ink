@@ -128,7 +128,7 @@ final class CheckKeysAction extends Action
                 TypeHelper::int($m['line']),
                 $m['category'],
                 $m['message'],
-                $m['reason'],
+                $m['reason']->value,
             );
         }
 

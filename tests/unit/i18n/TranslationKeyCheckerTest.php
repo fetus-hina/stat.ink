@@ -6,6 +6,7 @@ namespace tests\i18n;
 
 use Codeception\Test\Unit;
 use app\components\i18n\TranslationKeyChecker;
+use app\enums\TranslationMissingReason;
 
 final class TranslationKeyCheckerTest extends Unit
 {
@@ -37,7 +38,7 @@ final class TranslationKeyCheckerTest extends Unit
     public function testReportsMissingKey(): void
     {
         $this->assertSame(
-            [['category' => 'app', 'message' => 'Goodbye', 'line' => 3, 'reason' => TranslationKeyChecker::REASON_MISSING_KEY]],
+            [['category' => 'app', 'message' => 'Goodbye', 'line' => 3, 'reason' => TranslationMissingReason::MissingKey]],
             TranslationKeyChecker::findMissing(
                 [
                     ['category' => 'app', 'message' => 'Hello', 'line' => 1],
@@ -59,7 +60,7 @@ final class TranslationKeyCheckerTest extends Unit
     public function testReportsMissingCatalog(): void
     {
         $this->assertSame(
-            [['category' => 'app-missing-file', 'message' => 'Hello', 'line' => 1, 'reason' => TranslationKeyChecker::REASON_MISSING_CATALOG]],
+            [['category' => 'app-missing-file', 'message' => 'Hello', 'line' => 1, 'reason' => TranslationMissingReason::MissingCatalog]],
             TranslationKeyChecker::findMissing(
                 [['category' => 'app-missing-file', 'message' => 'Hello', 'line' => 1]],
                 self::CATALOGS,
@@ -86,5 +87,11 @@ final class TranslationKeyCheckerTest extends Unit
         );
 
         $this->assertSame('views/a.php', $result[0]['file']);
+    }
+
+    public function testReasonValuesAreTheOutputOfCheckKeys(): void
+    {
+        $this->assertSame('missing_key', TranslationMissingReason::MissingKey->value);
+        $this->assertSame('missing_catalog', TranslationMissingReason::MissingCatalog->value);
     }
 }

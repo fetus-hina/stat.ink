@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\components\i18n;
 
+use app\enums\TranslationMissingReason;
+
 use function array_key_exists;
 
 /**
@@ -16,16 +18,13 @@ use function array_key_exists;
  */
 final class TranslationKeyChecker
 {
-    public const string REASON_MISSING_KEY = 'missing_key';
-    public const string REASON_MISSING_CATALOG = 'missing_catalog';
-
     /**
      * @template T of array{category: string, message: string}
      * @param iterable<T> $calls
      * @param array<string, array<array-key, string>|null> $catalogs
      *   Catalogs keyed by category. `null` means the catalog file does not
      *   exist. Categories not in this map are not checked (e.g., "yii").
-     * @return list<array{category: string, message: string, reason: string, ...}>
+     * @return list<array{category: string, message: string, reason: TranslationMissingReason, ...}>
      */
     public static function findMissing(iterable $calls, array $catalogs): array
     {
@@ -37,9 +36,9 @@ final class TranslationKeyChecker
 
             $catalog = $catalogs[$call['category']];
             if ($catalog === null) {
-                $missing[] = $call + ['reason' => self::REASON_MISSING_CATALOG];
+                $missing[] = $call + ['reason' => TranslationMissingReason::MissingCatalog];
             } elseif (!array_key_exists($call['message'], $catalog)) {
-                $missing[] = $call + ['reason' => self::REASON_MISSING_KEY];
+                $missing[] = $call + ['reason' => TranslationMissingReason::MissingKey];
             }
         }
         return $missing;
