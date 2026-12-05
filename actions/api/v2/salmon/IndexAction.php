@@ -62,7 +62,7 @@ final class IndexAction extends Action
 
         return ArrayHelper::getColumn(
             $models,
-            static fn (Salmon2 $model) => $form->only === 'splatnet_number'
+            static fn (Salmon2 $model): array|int|null => $form->only === 'splatnet_number'
                 ? $model->splatnet_number
                 : $model->toJsonArray(),
         );

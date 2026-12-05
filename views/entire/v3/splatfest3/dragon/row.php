@@ -23,7 +23,7 @@ use yii\web\View;
 $stats = array_values(
   array_filter(
     $dragonStats,
-    static fn (array $row) => (int)$row['lobby_id'] === (int)$lobby->id,
+    static fn (array $row): bool => (int)$row['lobby_id'] === (int)$lobby->id,
   ),
 );
 
@@ -33,7 +33,7 @@ $drawCell = static function (int|false|null $dragonId) use ($samples, $stats): s
   $row = $dragonId === null || is_int($dragonId)
     ? array_filter(
       $stats,
-      static fn (array $row) => $row['fest_dragon_id'] === $dragonId,
+      static fn (array $row): bool => $row['fest_dragon_id'] === $dragonId,
     )
     : null;
 

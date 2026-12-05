@@ -42,7 +42,7 @@ final class NotArrayValidator extends Validator
      * @return array{string, array<string, mixed>}|null
      */
     #[Override]
-    protected function validateValue($value)
+    protected function validateValue($value): ?array
     {
         return is_array($value) ? [TypeHelper::string($this->message), []] : null;
     }

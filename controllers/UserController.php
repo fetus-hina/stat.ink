@@ -67,7 +67,7 @@ final class UserController extends Controller
     public $layout = 'main';
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             'access' => [
@@ -216,7 +216,7 @@ final class UserController extends Controller
     }
 
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'clear-login-with-discord' => ClearLoginWithDiscordAction::class,

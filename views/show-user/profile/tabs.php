@@ -30,7 +30,7 @@ $tabs = [
       Html::encode(Yii::t('app', 'Splatoon 3')),
     ]),
     'active' => false,
-    'content' => fn () => $this->render('//show-user/profile/tabs/splatoon3', ['user' => $user]),
+    'content' => fn (): string => $this->render('//show-user/profile/tabs/splatoon3', ['user' => $user]),
   ],
   [
     'id' => '2',
@@ -40,7 +40,7 @@ $tabs = [
       Html::encode(Yii::t('app', 'Splatoon 2')),
     ]),
     'active' => false,
-    'content' => fn () => $this->render('//show-user/profile/tabs/splatoon2', ['user' => $user]),
+    'content' => fn (): string => $this->render('//show-user/profile/tabs/splatoon2', ['user' => $user]),
   ],
   [
     'id' => '1',
@@ -50,7 +50,7 @@ $tabs = [
       Html::encode(Yii::t('app', 'Splatoon')),
     ]),
     'active' => false,
-    'content' => fn () => $this->render('//show-user/profile/tabs/splatoon', ['user' => $user]),
+    'content' => fn (): string => $this->render('//show-user/profile/tabs/splatoon', ['user' => $user]),
   ],
 ];
 

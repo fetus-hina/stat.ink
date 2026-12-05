@@ -102,7 +102,7 @@ trait SalmonTrait
 
         try {
             $waveColumns = static fn (?int $waveNumber): array => array_map(
-                static fn (string $column) => vsprintf('%s-%s', [
+                static fn (string $column): string => vsprintf('%s-%s', [
                     $waveNumber === null ? 'xtrawave' : "wave-{$waveNumber}",
                     $column,
                 ]),
@@ -118,7 +118,7 @@ trait SalmonTrait
             );
 
             $playerColumns = static fn (int $number): array => array_map(
-                static fn (string $column) => "player-{$number}-{$column}",
+                static fn (string $column): string => "player-{$number}-{$column}",
                 [
                     'special',
                     'golden-egg',

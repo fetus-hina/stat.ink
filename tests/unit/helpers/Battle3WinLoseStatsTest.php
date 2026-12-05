@@ -7,6 +7,9 @@ namespace tests\helpers;
 use Codeception\Test\Unit;
 use app\components\helpers\Battle3WinLoseStats;
 
+/**
+ * @phpstan-import-type WinLoseStats from Battle3WinLoseStats
+ */
 final class Battle3WinLoseStatsTest extends Unit
 {
     private const array COUNTS = [
@@ -130,6 +133,9 @@ final class Battle3WinLoseStatsTest extends Unit
         );
     }
 
+    /**
+     * @return array<string, array{int, array{int, int}, array{int, int}}>
+     */
     public function provideCompareByWinRate(): array
     {
         return [
@@ -142,6 +148,9 @@ final class Battle3WinLoseStatsTest extends Unit
         ];
     }
 
+    /**
+     * @return WinLoseStats
+     */
     private static function makeStats(int $wins, int $battles): array
     {
         return Battle3WinLoseStats::fromCounts(

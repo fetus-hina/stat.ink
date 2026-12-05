@@ -56,6 +56,9 @@ final class SlackEmojiTest extends Unit
         $this->assertSame($expected, SlackEmoji::fromShortcode($shortcode));
     }
 
+    /**
+     * @return array<string, array{string, string|null}>
+     */
     public function provideShortcodes(): array
     {
         return [

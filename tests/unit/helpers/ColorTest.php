@@ -18,6 +18,9 @@ final class ColorTest extends Unit
         $this->assertSame($expected, Color::getHueFromRGB($r, $g, $b));
     }
 
+    /**
+     * @return array<string, array{int, int, int, int}>
+     */
     public function hueDataProvider(): array
     {
         return [

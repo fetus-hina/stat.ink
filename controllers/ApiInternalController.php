@@ -38,7 +38,7 @@ final class ApiInternalController extends Controller
      * @inheritdoc
      */
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -57,7 +57,7 @@ final class ApiInternalController extends Controller
      * @inheritdoc
      */
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'activity' => ActivityAction::class,

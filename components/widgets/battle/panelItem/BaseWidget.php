@@ -69,7 +69,7 @@ abstract class BaseWidget extends Widget
     }
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         SimpleBattleListAsset::register($this->view);
         return Html::tag(

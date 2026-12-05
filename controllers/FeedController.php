@@ -32,7 +32,7 @@ final class FeedController extends Controller
     }
 
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'user' => [ 'class' => UserAction::class ],

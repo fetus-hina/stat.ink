@@ -34,7 +34,7 @@ final class ShowV3Controller extends Controller
      * @inheritdoc
      */
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -66,7 +66,7 @@ final class ShowV3Controller extends Controller
     }
 
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'battle' => BattleAction::class,

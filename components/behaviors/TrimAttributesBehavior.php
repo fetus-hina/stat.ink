@@ -36,11 +36,8 @@ class TrimAttributesBehavior extends Behavior
      */
     public $recursive;
 
-    /**
-     * @return void
-     */
     #[Override]
-    public function init()
+    public function init(): void
     {
         parent::init();
 

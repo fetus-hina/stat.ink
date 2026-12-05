@@ -28,7 +28,7 @@ final class ClientHintBehavior extends AttributeBehavior
     ];
 
     #[Override]
-    protected function getValue($event)
+    protected function getValue($event): ?int
     {
         try {
             if (!$model = HttpClientHint::findOrCreate()) {

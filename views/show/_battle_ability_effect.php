@@ -76,7 +76,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
     ],
     [
       'label' => Yii::t('app-gearstat', 'Ink Recovery'),
-      'value' => static function (AbilityEffect $effects) use ($f) {
+      'value' => static function (AbilityEffect $effects) use ($f): string {
         $sec = $effects->inkRecoverySec;
         if ($sec === null) {
           return '';
@@ -93,7 +93,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
     ],
     [
       'label' => Yii::t('app-gearstat', 'Swim Speed'),
-      'value' => static function (AbilityEffect $effects) use ($f, $battle) {
+      'value' => static function (AbilityEffect $effects) use ($f, $battle): string {
         $pct = $effects->swimSpeedPct;
         if ($pct === null) {
           return '';
@@ -108,7 +108,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
     ],
     [
       'label' => Yii::t('app-gearstat', 'Special Charge'),
-      'value' => static function (AbilityEffect $effects) use ($f, $battle) {
+      'value' => static function (AbilityEffect $effects) use ($f, $battle): string {
         $value = $effects->specialChargePoint;
         if ($value === null) {
           return '';
@@ -123,7 +123,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
     ],
     [
       'label' => Yii::t('app-gearstat', 'Special Duration'),
-      'value' => static function (AbilityEffect $effects) use ($f, $battle) {
+      'value' => static function (AbilityEffect $effects) use ($f, $battle): string {
         $value = $effects->specialDurationSec;
         if ($value === null) {
           return '';
@@ -148,7 +148,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
     ],
     [
       'label' => Yii::t('app-gearstat', 'Special Save'),
-      'value' => static function (AbilityEffect $effects) use ($f, $battle) {
+      'value' => static function (AbilityEffect $effects) use ($f, $battle): string {
         $value = $effects->specialLossPct;
         if ($value === null) {
           return '';
@@ -174,7 +174,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
     [
       'label' => Yii::t('app-gearstat', 'Jump'),
       'format' => 'raw',
-      'value' => static function (AbilityEffect $effects) use ($f) {
+      'value' => static function (AbilityEffect $effects) use ($f): string {
         $values = $effects->superJumpSecs;
         if ($values === null) {
           return '';

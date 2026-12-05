@@ -382,7 +382,7 @@ final class Battle2FilterWidget extends Widget
     protected function createSpecialWeaponList(array $weaponIdList): array
     {
         return [
-            Yii::t('app', 'Special') => (static function () use ($weaponIdList) {
+            Yii::t('app', 'Special') => (static function () use ($weaponIdList): array {
                 $ret = [];
                 $list = Special2::find()
                     ->innerJoinWith('weapons', false)

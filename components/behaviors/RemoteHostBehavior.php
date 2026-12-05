@@ -27,7 +27,7 @@ final class RemoteHostBehavior extends AttributeBehavior
     ];
 
     #[Override]
-    protected function getValue($event)
+    protected function getValue($event): ?string
     {
         $request = Yii::$app->getRequest();
         return IPHelper::reverseLookup(

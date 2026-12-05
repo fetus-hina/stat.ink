@@ -22,7 +22,7 @@ abstract class BaseUAIconWidget extends Widget
     public string $size = '1em';
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         $ua = trim((string)$this->ua);
         if ($ua === '') {

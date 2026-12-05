@@ -29,7 +29,7 @@ final class UserExportJson3Job extends BaseObject implements RetryableJobInterfa
      * @inheritdoc
      */
     #[Override]
-    public function execute($queue)
+    public function execute($queue): void
     {
         $userModel = User::find()
             ->andWhere(['id' => $this->user])

@@ -114,11 +114,11 @@ JS) ?>
           </thead>
           <tbody>
 <?php $total = array_sum(array_map(
-  static fn ($_) => $_->battles,
+  static fn ($_): int => $_->battles,
   $weapons,
 )) ?>
 <?php $max = count($weapons) === 0 ? 0 : max(array_map(
-  static fn ($_) => $_->battles,
+  static fn ($_): int => $_->battles,
   $weapons,
 )) ?>
 <?php foreach ($weapons as $_) : ?>

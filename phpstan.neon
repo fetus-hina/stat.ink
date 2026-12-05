@@ -61,14 +61,9 @@ parameters:
         - components/formatters/api/v3/SalmonPlayerApiFormatter.php
         - components/formatters/api/v3/SalmonSpecialUseApiFormatter.php
         - components/formatters/api/v3/SalmonWaveApiFormatter.php
-        - components/widgets/BattleFilterWidget.php
         - components/widgets/BattleKillDeathColumn.php
-        - components/widgets/HappyNewYearWidget.php
         - components/widgets/Icon.php
-        - components/widgets/IndexI18nButtons.php
-        - components/widgets/Label.php
         - components/widgets/SnsWidget.php
-        - components/widgets/battle/panelItem/SalmonItem3Widget.php
     -
       # The return types match the callback type that the receiver documents,
       # and the never-returned members come only from PHPDoc types

@@ -25,11 +25,8 @@ final class SalmonExportJson3Job extends BaseObject implements RetryableJobInter
 
     public int $user;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public function execute($queue)
+    public function execute($queue): void
     {
         $userModel = User::find()
             ->andWhere(['id' => $this->user])

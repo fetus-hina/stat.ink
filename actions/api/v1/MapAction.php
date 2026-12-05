@@ -27,7 +27,7 @@ final class MapAction extends BaseAction
         $response = Yii::$app->getResponse();
         $response->format = 'json';
         return array_map(
-            static fn ($map) => $map->toJsonArray(),
+            static fn ($map): array => $map->toJsonArray(),
             Map::find()->orderBy('{{map}}.[[id]] ASC')->all(),
         );
     }

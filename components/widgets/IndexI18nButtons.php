@@ -27,7 +27,7 @@ use function vsprintf;
 final class IndexI18nButtons extends Widget
 {
     #[Override]
-    public function run()
+    public function run(): string
     {
         return Html::tag(
             'div',

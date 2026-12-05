@@ -69,7 +69,7 @@ if ($user->twitter != '') {
     <?= Html::encode($title) . "\n" ?>
   </h1>
   <?= SnsWidget::widget([
-    'tweetText' => (static function () use ($title, $summary) {
+    'tweetText' => (static function () use ($title, $summary): string {
       $fmt = Yii::$app->formatter;
       return sprintf(
         '%s [ %s ]',
@@ -244,7 +244,7 @@ if ($user->twitter != '') {
             'label' => Yii::t('app', 'Lobby'),
             'headerOptions' => ['class' => 'cell-lobby'],
             'contentOptions' => ['class' => 'cell-lobby'],
-            'value' => static function (Battle2 $model) {
+            'value' => static function (Battle2 $model): string {
               switch ($model->mode->key ?? '') {
                 default:
                   return '?';
@@ -783,7 +783,7 @@ if ($user->twitter != '') {
               ),
               $model->kill !== null && $model->death !== null
                 ? (
-                  (static function (int $k, int $d) {
+                  (static function (int $k, int $d): string {
                     if ($k > $d) {
                       return Html::tag('span', Html::encode('>'), ['class' => 'label label-success']);
                     } elseif ($k < $d) {

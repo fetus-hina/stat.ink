@@ -41,7 +41,7 @@ final class S3ImgGenPrefetchJob extends BaseObject implements JobInterface
      * @param Queue $queue
      */
     #[Override]
-    public function execute($queue)
+    public function execute($queue): void
     {
         $item = $this->findItem($this->type, $this->uuid);
         if (!$item) {

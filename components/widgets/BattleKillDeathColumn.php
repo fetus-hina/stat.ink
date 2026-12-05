@@ -43,7 +43,7 @@ final class BattleKillDeathColumn extends Widget
     }
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         return Html::tag(
             'div',

@@ -77,7 +77,7 @@ final class SpecialUse3Action extends Action
         }
 
         $params = Yii::$app->db->transaction(
-            fn () => [
+            fn (): array => [
                 'data' => $this->getData($season),
                 'maxAvgUses' => $this->getMaxAvgUses($season),
                 'rules' => $rules,

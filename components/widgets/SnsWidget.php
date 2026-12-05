@@ -100,7 +100,7 @@ final class SnsWidget extends Widget
     }
 
     #[Override]
-    public function __set($key, $value)
+    public function __set($key, $value): void
     {
         $this->init();
         if (preg_match('/^tweet(.+)$/', $key, $match)) {
@@ -112,7 +112,7 @@ final class SnsWidget extends Widget
     }
 
     #[Override]
-    public function run()
+    public function run(): ?string
     {
         $replace = [
             'feed' => fn (): ?string => $this->procFeed(),

@@ -133,7 +133,7 @@ $weapons = Spl2WeaponAsset::register($this);
               ['show-v2/user',
                 'screen_name' => $user->screen_name,
                 'filter' => [
-                  'rule' => (static fn () => sprintf(
+                  'rule' => (static fn (): string => sprintf(
                     '%s-%s-%s',
                     $row['lobby_key'],
                     $row['mode_key'],

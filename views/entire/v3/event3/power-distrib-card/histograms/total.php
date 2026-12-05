@@ -102,7 +102,7 @@ if (
               $datasetNormalDistrib,
               $datasetHistogram,
             ],
-            static fn ($v) => $v !== null,
+            static fn ($v): bool => $v !== null,
           ),
         ),
       ],

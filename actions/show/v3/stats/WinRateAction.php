@@ -36,12 +36,8 @@ final class WinRateAction extends Action
      */
     private static ?array $nawabariRuleIds = null;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
     #[Override]
-    public function init()
+    public function init(): void
     {
         parent::init();
 

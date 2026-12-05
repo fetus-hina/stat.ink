@@ -279,7 +279,10 @@ final class Weapon3Action extends Action
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @return DataType
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private function getData(
         Connection $db,
@@ -300,7 +303,10 @@ final class Weapon3Action extends Action
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @return SAssists
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private function getAssistData(
         Connection $db,
@@ -338,7 +344,10 @@ final class Weapon3Action extends Action
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @return SDeaths
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private function getDeathData(
         Connection $db,
@@ -376,7 +385,10 @@ final class Weapon3Action extends Action
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @return SInkeds
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private function getInkedData(
         Connection $db,
@@ -414,7 +426,10 @@ final class Weapon3Action extends Action
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @return SKillOrAssists
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private function getKillOrAssistData(
         Connection $db,
@@ -452,7 +467,10 @@ final class Weapon3Action extends Action
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @return SKills
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private function getKillData(
         Connection $db,
@@ -490,7 +508,10 @@ final class Weapon3Action extends Action
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @return SSpecials
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private function getSpecialData(
         Connection $db,

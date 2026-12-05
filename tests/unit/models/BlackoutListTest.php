@@ -14,7 +14,7 @@ use function range;
 
 final class BlackoutListTest extends Unit
 {
-    public function testNoBlackout()
+    public function testNoBlackout(): void
     {
         $modes = ['standard', 'squad_2', 'squad_3', 'squad_4', 'private'];
         foreach ($modes as $mode) {
@@ -26,7 +26,7 @@ final class BlackoutListTest extends Unit
         }
     }
 
-    public function testAlwaysBlackout()
+    public function testAlwaysBlackout(): void
     {
         $modes = ['standard', 'squad_2', 'squad_3', 'squad_4', 'private'];
         foreach ($modes as $mode) {
@@ -45,7 +45,7 @@ final class BlackoutListTest extends Unit
         }
     }
 
-    public function testBlackoutOnNotPrivateMode()
+    public function testBlackoutOnNotPrivateMode(): void
     {
         // "not-private" のとき、プラベ以外は7人つぶし
         $modes = ['standard', 'squad_2', 'squad_3', 'squad_4'];
@@ -72,7 +72,7 @@ final class BlackoutListTest extends Unit
         }
     }
 
-    public function testBlackoutEnemyTeamInSquadBattle()
+    public function testBlackoutEnemyTeamInSquadBattle(): void
     {
         $modes = ['squad_3', 'squad_4'];
         foreach ($modes as $mode) {
@@ -110,7 +110,7 @@ final class BlackoutListTest extends Unit
         }
     }
 
-    public function testBlackoutEnemyTeamInPrivateBattle()
+    public function testBlackoutEnemyTeamInPrivateBattle(): void
     {
         // プラベは全員消さない
         foreach (range(1, 8) as $i) {
@@ -120,7 +120,7 @@ final class BlackoutListTest extends Unit
         }
     }
 
-    public function testBlackoutEnemyTeamInOtherMode()
+    public function testBlackoutEnemyTeamInOtherMode(): void
     {
         $modes = ['standard', 'squad_2'];
         foreach ($modes as $mode) {

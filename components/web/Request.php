@@ -27,7 +27,7 @@ use function strtoupper;
 final class Request extends Base
 {
     #[Override]
-    public function getMethod()
+    public function getMethod(): string
     {
         $method = TypeHelper::stringOrNull($_SERVER['REQUEST_METHOD'] ?? null) ?: '?';
         if (strtoupper($method) === 'POST') {
@@ -69,7 +69,7 @@ final class Request extends Base
     }
 
     #[Override]
-    public function getRawBody()
+    public function getRawBody(): string
     {
         $rawBody = parent::getRawBody();
         $contentEncoding = $this->headers->get('Content-Encoding', 'identity');

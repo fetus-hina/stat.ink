@@ -39,6 +39,9 @@ final class Battle3EntireStatsHelperTest extends Unit
         $this->assertSame($expected, H::detectExclusionReasons(...$params));
     }
 
+    /**
+     * @return array<string, array{array<string, mixed>, list<string>}>
+     */
     public function provideCases(): array
     {
         $day = 86400;

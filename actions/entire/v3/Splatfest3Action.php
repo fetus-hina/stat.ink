@@ -87,7 +87,7 @@ final class Splatfest3Action extends Action
             function (Connection $db) use ($model): array {
                 $teams = ArrayHelper::sort(
                     $model->splatfestTeam3s,
-                    static fn (SplatfestTeam3 $a, SplatfestTeam3 $b) => $a->camp_id <=> $b->camp_id,
+                    static fn (SplatfestTeam3 $a, SplatfestTeam3 $b): int => $a->camp_id <=> $b->camp_id,
                 );
                 if (count($teams) !== 3) {
                     throw new LogicException();

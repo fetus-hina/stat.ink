@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\user;
 
+use Generator;
 use Override;
 use Yii;
 use app\models\User;
@@ -87,7 +88,7 @@ final class Download2Action extends BaseAction
         $battles = $this->user->getBattle2s()
             ->with(['rule', 'map'])
             ->orderBy('{{battle2}}.[[id]] ASC');
-        $generator = static function () use ($battles) {
+        $generator = static function () use ($battles): Generator {
             foreach ($battles->each() as $battle) {
                 yield $battle->toIkaLogCsv();
             }
@@ -111,7 +112,7 @@ final class Download2Action extends BaseAction
         $battles = $this->user->getBattle2s()
             ->with(['lobby', 'mode', 'rule', 'map', 'weapon', 'rank', 'rankAfter'])
             ->orderBy('{{battle2}}.[[id]] ASC');
-        $generator = static function () use ($battles) {
+        $generator = static function () use ($battles): Generator {
             yield [
                 Yii::t('app', 'Date Time'),
                 Yii::t('app', 'Date Time'),

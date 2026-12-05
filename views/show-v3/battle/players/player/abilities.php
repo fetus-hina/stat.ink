@@ -33,7 +33,7 @@ $gears = [
   $player->shoes,
 ];
 
-if (count(array_filter($gears, static fn ($gear) => (bool)$gear)) < 3) {
+if (count(array_filter($gears, static fn ($gear): bool => (bool)$gear)) < 3) {
   return;
 }
 

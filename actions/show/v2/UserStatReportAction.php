@@ -225,8 +225,11 @@ final class UserStatReportAction extends BaseAction
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @param array<mixed> $row
      * @return UserStatReport2Row
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private static function toReportRow(array $row): array
     {

@@ -43,7 +43,7 @@ final class WeaponAction extends BaseAction
         $form->filterQuery($query);
 
         return array_map(
-            static fn ($weapon) => $weapon->toJsonArray(),
+            static fn ($weapon): array => $weapon->toJsonArray(),
             $query->all(),
         );
     }

@@ -58,7 +58,7 @@ final class MigrateController extends BaseController
     }
 
     #[Override]
-    public function options($actionID)
+    public function options($actionID): array
     {
         return array_merge(
             parent::options($actionID),
@@ -70,7 +70,7 @@ final class MigrateController extends BaseController
      * @param array<string, mixed> $params
      */
     #[Override]
-    protected function generateMigrationSourceCode($params)
+    protected function generateMigrationSourceCode($params): string
     {
         $template = $this->template;
         if ($template !== 'default') {

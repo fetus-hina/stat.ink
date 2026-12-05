@@ -32,7 +32,7 @@ class EmbedVideo extends Widget
     }
 
     #[Override]
-    public function run()
+    public function run(): ?string
     {
         $instance = static::factory($this->url);
         return $instance ? $instance->run() : '';

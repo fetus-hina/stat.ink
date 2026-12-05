@@ -30,7 +30,7 @@ final class SalmonV3Controller extends Controller
      * @inheritdoc
      */
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -60,7 +60,7 @@ final class SalmonV3Controller extends Controller
      * @inheritdoc
      */
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'delete' => DeleteAction::class,

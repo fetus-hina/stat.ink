@@ -23,10 +23,10 @@ final class MessagePackParser implements RequestParserInterface
     public bool $throwException = true;
 
     /**
-     * @return mixed
+     * @return mixed the unpacked body, which is a scalar if the body packs a scalar
      */
     #[Override]
-    public function parse($rawBody, $contentType)
+    public function parse($rawBody, $contentType): mixed
     {
         if (!extension_loaded('msgpack')) {
             throw new BadRequestHttpException('Msgpack is not supported in this app server');

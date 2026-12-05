@@ -39,7 +39,6 @@
     <exclude name="Universal.Operators.StrictComparisons.LooseNotEqual"/>
     <exclude name="SlevomatCodingStandard.TypeHints.ParameterTypeHint"/>
     <exclude name="SlevomatCodingStandard.TypeHints.PropertyTypeHint"/>
-    <exclude name="SlevomatCodingStandard.TypeHints.ReturnTypeHint"/>
     <exclude name="SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable"/>
     <exclude name="Squiz.NamingConventions.ValidVariableName"/>
   </rule>

@@ -50,7 +50,9 @@ trait WeaponUsageTrait
         $db = Yii::$app->db;
 
         $db->transaction(
-            fn (Connection $db) => $this->makeStatWeapon3UsageImpl($db),
+            function (Connection $db): void {
+                $this->makeStatWeapon3UsageImpl($db);
+            },
             Transaction::REPEATABLE_READ,
         );
 

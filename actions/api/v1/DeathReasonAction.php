@@ -43,7 +43,7 @@ final class DeathReasonAction extends BaseAction
         $form->filterQuery($query);
 
         return array_map(
-            static fn ($model) => $model->toJsonArray(),
+            static fn (DeathReason $model): array => $model->toJsonArray(),
             $query->all(),
         );
     }

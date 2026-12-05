@@ -39,7 +39,7 @@ return [
     ),
     $model->kill !== null && $model->death !== null
       ? (
-        (static function (int $k, int $d) {
+        (static function (int $k, int $d): string {
           if ($k > $d) {
             return Html::tag('span', Html::encode('>'), ['class' => 'label label-success']);
           } elseif ($k < $d) {

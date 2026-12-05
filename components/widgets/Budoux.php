@@ -35,12 +35,8 @@ final class Budoux extends Widget
         ob_start();
     }
 
-    /**
-     * @inheritdoc
-     * @return string
-     */
     #[Override]
-    public function run()
+    public function run(): string
     {
         $html = (string)ob_get_clean();
         $lang = TypeHelper::string($this->lang ?? Yii::$app->language);

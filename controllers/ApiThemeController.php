@@ -18,7 +18,7 @@ use yii\filters\VerbFilter;
 final class ApiThemeController extends Controller
 {
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             'verbs' => [

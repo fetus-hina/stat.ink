@@ -55,12 +55,8 @@ final class SalmonWaves extends Widget
 
     public BaseFormatter $formatter;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
     #[Override]
-    public function init()
+    public function init(): void
     {
         parent::init();
 

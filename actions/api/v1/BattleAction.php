@@ -157,7 +157,7 @@ final class BattleAction extends BaseAction
         $resp = Yii::$app->getResponse();
         $resp->format = 'json';
         return array_map(
-            static fn ($model) => $model->toJsonArray(),
+            static fn ($model): array => $model->toJsonArray(),
             $list,
         );
     }

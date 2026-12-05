@@ -20,7 +20,7 @@ final class FestController extends Controller
     public $layout = 'main';
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -33,7 +33,7 @@ final class FestController extends Controller
     }
 
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'view' => [ 'class' => ViewAction::class ],

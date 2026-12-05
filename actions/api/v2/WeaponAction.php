@@ -93,7 +93,7 @@ final class WeaponAction extends BaseAction
             ['category1', 'category2', 'key', 'subweapon', 'special', 'mainweapon', 'reskin', 'splatnet'],
             ArrayHelper::getColumn(
                 $langs,
-                static fn (string $lang) => sprintf('[%s]', $lang),
+                static fn (string $lang): string => sprintf('[%s]', $lang),
             ),
         );
 

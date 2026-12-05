@@ -46,7 +46,7 @@ final class I18nController extends Controller
     use i18n\WeaponShortNameTrait;
 
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'check-keys' => i18n\CheckKeysAction::class,

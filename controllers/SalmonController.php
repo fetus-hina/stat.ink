@@ -36,7 +36,7 @@ final class SalmonController extends Controller
     public $layout = 'main';
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -80,7 +80,7 @@ final class SalmonController extends Controller
     }
 
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'feed' => FeedAction::class,

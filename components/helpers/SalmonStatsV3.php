@@ -58,17 +58,17 @@ final class SalmonStatsV3
     private static function createImpl(Connection $db, User $user, DateTimeImmutable $now): bool
     {
         $tasks = [
-            'createUserStats' => static fn () => self::createUserStats($db, $user, $now),
-            'createUserGoldenEggStats' => static fn () => self::createUserGoldenEggStats($db, $user, $now),
-            'createBigrunStats' => static fn () => self::createBigrunStats($db, $user, $now),
-            'createEggstraWorkStats' => static fn () => self::createEggstraWorkStats($db, $user, $now),
-            'createBadgeProgress' => static fn () => self::createBadgeProgress($db, $user, $now),
-            'createUserEventStats' => static fn () => self::createUserEventStats($db, $user),
-            'createUserSpecialStats' => static fn () => self::createUserSpecialStats($db, $user),
-            'createUserWeaponStats' => static fn () => self::createUserWeaponStats($db, $user),
-            'createPlayedWithStats' => static fn () => self::createPlayedWithStats($db, $user),
-            'createBigrunHistogramStats' => static fn () => self::createBigrunHistogramStats($db, true),
-            'createEggstraWorkHistogramStats' => static fn () => self::createEggstraWorkHistogramStats($db),
+            'createUserStats' => static fn (): bool => self::createUserStats($db, $user, $now),
+            'createUserGoldenEggStats' => static fn (): bool => self::createUserGoldenEggStats($db, $user, $now),
+            'createBigrunStats' => static fn (): bool => self::createBigrunStats($db, $user, $now),
+            'createEggstraWorkStats' => static fn (): bool => self::createEggstraWorkStats($db, $user, $now),
+            'createBadgeProgress' => static fn (): bool => self::createBadgeProgress($db, $user, $now),
+            'createUserEventStats' => static fn (): bool => self::createUserEventStats($db, $user),
+            'createUserSpecialStats' => static fn (): bool => self::createUserSpecialStats($db, $user),
+            'createUserWeaponStats' => static fn (): bool => self::createUserWeaponStats($db, $user),
+            'createPlayedWithStats' => static fn (): bool => self::createPlayedWithStats($db, $user),
+            'createBigrunHistogramStats' => static fn (): bool => self::createBigrunHistogramStats($db, true),
+            'createEggstraWorkHistogramStats' => static fn (): bool => self::createEggstraWorkHistogramStats($db),
         ];
 
         foreach ($tasks as $label => $task) {

@@ -95,7 +95,7 @@ final class UserJsonController extends Controller
     }
 
     #[Override]
-    public function options($actionId)
+    public function options($actionId): array
     {
         $ret = parent::options($actionId);
         if ($actionId === 'update') {

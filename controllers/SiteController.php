@@ -39,7 +39,7 @@ use function implode;
 final class SiteController extends Controller
 {
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -56,7 +56,7 @@ final class SiteController extends Controller
     }
 
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'error' => [

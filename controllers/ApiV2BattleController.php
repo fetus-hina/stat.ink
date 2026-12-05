@@ -50,7 +50,7 @@ final class ApiV2BattleController extends Controller
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return array_merge(parent::behaviors(), [
             'contentNegotiator' => [
@@ -94,7 +94,7 @@ final class ApiV2BattleController extends Controller
     }
 
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'create' => [
@@ -280,7 +280,7 @@ final class ApiV2BattleController extends Controller
             return $result;
         } else {
             return array_values(array_map(
-                static fn ($model) => $model->toJsonArray(['events', 'splatnet_json']),
+                static fn ($model): array => $model->toJsonArray(['events', 'splatnet_json']),
                 $query->all(),
             ));
         }

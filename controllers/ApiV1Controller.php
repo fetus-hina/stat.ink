@@ -35,7 +35,7 @@ final class ApiV1Controller extends Controller
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -55,7 +55,7 @@ final class ApiV1Controller extends Controller
     }
 
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'battle' => [ 'class' => BattleAction::class ],

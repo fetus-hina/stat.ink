@@ -33,7 +33,7 @@ $datasets = [];
 foreach ($periods as $i => $period) {
   $thisHistogram = array_filter(
     $histogram,
-    static fn (Event3StatsPowerPeriodHistogram $it) => $it->period_id === $period->id,
+    static fn (Event3StatsPowerPeriodHistogram $it): bool => $it->period_id === $period->id,
   );
 
   if ($thisHistogram) {

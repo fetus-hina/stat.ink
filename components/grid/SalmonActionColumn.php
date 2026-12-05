@@ -33,7 +33,7 @@ final class SalmonActionColumn extends Column
      * @param Salmon2|Salmon3 $model
      */
     #[Override]
-    protected function renderDataCellContent($model, $key, $index)
+    protected function renderDataCellContent($model, $key, $index): string
     {
         $user = $this->user ?: $model->user;
 

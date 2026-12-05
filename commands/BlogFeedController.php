@@ -51,7 +51,7 @@ final class BlogFeedController extends Controller
         FeedReader::setHttpClient(
             new class () implements FeedReaderHttpClientInterface {
                 #[Override]
-                public function get($uri)
+                public function get($uri): Psr7ResponseDecorator
                 {
                     return new Psr7ResponseDecorator(
                         new GuzzleHttpClient()->request('GET', $uri),

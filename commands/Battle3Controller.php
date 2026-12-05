@@ -67,7 +67,7 @@ final class Battle3Controller extends Controller
             return ExitCode::UNSPECIFIED_ERROR;
         }
 
-        usort($players, static fn ($a, $b) => $a->id <=> $b->id);
+        usort($players, static fn ($a, $b): int => $a->id <=> $b->id);
 
         $results = [];
         foreach ($players as $player) {

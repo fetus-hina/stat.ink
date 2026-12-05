@@ -75,10 +75,7 @@ final class WeaponAction extends Action
         }
     }
 
-    /**
-     * @return string|Response
-     */
-    public function run()
+    public function run(): Response|string
     {
         if (!$this->rule) {
             return TypeHelper::instanceOf($this->controller, Controller::class)->redirect(['entire/weapon',
@@ -105,10 +102,10 @@ final class WeaponAction extends Action
     public function getRules(): array
     {
         $list = Rule::find()->with('mode')->all();
-        array_walk($list, static function ($a) {
+        array_walk($list, static function ($a): void {
             $a->name = Yii::t('app-rule', $a->name);
         });
-        usort($list, static function ($a, $b) {
+        usort($list, static function ($a, $b): int {
             if ($a->mode_id !== $b->mode_id) {
                 return $a->mode->key === 'regular' ? -1 : 1;
             }
@@ -170,7 +167,7 @@ final class WeaponAction extends Action
             ],
             Map::find()->all(),
         );
-        usort($ret, static fn ($a, $b) => strnatcasecmp($a['name'], $b['name']));
+        usort($ret, static fn ($a, $b): int => strnatcasecmp($a['name'], $b['name']));
         return $ret;
     }
 

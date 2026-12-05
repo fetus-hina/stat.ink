@@ -33,10 +33,7 @@ use function vsprintf;
 
 final class IndexAction extends Action
 {
-    /**
-     * @return string|Response
-     */
-    public function run(string $screen_name)
+    public function run(string $screen_name): string|Response
     {
         if (!$user = User::findOne(['screen_name' => $screen_name])) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));

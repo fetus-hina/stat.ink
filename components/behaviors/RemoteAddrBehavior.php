@@ -26,7 +26,7 @@ final class RemoteAddrBehavior extends AttributeBehavior
     ];
 
     #[Override]
-    protected function getValue($event)
+    protected function getValue($event): ?string
     {
         $request = Yii::$app->getRequest();
         return $request instanceof WebRequest ? $request->getUserIP() : null;

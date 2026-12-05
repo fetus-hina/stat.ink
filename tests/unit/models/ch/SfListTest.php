@@ -9,7 +9,7 @@ use app\models\ch\SfList;
 
 final class SfListTest extends Unit
 {
-    public function testIntegerList()
+    public function testIntegerList(): void
     {
         $model = SfList::create('3, 2, 1'); // will be sorted
         $this->assertInstanceOf(SfList::class, $model);
@@ -20,7 +20,7 @@ final class SfListTest extends Unit
         $this->assertEquals('1,2,3', (string)$model);
     }
 
-    public function testStringList()
+    public function testStringList(): void
     {
         $model = SfList::create(
             '"\\\\Not\\"A;Brand";v="99", "Chromium";v="84", "Google Chrome";v="84"',

@@ -23,6 +23,9 @@ final class ZxcvbnLanguageTest extends Unit
         $this->assertSame($expected, ZxcvbnLanguage::getAdditionalAssetClass($language));
     }
 
+    /**
+     * @return array<string, array{string, class-string|null}>
+     */
     public function provideCases(): array
     {
         return [
@@ -52,6 +55,9 @@ final class ZxcvbnLanguageTest extends Unit
         $this->assertSame($expected, ZxcvbnLanguage::getTranslationsPackageName($language));
     }
 
+    /**
+     * @return array<string, array{string, string}>
+     */
     public function provideTranslationsCases(): array
     {
         return [

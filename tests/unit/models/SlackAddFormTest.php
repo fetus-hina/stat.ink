@@ -27,6 +27,9 @@ final class SlackAddFormTest extends Unit
         $this->assertEquals($expect, !$model->hasErrors('webhook_url'));
     }
 
+    /**
+     * @return array<string, array{bool, string}>
+     */
     public function webhookUrlData(): array
     {
         return [
@@ -49,6 +52,9 @@ final class SlackAddFormTest extends Unit
         ];
     }
 
+    /**
+     * @return array{webhook_url: string, username: string, icon: string, channel: string, language_id: int}
+     */
     private function getValidAttributes(): array
     {
         return [

@@ -26,7 +26,7 @@ if (!$data) {
 
 $normalDistribData = Yii::$app->cache->getOrSet(
   [__FILE__, __LINE__, $abstract?->attributes],
-  static fn () => XPowerNormalDistribution::getDistributionFromStatXPowerDistribAbstract3(
+  static fn (): ?array => XPowerNormalDistribution::getDistributionFromStatXPowerDistribAbstract3(
     abstract: $abstract,
   ),
   86400,

@@ -66,7 +66,9 @@ trait AverageGPTrait
 
         fwrite(STDERR, "Average GPs calculation start...\n");
         Yii::$app->db->transaction(
-            fn (Connection $db) => $this->makeStatAverageGPsImpl($db, $targetSeasons, $yesterday),
+            function (Connection $db) use ($targetSeasons, $yesterday): void {
+                $this->makeStatAverageGPsImpl($db, $targetSeasons, $yesterday);
+            },
             Transaction::REPEATABLE_READ,
         );
         fwrite(STDERR, "Average GPs calculation done\n");

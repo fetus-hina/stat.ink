@@ -49,7 +49,7 @@ final class GearAction extends BaseAction
         $form->filterQuery($query);
 
         return array_map(
-            static fn ($gear) => $gear->toJsonArray(),
+            static fn ($gear): array => $gear->toJsonArray(),
             $query->all(),
         );
     }

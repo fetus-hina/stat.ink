@@ -79,7 +79,7 @@ use yii\widgets\DetailView;
     ],
     [
       'label' => Yii::t('app', 'Mode'),
-      'value' => static function (Battle2 $model) {
+      'value' => static function (Battle2 $model): string {
         if ($text = $model->getPrettyMode()) {
           return $text;
         }
@@ -96,7 +96,7 @@ use yii\widgets\DetailView;
     ],
     [
       'attribute' => 'map_id',
-      'value' => static fn (Battle2 $model) => Yii::t('app-map2', $model->map->name ?? '?'),
+      'value' => static fn (Battle2 $model): string => Yii::t('app-map2', $model->map->name ?? '?'),
     ],
     [
       'attribute' => 'weapon_id',
@@ -499,7 +499,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-battle', 'Team Inked'),
       'format' => 'raw',
-      'value' => static function (Battle2 $model) {
+      'value' => static function (Battle2 $model): ?string {
         if ($model->my_team_percent !== null && $model->his_team_percent !== null) {
           $myPct = (float)$model->my_team_percent;
           $hisPct = (float)$model->his_team_percent;
@@ -580,7 +580,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-battle', 'Final Count'),
       'format' => 'raw',
-      'value' => static function (Battle2 $model) {
+      'value' => static function (Battle2 $model): ?string {
         if ($model->my_team_count !== null && $model->his_team_count !== null) {
           $myCount = (int)$model->my_team_count;
           $hisCount = (int)$model->his_team_count;
@@ -617,7 +617,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-results', 'Kills / Deaths'),
       'format' => 'raw',
-      'value' => static fn (Battle2 $model) => BattleKillDeathColumn::widget([
+      'value' => static fn (Battle2 $model): string => BattleKillDeathColumn::widget([
         'assist' => $model->assist,
         'death' => $model->death,
         'kill' => $model->kill,
@@ -636,7 +636,7 @@ use yii\widgets\DetailView;
     ],
     [
       'label' => Yii::t('app-battle', 'Turf Inked + Bonus'), // (Nawabari)
-      'value' => static function (Battle2 $model) {
+      'value' => static function (Battle2 $model): ?string {
         if (!$model->isNawabari) {
           return null;
         }
@@ -661,7 +661,7 @@ use yii\widgets\DetailView;
     ],
     [
       'label' => Yii::t('app-results', 'Turf Inked'), // (Gachi)
-      'value' => static function (Battle2 $model) {
+      'value' => static function (Battle2 $model): ?string {
         if ($model->isNawabari) {
           return null;
         }
@@ -845,7 +845,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app', 'User Agent'),
       'format' => 'raw',
-      'value' => static function (Battle2 $model) {
+      'value' => static function (Battle2 $model): ?string {
         if (!$model->agent) {
           return null;
         }
@@ -870,7 +870,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'ua_variables',
       'format' => 'raw',
-      'value' => static function (Battle2 $model) {
+      'value' => static function (Battle2 $model): ?string {
         if ($model->ua_variables === null) {
           return null;
         }
@@ -878,7 +878,7 @@ use yii\widgets\DetailView;
           'table',
           Html::tag(
             'tbody',
-            (static function (array $rows) {
+            (static function (array $rows): string {
               $ret = [];
               foreach ($rows as $k => $v) {
                 $ret[] = Html::tag(
@@ -904,7 +904,7 @@ use yii\widgets\DetailView;
     [
       'attribute' => 'private_note',
       'format' => 'raw',
-      'value' => function (Battle2 $model) {
+      'value' => function (Battle2 $model): ?string {
         if ($model->private_note == '') {
           return null;
         }
@@ -932,7 +932,7 @@ use yii\widgets\DetailView;
     ],
     [
       'label' => Yii::t('app', 'Game Version'),
-      'value' => static fn (Battle2 $model) => $model->version->name ?? Yii::t('app', 'Unknown'),
+      'value' => static fn (Battle2 $model): string => $model->version->name ?? Yii::t('app', 'Unknown'),
     ],
     [
       'label' => Yii::t('app', 'Stats'),

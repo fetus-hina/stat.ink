@@ -28,7 +28,7 @@ use yii\web\View;
           'div',
           implode('', [
             // 勝敗表示
-            (static function () use ($model) {
+            (static function () use ($model): string {
               if ($model->is_win === null) {
                 return Html::tag(
                   'div',
@@ -82,7 +82,7 @@ use yii\web\View;
                 ),
                 Html::tag(
                   'div',
-                  (static function () use ($model) {
+                  (static function () use ($model): string {
                     if ($model->kill !== null && $model->death !== null) {
                       return sprintf(
                         '%s+%sK / %sD / %sS %s',

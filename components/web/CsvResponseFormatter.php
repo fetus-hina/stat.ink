@@ -64,7 +64,7 @@ final class CsvResponseFormatter extends Component implements ResponseFormatterI
         // 代替文字
         $substitute = new Resource(
             mb_substitute_character(),
-            static function ($old) {
+            static function ($old): void {
                 mb_substitute_character($old);
             },
         );

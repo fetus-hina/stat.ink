@@ -38,7 +38,7 @@ final class ApiV2Controller extends Controller
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -51,7 +51,7 @@ final class ApiV2Controller extends Controller
     }
 
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'cause-of-death' => CauseOfDeathAction::class,

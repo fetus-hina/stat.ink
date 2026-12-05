@@ -72,7 +72,7 @@ final class OgpProfile3Action extends Action
         $user = TypeHelper::instanceOf($this->user, User::class);
 
         return Yii::$app->db->transaction(
-            fn () => [
+            fn (): array => [
                 'user' => UserApiFormatter::toJson($user, false, false),
                 'player' => $this->playerData($user),
                 'battles' => $this->battleData($user),

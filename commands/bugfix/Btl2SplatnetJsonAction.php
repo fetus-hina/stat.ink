@@ -39,10 +39,8 @@ final class Btl2SplatnetJsonAction extends Action
      * 外側は ActiveRecord か Connection あたりが 2.0.14 から変換するもの。
      * この変な JSON をほどいてやることで、まともな JSONB カラムに変換する。
      * レコード数によるが死ぬほど時間がかかる。
-     *
-     * @return int
      */
-    public function run()
+    public function run(): int
     {
         $db = Yii::$app->db;
         $indexName = 'tmp_ix_battle2_splatnet_' . hash('crc32b', __METHOD__);
