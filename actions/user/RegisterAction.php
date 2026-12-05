@@ -11,6 +11,8 @@ namespace app\actions\user;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
+use app\enums\RegisterMethod;
 use app\models\LoginForm;
 use app\models\RegisterForm;
 use yii\web\Response;
@@ -20,18 +22,16 @@ use function is_array;
 
 final class RegisterAction extends BaseAction
 {
-    public const string METHOD_PASSKEY = 'passkey';
-    public const string METHOD_PASSWORD = 'password';
-
     #[Override]
     public function run(): string|Response
     {
         $request = Yii::$app->getRequest();
 
         // Passkey registration is the default; the form itself is handled by PasskeySignup*Action
-        if (!$request->isPost && $request->get('method') !== self::METHOD_PASSWORD) {
+        $method = RegisterMethod::tryFrom(TypeHelper::stringOrEmpty($request->get('method')));
+        if (!$request->isPost && $method !== RegisterMethod::Password) {
             return $this->controller->render('register', [
-                'method' => self::METHOD_PASSKEY,
+                'method' => RegisterMethod::Passkey,
                 'register' => new RegisterForm(['scenario' => RegisterForm::SCENARIO_PASSKEY]),
             ]);
         }
@@ -57,7 +57,7 @@ final class RegisterAction extends BaseAction
         }
 
         return $this->controller->render('register', [
-            'method' => self::METHOD_PASSWORD,
+            'method' => RegisterMethod::Password,
             'register' => $form,
         ]);
     }

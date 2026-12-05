@@ -7,8 +7,8 @@
 
 declare(strict_types=1);
 
-use app\actions\user\RegisterAction;
 use app\components\widgets\AdWidget;
+use app\enums\RegisterMethod;
 use app\models\RegisterForm;
 use yii\helpers\Html;
 use yii\web\View;
@@ -16,7 +16,7 @@ use yii\web\View;
 /**
  * @var RegisterForm $register
  * @var View $this
- * @var string $method
+ * @var RegisterMethod $method
  */
 
 $this->title = implode(' | ', [
@@ -36,7 +36,7 @@ $this->title = implode(' | ', [
         ['user/login'],
         [],
       ) . "\n" ?>
-      <?= $method === RegisterAction::METHOD_PASSWORD
+      <?= $method === RegisterMethod::Password
         ? $this->render('register/password', compact('register'))
         : $this->render('register/passkey', compact('register'))
       ?>

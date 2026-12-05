@@ -7,9 +7,9 @@
 
 declare(strict_types=1);
 
-use app\actions\user\RegisterAction;
 use app\assets\PasskeySignupAsset;
 use app\components\widgets\Icon;
+use app\enums\RegisterMethod;
 use app\models\RegisterForm;
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Html;
@@ -37,7 +37,7 @@ $this->registerJs(sprintf(
   ]),
 ), View::POS_HEAD);
 
-$passwordUrl = ['user/register', 'method' => RegisterAction::METHOD_PASSWORD];
+$passwordUrl = ['user/register', 'method' => RegisterMethod::Password->value];
 
 ?>
 <p>

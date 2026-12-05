@@ -7,9 +7,9 @@
 
 declare(strict_types=1);
 
-use app\actions\user\RegisterAction;
 use app\components\widgets\Icon;
 use app\components\widgets\PasswordStrength;
+use app\enums\RegisterMethod;
 use app\models\RegisterForm;
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Html;
@@ -31,7 +31,7 @@ use yii\web\View;
 </p>
 <?php $_ = ActiveForm::begin([
   'id' => 'register-form',
-  'action' => ['user/register', 'method' => RegisterAction::METHOD_PASSWORD],
+  'action' => ['user/register', 'method' => RegisterMethod::Password->value],
 ]); echo "\n" ?>
   <?= $_->field($register, 'name')
     ->textInput(['autocomplete' => 'nickname']) . "\n"
