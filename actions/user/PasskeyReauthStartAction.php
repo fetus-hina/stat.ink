@@ -14,7 +14,7 @@ use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyResponse;
 use app\components\helpers\WebAuthnHelper;
-use app\models\PasskeyChallenge;
+use app\enums\PasskeyPurpose;
 use app\models\UserPasskey;
 use stdClass;
 use yii\helpers\ArrayHelper;
@@ -58,7 +58,7 @@ final class PasskeyReauthStartAction extends BaseAction
         );
 
         PasskeyChallengeStore::issue(
-            PasskeyChallenge::PURPOSE_REAUTH,
+            PasskeyPurpose::Reauth,
             $webAuthn->getChallenge()->getBinaryString(),
             (int)$ident->id,
         );

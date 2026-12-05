@@ -15,8 +15,8 @@ use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyResponse;
 use app\components\helpers\UserNotifier;
+use app\enums\PasskeyPurpose;
 use app\models\PasskeyAttestationForm;
-use app\models\PasskeyChallenge;
 use app\models\UserPasskeyUser;
 use yii\web\BadRequestHttpException;
 use yii\web\ViewAction as BaseAction;
@@ -38,7 +38,7 @@ final class PasskeyRegisterFinishAction extends BaseAction
         $resp->format = 'json';
 
         // The challenge is single-use; take it before anything can fail
-        $challenge = PasskeyChallengeStore::take(PasskeyChallenge::PURPOSE_REGISTER, (int)$ident->id);
+        $challenge = PasskeyChallengeStore::take(PasskeyPurpose::Register, (int)$ident->id);
         if (!$challenge) {
             return PasskeyResponse::failure('no_challenge');
         }

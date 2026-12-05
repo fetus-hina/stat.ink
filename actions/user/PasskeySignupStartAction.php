@@ -14,7 +14,7 @@ use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyResponse;
 use app\components\helpers\WebAuthnHelper;
-use app\models\PasskeyChallenge;
+use app\enums\PasskeyPurpose;
 use app\models\RegisterForm;
 use yii\web\BadRequestHttpException;
 use yii\web\ViewAction as BaseAction;
@@ -65,7 +65,7 @@ final class PasskeySignupStartAction extends BaseAction
         );
 
         PasskeyChallengeStore::issue(
-            PasskeyChallenge::PURPOSE_SIGNUP,
+            PasskeyPurpose::Signup,
             $webAuthn->getChallenge()->getBinaryString(),
             null,
             [
