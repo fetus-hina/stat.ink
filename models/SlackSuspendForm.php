@@ -29,6 +29,7 @@ final class SlackSuspendForm extends Model
     public function rules(): array
     {
         return [
+            [['id'], 'integer'],
             [['id'], 'exist', 'targetClass' => Slack::class, 'targetAttribute' => 'id'],
             [['suspend'], 'boolean', 'trueValue' => 'yes', 'falseValue' => 'no'],
         ];

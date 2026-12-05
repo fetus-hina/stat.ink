@@ -56,6 +56,7 @@ final class BattleRerecognizeForm extends Model
     public function rules(): array
     {
         return [
+            [['id'], 'integer'],
             [['id'], 'exist',
                 'targetClass' => Battle::class,
                 'targetAttribute' => 'id',

@@ -31,6 +31,7 @@ final class ApiV1BattleListForm extends Model
     public function rules(): array
     {
         return [
+            [['id'], 'integer'],
             [['id'], 'exist',
                 'targetClass' => Battle::class,
                 'targetAttribute' => 'id',

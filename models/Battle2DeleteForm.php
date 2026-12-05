@@ -32,6 +32,7 @@ final class Battle2DeleteForm extends Model
         return [
             [['battle'], 'required'],
             [['agree'], 'required', 'message' => $agreeErrorMessage],
+            [['battle'], 'integer'],
             [['battle'], 'exist',
                 'targetClass' => Battle2::class,
                 'targetAttribute' => 'id',

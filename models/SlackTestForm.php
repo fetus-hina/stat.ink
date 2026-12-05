@@ -25,6 +25,7 @@ final class SlackTestForm extends Model
     public function rules(): array
     {
         return [
+            [['id'], 'integer'],
             [['id'], 'exist', 'targetClass' => Slack::class, 'targetAttribute' => 'id'],
         ];
     }
