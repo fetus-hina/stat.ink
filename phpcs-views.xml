@@ -34,9 +34,6 @@
     <exclude name="Generic.Formatting.DisallowMultipleStatements"/>
 
     <!-- The same as phpcs.xml -->
-    <exclude name="SlevomatCodingStandard.Operators.DisallowEqualOperators"/>
-    <exclude name="Universal.Operators.StrictComparisons.LooseEqual"/>
-    <exclude name="Universal.Operators.StrictComparisons.LooseNotEqual"/>
     <exclude name="SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable"/>
     <exclude name="Squiz.NamingConventions.ValidVariableName"/>
   </rule>

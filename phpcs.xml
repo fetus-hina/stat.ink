@@ -39,11 +39,8 @@
   <exclude-pattern>*/schedule/</exclude-pattern>
 
   <rule ref="JP3CKI">
-    <exclude name="SlevomatCodingStandard.Operators.DisallowEqualOperators"/><!-- "==" -> "==="; this project has legacy code... -->
     <exclude name="SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable"/><!-- $_SERVER ないのはつらい -->
     <exclude name="Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps"/>
-    <exclude name="Universal.Operators.StrictComparisons.LooseEqual"/><!-- "==" -> "==="; this project has legacy code... -->
-    <exclude name="Universal.Operators.StrictComparisons.LooseNotEqual"/><!-- "!=" -> "!==" -->
 
     <!-- TODO -->
     <exclude name="Squiz.NamingConventions.ValidVariableName"/><!-- like $screen_name -->
