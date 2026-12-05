@@ -25,7 +25,7 @@ final class SfList extends Model implements Stringable
     /**
      * @var list<SfItem>
      */
-    public $items = [];
+    public array $items = [];
 
     public static function create(string $text, bool $sort = true): ?self
     {

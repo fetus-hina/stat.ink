@@ -34,8 +34,7 @@ use const SORT_STRING;
 
 final class ActivityAction extends Action
 {
-    /** @var Response */
-    public $resp;
+    public Response $resp;
 
     #[Override]
     public function init(): void

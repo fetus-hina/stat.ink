@@ -31,10 +31,7 @@ final class PanelListItemWidget extends Widget
      */
     public array $itemClasses = [];
 
-    /**
-     * @var Battle|Battle2|Battle3|Salmon2|Salmon3
-     */
-    public $model;
+    public Battle|Battle2|Battle3|Salmon2|Salmon3 $model;
 
     #[Override]
     public function init(): void

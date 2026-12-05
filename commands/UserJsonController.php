@@ -41,6 +41,7 @@ use function fseek;
 use function ftruncate;
 use function fwrite;
 use function gzencode;
+use function is_bool;
 use function memory_get_usage;
 use function number_format;
 use function passthru;
@@ -70,28 +71,43 @@ final class UserJsonController extends Controller
     public $defaultAction = 'auto-update';
 
     /**
-     * @var string JSONの保存先のパス
+     * @var string JSONの保存先のパス (未指定か空なら runtime/user-json)
      */
-    public $basePath;
+    public string $basePath = '';
 
     /**
-     * @var int 対象にするユーザのID
+     * @var int|string|bool|null 対象にするユーザのID (値のない --userId は true になる)
      */
-    public $userId;
+    public int|string|bool|null $userId = null;
 
     /**
-     * @var string 対象にするユーザのscreen name
+     * @var string|bool|null 対象にするユーザのscreen name (値のない --screenName は true になる)
      */
-    public $screenName;
+    public string|bool|null $screenName = null;
 
     #[Override]
     public function init(): void
     {
         parent::init();
-        if ($this->basePath === null) {
+        Yii::setAlias('@web', rtrim(Yii::$app->urlManager->baseUrl, '/'));
+    }
+
+    /**
+     * @inheritdoc
+     */
+    #[Override]
+    public function beforeAction($action): bool
+    {
+        if (!parent::beforeAction($action)) {
+            return false;
+        }
+
+        // The options are set after init(), before beforeAction()
+        if ($this->basePath === '') {
             $this->basePath = Yii::getAlias('@app/runtime/user-json');
         }
-        Yii::setAlias('@web', rtrim(Yii::$app->urlManager->baseUrl, '/'));
+
+        return true;
     }
 
     #[Override]
@@ -219,10 +235,11 @@ final class UserJsonController extends Controller
     {
         if ($this->user === false) {
             $where = ['and'];
-            if ($this->userId) {
+            // An option without a value is true, which names no user
+            if (!is_bool($this->userId) && $this->userId) {
                 $where[] = ['{{user}}.[[id]]' => $this->userId];
             }
-            if ($this->screenName) {
+            if (!is_bool($this->screenName) && $this->screenName) {
                 $where[] = ['{{user}}.[[screen_name]]' => $this->screenName];
             }
             if (count($where) === 1) {

@@ -25,9 +25,9 @@ final class MigrateController extends BaseController
     #[Override]
     public $templateFile = '@app/views/migration/default_migration.php';
     /**
-     * @var string|bool|null
+     * @var string|bool|null The template of the migration: a key of $generatorTemplateFiles, or "default"
      */
-    public $template;
+    public string|bool|null $template = null;
 
     #[Override]
     public function init(): void

@@ -218,7 +218,7 @@ final class Icon
     /**
      * @var array<string, string>
      */
-    private static $biMap = [
+    private static array $biMap = [
         'addSomething' => 'plus-circle',
         'android' => 'android2',
         'apiJson' => 'braces',
@@ -291,7 +291,7 @@ final class Icon
     /**
      * @var array<string, string>
      */
-    private static $fasMap = [
+    private static array $fasMap = [
         'appLink' => 'link',
         'appUnlink' => 'unlink',
         'hasDisconnected' => 'tint-slash',
@@ -306,7 +306,7 @@ final class Icon
      *   3?: bool|string|array{0: string, 1: string, 2?: array<string, mixed>}|null
      * }>
      */
-    private static $assetImageMap = [
+    private static array $assetImageMap = [
         'bluesky' => [AppLinkAsset::class, 'bluesky.png'],
         'bronzeScale' => [SalmonScaleIconAsset::class, 'scale_bronze.png', ['app-salmon-scale3', 'Bronze'], true],
         'goldScale' => [SalmonScaleIconAsset::class, 'scale_gold.png', ['app-salmon-scale3', 'Gold'], true],

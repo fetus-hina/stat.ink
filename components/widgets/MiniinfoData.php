@@ -18,6 +18,7 @@ use yii\base\Widget;
 use yii\bootstrap\BootstrapAsset;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
+use yii\i18n\Formatter as YiiFormatter;
 
 use function is_array;
 use function is_string;
@@ -64,9 +65,9 @@ final class MiniinfoData extends Widget
      * of Yii::createObject(), which also accepts it; without it, the unsealed shape would allow any
      * value for __class.
      *
-     * @var \yii\i18n\Formatter|class-string|array{class: class-string, __class?: class-string, ...}|null
+     * @var YiiFormatter|class-string|array{class: class-string, __class?: class-string, ...}|null
      */
-    public $formatter;
+    public YiiFormatter|string|array|null $formatter = null;
 
     #[Override]
     public function init(): void
@@ -77,7 +78,7 @@ final class MiniinfoData extends Widget
         }
         if (is_array($this->formatter) || is_string($this->formatter)) {
             $formatter = Yii::createObject($this->formatter);
-            $this->formatter = $formatter instanceof \yii\i18n\Formatter
+            $this->formatter = $formatter instanceof YiiFormatter
                 ? $formatter
                 : Yii::createObject(Formatter::class);
         }
@@ -145,7 +146,7 @@ final class MiniinfoData extends Widget
             $options['title'] = $valueTitle;
         }
 
-        $f = TypeHelper::instanceOf($this->formatter, \yii\i18n\Formatter::class);
+        $f = TypeHelper::instanceOf($this->formatter, YiiFormatter::class);
         if ($value === null && $nullDisplay !== null) {
             $value = $nullDisplay;
             $format = $nullDisplayFormat;

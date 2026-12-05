@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\behaviors;
 
+use Closure;
 use Override;
 use yii\base\Behavior;
 use yii\base\Model;
@@ -36,9 +37,9 @@ final class SplatnetNumberBehavior extends Behavior
     public string $keyAttribute = '[[key]]';
 
     /**
-     * @var (callable(Query): void)|null
+     * @var (Closure(Query): void)|null
      */
-    public $modifier = null; // function (Query $query) : void {}
+    public ?Closure $modifier = null; // function (Query $query) : void {}
     public mixed $notFound = null; // value || function (int $value) : ?string {}
 
     /**

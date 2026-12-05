@@ -44,14 +44,11 @@ use const SORT_STRING;
 
 final class SfItem extends Model implements Stringable
 {
-    /**
-     * @var int|float|string|bool|null
-     */
-    public $value;
+    public int|float|string|bool|null $value = null;
     /**
      * @var array<string, int|float|string|bool|null>
      */
-    public $params = [];
+    public array $params = [];
 
     public static function create(string $text): ?self
     {
