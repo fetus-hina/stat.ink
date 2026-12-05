@@ -331,20 +331,11 @@ final class ApidocController extends Controller
 
         return preg_replace_callback(
             '/\{\w+\}/',
-            static function (array $match) use ($flagIconCssVersion, $cc): string {
-                switch ($match[0]) {
-                    case '{cdn}':
-                        return static::FLAGICON_CDN;
-
-                    case '{version}':
-                        return rawurlencode($flagIconCssVersion);
-
-                    case '{cc}':
-                        return rawurlencode($cc);
-
-                    default:
-                        return $match[0];
-                }
+            static fn (array $match): string => match ($match[0]) {
+                '{cdn}' => static::FLAGICON_CDN,
+                '{version}' => rawurlencode($flagIconCssVersion),
+                '{cc}' => rawurlencode($cc),
+                default => $match[0],
             },
             static::FLAGICON_URL,
         ) ?? throw new RuntimeException(preg_last_error_msg());

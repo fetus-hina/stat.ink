@@ -154,31 +154,12 @@ trait AggregateFunctionsTrait
     {
         $date = new DateTimeImmutable('now', new DateTimeZone('Etc/UTC'))
             ->setTimestamp($period * 7200);
-        switch ((int)$date->format('n')) {
-            case 1:
-            case 2:
-                return sprintf('%04d-%02d-%02d', (int)$date->format('Y') - 1, 12, 1);
-
-            case 3:
-            case 4:
-            case 5:
-                return sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 3, 1);
-
-            case 6:
-            case 7:
-            case 8:
-                return sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 6, 1);
-
-            case 9:
-            case 10:
-            case 11:
-                return sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 9, 1);
-
-            case 12:
-                return sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 12, 1);
-
-            default:
-                throw new LogicException();
-        }
+        return match ((int)$date->format('n')) {
+            1, 2 => sprintf('%04d-%02d-%02d', (int)$date->format('Y') - 1, 12, 1),
+            3, 4, 5 => sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 3, 1),
+            6, 7, 8 => sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 6, 1),
+            9, 10, 11 => sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 9, 1),
+            12 => sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 12, 1),
+        };
     }
 }

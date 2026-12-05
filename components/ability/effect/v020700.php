@@ -66,83 +66,30 @@ class v020700 extends v020600
     #[Override]
     protected function getSpecialDurationDefaultSec(): int|float|null
     {
-        switch ($this->battle->weapon->special->key ?? null) {
-            case null:
-                return null;
-            case 'barrier':
-                return 5;
-            case 'supersensor':
-                return 9;
-            default:
-                return 6;
-        }
+        return match ($this->battle->weapon->special->key ?? null) {
+            null => null,
+            'barrier' => 5,
+            'supersensor' => 9,
+            default => 6,
+        };
     }
 
     protected function getSpecialLossPctBase(): ?float
     {
-        switch ($this->battle->weapon->key ?? null) {
-            case null:
-                return null;
-
-            case '96gal_deco':
-            case 'bamboo14mk3':
-            case 'dynamo':
-            case 'dynamo_tesla':
-            case 'herocharger_replica':
-            case 'nova_neo':
-            case 'octoshooter_replica':
-            case 'splatcharger':
-            case 'splatscope':
-            case 'sshooter_collabo':
-                return 0.75;
-
-            case '52gal':
-            case 'barrelspinner_deco':
-            case 'carbon':
-            case 'dynamo_burned':
-            case 'hissen':
-            case 'hotblaster_custom':
-            case 'l3reelgun_d':
-            case 'liter3k':
-            case 'liter3k_custom':
-            case 'liter3k_scope':
-            case 'liter3k_scope_custom':
-            case 'nova':
-            case 'prime_berry':
-            case 'splatcharger_wakame':
-            case 'splatroller_collabo':
-            case 'splatscope_wakame':
-            case 'splatspinner_collabo':
-            case 'splatspinner_repair':
-            case 'squiclean_g':
-            case 'sshooter_wasabi':
-            case 'wakaba':
-                return 0.60;
-
-            default:
-                return 0.40;
-        }
+        return match ($this->battle->weapon->key ?? null) {
+            null => null,
+            '96gal_deco', 'bamboo14mk3', 'dynamo', 'dynamo_tesla', 'herocharger_replica', 'nova_neo', 'octoshooter_replica', 'splatcharger', 'splatscope', 'sshooter_collabo' => 0.75,
+            '52gal', 'barrelspinner_deco', 'carbon', 'dynamo_burned', 'hissen', 'hotblaster_custom', 'l3reelgun_d', 'liter3k', 'liter3k_custom', 'liter3k_scope', 'liter3k_scope_custom', 'nova', 'prime_berry', 'splatcharger_wakame', 'splatroller_collabo', 'splatscope_wakame', 'splatspinner_collabo', 'splatspinner_repair', 'squiclean_g', 'sshooter_wasabi', 'wakaba' => 0.60,
+            default => 0.40,
+        };
     }
 
     protected function getSwimSpeedBase(): ?float
     {
-        switch ($this->battle->weapon->key ?? null) {
-            case null:
-                return null;
-
-            case 'dynamo':
-            case 'dynamo_burned':
-            case 'dynamo_tesla':
-            case 'hydra':
-            case 'hydra_custom':
-            case 'liter3k':
-            case 'liter3k_custom':
-            case 'liter3k_scope':
-            case 'liter3k_scope_custom':
-                return 0.9;
-
-            default:
-                return 1.0;
-        }
+        return match ($this->battle->weapon->key ?? null) {
+            null => null,
+            'dynamo', 'dynamo_burned', 'dynamo_tesla', 'hydra', 'hydra_custom', 'liter3k', 'liter3k_custom', 'liter3k_scope', 'liter3k_scope_custom' => 0.9,
+            default => 1.0,
+        };
     }
 }

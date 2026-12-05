@@ -98,22 +98,13 @@ final class PerLobby extends Widget
      */
     private function getListAttributes(User $user, UserStat3 $model): array
     {
-        switch ($model->lobby?->key) {
-            case 'regular':
-            case 'splatfest_challenge':
-            case 'splatfest_open':
-                return $this->getListAttributesForTurfWar($user, $model);
-
-            case 'bankara_challenge':
-            case 'bankara_open':
-                return $this->getListAttributesForBankara($user, $model);
-
-            case 'xmatch':
-                return $this->getListAttributesForXMatch($user, $model);
-            // case 'league':
-        }
-
-        return $this->getListDefaultAttributes($user, $model);
+        return match ($model->lobby?->key) {
+            'regular', 'splatfest_challenge', 'splatfest_open' => $this->getListAttributesForTurfWar($user, $model),
+            'bankara_challenge', 'bankara_open' => $this->getListAttributesForBankara($user, $model),
+            'xmatch' => $this->getListAttributesForXMatch($user, $model),
+            // 'league'
+            default => $this->getListDefaultAttributes($user, $model),
+        };
     }
 
     /**
