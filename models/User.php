@@ -494,9 +494,8 @@ class User extends ActiveRecord implements IdentityInterface
     #[Override]
     public function getId(): int
     {
-        $id = $this->getAttribute('id');
-
-        return is_int($id) ? $id : throw new LogicException('The user has no ID before it is saved');
+        return TypeHelper::intOrNull($this->getAttribute('id'))
+            ?? throw new LogicException('The user has no ID before it is saved');
     }
 
     /**

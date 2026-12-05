@@ -21,6 +21,14 @@ final class UserGetIdTest extends Unit
         $this->assertSame(42, $user->getId());
     }
 
+    public function testReturnsTheIdOfAnIntegerString(): void
+    {
+        $user = new User();
+        $user->setAttribute('id', '42');
+
+        $this->assertSame(42, $user->getId());
+    }
+
     public function testThrowsWithoutAnId(): void
     {
         $this->expectException(LogicException::class);
