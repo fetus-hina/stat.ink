@@ -112,7 +112,7 @@ class Migration extends BaseMigration
                 ->from($tableName)
                 ->where([$keyColumn => $key])
                 ->limit(1)
-                ->scalar(),
+                ->scalar($this->db),
             FILTER_VALIDATE_INT,
         );
 
