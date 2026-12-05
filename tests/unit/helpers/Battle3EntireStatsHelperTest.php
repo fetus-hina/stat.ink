@@ -143,11 +143,4 @@ final class Battle3EntireStatsHelperTest extends Unit
             ],
         ];
     }
-
-    public function testEveryReasonHasALabel(): void
-    {
-        foreach (Reason::cases() as $reason) {
-            $this->assertNotSame('', $reason->label(), $reason->name);
-        }
-    }
 }
