@@ -38,7 +38,7 @@ final class HttpUserAgent extends ActiveRecord
             $ua = $request instanceof WebRequest ? ($request->userAgent ?? '') : '';
         }
 
-        $ua = (string)@mb_convert_encoding($ua, 'UTF-8', 'UTF-8');
+        $ua = (string)mb_convert_encoding($ua, 'UTF-8', 'UTF-8');
         $ua = preg_replace('/[^\x20-\x7e]+/', ' ', $ua) ?? throw new RuntimeException(preg_last_error_msg());
         $ua = preg_replace('/\s+/', ' ', $ua);
         $ua = trim((string)$ua);

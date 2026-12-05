@@ -108,7 +108,7 @@ final class AuditController extends Controller
                 }
             }
         } finally {
-            @fclose($fh);
+            fclose($fh);
         }
 
         return $ok;

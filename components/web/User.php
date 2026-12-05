@@ -232,7 +232,7 @@ final class User extends \yii\web\User
     {
         Yii::beginProfile('decodeIdentityCookieValue', __METHOD__);
         try {
-            $value = @StringHelper::base64UrlDecode($value);
+            $value = StringHelper::base64UrlDecode($value);
             if (!$value) {
                 return null;
             }

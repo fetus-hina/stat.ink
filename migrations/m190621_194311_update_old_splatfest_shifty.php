@@ -115,7 +115,7 @@ final class m190621_194311_update_old_splatfest_shifty extends Migration
      */
     private function loadLayoutData(): Generator
     {
-        if (!$fh = @fopen(__FILE__, 'rt')) {
+        if (!$fh = fopen(__FILE__, 'rt')) {
             throw new Exception('Could not open the file');
         }
         fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);

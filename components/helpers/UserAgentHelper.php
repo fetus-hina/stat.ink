@@ -78,9 +78,9 @@ final class UserAgentHelper
         fwrite($pipes[0], $userAgent);
         fclose($pipes[0]);
 
-        $json = @stream_get_contents($pipes[1]);
+        $json = stream_get_contents($pipes[1]);
         fclose($pipes[1]);
-        $status = @proc_close($handle);
+        $status = proc_close($handle);
         if ($status != 0) {
             return null;
         }

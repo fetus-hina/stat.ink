@@ -134,7 +134,7 @@ abstract class AssetBundle extends BaseAssetBundle
                     throw $e;
                 }
             } finally {
-                @chdir($cwd);
+                chdir($cwd);
             }
         } finally {
             Yii::endProfile("symlink({$from}, {$to})", __METHOD__);

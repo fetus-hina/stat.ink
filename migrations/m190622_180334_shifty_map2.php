@@ -81,7 +81,7 @@ final class m190622_180334_shifty_map2 extends Migration
      */
     public function getLayouts(): Generator
     {
-        if (!$fh = @fopen(__FILE__, 'rt')) {
+        if (!$fh = fopen(__FILE__, 'rt')) {
             throw new Exception('Could not open the file');
         }
 
