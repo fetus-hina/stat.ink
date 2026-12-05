@@ -63,8 +63,7 @@ final class m200829_210631_traditional_chinese extends Migration
 
     public function getChineseLanguageId(): int
     {
-        return (int)($this->key2id('language', 'zh-TW', 'lang')
-        );
+        return $this->key2id('language', 'zh-TW', 'lang');
     }
 
     /**

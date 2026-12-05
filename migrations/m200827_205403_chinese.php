@@ -73,8 +73,7 @@ final class m200827_205403_chinese extends Migration
 
     public function getChineseLanguageId(): int
     {
-        return (int)($this->key2id('language', 'zh-CN', 'lang')
-        );
+        return $this->key2id('language', 'zh-CN', 'lang');
     }
 
     /**

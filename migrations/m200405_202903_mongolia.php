@@ -30,15 +30,15 @@ final class m200405_202903_mongolia extends Migration
                 'Asia/Ulaanbaatar',
                 'Mongolia',
                 (int)$order + 1,
-                (int)$region,
-                (int)$tzGroup,
+                $region,
+                $tzGroup,
             ],
             [
                 'Asia/Hovd',
                 'Mongolia (West)',
                 (int)$order + 2,
-                (int)$region,
-                (int)$tzGroup,
+                $region,
+                $tzGroup,
             ],
         ]);
 
@@ -47,7 +47,7 @@ final class m200405_202903_mongolia extends Migration
         $country = $this->key2id('country', 'mn');
 
         $this->batchInsert('timezone_country', ['timezone_id', 'country_id'], array_map(
-            static fn (array $row): array => [(int)$row['id'], (int)$country],
+            static fn (array $row): array => [(int)$row['id'], $country],
             (new Query())
                 ->select('*')
                 ->from('timezone')
@@ -61,8 +61,8 @@ final class m200405_202903_mongolia extends Migration
     {
         $country = $this->key2id('country', 'mn');
 
-        $this->delete('timezone_country', ['country_id' => (int)$country]);
+        $this->delete('timezone_country', ['country_id' => $country]);
         $this->delete('timezone', ['identifier' => ['Asia/Ulaanbaatar', 'Asia/Hovd']]);
-        $this->delete('country', ['id' => (int)$country]);
+        $this->delete('country', ['id' => $country]);
     }
 }

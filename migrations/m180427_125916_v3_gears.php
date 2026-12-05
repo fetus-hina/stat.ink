@@ -91,7 +91,7 @@ final class m180427_125916_v3_gears extends Migration
                 yield [
                     static::name2key($data[1]),
                     $data[1],
-                    $type,
+                    $type ?? throw new LogicException('No gear type before ' . $line),
                     $brands[$data[2]],
                     $abilities[$data[3]],
                     (int)$data[0],

@@ -34,7 +34,7 @@ final class m170710_121531_gachi2 extends Migration
 
         $modeId = $this->key2id('mode2', 'gachi');
         $this->batchInsert('mode_rule2', ['mode_id', 'rule_id'], array_map(
-            static fn (int $ruleId): array => [(int)$modeId, $ruleId],
+            static fn (int $ruleId): array => [$modeId, $ruleId],
             (new Query())
                 ->select('id')
                 ->from('rule2')
