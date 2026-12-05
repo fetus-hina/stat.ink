@@ -16,6 +16,7 @@ parameters:
     - controllers/
     - data/phpcs/
     - deploy/deploy.php
+    - enums/
     - messages/
     - migrations/
     - models/

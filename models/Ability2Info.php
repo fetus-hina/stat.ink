@@ -11,6 +11,7 @@ namespace app\models;
 
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\enums\WeaponWeight2;
 use yii\base\Model;
 
 use function array_merge;
@@ -34,10 +35,6 @@ use function vsprintf;
  */
 final class Ability2Info extends Model
 {
-    private const int WEIGHT_LIGHT = 0;
-    private const int WEIGHT_MEDIUM = 1;
-    private const int WEIGHT_HEAVY = 2;
-
     public ?Weapon2 $weapon = null;
     public ?SplatoonVersion2 $version = null;
     public ?Ability2 $ability = null;
@@ -659,9 +656,9 @@ final class Ability2Info extends Model
             ];
         };
         $results = array_merge($results, $calcRunSpeed(match (self::weaponWeight($key)) {
-            self::WEIGHT_LIGHT => 1.04,
-            self::WEIGHT_MEDIUM => 0.96,
-            self::WEIGHT_HEAVY => 0.88,
+            WeaponWeight2::Light => 1.04,
+            WeaponWeight2::Medium => 0.96,
+            WeaponWeight2::Heavy => 0.88,
         }));
 
         // TODO: 射撃中速度計算
@@ -842,16 +839,16 @@ final class Ability2Info extends Model
             // そうでなければ以降の式と共通
             if ($this->haveNinja && version_compare($this->version->tag, '2.4.0', '<')) {
                 return match ($weight) {
-                    self::WEIGHT_LIGHT => $calcSpeed(2.016, 0.384, 0.5, 0.9),
-                    self::WEIGHT_MEDIUM => $calcSpeed(1.92, 0.48, 0.5, 0.9),
-                    self::WEIGHT_HEAVY => $calcSpeed(1.728, 0.672, 0.5, 0.9),
+                    WeaponWeight2::Light => $calcSpeed(2.016, 0.384, 0.5, 0.9),
+                    WeaponWeight2::Medium => $calcSpeed(1.92, 0.48, 0.5, 0.9),
+                    WeaponWeight2::Heavy => $calcSpeed(1.728, 0.672, 0.5, 0.9),
                 };
             }
 
             // 4.2.x までで修正する必要があるのは重量級だけ
             if (
                 version_compare($this->version->tag, '4.3.0', '<') &&
-                $weight === self::WEIGHT_HEAVY
+                $weight === WeaponWeight2::Heavy
             ) {
                 return $this->haveNinja
                     ? $calcSpeed(1.728, 0.5376, 0.5, 0.9)
@@ -860,13 +857,13 @@ final class Ability2Info extends Model
         }
 
         return match ($weight) {
-            self::WEIGHT_LIGHT => $this->haveNinja
+            WeaponWeight2::Light => $this->haveNinja
                 ? $calcSpeed(2.016, 0.3072, 0.5, 0.9)
                 : $calcSpeed(2.016, 0.384, 0.5, 1.0),
-            self::WEIGHT_MEDIUM => $this->haveNinja
+            WeaponWeight2::Medium => $this->haveNinja
                 ? $calcSpeed(1.92, 0.384, 0.5, 0.9)
                 : $calcSpeed(1.92, 0.48, 0.5, 1.0),
-            self::WEIGHT_HEAVY => $this->haveNinja
+            WeaponWeight2::Heavy => $this->haveNinja
                 ? $calcSpeed(1.728, 0.5376, 0.64285714285, 0.9)
                 : $calcSpeed(1.728, 0.672, 0.64285714285, 1.0),
         };
@@ -887,15 +884,12 @@ final class Ability2Info extends Model
         return $min + ($max - $min) * pow($x, log($mid) / log(0.5));
     }
 
-    /**
-     * @return self::WEIGHT_*
-     */
-    private static function weaponWeight(string $key): int
+    private static function weaponWeight(string $key): WeaponWeight2
     {
         return match ($key) {
-            'bamboo14mk1', 'bold', 'carbon', 'clashblaster', 'hissen', 'nova', 'nzap85', 'pablo', 'promodeler_mg', 'sputtery', 'spygadget', 'wakaba' => self::WEIGHT_LIGHT,
-            'campingshelter', 'dynamo', 'explosher', 'hydra', 'liter4k' => self::WEIGHT_HEAVY,
-            default => self::WEIGHT_MEDIUM,
+            'bamboo14mk1', 'bold', 'carbon', 'clashblaster', 'hissen', 'nova', 'nzap85', 'pablo', 'promodeler_mg', 'sputtery', 'spygadget', 'wakaba' => WeaponWeight2::Light,
+            'campingshelter', 'dynamo', 'explosher', 'hydra', 'liter4k' => WeaponWeight2::Heavy,
+            default => WeaponWeight2::Medium,
         };
     }
 }
