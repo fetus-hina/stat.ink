@@ -95,7 +95,7 @@ final class PanelListWidget extends Widget
         $ret = [];
         foreach ($this->models as $model) {
             $tmp = $this->itemClass::widget(['model' => $model]);
-            if ($tmp != '') {
+            if ($tmp !== '') {
                 $ret[] = $tmp;
             }
         }

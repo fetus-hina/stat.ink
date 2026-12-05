@@ -206,7 +206,7 @@ class User extends ActiveRecord implements IdentityInterface
 
                     $v = trim(preg_replace('/[^\d]+/', '', (string)$v)
                         ?? throw new RuntimeException(preg_last_error_msg()));
-                    return $v != '' ? $v : null;
+                    return $v !== '' ? $v : null;
                 },
             ],
             [['sw_friend_code'], 'string', 'min' => 12, 'max' => 12],

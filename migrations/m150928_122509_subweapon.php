@@ -66,7 +66,7 @@ final class m150928_122509_subweapon extends Migration
         fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
         while (!feof($fh)) {
             $line = rtrim((string)fgets($fh));
-            if ($line != '') {
+            if ($line !== '') {
                 if (substr($line, 0, 1) !== ' ') {
                     $currentSubweaponId = TypeHelper::instanceOf(Subweapon::findOne(['key' => $line]), Subweapon::class)->id;
                 } else {

@@ -194,14 +194,14 @@ final class IndexFilterForm extends Model
             case 'asc':
             case 'desc':
                 $query->orderBy([
-                    'id' => $this->order == 'desc' ? SORT_DESC : SORT_ASC,
+                    'id' => $this->order === 'desc' ? SORT_DESC : SORT_ASC,
                 ]);
                 break;
 
             case 'splatnet_asc':
             case 'splatnet_desc':
                 $query->orderBy([
-                    'splatnet_number' => $this->order == 'splatnet_desc' ? SORT_DESC : SORT_ASC,
+                    'splatnet_number' => $this->order === 'splatnet_desc' ? SORT_DESC : SORT_ASC,
                 ]);
                 break;
 

@@ -102,7 +102,7 @@ $this->registerCss('tr.max>td{font-weight:bold}');
 <?php $count = $_map->count ?>
 <?php $total += $count ?>
 <?php $maxCount = max($maxCount, $count) ?>
-          <?= Html::beginTag('tr', ['class' => ($count > 0 && $count == $maxCount ? 'max' : '')]) . "\n" ?>
+          <?= Html::beginTag('tr', ['class' => ($count > 0 && $count === $maxCount ? 'max' : '')]) . "\n" ?>
             <td>
               <?= Html::a(
                 Html::encode(Yii::t('app-map', $map->name)),

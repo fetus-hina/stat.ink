@@ -147,7 +147,7 @@ final class UserLanguage
         try {
             Yii::beginProfile(__FUNCTION__, __METHOD__);
             $crawlerDetect = new CrawlerDetect();
-            if ($ua == '' || $crawlerDetect->isCrawler($ua)) {
+            if ($ua === '' || $crawlerDetect->isCrawler($ua)) {
                 Yii::info("It looks this UA is a crawler: {$ua}", __METHOD__);
                 return true;
             }

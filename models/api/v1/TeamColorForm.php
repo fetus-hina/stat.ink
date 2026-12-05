@@ -83,7 +83,7 @@ final class TeamColorForm extends Model
 
     public function makeHue(): void
     {
-        if ($this->hasErrors() || TypeHelper::stringOrEmpty($this->hue) != '') {
+        if ($this->hasErrors() || TypeHelper::stringOrEmpty($this->hue) !== '') {
             return;
         }
         if (!is_array($this->rgb) || count($this->rgb) !== 3 || !array_is_list($this->rgb)) {

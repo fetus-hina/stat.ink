@@ -49,7 +49,7 @@ final class LoginWithTwitter extends ActiveRecord
             [['name'], 'filter',
                 'filter' => function (mixed $value): string {
                     $value = trim(mb_substr(TypeHelper::stringOrEmpty($value), 0, 32, 'UTF-8'));
-                    return $value == ''
+                    return $value === ''
                         ? sprintf('@%s', $this->screen_name)
                         : $value;
                 },

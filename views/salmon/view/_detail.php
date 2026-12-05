@@ -265,7 +265,7 @@ $widget = Yii::createObject([
       throw new LogicException('Unexpected format');
     }
     $value = TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $format);
-    if ($value == '') {
+    if ($value === '') {
       return '';
     }
 

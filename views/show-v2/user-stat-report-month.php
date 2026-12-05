@@ -252,8 +252,8 @@ $_fmt = static function (string $key, string $item) use ($row): string {
 <?php } ?>
           <td class="text-right"><?= Html::encode(
             (static function () use ($row): string {
-              if ($row['deaths_for_ratio'] == 0) {
-                if ($row['kills_for_ratio'] == 0) {
+              if ($row['deaths_for_ratio'] === 0) {
+                if ($row['kills_for_ratio'] === 0) {
                   return '';
                 } else {
                   return Yii::$app->formatter->asDecimal(99.99, 2);

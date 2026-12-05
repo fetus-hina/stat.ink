@@ -97,7 +97,7 @@ echo Html::tag(
             ])
             : Yii::t('app', $teamKey === 'my' ? 'Good Guys' : 'Bad Guys'),
         ),
-        $teamId == ''
+        $teamId === ''
           ? ''
           : Html::a(
             Html::img(
@@ -118,7 +118,7 @@ echo Html::tag(
               ],
             ],
           ),
-        $teamId == ''
+        $teamId === ''
           ? ''
           : Html::a(
             Label::widget([

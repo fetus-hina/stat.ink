@@ -301,7 +301,7 @@ final class WeaponsUseAction extends Action
             return Yii::t('app-rule', $rule->name ?? $key);
         })($rule);
 
-        if ($ruleName != '') {
+        if ($ruleName !== '') {
             return sprintf('%s (%s)', $weaponName, $ruleName);
         }
         return (string)$weaponName;

@@ -192,7 +192,7 @@ abstract class BaseWidget extends Widget
                 if ($kill === null || $death === null) {
                     return '';
                 }
-                if ($kill == $death) {
+                if ($kill === $death) {
                     return Html::tag('span', '=', ['class' => 'label label-default']);
                 } elseif ($kill > $death) {
                     return Html::tag('span', Html::encode('>'), ['class' => 'label label-success']);

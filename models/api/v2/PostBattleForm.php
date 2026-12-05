@@ -1219,7 +1219,7 @@ final class PostBattleForm extends Model
     {
         $name = trim(TypeHelper::stringOrEmpty($name));
         $version = trim(TypeHelper::stringOrEmpty($version));
-        if ($name == '' || $version == '') {
+        if ($name === '' || $version === '') {
             return null;
         }
         $model = Agent::findOne([

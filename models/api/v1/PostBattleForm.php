@@ -917,7 +917,7 @@ final class PostBattleForm extends Model
         }
 
         // IkaLog では統計に利用するためには agent_game_version_date が必須になりました
-        if (trim(TypeHelper::stringOrEmpty($this->agent_game_version_date)) == '') {
+        if (trim(TypeHelper::stringOrEmpty($this->agent_game_version_date)) === '') {
             return false;
         }
 
