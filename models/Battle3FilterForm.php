@@ -16,6 +16,7 @@ use Throwable;
 use Yii;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
+use app\enums\PlayedWithSide3;
 use app\models\battle3FilterForm\DropdownListTrait;
 use app\models\battle3FilterForm\PermalinkTrait;
 use app\models\battle3FilterForm\QueryDecoratorTrait;
@@ -23,6 +24,7 @@ use yii\base\Model;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 
+use function array_column;
 use function array_merge;
 use function filter_var;
 use function is_array;
@@ -53,9 +55,6 @@ final class Battle3FilterForm extends Model
     public const string RESULT_WIN_OR_LOSE = '~win_lose';
 
     public const string LOBBY_NOT_PRIVATE = '!private';
-
-    public const string PLAYED_WITH_SIDE_GOOD_GUYS = 'good_guys';
-    public const string PLAYED_WITH_SIDE_BAD_GUYS = 'bad_guys';
 
     public ?string $lobby = null;
     public ?string $rule = null;
@@ -143,10 +142,7 @@ final class Battle3FilterForm extends Model
                 'pattern' => '/^[0-9a-f]{32}$/',
             ],
             [['played_with_side'], 'in',
-                'range' => [
-                    self::PLAYED_WITH_SIDE_GOOD_GUYS,
-                    self::PLAYED_WITH_SIDE_BAD_GUYS,
-                ],
+                'range' => array_column(PlayedWithSide3::cases(), 'value'),
             ],
         ];
     }
