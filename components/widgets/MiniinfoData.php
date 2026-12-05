@@ -142,7 +142,7 @@ final class MiniinfoData extends Widget
     ): string {
         $tag = ArrayHelper::remove($options, 'tag', 'div');
         $tag = is_string($tag) || $tag === false || $tag === null ? $tag : 'div';
-        if (!isset($options['title']) && $valueTitle != '') {
+        if (!isset($options['title']) && ($valueTitle ?? '') !== '') {
             $options['title'] = $valueTitle;
         }
 

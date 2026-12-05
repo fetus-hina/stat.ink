@@ -54,7 +54,7 @@ final readonly class WeaponEntry
     public static function inkPerformance(float $avgInked, float $avgDeath): ?float
     {
         $denominator = 9 * (20 - $avgDeath);
-        return $avgDeath == 0 || $denominator <= 0
+        return $avgDeath === 0.0 || $denominator <= 0
             ? null
             : $avgInked / $denominator;
     }

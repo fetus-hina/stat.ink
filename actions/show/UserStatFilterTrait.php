@@ -211,11 +211,11 @@ trait UserStatFilterTrait
     {
         // Same conditions as BattleQuery::filterByIdRange(); values that are not strings are ignored
         $idFrom = TypeHelper::stringOrNull($idFrom);
-        if ($idFrom != '' && $idFrom > 0) {
+        if (($idFrom ?? '') !== '' && $idFrom > 0) {
             $query->andWhere(['>=', '{{battle}}.[[id]]', (int)$idFrom]);
         }
         $idTo = TypeHelper::stringOrNull($idTo);
-        if ($idTo != '' && $idTo > 0) {
+        if (($idTo ?? '') !== '' && $idTo > 0) {
             $query->andWhere(['<=', '{{battle}}.[[id]]', (int)$idTo]);
         }
         return $this;

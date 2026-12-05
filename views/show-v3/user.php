@@ -66,8 +66,8 @@ OgpHelper::profileV3($this, $user, $permLink);
             ? $fmt->asDecimal($summary->total_death / $summary->kd_present, 2)
             : '-',
           $summary->kd_present > 0
-            ? ($summary->total_death == 0
-              ? ($summary->total_kill == 0 ? '-' : '∞')
+            ? (($summary->total_death ?? 0) === 0
+              ? (($summary->total_kill ?? 0) === 0 ? '-' : '∞')
               : $fmt->asDecimal($summary->total_kill / $summary->total_death, 2)
             )
             : '-',

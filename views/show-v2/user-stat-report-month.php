@@ -183,7 +183,7 @@ $weapons = Spl2WeaponAsset::register($this);
           })()) ?></td>
           <td><?= Html::encode($row['rule_name']) ?></td>
           <td><?=
-            $row['team_id'] == ''
+            ($row['team_id'] ?? '') === ''
               ? ''
               : Html::a(
                 implode('', [
