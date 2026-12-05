@@ -18,6 +18,7 @@ use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
+use app\enums\PlayedWithSide3;
 use app\models\Battle3FilterForm;
 use app\models\Battle3PlayedWith;
 use app\models\Lobby3;
@@ -418,16 +419,17 @@ trait QueryDecoratorTrait
         $tricolorAlly = vsprintf('(%s) = %s', [$tricolorTeamRole, '{{%battle3}}.[[our_team_role_id]]']);
         $tricolorEnemy = vsprintf('(%s) <> %s', [$tricolorTeamRole, '{{%battle3}}.[[our_team_role_id]]']);
 
-        $query->andWhere(match ($side) {
-            Battle3FilterForm::PLAYED_WITH_SIDE_GOOD_GUYS => ['or',
+        // No side, or an unknown one, filters by the player alone
+        $query->andWhere(match (PlayedWithSide3::tryFrom($side ?? '')) {
+            PlayedWithSide3::GoodGuys => ['or',
                 ['and', $matched1, ['{{with_players1}}.[[is_our_team]]' => true]],
                 ['and', $matched2, $tricolorAlly],
             ],
-            Battle3FilterForm::PLAYED_WITH_SIDE_BAD_GUYS => ['or',
+            PlayedWithSide3::BadGuys => ['or',
                 ['and', $matched1, ['{{with_players1}}.[[is_our_team]]' => false]],
                 ['and', $matched2, $tricolorEnemy],
             ],
-            default => ['or', $matched1, $matched2],
+            null => ['or', $matched1, $matched2],
         });
     }
 
