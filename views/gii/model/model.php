@@ -92,7 +92,13 @@ namespace <?= TypeHelper::string($generator->ns) ?>;
 
 use Override;
 use Yii;
+<?php if ($generator->db !== 'db'): ?>
+use app\components\helpers\TypeHelper;
+<?php endif; ?>
 use yii\db\ActiveQuery;
+<?php if ($generator->db !== 'db'): ?>
+use yii\db\Connection;
+<?php endif; ?>
 use <?= ltrim($generator->baseClass, '\\') ?>;
 <?php if ($useExpressionInterface): ?>
 use yii\db\ExpressionInterface;
@@ -120,27 +126,27 @@ use yii\db\ExpressionInterface;
 final class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$1', $generator->baseClass) . "\n" ?>
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return '<?= $generator->generateTableName($tableName) ?>';
     }
 <?php if ($generator->db !== 'db'): ?>
 
     #[Override]
-    public static function getDb()
+    public static function getDb(): Connection
     {
-        return Yii::$app->get('<?= TypeHelper::string($generator->db) ?>');
+        return TypeHelper::instanceOf(Yii::$app->get('<?= TypeHelper::string($generator->db) ?>'), Connection::class);
     }
 <?php endif; ?>
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [<?= "\n            " . preg_replace('/::className\(\)/', '::class', implode(",\n            ", $rules)) . ",\n        " ?>];
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
 <?php foreach ($labels as $name => $label): ?>
@@ -161,7 +167,7 @@ final class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$
     echo "\n";
 ?>
     #[Override]
-    public static function find()
+    public static function find(): <?= $queryClassFullName ?>
     {
         return new <?= $queryClassFullName ?>(get_called_class());
     }
