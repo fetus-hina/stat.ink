@@ -35,6 +35,12 @@ final class UserBlackoutModeTest extends Unit
         $this->assertSame(BlackoutMode::Always, $user->getBlackoutListMode());
     }
 
+    public function testNoImageSettingBlacksOutEveryoneElse(): void
+    {
+        // An unsaved user, before the default of the column applies
+        $this->assertSame(BlackoutMode::Always, new User()->getBlackoutMode());
+    }
+
     public function testNoListSettingBlacksOutEveryoneElse(): void
     {
         $user = new User();

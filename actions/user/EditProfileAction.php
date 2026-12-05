@@ -61,6 +61,10 @@ final class EditProfileAction extends BaseAction
             }
         } else {
             $form->attributes = $ident->attributes;
+            // The settings that apply, as the profile shows them; a user may have no setting of the details,
+            // which the form would show as its first option and save
+            $form->blackout = $ident->blackoutMode->value;
+            $form->blackout_list = $ident->blackoutListMode->value;
             if ($ident->env) {
                 $form->env = $ident->env->text;
             }

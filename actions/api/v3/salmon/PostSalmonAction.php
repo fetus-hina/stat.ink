@@ -15,6 +15,7 @@ use app\actions\api\v3\traits\ApiInitializerTrait;
 use app\components\formatters\api\v3\SalmonApiFormatter;
 use app\components\jobs\S3ImgGenPrefetchJob;
 use app\components\jobs\SalmonPlayedWith3Job;
+use app\enums\S3ImgGenPrefetchType;
 use app\models\Salmon3;
 use app\models\api\v3\PostSalmonForm;
 use yii\base\Action;
@@ -146,7 +147,7 @@ final class PostSalmonAction extends Action
                 ->priority(S3ImgGenPrefetchJob::getJobPriority())
                 ->push(
                     new S3ImgGenPrefetchJob([
-                        'type' => S3ImgGenPrefetchJob::TYPE_SALMON,
+                        'type' => S3ImgGenPrefetchType::Salmon->value,
                         'uuid' => $battle->uuid,
                     ]),
                 );

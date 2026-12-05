@@ -16,6 +16,7 @@ use app\components\formatters\api\v3\BattleApiFormatter;
 use app\components\jobs\BattlePlayedWith3Job;
 use app\components\jobs\S3ImgGenPrefetchJob;
 use app\components\jobs\SlackJob;
+use app\enums\S3ImgGenPrefetchType;
 use app\models\Battle3;
 use app\models\api\v3\PostBattleForm;
 use app\models\api\v3\postBattle\PlayerForm;
@@ -195,7 +196,7 @@ final class PostBattleAction extends Action
                 ->priority(S3ImgGenPrefetchJob::getJobPriority())
                 ->push(
                     new S3ImgGenPrefetchJob([
-                        'type' => S3ImgGenPrefetchJob::TYPE_BATTLE,
+                        'type' => S3ImgGenPrefetchType::Battle->value,
                         'uuid' => $battle->uuid,
                     ]),
                 );

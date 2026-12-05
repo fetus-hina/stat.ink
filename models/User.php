@@ -771,7 +771,8 @@ class User extends ActiveRecord implements IdentityInterface
      */
     public function getBlackoutMode(): BlackoutMode
     {
-        return BlackoutMode::tryFrom($this->blackout) ?? BlackoutMode::Always;
+        // An unsaved user has no value until the default of the column applies
+        return BlackoutMode::tryFrom($this->blackout ?? '') ?? BlackoutMode::Always;
     }
 
     /**
