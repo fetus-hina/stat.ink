@@ -76,7 +76,8 @@ final class UserAgentHelper
         if (!$handle) {
             return null;
         }
-        fwrite($pipes[0], $userAgent);
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a process that ends early breaks the pipe; its status tells it
+        @fwrite($pipes[0], $userAgent);
         fclose($pipes[0]);
 
         $json = stream_get_contents($pipes[1]);
