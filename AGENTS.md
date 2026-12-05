@@ -50,6 +50,7 @@ components/    # 再利用可能なコンポーネント (ヘルパー, バリ�
 config/        # アプリケーション設定 (web.php, console.php, db.php 等)
 controllers/   # MVC コントローラ
 data/          # 静的データファイル, パッチ
+enums/         # enum (名前空間 app\enums)。値が DB・API・URL に出るものは backed enum で、値は元の定数と同じにする
 messages/      # i18n 翻訳ファイル
 migrations/    # データベースマイグレーション (Yii 形式: m{timestamp}_{name}.php)
 models/        # ActiveRecord モデル, フォームモデル
