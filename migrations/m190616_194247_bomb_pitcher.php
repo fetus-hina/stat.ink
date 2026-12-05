@@ -143,17 +143,17 @@ final class m190616_194247_bomb_pitcher extends Migration
         );
         $results = true;
         foreach ($weaponKeys as $key) {
-            if (!isset($current[$key])) {
+            if (!array_key_exists($key, $current)) {
                 vfprintf(STDERR, "%s: weapon does not exists: %s\n", [
                     __METHOD__,
                     $key,
                 ]);
                 $results = false;
             } elseif ($current[$key] != $requiredId) {
-                vfprintf(STDERR, "%s: required special = %d, current special = %d\n", [
+                vfprintf(STDERR, "%s: required special = %d, current special = %s\n", [
                     __METHOD__,
                     $requiredId,
-                    $current[$key],
+                    $current[$key] ?? 'NULL',
                 ]);
                 $results = false;
             }
