@@ -205,7 +205,7 @@ final class ImageConverter
     protected static function copyLepton(string $jpegPath): bool
     {
         $binPath = TypeHelper::stringOrEmpty(Yii::$app->params['lepton']['bin'] ?? null);
-        if (!$binPath || !@file_exists($binPath) || !is_executable($binPath)) {
+        if (!$binPath || !file_exists($binPath) || !is_executable($binPath)) {
             return false;
         }
 

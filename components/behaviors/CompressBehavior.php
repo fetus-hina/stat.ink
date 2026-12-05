@@ -88,7 +88,7 @@ final class CompressBehavior extends Behavior
 
     protected function decompressGzip(string $compressed): ?string
     {
-        $compressed = @base64_decode(substr($compressed, 2), true);
+        $compressed = base64_decode(substr($compressed, 2), true);
         if ($compressed === false) {
             return null;
         }

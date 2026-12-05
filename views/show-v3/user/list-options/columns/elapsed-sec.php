@@ -20,8 +20,8 @@ return [
       return null;
     }
 
-    $tS = @strtotime($model->start_at);
-    $tE = @strtotime($model->end_at);
+    $tS = strtotime($model->start_at);
+    $tE = strtotime($model->end_at);
     return (is_int($tS) && is_int($tE) && $tE > $tS) ? $tE - $tS : null;
   },
 ];

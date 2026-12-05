@@ -78,7 +78,7 @@ final class Base64Validator extends Validator
             return false;
         }
 
-        $decoded = @base64_decode($value, strict: true);
+        $decoded = base64_decode($value, strict: true);
         if ($decoded === false) {
             return false;
         }

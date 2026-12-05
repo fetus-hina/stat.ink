@@ -18,7 +18,7 @@ if (file_exists(__DIR__ . '/../.staging')) {
 ini_set('display_errors', (string)1);
 ini_set('serialize_precision', (string)-1);
 
-if (@file_exists(__DIR__ . '/../.maintenance')) {
+if (file_exists(__DIR__ . '/../.maintenance')) {
     header('HTTP/1.1 503 Service Unavailable');
     header('Content-Type: text/plain; charset=UTF-8');
     echo "This website is under maintenance.\n";

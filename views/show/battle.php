@@ -1020,7 +1020,7 @@ foreach ($battle->$attr as $player) {
       </table>
 <?php } ?>
 <?php if ($battle->events) { ?>
-<?php $events = @json_decode($battle->events, false) ?>
+<?php $events = json_decode($battle->events, false) ?>
 <?php if ($events) { ?>
 <?php
 BattleTimelineAsset::register($this);

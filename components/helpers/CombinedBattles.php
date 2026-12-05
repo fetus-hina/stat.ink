@@ -163,7 +163,7 @@ final class CombinedBattles
         }
 
         if (is_string($value)) {
-            $intVal = @strtotime($value);
+            $intVal = strtotime($value);
             if (is_int($intVal)) {
                 return $intVal;
             }

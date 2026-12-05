@@ -871,7 +871,7 @@ final class Battle extends ActiveRecord
                 'custom' => $this->ua_custom,
                 'variables' => $this->ua_variables
                     ? (is_string($this->ua_variables)
-                        ? @json_decode($this->ua_variables, false)
+                        ? json_decode($this->ua_variables, false)
                         : $this->ua_variables
                     )
                     : null,
@@ -1122,7 +1122,7 @@ final class Battle extends ActiveRecord
         }
 
         return (static function () use ($json): array {
-            $decoded = is_array($json) ? $json : @json_decode($json, true);
+            $decoded = is_array($json) ? $json : json_decode($json, true);
             if (!$decoded || !is_array($decoded)) {
                 return [];
             }

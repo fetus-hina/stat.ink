@@ -38,7 +38,7 @@ final class DateTimeApiFormatter
         } elseif ($value instanceof DateTimeInterface) {
             return $value->getTimestamp();
         } elseif (is_string($value)) {
-            $t = @strtotime($value);
+            $t = strtotime($value);
             if (is_int($t)) {
                 return $t;
             }

@@ -246,8 +246,8 @@ final class Splatoon2InkController extends Controller
         if ($schedules) {
             foreach ($schedules as $_) {
                 if (
-                    @strtotime($_->start_at) === $startTime->getTimestamp() &&
-                    @strtotime($_->end_at) === $endTime->getTimestamp()
+                    strtotime($_->start_at) === $startTime->getTimestamp() &&
+                    strtotime($_->end_at) === $endTime->getTimestamp()
                 ) {
                     $schedule = $_;
                     echo 'Found same term schedule data, id = ' . $_->id . "\n";

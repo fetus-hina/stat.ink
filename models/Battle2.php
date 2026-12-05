@@ -964,8 +964,8 @@ final class Battle2 extends ActiveRecord
         if ($this->start_at === null || $this->end_at === null) {
             return null;
         }
-        $s = @strtotime($this->start_at);
-        $e = @strtotime($this->end_at);
+        $s = strtotime($this->start_at);
+        $e = strtotime($this->end_at);
         if ($s === false || $e === false || $e - $s < 1) {
             return null;
         }

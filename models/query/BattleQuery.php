@@ -232,13 +232,13 @@ final class BattleQuery extends ActiveQuery
                 case 'term':
                     $from = TypeHelper::stringOrNull($options['from'] ?? null) ?? '';
                     if ($from !== '') {
-                        if ($t = @strtotime($from)) {
+                        if ($t = strtotime($from)) {
                             $this->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
                         }
                     }
                     $to = TypeHelper::stringOrNull($options['to'] ?? null) ?? '';
                     if ($to !== '') {
-                        if ($t = @strtotime($to)) {
+                        if ($t = strtotime($to)) {
                             $this->andWhere(['<=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
                         }
                     }
