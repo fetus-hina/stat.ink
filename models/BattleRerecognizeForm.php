@@ -57,6 +57,7 @@ final class BattleRerecognizeForm extends Model
     public function rules(): array
     {
         return [
+            [['id', 'players'], 'required'],
             [['id'], 'integer'],
             // The upper bound is another rule, skipped after an error of the rule above
             [['id'], 'integer', 'max' => IntegerRange::BIGINT_MAX],
