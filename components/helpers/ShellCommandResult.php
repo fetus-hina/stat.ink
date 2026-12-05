@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use yii\console\ExitCode;
+
 use function array_last;
 
 /**
@@ -28,7 +30,7 @@ final readonly class ShellCommandResult
 
     public function isSuccessful(): bool
     {
-        return $this->status === 0;
+        return $this->status === ExitCode::OK;
     }
 
     /**
