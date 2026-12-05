@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Charset;
 use app\models\Language;
 use yii\db\Migration;
@@ -47,7 +48,7 @@ final class m160724_123800_lang_charset_data extends Migration
     {
         $ret = [];
         foreach (Language::find()->asArray()->all() as $row) {
-            $ret[$row['lang']] = $row['id'];
+            $ret[TypeHelper::string($row['lang'])] = TypeHelper::int($row['id']);
         }
         return $ret;
     }
@@ -59,7 +60,7 @@ final class m160724_123800_lang_charset_data extends Migration
     {
         $ret = [];
         foreach (Charset::find()->asArray()->all() as $row) {
-            $ret[$row['php_name']] = $row['id'];
+            $ret[TypeHelper::string($row['php_name'])] = TypeHelper::int($row['id']);
         }
         return $ret;
     }

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -71,8 +72,6 @@ final class m200408_195742_micronesia extends Migration
         $this->delete('timezone', ['id' => $tzIds]);
         $this->delete('country', ['id' => $countryIds]);
         $this->delete('timezone_group', ['id' => $this->getTzGroupId()]);
-
-        $this->alterColumn('timezone', 'name', $this->string(32)->notNull());
     }
 
     private function upTzGroup(): int
@@ -109,8 +108,8 @@ final class m200408_195742_micronesia extends Migration
 
         return ArrayHelper::map(
             (new Query())->select('*')->from('country')->where(['key' => array_keys($data)])->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 

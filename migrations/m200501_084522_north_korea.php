@@ -19,7 +19,7 @@ final class m200501_084522_north_korea extends Migration
         $this->update('timezone', ['name' => 'South Korea (ROK)'], ['identifier' => 'Asia/Seoul']);
 
         $this->insert('country', ['key' => 'kp', 'name' => 'North Korea (DPRK)']);
-        $kpID = (int)$this->db->lastInsertID;
+        $kpID = (int)$this->db->getLastInsertID();
 
         $region = $this->key2id('region', 'jp');
         $tzGroup = $this->key2id('timezone_group', 'East Asia', 'name');
@@ -30,7 +30,7 @@ final class m200501_084522_north_korea extends Migration
             'region_id' => $region,
             'group_id' => $tzGroup,
         ]);
-        $pyongyang = (int)$this->db->lastInsertID;
+        $pyongyang = (int)$this->db->getLastInsertID();
         $this->insert('timezone_country', ['timezone_id' => $pyongyang, 'country_id' => $kpID]);
 
         $list = [

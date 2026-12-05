@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\db\AutoKey;
 use app\components\db\Migration;
-use yii\helpers\ArrayHelper;
 
 final class m221103_031333_ability3 extends Migration
 {
@@ -38,14 +37,14 @@ final class m221103_031333_ability3 extends Migration
         $this->batchInsert(
             '{{%ability3}}',
             ['key', 'name', 'rank', 'primary_only'],
-            ArrayHelper::getColumn(
-                $this->getData(),
+            array_map(
                 static fn (array $item): array => [
-                    (string)ArrayHelper::getValue($item, 'key'),
-                    (string)ArrayHelper::getValue($item, 'name'),
-                    (int)ArrayHelper::getValue($item, 'rank'),
-                    (bool)ArrayHelper::getValue($item, 'primary_only'),
+                    $item['key'],
+                    $item['name'],
+                    $item['rank'],
+                    $item['primary_only'],
                 ],
+                $this->getData(),
             ),
         );
 

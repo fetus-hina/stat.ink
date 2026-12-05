@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
 final class m190210_140247_south_american_countries extends Migration
@@ -82,7 +83,7 @@ final class m190210_140247_south_american_countries extends Migration
         }
 
         $list = array_map(
-            static fn (array $data): int => (int)$data['id'],
+            static fn (array $data): int => TypeHelper::int($data['id']),
             (new Query())
                 ->select('id')
                 ->from('timezone')

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
 final class m200827_205403_chinese extends Migration
@@ -93,7 +94,7 @@ final class m200827_205403_chinese extends Migration
     public function getChineseCharsetIds(): array
     {
         return array_map(
-            static fn (array $row): array => [(int)$row['id'], $row['php_name'] === 'CP936'],
+            static fn (array $row): array => [TypeHelper::int($row['id']), $row['php_name'] === 'CP936'],
             (new Query())
                 ->select('*')
                 ->from('charset')
@@ -109,7 +110,7 @@ final class m200827_205403_chinese extends Migration
     public function getUnicodeCharsetIds(): array
     {
         return array_map(
-            static fn ($value): array => [(int)$value, false],
+            static fn (mixed $value): array => [TypeHelper::int($value), false],
             (new Query())
                 ->select('id')
                 ->from('charset')

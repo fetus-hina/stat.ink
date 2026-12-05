@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Expression;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
@@ -113,8 +114,8 @@ final class m170328_133655_weapon2 extends Migration
     {
         return ArrayHelper::map(
             (new Query())->select([$key, $id])->from($table)->all(),
-            $key,
-            $id,
+            static fn (array $row): string => TypeHelper::string($row[$key]),
+            static fn (array $row): int => TypeHelper::int($row[$id]),
         );
     }
 }

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 use app\components\db\Weapon3Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -41,8 +42,11 @@ final class m250611_041739_s3_v10_weapons extends Migration
                     '{{%x_matching_group_version3}}.[[minimum_version]]' => '6.0.0',
                 ])
                 ->all(),
-            'key',
-            'short_name',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): string => match ($group = TypeHelper::string($row['short_name'])) {
+                'S', 'M', 'L', 'C' => $group,
+                default => throw new LogicException("Unknown X matching group: {$group}"),
+            },
         );
 
         foreach ($this->getData() as $row) {

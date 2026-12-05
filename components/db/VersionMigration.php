@@ -78,7 +78,8 @@ trait VersionMigration
                 ? ['>=', 'start_at', $releasedAt->format(DateTime::ATOM)]
                 : ['>=', 'period', BattleHelper::calcPeriod2($releasedAt->getTimestamp())],
         );
-        return $this->findId($tableVersion, $versionTag);
+        return $this->findId($tableVersion, $versionTag)
+            ?? throw new Exception('Could not find the version ' . $versionTag);
     }
 
     protected function downVersion3(string $versionTag, string $oldVersionTag): void

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
 final class m230123_091646_stat_entire_user3 extends Migration
@@ -32,7 +33,7 @@ final class m230123_091646_stat_entire_user3 extends Migration
         );
 
         $today = (new DateTimeImmutable('now', new DateTimeZone('Etc/UTC')))
-            ->setTimestamp($_SERVER['REQUEST_TIME'])
+            ->setTimestamp(TypeHelper::int($_SERVER['REQUEST_TIME']))
             ->setTime(0, 0, 0);
 
         $this->createTable('{{%stat_entire_user3}}', [

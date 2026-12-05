@@ -17,6 +17,7 @@ parameters:
     - data/phpcs/
     - deploy/deploy.php
     - messages/
+    - migrations/
     - models/
     - views/
 
@@ -52,10 +53,6 @@ parameters:
       # Yii::$app->controller is null on the console
       identifier: booleanNot.alwaysFalse
       path: components/helpers/I18n.php
-    -
-      # Used by the migrations, which are not analysed
-      identifier: trait.unused
-      path: components/db/*
     -
       # Public or protected API; narrowing it is a signature change for callers and subclasses
       identifier: return.unusedType

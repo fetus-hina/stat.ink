@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Expression;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
@@ -68,7 +69,11 @@ final class m190622_180334_shifty_map2 extends Migration
             ->from('map2')
             ->andWhere(['like', 'map2.key', 'mystery_%', false]);
 
-        return ArrayHelper::map($query->all(), 'key', 'id');
+        return ArrayHelper::map(
+            $query->all(),
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
+        );
     }
 
     /**

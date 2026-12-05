@@ -9,8 +9,11 @@ declare(strict_types=1);
 
 namespace app\components\db;
 
+use RuntimeException;
+
 use function array_keys;
 use function array_values;
+use function preg_last_error_msg;
 use function preg_replace;
 use function rtrim;
 use function str_replace;
@@ -76,7 +79,7 @@ trait AutoKey
             'ω' => ' omega ',
         ];
         $name = str_replace(array_keys($table), array_values($table), $name);
-        $name = preg_replace('/[^A-Za-z0-9]+/', '_', $name);
+        $name = preg_replace('/[^A-Za-z0-9]+/', '_', $name) ?? throw new RuntimeException(preg_last_error_msg());
         $name = trim($name, '_');
         return strtolower($name);
     }

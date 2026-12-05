@@ -15,6 +15,9 @@ use yii\db\Query;
 
 trait SalmonWeaponMigration
 {
+    /**
+     * @param list<string> $keys
+     */
     protected function upSalmonWeapons2(array $keys): void
     {
         $this->db->transaction(function () use ($keys) {
@@ -44,6 +47,9 @@ trait SalmonWeaponMigration
         });
     }
 
+    /**
+     * @param list<string> $keys
+     */
     protected function downSalmonWeapons2(array $keys): void
     {
         $this->delete('salmon_main_weapon2', [

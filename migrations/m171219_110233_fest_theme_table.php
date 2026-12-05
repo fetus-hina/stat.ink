@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Expression as DbExpr;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
@@ -78,17 +79,17 @@ final class m171219_110233_fest_theme_table extends Migration
             ->groupBy([$qField]);
         return ArrayHelper::map(
             $query->all(),
-            'name',
-            'first_seen',
+            static fn (array $row): string => TypeHelper::string($row['name']),
+            static fn (array $row): int => TypeHelper::int($row['first_seen']),
         );
     }
 
     /**
+     * @param array<string, int> ...$args
      * @return array<string, int>
      */
-    private function mergeData(): array
+    private function mergeData(array ...$args): array
     {
-        $args = func_get_args();
         $result = [];
         foreach ($args as $arg) {
             foreach ($arg as $name => $firstSeen) {

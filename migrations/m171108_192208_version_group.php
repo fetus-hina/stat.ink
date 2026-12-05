@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -81,8 +82,8 @@ final class m171108_192208_version_group extends Migration
                 ->select(['id', 'tag'])
                 ->from('splatoon_version_group2')
                 ->all(),
-            'tag',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['tag']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 }

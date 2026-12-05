@@ -27,7 +27,7 @@ final class m200220_100511_iceland_time extends Migration
         $this->insert('timezone', [
             'identifier' => static::ICELAND_TZ,
             'name' => 'Iceland',
-            'order' => $this->createTimezoneOrderNear($uktz->order),
+            'order' => $this->createTimezoneOrderNear(TypeHelper::int($uktz->order)),
             'region_id' => $uktz->region_id,
             'group_id' => $uktz->group_id,
         ]);

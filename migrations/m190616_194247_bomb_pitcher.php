@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -115,7 +116,7 @@ final class m190616_194247_bomb_pitcher extends Migration
     }
 
     /**
-     * @return array<mixed>
+     * @return array<string, int>
      */
     public function getSpecialIDs(): array
     {
@@ -125,8 +126,8 @@ final class m190616_194247_bomb_pitcher extends Migration
         $keys = array_merge(array_keys($this->getNewData()), ['pitcher']);
         return ArrayHelper::map(
             (new Query())->select('*')->from('special2')->andWhere(['key' => $keys])->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 
@@ -137,22 +138,22 @@ final class m190616_194247_bomb_pitcher extends Migration
     {
         $current = ArrayHelper::map(
             (new Query())->select('*')->from('weapon2')->andWhere(['key' => $weaponKeys])->all(),
-            'key',
-            'special_id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): ?int => TypeHelper::intOrNull($row['special_id']),
         );
         $results = true;
         foreach ($weaponKeys as $key) {
-            if (!isset($current[$key])) {
+            if (!array_key_exists($key, $current)) {
                 vfprintf(STDERR, "%s: weapon does not exists: %s\n", [
                     __METHOD__,
                     $key,
                 ]);
                 $results = false;
             } elseif ($current[$key] != $requiredId) {
-                vfprintf(STDERR, "%s: required special = %d, current special = %d\n", [
+                vfprintf(STDERR, "%s: required special = %d, current special = %s\n", [
                     __METHOD__,
                     $requiredId,
-                    $current[$key],
+                    $current[$key] ?? 'NULL',
                 ]);
                 $results = false;
             }

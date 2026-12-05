@@ -8,8 +8,8 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
-use yii\helpers\ArrayHelper;
 
 final class m200117_094454_weapon_attack2 extends Migration
 {
@@ -62,10 +62,16 @@ final class m200117_094454_weapon_attack2 extends Migration
                 ->select(['id', 'tag'])
                 ->from('splatoon_version2')
                 ->all(),
-            static fn (array $row): bool => version_compare($row['tag'], '1.0.0', '>='),
+            static fn (array $row): bool => version_compare(TypeHelper::string($row['tag']), '1.0.0', '>='),
         );
-        usort($versions, static fn (array $a, array $b): int => version_compare($a['tag'], $b['tag']));
-        return (int)(array_shift($versions) ?? throw new LogicException('No versions found'))['id'];
+        usort(
+            $versions,
+            static fn (array $a, array $b): int => version_compare(
+                TypeHelper::string($a['tag']),
+                TypeHelper::string($b['tag']),
+            ),
+        );
+        return TypeHelper::int((array_shift($versions) ?? throw new LogicException('No versions found'))['id']);
     }
 
     /**
@@ -138,6 +144,6 @@ final class m200117_094454_weapon_attack2 extends Migration
             ->innerJoin(['w' => 'weapon2'], 'mw.id = w.main_group_id')
             ->andWhere(['mw.key' => $key])
             ->orderBy(['w.id' => SORT_ASC]);
-        return ArrayHelper::getColumn($q->all(), 'id');
+        return array_values(array_map(TypeHelper::int(...), $q->column()));
     }
 }
