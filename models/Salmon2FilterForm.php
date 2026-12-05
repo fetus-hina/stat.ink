@@ -175,7 +175,6 @@ final class Salmon2FilterForm extends Model
                 } else {
                     throw new Exception();
                 }
-                return;
             }
         } catch (Throwable $e) {
             $this->addError($attr, Yii::t('yii', '{attribute} is invalid.', [
