@@ -14,12 +14,12 @@ use DateTimeZone;
 use Exception;
 use Throwable;
 use Yii;
+use app\components\helpers\ShellCommand;
 
 use function array_filter;
 use function array_shift;
 use function count;
 use function escapeshellarg;
-use function exec;
 use function explode;
 use function file_exists;
 use function is_executable;
@@ -151,11 +151,7 @@ final class Version
             );
         }
 
-        $lines = $status = null;
-        exec($cmdline, $lines, $status);
-        if ($status !== 0) {
-            return false;
-        }
-        return $lines;
+        $result = ShellCommand::run($cmdline);
+        return $result->isSuccessful() ? $result->lines : false;
     }
 }

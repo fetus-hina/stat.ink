@@ -11,13 +11,13 @@ namespace app\components\jobs;
 
 use Override;
 use Yii;
+use app\components\helpers\ShellCommand;
 use yii\base\BaseObject;
 use yii\helpers\FileHelper;
 use yii\queue\JobInterface;
 
 use function dirname;
 use function escapeshellarg;
-use function exec;
 use function file_exists;
 use function unlink;
 use function vsprintf;
@@ -58,10 +58,7 @@ final class ImageOptimizeJob extends BaseObject implements JobInterface
             escapeshellarg($outPath),
             escapeshellarg($inPath),
         ]);
-        $lines = null;
-        $status = null;
-        @exec($cmdline, $lines, $status);
-        if ($status != 0) {
+        if (!ShellCommand::run($cmdline)->isSuccessful()) {
             Yii::error('Optimize failed', __METHOD__);
             return;
         }

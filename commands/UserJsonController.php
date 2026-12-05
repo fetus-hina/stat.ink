@@ -14,6 +14,7 @@ use LogicException;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\ShellCommand;
 use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\User;
@@ -28,7 +29,6 @@ use function count;
 use function date;
 use function dirname;
 use function escapeshellarg;
-use function exec;
 use function fclose;
 use function fgets;
 use function file_exists;
@@ -377,8 +377,7 @@ final class UserJsonController extends Controller
             escapeshellarg($mainPath),
             escapeshellarg($tmpPath),
         );
-        exec($cmdline, $lines, $status);
-        if ($status !== 0) {
+        if (!ShellCommand::run($cmdline)->isSuccessful()) {
             @unlink($tmpPath);
             flock($fh, LOCK_UN);
             fclose($fh);

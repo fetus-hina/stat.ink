@@ -15,6 +15,7 @@ use RuntimeException;
 use Throwable;
 use Yii;
 use app\components\helpers\GeoipCipher;
+use app\components\helpers\ShellCommand;
 use yii\console\Controller;
 use yii\helpers\FileHelper;
 use yii\httpclient\Client as HttpClient;
@@ -26,7 +27,6 @@ use function basename;
 use function bin2hex;
 use function dirname;
 use function escapeshellarg;
-use function exec;
 use function fclose;
 use function file_exists;
 use function file_get_contents;
@@ -157,8 +157,7 @@ final class GeoipController extends Controller
                 escapeshellarg($baseDir),
                 implode(' ', array_map(escapeshellarg(...), self::ARCHIVE_FILES)),
             ]);
-            @exec($cmdline, $line, $status);
-            if ($status !== 0) {
+            if (!ShellCommand::run($cmdline)->isSuccessful()) {
                 fwrite(STDERR, "Archive error. cmdline={$cmdline}\n");
                 return 1;
             }
@@ -258,8 +257,7 @@ final class GeoipController extends Controller
                 escapeshellarg($workDir),
                 implode(' ', array_map(escapeshellarg(...), self::ARCHIVE_FILES)),
             ]);
-            @exec($cmdline, $line, $status);
-            if ($status !== 0) {
+            if (!ShellCommand::run($cmdline)->isSuccessful()) {
                 fwrite(STDERR, "Extract error. cmdline={$cmdline}\n");
                 return 1;
             }
@@ -419,8 +417,7 @@ final class GeoipController extends Controller
                 $files,
             )),
         ]);
-        @exec($cmdline, $line, $status);
-        if ($status !== 0) {
+        if (!ShellCommand::run($cmdline)->isSuccessful()) {
             fwrite(STDERR, "Extract error. cmdline={$cmdline}\n");
             return false;
         }

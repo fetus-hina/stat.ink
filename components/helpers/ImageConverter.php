@@ -17,7 +17,6 @@ use Yii;
 use function chmod;
 use function dirname;
 use function escapeshellarg;
-use function exec;
 use function file_exists;
 use function filesize;
 use function imagealphablending;
@@ -191,10 +190,7 @@ final class ImageConverter
             ),
         ];
         foreach ($cmdlines as $cmdline) {
-            $lines = [];
-            $status = -1;
-            @exec($cmdline, $lines, $status);
-            if ($status != 0) {
+            if (!ShellCommand::run($cmdline)->isSuccessful()) {
                 @unlink($outPath);
                 return false;
             }
@@ -217,10 +213,7 @@ final class ImageConverter
             escapeshellarg($jpegPath),
             escapeshellarg($leptonPath),
         );
-        $lines = [];
-        $status = -1;
-        @exec($cmdline, $lines, $status);
-        if ($status != 0 || @filesize($leptonPath) < 100) {
+        if (!ShellCommand::run($cmdline)->isSuccessful() || @filesize($leptonPath) < 100) {
             @unlink($leptonPath);
             return false;
         }
