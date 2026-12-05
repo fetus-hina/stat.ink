@@ -12,8 +12,6 @@ namespace app\components\formatters\api\v3;
 use DateTimeZone;
 use app\components\helpers\DateTimeFormatter;
 
-use function is_int;
-
 final class PeriodApiFormatter
 {
     /**
@@ -21,7 +19,7 @@ final class PeriodApiFormatter
      */
     public static function toJson(?int $value): ?array
     {
-        if (!is_int($value)) {
+        if ($value === null) {
             return null;
         }
 
