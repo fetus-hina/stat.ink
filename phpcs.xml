@@ -42,7 +42,6 @@
     <exclude name="SlevomatCodingStandard.Operators.DisallowEqualOperators"/><!-- "==" -> "==="; this project has legacy code... -->
     <exclude name="SlevomatCodingStandard.TypeHints.ParameterTypeHint"/>
     <exclude name="SlevomatCodingStandard.TypeHints.PropertyTypeHint"/>
-    <exclude name="SlevomatCodingStandard.TypeHints.ReturnTypeHint"/>
     <exclude name="SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable"/><!-- $_SERVER ないのはつらい -->
     <exclude name="Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps"/>
     <exclude name="Universal.Operators.StrictComparisons.LooseEqual"/><!-- "==" -> "==="; this project has legacy code... -->

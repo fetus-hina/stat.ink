@@ -16,8 +16,6 @@ interface OAuth2LoginLinkInterface
 {
     /**
      * Logs in the linked user
-     *
-     * @return bool
      */
     public function login(): bool;
 }
