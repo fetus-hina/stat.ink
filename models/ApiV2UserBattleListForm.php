@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\components\helpers\db\IntegerRange;
 use yii\base\Model;
 
 final class ApiV2UserBattleListForm extends Model
@@ -38,6 +39,8 @@ final class ApiV2UserBattleListForm extends Model
                 ],
             ],
             [['newer_than', 'older_than'], 'integer', 'min' => 1],
+            // The upper bound is another rule, skipped after an error of the rule above
+            [['newer_than', 'older_than'], 'integer', 'max' => IntegerRange::BIGINT_MAX],
             [['order'], 'string'],
             [['order'], 'in',
                 'range' => [

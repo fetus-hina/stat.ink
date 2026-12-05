@@ -11,6 +11,7 @@ namespace app\models;
 
 use Override;
 use Yii;
+use app\components\helpers\db\IntegerRange;
 use yii\base\Model;
 use yii\web\ServerErrorHttpException;
 
@@ -33,6 +34,8 @@ final class Battle2DeleteForm extends Model
             [['battle'], 'required'],
             [['agree'], 'required', 'message' => $agreeErrorMessage],
             [['battle'], 'integer'],
+            // The upper bound is another rule, skipped after an error of the rule above
+            [['battle'], 'integer', 'max' => IntegerRange::BIGINT_MAX],
             [['battle'], 'exist',
                 'targetClass' => Battle2::class,
                 'targetAttribute' => 'id',
