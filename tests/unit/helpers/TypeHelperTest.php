@@ -6,6 +6,7 @@ namespace tests\helpers;
 
 use ArrayObject;
 use Codeception\Test\Unit;
+use Override;
 use Stringable;
 use TypeError;
 use app\components\helpers\TypeHelper;
@@ -210,5 +211,57 @@ final class TypeHelperTest extends Unit
     {
         $this->expectException(TypeError::class);
         TypeHelper::instanceOf(new stdClass(), ArrayObject::class);
+    }
+
+    /**
+     * The expected values are those of the loose comparison $value == '' in PHP 8
+     *
+     * @dataProvider provideIsBlank
+     */
+    public function testIsBlankMatchesTheLooseComparisonWithAnEmptyString(mixed $value, bool $expected): void
+    {
+        $this->assertSame($expected, TypeHelper::isBlank($value));
+    }
+
+    /**
+     * @return array<string, array{mixed, bool}>
+     */
+    public function provideIsBlank(): array
+    {
+        return [
+            'null' => [null, true],
+            'false' => [false, true],
+            'empty string' => ['', true],
+            'true' => [true, false],
+            'zero string' => ['0', false],
+            'space' => [' ', false],
+            'string' => ['a', false],
+            'zero' => [0, false],
+            'int' => [1, false],
+            'zero float' => [0.0, false],
+            'negative zero float' => [-0.0, false],
+            'NAN' => [NAN, false],
+            'INF' => [INF, false],
+            'empty array' => [[], false],
+            'array of an empty string' => [[''], false],
+            'object' => [new stdClass(), false],
+            'empty Stringable' => [self::stringable(''), true],
+            'Stringable' => [self::stringable('a'), false],
+        ];
+    }
+
+    private static function stringable(string $value): Stringable
+    {
+        return new class ($value) implements Stringable {
+            public function __construct(private readonly string $value)
+            {
+            }
+
+            #[Override]
+            public function __toString(): string
+            {
+                return $this->value;
+            }
+        };
     }
 }
