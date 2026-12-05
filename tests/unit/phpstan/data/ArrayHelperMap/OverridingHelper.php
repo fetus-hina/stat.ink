@@ -21,7 +21,7 @@ final class OverridingHelper extends ArrayHelper
      * @return array<mixed>
      */
     #[Override]
-    public static function map($array, $from, $to, $group = null)
+    public static function map($array, $from, $to, $group = null): array
     {
         return array_values(parent::map($array, $from, $to, $group));
     }

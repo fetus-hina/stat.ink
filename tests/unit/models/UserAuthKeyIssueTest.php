@@ -109,20 +109,20 @@ final class UserAuthKeyIssueTest extends Unit
                     public ?Closure $saveHandler = null;
 
                     #[Override]
-                    public function save($runValidation = true, $attributeNames = null)
+                    public function save($runValidation = true, $attributeNames = null): bool
                     {
                         $this->auth_key_raw = 'raw-key-' . self::$counter++;
                         return ($this->saveHandler ?? static fn (): bool => false)();
                     }
 
                     #[Override]
-                    public static function getDb()
+                    public static function getDb(): Connection
                     {
                         return UserAuthKeyIssueTest::$stubDb ?? parent::getDb();
                     }
 
                     #[Override]
-                    public function attributes()
+                    public function attributes(): array
                     {
                         // Do not load the table schema from the stubbed connection
                         return [

@@ -19,6 +19,9 @@ final class Rank3HelperTest extends Unit
         $this->assertSame($expected, Rank3Helper::toNumber($key, $sPlus));
     }
 
+    /**
+     * @return array<string, array{int|null, string|null, int|null}>
+     */
     public function provideToNumber(): array
     {
         return [
@@ -42,6 +45,9 @@ final class Rank3HelperTest extends Unit
         $this->assertSame($expected, Rank3Helper::toLabel($number));
     }
 
+    /**
+     * @return array<string, array{string|null, int}>
+     */
     public function provideToLabel(): array
     {
         return [

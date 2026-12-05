@@ -133,31 +133,31 @@ final class UserTest extends Unit
             }
 
             #[Override]
-            public static function findIdentity($id)
+            public static function findIdentity($id): null
             {
                 return null;
             }
 
             #[Override]
-            public static function findIdentityByAccessToken($token, $type = null)
+            public static function findIdentityByAccessToken($token, $type = null): null
             {
                 return null;
             }
 
             #[Override]
-            public function getId()
+            public function getId(): ?int
             {
                 return $this->id;
             }
 
             #[Override]
-            public function getAuthKey()
+            public function getAuthKey(): ?string
             {
                 return $this->authKey;
             }
 
             #[Override]
-            public function validateAuthKey($authKey)
+            public function validateAuthKey($authKey): bool
             {
                 return $authKey === $this->authKey;
             }
@@ -199,41 +199,41 @@ final class UserTest extends Unit
             public array $data = [];
 
             #[Override]
-            public function open()
+            public function open(): void
             {
             }
 
             #[Override]
-            public function getIsActive()
-            {
-                return true;
-            }
-
-            #[Override]
-            public function getHasSessionId()
+            public function getIsActive(): bool
             {
                 return true;
             }
 
             #[Override]
-            public function regenerateID($deleteOldSession = false)
+            public function getHasSessionId(): bool
+            {
+                return true;
+            }
+
+            #[Override]
+            public function regenerateID($deleteOldSession = false): void
             {
             }
 
             #[Override]
-            public function get($key, $defaultValue = null)
+            public function get($key, $defaultValue = null): mixed
             {
                 return $this->data[$key] ?? $defaultValue;
             }
 
             #[Override]
-            public function set($key, $value)
+            public function set($key, $value): void
             {
                 $this->data[$key] = $value;
             }
 
             #[Override]
-            public function remove($key)
+            public function remove($key): mixed
             {
                 $value = $this->data[$key] ?? null;
                 unset($this->data[$key]);
@@ -245,7 +245,9 @@ final class UserTest extends Unit
     private function renewAuthStatus(User $user): void
     {
         Closure::bind(
-            fn () => $this->renewAuthStatus(),
+            function (): void {
+                $this->renewAuthStatus();
+            },
             $user,
             User::class,
         )();
@@ -254,7 +256,9 @@ final class UserTest extends Unit
     private function sendIdentityCookie(User $user, IdentityInterface $identity): void
     {
         Closure::bind(
-            fn () => $this->sendIdentityCookie($identity, 3600),
+            function () use ($identity): void {
+                $this->sendIdentityCookie($identity, 3600);
+            },
             $user,
             User::class,
         )();

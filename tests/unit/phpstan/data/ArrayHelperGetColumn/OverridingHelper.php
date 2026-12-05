@@ -21,7 +21,7 @@ final class OverridingHelper extends ArrayHelper
      * @return array<mixed>
      */
     #[Override]
-    public static function getColumn($array, $name, $keepKeys = true)
+    public static function getColumn($array, $name, $keepKeys = true): array
     {
         return array_values(parent::getColumn($array, $name, $keepKeys));
     }

@@ -53,6 +53,9 @@ final class PasskeyReauthTest extends Unit
         $this->assertFalse(PasskeyReauth::isVerified($state, 42, self::NOW));
     }
 
+    /**
+     * @return array<string, array{mixed}>
+     */
     public static function malformedStateProvider(): array
     {
         return [

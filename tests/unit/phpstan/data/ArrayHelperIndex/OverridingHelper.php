@@ -21,7 +21,7 @@ final class OverridingHelper extends ArrayHelper
      * @return array<mixed>
      */
     #[Override]
-    public static function index($array, $key, $groups = [])
+    public static function index($array, $key, $groups = []): array
     {
         return array_values(parent::index($array, $key, $groups));
     }

@@ -17,6 +17,9 @@ final class DateTimeLocalTest extends Unit
         $this->assertSame($expected, DateTimeLocal::toFormValue($value));
     }
 
+    /**
+     * @return array<string, array{string|null, string|null}>
+     */
     public function provideToFormValue(): array
     {
         return [
@@ -38,6 +41,9 @@ final class DateTimeLocalTest extends Unit
         $this->assertSame($expected, DateTimeLocal::toInputValue($value));
     }
 
+    /**
+     * @return array<string, array{string|null, string}>
+     */
     public function provideToInputValue(): array
     {
         return [

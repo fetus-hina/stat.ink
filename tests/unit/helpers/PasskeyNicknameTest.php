@@ -22,6 +22,9 @@ final class PasskeyNicknameTest extends Unit
         $this->assertSame($expected, PasskeyNickname::isKnownAaguid($aaguid));
     }
 
+    /**
+     * @return array<string, array{string, bool}>
+     */
     public function isKnownAaguidDataProvider(): array
     {
         return [
