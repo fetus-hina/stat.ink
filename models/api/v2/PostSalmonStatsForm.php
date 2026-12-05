@@ -18,6 +18,7 @@ use app\models\openapi\Util;
 use yii\base\Model;
 use yii\helpers\Html;
 
+use function array_diff;
 use function array_keys;
 use function array_map;
 use function array_sum;
@@ -47,7 +48,8 @@ final class PostSalmonStatsForm extends Model
         return [
             [
                 'class' => TrimAttributesBehavior::class,
-                'targets' => array_keys($this->attributes),
+                // created_id is an output, an int that trimming would turn into a string
+                'targets' => array_diff(array_keys($this->attributes), ['created_id']),
             ],
         ];
     }
