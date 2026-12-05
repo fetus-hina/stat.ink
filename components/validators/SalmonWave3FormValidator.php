@@ -62,10 +62,9 @@ final class SalmonWave3FormValidator extends Validator
     }
 
     /**
-     * @param mixed $value
      * @return string[]
      */
-    private function validateValueImpl($value): array
+    private function validateValueImpl(mixed $value): array
     {
         if (!is_array($value) || !ArrayHelper::isAssociative($value)) {
             return ['{attribute} is invalid.'];

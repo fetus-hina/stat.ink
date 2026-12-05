@@ -17,10 +17,9 @@ use function is_int;
 final class PeriodApiFormatter
 {
     /**
-     * @param int|null $value
      * @return array<string, mixed>|null
      */
-    public static function toJson($value): ?array
+    public static function toJson(?int $value): ?array
     {
         if (!is_int($value)) {
             return null;

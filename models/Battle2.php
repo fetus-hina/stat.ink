@@ -1593,7 +1593,7 @@ final class Battle2 extends ActiveRecord
     /**
      * @param int|string|array<int|string|null>|null $weaponIds
      */
-    public function adjustUserWeapon($weaponIds, ?int $excludeBattle = null): void
+    public function adjustUserWeapon(int|string|array|null $weaponIds, ?int $excludeBattle = null): void
     {
         $weaponIds = array_unique(array_filter((array)$weaponIds, static fn ($value): bool => $value > 0));
         if (!$weaponIds) {

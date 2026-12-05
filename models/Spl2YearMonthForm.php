@@ -65,15 +65,11 @@ final class Spl2YearMonthForm extends Model
         ];
     }
 
-    /**
-     * @param mixed $params
-     * @param mixed $current
-     */
     public function validateYMCombination(
         string $attribute,
-        $params,
+        mixed $params,
         InlineValidator $validator,
-        $current,
+        mixed $current,
     ): void {
         if ($this->hasErrors('year') || $this->hasErrors('month')) {
             return;

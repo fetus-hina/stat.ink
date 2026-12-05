@@ -58,6 +58,7 @@ final class TrendSeriesTest extends Unit
     }
 
     /**
+     * @param list<int> $expected
      * @dataProvider providePickIndices
      */
     public function testPickIndices(array $expected, int $count, int $max): void

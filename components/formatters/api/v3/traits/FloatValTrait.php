@@ -18,10 +18,7 @@ use const FILTER_VALIDATE_FLOAT;
 
 trait FloatValTrait
 {
-    /**
-     * @param mixed $value
-     */
-    private static function floatVal($value): ?float
+    private static function floatVal(mixed $value): ?float
     {
         if ($value === null || !is_scalar($value)) {
             return null;

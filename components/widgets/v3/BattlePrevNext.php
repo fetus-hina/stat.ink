@@ -102,10 +102,7 @@ final class BattlePrevNext extends Widget
         );
     }
 
-    /**
-     * @param Battle3|Salmon3 $model
-     */
-    private function generateNextLabel($model): string
+    private function generateNextLabel(Battle3|Salmon3 $model): string
     {
         switch ($model::class) {
             case Battle3::class:
@@ -119,10 +116,7 @@ final class BattlePrevNext extends Widget
         }
     }
 
-    /**
-     * @param Battle3|Salmon3 $model
-     */
-    private function generatePrevLabel($model): string
+    private function generatePrevLabel(Battle3|Salmon3 $model): string
     {
         switch ($model::class) {
             case Battle3::class:
@@ -137,10 +131,9 @@ final class BattlePrevNext extends Widget
     }
 
     /**
-     * @param Battle3|Salmon3 $model
      * @return array<int|string, string>
      */
-    private function generateUrl($model, User $user): array
+    private function generateUrl(Battle3|Salmon3 $model, User $user): array
     {
         switch ($model::class) {
             case Battle3::class:
