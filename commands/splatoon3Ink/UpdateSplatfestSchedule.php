@@ -85,11 +85,11 @@ trait UpdateSplatfestSchedule
             $model->name = $festData['title'];
         }
 
-        if (!$model->start_at || @strtotime($model->start_at) !== $festData['startAt']) {
+        if (!$model->start_at || strtotime($model->start_at) !== $festData['startAt']) {
             $model->start_at = gmdate(DateTimeInterface::ATOM, $festData['startAt']);
         }
 
-        if (!$model->end_at || @strtotime($model->end_at) !== $festData['endAt']) {
+        if (!$model->end_at || strtotime($model->end_at) !== $festData['endAt']) {
             $model->end_at = gmdate(DateTimeInterface::ATOM, $festData['endAt']);
         }
 

@@ -17,7 +17,7 @@ use yii\web\UserEvent;
 
 return (static function (): array {
     $authKeyFile = dirname(__DIR__) . '/authkey-secret.php';
-    $authKeySecret = @file_exists($authKeyFile)
+    $authKeySecret = file_exists($authKeyFile)
         ? require($authKeyFile)
         : null;
 

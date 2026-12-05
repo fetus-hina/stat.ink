@@ -13,7 +13,7 @@ use yii\gii\Module as GiiModule;
 $params = require __DIR__ . '/params.php';
 $config = [
     'name' => 'stat.ink',
-    'version' => @file_exists(__DIR__ . '/version.php')
+    'version' => file_exists(__DIR__ . '/version.php')
         ? require(__DIR__ . '/version.php')
         : 'UNKNOWN',
     'id' => 'statink',

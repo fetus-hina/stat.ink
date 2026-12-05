@@ -55,7 +55,7 @@ final class CreateAction extends BaseAction
         if (!$form->validate()) {
             $this->logError(array_merge(
                 $form->getErrors(),
-                ['req' => @base64_encode($request->getRawBody())],
+                ['req' => base64_encode($request->getRawBody())],
             ));
             return $this->formatError($form->getErrors(), 400);
         }

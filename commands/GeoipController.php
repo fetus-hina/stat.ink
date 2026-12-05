@@ -135,7 +135,7 @@ final class GeoipController extends Controller
 
         $baseDir = rtrim((string)Yii::getAlias(static::BASE_DIR), '/');
         foreach (self::ARCHIVE_FILES as $fileName) {
-            if (!@file_exists($baseDir . '/' . $fileName)) {
+            if (!file_exists($baseDir . '/' . $fileName)) {
                 fwrite(STDERR, "{$baseDir}/{$fileName} does not exist. Run ./yii geoip/update first.\n");
                 return 1;
             }
@@ -291,7 +291,7 @@ final class GeoipController extends Controller
             fprintf(STDERR, "Catch an Exception! (%s)\n", $e->getMessage());
             return 1;
         } finally {
-            if (@file_exists($workDir)) {
+            if (file_exists($workDir)) {
                 FileHelper::removeDirectory($workDir);
             }
         }
@@ -315,7 +315,7 @@ final class GeoipController extends Controller
     private function getSecret(): ?string
     {
         $path = (string)Yii::getAlias(static::SECRET_FILE);
-        if (!@file_exists($path)) {
+        if (!file_exists($path)) {
             return null;
         }
 
@@ -345,7 +345,7 @@ final class GeoipController extends Controller
     {
         try {
             $saveDir = dirname($savePath);
-            if (!@file_exists($saveDir)) {
+            if (!file_exists($saveDir)) {
                 fwrite(STDERR, "Creating directory {$saveDir}\n");
                 if (!FileHelper::createDirectory($saveDir, 0755, true)) {
                     fwrite(STDERR, "Failed to create the directory.\n");

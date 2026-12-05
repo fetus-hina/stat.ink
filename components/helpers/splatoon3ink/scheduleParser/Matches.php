@@ -165,7 +165,7 @@ trait Matches
     private static function calcPeriod(string $startTimeStr): int
     {
         $timestamp = filter_var(
-            @strtotime($startTimeStr),
+            strtotime($startTimeStr),
             FILTER_VALIDATE_INT,
         );
         if (is_int($timestamp)) {

@@ -16,8 +16,8 @@ return [
       return null;
     }
 
-    $t1 = @strtotime($model->start_at);
-    $t2 = @strtotime($model->end_at);
+    $t1 = strtotime($model->start_at);
+    $t2 = strtotime($model->end_at);
     if ($t1 === false || $t2 === false) {
       return null;
     }

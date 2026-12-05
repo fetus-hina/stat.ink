@@ -157,7 +157,7 @@ final class BattleRerecognizeForm extends Model
         }
 
         $uaVariables = $battle->ua_variables;
-        $uaVariables = is_string($uaVariables) ? @json_decode($uaVariables, true) : $uaVariables;
+        $uaVariables = is_string($uaVariables) ? json_decode($uaVariables, true) : $uaVariables;
         $battle->ua_variables = json_encode(
             array_merge(
                 is_array($uaVariables) ? $uaVariables : [],

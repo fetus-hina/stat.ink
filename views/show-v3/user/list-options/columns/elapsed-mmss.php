@@ -14,8 +14,8 @@ $t = static function (?string $start, ?string $end): ?int {
     return null;
   }
 
-  $tS = @strtotime($start);
-  $tE = @strtotime($end);
+  $tS = strtotime($start);
+  $tE = strtotime($end);
   return (is_int($tS) && is_int($tE) && $tE > $tS) ? $tE - $tS : null;
 };
 

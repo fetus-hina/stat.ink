@@ -39,12 +39,12 @@ final class ImageOptimizeJob extends BaseObject implements JobInterface
             return;
         }
 
-        if (!@file_exists($inPath)) {
+        if (!file_exists($inPath)) {
             Yii::error("File {$inPath} does not exist.", __METHOD__);
             return;
         }
 
-        if (@file_exists($outPath)) {
+        if (file_exists($outPath)) {
             Yii::error("File {$outPath} already exists.", __METHOD__);
             return;
         }
