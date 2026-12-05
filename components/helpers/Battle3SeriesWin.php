@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use app\enums\SeriesWinLobby3;
 use yii\db\Query;
 
 /**
@@ -17,9 +18,6 @@ use yii\db\Query;
  */
 final class Battle3SeriesWin
 {
-    public const string LOBBY_BANKARA_CHALLENGE = 'bankara_challenge';
-    public const string LOBBY_XMATCH = 'xmatch';
-
     /**
      * Number of wins required to win an Anarchy (Series) series
      */
@@ -46,11 +44,11 @@ final class Battle3SeriesWin
      *
      * The query must refer the battle table as `{{%battle3}}`.
      *
-     * @param list<self::LOBBY_*> $lobbies
+     * @param list<SeriesWinLobby3> $lobbies
      * @return array<mixed>
      */
     public static function condition(
-        array $lobbies = [self::LOBBY_BANKARA_CHALLENGE, self::LOBBY_XMATCH],
+        array $lobbies = [SeriesWinLobby3::BankaraChallenge, SeriesWinLobby3::Xmatch],
     ): array {
         if (!$lobbies) {
             // An empty "or" condition is ignored by Yii and matches everything
@@ -60,8 +58,8 @@ final class Battle3SeriesWin
         $conditions = ['or'];
         foreach ($lobbies as $lobby) {
             $conditions[] = match ($lobby) {
-                self::LOBBY_BANKARA_CHALLENGE => self::bankaraChallengeCondition(),
-                self::LOBBY_XMATCH => self::xmatchCondition(),
+                SeriesWinLobby3::BankaraChallenge => self::bankaraChallengeCondition(),
+                SeriesWinLobby3::Xmatch => self::xmatchCondition(),
             };
         }
 
@@ -75,7 +73,7 @@ final class Battle3SeriesWin
     {
         // The rank-up battles are finished with 3 wins, so they never match.
         return ['and',
-            self::lobbyCondition(self::LOBBY_BANKARA_CHALLENGE),
+            self::lobbyCondition(SeriesWinLobby3::BankaraChallenge),
             self::winCondition(),
             ['{{%battle3}}.[[challenge_win]]' => self::BANKARA_CHALLENGE_WINS],
             self::versionCondition(),
@@ -90,7 +88,7 @@ final class Battle3SeriesWin
         // The battles in the placement (calculation) series have no X Power,
         // so they never match.
         return ['and',
-            self::lobbyCondition(self::LOBBY_XMATCH),
+            self::lobbyCondition(SeriesWinLobby3::Xmatch),
             self::winCondition(),
             ['{{%battle3}}.[[challenge_win]]' => self::XMATCH_WINS],
             ['>=', '{{%battle3}}.[[x_power_before]]', self::XMATCH_MIN_X_POWER],
@@ -118,13 +116,13 @@ final class Battle3SeriesWin
     /**
      * @return array<mixed>
      */
-    private static function lobbyCondition(string $key): array
+    private static function lobbyCondition(SeriesWinLobby3 $lobby): array
     {
         return [
             '{{%battle3}}.[[lobby_id]]' => new Query()
                 ->select(['id'])
                 ->from('{{%lobby3}}')
-                ->andWhere(['key' => $key]),
+                ->andWhere(['key' => $lobby->value]),
         ];
     }
 

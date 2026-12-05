@@ -11,6 +11,7 @@ use app\assets\s3PixelIcons\LobbyIconAsset;
 use app\components\helpers\Battle3SeriesWin;
 use app\components\helpers\TypeHelper;
 use app\enums\BadgeOrder3;
+use app\enums\SeriesWinLobby3;
 use app\models\UserBadge3SeriesWin;
 use yii\helpers\ArrayHelper;
 use yii\web\View;
@@ -28,7 +29,7 @@ $icon = LobbyIconAsset::register($this);
 
 $items = [
   [
-    'lobby' => Battle3SeriesWin::LOBBY_BANKARA_CHALLENGE,
+    'lobby' => SeriesWinLobby3::BankaraChallenge->value,
     'icon' => 'bankara.png',
     'label' => Yii::t('app-lobby3', 'Anarchy Battle (Series)'),
     'steps' => [
@@ -39,7 +40,7 @@ $items = [
     ],
   ],
   [
-    'lobby' => Battle3SeriesWin::LOBBY_XMATCH,
+    'lobby' => SeriesWinLobby3::Xmatch->value,
     'icon' => 'xmatch.png',
     'label' => Yii::t('app-show-v3', '{lobby} (X Power {xPower} or higher)', [
       'lobby' => Yii::t('app-lobby3', 'X Battle'),
