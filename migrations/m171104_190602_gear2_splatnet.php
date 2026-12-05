@@ -32,7 +32,7 @@ final class m171104_190602_gear2_splatnet extends Migration
                 ->select(['cnt' => 'COUNT(*)'])
                 ->from('gear2')
                 ->where(['key' => $match[2]])
-                ->scalar();
+                ->scalar($this->db);
             if ((int)$cnt === 1) {
                 $this->update(
                     'gear2',

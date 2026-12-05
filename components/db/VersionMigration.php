@@ -117,7 +117,7 @@ trait VersionMigration
             ->from($tableVersion)
             ->where(['tag' => $versionTag])
             ->limit(1)
-            ->scalar();
+            ->scalar($this->db);
         if (!$groupId) {
             throw new Exception('Could not find version ' . $versionTag);
         }
@@ -135,7 +135,7 @@ trait VersionMigration
             ->select('COUNT(*)')
             ->from($tableVersion)
             ->where(['group_id' => $groupId])
-            ->scalar();
+            ->scalar($this->db);
         if ((int)$count === 0) {
             $this->delete($tableGroup, ['id' => $groupId]);
         }
@@ -182,7 +182,7 @@ trait VersionMigration
             ->from($table)
             ->where(['tag' => $tag])
             ->limit(1)
-            ->scalar();
+            ->scalar($this->db);
         return $id ? (int)$id : null;
     }
 }
