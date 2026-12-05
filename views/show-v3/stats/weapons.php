@@ -13,6 +13,7 @@ use app\components\widgets\Battle3FilterWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo3;
+use app\enums\FilterWidgetAction;
 use app\models\Battle3FilterForm;
 use app\models\Map3;
 use app\models\Rule3;
@@ -100,7 +101,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
         'route' => 'show-v3/stats-weapons',
         'user' => $user,
         'filter' => $filter,
-        'action' => 'summarize',
+        'action' => FilterWidgetAction::Summarize,
 
         'connectivity' => false,
         'knockout' => false,

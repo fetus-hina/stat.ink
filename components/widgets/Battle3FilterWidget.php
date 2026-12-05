@@ -14,6 +14,7 @@ use Yii;
 use app\assets\AutoTooltipAsset;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
+use app\enums\FilterWidgetAction;
 use app\enums\PlayedWithSide3;
 use app\models\Battle3FilterForm;
 use app\models\Battle3PlayedWith;
@@ -52,7 +53,7 @@ final class Battle3FilterWidget extends Widget
     public bool $playedWith = false;
     // public bool $filterText = false;
     // public bool $withTeam = false;
-    public string $action = 'search'; // search or summarize
+    public FilterWidgetAction $action = FilterWidgetAction::Search;
 
     #[Override]
     public function run(): string
@@ -363,9 +364,9 @@ final class Battle3FilterWidget extends Widget
         );
     }
 
-    private function drawActionButton(string $action): string
+    private function drawActionButton(FilterWidgetAction $action): string
     {
-        if ($action === 'summarize') {
+        if ($action === FilterWidgetAction::Summarize) {
             return Html::tag(
                 'button',
                 implode(' ', [

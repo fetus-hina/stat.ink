@@ -12,6 +12,7 @@ use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\SnsWidget;
+use app\enums\FilterWidgetAction;
 use app\models\BattleFilterForm;
 use app\models\CauseOfDeathGroupForm;
 use app\models\User;
@@ -132,7 +133,7 @@ $total = array_sum(array_map(static fn (DeathCount $row): int => $row->count, $l
         'route' => 'show/user-stat-cause-of-death',
         'screen_name' => $user->screen_name,
         'filter' => $filter,
-        'action' => 'summarize',
+        'action' => FilterWidgetAction::Summarize,
       ]) . "\n" ?>
       <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
       <?= AdWidget::widget() . "\n" ?>

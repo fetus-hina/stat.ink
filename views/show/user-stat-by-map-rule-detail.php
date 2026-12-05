@@ -16,6 +16,7 @@ use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserDetailedStatsCell;
 use app\components\widgets\userDetailedStatsCell\CellData;
+use app\enums\FilterWidgetAction;
 use app\models\BattleFilterForm;
 use app\models\User;
 use yii\helpers\Html;
@@ -133,7 +134,7 @@ TableResponsiveForceAsset::register($this);
         'route' => 'show/user-stat-by-map-rule-detail',
         'screen_name' => $user->screen_name,
         'filter' => $filter,
-        'action' => 'summarize',
+        'action' => FilterWidgetAction::Summarize,
         'rule' => false,
         'map' => false,
         'result' => false,

@@ -15,6 +15,7 @@ use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\WinLoseLegend;
+use app\enums\FilterWidgetAction;
 use app\models\BattleFilterForm;
 use app\models\User;
 use yii\helpers\Html;
@@ -134,7 +135,7 @@ $this->registerCss(implode('', [
         'route' => 'show/user-stat-by-map-rule',
         'screen_name' => $user->screen_name,
         'filter' => $filter,
-        'action' => 'summarize',
+        'action' => FilterWidgetAction::Summarize,
         'rule' => false,
         'map' => false,
         'result' => false,

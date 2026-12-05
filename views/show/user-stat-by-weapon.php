@@ -12,6 +12,7 @@ use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\SnsWidget;
+use app\enums\FilterWidgetAction;
 use app\models\BattleFilterForm;
 use app\models\User;
 use statink\yii2\sortableTable\SortableTableAsset;
@@ -166,7 +167,7 @@ SortableTableAsset::register($this);
         'route' => 'show/user-stat-by-weapon',
         'screen_name' => $user->screen_name,
         'filter' => $filter,
-        'action' => 'summarize',
+        'action' => FilterWidgetAction::Summarize,
         'weapon' => false,
         'result' => false,
       ]) . "\n" ?>
