@@ -6,7 +6,7 @@ namespace tests\models;
 
 use Codeception\Test\Unit;
 use app\components\helpers\Blackout;
-use app\models\User;
+use app\enums\BlackoutMode;
 
 use function count;
 use function is_array;
@@ -19,7 +19,7 @@ final class BlackoutListTest extends Unit
         $modes = ['standard', 'squad_2', 'squad_3', 'squad_4', 'private'];
         foreach ($modes as $mode) {
             foreach (range(1, 8) as $i) {
-                $list = Blackout::getBlackoutTargetList($mode, User::BLACKOUT_NOT_BLACKOUT, $i);
+                $list = Blackout::getBlackoutTargetList($mode, BlackoutMode::No, $i);
                 $this->assertTrue(is_array($list));
                 $this->assertEquals(0, count($list));
             }
@@ -31,7 +31,7 @@ final class BlackoutListTest extends Unit
         $modes = ['standard', 'squad_2', 'squad_3', 'squad_4', 'private'];
         foreach ($modes as $mode) {
             foreach (range(1, 8) as $i) {
-                $list = Blackout::getBlackoutTargetList($mode, User::BLACKOUT_ALWAYS, $i);
+                $list = Blackout::getBlackoutTargetList($mode, BlackoutMode::Always, $i);
                 $this->assertTrue(is_array($list));
                 $this->assertEquals(7, count($list));
                 foreach (range(1, 8) as $j) {
@@ -51,7 +51,7 @@ final class BlackoutListTest extends Unit
         $modes = ['standard', 'squad_2', 'squad_3', 'squad_4'];
         foreach ($modes as $mode) {
             foreach (range(1, 8) as $i) {
-                $list = Blackout::getBlackoutTargetList($mode, User::BLACKOUT_NOT_PRIVATE, $i);
+                $list = Blackout::getBlackoutTargetList($mode, BlackoutMode::NotPrivate, $i);
                 $this->assertTrue(is_array($list));
                 $this->assertEquals(7, count($list));
                 foreach (range(1, 8) as $j) {
@@ -66,7 +66,7 @@ final class BlackoutListTest extends Unit
 
         // プラベの時は誰もつぶさない
         foreach (range(1, 8) as $i) {
-            $list = Blackout::getBlackoutTargetList('private', User::BLACKOUT_NOT_PRIVATE, $i);
+            $list = Blackout::getBlackoutTargetList('private', BlackoutMode::NotPrivate, $i);
             $this->assertTrue(is_array($list));
             $this->assertEmpty($list);
         }
@@ -77,7 +77,7 @@ final class BlackoutListTest extends Unit
         $modes = ['squad_3', 'squad_4'];
         foreach ($modes as $mode) {
             foreach (range(1, 4) as $i) {
-                $list = Blackout::getBlackoutTargetList($mode, User::BLACKOUT_NOT_FRIEND, $i);
+                $list = Blackout::getBlackoutTargetList($mode, BlackoutMode::NotFriend, $i);
                 $this->assertTrue(is_array($list));
                 $this->assertEquals(4, count($list));
 
@@ -93,7 +93,7 @@ final class BlackoutListTest extends Unit
             }
 
             foreach (range(5, 8) as $i) {
-                $list = Blackout::getBlackoutTargetList($mode, User::BLACKOUT_NOT_FRIEND, $i);
+                $list = Blackout::getBlackoutTargetList($mode, BlackoutMode::NotFriend, $i);
                 $this->assertTrue(is_array($list));
                 $this->assertEquals(4, count($list));
 
@@ -114,7 +114,7 @@ final class BlackoutListTest extends Unit
     {
         // プラベは全員消さない
         foreach (range(1, 8) as $i) {
-            $list = Blackout::getBlackoutTargetList('private', User::BLACKOUT_NOT_FRIEND, $i);
+            $list = Blackout::getBlackoutTargetList('private', BlackoutMode::NotFriend, $i);
             $this->assertTrue(is_array($list));
             $this->assertEmpty($list);
         }
@@ -125,7 +125,7 @@ final class BlackoutListTest extends Unit
         $modes = ['standard', 'squad_2'];
         foreach ($modes as $mode) {
             foreach (range(1, 8) as $i) {
-                $list = Blackout::getBlackoutTargetList($mode, User::BLACKOUT_NOT_FRIEND, $i);
+                $list = Blackout::getBlackoutTargetList($mode, BlackoutMode::NotFriend, $i);
                 $this->assertTrue(is_array($list));
                 $this->assertEquals(7, count($list));
                 foreach (range(1, 8) as $j) {

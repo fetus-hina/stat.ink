@@ -404,7 +404,7 @@ final class BattleAction extends BaseAction
             ) {
                 $blackoutList = Blackout::getBlackoutTargetList(
                     $form->lobby,
-                    $user->blackout,
+                    $user->blackoutMode,
                     ($form->result === 'win' ? 0 : 4) + (TypeHelper::intOrNull($form->rank_in_team) ?? 0),
                 );
             }

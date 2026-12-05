@@ -11,8 +11,10 @@ namespace app\models;
 
 use Override;
 use Yii;
+use app\enums\BlackoutMode;
 use yii\base\Model;
 
+use function array_column;
 use function is_scalar;
 use function trim;
 
@@ -106,12 +108,7 @@ final class ProfileForm extends Model
             [['ikanakama', 'ikanakama2'], 'integer', 'min' => 1],
             [['env'], 'string'],
             [['blackout', 'blackout_list'], 'in',
-                'range' => [
-                    User::BLACKOUT_NOT_BLACKOUT,
-                    User::BLACKOUT_NOT_PRIVATE,
-                    User::BLACKOUT_NOT_FRIEND,
-                    User::BLACKOUT_ALWAYS,
-                ],
+                'range' => array_column(BlackoutMode::cases(), 'value'),
             ],
             [['hide_data_on_toppage'], 'boolean'],
             [['default_language_id', 'region_id', 'link_mode_id'], 'integer', 'min' => 1],

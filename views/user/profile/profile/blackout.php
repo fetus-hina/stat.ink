@@ -8,28 +8,23 @@
 declare(strict_types=1);
 
 use app\assets\BlackoutHintAsset;
-use app\models\User;
+use app\enums\BlackoutMode;
 use yii\helpers\Html;
 use yii\web\View;
 
 /**
- * @var User $user
+ * @var BlackoutMode $conf the setting that applies
  * @var View $this
- * @var string $conf
  * @var string $id
+ * @var string|null $mode "splatoon2" for the setting of the details of Splatoon 2 battles
  */
 
 BlackoutHintAsset::register($this);
 ?>
 <p>
   <?= Html::encode(
-    match ($conf) {
-      User::BLACKOUT_NOT_BLACKOUT => Yii::t('app-user', 'No black out'),
-      User::BLACKOUT_NOT_PRIVATE => Yii::t('app-user', 'Black out except private battle'),
-      User::BLACKOUT_NOT_FRIEND => Yii::t('app-user', 'Black out except private battle and teammate on squad battle (tri or quad)'),
-      User::BLACKOUT_ALWAYS => Yii::t('app-user', 'Black out other players'),
-      default => "({$conf})",
-    },
+    // The details of Splatoon 2 battles name the not-friend setting differently from the images
+    ($mode ?? null) === 'splatoon2' ? $conf->listLabel() : $conf->imageLabel(),
   ) . "\n" ?>
 </p>
 <div>
@@ -40,6 +35,6 @@ BlackoutHintAsset::register($this);
 </div>
 <?php $this->registerJs(sprintf(
   'updateBlackOutHint(%s,%s);',
-  json_encode((string)$conf),
+  json_encode($conf->value),
   json_encode('#' . $id),
 )) ?>

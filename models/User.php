@@ -23,6 +23,7 @@ use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Password;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\UserNotifier;
+use app\enums\BlackoutMode;
 use app\models\query\Battle2Query;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -33,6 +34,7 @@ use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\IdentityInterface;
 
+use function array_column;
 use function base64_encode;
 use function date;
 use function file_exists;
@@ -115,15 +117,12 @@ use const SORT_DESC;
  * @property-read bool $isUserJsonReady
  * @property-read string $jdenticonUrl
  * @property-read Weapon|null $mainWeapon
+ * @property-read BlackoutMode $blackoutMode
+ * @property-read BlackoutMode $blackoutListMode
  */
 class User extends ActiveRecord implements IdentityInterface
 {
     use openapi\Util;
-
-    public const string BLACKOUT_NOT_BLACKOUT = 'no';
-    public const string BLACKOUT_NOT_PRIVATE = 'not-private';
-    public const string BLACKOUT_NOT_FRIEND = 'not-friend';
-    public const string BLACKOUT_ALWAYS = 'always';
 
     /**
      * The auth keys issued by getAuthKey(), held outside the instance so that the raw key is not serialized
@@ -216,16 +215,11 @@ class User extends ActiveRecord implements IdentityInterface
             [['api_key'], 'unique'],
             [['screen_name'], 'unique'],
             [['screen_name', 'twitter'], 'match', 'pattern' => '/^[a-zA-Z0-9_]{1,15}$/'],
-            [['blackout'], 'default', 'value' => static::BLACKOUT_NOT_BLACKOUT],
-            [['blackout_list'], 'default', 'value' => static::BLACKOUT_NOT_FRIEND],
+            [['blackout'], 'default', 'value' => BlackoutMode::No->value],
+            [['blackout_list'], 'default', 'value' => BlackoutMode::NotFriend->value],
             [['apikey_password_reset', 'hide_data_on_toppage'], 'boolean'],
             [['blackout', 'blackout_list'], 'in',
-                'range' => [
-                    static::BLACKOUT_NOT_BLACKOUT,
-                    static::BLACKOUT_NOT_PRIVATE,
-                    static::BLACKOUT_NOT_FRIEND,
-                    static::BLACKOUT_ALWAYS,
-                ],
+                'range' => array_column(BlackoutMode::cases(), 'value'),
             ],
             [['email'], 'email',
                 'allowName' => false,
@@ -770,6 +764,23 @@ class User extends ActiveRecord implements IdentityInterface
     public function getUserJsonPath(): string
     {
         return Yii::getAlias('@app/runtime/user-json') . '/' . $this->id . '.json.gz';
+    }
+
+    /**
+     * Returns the blackout setting of the result images; an unknown value blacks out everyone else
+     */
+    public function getBlackoutMode(): BlackoutMode
+    {
+        return BlackoutMode::tryFrom($this->blackout) ?? BlackoutMode::Always;
+    }
+
+    /**
+     * Returns the blackout setting of the details of Splatoon 2 battles; no value or an unknown one blacks
+     * out everyone else
+     */
+    public function getBlackoutListMode(): BlackoutMode
+    {
+        return BlackoutMode::tryFrom($this->blackout_list ?? '') ?? BlackoutMode::Always;
     }
 
     public function getIsUserJsonReady(): bool

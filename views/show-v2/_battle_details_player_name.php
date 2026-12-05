@@ -10,9 +10,9 @@ declare(strict_types=1);
 use app\assets\IrasutoyaAsset;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\FA;
+use app\enums\BlackoutMode;
 use app\models\Battle2;
 use app\models\BattlePlayer2;
-use app\models\User;
 use statink\yii2\anonymizer\AnonymizerAsset;
 use yii\bootstrap\Html;
 use yii\web\View;
@@ -73,35 +73,17 @@ $namePartInner = trim(implode(' ', [
         $anonymize = false;
       } else {
         // respect user's setting
-        $blackoutMode = $battle->user->blackout_list ?? 'always';
-        switch ($blackoutMode) {
-          case User::BLACKOUT_NOT_BLACKOUT:
-            $anonymize = false;
-            break;
-
-          case User::BLACKOUT_NOT_PRIVATE:
-            if (($battle->lobby->key ?? '') === 'private' || ($battle->mode->key ?? '') === 'private') {
-              $anonymize = false;
-            } else {
-              $anonymize = true;
-            }
-            break;
-
-          case User::BLACKOUT_NOT_FRIEND:
-            if (($battle->lobby->key ?? '') === 'private' || ($battle->mode->key ?? '') === 'private') {
-              $anonymize = false;
-            } elseif ($battle->isGachi && ($battle->lobby->key ?? '') === 'squad_4' && ($teamKey === 'my')) {
-              $anonymize = false;
-            } else {
-              $anonymize = true;
-            }
-            break;
-
-          case User::BLACKOUT_ALWAYS:
-          default:
-            $anonymize = true;
-            break;
-        }
+        $isPrivate = ($battle->lobby->key ?? '') === 'private' || ($battle->mode->key ?? '') === 'private';
+        $anonymize = match ($battle->user->blackoutListMode) {
+          BlackoutMode::No => false,
+          BlackoutMode::NotPrivate => !$isPrivate,
+          BlackoutMode::NotFriend => match (true) {
+            $isPrivate => false,
+            $battle->isGachi && ($battle->lobby->key ?? '') === 'squad_4' && ($teamKey === 'my') => false,
+            default => true,
+          },
+          BlackoutMode::Always => true,
+        };
       }
     }
     if (!$anonymize && trim((string)$player->name) !== '') {

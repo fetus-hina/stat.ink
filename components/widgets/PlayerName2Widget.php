@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\assets\IrasutoyaAsset;
 use app\components\helpers\TypeHelper;
+use app\enums\BlackoutMode;
 use app\models\SalmonPlayer2;
 use app\models\User;
 use statink\yii2\anonymizer\AnonymizerAsset;
@@ -171,28 +172,18 @@ final class PlayerName2Widget extends Widget
         }
 
         // ユーザ設定に従う
-        $blackoutMode = $this->user->blackout_list ?? 'always';
-        switch ($blackoutMode) {
+        return match ($this->user->blackoutListMode ?? BlackoutMode::Always) {
             // 誰も匿名化しない
-            case User::BLACKOUT_NOT_BLACKOUT:
-                return false;
+            BlackoutMode::No => false,
 
             // プラベでは匿名化しない
-            case User::BLACKOUT_NOT_PRIVATE:
-                return !$this->isPrivate;
+            BlackoutMode::NotPrivate => !$this->isPrivate,
 
             // 自チームがフレンドと確定していれば表示する
-            case User::BLACKOUT_NOT_FRIEND:
-                if ($this->isPrivate) {
-                    return false;
-                }
+            BlackoutMode::NotFriend => $this->isPrivate ? false : !$this->isMyTeam,
 
-                return !$this->isMyTeam;
-
-            case User::BLACKOUT_ALWAYS:
-            default:
-                return true;
-        }
+            BlackoutMode::Always => true,
+        };
     }
 
     private function renderSpeciesPart(): string

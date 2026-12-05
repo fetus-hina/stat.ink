@@ -14,6 +14,7 @@ use Yii;
 use app\components\helpers\Password;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
+use app\enums\BlackoutMode;
 use yii\base\Model;
 
 final class RegisterForm extends Model
@@ -101,7 +102,7 @@ final class RegisterForm extends Model
             ? null
             : Password::hash(TypeHelper::string($this->password));
         $u->api_key = User::generateNewApiKey();
-        $u->blackout = User::BLACKOUT_NOT_BLACKOUT;
+        $u->blackout = BlackoutMode::No->value;
         $u->default_language_id = $this->getCurrentLanguageId();
         $u->region_id = $this->getCurrentRegionId();
         $u->link_mode_id = $this->getDefaultLinkModeId();

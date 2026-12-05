@@ -232,7 +232,7 @@ final class CreateAction extends BaseAction
             //     $user = Yii::$app->getUser()->getIdentity();
             //     $blackoutList = \app\components\helpers\Blackout::getBlackoutTargetList(
             //         $form->lobby,
-            //         $user->blackout,
+            //         $user->blackoutMode,
             //         (($form->result === 'win') ? 0 : 4) + $form->rank_in_team
             //     );
             // }
