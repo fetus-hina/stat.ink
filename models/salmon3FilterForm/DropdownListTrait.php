@@ -10,8 +10,8 @@ declare(strict_types=1);
 namespace app\models\salmon3FilterForm;
 
 use Yii;
+use app\enums\SalmonLobbyFilter3;
 use app\models\BigrunMap3;
-use app\models\Salmon3FilterForm;
 use app\models\SalmonMap3;
 use app\models\salmon3FilterForm\dropdownList\TermDropdownListTrait;
 use yii\helpers\ArrayHelper;
@@ -30,13 +30,11 @@ trait DropdownListTrait
     public function getLobbyDropdown(): array
     {
         return [
-            [
-                Salmon3FilterForm::LOBBY_NOT_PRIVATE => Yii::t('app-lobby3', 'Except Private'),
-                Salmon3FilterForm::LOBBY_NORMAL => Yii::t('app-salmon3', 'Normal Job'),
-                Salmon3FilterForm::LOBBY_BIG_RUN => Yii::t('app-salmon3', 'Big Run'),
-                Salmon3FilterForm::LOBBY_EGGSTRA_WORK => Yii::t('app-salmon3', 'Eggstra Work'),
-                Salmon3FilterForm::LOBBY_PRIVATE => Yii::t('app-salmon3', 'Private Job'),
-            ],
+            ArrayHelper::map(
+                SalmonLobbyFilter3::cases(),
+                static fn (SalmonLobbyFilter3 $lobby): string => $lobby->value,
+                static fn (SalmonLobbyFilter3 $lobby): string => $lobby->label(),
+            ),
             [
                 'prompt' => Yii::t('app-lobby3', 'Any Lobby'),
             ],

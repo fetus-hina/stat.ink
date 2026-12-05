@@ -14,6 +14,7 @@ use DateTimeInterface;
 use DateTimeZone;
 use Throwable;
 use Yii;
+use app\enums\SalmonLobbyFilter3;
 use app\models\BigrunMap3;
 use app\models\Salmon3FilterForm;
 use app\models\SalmonMap3;
@@ -41,43 +42,27 @@ trait QueryDecoratorTrait
     private function decorateLobbyFilter(ActiveQuery $query, ?string $key): void
     {
         $key = trim((string)$key);
-        switch ($key) {
-            case Salmon3FilterForm::LOBBY_ALL:
-            case '':
-                return;
-
-            case Salmon3FilterForm::LOBBY_BIG_RUN:
-                $query->andWhere([
-                    '{{%salmon3}}.[[is_big_run]]' => true,
-                    '{{%salmon3}}.[[is_private]]' => false,
-                ]);
-                return;
-
-            case Salmon3FilterForm::LOBBY_EGGSTRA_WORK:
-                $query->andWhere([
-                    '{{%salmon3}}.[[is_eggstra_work]]' => true,
-                    '{{%salmon3}}.[[is_private]]' => false,
-                ]);
-                return;
-
-            case Salmon3FilterForm::LOBBY_NORMAL:
-                $query->andWhere([
-                    '{{%salmon3}}.[[is_big_run]]' => false,
-                    '{{%salmon3}}.[[is_private]]' => false,
-                ]);
-                return;
-
-            case Salmon3FilterForm::LOBBY_NOT_PRIVATE:
-                $query->andWhere(['{{%salmon3}}.[[is_private]]' => false]);
-                return;
-
-            case Salmon3FilterForm::LOBBY_PRIVATE:
-                $query->andWhere(['{{%salmon3}}.[[is_private]]' => true]);
-                return;
-
-            default:
-                $query->andWhere('1 <> 1');
+        if ($key === '') {
+            return;
         }
+
+        $query->andWhere(match (SalmonLobbyFilter3::tryFrom($key)) {
+            SalmonLobbyFilter3::BigRun => [
+                '{{%salmon3}}.[[is_big_run]]' => true,
+                '{{%salmon3}}.[[is_private]]' => false,
+            ],
+            SalmonLobbyFilter3::EggstraWork => [
+                '{{%salmon3}}.[[is_eggstra_work]]' => true,
+                '{{%salmon3}}.[[is_private]]' => false,
+            ],
+            SalmonLobbyFilter3::Normal => [
+                '{{%salmon3}}.[[is_big_run]]' => false,
+                '{{%salmon3}}.[[is_private]]' => false,
+            ],
+            SalmonLobbyFilter3::NotPrivate => ['{{%salmon3}}.[[is_private]]' => false],
+            SalmonLobbyFilter3::Private => ['{{%salmon3}}.[[is_private]]' => true],
+            null => '1 <> 1',
+        });
     }
 
     private function decorateMapFilter(ActiveQuery $query, ?string $key): void
