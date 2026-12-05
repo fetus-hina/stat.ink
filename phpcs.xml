@@ -101,6 +101,13 @@
     <exclude name="Generic.Files.LineLength"/>
   </rule>
 
+  <!-- No error suppression (#2130); a use that stays needs a phpcs:ignore with its reason -->
+  <rule ref="Generic.PHP.NoSilencedErrors">
+    <properties>
+      <property name="error" value="true"/>
+    </properties>
+  </rule>
+
   <!-- Native property types (#2121). After the JP3CKI rules, which exclude this code again -->
   <rule ref="SlevomatCodingStandard.TypeHints.PropertyTypeHint.MissingNativeTypeHint">
     <severity>5</severity>
