@@ -40,7 +40,6 @@
 
   <rule ref="JP3CKI">
     <exclude name="SlevomatCodingStandard.Operators.DisallowEqualOperators"/><!-- "==" -> "==="; this project has legacy code... -->
-    <exclude name="SlevomatCodingStandard.TypeHints.PropertyTypeHint"/>
     <exclude name="SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable"/><!-- $_SERVER ないのはつらい -->
     <exclude name="Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps"/>
     <exclude name="Universal.Operators.StrictComparisons.LooseEqual"/><!-- "==" -> "==="; this project has legacy code... -->
@@ -100,5 +99,10 @@
   <rule ref="JP3CKI">
     <file>*/messages/*</file>
     <exclude name="Generic.Files.LineLength"/>
+  </rule>
+
+  <!-- Native property types (#2121). After the JP3CKI rules, which exclude this code again -->
+  <rule ref="SlevomatCodingStandard.TypeHints.PropertyTypeHint.MissingNativeTypeHint">
+    <severity>5</severity>
   </rule>
 </ruleset>

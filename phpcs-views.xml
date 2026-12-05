@@ -37,7 +37,6 @@
     <exclude name="SlevomatCodingStandard.Operators.DisallowEqualOperators"/>
     <exclude name="Universal.Operators.StrictComparisons.LooseEqual"/>
     <exclude name="Universal.Operators.StrictComparisons.LooseNotEqual"/>
-    <exclude name="SlevomatCodingStandard.TypeHints.PropertyTypeHint"/>
     <exclude name="SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable"/>
     <exclude name="Squiz.NamingConventions.ValidVariableName"/>
   </rule>
@@ -90,4 +89,9 @@
 
   <!-- Closures: static fn > static function > fn > function (#2113) -->
   <rule ref="SlevomatCodingStandard.Functions.StaticClosure"/>
+
+  <!-- Native property types (#2121). After the JP3CKI rules, which exclude this code again -->
+  <rule ref="SlevomatCodingStandard.TypeHints.PropertyTypeHint.MissingNativeTypeHint">
+    <severity>5</severity>
+  </rule>
 </ruleset>
