@@ -7,8 +7,8 @@
 
 declare(strict_types=1);
 
-use app\actions\show\v3\stats\BadgeAction;
 use app\assets\s3PixelIcons\RuleIconAsset;
+use app\enums\BadgeOrder3;
 use app\models\Rule3;
 use app\models\TricolorRole3;
 use app\models\UserBadge3Rule;
@@ -16,7 +16,7 @@ use app\models\UserBadge3Tricolor;
 use yii\web\View;
 
 /**
- * @var BadgeAction::ORDER_* $order
+ * @var BadgeOrder3 $order
  * @var Rule3[] $rules
  * @var TricolorRole3[] $roles
  * @var View $this
@@ -30,7 +30,7 @@ $am = Yii::$app->assetManager;
 $icon = RuleIconAsset::register($this);
 
 // reorder $rules for display
-if ($order === BadgeAction::ORDER_NUMBER) {
+if ($order === BadgeOrder3::Number) {
   usort(
     $rules,
     static function (Rule3 $a, Rule3 $b) use ($badgeAdjust, $badgeRules): int {

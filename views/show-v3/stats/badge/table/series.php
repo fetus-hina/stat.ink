@@ -7,16 +7,16 @@
 
 declare(strict_types=1);
 
-use app\actions\show\v3\stats\BadgeAction;
 use app\assets\s3PixelIcons\LobbyIconAsset;
 use app\components\helpers\Battle3SeriesWin;
 use app\components\helpers\TypeHelper;
+use app\enums\BadgeOrder3;
 use app\models\UserBadge3SeriesWin;
 use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 /**
- * @var BadgeAction::ORDER_* $order
+ * @var BadgeOrder3 $order
  * @var View $this
  * @var array<string, UserBadge3SeriesWin> $badgeSeriesWins
  * @var array<string, int> $badgeAdjust
@@ -55,7 +55,7 @@ $items = [
 ];
 
 // reorder $items for display
-if ($order === BadgeAction::ORDER_NUMBER) {
+if ($order === BadgeOrder3::Number) {
   $counts = [];
   foreach ($items as $i => $item) {
     $counts[$i] = array_sum([
