@@ -38,18 +38,12 @@ final class Ability2Info extends Model
     private const int WEIGHT_MEDIUM = 1;
     private const int WEIGHT_HEAVY = 2;
 
-    /** @var Weapon2|null */
-    public $weapon;
-    /** @var SplatoonVersion2|null */
-    public $version;
-    /** @var Ability2|null */
-    public $ability;
-    /** @var int */
-    public $primary = 0;
-    /** @var int */
-    public $secondary = 0;
-    /** @var bool */
-    public $haveNinja = false;
+    public ?Weapon2 $weapon = null;
+    public ?SplatoonVersion2 $version = null;
+    public ?Ability2 $ability = null;
+    public int $primary = 0;
+    public int $secondary = 0;
+    public bool $haveNinja = false;
 
     public function getIsPrimaryOnly(): bool
     {

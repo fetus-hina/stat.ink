@@ -70,25 +70,25 @@ final class UserJsonController extends Controller
     public $defaultAction = 'auto-update';
 
     /**
-     * @var string JSONの保存先のパス
+     * @var string JSONの保存先のパス (空なら runtime/user-json)
      */
-    public $basePath;
+    public string $basePath = '';
 
     /**
-     * @var int 対象にするユーザのID
+     * @var int|string|null 対象にするユーザのID
      */
-    public $userId;
+    public int|string|null $userId = null;
 
     /**
-     * @var string 対象にするユーザのscreen name
+     * @var string|null 対象にするユーザのscreen name
      */
-    public $screenName;
+    public ?string $screenName = null;
 
     #[Override]
     public function init(): void
     {
         parent::init();
-        if ($this->basePath === null) {
+        if ($this->basePath === '') {
             $this->basePath = Yii::getAlias('@app/runtime/user-json');
         }
         Yii::setAlias('@web', rtrim(Yii::$app->urlManager->baseUrl, '/'));

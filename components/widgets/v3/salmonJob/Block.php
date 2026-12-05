@@ -21,17 +21,14 @@ use function trim;
 
 final class Block extends Widget
 {
-    /**
-     * @var int|float|string
-     */
-    public $value;
+    public int|float|string $value;
 
     public ?string $label = null;
 
     /**
      * @var string|array<mixed>
      */
-    public $format = 'text';
+    public string|array $format = 'text';
 
     #[Override]
     public function run(): string

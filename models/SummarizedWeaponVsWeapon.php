@@ -25,31 +25,13 @@ use const NAN;
  */
 final class SummarizedWeaponVsWeapon extends Model
 {
-    /**
-     * @var int|null
-     */
-    public $lhs_weapon_id;
-    /**
-     * @var int|null
-     */
-    public $rhs_weapon_id;
-    /**
-     * @var int|null
-     */
-    public $battle_count;
-    /**
-     * @var int|null
-     */
-    public $win_count;
+    public ?int $lhs_weapon_id = null;
+    public ?int $rhs_weapon_id = null;
+    public ?int $battle_count = null;
+    public ?int $win_count = null;
 
-    /**
-     * @var Weapon|false|null
-     */
-    public $lhsWeapon = false;
-    /**
-     * @var Weapon|false|null
-     */
-    public $rhsWeapon = false;
+    public Weapon|false|null $lhsWeapon = false;
+    public Weapon|false|null $rhsWeapon = false;
 
     /**
      * @return list<static>

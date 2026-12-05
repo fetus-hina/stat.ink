@@ -29,23 +29,17 @@ final class Label extends Widget
     /**
      * @var string|array<mixed>|null
      */
-    public $link;
+    public string|array|null $link = null;
     /**
      * @var string|array<mixed>
      */
-    public $format = 'text';
-    /**
-     * @var mixed
-     */
-    public $content;
-    /**
-     * @var string|null
-     */
-    public $color = 'default';
+    public string|array $format = 'text';
+    public mixed $content = null;
+    public ?string $color = 'default';
     /**
      * @var array<string, mixed>
      */
-    public $options = [];
+    public array $options = [];
     public Formatter $formatter;
 
     #[Override]

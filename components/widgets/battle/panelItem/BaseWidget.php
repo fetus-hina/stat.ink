@@ -24,12 +24,15 @@ use function array_filter;
 use function implode;
 use function sprintf;
 
+/**
+ * @template TModel of Battle|Battle2|Battle3
+ */
 abstract class BaseWidget extends Widget
 {
     /**
-     * @var Battle|Battle2|Battle3
+     * @var TModel
      */
-    public $model;
+    public Battle|Battle2|Battle3 $model;
 
     abstract public function getBattleEndAt(): ?DateTimeImmutable;
 

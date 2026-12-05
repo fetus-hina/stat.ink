@@ -17,14 +17,11 @@ use app\models\Battle2;
 
 use function sprintf;
 
+/**
+ * @extends BaseWidget<Battle2>
+ */
 final class BattleItem2Widget extends BaseWidget
 {
-    /**
-     * @var Battle2
-     */
-    #[Override]
-    public $model;
-
     #[Override]
     public function getBattleEndAt(): ?DateTimeImmutable
     {

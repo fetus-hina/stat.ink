@@ -29,22 +29,9 @@ class TrimAttributesBehavior extends Behavior
     /**
      * @var array<array-key, mixed>
      */
-    public $targets = [];
+    public array $targets = [];
 
-    /**
-     * @var bool
-     */
-    public $recursive;
-
-    #[Override]
-    public function init(): void
-    {
-        parent::init();
-
-        if ($this->recursive !== false) {
-            $this->recursive = true;
-        }
-    }
+    public bool $recursive = true;
 
     /**
      * @inheritdoc

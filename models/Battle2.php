@@ -243,10 +243,7 @@ final class Battle2 extends ActiveRecord
 {
     protected const string CLIENT_UUID_NAMESPACE = '15de9082-1c7b-11e7-8f94-001b21a098c2';
 
-    /**
-     * @var int|string|null
-     */
-    public $freshness_id;
+    public int|string|null $freshness_id = null;
 
     /**
      * @var array{key: string, value: array<string, Ability2Info>|null}|null

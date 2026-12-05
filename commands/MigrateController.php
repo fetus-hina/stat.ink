@@ -24,10 +24,7 @@ final class MigrateController extends BaseController
 {
     #[Override]
     public $templateFile = '@app/views/migration/default_migration.php';
-    /**
-     * @var string|bool|null
-     */
-    public $template;
+    public string|bool|null $template = null;
 
     #[Override]
     public function init(): void

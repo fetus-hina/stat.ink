@@ -35,7 +35,7 @@ final class PrivateNote extends Widget
      *
      * @var Formatter|array{class: class-string<Formatter>, __class?: class-string<Formatter>, ...}|null
      */
-    public $formatter;
+    public Formatter|array|null $formatter = null;
 
     #[Override]
     public function init(): void

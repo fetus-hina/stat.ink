@@ -24,15 +24,9 @@ final class BattlePrevNext extends Widget
 {
     public ?User $user = null;
 
-    /**
-     * @var Battle3|Salmon3|null
-     */
-    public $prevBattle = null;
+    public Battle3|Salmon3|null $prevBattle = null;
 
-    /**
-     * @var Battle3|Salmon3|null
-     */
-    public $nextBattle = null;
+    public Battle3|Salmon3|null $nextBattle = null;
 
     #[Override]
     public function run(): string

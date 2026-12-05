@@ -15,14 +15,11 @@ use Override;
 use Yii;
 use app\models\Battle;
 
+/**
+ * @extends BaseWidget<Battle>
+ */
 final class BattleItem1Widget extends BaseWidget
 {
-    /**
-     * @var Battle
-     */
-    #[Override]
-    public $model;
-
     #[Override]
     public function getBattleEndAt(): ?DateTimeImmutable
     {
