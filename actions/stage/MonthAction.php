@@ -150,7 +150,7 @@ final class MonthAction extends BaseAction
         $ret = [];
         foreach (GameMode::find()->orderBy('id ASC')->all() as $mode) {
             $tmp = $mode->rules;
-            usort($tmp, static fn ($a, $b) => strnatcasecmp(
+            usort($tmp, static fn ($a, $b): int => strnatcasecmp(
                 Yii::t('app-rule', $a->name),
                 Yii::t('app-rule', $b->name),
             ));

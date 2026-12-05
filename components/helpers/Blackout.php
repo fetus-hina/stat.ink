@@ -70,7 +70,7 @@ final class Blackout
     {
         return array_filter(
             range(1, 8),
-            static fn ($pos) => !in_array($pos, $except),
+            static fn ($pos): bool => !in_array($pos, $except),
         );
     }
 }

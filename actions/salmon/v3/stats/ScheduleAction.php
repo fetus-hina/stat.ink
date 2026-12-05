@@ -51,12 +51,8 @@ final class ScheduleAction extends Action
     public ?User $user = null;
     public ?SalmonSchedule3 $schedule = null;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
     #[Override]
-    public function init()
+    public function init(): void
     {
         parent::init();
 

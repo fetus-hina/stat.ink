@@ -133,13 +133,13 @@ final class FA extends Widget implements Stringable
     }
 
     #[Override]
-    public function __toString()
+    public function __toString(): string
     {
         return $this->renderFA();
     }
 
     #[Override]
-    public function run()
+    public function run(): void
     {
         echo $this->renderFA();
     }

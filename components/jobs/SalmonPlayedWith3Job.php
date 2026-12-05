@@ -28,7 +28,7 @@ final class SalmonPlayedWith3Job extends BaseObject implements JobInterface
      * @inheritdoc
      */
     #[Override]
-    public function execute($queue)
+    public function execute($queue): void
     {
         $user = User::find()
             ->andWhere(['id' => (int)$this->user])

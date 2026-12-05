@@ -29,7 +29,7 @@ final class GearConfigurationApiFormatter
         return [
             'primary_ability' => AbilityApiFormatter::toJson($model->ability, $fullTranslate),
             'secondary_abilities' => array_map(
-                static fn (GearConfigurationSecondary3 $v) => AbilityApiFormatter::toJson(
+                static fn (GearConfigurationSecondary3 $v): ?array => AbilityApiFormatter::toJson(
                     $v->ability,
                     $fullTranslate,
                 ),

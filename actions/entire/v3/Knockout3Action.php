@@ -79,7 +79,7 @@ final class Knockout3Action extends Action
         }
 
         $params = Yii::$app->db->transaction(
-            fn () => [
+            fn (): array => [
                 'data' => $this->getData($season),
                 'maps' => $maps,
                 'rules' => $rules,

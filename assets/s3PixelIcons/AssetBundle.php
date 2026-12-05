@@ -38,20 +38,13 @@ abstract class AssetBundle extends BaseAssetBundle
 
     private bool $isDummyFilesProcessed = false;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
     #[Override]
-    public function init()
+    public function init(): void
     {
         parent::init();
 
         if (!isset($this->publishOptions['afterCopy'])) {
-            $this->publishOptions['afterCopy'] = fn (string $from, string $to) => $this->onAfterCopy(
-                $from,
-                $to,
-            );
+            $this->publishOptions['afterCopy'] = $this->onAfterCopy(...);
         }
     }
 

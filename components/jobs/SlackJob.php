@@ -32,7 +32,7 @@ final class SlackJob extends BaseObject implements JobInterface
     public int|null $battle = null;
 
     #[Override]
-    public function execute($queue)
+    public function execute($queue): void
     {
         if (isset($this->hostInfo)) {
             $urlManager = Yii::$app->getUrlManager();

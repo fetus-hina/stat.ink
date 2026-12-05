@@ -144,7 +144,7 @@ final class PhpController extends Controller
                 $versions[] = $match[1];
             }
         }
-        usort($versions, static fn ($a, $b) => version_compare($b, $a));
+        usort($versions, static fn ($a, $b): int => version_compare($b, $a));
         return $versions;
     }
 

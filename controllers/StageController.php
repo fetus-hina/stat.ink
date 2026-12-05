@@ -23,7 +23,7 @@ final class StageController extends Controller
     public $layout = 'main';
 
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'index' => [ 'class' => IndexAction::class ],

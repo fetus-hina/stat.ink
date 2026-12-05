@@ -59,10 +59,9 @@ class Html extends BaseHtml
     /**
      * @param array<mixed>|string $url
      * @param array<string, mixed> $options
-     * @return string
      */
     #[Override]
-    public static function cssFile($url, $options = [])
+    public static function cssFile($url, $options = []): string
     {
         if (static::$enableServerPush && !isset($options['condition'])) {
             $resp = Yii::$app->response;
@@ -91,10 +90,9 @@ class Html extends BaseHtml
     /**
      * @param string $url
      * @param array<string, mixed> $options
-     * @return string
      */
     #[Override]
-    public static function jsFile($url, $options = [])
+    public static function jsFile($url, $options = []): string
     {
         if (static::$enableServerPush && !isset($options['condition'])) {
             $resp = Yii::$app->response;
@@ -122,10 +120,9 @@ class Html extends BaseHtml
 
     /**
      * @param array<string, string> $style
-     * @return string|null
      */
     #[Override]
-    public static function cssStyleFromArray(array $style)
+    public static function cssStyleFromArray(array $style): ?string
     {
         $result = implode(';', array_filter(array_map(
             static function (string $name, string $value): ?string {

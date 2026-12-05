@@ -105,7 +105,7 @@ final class SalmonStatsHistoryWidget extends Widget
         return Html::tag(
             'ul',
             implode('', array_map(
-                fn (string $key, string $short) => Html::tag(
+                fn (string $key, string $short): string => Html::tag(
                     'li',
                     Html::a(
                         Html::encode($short),

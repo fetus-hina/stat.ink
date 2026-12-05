@@ -265,7 +265,7 @@ final class WeaponsUseAction extends Action
      */
     protected function makeLegend($weapon, $rule): string
     {
-        $weaponName = (static function ($key) {
+        $weaponName = (static function ($key): string {
             switch (substr($key ?? '', 0, 1)) {
                 case WeaponKeyValidator::PREFIX_WEAPON_GROUP:
                     $type = WeaponType::findOne(['key' => substr($key, 1)]);
@@ -291,7 +291,7 @@ final class WeaponsUseAction extends Action
             }
         })($weapon);
 
-        $ruleName = (static function ($key) {
+        $ruleName = (static function ($key): string {
             if ($key == '') {
                 return '';
             }

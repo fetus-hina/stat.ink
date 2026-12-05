@@ -33,10 +33,9 @@ final class AssetManager extends FWAssetManager
 {
     /**
      * @param string $path
-     * @return string
      */
     #[Override]
-    protected function hash($path)
+    protected function hash($path): string
     {
         if (is_callable($this->hashCallback)) {
             return TypeHelper::string(call_user_func($this->hashCallback, $path));

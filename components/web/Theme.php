@@ -36,9 +36,8 @@ final class Theme extends Component
     private ?string $theme = null;
     public string $cookieName = 'theme';
 
-    /** @return void */
     #[Override]
-    public function init()
+    public function init(): void
     {
         parent::init();
 

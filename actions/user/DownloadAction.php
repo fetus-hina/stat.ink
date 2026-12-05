@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\user;
 
+use Generator;
 use Override;
 use Yii;
 use app\models\User;
@@ -65,7 +66,7 @@ final class DownloadAction extends BaseAction
         $battles = $this->user->getBattles()
             ->with(['rule', 'map'])
             ->orderBy('{{battle}}.[[id]] ASC');
-        $generator = static function () use ($battles) {
+        $generator = static function () use ($battles): Generator {
             foreach ($battles->each() as $battle) {
                 yield $battle->toIkaLogCsv();
             }
@@ -92,7 +93,7 @@ final class DownloadAction extends BaseAction
                 'battlePlayers', 'battlePlayers.rank', 'battlePlayers.weapon',
             ])
             ->orderBy('{{battle}}.[[id]] ASC');
-        $generator = static function () use ($battles) {
+        $generator = static function () use ($battles): Generator {
             foreach ($battles->each() as $battle) {
                 yield $battle->toIkaLogJson();
             }

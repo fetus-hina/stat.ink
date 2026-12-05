@@ -34,12 +34,8 @@ final class SeasonXPowerAction extends Action
 {
     public ?User $user = null;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
     #[Override]
-    public function init()
+    public function init(): void
     {
         parent::init();
 

@@ -60,7 +60,7 @@ final class KeyValidator extends Validator
      * @return array{string, array<string, mixed>}|null
      */
     #[Override]
-    protected function validateValue($value)
+    protected function validateValue($value): ?array
     {
         if ($this->validateValueImpl($value)) {
             return null;

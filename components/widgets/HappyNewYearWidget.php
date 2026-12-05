@@ -24,7 +24,7 @@ use function substr;
 final class HappyNewYearWidget extends Widget
 {
     #[Override]
-    public function run()
+    public function run(): string
     {
         $now = new DateTimeImmutable(
             'now',

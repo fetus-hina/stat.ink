@@ -115,7 +115,7 @@ return [
             'stepped' => 'before',
             'type' => 'line',
             'data' => array_map(
-              static fn (int $x, ?float $y) => compact('x', 'y'),
+              static fn (int $x, ?float $y): array => compact('x', 'y'),
               range(-1 * count($xPowerList) + 1, 0),
               $xPowerList,
             ),

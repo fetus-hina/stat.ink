@@ -49,7 +49,7 @@ final class PerMetricsUpdator
         $db = Yii::$app->db;
 
         $db->transaction(
-            static fn (Connection $db) => self::doUpdate($db),
+            self::doUpdate(...),
             Transaction::REPEATABLE_READ,
         );
 

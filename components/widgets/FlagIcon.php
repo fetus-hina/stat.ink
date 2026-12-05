@@ -100,13 +100,13 @@ final class FlagIcon extends Widget implements Stringable
     }
 
     #[Override]
-    public function __toString()
+    public function __toString(): string
     {
         return $this->renderIcon();
     }
 
     #[Override]
-    public function run()
+    public function run(): void
     {
         echo $this->renderIcon();
     }

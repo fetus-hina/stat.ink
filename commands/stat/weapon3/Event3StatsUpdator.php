@@ -40,7 +40,9 @@ final class Event3StatsUpdator
     {
         $db = TypeHelper::instanceOf(Yii::$app->db, Connection::class);
         $db->transaction(
-            static fn (Connection $db) => self::doUpdate($db),
+            static function (Connection $db): void {
+                self::doUpdate($db);
+            },
             Transaction::REPEATABLE_READ,
         );
         self::vacuumTables($db);

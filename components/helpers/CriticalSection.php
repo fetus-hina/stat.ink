@@ -82,7 +82,7 @@ final class CriticalSection extends Component
         }
 
         Yii::debug(__METHOD__ . '(): Entered to a critical section that named ' . $this->name);
-        return new Resource($this->name, function ($name) {
+        return new Resource($this->name, function ($name): void {
             $this->mutex->release($name);
             Yii::debug(__METHOD__ . '(): Leave from a critical section that named ' . $name);
         });

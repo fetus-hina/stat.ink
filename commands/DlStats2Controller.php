@@ -208,7 +208,7 @@ final class DlStats2Controller extends Controller
                     ]);
 
                     $team = $battle->myTeamPlayers;
-                    usort($team, static function ($a, $b) {
+                    usort($team, static function ($a, $b): int {
                         if ($a->is_me) {
                             return -1;
                         } elseif ($b->is_me) {

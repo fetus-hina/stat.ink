@@ -92,7 +92,7 @@ final class Weapons2Action extends BaseAction
      */
     public function getWeaponUses(): array
     {
-        $threshold = (static function () {
+        $threshold = (static function (): array {
             $date = new DateTime('@' . DateTimeHelper::requestTime())
                 ->setTimezone(new DateTimeZone('Asia/Tokyo'))
                 ->sub(new DateInterval('P1W'));
@@ -131,7 +131,7 @@ final class Weapons2Action extends BaseAction
         $query = new Query()
             ->select(array_merge(
                 ['isoyear', 'isoweek', 'battles' => 'SUM([[battles]])'],
-                (static function () use ($trendIds) {
+                (static function () use ($trendIds): array {
                     $ret = [];
                     foreach ($trendIds as $weaponId) {
                         $key = sprintf('w%d', $weaponId);

@@ -99,7 +99,7 @@ $this->registerCss(implode('', [
   <p class="form-inline">
 <?php $query = WeaponCategory2::find()
   ->with([
-    'weaponTypes' => static function (ActiveQuery $q) {
+    'weaponTypes' => static function (ActiveQuery $q): void {
       $q->orderBy(['id' => SORT_ASC]);
     },
     'weaponTypes.weapons',
@@ -338,7 +338,7 @@ $normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
       ->label(false)
       ->dropDownList(array_merge(
         ['' => Yii::t('app-version2', 'Any Version')],
-        (static function () {
+        (static function (): array {
           $list = ArrayHelper::map(
             SplatoonVersion2::find()->asArray()->all(),
             'tag',

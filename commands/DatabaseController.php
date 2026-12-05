@@ -19,7 +19,7 @@ final class DatabaseController extends Controller
      * @inheritdoc
      */
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'vacuum' => VacuumAction::class,

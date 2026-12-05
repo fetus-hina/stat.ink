@@ -113,7 +113,7 @@ trait HistogramTrait
             implode(
                 ', ',
                 array_map(
-                    static fn (string $columnName) => $db->quoteColumnName($columnName),
+                    static fn (string $columnName): string => $db->quoteColumnName($columnName),
                     array_keys($select->select ?? throw new LogicException('No columns selected')),
                 ),
             ),

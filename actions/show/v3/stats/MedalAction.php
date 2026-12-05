@@ -37,12 +37,8 @@ final class MedalAction extends Action
 {
     public ?User $user = null;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
     #[Override]
-    public function init()
+    public function init(): void
     {
         parent::init();
 
@@ -91,7 +87,7 @@ final class MedalAction extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            static fn () => ArrayHelper::index(
+            static fn (): array => ArrayHelper::index(
                 MedalCanonical3::find()->all($db),
                 'key',
             ),
@@ -106,7 +102,7 @@ final class MedalAction extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            static fn () => ArrayHelper::index(
+            static fn (): array => ArrayHelper::index(
                 Rule3::find()->orderBy(['rank' => SORT_ASC])->all($db),
                 'key',
             ),

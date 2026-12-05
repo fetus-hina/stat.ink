@@ -565,7 +565,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'int',
         ],
-        'contentOptions' => static fn (GroupStats $model) => [
+        'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right auto-tooltip',
           'title' => Yii::$app->formatter->asPercent($model->count / $rule->data->player_count, 2),
           'data-sort-value' => $model->count,
@@ -679,7 +679,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'int',
         ],
-        'contentOptions' => static fn (GroupStats $model) => [
+        'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right auto-tooltip',
           'title' => Yii::$app->formatter->asPercent($model->count / $rule->data->player_count, 2),
           'data-sort-value' => $model->count,
@@ -809,7 +809,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'int',
         ],
-        'contentOptions' => static fn (GroupStats $model) => [
+        'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right auto-tooltip',
           'title' => Yii::$app->formatter->asPercent($model->count / $rule->data->player_count, 2),
           'data-sort-value' => $model->count,
@@ -950,7 +950,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         'headerOptions' => [
           'data-sort' => 'int',
         ],
-        'contentOptions' => static fn (GroupStats $model) => [
+        'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right auto-tooltip',
           'title' => Yii::$app->formatter->asPercent($model->count / $rule->data->player_count, 2),
           'data-sort-value' => $model->count,

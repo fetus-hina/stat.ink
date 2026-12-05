@@ -25,10 +25,7 @@ use const SORT_DESC;
 
 final class BattleAction extends Action
 {
-    /**
-     * @return string|Response
-     */
-    public function run(string $screen_name, string $battle)
+    public function run(string $screen_name, string $battle): Response|string
     {
         if (!preg_match(UuidRegexp::get(true), $battle)) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));

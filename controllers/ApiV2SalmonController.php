@@ -38,7 +38,7 @@ final class ApiV2SalmonController extends Controller
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return array_merge(parent::behaviors(), [
             'contentNegotiator' => [
@@ -77,7 +77,7 @@ final class ApiV2SalmonController extends Controller
     }
 
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'create' => [

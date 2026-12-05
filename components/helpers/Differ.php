@@ -79,7 +79,7 @@ final class Differ
         }
         $ret = new Resource(
             $path,
-            static function ($path) {
+            static function ($path): void {
                 @unlink($path);
             },
         );

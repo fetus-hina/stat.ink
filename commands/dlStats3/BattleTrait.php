@@ -98,7 +98,7 @@ trait BattleTrait
 
         try {
             $playerColumns = static fn (string $prefix): array => array_map(
-                static fn (string $column) => "{$prefix}-{$column}",
+                static fn (string $column): string => "{$prefix}-{$column}",
                 [
                     'weapon',
                     'kill-assist',

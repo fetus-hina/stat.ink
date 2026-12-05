@@ -92,11 +92,8 @@ final class StatController extends Controller
     use Weapon2Trait;
     use Weapon3Trait;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'update-ink-color3' => InkColor3Action::class,
@@ -166,7 +163,7 @@ final class StatController extends Controller
                 StatEntireUser::tableName(),
                 ['date', 'battle_count', 'user_count'],
                 array_map(
-                    static fn ($row) => [
+                    static fn ($row): array => [
                         $row['date'],
                         $row['battle_count'],
                         $row['user_count'],
@@ -335,7 +332,7 @@ final class StatController extends Controller
             ->add(new DateInterval('P1D')); // +1 day
 
         $insertList = array_map(
-            static fn ($row) => [
+            static fn ($row): array => [
                 $row['agent'],
                 $row['date'],
                 $row['battle_count'],
@@ -532,7 +529,7 @@ final class StatController extends Controller
             'INSERT INTO {{%s}} ( %s ) %s',
             StatWeaponKDWinRate::tableName(),
             implode(', ', array_map(
-                static fn ($col) => "[[{$col}]]",
+                static fn ($col): string => "[[{$col}]]",
                 array_keys($select->select ?? throw new LogicException('No columns selected')),
             )),
             $select->createCommand()->rawSql,
@@ -1018,11 +1015,11 @@ final class StatController extends Controller
         $insert .= sprintf(
             ' ON CONFLICT ( %s ) DO UPDATE SET %s',
             implode(', ', array_map(
-                static fn ($column) => '[[' . $column . ']]',
+                static fn ($column): string => '[[' . $column . ']]',
                 ['period', 'rule_id', 'weapon_id', 'map_id'],
             )),
             implode(', ', array_map(
-                static fn ($column) => sprintf('[[%1$s]] = {{excluded}}.[[%1$s]]', $column),
+                static fn ($column): string => sprintf('[[%1$s]] = {{excluded}}.[[%1$s]]', $column),
                 [
                     'battles',
                     'wins',

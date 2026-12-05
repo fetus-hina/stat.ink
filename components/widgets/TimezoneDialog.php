@@ -40,12 +40,8 @@ use function vsprintf;
 
 final class TimezoneDialog extends Dialog
 {
-    /**
-     * @inheritdoc
-     * @return void
-     */
     #[Override]
-    public function init()
+    public function init(): void
     {
         parent::init();
 

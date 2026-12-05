@@ -25,7 +25,7 @@ final class RemotePortBehavior extends AttributeBehavior
     ];
 
     #[Override]
-    protected function getValue($event)
+    protected function getValue($event): ?int
     {
         return IPHelper::getRemotePort();
     }

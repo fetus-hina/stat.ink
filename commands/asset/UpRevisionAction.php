@@ -41,10 +41,8 @@ final class UpRevisionAction extends Action
      *
      * You should be update the number on deploy action.
      * The number will be used in public asset path.
-     *
-     * @return int
      */
-    public function run()
+    public function run(): int
     {
         $path = (string)Yii::getAlias('@app/config/asset-revision.php');
         $revision = $this->getRevision();

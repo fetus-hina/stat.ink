@@ -32,12 +32,8 @@ final class BossesAction extends Action
 {
     public ?User $user = null;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
     #[Override]
-    public function init()
+    public function init(): void
     {
         parent::init();
 
@@ -99,7 +95,7 @@ final class BossesAction extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            static fn () => ArrayHelper::index(
+            static fn (): array => ArrayHelper::index(
                 SalmonBoss3::find()->all($db),
                 'key',
             ),

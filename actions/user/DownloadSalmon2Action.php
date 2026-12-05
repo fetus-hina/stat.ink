@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\user;
 
+use Generator;
 use Override;
 use Yii;
 use app\models\Salmon2;
@@ -74,7 +75,7 @@ final class DownloadSalmon2Action extends ViewAction
                 'waves.water',
             ])
             ->orderBy(['id' => SORT_ASC]);
-        $generator = static function () use ($query) {
+        $generator = static function () use ($query): Generator {
             $schema = Salmon2::csvArraySchema();
             $schema[0] = '# ' . $schema[0];
             yield $schema;

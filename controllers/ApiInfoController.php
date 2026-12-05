@@ -30,11 +30,8 @@ final class ApiInfoController extends Controller
     #[Override]
     public $layout = 'main';
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'ability3' => Ability3Action::class,

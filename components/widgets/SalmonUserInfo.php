@@ -46,13 +46,13 @@ class SalmonUserInfo extends Widget
     }
 
     #[Override]
-    public function getId($autoGenerate = true)
+    public function getId($autoGenerate = true): string
     {
         return 'user-miniinfo';
     }
 
     #[Override]
-    public function run()
+    public function run(): string
     {
         return Html::tag(
             'div',

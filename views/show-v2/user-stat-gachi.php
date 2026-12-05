@@ -189,7 +189,7 @@ foreach ($_query->batch(200) as $_i => $_rows) {
   }
   echo trim(
     Json::encode(array_map(
-      static function ($battle) use ($rankMap) {
+      static function ($battle) use ($rankMap): array {
         $rank = null;
         if ($battle->rank) {
           $rank = $rankMap[$battle->rank->key] ?? null;

@@ -45,7 +45,7 @@ class Dialog extends Widget implements Stringable
     public bool $wrapBody = true;
 
     #[Override]
-    public function __toString()
+    public function __toString(): string
     {
         return $this->run();
     }

@@ -41,10 +41,7 @@ final class CleanupAction extends Action
     private const int ASSET_PRESERVE_REVISIONS = 2; // 2 revisions
     private const int ASSET_PRESERVE_SECONDS = 3600; // 1 hour
 
-    /**
-     * @return int
-     */
-    public function run()
+    public function run(): int
     {
         $baseDir = Yii::getAlias('@app/web/assets');
         if (!file_exists($baseDir) || !is_readable($baseDir) || !is_dir($baseDir)) {

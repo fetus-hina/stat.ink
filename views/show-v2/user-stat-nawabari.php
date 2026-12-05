@@ -162,7 +162,7 @@ foreach ($_query->batch(200) as $_i => $_rows) {
   }
   echo trim(
     Json::encode(array_map(
-      static fn ($battle) => [
+      static fn ($battle): array => [
         'win' => $battle->is_win,
         'ink' => $battle->inked,
         'k' => $battle->kill,

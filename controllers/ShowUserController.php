@@ -20,7 +20,7 @@ final class ShowUserController extends Controller
     public $layout = 'main';
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -33,7 +33,7 @@ final class ShowUserController extends Controller
     }
 
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'profile' => ['class' => ProfileAction::class],

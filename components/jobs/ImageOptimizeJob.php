@@ -30,7 +30,7 @@ final class ImageOptimizeJob extends BaseObject implements JobInterface
     public ?string $outPath = null;
 
     #[Override]
-    public function execute($queue)
+    public function execute($queue): void
     {
         $inPath = $this->inPath;
         $outPath = $this->outPath;

@@ -144,7 +144,7 @@ final class User extends \yii\web\User
      * @return array{identity: IdentityInterface, duration: int}|null
      */
     #[Override]
-    protected function getIdentityAndDurationFromCookie()
+    protected function getIdentityAndDurationFromCookie(): ?array
     {
         $value = Yii::$app->getRequest()
             ->getCookies()

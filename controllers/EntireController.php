@@ -57,7 +57,7 @@ final class EntireController extends Controller
      * @inheritdoc
      */
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -73,7 +73,7 @@ final class EntireController extends Controller
      * @inheritdoc
      */
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'ability3' => Ability3Action::class,

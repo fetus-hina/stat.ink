@@ -93,7 +93,7 @@ final class CurrentSchedule3Action extends Action
         $schedule = Schedule3::find()
             ->with([
                 'rule',
-                'scheduleMap3s' => static fn (Query $q) => $q->orderBy(['id' => SORT_ASC]),
+                'scheduleMap3s' => static fn (Query $q): Query => $q->orderBy(['id' => SORT_ASC]),
                 'scheduleMap3s.map',
             ])
             ->andWhere([

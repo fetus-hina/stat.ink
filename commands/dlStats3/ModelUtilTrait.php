@@ -133,7 +133,7 @@ trait ModelUtilTrait
 
         return Json::encode(
             array_map(
-                static fn (int|bool $v) => is_int($v) ? $v / 10 : $v,
+                static fn (int|bool $v): bool|float|int => is_int($v) ? $v / 10 : $v,
                 $results,
             ),
         );

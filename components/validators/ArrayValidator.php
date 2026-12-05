@@ -23,12 +23,8 @@ final class ArrayValidator extends EachValidator
     public string $tooBig;
     public string $tooSmall;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
     #[Override]
-    public function init()
+    public function init(): void
     {
         parent::init();
 
@@ -68,7 +64,7 @@ final class ArrayValidator extends EachValidator
      * @return array{string, array<string, mixed>}|null
      */
     #[Override]
-    protected function validateValue($value)
+    protected function validateValue($value): ?array
     {
         if (is_countable($value)) {
             if ($this->min !== null && count($value) < $this->min) {
