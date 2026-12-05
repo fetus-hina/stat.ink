@@ -17,6 +17,7 @@ use Yii;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
 use app\enums\SalmonLobbyFilter3;
+use app\enums\SalmonResultFilter3;
 use app\models\salmon3FilterForm\DropdownListTrait;
 use app\models\salmon3FilterForm\PermalinkTrait;
 use app\models\salmon3FilterForm\QueryDecoratorTrait;
@@ -43,17 +44,6 @@ final class Salmon3FilterForm extends Model
     use DropdownListTrait;
     use PermalinkTrait;
     use QueryDecoratorTrait;
-
-    public const string RESULT_CLEARED = 'cleared';
-    public const string RESULT_CLEARED_KING_APPEAR = 'cleared-king-appear';
-    public const string RESULT_CLEARED_KING_DEFEAT = 'cleared-king-defeat';
-    public const string RESULT_CLEARED_KING_FAILED = 'cleared-king-failed';
-    public const string RESULT_FAILED = 'failed';
-    public const string RESULT_FAILED_W1 = 'failed-w1';
-    public const string RESULT_FAILED_W2 = 'failed-w2';
-    public const string RESULT_FAILED_W3 = 'failed-w3';
-    public const string RESULT_FAILED_W4 = 'failed-w4';
-    public const string RESULT_FAILED_W5 = 'failed-w5';
 
     public string|null $lobby = null;
     public string|null $map = null;
@@ -91,18 +81,7 @@ final class Salmon3FilterForm extends Model
                 ),
             ],
             [['result'], 'in',
-                'range' => [
-                    self::RESULT_CLEARED,
-                    self::RESULT_CLEARED_KING_APPEAR,
-                    self::RESULT_CLEARED_KING_DEFEAT,
-                    self::RESULT_CLEARED_KING_FAILED,
-                    self::RESULT_FAILED,
-                    self::RESULT_FAILED_W1,
-                    self::RESULT_FAILED_W2,
-                    self::RESULT_FAILED_W3,
-                    self::RESULT_FAILED_W4,
-                    self::RESULT_FAILED_W5,
-                ],
+                'range' => array_column(SalmonResultFilter3::cases(), 'value'),
             ],
             [['term'], 'in',
                 'range' => self::getKeyListFromDropdown(...$this->getTermDropdown()),
