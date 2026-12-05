@@ -57,6 +57,7 @@ trait QueryDecoratorTrait
             ],
             SalmonLobbyFilter3::Normal => [
                 '{{%salmon3}}.[[is_big_run]]' => false,
+                '{{%salmon3}}.[[is_eggstra_work]]' => false,
                 '{{%salmon3}}.[[is_private]]' => false,
             ],
             SalmonLobbyFilter3::NotPrivate => ['{{%salmon3}}.[[is_private]]' => false],
