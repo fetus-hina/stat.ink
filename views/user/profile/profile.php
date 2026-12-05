@@ -181,7 +181,7 @@ $f = Yii::$app->formatter;
       ]),
       'format' => 'raw',
       'value' => $this->render('profile/blackout', [
-        'conf' => $user->blackout,
+        'conf' => $user->blackoutMode,
         'id' => 'blackout-info',
       ]),
     ],
@@ -192,7 +192,7 @@ $f = Yii::$app->formatter;
       ]),
       'format' => 'raw',
       'value' => $this->render('profile/blackout', [
-        'conf' => $user->blackout_list,
+        'conf' => $user->blackoutListMode,
         'id' => 'blackout-info2',
         'mode' => 'splatoon2',
       ]),

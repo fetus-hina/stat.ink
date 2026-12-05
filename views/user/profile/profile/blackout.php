@@ -9,29 +9,22 @@ declare(strict_types=1);
 
 use app\assets\BlackoutHintAsset;
 use app\enums\BlackoutMode;
-use app\models\User;
 use yii\helpers\Html;
 use yii\web\View;
 
 /**
- * @var User $user
+ * @var BlackoutMode $conf the setting that applies
  * @var View $this
- * @var string $conf
  * @var string $id
+ * @var string|null $mode "splatoon2" for the setting of the details of Splatoon 2 battles
  */
 
 BlackoutHintAsset::register($this);
-
-$blackoutMode = BlackoutMode::tryFrom((string)$conf);
 ?>
 <p>
   <?= Html::encode(
-    match (true) {
-      $blackoutMode === null => "({$conf})",
-      // The details of Splatoon 2 battles name the not-friend setting differently from the images
-      ($mode ?? null) === 'splatoon2' => $blackoutMode->listLabel(),
-      default => $blackoutMode->imageLabel(),
-    },
+    // The details of Splatoon 2 battles name the not-friend setting differently from the images
+    ($mode ?? null) === 'splatoon2' ? $conf->listLabel() : $conf->imageLabel(),
   ) . "\n" ?>
 </p>
 <div>
@@ -42,6 +35,6 @@ $blackoutMode = BlackoutMode::tryFrom((string)$conf);
 </div>
 <?php $this->registerJs(sprintf(
   'updateBlackOutHint(%s,%s);',
-  json_encode((string)$conf),
+  json_encode($conf->value),
   json_encode('#' . $id),
 )) ?>
