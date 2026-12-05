@@ -142,15 +142,11 @@ final class Wave extends Model
 
             // copy errors
             foreach ($model->getErrors() as $attrName => $errors) {
-                switch ($attrName) {
-                    case 'event_id':
-                        $attrName = 'known_occurrence';
-                        break;
-
-                    case 'water_id':
-                        $attrName = 'water_level';
-                        break;
-                }
+                $attrName = match ($attrName) {
+                    'event_id' => 'known_occurrence',
+                    'water_id' => 'water_level',
+                    default => $attrName,
+                };
 
                 foreach ($errors as $error) {
                     $this->addError($attrName, $error);

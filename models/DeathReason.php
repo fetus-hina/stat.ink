@@ -126,36 +126,22 @@ final class DeathReason extends ActiveRecord
      */
     public function getTranslatedNameList(): array
     {
-        if ($this->type) {
-            switch ($this->type->key) {
-                case 'main':
-                    return Translator::translateToAll('app-weapon', $this->name);
-
-                case 'sub':
-                    return Translator::translateToAll('app-subweapon', $this->name);
-
-                case 'special':
-                    return Translator::translateToAll('app-special', $this->name);
-            }
-        }
-        return Translator::translateToAll('app-death', $this->name);
+        return match ($this->type?->key) {
+            'main' => Translator::translateToAll('app-weapon', $this->name),
+            'sub' => Translator::translateToAll('app-subweapon', $this->name),
+            'special' => Translator::translateToAll('app-special', $this->name),
+            default => Translator::translateToAll('app-death', $this->name),
+        };
     }
 
     public function getTranslatedName(): string
     {
-        if ($this->type) {
-            switch ($this->type->key) {
-                case 'main':
-                    return Yii::t('app-weapon', $this->name);
-
-                case 'sub':
-                    return Yii::t('app-subweapon', $this->name);
-
-                case 'special':
-                    return Yii::t('app-special', $this->name);
-            }
-        }
-        return Yii::t('app-death', $this->name);
+        return match ($this->type?->key) {
+            'main' => Yii::t('app-weapon', $this->name),
+            'sub' => Yii::t('app-subweapon', $this->name),
+            'special' => Yii::t('app-special', $this->name),
+            default => Yii::t('app-death', $this->name),
+        };
     }
 
     /**

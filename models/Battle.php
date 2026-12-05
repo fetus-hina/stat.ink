@@ -215,13 +215,10 @@ final class Battle extends ActiveRecord
     #[Override]
     public function __get($attr): mixed
     {
-        switch ($attr) {
-            case 'kill_rate':
-                return $this->getKillRate();
-
-            default:
-                return parent::__get($attr);
-        }
+        return match ($attr) {
+            'kill_rate' => $this->getKillRate(),
+            default => parent::__get($attr),
+        };
     }
 
     #[Override]

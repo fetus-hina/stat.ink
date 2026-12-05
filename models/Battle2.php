@@ -1310,14 +1310,11 @@ final class Battle2 extends ActiveRecord
                     if (!$this->lobby) {
                         return 'Ranked Battle';
                     }
-                    switch ($this->lobby->key) {
-                        case 'squad_2':
-                            return 'League Battle (Twin)';
-
-                        case 'squad_4':
-                            return 'League Battle (Quad)';
-                    }
-                    return 'Ranked Battle';
+                    return match ($this->lobby->key) {
+                        'squad_2' => 'League Battle (Twin)',
+                        'squad_4' => 'League Battle (Quad)',
+                        default => 'Ranked Battle',
+                    };
 
                 case 'fest':
                     if ($this->lobby && $this->lobby->key === 'squad_4') {

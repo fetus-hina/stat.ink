@@ -370,18 +370,11 @@ final class Ability2Info extends Model
         };
 
         $vTag = $this->version->tag ?? '9999.999.999';
-        $slipIgnoreFrame = (static function () use ($gp, $vTag): ?int {
-            switch (true) {
-                case version_compare($vTag, '4.3.0', '<'):
-                    return null;
-
-                case version_compare($vTag, '4.4.0', '<'):
-                    return (int)ceil(self::calcCoefficient($gp, 30, 0, 2 / 3) ?? 0.0);
-
-                default:
-                    return (int)ceil(self::calcCoefficient($gp, 39, 0, 2 / 3) ?? 0.0);
-            }
-        })();
+        $slipIgnoreFrame = match (true) {
+            version_compare($vTag, '4.3.0', '<') => null,
+            version_compare($vTag, '4.4.0', '<') => (int)ceil(self::calcCoefficient($gp, 30, 0, 2 / 3) ?? 0.0),
+            default => (int)ceil(self::calcCoefficient($gp, 39, 0, 2 / 3) ?? 0.0),
+        };
         $runSpeed = (static function () use ($gp, $vTag): float {
             if (version_compare($vTag, '4.6.0', '<')) {
                 return self::calcCoefficient($gp, 0.72, 0.24, 0.5) / 0.24;
@@ -401,22 +394,13 @@ final class Ability2Info extends Model
                 return null;
             }
 
-            switch ($this->weapon->mainReference->key) {
-                case 'splatspinner':
-                    return 0.7 * self::calcCoefficient($gp, 1, 0.5) / (0.7 * 0.5);
-
-                case 'barrelspinner':
-                    return 0.6 * self::calcCoefficient($gp, 1, 0.5) / (0.6 * 0.5);
-
-                case 'hydra':
-                case 'nautilus47':
-                    return 0.4 * self::calcCoefficient($gp, 1, 0.5) / (0.4 * 0.5);
-
-                case 'kugelschreiber':
-                    return 0.96 * self::calcCoefficient($gp, 1, 0.5) / (0.96 * 0.5);
-            }
-
-            return null;
+            return match ($this->weapon->mainReference->key) {
+                'splatspinner' => 0.7 * self::calcCoefficient($gp, 1, 0.5) / (0.7 * 0.5),
+                'barrelspinner' => 0.6 * self::calcCoefficient($gp, 1, 0.5) / (0.6 * 0.5),
+                'hydra', 'nautilus47' => 0.4 * self::calcCoefficient($gp, 1, 0.5) / (0.4 * 0.5),
+                'kugelschreiber' => 0.96 * self::calcCoefficient($gp, 1, 0.5) / (0.96 * 0.5),
+                default => null,
+            };
         })();
 
         return [
@@ -474,31 +458,18 @@ final class Ability2Info extends Model
 
         if ($this->version) {
             $vTag = $this->version->tag;
-            switch (true) {
-                case version_compare($vTag, '2.0.0', '<'):
-                case version_compare($vTag, '4.3.0', '<'):
-                    // よくわからない
-                    return null;
+            if (version_compare($vTag, '4.3.0', '<')) {
+                // よくわからない
+                return null;
             }
         }
 
-        switch ($subKey) {
-            case 'quickbomb':
-                return self::calcCoefficient($gp, 0.8, 1.0, 0.5);
-
-            case 'poisonmist':
-            case 'robotbomb':
-            case 'tansanbomb':
-                return self::calcCoefficient($gp, 0.7, 1.0, 0.5);
-
-            case 'jumpbeacon':
-            case 'sprinkler':
-            case 'trap':
-                return self::calcCoefficient($gp, 0.6, 1.0, 0.5);
-
-            default:
-                return self::calcCoefficient($gp, 0.65, 1.0, 0.5);
-        }
+        return match ($subKey) {
+            'quickbomb' => self::calcCoefficient($gp, 0.8, 1.0, 0.5),
+            'poisonmist', 'robotbomb', 'tansanbomb' => self::calcCoefficient($gp, 0.7, 1.0, 0.5),
+            'jumpbeacon', 'sprinkler', 'trap' => self::calcCoefficient($gp, 0.6, 1.0, 0.5),
+            default => self::calcCoefficient($gp, 0.65, 1.0, 0.5),
+        };
     }
 
     /**
@@ -510,18 +481,15 @@ final class Ability2Info extends Model
             return null;
         }
 
-        switch ($this->weapon->mainPowerUp->key) {
-            case 'damage':
-                return $this->getMainPowerUpCoefficientIncreaseDamage(
-                    $this->weapon->mainReference,
-                    $this->weapon->getWeaponAttack($this->version),
-                    $this->version,
-                    $this->get57Format(),
-                );
-
-            default:
-                return null;
-        }
+        return match ($this->weapon->mainPowerUp->key) {
+            'damage' => $this->getMainPowerUpCoefficientIncreaseDamage(
+                $this->weapon->mainReference,
+                $this->weapon->getWeaponAttack($this->version),
+                $this->version,
+                $this->get57Format(),
+            ),
+            default => null,
+        };
     }
 
     /**
@@ -690,19 +658,11 @@ final class Ability2Info extends Model
                 'runSpeedRatio' => $c / $defaultSpeed,
             ];
         };
-        switch (self::weaponWeight($key)) {
-            case self::WEIGHT_LIGHT:
-                $results = array_merge($results, $calcRunSpeed(1.04));
-                break;
-
-            case self::WEIGHT_MEDIUM:
-                $results = array_merge($results, $calcRunSpeed(0.96));
-                break;
-
-            case self::WEIGHT_HEAVY:
-                $results = array_merge($results, $calcRunSpeed(0.88));
-                break;
-        }
+        $results = array_merge($results, $calcRunSpeed(match (self::weaponWeight($key)) {
+            self::WEIGHT_LIGHT => 1.04,
+            self::WEIGHT_MEDIUM => 0.96,
+            self::WEIGHT_HEAVY => 0.88,
+        }));
 
         // TODO: 射撃中速度計算
 
@@ -881,16 +841,11 @@ final class Ability2Info extends Model
             // イカニンジャをつけていれば 2.3.x までの計算式が特殊になる
             // そうでなければ以降の式と共通
             if ($this->haveNinja && version_compare($this->version->tag, '2.4.0', '<')) {
-                switch ($weight) {
-                    case self::WEIGHT_LIGHT:
-                        return $calcSpeed(2.016, 0.384, 0.5, 0.9);
-
-                    case self::WEIGHT_MEDIUM:
-                        return $calcSpeed(1.92, 0.48, 0.5, 0.9);
-
-                    case self::WEIGHT_HEAVY:
-                        return $calcSpeed(1.728, 0.672, 0.5, 0.9);
-                }
+                return match ($weight) {
+                    self::WEIGHT_LIGHT => $calcSpeed(2.016, 0.384, 0.5, 0.9),
+                    self::WEIGHT_MEDIUM => $calcSpeed(1.92, 0.48, 0.5, 0.9),
+                    self::WEIGHT_HEAVY => $calcSpeed(1.728, 0.672, 0.5, 0.9),
+                };
             }
 
             // 4.2.x までで修正する必要があるのは重量級だけ
@@ -904,24 +859,17 @@ final class Ability2Info extends Model
             }
         }
 
-        switch ($weight) {
-            case self::WEIGHT_LIGHT:
-                return $this->haveNinja
-                    ? $calcSpeed(2.016, 0.3072, 0.5, 0.9)
-                    : $calcSpeed(2.016, 0.384, 0.5, 1.0);
-
-            case self::WEIGHT_MEDIUM:
-                return $this->haveNinja
-                    ? $calcSpeed(1.92, 0.384, 0.5, 0.9)
-                    : $calcSpeed(1.92, 0.48, 0.5, 1.0);
-
-            case self::WEIGHT_HEAVY:
-                return $this->haveNinja
-                    ? $calcSpeed(1.728, 0.5376, 0.64285714285, 0.9)
-                    : $calcSpeed(1.728, 0.672, 0.64285714285, 1.0);
-        }
-
-        return null;
+        return match ($weight) {
+            self::WEIGHT_LIGHT => $this->haveNinja
+                ? $calcSpeed(2.016, 0.3072, 0.5, 0.9)
+                : $calcSpeed(2.016, 0.384, 0.5, 1.0),
+            self::WEIGHT_MEDIUM => $this->haveNinja
+                ? $calcSpeed(1.92, 0.384, 0.5, 0.9)
+                : $calcSpeed(1.92, 0.48, 0.5, 1.0),
+            self::WEIGHT_HEAVY => $this->haveNinja
+                ? $calcSpeed(1.728, 0.5376, 0.64285714285, 0.9)
+                : $calcSpeed(1.728, 0.672, 0.64285714285, 1.0),
+        };
     }
 
     private static function calcCoefficient(
@@ -939,32 +887,15 @@ final class Ability2Info extends Model
         return $min + ($max - $min) * pow($x, log($mid) / log(0.5));
     }
 
+    /**
+     * @return self::WEIGHT_*
+     */
     private static function weaponWeight(string $key): int
     {
-        switch ($key) {
-            case 'bamboo14mk1':
-            case 'bold':
-            case 'carbon':
-            case 'clashblaster':
-            case 'hissen':
-            case 'nova':
-            case 'nzap85':
-            case 'pablo':
-            case 'promodeler_mg':
-            case 'sputtery':
-            case 'spygadget':
-            case 'wakaba':
-                return self::WEIGHT_LIGHT;
-
-            case 'campingshelter':
-            case 'dynamo':
-            case 'explosher':
-            case 'hydra':
-            case 'liter4k':
-                return self::WEIGHT_HEAVY;
-
-            default:
-                return self::WEIGHT_MEDIUM;
-        }
+        return match ($key) {
+            'bamboo14mk1', 'bold', 'carbon', 'clashblaster', 'hissen', 'nova', 'nzap85', 'pablo', 'promodeler_mg', 'sputtery', 'spygadget', 'wakaba' => self::WEIGHT_LIGHT,
+            'campingshelter', 'dynamo', 'explosher', 'hydra', 'liter4k' => self::WEIGHT_HEAVY,
+            default => self::WEIGHT_MEDIUM,
+        };
     }
 }

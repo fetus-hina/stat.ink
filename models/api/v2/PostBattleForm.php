@@ -602,26 +602,16 @@ final class PostBattleForm extends Model
         $battle->rule_id = $key2id($this->rule, Rule2::class);
         $battle->map_id = $map ? $map->id : null;
         $battle->weapon_id = $key2id($this->weapon, Weapon2::class);
-        $battle->is_win = (static function ($value): ?bool {
-            switch (TypeHelper::stringOrEmpty($value)) {
-                case 'win':
-                    return true;
-                case 'lose':
-                    return false;
-                default:
-                    return null;
-            }
-        })($this->result);
-        $battle->is_knockout = (static function ($value): ?bool {
-            switch (TypeHelper::stringOrEmpty($value)) {
-                case 'yes':
-                    return true;
-                case 'no':
-                    return false;
-                default:
-                    return null;
-            }
-        })($this->knock_out);
+        $battle->is_win = match (TypeHelper::stringOrEmpty($this->result)) {
+            'win' => true,
+            'lose' => false,
+            default => null,
+        };
+        $battle->is_knockout = match (TypeHelper::stringOrEmpty($this->knock_out)) {
+            'yes' => true,
+            'no' => false,
+            default => null,
+        };
         $battle->rank_in_team = $intval($this->rank_in_team);
         $battle->kill = $intval($this->kill);
         $battle->death = $intval($this->death);
@@ -649,16 +639,11 @@ final class PostBattleForm extends Model
         $battle->my_team_id = TypeHelper::stringOrNull($this->my_team_id);
         $battle->his_team_id = TypeHelper::stringOrNull($this->his_team_id);
         $battle->species_id = $key2id($this->species, Species2::class);
-        $battle->gender_id = (static function ($v): ?int {
-            switch (trim(TypeHelper::stringOrEmpty($v))) {
-                case 'boy':
-                    return 1;
-                case 'girl':
-                    return 2;
-                default:
-                    return null;
-            }
-        })($this->gender);
+        $battle->gender_id = match (trim(TypeHelper::stringOrEmpty($this->gender))) {
+            'boy' => 1,
+            'girl' => 2,
+            default => null,
+        };
         $battle->fest_title_id = $key2id($this->fest_title, FestTitle::class);
         $battle->fest_exp = $intval($this->fest_exp);
         $battle->fest_title_after_id = $key2id($this->fest_title_after, FestTitle::class);
@@ -807,16 +792,11 @@ final class PostBattleForm extends Model
                     ? null
                     : FestTitle::findOne(['key' => $form->fest_title]);
 
-                $top500 = (static function ($v): ?bool {
-                    switch (trim(TypeHelper::stringOrEmpty($v))) {
-                        case 'yes':
-                            return true;
-                        case 'no':
-                            return false;
-                        default:
-                            return null;
-                    }
-                })($form->top_500);
+                $top500 = match (trim(TypeHelper::stringOrEmpty($form->top_500))) {
+                    'yes' => true,
+                    'no' => false,
+                    default => null,
+                };
 
                 yield Yii::createObject([
                     'class' => BattlePlayer2::class,
