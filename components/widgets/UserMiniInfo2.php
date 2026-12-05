@@ -205,8 +205,8 @@ final class UserMiniInfo2 extends Widget
                                 return Yii::t('app', 'N/A');
                             }
 
-                            if ($model->death == 0) {
-                                if ($model->kill == 0) {
+                            if ($model->death === 0) {
+                                if ($model->kill === 0) {
                                     return Yii::t('app', 'N/A');
                                 } else {
                                     return $fmt->asDecimal(99.99, 2);
@@ -239,7 +239,7 @@ final class UserMiniInfo2 extends Widget
                             if ($model->have_kill_death < 1) {
                                 return Yii::t('app', 'N/A');
                             }
-                            if ($model->death == 0 && $model->kill == 0) {
+                            if ($model->death === 0 && $model->kill === 0) {
                                 return Yii::t('app', 'N/A');
                             }
                             return $fmt->asPercent(
@@ -334,8 +334,8 @@ final class UserMiniInfo2 extends Widget
                                 if ($model->turf_have_kill_death < 1) {
                                     return Yii::t('app', 'N/A');
                                 }
-                                if ($model->turf_death == 0) {
-                                    if ($model->turf_kill == 0) {
+                                if ($model->turf_death === 0) {
+                                    if ($model->turf_kill === 0) {
                                         return Yii::t('app', 'N/A');
                                     } else {
                                         return $fmt->asDecimal(99.99, 2);
@@ -469,8 +469,8 @@ final class UserMiniInfo2 extends Widget
                                 if ($model->gachi_have_kill_death < 1) {
                                     return Yii::t('app', 'N/A');
                                 }
-                                if ($model->gachi_death == 0) {
-                                    if ($model->gachi_kill == 0) {
+                                if ($model->gachi_death === 0) {
+                                    if ($model->gachi_kill === 0) {
                                         return Yii::t('app', 'N/A');
                                     } else {
                                         return $fmt->asDecimal(99.99, 2);
@@ -517,7 +517,7 @@ final class UserMiniInfo2 extends Widget
                                 if ($model->gachi_have_kill_death < 1) {
                                     return Yii::t('app', 'N/A');
                                 }
-                                if ($model->gachi_death == 0 && $model->gachi_kill == 0) {
+                                if ($model->gachi_death === 0 && $model->gachi_kill === 0) {
                                     return Yii::t('app', 'N/A');
                                 }
                                 return $fmt->asPercent(

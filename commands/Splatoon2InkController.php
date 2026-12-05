@@ -160,7 +160,7 @@ final class Splatoon2InkController extends Controller
             $stages,
         );
 
-        if ($exists == count($stages)) {
+        if ((int)$exists === count($stages)) {
             $matches = $schedule->getScheduleMaps()
                 ->andWhere(['in', 'map_id', array_map(
                     static fn (?int $mapId): int => $mapId ?? -1,
@@ -168,7 +168,7 @@ final class Splatoon2InkController extends Controller
                 ),
                 ])
                 ->count();
-            if ($exists == $matches) {
+            if ((int)$exists === (int)$matches) {
                 $this->stderr('Nothing changed. ' . Json::encode($schedule) . "\n");
                 return;
             }
@@ -278,7 +278,7 @@ final class Splatoon2InkController extends Controller
             return false;
         }
 
-        if ($schedule->map_id != $map->id) {
+        if ($schedule->map_id !== $map->id) {
             $schedule->map_id = $map->id;
             if (!$schedule->save()) {
                 echo "Could not create/update schedule\n";

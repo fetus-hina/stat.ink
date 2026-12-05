@@ -33,7 +33,7 @@ final class m171104_190602_gear2_splatnet extends Migration
                 ->from('gear2')
                 ->where(['key' => $match[2]])
                 ->scalar();
-            if ($cnt == 1) {
+            if ((int)$cnt === 1) {
                 $this->update(
                     'gear2',
                     ['splatnet' => (int)$match[1]],

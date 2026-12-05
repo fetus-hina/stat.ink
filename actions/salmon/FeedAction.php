@@ -222,7 +222,7 @@ final class FeedAction extends Action
     {
         $result = [];
         if ($model->clear_waves !== null) {
-            if ($model->clear_waves == 3) {
+            if ($model->clear_waves === 3) {
                 $result[] = Yii::t('app-salmon2', 'Cleared', [], $lang);
             } else {
                 $result[] = Yii::t('app-salmon2', 'Failed in wave {waveNumber}', [

@@ -992,7 +992,7 @@ foreach ($battle->$attr as $player) {
                 ]) . "\n" ?>
               </td>
               <td class="col-kr text-right"><?php
-                if ($player->death == 0) {
+                if (($player->death ?? 0) === 0) {
                   if ($player->kill > 0) {
                     echo Html::encode(Yii::$app->formatter->asDecimal(99.99, 2));
                   }

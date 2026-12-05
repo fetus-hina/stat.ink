@@ -62,7 +62,7 @@ final class Battle2DeleteForm extends Model
         if (!$model = Battle2::findOne(['id' => $this->battle])) {
             return false;
         }
-        if ($model->user_id != Yii::$app->user->id) {
+        if ($model->user_id !== Yii::$app->user->id) {
             throw new ServerErrorHttpException('User mismatch and logic error');
         }
         return !!$model->delete();

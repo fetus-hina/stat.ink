@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\SalmonStats2;
 use app\models\openapi\Util;
 use yii\base\Model;
@@ -92,7 +93,8 @@ final class PostSalmonStatsForm extends Model
             'total_point',
         ];
         $mismatchCount = (int)array_sum(array_map(
-            fn (string $param): int => $model->$param != $this->$param ? 1 : 0,
+            // The values passed the integer validator; as the loose comparison did, null counts as 0
+            fn (string $param): int => (TypeHelper::intOrNull($model->$param) ?? 0) !== (TypeHelper::intOrNull($this->$param) ?? 0) ? 1 : 0,
             $params,
         ));
         if ($mismatchCount > 0) {

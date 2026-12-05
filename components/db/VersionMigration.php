@@ -136,7 +136,7 @@ trait VersionMigration
             ->from($tableVersion)
             ->where(['group_id' => $groupId])
             ->scalar();
-        if ($count == 0) {
+        if ((int)$count === 0) {
             $this->delete($tableGroup, ['id' => $groupId]);
         }
     }

@@ -37,7 +37,8 @@ final class WeaponRuleMapAction extends BaseAction
 
         $charset = Charset::findOne(['php_name' => $this->config?->charset ?: 'UTF-8']);
 
-        $isTsv = ($this->config->tsv ?? '0') == '1';
+        // tsv and bom passed the boolean validator, which compares them loosely with '1' and '0'
+        $isTsv = (int)($this->config->tsv ?? '0') === 1;
 
         $resp = Yii::$app->response;
         $resp->setDownloadHeaders(
@@ -58,7 +59,7 @@ final class WeaponRuleMapAction extends BaseAction
             'inputCharset' => 'UTF-8',
             'outputCharset' => $charset->php_name ?? 'UTF-8',
             'substituteCharacter' => $charset->substitute ?? ord('?'),
-            'appendBOM' => ($this->config->bom ?? '0') == '1',
+            'appendBOM' => (int)($this->config->bom ?? '0') === 1,
             'rows' => $this->generateData(),
         ];
     }

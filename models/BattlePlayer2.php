@@ -227,8 +227,8 @@ final class BattlePlayer2 extends ActiveRecord
         if ($this->kill === null || $this->death === null) {
             return null;
         }
-        if ($this->death == 0) {
-            if ($this->kill == 0) {
+        if ($this->death === 0) {
+            if ($this->kill === 0) {
                 return NAN;
             }
             return INF;
@@ -257,7 +257,7 @@ final class BattlePlayer2 extends ActiveRecord
         if ($this->kill === null || $this->death === null) {
             return null;
         }
-        if ($this->kill == 0 && $this->death == 0) {
+        if ($this->kill === 0 && $this->death === 0) {
             return NAN;
         }
         return $this->kill * 100 / ($this->kill + $this->death);
@@ -303,7 +303,7 @@ final class BattlePlayer2 extends ActiveRecord
         if ((string)$this->point === '') {
             return false;
         }
-        return $this->point == 0;
+        return $this->point === 0;
     }
 
     public function getAnonymizeSeed(): string

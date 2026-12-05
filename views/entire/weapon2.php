@@ -235,7 +235,7 @@ $q = StatWeapon2UseCountPerWeek::find()
     ])
     ->groupBy('[[isoyear]], [[isoweek]]')
     ->orderBy('[[isoyear]], [[isoweek]]');
-$normalizedSeconds = ($rule->key == 'nawabari' ? 3 : 5) * 60;
+$normalizedSeconds = ($rule->key === 'nawabari' ? 3 : 5) * 60;
 ?>
   <?= Html::tag(
     'script',

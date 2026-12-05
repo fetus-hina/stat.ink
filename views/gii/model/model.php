@@ -59,11 +59,14 @@ $relationNullable = static function (string $code, bool $hasMany) use ($tableSch
   foreach ($pairs as [, $refColumn, $ownColumn]) {
     $link[$ownColumn] = $refColumn;
   }
+  // The pairs of a foreign key may come in another order
+  ksort($link);
 
   foreach ($tableSchema->foreignKeys as $foreignKey) {
     $foreignKey = TypeHelper::array($foreignKey);
     unset($foreignKey[0]);
-    if ($link && $foreignKey == $link) {
+    ksort($foreignKey);
+    if ($link && $foreignKey === $link) {
       return array_any(
         array_keys($link),
         static fn (string $column): bool => $tableSchema->getColumn($column)->allowNull ?? true,

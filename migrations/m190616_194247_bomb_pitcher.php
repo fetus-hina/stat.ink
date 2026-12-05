@@ -149,7 +149,7 @@ final class m190616_194247_bomb_pitcher extends Migration
                     $key,
                 ]);
                 $results = false;
-            } elseif ($current[$key] != $requiredId) {
+            } elseif ($current[$key] !== $requiredId) {
                 vfprintf(STDERR, "%s: required special = %d, current special = %s\n", [
                     __METHOD__,
                     $requiredId,

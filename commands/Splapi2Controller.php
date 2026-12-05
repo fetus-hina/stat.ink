@@ -101,11 +101,11 @@ final class Splapi2Controller extends Controller
         );
 
         $exists = $schedule->getScheduleMaps()->count();
-        if ($exists == count($mapIds)) {
+        if ((int)$exists === count($mapIds)) {
             $matches = $schedule->getScheduleMaps()
                 ->andWhere(['in', 'map_id', $mapIds])
                 ->count();
-            if ($exists == $matches) {
+            if ((int)$exists === (int)$matches) {
                 $this->stderr('Nothing changed. ' . Json::encode($schedule) . "\n");
                 return;
             }

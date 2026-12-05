@@ -199,7 +199,7 @@ final class BattleRerecognizeForm extends Model
         $players = $this->players ?? [];
         if (count($players) !== 8) {
             $count = BattlePlayer::find()->where(['battle_id' => $this->id])->count();
-            if (count($players) != $count) {
+            if (count($players) !== (int)$count) {
                 BattlePlayer::deleteAll([
                     'battle_id' => $this->id,
                 ]);

@@ -121,7 +121,7 @@ final class DlStats2Controller extends Controller
                         return null;
                     }
 
-                    if ($b->is_win == $p->is_my_team) {
+                    if ((bool)$b->is_win === (bool)$p->is_my_team) {
                         if ($b->rule?->key === 'nawabari') {
                             return $point - 1000;
                         }
