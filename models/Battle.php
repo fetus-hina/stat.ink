@@ -560,13 +560,6 @@ final class Battle extends ActiveRecord
         return false;
     }
 
-    // compat
-
-    public function getPeriodId(): int
-    {
-        return $this->period;
-    }
-
     public function getInked(): ?int
     {
         if (
