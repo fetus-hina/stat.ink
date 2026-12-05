@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
-use RuntimeException;
 use Yii;
 
 use function chdir;
@@ -24,42 +23,48 @@ final class ShellCommand
     /**
      * Runs a command line in the working directory and returns its exit status and output
      *
-     * A command that cannot run (exec() cannot fork) gives the status -1 instead of a warning.
+     * A command that cannot run, because exec() cannot fork or the working directory cannot be entered,
+     * gives ShellCommandResult::STATUS_NOT_RUN instead of a warning.
      *
      * @param string $cmdline The command line, with its arguments escaped
      * @param string $workingDirectory The working directory, or its alias; the application directory by default
-     * @throws RuntimeException if the working directory cannot be entered
      */
     public static function run(string $cmdline, string $workingDirectory = '@app'): ShellCommandResult
     {
         $directory = TypeHelper::string(Yii::getAlias($workingDirectory));
-        $cwd = getcwd();
-        if ($cwd === false) {
-            throw new RuntimeException('Could not get the current working directory');
-        }
 
-        // phpcs:ignore Generic.PHP.NoSilencedErrors -- the result tells the failure, which throws instead of warning
+        // The current directory may be gone already; then there is nothing to go back to
+        $cwd = getcwd();
+
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a directory that cannot be entered warns; the result tells it
         if (!@chdir($directory)) {
-            throw new RuntimeException("Could not enter the working directory {$directory}");
+            return self::notRun();
         }
 
         try {
             return self::exec($cmdline);
         } finally {
-            // phpcs:ignore Generic.PHP.NoSilencedErrors -- the previous directory may be gone; nothing can be done then
-            @chdir($cwd);
+            if ($cwd !== false) {
+                // phpcs:ignore Generic.PHP.NoSilencedErrors -- the previous directory may be gone; nothing can be done
+                @chdir($cwd);
+            }
         }
     }
 
     private static function exec(string $cmdline): ShellCommandResult
     {
         $lines = [];
-        $status = -1;
-        // phpcs:ignore Generic.PHP.NoSilencedErrors -- exec() warns when it cannot fork; the status -1 tells it
+        $status = ShellCommandResult::STATUS_NOT_RUN;
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- exec() warns when it cannot fork; the result tells it
         if (@exec($cmdline, $lines, $status) === false) {
-            return new ShellCommandResult(-1, []);
+            return self::notRun();
         }
 
         return new ShellCommandResult($status, $lines);
+    }
+
+    private static function notRun(): ShellCommandResult
+    {
+        return new ShellCommandResult(ShellCommandResult::STATUS_NOT_RUN, []);
     }
 }

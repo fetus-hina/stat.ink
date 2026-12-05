@@ -19,7 +19,12 @@ use function array_last;
 final readonly class ShellCommandResult
 {
     /**
-     * @param int $status The exit status; -1 when the command could not run
+     * The status of a command that could not run
+     */
+    public const int STATUS_NOT_RUN = -1;
+
+    /**
+     * @param int $status The exit status; STATUS_NOT_RUN when the command could not run
      * @param list<string> $lines The output lines, without their trailing whitespace
      */
     public function __construct(

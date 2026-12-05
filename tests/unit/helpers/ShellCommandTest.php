@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace tests\helpers;
 
 use Codeception\Test\Unit;
-use RuntimeException;
 use Yii;
 use app\components\helpers\ShellCommand;
+use app\components\helpers\ShellCommandResult;
 
 use function getcwd;
 use function realpath;
@@ -56,14 +56,14 @@ final class ShellCommandTest extends Unit
         $this->assertSame($cwd, getcwd());
     }
 
-    public function testRunThrowsForAWorkingDirectoryThatCannotBeEntered(): void
+    public function testRunDoesNotRunInAWorkingDirectoryThatCannotBeEntered(): void
     {
         $cwd = getcwd();
-        try {
-            ShellCommand::run('true', '/nonexistent/dir');
-            $this->fail('No exception was thrown');
-        } catch (RuntimeException) {
-            $this->assertSame($cwd, getcwd());
-        }
+
+        $result = ShellCommand::run('true', '/nonexistent/dir');
+
+        $this->assertSame(ShellCommandResult::STATUS_NOT_RUN, $result->status);
+        $this->assertFalse($result->isSuccessful());
+        $this->assertSame($cwd, getcwd());
     }
 }
