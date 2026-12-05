@@ -30,6 +30,9 @@ final class m190730_091930_fest_tee_replica extends Migration
         }
     }
 
+    /**
+     * @return list<array{string, string, string, string, string|null, int|null}>
+     */
     public function getGears(): array
     {
         return [

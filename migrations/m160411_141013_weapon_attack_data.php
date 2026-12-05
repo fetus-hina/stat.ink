@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\SplatoonVersion;
 use app\models\Weapon;
 use yii\db\Migration;
@@ -64,14 +65,14 @@ final class m160411_141013_weapon_attack_data extends Migration
         ]);
 
         // 2.2.0
-        $version = SplatoonVersion::findOne(['tag' => '2.2.0'])->id;
+        $version = TypeHelper::instanceOf(SplatoonVersion::findOne(['tag' => '2.2.0']), SplatoonVersion::class)->id;
         $this->batchInsert('weapon_attack', ['version_id', 'main_weapon_id', 'damage'], [
             [ $version, $w['sharp'], 28.0 ],
             [ $version, $w['sshooter'], 35.0 ],
         ]);
 
         // 2.7.0
-        $version = SplatoonVersion::findOne(['tag' => '2.7.0'])->id;
+        $version = TypeHelper::instanceOf(SplatoonVersion::findOne(['tag' => '2.7.0']), SplatoonVersion::class)->id;
         $this->batchInsert('weapon_attack', ['version_id', 'main_weapon_id', 'damage'], [
             [ $version, $w['96gal'], 52.0 ],
         ]);
@@ -83,7 +84,10 @@ final class m160411_141013_weapon_attack_data extends Migration
         $this->delete('weapon_attack');
     }
 
-    public function getWeapons()
+    /**
+     * @return array<string, int>
+     */
+    public function getWeapons(): array
     {
         $list = Weapon::find()
             ->andWhere('{{weapon}}.[[id]] = {{weapon}}.[[main_group_id]]')

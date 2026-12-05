@@ -30,6 +30,9 @@ final class m181220_141154_salmon_gears extends Migration
         }
     }
 
+    /**
+     * @return list<array{string, string, string, string, ?string, ?int}>
+     */
     public function getGears(): array
     {
         return [

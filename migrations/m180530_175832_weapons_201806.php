@@ -30,6 +30,9 @@ final class m180530_175832_weapons_201806 extends Migration
         }
     }
 
+    /**
+     * @return list<array{string, string, string, string, string, ?string, ?string, ?int}>
+     */
     public function getWeapons(): array
     {
         return [

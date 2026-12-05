@@ -105,6 +105,9 @@ final class m170507_103656_death_reason_data extends Migration
         $this->delete('death_reason_type2');
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getReasonTypes(): array
     {
         return ArrayHelper::map(

@@ -82,21 +82,33 @@ final class m170328_133655_weapon2 extends Migration
         $this->dropTable('weapon2');
     }
 
+    /**
+     * @return array<string, int>
+     */
     protected function getTypes(): array
     {
         return $this->getData('weapon_type2');
     }
 
+    /**
+     * @return array<string, int>
+     */
     protected function getSubweapons(): array
     {
         return $this->getData('subweapon2');
     }
 
+    /**
+     * @return array<string, int>
+     */
     protected function getSpecials(): array
     {
         return $this->getData('special2');
     }
 
+    /**
+     * @return array<string, int>
+     */
     protected function getData(string $table, string $key = 'key', string $id = 'id'): array
     {
         return ArrayHelper::map(

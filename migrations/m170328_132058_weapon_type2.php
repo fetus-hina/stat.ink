@@ -40,7 +40,10 @@ final class m170328_132058_weapon_type2 extends Migration
         $this->dropTable('weapon_type2');
     }
 
-    private function getCategories()
+    /**
+     * @return array<string, int>
+     */
+    private function getCategories(): array
     {
         return ArrayHelper::map(
             (new Query())

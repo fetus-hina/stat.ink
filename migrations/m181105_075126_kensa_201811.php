@@ -30,6 +30,9 @@ final class m181105_075126_kensa_201811 extends Migration
         }
     }
 
+    /**
+     * @return list<array{string, string, string, string, string, ?string, ?string, ?int}>
+     */
     public function getWeapons(): array
     {
         return [

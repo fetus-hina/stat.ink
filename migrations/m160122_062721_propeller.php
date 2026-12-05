@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\DeathReasonType;
 use yii\db\Migration;
 
@@ -21,7 +22,7 @@ final class m160122_062721_propeller extends Migration
         ]);
 
         $this->insert('death_reason', [
-            'type_id' => DeathReasonType::findOne(['key' => 'gadget'])->id,
+            'type_id' => TypeHelper::instanceOf(DeathReasonType::findOne(['key' => 'gadget']), DeathReasonType::class)->id,
             'key' => 'propeller',
             'name' => 'Ink from a propeller',
         ]);

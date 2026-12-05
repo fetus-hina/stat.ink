@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Special;
 use app\models\Weapon;
 use yii\db\Migration;
@@ -52,7 +53,10 @@ final class m150929_064010_special extends Migration
         $this->dropTable('special');
     }
 
-    public function makeUpdate()
+    /**
+     * @return Generator<int, array{int, int|null}, mixed, void>
+     */
+    public function makeUpdate(): Generator
     {
         $currentSpecialId = null;
         $fh = fopen(__FILE__, 'rt') ?: throw new RuntimeException('Could not open ' . __FILE__);
@@ -61,10 +65,10 @@ final class m150929_064010_special extends Migration
             $line = rtrim((string)fgets($fh));
             if ($line != '') {
                 if (substr($line, 0, 1) !== ' ') {
-                    $currentSpecialId = Special::findOne(['key' => $line])->id;
+                    $currentSpecialId = TypeHelper::instanceOf(Special::findOne(['key' => $line]), Special::class)->id;
                 } else {
                     $line = trim($line);
-                    $weaponId = Weapon::findOne(['key' => $line])->id;
+                    $weaponId = TypeHelper::instanceOf(Weapon::findOne(['key' => $line]), Weapon::class)->id;
                     yield [$weaponId, $currentSpecialId];
                 }
             }

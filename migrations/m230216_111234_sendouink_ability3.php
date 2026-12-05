@@ -61,6 +61,9 @@ final class m230216_111234_sendouink_ability3 extends Migration
         ]);
     }
 
+    /**
+     * @return array<string, string>
+     */
     private function getData(): array
     {
         return [

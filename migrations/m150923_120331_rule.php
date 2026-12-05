@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\GameMode;
 use yii\db\Migration;
 
@@ -33,8 +34,8 @@ final class m150923_120331_rule extends Migration
             [ 'gachi', 'Ranked Battle' ],
         ]);
 
-        $modeRegular = GameMode::findOne(['key' => 'regular'])->id;
-        $modeGachi = GameMode::findOne(['key' => 'gachi'])->id;
+        $modeRegular = TypeHelper::instanceOf(GameMode::findOne(['key' => 'regular']), GameMode::class)->id;
+        $modeGachi = TypeHelper::instanceOf(GameMode::findOne(['key' => 'gachi']), GameMode::class)->id;
         $this->batchInsert('rule', ['key', 'mode_id', 'name'], [
             [ 'nawabari', $modeRegular, 'Turf War' ],
             [ 'area', $modeGachi, 'Splat Zones' ],

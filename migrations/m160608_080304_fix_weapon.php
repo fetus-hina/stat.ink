@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Special;
 use app\models\Subweapon;
 use yii\db\Migration;
@@ -19,8 +20,8 @@ final class m160608_080304_fix_weapon extends Migration
         $this->update(
             'weapon',
             [
-                'subweapon_id' => Subweapon::findOne(['key' => 'sprinkler'])->id,
-                'special_id' => Special::findOne(['key' => 'megaphone'])->id,
+                'subweapon_id' => TypeHelper::instanceOf(Subweapon::findOne(['key' => 'sprinkler']), Subweapon::class)->id,
+                'special_id' => TypeHelper::instanceOf(Special::findOne(['key' => 'megaphone']), Special::class)->id,
             ],
             [
                 'key' => 'barrelspinner_remix',
@@ -34,8 +35,8 @@ final class m160608_080304_fix_weapon extends Migration
         $this->update(
             'weapon',
             [
-                'subweapon_id' => Subweapon::findOne(['key' => 'splashbomb'])->id,
-                'special_id' => Special::findOne(['key' => 'supershot'])->id,
+                'subweapon_id' => TypeHelper::instanceOf(Subweapon::findOne(['key' => 'splashbomb']), Subweapon::class)->id,
+                'special_id' => TypeHelper::instanceOf(Special::findOne(['key' => 'supershot']), Special::class)->id,
             ],
             [
                 'key' => 'barrelspinner_remix',

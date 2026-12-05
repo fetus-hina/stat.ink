@@ -8,19 +8,13 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Query;
 
 final class m190621_141258_splatfest_weapons extends Migration
 {
     #[Override]
     public function safeUp()
     {
-        $type = (new Query())
-            ->select('id')
-            ->from('death_reason_type2')
-            ->where(['key' => 'gadget'])
-            ->limit(1)
-            ->scalar();
+        $type = $this->key2id('death_reason_type2', 'gadget');
 
         $this->batchInsert('death_reason2', ['key', 'name', 'type_id', 'weapon_id'], [
             ['senpaicannon', 'Senpai Cannon', $type, null],

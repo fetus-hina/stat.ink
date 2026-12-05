@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use app\models\Charset;
 use app\models\Language;
 
@@ -20,10 +21,10 @@ final class m170922_182635_i18n_it extends Migration
             ['it-IT', 'Italiano', 'Italian'],
         ]);
 
-        $itIt = Language::findOne(['lang' => 'it-IT'])->id;
-        $utf8 = Charset::findOne(['php_name' => 'UTF-8'])->id;
-        $utf16 = Charset::findOne(['php_name' => 'UTF-16LE'])->id;
-        $ansi = Charset::findOne(['php_name' => 'CP1252'])->id;
+        $itIt = TypeHelper::instanceOf(Language::findOne(['lang' => 'it-IT']), Language::class)->id;
+        $utf8 = TypeHelper::instanceOf(Charset::findOne(['php_name' => 'UTF-8']), Charset::class)->id;
+        $utf16 = TypeHelper::instanceOf(Charset::findOne(['php_name' => 'UTF-16LE']), Charset::class)->id;
+        $ansi = TypeHelper::instanceOf(Charset::findOne(['php_name' => 'CP1252']), Charset::class)->id;
 
         $this->batchInsert('language_charset', ['language_id', 'charset_id', 'is_win_acp'], [
             [ $itIt, $utf8, false ],
@@ -35,7 +36,7 @@ final class m170922_182635_i18n_it extends Migration
     #[Override]
     public function safeDown()
     {
-        $itIt = Language::findOne(['name' => 'it-IT'])->id;
+        $itIt = TypeHelper::instanceOf(Language::findOne(['lang' => 'it-IT']), Language::class)->id;
         $this->delete('language_charset', ['language_id' => $itIt]);
         $this->delete('language', ['id' => $itIt]);
     }

@@ -30,12 +30,18 @@ final class m181109_071133_amiibo extends Migration
         }
     }
 
+    /**
+     * @return array<int, array{string, string, string, string, string, int}>
+     */
     public function getGears(): array
     {
         return iterator_to_array($this->getGearsImpl());
     }
 
-    private function getGearsImpl() // : generator
+    /**
+     * @return Generator<int, array{string, string, string, string, string, int}, mixed, void>
+     */
+    private function getGearsImpl(): Generator
     {
         $fh = fopen(__FILE__, 'rt') ?: throw new RuntimeException('Could not open ' . __FILE__);
         fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
@@ -60,6 +66,9 @@ final class m181109_071133_amiibo extends Migration
         fclose($fh);
     }
 
+    /**
+     * @return list<string>
+     */
     private function parseCsvRow(string $line): array
     {
         // 本当は真面目にやる必要があるが、ここでは入力されるデータが既知のものなので

@@ -44,13 +44,12 @@ final class m200409_172543_new_caledonia extends Migration
 
     private function getTimezoneId(): int
     {
-        return (int)(new Query())
-            ->select('id')
-            ->from('timezone')
-            ->where(['identifier' => 'Pacific/Noumea'])
-            ->scalar();
+        return $this->key2id('timezone', 'Pacific/Noumea', 'identifier');
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function getCountryIds(): array
     {
         return ArrayHelper::map(

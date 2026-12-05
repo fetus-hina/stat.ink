@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Region;
 use app\models\Splatfest;
 use app\models\SplatfestTeam;
@@ -19,7 +20,7 @@ final class m160220_030838_jp11th_splatfest extends Migration
     {
         $model = new Splatfest();
         $model->attributes = [
-            'region_id' => Region::findOne(['key' => 'jp'])->id,
+            'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id,
             'name' => 'ポケットモンスター 赤vs緑',
             'start_at' => '2016-02-20 06:00:00+09',
             'end_at' => '2016-02-21 06:00:00+09',
@@ -56,7 +57,7 @@ final class m160220_030838_jp11th_splatfest extends Migration
     public function safeDown()
     {
         $fest = Splatfest::findOne([
-            'region_id' => Region::findOne(['key' => 'jp'])->id,
+            'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id,
             'order' => 11,
         ]);
         if (!$fest) {

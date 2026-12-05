@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\AgentGroup;
 use yii\db\Migration;
 
@@ -41,6 +42,6 @@ final class m160802_183350_ua_combine_data extends Migration
 
     private function findGroup(string $name): int
     {
-        return (int)AgentGroup::findOne(['name' => $name])->id;
+        return (int)TypeHelper::instanceOf(AgentGroup::findOne(['name' => $name]), AgentGroup::class)->id;
     }
 }

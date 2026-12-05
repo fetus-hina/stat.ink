@@ -31,7 +31,7 @@ final class m170611_093418_e3_death_reasons2 extends Migration
     private function registerWeapons(): void
     {
         $this->register(
-            (int)(new Query())->select('id')->from('death_reason_type2')->where(['key' => 'main'])->scalar(),
+            $this->key2id('death_reason_type2', 'main'),
             'weapon2',
             [
                 'barrelspinner',
@@ -64,7 +64,7 @@ final class m170611_093418_e3_death_reasons2 extends Migration
     private function registerSubweapons(): void
     {
         $this->register(
-            (int)(new Query())->select('id')->from('death_reason_type2')->where(['key' => 'sub'])->scalar(),
+            $this->key2id('death_reason_type2', 'sub'),
             'subweapon2',
             [
                 'rocketbomb',
@@ -89,7 +89,7 @@ final class m170611_093418_e3_death_reasons2 extends Migration
     private function registerSpecials(): void
     {
         $this->register(
-            (int)(new Query())->select('id')->from('death_reason_type2')->where(['key' => 'special'])->scalar(),
+            $this->key2id('death_reason_type2', 'special'),
             'special2',
             ['amefurashi'],
             'special_id',
@@ -101,6 +101,9 @@ final class m170611_093418_e3_death_reasons2 extends Migration
         $this->unregister(['amefurashi']);
     }
 
+    /**
+     * @param list<string> $keys
+     */
     private function register(int $typeId, string $table, array $keys, string $idCol): void
     {
         $this->batchInsert(
@@ -128,6 +131,9 @@ final class m170611_093418_e3_death_reasons2 extends Migration
         );
     }
 
+    /**
+     * @param list<string> $key
+     */
     private function unregister(array $key): void
     {
         $this->delete('death_reason2', ['key' => $key]);

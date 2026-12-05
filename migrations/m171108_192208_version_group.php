@@ -43,6 +43,9 @@ final class m171108_192208_version_group extends Migration
         $this->dropColumn('splatoon_version2', 'group_id');
     }
 
+    /**
+     * @return array<string, list<string>>
+     */
     private function getData(): array
     {
         return [
@@ -68,6 +71,9 @@ final class m171108_192208_version_group extends Migration
         ];
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function getGroups(): array
     {
         return ArrayHelper::map(

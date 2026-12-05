@@ -63,6 +63,9 @@ final class m210124_210928_splatfest2_data extends Migration
         ];
     }
 
+    /**
+     * @return list<stdClass>
+     */
     private function createDataset(): array
     {
         $regions = ArrayHelper::map(
@@ -95,7 +98,10 @@ final class m210124_210928_splatfest2_data extends Migration
         return $results;
     }
 
-    private function readData()
+    /**
+     * @return Generator<int, object{rowid: string, region: string, start: DateTimeImmutable, end: DateTimeImmutable, alpha: string, bravo: string}&stdClass, mixed, void>
+     */
+    private function readData(): Generator
     {
         $locale = TypeHelper::string(setlocale(LC_CTYPE, '0'));
         setlocale(LC_CTYPE, ['en_US.utf8', 'ja_JP.utf8', 'C']);

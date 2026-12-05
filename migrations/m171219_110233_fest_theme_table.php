@@ -30,6 +30,9 @@ final class m171219_110233_fest_theme_table extends Migration
         $this->dropTable('splatfest2_theme');
     }
 
+    /**
+     * @return list<array{string}>
+     */
     private function createData(): array
     {
         return array_map( // [ [name], [name], [name] ... ] ( for batchInsert )
@@ -43,6 +46,9 @@ final class m171219_110233_fest_theme_table extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function queryData(string $field): array
     {
         $db = Yii::$app->db;
@@ -77,6 +83,9 @@ final class m171219_110233_fest_theme_table extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function mergeData(): array
     {
         $args = func_get_args();

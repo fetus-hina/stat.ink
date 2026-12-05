@@ -68,6 +68,9 @@ final class m220910_091032_update_weapon extends Migration
         return true;
     }
 
+    /**
+     * @return array<string, array{string, string}>
+     */
     public function getData(): array
     {
         return [

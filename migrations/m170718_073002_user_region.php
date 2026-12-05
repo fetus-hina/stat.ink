@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Query;
 
 final class m170718_073002_user_region extends Migration
 {
@@ -20,11 +19,7 @@ final class m170718_073002_user_region extends Migration
             'region_id',
             sprintf(
                 'INTEGER NOT NULL DEFAULT %d REFERENCES {{region}}([[id]])',
-                (new Query())
-                    ->select('id')
-                    ->from('region')
-                    ->where(['key' => 'jp'])
-                    ->scalar(),
+                $this->key2id('region', 'jp'),
             ),
         );
     }

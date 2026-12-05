@@ -32,6 +32,9 @@ final class m171219_131548_mode_rule_asari extends Migration
         $this->delete('mode_rule2', ['rule_id' => $rules['asari']]);
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function getModes(): array
     {
         return ArrayHelper::map(
@@ -41,6 +44,9 @@ final class m171219_131548_mode_rule_asari extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function getRules(): array
     {
         return ArrayHelper::map(

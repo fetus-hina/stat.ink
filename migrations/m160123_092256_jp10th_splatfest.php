@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Region;
 use app\models\Splatfest;
 use yii\db\Migration;
@@ -16,10 +17,10 @@ final class m160123_092256_jp10th_splatfest extends Migration
     #[Override]
     public function safeUp()
     {
-        $festId = Splatfest::findOne([
-            'region_id' => Region::findOne(['key' => 'jp'])->id,
+        $festId = TypeHelper::instanceOf(Splatfest::findOne([
+            'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id,
             'order' => 10,
-        ])->id;
+        ]), Splatfest::class)->id;
 
         $this->update('splatfest_team', ['color_hue' => 110], ['fest_id' => $festId, 'team_id' => 1]);
         $this->update('splatfest_team', ['color_hue' => 22], ['fest_id' => $festId, 'team_id' => 2]);
@@ -28,10 +29,10 @@ final class m160123_092256_jp10th_splatfest extends Migration
     #[Override]
     public function safeDown()
     {
-        $festId = Splatfest::findOne([
-            'region_id' => Region::findOne(['key' => 'jp'])->id,
+        $festId = TypeHelper::instanceOf(Splatfest::findOne([
+            'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id,
             'order' => 10,
-        ])->id;
+        ]), Splatfest::class)->id;
 
         $this->update('splatfest_team', ['color_hue' => null], ['fest_id' => $festId]);
     }

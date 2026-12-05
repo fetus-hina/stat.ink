@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Query;
 
 final class m170810_040928_ua_attr_groups extends Migration
 {
@@ -31,7 +30,7 @@ final class m170810_040928_ua_attr_groups extends Migration
     public function safeDown()
     {
         $this->delete('agent_group_map', [
-            'name' => [
+            'agent_name' => [
                 'IkaRec2',
                 'SquidTracks',
                 'SplatTrack',
@@ -42,14 +41,6 @@ final class m170810_040928_ua_attr_groups extends Migration
 
     private function getGroupId(string $name): int
     {
-        $ret = (new Query())
-            ->select('id')
-            ->from('agent_group')
-            ->where(['name' => $name])
-            ->scalar();
-        if (!$ret) {
-            throw new Exception('Invalid UA group name: ' . $name);
-        }
-        return (int)$ret;
+        return $this->key2id('agent_group', $name, 'name');
     }
 }

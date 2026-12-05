@@ -30,6 +30,9 @@ final class m190501_185534_srl_coat extends Migration
         }
     }
 
+    /**
+     * @return list<array{string, string, string, string, ?string, ?int}>
+     */
     public function getGears(): array
     {
         return [

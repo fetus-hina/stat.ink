@@ -50,6 +50,9 @@ final class m190718_222343_mystery_ids extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getData(): array
     {
         return [

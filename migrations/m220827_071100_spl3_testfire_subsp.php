@@ -51,6 +51,9 @@ final class m220827_071100_spl3_testfire_subsp extends Migration
         return true;
     }
 
+    /**
+     * @return array<string, array{string, string}>
+     */
     private function getWeaponData(): array
     {
         return [

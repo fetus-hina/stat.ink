@@ -28,6 +28,9 @@ final class m171104_130148_ability2_splatnet extends Migration
         $this->dropColumn('ability2', 'splatnet');
     }
 
+    /**
+     * @return array<string, Expression>
+     */
     public function createUpdate(): array
     {
         return [
@@ -47,6 +50,9 @@ final class m171104_130148_ability2_splatnet extends Migration
         ];
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getData(): array
     {
         return [

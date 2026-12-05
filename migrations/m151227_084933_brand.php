@@ -53,7 +53,7 @@ final class m151227_084933_brand extends Migration
         $this->dropTable('brand');
     }
 
-    public function getAbilities()
+    public function getAbilities(): stdClass
     {
         $ret = [];
         foreach (Ability::find()->all() as $a) {

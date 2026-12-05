@@ -151,6 +151,9 @@ final class m230703_002017_salmon3_user_stats_special extends Migration
         ];
     }
 
+    /**
+     * @return array<string, string>
+     */
     private static function stats(string $prefix, string $column): array
     {
         $pct = static fn (float $p): string => vsprintf('PERCENTILE_DISC(%.2f) WITHIN GROUP (ORDER BY %s)', [

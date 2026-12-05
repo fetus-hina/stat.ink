@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Subweapon;
 use app\models\Weapon;
 use yii\db\Migration;
@@ -55,7 +56,10 @@ final class m150928_122509_subweapon extends Migration
         $this->dropTable('subweapon');
     }
 
-    public function makeUpdate()
+    /**
+     * @return Generator<int, array{int, int|null}, mixed, void>
+     */
+    public function makeUpdate(): Generator
     {
         $currentSubweaponId = null;
         $fh = fopen(__FILE__, 'rt') ?: throw new RuntimeException('Could not open ' . __FILE__);
@@ -64,10 +68,10 @@ final class m150928_122509_subweapon extends Migration
             $line = rtrim((string)fgets($fh));
             if ($line != '') {
                 if (substr($line, 0, 1) !== ' ') {
-                    $currentSubweaponId = Subweapon::findOne(['key' => $line])->id;
+                    $currentSubweaponId = TypeHelper::instanceOf(Subweapon::findOne(['key' => $line]), Subweapon::class)->id;
                 } else {
                     $line = trim($line);
-                    $weaponId = Weapon::findOne(['key' => $line])->id;
+                    $weaponId = TypeHelper::instanceOf(Weapon::findOne(['key' => $line]), Weapon::class)->id;
                     yield [$weaponId, $currentSubweaponId];
                 }
             }

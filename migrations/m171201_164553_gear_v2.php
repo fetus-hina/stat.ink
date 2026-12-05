@@ -54,6 +54,9 @@ final class m171201_164553_gear_v2 extends Migration
         ]);
     }
 
+    /**
+     * @return list<array{key: string, type: string, brand: string, name: string, ability: string}>|null
+     */
     public function getData(): ?array
     {
         $result = [];
@@ -71,6 +74,9 @@ final class m171201_164553_gear_v2 extends Migration
         return $result;
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getTypes(): array
     {
         return ArrayHelper::map(
@@ -80,6 +86,9 @@ final class m171201_164553_gear_v2 extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getBrands(): array
     {
         return ArrayHelper::map(
@@ -89,6 +98,9 @@ final class m171201_164553_gear_v2 extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getAbilities(): array
     {
         return ArrayHelper::map(

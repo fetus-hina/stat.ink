@@ -40,7 +40,10 @@ final class m160724_123800_lang_charset_data extends Migration
         $this->delete('language_charset');
     }
 
-    private function getLanguages()
+    /**
+     * @return array<string, int>
+     */
+    private function getLanguages(): array
     {
         $ret = [];
         foreach (Language::find()->asArray()->all() as $row) {
@@ -49,7 +52,10 @@ final class m160724_123800_lang_charset_data extends Migration
         return $ret;
     }
 
-    private function getCharsets()
+    /**
+     * @return array<string, int>
+     */
+    private function getCharsets(): array
     {
         $ret = [];
         foreach (Charset::find()->asArray()->all() as $row) {

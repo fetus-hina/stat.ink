@@ -47,6 +47,9 @@ final class m171208_163630_gear2 extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getUpdateData(): array
     {
         return [

@@ -67,6 +67,9 @@ final class m221207_152341_season3 extends Migration
         return true;
     }
 
+    /**
+     * @return list<array{string, string, string, string}>
+     */
     private function getData(): array
     {
         return [

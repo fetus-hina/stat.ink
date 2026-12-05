@@ -58,6 +58,9 @@ final class m191115_113155_queue_priority extends Migration
         return $q->scalar() > 0;
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function getPriorities(): array
     {
         $defautPriority = 1024;

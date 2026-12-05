@@ -63,6 +63,9 @@ final class m221103_031333_ability3 extends Migration
         return true;
     }
 
+    /**
+     * @return list<array{key: string, name: string, rank: int, primary_only: bool}>
+     */
     private function getData(): array
     {
         $abilities1 = [
@@ -105,6 +108,7 @@ final class m221103_031333_ability3 extends Migration
 
     /**
      * @param string[] $names
+     * @return list<array{key: string, name: string, rank: int, primary_only: bool}>
      */
     private function abilityNamesToData(array $names, int $baseRank, bool $primaryOnly): array
     {
@@ -119,6 +123,9 @@ final class m221103_031333_ability3 extends Migration
         );
     }
 
+    /**
+     * @return array{key: string, name: string, rank: int, primary_only: bool}
+     */
     private function abilityNameToData(string $name, int $rank, bool $primaryOnly): array
     {
         $name = trim($name);

@@ -35,7 +35,10 @@ final class m181102_110631_update_salmon_fail_reason extends Migration
         }
     }
 
-    public function getMap()
+    /**
+     * @return array<string, string>
+     */
+    public function getMap(): array
     {
         return [
             // old => new

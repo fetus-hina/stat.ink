@@ -33,6 +33,9 @@ final class m181006_113209_salmon_weapons extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getData(): array
     {
         return [

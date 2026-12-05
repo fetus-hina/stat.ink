@@ -35,6 +35,9 @@ final class m190527_121013_fix_promodeler extends Migration
         );
     }
 
+    /**
+     * @return array<mixed>
+     */
     public static function getWeapons(): array
     {
         return ArrayHelper::map(

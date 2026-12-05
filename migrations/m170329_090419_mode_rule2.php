@@ -35,6 +35,9 @@ final class m170329_090419_mode_rule2 extends Migration
         $this->dropTable('mode_rule2');
     }
 
+    /**
+     * @return array<string, int>
+     */
     protected function getModes(): array
     {
         return ArrayHelper::map(
@@ -44,6 +47,9 @@ final class m170329_090419_mode_rule2 extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     protected function getRules(): array
     {
         return ArrayHelper::map(

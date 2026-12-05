@@ -30,6 +30,9 @@ final class m180713_193549_off_the_hook_gear extends Migration
         }
     }
 
+    /**
+     * @return list<array{string, string, string, string, ?string, ?int}>
+     */
     public function getGears(): array
     {
         return [

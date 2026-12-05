@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Region;
 use app\models\Splatfest;
 use yii\db\Migration;
@@ -17,19 +18,22 @@ final class m160616_120644_jp15th_splatfest extends Migration
     public function safeUp()
     {
         $this->insert('splatfest', [
-            'region_id' => Region::findOne(['key' => 'jp'])->id,
+            'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id,
             'name' => 'きのこの山 vs たけのこの里',
             'start_at' => '2016-06-18 09:00:00+09',
             'end_at' => '2016-06-19 09:00:00+09',
             'order' => 15,
         ]);
-        $festId = Splatfest::find()
-            ->joinWith('region', false)
-            ->andWhere([
-                '{{region}}.[[key]]' => 'jp',
-                '{{splatfest}}.[[order]]' => 15,
-            ])
-            ->one()->id;
+        $festId = TypeHelper::instanceOf(
+            Splatfest::find()
+                ->joinWith('region', false)
+                ->andWhere([
+                    '{{region}}.[[key]]' => 'jp',
+                    '{{splatfest}}.[[order]]' => 15,
+                ])
+                ->one(),
+            Splatfest::class,
+        )->id;
 
         $this->batchInsert('splatfest_team', ['fest_id', 'team_id', 'name'], [
             [ $festId, 1, 'きのこの山' ],

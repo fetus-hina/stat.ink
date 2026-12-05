@@ -12,6 +12,11 @@ use app\components\db\Weapon3Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
+/**
+ * @phpstan-import-type type3_string from Weapon3Migration
+ * @phpstan-import-type sub3_string from Weapon3Migration
+ * @phpstan-import-type sp3_string from Weapon3Migration
+ */
 final class m250611_041739_s3_v10_weapons extends Migration
 {
     use Weapon3Migration;
@@ -89,6 +94,17 @@ final class m250611_041739_s3_v10_weapons extends Migration
         ];
     }
 
+    /**
+     * @return list<array{
+     *   type3_string,
+     *   non-empty-string,
+     *   non-empty-string,
+     *   int,
+     *   non-empty-string,
+     *   sub3_string,
+     *   sp3_string,
+     * }>
+     */
     private function getData(): array
     {
         return [

@@ -66,6 +66,9 @@ final class m181119_120843_timezone extends Migration
         ]);
     }
 
+    /**
+     * @return array<string, array{string, string}>
+     */
     public function namesTable(): array
     {
         return [

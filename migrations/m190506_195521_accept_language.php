@@ -50,6 +50,9 @@ final class m190506_195521_accept_language extends Migration
         $this->dropTable('accept_language');
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getLanguages(): array
     {
         return ArrayHelper::map(

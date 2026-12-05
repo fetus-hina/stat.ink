@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Ability;
 use app\models\Brand;
 use app\models\GearType;
@@ -17,21 +18,21 @@ final class m160604_103816_corocoro_gear extends Migration
     #[Override]
     public function safeUp()
     {
-        $zekko = Brand::findOne(['key' => 'zekko'])->id;
+        $zekko = TypeHelper::instanceOf(Brand::findOne(['key' => 'zekko']), Brand::class)->id;
         $this->batchInsert('gear', ['key', 'type_id', 'brand_id', 'name', 'ability_id'], [
             [
                 'corocoro_cap',
-                GearType::findOne(['key' => 'headgear'])->id,
+                TypeHelper::instanceOf(GearType::findOne(['key' => 'headgear']), GearType::class)->id,
                 $zekko,
                 'CoroCoro Cap',
-                Ability::findOne(['key' => 'damage_up'])->id,
+                TypeHelper::instanceOf(Ability::findOne(['key' => 'damage_up']), Ability::class)->id,
             ],
             [
                 'corocoro_parka',
-                GearType::findOne(['key' => 'clothing'])->id,
+                TypeHelper::instanceOf(GearType::findOne(['key' => 'clothing']), GearType::class)->id,
                 $zekko,
                 'CoroCoro Parka',
-                Ability::findOne(['key' => 'cold_blooded'])->id,
+                TypeHelper::instanceOf(Ability::findOne(['key' => 'cold_blooded']), Ability::class)->id,
             ],
         ]);
     }

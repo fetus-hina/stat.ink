@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\DeathReasonType;
 use app\models\Special;
 use app\models\Subweapon;
@@ -26,23 +27,23 @@ final class m160408_112546_weapon extends Migration
             [
                 [
                     new Expression("nextval('weapon_id_seq'::regclass)"),
-                    WeaponType::findOne(['key' => 'roller'])->id,
+                    TypeHelper::instanceOf(WeaponType::findOne(['key' => 'roller']), WeaponType::class)->id,
                     'pablo_permanent',
                     'Permanent Inkbrush',
-                    Subweapon::findOne(['key' => 'splashbomb'])->id,
-                    Special::findOne(['key' => 'daioika'])->id,
+                    TypeHelper::instanceOf(Subweapon::findOne(['key' => 'splashbomb']), Subweapon::class)->id,
+                    TypeHelper::instanceOf(Special::findOne(['key' => 'daioika']), Special::class)->id,
                     new Expression("currval('weapon_id_seq'::regclass)"),
-                    Weapon::findOne(['key' => 'pablo'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'pablo']), Weapon::class)->id,
                 ],
             ],
         );
 
-        $type = DeathReasonType::findOne(['key' => 'main'])->id;
+        $type = TypeHelper::instanceOf(DeathReasonType::findOne(['key' => 'main']), DeathReasonType::class)->id;
         $this->batchInsert(
             'death_reason',
             ['type_id', 'key', 'name', 'weapon_id'],
             [
-                [ $type, 'pablo_permanent', 'Permanent Inkbrush', Weapon::findOne(['key' => 'pablo_permanent'])->id ],
+                [ $type, 'pablo_permanent', 'Permanent Inkbrush', TypeHelper::instanceOf(Weapon::findOne(['key' => 'pablo_permanent']), Weapon::class)->id ],
             ],
         );
     }

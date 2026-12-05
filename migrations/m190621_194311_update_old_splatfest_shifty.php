@@ -25,9 +25,9 @@ final class m190621_194311_update_old_splatfest_shifty extends Migration
             $db->quoteColumnName('period'),
             implode(') AND (', [
                 sprintf('%s IS NOT NULL', $db->quoteColumnName('period')),
-                vsprintf('%s = %s', [
+                vsprintf('%s = %d', [
                     $db->quoteColumnName('map_id'),
-                    $db->quoteValue($stages['mystery']),
+                    $stages['mystery'],
                 ]),
             ]),
         ]));
@@ -57,6 +57,9 @@ final class m190621_194311_update_old_splatfest_shifty extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getStages(): array
     {
         $query = (new Query())
@@ -67,6 +70,9 @@ final class m190621_194311_update_old_splatfest_shifty extends Migration
         return ArrayHelper::map($query->all(), 'key', 'id');
     }
 
+    /**
+     * @return array<string, list<array{int, int}>>
+     */
     public function getLayouts(): array
     {
         $result = [];
@@ -99,7 +105,10 @@ final class m190621_194311_update_old_splatfest_shifty extends Migration
         return $result;
     }
 
-    private function loadLayoutData() //: generator
+    /**
+     * @return Generator<int, array{DateTimeImmutable, DateTimeImmutable, string}, mixed, void>
+     */
+    private function loadLayoutData(): Generator
     {
         if (!$fh = @fopen(__FILE__, 'rt')) {
             throw new Exception('Could not open the file');

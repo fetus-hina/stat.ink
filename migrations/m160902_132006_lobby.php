@@ -27,7 +27,10 @@ final class m160902_132006_lobby extends Migration
         }
     }
 
-    private function getData()
+    /**
+     * @return array<string, array{string, string}>
+     */
+    private function getData(): array
     {
         return [
             'standard' => [

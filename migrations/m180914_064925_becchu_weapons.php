@@ -30,6 +30,9 @@ final class m180914_064925_becchu_weapons extends Migration
         }
     }
 
+    /**
+     * @return list<array{string, string, string, string, string, ?string, ?string, ?int}>
+     */
     public function getWeapons(): array
     {
         return [

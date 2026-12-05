@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Region;
 use yii\db\Migration;
 
@@ -24,7 +25,7 @@ final class m151219_093250_splatfest extends Migration
         ]);
         $this->addForeignKey('fk_splatfest_1', 'splatfest', 'region_id', 'region', 'id');
 
-        $jp = Region::findOne(['key' => 'jp'])->id;
+        $jp = TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id;
         $this->batchInsert('splatfest', ['region_id', 'name', 'start_at', 'end_at'], [
             [ $jp, 'ごはん vs パン', '2015-06-13 18:00:00+09', '2015-06-14 18:00:00+09' ],
             [ $jp, '赤いきつね vs 緑のたぬき', '2015-07-03 15:00:00+09', '2015-07-04 15:00:00+09' ],

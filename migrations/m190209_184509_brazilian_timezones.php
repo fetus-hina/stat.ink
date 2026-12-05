@@ -61,6 +61,9 @@ final class m190209_184509_brazilian_timezones extends Migration
         $this->delete('country', ['id' => $countryId]);
     }
 
+    /**
+     * @param array<string, string> $where
+     */
     private function queryId(string $table, array $where): int
     {
         $query = (new Query())

@@ -30,6 +30,9 @@ final class m190401_012905_spring_fest extends Migration
         }
     }
 
+    /**
+     * @return list<array{string, string, string, string, ?string, ?int}>
+     */
     public function getGears(): array
     {
         return array_merge(
@@ -38,6 +41,9 @@ final class m190401_012905_spring_fest extends Migration
         );
     }
 
+    /**
+     * @return list<array{string, string, string, string, null, null}>
+     */
     private function getHeadgears(): array
     {
         return array_map(
@@ -58,6 +64,9 @@ final class m190401_012905_spring_fest extends Migration
         );
     }
 
+    /**
+     * @return list<array{string, string, string, string, null, null}>
+     */
     private function getShoes(): array
     {
         return array_map(

@@ -30,7 +30,10 @@ final class m171029_122851_map2_area extends Migration
         );
     }
 
-    public function getList()
+    /**
+     * @return array<string, int>
+     */
+    public function getList(): array
     {
         return [
             'mozuku' => 2315,

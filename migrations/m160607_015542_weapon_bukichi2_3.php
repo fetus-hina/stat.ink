@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\DeathReasonType;
 use app\models\Special;
 use app\models\Subweapon;
@@ -26,28 +27,28 @@ final class m160607_015542_weapon_bukichi2_3 extends Migration
             [
                 [
                     new Expression("nextval('weapon_id_seq'::regclass)"),
-                    WeaponType::findOne(['key' => 'shooter'])->id,
+                    TypeHelper::instanceOf(WeaponType::findOne(['key' => 'shooter']), WeaponType::class)->id,
                     'promodeler_pg',
                     'Aerospray PG',
-                    Subweapon::findOne(['key' => 'quickbomb'])->id,
-                    Special::findOne(['key' => 'daioika'])->id,
+                    TypeHelper::instanceOf(Subweapon::findOne(['key' => 'quickbomb']), Subweapon::class)->id,
+                    TypeHelper::instanceOf(Special::findOne(['key' => 'daioika']), Special::class)->id,
                     new Expression("currval('weapon_id_seq'::regclass)"),
-                    Weapon::findOne(['key' => 'promodeler_mg'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'promodeler_mg']), Weapon::class)->id,
                 ],
                 [
                     new Expression("nextval('weapon_id_seq'::regclass)"),
-                    WeaponType::findOne(['key' => 'splatling'])->id,
+                    TypeHelper::instanceOf(WeaponType::findOne(['key' => 'splatling']), WeaponType::class)->id,
                     'barrelspinner_remix',
                     'Heavy Splatling Remix',
-                    Subweapon::findOne(['key' => 'splashbomb'])->id,
-                    Special::findOne(['key' => 'supershot'])->id,
+                    TypeHelper::instanceOf(Subweapon::findOne(['key' => 'splashbomb']), Subweapon::class)->id,
+                    TypeHelper::instanceOf(Special::findOne(['key' => 'supershot']), Special::class)->id,
                     new Expression("currval('weapon_id_seq'::regclass)"),
-                    Weapon::findOne(['key' => 'barrelspinner'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'barrelspinner']), Weapon::class)->id,
                 ],
             ],
         );
 
-        $type = DeathReasonType::findOne(['key' => 'main'])->id;
+        $type = TypeHelper::instanceOf(DeathReasonType::findOne(['key' => 'main']), DeathReasonType::class)->id;
         $this->batchInsert(
             'death_reason',
             ['type_id', 'key', 'name', 'weapon_id'],
@@ -56,13 +57,13 @@ final class m160607_015542_weapon_bukichi2_3 extends Migration
                     $type,
                     'promodeler_pg',
                     'Aerospray PG',
-                    Weapon::findOne(['key' => 'promodeler_mg'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'promodeler_mg']), Weapon::class)->id,
                 ],
                 [
                     $type,
                     'barrelspinner_remix',
                     'Heavy Splatling Remix',
-                    Weapon::findOne(['key' => 'barrelspinner'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'barrelspinner']), Weapon::class)->id,
                 ],
             ],
         );

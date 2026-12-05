@@ -30,6 +30,9 @@ final class m180722_161858_corocoro_gears extends Migration
         }
     }
 
+    /**
+     * @return list<array{string, string, string, string, ?string, ?int}>
+     */
     public function getGears(): array
     {
         return [
