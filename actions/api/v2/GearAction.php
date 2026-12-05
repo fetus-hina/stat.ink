@@ -62,14 +62,12 @@ final class GearAction extends BaseAction
             ]);
         $form->filterQuery($query);
 
-        switch (TypeHelper::stringOrNull(Yii::$app->request->get('format')) ?? '') {
-            case 'csv':
-                $response->format = 'csv';
-                return $this->formatCsv($query);
-
-            default:
-                return $this->formatJson($query);
+        if (TypeHelper::stringOrNull(Yii::$app->request->get('format')) === 'csv') {
+            $response->format = 'csv';
+            return $this->formatCsv($query);
         }
+
+        return $this->formatJson($query);
     }
 
     /**

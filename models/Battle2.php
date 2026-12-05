@@ -1374,58 +1374,34 @@ final class Battle2 extends ActiveRecord
             $this->rule->key ?? '?',
         ]);
 
-        switch ($key) {
-            case 'standard-regular-nawabari':
-                return Yii::t('app-rule2', 'Turf War - Regular Battle');
-            case 'standard-gachi-area':
-                return Yii::t('app-rule2', 'Splat Zones - Ranked Battle');
-            case 'standard-gachi-yagura':
-                return Yii::t('app-rule2', 'Tower Control - Ranked Battle');
-            case 'standard-gachi-hoko':
-                return Yii::t('app-rule2', 'Rainmaker - Ranked Battle');
-            case 'standard-gachi-asari':
-                return Yii::t('app-rule2', 'Clam Blitz - Ranked Battle');
-            case 'squad_2-gachi-area':
-                return Yii::t('app-rule2', 'Splat Zones - League Battle (Twin)');
-            case 'squad_2-gachi-yagura':
-                return Yii::t('app-rule2', 'Tower Control - League Battle (Twin)');
-            case 'squad_2-gachi-hoko':
-                return Yii::t('app-rule2', 'Rainmaker - League Battle (Twin)');
-            case 'squad_2-gachi-asari':
-                return Yii::t('app-rule2', 'Clam Blitz - League Battle (Twin)');
-            case 'squad_4-gachi-area':
-                return Yii::t('app-rule2', 'Splat Zones - League Battle (Quad)');
-            case 'squad_4-gachi-yagura':
-                return Yii::t('app-rule2', 'Tower Control - League Battle (Quad)');
-            case 'squad_4-gachi-hoko':
-                return Yii::t('app-rule2', 'Rainmaker - League Battle (Quad)');
-            case 'squad_4-gachi-asari':
-                return Yii::t('app-rule2', 'Clam Blitz - League Battle (Quad)');
-            case 'standard-fest-nawabari':
-                if ($this->version) {
-                    if (version_compare($this->version->tag, '4.0.0', '<')) {
-                        return Yii::t('app-rule2', 'Turf War - Splatfest (Solo)');
-                    } else {
-                        return Yii::t('app-rule2', 'Turf War - Splatfest (Pro)');
-                    }
-                }
-                return Yii::t('app-rule2', 'Turf War - Splatfest (Pro/Solo)');
-            case 'fest_normal-fest-nawabari':
-                return Yii::t('app-rule2', 'Turf War - Splatfest (Normal)');
-            case 'squad_4-fest-nawabari':
-                return Yii::t('app-rule2', 'Turf War - Splatfest (Team)');
-            case 'private-private-nawabari':
-                return Yii::t('app-rule2', 'Turf War - Private Battle');
-            case 'private-private-area':
-                return Yii::t('app-rule2', 'Splat Zones - Private Battle');
-            case 'private-private-yagura':
-                return Yii::t('app-rule2', 'Tower Control - Private Battle');
-            case 'private-private-hoko':
-                return Yii::t('app-rule2', 'Rainmaker - Private Battle');
-            case 'private-private-asari':
-                return Yii::t('app-rule2', 'Clam Blitz - Private Battle');
-        }
-        return null;
+        return match ($key) {
+            'standard-regular-nawabari' => Yii::t('app-rule2', 'Turf War - Regular Battle'),
+            'standard-gachi-area' => Yii::t('app-rule2', 'Splat Zones - Ranked Battle'),
+            'standard-gachi-yagura' => Yii::t('app-rule2', 'Tower Control - Ranked Battle'),
+            'standard-gachi-hoko' => Yii::t('app-rule2', 'Rainmaker - Ranked Battle'),
+            'standard-gachi-asari' => Yii::t('app-rule2', 'Clam Blitz - Ranked Battle'),
+            'squad_2-gachi-area' => Yii::t('app-rule2', 'Splat Zones - League Battle (Twin)'),
+            'squad_2-gachi-yagura' => Yii::t('app-rule2', 'Tower Control - League Battle (Twin)'),
+            'squad_2-gachi-hoko' => Yii::t('app-rule2', 'Rainmaker - League Battle (Twin)'),
+            'squad_2-gachi-asari' => Yii::t('app-rule2', 'Clam Blitz - League Battle (Twin)'),
+            'squad_4-gachi-area' => Yii::t('app-rule2', 'Splat Zones - League Battle (Quad)'),
+            'squad_4-gachi-yagura' => Yii::t('app-rule2', 'Tower Control - League Battle (Quad)'),
+            'squad_4-gachi-hoko' => Yii::t('app-rule2', 'Rainmaker - League Battle (Quad)'),
+            'squad_4-gachi-asari' => Yii::t('app-rule2', 'Clam Blitz - League Battle (Quad)'),
+            'standard-fest-nawabari' => match (true) {
+                $this->version === null => Yii::t('app-rule2', 'Turf War - Splatfest (Pro/Solo)'),
+                version_compare($this->version->tag, '4.0.0', '<') => Yii::t('app-rule2', 'Turf War - Splatfest (Solo)'),
+                default => Yii::t('app-rule2', 'Turf War - Splatfest (Pro)'),
+            },
+            'fest_normal-fest-nawabari' => Yii::t('app-rule2', 'Turf War - Splatfest (Normal)'),
+            'squad_4-fest-nawabari' => Yii::t('app-rule2', 'Turf War - Splatfest (Team)'),
+            'private-private-nawabari' => Yii::t('app-rule2', 'Turf War - Private Battle'),
+            'private-private-area' => Yii::t('app-rule2', 'Splat Zones - Private Battle'),
+            'private-private-yagura' => Yii::t('app-rule2', 'Tower Control - Private Battle'),
+            'private-private-hoko' => Yii::t('app-rule2', 'Rainmaker - Private Battle'),
+            'private-private-asari' => Yii::t('app-rule2', 'Clam Blitz - Private Battle'),
+            default => null,
+        };
     }
 
     public function getHasDisconnectedPlayer(): bool

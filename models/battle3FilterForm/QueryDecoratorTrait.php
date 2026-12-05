@@ -232,16 +232,10 @@ trait QueryDecoratorTrait
             return;
         }
 
-        switch ($key) {
-            case 'yes':
-            case 'no':
-                $query->andWhere(['{{%battle3}}.[[is_knockout]]' => $key === 'yes']);
-                return;
-
-            default:
-                $query->andWhere('1 <> 1');
-                return;
-        }
+        $query->andWhere(match ($key) {
+            'yes', 'no' => ['{{%battle3}}.[[is_knockout]]' => $key === 'yes'],
+            default => '1 <> 1',
+        });
     }
 
     private function decorateTermFilter(ActiveQuery $query, ?string $key): void

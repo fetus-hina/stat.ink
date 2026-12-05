@@ -34,6 +34,7 @@ use function date;
 use function implode;
 use function range;
 use function sprintf;
+use function str_starts_with;
 use function strnatcasecmp;
 use function strtotime;
 use function substr;
@@ -291,15 +292,13 @@ final class WeaponsUseAction extends Action
             if ($key == '') {
                 return '';
             }
-            switch (substr($key, 0, 1)) {
-                case '@':
-                    $mode = GameMode::findOne(['key' => substr($key, 1)]);
-                    return Yii::t('app-rule', $mode->name ?? $key);
-
-                default:
-                    $rule = Rule::findOne(['key' => $key]);
-                    return Yii::t('app-rule', $rule->name ?? $key);
+            if (str_starts_with($key, '@')) {
+                $mode = GameMode::findOne(['key' => substr($key, 1)]);
+                return Yii::t('app-rule', $mode->name ?? $key);
             }
+
+            $rule = Rule::findOne(['key' => $key]);
+            return Yii::t('app-rule', $rule->name ?? $key);
         })($rule);
 
         if ($ruleName != '') {
