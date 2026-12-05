@@ -168,10 +168,7 @@ final class BattleQuery extends ActiveQuery
         return $this;
     }
 
-    /**
-     * @param string|bool|null $result
-     */
-    public function filterByResult($result): self
+    public function filterByResult(string|bool|null $result): self
     {
         if ($result === 'win' || $result === true) {
             $this->andWhere(['{{battle}}.[[is_win]]' => true]);

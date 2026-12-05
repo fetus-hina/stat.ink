@@ -155,10 +155,7 @@ final class CombinedBattles
         };
     }
 
-    /**
-     * @param int|string|null $value
-     */
-    private static function prepareTimestamp($value): ?int
+    private static function prepareTimestamp(int|string|null $value): ?int
     {
         $intVal = filter_var($value, FILTER_VALIDATE_INT);
         if (is_int($intVal)) {

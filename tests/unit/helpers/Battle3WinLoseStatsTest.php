@@ -123,6 +123,8 @@ final class Battle3WinLoseStatsTest extends Unit
     }
 
     /**
+     * @param array{int, int} $a
+     * @param array{int, int} $b
      * @dataProvider provideCompareByWinRate
      */
     public function testCompareByWinRate(int $expected, array $a, array $b): void

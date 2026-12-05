@@ -18,10 +18,7 @@ use yii\db\ActiveQuery;
  */
 final class StatWeaponVsWeaponQuery extends ActiveQuery
 {
-    /**
-     * @param Weapon|int|string $weapon
-     */
-    public function weapon($weapon): self
+    public function weapon(Weapon|int|string $weapon): self
     {
         return $this->weaponImpl(
             $weapon instanceof Weapon ? $weapon->id : (int)$weapon,

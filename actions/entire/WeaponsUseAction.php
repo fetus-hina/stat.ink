@@ -259,11 +259,7 @@ final class WeaponsUseAction extends Action
         ], $query->all()));
     }
 
-    /**
-     * @param string|null $weapon
-     * @param string|null $rule
-     */
-    protected function makeLegend($weapon, $rule): string
+    protected function makeLegend(?string $weapon, ?string $rule): string
     {
         $weaponName = (static function ($key): string {
             switch (substr($key ?? '', 0, 1)) {

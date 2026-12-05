@@ -28,10 +28,7 @@ final class TurfwarWinBonusQuery extends ActiveQuery
         return $this->at(new Now());
     }
 
-    /**
-     * @param Expression|int|string $time
-     */
-    public function at($time): self
+    public function at(Expression|int|string $time): self
     {
         return $this
             ->orderBy('[[start_at]] DESC')

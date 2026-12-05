@@ -84,19 +84,17 @@ trait Util
     }
 
     /**
-     * @param string|Closure $category
      * @param array<mixed> $items
-     * @param string|Closure|null $keyColumn
      * @param string|string[]|null $splatnetKeys
      */
     public static function oapiKeyValueTable(
         string $valueLabel,
-        /* string|Closure */ $category,
+        string|Closure $category,
         array $items,
-        /* ?string|Closure */ $keyColumn = 'key',
+        string|Closure|null $keyColumn = 'key',
         ?string $valueColumn = 'name',
         ?string $keyLabelHtml = null,
-        /* null|string|array */ $splatnetKeys = null,
+        string|array|null $splatnetKeys = null,
     ): ?string {
         if (!$items) {
             return null;

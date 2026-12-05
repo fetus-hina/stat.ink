@@ -28,10 +28,9 @@ use function trim;
 trait PermalinkTrait
 {
     /**
-     * @param string|false $formName
      * @return array<string, string>
      */
-    public function toPermLink($formName = false): array
+    public function toPermLink(string|false $formName = false): array
     {
         $formName = trim(is_string($formName) ? $formName : $this->formName());
 

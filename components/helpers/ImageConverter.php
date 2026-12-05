@@ -53,11 +53,10 @@ final class ImageConverter
     public const int JPEG_QUALITY = 85;
 
     /**
-     * @param string|false $binary
      * @param array<int>|false $blackoutPosList
      */
     public static function convert(
-        $binary,
+        string|false $binary,
         string $outPathJpeg,
         array|false $blackoutPosList = false,
         ?string $outPathArchivePng = null,

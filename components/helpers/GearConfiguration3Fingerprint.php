@@ -23,21 +23,19 @@ final class GearConfiguration3Fingerprint
     private const string NS_UUID = '7b4f7ada-5b54-11ed-b954-7085c2ac6926';
 
     /**
-     * @param null $gear
      * @param array<Ability3|null> $secondaries
      */
-    public static function calc($gear, ?Ability3 $primary, array $secondaries): string
+    public static function calc(null $gear, ?Ability3 $primary, array $secondaries): string
     {
         $data = self::makeData(null, $primary, $secondaries);
         return (string)Uuid::v5(self::NS_UUID, Json::encode($data, 320));
     }
 
     /**
-     * @param null $gear
      * @param array<Ability3|null> $secondaries
      * @return array{gear: null, primary: string|null, secondary: list<string|null>}
      */
-    private static function makeData($gear, ?Ability3 $primary, array $secondaries): array
+    private static function makeData(null $gear, ?Ability3 $primary, array $secondaries): array
     {
         $secondaries = array_values($secondaries);
         if (count($secondaries) > 3) {

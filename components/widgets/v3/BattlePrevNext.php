@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
-use LogicException;
 use Override;
 use Yii;
 use app\components\widgets\Icon;
@@ -102,61 +101,36 @@ final class BattlePrevNext extends Widget
         );
     }
 
-    /**
-     * @param Battle3|Salmon3 $model
-     */
-    private function generateNextLabel($model): string
+    private function generateNextLabel(Battle3|Salmon3 $model): string
     {
-        switch ($model::class) {
-            case Battle3::class:
-                return Html::encode(Yii::t('app-battle', 'Next Battle'));
+        return match ($model::class) {
+            Battle3::class => Html::encode(Yii::t('app-battle', 'Next Battle')),
+            Salmon3::class => Html::encode(Yii::t('app-salmon2', 'Next Job')),
+        };
+    }
 
-            case Salmon3::class:
-                return Html::encode(Yii::t('app-salmon2', 'Next Job'));
-
-            default:
-                throw new LogicException();
-        }
+    private function generatePrevLabel(Battle3|Salmon3 $model): string
+    {
+        return match ($model::class) {
+            Battle3::class => Html::encode(Yii::t('app-battle', 'Prev. Battle')),
+            Salmon3::class => Html::encode(Yii::t('app-salmon2', 'Prev. Job')),
+        };
     }
 
     /**
-     * @param Battle3|Salmon3 $model
-     */
-    private function generatePrevLabel($model): string
-    {
-        switch ($model::class) {
-            case Battle3::class:
-                return Html::encode(Yii::t('app-battle', 'Prev. Battle'));
-
-            case Salmon3::class:
-                return Html::encode(Yii::t('app-salmon2', 'Prev. Job'));
-
-            default:
-                throw new LogicException();
-        }
-    }
-
-    /**
-     * @param Battle3|Salmon3 $model
      * @return array<int|string, string>
      */
-    private function generateUrl($model, User $user): array
+    private function generateUrl(Battle3|Salmon3 $model, User $user): array
     {
-        switch ($model::class) {
-            case Battle3::class:
-                return ['/show-v3/battle',
-                    'screen_name' => $user->screen_name,
-                    'battle' => $model->uuid,
-                ];
-
-            case Salmon3::class:
-                return ['/salmon-v3/view',
-                    'screen_name' => $user->screen_name,
-                    'battle' => $model->uuid,
-                ];
-
-            default:
-                throw new LogicException();
-        }
+        return match ($model::class) {
+            Battle3::class => ['/show-v3/battle',
+                'screen_name' => $user->screen_name,
+                'battle' => $model->uuid,
+            ],
+            Salmon3::class => ['/salmon-v3/view',
+                'screen_name' => $user->screen_name,
+                'battle' => $model->uuid,
+            ],
+        };
     }
 }

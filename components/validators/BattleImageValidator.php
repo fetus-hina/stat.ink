@@ -64,10 +64,7 @@ final class BattleImageValidator extends Validator
         return [TypeHelper::string($this->message), []];
     }
 
-    /**
-     * @param mixed $value
-     */
-    private function validateValueImpl($value): bool
+    private function validateValueImpl(mixed $value): bool
     {
         if ($value === null || $value === '') {
             return true;
