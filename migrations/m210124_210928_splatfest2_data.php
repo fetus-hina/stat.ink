@@ -32,7 +32,7 @@ final class m210124_210928_splatfest2_data extends Migration
                     $row['end']->add($anHour)->format(DateTime::ATOM),
                 ]),
             ]);
-            $id = (int)$this->db->lastInsertID;
+            $id = (int)$this->db->getLastInsertID();
             $this->batchInsert('splatfest2_region', ['fest_id', 'region_id'], array_map(
                 static fn (int $regionID): array => [$id, $regionID],
                 $row['regions'],
