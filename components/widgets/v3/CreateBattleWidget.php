@@ -14,6 +14,7 @@ use Yii;
 use app\assets\CreateBattle3Asset;
 use app\components\widgets\Dialog;
 use app\components\widgets\Icon;
+use app\enums\DialogSize;
 use app\models\Lobby3;
 use app\models\Map3;
 use app\models\Rule3;
@@ -44,7 +45,7 @@ final class CreateBattleWidget extends Dialog
         $this->title = Yii::t('app', 'Register a Battle Manually (Splatoon 3)');
         $this->hasClose = true;
         $this->footer = false;
-        $this->size = self::SIZE_MEDIUM;
+        $this->size = DialogSize::Medium;
         $this->body = $this->createBody();
     }
 

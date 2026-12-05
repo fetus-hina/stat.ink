@@ -13,6 +13,7 @@ use Override;
 use Stringable;
 use Yii;
 use app\assets\FlexboxAsset;
+use app\enums\DialogSize;
 use yii\base\Widget;
 use yii\bootstrap\BootstrapAsset;
 use yii\bootstrap\BootstrapPluginAsset;
@@ -26,9 +27,6 @@ class Dialog extends Widget implements Stringable
 {
     public const string FOOTER_OK = '{ok}';
     public const string FOOTER_CLOSE = '{close}';
-    public const string SIZE_SMALL = 'modal-sm';
-    public const string SIZE_MEDIUM = '';
-    public const string SIZE_LARGE = 'modal-lg';
 
     public ?string $title = null;
     public bool $hasClose = true;
@@ -36,7 +34,7 @@ class Dialog extends Widget implements Stringable
     public string|false|null $footer = null;
     public bool $fade = true;
     public bool $verticalCenter = false;
-    public string $size = self::SIZE_MEDIUM;
+    public DialogSize $size = DialogSize::Medium;
     public string $titleFormat = 'text';
     /**
      * @var array<string, mixed>
@@ -82,7 +80,7 @@ class Dialog extends Widget implements Stringable
                 'class' => [
                     'modal-dialog',
                     $this->verticalCenter ? 'modal-dialog-center' : '',
-                    $this->size,
+                    $this->size->value,
                 ],
                 'role' => 'document',
             ]),
