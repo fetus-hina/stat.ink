@@ -643,8 +643,8 @@ final class Battle extends ActiveRecord
             $this->kill_ratio = null;
             return;
         }
-        if ($this->death == 0) {
-            $this->kill_ratio = $this->kill == 0 ? 1.00 : 99.99;
+        if ((int)$this->death === 0) {
+            $this->kill_ratio = (int)$this->kill === 0 ? 1.00 : 99.99;
             return;
         }
         $this->kill_ratio = sprintf('%.2f', $this->kill / $this->death);

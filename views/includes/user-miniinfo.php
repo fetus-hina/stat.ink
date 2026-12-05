@@ -112,13 +112,13 @@ $f = Yii::$app->formatter;
       ) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Kill Ratio'),
-        ($stat->total_kill == 0 && $stat->total_death == 0)
+        ($stat->total_kill === 0 && $stat->total_death === 0)
           ? $na
-          : ($stat->total_death == 0
+          : ($stat->total_death === 0
             ? '∞'
             : $f->asDecimal($stat->total_kill / $stat->total_death, 2)
           ),
-        ($stat->total_kill == 0 && $stat->total_death == 0)
+        ($stat->total_kill === 0 && $stat->total_death === 0)
           ? $na
           : vsprintf('%s: %s', [
             Yii::t('app-results', 'Kill Rate'),
@@ -150,13 +150,13 @@ $f = Yii::$app->formatter;
       <?= $box(Yii::t('app-results', 'Win %'), $stat->nawabari_wp === null ? $na : $f->asPercent($stat->nawabari_wp / 100, 1)) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Kill Ratio'),
-        ($stat->nawabari_kill == 0 && $stat->nawabari_death == 0)
+        ($stat->nawabari_kill === 0 && $stat->nawabari_death === 0)
           ? $na
-          : ($stat->nawabari_death == 0
+          : ($stat->nawabari_death === 0
             ? '∞'
             : $f->asDecimal($stat->nawabari_kill / $stat->nawabari_death, 2)
           ),
-        ($stat->nawabari_kill == 0 && $stat->nawabari_death == 0)
+        ($stat->nawabari_kill === 0 && $stat->nawabari_death === 0)
           ? null
           : vsprintf('%s: %s', [
             Yii::t('app-results', 'Kill Rate'),
@@ -237,13 +237,13 @@ $f = Yii::$app->formatter;
       ) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Kill Ratio'),
-        ($stat->gachi_kill == 0 && $stat->gachi_death == 0)
+        ($stat->gachi_kill === 0 && $stat->gachi_death === 0)
           ? $na
-          : ($stat->gachi_death == 0
+          : ($stat->gachi_death === 0
             ? '∞'
             : $f->asDecimal($stat->gachi_kill / $stat->gachi_death, 2)
           ),
-        ($stat->gachi_kill == 0 && $stat->gachi_death == 0)
+        ($stat->gachi_kill === 0 && $stat->gachi_death === 0)
           ? null
           : vsprintf('%s: %s', [
             Yii::t('app-results', 'Kill Rate'),

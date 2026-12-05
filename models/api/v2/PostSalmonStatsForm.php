@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\SalmonStats2;
 use app\models\openapi\Util;
 use yii\base\Model;
@@ -23,6 +24,7 @@ use function array_keys;
 use function array_map;
 use function array_sum;
 use function implode;
+use function is_numeric;
 use function strtotime;
 
 use const SORT_DESC;
@@ -92,7 +94,7 @@ final class PostSalmonStatsForm extends Model
             'total_point',
         ];
         $mismatchCount = (int)array_sum(array_map(
-            fn (string $param): int => $model->$param != $this->$param ? 1 : 0,
+            fn (string $param): int => self::isSameValue(TypeHelper::intOrNull($model->$param), $this->$param) ? 0 : 1,
             $params,
         ));
         if ($mismatchCount > 0) {
@@ -100,6 +102,22 @@ final class PostSalmonStatsForm extends Model
         }
 
         return $model;
+    }
+
+    /**
+     * Returns whether a posted value equals the saved one, as the loose comparison of this API told
+     *
+     * The posted value passed the trimming, which turns '' into null, and the integer validator, so it
+     * is null or an integer string. An integer string equals the same int ("05" equals 5), a posted
+     * null equals a saved 0 or null, and a saved null equals no posted string, not even "0".
+     */
+    private static function isSameValue(?int $saved, mixed $posted): bool
+    {
+        if ($posted === null) {
+            return $saved === null || $saved === 0;
+        }
+
+        return $saved !== null && is_numeric($posted) && (int)$posted === $saved;
     }
 
     public function save(): bool

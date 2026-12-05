@@ -108,10 +108,10 @@ if ($model->my_team_percent !== null && $model->his_team_percent !== null) {
     $v = $draw(
         $model->my_team_count,
         $model->his_team_count,
-        $model->my_team_count == 100
+        $model->my_team_count === 100
           ? Yii::t('app-results', 'KNOCKOUT!')
           : (string)$model->my_team_count,
-        $model->his_team_count == 100
+        $model->his_team_count === 100
           ? Yii::t('app-results', 'KNOCKOUT!')
           : (string)$model->his_team_count,
     );

@@ -121,7 +121,7 @@ final class DlStats2Controller extends Controller
                         return null;
                     }
 
-                    if ($b->is_win == $p->is_my_team) {
+                    if ((bool)$b->is_win === (bool)$p->is_my_team) {
                         if ($b->rule?->key === 'nawabari') {
                             return $point - 1000;
                         }
@@ -141,7 +141,7 @@ final class DlStats2Controller extends Controller
                     (string)$p->special,
                     (string)$inked($p->point),
                     $p->rank ? $p->rank->key : '',
-                    (string)(((int)$p->star_rank * 99) + $p->level),
+                    $p->level === null ? '' : (string)(((int)$p->star_rank * 99) + $p->level),
                 ];
             };
 

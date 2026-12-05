@@ -15,7 +15,7 @@ return [
   'label' => Yii::t('app-salmon3', 'Eggs'),
   'format' => 'raw',
   'value' => static function (Salmon3 $model): ?string {
-    if ($model->golden_eggs == null || $model->power_eggs === null) {
+    if ($model->golden_eggs === null || $model->power_eggs === null) {
       return null;
     }
 

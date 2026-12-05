@@ -42,7 +42,7 @@ if ($bosses->count() < 1) {
 // 指定プレーヤー・オオモノシャケの組み合わせのキル数を取得する
 $playerKillCount = static function (SalmonPlayer2 $player, SalmonBossAppearance2 $bossInfo, bool $format = true): string {
   foreach ($player->bossKills as $bossKill) {
-    if ($bossKill->boss_id == $bossInfo->boss_id) {
+    if ($bossKill->boss_id === $bossInfo->boss_id) {
       return $format
         ? Html::encode(
           Yii::t('app-salmon2', '{number, plural, =1{1 kill} other{# kills}}', ['number' => $bossKill->count]),

@@ -135,7 +135,7 @@ final class DeleteBattleForm extends Model
                 continue;
             }
 
-            if ($battle->user_id != $user->id) {
+            if ($battle->user_id !== $user->id) {
                 $this->errorIdList[] = [
                     'id' => $id,
                     'error' => 'user not match',

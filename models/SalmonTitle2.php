@@ -73,7 +73,7 @@ final class SalmonTitle2 extends ActiveRecord
     {
         $text = $this->name;
         if ($gender) {
-            if ($gender->id == 1) {
+            if ($gender->id === 1) {
                 $text = "{boy}{$text}";
             } else {
                 $text = "{girl}{$text}";
@@ -93,7 +93,7 @@ final class SalmonTitle2 extends ActiveRecord
     {
         $text = $this->name;
         if ($gender) {
-            if ($gender->id == 1) {
+            if ($gender->id === 1) {
                 $text = "{boy}{$text}";
             } else {
                 $text = "{girl}{$text}";

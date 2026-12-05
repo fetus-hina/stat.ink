@@ -62,27 +62,27 @@ final class WeaponKeyValidator extends Validator
 
         return match (substr($value, 0, 1)) {
             static::PREFIX_WEAPON_GROUP => $this->enableWeaponGroup &&
-                (WeaponType::find()
+                ((int)(WeaponType::find()
                     ->where(['key' => substr($value, 1)])
-                    ->count() == 1),
+                    ->count()) === 1),
             static::PREFIX_MAIN_WEAPON => $this->enableMainWeapon &&
-                (Weapon::find()
+                ((int)(Weapon::find()
                     ->where(['and',
                         ['key' => substr($value, 1)],
                         '[[id]] = [[main_group_id]]',
                     ])
-                    ->count() == 1),
+                    ->count()) === 1),
             static::PREFIX_SUB_WEAPON => $this->enableSubWeapon &&
-                (Subweapon::find()
+                ((int)(Subweapon::find()
                     ->where(['key' => substr($value, 1)])
-                    ->count() == 1),
+                    ->count()) === 1),
             static::PREFIX_SPECIAL_WEAPON => $this->enableSpecialWeapon &&
-                (Special::find()
+                ((int)(Special::find()
                     ->where(['key' => substr($value, 1)])
-                    ->count() == 1),
-            default => Weapon::find()
+                    ->count()) === 1),
+            default => (int)(Weapon::find()
                 ->where(['key' => $value])
-                ->count() == 1,
+                ->count()) === 1,
         };
     }
 }

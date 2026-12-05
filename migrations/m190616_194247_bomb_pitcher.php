@@ -125,7 +125,7 @@ final class m190616_194247_bomb_pitcher extends Migration
 
         $keys = array_merge(array_keys($this->getNewData()), ['pitcher']);
         return ArrayHelper::map(
-            (new Query())->select('*')->from('special2')->andWhere(['key' => $keys])->all(),
+            (new Query())->select('*')->from('special2')->andWhere(['key' => $keys])->all($this->db),
             static fn (array $row): string => TypeHelper::string($row['key']),
             static fn (array $row): int => TypeHelper::int($row['id']),
         );
@@ -137,7 +137,7 @@ final class m190616_194247_bomb_pitcher extends Migration
     protected function checkCurrentSpecial(array $weaponKeys, int $requiredId): bool
     {
         $current = ArrayHelper::map(
-            (new Query())->select('*')->from('weapon2')->andWhere(['key' => $weaponKeys])->all(),
+            (new Query())->select('*')->from('weapon2')->andWhere(['key' => $weaponKeys])->all($this->db),
             static fn (array $row): string => TypeHelper::string($row['key']),
             static fn (array $row): ?int => TypeHelper::intOrNull($row['special_id']),
         );
@@ -149,7 +149,7 @@ final class m190616_194247_bomb_pitcher extends Migration
                     $key,
                 ]);
                 $results = false;
-            } elseif ($current[$key] != $requiredId) {
+            } elseif ($current[$key] !== $requiredId) {
                 vfprintf(STDERR, "%s: required special = %d, current special = %s\n", [
                     __METHOD__,
                     $requiredId,

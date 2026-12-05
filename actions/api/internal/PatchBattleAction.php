@@ -54,7 +54,7 @@ final class PatchBattleAction extends ViewAction
             throw new NotFoundHttpException();
         }
 
-        if ($battle->user_id != Yii::$app->user->getIdentity()?->id) {
+        if ($battle->user_id !== Yii::$app->user->getIdentity()?->id) {
             throw new ForbiddenHttpException();
         }
 

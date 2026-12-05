@@ -79,7 +79,7 @@ final class PeriodMap extends ActiveRecord
             [$currentPeriod, $currentPeriod + 1],
         )->all();
         foreach ($list as $o) {
-            $key = $o->period == $currentPeriod ? 'current' : 'next';
+            $key = $o->period === $currentPeriod ? 'current' : 'next';
             $mode = $o->rule->mode->key;
             if ($mode === 'regular' || $mode === 'gachi') {
                 $maps[$key][$mode][] = $o;

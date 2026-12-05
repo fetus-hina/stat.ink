@@ -254,7 +254,7 @@ final class ApiV2BattleController extends Controller
                 case 'asc':
                 case 'desc':
                 default:
-                    $query->orderBy(['id' => ($model->order == 'asc' ? SORT_ASC : SORT_DESC)]);
+                    $query->orderBy(['id' => ($model->order === 'asc' ? SORT_ASC : SORT_DESC)]);
                     break;
 
                 case 'splatnet_asc':

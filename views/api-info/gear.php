@@ -46,7 +46,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 
   <p>
     <?= implode(' | ', array_map(
-      static fn (GearType $_type): string => $_type->key == $type->key
+      static fn (GearType $_type): string => $_type->key === $type->key
         ? Html::encode(Yii::t('app-gear', $_type->name))
         : Html::a(
           Html::encode(Yii::t('app-gear', $_type->name)),
