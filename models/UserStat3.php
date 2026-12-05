@@ -55,13 +55,13 @@ use yii\db\ExpressionInterface;
 final class UserStat3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_stat3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['lobby_id', 'peak_rank_id', 'peak_s_plus', 'peak_x_power', 'peak_fest_power', 'peak_season', 'current_rank_id', 'current_s_plus', 'current_x_power', 'current_season'], 'default', 'value' => null],
@@ -80,7 +80,7 @@ final class UserStat3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

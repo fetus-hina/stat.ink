@@ -28,7 +28,7 @@ final class ApiV2UserBattleListForm extends Model
     public $count;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['only'], 'string'],

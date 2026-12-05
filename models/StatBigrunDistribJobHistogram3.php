@@ -25,13 +25,13 @@ use yii\db\ActiveRecord;
 final class StatBigrunDistribJobHistogram3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_bigrun_distrib_job_histogram3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['schedule_id', 'class_value', 'count'], 'required'],
@@ -43,7 +43,7 @@ final class StatBigrunDistribJobHistogram3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'schedule_id' => 'Schedule ID',

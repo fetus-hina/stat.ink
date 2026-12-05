@@ -69,7 +69,7 @@ final class PlayerForm extends Model
     public $species;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -80,7 +80,7 @@ final class PlayerForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['me'], 'required'],

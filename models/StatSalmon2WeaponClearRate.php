@@ -28,13 +28,13 @@ use yii\db\ActiveRecord;
 final class StatSalmon2WeaponClearRate extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_salmon2_weapon_clear_rate';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['stage_id', 'weapon_id', 'plays', 'cleared', 'last_data_at'], 'required'],
@@ -58,7 +58,7 @@ final class StatSalmon2WeaponClearRate extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'stage_id' => 'Stage ID',

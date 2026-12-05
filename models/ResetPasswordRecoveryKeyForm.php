@@ -45,7 +45,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['screen_name', 'recovery_key', 'password', 'password_repeat'], 'required'],
@@ -80,7 +80,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'screen_name' => Yii::t('app-user', 'Screen Name (Login Name)'),

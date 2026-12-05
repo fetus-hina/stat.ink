@@ -26,13 +26,13 @@ use yii\db\ActiveRecord;
 final class EggstraWorkOfficialResult3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'eggstra_work_official_result3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['schedule_id', 'gold', 'silver', 'bronze'], 'required'],
@@ -44,7 +44,7 @@ final class EggstraWorkOfficialResult3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'schedule_id' => 'Schedule ID',

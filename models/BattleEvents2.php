@@ -24,17 +24,14 @@ use yii\db\ActiveRecord;
  */
 final class BattleEvents2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'battle_events2';
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -48,7 +45,7 @@ final class BattleEvents2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id', 'events'], 'required'],
@@ -65,7 +62,7 @@ final class BattleEvents2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -73,10 +70,7 @@ final class BattleEvents2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle2()
+    public function getBattle2(): ActiveQuery
     {
         return $this->hasOne(Battle2::class, ['id' => 'id']);
     }

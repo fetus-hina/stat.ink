@@ -47,13 +47,13 @@ final class SalmonStats2 extends ActiveRecord
     use openapi\Util;
 
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_stats2';
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -66,7 +66,7 @@ final class SalmonStats2 extends ActiveRecord
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'as_of'], 'required'],
@@ -88,7 +88,7 @@ final class SalmonStats2 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

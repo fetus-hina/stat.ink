@@ -153,7 +153,7 @@ final class PostSalmonForm extends Model
     public $agent_variables;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -164,7 +164,7 @@ final class PostSalmonForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['eggstra_work'], 'default', 'value' => 'no'],
@@ -209,11 +209,11 @@ final class PostSalmonForm extends Model
                 'enableIDN' => false,
             ],
             [['agent', 'agent_version'], 'required',
-                'when' => fn () => self::strVal($this->agent) !== null || self::strVal($this->agent_version) !== null,
+                'when' => fn (): bool => self::strVal($this->agent) !== null || self::strVal($this->agent_version) !== null,
             ],
             [['agent_version'], AgentVersionValidator::class,
                 'gameVersion' => 'splatoon3',
-                'when' => fn () => self::strVal($this->agent) !== null && self::strVal($this->agent_version) !== null,
+                'when' => fn (): bool => self::strVal($this->agent) !== null && self::strVal($this->agent_version) !== null,
             ],
             [['stage'], KeyValidator::class,
                 'modelClass' => SalmonMap3::class,
@@ -263,7 +263,7 @@ final class PostSalmonForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];
@@ -297,10 +297,7 @@ final class PostSalmonForm extends Model
         return self::boolVal($this->test) === true;
     }
 
-    /**
-     * @return Salmon3|bool|null
-     */
-    public function save()
+    public function save(): Salmon3|true|null
     {
         if (!$this->validate()) {
             return null;

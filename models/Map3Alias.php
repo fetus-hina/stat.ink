@@ -25,13 +25,13 @@ use yii\db\ActiveRecord;
 final class Map3Alias extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'map3_alias';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['map_id', 'key'], 'required'],
@@ -45,7 +45,7 @@ final class Map3Alias extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

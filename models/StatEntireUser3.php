@@ -24,13 +24,13 @@ use yii\db\ExpressionInterface;
 final class StatEntireUser3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_entire_user3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['date', 'battles', 'users'], 'required'],
@@ -42,7 +42,7 @@ final class StatEntireUser3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'date' => 'Date',

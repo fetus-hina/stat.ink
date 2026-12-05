@@ -82,7 +82,7 @@ final class SummarizedWeaponVsWeapon extends Model
 
         $weapons = self::getAllWeapons();
         $result = array_map(
-            static function ($row) use ($weapon_id, $weapons) {
+            static function ($row) use ($weapon_id, $weapons): self {
                 $o = Yii::createObject(['class' => static::class]);
                 $wid1 = TypeHelper::int($row['wid1']);
                 $wid2 = TypeHelper::int($row['wid2']);
@@ -105,7 +105,7 @@ final class SummarizedWeaponVsWeapon extends Model
             },
             $query->all(),
         );
-        usort($result, static fn ($a, $b) => ($b->winPct <=> $a->winPct));
+        usort($result, static fn ($a, $b): int => ($b->winPct <=> $a->winPct));
         return $result;
     }
 
@@ -153,7 +153,7 @@ final class SummarizedWeaponVsWeapon extends Model
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['lhs_weapon_id', 'rhs_weapon_id', 'battle_count', 'win_count'], 'required'],

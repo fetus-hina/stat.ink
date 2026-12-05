@@ -50,11 +50,8 @@ final class SplatoonVersion2 extends ActiveRecord
             ->one();
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splatoon_version2';
     }
@@ -63,7 +60,7 @@ final class SplatoonVersion2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['tag', 'name', 'released_at', 'group_id'], 'required'],
@@ -84,7 +81,7 @@ final class SplatoonVersion2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -95,26 +92,17 @@ final class SplatoonVersion2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['version_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGroup()
+    public function getGroup(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersionGroup2::class, ['id' => 'group_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getStatWeapon2Results()
+    public function getStatWeapon2Results(): ActiveQuery
     {
         return $this->hasMany(StatWeapon2Result::class, ['version_id' => 'id']);
     }

@@ -26,11 +26,8 @@ use yii\db\ActiveRecord;
  */
 final class SplatfestTeam extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splatfest_team';
     }
@@ -39,7 +36,7 @@ final class SplatfestTeam extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['fest_id', 'team_id', 'name'], 'required'],
@@ -52,7 +49,7 @@ final class SplatfestTeam extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'fest_id' => 'Fest ID',
@@ -62,18 +59,12 @@ final class SplatfestTeam extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getFest()
+    public function getFest(): ActiveQuery
     {
         return $this->hasOne(Splatfest::class, ['id' => 'fest_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTeam()
+    public function getTeam(): ActiveQuery
     {
         return $this->hasOne(Team::class, ['id' => 'team_id']);
     }

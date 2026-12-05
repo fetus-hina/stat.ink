@@ -55,7 +55,7 @@ final class BattleRerecognizePlayerForm extends Model
     public $point;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['is_me', 'team', 'rank_in_team'], 'required'],

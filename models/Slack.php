@@ -50,11 +50,8 @@ use function vsprintf;
  */
 final class Slack extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'slack';
     }
@@ -63,7 +60,7 @@ final class Slack extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'language_id', 'webhook_url', 'created_at', 'updated_at'], 'required'],
@@ -88,7 +85,7 @@ final class Slack extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -104,18 +101,12 @@ final class Slack extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLanguage()
+    public function getLanguage(): ActiveQuery
     {
         return $this->hasOne(Language::class, ['id' => 'language_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }

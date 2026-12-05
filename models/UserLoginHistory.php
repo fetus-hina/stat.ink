@@ -92,13 +92,13 @@ final class UserLoginHistory extends ActiveRecord
     }
 
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_login_history';
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             ClientHintBehavior::class,
@@ -111,7 +111,7 @@ final class UserLoginHistory extends ActiveRecord
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'method_id'], 'required'],
@@ -146,7 +146,7 @@ final class UserLoginHistory extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

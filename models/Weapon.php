@@ -50,11 +50,8 @@ final class Weapon extends ActiveRecord
         return new WeaponQuery(static::class);
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'weapon';
     }
@@ -63,7 +60,7 @@ final class Weapon extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['type_id', 'key', 'name', 'subweapon_id', 'special_id'], 'required'],
@@ -79,7 +76,7 @@ final class Weapon extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -91,50 +88,32 @@ final class Weapon extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['weapon_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSpecial()
+    public function getSpecial(): ActiveQuery
     {
         return $this->hasOne(Special::class, ['id' => 'special_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSubweapon()
+    public function getSubweapon(): ActiveQuery
     {
         return $this->hasOne(Subweapon::class, ['id' => 'subweapon_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getType()
+    public function getType(): ActiveQuery
     {
         return $this->hasOne(WeaponType::class, ['id' => 'type_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUserWeapons()
+    public function getUserWeapons(): ActiveQuery
     {
         return $this->hasMany(UserWeapon::class, ['weapon_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUsers()
+    public function getUsers(): ActiveQuery
     {
         return $this
             ->hasMany(User::class, ['id' => 'user_id'])

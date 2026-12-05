@@ -31,18 +31,15 @@ use yii\db\ActiveRecord;
 final class OstatusRsa extends ActiveRecord
 {
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             TimestampBehavior::class,
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'ostatus_rsa';
     }
@@ -51,7 +48,7 @@ final class OstatusRsa extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'bits', 'privkey', 'pubkey', 'modulus', 'exponent'], 'required'],
@@ -69,7 +66,7 @@ final class OstatusRsa extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',
@@ -83,10 +80,7 @@ final class OstatusRsa extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }

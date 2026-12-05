@@ -26,13 +26,13 @@ use yii\db\ActiveRecord;
 final class Splatfest3Theme extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splatfest3_theme';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['name'], 'required'],
@@ -42,7 +42,7 @@ final class Splatfest3Theme extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

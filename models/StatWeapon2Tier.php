@@ -62,13 +62,13 @@ final class StatWeapon2Tier extends ActiveRecord
     }
 
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_weapon2_tier';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [
@@ -133,7 +133,7 @@ final class StatWeapon2Tier extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

@@ -27,13 +27,13 @@ use yii\db\ActiveRecord;
 final class XMatchingGroupVersion3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'x_matching_group_version3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['minimum_version', 'minimum_season_id'], 'required'],
@@ -46,7 +46,7 @@ final class XMatchingGroupVersion3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

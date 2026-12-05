@@ -30,7 +30,7 @@ final class PostGearsForm extends Model
     public $shoes;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['headgear'], 'validateHeadgear'],

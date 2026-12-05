@@ -30,13 +30,13 @@ use yii\db\ActiveRecord;
 final class Salmon3UserStatsWeapon extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon3_user_stats_weapon';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['xtra_waves_cleared'], 'default', 'value' => 0],
@@ -51,7 +51,7 @@ final class Salmon3UserStatsWeapon extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

@@ -37,13 +37,13 @@ use yii\db\ActiveRecord;
 final class Event3StatsPower extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'event3_stats_power';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['stddev', 'minimum', 'p05', 'p25', 'p50', 'p75', 'p95', 'maximum', 'histogram_width', 'p80'], 'default', 'value' => null],
@@ -57,7 +57,7 @@ final class Event3StatsPower extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'schedule_id' => 'Schedule ID',

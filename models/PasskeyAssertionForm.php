@@ -64,7 +64,7 @@ final class PasskeyAssertionForm extends Model
     }
 
     #[Override]
-    public function scenarios()
+    public function scenarios(): array
     {
         $common = ['credential_id', 'client_data_json', 'authenticator_data', 'signature'];
         return [
@@ -74,7 +74,7 @@ final class PasskeyAssertionForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         $all = ['credential_id', 'client_data_json', 'authenticator_data', 'signature', 'user_handle'];
         return [

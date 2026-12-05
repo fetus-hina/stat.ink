@@ -24,11 +24,8 @@ use yii\db\ActiveRecord;
  */
 final class ModeRule2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'mode_rule2';
     }
@@ -37,7 +34,7 @@ final class ModeRule2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['mode_id', 'rule_id'], 'required'],
@@ -55,7 +52,7 @@ final class ModeRule2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'mode_id' => 'Mode ID',
@@ -63,18 +60,12 @@ final class ModeRule2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMode()
+    public function getMode(): ActiveQuery
     {
         return $this->hasOne(Mode2::class, ['id' => 'mode_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);
     }

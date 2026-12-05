@@ -25,11 +25,8 @@ use yii\db\ActiveRecord;
  */
 final class FestTitleGender extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'fest_title_gender';
     }
@@ -38,7 +35,7 @@ final class FestTitleGender extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['title_id', 'gender_id', 'name'], 'required'],
@@ -51,7 +48,7 @@ final class FestTitleGender extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'title_id' => 'Title ID',
@@ -60,18 +57,12 @@ final class FestTitleGender extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTitle()
+    public function getTitle(): ActiveQuery
     {
         return $this->hasOne(FestTitle::class, ['id' => 'title_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGender()
+    public function getGender(): ActiveQuery
     {
         return $this->hasOne(Gender::class, ['id' => 'gender_id']);
     }

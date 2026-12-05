@@ -62,7 +62,7 @@ final class Wave extends Model
     public $power_egg_collected;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             AutoTrimAttributesBehavior::class,
@@ -70,7 +70,7 @@ final class Wave extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             // Every attribute takes a scalar
@@ -95,7 +95,7 @@ final class Wave extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'known_occurrence' => Yii::t('app-salmon2', 'Known Occurrence'),

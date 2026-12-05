@@ -34,7 +34,7 @@ final class LoginForm extends Model
     private User|false|null $user = false;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['screen_name', 'password'], 'required'],
@@ -55,7 +55,7 @@ final class LoginForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'screen_name' => Yii::t('app-user', 'Screen Name (Login Name)'),

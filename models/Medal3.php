@@ -27,13 +27,13 @@ use yii\db\ActiveRecord;
 final class Medal3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'medal3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['canonical_id'], 'default', 'value' => null],
@@ -47,7 +47,7 @@ final class Medal3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

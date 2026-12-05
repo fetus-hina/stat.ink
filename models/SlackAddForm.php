@@ -42,7 +42,7 @@ final class SlackAddForm extends Model
     public $language_id;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         $discordError = Yii::t('app-user', 'Make empty this field when you are using Discord.');
 
@@ -105,7 +105,7 @@ final class SlackAddForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'webhook_url' => Yii::t('app-user', 'Webhook URL'),

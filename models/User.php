@@ -142,11 +142,8 @@ class User extends ActiveRecord implements IdentityInterface
      */
     private static ?WeakMap $latestSalmonStats = null;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user';
     }
@@ -174,7 +171,7 @@ class User extends ActiveRecord implements IdentityInterface
     public function init(): void
     {
         parent::init();
-        $this->on(ActiveRecord::EVENT_BEFORE_VALIDATE, function ($event) {
+        $this->on(ActiveRecord::EVENT_BEFORE_VALIDATE, function ($event): void {
             if ($this->api_key == '') {
                 $this->api_key = self::generateNewApiKey();
             }
@@ -185,7 +182,7 @@ class User extends ActiveRecord implements IdentityInterface
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['name', 'screen_name', 'api_key', 'join_at'], 'required'],
@@ -257,7 +254,7 @@ class User extends ActiveRecord implements IdentityInterface
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => Yii::t('app', 'Internal ID'),
@@ -287,7 +284,7 @@ class User extends ActiveRecord implements IdentityInterface
     /**
      * @return ActiveQuery<Battle>
      */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['user_id' => 'id']);
     }
@@ -300,34 +297,22 @@ class User extends ActiveRecord implements IdentityInterface
         );
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLoginWithDiscord()
+    public function getLoginWithDiscord(): ActiveQuery
     {
         return $this->hasOne(LoginWithDiscord::class, ['user_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLoginWithGoogle()
+    public function getLoginWithGoogle(): ActiveQuery
     {
         return $this->hasOne(LoginWithGoogle::class, ['user_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLoginWithTwitter()
+    public function getLoginWithTwitter(): ActiveQuery
     {
         return $this->hasOne(LoginWithTwitter::class, ['user_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSlacks()
+    public function getSlacks(): ActiveQuery
     {
         return $this->hasMany(Slack::class, ['user_id' => 'id']);
     }
@@ -347,50 +332,32 @@ class User extends ActiveRecord implements IdentityInterface
         return false;
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getEnv()
+    public function getEnv(): ActiveQuery
     {
         return $this->hasOne(Environment::class, ['id' => 'env_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getDefaultLanguage()
+    public function getDefaultLanguage(): ActiveQuery
     {
         return $this->hasOne(Language::class, ['id' => 'default_language_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLinkMode()
+    public function getLinkMode(): ActiveQuery
     {
         return $this->hasOne(LinkMode::class, ['id' => 'link_mode_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRegion()
+    public function getRegion(): ActiveQuery
     {
         return $this->hasOne(Region::class, ['id' => 'region_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUserIcon()
+    public function getUserIcon(): ActiveQuery
     {
         return $this->hasOne(UserIcon::class, ['user_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUserStat()
+    public function getUserStat(): ActiveQuery
     {
         return $this->hasOne(UserStat::class, ['user_id' => 'id']);
     }
@@ -400,10 +367,7 @@ class User extends ActiveRecord implements IdentityInterface
         return $this->hasOne(UserStat2::class, ['user_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUserWeapons()
+    public function getUserWeapons(): ActiveQuery
     {
         return $this->hasMany(UserWeapon::class, ['user_id' => 'id'])
             ->with(['weapon']);
@@ -414,10 +378,7 @@ class User extends ActiveRecord implements IdentityInterface
         return $this->hasMany(UserWeapon2::class, ['user_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapons()
+    public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(Weapon::class, ['id' => 'weapon_id'])->viaTable('user_weapon', ['user_id' => 'id']);
     }
@@ -510,7 +471,7 @@ class User extends ActiveRecord implements IdentityInterface
      * For IdentityInterface
      */
     #[Override]
-    public static function findIdentity($id)
+    public static function findIdentity($id): ?static
     {
         return static::findOne(['id' => (int)$id]);
     }
@@ -519,7 +480,7 @@ class User extends ActiveRecord implements IdentityInterface
      * For IdentityInterface
      */
     #[Override]
-    public static function findIdentityByAccessToken(#[SensitiveParameter] $token, $type = null)
+    public static function findIdentityByAccessToken(#[SensitiveParameter] $token, $type = null): ?static
     {
         return static::findOne(['api_key' => trim(TypeHelper::stringOrNull($token) ?? '')]);
     }
@@ -528,7 +489,7 @@ class User extends ActiveRecord implements IdentityInterface
      * For IdentityInterface
      */
     #[Override]
-    public function getId()
+    public function getId(): int
     {
         return $this->id;
     }
@@ -537,7 +498,7 @@ class User extends ActiveRecord implements IdentityInterface
      * For IdentityInterface
      */
     #[Override]
-    public function getAuthKey()
+    public function getAuthKey(): ?string
     {
         // yii\web\User::switchIdentity() calls this for the session and again for the identity cookie.
         // Issue (and save) only one key per instance; a failure is not cached so that a later call can retry.
@@ -596,7 +557,7 @@ class User extends ActiveRecord implements IdentityInterface
      * For IdentityInterface
      */
     #[Override]
-    public function validateAuthKey(#[SensitiveParameter] $authKey)
+    public function validateAuthKey(#[SensitiveParameter] $authKey): bool
     {
         $authKey = trim((string)$authKey);
 

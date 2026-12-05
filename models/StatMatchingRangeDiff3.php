@@ -36,13 +36,13 @@ use yii\db\ActiveRecord;
 final class StatMatchingRangeDiff3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_matching_range_diff3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'mr_diff', 'battles', 'created_at', 'updated_at'], 'required'],
@@ -60,7 +60,7 @@ final class StatMatchingRangeDiff3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'season_id' => 'Season ID',

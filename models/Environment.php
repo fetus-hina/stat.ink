@@ -25,11 +25,8 @@ use yii\db\ActiveRecord;
  */
 final class Environment extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'environment';
     }
@@ -38,7 +35,7 @@ final class Environment extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['sha256sum', 'text'], 'required'],
@@ -52,7 +49,7 @@ final class Environment extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -61,18 +58,12 @@ final class Environment extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['env_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUsers()
+    public function getUsers(): ActiveQuery
     {
         return $this->hasMany(User::class, ['env_id' => 'id']);
     }

@@ -22,13 +22,13 @@ use yii\db\ActiveRecord;
 final class StatSalmon3Salmometer extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_salmon3_salmometer';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['king_smell', 'jobs', 'cleared'], 'required'],
@@ -39,7 +39,7 @@ final class StatSalmon3Salmometer extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'king_smell' => 'King Smell',

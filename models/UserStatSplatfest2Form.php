@@ -22,7 +22,7 @@ final class UserStatSplatfest2Form extends Model
     public $region;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['region'], 'default', 'value' => null],

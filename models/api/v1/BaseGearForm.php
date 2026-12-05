@@ -34,7 +34,7 @@ abstract class BaseGearForm extends Model
     abstract public function getType(): string;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['gear', 'primary_ability'], NotArrayValidator::class],

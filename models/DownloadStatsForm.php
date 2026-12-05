@@ -26,7 +26,7 @@ final class DownloadStatsForm extends Model
     public $tsv;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['lang', 'charset'], 'string'],

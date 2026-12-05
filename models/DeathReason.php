@@ -41,16 +41,13 @@ final class DeathReason extends ActiveRecord
     use openapi\Util;
 
     #[Override]
-    public static function find()
+    public static function find(): ActiveQuery
     {
         return parent::find()->with('type');
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'death_reason';
     }
@@ -59,7 +56,7 @@ final class DeathReason extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['type_id', 'weapon_id'], 'integer'],
@@ -75,7 +72,7 @@ final class DeathReason extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -85,36 +82,24 @@ final class DeathReason extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattleDeathReasons()
+    public function getBattleDeathReasons(): ActiveQuery
     {
         return $this->hasMany(BattleDeathReason::class, ['reason_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this
             ->hasMany(Battle::class, ['id' => 'battle_id'])
             ->viaTable('battle_death_reason', ['reason_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getType()
+    public function getType(): ActiveQuery
     {
         return $this->hasOne(DeathReasonType::class, ['id' => 'type_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);
     }

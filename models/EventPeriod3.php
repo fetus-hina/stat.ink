@@ -31,13 +31,13 @@ use yii\db\ExpressionInterface;
 final class EventPeriod3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'event_period3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['schedule_id', 'start_at', 'end_at'], 'required'],
@@ -50,7 +50,7 @@ final class EventPeriod3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

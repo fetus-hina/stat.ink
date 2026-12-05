@@ -33,13 +33,13 @@ final class MainPowerUp2 extends ActiveRecord
     use openapi\Util;
 
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'main_power_up2';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -50,7 +50,7 @@ final class MainPowerUp2 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

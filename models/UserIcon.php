@@ -113,11 +113,8 @@ final class UserIcon extends ActiveRecord
         return $out;
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_icon';
     }
@@ -126,7 +123,7 @@ final class UserIcon extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'filename'], 'required'],
@@ -144,7 +141,7 @@ final class UserIcon extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',
@@ -152,10 +149,7 @@ final class UserIcon extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }

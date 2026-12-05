@@ -27,13 +27,13 @@ use yii\db\ActiveRecord;
 final class Salmon3UserStatsGoldenEggIndividualHistogram extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon3_user_stats_golden_egg_individual_histogram';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'map_id', 'class_value', 'count'], 'required'],
@@ -46,7 +46,7 @@ final class Salmon3UserStatsGoldenEggIndividualHistogram extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

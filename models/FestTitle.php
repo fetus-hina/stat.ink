@@ -41,16 +41,13 @@ final class FestTitle extends ActiveRecord
     private static ?array $festTitleGenderCache = null;
 
     #[Override]
-    public static function find()
+    public static function find(): ActiveQuery
     {
         return parent::find()->with('festTitleGenders');
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'fest_title';
     }
@@ -59,7 +56,7 @@ final class FestTitle extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id', 'key', 'name'], 'required'],
@@ -74,7 +71,7 @@ final class FestTitle extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -83,26 +80,17 @@ final class FestTitle extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['fest_title_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getFestTitleGenders()
+    public function getFestTitleGenders(): ActiveQuery
     {
         return $this->hasMany(FestTitleGender::class, ['title_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGenders()
+    public function getGenders(): ActiveQuery
     {
         return $this
             ->hasMany(Gender::class, ['id' => 'gender_id'])
@@ -142,11 +130,11 @@ final class FestTitle extends ActiveRecord
     {
         return [
             'key' => $this->key,
-            'name' => (function () use ($gender, $theme) {
+            'name' => (function () use ($gender, $theme): array {
                 if ($gender === null) {
                     return Translator::translateToAll('app-fest', $this->name);
                 }
-                $genders = array_filter($this->festTitleGenders, static fn ($row) => $row->gender_id == $gender->id);
+                $genders = array_filter($this->festTitleGenders, static fn ($row): bool => $row->gender_id == $gender->id);
                 if (count($genders) !== 1) {
                     return Translator::translateToAll('app-fest', $this->name);
                 }

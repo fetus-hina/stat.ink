@@ -20,11 +20,8 @@ use yii\db\ActiveRecord;
  */
 final class ForceBlackout2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'force_blackout2';
     }
@@ -33,7 +30,7 @@ final class ForceBlackout2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['splatnet_id'], 'required'],
@@ -47,7 +44,7 @@ final class ForceBlackout2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'splatnet_id' => 'Splatnet ID',

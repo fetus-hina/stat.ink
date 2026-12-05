@@ -66,11 +66,8 @@ final class TeamNickname2 extends ActiveRecord
         return null;
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'team_nickname2';
     }
@@ -79,7 +76,7 @@ final class TeamNickname2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['name'], 'required'],
@@ -92,7 +89,7 @@ final class TeamNickname2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -100,18 +97,12 @@ final class TeamNickname2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle2s()
+    public function getBattle2s(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['my_team_nickname_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle2s0()
+    public function getBattle2s0(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['his_team_nickname_id' => 'id']);
     }

@@ -42,11 +42,8 @@ final class Rule extends ActiveRecord
     use SafeFindOneTrait;
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'rule';
     }
@@ -55,7 +52,7 @@ final class Rule extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['mode_id', 'key', 'name', 'short_name'], 'required'],
@@ -71,7 +68,7 @@ final class Rule extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -81,50 +78,32 @@ final class Rule extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['rule_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMode()
+    public function getMode(): ActiveQuery
     {
         return $this->hasOne(GameMode::class, ['id' => 'mode_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSplapiRules()
+    public function getSplapiRules(): ActiveQuery
     {
         return $this->hasMany(SplapiRule::class, ['rule_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getStatWeapons()
+    public function getStatWeapons(): ActiveQuery
     {
         return $this->hasMany(StatWeapon::class, ['rule_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapons()
+    public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(Weapon::class, ['id' => 'weapon_id'])->viaTable('stat_weapon', ['rule_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getStatWeaponBattleCount()
+    public function getStatWeaponBattleCount(): ActiveQuery
     {
         return $this->hasOne(StatWeaponBattleCount::class, ['rule_id' => 'id']);
     }

@@ -42,20 +42,17 @@ final class WeaponAttack extends ActiveRecord
             ->all();
 
         // 指定バージョンより先のバージョンは捨てる
-        $list = array_filter($list, static fn ($target) => version_compare($target->version->tag, $version->tag, '<='));
+        $list = array_filter($list, static fn ($target): bool => version_compare($target->version->tag, $version->tag, '<='));
 
         // 新しい順に並び替える
-        usort($list, static fn ($a, $b) => version_compare($b->version->tag, $a->version->tag));
+        usort($list, static fn ($a, $b): int => version_compare($b->version->tag, $a->version->tag));
 
         // 最初の要素が目的の代物
         return $list ? array_shift($list) : null;
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'weapon_attack';
     }
@@ -64,7 +61,7 @@ final class WeaponAttack extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['main_weapon_id', 'damage'], 'required'],
@@ -89,7 +86,7 @@ final class WeaponAttack extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -99,18 +96,12 @@ final class WeaponAttack extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getVersion()
+    public function getVersion(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersion::class, ['id' => 'version_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMainWeapon()
+    public function getMainWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'main_weapon_id']);
     }

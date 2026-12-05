@@ -25,13 +25,13 @@ use yii\db\ActiveRecord;
 final class Event3StatsPowerPeriodHistogram extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'event3_stats_power_period_histogram';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['period_id', 'class_value', 'battles'], 'required'],
@@ -43,7 +43,7 @@ final class Event3StatsPowerPeriodHistogram extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'period_id' => 'Period ID',

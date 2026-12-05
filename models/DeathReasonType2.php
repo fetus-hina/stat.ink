@@ -25,11 +25,8 @@ use yii\db\ActiveRecord;
  */
 final class DeathReasonType2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'death_reason_type2';
     }
@@ -38,7 +35,7 @@ final class DeathReasonType2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -52,7 +49,7 @@ final class DeathReasonType2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -61,10 +58,7 @@ final class DeathReasonType2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getDeathReasons()
+    public function getDeathReasons(): ActiveQuery
     {
         return $this->hasMany(DeathReason2::class, ['type_id' => 'id']);
     }

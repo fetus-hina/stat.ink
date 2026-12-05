@@ -56,13 +56,13 @@ final class EntireWeapon2Form extends Model
     }
 
     #[Override]
-    public function formName()
+    public function formName(): string
     {
         return 'filter';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['term', 'map'], 'string'],
@@ -77,7 +77,7 @@ final class EntireWeapon2Form extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'term' => 'Term',
@@ -95,7 +95,7 @@ final class EntireWeapon2Form extends Model
         }
 
         $ret = [];
-        $push = static function (string $key, $value) use ($formName, &$ret) {
+        $push = static function (string $key, $value) use ($formName, &$ret): void {
             if ($formName != '') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }

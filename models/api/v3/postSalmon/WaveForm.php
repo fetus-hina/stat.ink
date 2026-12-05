@@ -52,7 +52,7 @@ final class WaveForm extends Model
     public $danger_rate;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -63,7 +63,7 @@ final class WaveForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['tide', 'event'], 'string'],

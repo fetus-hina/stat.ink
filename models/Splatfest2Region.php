@@ -25,13 +25,13 @@ use yii\db\ActiveRecord;
 final class Splatfest2Region extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splatfest2_region';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['fest_id', 'region_id'], 'required'],
@@ -54,7 +54,7 @@ final class Splatfest2Region extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'fest_id' => 'Fest ID',

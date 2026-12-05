@@ -27,11 +27,8 @@ use yii\db\ActiveRecord;
  */
 final class StatWeaponUseCount extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_weapon_use_count';
     }
@@ -40,7 +37,7 @@ final class StatWeaponUseCount extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['period', 'rule_id', 'weapon_id', 'battles', 'wins'], 'required'],
@@ -60,7 +57,7 @@ final class StatWeaponUseCount extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'period' => 'Period',
@@ -71,18 +68,12 @@ final class StatWeaponUseCount extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);
     }

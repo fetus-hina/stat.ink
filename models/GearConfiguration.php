@@ -68,11 +68,8 @@ final class GearConfiguration extends ActiveRecord
         );
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'gear_configuration';
     }
@@ -81,7 +78,7 @@ final class GearConfiguration extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['finger_print'], 'required'],
@@ -95,7 +92,7 @@ final class GearConfiguration extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -105,26 +102,17 @@ final class GearConfiguration extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getPrimaryAbility()
+    public function getPrimaryAbility(): ActiveQuery
     {
         return $this->hasOne(Ability::class, ['id' => 'primary_ability_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGear()
+    public function getGear(): ActiveQuery
     {
         return $this->hasOne(Gear::class, ['id' => 'gear_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSecondaries()
+    public function getSecondaries(): ActiveQuery
     {
         return $this->hasMany(GearConfigurationSecondary::class, ['config_id' => 'id']);
     }
@@ -139,7 +127,7 @@ final class GearConfiguration extends ActiveRecord
             'primary_ability' => $this->primaryAbility ? $this->primaryAbility->toJsonArray() : null,
             'secondary_abilities' => $this->secondaries
                 ? array_map(
-                    static fn ($o) => $o->toJsonArray(),
+                    static fn ($o): ?array => $o->toJsonArray(),
                     $this->secondaries,
                 )
                 : null,

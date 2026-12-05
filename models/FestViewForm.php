@@ -22,7 +22,7 @@ final class FestViewForm extends Model
     public $order;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['region', 'order'], 'required'],

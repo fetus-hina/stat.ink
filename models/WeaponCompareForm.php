@@ -99,7 +99,7 @@ final class WeaponCompareForm extends Model
     }
 
     #[Override]
-    public function __get($name)
+    public function __get($name): mixed
     {
         if ($this->hasAttribute($name)) {
             return $this->getAttribute($name);
@@ -109,7 +109,7 @@ final class WeaponCompareForm extends Model
     }
 
     #[Override]
-    public function __set($name, $value)
+    public function __set($name, $value): void
     {
         if ($this->hasAttribute($name)) {
             $this->setAttribute($name, $value);
@@ -129,7 +129,7 @@ final class WeaponCompareForm extends Model
     }
 
     #[Override]
-    public function __unset($name)
+    public function __unset($name): void
     {
         if ($this->hasAttribute($name)) {
             $this->setAttribute($name, null);
@@ -139,31 +139,31 @@ final class WeaponCompareForm extends Model
     }
 
     #[Override]
-    public function formName()
+    public function formName(): string
     {
         return 'cmp';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
-        $weapons = array_map(static fn ($i) => "weapon{$i}", range(1, static::NUMBER));
-        $rules = array_map(static fn ($i) => "rule{$i}", range(1, static::NUMBER));
+        $weapons = array_map(static fn ($i): string => "weapon{$i}", range(1, static::NUMBER));
+        $rules = array_map(static fn ($i): string => "rule{$i}", range(1, static::NUMBER));
         return [
             [$weapons, WeaponKeyValidator::class],
             [$rules, 'safe',
-                'when' => static fn ($model, $attribute) => $model->$attribute === '@gachi',
+                'when' => static fn ($model, $attribute): bool => $model->$attribute === '@gachi',
             ],
             [$rules, 'exist',
                 'targetClass' => Rule::class,
                 'targetAttribute' => 'key',
-                'when' => static fn ($model, $attribute) => $model->$attribute !== '@gachi',
+                'when' => static fn ($model, $attribute): bool => $model->$attribute !== '@gachi',
             ],
         ];
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         $ret = [];
         foreach (range(1, static::NUMBER) as $i) {

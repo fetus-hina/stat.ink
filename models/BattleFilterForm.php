@@ -90,13 +90,13 @@ final class BattleFilterForm extends Model
     public $id_to;
 
     #[Override]
-    public function formName()
+    public function formName(): string
     {
         return 'filter';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['screen_name'], 'exist',
@@ -110,10 +110,10 @@ final class BattleFilterForm extends Model
             [['rule'], 'exist',
                 'targetClass' => Rule::class,
                 'targetAttribute' => 'key',
-                'when' => fn () => substr($this->rule ?? '', 0, 1) !== '@',
+                'when' => fn (): bool => substr($this->rule ?? '', 0, 1) !== '@',
             ],
             [['rule'], 'validateGameMode',
-                'when' => fn () => substr($this->rule ?? '', 0, 1) === '@',
+                'when' => fn (): bool => substr($this->rule ?? '', 0, 1) === '@',
             ],
             [['map'], 'exist',
                 'targetClass' => Map::class,
@@ -122,35 +122,35 @@ final class BattleFilterForm extends Model
             [['weapon'], 'exist',
                 'targetClass' => Weapon::class,
                 'targetAttribute' => 'key',
-                'when' => fn () => !in_array(substr($this->weapon ?? '', 0, 1), ['@', '+', '*', '~'], true),
+                'when' => fn (): bool => !in_array(substr($this->weapon ?? '', 0, 1), ['@', '+', '*', '~'], true),
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => WeaponType::class,
                 ],
-                'when' => fn () => substr($this->weapon ?? '', 0, 1) === '@',
+                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '@',
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => Subweapon::class,
                 ],
-                'when' => fn () => substr($this->weapon ?? '', 0, 1) === '+',
+                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '+',
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => Special::class,
                 ],
-                'when' => fn () => substr($this->weapon ?? '', 0, 1) === '*',
+                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '*',
             ],
             [['weapon'], 'validateRepresentativeWeapon',
-                'when' => fn () => substr($this->weapon ?? '', 0, 1) === '~',
+                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '~',
             ],
             [['rank'], 'exist',
                 'targetClass' => Rank::class, 'targetAttribute' => 'key',
-                'when' => fn () => substr($this->rank ?? '', 0, 1) !== '~',
+                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) !== '~',
             ],
             [['rank'], 'validateRankGroup',
-                'when' => fn () => substr($this->rank ?? '', 0, 1) === '~',
+                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) === '~',
             ],
             [['result'], 'boolean', 'trueValue' => 'win', 'falseValue' => 'lose'],
             [['term'], 'in',
@@ -182,7 +182,7 @@ final class BattleFilterForm extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'screen_name' => Yii::t('app', 'Screen Name'),
@@ -204,7 +204,7 @@ final class BattleFilterForm extends Model
      * @param array<mixed> $data
      */
     #[Override]
-    public function load($data, $formName = null)
+    public function load($data, $formName = null): bool
     {
         foreach (['id_from', 'id_to'] as $key) {
             if (isset($data[$key])) {

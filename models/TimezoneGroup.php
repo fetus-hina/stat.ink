@@ -27,7 +27,7 @@ use const SORT_ASC;
 final class TimezoneGroup extends ActiveRecord
 {
     #[Override]
-    public static function find()
+    public static function find(): ActiveQuery
     {
         return parent::find()
             ->with('timezones')
@@ -36,11 +36,8 @@ final class TimezoneGroup extends ActiveRecord
             ]);
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'timezone_group';
     }
@@ -49,7 +46,7 @@ final class TimezoneGroup extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['order', 'name'], 'required'],
@@ -64,7 +61,7 @@ final class TimezoneGroup extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -73,10 +70,7 @@ final class TimezoneGroup extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTimezones()
+    public function getTimezones(): ActiveQuery
     {
         return $this->hasMany(Timezone::class, ['group_id' => 'id']);
     }

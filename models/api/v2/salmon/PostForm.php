@@ -175,7 +175,7 @@ final class PostForm extends Model
     private ?string $uuid_formatted = null;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             AutoTrimAttributesBehavior::class,
@@ -183,7 +183,7 @@ final class PostForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [

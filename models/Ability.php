@@ -35,11 +35,8 @@ final class Ability extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'ability';
     }
@@ -48,7 +45,7 @@ final class Ability extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -61,7 +58,7 @@ final class Ability extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -70,18 +67,12 @@ final class Ability extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getStrengthBrands()
+    public function getStrengthBrands(): ActiveQuery
     {
         return $this->hasMany(Brand::class, ['strength_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeaknessBrands()
+    public function getWeaknessBrands(): ActiveQuery
     {
         return $this->hasMany(Brand::class, ['weakness_id' => 'id']);
     }
@@ -142,7 +133,7 @@ final class Ability extends ActiveRecord
             ->orderBy(['key' => SORT_ASC])
             ->all();
         return array_values(array_map(
-            static fn ($model) => $model->toJsonArray(),
+            static fn ($model): array => $model->toJsonArray(),
             $models,
         ));
     }

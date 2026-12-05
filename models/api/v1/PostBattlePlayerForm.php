@@ -41,7 +41,7 @@ final class PostBattlePlayerForm extends Model
     public $my_kill;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             // Every attribute takes a scalar
@@ -68,7 +68,7 @@ final class PostBattlePlayerForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];

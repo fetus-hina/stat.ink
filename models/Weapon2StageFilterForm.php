@@ -30,13 +30,13 @@ final class Weapon2StageFilterForm extends Model
     public $version;
 
     #[Override]
-    public function formName()
+    public function formName(): string
     {
         return 'stages';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['result', 'rank', 'version'], 'string'],
@@ -53,7 +53,7 @@ final class Weapon2StageFilterForm extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'result' => 'Result',

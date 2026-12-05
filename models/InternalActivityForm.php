@@ -22,7 +22,7 @@ final class InternalActivityForm extends Model
     public $only;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['screen_name'], 'required'],

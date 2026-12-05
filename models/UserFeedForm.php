@@ -30,7 +30,7 @@ final class UserFeedForm extends Model
     public $type;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['lang', 'screen_name', 'type'], 'required'],

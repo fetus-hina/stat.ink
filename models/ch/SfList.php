@@ -37,7 +37,7 @@ final class SfList extends Model implements Stringable
     }
 
     #[Override]
-    public function __toString()
+    public function __toString(): string
     {
         return implode(',', array_map(
             static fn (SfItem $item): string => (string)$item,

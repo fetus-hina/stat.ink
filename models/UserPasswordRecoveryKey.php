@@ -33,13 +33,13 @@ use yii\db\ActiveRecord;
 final class UserPasswordRecoveryKey extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_password_recovery_key';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['created_ip', 'used_at', 'used_ip', 'revoked_at', 'revoked_reason'], 'default', 'value' => null],
@@ -56,7 +56,7 @@ final class UserPasswordRecoveryKey extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

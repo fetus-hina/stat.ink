@@ -25,13 +25,13 @@ use yii\db\ActiveRecord;
 final class Rule3Alias extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'rule3_alias';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'rule_id'], 'required'],
@@ -44,7 +44,7 @@ final class Rule3Alias extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

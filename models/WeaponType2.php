@@ -37,11 +37,8 @@ final class WeaponType2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'weapon_type2';
     }
@@ -50,7 +47,7 @@ final class WeaponType2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'category_id', 'name'], 'required'],
@@ -70,7 +67,7 @@ final class WeaponType2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -80,26 +77,17 @@ final class WeaponType2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapons()
+    public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(Weapon2::class, ['type_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon2s()
+    public function getWeapon2s(): ActiveQuery
     {
         return $this->getWeapons();
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getCategory()
+    public function getCategory(): ActiveQuery
     {
         return $this->hasOne(WeaponCategory2::class, ['id' => 'category_id']);
     }

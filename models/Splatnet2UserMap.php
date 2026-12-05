@@ -24,11 +24,8 @@ use yii\db\ActiveRecord;
  */
 final class Splatnet2UserMap extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splatnet2_user_map';
     }
@@ -37,7 +34,7 @@ final class Splatnet2UserMap extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['splatnet_id', 'user_id', 'battles'], 'required'],
@@ -54,7 +51,7 @@ final class Splatnet2UserMap extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'splatnet_id' => 'Splatnet ID',
@@ -63,10 +60,7 @@ final class Splatnet2UserMap extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }

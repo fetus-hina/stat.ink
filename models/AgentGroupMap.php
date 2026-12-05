@@ -23,11 +23,8 @@ use yii\db\ActiveRecord;
  */
 final class AgentGroupMap extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'agent_group_map';
     }
@@ -36,7 +33,7 @@ final class AgentGroupMap extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['group_id', 'agent_name'], 'required'],
@@ -53,7 +50,7 @@ final class AgentGroupMap extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'group_id' => 'Group ID',
@@ -61,10 +58,7 @@ final class AgentGroupMap extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGroup()
+    public function getGroup(): ActiveQuery
     {
         return $this->hasOne(AgentGroup::class, ['id' => 'group_id']);
     }

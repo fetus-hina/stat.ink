@@ -26,7 +26,7 @@ final class WeaponTrendsGetForm extends Model
     public $map;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['rule', 'map'], 'required'],
@@ -42,7 +42,7 @@ final class WeaponTrendsGetForm extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'rule' => 'Mode(rule) Key',

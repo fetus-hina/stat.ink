@@ -26,13 +26,13 @@ use yii\db\ActiveRecord;
 final class PasskeyAaguid extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'passkey_aaguid';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['aaguid', 'name', 'created_at', 'updated_at'], 'required'],
@@ -43,7 +43,7 @@ final class PasskeyAaguid extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'aaguid' => 'Aaguid',

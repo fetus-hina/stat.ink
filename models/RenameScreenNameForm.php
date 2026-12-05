@@ -18,7 +18,7 @@ final class RenameScreenNameForm extends Model
     public string|null $screen_name = null;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['screen_name'], 'required'],
@@ -47,7 +47,7 @@ final class RenameScreenNameForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'screen_name' => Yii::t('app-user', 'New Screen Name (Login Name)'),

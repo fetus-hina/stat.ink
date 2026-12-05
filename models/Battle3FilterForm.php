@@ -69,11 +69,8 @@ final class Battle3FilterForm extends Model
     public ?string $played_with = null;
     public ?string $played_with_side = null;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public function formName()
+    public function formName(): string
     {
         return 'f';
     }
@@ -82,7 +79,7 @@ final class Battle3FilterForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['lobby', 'rule', 'map', 'weapon', 'result', 'knockout', 'term'], 'string'],
@@ -158,7 +155,7 @@ final class Battle3FilterForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'knockout' => Yii::t('app-results', 'Knockout'),

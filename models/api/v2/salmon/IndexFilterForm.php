@@ -53,7 +53,7 @@ final class IndexFilterForm extends Model
     public $count;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['screen_name'], 'required',

@@ -49,7 +49,7 @@ final class DeleteBattleForm extends Model
     public $errorIdList = [];
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             // id takes a scalar or an array of them
@@ -68,7 +68,7 @@ final class DeleteBattleForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];

@@ -25,13 +25,13 @@ use yii\db\ActiveRecord;
 final class SalmonPlayerSpecialUse2 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_player_special_use2';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['player_id', 'wave', 'count'], 'required'],
@@ -46,7 +46,7 @@ final class SalmonPlayerSpecialUse2 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'player_id' => 'Player ID',

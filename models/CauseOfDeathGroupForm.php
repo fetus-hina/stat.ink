@@ -19,13 +19,13 @@ final class CauseOfDeathGroupForm extends Model
     public $level;
 
     #[Override]
-    public function formName()
+    public function formName(): string
     {
         return 'group';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['level'], 'in', 'range' => ['canonical', 'main-weapon', 'type']],
@@ -33,7 +33,7 @@ final class CauseOfDeathGroupForm extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'level' => Yii::t('app', 'Grouping Level'),

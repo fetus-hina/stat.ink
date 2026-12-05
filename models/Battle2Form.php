@@ -100,7 +100,7 @@ final class Battle2Form extends Model
     private bool $isXModeInvalid = false;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return array_merge(parent::behaviors(), [
             AutoTrimAttributesBehavior::class,
@@ -108,7 +108,7 @@ final class Battle2Form extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['lobby_id', 'mode_id', 'rule_id', 'map_id', 'weapon_id'], 'integer', 'min' => 1],
@@ -176,7 +176,7 @@ final class Battle2Form extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'lobby_id' => Yii::t('app', 'Lobby'),

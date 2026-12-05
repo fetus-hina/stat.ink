@@ -50,13 +50,13 @@ use yii\db\ActiveRecord;
 final class Salmon3UserStatsGoldenEgg extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon3_user_stats_golden_egg';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['average_team', 'stddev_team', 'histogram_width_team', 'average_individual', 'stddev_individual', 'histogram_width_individual', 'min_team', 'q1_team', 'q2_team', 'q3_team', 'max_team', 'mode_team', 'min_individual', 'q1_individual', 'q2_individual', 'q3_individual', 'max_individual', 'mode_individual'], 'default', 'value' => null],
@@ -71,7 +71,7 @@ final class Salmon3UserStatsGoldenEgg extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

@@ -38,13 +38,13 @@ use yii\db\ActiveRecord;
 final class StatSpecialUse3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_special_use3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['rule_id', 'stddev', 'percentile_5', 'percentile_25', 'percentile_50', 'percentile_75', 'percentile_95', 'percentile_100'], 'default', 'value' => null],
@@ -60,7 +60,7 @@ final class StatSpecialUse3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

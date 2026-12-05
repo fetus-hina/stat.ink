@@ -27,13 +27,13 @@ use yii\db\ActiveRecord;
 final class StatXPowerDistribHistogram3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_x_power_distrib_histogram3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['season_id', 'rule_id', 'class_value', 'users'], 'required'],
@@ -46,7 +46,7 @@ final class StatXPowerDistribHistogram3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'season_id' => 'Season ID',

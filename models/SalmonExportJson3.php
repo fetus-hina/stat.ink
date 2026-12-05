@@ -28,13 +28,13 @@ use yii\db\ExpressionInterface;
 final class SalmonExportJson3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_export_json3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'last_battle_id', 'updated_at'], 'required'],
@@ -48,7 +48,7 @@ final class SalmonExportJson3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

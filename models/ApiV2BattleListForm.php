@@ -30,7 +30,7 @@ final class ApiV2BattleListForm extends Model
     public $count;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['screen_name'], 'required',

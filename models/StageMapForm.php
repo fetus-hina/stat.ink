@@ -22,7 +22,7 @@ final class StageMapForm extends Model
     public $map;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['map'], 'required'],

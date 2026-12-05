@@ -36,7 +36,7 @@ final class GearForm extends Model
     public $secondary_abilities;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -47,7 +47,7 @@ final class GearForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['primary_ability'], 'string'],

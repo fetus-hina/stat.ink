@@ -25,13 +25,13 @@ use yii\db\ActiveRecord;
 final class StatWeapon3XUsageTerm extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_weapon3_x_usage_term';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'term'], 'required'],
@@ -42,7 +42,7 @@ final class StatWeapon3XUsageTerm extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

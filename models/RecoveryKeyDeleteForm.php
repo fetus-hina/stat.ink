@@ -22,7 +22,7 @@ final class RecoveryKeyDeleteForm extends Model
     public $id;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id'], 'required'],

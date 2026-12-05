@@ -28,13 +28,13 @@ use yii\db\ActiveRecord;
 final class SalmonScheduleWeapon3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_schedule_weapon3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['weapon_id', 'random_id'], 'default', 'value' => null],
@@ -48,7 +48,7 @@ final class SalmonScheduleWeapon3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

@@ -223,7 +223,7 @@ final class PostBattleForm extends Model
     public $max_kill_streak;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [
@@ -268,7 +268,7 @@ final class PostBattleForm extends Model
             // Workaround for https://github.com/hasegaw/IkaLog/commit/c9500c3b54ffe70ba97d49b4167e19c95fee1194
             // And compatibility for https://github.com/fetus-hina/stat.ink/issues/44
             [['fest_title', 'fest_title_after'], 'filter',
-                'filter' => static function ($a) {
+                'filter' => static function ($a): mixed {
                     switch ($a) {
                         case 'campion':
                             return 'champion';
@@ -289,19 +289,19 @@ final class PostBattleForm extends Model
             [['image_judge', 'image_result', 'image_gear'], 'safe'],
             [['image_judge', 'image_result', 'image_gear'], 'file',
                 'maxSize' => 3 * 1024 * 1024,
-                'when' => static fn ($model, $attr) => !is_string($model->$attr),
+                'when' => static fn ($model, $attr): bool => !is_string($model->$attr),
             ],
             [['image_judge', 'image_result', 'image_gear'], 'validateImageFile',
-                'when' => static fn ($model, $attr) => !is_string($model->$attr),
+                'when' => static fn ($model, $attr): bool => !is_string($model->$attr),
             ],
             [['image_judge', 'image_result', 'image_gear'], 'validateImageString',
-                'when' => static fn ($model, $attr) => is_string($model->$attr),
+                'when' => static fn ($model, $attr): bool => is_string($model->$attr),
             ],
             [['start_at', 'end_at'], 'integer'],
             [['agent'], 'string', 'max' => 64],
             [['agent_version'], 'string', 'max' => 255],
             [['agent', 'agent_version'], 'required',
-                'when' => fn ($model, $attr) => TypeHelper::stringOrEmpty($this->agent) !== '' ||
+                'when' => fn ($model, $attr): bool => TypeHelper::stringOrEmpty($this->agent) !== '' ||
                     TypeHelper::stringOrEmpty($this->agent_version) !== '',
             ],
             [['agent_custom'], 'string'],
@@ -318,7 +318,7 @@ final class PostBattleForm extends Model
             [['my_team_count', 'his_team_count'], 'integer', 'min' => 0, 'max' => 100],
             [['link_url'], 'url'],
             [['note', 'private_note'], 'string'],
-            [['note', 'private_note'], 'filter', 'filter' => static function (mixed $value) {
+            [['note', 'private_note'], 'filter', 'filter' => static function (mixed $value): ?string {
                 $value = TypeHelper::stringOrEmpty($value);
                 $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                     ?? throw new RuntimeException(preg_last_error_msg());
@@ -342,7 +342,7 @@ final class PostBattleForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];
@@ -988,10 +988,10 @@ final class PostBattleForm extends Model
         // 3. 各要素の左側の "0" を取り去って
         // 4. 取り去った結果空文字列になる可能性があるのでそのときに "0" にするために int 経由して（黒魔術）
         // 5. "." で再結合する
-        $fConvertVersionDate = static fn ($version_date) => implode(
+        $fConvertVersionDate = static fn ($version_date): string => implode(
             '.',
             array_map(
-                static fn ($a) => (string)(int)ltrim($a, '0'),
+                static fn ($a): string => (string)(int)ltrim($a, '0'),
                 explode(
                     '.',
                     trim(preg_replace('/[^0-9]+/', '.', trim(TypeHelper::stringOrEmpty($version_date)))

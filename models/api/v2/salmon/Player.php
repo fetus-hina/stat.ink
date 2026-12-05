@@ -105,7 +105,7 @@ final class Player extends Model
     public $boss_kills;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             AutoTrimAttributesBehavior::class,
@@ -113,7 +113,7 @@ final class Player extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [
@@ -139,7 +139,7 @@ final class Player extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];

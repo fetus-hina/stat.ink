@@ -43,11 +43,8 @@ final class Gear2 extends ActiveRecord
 
     private ?string $translatedName = null;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'gear2';
     }
@@ -56,7 +53,7 @@ final class Gear2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'type_id', 'brand_id', 'name'], 'required'],
@@ -84,7 +81,7 @@ final class Gear2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -97,26 +94,17 @@ final class Gear2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getAbility()
+    public function getAbility(): ActiveQuery
     {
         return $this->hasOne(Ability2::class, ['id' => 'ability_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBrand()
+    public function getBrand(): ActiveQuery
     {
         return $this->hasOne(Brand2::class, ['id' => 'brand_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getType()
+    public function getType(): ActiveQuery
     {
         return $this->hasOne(GearType::class, ['id' => 'type_id']);
     }

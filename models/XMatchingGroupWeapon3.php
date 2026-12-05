@@ -27,13 +27,13 @@ use yii\db\ActiveRecord;
 final class XMatchingGroupWeapon3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'x_matching_group_weapon3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['version_id', 'weapon_id', 'group_id'], 'required'],
@@ -47,7 +47,7 @@ final class XMatchingGroupWeapon3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'version_id' => 'Version ID',

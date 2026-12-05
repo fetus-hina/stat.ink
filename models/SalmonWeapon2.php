@@ -25,11 +25,8 @@ use yii\db\ActiveRecord;
  */
 final class SalmonWeapon2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_weapon2';
     }
@@ -38,7 +35,7 @@ final class SalmonWeapon2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['schedule_id'], 'required'],
@@ -59,7 +56,7 @@ final class SalmonWeapon2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -68,18 +65,12 @@ final class SalmonWeapon2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSchedule()
+    public function getSchedule(): ActiveQuery
     {
         return $this->hasOne(SalmonSchedule2::class, ['id' => 'schedule_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
     }

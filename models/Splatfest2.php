@@ -47,13 +47,13 @@ use function vsprintf;
 final class Splatfest2 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splatfest2';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['name_a', 'name_b', 'term', 'query_term'], 'required'],
@@ -63,7 +63,7 @@ final class Splatfest2 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

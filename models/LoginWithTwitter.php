@@ -32,11 +32,8 @@ use function trim;
  */
 final class LoginWithTwitter extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'login_with_twitter';
     }
@@ -45,7 +42,7 @@ final class LoginWithTwitter extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'twitter_id', 'screen_name', 'name'], 'trim'],
@@ -75,7 +72,7 @@ final class LoginWithTwitter extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',
@@ -85,10 +82,7 @@ final class LoginWithTwitter extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }

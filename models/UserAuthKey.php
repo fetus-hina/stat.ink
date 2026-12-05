@@ -45,14 +45,14 @@ class UserAuthKey extends ActiveRecord
     public ?string $auth_key_raw = null;
 
     #[Override]
-    public static function find()
+    public static function find(): ActiveQuery
     {
         return parent::find()
             ->andWhere(['>=', 'expires_at', new Now()]);
     }
 
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_auth_key';
     }
@@ -63,7 +63,7 @@ class UserAuthKey extends ActiveRecord
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             TimestampBehavior::class,
@@ -82,7 +82,7 @@ class UserAuthKey extends ActiveRecord
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id'], 'required'],
@@ -100,7 +100,7 @@ class UserAuthKey extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

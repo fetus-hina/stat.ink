@@ -36,17 +36,14 @@ use function json_validate;
  */
 final class Battle2Splatnet extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'battle2_splatnet';
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return array_merge(parent::behaviors(), [
             'typecast' => [
@@ -66,7 +63,7 @@ final class Battle2Splatnet extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id', 'json'], 'required'],
@@ -83,7 +80,7 @@ final class Battle2Splatnet extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -91,10 +88,7 @@ final class Battle2Splatnet extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle()
+    public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle2::class, ['id' => 'id']);
     }

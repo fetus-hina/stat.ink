@@ -262,7 +262,7 @@ final class PostBattleForm extends Model
     public ?bool $isCreated = null;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -273,7 +273,7 @@ final class PostBattleForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['uuid', 'lobby', 'rule', 'stage', 'weapon', 'result', 'rank_before', 'rank_after', 'note'], 'string'],
@@ -298,11 +298,11 @@ final class PostBattleForm extends Model
             [['agent'], 'string', 'max' => 64],
             [['agent_version'], 'string', 'max' => 255],
             [['agent', 'agent_version'], 'required',
-                'when' => fn () => self::strVal($this->agent) !== null || self::strVal($this->agent_version) !== null,
+                'when' => fn (): bool => self::strVal($this->agent) !== null || self::strVal($this->agent_version) !== null,
             ],
             [['agent_version'], AgentVersionValidator::class,
                 'gameVersion' => 'splatoon3',
-                'when' => fn () => self::strVal($this->agent) !== null && self::strVal($this->agent_version) !== null,
+                'when' => fn (): bool => self::strVal($this->agent) !== null && self::strVal($this->agent_version) !== null,
             ],
             [['event'], Base64Validator::class],
 
@@ -402,7 +402,7 @@ final class PostBattleForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];
@@ -436,10 +436,7 @@ final class PostBattleForm extends Model
         return $this->test === 'yes' || $this->test === true;
     }
 
-    /**
-     * @return Battle3|bool|null
-     */
-    public function save()
+    public function save(): Battle3|true|null
     {
         if (!$this->validate()) {
             return null;

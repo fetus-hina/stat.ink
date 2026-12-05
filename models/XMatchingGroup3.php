@@ -27,13 +27,13 @@ use yii\db\ActiveRecord;
 final class XMatchingGroup3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'x_matching_group3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['name', 'short_name', 'color', 'rank'], 'required'],
@@ -49,7 +49,7 @@ final class XMatchingGroup3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

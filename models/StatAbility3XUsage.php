@@ -82,13 +82,13 @@ use yii\db\ActiveRecord;
 final class StatAbility3XUsage extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_ability3_x_usage';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['drop_roller_avg'], 'default', 'value' => 0],
@@ -105,7 +105,7 @@ final class StatAbility3XUsage extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'season_id' => 'Season ID',

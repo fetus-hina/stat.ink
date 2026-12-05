@@ -26,13 +26,13 @@ use yii\db\ActiveRecord;
 final class BattleImageResult3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'battle_image_result3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['battle_id', 'filename'], 'required'],
@@ -47,7 +47,7 @@ final class BattleImageResult3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'battle_id' => 'Battle ID',

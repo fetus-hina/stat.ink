@@ -23,7 +23,7 @@ final class PatchBattle3UrlForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['link_url'], 'string'],
@@ -39,7 +39,7 @@ final class PatchBattle3UrlForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];

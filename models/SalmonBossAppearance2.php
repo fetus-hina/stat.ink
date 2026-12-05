@@ -29,11 +29,8 @@ final class SalmonBossAppearance2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_boss_appearance2';
     }
@@ -42,7 +39,7 @@ final class SalmonBossAppearance2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['salmon_id', 'boss_id', 'count'], 'required'],
@@ -64,7 +61,7 @@ final class SalmonBossAppearance2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'salmon_id' => 'Salmon ID',
@@ -73,18 +70,12 @@ final class SalmonBossAppearance2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSalmon()
+    public function getSalmon(): ActiveQuery
     {
         return $this->hasOne(Salmon2::class, ['id' => 'salmon_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBoss()
+    public function getBoss(): ActiveQuery
     {
         return $this->hasOne(SalmonBoss2::class, ['id' => 'boss_id']);
     }

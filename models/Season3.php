@@ -53,13 +53,13 @@ use yii\db\ExpressionInterface;
 final class Season3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'season3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name', 'start_at', 'end_at', 'term'], 'required'],
@@ -72,7 +72,7 @@ final class Season3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

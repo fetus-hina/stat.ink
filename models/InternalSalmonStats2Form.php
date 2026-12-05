@@ -20,7 +20,7 @@ final class InternalSalmonStats2Form extends Model
     public $screen_name;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['screen_name'], 'trim'],

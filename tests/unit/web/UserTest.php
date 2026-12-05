@@ -167,18 +167,18 @@ final class UserTest extends Unit
     private function createUserModelIdentity(string $validAuthKey): UserModel
     {
         $identity = new class extends UserModel {
-            public static ?UserModel $instance = null;
+            public static ?self $instance = null;
 
             public string $validAuthKey = '';
 
             #[Override]
-            public static function findIdentity($id)
+            public static function findIdentity($id): ?static
             {
                 return self::$instance;
             }
 
             #[Override]
-            public function validateAuthKey($authKey)
+            public function validateAuthKey($authKey): bool
             {
                 return $authKey === $this->validAuthKey;
             }

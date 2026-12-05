@@ -71,7 +71,7 @@ final class BattlePlayer2 extends ActiveRecord
     private User|false|null $user = false;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             // [
@@ -81,11 +81,8 @@ final class BattlePlayer2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'battle_player2';
     }
@@ -94,7 +91,7 @@ final class BattlePlayer2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['battle_id', 'is_my_team', 'is_me'], 'required'],
@@ -139,7 +136,7 @@ final class BattlePlayer2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -166,26 +163,17 @@ final class BattlePlayer2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle()
+    public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle2::class, ['id' => 'battle_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRank()
+    public function getRank(): ActiveQuery
     {
         return $this->hasOne(Rank2::class, ['id' => 'rank_id']);
     }

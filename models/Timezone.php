@@ -33,18 +33,15 @@ use const SORT_ASC;
 final class Timezone extends ActiveRecord
 {
     #[Override]
-    public static function find()
+    public static function find(): ActiveQuery
     {
         return parent::find()->orderBy([
             '{{timezone}}.[[order]]' => SORT_ASC,
         ]);
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'timezone';
     }
@@ -53,7 +50,7 @@ final class Timezone extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['identifier', 'name', 'region_id'], 'required'],
@@ -78,7 +75,7 @@ final class Timezone extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -90,34 +87,22 @@ final class Timezone extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRegion()
+    public function getRegion(): ActiveQuery
     {
         return $this->hasOne(Region::class, ['id' => 'region_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGroup()
+    public function getGroup(): ActiveQuery
     {
         return $this->hasOne(TimezoneGroup::class, ['id' => 'group_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTimezoneCountries()
+    public function getTimezoneCountries(): ActiveQuery
     {
         return $this->hasMany(TimezoneCountry::class, ['timezone_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getCountries()
+    public function getCountries(): ActiveQuery
     {
         return $this->hasMany(Country::class, ['id' => 'country_id'])
             ->viaTable('timezone_country', ['timezone_id' => 'id'])

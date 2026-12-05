@@ -213,7 +213,7 @@ final class Battle extends ActiveRecord
     }
 
     #[Override]
-    public function __get($attr)
+    public function __get($attr): mixed
     {
         switch ($attr) {
             case 'kill_rate':
@@ -224,11 +224,8 @@ final class Battle extends ActiveRecord
         }
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'battle';
     }
@@ -260,7 +257,7 @@ final class Battle extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'at', 'period'], 'required'],
@@ -300,7 +297,7 @@ final class Battle extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -365,125 +362,80 @@ final class Battle extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getAgent()
+    public function getAgent(): ActiveQuery
     {
         return $this->hasOne(Agent::class, ['id' => 'agent_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getEnv()
+    public function getEnv(): ActiveQuery
     {
         return $this->hasOne(Environment::class, ['id' => 'env_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getFestTitle()
+    public function getFestTitle(): ActiveQuery
     {
         return $this->hasOne(FestTitle::class, ['id' => 'fest_title_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getFestTitleAfter()
+    public function getFestTitleAfter(): ActiveQuery
     {
         return $this->hasOne(FestTitle::class, ['id' => 'fest_title_after_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getHeadgear()
+    public function getHeadgear(): ActiveQuery
     {
         return $this->hasOne(GearConfiguration::class, ['id' => 'headgear_id'])
             ->with(['primaryAbility', 'secondaries.ability']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getClothing()
+    public function getClothing(): ActiveQuery
     {
         return $this->hasOne(GearConfiguration::class, ['id' => 'clothing_id'])
             ->with(['primaryAbility', 'secondaries.ability']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getShoes()
+    public function getShoes(): ActiveQuery
     {
         return $this->hasOne(GearConfiguration::class, ['id' => 'shoes_id'])
             ->with(['primaryAbility', 'secondaries.ability']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGender()
+    public function getGender(): ActiveQuery
     {
         return $this->hasOne(Gender::class, ['id' => 'gender_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLobby()
+    public function getLobby(): ActiveQuery
     {
         return $this->hasOne(Lobby::class, ['id' => 'lobby_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMap()
+    public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map::class, ['id' => 'map_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRank()
+    public function getRank(): ActiveQuery
     {
         return $this->hasOne(Rank::class, ['id' => 'rank_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRankAfter()
+    public function getRankAfter(): ActiveQuery
     {
         return $this->hasOne(Rank::class, ['id' => 'rank_after_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);
     }
@@ -497,28 +449,19 @@ final class Battle extends ActiveRecord
             : null;
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattleDeathReasons()
+    public function getBattleDeathReasons(): ActiveQuery
     {
         return $this->hasMany(BattleDeathReason::class, ['battle_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getReasons()
+    public function getReasons(): ActiveQuery
     {
         return $this
             ->hasMany(DeathReason::class, ['id' => 'reason_id'])
             ->viaTable('battle_death_reason', ['battle_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattlePlayers()
+    public function getBattlePlayers(): ActiveQuery
     {
         return $this->hasMany(BattlePlayer::class, ['battle_id' => 'id'])
             ->with(['weapon', 'weapon.type', 'weapon.subweapon', 'weapon.special', 'rank'])
@@ -537,10 +480,7 @@ final class Battle extends ActiveRecord
             ->andWhere(['{{battle_player}}.[[is_my_team]]' => false]);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattleImages()
+    public function getBattleImages(): ActiveQuery
     {
         return $this->hasMany(BattleImage::class, ['battle_id' => 'id']);
     }
@@ -568,10 +508,7 @@ final class Battle extends ActiveRecord
         return $this->hasOne(BattleEvents::class, ['id' => 'id']);
     }
 
-    /**
-     * @return string|null
-     */
-    public function getEvents()
+    public function getEvents(): ?string
     {
         $model = $this->battleEvents;
         return $model ? $model->events : null;
@@ -625,18 +562,12 @@ final class Battle extends ActiveRecord
 
     // compat
 
-    /**
-     * @return int
-     */
-    public function getPeriodId()
+    public function getPeriodId(): int
     {
         return $this->period;
     }
 
-    /**
-     * @return int|null
-     */
-    public function getInked()
+    public function getInked(): ?int
     {
         if (
             $this->my_point === null ||
@@ -734,7 +665,7 @@ final class Battle extends ActiveRecord
         if ($this->version_id) {
             return;
         }
-        $time = (function () {
+        $time = (function (): int|false {
             if (is_string($this->end_at) && trim($this->end_at) !== '') {
                 return strtotime($this->end_at);
             }
@@ -760,14 +691,11 @@ final class Battle extends ActiveRecord
         $stat->save();
     }
 
-    /**
-     * @return false|void
-     */
-    public function updateUserWeapon()
+    public function updateUserWeapon(): bool
     {
         $dirty = $this->getDirtyAttributes();
         if (!isset($dirty['weapon_id'])) {
-            return;
+            return true;
         }
         if (!$this->getIsNewRecord()) {
             if ($oldWeaponId = $this->oldAttributes['weapon_id']) {
@@ -808,10 +736,12 @@ final class Battle extends ActiveRecord
                 return false;
             }
         }
+
+        return true;
     }
 
     #[Override]
-    public function beforeDelete()
+    public function beforeDelete(): bool
     {
         if (!parent::beforeDelete()) {
             return false;
@@ -885,7 +815,7 @@ final class Battle extends ActiveRecord
             'death_reasons' => in_array('death_reasons', $skips, true)
                 ? null
                 : array_map(
-                    static fn ($model) => $model->toJsonArray(),
+                    static fn ($model): array => $model->toJsonArray(),
                     $this->battleDeathReasons,
                 ),
             'gender' => $this->gender ? $this->gender->toJsonArray() : null,
@@ -936,7 +866,7 @@ final class Battle extends ActiveRecord
             'players' => in_array('players', $skips, true) || count($this->battlePlayers) === 0
                 ? null
                 : array_map(
-                    static fn ($model) => $model->toJsonArray(),
+                    static fn ($model): array => $model->toJsonArray(),
                     $this->battlePlayers,
                 ),
             'events' => $events,
@@ -1047,7 +977,7 @@ final class Battle extends ActiveRecord
 
         if ($this->battlePlayers) {
             $ret['players'] = array_map(
-                function ($p) {
+                function ($p): array|stdClass {
                     $ret = [];
                     if ($this->is_win !== null) {
                         $ret['team'] = $this->is_win === $p->is_my_team ? 1 : 2;

@@ -67,11 +67,8 @@ final class Salmon3FilterForm extends Model
     public string|null $term_from = null;
     public string|null $term_to = null;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public function formName()
+    public function formName(): string
     {
         return 'f';
     }
@@ -80,7 +77,7 @@ final class Salmon3FilterForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['lobby', 'map', 'result', 'term', 'term_from', 'term_to'], 'string'],
@@ -141,7 +138,7 @@ final class Salmon3FilterForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'lobby' => Yii::t('app', 'Lobby'),

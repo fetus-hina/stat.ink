@@ -45,11 +45,8 @@ final class Splatfest extends ActiveRecord
             ]);
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splatfest';
     }
@@ -58,7 +55,7 @@ final class Splatfest extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['region_id', 'name', 'start_at', 'end_at', 'order'], 'required'],
@@ -75,7 +72,7 @@ final class Splatfest extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -87,42 +84,27 @@ final class Splatfest extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRegion()
+    public function getRegion(): ActiveQuery
     {
         return $this->hasOne(Region::class, ['id' => 'region_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSplatfestBattleSummaries()
+    public function getSplatfestBattleSummaries(): ActiveQuery
     {
         return $this->hasMany(SplatfestBattleSummary::class, ['fest_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSplatfestMaps()
+    public function getSplatfestMaps(): ActiveQuery
     {
         return $this->hasMany(SplatfestMap::class, ['splatfest_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSplatfestTeams()
+    public function getSplatfestTeams(): ActiveQuery
     {
         return $this->hasMany(SplatfestTeam::class, ['fest_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTeams()
+    public function getTeams(): ActiveQuery
     {
         return $this->hasMany(Team::class, ['id' => 'team_id'])->viaTable('splatfest_team', ['fest_id' => 'id']);
     }

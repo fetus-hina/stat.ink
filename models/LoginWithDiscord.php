@@ -32,11 +32,8 @@ use function headers_sent;
  */
 final class LoginWithDiscord extends ActiveRecord implements OAuth2LoginLinkInterface
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'login_with_discord';
     }
@@ -45,7 +42,7 @@ final class LoginWithDiscord extends ActiveRecord implements OAuth2LoginLinkInte
      * @inheritdoc
      */
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -59,7 +56,7 @@ final class LoginWithDiscord extends ActiveRecord implements OAuth2LoginLinkInte
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'discord_id', 'email', 'name'], 'trim'],
@@ -81,7 +78,7 @@ final class LoginWithDiscord extends ActiveRecord implements OAuth2LoginLinkInte
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',
@@ -91,16 +88,13 @@ final class LoginWithDiscord extends ActiveRecord implements OAuth2LoginLinkInte
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
     #[Override]
-    public function login()
+    public function login(): bool
     {
         $user = $this->user;
 

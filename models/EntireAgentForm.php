@@ -23,7 +23,7 @@ final class EntireAgentForm extends Model
     public $b32name;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             ['b32name', 'required'],

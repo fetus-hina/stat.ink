@@ -63,7 +63,7 @@ final class PostSalmonStatsForm extends Model
     public $created_id;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -74,7 +74,7 @@ final class PostSalmonStatsForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['as_of'], 'default', 'value' => static fn (self $model, string $attribute): int => DateTimeHelper::requestTime()],

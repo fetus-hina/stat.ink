@@ -77,7 +77,7 @@ final class ProfileForm extends Model
     public $hide_data_on_toppage;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['name', 'nnid', 'twitter', 'ikanakama', 'ikanakama2', 'env'], 'filter',
@@ -141,7 +141,7 @@ final class ProfileForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'name' => Yii::t('app-user', 'Name (for display)'),

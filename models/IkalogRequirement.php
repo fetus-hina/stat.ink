@@ -21,11 +21,8 @@ use yii\db\ActiveRecord;
  */
 final class IkalogRequirement extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'ikalog_requirement';
     }
@@ -34,7 +31,7 @@ final class IkalogRequirement extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['from', 'version_date'], 'required'],
@@ -47,7 +44,7 @@ final class IkalogRequirement extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

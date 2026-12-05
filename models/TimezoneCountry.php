@@ -25,13 +25,13 @@ use yii\db\ActiveRecord;
 final class TimezoneCountry extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'timezone_country';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['timezone_id', 'country_id'], 'required'],
@@ -54,7 +54,7 @@ final class TimezoneCountry extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'timezone_id' => 'Timezone ID',

@@ -50,11 +50,8 @@ use yii\db\ActiveRecord;
  */
 final class StatWeapon2UseCountPerMonth extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_weapon2_use_count_per_month';
     }
@@ -63,7 +60,7 @@ final class StatWeapon2UseCountPerMonth extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['year_month', 'rule_id', 'weapon_id', 'map_id', 'battles', 'wins', 'kills', 'deaths'], 'required'],
@@ -96,7 +93,7 @@ final class StatWeapon2UseCountPerMonth extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'year_month' => 'Year Month',
@@ -129,26 +126,17 @@ final class StatWeapon2UseCountPerMonth extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMap()
+    public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map2::class, ['id' => 'map_id']);
     }

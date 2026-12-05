@@ -41,7 +41,7 @@ final class EmailVerifyForm extends Model
     public $validVerifyCode;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['email', 'verifyCode'], 'trim'],
@@ -62,7 +62,7 @@ final class EmailVerifyForm extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'email' => Yii::t('app', 'Email'),

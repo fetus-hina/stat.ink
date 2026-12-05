@@ -24,11 +24,8 @@ use yii\db\ActiveRecord;
  */
 final class SplapiRule extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'splapi_rule';
     }
@@ -37,7 +34,7 @@ final class SplapiRule extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['rule_id', 'name'], 'required'],
@@ -51,7 +48,7 @@ final class SplapiRule extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -60,10 +57,7 @@ final class SplapiRule extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }

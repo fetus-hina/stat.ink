@@ -37,11 +37,8 @@ final class StatWeaponVsWeapon extends ActiveRecord
         return new StatWeaponVsWeaponQuery(static::class);
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_weapon_vs_weapon';
     }
@@ -50,7 +47,7 @@ final class StatWeaponVsWeapon extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['version_id', 'rule_id', 'weapon_id_1', 'weapon_id_2', 'battle_count', 'win_count'], 'required'],
@@ -78,7 +75,7 @@ final class StatWeaponVsWeapon extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'version_id' => 'Version ID',
@@ -90,34 +87,22 @@ final class StatWeaponVsWeapon extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getVersion()
+    public function getVersion(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersion::class, ['id' => 'version_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeaponId1()
+    public function getWeaponId1(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id_1']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeaponId2()
+    public function getWeaponId2(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id_2']);
     }

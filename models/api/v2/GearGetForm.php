@@ -42,7 +42,7 @@ final class GearGetForm extends Model
     public $ability;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['type', 'brand', 'ability'], 'string'],
@@ -65,7 +65,7 @@ final class GearGetForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];

@@ -17,11 +17,8 @@ final class KDWin3FilterForm extends Model
     public ?string $lobby = null;
     public ?string $season = null;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public function formName()
+    public function formName(): string
     {
         return 'filter';
     }
@@ -30,7 +27,7 @@ final class KDWin3FilterForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['lobby', 'season'], 'string'],
@@ -49,7 +46,7 @@ final class KDWin3FilterForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [];
     }

@@ -28,13 +28,13 @@ use yii\db\ActiveRecord;
 final class SalmonBossAppearance3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'salmon_boss_appearance3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['salmon_id', 'boss_id', 'appearances', 'defeated', 'defeated_by_me'], 'required'],
@@ -47,7 +47,7 @@ final class SalmonBossAppearance3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'salmon_id' => 'Salmon ID',

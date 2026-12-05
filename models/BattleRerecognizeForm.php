@@ -53,7 +53,7 @@ final class BattleRerecognizeForm extends Model
     private bool $playersChanged = false;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id'], 'exist',
@@ -67,7 +67,7 @@ final class BattleRerecognizeForm extends Model
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

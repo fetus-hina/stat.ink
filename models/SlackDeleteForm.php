@@ -22,7 +22,7 @@ final class SlackDeleteForm extends Model
     public $id;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id'], 'exist', 'targetClass' => Slack::class, 'targetAttribute' => 'id'],

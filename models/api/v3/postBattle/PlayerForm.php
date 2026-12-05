@@ -78,7 +78,7 @@ final class PlayerForm extends Model
     private $gearsForm = null;
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             [
@@ -89,7 +89,7 @@ final class PlayerForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['me'], 'required'],
@@ -132,7 +132,7 @@ final class PlayerForm extends Model
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
         ];

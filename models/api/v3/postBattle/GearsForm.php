@@ -32,7 +32,7 @@ final class GearsForm extends Model
     public ?GearForm $shoesForm = null;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['headgear', 'clothing', 'shoes'], 'validateGear'],

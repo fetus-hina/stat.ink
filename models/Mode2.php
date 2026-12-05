@@ -35,11 +35,8 @@ final class Mode2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'mode2';
     }
@@ -48,7 +45,7 @@ final class Mode2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -63,7 +60,7 @@ final class Mode2 extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -72,18 +69,12 @@ final class Mode2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getModeRules()
+    public function getModeRules(): ActiveQuery
     {
         return $this->hasMany(ModeRule2::class, ['mode_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRules()
+    public function getRules(): ActiveQuery
     {
         return $this->hasMany(Rule2::class, ['id' => 'rule_id'])
             ->viaTable('mode_rule2', ['mode_id' => 'id']);

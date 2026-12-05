@@ -27,11 +27,8 @@ use yii\db\ExpressionInterface;
  */
 final class BattleEditHistory extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'battle_edit_history';
     }
@@ -40,7 +37,7 @@ final class BattleEditHistory extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['battle_id', 'diff'], 'required'],
@@ -54,7 +51,7 @@ final class BattleEditHistory extends ActiveRecord
      * @inheritdoc
      */
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -64,10 +61,7 @@ final class BattleEditHistory extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle()
+    public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle::class, ['id' => 'battle_id']);
     }
