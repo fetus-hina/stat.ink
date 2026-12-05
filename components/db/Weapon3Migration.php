@@ -46,6 +46,7 @@ trait Weapon3Migration
      * @phpstan-param non-empty-string|null $canonical
      * @phpstan-param 'A+'|'A-'|'B'|'C+'|'C-'|'D+'|'D-'|'E+'|'E-'|null $xGroup
      * @phpstan-param 'S'|'M'|'L'|'C'|null $xGroup2
+     * @phpstan-param list<string> $aliases
      */
     protected function upWeapon3(
         string $key,

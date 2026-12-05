@@ -20,6 +20,9 @@ use function vsprintf;
 
 trait StageMigration
 {
+    /**
+     * @param array<string, int|null> $list
+     */
     protected function setArea(array $list): void
     {
         $db = Yii::$app->db;
@@ -28,7 +31,7 @@ trait StageMigration
             (static fn (): string => implode(' ', array_map(
                 static fn (string $key, ?int $area): string => vsprintf('WHEN %s THEN %s', [
                     $db->quoteValue($key),
-                    $area === null ? 'NULL' : $db->quoteValue($area),
+                    $area ?? 'NULL',
                 ]),
                 array_keys($list),
                 array_values($list),
