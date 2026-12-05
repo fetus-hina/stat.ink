@@ -20,12 +20,9 @@ final class StartAction extends BaseAction
     #[Override]
     public function run(): string
     {
-        switch (strtolower(Yii::$app->language)) {
-            case 'ja-jp':
-                return $this->controller->render('start.ja.php');
-
-            default:
-                return $this->controller->render('start.en.php');
-        }
+        return match (strtolower(Yii::$app->language)) {
+            'ja-jp' => $this->controller->render('start.ja.php'),
+            default => $this->controller->render('start.en.php'),
+        };
     }
 }

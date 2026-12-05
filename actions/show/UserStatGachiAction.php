@@ -230,41 +230,19 @@ final class UserStatGachiAction extends BaseAction
     private function calcGraphExp(?string $key, ?int $exp): int
     {
         $exp ??= 0;
-        switch ($key) {
-            case 's+':
-                $exp += 1000;
-                break;
-            case 's':
-                $exp += 900;
-                break;
-            case 'a+':
-                $exp += 800;
-                break;
-            case 'a':
-                $exp += 700;
-                break;
-            case 'a-':
-                $exp += 600;
-                break;
-            case 'b+':
-                $exp += 500;
-                break;
-            case 'b':
-                $exp += 400;
-                break;
-            case 'b-':
-                $exp += 300;
-                break;
-            case 'c+':
-                $exp += 200;
-                break;
-            case 'c':
-                $exp += 100;
-                break;
-            case 'c-':
-                $exp += 0;
-                break;
-        }
+        $exp += match ($key) {
+            's+' => 1000,
+            's' => 900,
+            'a+' => 800,
+            'a' => 700,
+            'a-' => 600,
+            'b+' => 500,
+            'b' => 400,
+            'b-' => 300,
+            'c+' => 200,
+            'c' => 100,
+            default => 0,
+        };
         return $exp;
     }
 

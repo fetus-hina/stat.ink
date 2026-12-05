@@ -313,17 +313,12 @@ final class User2Action extends BaseAction
                             return Yii::t('app-rule2', 'Splatfest', [], $lang);
 
                         case 'gachi':
-                            switch ($battle->lobby->key ?? '') {
-                                case 'standard':
-                                    return Yii::t('app-rule2', 'Ranked Battle (Solo)', [], $lang);
-
-                                case 'squad_2':
-                                    return Yii::t('app-rule2', 'League Battle (Twin)', [], $lang);
-
-                                case 'squad_4':
-                                    return Yii::t('app-rule2', 'League Battle (Quad)', [], $lang);
-                            }
-                            return Yii::t('app-rule2', 'Ranked Battle', [], $lang);
+                            return match ($battle->lobby->key ?? '') {
+                                'standard' => Yii::t('app-rule2', 'Ranked Battle (Solo)', [], $lang),
+                                'squad_2' => Yii::t('app-rule2', 'League Battle (Twin)', [], $lang),
+                                'squad_4' => Yii::t('app-rule2', 'League Battle (Quad)', [], $lang),
+                                default => Yii::t('app-rule2', 'Ranked Battle', [], $lang),
+                            };
 
                         case 'private':
                             return Yii::t('app-rule2', 'Private Battle', [], $lang);

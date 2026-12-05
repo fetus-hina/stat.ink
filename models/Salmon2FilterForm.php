@@ -160,23 +160,20 @@ final class Salmon2FilterForm extends Model
                     throw new Exception();
                 }
 
-                switch (substr($v, 0, $pos)) {
-                    case 'rotation':
-                        $v = substr($v, $pos + 1);
-                        if (preg_match('/^\d+$/', $v)) {
-                            $this->filterRotation = [(int)$v, (int)$v];
-                        } elseif (preg_match('/^(\d+)-(\d+)$/', $v, $match)) {
-                            $this->filterRotation = [
-                                (int)$match[1],
-                                (int)$match[2],
-                            ];
-                        } else {
-                            throw new Exception();
-                        }
-                        return;
+                if (substr($v, 0, $pos) !== 'rotation') {
+                    throw new Exception();
+                }
 
-                    default:
-                        throw new Exception();
+                $v = substr($v, $pos + 1);
+                if (preg_match('/^\d+$/', $v)) {
+                    $this->filterRotation = [(int)$v, (int)$v];
+                } elseif (preg_match('/^(\d+)-(\d+)$/', $v, $match)) {
+                    $this->filterRotation = [
+                        (int)$match[1],
+                        (int)$match[2],
+                    ];
+                } else {
+                    throw new Exception();
                 }
             }
         } catch (Throwable $e) {

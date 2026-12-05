@@ -283,35 +283,21 @@ final class Battle2Form extends Model
         }
 
         if ($mode && $mode->key === 'fest') {
-            if ($lobby) {
-                switch ($lobby->key) {
-                    case 'squad_4':
-                        return 'squad_4-fest-nawabari';
-
-                    case 'fest_normal':
-                        return 'fest_normal-fest-nawabari';
-                }
-            }
-
-            return 'standard-fest-nawabari';
+            return match ($lobby?->key) {
+                'squad_4' => 'squad_4-fest-nawabari',
+                'fest_normal' => 'fest_normal-fest-nawabari',
+                default => 'standard-fest-nawabari',
+            };
         }
 
         if ($rule) {
-            switch ($rule->key) {
-                case 'nawabari':
-                    return 'standard-regular-nawabari';
-
-                case 'area':
-                case 'yagura':
-                case 'hoko':
-                case 'asari':
-                    return $lobby && ($lobby->key === 'squad_2' || $lobby->key === 'squad_4')
-                        ? sprintf('%s-gachi-%s', $lobby->key, $rule->key)
-                        : sprintf('standard-gachi-%s', $rule->key);
-
-                default:
-                    return null;
-            }
+            return match ($rule->key) {
+                'nawabari' => 'standard-regular-nawabari',
+                'area', 'yagura', 'hoko', 'asari' => $lobby && ($lobby->key === 'squad_2' || $lobby->key === 'squad_4')
+                    ? sprintf('%s-gachi-%s', $lobby->key, $rule->key)
+                    : sprintf('standard-gachi-%s', $rule->key),
+                default => null,
+            };
         }
         return null;
     }
@@ -367,16 +353,11 @@ final class Battle2Form extends Model
 
     public function getIsWin(): ?bool
     {
-        switch ($this->result) {
-            case 'win':
-                return true;
-
-            case 'lose':
-                return false;
-
-            default:
-                return null;
-        }
+        return match ($this->result) {
+            'win' => true,
+            'lose' => false,
+            default => null,
+        };
     }
 
     public static function fromBattle(Battle2 $battle): self

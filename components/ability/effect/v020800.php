@@ -22,27 +22,11 @@ class v020800 extends v020700
     #[Override]
     protected function getSpecialLossPctBase(): ?float
     {
-        switch ($this->battle->weapon->key ?? null) {
-            case 'barrelspinner_remix':
-            case 'bold_7':
-            case 'h3reelgun_cherry':
-            case 'longblaster_necro':
-            case 'nova':
-            case 'splatroller_corocoro':
-            case 'splatspinner_repair':
-                return 0.4;
-
-            case 'nzap83':
-            case 'promodeler_pg':
-            case 'splatcharger_bento':
-            case 'splatscope_bento':
-                return 0.6;
-
-            case 'splatspinner_collabo':
-                return 0.75;
-
-            default:
-                return parent::getSpecialLossPctBase();
-        }
+        return match ($this->battle->weapon->key ?? null) {
+            'barrelspinner_remix', 'bold_7', 'h3reelgun_cherry', 'longblaster_necro', 'nova', 'splatroller_corocoro', 'splatspinner_repair' => 0.4,
+            'nzap83', 'promodeler_pg', 'splatcharger_bento', 'splatscope_bento' => 0.6,
+            'splatspinner_collabo' => 0.75,
+            default => parent::getSpecialLossPctBase(),
+        };
     }
 }

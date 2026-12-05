@@ -23,24 +23,13 @@ BlackoutHintAsset::register($this);
 ?>
 <p>
   <?= Html::encode(
-    (static function () use ($conf): string {
-      switch ($conf) {
-        case User::BLACKOUT_NOT_BLACKOUT:
-          return Yii::t('app-user', 'No black out');
-
-        case User::BLACKOUT_NOT_PRIVATE:
-          return Yii::t('app-user', 'Black out except private battle');
-
-        case User::BLACKOUT_NOT_FRIEND:
-          return Yii::t('app-user', 'Black out except private battle and teammate on squad battle (tri or quad)');
-
-        case User::BLACKOUT_ALWAYS:
-          return Yii::t('app-user', 'Black out other players');
-
-        default:
-          return "({$conf})";
-      }
-    })(),
+    match ($conf) {
+      User::BLACKOUT_NOT_BLACKOUT => Yii::t('app-user', 'No black out'),
+      User::BLACKOUT_NOT_PRIVATE => Yii::t('app-user', 'Black out except private battle'),
+      User::BLACKOUT_NOT_FRIEND => Yii::t('app-user', 'Black out except private battle and teammate on squad battle (tri or quad)'),
+      User::BLACKOUT_ALWAYS => Yii::t('app-user', 'Black out other players'),
+      default => "({$conf})",
+    },
   ) . "\n" ?>
 </p>
 <div>

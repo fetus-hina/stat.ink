@@ -156,15 +156,12 @@ final class IndexFilterForm extends Model
             return;
         }
 
-        switch ($this->only) {
-            case 'splatnet_number':
-                $query->andWhere(['not', ['splatnet_number' => null]]);
-                $query->orderBy(['splatnet_number' => SORT_DESC]);
-                break;
-
-            default:
-                throw new NotSupportedException('BUG: unknown "only" value: ' . Json::encode($this->only));
+        if ($this->only !== 'splatnet_number') {
+            throw new NotSupportedException('BUG: unknown "only" value: ' . Json::encode($this->only));
         }
+
+        $query->andWhere(['not', ['splatnet_number' => null]]);
+        $query->orderBy(['splatnet_number' => SORT_DESC]);
     }
 
     protected function decorateQueryByStage(ActiveQuery $query): void

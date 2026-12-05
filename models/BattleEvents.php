@@ -17,6 +17,7 @@ use function base64_decode;
 use function base64_encode;
 use function gzdecode;
 use function gzencode;
+use function str_starts_with;
 use function strlen;
 use function substr;
 
@@ -89,15 +90,9 @@ final class BattleEvents extends ActiveRecord
 
     public function decodeEvents(): void
     {
-        switch (substr($this->events, 0, 2)) {
-            case '[{':
-            default:
-                break;
-
-            case 'gz':
-                $binary = base64_decode(substr($this->events, 2));
-                $this->events = TypeHelper::string(gzdecode($binary));
-                break;
+        if (str_starts_with($this->events, 'gz')) {
+            $binary = base64_decode(substr($this->events, 2));
+            $this->events = TypeHelper::string(gzdecode($binary));
         }
     }
 }

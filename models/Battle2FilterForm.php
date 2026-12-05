@@ -407,7 +407,7 @@ final class Battle2FilterForm extends Model
                             throw new Exception();
                         }
                         $this->filterTeam = $v;
-                        return;
+                        break;
 
                     case 'id':
                         if (!preg_match('/^(\d+)-(\d+)$/', substr($v, $pos + 1), $match)) {
@@ -417,7 +417,7 @@ final class Battle2FilterForm extends Model
                             (int)$match[1],
                             (int)$match[2],
                         ];
-                        return;
+                        break;
 
                     case 'period':
                         $v = substr($v, $pos + 1);
@@ -431,7 +431,7 @@ final class Battle2FilterForm extends Model
                         } else {
                             throw new Exception();
                         }
-                        return;
+                        break;
 
                     case 'with':
                         $v = substr($v, $pos + 1);
@@ -440,7 +440,7 @@ final class Battle2FilterForm extends Model
                         } else {
                             throw new Exception();
                         }
-                        return;
+                        break;
 
                     default:
                         throw new Exception();

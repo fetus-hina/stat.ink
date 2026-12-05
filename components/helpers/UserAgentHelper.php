@@ -100,25 +100,15 @@ final class UserAgentHelper
      */
     protected static function platformSummary(array $data, ?string $language): ?string
     {
-        switch (ArrayHelper::getValue($data, 'platform.type')) {
-            case 'desktop':
-                $type = Yii::t('app-device', 'PC', [], $language);
-                break;
-
-            case 'mobile':
-                $type = Yii::t('app-device', 'Mobile', [], $language);
-                break;
-
-            case 'tablet':
-                $type = Yii::t('app-device', 'Tablet', [], $language);
-                break;
-
-            case 'tv':
-                $type = Yii::t('app-device', 'TV', [], $language);
-                break;
-
-            default:
-                return null;
+        $type = match (ArrayHelper::getValue($data, 'platform.type')) {
+            'desktop' => Yii::t('app-device', 'PC', [], $language),
+            'mobile' => Yii::t('app-device', 'Mobile', [], $language),
+            'tablet' => Yii::t('app-device', 'Tablet', [], $language),
+            'tv' => Yii::t('app-device', 'TV', [], $language),
+            default => null,
+        };
+        if ($type === null) {
+            return null;
         }
 
         $name = TypeHelper::stringOrNull(ArrayHelper::getValue($data, 'platform.model'));

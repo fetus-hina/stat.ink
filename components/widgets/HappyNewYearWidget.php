@@ -81,15 +81,10 @@ final class HappyNewYearWidget extends Widget
         );
 
         $lang = Yii::$app->language;
-        switch (substr($lang, 0, 2)) {
-            case 'ja':
-            case 'ko':
-            case 'zh':
-                return $img;
-
-            default:
-                return Html::a($img, 'https://en.wikipedia.org/wiki/Sexagenary_cycle');
-        }
+        return match (substr($lang, 0, 2)) {
+            'ja', 'ko', 'zh' => $img,
+            default => Html::a($img, 'https://en.wikipedia.org/wiki/Sexagenary_cycle'),
+        };
     }
 
     protected function renderText(): string

@@ -341,33 +341,27 @@ final class SalmonWaves extends Widget
             return Html::encode('-');
         }
 
-        switch ($tide->key) {
-            case 'low':
-                return Progress::widget([
-                    'barOptions' => ['class' => 'progress-bar-info'],
-                    'label' => Yii::t('app-salmon-tide2', $tide->name),
-                    'options' => ['class' => 'm-0'],
-                    'percent' => 100.0 / 3.0,
-                ]);
-
-            case 'normal':
-                return Progress::widget([
-                    'barOptions' => ['class' => 'progress-bar-success'],
-                    'label' => Yii::t('app-salmon-tide2', $tide->name),
-                    'options' => ['class' => 'm-0'],
-                    'percent' => 200.0 / 3.0,
-                ]);
-
-            case 'high':
-                return Progress::widget([
-                    'barOptions' => ['class' => 'progress-bar-danger'],
-                    'label' => Yii::t('app-salmon-tide2', $tide->name),
-                    'options' => ['class' => 'm-0'],
-                    'percent' => 100.0,
-                ]);
-        }
-
-        return Html::encode('-');
+        return match ($tide->key) {
+            'low' => Progress::widget([
+                'barOptions' => ['class' => 'progress-bar-info'],
+                'label' => Yii::t('app-salmon-tide2', $tide->name),
+                'options' => ['class' => 'm-0'],
+                'percent' => 100.0 / 3.0,
+            ]),
+            'normal' => Progress::widget([
+                'barOptions' => ['class' => 'progress-bar-success'],
+                'label' => Yii::t('app-salmon-tide2', $tide->name),
+                'options' => ['class' => 'm-0'],
+                'percent' => 200.0 / 3.0,
+            ]),
+            'high' => Progress::widget([
+                'barOptions' => ['class' => 'progress-bar-danger'],
+                'label' => Yii::t('app-salmon-tide2', $tide->name),
+                'options' => ['class' => 'm-0'],
+                'percent' => 100.0,
+            ]),
+            default => Html::encode('-'),
+        };
     }
 
     /**

@@ -117,32 +117,27 @@ final class BattleFilterWidget extends Widget
                 Yii::$app->timeZone,
             );
         }
-        switch ($this->action) {
-            case 'summarize':
-                $ret[] = Html::tag(
-                    'button',
-                    Yii::t('app', 'Summarize'),
-                    [
-                        'type' => 'submit',
-                        'class' => [ 'btn', 'btn-primary' ],
-                    ],
-                );
-                break;
-
-            case 'search':
-            default:
-                $ret[] = Html::tag(
-                    'button',
-                    implode(' ', [
-                        Icon::search(),
-                        Html::encode(Yii::t('app', 'Search')),
-                    ]),
-                    [
-                        'type' => 'submit',
-                        'class' => [ 'btn', 'btn-primary' ],
-                    ],
-                );
-        }
+        $ret[] = match ($this->action) {
+            'summarize' => Html::tag(
+                'button',
+                Yii::t('app', 'Summarize'),
+                [
+                    'type' => 'submit',
+                    'class' => [ 'btn', 'btn-primary' ],
+                ],
+            ),
+            default => Html::tag(
+                'button',
+                implode(' ', [
+                    Icon::search(),
+                    Html::encode(Yii::t('app', 'Search')),
+                ]),
+                [
+                    'type' => 'submit',
+                    'class' => [ 'btn', 'btn-primary' ],
+                ],
+            ),
+        };
         return implode('', $ret);
     }
 
