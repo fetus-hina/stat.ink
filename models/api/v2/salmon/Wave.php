@@ -36,30 +36,12 @@ final class Wave extends Model
 {
     use OpenAPIUtil;
 
-    /**
-     * @var mixed
-     */
-    public $known_occurrence;
-    /**
-     * @var mixed
-     */
-    public $water_level;
-    /**
-     * @var mixed
-     */
-    public $golden_egg_quota;
-    /**
-     * @var mixed
-     */
-    public $golden_egg_appearances;
-    /**
-     * @var mixed
-     */
-    public $golden_egg_delivered;
-    /**
-     * @var mixed
-     */
-    public $power_egg_collected;
+    public mixed $known_occurrence = null;
+    public mixed $water_level = null;
+    public mixed $golden_egg_quota = null;
+    public mixed $golden_egg_appearances = null;
+    public mixed $golden_egg_delivered = null;
+    public mixed $power_egg_collected = null;
 
     #[Override]
     public function behaviors(): array

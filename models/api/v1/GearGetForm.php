@@ -18,12 +18,9 @@ use yii\db\ActiveQuery;
 
 final class GearGetForm extends Model
 {
-    /** @var mixed */
-    public $type;
-    /** @var mixed */
-    public $brand;
-    /** @var mixed */
-    public $ability;
+    public mixed $type = null;
+    public mixed $brand = null;
+    public mixed $ability = null;
 
     #[Override]
     public function rules(): array

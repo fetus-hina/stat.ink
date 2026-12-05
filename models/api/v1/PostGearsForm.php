@@ -14,12 +14,9 @@ use yii\base\Model;
 
 final class PostGearsForm extends Model
 {
-    /** @var mixed */
-    public $headgear;
-    /** @var mixed */
-    public $clothing;
-    /** @var mixed */
-    public $shoes;
+    public mixed $headgear = null;
+    public mixed $clothing = null;
+    public mixed $shoes = null;
 
     #[Override]
     public function rules(): array

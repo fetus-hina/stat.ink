@@ -26,18 +26,9 @@ use function sprintf;
 
 abstract class BaseGearForm extends Model
 {
-    /**
-     * @var mixed
-     */
-    public $gear;
-    /**
-     * @var mixed
-     */
-    public $primary_ability;
-    /**
-     * @var mixed
-     */
-    public $secondary_abilities;
+    public mixed $gear = null;
+    public mixed $primary_ability = null;
+    public mixed $secondary_abilities = null;
 
     // subclass should return one of "headgear", "clothing" or "shoes".
     abstract public function getType(): string;

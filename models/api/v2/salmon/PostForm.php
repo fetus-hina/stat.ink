@@ -75,103 +75,31 @@ final class PostForm extends Model
      */
     private const array NON_SCALAR_ATTRIBUTES = ['boss_appearances', 'waves', 'my_data', 'teammates', 'is_found'];
 
-    /**
-     * @var mixed
-     */
-    public $uuid;
-    /**
-     * @var mixed
-     */
-    public $splatnet_number;
-    /**
-     * @var mixed
-     */
-    public $stage;
-    /**
-     * @var mixed
-     */
-    public $clear_waves;
-    /**
-     * @var mixed
-     */
-    public $fail_reason;
-    /**
-     * @var mixed
-     */
-    public $title;
-    /**
-     * @var mixed
-     */
-    public $title_exp;
-    /**
-     * @var mixed
-     */
-    public $title_after;
-    /**
-     * @var mixed
-     */
-    public $title_exp_after;
-    /**
-     * @var mixed
-     */
-    public $danger_rate;
-    /**
-     * @var mixed
-     */
-    public $boss_appearances;
-    /**
-     * @var mixed
-     */
-    public $waves;
-    /**
-     * @var mixed
-     */
-    public $my_data;
-    /**
-     * @var mixed
-     */
-    public $teammates;
-    /**
-     * @var mixed
-     */
-    public $shift_start_at;
-    /**
-     * @var mixed
-     */
-    public $start_at;
-    /**
-     * @var mixed
-     */
-    public $end_at;
-    /**
-     * @var mixed
-     */
-    public $note;
-    /**
-     * @var mixed
-     */
-    public $private_note;
-    /**
-     * @var mixed
-     */
-    public $link_url;
-    /**
-     * @var mixed
-     */
-    public $automated;
-    /**
-     * @var mixed
-     */
-    public $agent;
-    /**
-     * @var mixed
-     */
-    public $agent_version;
+    public mixed $uuid = null;
+    public mixed $splatnet_number = null;
+    public mixed $stage = null;
+    public mixed $clear_waves = null;
+    public mixed $fail_reason = null;
+    public mixed $title = null;
+    public mixed $title_exp = null;
+    public mixed $title_after = null;
+    public mixed $title_exp_after = null;
+    public mixed $danger_rate = null;
+    public mixed $boss_appearances = null;
+    public mixed $waves = null;
+    public mixed $my_data = null;
+    public mixed $teammates = null;
+    public mixed $shift_start_at = null;
+    public mixed $start_at = null;
+    public mixed $end_at = null;
+    public mixed $note = null;
+    public mixed $private_note = null;
+    public mixed $link_url = null;
+    public mixed $automated = null;
+    public mixed $agent = null;
+    public mixed $agent_version = null;
 
-    /**
-     * @var bool
-     */
-    public $is_found = false;
+    public bool $is_found = false;
     private ?string $uuid_formatted = null;
 
     #[Override]

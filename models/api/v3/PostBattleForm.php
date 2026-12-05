@@ -95,169 +95,96 @@ final class PostBattleForm extends Model
     use TypeHelperTrait;
     use UserAgentTrait;
 
-    /** @var mixed */
-    public $test;
+    public mixed $test = null;
 
-    /** @var mixed */
-    public $uuid;
-    /** @var mixed */
-    public $lobby;
-    /** @var mixed */
-    public $rule;
-    /** @var mixed */
-    public $stage;
-    /** @var mixed */
-    public $weapon;
-    /** @var mixed */
-    public $result;
-    /** @var mixed */
-    public $knockout;
-    /** @var mixed */
-    public $rank_in_team;
-    /** @var mixed */
-    public $kill;
-    /** @var mixed */
-    public $assist;
-    /** @var mixed */
-    public $kill_or_assist;
-    /** @var mixed */
-    public $death;
-    /** @var mixed */
-    public $special;
-    /** @var mixed */
-    public $signal;
-    /** @var mixed */
-    public $inked;
-    /** @var mixed */
-    public $our_team_inked;
-    /** @var mixed */
-    public $their_team_inked;
-    /** @var mixed */
-    public $third_team_inked;
-    /** @var mixed */
-    public $our_team_percent;
-    /** @var mixed */
-    public $their_team_percent;
-    /** @var mixed */
-    public $third_team_percent;
-    /** @var mixed */
-    public $our_team_count;
-    /** @var mixed */
-    public $their_team_count;
-    /** @var mixed */
-    public $level_before;
-    /** @var mixed */
-    public $level_after;
-    /** @var mixed */
-    public $rank_before;
-    /** @var mixed */
-    public $rank_before_s_plus;
-    /** @var mixed */
-    public $rank_before_exp;
-    /** @var mixed */
-    public $rank_after;
-    /** @var mixed */
-    public $rank_after_s_plus;
-    /** @var mixed */
-    public $rank_after_exp;
-    /** @var mixed */
-    public $rank_exp_change;
-    /** @var mixed */
-    public $rank_up_battle;
-    /** @var mixed */
-    public $challenge_win;
-    /** @var mixed */
-    public $challenge_lose;
-    /** @var mixed */
-    public $x_power_before;
-    /** @var mixed */
-    public $x_power_after;
-    /** @var mixed */
-    public $fest_power;
-    /** @var mixed */
-    public $fest_dragon;
-    /** @var mixed */
-    public $conch_clash;
-    /** @var mixed */
-    public $bankara_power_before;
-    /** @var mixed */
-    public $bankara_power_after;
-    /** @var mixed */
-    public $series_weapon_power_before;
-    /** @var mixed */
-    public $series_weapon_power_after;
-    /** @var mixed */
-    public $clout_before;
-    /** @var mixed */
-    public $clout_after;
-    /** @var mixed */
-    public $clout_change;
-    /** @var mixed */
-    public $event;
-    /** @var mixed */
-    public $event_power;
-    /** @var mixed */
-    public $cash_before;
-    /** @var mixed */
-    public $cash_after;
-    /** @var mixed */
-    public $our_team_color;
-    /** @var mixed */
-    public $their_team_color;
-    /** @var mixed */
-    public $third_team_color;
-    /** @var mixed */
-    public $our_team_role;
-    /** @var mixed */
-    public $their_team_role;
-    /** @var mixed */
-    public $third_team_role;
-    /** @var mixed */
-    public $our_team_theme;
-    /** @var mixed */
-    public $their_team_theme;
-    /** @var mixed */
-    public $third_team_theme;
-    /** @var mixed */
-    public $our_team_players;
-    /** @var mixed */
-    public $their_team_players;
-    /** @var mixed */
-    public $third_team_players;
-    /** @var mixed */
-    public $note;
-    /** @var mixed */
-    public $private_note;
-    /** @var mixed */
-    public $link_url;
-    /** @var mixed */
-    public $agent;
-    /** @var mixed */
-    public $agent_version;
-    /** @var mixed */
-    public $automated;
-    /** @var mixed */
-    public $start_at;
-    /** @var mixed */
-    public $end_at;
+    public mixed $uuid = null;
+    public mixed $lobby = null;
+    public mixed $rule = null;
+    public mixed $stage = null;
+    public mixed $weapon = null;
+    public mixed $result = null;
+    public mixed $knockout = null;
+    public mixed $rank_in_team = null;
+    public mixed $kill = null;
+    public mixed $assist = null;
+    public mixed $kill_or_assist = null;
+    public mixed $death = null;
+    public mixed $special = null;
+    public mixed $signal = null;
+    public mixed $inked = null;
+    public mixed $our_team_inked = null;
+    public mixed $their_team_inked = null;
+    public mixed $third_team_inked = null;
+    public mixed $our_team_percent = null;
+    public mixed $their_team_percent = null;
+    public mixed $third_team_percent = null;
+    public mixed $our_team_count = null;
+    public mixed $their_team_count = null;
+    public mixed $level_before = null;
+    public mixed $level_after = null;
+    public mixed $rank_before = null;
+    public mixed $rank_before_s_plus = null;
+    public mixed $rank_before_exp = null;
+    public mixed $rank_after = null;
+    public mixed $rank_after_s_plus = null;
+    public mixed $rank_after_exp = null;
+    public mixed $rank_exp_change = null;
+    public mixed $rank_up_battle = null;
+    public mixed $challenge_win = null;
+    public mixed $challenge_lose = null;
+    public mixed $x_power_before = null;
+    public mixed $x_power_after = null;
+    public mixed $fest_power = null;
+    public mixed $fest_dragon = null;
+    public mixed $conch_clash = null;
+    public mixed $bankara_power_before = null;
+    public mixed $bankara_power_after = null;
+    public mixed $series_weapon_power_before = null;
+    public mixed $series_weapon_power_after = null;
+    public mixed $clout_before = null;
+    public mixed $clout_after = null;
+    public mixed $clout_change = null;
+    public mixed $event = null;
+    public mixed $event_power = null;
+    public mixed $cash_before = null;
+    public mixed $cash_after = null;
+    public mixed $our_team_color = null;
+    public mixed $their_team_color = null;
+    public mixed $third_team_color = null;
+    public mixed $our_team_role = null;
+    public mixed $their_team_role = null;
+    public mixed $third_team_role = null;
+    public mixed $our_team_theme = null;
+    public mixed $their_team_theme = null;
+    public mixed $third_team_theme = null;
+    public mixed $our_team_players = null;
+    public mixed $their_team_players = null;
+    public mixed $third_team_players = null;
+    public mixed $note = null;
+    public mixed $private_note = null;
+    public mixed $link_url = null;
+    public mixed $agent = null;
+    public mixed $agent_version = null;
+    public mixed $automated = null;
+    public mixed $start_at = null;
+    public mixed $end_at = null;
 
-    /** @var string[] */
-    public $medals;
+    /** @var string[]|null */
+    public mixed $medals = null;
 
     /** @var array<string, string>|null */
-    public $agent_variables;
+    public mixed $agent_variables = null;
 
     /** @var UploadedFile|string|null */
-    public $image_judge;
+    public mixed $image_judge = null;
 
     /** @var UploadedFile|string|null */
-    public $image_result;
+    public mixed $image_result = null;
 
     /** @var UploadedFile|string|null */
-    public $image_gear;
+    public mixed $image_gear = null;
 
-    /** @var mixed */
-    public $splatnet_json;
+    public mixed $splatnet_json = null;
 
     public ?bool $isCreated = null;
 

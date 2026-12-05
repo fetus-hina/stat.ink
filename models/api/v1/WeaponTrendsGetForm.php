@@ -20,10 +20,8 @@ use yii\base\Model;
  */
 final class WeaponTrendsGetForm extends Model
 {
-    /** @var mixed */
-    public $rule;
-    /** @var mixed */
-    public $map;
+    public mixed $rule = null;
+    public mixed $map = null;
 
     #[Override]
     public function rules(): array

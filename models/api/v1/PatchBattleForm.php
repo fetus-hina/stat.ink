@@ -31,19 +31,13 @@ final class PatchBattleForm extends Model
     public const string DELETE_MARK = '<<DELETE>>';
 
     // API
-    /** @var mixed */
-    public $apikey;
-    /** @var mixed */
-    public $test;
+    public mixed $apikey = null;
+    public mixed $test = null;
 
-    /** @var mixed */
-    public $id;
-    /** @var mixed */
-    public $link_url;
-    /** @var mixed */
-    public $note;
-    /** @var mixed */
-    public $private_note;
+    public mixed $id = null;
+    public mixed $link_url = null;
+    public mixed $note = null;
+    public mixed $private_note = null;
 
     #[Override]
     public function rules(): array
