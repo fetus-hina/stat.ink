@@ -48,7 +48,7 @@ final class m230301_082902_gloopsuits extends Migration
         $this->delete('{{%salmon_uniform3}}', [
             'key' => array_map(
                 static fn (string $name): string => self::name2key3($name),
-                $this->getData(),
+                array_keys($this->getData()),
             ),
         ]);
 

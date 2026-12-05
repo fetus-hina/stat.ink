@@ -55,5 +55,6 @@ final class m170710_121531_gachi2 extends Migration
         $this->delete('mode_rule2', ['rule_id' => $rules]);
         $this->delete('rule2', ['id' => $rules]);
         $this->delete('mode2', ['key' => 'gachi']);
+        $this->delete('lobby2', ['key' => ['squad_2', 'squad_3', 'squad_4']]);
     }
 }

@@ -22,7 +22,7 @@ final class m181109_112822_salmon_fail_badge extends Migration
     }
 
     #[Override]
-    public function safeUp()
+    public function safeUp(): bool
     {
         $this->update(
             'salmon_fail_reason2',
@@ -51,7 +51,7 @@ final class m181109_112822_salmon_fail_badge extends Migration
     }
 
     #[Override]
-    public function safeDown()
+    public function safeDown(): bool
     {
         $this->update(
             'salmon_fail_reason2',
@@ -63,5 +63,6 @@ final class m181109_112822_salmon_fail_badge extends Migration
             ['name' => 'Dead all players'],
             ['key' => 'wipe_out'],
         );
+        return true;
     }
 }

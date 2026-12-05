@@ -70,8 +70,6 @@ final class m200409_163412_melanesia extends Migration
         $this->delete('timezone', ['id' => $tzIds]);
         $this->delete('country', ['id' => $countryIds]);
         $this->delete('timezone_group', ['id' => $this->getTzGroupId()]);
-
-        $this->alterColumn('timezone', 'name', $this->string(32)->notNull());
     }
 
     private function upTzGroup(): int
