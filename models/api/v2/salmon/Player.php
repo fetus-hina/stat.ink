@@ -51,58 +51,19 @@ final class Player extends Model
 
     private const array ARRAY_ATTRIBUTES = ['special_uses', 'weapons', 'boss_kills'];
 
-    /**
-     * @var mixed
-     */
-    public $is_me;
-    /**
-     * @var mixed
-     */
-    public $splatnet_id;
-    /**
-     * @var mixed
-     */
-    public $name;
-    /**
-     * @var mixed
-     */
-    public $special;
-    /**
-     * @var mixed
-     */
-    public $rescue;
-    /**
-     * @var mixed
-     */
-    public $death;
-    /**
-     * @var mixed
-     */
-    public $golden_egg_delivered;
-    /**
-     * @var mixed
-     */
-    public $power_egg_collected;
-    /**
-     * @var mixed
-     */
-    public $species;
-    /**
-     * @var mixed
-     */
-    public $gender;
-    /**
-     * @var mixed
-     */
-    public $special_uses;
-    /**
-     * @var mixed
-     */
-    public $weapons;
-    /**
-     * @var mixed
-     */
-    public $boss_kills;
+    public mixed $is_me = null;
+    public mixed $splatnet_id = null;
+    public mixed $name = null;
+    public mixed $special = null;
+    public mixed $rescue = null;
+    public mixed $death = null;
+    public mixed $golden_egg_delivered = null;
+    public mixed $power_egg_collected = null;
+    public mixed $species = null;
+    public mixed $gender = null;
+    public mixed $special_uses = null;
+    public mixed $weapons = null;
+    public mixed $boss_kills = null;
 
     #[Override]
     public function behaviors(): array

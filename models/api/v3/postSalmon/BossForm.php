@@ -25,12 +25,9 @@ final class BossForm extends Model
 {
     use TypeHelperTrait;
 
-    /** @var mixed */
-    public $appearances;
-    /** @var mixed */
-    public $defeated;
-    /** @var mixed */
-    public $defeated_by_me;
+    public mixed $appearances = null;
+    public mixed $defeated = null;
+    public mixed $defeated_by_me = null;
 
     #[Override]
     public function behaviors(): array

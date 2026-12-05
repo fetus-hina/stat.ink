@@ -19,14 +19,10 @@ use yii\db\ActiveQuery;
 
 final class WeaponGetForm extends Model
 {
-    /** @var mixed */
-    public $weapon;
-    /** @var mixed */
-    public $type;
-    /** @var mixed */
-    public $sub;
-    /** @var mixed */
-    public $special;
+    public mixed $weapon = null;
+    public mixed $type = null;
+    public mixed $sub = null;
+    public mixed $special = null;
 
     #[Override]
     public function rules(): array

@@ -33,20 +33,17 @@ final class DeleteBattleForm extends Model
     use Util;
 
     // API
-    /** @var mixed */
-    public $apikey;
-    /** @var mixed */
-    public $test;
+    public mixed $apikey = null;
+    public mixed $test = null;
 
     // target
-    /** @var mixed */
-    public $id;
+    public mixed $id = null;
 
     // read-only properties
     /** @var list<array{id: mixed, error: string|null}> */
-    public $deletedIdList = [];
+    public array $deletedIdList = [];
     /** @var list<array{id: mixed, error: string|null}> */
-    public $errorIdList = [];
+    public array $errorIdList = [];
 
     #[Override]
     public function rules(): array

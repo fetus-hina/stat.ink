@@ -22,10 +22,8 @@ use function is_array;
 
 final class TeamColorForm extends Model
 {
-    /** @var mixed */
-    public $hue;
-    /** @var mixed */
-    public $rgb;
+    public mixed $hue = null;
+    public mixed $rgb = null;
 
     #[Override]
     public function rules(): array

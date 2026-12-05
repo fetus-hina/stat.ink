@@ -37,36 +37,21 @@ final class PlayerForm extends Model
     use SplashtagTrait;
     use TypeHelperTrait;
 
-    /** @var mixed */
-    public $me;
-    /** @var mixed */
-    public $name;
-    /** @var mixed */
-    public $number;
-    /** @var mixed */
-    public $splashtag_title;
-    /** @var mixed */
-    public $uniform;
-    /** @var mixed */
-    public $special;
-    /** @var mixed */
-    public $weapons;
-    /** @var mixed */
-    public $golden_eggs;
-    /** @var mixed */
-    public $golden_assist;
-    /** @var mixed */
-    public $power_eggs;
-    /** @var mixed */
-    public $rescue;
-    /** @var mixed */
-    public $rescued;
-    /** @var mixed */
-    public $defeat_boss;
-    /** @var mixed */
-    public $disconnected;
-    /** @var mixed */
-    public $species;
+    public mixed $me = null;
+    public mixed $name = null;
+    public mixed $number = null;
+    public mixed $splashtag_title = null;
+    public mixed $uniform = null;
+    public mixed $special = null;
+    public mixed $weapons = null;
+    public mixed $golden_eggs = null;
+    public mixed $golden_assist = null;
+    public mixed $power_eggs = null;
+    public mixed $rescue = null;
+    public mixed $rescued = null;
+    public mixed $defeat_boss = null;
+    public mixed $disconnected = null;
+    public mixed $species = null;
 
     #[Override]
     public function behaviors(): array

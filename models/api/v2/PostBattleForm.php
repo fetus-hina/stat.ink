@@ -110,318 +110,96 @@ final class PostBattleForm extends Model
 {
     public const int SAME_BATTLE_THRESHOLD_TIME = 86400;
 
-    /**
-     * @var mixed
-     */
-    public $test;
+    public mixed $test = null;
 
-    /**
-     * @var mixed
-     */
-    public $splatnet_number;
-    /**
-     * @var mixed
-     */
-    public $uuid;
-    /**
-     * @var mixed
-     */
-    public $lobby;
-    /**
-     * @var mixed
-     */
-    public $mode;
-    /**
-     * @var mixed
-     */
-    public $rule;
-    /**
-     * @var mixed
-     */
-    public $stage;
-    /**
-     * @var mixed
-     */
-    public $weapon;
-    /**
-     * @var mixed
-     */
-    public $result;
-    /**
-     * @var mixed
-     */
-    public $knock_out;
-    /**
-     * @var mixed
-     */
-    public $rank_in_team;
-    /**
-     * @var mixed
-     */
-    public $kill;
-    /**
-     * @var mixed
-     */
-    public $death;
-    /**
-     * @var mixed
-     */
-    public $kill_or_assist;
-    /**
-     * @var mixed
-     */
-    public $special;
-    /**
-     * @var mixed
-     */
-    public $max_kill_combo;
-    /**
-     * @var mixed
-     */
-    public $max_kill_streak;
-    /**
-     * @var mixed
-     */
-    public $level;
-    /**
-     * @var mixed
-     */
-    public $level_after;
-    /**
-     * @var mixed
-     */
-    public $star_rank;
-    /**
-     * @var mixed
-     */
-    public $rank;
-    /**
-     * @var mixed
-     */
-    public $rank_exp;
-    /**
-     * @var mixed
-     */
-    public $rank_after;
-    /**
-     * @var mixed
-     */
-    public $rank_exp_after;
-    /**
-     * @var mixed
-     */
-    public $x_power;
-    /**
-     * @var mixed
-     */
-    public $x_power_after;
-    /**
-     * @var mixed
-     */
-    public $estimate_x_power;
-    /**
-     * @var mixed
-     */
-    public $my_point;
-    /**
-     * @var mixed
-     */
-    public $estimate_gachi_power;
-    /**
-     * @var mixed
-     */
-    public $my_team_estimate_league_point;
-    /**
-     * @var mixed
-     */
-    public $his_team_estimate_league_point;
-    /**
-     * @var mixed
-     */
-    public $league_point;
-    /**
-     * @var mixed
-     */
-    public $my_team_point;
-    /**
-     * @var mixed
-     */
-    public $his_team_point;
-    /**
-     * @var mixed
-     */
-    public $my_team_percent;
-    /**
-     * @var mixed
-     */
-    public $his_team_percent;
-    /**
-     * @var mixed
-     */
-    public $my_team_count;
-    /**
-     * @var mixed
-     */
-    public $his_team_count;
-    /**
-     * @var mixed
-     */
-    public $my_team_id;
-    /**
-     * @var mixed
-     */
-    public $his_team_id;
-    /**
-     * @var mixed
-     */
-    public $species;
-    /**
-     * @var mixed
-     */
-    public $gender;
-    /**
-     * @var mixed
-     */
-    public $fest_title;
-    /**
-     * @var mixed
-     */
-    public $fest_exp;
-    /**
-     * @var mixed
-     */
-    public $fest_title_after;
-    /**
-     * @var mixed
-     */
-    public $fest_exp_after;
-    /**
-     * @var mixed
-     */
-    public $fest_power;
-    /**
-     * @var mixed
-     */
-    public $my_team_estimate_fest_power;
-    /**
-     * @var mixed
-     */
-    public $his_team_estimate_fest_power;
-    /**
-     * @var mixed
-     */
-    public $my_team_fest_theme;
-    /**
-     * @var mixed
-     */
-    public $his_team_fest_theme;
-    /**
-     * @var mixed
-     */
-    public $my_team_nickname;
-    /**
-     * @var mixed
-     */
-    public $his_team_nickname;
-    /**
-     * @var mixed
-     */
-    public $special_battle;
-    /**
-     * @var mixed
-     */
-    public $clout;
-    /**
-     * @var mixed
-     */
-    public $total_clout;
-    /**
-     * @var mixed
-     */
-    public $total_clout_after;
-    /**
-     * @var mixed
-     */
-    public $my_team_win_streak;
-    /**
-     * @var mixed
-     */
-    public $his_team_win_streak;
-    /**
-     * @var mixed
-     */
-    public $synergy_bonus;
-    /**
-     * @var PostGearsForm|mixed
-     */
-    public $gears;
-    /**
-     * @var list<PostBattlePlayerForm>|mixed
-     */
-    public $players;
-    /**
-     * @var mixed
-     */
-    public $death_reasons;
-    /**
-     * @var mixed
-     */
-    public $events;
-    /**
-     * @var mixed
-     */
-    public $splatnet_json;
-    /**
-     * @var mixed
-     */
-    public $automated;
-    /**
-     * @var mixed
-     */
-    public $link_url;
-    /**
-     * @var mixed
-     */
-    public $note;
-    /**
-     * @var mixed
-     */
-    public $private_note;
-    /**
-     * @var mixed
-     */
-    public $agent;
-    /**
-     * @var mixed
-     */
-    public $agent_version;
-    /**
-     * @var mixed
-     */
-    public $agent_custom;
-    /**
-     * @var mixed
-     */
-    public $agent_variables;
-    /**
-     * @var mixed
-     */
-    public $freshness;
-    /**
-     * @var mixed
-     */
-    public $start_at;
-    /**
-     * @var mixed
-     */
-    public $end_at;
+    public mixed $splatnet_number = null;
+    public mixed $uuid = null;
+    public mixed $lobby = null;
+    public mixed $mode = null;
+    public mixed $rule = null;
+    public mixed $stage = null;
+    public mixed $weapon = null;
+    public mixed $result = null;
+    public mixed $knock_out = null;
+    public mixed $rank_in_team = null;
+    public mixed $kill = null;
+    public mixed $death = null;
+    public mixed $kill_or_assist = null;
+    public mixed $special = null;
+    public mixed $max_kill_combo = null;
+    public mixed $max_kill_streak = null;
+    public mixed $level = null;
+    public mixed $level_after = null;
+    public mixed $star_rank = null;
+    public mixed $rank = null;
+    public mixed $rank_exp = null;
+    public mixed $rank_after = null;
+    public mixed $rank_exp_after = null;
+    public mixed $x_power = null;
+    public mixed $x_power_after = null;
+    public mixed $estimate_x_power = null;
+    public mixed $my_point = null;
+    public mixed $estimate_gachi_power = null;
+    public mixed $my_team_estimate_league_point = null;
+    public mixed $his_team_estimate_league_point = null;
+    public mixed $league_point = null;
+    public mixed $my_team_point = null;
+    public mixed $his_team_point = null;
+    public mixed $my_team_percent = null;
+    public mixed $his_team_percent = null;
+    public mixed $my_team_count = null;
+    public mixed $his_team_count = null;
+    public mixed $my_team_id = null;
+    public mixed $his_team_id = null;
+    public mixed $species = null;
+    public mixed $gender = null;
+    public mixed $fest_title = null;
+    public mixed $fest_exp = null;
+    public mixed $fest_title_after = null;
+    public mixed $fest_exp_after = null;
+    public mixed $fest_power = null;
+    public mixed $my_team_estimate_fest_power = null;
+    public mixed $his_team_estimate_fest_power = null;
+    public mixed $my_team_fest_theme = null;
+    public mixed $his_team_fest_theme = null;
+    public mixed $my_team_nickname = null;
+    public mixed $his_team_nickname = null;
+    public mixed $special_battle = null;
+    public mixed $clout = null;
+    public mixed $total_clout = null;
+    public mixed $total_clout_after = null;
+    public mixed $my_team_win_streak = null;
+    public mixed $his_team_win_streak = null;
+    public mixed $synergy_bonus = null;
+    /**
+     * @var mixed The request value, which the validation replaces with a PostGearsForm
+     */
+    public mixed $gears = null;
+    /**
+     * @var mixed The request value, which the validation replaces with a list of PostBattlePlayerForm
+     */
+    public mixed $players = null;
+    public mixed $death_reasons = null;
+    public mixed $events = null;
+    public mixed $splatnet_json = null;
+    public mixed $automated = null;
+    public mixed $link_url = null;
+    public mixed $note = null;
+    public mixed $private_note = null;
+    public mixed $agent = null;
+    public mixed $agent_version = null;
+    public mixed $agent_custom = null;
+    public mixed $agent_variables = null;
+    public mixed $freshness = null;
+    public mixed $start_at = null;
+    public mixed $end_at = null;
 
     /** @var UploadedFile|string|null */
-    public $image_judge;
+    public mixed $image_judge = null;
     /** @var UploadedFile|string|null */
-    public $image_result;
+    public mixed $image_result = null;
     /** @var UploadedFile|string|null */
-    public $image_gear;
+    public mixed $image_gear = null;
 
     #[Override]
     public function behaviors(): array

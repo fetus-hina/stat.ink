@@ -18,6 +18,7 @@ use app\models\openapi\Util;
 use yii\base\Model;
 use yii\helpers\Html;
 
+use function array_diff;
 use function array_keys;
 use function array_map;
 use function array_sum;
@@ -32,35 +33,14 @@ final class PostSalmonStatsForm extends Model
 
     public const int SPLATOON2_4_1_RELEASED_AT = 1538528400;
 
-    /**
-     * @var mixed
-     */
-    public $work_count;
-    /**
-     * @var mixed
-     */
-    public $total_golden_eggs;
-    /**
-     * @var mixed
-     */
-    public $total_eggs;
-    /**
-     * @var mixed
-     */
-    public $total_rescued;
-    /**
-     * @var mixed
-     */
-    public $total_point;
-    /**
-     * @var mixed
-     */
-    public $as_of;
+    public mixed $work_count = null;
+    public mixed $total_golden_eggs = null;
+    public mixed $total_eggs = null;
+    public mixed $total_rescued = null;
+    public mixed $total_point = null;
+    public mixed $as_of = null;
 
-    /**
-     * @var int|null
-     */
-    public $created_id;
+    public ?int $created_id = null;
 
     #[Override]
     public function behaviors(): array
@@ -68,7 +48,8 @@ final class PostSalmonStatsForm extends Model
         return [
             [
                 'class' => TrimAttributesBehavior::class,
-                'targets' => array_keys($this->attributes),
+                // created_id is an output, an int that trimming would turn into a string
+                'targets' => array_diff(array_keys($this->attributes), ['created_id']),
             ],
         ];
     }

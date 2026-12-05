@@ -20,12 +20,9 @@ final class GearsForm extends Model
 {
     use TypeHelperTrait;
 
-    /** @var mixed */
-    public $headgear;
-    /** @var mixed */
-    public $clothing;
-    /** @var mixed */
-    public $shoes;
+    public mixed $headgear = null;
+    public mixed $clothing = null;
+    public mixed $shoes = null;
 
     public ?GearForm $headgearForm = null;
     public ?GearForm $clothingForm = null;

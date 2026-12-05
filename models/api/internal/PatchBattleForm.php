@@ -23,15 +23,15 @@ final class PatchBattleForm extends Model
     /**
      * @var string|array<mixed>|null
      */
-    public $link_url;
+    public mixed $link_url = null;
     /**
      * @var string|array<mixed>|null
      */
-    public $note;
+    public mixed $note = null;
     /**
      * @var string|array<mixed>|null
      */
-    public $private_note;
+    public mixed $private_note = null;
 
     #[Override]
     public function rules(): array

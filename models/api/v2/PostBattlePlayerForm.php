@@ -24,82 +24,25 @@ use function array_keys;
 
 final class PostBattlePlayerForm extends Model
 {
-    /**
-     * @var mixed
-     */
-    public $team;
-    /**
-     * @var mixed
-     */
-    public $is_me;
-    /**
-     * @var mixed
-     */
-    public $weapon;
-    /**
-     * @var mixed
-     */
-    public $level;
-    /**
-     * @var mixed
-     */
-    public $star_rank;
-    /**
-     * @var mixed
-     */
-    public $rank;
-    /**
-     * @var mixed
-     */
-    public $rank_in_team;
-    /**
-     * @var mixed
-     */
-    public $kill;
-    /**
-     * @var mixed
-     */
-    public $death;
-    /**
-     * @var mixed
-     */
-    public $kill_or_assist;
-    /**
-     * @var mixed
-     */
-    public $special;
-    /**
-     * @var mixed
-     */
-    public $point;
-    /**
-     * @var mixed
-     */
-    public $my_kill;
-    /**
-     * @var mixed
-     */
-    public $name;
-    /**
-     * @var mixed
-     */
-    public $species;
-    /**
-     * @var mixed
-     */
-    public $gender;
-    /**
-     * @var mixed
-     */
-    public $fest_title;
-    /**
-     * @var mixed
-     */
-    public $splatnet_id;
-    /**
-     * @var mixed
-     */
-    public $top_500;
+    public mixed $team = null;
+    public mixed $is_me = null;
+    public mixed $weapon = null;
+    public mixed $level = null;
+    public mixed $star_rank = null;
+    public mixed $rank = null;
+    public mixed $rank_in_team = null;
+    public mixed $kill = null;
+    public mixed $death = null;
+    public mixed $kill_or_assist = null;
+    public mixed $special = null;
+    public mixed $point = null;
+    public mixed $my_kill = null;
+    public mixed $name = null;
+    public mixed $species = null;
+    public mixed $gender = null;
+    public mixed $fest_title = null;
+    public mixed $splatnet_id = null;
+    public mixed $top_500 = null;
 
     #[Override]
     public function behaviors(): array

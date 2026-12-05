@@ -19,26 +19,16 @@ use function array_keys;
 
 final class PostBattlePlayerForm extends Model
 {
-    /** @var mixed */
-    public $team;
-    /** @var mixed */
-    public $is_me;
-    /** @var mixed */
-    public $weapon;
-    /** @var mixed */
-    public $rank;
-    /** @var mixed */
-    public $level;
-    /** @var mixed */
-    public $rank_in_team;
-    /** @var mixed */
-    public $kill;
-    /** @var mixed */
-    public $death;
-    /** @var mixed */
-    public $point;
-    /** @var mixed */
-    public $my_kill;
+    public mixed $team = null;
+    public mixed $is_me = null;
+    public mixed $weapon = null;
+    public mixed $rank = null;
+    public mixed $level = null;
+    public mixed $rank_in_team = null;
+    public mixed $kill = null;
+    public mixed $death = null;
+    public mixed $point = null;
+    public mixed $my_kill = null;
 
     #[Override]
     public function rules(): array

@@ -16,8 +16,7 @@ use yii\db\ActiveQuery;
 
 final class DeathReasonGetForm extends Model
 {
-    /** @var mixed */
-    public $type;
+    public mixed $type = null;
 
     #[Override]
     public function rules(): array

@@ -31,15 +31,15 @@ final class GearGetForm extends Model
     /**
      * @var string|array<mixed>|null
      */
-    public $type;
+    public mixed $type = null;
     /**
      * @var string|array<mixed>|null
      */
-    public $brand;
+    public mixed $brand = null;
     /**
      * @var string|array<mixed>|null
      */
-    public $ability;
+    public mixed $ability = null;
 
     #[Override]
     public function rules(): array

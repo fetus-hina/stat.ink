@@ -17,7 +17,7 @@ final class PatchBattle3UrlForm extends Model
     /**
      * @var string|null
      */
-    public $link_url;
+    public mixed $link_url = null;
 
     /**
      * @inheritdoc

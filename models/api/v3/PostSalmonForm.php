@@ -75,82 +75,46 @@ final class PostSalmonForm extends Model
     use TypeHelperTrait;
     use UserAgentTrait;
 
-    /** @var mixed */
-    public $test;
+    public mixed $test = null;
 
-    /** @var mixed */
-    public $uuid;
-    /** @var mixed */
-    public $private;
-    /** @var mixed */
-    public $big_run;
-    /** @var mixed */
-    public $eggstra_work;
-    /** @var mixed */
-    public $stage;
-    /** @var mixed */
-    public $danger_rate;
-    /** @var mixed */
-    public $clear_waves;
-    /** @var mixed */
-    public $fail_reason;
-    /** @var mixed */
-    public $king_smell;
-    /** @var mixed */
-    public $king_salmonid;
-    /** @var mixed */
-    public $clear_extra;
-    /** @var mixed */
-    public $title_before;
-    /** @var mixed */
-    public $title_exp_before;
-    /** @var mixed */
-    public $title_after;
-    /** @var mixed */
-    public $title_exp_after;
-    /** @var mixed */
-    public $golden_eggs;
-    /** @var mixed */
-    public $power_eggs;
-    /** @var mixed */
-    public $gold_scale;
-    /** @var mixed */
-    public $silver_scale;
-    /** @var mixed */
-    public $bronze_scale;
-    /** @var mixed */
-    public $job_point;
-    /** @var mixed */
-    public $job_score;
-    /** @var mixed */
-    public $job_rate;
-    /** @var mixed */
-    public $job_bonus;
-    /** @var mixed */
-    public $waves;
-    /** @var mixed */
-    public $players;
-    /** @var mixed */
-    public $bosses;
-    /** @var mixed */
-    public $note;
-    /** @var mixed */
-    public $private_note;
-    /** @var mixed */
-    public $link_url;
-    /** @var mixed */
-    public $agent;
-    /** @var mixed */
-    public $agent_version;
-    /** @var mixed */
-    public $automated;
-    /** @var mixed */
-    public $start_at;
-    /** @var mixed */
-    public $end_at;
+    public mixed $uuid = null;
+    public mixed $private = null;
+    public mixed $big_run = null;
+    public mixed $eggstra_work = null;
+    public mixed $stage = null;
+    public mixed $danger_rate = null;
+    public mixed $clear_waves = null;
+    public mixed $fail_reason = null;
+    public mixed $king_smell = null;
+    public mixed $king_salmonid = null;
+    public mixed $clear_extra = null;
+    public mixed $title_before = null;
+    public mixed $title_exp_before = null;
+    public mixed $title_after = null;
+    public mixed $title_exp_after = null;
+    public mixed $golden_eggs = null;
+    public mixed $power_eggs = null;
+    public mixed $gold_scale = null;
+    public mixed $silver_scale = null;
+    public mixed $bronze_scale = null;
+    public mixed $job_point = null;
+    public mixed $job_score = null;
+    public mixed $job_rate = null;
+    public mixed $job_bonus = null;
+    public mixed $waves = null;
+    public mixed $players = null;
+    public mixed $bosses = null;
+    public mixed $note = null;
+    public mixed $private_note = null;
+    public mixed $link_url = null;
+    public mixed $agent = null;
+    public mixed $agent_version = null;
+    public mixed $automated = null;
+    public mixed $start_at = null;
+    public mixed $end_at = null;
 
     /** @var array<string, string>|null */
-    public $agent_variables;
+    public mixed $agent_variables = null;
 
     #[Override]
     public function behaviors(): array

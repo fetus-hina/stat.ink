@@ -30,10 +30,8 @@ use function is_string;
 
 final class GearForm extends Model
 {
-    /** @var mixed */
-    public $primary_ability;
-    /** @var mixed */
-    public $secondary_abilities;
+    public mixed $primary_ability = null;
+    public mixed $secondary_abilities = null;
 
     #[Override]
     public function behaviors(): array

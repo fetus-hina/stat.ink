@@ -35,47 +35,26 @@ final class PlayerForm extends Model
     use SplashtagTrait;
     use TypeHelperTrait;
 
-    /** @var mixed */
-    public $me;
-    /** @var mixed */
-    public $rank_in_team;
-    /** @var mixed */
-    public $name;
-    /** @var mixed */
-    public $number;
-    /** @var mixed */
-    public $splashtag_title;
-    /** @var mixed */
-    public $weapon;
-    /** @var mixed */
-    public $inked;
-    /** @var mixed */
-    public $kill;
-    /** @var mixed */
-    public $assist;
-    /** @var mixed */
-    public $kill_or_assist;
-    /** @var mixed */
-    public $death;
-    /** @var mixed */
-    public $special;
-    /** @var mixed */
-    public $signal;
-    /** @var mixed */
-    public $gears;
-    /** @var mixed */
-    public $disconnected;
-    /** @var mixed */
-    public $crown;
-    /** @var mixed */
-    public $crown_type;
-    /** @var mixed */
-    public $species;
+    public mixed $me = null;
+    public mixed $rank_in_team = null;
+    public mixed $name = null;
+    public mixed $number = null;
+    public mixed $splashtag_title = null;
+    public mixed $weapon = null;
+    public mixed $inked = null;
+    public mixed $kill = null;
+    public mixed $assist = null;
+    public mixed $kill_or_assist = null;
+    public mixed $death = null;
+    public mixed $special = null;
+    public mixed $signal = null;
+    public mixed $gears = null;
+    public mixed $disconnected = null;
+    public mixed $crown = null;
+    public mixed $crown_type = null;
+    public mixed $species = null;
 
-    /**
-     * @var GearsForm|null
-     */
-    private $gearsForm = null;
+    private ?GearsForm $gearsForm = null;
 
     #[Override]
     public function behaviors(): array
