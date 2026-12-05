@@ -276,10 +276,10 @@ if ($user->twitter != '') {
 
                 case 'gachi':
                   return match ($model->lobby->key ?? '') {
-                      'standard' => Yii::t('app-rule2', 'Ranked Battle (Solo)'),
-                      'squad_2' => Yii::t('app-rule2', 'League Battle (Twin)'),
-                      'squad_4' => Yii::t('app-rule2', 'League Battle (Quad)'),
-                      default => Yii::t('app-rule2', 'Ranked Battle'),
+                    'standard' => Yii::t('app-rule2', 'Ranked Battle (Solo)'),
+                    'squad_2' => Yii::t('app-rule2', 'League Battle (Twin)'),
+                    'squad_4' => Yii::t('app-rule2', 'League Battle (Quad)'),
+                    default => Yii::t('app-rule2', 'Ranked Battle'),
                   };
 
                 case 'private':
