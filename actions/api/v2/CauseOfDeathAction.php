@@ -97,15 +97,11 @@ final class CauseOfDeathAction extends Action
      */
     private function toJson(DeathReason2 $model, string $format): array
     {
-        switch ($format) {
-            case self::FORMAT_REDUCED:
-                return $this->toReducedJson($model);
-
-            case self::FORMAT_IKALOG:
-                return $this->toIkalogJson($model);
-        }
-
-        return $this->toDefaultJson($model);
+        return match ($format) {
+            self::FORMAT_REDUCED => $this->toReducedJson($model),
+            self::FORMAT_IKALOG => $this->toIkalogJson($model),
+            default => $this->toDefaultJson($model),
+        };
     }
 
     /**

@@ -30,19 +30,16 @@ final class DownloadSalmon2Action extends ViewAction
     public function run(): array
     {
         $type = Yii::$app->request->get('type');
-        if (is_scalar($type)) {
-            switch ((string)$type) {
-                case 'csv':
-                    return $this->runCsv();
-            }
-        }
-        throw new BadRequestHttpException(
-            Yii::t(
-                'yii',
-                'Invalid data received for parameter "{param}".',
-                ['param' => 'type'],
+        return match (is_scalar($type) ? (string)$type : null) {
+            'csv' => $this->runCsv(),
+            default => throw new BadRequestHttpException(
+                Yii::t(
+                    'yii',
+                    'Invalid data received for parameter "{param}".',
+                    ['param' => 'type'],
+                ),
             ),
-        );
+        };
     }
 
     /**

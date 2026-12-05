@@ -114,18 +114,11 @@ trait Battle2Formatter
                         ) {
                             return vsprintf('%s, %s', [
                                 Yii::t('app-rule2', $rule->name),
-                                (static function () use ($lobby): string {
-                                    switch ($lobby->key) {
-                                        case 'squad_2':
-                                            return Yii::t('app-rule2', 'League (Twin)');
-
-                                        case 'squad_4':
-                                            return Yii::t('app-rule2', 'League (Quad)');
-
-                                        default:
-                                            return Yii::t('app-rule2', 'Ranked Battle');
-                                    }
-                                })(),
+                                match ($lobby->key) {
+                                    'squad_2' => Yii::t('app-rule2', 'League (Twin)'),
+                                    'squad_4' => Yii::t('app-rule2', 'League (Quad)'),
+                                    default => Yii::t('app-rule2', 'Ranked Battle'),
+                                },
                             ]);
                         }
                         break;

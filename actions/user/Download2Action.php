@@ -35,25 +35,18 @@ final class Download2Action extends BaseAction
         $this->user = $user;
 
         $type = Yii::$app->request->get('type');
-        if (is_scalar($type)) {
-            switch ((string)$type) {
-                case 'ikalog-csv':
-                    return $this->runIkaLogCsv();
-
-                case 'csv':
-                    return $this->runCsv();
-
-                // case 'ikalog-json':
-                //     return $this->runIkaLogJson();
-            }
-        }
-        throw new BadRequestHttpException(
-            Yii::t(
-                'yii',
-                'Invalid data received for parameter "{param}".',
-                ['param' => 'type'],
+        return match (is_scalar($type) ? (string)$type : null) {
+            'ikalog-csv' => $this->runIkaLogCsv(),
+            'csv' => $this->runCsv(),
+            // 'ikalog-json' => $this->runIkaLogJson(),
+            default => throw new BadRequestHttpException(
+                Yii::t(
+                    'yii',
+                    'Invalid data received for parameter "{param}".',
+                    ['param' => 'type'],
+                ),
             ),
-        );
+        };
     }
 
     /**

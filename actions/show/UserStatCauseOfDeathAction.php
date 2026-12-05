@@ -88,19 +88,12 @@ final class UserStatCauseOfDeathAction extends BaseAction
             $this->filter($query, $filter);
         }
 
-        switch ($group->hasErrors() ? null : $group->level) {
-            default:
-                return $this->getListAsIs($query);
-
-            case 'canonical':
-                return $this->getListCanonical($query);
-
-            case 'main-weapon':
-                return $this->getListMainWeapon($query);
-
-            case 'type':
-                return $this->getListType($query);
-        }
+        return match ($group->hasErrors() ? null : $group->level) {
+            'canonical' => $this->getListCanonical($query),
+            'main-weapon' => $this->getListMainWeapon($query),
+            'type' => $this->getListType($query),
+            default => $this->getListAsIs($query),
+        };
     }
 
     /**

@@ -42,19 +42,10 @@ final class Knockout2Action extends BaseAction
                 $query
                     ->innerJoinWith('lobby', false)
                     ->andWhere([
-                        '{{lobby2}}.[[key]]' => (static function (string $lobby): array|string {
-                            switch ($lobby) {
-                                case 'squad':
-                                    return ['squad_2', 'squad_4'];
-
-                                case 'standard':
-                                case 'squad_2':
-                                case 'squad_4':
-                                    return $lobby;
-
-                                default:
-                                    return 'ERROR';
-                            }
+                        '{{lobby2}}.[[key]]' => (static fn (string $lobby): array|string => match ($lobby) {
+                            'squad' => ['squad_2', 'squad_4'],
+                            'standard', 'squad_2', 'squad_4' => $lobby,
+                            default => 'ERROR',
                         })(TypeHelper::string($form->lobby)),
                     ]);
             }
