@@ -21,10 +21,17 @@ use yii\web\View;
  */
 
 BlackoutHintAsset::register($this);
+
+$blackoutMode = BlackoutMode::tryFrom((string)$conf);
 ?>
 <p>
   <?= Html::encode(
-    BlackoutMode::tryFrom((string)$conf)?->imageLabel() ?? "({$conf})",
+    match (true) {
+      $blackoutMode === null => "({$conf})",
+      // The details of Splatoon 2 battles name the not-friend setting differently from the images
+      ($mode ?? null) === 'splatoon2' => $blackoutMode->listLabel(),
+      default => $blackoutMode->imageLabel(),
+    },
   ) . "\n" ?>
 </p>
 <div>
