@@ -79,7 +79,9 @@ final class Differ
         $ret = new Resource(
             $path,
             static function ($path): void {
-                @unlink($path);
+                if (file_exists($path)) {
+                    unlink($path);
+                }
             },
         );
         if (file_put_contents($path, $data) === false) {

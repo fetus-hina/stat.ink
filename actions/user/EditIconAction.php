@@ -22,6 +22,8 @@ use yii\web\UploadedFile;
 use yii\web\ViewAction as BaseAction;
 
 use function file_get_contents;
+use function is_file;
+use function is_readable;
 
 final class EditIconAction extends BaseAction
 {
@@ -66,7 +68,10 @@ final class EditIconAction extends BaseAction
                                 }
                             }
                             $image = TypeHelper::instanceOf($model->image, UploadedFile::class);
-                            if (!$binary = @file_get_contents($image->tempName)) {
+                            if (!is_file($image->tempName) || !is_readable($image->tempName)) {
+                                throw new Exception();
+                            }
+                            if (!$binary = file_get_contents($image->tempName)) {
                                 throw new Exception();
                             }
                             $icon = UserIcon::createNew($user->id, $binary);

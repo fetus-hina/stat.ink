@@ -118,7 +118,9 @@ final class BackupController extends Controller
             $targets = array_reverse(array_slice($files, static::KEEP_ENTRIES));
             foreach ($targets as $path) {
                 $this->stderr("DELETE {$path}\n");
-                @unlink($path);
+                if (file_exists($path)) {
+                    unlink($path);
+                }
             }
         }
 

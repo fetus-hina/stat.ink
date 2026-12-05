@@ -80,7 +80,7 @@ final class BattleImageValidator extends Validator
                 return false;
             }
 
-            if (!$value = @file_get_contents($value->tempName)) {
+            if (!$value = file_get_contents($value->tempName)) {
                 return false;
             }
         }

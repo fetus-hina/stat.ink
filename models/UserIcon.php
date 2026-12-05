@@ -194,7 +194,7 @@ final class UserIcon extends ActiveRecord
                 if ($this->filename) {
                     $realPath = Yii::getAlias('@app/web/profile-images') . '/' . $this->filename;
                     if (file_exists($realPath)) {
-                        @unlink($realPath);
+                        unlink($realPath);
                     }
                 }
                 break;

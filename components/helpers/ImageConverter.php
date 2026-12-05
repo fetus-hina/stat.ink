@@ -31,6 +31,7 @@ use function imagesy;
 use function in_array;
 use function is_array;
 use function is_executable;
+use function is_file;
 use function max;
 use function min;
 use function mkdir;
@@ -72,13 +73,17 @@ final class ImageConverter
         }
         $leptonMode = Yii::$app->params['lepton']['mode'] ?? 'none';
         if (!self::copyJpeg($tmpName->get(), $outPathJpeg)) {
-            @unlink($outPathJpeg);
+            if (file_exists($outPathJpeg)) {
+                unlink($outPathJpeg);
+            }
             return false;
         }
         if ($leptonMode === 'both' || $leptonMode === 'only') {
             if (self::copyLepton($outPathJpeg)) {
                 if ($leptonMode === 'only') {
-                    @unlink($outPathJpeg);
+                    if (file_exists($outPathJpeg)) {
+                        unlink($outPathJpeg);
+                    }
                 }
             }
         }
@@ -191,7 +196,9 @@ final class ImageConverter
         ];
         foreach ($cmdlines as $cmdline) {
             if (!ShellCommand::run($cmdline)->isSuccessful()) {
-                @unlink($outPath);
+                if (file_exists($outPath)) {
+                    unlink($outPath);
+                }
                 return false;
             }
         }
@@ -213,8 +220,10 @@ final class ImageConverter
             escapeshellarg($jpegPath),
             escapeshellarg($leptonPath),
         );
-        if (!ShellCommand::run($cmdline)->isSuccessful() || @filesize($leptonPath) < 100) {
-            @unlink($leptonPath);
+        if (!ShellCommand::run($cmdline)->isSuccessful() || !is_file($leptonPath) || filesize($leptonPath) < 100) {
+            if (file_exists($leptonPath)) {
+                unlink($leptonPath);
+            }
             return false;
         }
         @chmod($leptonPath, 0644);

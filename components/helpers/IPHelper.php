@@ -18,12 +18,14 @@ use function array_filter;
 use function array_map;
 use function array_merge;
 use function dns_get_record;
+use function filter_var;
 use function gethostbyaddr;
 use function implode;
 use function in_array;
 
 use const DNS_A;
 use const DNS_AAAA;
+use const FILTER_VALIDATE_IP;
 
 final class IPHelper
 {
@@ -66,7 +68,12 @@ final class IPHelper
             return null;
         }
 
-        $hostName = @gethostbyaddr($ipAddr);
+        // gethostbyaddr() warns about a value that is not an IP address
+        if (filter_var($ipAddr, FILTER_VALIDATE_IP) === false) {
+            return null;
+        }
+
+        $hostName = gethostbyaddr($ipAddr);
         if (!$hostName) {
             return null;
         }

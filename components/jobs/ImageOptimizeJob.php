@@ -62,6 +62,7 @@ final class ImageOptimizeJob extends BaseObject implements JobInterface
             Yii::error('Optimize failed', __METHOD__);
             return;
         }
-        @unlink($inPath);
+        // The input exists, as checked above, and optipng leaves it
+        unlink($inPath);
     }
 }

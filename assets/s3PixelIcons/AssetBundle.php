@@ -21,6 +21,7 @@ use function chdir;
 use function dirname;
 use function file_exists;
 use function getcwd;
+use function is_dir;
 use function is_link;
 use function symlink;
 
@@ -112,7 +113,7 @@ abstract class AssetBundle extends BaseAssetBundle
         Yii::beginProfile("symlink({$from}, {$to})", __METHOD__);
         try {
             $cwd = TypeHelper::string(getcwd());
-            if (!@chdir($directory)) {
+            if (!is_dir($directory) || !chdir($directory)) {
                 throw new ServerErrorHttpException(
                     "Could not chdir to {$directory}",
                 );

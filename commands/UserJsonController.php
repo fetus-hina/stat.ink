@@ -378,7 +378,9 @@ final class UserJsonController extends Controller
             escapeshellarg($tmpPath),
         );
         if (!ShellCommand::run($cmdline)->isSuccessful()) {
-            @unlink($tmpPath);
+            if (file_exists($tmpPath)) {
+                unlink($tmpPath);
+            }
             flock($fh, LOCK_UN);
             fclose($fh);
             throw new Exception('Could not recompress file');
