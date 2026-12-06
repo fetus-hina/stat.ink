@@ -63,7 +63,9 @@ jobs:
       -
         name: 'Update JavaScript packages'
         run: |
-          npx updates --update --cooldown ${{ env.PACKAGE_COOLDOWN_DAYS }}d --minor
+          # Only npm: the other modes also rewrite the actions and docker images
+          # in .github/workflows, which GITHUB_TOKEN cannot push
+          npx updates --update --modes npm --cooldown ${{ env.PACKAGE_COOLDOWN_DAYS }}d --minor
           rm -rf node_modules package-lock.json
           npm install --min-release-age=${{ env.PACKAGE_COOLDOWN_DAYS }}
       -
@@ -113,6 +115,14 @@ jobs:
         if: "${{ env.changed == '1' }}"
         uses: peter-evans/create-pull-request@v8
         with:
+          add-paths: |
+            composer.json
+            composer.lock
+            patches.lock.json
+            package.json
+            package-lock.json
+            deploy/composer.json
+            deploy/composer.lock
           assignees: fetus-hina
           author: 'AIZAWA Hina <hina@fetus.jp>'
           body-path: ${{ env.PR_BODY_PATH }}

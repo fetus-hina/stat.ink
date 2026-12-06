@@ -19,26 +19,27 @@ jobs:
       -
         name: 'PR Agent action step'
         id: pragent
-        # Pin the version: the rolling image changes behavior across releases (e.g. /improve is folded into /review after v0.50)
-        uses: 'docker://pragent/pr-agent:0.50.0-github_action'
+        # Pin the version: the rolling image changes behavior across releases; read the release notes before upgrading
+        uses: 'docker://pragent/pr-agent:0.51.0-github_action'
         env:
           GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
           OPENAI_KEY: '${{ secrets.SAKURA_AI_ENGINE_API_KEY }}'
           OPENAI__API_BASE: 'https://api.ai.sakura.ad.jp/v1'
           PR_REVIEWER.REQUIRE_TESTS_REVIEW: 'false'
           config.ai_timeout: '600'
-          config.custom_model_max_tokens: '262144'
+          config.custom_model_max_tokens: '131072'
           config.description_issue_regex: '(?i)\b(?:fix(?:e[sd])?|close[sd]?|resolve[sd]?)\b[:\s]*#(\d+)'
-          config.fallback_models: '["openai/preview/DeepSeek-V4.1-Flash-1017","openai/preview/Kimi-K2.7-Code","openai/preview/gemma-4-31B-it","openai/preview/Qwen3.6-35B-A3B","openai/gpt-oss-120b"]'
-          config.max_model_tokens: '262144'
+          config.fallback_models: '["openai/preview/Kimi-K2.7-Code","openai/preview/gemma-4-31B-it","openai/preview/Qwen3.6-35B-A3B","openai/gpt-oss-120b"]'
+          config.max_model_tokens: '131072'
+          config.max_output_tokens: '32768'
           config.model: openai/preview/GLM-5.3-Flash
           config.output_run_details: 'true'
           config.repo_context_files: '["AGENTS.md"]'
           config.response_language: ja-JP
           github_action_config.auto_describe: 'true'
-          github_action_config.auto_improve: 'true'
           github_action_config.auto_review: 'true'
-          pr_code_suggestions.extra_instructions: &review_instructions |-
+          pr_description.extra_instructions: 日本語で回答してください。
+          pr_reviewer.extra_instructions: |-
             あなたは PHP (Yii 2) と JavaScript に精通したソフトウェアエンジニアとして、このプルリクエストをレビューします。
             日本語で回答してください。
 
@@ -61,6 +62,4 @@ jobs:
             - Yii のキャッシュは buildKey() でキーをハッシュ化するため、配列をそのままキャッシュキーにしてよい
             - レガシーコードでは緩い比較 (==) を許容している
             - views/ は 2 スペースインデントで、phpcs の対象外
-          pr_code_suggestions.suggestions_score_threshold: '6'
-          pr_description.extra_instructions: 日本語で回答してください。
-          pr_reviewer.extra_instructions: *review_instructions
+          pr_reviewer.min_finding_confidence: '7'
