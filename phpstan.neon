@@ -1,4 +1,6 @@
 includes:
+  # The checks that the next major version of PHPStan turns on by default (#2191)
+  - phar://phpstan.phar/conf/bleedingEdge.neon
   - vendor/mspirkov/yii2-phpstan/extension.neon
   - data/phpstan/extensions.neon
 
@@ -35,6 +37,24 @@ parameters:
     - vendor/squizlabs/php_codesniffer/src/
 
   ignoreErrors:
+    -
+      # Optional parameters of the views: the @var tags cannot say that a caller of render() may
+      # leave a variable out, and reading it without ?? is then an undefined-variable warning, which
+      # the error handler of Yii turns into an exception
+      identifier: nullCoalesce.unnecessary
+      paths:
+        - views/entire/v3/includes/rule-header.php
+        - views/entire/v3/splatfest3/tricolor/table-attacker/row.php
+        - views/migration/migration.php
+        - views/show-v3/battle/images.php
+        - views/show-v3/stats/badge/table/includes/row.php
+        - views/user/profile/profile/blackout.php
+    -
+      # The PHPDoc of CompositeAuth::$authMethods allows only array{class: ...} as a configuration
+      # array, so the sealed array shapes of bleedingEdge refuse the other properties to configure
+      identifier: mspirkovYii2.componentBehaviorsValidation
+      message: '#^Behavior option "authMethods" for yii\\filters\\auth\\CompositeAuth must be #'
+      path: controllers/ApiV2BattleController.php
     -
       # Code shared by the web and console applications. PHPStan types these
       # components by the web config, but they differ on the console.
