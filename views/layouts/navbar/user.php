@@ -19,7 +19,7 @@ use yii\web\View;
  * @var View $this
  */
 
-$user = Yii::$app->user->getIdentity() ?? null;
+$user = Yii::$app->user->getIdentity();
 $discordEnabled = Yii::$app->params['discord']['read_enabled'];
 $googleEnabled = Yii::$app->params['google']['read_enabled'];
 $twitterEnabled = Yii::$app->params['twitter']['read_enabled'];

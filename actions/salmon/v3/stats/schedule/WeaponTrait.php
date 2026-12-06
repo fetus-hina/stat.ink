@@ -130,12 +130,12 @@ trait WeaponTrait
             SalmonWeapon3::find()
                 ->andWhere(['not', ['key' => ['splatscope', 'liter4k_scope']]])
                 ->orderBy(['id' => SORT_ASC])
-                ->all(),
+                ->all($db),
             'id',
         );
     }
 
-    private function isRandomWeaponSchedule(Connection $connection, SalmonSchedule3 $schedule): bool
+    private function isRandomWeaponSchedule(SalmonSchedule3 $schedule): bool
     {
         return array_reduce(
             $schedule->salmonScheduleWeapon3s,

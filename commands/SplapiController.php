@@ -158,7 +158,7 @@ final class SplapiController extends Controller
 
         echo "Converting to insert data...\n";
         $map = $this->getMapTable();
-        $rule = $this->getRuleTable($gameMode);
+        $rule = $this->getRuleTable();
         $insert = [];
         foreach ($json as $item) {
             $ruleName = $item['rule'] ?? '';
@@ -373,7 +373,7 @@ final class SplapiController extends Controller
     /**
      * @return array<string, int>
      */
-    private function getRuleTable(GameMode $gameMode): array
+    private function getRuleTable(): array
     {
         $ret = [];
         foreach (SplapiRule::find()->all() as $a) {

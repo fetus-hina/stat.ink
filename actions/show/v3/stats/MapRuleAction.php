@@ -107,7 +107,7 @@ final class MapRuleAction extends Action
     private function getRules(Connection $db): array
     {
         return ArrayHelper::index(
-            Rule3::find()->orderBy(['rank' => SORT_ASC])->all(),
+            Rule3::find()->orderBy(['rank' => SORT_ASC])->all($db),
             'key',
         );
     }

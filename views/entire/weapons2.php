@@ -589,10 +589,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->avg_kill ?? null,
+          'data-sort-value' => $model->avg_kill,
         ],
         'value' => static function (GroupStats $model): string {
-          if (($model->avg_kill ?? null) === null) {
+          if ($model->avg_kill === null) {
             return '';
           }
           return Yii::$app->formatter->asDecimal($model->avg_kill, 2);
@@ -605,10 +605,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->avg_death ?? null,
+          'data-sort-value' => $model->avg_death,
         ],
         'value' => static function (GroupStats $model): string {
-          if (($model->avg_death ?? null) === null) {
+          if ($model->avg_death === null) {
             return '';
           }
           return Yii::$app->formatter->asDecimal($model->avg_death, 2);
@@ -621,11 +621,11 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->kill_ratio ?? null,
+          'data-sort-value' => $model->kill_ratio,
         ],
         'format' => 'raw',
         'value' => static function (GroupStats $model): string {
-          if (($model->kill_ratio ?? null) === null) {
+          if ($model->kill_ratio === null) {
             return '';
           }
 
@@ -644,10 +644,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->avg_special ?? null,
+          'data-sort-value' => $model->avg_special,
         ],
         'value' => static function (GroupStats $model): string {
-          if (($model->avg_special ?? null) === null) {
+          if ($model->avg_special === null) {
             return '';
           }
           return Yii::$app->formatter->asDecimal($model->avg_special, 2);
@@ -703,10 +703,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->avg_kill ?? null,
+          'data-sort-value' => $model->avg_kill,
         ],
         'value' => static function (GroupStats $model): string {
-          if (($model->avg_kill ?? null) === null) {
+          if ($model->avg_kill === null) {
             return '';
           }
           return Yii::$app->formatter->asDecimal($model->avg_kill, 2);
@@ -719,10 +719,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->avg_death ?? null,
+          'data-sort-value' => $model->avg_death,
         ],
         'value' => static function (GroupStats $model): string {
-          if (($model->avg_death ?? null) === null) {
+          if ($model->avg_death === null) {
             return '';
           }
           return Yii::$app->formatter->asDecimal($model->avg_death, 2);
@@ -735,11 +735,11 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->kill_ratio ?? null,
+          'data-sort-value' => $model->kill_ratio,
         ],
         'format' => 'raw',
         'value' => static function (GroupStats $model): string {
-          if (($model->kill_ratio ?? null) === null) {
+          if ($model->kill_ratio === null) {
             return '';
           }
           return implode(' ', [
@@ -757,10 +757,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->avg_special ?? null,
+          'data-sort-value' => $model->avg_special,
         ],
         'value' => static function (GroupStats $model): string {
-          if (($model->avg_special ?? null) === null) {
+          if ($model->avg_special === null) {
             return '';
           }
           return Yii::$app->formatter->asDecimal($model->avg_special, 2);
@@ -833,10 +833,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->avg_kill ?? null,
+          'data-sort-value' => $model->avg_kill,
         ],
         'value' => static function (GroupStats $model): string {
-          if (($model->avg_kill ?? null) === null) {
+          if ($model->avg_kill === null) {
             return '';
           }
           return Yii::$app->formatter->asDecimal($model->avg_kill, 2);
@@ -849,10 +849,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->avg_death ?? null,
+          'data-sort-value' => $model->avg_death,
         ],
         'value' => static function (GroupStats $model): string {
-          if (($model->avg_death ?? null) === null) {
+          if ($model->avg_death === null) {
             return '';
           }
           return Yii::$app->formatter->asDecimal($model->avg_death, 2);
@@ -865,11 +865,11 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->kill_ratio ?? null,
+          'data-sort-value' => $model->kill_ratio,
         ],
         'format' => 'raw',
         'value' => static function (GroupStats $model): string {
-          if (($model->kill_ratio ?? null) === null) {
+          if ($model->kill_ratio === null) {
             return '';
           }
           return implode(' ', [
@@ -887,10 +887,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->avg_special ?? null,
+          'data-sort-value' => $model->avg_special,
         ],
         'value' => static function (GroupStats $model): string {
-          if (($model->avg_special ?? null) === null) {
+          if ($model->avg_special === null) {
             return '';
           }
           return Yii::$app->formatter->asDecimal($model->avg_special, 2);
@@ -974,10 +974,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->avg_kill ?? null,
+          'data-sort-value' => $model->avg_kill,
         ],
         'value' => static function (GroupStats $model): string {
-          if (($model->avg_kill ?? null) === null) {
+          if ($model->avg_kill === null) {
             return '';
           }
           return Yii::$app->formatter->asDecimal($model->avg_kill, 2);
@@ -990,10 +990,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->avg_death ?? null,
+          'data-sort-value' => $model->avg_death,
         ],
         'value' => static function (GroupStats $model): string {
-          if (($model->avg_death ?? null) === null) {
+          if ($model->avg_death === null) {
             return '';
           }
           return Yii::$app->formatter->asDecimal($model->avg_death, 2);
@@ -1010,7 +1010,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'format' => 'raw',
         'value' => static function (GroupStats $model): string {
-          if (($model->kill_ratio ?? null) === null) {
+          if ($model->kill_ratio === null) {
             return '';
           }
           return implode(' ', [
@@ -1028,10 +1028,10 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
         ],
         'contentOptions' => static fn (GroupStats $model): array => [
           'class' => 'text-right',
-          'data-sort-value' => $model->avg_special ?? null,
+          'data-sort-value' => $model->avg_special,
         ],
         'value' => static function (GroupStats $model): string {
-          if (($model->avg_special ?? null) === null) {
+          if ($model->avg_special === null) {
             return '';
           }
           return Yii::$app->formatter->asDecimal($model->avg_special, 2);

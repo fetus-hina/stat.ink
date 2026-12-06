@@ -41,7 +41,7 @@ final class BattleEditableUrlWidget extends Widget
 
         return implode('', [
             $disp,
-            $this->renderInput($model),
+            $this->renderInput(),
         ]);
     }
 
@@ -105,7 +105,7 @@ final class BattleEditableUrlWidget extends Widget
         );
     }
 
-    private function renderInput(Battle3|Salmon3 $model): string
+    private function renderInput(): string
     {
         return Html::tag(
             'div',

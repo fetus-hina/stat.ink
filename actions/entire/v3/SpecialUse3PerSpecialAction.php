@@ -57,7 +57,7 @@ final class SpecialUse3PerSpecialAction extends Action
         string $specialKey,
     ): Response|array {
         $specialModel = $this->getTargetSpecial($db, $specialKey); // throw 404 if not valid
-        $season = $this->getTargetSeason($db, $specialModel->key, $controller);
+        $season = $this->getTargetSeason($specialModel->key, $controller);
         if ($season instanceof Response) {
             return $season;
         }
@@ -96,7 +96,6 @@ final class SpecialUse3PerSpecialAction extends Action
     }
 
     private function getTargetSeason(
-        Connection $db,
         string $specialKey,
         Controller $controller,
     ): Response|Season3 {
@@ -128,7 +127,7 @@ final class SpecialUse3PerSpecialAction extends Action
                 'rule_id' => SORT_ASC,
                 'use_count' => SORT_ASC,
             ])
-            ->all();
+            ->all($db);
 
         $results = [];
         foreach ($models as $model) {
@@ -147,7 +146,7 @@ final class SpecialUse3PerSpecialAction extends Action
     private function getLobbies(Connection $db): array
     {
         return ArrayHelper::index(
-            Lobby3::find()->orderBy(['rank' => SORT_ASC])->all(),
+            Lobby3::find()->orderBy(['rank' => SORT_ASC])->all($db),
             'key',
         );
     }

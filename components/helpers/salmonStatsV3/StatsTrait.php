@@ -38,8 +38,8 @@ trait StatsTrait
                 ]);
 
             $model->attributes = array_merge(
-                self::makeBasicStats($db, $user, $now),
-                self::makeTitleStats($db, $user, $now),
+                self::makeBasicStats($db, $user),
+                self::makeTitleStats($db, $user),
             );
 
             if (!$model->save()) {
@@ -64,7 +64,7 @@ trait StatsTrait
     /**
      * @return array<string, mixed>
      */
-    private static function makeBasicStats(Connection $db, User $user, DateTimeImmutable $now): array
+    private static function makeBasicStats(Connection $db, User $user): array
     {
         $condBasic = self::getBasicStatsCond();
         $condKing = '{{%salmon3}}.[[king_salmonid_id]] IS NOT NULL';
@@ -117,7 +117,7 @@ trait StatsTrait
     /**
      * @return array<string, mixed>
      */
-    private static function makeTitleStats(Connection $db, User $user, DateTimeImmutable $now): array
+    private static function makeTitleStats(Connection $db, User $user): array
     {
         $row = new Query()
             ->select([

@@ -12,6 +12,7 @@ namespace app\components\widgets;
 use Override;
 use Yii;
 use app\assets\IrasutoyaAsset;
+use app\components\helpers\Blackout;
 use app\components\helpers\TypeHelper;
 use app\enums\BlackoutMode;
 use app\models\SalmonPlayer2;
@@ -56,7 +57,7 @@ final class PlayerName2Widget extends Widget
         return Html::tag(
             'div',
             $this->nameOnly
-                ? $this->renderName($this->player->user ?? null)
+                ? $this->renderName()
                 : $this->renderNamePart() . $this->renderSpeciesPart(),
             ['id' => $this->id],
         );
@@ -67,22 +68,22 @@ final class PlayerName2Widget extends Widget
         $playerUser = $this->player->user ?? null;
         return $playerUser instanceof User
             ? Html::a(
-                $this->renderInnerNamePart($playerUser),
+                $this->renderInnerNamePart(),
                 ['show-user/profile', 'screen_name' => $playerUser->screen_name],
             )
-            : Html::tag('span', $this->renderInnerNamePart(null));
+            : Html::tag('span', $this->renderInnerNamePart());
     }
 
-    private function renderInnerNamePart(?User $user): string
+    private function renderInnerNamePart(): string
     {
         return implode(' ', [
-            $this->renderIdenticon($user),
-            $this->renderTopPlayer($user),
-            $this->renderName($user),
+            $this->renderIdenticon(),
+            $this->renderTopPlayer(),
+            $this->renderName(),
         ]);
     }
 
-    private function renderIdenticon(?User $user): string
+    private function renderIdenticon(): string
     {
         if (!$url = $this->player?->iconUrl) {
             return '';
@@ -102,7 +103,7 @@ final class PlayerName2Widget extends Widget
         );
     }
 
-    private function renderTopPlayer(?User $user): string
+    private function renderTopPlayer(): string
     {
         if (!($this->player->top_500 ?? null)) {
             return '';
@@ -113,9 +114,9 @@ final class PlayerName2Widget extends Widget
         ]);
     }
 
-    private function renderName(?User $playerUser): string
+    private function renderName(): string
     {
-        $anonymize = $this->shouldAnonymize($playerUser);
+        $anonymize = $this->shouldAnonymize();
         if ($anonymize) {
             AnonymizerAsset::register($this->view);
             $anonId = substr(
@@ -152,38 +153,19 @@ final class PlayerName2Widget extends Widget
         }
     }
 
-    private function shouldAnonymize(?User $playerUser): bool
+    private function shouldAnonymize(): bool
     {
         //TODO: $playerUser->link_mode_id を見て匿名化するか決める
-        if ($this->player?->is_me) {
-            // プレーヤーのデータは常時表示
-            return false;
-        } elseif ($this->player?->isForceBlackouted) {
-            // 要求によるブラックリスト
-            return true;
-        } elseif (trim($this->player->name ?? '') === '') {
-            // 名前が空だと匿名化名しか表示できない
-            return true;
-        }
-
-        if ($this->user && Yii::$app->user->getIdentity()?->id === $this->user->id) {
-            // このデータのオーナーがログインしているので全員表示
-            return false;
-        }
-
-        // ユーザ設定に従う
-        return match ($this->user->blackoutListMode ?? BlackoutMode::Always) {
-            // 誰も匿名化しない
-            BlackoutMode::No => false,
-
-            // プラベでは匿名化しない
-            BlackoutMode::NotPrivate => !$this->isPrivate,
-
-            // 自チームがフレンドと確定していれば表示する
-            BlackoutMode::NotFriend => $this->isPrivate ? false : !$this->isMyTeam,
-
-            BlackoutMode::Always => true,
-        };
+        return Blackout::isNameHidden(
+            mode: $this->user->blackoutListMode ?? BlackoutMode::Always,
+            name: $this->player->name ?? null,
+            isMe: (bool)$this->player?->is_me,
+            isForceBlackouted: fn (): bool => (bool)$this->player?->isForceBlackouted,
+            isViewedByOwner: $this->user !== null &&
+                Yii::$app->user->getIdentity()?->id === $this->user->id,
+            isPrivate: $this->isPrivate,
+            isFriend: $this->isMyTeam,
+        );
     }
 
     private function renderSpeciesPart(): string

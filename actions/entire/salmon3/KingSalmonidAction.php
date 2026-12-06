@@ -52,7 +52,7 @@ final class KingSalmonidAction extends Action
     {
         return ArrayHelper::asort(
             ArrayHelper::index(
-                BigrunMap3::find()->all(),
+                BigrunMap3::find()->all($db),
                 'id',
             ),
             static fn (BigrunMap3 $a, BigrunMap3 $b): int => strnatcasecmp(
@@ -68,7 +68,7 @@ final class KingSalmonidAction extends Action
     private function getMaps(Connection $db): array
     {
         return ArrayHelper::index(
-            SalmonMap3::find()->orderBy(['id' => SORT_ASC])->all(),
+            SalmonMap3::find()->orderBy(['id' => SORT_ASC])->all($db),
             'id',
         );
     }

@@ -60,7 +60,7 @@ trait Salmon3Formatter
                     'name' => Yii::t('app-salmon2', 'Salmon Run'),
                 ],
             },
-            'stage' => $this->salmonStage3($battle),
+            'stage' => null,
             'summary' => (static function () use ($battle): ?string {
                 $stage = $battle->stage ?? $battle->bigStage;
                 if (!$stage && $battle->clear_waves === null) {
@@ -143,13 +143,5 @@ trait Salmon3Formatter
             $am->getBundle(ModeBackgroundAsset::class),
             'salmon.png',
         );
-    }
-
-    /**
-     * @return array<string, mixed>|null
-     */
-    private function salmonStage3(Salmon3 $battle): ?array
-    {
-        return null;
     }
 }

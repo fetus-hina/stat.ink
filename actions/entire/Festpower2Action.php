@@ -122,7 +122,7 @@ final class Festpower2Action extends ViewAction
      * The statistics are kept as the database returns them (a numeric string or a float), so that the
      * view rounds them the same way
      *
-     * @return array{totalBattles: int, totalMistakeBattles: int}&array<string, int|float|numeric-string|null>
+     * @return array{totalBattles: int, totalMistakeBattles: int, ...<string, int|float|numeric-string|null>}
      */
     public function getTotalCounts(): array
     {

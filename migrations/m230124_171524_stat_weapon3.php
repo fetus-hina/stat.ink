@@ -59,6 +59,7 @@ final class m230124_171524_stat_weapon3 extends Migration
                 $tables[] = $this->getStatsTableName($period, $attr);
             }
         }
+        $this->dropTables($tables);
 
         return true;
     }

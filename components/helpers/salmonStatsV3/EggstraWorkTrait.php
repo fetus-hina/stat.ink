@@ -33,7 +33,7 @@ trait EggstraWorkTrait
                 'user_id' => $user->id,
             ]);
 
-            foreach (self::makeEggstraWorkStats($db, $user, $now) as $row) {
+            foreach (self::makeEggstraWorkStats($db, $user) as $row) {
                 $model = Yii::createObject(UserStatEggstraWork3::class);
                 $model->attributes = $row;
                 if (!$model->save()) {
@@ -59,11 +59,8 @@ trait EggstraWorkTrait
     /**
      * @return array<array<string, mixed>>
      */
-    private static function makeEggstraWorkStats(
-        Connection $db,
-        User $user,
-        DateTimeImmutable $now,
-    ): array {
+    private static function makeEggstraWorkStats(Connection $db, User $user): array
+    {
         return new Query()
             ->select([
                 'user_id' => '{{%salmon3}}.[[user_id]]',

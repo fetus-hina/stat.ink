@@ -12,8 +12,6 @@ namespace app\actions\api\internal\schedule;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\models\Lobby3;
-use app\models\Map3;
-use app\models\Rule3;
 use app\models\Schedule3;
 use app\models\ScheduleMap3;
 use yii\db\Query;
@@ -46,9 +44,7 @@ trait Battle3
                     'name' => $lobby->key !== 'splatfest_open'
                         ? Yii::t('app-lobby3', $lobby->name)
                         : Yii::t('app-lobby3', 'Splatfest'),
-                    'image' => $lobby->key !== 'regular'
-                        ? $this->getIconUrlForLobby3($lobby)
-                        : null,
+                    'image' => null,
                     'source' => 's3ink',
                     'schedules' => $this->getBattleSchedules3($period, $lobby),
                 ],
@@ -97,7 +93,7 @@ trait Battle3
             ->all();
 
         return array_map(
-            function (Schedule3 $schedule): array {
+            static function (Schedule3 $schedule): array {
                 $rule = $schedule->rule;
                 return [
                     'time' => BattleHelper::periodToRange2($schedule->period),
@@ -105,15 +101,15 @@ trait Battle3
                         'key' => $rule->key,
                         'name' => Yii::t('app-rule3', $rule->name),
                         'short' => Yii::t('app-rule3', $rule->short_name),
-                        'icon' => $this->getIconUrlForRule3($rule),
+                        'icon' => null,
                     ],
                     'maps' => array_map(
-                        function (ScheduleMap3 $model): array {
+                        static function (ScheduleMap3 $model): array {
                             $map = $model->map;
                             return [
                                 'key' => $map?->key,
                                 'name' => Yii::t('app-map3', $map->name ?? '???'),
-                                'image' => $this->getImageUrlForMap3($map),
+                                'image' => null,
                             ];
                         },
                         $schedule->scheduleMap3s,
@@ -122,20 +118,5 @@ trait Battle3
             },
             $schedules,
         );
-    }
-
-    private function getIconUrlForLobby3(Lobby3 $lobby): ?string
-    {
-        return null;
-    }
-
-    private function getIconUrlForRule3(Rule3 $rule): ?string
-    {
-        return null;
-    }
-
-    private function getImageUrlForMap3(?Map3 $map): ?string
-    {
-        return null;
     }
 }

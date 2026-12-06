@@ -11,6 +11,7 @@ namespace app\actions\entire;
 
 use Override;
 use Yii;
+use app\actions\entire\kdWin\KDWinGrid;
 use app\components\helpers\TypeHelper;
 use app\models\KDWin2FilterForm;
 use app\models\SplatoonVersion2;
@@ -20,7 +21,7 @@ use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction;
 
 use function array_filter;
-use function min;
+use function array_map;
 use function trim;
 
 final class KDWin2Action extends ViewAction
@@ -77,31 +78,20 @@ final class KDWin2Action extends ViewAction
                 "{{{$table}}}.[[death]]",
             ]);
 
-        $result = [];
+        $rows = [];
         foreach ($query->all() as $row) {
-            $rule = TypeHelper::string($row['rule']);
-            $k = min(static::KD_LIMIT, TypeHelper::int($row['kill']));
-            $d = min(static::KD_LIMIT, TypeHelper::int($row['death']));
-
-            if (!isset($result[$rule])) {
-                $result[$rule] = [];
-            }
-
-            if (!isset($result[$rule][$k])) {
-                $result[$rule][$k] = [];
-            }
-
-            if (!isset($result[$rule][$k][$d])) {
-                $result[$rule][$k][$d] = [
-                    'battle' => 0,
-                    'win' => 0,
-                ];
-            }
-            $result[$rule][$k][$d]['battle'] += TypeHelper::int($row['battle']);
-            $result[$rule][$k][$d]['win'] += TypeHelper::int($row['win']);
+            $rows[TypeHelper::string($row['rule'])][] = [
+                'kill' => TypeHelper::int($row['kill']),
+                'death' => TypeHelper::int($row['death']),
+                'battle' => TypeHelper::int($row['battle']),
+                'win' => TypeHelper::int($row['win']),
+            ];
         }
 
-        return $result;
+        return array_map(
+            static fn (array $ruleRows): array => KDWinGrid::build($ruleRows, static::KD_LIMIT),
+            $rows,
+        );
     }
 
     public function getLatestVersionGroup(): SplatoonVersionGroup2

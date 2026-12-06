@@ -207,7 +207,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array{result: ?bool}[] $waves
+     * @param array{result: ?bool, ...}[] $waves
      */
     private function renderResults(array $waves, bool $isEggstraWork): string
     {
@@ -248,7 +248,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array{danger: numeric-string|null}[] $waves
+     * @param array{danger: numeric-string|null, ...}[] $waves
      */
     private function renderDangerRate(array $waves, bool $isEggstraWork): string
     {
@@ -277,7 +277,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array{event: ?SalmonEvent3, king: ?SalmonKing3}[] $waves
+     * @param array{event: ?SalmonEvent3, king: ?SalmonKing3, ...}[] $waves
      */
     private function renderEvents(array $waves, bool $isEggstraWork): string
     {
@@ -314,7 +314,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array{tide: ?SalmonWaterLevel2}[] $waves
+     * @param array{tide: ?SalmonWaterLevel2, ...}[] $waves
      */
     private function renderTides(array $waves, bool $isEggstraWork): string
     {
@@ -365,7 +365,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array{quota: ?int, deliv: ?int}[] $waves
+     * @param array{quota: ?int, deliv: ?int, ...}[] $waves
      */
     private function renderGoldenEggs(array $waves, bool $isEggstraWork): string
     {
@@ -454,7 +454,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array{apper: ?int}[] $waves
+     * @param array{apper: ?int, ...}[] $waves
      */
     private function renderGoldenAppearances(array $waves, bool $isEggstraWork): string
     {
@@ -503,7 +503,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array{result: ?bool, specials: SalmonSpecialUse3[]}[] $waves
+     * @param array{result: ?bool, specials: SalmonSpecialUse3[], ...}[] $waves
      */
     private function renderSpecialUses(array $waves, bool $isEggstraWork): string
     {

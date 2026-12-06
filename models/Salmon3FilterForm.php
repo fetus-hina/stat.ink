@@ -84,7 +84,7 @@ final class Salmon3FilterForm extends Model
                 'range' => array_column(SalmonResultFilter3::cases(), 'value'),
             ],
             [['term'], 'in',
-                'range' => self::getKeyListFromDropdown(...$this->getTermDropdown()),
+                'range' => self::getKeyListFromDropdown($this->getTermDropdown()[0]),
             ],
             [['term_from', 'term_to'], 'filter', 'filter' => DateTimeLocal::toFormValue(...)],
             [['term_from', 'term_to'], 'required',
@@ -168,7 +168,7 @@ final class Salmon3FilterForm extends Model
      * @param array<int|string, mixed> $options
      * @return string[]
      */
-    private static function getKeyListFromDropdown(array $options, mixed $optionsUnused = null): array
+    private static function getKeyListFromDropdown(array $options): array
     {
         $results = [];
         foreach ($options as $key => $value) {

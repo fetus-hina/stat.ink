@@ -33,7 +33,7 @@ trait BigrunTrait
                 'user_id' => $user->id,
             ]);
 
-            foreach (self::makeBigrunStats($db, $user, $now) as $row) {
+            foreach (self::makeBigrunStats($db, $user) as $row) {
                 $model = Yii::createObject(UserStatBigrun3::class);
                 $model->attributes = $row;
                 if (!$model->save()) {
@@ -59,11 +59,8 @@ trait BigrunTrait
     /**
      * @return array<array<string, mixed>>
      */
-    private static function makeBigrunStats(
-        Connection $db,
-        User $user,
-        DateTimeImmutable $now,
-    ): array {
+    private static function makeBigrunStats(Connection $db, User $user): array
+    {
         return new Query()
             ->select([
                 'user_id' => '{{%salmon3}}.[[user_id]]',

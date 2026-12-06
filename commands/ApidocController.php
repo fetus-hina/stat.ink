@@ -308,7 +308,7 @@ final class ApidocController extends Controller
                                 Html::tag('td', Html::encode($offsetJan), [
                                     'align' => 'center',
                                 ]),
-                                Html::tag('td', HTml::encode($offsetJul), [
+                                Html::tag('td', Html::encode($offsetJul), [
                                     'align' => 'center',
                                 ]),
                             ]),

@@ -48,7 +48,7 @@ final class TideAction extends Action
     private function getBigMaps(Connection $db): array
     {
         return ArrayHelper::index(
-            BigrunMap3::find()->orderBy(['name' => SORT_ASC])->all(),
+            BigrunMap3::find()->orderBy(['name' => SORT_ASC])->all($db),
             'id',
         );
     }
@@ -113,7 +113,7 @@ final class TideAction extends Action
     private function getMaps(Connection $db): array
     {
         return ArrayHelper::index(
-            SalmonMap3::find()->orderBy(['name' => SORT_ASC])->all(),
+            SalmonMap3::find()->orderBy(['name' => SORT_ASC])->all($db),
             'id',
         );
     }

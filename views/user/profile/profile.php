@@ -41,7 +41,6 @@ $f = Yii::$app->formatter;
       'label' => Yii::t('app', 'Icon'),
       'format' => 'raw',
       'value' => static function () use ($user): string {
-        $icon = null;
         $text = null;
         if ($user->userIcon) {
           $icon = Html::img($user->userIcon->url, ['width' => 48, 'height' => 48]);

@@ -8,9 +8,9 @@
 declare(strict_types=1);
 
 use app\assets\IrasutoyaAsset;
+use app\components\helpers\Blackout;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\FA;
-use app\enums\BlackoutMode;
 use app\models\Battle2;
 use app\models\BattlePlayer2;
 use statink\yii2\anonymizer\AnonymizerAsset;
@@ -57,35 +57,17 @@ $namePartInner = trim(implode(' ', [
   })(),
   // name
   (function () use ($battle, $player, $teamKey): string {
-    $anonymize = false;
-    if ($player->is_me) {
-      // "me" always shown
-      $anonymize = false;
-    } elseif ($player->isForceBlackouted) {
-      $anonymize = true;
-    } elseif (trim((string)$player->name) === '') {
-      // We can only show an anonymized name
-      $anonymize = true;
-    } else {
-      if (Yii::$app->user->getIdentity()?->id === $battle->user_id) {
-        // Logged in user is also battle owner.
-        // All users' name will be shown
-        $anonymize = false;
-      } else {
-        // respect user's setting
-        $isPrivate = ($battle->lobby->key ?? '') === 'private' || ($battle->mode->key ?? '') === 'private';
-        $anonymize = match ($battle->user->blackoutListMode) {
-          BlackoutMode::No => false,
-          BlackoutMode::NotPrivate => !$isPrivate,
-          BlackoutMode::NotFriend => match (true) {
-            $isPrivate => false,
-            $battle->isGachi && ($battle->lobby->key ?? '') === 'squad_4' && ($teamKey === 'my') => false,
-            default => true,
-          },
-          BlackoutMode::Always => true,
-        };
-      }
-    }
+    $lobbyKey = $battle->lobby->key ?? '';
+    $anonymize = Blackout::isNameHidden(
+      mode: $battle->user->blackoutListMode,
+      name: $player->name,
+      isMe: (bool)$player->is_me,
+      isForceBlackouted: static fn (): bool => $player->isForceBlackouted,
+      isViewedByOwner: Yii::$app->user->getIdentity()?->id === $battle->user_id,
+      isPrivate: $lobbyKey === 'private' || ($battle->mode->key ?? '') === 'private',
+      // Same team of a squad battle (4 players)
+      isFriend: $battle->isGachi && $lobbyKey === 'squad_4' && $teamKey === 'my',
+    );
     if (!$anonymize && trim((string)$player->name) !== '') {
       return ((string)$player->name) |> trim(...) |> Html::encode(...);
     } else {

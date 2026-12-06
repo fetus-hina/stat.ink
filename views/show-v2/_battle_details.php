@@ -266,7 +266,6 @@ use yii\widgets\DetailView;
           ]);
         }
 
-        $text = null;
         if ($model->total_clout === null && $model->total_clout_after === null) {
           $text = sprintf('+%s', Yii::$app->formatter->asInteger($model->clout));
         } else {

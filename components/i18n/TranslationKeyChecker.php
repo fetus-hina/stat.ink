@@ -19,7 +19,7 @@ use function array_key_exists;
 final class TranslationKeyChecker
 {
     /**
-     * @template T of array{category: string, message: string}
+     * @template T of array{category: string, message: string, ...}
      * @param iterable<T> $calls
      * @param array<string, array<array-key, string>|null> $catalogs
      *   Catalogs keyed by category. `null` means the catalog file does not

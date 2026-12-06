@@ -84,6 +84,49 @@ final class I18nTranslateTableTest extends Unit
         ];
     }
 
+    public function testSyncAddsMissingKeys(): void
+    {
+        [$table, $changed] = I18n::syncTranslateTable(
+            ['Splat Zones' => 'ガチエリア', 'Rainmaker' => 'ガチホコバトル'],
+            ['Splat Zones' => 'Zones de pintura'],
+        );
+
+        $this->assertSame(['Splat Zones' => 'Zones de pintura', 'Rainmaker' => ''], $table);
+        $this->assertTrue($changed);
+    }
+
+    public function testSyncRemovesStaleKeys(): void
+    {
+        [$table, $changed] = I18n::syncTranslateTable(
+            ['Splat Zones' => 'ガチエリア'],
+            ['Splat Zones' => 'Zones de pintura', 'Removed' => 'Supprimé'],
+        );
+
+        $this->assertSame(['Splat Zones' => 'Zones de pintura'], $table);
+        $this->assertTrue($changed);
+    }
+
+    public function testSyncKeepsTranslations(): void
+    {
+        $current = ['Splat Zones' => 'Zones de pintura', 'Rainmaker' => '', 1 => 'un'];
+
+        [$table, $changed] = I18n::syncTranslateTable(
+            ['Rainmaker' => 'ガチホコバトル', 'Splat Zones' => 'ガチエリア', 1 => '1'],
+            $current,
+        );
+
+        $this->assertSame($current, $table);
+        $this->assertFalse($changed);
+    }
+
+    public function testSyncCreatesNewTable(): void
+    {
+        [$table, $changed] = I18n::syncTranslateTable(['Splat Zones' => 'ガチエリア', 1 => '1'], []);
+
+        $this->assertSame(['Splat Zones' => '', 1 => ''], $table);
+        $this->assertTrue($changed);
+    }
+
     private function createFile(mixed $table): string
     {
         $this->path = (string)tempnam(sys_get_temp_dir(), 'i18n');

@@ -20,8 +20,6 @@ use app\components\helpers\I18n as I18nHelper;
 use app\models\Language;
 use yii\console\Controller;
 
-use function array_diff;
-use function array_keys;
 use function count;
 use function dirname;
 use function file_exists;
@@ -136,20 +134,10 @@ final class I18nController extends Controller
             mkdir(dirname($outPath), 0755, true);
         }
 
-        $changed = false;
-        $inData = I18nHelper::loadTranslateTable($inPath);
-        $current = file_exists($outPath) ? I18nHelper::loadTranslateTable($outPath) : [];
-        foreach (array_keys($inData) as $enText) {
-            if (!isset($current[$enText])) {
-                $current[$enText] = '';
-                $changed = true;
-            }
-        }
-        $deleteKeys = array_diff(array_keys($current), array_keys($inData));
-        foreach ($deleteKeys as $k) {
-            unset($current[$k]);
-            $changed = true;
-        }
+        [$current, $changed] = I18nHelper::syncTranslateTable(
+            I18nHelper::loadTranslateTable($inPath),
+            file_exists($outPath) ? I18nHelper::loadTranslateTable($outPath) : [],
+        );
 
         // $changed |= str_contains($outPath, '/fr/');
 
@@ -192,7 +180,11 @@ final class I18nController extends Controller
             ]);
         }
         $file[] = '];';
-        file_put_contents($outPath, implode("\n", $file) . "\n");
+        if (file_put_contents($outPath, implode("\n", $file) . "\n") === false) {
+            $this->stderr("  => FAILED!\n");
+            return false;
+        }
+
         $this->stderr("  => SAVED!\n");
         return true;
     }

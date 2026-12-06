@@ -38,7 +38,7 @@ trait Battle3Formatter
             'thumbnail' => self::thumb3($battle),
             'isWin' => self::isWin3($battle),
             'mode' => self::mode3($battle),
-            'stage' => self::stage3($battle),
+            'stage' => null,
             'summary' => self::summary3a($battle),
             'summary2' => self::summary3b($battle),
             'time' => strtotime($battle->end_at ?: $battle->created_at),
@@ -123,14 +123,6 @@ trait Battle3Formatter
             'key' => $lobby->key,
             'name' => Yii::t('app-lobby3', $lobby->name),
         ];
-    }
-
-    /**
-     * @return array<string, mixed>|null
-     */
-    private static function stage3(Battle3 $model): ?array
-    {
-        return null;
     }
 
     private static function summary3a(Battle3 $model): ?string

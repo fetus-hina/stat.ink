@@ -62,7 +62,7 @@ final class InkColor3Action extends Action
                 'color1' => SORT_DESC,
                 'color2' => SORT_DESC,
             ])
-            ->all();
+            ->all($db);
 
         $results = [];
         foreach ($data as $model) {

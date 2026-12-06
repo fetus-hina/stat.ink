@@ -48,7 +48,7 @@ final class PerLobby extends Widget
         }
 
         return implode('', [
-            $this->renderHeader($user, $model),
+            $this->renderHeader($model),
             $this->renderContent($user, $model),
             $model->lobby?->key === 'xmatch'
                 ? $this->renderXMatch($user, $model)
@@ -56,7 +56,7 @@ final class PerLobby extends Widget
         ]);
     }
 
-    private function renderHeader(User $user, UserStat3 $model): string
+    private function renderHeader(UserStat3 $model): string
     {
         return Html::tag(
             'p',

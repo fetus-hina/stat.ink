@@ -36,9 +36,9 @@ trait BadgeProgressTrait
         DateTimeImmutable $now,
     ): bool {
         try {
-            return self::updateBadgeProgressRules($db, $user, $now) &&
-                self::updateBadgeProgressSpecials($db, $user, $now) &&
-                self::updateBadgeProgressTricolor($db, $user, $now) &&
+            return self::updateBadgeProgressRules($db, $user) &&
+                self::updateBadgeProgressSpecials($db, $user) &&
+                self::updateBadgeProgressTricolor($db, $user) &&
                 self::updateBadgeProgressSeriesWin($db, $user, $now);
         } catch (DbException $e) {
             Yii::error(
@@ -54,11 +54,8 @@ trait BadgeProgressTrait
         }
     }
 
-    private static function updateBadgeProgressRules(
-        Connection $db,
-        User $user,
-        DateTimeImmutable $now,
-    ): bool {
+    private static function updateBadgeProgressRules(Connection $db, User $user): bool
+    {
         UserBadge3Rule::deleteAll(['user_id' => $user->id]);
         $sql = vsprintf('INSERT INTO %s ([[user_id]], [[rule_id]], [[count]]) %s', [
             $db->quoteTableName(UserBadge3Rule::tableName()),
@@ -93,11 +90,8 @@ trait BadgeProgressTrait
         return true;
     }
 
-    private static function updateBadgeProgressSpecials(
-        Connection $db,
-        User $user,
-        DateTimeImmutable $now,
-    ): bool {
+    private static function updateBadgeProgressSpecials(Connection $db, User $user): bool
+    {
         UserBadge3Special::deleteAll(['user_id' => $user->id]);
         $sql = vsprintf('INSERT INTO %s ([[user_id]], [[special_id]], [[count]]) %s', [
             $db->quoteTableName(UserBadge3Special::tableName()),
@@ -133,11 +127,8 @@ trait BadgeProgressTrait
         return true;
     }
 
-    private static function updateBadgeProgressTricolor(
-        Connection $db,
-        User $user,
-        DateTimeImmutable $now,
-    ): bool {
+    private static function updateBadgeProgressTricolor(Connection $db, User $user): bool
+    {
         UserBadge3Tricolor::deleteAll(['user_id' => $user->id]);
         $sql = vsprintf('INSERT INTO %s ([[user_id]], [[role_id]], [[count]]) %s', [
             $db->quoteTableName(UserBadge3Tricolor::tableName()),

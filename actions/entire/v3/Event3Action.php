@@ -234,6 +234,7 @@ final class Event3Action extends Action
 
         return new ActiveDataProvider([
             'key' => 'special_id',
+            'db' => $db,
             'pagination' => false,
             'query' => $query,
             'sort' => false,
@@ -259,6 +260,7 @@ final class Event3Action extends Action
 
         return new ActiveDataProvider([
             'key' => 'weapon_id',
+            'db' => $db,
             'pagination' => false,
             'query' => $query,
             'sort' => false,
