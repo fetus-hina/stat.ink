@@ -22,10 +22,10 @@ use app\models\WeaponType;
 use yii\db\Query;
 use yii\web\ViewAction as BaseAction;
 
+use function array_fill;
 use function array_merge;
 use function asort;
 use function min;
-use function range;
 use function strcmp;
 use function substr;
 use function usort;
@@ -73,17 +73,11 @@ final class KDWinAction extends BaseAction
      */
     private function makeData(Rule $rule, BattleFilterForm $filter): array
     {
-        $ret = [];
-        foreach (range(0, static::KD_LIMIT) as $i) {
-            $tmp = [];
-            foreach (range(0, static::KD_LIMIT) as $j) {
-                $tmp[] = [
-                    'battle' => 0,
-                    'win' => 0,
-                ];
-            }
-            $ret[] = $tmp;
-        }
+        $ret = array_fill(
+            0,
+            static::KD_LIMIT + 1,
+            array_fill(0, static::KD_LIMIT + 1, ['battle' => 0, 'win' => 0]),
+        );
 
         foreach ($this->query($rule, $filter) as $row) {
             $i = min(static::KD_LIMIT, TypeHelper::int($row['kill']));

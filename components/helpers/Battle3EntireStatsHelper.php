@@ -100,7 +100,9 @@ final class Battle3EntireStatsHelper
             $reasons[] = EntireStatsExclusionReason3::IncompleteData;
         }
 
-        $delay = null;
+        // 以前は最大許容遅延時間が 24 時間だったため、その頃に投稿されたバトルは
+        // 他に理由が見当たらなければ投稿が遅かったためと推定する
+        $isLateForLegacyLimit = false;
         if ($startAt === null) {
             $reasons[] = EntireStatsExclusionReason3::NoStartTime;
         } elseif ($startAt > $uploadedAt) {
@@ -110,6 +112,7 @@ final class Battle3EntireStatsHelper
             if ($delay > Battle3Helper::ENTIRE_STATS_MAX_DELAY_DAYS * 86400) {
                 $reasons[] = EntireStatsExclusionReason3::UploadedTooLate;
             }
+            $isLateForLegacyLimit = $delay > self::LEGACY_MAX_DELAY;
         }
 
         if ($lobbyKey === 'event' && $eventInternalId === null) {
@@ -129,9 +132,7 @@ final class Battle3EntireStatsHelper
             $reasons[] = EntireStatsExclusionReason3::InvalidPlayers;
         }
 
-        // 以前は最大許容遅延時間が 24 時間だったため、その頃に投稿されたバトルは
-        // 他に理由が見当たらなければ投稿が遅かったためと推定する
-        if (!$reasons && $delay !== null && $delay > self::LEGACY_MAX_DELAY) {
+        if (!$reasons && $isLateForLegacyLimit) {
             $reasons[] = EntireStatsExclusionReason3::UploadedTooLate;
         }
 

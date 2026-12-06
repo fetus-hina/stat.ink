@@ -113,7 +113,7 @@ $fmt = Yii::$app->formatter;
     </div>
     <div class="user-number">
       <?= BattleSummaryItemWidget::widget([
-        'battles' => $summary->kd_present ?? null,
+        'battles' => $summary->kd_present,
         'total' => $summary->total_death ?? null,
         'min' => $summary->min_death ?? null,
         'max' => $summary->max_death ?? null,
@@ -179,14 +179,14 @@ $fmt = Yii::$app->formatter;
 <?php } ?>
     </div>
   </div>
-<?php if (($summary->assist_present ?? null) > 0 || ($summary->special_present ?? null) > 0 || ($summary->inked_present ?? null) > 0) { ?>
+<?php if ($summary->assist_present > 0 || $summary->special_present > 0 || $summary->inked_present > 0) { ?>
   <div class="col-xs-4 col-md-2">
     <div class="user-label">
       <?= Html::encode(Yii::t('app-results', 'Avg Assists')) . "\n" ?>
     </div>
     <div class="user-number">
       <?= BattleSummaryItemWidget::widget([
-        'battles' => $summary->assist_present ?? null,
+        'battles' => $summary->assist_present,
         'total' => $summary->total_assist ?? null,
         'min' => $summary->min_assist ?? null,
         'max' => $summary->max_assist ?? null,

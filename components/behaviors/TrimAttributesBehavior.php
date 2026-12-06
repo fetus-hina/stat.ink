@@ -27,7 +27,7 @@ use function trim;
 class TrimAttributesBehavior extends Behavior
 {
     /**
-     * @var array<array-key, mixed>
+     * @var array<array-key, string> names of the attributes to trim
      */
     public array $targets = [];
 

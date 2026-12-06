@@ -295,7 +295,7 @@ final class BattleFilterWidget extends Widget
         return [
             Yii::t('app', 'Sub Weapon') => (static function () use ($weaponIdList): array {
                 $ret = [];
-                $list = SubWeapon::find()
+                $list = Subweapon::find()
                     ->innerJoinWith('weapons', false)
                     ->andWhere(['{{weapon}}.[[id]]' => $weaponIdList])
                     ->all();

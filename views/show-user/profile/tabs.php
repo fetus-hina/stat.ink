@@ -72,7 +72,6 @@ echo Tabs::widget([
         $data['content'] = $data['content'](); // render the content
         $data['url'] = null;
       } else {
-        $data['active'] = false;
         $data['content'] = '';
         $data['url'] = Url::to(
             ['show-user/profile',

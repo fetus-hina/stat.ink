@@ -48,7 +48,7 @@ final class m200504_045854_africa extends Migration
     {
         $tzIdentifiers = [];
         $cctlds = [];
-        foreach ($this->getData() as $groupName => $groupData) {
+        foreach ($this->getData() as $groupData) {
             foreach ($groupData as $cctld => $info) {
                 $cctlds[] = $cctld;
                 foreach (array_keys($info['tz']) as $tmp) {

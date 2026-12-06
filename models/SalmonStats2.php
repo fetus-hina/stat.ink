@@ -113,16 +113,8 @@ final class SalmonStats2 extends ActiveRecord
      */
     public function toJsonArray(): array
     {
-        $int = static function (mixed $value): ?int {
-            if ($value === null || $value === '') {
-                return null;
-            }
-            $value = filter_var($value, FILTER_VALIDATE_INT);
-            return $value === false ? null : $value;
-        };
-
         $timestamp = static function (mixed $value): ?array {
-            if ($value === null || $value === '') {
+            if (TypeHelper::isBlank($value)) {
                 return null;
             }
             $value = strtotime(TypeHelper::stringOrEmpty($value));
@@ -133,11 +125,11 @@ final class SalmonStats2 extends ActiveRecord
         };
 
         return [
-            'work_count' => $int($this->work_count),
-            'total_golden_eggs' => $int($this->total_golden_eggs),
-            'total_eggs' => $int($this->total_eggs),
-            'total_rescued' => $int($this->total_rescued),
-            'total_point' => $int($this->total_point),
+            'work_count' => TypeHelper::intOrNull($this->work_count),
+            'total_golden_eggs' => TypeHelper::intOrNull($this->total_golden_eggs),
+            'total_eggs' => TypeHelper::intOrNull($this->total_eggs),
+            'total_rescued' => TypeHelper::intOrNull($this->total_rescued),
+            'total_point' => TypeHelper::intOrNull($this->total_point),
             'as_of' => $timestamp($this->as_of),
             'registered_at' => $timestamp($this->created_at),
         ];

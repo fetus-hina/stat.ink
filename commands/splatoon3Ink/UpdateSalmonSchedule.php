@@ -288,7 +288,6 @@ trait UpdateSalmonSchedule
         if ($isBigRun) {
             if ($mapId === self::RANDOM_MAP) {
                 $attributes['is_random_map_big_run'] = true;
-                $attributes['big_map_id'] = null;
             } else {
                 $attributes['big_map_id'] = $mapId;
             }

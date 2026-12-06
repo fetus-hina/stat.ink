@@ -152,12 +152,12 @@ final class WeaponCompareForm extends Model
         return [
             [$weapons, WeaponKeyValidator::class],
             [$rules, 'safe',
-                'when' => static fn ($model, $attribute): bool => $model->$attribute === '@gachi',
+                'when' => static fn (self $model, string $attribute): bool => $model->$attribute === '@gachi',
             ],
             [$rules, 'exist',
                 'targetClass' => Rule::class,
                 'targetAttribute' => 'key',
-                'when' => static fn ($model, $attribute): bool => $model->$attribute !== '@gachi',
+                'when' => static fn (self $model, string $attribute): bool => $model->$attribute !== '@gachi',
             ],
         ];
     }
