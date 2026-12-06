@@ -27,10 +27,11 @@ jobs:
           OPENAI__API_BASE: 'https://api.ai.sakura.ad.jp/v1'
           PR_REVIEWER.REQUIRE_TESTS_REVIEW: 'false'
           config.ai_timeout: '600'
-          config.custom_model_max_tokens: '262144'
+          config.custom_model_max_tokens: '131072'
           config.description_issue_regex: '(?i)\b(?:fix(?:e[sd])?|close[sd]?|resolve[sd]?)\b[:\s]*#(\d+)'
           config.fallback_models: '["openai/preview/Kimi-K2.7-Code","openai/preview/gemma-4-31B-it","openai/preview/Qwen3.6-35B-A3B","openai/gpt-oss-120b"]'
-          config.max_model_tokens: '262144'
+          config.max_model_tokens: '131072'
+          config.max_output_tokens: '32768'
           config.model: openai/preview/GLM-5.3-Flash
           config.output_run_details: 'true'
           config.repo_context_files: '["AGENTS.md"]'
