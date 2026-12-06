@@ -29,7 +29,7 @@ jobs:
           config.ai_timeout: '600'
           config.custom_model_max_tokens: '262144'
           config.description_issue_regex: '(?i)\b(?:fix(?:e[sd])?|close[sd]?|resolve[sd]?)\b[:\s]*#(\d+)'
-          config.fallback_models: '["openai/preview/DeepSeek-V4.1-Flash-1017","openai/preview/Kimi-K2.7-Code","openai/preview/gemma-4-31B-it","openai/preview/Qwen3.6-35B-A3B","openai/gpt-oss-120b"]'
+          config.fallback_models: '["openai/preview/Kimi-K2.7-Code","openai/preview/gemma-4-31B-it","openai/preview/Qwen3.6-35B-A3B","openai/gpt-oss-120b"]'
           config.max_model_tokens: '262144'
           config.model: openai/preview/GLM-5.3-Flash
           config.output_run_details: 'true'
