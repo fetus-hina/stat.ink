@@ -192,7 +192,11 @@ final class I18nController extends Controller
             ]);
         }
         $file[] = '];';
-        file_put_contents($outPath, implode("\n", $file) . "\n");
+        if (file_put_contents($outPath, implode("\n", $file) . "\n") === false) {
+            $this->stderr("  => FAILED!\n");
+            return false;
+        }
+
         $this->stderr("  => SAVED!\n");
         return true;
     }
