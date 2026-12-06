@@ -9,7 +9,7 @@
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@hacceuee/s3-pixel-icons": "^3.2.1",
     "@popperjs/core": "^2.11.8",
-    "@reduxjs/toolkit": "^2.15.0",
+    "@reduxjs/toolkit": "^2.16.0",
     "@twemoji/api": "17.0.3",
     "@zxcvbn-ts/core": "^4.3.0",
     "@zxcvbn-ts/language-common": "^4.2.0",
@@ -84,9 +84,9 @@
   },
   "overrides": {
     "license-checker-rseidelsohn": {
-      "glob": "^14.0.6",
-      "minimatch": "^11.0.8",
-      "tar": "^8.0.0"
+      "glob": "^14.0.7",
+      "minimatch": "^11.0.10",
+      "tar": "^8.1.0"
     }
   },
   "scripts": {
