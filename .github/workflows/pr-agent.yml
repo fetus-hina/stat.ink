@@ -36,9 +36,9 @@ jobs:
           config.repo_context_files: '["AGENTS.md"]'
           config.response_language: ja-JP
           github_action_config.auto_describe: 'true'
-          github_action_config.auto_improve: 'true'
           github_action_config.auto_review: 'true'
-          pr_code_suggestions.extra_instructions: &review_instructions |-
+          pr_description.extra_instructions: 日本語で回答してください。
+          pr_reviewer.extra_instructions: |-
             あなたは PHP (Yii 2) と JavaScript に精通したソフトウェアエンジニアとして、このプルリクエストをレビューします。
             日本語で回答してください。
 
@@ -61,5 +61,3 @@ jobs:
             - Yii のキャッシュは buildKey() でキーをハッシュ化するため、配列をそのままキャッシュキーにしてよい
             - レガシーコードでは緩い比較 (==) を許容している
             - views/ は 2 スペースインデントで、phpcs の対象外
-          pr_description.extra_instructions: 日本語で回答してください。
-          pr_reviewer.extra_instructions: *review_instructions
