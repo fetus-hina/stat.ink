@@ -785,19 +785,16 @@ final class PostBattleForm extends Model
                 'modelClass' => BattleImageJudge3::class,
                 'attribute' => 'image_judge',
                 'filename' => self::generateRandomFilename('jpg'),
-                'isResult' => false,
             ],
             [
                 'modelClass' => BattleImageResult3::class,
                 'attribute' => 'image_result',
                 'filename' => self::generateRandomFilename('jpg'),
-                'isResult' => true,
             ],
             [
                 'modelClass' => BattleImageGear3::class,
                 'attribute' => 'image_gear',
                 'filename' => self::generateRandomFilename('jpg'),
-                'isResult' => false,
             ],
         ];
 
@@ -813,7 +810,6 @@ final class PostBattleForm extends Model
                     $target['modelClass'],
                     $target['attribute'],
                     $target['filename'],
-                    $target['isResult'],
                 )
             ) {
                 return false;
@@ -831,7 +827,6 @@ final class PostBattleForm extends Model
         string $modelClass,
         string $attribute,
         string $fileName,
-        bool $isResultImage,
     ): bool {
         if ($this->$attribute === null || $this->$attribute === '') {
             return true;
@@ -853,7 +848,7 @@ final class PostBattleForm extends Model
                     (string)Yii::getAlias('@webroot/images'),
                     $fileName,
                 ]),
-                false, // TODO: $blackoutPosList => $isResultImage を参照
+                false, // TODO: $blackoutPosList => リザルト画像 (image_result) のときに指定する
                 null, // $outPathArchivePng
             )
         ) {
@@ -970,12 +965,11 @@ final class PostBattleForm extends Model
 
             // デュオ決定戦は全体が4人、各チーム2人
             if ($event->internal_id === 'TGVhZ3VlTWF0Y2hFdmVudC1QYWlyQ3Vw') {
-                return $this->isValidPlayersCount($model, 4, [2]);
+                return $this->isValidPlayersCount(4, [2]);
             }
         }
 
         return $this->isValidPlayersCount(
-            $model,
             8,
             $lobby->key === 'splatfest_open' && $rule->key === 'tricolor'
                 ? [2, 4]
@@ -987,7 +981,6 @@ final class PostBattleForm extends Model
      * @param int[] $expectPerTeamCount
      */
     private function isValidPlayersCount(
-        Battle3 $model,
         int $expectTotalCount = 8,
         array $expectPerTeamCount = [4],
     ): bool {

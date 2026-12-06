@@ -53,7 +53,6 @@ final class SalmonIndexRowHeader extends Widget
             $model->is_private => $this->renderPrivate($widget),
             $model->schedule_id === null => $this->renderUnknown($widget),
             default => $this->renderSchedule(
-                $model,
                 TypeHelper::instanceOf($model->schedule, SalmonSchedule3::class),
                 $widget,
             ),
@@ -76,7 +75,7 @@ final class SalmonIndexRowHeader extends Widget
         );
     }
 
-    private function renderSchedule(Salmon3 $model, SalmonSchedule3 $schedule, GridView $widget): string
+    private function renderSchedule(SalmonSchedule3 $schedule, GridView $widget): string
     {
         return $this->decorateRow(
             implode(

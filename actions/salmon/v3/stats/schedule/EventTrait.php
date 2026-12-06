@@ -97,7 +97,7 @@ trait EventTrait
         return ArrayHelper::index(
             SalmonWaterLevel2::find()
                 ->orderBy(['id' => SORT_ASC])
-                ->all(),
+                ->all($db),
             'id',
         );
     }
@@ -110,7 +110,7 @@ trait EventTrait
         return ArrayHelper::index(
             SalmonEvent3::find()
                 ->orderBy(['id' => SORT_ASC])
-                ->all(),
+                ->all($db),
             'id',
         );
     }

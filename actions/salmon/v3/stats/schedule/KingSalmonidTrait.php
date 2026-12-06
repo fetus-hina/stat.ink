@@ -87,7 +87,7 @@ trait KingSalmonidTrait
     private function getKings(Connection $db): array
     {
         return ArrayHelper::index(
-            SalmonKing3::find()->orderBy(['id' => SORT_ASC])->all(),
+            SalmonKing3::find()->orderBy(['id' => SORT_ASC])->all($db),
             'id',
         );
     }

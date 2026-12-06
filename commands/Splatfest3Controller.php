@@ -328,7 +328,7 @@ final class Splatfest3Controller extends Controller
     private function getTeamNames(Connection $db, Splatfest3 $fest): array
     {
         $langs = ArrayHelper::getColumn(
-            Language::find()->standard()->cache(86400)->all(),
+            Language::find()->standard()->cache(86400)->all($db),
             'lang',
         );
 

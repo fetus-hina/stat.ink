@@ -93,7 +93,7 @@ final class Splatfest3Action extends Action
                     throw new LogicException();
                 }
 
-                $themes = $this->getThemesOnBattle3($db, $model, $teams);
+                $themes = $this->getThemesOnBattle3($db, $teams);
                 $names = [
                     'team1' => $teams[0]->name,
                     'team2' => $teams[1]->name,
@@ -153,7 +153,7 @@ final class Splatfest3Action extends Action
      * @param SplatfestTeam3[] $teams
      * @return array<string, int[]>
      */
-    private function getThemesOnBattle3(Connection $db, Splatfest3 $fest, array $teams): array
+    private function getThemesOnBattle3(Connection $db, array $teams): array
     {
         return Yii::$app->cache->getOrSet(
             [
@@ -161,9 +161,9 @@ final class Splatfest3Action extends Action
                 ArrayHelper::getColumn($teams, 'id'),
             ],
             fn (): array => [
-                'team1' => $this->getTeamIds($db, $fest, $teams[0]),
-                'team2' => $this->getTeamIds($db, $fest, $teams[1]),
-                'team3' => $this->getTeamIds($db, $fest, $teams[2]),
+                'team1' => $this->getTeamIds($db, $teams[0]),
+                'team2' => $this->getTeamIds($db, $teams[1]),
+                'team3' => $this->getTeamIds($db, $teams[2]),
             ],
             600,
         );
@@ -172,7 +172,7 @@ final class Splatfest3Action extends Action
     /**
      * @return int[]
      */
-    private function getTeamIds(Connection $db, Splatfest3 $fest, SplatfestTeam3 $team): array
+    private function getTeamIds(Connection $db, SplatfestTeam3 $team): array
     {
         $langs = ArrayHelper::getColumn(
             Language::find()->standard()->cache(86400)->all(),
@@ -293,7 +293,7 @@ final class Splatfest3Action extends Action
             static fn (): array => ArrayHelper::getColumn(
                 Lobby3::find()
                     ->andWhere(['key' => ['splatfest_challenge', 'splatfest_open']])
-                    ->all(),
+                    ->all($db),
                 'id',
             ),
             86400,
@@ -310,7 +310,7 @@ final class Splatfest3Action extends Action
             static fn (): array => ArrayHelper::getColumn(
                 Rule3::find()
                     ->andWhere(['key' => 'nawabari'])
-                    ->all(),
+                    ->all($db),
                 'id',
             ),
             86400,

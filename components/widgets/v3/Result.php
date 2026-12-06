@@ -40,7 +40,7 @@ final class Result extends Widget
 
         return implode($this->separator, array_filter([
             $this->renderResult($result),
-            $this->renderTimeKO($result, $this->isKnockout, $this->rule),
+            $this->renderTimeKO($this->isKnockout, $this->rule),
         ]));
     }
 
@@ -52,7 +52,7 @@ final class Result extends Widget
         ]);
     }
 
-    private function renderTimeKO(Result3 $result, ?bool $isKnockout, ?Rule3 $rule): ?string
+    private function renderTimeKO(?bool $isKnockout, ?Rule3 $rule): ?string
     {
         if (
             $isKnockout === null ||

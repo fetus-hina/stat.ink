@@ -78,7 +78,7 @@ trait BossSalmonidTrait
     private function getBosses(Connection $db): array
     {
         return ArrayHelper::index(
-            SalmonBoss3::find()->orderBy(['id' => SORT_ASC])->all(),
+            SalmonBoss3::find()->orderBy(['id' => SORT_ASC])->all($db),
             'id',
         );
     }

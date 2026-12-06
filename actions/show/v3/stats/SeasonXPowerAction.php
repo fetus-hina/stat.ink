@@ -74,7 +74,7 @@ final class SeasonXPowerAction extends Action
                     'dailyData' => $this->makeDailyData($db, $user, $season),
                     'rules' => $this->getRules($db),
                     'season' => $season,
-                    'seasons' => $this->getSeasons($db),
+                    'seasons' => $this->getSeasons(),
                     'user' => $user,
                 ];
             },
@@ -91,7 +91,7 @@ final class SeasonXPowerAction extends Action
     /**
      * @return Season3[]
      */
-    private function getSeasons(Connection $db): array
+    private function getSeasons(): array
     {
         return Season3Helper::getSeasons(xSupported: true);
     }

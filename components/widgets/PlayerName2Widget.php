@@ -56,7 +56,7 @@ final class PlayerName2Widget extends Widget
         return Html::tag(
             'div',
             $this->nameOnly
-                ? $this->renderName($this->player->user ?? null)
+                ? $this->renderName()
                 : $this->renderNamePart() . $this->renderSpeciesPart(),
             ['id' => $this->id],
         );
@@ -67,22 +67,22 @@ final class PlayerName2Widget extends Widget
         $playerUser = $this->player->user ?? null;
         return $playerUser instanceof User
             ? Html::a(
-                $this->renderInnerNamePart($playerUser),
+                $this->renderInnerNamePart(),
                 ['show-user/profile', 'screen_name' => $playerUser->screen_name],
             )
-            : Html::tag('span', $this->renderInnerNamePart(null));
+            : Html::tag('span', $this->renderInnerNamePart());
     }
 
-    private function renderInnerNamePart(?User $user): string
+    private function renderInnerNamePart(): string
     {
         return implode(' ', [
-            $this->renderIdenticon($user),
-            $this->renderTopPlayer($user),
-            $this->renderName($user),
+            $this->renderIdenticon(),
+            $this->renderTopPlayer(),
+            $this->renderName(),
         ]);
     }
 
-    private function renderIdenticon(?User $user): string
+    private function renderIdenticon(): string
     {
         if (!$url = $this->player?->iconUrl) {
             return '';
@@ -102,7 +102,7 @@ final class PlayerName2Widget extends Widget
         );
     }
 
-    private function renderTopPlayer(?User $user): string
+    private function renderTopPlayer(): string
     {
         if (!($this->player->top_500 ?? null)) {
             return '';
@@ -113,9 +113,9 @@ final class PlayerName2Widget extends Widget
         ]);
     }
 
-    private function renderName(?User $playerUser): string
+    private function renderName(): string
     {
-        $anonymize = $this->shouldAnonymize($playerUser);
+        $anonymize = $this->shouldAnonymize();
         if ($anonymize) {
             AnonymizerAsset::register($this->view);
             $anonId = substr(
@@ -152,7 +152,7 @@ final class PlayerName2Widget extends Widget
         }
     }
 
-    private function shouldAnonymize(?User $playerUser): bool
+    private function shouldAnonymize(): bool
     {
         //TODO: $playerUser->link_mode_id を見て匿名化するか決める
         if ($this->player?->is_me) {

@@ -47,7 +47,7 @@ trait StatsTrait
                 ->queryAll(PDO::FETCH_ASSOC);
 
             foreach ($rows as $row) {
-                if (!self::saveAggregatedStats($db, $user, $now, $row)) {
+                if (!self::saveAggregatedStats($db, $user, $row)) {
                     ($db->transaction ?? throw new LogicException('No active transaction'))
                         ->rollBack();
                     return false;
@@ -137,17 +137,13 @@ trait StatsTrait
     /**
      * @param array<string, mixed> $row
      */
-    private static function saveAggregatedStats(
-        Connection $db,
-        User $user,
-        DateTimeImmutable $now,
-        array $row,
-    ): bool {
+    private static function saveAggregatedStats(Connection $db, User $user, array $row): bool
+    {
         $lobby = $row['lobby_id']
             ? Lobby3::find()
                 ->andWhere(['id' => $row['lobby_id']])
                 ->limit(1)
-                ->one()
+                ->one($db)
             : null;
 
         $model = Yii::createObject(UserStat3::class);
@@ -158,7 +154,7 @@ trait StatsTrait
             $rankModel = Rank3::find()
                 ->andWhere(['rank' => TypeHelper::intOrNull($row['_peak_rank_rank']) ?? 0])
                 ->limit(1)
-                ->one();
+                ->one($db);
             if ($rankModel) {
                 $model->peak_rank_id = $rankModel->id;
                 $model->peak_s_plus = $rankModel->key === 's+' ? (int)$model->peak_s_plus : null;

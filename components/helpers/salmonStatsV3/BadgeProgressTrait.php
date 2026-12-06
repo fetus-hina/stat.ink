@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\components\helpers\salmonStatsV3;
 
-use DateTimeImmutable;
 use LogicException;
 use Yii;
 use app\models\User;
@@ -24,15 +23,12 @@ use function vsprintf;
 
 trait BadgeProgressTrait
 {
-    private static function createBadgeProgress(
-        Connection $db,
-        User $user,
-        DateTimeImmutable $now,
-    ): bool {
+    private static function createBadgeProgress(Connection $db, User $user): bool
+    {
         try {
-            return self::updateBadgeProgressKing($db, $user, $now) &&
-                self::updateBadgeProgressBoss($db, $user, $now) &&
-                self::updateBadgeProgressReached($db, $user, $now);
+            return self::updateBadgeProgressKing($db, $user) &&
+                self::updateBadgeProgressBoss($db, $user) &&
+                self::updateBadgeProgressReached($db, $user);
         } catch (DbException $e) {
             Yii::error(
                 vsprintf('Catch %s, message=%s', [
@@ -47,11 +43,8 @@ trait BadgeProgressTrait
         }
     }
 
-    private static function updateBadgeProgressKing(
-        Connection $db,
-        User $user,
-        DateTimeImmutable $now,
-    ): bool {
+    private static function updateBadgeProgressKing(Connection $db, User $user): bool
+    {
         UserBadge3KingSalmonid::deleteAll(['user_id' => $user->id]);
         $sql = vsprintf('INSERT INTO %s ([[user_id]], [[king_id]], [[count]]) %s', [
             $db->quoteTableName(UserBadge3KingSalmonid::tableName()),
@@ -84,11 +77,8 @@ trait BadgeProgressTrait
         return true;
     }
 
-    private static function updateBadgeProgressBoss(
-        Connection $db,
-        User $user,
-        DateTimeImmutable $now,
-    ): bool {
+    private static function updateBadgeProgressBoss(Connection $db, User $user): bool
+    {
         UserBadge3BossSalmonid::deleteAll(['user_id' => $user->id]);
         $sql = vsprintf('INSERT INTO %s ([[user_id]], [[boss_id]], [[count]]) %s', [
             $db->quoteTableName(UserBadge3BossSalmonid::tableName()),
@@ -125,11 +115,8 @@ trait BadgeProgressTrait
         return true;
     }
 
-    private static function updateBadgeProgressReached(
-        Connection $db,
-        User $user,
-        DateTimeImmutable $now,
-    ): bool {
+    private static function updateBadgeProgressReached(Connection $db, User $user): bool
+    {
         UserBadge3EggsecutiveReached::deleteAll(['user_id' => $user->id]);
         $sql = vsprintf('INSERT INTO %s ([[user_id]], [[stage_id]], [[reached]]) %s', [
             $db->quoteTableName(UserBadge3EggsecutiveReached::tableName()),

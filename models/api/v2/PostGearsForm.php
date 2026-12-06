@@ -41,23 +41,23 @@ final class PostGearsForm extends Model
 
     public function validateHeadgear(string $attribute, mixed $params): void
     {
-        $this->validateGear(PostHeadgearForm::class, $attribute, $params);
+        $this->validateGear(PostHeadgearForm::class, $attribute);
     }
 
     public function validateClothing(string $attribute, mixed $params): void
     {
-        $this->validateGear(PostClothingForm::class, $attribute, $params);
+        $this->validateGear(PostClothingForm::class, $attribute);
     }
 
     public function validateShoes(string $attribute, mixed $params): void
     {
-        $this->validateGear(PostShoesForm::class, $attribute, $params);
+        $this->validateGear(PostShoesForm::class, $attribute);
     }
 
     /**
      * @param class-string<BaseGearForm> $klass
      */
-    private function validateGear(string $klass, string $attribute, mixed $params): void
+    private function validateGear(string $klass, string $attribute): void
     {
         if ($this->hasErrors($attribute)) {
             return;

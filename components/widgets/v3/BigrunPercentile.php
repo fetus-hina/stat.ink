@@ -199,7 +199,7 @@ final class BigrunPercentile extends Widget
             Html::tag(
                 'table',
                 implode('', [
-                    $this->renderTableHeader($stats),
+                    $this->renderTableHeader(),
                     $this->renderTableBody($stats),
                 ]),
                 ['class' => 'table table-striped'],
@@ -208,9 +208,8 @@ final class BigrunPercentile extends Widget
         );
     }
 
-    private function renderTableHeader(
-        StatBigrunDistribUserAbstract3|StatEggstraWorkDistribUserAbstract3|null $stats,
-    ): string {
+    private function renderTableHeader(): string
+    {
         return Html::tag(
             'thead',
             Html::tag(
@@ -253,8 +252,8 @@ final class BigrunPercentile extends Widget
                 $this->renderTableRowGold($stats, $official),
                 $this->renderTableRowSilver($stats, $official),
                 $this->renderTableRowBronze($stats, $official),
-                $this->renderTableRowAverage($stats, $official),
-                $this->renderTableRowUsers($stats, $official),
+                $this->renderTableRowAverage($stats),
+                $this->renderTableRowUsers($stats),
             ]),
         );
     }
@@ -264,7 +263,6 @@ final class BigrunPercentile extends Widget
         BigrunOfficialResult3|EggstraWorkOfficialResult3|null $official,
     ): string {
         return $this->renderTableRowEggs(
-            $this->isEggstraWork ? 'eggstra-1.png' : 'top-1.png',
             5,
             self::intVal(ArrayHelper::getValue($stats ?? [], 'p95')),
             self::intVal(ArrayHelper::getValue($official ?? [], 'gold')),
@@ -276,7 +274,6 @@ final class BigrunPercentile extends Widget
         BigrunOfficialResult3|EggstraWorkOfficialResult3|null $official,
     ): string {
         return $this->renderTableRowEggs(
-            $this->isEggstraWork ? 'eggstra-2.png' : 'top-2.png',
             20,
             self::intVal(ArrayHelper::getValue($stats ?? [], 'p80')),
             self::intVal(ArrayHelper::getValue($official ?? [], 'silver')),
@@ -288,7 +285,6 @@ final class BigrunPercentile extends Widget
         BigrunOfficialResult3|EggstraWorkOfficialResult3|null $official,
     ): string {
         return $this->renderTableRowEggs(
-            $this->isEggstraWork ? 'eggstra-3.png' : 'top-3.png',
             50,
             self::intVal(ArrayHelper::getValue($stats ?? [], 'p50')),
             self::intVal(ArrayHelper::getValue($official ?? [], 'bronze')),
@@ -296,7 +292,6 @@ final class BigrunPercentile extends Widget
     }
 
     private function renderTableRowEggs(
-        string $badgeIconPath,
         int $percentile,
         ?int $userEggs,
         ?int $officialEggs,
@@ -342,7 +337,6 @@ final class BigrunPercentile extends Widget
 
     private function renderTableRowAverage(
         StatBigrunDistribUserAbstract3|StatEggstraWorkDistribUserAbstract3|null $stats,
-        BigrunOfficialResult3|EggstraWorkOfficialResult3|null $official,
     ): string {
         return Html::tag(
             'tr',
@@ -377,7 +371,6 @@ final class BigrunPercentile extends Widget
 
     private function renderTableRowUsers(
         StatBigrunDistribUserAbstract3|StatEggstraWorkDistribUserAbstract3|null $stats,
-        BigrunOfficialResult3|EggstraWorkOfficialResult3|null $official,
     ): string {
         return Html::tag(
             'tr',

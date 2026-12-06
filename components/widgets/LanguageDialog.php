@@ -125,7 +125,7 @@ final class LanguageDialog extends Dialog
             ]);
 
         return Html::tag('span', implode('', [
-            $this->flagIcon(strtolower($lang->countryCode), strtolower($lang->languageCode)),
+            $this->flagIcon(strtolower($lang->countryCode)),
             $label,
         ]));
     }
@@ -187,7 +187,7 @@ final class LanguageDialog extends Dialog
         );
     }
 
-    private function flagIcon(string $countryCode, string $languageCode): string
+    private function flagIcon(string $countryCode): string
     {
         if ($countryCode === 'gb') {
             return implode('', [

@@ -262,7 +262,7 @@ final class Weapon3Action extends Action
                 '{{%weapon_type3}}.[[rank]]' => SORT_ASC,
                 '{{%weapon3}}.[[name]]' => SORT_ASC,
             ])
-            ->all();
+            ->all($db);
     }
 
     private function getDefaultLobbyKey(?Season3 $season, ?SplatoonVersion3 $version): string
@@ -325,7 +325,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['assist' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         if ($version) {
@@ -337,7 +337,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['assist' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         throw new LogicException();
@@ -366,7 +366,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['death' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         if ($version) {
@@ -378,7 +378,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['death' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         throw new LogicException();
@@ -407,7 +407,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['inked' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         if ($version) {
@@ -419,7 +419,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['inked' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         throw new LogicException();
@@ -448,7 +448,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['kill_or_assist' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         if ($version) {
@@ -460,7 +460,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['kill_or_assist' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         throw new LogicException();
@@ -489,7 +489,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['kill' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         if ($version) {
@@ -501,7 +501,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['kill' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         throw new LogicException();
@@ -530,7 +530,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['special' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         if ($version) {
@@ -542,7 +542,7 @@ final class Weapon3Action extends Action
                     'weapon_id' => $weapon->id,
                 ])
                 ->orderBy(['special' => SORT_ASC])
-                ->all();
+                ->all($db);
         }
 
         throw new LogicException();
@@ -563,7 +563,7 @@ final class Weapon3Action extends Action
                     ],
                 ])
                 ->orderBy(['rank' => SORT_ASC])
-                ->all(),
+                ->all($db),
             'key',
         );
     }
@@ -594,6 +594,6 @@ final class Weapon3Action extends Action
         return SplatoonVersion3::find()
             ->andWhere(['<=', 'release_at', $ts->format(DateTimeInterface::ATOM)])
             ->orderBy(['release_at' => SORT_DESC])
-            ->all();
+            ->all($db);
     }
 }

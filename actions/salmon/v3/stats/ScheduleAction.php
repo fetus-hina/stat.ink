@@ -106,7 +106,7 @@ final class ScheduleAction extends Action
                     'bosses' => $this->getBosses($db),
                     'eventStats' => $this->getEventStats($db, $user, $schedule),
                     'events' => $this->getEvents($db),
-                    'isRandomWeapon' => $this->isRandomWeaponSchedule($db, $schedule),
+                    'isRandomWeapon' => $this->isRandomWeaponSchedule($schedule),
                     'kingStats' => $this->getKingStats($db, $user, $schedule),
                     'kings' => $this->getKings($db),
                     'map' => $schedule->map ?? $schedule->bigMap ?? null,

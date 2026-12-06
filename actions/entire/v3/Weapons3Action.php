@@ -330,7 +330,7 @@ final class Weapons3Action extends Action
                     ],
                 ])
                 ->orderBy(['rank' => SORT_ASC])
-                ->all(),
+                ->all($db),
             'key',
         );
     }
@@ -361,7 +361,7 @@ final class Weapons3Action extends Action
         return SplatoonVersion3::find()
             ->andWhere(['<=', 'release_at', $ts->format(DateTimeInterface::ATOM)])
             ->orderBy(['release_at' => SORT_DESC])
-            ->all();
+            ->all($db);
     }
 
     private function getXPowerRange(

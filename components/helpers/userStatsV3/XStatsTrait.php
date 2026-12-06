@@ -47,7 +47,7 @@ trait XStatsTrait
                 ->queryAll(PDO::FETCH_ASSOC);
 
             foreach ($rows as $row) {
-                if (!self::saveAggregatedStatsX($db, $user, $now, $row)) {
+                if (!self::saveAggregatedStatsX($row)) {
                     ($db->transaction ?? throw new LogicException('No active transaction'))
                         ->rollBack();
                     return false;
@@ -140,12 +140,8 @@ trait XStatsTrait
     /**
      * @param array<string, mixed> $row
      */
-    private static function saveAggregatedStatsX(
-        Connection $db,
-        User $user,
-        DateTimeImmutable $now,
-        array $row,
-    ): bool {
+    private static function saveAggregatedStatsX(array $row): bool
+    {
         $model = Yii::createObject(UserStat3XMatch::class);
         $model->attributes = $row;
 
