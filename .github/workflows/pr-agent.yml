@@ -61,3 +61,4 @@ jobs:
             - Yii のキャッシュは buildKey() でキーをハッシュ化するため、配列をそのままキャッシュキーにしてよい
             - レガシーコードでは緩い比較 (==) を許容している
             - views/ は 2 スペースインデントで、phpcs の対象外
+          pr_reviewer.min_finding_confidence: '7'
