@@ -19,8 +19,8 @@ jobs:
       -
         name: 'PR Agent action step'
         id: pragent
-        # Pin the version: the rolling image changes behavior across releases (e.g. /improve is folded into /review after v0.50)
-        uses: 'docker://pragent/pr-agent:0.50.0-github_action'
+        # Pin the version: the rolling image changes behavior across releases; read the release notes before upgrading
+        uses: 'docker://pragent/pr-agent:0.51.0-github_action'
         env:
           GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
           OPENAI_KEY: '${{ secrets.SAKURA_AI_ENGINE_API_KEY }}'
@@ -61,6 +61,5 @@ jobs:
             - Yii のキャッシュは buildKey() でキーをハッシュ化するため、配列をそのままキャッシュキーにしてよい
             - レガシーコードでは緩い比較 (==) を許容している
             - views/ は 2 スペースインデントで、phpcs の対象外
-          pr_code_suggestions.suggestions_score_threshold: '6'
           pr_description.extra_instructions: 日本語で回答してください。
           pr_reviewer.extra_instructions: *review_instructions
