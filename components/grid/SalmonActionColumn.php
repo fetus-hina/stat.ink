@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\grid;
 
-use LogicException;
+use Override;
 use Yii;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\Icon;
@@ -31,7 +31,8 @@ final class SalmonActionColumn extends Column
      * @inheritdoc
      * @param Salmon2|Salmon3 $model
      */
-    protected function renderDataCellContent($model, $key, $index)
+    #[Override]
+    protected function renderDataCellContent($model, $key, $index): string
     {
         $user = $this->user ?: $model->user;
 
@@ -72,32 +73,25 @@ final class SalmonActionColumn extends Column
                         )
                         : null,
                 ],
-                fn (?string $content): bool => $content !== null && trim($content) !== '',
+                static fn (?string $content): bool => $content !== null && trim($content) !== '',
             ),
         );
     }
 
     /**
-     * @param Salmon2|Salmon3 $model
      * @return array<int|string, int|string>
      */
-    private function getDetailUrl($model, User $user): array
+    private function getDetailUrl(Salmon2|Salmon3 $model, User $user): array
     {
-        switch ($model::class) {
-            case Salmon2::class:
-                return ['salmon/view',
-                    'screen_name' => $user->screen_name,
-                    'id' => $model->id,
-                ];
-
-            case Salmon3::class:
-                return ['salmon-v3/view',
-                    'screen_name' => $user->screen_name,
-                    'battle' => $model->uuid,
-                ];
-
-            default:
-                throw new LogicException();
-        }
+        return match ($model::class) {
+            Salmon2::class => ['salmon/view',
+                'screen_name' => $user->screen_name,
+                'id' => $model->id,
+            ],
+            Salmon3::class => ['salmon-v3/view',
+                'screen_name' => $user->screen_name,
+                'battle' => $model->uuid,
+            ],
+        };
     }
 }

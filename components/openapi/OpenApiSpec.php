@@ -11,6 +11,7 @@ namespace app\components\openapi;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\Component;
 use yii\helpers\Json;
 use yii\helpers\Url;
@@ -26,7 +27,7 @@ use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
-class OpenApiSpec extends Component
+final class OpenApiSpec extends Component
 {
     public string $openapi = '3.0.2';
     public ?string $title = null; // should be set
@@ -58,7 +59,6 @@ class OpenApiSpec extends Component
     #[Override]
     public function init(): void
     {
-        // {{{
         parent::init();
 
         if (!$this->info) {
@@ -90,7 +90,6 @@ class OpenApiSpec extends Component
                 ],
             ];
         }
-        // }}}
     }
 
     public function renderJson(): string
@@ -119,7 +118,7 @@ class OpenApiSpec extends Component
     {
         $result = [];
         foreach ($this->securitySchemes as $className) {
-            $refName = $className::oapiSecName();
+            $refName = TypeHelper::string($className::oapiSecName());
             $result[$refName] = $className::oapiSecurity();
         }
         return $result;
@@ -139,7 +138,7 @@ class OpenApiSpec extends Component
     {
         $result = [];
         foreach ($this->schemas as $className) {
-            $refName = $className::oapiRefName();
+            $refName = TypeHelper::string($className::oapiRefName());
             $result[$refName] = $className::openApiSchema();
         }
         return $result;
@@ -147,9 +146,8 @@ class OpenApiSpec extends Component
 
     public function registerSchema(string $className): void
     {
-        $depends = $className::openApiDepends();
-        foreach ($depends as $depClass) {
-            $this->registerSchema($depClass);
+        foreach (TypeHelper::array($className::openApiDepends()) as $depClass) {
+            $this->registerSchema(TypeHelper::string($depClass));
         }
 
         if (!in_array($className, $this->schemas, true)) {

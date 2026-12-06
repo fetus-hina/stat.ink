@@ -17,6 +17,7 @@ final class m221025_020033_s3_v1_2_0 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         // https://twitter.com/SplatoonJP/status/1584712596913270784
@@ -32,6 +33,7 @@ final class m221025_020033_s3_v1_2_0 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downVersion3('1.2.0', '1.1.2');

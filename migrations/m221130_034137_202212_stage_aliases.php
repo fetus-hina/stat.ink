@@ -14,6 +14,7 @@ final class m221130_034137_202212_stage_aliases extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert(
@@ -37,6 +38,7 @@ final class m221130_034137_202212_stage_aliases extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%map3_alias}}', ['key' => ['7', '9']]);
@@ -44,6 +46,7 @@ final class m221130_034137_202212_stage_aliases extends Migration
         return true;
     }
 
+    #[Override]
     public function vacuumTables(): array
     {
         return [

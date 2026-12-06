@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170912_122103_map2_area extends Migration
+final class m170912_122103_map2_area extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $map = [
@@ -25,6 +28,7 @@ class m170912_122103_map2_area extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

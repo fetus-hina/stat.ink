@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\behaviors;
 
+use Closure;
 use Override;
 use yii\base\Behavior;
 use yii\base\Model;
@@ -15,6 +18,7 @@ use yii\db\Query;
 use function call_user_func;
 use function filter_var;
 use function is_callable;
+use function is_scalar;
 use function str_starts_with;
 use function strlen;
 use function substr;
@@ -22,7 +26,7 @@ use function trim;
 
 use const FILTER_VALIDATE_INT;
 
-class SplatnetNumberBehavior extends Behavior
+final class SplatnetNumberBehavior extends Behavior
 {
     public string $trigger = Model::EVENT_BEFORE_VALIDATE;
 
@@ -33,9 +37,9 @@ class SplatnetNumberBehavior extends Behavior
     public string $keyAttribute = '[[key]]';
 
     /**
-     * @var (callable(Query): void)|null
+     * @var (Closure(Query): void)|null
      */
-    public $modifier = null; // function (Query $query) : void {}
+    public ?Closure $modifier = null; // function (Query $query) : void {}
     public mixed $notFound = null; // value || function (int $value) : ?string {}
 
     /**
@@ -52,7 +56,13 @@ class SplatnetNumberBehavior extends Behavior
     public function doExec(): void
     {
         $attrName = $this->attribute;
-        $value = trim((string)($this->owner->{$attrName}));
+        $value = $this->owner->{$attrName};
+        if (!is_scalar($value)) {
+            // Empty, or not a key; the validation rules report it
+            return;
+        }
+
+        $value = trim((string)$value);
 
         if ($value === '') {
             return;

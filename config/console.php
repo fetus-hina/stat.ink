@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\commands\AssetController;
 use app\commands\CacheController;
 use app\commands\MigrateController;
@@ -21,7 +23,7 @@ Yii::$classMap[ArrayHelper::class] = __DIR__ . '/../components/overwrite/yii/hel
 
 $params = require __DIR__ . '/params.php';
 
-$db = @file_exists(__DIR__ . '/db.php')
+$db = file_exists(__DIR__ . '/db.php')
     ? require(__DIR__ . '/db.php')
     : [
         'class' => Connection::class,
@@ -30,7 +32,7 @@ $db = @file_exists(__DIR__ . '/db.php')
 
 return [
     'name' => 'stat.ink',
-    'version' => @file_exists(__DIR__ . '/version.php')
+    'version' => file_exists(__DIR__ . '/version.php')
         ? require(__DIR__ . '/version.php')
         : 'UNKNOWN',
     'id' => 'statink-console',

@@ -18,10 +18,10 @@ use function is_scalar;
 use function sprintf;
 use function trim;
 
-class UserLanguage
+final class UserLanguage
 {
-    public const PARAMETER_KEY = '_lang_';
-    public const COOKIE_KEY = 'language';
+    public const string PARAMETER_KEY = '_lang_';
+    public const string COOKIE_KEY = 'language';
 
     public static function guess(bool $getDefault = true): ?Language
     {
@@ -119,6 +119,7 @@ class UserLanguage
             }
 
             foreach ($userLangs as $userLang) {
+                $userLang = TypeHelper::string($userLang);
                 if ($model = AcceptLanguage::findMatched($userLang)) {
                     $lang = $model->language;
                     Yii::info(
@@ -146,7 +147,7 @@ class UserLanguage
         try {
             Yii::beginProfile(__FUNCTION__, __METHOD__);
             $crawlerDetect = new CrawlerDetect();
-            if ($ua == '' || $crawlerDetect->isCrawler($ua)) {
+            if ($ua === '' || $crawlerDetect->isCrawler($ua)) {
                 Yii::info("It looks this UA is a crawler: {$ua}", __METHOD__);
                 return true;
             }

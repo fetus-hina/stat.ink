@@ -5,9 +5,12 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Closure;
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -24,7 +27,7 @@ use const SORT_ASC;
 /**
  * This is the model class for table "rule2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  * @property string $short_name
@@ -32,14 +35,12 @@ use const SORT_ASC;
  * @property ModeRule2[] $modeRules
  * @property Mode2[] $modes
  */
-class Rule2 extends ActiveRecord
+final class Rule2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'rule2';
     }
@@ -47,7 +48,8 @@ class Rule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name', 'short_name'], 'required'],
@@ -62,7 +64,8 @@ class Rule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -72,18 +75,12 @@ class Rule2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getModeRules()
+    public function getModeRules(): ActiveQuery
     {
         return $this->hasMany(ModeRule2::class, ['rule_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getModes()
+    public function getModes(): ActiveQuery
     {
         return $this->hasMany(Mode2::class, ['id' => 'mode_id'])->viaTable('mode_rule2', ['rule_id' => 'id']);
     }
@@ -100,7 +97,9 @@ class Rule2 extends ActiveRecord
     }
 
     /**
-     * @return array<string, mixed>
+     * @template T
+     * @param (Closure(self): T)|string|null $valueCallback
+     * @return ($valueCallback is Closure ? array<string, T> : array<string, mixed>)
      */
     public static function getSortedAll(
         ?string $mode,
@@ -118,7 +117,7 @@ class Rule2 extends ActiveRecord
         }
 
         if ($valueCallback === null) {
-            $valueCallback = fn (self $row): string => Yii::t('app-rule2', ArrayHelper::getValue($row, 'name'));
+            $valueCallback = static fn (self $row): string => Yii::t('app-rule2', ArrayHelper::getValue($row, 'name'));
         }
 
         return ArrayHelper::map($query->all(), 'key', $valueCallback);
@@ -164,7 +163,7 @@ class Rule2 extends ActiveRecord
     public static function openapiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::find()
                 ->orderBy(['id' => SORT_ASC])
                 ->all(),

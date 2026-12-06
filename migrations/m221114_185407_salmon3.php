@@ -14,6 +14,7 @@ final class m221114_185407_salmon3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon3}}', [
@@ -65,13 +66,12 @@ final class m221114_185407_salmon3 extends Migration
         ]);
 
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->execute(vsprintf('CREATE UNIQUE INDEX %s ON %s (%s) WHERE %s', [
             $db->quoteColumnName('salmon3_user_id_client_uuid'),
             $db->quoteTableName('{{%salmon3}}'),
             implode(', ', array_map(
-                fn (string $column): string => $db->quoteColumnName($column),
+                static fn (string $column): string => $db->quoteColumnName($column),
                 [
                     'user_id',
                     'client_uuid',
@@ -92,6 +92,7 @@ final class m221114_185407_salmon3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables(['{{%salmon_agent_variable}}', '{{%salmon3}}']);

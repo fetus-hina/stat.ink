@@ -14,6 +14,7 @@ final class m230802_195002_event3_stats_power_p80 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -28,6 +29,7 @@ final class m230802_195002_event3_stats_power_p80 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%event3_stats_power}}', 'p80');
@@ -38,6 +40,7 @@ final class m230802_195002_event3_stats_power_p80 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

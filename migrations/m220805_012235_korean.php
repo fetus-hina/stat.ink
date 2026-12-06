@@ -8,13 +8,15 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
-class m220805_012235_korean extends Migration
+final class m220805_012235_korean extends Migration
 {
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%language}}', [
@@ -38,7 +40,7 @@ class m220805_012235_korean extends Migration
             'language_charset',
             ['language_id', 'charset_id', 'is_win_acp'],
             array_map(
-                fn (array $_): array => [$korean, $_[0], $_[1]],
+                static fn (array $_): array => [$korean, $_[0], $_[1]],
                 $this->getCharsetIds(),
             ),
         );
@@ -52,6 +54,7 @@ class m220805_012235_korean extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $korean = $this->getKoreanLanguageId();
@@ -62,7 +65,7 @@ class m220805_012235_korean extends Migration
             'charset',
             [
                 'id' => array_map(
-                    fn (array $_): int => $_[0],
+                    static fn (array $_): int => $_[0],
                     $this->getKoreanCharsetIds(),
                 ),
             ],
@@ -71,14 +74,12 @@ class m220805_012235_korean extends Migration
 
     public function getKoreanLanguageId(): int
     {
-        return (int)((new Query())
-            ->select('id')
-            ->from('language')
-            ->where(['lang' => 'ko-KR'])
-            ->scalar()
-        );
+        return $this->key2id('language', 'ko-KR', 'lang');
     }
 
+    /**
+     * @return array<array{int, bool}>
+     */
     public function getCharsetIds(): array
     {
         return array_merge(
@@ -87,10 +88,13 @@ class m220805_012235_korean extends Migration
         );
     }
 
+    /**
+     * @return array<array{int, bool}>
+     */
     public function getKoreanCharsetIds(): array
     {
         return array_map(
-            fn (array $row): array => [(int)$row['id'], $row['php_name'] === 'CP949'],
+            static fn (array $row): array => [TypeHelper::int($row['id']), $row['php_name'] === 'CP949'],
             (new Query())
                 ->select('*')
                 ->from('charset')
@@ -100,10 +104,13 @@ class m220805_012235_korean extends Migration
         );
     }
 
+    /**
+     * @return array<array{int, bool}>
+     */
     public function getUnicodeCharsetIds(): array
     {
         return array_map(
-            fn ($value): array => [(int)$value, false],
+            static fn (mixed $value): array => [TypeHelper::int($value), false],
             (new Query())
                 ->select('id')
                 ->from('charset')

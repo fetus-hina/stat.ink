@@ -5,25 +5,25 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\stage;
 
 use Override;
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\actions\stage\map\History;
+use app\components\helpers\TypeHelper;
 use app\models\Map;
-use app\models\PeriodMap;
 use app\models\Rule;
 use app\models\StatWeaponMapTrend;
-use stdClass;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
 use function array_map;
-use function array_reverse;
 use function strnatcasecmp;
 use function uasort;
 
-class MapDetailAction extends BaseAction
+final class MapDetailAction extends BaseAction
 {
     public Map $map;
     public Rule $rule;
@@ -52,7 +52,7 @@ class MapDetailAction extends BaseAction
             'maps' => $this->getMaps(),
             'rule' => $this->rule,
             'rules' => $this->getRules(),
-            'history' => array_reverse($this->getHistory()),
+            'history' => $this->getHistory(),
             'weapons' => $this->getWeaponData(),
         ]);
     }
@@ -68,8 +68,8 @@ class MapDetailAction extends BaseAction
     private function getMaps(): array
     {
         $ret = [];
-        foreach (Map::find()->asArray()->all() as $_) {
-            $ret[$_['key']] = Yii::t('app-map', $_['name']);
+        foreach (Map::find()->all() as $_) {
+            $ret[$_->key] = Yii::t('app-map', $_->name);
         }
         uasort($ret, strnatcasecmp(...));
         return $ret;
@@ -81,34 +81,26 @@ class MapDetailAction extends BaseAction
     private function getRules(): array
     {
         $ret = [];
-        foreach (Rule::find()->asArray()->orderBy('id')->all() as $_) {
-            $ret[$_['key']] = Yii::t('app-rule', $_['name']);
+        foreach (Rule::find()->orderBy('id')->all() as $_) {
+            $ret[$_->key] = Yii::t('app-rule', $_->name);
         }
         return $ret;
     }
 
     /**
-     * @return stdClass[]
+     * @return list<History> The latest period first
      */
     private function getHistory(): array
     {
-        $endAt = null;
-        return array_map(
-            function (PeriodMap $period) use (&$endAt): stdClass {
-                $times = BattleHelper::periodToRange($period->period);
-                $interval = $endAt === null ? null : $times[0] - $endAt;
-                $endAt = $times[1];
-                return (object)[
-                    'start' => $times[0],
-                    'end' => $times[1],
-                    'interval' => $interval,
-                ];
-            },
-            $this->map
-                ->getPeriodMaps()
-                ->andWhere(['rule_id' => $this->rule->id])
-                ->orderBy('period ASC')
-                ->all(),
+        return History::latest(
+            array_map(
+                TypeHelper::int(...),
+                $this->map
+                    ->getPeriodMaps()
+                    ->select(['period'])
+                    ->andWhere(['rule_id' => $this->rule->id])
+                    ->column(),
+            ),
         );
     }
 

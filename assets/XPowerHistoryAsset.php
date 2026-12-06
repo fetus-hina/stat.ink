@@ -9,20 +9,25 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use jp3cki\yii2\flot\FlotAsset;
 use jp3cki\yii2\flot\FlotResizeAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class XPowerHistoryAsset extends AssetBundle
+final class XPowerHistoryAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'xpower-history.css',
     ];
+    #[Override]
     public $js = [
         'xpower-history.js',
     ];
+    #[Override]
     public $depends = [
         ColorSchemeAsset::class,
         FlotAsset::class,

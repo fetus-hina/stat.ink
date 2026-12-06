@@ -31,6 +31,9 @@ final class EmbedVideoTest extends Unit
         $this->assertTrue(EmbedVideo::isSupported($url));
     }
 
+    /**
+     * @return array<string, array{string, class-string<Widget>, string, string|null}>
+     */
     public function provideSupportedUrls(): array
     {
         return [
@@ -102,6 +105,9 @@ final class EmbedVideoTest extends Unit
         }
     }
 
+    /**
+     * @return array<string, array{string|null}>
+     */
     public function provideUnsupportedUrls(): array
     {
         return [

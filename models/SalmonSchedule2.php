@@ -5,26 +5,27 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
-use app\components\helpers\db\Now;
+use app\components\helpers\TypeHelper;
 use app\models\query\SalmonSchedule2Query;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use app\components\helpers\TypeHelper;
 
 use function strtotime;
 
 use const SORT_ASC;
-use const SORT_DESC;
 
 /**
  * This is the model class for table "salmon_schedule2".
  *
- * @property integer $id
- * @property integer $map_id
+ * @property int $id
+ * @property int $map_id
  * @property string $start_at
  * @property string $end_at
  *
@@ -32,17 +33,16 @@ use const SORT_DESC;
  * @property SalmonWeapon2[] $weapons
  * @property-read int $period
  */
-class SalmonSchedule2 extends ActiveRecord
+final class SalmonSchedule2 extends ActiveRecord
 {
+    #[Override]
     public static function find(): SalmonSchedule2Query
     {
         return new SalmonSchedule2Query(static::class);
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_schedule2';
     }
@@ -50,7 +50,8 @@ class SalmonSchedule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['map_id', 'start_at', 'end_at'], 'required'],
@@ -67,7 +68,8 @@ class SalmonSchedule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -93,15 +95,16 @@ class SalmonSchedule2 extends ActiveRecord
         return $this->start_at |> strtotime(...) |> TypeHelper::int(...) |> BattleHelper::calcPeriod2(...);
     }
 
-    public function delete()
+    #[Override]
+    public function delete(): int|false
     {
-        return Yii::$app->db->transactionEx(function (): bool {
+        return Yii::$app->db->transactionEx(function (): int|false {
             foreach ($this->weapons as $weapon) {
                 if (!$weapon->delete()) {
                     return false;
                 }
             }
-            return parent::delete() !== false;
-        });
+            return parent::delete();
+        }, static fn (int|false $result): bool => $result === false);
     }
 }

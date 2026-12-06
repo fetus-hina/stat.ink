@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\v1;
 
 use Override;
@@ -15,7 +17,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_map;
 
-class DeathReasonAction extends BaseAction
+final class DeathReasonAction extends BaseAction
 {
     /**
      * @return array<mixed>
@@ -27,7 +29,7 @@ class DeathReasonAction extends BaseAction
         $response->format = 'json';
 
         $form = new DeathReasonGetForm();
-        $form->attributes = Yii::$app->getRequest()->get();
+        $form->load(Yii::$app->getRequest()->get(), '');
         if (!$form->validate()) {
             $response->statusCode = 400;
             return [
@@ -41,7 +43,7 @@ class DeathReasonAction extends BaseAction
         $form->filterQuery($query);
 
         return array_map(
-            fn ($model) => $model->toJsonArray(),
+            static fn (DeathReason $model): array => $model->toJsonArray(),
             $query->all(),
         );
     }

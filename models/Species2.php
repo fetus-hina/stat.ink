@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -21,21 +24,19 @@ use const SORT_ASC;
 /**
  * This is the model class for table "species2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *
  * @property Battle2[] $battles
  * @property BattlePlayer2[] $battlePlayers
  */
-class Species2 extends ActiveRecord
+final class Species2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'species2';
     }
@@ -43,7 +44,8 @@ class Species2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -56,7 +58,8 @@ class Species2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -65,18 +68,12 @@ class Species2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['species_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattlePlayers()
+    public function getBattlePlayers(): ActiveQuery
     {
         return $this->hasMany(BattlePlayer2::class, ['species_id' => 'id']);
     }
@@ -135,7 +132,7 @@ class Species2 extends ActiveRecord
     public static function openApiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::find()
                 ->orderBy(['key' => SORT_ASC])
                 ->all(),

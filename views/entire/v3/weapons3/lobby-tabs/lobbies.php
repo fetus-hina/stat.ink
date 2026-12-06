@@ -22,7 +22,7 @@ use yii\web\View;
 echo implode(
   '',
   array_map(
-    fn (Lobby3 $item): string => Html::tag(
+    static fn (Lobby3 $item): string => Html::tag(
       'li',
       Html::tag(
         'a',
@@ -42,7 +42,7 @@ echo implode(
       ),
       [
         'role' => 'presentation',
-        'class' => $item->key === $lobby->key ? 'active': null,
+        'class' => $item->key === $lobby->key ? 'active' : null,
       ],
     ),
     $lobbies,

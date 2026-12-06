@@ -10,36 +10,36 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "salmon3_user_stats_event".
  *
- * @property integer $user_id
- * @property integer $map_id
- * @property integer $tide_id
- * @property integer|null $event_id
- * @property integer $waves
- * @property integer $cleared
- * @property integer $total_quota
- * @property integer $total_delivered
+ * @property int $user_id
+ * @property int $map_id
+ * @property int $tide_id
+ * @property int|null $event_id
+ * @property int $waves
+ * @property int $cleared
+ * @property int $total_quota
+ * @property int $total_delivered
  *
  * @property SalmonEvent3|null $event
  * @property SalmonMap3 $map
  * @property SalmonWaterLevel2 $tide
  * @property User $user
  */
-class Salmon3UserStatsEvent extends ActiveRecord
+final class Salmon3UserStatsEvent extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon3_user_stats_event';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['event_id'], 'default', 'value' => null],
@@ -56,7 +56,7 @@ class Salmon3UserStatsEvent extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\enums\BattleResultFilter3;
 use app\models\Rule3;
 use app\models\User;
 use yii\helpers\Html;
@@ -26,7 +27,7 @@ echo Html::tag(
       'screen_name' => $user->screen_name,
       'f' => [
         'rule' => $rule->key,
-        'result' => '~win_lose',
+        'result' => BattleResultFilter3::WinOrLose->value,
       ],
     ],
   ),

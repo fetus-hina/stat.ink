@@ -10,18 +10,17 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "salmon_boss3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property boolean $has_badge
- * @property integer $rank
+ * @property bool $has_badge
+ * @property int $rank
  *
  * @property Salmon3[] $salmon
  * @property SalmonBoss3Alias[] $salmonBoss3Aliases
@@ -29,15 +28,16 @@ use yii\db\ActiveRecord;
  * @property UserBadge3BossSalmonid[] $userBadge3BossSalmons
  * @property User[] $users
  */
-class SalmonBoss3 extends ActiveRecord
+final class SalmonBoss3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_boss3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name', 'has_badge', 'rank'], 'required'],
@@ -52,7 +52,7 @@ class SalmonBoss3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

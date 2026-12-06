@@ -9,14 +9,18 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
-class Hsv2rgbAsset extends AssetBundle
+final class Hsv2rgbAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'hsv2rgb.js',
     ];
+    #[Override]
     public $depends = [
     ];
 }

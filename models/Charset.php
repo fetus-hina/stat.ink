@@ -5,52 +5,53 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "charset".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  * @property string $php_name
- * @property integer $substitute
- * @property boolean $is_unicode
- * @property integer $order
+ * @property int $substitute
+ * @property bool $is_unicode
+ * @property int $order
+ * @property string $http_name
  *
  * @property LanguageCharset[] $languageCharsets
  * @property Language[] $languages
  */
-class Charset extends ActiveRecord
+final class Charset extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'charset';
     }
 
-    /**
-     * @inheritdoc
-     */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
-            [['name', 'php_name', 'order'], 'required'],
+            [['substitute'], 'default', 'value' => 63],
+            [['is_unicode'], 'default', 'value' => 0],
+            [['name', 'php_name', 'order', 'http_name'], 'required'],
+            [['substitute', 'order'], 'default', 'value' => null],
             [['substitute', 'order'], 'integer'],
             [['is_unicode'], 'boolean'],
-            [['name', 'php_name'], 'string', 'max' => 32],
+            [['name', 'php_name', 'http_name'], 'string', 'max' => 32],
             [['order'], 'unique'],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -59,23 +60,17 @@ class Charset extends ActiveRecord
             'substitute' => 'Substitute',
             'is_unicode' => 'Is Unicode',
             'order' => 'Order',
+            'http_name' => 'Http Name',
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLanguageCharsets()
+    public function getLanguageCharsets(): ActiveQuery
     {
         return $this->hasMany(LanguageCharset::class, ['charset_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLanguages()
+    public function getLanguages(): ActiveQuery
     {
-        return $this->hasMany(Language::class, ['id' => 'language_id'])
-            ->viaTable('language_charset', ['charset_id' => 'id']);
+        return $this->hasMany(Language::class, ['id' => 'language_id'])->viaTable('language_charset', ['charset_id' => 'id']);
     }
 }

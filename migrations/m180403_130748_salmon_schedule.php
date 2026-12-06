@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m180403_130748_salmon_schedule extends Migration
+final class m180403_130748_salmon_schedule extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('salmon_schedule2', [
@@ -27,6 +30,7 @@ class m180403_130748_salmon_schedule extends Migration
         $this->createIndex('ix_weapon2_splatnet', 'weapon2', 'splatnet', true);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropIndex('ix_weapon2_splatnet', 'weapon2');

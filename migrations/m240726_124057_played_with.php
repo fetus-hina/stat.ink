@@ -14,6 +14,7 @@ final class m240726_124057_played_with extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         foreach (['battle3', 'salmon3'] as $baseTable) {
@@ -36,6 +37,7 @@ final class m240726_124057_played_with extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%battle3_played_with}}');

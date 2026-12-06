@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151004_101338_australia extends Migration
+final class m151004_101338_australia extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('timezone', ['identifier', 'name', 'order'], [
@@ -20,6 +23,7 @@ class m151004_101338_australia extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('timezone', 'name LIKE :like', [':like' => 'Australia%']);

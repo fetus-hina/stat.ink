@@ -24,7 +24,7 @@ use const SORT_DESC;
 
 final class BukichiCup3Action extends Action
 {
-    private const EVENT_ID = 'TGVhZ3VlTWF0Y2hFdmVudC1SYW5kb21XZWFwb24=';
+    private const string EVENT_ID = 'TGVhZ3VlTWF0Y2hFdmVudC1SYW5kb21XZWFwb24=';
 
     public function run(): Response
     {

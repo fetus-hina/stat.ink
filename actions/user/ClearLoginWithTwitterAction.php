@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\user;
 
 use Override;
@@ -14,7 +16,7 @@ use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class ClearLoginWithTwitterAction extends BaseAction
+final class ClearLoginWithTwitterAction extends BaseAction
 {
     #[Override]
     public function run(): Response

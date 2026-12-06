@@ -31,7 +31,7 @@ use const FILTER_VALIDATE_INT;
  */
 final class SendouInk
 {
-    private const UNKNOWN_KEY = 'U';
+    private const string UNKNOWN_KEY = 'U';
 
     public static function getBuildUrl3(
         ?Weapon3 $weapon,
@@ -100,13 +100,13 @@ final class SendouInk
     {
         $ids = array_filter(
             array_map(
-                function (Weapon3Alias $alias): ?int {
+                static function (Weapon3Alias $alias): ?int {
                     $id = filter_var($alias->key, FILTER_VALIDATE_INT);
                     return is_int($id) ? $id : null;
                 },
                 $weapon->weapon3Aliases,
             ),
-            fn (?int $value): bool => is_int($value),
+            static fn (?int $value): bool => is_int($value),
         );
 
         return $ids ? max($ids) : null;

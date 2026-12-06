@@ -5,28 +5,29 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "splatfest_team".
  *
- * @property integer $fest_id
- * @property integer $team_id
+ * @property int $fest_id
+ * @property int $team_id
  * @property string $name
- * @property integer|null $color_hue
+ * @property int|null $color_hue
  *
  * @property Splatfest $fest
  * @property Team $team
  */
-class SplatfestTeam extends ActiveRecord
+final class SplatfestTeam extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splatfest_team';
     }
@@ -34,7 +35,8 @@ class SplatfestTeam extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['fest_id', 'team_id', 'name'], 'required'],
@@ -46,7 +48,8 @@ class SplatfestTeam extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'fest_id' => 'Fest ID',
@@ -56,18 +59,12 @@ class SplatfestTeam extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getFest()
+    public function getFest(): ActiveQuery
     {
         return $this->hasOne(Splatfest::class, ['id' => 'fest_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTeam()
+    public function getTeam(): ActiveQuery
     {
         return $this->hasOne(Team::class, ['id' => 'team_id']);
     }

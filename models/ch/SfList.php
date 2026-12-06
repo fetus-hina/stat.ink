@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\models\ch;
 
+use Override;
+use Stringable;
 use Yii;
 use yii\base\Model;
 
@@ -18,26 +20,27 @@ use function preg_match;
 use function strlen;
 use function usort;
 
-class SfList extends Model
+final class SfList extends Model implements Stringable
 {
     /**
-     * @var array<mixed> list of SfItem
+     * @var list<SfItem>
      */
-    public $items = [];
+    public array $items = [];
 
     public static function create(string $text, bool $sort = true): ?self
     {
-        $obj = Yii::createObject(['__class' => static::class]);
+        $obj = Yii::createObject(['class' => static::class]);
         if (!$obj->parse($text, $sort)) {
             return null;
         }
         return $obj;
     }
 
-    public function __toString()
+    #[Override]
+    public function __toString(): string
     {
         return implode(',', array_map(
-            fn (SfItem $item): string => (string)$item,
+            static fn (SfItem $item): string => (string)$item,
             $this->items,
         ));
     }

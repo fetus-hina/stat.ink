@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -14,17 +17,15 @@ use yii\db\ActiveRecord;
  * This is the model class for table "splatnet2_user_map".
  *
  * @property string $splatnet_id
- * @property integer $user_id
- * @property integer $battles
+ * @property int $user_id
+ * @property int $battles
  *
  * @property User $user
  */
-class Splatnet2UserMap extends ActiveRecord
+final class Splatnet2UserMap extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splatnet2_user_map';
     }
@@ -32,7 +33,8 @@ class Splatnet2UserMap extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['splatnet_id', 'user_id', 'battles'], 'required'],
@@ -48,7 +50,8 @@ class Splatnet2UserMap extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'splatnet_id' => 'Splatnet ID',
@@ -57,10 +60,7 @@ class Splatnet2UserMap extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }

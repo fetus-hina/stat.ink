@@ -26,7 +26,7 @@ use yii\web\View;
     implode(
       '',
       array_map(
-        fn (Rule3 $item): string => Html::tag(
+        static fn (Rule3 $item): string => Html::tag(
           'li',
           Html::tag(
             'a',
@@ -46,7 +46,7 @@ use yii\web\View;
           ),
           [
             'role' => 'presentation',
-            'class' => $item->key === $rule->key ? 'active': null,
+            'class' => $item->key === $rule->key ? 'active' : null,
           ],
         ),
         $rules,

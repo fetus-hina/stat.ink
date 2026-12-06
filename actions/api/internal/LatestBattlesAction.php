@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal;
 
+use Override;
 use Yii;
 use app\components\helpers\CombinedBattles;
 use app\models\Battle;
@@ -18,23 +19,25 @@ use app\models\Salmon2;
 use app\models\Salmon3;
 use yii\db\Transaction;
 
-class LatestBattlesAction extends BaseLatestBattlesAction
+final class LatestBattlesAction extends BaseLatestBattlesAction
 {
-    private const BATTLE_LIMIT = 100;
+    private const int BATTLE_LIMIT = 100;
 
     /**
      * @return array<Battle|Battle2|Battle3|Salmon2|Salmon3>
      */
+    #[Override]
     protected function fetchBattles(): array
     {
         return Yii::$app->db->transaction(
-            fn (): array => CombinedBattles::getRecentBattles(
+            static fn (): array => CombinedBattles::getRecentBattles(
                 self::BATTLE_LIMIT,
             ),
             Transaction::READ_COMMITTED,
         );
     }
 
+    #[Override]
     protected function getHeading(): string
     {
         return Yii::t('app', 'Recent Battles');

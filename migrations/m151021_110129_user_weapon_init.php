@@ -5,11 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 use yii\db\Query;
 
-class m151021_110129_user_weapon_init extends Migration
+final class m151021_110129_user_weapon_init extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $select = (new Query())
@@ -27,6 +30,7 @@ class m151021_110129_user_weapon_init extends Migration
         $this->execute($insert);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('user_stat');

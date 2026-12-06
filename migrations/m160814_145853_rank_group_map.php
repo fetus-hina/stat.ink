@@ -5,11 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\RankGroup;
 use yii\db\Migration;
 
-class m160814_145853_rank_group_map extends Migration
+final class m160814_145853_rank_group_map extends Migration
 {
+    #[Override]
     public function up()
     {
         $map = [
@@ -22,7 +26,7 @@ class m160814_145853_rank_group_map extends Migration
         foreach ($map as $groupKey => $rankKeys) {
             $this->update(
                 'rank',
-                ['group_id' => RankGroup::findOne(['key' => $groupKey])->id],
+                ['group_id' => TypeHelper::instanceOf(RankGroup::findOne(['key' => $groupKey]), RankGroup::class)->id],
                 ['key' => $rankKeys],
             );
         }
@@ -30,6 +34,7 @@ class m160814_145853_rank_group_map extends Migration
         $this->addForeignKey('fk_rank_1', 'rank', 'group_id', 'rank_group', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{rank}} DROP COLUMN [[group_id]]');

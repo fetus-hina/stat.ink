@@ -5,11 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
-class AboutAsset extends AssetBundle
+final class AboutAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/about';
 }

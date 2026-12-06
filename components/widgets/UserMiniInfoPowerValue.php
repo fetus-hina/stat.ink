@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use RuntimeException;
 use Yii;
 use yii\base\Widget;
@@ -22,6 +23,7 @@ final class UserMiniInfoPowerValue extends Widget
 {
     public ?float $value = null;
 
+    #[Override]
     public function run(): string
     {
         $value = $this->value;
@@ -36,7 +38,7 @@ final class UserMiniInfoPowerValue extends Widget
                 'div',
                 preg_replace_callback(
                     '/^(\d+[.,])(\d+)$/',
-                    fn (array $match): string => implode('', [
+                    static fn (array $match): string => implode('', [
                         Html::tag('span', Html::encode($match[1]), ['class' => 'text-muted']),
                         Html::tag('span', Html::encode($match[2]), ['class' => 'small text-muted']),
                     ]),
@@ -55,7 +57,7 @@ final class UserMiniInfoPowerValue extends Widget
             'div',
             preg_replace_callback(
                 '/^(\d+?)(\d{2}[.,])(\d+)$/',
-                fn (array $match): string => implode('', [
+                static fn (array $match): string => implode('', [
                     Html::tag('u', Html::encode($match[1]), ['class' => 'text-danger']),
                     Html::tag('span', Html::encode($match[2]), ['class' => 'text-muted']),
                     Html::tag('span', Html::encode($match[3]), ['class' => 'small text-muted']),

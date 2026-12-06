@@ -26,7 +26,7 @@ use yii\web\View;
     '',
     ArrayHelper::getColumn(
       $weapons,
-      fn (Weapon3 $model): string => Html::tag(
+      static fn (Weapon3 $model): string => Html::tag(
         'option',
         Html::encode(Yii::t('app-weapon3', $model->name)),
         [

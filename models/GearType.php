@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -21,7 +24,7 @@ use const SORT_ASC;
 /**
  * This is the model class for table "gear_type".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *
@@ -29,14 +32,12 @@ use const SORT_ASC;
  * @property Gear[] $gears
  * @property Gear2[] $gear2s
  */
-class GearType extends ActiveRecord
+final class GearType extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'gear_type';
     }
@@ -44,7 +45,8 @@ class GearType extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -57,7 +59,8 @@ class GearType extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -146,7 +149,7 @@ class GearType extends ActiveRecord
             ->orderBy(['id' => SORT_ASC])
             ->all();
         return array_values(array_map(
-            fn ($model) => $model->toJsonArray(),
+            static fn ($model): array => $model->toJsonArray(),
             $models,
         ));
     }

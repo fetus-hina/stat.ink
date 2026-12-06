@@ -14,6 +14,7 @@ final class m220920_145515_medals extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%medal3}}', [
@@ -34,6 +35,7 @@ final class m220920_145515_medals extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%battle_medal3}}');

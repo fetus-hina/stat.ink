@@ -237,9 +237,15 @@ See the pages below for APIs to post and retrieve data from stat.ink.
   | Language    | Coding Standards |
   |-------------|------------------|
   | PHP         | [PSR-12](https://www.php-fig.org/psr/psr-12/)-based, See phpcs.xml |
-  | PHP (views) | Indent with 2 spaces |
+  | PHP (views) | Indent with 2 spaces, See phpcs-views.xml |
   | JavaScript  | [semistandard](https://github.com/standard/semistandard#rules) |
   | SCSS / CSS  | [Sass Guidelines](https://sass-guidelin.es/)-based, See .stylelintrc
+
+PHP のコードは [PHPStan](https://phpstan.org/) の最大レベル (`level: max`) でエラー 0 件に保ちます。
+設定は phpstan.neon にあり、`make phpstan` で実行できます。
+
+The PHP code is kept free of errors at the max level of [PHPStan](https://phpstan.org/) (`level: max`).
+See phpstan.neon, and run `make phpstan`.
 
 
 ライセンス LICENSE

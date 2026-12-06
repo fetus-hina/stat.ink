@@ -8,17 +8,16 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m221008_213255_user_id_is_not_integer extends Migration
 {
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->addColumn('{{%battle_player3}}', 'number_new', (string)$this->string(32)->null());
         $this->execute(vsprintf('UPDATE %1$s SET %2$s = %4$s WHERE %3$s IS NOT NULL', [
@@ -39,10 +38,10 @@ final class m221008_213255_user_id_is_not_integer extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->addColumn('{{%battle_player3}}', 'number_int', (string)$this->integer()->null());
         $this->execute(vsprintf('UPDATE %1$s SET %2$s = %4$s WHERE %3$s IS NOT NULL', [

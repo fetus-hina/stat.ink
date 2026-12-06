@@ -5,13 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m170811_110211_weapon2_parashelter extends Migration
+final class m170811_110211_weapon2_parashelter extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon('parashelter', 'Splat Brella', 'brella', 'sprinkler', 'amefurashi');
@@ -26,6 +29,7 @@ class m170811_110211_weapon2_parashelter extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('heroshelter_replica');

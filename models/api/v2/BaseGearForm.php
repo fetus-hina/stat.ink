@@ -5,9 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v2;
 
+use Override;
 use app\components\behaviors\SplatnetNumberBehavior;
+use app\components\helpers\TypeHelper;
+use app\components\validators\NotArrayValidator;
 use app\models\Ability2;
 use app\models\Gear2;
 use app\models\GearType;
@@ -16,27 +21,20 @@ use yii\db\Query;
 
 use function count;
 use function is_array;
+use function is_scalar;
 use function sprintf;
 
 abstract class BaseGearForm extends Model
 {
-    /**
-     * @var mixed
-     */
-    public $gear;
-    /**
-     * @var mixed
-     */
-    public $primary_ability;
-    /**
-     * @var mixed
-     */
-    public $secondary_abilities;
+    public mixed $gear = null;
+    public mixed $primary_ability = null;
+    public mixed $secondary_abilities = null;
 
     // subclass should return one of "headgear", "clothing" or "shoes".
     abstract public function getType(): string;
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         $type = GearType::findOne(['key' => $this->getType()]);
 
@@ -45,16 +43,18 @@ abstract class BaseGearForm extends Model
                 'class' => SplatnetNumberBehavior::class,
                 'attribute' => 'gear',
                 'tableName' => '{{gear2}}',
-                'modifier' => function (Query $query) use ($type) {
+                'modifier' => static function (Query $query) use ($type): void {
                     $query->andWhere(['type_id' => $type?->id]);
                 },
             ],
         ];
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
+            [['gear', 'primary_ability'], NotArrayValidator::class],
             [['gear'], 'exist',
                 'targetClass' => Gear2::class,
                 'targetAttribute' => 'key',
@@ -107,8 +107,13 @@ abstract class BaseGearForm extends Model
             return;
         }
         foreach ($values as $i => $value) {
+            if ($value !== null && !is_scalar($value)) {
+                $this->addError($attribute, "[{$i}] must be a key-string.");
+                continue;
+            }
+
             $value = (string)$value;
-            if ($value == '') {
+            if ($value === '') {
                 continue;
             }
             $ability = Ability2::findOne(['key' => $value]);
@@ -123,9 +128,9 @@ abstract class BaseGearForm extends Model
     public function getGearModel(): ?Gear2
     {
         if ($this->gearModel === false) {
-            $this->gearModel = $this->gear == ''
+            $this->gearModel = TypeHelper::isBlank($this->gear)
                 ? null
-                : Gear2::findOne(['key' => (string)$this->gear]);
+                : Gear2::findOne(['key' => TypeHelper::stringOrNull($this->gear) ?? '']);
         }
         return $this->gearModel;
     }

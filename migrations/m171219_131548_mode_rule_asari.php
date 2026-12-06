@@ -5,12 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m171219_131548_mode_rule_asari extends Migration
+final class m171219_131548_mode_rule_asari extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $modes = $this->getModes();
@@ -22,27 +26,34 @@ class m171219_131548_mode_rule_asari extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $rules = $this->getRules();
         $this->delete('mode_rule2', ['rule_id' => $rules['asari']]);
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function getModes(): array
     {
         return ArrayHelper::map(
             (new Query())->select(['key', 'id'])->from('mode2')->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function getRules(): array
     {
         return ArrayHelper::map(
             (new Query())->select(['key', 'id'])->from('rule2')->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 }

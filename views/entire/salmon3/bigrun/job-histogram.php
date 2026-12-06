@@ -12,9 +12,9 @@ use app\assets\ChartJsAsset;
 use app\assets\ColorSchemeAsset;
 use app\assets\JqueryEasyChartjsAsset;
 use app\assets\RatioAsset;
+use app\components\helpers\TypeHelper;
 use app\models\StatBigrunDistribJobAbstract3;
 use yii\helpers\Html;
-use yii\helpers\Json;
 use yii\web\JsExpression;
 use yii\web\View;
 
@@ -48,7 +48,7 @@ $datasetHistogram = [
   'borderWidth' => 1,
   'categoryPercentage' => 1.0,
   'data' => array_map(
-    fn (int $x, int $y): array => compact('x', 'y'),
+    static fn (int $x, int $y): array => compact('x', 'y'),
     array_keys($histogram),
     array_values($histogram),
   ),
@@ -56,7 +56,7 @@ $datasetHistogram = [
   'type' => 'bar',
 ];
 
-$makeDistributionData = function (float $average, float $stddev, int $samples, int $dataStep): array {
+$makeDistributionData = static function (float $average, float $stddev, int $samples, int $dataStep): array {
   $results = [];
   $makeStep = 2;
   $nd = new NormalDistribution($average, $stddev);
@@ -71,16 +71,20 @@ $makeDistributionData = function (float $average, float $stddev, int $samples, i
   return $results;
 };
 
-$makeWaveDistributionData = function (
+$makeWaveDistributionData = static function (
   StatBigrunDistribJobAbstract3 $abstract,
   int $failedWave,
   string $prefix,
 ) use ($makeDistributionData): ?array {
+  $jobs = TypeHelper::intOrNull($abstract->getAttribute($prefix . '_jobs'));
+  $average = TypeHelper::floatOrNull($abstract->getAttribute($prefix . '_average'));
+  $stddev = TypeHelper::floatOrNull($abstract->getAttribute($prefix . '_stddev'));
   if (
-    $abstract->{$prefix . '_jobs'} >= 10 &&
-    $abstract->{$prefix . '_average'} !== null &&
-    $abstract->{$prefix . '_stddev'} !== null &&
-    $abstract->{$prefix . '_stddev'} > 0 &&
+    $jobs !== null &&
+    $jobs >= 10 &&
+    $average !== null &&
+    $stddev !== null &&
+    $stddev > 0 &&
     $abstract->histogram_width !== null
   ) {
     $color = $failedWave > 3
@@ -91,9 +95,9 @@ $makeWaveDistributionData = function (
       'borderColor' => [ $color ],
       'borderWidth' => $failedWave > 3 ? 2 : 1,
       'data' => $makeDistributionData(
-        average: $abstract->{$prefix . '_average'},
-        stddev: $abstract->{$prefix . '_stddev'},
-        samples: $abstract->{$prefix . '_jobs'},
+        average: $average,
+        stddev: $stddev,
+        samples: $jobs,
         dataStep: $abstract->histogram_width,
       ),
       'label' => $failedWave > 3
@@ -161,7 +165,7 @@ $datasetClearedDistrib = $makeWaveDistributionData($abstract, 4, 'clear');
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'min' => 0,
             'offset' => true,

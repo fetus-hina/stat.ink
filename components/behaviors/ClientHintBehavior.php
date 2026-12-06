@@ -9,23 +9,26 @@ declare(strict_types=1);
 
 namespace app\components\behaviors;
 
+use Override;
 use Throwable;
 use app\models\HttpClientHint;
 use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveRecord;
 
-class ClientHintBehavior extends AttributeBehavior
+final class ClientHintBehavior extends AttributeBehavior
 {
     /**
      * @var array<string, string[]>
      */
+    #[Override]
     public $attributes = [
         ActiveRecord::EVENT_BEFORE_INSERT => [
             'client_hint_id',
         ],
     ];
 
-    protected function getValue($event)
+    #[Override]
+    protected function getValue($event): ?int
     {
         try {
             if (!$model = HttpClientHint::findOrCreate()) {

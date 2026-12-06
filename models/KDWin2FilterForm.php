@@ -9,25 +9,28 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\base\Model;
 
-class KDWin2FilterForm extends Model
+final class KDWin2FilterForm extends Model
 {
     /** @var string|array<mixed>|null */
-    public $map;
+    public mixed $map = null;
     /** @var string|array<mixed>|null */
-    public $weapon;
+    public mixed $weapon = null;
     /** @var string|array<mixed>|null */
-    public $rank;
+    public mixed $rank = null;
     /** @var string|array<mixed>|null */
-    public $version;
+    public mixed $version = null;
 
-    public function formName()
+    #[Override]
+    public function formName(): string
     {
         return 'filter';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['map', 'weapon', 'rank', 'version'], 'string'],
@@ -55,7 +58,8 @@ class KDWin2FilterForm extends Model
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
         ];

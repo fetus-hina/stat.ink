@@ -12,9 +12,9 @@ namespace app\components\widgets\v3;
 use Override;
 use Yii;
 use app\assets\CreateBattle3Asset;
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Dialog;
 use app\components\widgets\Icon;
+use app\enums\DialogSize;
 use app\models\Lobby3;
 use app\models\Map3;
 use app\models\Rule3;
@@ -33,7 +33,6 @@ use function sprintf;
 
 use const SORT_ASC;
 use const SORT_DESC;
-use const SORT_LOCALE_STRING;
 use const SORT_NATURAL;
 
 final class CreateBattleWidget extends Dialog
@@ -46,7 +45,7 @@ final class CreateBattleWidget extends Dialog
         $this->title = Yii::t('app', 'Register a Battle Manually (Splatoon 3)');
         $this->hasClose = true;
         $this->footer = false;
-        $this->size = self::SIZE_MEDIUM;
+        $this->size = DialogSize::Medium;
         $this->body = $this->createBody();
     }
 
@@ -236,14 +235,12 @@ final class CreateBattleWidget extends Dialog
      */
     private function makeLobbies(): array
     {
-        return array_merge(
-            ['' => Yii::t('app', 'Unknown')],
-            ArrayHelper::map(
-                Lobby3::find()->orderBy(['rank' => SORT_ASC])->all(),
-                'key',
-                fn (Lobby3 $lobby): string => Yii::t('app-lobby3', $lobby->name),
-            ),
-        );
+        $lobbies = ['' => Yii::t('app', 'Unknown')];
+        foreach (Lobby3::find()->orderBy(['rank' => SORT_ASC])->all() as $lobby) {
+            $lobbies[$lobby->key] = Yii::t('app-lobby3', $lobby->name);
+        }
+
+        return $lobbies;
     }
 
     /**
@@ -251,14 +248,12 @@ final class CreateBattleWidget extends Dialog
      */
     private function makeRules(): array
     {
-        return array_merge(
-            ['' => Yii::t('app', 'Unknown')],
-            ArrayHelper::map(
-                Rule3::find()->orderBy(['rank' => SORT_ASC])->all(),
-                'key',
-                fn (Rule3 $rule): string => Yii::t('app-rule3', $rule->name),
-            ),
-        );
+        $rules = ['' => Yii::t('app', 'Unknown')];
+        foreach (Rule3::find()->orderBy(['rank' => SORT_ASC])->all() as $rule) {
+            $rules[$rule->key] = Yii::t('app-rule3', $rule->name);
+        }
+
+        return $rules;
     }
 
     /**
@@ -266,16 +261,14 @@ final class CreateBattleWidget extends Dialog
      */
     private function makeMaps(): array
     {
+        $maps = [];
+        foreach (Map3::find()->all() as $map) {
+            $maps[$map->key] = Yii::t('app-map3', $map->name);
+        }
+
         return array_merge(
             ['' => Yii::t('app', 'Unknown')],
-            ArrayHelper::asort(
-                ArrayHelper::map(
-                    Map3::find()->all(),
-                    'key',
-                    fn (Map3 $map): string => Yii::t('app-map3', $map->name),
-                ),
-                SORT_NATURAL,
-            ),
+            ArrayHelper::asortStrings($maps, SORT_NATURAL),
         );
     }
 
@@ -284,12 +277,10 @@ final class CreateBattleWidget extends Dialog
      */
     private function makeWeapons(): array
     {
-        $weapons = ArrayHelper::map(
-            Weapon3::find()->with(['mainweapon'])->all(),
-            'key',
-            fn (Weapon3 $model): string => Yii::t('app-weapon3', $model->name),
-            fn (Weapon3 $model): int => (int)$model->mainweapon->type_id,
-        );
+        $weapons = [];
+        foreach (Weapon3::find()->with(['mainweapon'])->all() as $model) {
+            $weapons[(int)$model->mainweapon->type_id][$model->key] = Yii::t('app-weapon3', $model->name);
+        }
 
         $result = ['' => Yii::t('app', 'Unknown')];
 
@@ -299,10 +290,7 @@ final class CreateBattleWidget extends Dialog
         }
 
         foreach (WeaponType3::find()->orderBy(['rank' => SORT_ASC])->all() as $type) {
-            $typeWeapons = ArrayHelper::asort(
-                TypeHelper::array($weapons[$type->id] ?? []),
-                SORT_LOCALE_STRING,
-            );
+            $typeWeapons = ArrayHelper::asortLocale($weapons[$type->id] ?? []);
             if ($typeWeapons !== []) {
                 $result[Yii::t('app-weapon3', $type->name)] = $typeWeapons;
             }
@@ -335,11 +323,12 @@ final class CreateBattleWidget extends Dialog
             return [];
         }
 
-        return ArrayHelper::map(
-            $list,
-            'weapon.key',
-            fn (UserWeapon3 $model): string => Yii::t('app-weapon3', $model->weapon->name),
-        );
+        $favorites = [];
+        foreach ($list as $model) {
+            $favorites[$model->weapon->key] = Yii::t('app-weapon3', $model->weapon->name);
+        }
+
+        return $favorites;
     }
 
     private function renderResultButtonGroup(): string

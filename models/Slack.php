@@ -5,9 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\ExpressionInterface;
@@ -28,14 +33,14 @@ use function vsprintf;
 /**
  * This is the model class for table "slack".
  *
- * @property integer $id
- * @property integer $user_id
- * @property integer $language_id
+ * @property int $id
+ * @property int $user_id
+ * @property int $language_id
  * @property string $webhook_url
  * @property string|null $username
  * @property string|null $icon
  * @property string|null $channel
- * @property boolean $suspended
+ * @property bool $suspended
  * @property-read string $created_at
  * @property-write string|ExpressionInterface $created_at
  * @property-read string $updated_at
@@ -44,12 +49,10 @@ use function vsprintf;
  * @property Language $language
  * @property User $user
  */
-class Slack extends ActiveRecord
+final class Slack extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'slack';
     }
@@ -57,7 +60,8 @@ class Slack extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['user_id', 'language_id', 'webhook_url', 'created_at', 'updated_at'], 'required'],
@@ -81,7 +85,8 @@ class Slack extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -97,18 +102,12 @@ class Slack extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLanguage()
+    public function getLanguage(): ActiveQuery
     {
         return $this->hasOne(Language::class, ['id' => 'language_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
@@ -124,7 +123,6 @@ class Slack extends ActiveRecord
 
     private function sendSplatoon1(Battle $battle, bool $realSend = true): ?string
     {
-        // {{{
         $lang = $this->language->lang ?? 'en-US';
         $i18n = Yii::$app->i18n;
         $formatter = Yii::$app->formatter;
@@ -213,12 +211,10 @@ class Slack extends ActiveRecord
                 $attachment,
             ],
         ], $realSend);
-        // }}}
     }
 
     private function sendSplatoon2(Battle2 $battle, bool $realSend = true): ?string
     {
-        // {{{
         $lang = $this->language->lang ?? 'en-US';
         $i18n = Yii::$app->i18n;
         $formatter = Yii::$app->formatter;
@@ -313,7 +309,6 @@ class Slack extends ActiveRecord
                 $attachment,
             ],
         ], $realSend);
-        // }}}
     }
 
     private function sendSplatoon3(Battle3 $battle, bool $realSend = true): ?string
@@ -447,7 +442,7 @@ class Slack extends ActiveRecord
                 'text' => sprintf(
                     "%s (%s)\nThis is a Webhook test message by %s with %s",
                     $i18n->translate('app', 'Keep doing it.', [], $lang),
-                    $formatter->asDateTime($_SERVER['REQUEST_TIME'], 'long'),
+                    $formatter->asDateTime(DateTimeHelper::requestTime(), 'long'),
                     Yii::$app->user->getIdentity()->name ?? '(Guest)',
                     Yii::$app->name,
                 ),
@@ -464,7 +459,7 @@ class Slack extends ActiveRecord
      */
     protected function buildRealQuery(array $params): array
     {
-        if (!isset($params['username']) && $this->username != '') {
+        if (!isset($params['username']) && !TypeHelper::isBlank($this->username)) {
             $params['username'] = $this->username;
         }
 

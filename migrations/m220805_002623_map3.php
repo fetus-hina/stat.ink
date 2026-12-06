@@ -12,15 +12,16 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m220805_002623_map3 extends Migration
+final class m220805_002623_map3 extends Migration
 {
     use AutoKey;
 
-    private const S3_LAUNCH = '2022-09-09T00:00:00+09:00';
+    private const string S3_LAUNCH = '2022-09-09T00:00:00+09:00';
 
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%map3}}', [
@@ -51,7 +52,7 @@ class m220805_002623_map3 extends Migration
             '{{%map3}}',
             ['key', 'name', 'short_name', 'release_at'],
             array_map(
-                fn (string $key, array $names): array => [$key, $names[0], $names[1], self::S3_LAUNCH],
+                static fn (string $key, array $names): array => [$key, $names[0], $names[1], self::S3_LAUNCH],
                 array_keys($allData),
                 array_values($allData),
             ),
@@ -75,6 +76,7 @@ class m220805_002623_map3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([

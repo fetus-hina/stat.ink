@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160820_194039_map_short extends Migration
+final class m160820_194039_map_short extends Migration
 {
+    #[Override]
     public function up()
     {
         $data = [
@@ -37,6 +40,7 @@ class m160820_194039_map_short extends Migration
         $this->execute('ALTER TABLE {{map}} ALTER COLUMN [[short_name]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{map}} DROP COLUMN [[short_name]]');

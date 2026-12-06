@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170904_111014_version2_1_3_0 extends Migration
+final class m170904_111014_version2_1_3_0 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('splatoon_version2', ['tag', 'name', 'released_at'], [
@@ -16,23 +19,19 @@ class m170904_111014_version2_1_3_0 extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(
             'battle2',
-            ['version_id' => $this->getId('1.3.0')],
             ['version_id' => $this->getId('1.2.0')],
+            ['version_id' => $this->getId('1.3.0')],
         );
         $this->delete('splatoon_version2', ['tag' => '1.3.0']);
     }
 
-    private function getid(string $tag): int
+    private function getId(string $tag): int
     {
-        return (new Query())
-            ->select('id')
-            ->from('splatoon_version2')
-            ->where(['tag' => $tag])
-            ->limit(1)
-            ->scalar();
+        return $this->key2id('splatoon_version2', $tag, 'tag');
     }
 }

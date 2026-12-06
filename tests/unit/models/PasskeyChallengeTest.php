@@ -6,6 +6,7 @@ namespace tests\models;
 
 use Codeception\Test\Unit;
 use Yii;
+use app\enums\PasskeyPurpose;
 use app\models\PasskeyChallenge;
 use yii\db\Expression;
 
@@ -15,72 +16,72 @@ use function random_bytes;
 /**
  * Uses the database; the Yii2 module rolls back each test
  */
-class PasskeyChallengeTest extends Unit
+final class PasskeyChallengeTest extends Unit
 {
     public function testTakeReturnsTheIssuedChallengeOnce(): void
     {
         $issued = PasskeyChallenge::create(
-            PasskeyChallenge::PURPOSE_SIGNUP,
+            PasskeyPurpose::Signup,
             "\x00\x01binary\xff",
             null,
             ['screen_name' => 'foo', 'name' => 'Foo'],
         );
 
-        $taken = PasskeyChallenge::take($issued->token, PasskeyChallenge::PURPOSE_SIGNUP, null);
+        $taken = PasskeyChallenge::take($issued->token, PasskeyPurpose::Signup, null);
         $this->assertNotNull($taken);
         $this->assertSame('AAFiaW5hcnn_', $taken->challenge);
         // JSONB does not keep the key order
         $this->assertEquals(['screen_name' => 'foo', 'name' => 'Foo'], $taken->payload);
 
-        $this->assertNull(PasskeyChallenge::take($issued->token, PasskeyChallenge::PURPOSE_SIGNUP, null));
+        $this->assertNull(PasskeyChallenge::take($issued->token, PasskeyPurpose::Signup, null));
     }
 
     public function testPayloadIsOptional(): void
     {
-        $issued = PasskeyChallenge::create(PasskeyChallenge::PURPOSE_LOGIN, 'challenge', null);
+        $issued = PasskeyChallenge::create(PasskeyPurpose::Login, 'challenge', null);
 
-        $taken = PasskeyChallenge::take($issued->token, PasskeyChallenge::PURPOSE_LOGIN, null);
+        $taken = PasskeyChallenge::take($issued->token, PasskeyPurpose::Login, null);
         $this->assertNotNull($taken);
         $this->assertNull($taken->payload);
     }
 
     public function testCannotTakeWithAnotherPurpose(): void
     {
-        $issued = PasskeyChallenge::create(PasskeyChallenge::PURPOSE_LOGIN, 'challenge', null);
+        $issued = PasskeyChallenge::create(PasskeyPurpose::Login, 'challenge', null);
 
-        $this->assertNull(PasskeyChallenge::take($issued->token, PasskeyChallenge::PURPOSE_SIGNUP, null));
+        $this->assertNull(PasskeyChallenge::take($issued->token, PasskeyPurpose::Signup, null));
     }
 
     public function testBoundToTheUser(): void
     {
         $userId = $this->createUser();
-        $issued = PasskeyChallenge::create(PasskeyChallenge::PURPOSE_REAUTH, 'challenge', $userId);
+        $issued = PasskeyChallenge::create(PasskeyPurpose::Reauth, 'challenge', $userId);
 
-        $this->assertNull(PasskeyChallenge::take($issued->token, PasskeyChallenge::PURPOSE_REAUTH, null));
-        $this->assertNull(PasskeyChallenge::take($issued->token, PasskeyChallenge::PURPOSE_REAUTH, $userId + 1));
-        $this->assertNotNull(PasskeyChallenge::take($issued->token, PasskeyChallenge::PURPOSE_REAUTH, $userId));
+        $this->assertNull(PasskeyChallenge::take($issued->token, PasskeyPurpose::Reauth, null));
+        $this->assertNull(PasskeyChallenge::take($issued->token, PasskeyPurpose::Reauth, $userId + 1));
+        $this->assertNotNull(PasskeyChallenge::take($issued->token, PasskeyPurpose::Reauth, $userId));
     }
 
     public function testUnboundChallengeCannotBeTakenAsAUser(): void
     {
-        $issued = PasskeyChallenge::create(PasskeyChallenge::PURPOSE_LOGIN, 'challenge', null);
+        $issued = PasskeyChallenge::create(PasskeyPurpose::Login, 'challenge', null);
 
-        $this->assertNull(PasskeyChallenge::take($issued->token, PasskeyChallenge::PURPOSE_LOGIN, 1));
+        $this->assertNull(PasskeyChallenge::take($issued->token, PasskeyPurpose::Login, 1));
     }
 
     public function testCannotTakeAnExpiredChallenge(): void
     {
-        $issued = PasskeyChallenge::create(PasskeyChallenge::PURPOSE_LOGIN, 'challenge', null);
+        $issued = PasskeyChallenge::create(PasskeyPurpose::Login, 'challenge', null);
         $this->expire($issued);
 
-        $this->assertNull(PasskeyChallenge::take($issued->token, PasskeyChallenge::PURPOSE_LOGIN, null));
+        $this->assertNull(PasskeyChallenge::take($issued->token, PasskeyPurpose::Login, null));
     }
 
     public function testDeleteExpiredKeepsValidChallenges(): void
     {
-        $expired = PasskeyChallenge::create(PasskeyChallenge::PURPOSE_LOGIN, 'challenge', null);
+        $expired = PasskeyChallenge::create(PasskeyPurpose::Login, 'challenge', null);
         $this->expire($expired);
-        $valid = PasskeyChallenge::create(PasskeyChallenge::PURPOSE_LOGIN, 'challenge', null);
+        $valid = PasskeyChallenge::create(PasskeyPurpose::Login, 'challenge', null);
 
         PasskeyChallenge::deleteExpired();
 
@@ -90,8 +91,8 @@ class PasskeyChallengeTest extends Unit
 
     public function testTokensAreUnique(): void
     {
-        $a = PasskeyChallenge::create(PasskeyChallenge::PURPOSE_LOGIN, 'challenge', null);
-        $b = PasskeyChallenge::create(PasskeyChallenge::PURPOSE_LOGIN, 'challenge', null);
+        $a = PasskeyChallenge::create(PasskeyPurpose::Login, 'challenge', null);
+        $b = PasskeyChallenge::create(PasskeyPurpose::Login, 'challenge', null);
 
         $this->assertNotSame($a->token, $b->token);
     }

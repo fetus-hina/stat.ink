@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160107_100431_fiend extends Migration
+final class m160107_100431_fiend extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -28,6 +31,7 @@ class m160107_100431_fiend extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

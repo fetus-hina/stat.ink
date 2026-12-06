@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\commands;
 
 use app\components\db\Connection;
@@ -26,7 +28,7 @@ use function strtr;
 use function substr;
 use function umask;
 
-class SecretController extends Controller
+final class SecretController extends Controller
 {
     public function actionCookie(): void
     {
@@ -37,7 +39,7 @@ class SecretController extends Controller
         $key = substr(strtr(base64_encode($binary), '+/=', '_-.'), 0, $length);
         file_put_contents(
             __DIR__ . '/../config/cookie-secret.php',
-            sprintf("<?php\nreturn '%s';\n", $key),
+            sprintf("<?php\n\ndeclare(strict_types=1);\n\nreturn '%s';\n", $key),
         );
         $this->stdout("Done.\n", Console::FG_GREEN);
     }
@@ -51,7 +53,7 @@ class SecretController extends Controller
         $key = substr(strtr(base64_encode($binary), '+/=', '_-.'), 0, $length);
         file_put_contents(
             __DIR__ . '/../config/authkey-secret.php',
-            sprintf("<?php\nreturn '%s';\n", $key),
+            sprintf("<?php\n\ndeclare(strict_types=1);\n\nreturn '%s';\n", $key),
         );
         $this->stdout("Done.\n", Console::FG_GREEN);
     }
@@ -94,7 +96,7 @@ class SecretController extends Controller
     public function actionDb(string $host = 'localhost', ?string $password = null): void
     {
         $this->stdout('Creating "config/db.php"... ', Console::FG_YELLOW);
-        if ($password == '') {
+        if (($password ?? '') === '') {
             $passwordBits = 128;
             $length = max(1, (int)ceil($passwordBits / 8));
             $binary = random_bytes($length); // PHP 7 native random_bytes() or compat-lib's one
@@ -109,7 +111,7 @@ class SecretController extends Controller
 
         /** @var array<string, bool|string|null> $options */
         $options = [
-            'class' => Connection::className(),
+            'class' => Connection::class,
             'dsn' => $this->makeDsn('pgsql', $dsnOptions),
             'username' => 'statink',
             'password' => $password,
@@ -118,7 +120,7 @@ class SecretController extends Controller
             'schemaCache' => 'schemaCache',
         ];
 
-        $file = "<?php\n";
+        $file = "<?php\n\ndeclare(strict_types=1);\n\n";
         $file .= "return [\n";
         foreach ($options as $k => $v) {
             if (is_bool($v)) {

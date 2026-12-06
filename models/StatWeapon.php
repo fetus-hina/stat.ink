@@ -5,32 +5,33 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "stat_weapon".
  *
- * @property integer $rule_id
- * @property integer $weapon_id
- * @property integer $players
- * @property integer $total_kill
- * @property integer $total_death
- * @property integer $win_count
- * @property integer|null $total_point
- * @property integer|null $point_available
+ * @property int $rule_id
+ * @property int $weapon_id
+ * @property int $players
+ * @property int $total_kill
+ * @property int $total_death
+ * @property int $win_count
+ * @property int|null $total_point
+ * @property int|null $point_available
  *
  * @property Rule $rule
  * @property Weapon $weapon
  */
-class StatWeapon extends ActiveRecord
+final class StatWeapon extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_weapon';
     }
@@ -38,7 +39,8 @@ class StatWeapon extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['rule_id', 'weapon_id', 'players', 'total_kill', 'total_death', 'win_count'], 'required'],
@@ -50,7 +52,8 @@ class StatWeapon extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'rule_id' => 'Rule ID',
@@ -64,18 +67,12 @@ class StatWeapon extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);
     }

@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\v1;
 
 use Override;
@@ -38,10 +40,11 @@ use function is_string;
 use function json_encode;
 use function sprintf;
 
+use const JSON_INVALID_UTF8_SUBSTITUTE;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
-class BattleAction extends BaseAction
+final class BattleAction extends BaseAction
 {
     /**
      * @return array<mixed>|null
@@ -68,7 +71,6 @@ class BattleAction extends BaseAction
      */
     private function runGet(): ?array
     {
-        // {{{
         $request = Yii::$app->getRequest();
         $model = ApiV1BattleListForm::validateData(
             [
@@ -134,10 +136,10 @@ class BattleAction extends BaseAction
             ]);
         }
 
-        if ($model->id != '') {
+        if (!TypeHelper::isBlank($model->id)) {
             $query->andWhere(['{{battle}}.[[id]]' => $model->id]);
         }
-        if ($model->screen_name != '') {
+        if (!TypeHelper::isBlank($model->screen_name)) {
             $query->andWhere(['{{user}}.[[screen_name]]' => $model->screen_name]);
         }
         if ($model->newer_than > 0) {
@@ -148,17 +150,16 @@ class BattleAction extends BaseAction
         }
 
         $list = $query->all();
-        if ($model->id != '') {
+        if (!TypeHelper::isBlank($model->id)) {
             return $list ? $this->runGetImpl(array_shift($list)) : null;
         }
 
         $resp = Yii::$app->getResponse();
         $resp->format = 'json';
         return array_map(
-            fn ($model) => $model->toJsonArray(),
+            static fn ($model): array => $model->toJsonArray(),
             $list,
         );
-        // }}}
     }
 
     /**
@@ -166,20 +167,19 @@ class BattleAction extends BaseAction
      */
     private function runPost(): array
     {
-        // {{{
         $request = Yii::$app->getRequest();
         $form = new PostBattleForm();
         $params = $request->getBodyParams();
-        $form->attributes = is_array($params) ? $params : [];
+        $form->load(is_array($params) ? $params : [], '');
         foreach (['image_judge', 'image_result', 'image_gear'] as $key) {
-            if ($form->$key == '') {
+            if (TypeHelper::isBlank($form->$key)) {
                 $form->$key = UploadedFile::getInstanceByName($key);
             }
         }
         if (!$form->validate()) {
             $this->logError(array_merge(
                 $form->getErrors(),
-                ['req' => @base64_encode($request->getRawBody())],
+                ['req' => base64_encode($request->getRawBody())],
             ));
             return $this->formatError($form->getErrors(), 400);
         }
@@ -210,10 +210,10 @@ class BattleAction extends BaseAction
                 $players[] = $player;
             }
             $agent = null;
-            if ($form->agent != '' || $form->agent_version != '') {
+            if (!TypeHelper::isBlank($form->agent) || !TypeHelper::isBlank($form->agent_version)) {
                 $agent = new Agent();
-                $agent->name = (string)$form->agent;
-                $agent->version = (string)$form->agent_version;
+                $agent->name = TypeHelper::stringOrNull($form->agent) ?? '';
+                $agent->version = TypeHelper::stringOrNull($form->agent_version) ?? '';
             }
             return $this->runGetImpl2(
                 $battle,
@@ -236,6 +236,7 @@ class BattleAction extends BaseAction
         try {
             $battle = $this->saveData($form);
             if (!$battle instanceof Battle) {
+                $transaction->rollBack();
                 return $battle;
             }
             $transaction->commit();
@@ -243,9 +244,11 @@ class BattleAction extends BaseAction
             $transaction->rollback();
             $this->logError([
                 'system' => [ $e->getMessage() ],
+                'stackTrace' => $e->getTraceAsString(),
             ]);
+            // The message can hold the SQL and the values of a database error; it is kept in the log only
             return $this->formatError([
-                'system' => [ $e->getMessage() ],
+                'system' => [ Yii::t('app-api', 'Could not save {0}', ['battle']) ],
             ], 500);
         }
         unset($userLock);
@@ -261,7 +264,6 @@ class BattleAction extends BaseAction
         $this->registerBackgroundJob($battle);
 
         return $this->runGetImpl($battle);
-        // }}}
     }
 
     /**
@@ -269,7 +271,6 @@ class BattleAction extends BaseAction
      */
     private function saveData(PostBattleForm $form): Battle|array
     {
-        // {{{
         if (!$user = $form->getUser()) {
             throw new ServerErrorHttpException();
         }
@@ -283,23 +284,23 @@ class BattleAction extends BaseAction
                 'system' => [ Yii::t('app-api', 'Please send meaningful data.') ],
             ], 400);
         }
-        if ($form->agent != '' || $form->agent_version != '') {
+        if (!TypeHelper::isBlank($form->agent) || !TypeHelper::isBlank($form->agent_version)) {
             $agent = Agent::findOne([
-                'name' => (string)$form->agent,
-                'version' => (string)$form->agent_version,
+                'name' => TypeHelper::stringOrNull($form->agent) ?? '',
+                'version' => TypeHelper::stringOrNull($form->agent_version) ?? '',
             ]);
             if (!$agent) {
                 $agent = new Agent();
-                $agent->name = (string)$form->agent;
-                $agent->version = (string)$form->agent_version;
+                $agent->name = TypeHelper::stringOrNull($form->agent) ?? '';
+                $agent->version = TypeHelper::stringOrNull($form->agent_version) ?? '';
                 if (!$agent->save()) {
                     $this->logError([
                         'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['agent']) ],
-                        'system_' => $battle->getErrors(),
+                        'system_' => $agent->getErrors(),
                     ]);
                     return $this->formatError([
                         'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['agent']) ],
-                        'system_' => $battle->getErrors(),
+                        'system_' => $agent->getErrors(),
                     ], 500);
                 }
             }
@@ -319,11 +320,11 @@ class BattleAction extends BaseAction
             if (!$events->save()) {
                 $this->logError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_events']) ],
-                    'system_' => $battle->getErrors(),
+                    'system_' => $events->getErrors(),
                 ]);
                 return $this->formatError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_events']) ],
-                    'system_' => $battle->getErrors(),
+                    'system_' => $events->getErrors(),
                 ], 500);
             }
         }
@@ -399,12 +400,12 @@ class BattleAction extends BaseAction
                 && $form->rank_in_team <= 4)
                     && ($form->result === 'win'
                     || $form->result === 'lose')
-                    && ($form->lobby != '')
+                    && (!TypeHelper::isBlank($form->lobby))
             ) {
                 $blackoutList = Blackout::getBlackoutTargetList(
                     $form->lobby,
-                    $user->blackout,
-                    ($form->result === 'win' ? 0 : 4) + $form->rank_in_team,
+                    $user->blackoutMode,
+                    ($form->result === 'win' ? 0 : 4) + (TypeHelper::intOrNull($form->rank_in_team) ?? 0),
                 );
             }
 
@@ -478,7 +479,6 @@ class BattleAction extends BaseAction
         }
 
         return $battle;
-        // }}}
     }
 
     /**
@@ -489,7 +489,7 @@ class BattleAction extends BaseAction
         $request = Yii::$app->getRequest();
         $form = new DeleteBattleForm();
         $params = $request->getBodyParams();
-        $form->attributes = is_array($params) ? $params : [];
+        $form->load(is_array($params) ? $params : [], '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors(), 400);
         }
@@ -526,7 +526,7 @@ class BattleAction extends BaseAction
         $request = Yii::$app->getRequest();
         $form = new PatchBattleForm();
         $params = $request->getBodyParams();
-        $form->attributes = is_array($params) ? $params : [];
+        $form->load(is_array($params) ? $params : [], '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors(), 400);
         }
@@ -574,17 +574,19 @@ class BattleAction extends BaseAction
     ): array {
         $ret = $battle->toJsonArray();
         $ret['death_reasons'] = array_map(
-            fn ($model): array => $model->toJsonArray(),
+            static fn ($model): array => $model->toJsonArray(),
             $deathReasons,
         );
         $ret['players'] = is_array($players) && $players
             ? array_map(
-                fn ($model): array => $model->toJsonArray(),
+                static fn ($model): array => $model->toJsonArray(),
                 $players,
             )
             : null;
-        $ret['agent']['name'] = $agent ? $agent->name : null;
-        $ret['agent']['version'] = $agent ? $agent->version : null;
+        $agentJson = is_array($ret['agent'] ?? null) ? $ret['agent'] : [];
+        $agentJson['name'] = $agent ? $agent->name : null;
+        $agentJson['version'] = $agent ? $agent->version : null;
+        $ret['agent'] = $agentJson;
 
         $resp = Yii::$app->getResponse();
         $resp->format = 'json';
@@ -626,11 +628,11 @@ class BattleAction extends BaseAction
     {
         $output = json_encode(
             ['error' => $errors],
-            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE,
+            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE,
         );
         $text = sprintf(
             'API/Battle Error: RemoteAddr=[%s], Data=%s',
-            $_SERVER['REMOTE_ADDR'],
+            Yii::$app->request->getUserIP(),
             $output,
         );
         if (isset($errors['system'])) {

@@ -9,13 +9,15 @@ declare(strict_types=1);
 
 use app\components\db\AutoKey;
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m200107_085417_weapon_main_power_up extends Migration
+final class m200107_085417_weapon_main_power_up extends Migration
 {
     use AutoKey;
 
+    #[Override]
     public function up()
     {
         $status = parent::up();
@@ -25,6 +27,7 @@ class m200107_085417_weapon_main_power_up extends Migration
         return $status;
     }
 
+    #[Override]
     public function safeUp()
     {
         $this->addColumns('weapon2', [
@@ -36,6 +39,7 @@ class m200107_085417_weapon_main_power_up extends Migration
         $this->alterColumn('weapon2', 'main_power_up_id', $this->integer()->notNull());
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('weapon2', [
@@ -74,7 +78,7 @@ class m200107_085417_weapon_main_power_up extends Migration
         if ($nullWeapons) {
             fwrite(STDERR, "BUG! main_power_up_id IS NULL. weapons:\n");
             foreach ($nullWeapons as $weapon) {
-                fwrite(STDERR, "  - {$weapon['key']}\n");
+                fwrite(STDERR, '  - ' . TypeHelper::string($weapon['key']) . "\n");
             }
 
             return false;
@@ -83,6 +87,9 @@ class m200107_085417_weapon_main_power_up extends Migration
         return true;
     }
 
+    /**
+     * @return array<string, list<string>>
+     */
     public function getUpdateTasks(): array
     {
         return [
@@ -162,8 +169,8 @@ class m200107_085417_weapon_main_power_up extends Migration
     // See m200107_074759_main_power_up
     private function getKeyFromName(string $name): string
     {
-        $name = preg_replace('/^Increases?\b/i', ' ', $name);
-        $name = preg_replace('/\bbrella\b/i', ' ', $name);
+        $name = preg_replace('/^Increases?\b/i', ' ', $name) ?? throw new RuntimeException(preg_last_error_msg());
+        $name = preg_replace('/\bbrella\b/i', ' ', $name) ?? throw new RuntimeException(preg_last_error_msg());
         return static::name2key($name);
     }
 }

@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\user;
 
 use Override;
@@ -20,7 +22,7 @@ use function sprintf;
 use function strnatcasecmp;
 use function uasort;
 
-class SlackAddAction extends BaseAction
+final class SlackAddAction extends BaseAction
 {
     #[Override]
     public function run(): ?string
@@ -52,11 +54,11 @@ class SlackAddAction extends BaseAction
         }
 
         $langs = [];
-        foreach (Language::find()->asArray()->all() as $row) {
-            $langs[$row['id']] = sprintf(
+        foreach (Language::find()->all() as $row) {
+            $langs[$row->id] = sprintf(
                 '%s / %s',
-                $row['name'],
-                $row['name_en'],
+                $row->name,
+                $row->name_en,
             );
         }
         uasort($langs, strnatcasecmp(...));

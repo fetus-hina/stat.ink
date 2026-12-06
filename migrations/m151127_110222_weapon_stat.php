@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151127_110222_weapon_stat extends Migration
+final class m151127_110222_weapon_stat extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('stat_weapon', [
@@ -32,6 +35,7 @@ class m151127_110222_weapon_stat extends Migration
         $this->addForeignKey('fk_stat_weapon_battle_count_1', 'stat_weapon_battle_count', 'rule_id', 'rule', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon_battle_count');

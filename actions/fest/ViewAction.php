@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\fest;
 
 use Override;
@@ -17,14 +19,15 @@ use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
 use function array_map;
+use function array_values;
 use function strtotime;
 
 use const SORT_ASC;
 
 /**
- * @property-read array<int, array{at: int|false, alpha: int, bravo: int}> $results
+ * @property-read list<array{at: int|false, alpha: int, bravo: int}> $results
  */
-class ViewAction extends BaseAction
+final class ViewAction extends BaseAction
 {
     public ?Splatfest $fest = null;
     public ?SplatfestTeam $alpha = null;
@@ -87,7 +90,7 @@ class ViewAction extends BaseAction
     }
 
     /**
-     * @return array<int, array{at: int|false, alpha: int, bravo: int}>
+     * @return list<array{at: int|false, alpha: int, bravo: int}>
      */
     public function getResults(): array
     {
@@ -95,13 +98,13 @@ class ViewAction extends BaseAction
             ->andWhere(['{{splatfest_battle_summary}}.[[fest_id]]' => $this->fest?->id])
             ->orderBy(['{{splatfest_battle_summary}}.[[timestamp]]' => SORT_ASC]);
 
-        return array_map(
-            fn ($a) => [
+        return array_values(array_map(
+            static fn (SplatfestBattleSummary $a): array => [
                 'at' => strtotime($a->timestamp),
                 'alpha' => $a->alpha_win + $a->bravo_lose,
                 'bravo' => $a->bravo_win + $a->alpha_lose,
             ],
             $query->all(),
-        );
+        ));
     }
 }

@@ -11,9 +11,13 @@ namespace app\models;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\DateTimeLocal;
+use app\components\helpers\TypeHelper;
+use app\enums\SalmonLobbyFilter3;
+use app\enums\SalmonResultFilter3;
 use app\models\salmon3FilterForm\DropdownListTrait;
 use app\models\salmon3FilterForm\PermalinkTrait;
 use app\models\salmon3FilterForm\QueryDecoratorTrait;
@@ -21,6 +25,8 @@ use yii\base\Model;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 
+use function array_column;
+use function array_map;
 use function array_merge;
 use function filter_var;
 use function hash_hmac;
@@ -39,24 +45,6 @@ final class Salmon3FilterForm extends Model
     use PermalinkTrait;
     use QueryDecoratorTrait;
 
-    public const LOBBY_ALL = '';
-    public const LOBBY_BIG_RUN = 'bigrun';
-    public const LOBBY_EGGSTRA_WORK = 'eggstra';
-    public const LOBBY_NORMAL = 'normal';
-    public const LOBBY_NOT_PRIVATE = '!private';
-    public const LOBBY_PRIVATE = 'private';
-
-    public const RESULT_CLEARED = 'cleared';
-    public const RESULT_CLEARED_KING_APPEAR = 'cleared-king-appear';
-    public const RESULT_CLEARED_KING_DEFEAT = 'cleared-king-defeat';
-    public const RESULT_CLEARED_KING_FAILED = 'cleared-king-failed';
-    public const RESULT_FAILED = 'failed';
-    public const RESULT_FAILED_W1 = 'failed-w1';
-    public const RESULT_FAILED_W2 = 'failed-w2';
-    public const RESULT_FAILED_W3 = 'failed-w3';
-    public const RESULT_FAILED_W4 = 'failed-w4';
-    public const RESULT_FAILED_W5 = 'failed-w5';
-
     public string|null $lobby = null;
     public string|null $map = null;
     public string|null $result = null;
@@ -64,10 +52,8 @@ final class Salmon3FilterForm extends Model
     public string|null $term_from = null;
     public string|null $term_to = null;
 
-    /**
-     * @inheritdoc
-     */
-    public function formName()
+    #[Override]
+    public function formName(): string
     {
         return 'f';
     }
@@ -75,25 +61,19 @@ final class Salmon3FilterForm extends Model
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['lobby', 'map', 'result', 'term', 'term_from', 'term_to'], 'string'],
 
             [['lobby'], 'in',
-                'range' => [
-                    // self::LOBBY_ALL,
-                    self::LOBBY_BIG_RUN,
-                    self::LOBBY_EGGSTRA_WORK,
-                    self::LOBBY_NORMAL,
-                    self::LOBBY_NOT_PRIVATE,
-                    self::LOBBY_PRIVATE,
-                ],
+                'range' => array_column(SalmonLobbyFilter3::cases(), 'value'),
             ],
             [['map'], 'in',
                 'range' => Yii::$app->cache->getOrSet(
                     hash_hmac('sha256', 'map', __FILE__),
-                    fn (): array => array_merge(
+                    static fn (): array => array_merge(
                         self::getKeyList(SalmonMap3::class),
                         self::getBigRunKeys(),
                     ),
@@ -101,33 +81,22 @@ final class Salmon3FilterForm extends Model
                 ),
             ],
             [['result'], 'in',
-                'range' => [
-                    self::RESULT_CLEARED,
-                    self::RESULT_CLEARED_KING_APPEAR,
-                    self::RESULT_CLEARED_KING_DEFEAT,
-                    self::RESULT_CLEARED_KING_FAILED,
-                    self::RESULT_FAILED,
-                    self::RESULT_FAILED_W1,
-                    self::RESULT_FAILED_W2,
-                    self::RESULT_FAILED_W3,
-                    self::RESULT_FAILED_W4,
-                    self::RESULT_FAILED_W5,
-                ],
+                'range' => array_column(SalmonResultFilter3::cases(), 'value'),
             ],
             [['term'], 'in',
                 'range' => self::getKeyListFromDropdown(...$this->getTermDropdown()),
             ],
             [['term_from', 'term_to'], 'filter', 'filter' => DateTimeLocal::toFormValue(...)],
             [['term_from', 'term_to'], 'required',
-                'when' => fn (self $model): bool => $model->term === 'term',
+                'when' => static fn (self $model): bool => $model->term === 'term',
             ],
             [['term_from', 'term_to'], 'datetime',
                 'format' => 'php:Y-m-d H:i:s',
-                'when' => fn (self $model, string $attribute): bool => substr((string)$model->$attribute, 0, 1) !== '@',
+                'when' => static fn (self $model, string $attribute): bool => substr(TypeHelper::stringOrEmpty($model->$attribute), 0, 1) !== '@',
             ],
             [['term_from', 'term_to'], 'match',
                 'pattern' => '/^@\d+$/',
-                'when' => fn (self $model, string $attribute): bool => substr((string)$model->$attribute, 0, 1) === '@',
+                'when' => static fn (self $model, string $attribute): bool => substr(TypeHelper::stringOrEmpty($model->$attribute), 0, 1) === '@',
             ],
         ];
     }
@@ -135,7 +104,8 @@ final class Salmon3FilterForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'lobby' => Yii::t('app', 'Lobby'),
@@ -186,9 +156,9 @@ final class Salmon3FilterForm extends Model
     {
         return Yii::$app->cache->getOrSet(
             hash_hmac('sha256', $modelClass, __METHOD__),
-            fn (): array => ArrayHelper::getColumn(
+            static fn (): array => array_map(
+                static fn (ActiveRecord $model): string => TypeHelper::string($model->getAttribute('key')),
                 $modelClass::find()->orderBy(['key' => SORT_ASC])->all(),
-                'key',
             ),
             600,
         );

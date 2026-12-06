@@ -8,11 +8,13 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m190616_194247_bomb_pitcher extends Migration
+final class m190616_194247_bomb_pitcher extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->alterColumn(
@@ -23,7 +25,7 @@ class m190616_194247_bomb_pitcher extends Migration
 
         $newData = $this->getNewData();
         $this->batchInsert('special2', ['key', 'name'], array_map(
-            fn (string $key, array $values): array => [$key, $values['name']],
+            static fn (string $key, array $values): array => [$key, $values['name']],
             array_keys($newData),
             array_values($newData),
         ));
@@ -42,6 +44,7 @@ class m190616_194247_bomb_pitcher extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $ids = $this->getSpecialIDs();
@@ -62,9 +65,11 @@ class m190616_194247_bomb_pitcher extends Migration
         );
     }
 
+    /**
+     * @return array<string, array{name: string, weapons: list<string>}>
+     */
     public function getNewData(): array
     {
-        // {{{
         return [
             'curlingbomb_pitcher' => [
                 'name' => 'Curling-Bomb Launcher',
@@ -108,9 +113,11 @@ class m190616_194247_bomb_pitcher extends Migration
                 ],
             ],
         ];
-        // }}}
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getSpecialIDs(): array
     {
         // safeDown の実装でこの値の一覧に該当するものを全て pitcher に戻すので
@@ -118,32 +125,35 @@ class m190616_194247_bomb_pitcher extends Migration
 
         $keys = array_merge(array_keys($this->getNewData()), ['pitcher']);
         return ArrayHelper::map(
-            (new Query())->select('*')->from('special2')->andWhere(['key' => $keys])->all(),
-            'key',
-            'id',
+            (new Query())->select('*')->from('special2')->andWhere(['key' => $keys])->all($this->db),
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 
+    /**
+     * @param list<string> $weaponKeys
+     */
     protected function checkCurrentSpecial(array $weaponKeys, int $requiredId): bool
     {
         $current = ArrayHelper::map(
-            (new Query())->select('*')->from('weapon2')->andWhere(['key' => $weaponKeys])->all(),
-            'key',
-            'special_id',
+            (new Query())->select('*')->from('weapon2')->andWhere(['key' => $weaponKeys])->all($this->db),
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): ?int => TypeHelper::intOrNull($row['special_id']),
         );
         $results = true;
         foreach ($weaponKeys as $key) {
-            if (!isset($current[$key])) {
+            if (!array_key_exists($key, $current)) {
                 vfprintf(STDERR, "%s: weapon does not exists: %s\n", [
                     __METHOD__,
                     $key,
                 ]);
                 $results = false;
-            } elseif ($current[$key] != $requiredId) {
-                vfprintf(STDERR, "%s: required special = %d, current special = %d\n", [
+            } elseif ($current[$key] !== $requiredId) {
+                vfprintf(STDERR, "%s: required special = %d, current special = %s\n", [
                     __METHOD__,
                     $requiredId,
-                    $current[$key],
+                    $current[$key] ?? 'NULL',
                 ]);
                 $results = false;
             }

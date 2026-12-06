@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\models\api\v2\salmon;
 
+use Override;
+use app\components\helpers\TypeHelper;
 use app\models\Salmon2;
 use app\models\SalmonMap2;
 use app\models\User;
@@ -20,43 +22,43 @@ use yii\helpers\Json;
 use const SORT_ASC;
 use const SORT_DESC;
 
-class IndexFilterForm extends Model
+final class IndexFilterForm extends Model
 {
     /**
      * @var string|array<mixed>|null
      */
-    public $screen_name;
+    public mixed $screen_name = null;
     /**
      * @var string|array<mixed>|null
      */
-    public $only;
+    public mixed $only = null;
     /**
      * @var string|array<mixed>|null
      */
-    public $stage;
+    public mixed $stage = null;
     /**
      * @var string|array<mixed>|null
      */
-    public $newer_than;
+    public mixed $newer_than = null;
     /**
      * @var string|array<mixed>|null
      */
-    public $older_than;
+    public mixed $older_than = null;
     /**
      * @var string|array<mixed>|null
      */
-    public $order;
+    public mixed $order = null;
     /**
      * @var string|array<mixed>|null
      */
-    public $count;
+    public mixed $count = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
-        // {{{
         return [
             [['screen_name'], 'required',
-                'when' => fn (self $model): bool => ($model->only === 'splatnet_number') ||
+                'when' => static fn (self $model): bool => ($model->only === 'splatnet_number') ||
                         ($model->order === 'splatnet_asc') ||
                         ($model->order === 'splatnet_desc'),
             ],
@@ -89,15 +91,14 @@ class IndexFilterForm extends Model
             [['count'], 'integer',
                 'min' => 1,
                 'max' => 50,
-                'when' => fn (self $model): bool => $model->only !== 'splatnet_number',
+                'when' => static fn (self $model): bool => $model->only !== 'splatnet_number',
             ],
             [['count'], 'integer',
                 'min' => 1,
                 'max' => 1000,
-                'when' => fn (self $model): bool => $model->only === 'splatnet_number',
+                'when' => static fn (self $model): bool => $model->only === 'splatnet_number',
             ],
         ];
-        // }}}
     }
 
     public function find(): ?ActiveQuery
@@ -135,10 +136,10 @@ class IndexFilterForm extends Model
         return $query;
     }
 
-    // decorateQueryByBlabla {{{
+    // decorateQueryByBlabla
     protected function decorateQueryByUser(ActiveQuery $query): void
     {
-        if ($this->screen_name == '') {
+        if (TypeHelper::isBlank($this->screen_name)) {
             return;
         }
 
@@ -152,24 +153,21 @@ class IndexFilterForm extends Model
 
     protected function decorateQueryByOnly(ActiveQuery $query): void
     {
-        if ($this->only == '') {
+        if (TypeHelper::isBlank($this->only)) {
             return;
         }
 
-        switch ($this->only) {
-            case 'splatnet_number':
-                $query->andWhere(['not', ['splatnet_number' => null]]);
-                $query->orderBy(['splatnet_number' => SORT_DESC]);
-                break;
-
-            default:
-                throw new NotSupportedException('BUG: unknown "only" value: ' . Json::encode($this->only));
+        if ($this->only !== 'splatnet_number') {
+            throw new NotSupportedException('BUG: unknown "only" value: ' . Json::encode($this->only));
         }
+
+        $query->andWhere(['not', ['splatnet_number' => null]]);
+        $query->orderBy(['splatnet_number' => SORT_DESC]);
     }
 
     protected function decorateQueryByStage(ActiveQuery $query): void
     {
-        if ($this->stage == '') {
+        if (TypeHelper::isBlank($this->stage)) {
             return;
         }
 
@@ -197,14 +195,14 @@ class IndexFilterForm extends Model
             case 'asc':
             case 'desc':
                 $query->orderBy([
-                    'id' => $this->order == 'desc' ? SORT_DESC : SORT_ASC,
+                    'id' => $this->order === 'desc' ? SORT_DESC : SORT_ASC,
                 ]);
                 break;
 
             case 'splatnet_asc':
             case 'splatnet_desc':
                 $query->orderBy([
-                    'splatnet_number' => $this->order == 'splatnet_desc' ? SORT_DESC : SORT_ASC,
+                    'splatnet_number' => $this->order === 'splatnet_desc' ? SORT_DESC : SORT_ASC,
                 ]);
                 break;
 
@@ -218,6 +216,4 @@ class IndexFilterForm extends Model
         $count = (int)$this->count > 0 ? (int)$this->count : 50;
         $query->limit($count);
     }
-
-    // }}}
 }

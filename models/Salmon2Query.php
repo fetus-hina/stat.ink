@@ -5,9 +5,12 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 
 use function array_merge;
@@ -17,17 +20,20 @@ use function sprintf;
 /**
  * @extends ActiveQuery<Salmon2>
  */
-class Salmon2Query extends ActiveQuery
+final class Salmon2Query extends ActiveQuery
 {
-    private mixed $summaryCache = null;
+    /**
+     * @var array<mixed>|null
+     */
+    private ?array $summaryCache = null;
 
     /**
-     * @return array<string, mixed>
+     * @return array<mixed> the aggregate row
      */
     public function summary(): array
     {
-        if (!$this->summaryCache) {
-            $stats = fn (
+        if ($this->summaryCache === null) {
+            $stats = static fn (
                 string $suffix, // 'golden' => 'avg_golden'
                 string $attribute, // '{{salmon_player2}}.[[golden_egg_delivered]]
             ): array => [
@@ -63,7 +69,7 @@ class Salmon2Query extends ActiveQuery
                     $stats('rescue', '{{salmon_player2}}.[[rescue]]'),
                     $stats('death', '{{salmon_player2}}.[[death]]'),
                 ));
-            $this->summaryCache = $query->asArray()->one();
+            $this->summaryCache = TypeHelper::array($query->asArray()->one());
         }
 
         return $this->summaryCache;
@@ -90,7 +96,10 @@ class Salmon2Query extends ActiveQuery
                 'Power Eggs: {avgPowerEggs} / Deaths: {avgDeaths} / Rescues: {avgRescues}',
                 [
                     'jobCount' => $f->asInteger($summary['count']),
-                    'clearPct' => $f->asPercent($summary['w3_cleared'] / $summary['has_result'], 1),
+                    'clearPct' => $f->asPercent(
+                        TypeHelper::int($summary['w3_cleared']) / TypeHelper::int($summary['has_result']),
+                        1,
+                    ),
                     'avgGoldenEggs' => $f->asDecimal($summary['avg_golden'], 2),
                     'avgPowerEggs' => $f->asDecimal($summary['avg_power'], 2),
                     'avgDeaths' => $f->asDecimal($summary['avg_death'], 2),

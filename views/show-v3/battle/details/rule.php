@@ -13,7 +13,7 @@ use app\models\Lobby3;
 use app\models\Rule3;
 use yii\helpers\Html;
 
-$render = function (Lobby3|Rule3|null $model, string $catalog): string {
+$render = static function (Lobby3|Rule3|null $model, string $catalog): string {
   if (!$model) {
     return Html::encode('?');
   }
@@ -32,7 +32,7 @@ $render = function (Lobby3|Rule3|null $model, string $catalog): string {
 return [
   'label' => Yii::t('app', 'Mode'),
   'format' => 'raw',
-  'value' => function (Battle3 $model) use ($render): ?string {
+  'value' => static function (Battle3 $model) use ($render): ?string {
     $rule = $model->rule;
     $lobby = $model->lobby;
     if (!$rule && !$lobby) {

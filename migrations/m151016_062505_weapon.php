@@ -5,25 +5,29 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\DeathReasonType;
 use app\models\Special;
 use app\models\Subweapon;
 use app\models\WeaponType;
 use yii\db\Migration;
 
-class m151016_062505_weapon extends Migration
+final class m151016_062505_weapon extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('weapon', [
-            'type_id' => WeaponType::findOne(['key' => 'shooter'])->id,
+            'type_id' => TypeHelper::instanceOf(WeaponType::findOne(['key' => 'shooter']), WeaponType::class)->id,
             'key' => 'rapid_elite',
             'name' => 'Rapid Blaster Pro',
-            'subweapon_id' => Subweapon::findOne(['key' => 'chasebomb'])->id,
-            'special_id' => Special::findOne(['key' => 'supershot'])->id,
+            'subweapon_id' => TypeHelper::instanceOf(Subweapon::findOne(['key' => 'chasebomb']), Subweapon::class)->id,
+            'special_id' => TypeHelper::instanceOf(Special::findOne(['key' => 'supershot']), Special::class)->id,
         ]);
 
-        $mainWeapon = DeathReasonType::findOne(['key' => 'main'])->id;
+        $mainWeapon = TypeHelper::instanceOf(DeathReasonType::findOne(['key' => 'main']), DeathReasonType::class)->id;
         $this->insert('death_reason', [
             'type_id' => $mainWeapon,
             'key' => 'rapid_elite',
@@ -31,6 +35,7 @@ class m151016_062505_weapon extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason', ['key' => 'rapid_elite']);

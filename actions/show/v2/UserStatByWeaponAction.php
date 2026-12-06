@@ -11,22 +11,21 @@ namespace app\actions\show\v2;
 
 use Override;
 use Yii;
+use app\actions\show\v2\userStatByWeapon\WeaponRow;
+use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\Battle2FilterForm;
 use app\models\User;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction;
 
-use function array_map;
 use function array_merge;
-use function array_values;
 use function implode;
 use function sprintf;
-use function substr;
 
 use const SORT_DESC;
 
-class UserStatByWeaponAction extends ViewAction
+final class UserStatByWeaponAction extends ViewAction
 {
     #[Override]
     public function run(): string
@@ -52,11 +51,10 @@ class UserStatByWeaponAction extends ViewAction
     }
 
     /**
-     * @return list<array<string, mixed>>
+     * @return list<WeaponRow>
      */
     public function getList(User $user, Battle2FilterForm $filter): array
     {
-        // {{{
         $kill = sprintf('(CASE %s END)', implode(' ', [
             'WHEN {{battle2}}.[[kill]] IS NULL THEN NULL',
             'WHEN {{battle2}}.[[death]] IS NULL THEN NULL',
@@ -69,7 +67,9 @@ class UserStatByWeaponAction extends ViewAction
             'ELSE {{battle2}}.[[death]]',
         ]));
 
-        $mkColumns = fn (string $name, string $param): array => [
+        $mkColumns = static fn (string $name, string $param): array => [
+            "n_{$name}" => "COUNT({$param})",
+            "sum_{$name}" => "SUM({$param})",
             "min_{$name}" => "MIN({$param})",
             "p5_{$name}" => "PERCENTILE_CONT(0.05) WITHIN GROUP (ORDER BY {$param})",
             "q1_{$name}" => "PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY {$param})",
@@ -79,10 +79,9 @@ class UserStatByWeaponAction extends ViewAction
             "max_{$name}" => "MAX({$param})",
             "avg_{$name}" => "AVG({$param})",
             "sd_{$name}" => "STDDEV_POP({$param})",
-            "mod_{$name}" => "mode() WITHIN GROUP (ORDER BY {$param})",
         ];
 
-        $query = Battle2::find() // {{{
+        $query = Battle2::find()
             ->innerJoinWith([
                 'weapon',
                 'weapon.subweapon',
@@ -119,47 +118,16 @@ class UserStatByWeaponAction extends ViewAction
                 $mkColumns('ka', '{{battle2}}.[[kill_or_assist]]'),
                 $mkColumns('sp', '{{battle2}}.[[special]]'),
             ));
-        // }}}
 
         if (!$filter->hasErrors()) {
             $query->applyFilter($filter);
         }
 
-        return array_values(array_map(
-            function (array $row): array {
-                foreach ($row as $key => $value) {
-                    if ($value === null) {
-                        continue;
-                    }
-                    if ($key === 'weapon_id' || $key === 'battles') {
-                        $row[$key] = (int)$value;
-                    } elseif ($key === 'win_rate') {
-                        $row[$key] = (float)$value;
-                    } elseif ($key === 'weapon_name') {
-                        $row[$key] = Yii::t('app-weapon2', $row['weapon_name']);
-                    } elseif ($key === 'subweapon_name') {
-                        $row[$key] = Yii::t('app-subweapon2', $row['subweapon_name']);
-                    } elseif ($key === 'special_name') {
-                        $row[$key] = Yii::t('app-special2', $row['special_name']);
-                    } else {
-                        switch (substr($key, 0, 4)) {
-                            case 'min_':
-                            case 'max_':
-                                $row[$key] = (int)$value;
-                                break;
+        $list = [];
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $list[] = WeaponRow::fromRow(TypeHelper::array($row));
+        }
 
-                            case 'avg_':
-                            case 'med_':
-                            case 'mod_':
-                                $row[$key] = (float)$value;
-                                break;
-                        }
-                    }
-                }
-                return $row;
-            },
-            $query->createCommand()->queryAll(),
-        ));
-        // }}}
+        return $list;
     }
 }

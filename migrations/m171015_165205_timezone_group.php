@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m171015_165205_timezone_group extends Migration
+final class m171015_165205_timezone_group extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('timezone_group', [
@@ -27,6 +30,7 @@ class m171015_165205_timezone_group extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('timezone_group');

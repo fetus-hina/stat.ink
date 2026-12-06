@@ -10,31 +10,31 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "salmon3_played_with".
  *
- * @property integer $user_id
+ * @property int $user_id
  * @property string $name
  * @property string $number
  * @property string $ref_id
- * @property integer $count
- * @property integer $disconnect
+ * @property int $count
+ * @property int $disconnect
  *
  * @property User $user
  */
-class Salmon3PlayedWith extends ActiveRecord
+final class Salmon3PlayedWith extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon3_played_with';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'name', 'number', 'ref_id', 'count', 'disconnect'], 'required'],
@@ -49,7 +49,7 @@ class Salmon3PlayedWith extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

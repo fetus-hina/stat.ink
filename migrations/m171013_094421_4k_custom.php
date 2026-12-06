@@ -5,13 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m171013_094421_4k_custom extends Migration
+final class m171013_094421_4k_custom extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -36,6 +39,7 @@ class m171013_094421_4k_custom extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('liter4k_custom');

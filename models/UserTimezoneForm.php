@@ -19,15 +19,15 @@ final class UserTimezoneForm extends Model
     /**
      * @var string|null
      */
-    public $timezone;
+    public mixed $timezone = null;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['timezone'], 'required'],
             [['timezone'], 'exist',
-                'targetClass' => Timezone::className(),
+                'targetClass' => Timezone::class,
                 'targetAttribute' => 'identifier',
             ],
         ];

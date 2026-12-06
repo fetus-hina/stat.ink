@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160910_083818_stat_weapon_use_count extends Migration
+final class m160910_083818_stat_weapon_use_count extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('CREATE TABLE {{stat_weapon_use_count}} (' . implode(', ', [
@@ -21,6 +24,7 @@ class m160910_083818_stat_weapon_use_count extends Migration
         ]) . ')');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon_use_count');

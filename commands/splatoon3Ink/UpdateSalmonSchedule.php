@@ -12,6 +12,7 @@ namespace app\commands\splatoon3Ink;
 use DateTime;
 use LogicException;
 use Yii;
+use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\SalmonKing3;
 use app\models\SalmonRandom3;
 use app\models\SalmonSchedule3;
@@ -30,12 +31,15 @@ use function vfprintf;
 use const SORT_ASC;
 use const STDERR;
 
+/**
+ * @phpstan-import-type Schedules from ScheduleParser
+ */
 trait UpdateSalmonSchedule
 {
-    private const RANDOM_MAP = 'random';
+    private const string RANDOM_MAP = 'random';
 
     /**
-     * @param array<string, mixed> $schedules
+     * @param Schedules $schedules
      */
     protected function updateSalmonSchedule(array $schedules): int
     {
@@ -214,7 +218,7 @@ trait UpdateSalmonSchedule
         // 新シーズン切り替えで新ブキが追加された場合に null が入るので、
         // これを無視しないと、無限に再設定を繰り返してしまう
         $weapons = array_values(
-            array_filter($weapons, fn ($v) => $v !== null),
+            array_filter($weapons, static fn ($v): bool => $v !== null),
         );
 
         if (count($dbWeapons) !== count($weapons)) {

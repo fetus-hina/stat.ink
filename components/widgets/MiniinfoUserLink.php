@@ -11,6 +11,7 @@ namespace app\components\widgets;
 
 use Override;
 use app\assets\AppLinkAsset;
+use app\components\helpers\TypeHelper;
 use app\models\User;
 use statink\yii2\twitter\webintents\TwitterWebIntentsAsset;
 use yii\base\Widget;
@@ -21,7 +22,7 @@ use function implode;
 use function sprintf;
 use function trim;
 
-class MiniinfoUserLink extends Widget
+final class MiniinfoUserLink extends Widget
 {
     public User $user;
 
@@ -33,6 +34,7 @@ class MiniinfoUserLink extends Widget
         AppLinkAsset::register($this->view);
     }
 
+    #[Override]
     public function run(): string
     {
         $id = $this->id;
@@ -50,7 +52,7 @@ class MiniinfoUserLink extends Widget
 
     private function renderTwitter(): ?string
     {
-        if ($this->user->twitter == '') {
+        if (TypeHelper::isBlank($this->user->twitter)) {
             return null;
         }
 

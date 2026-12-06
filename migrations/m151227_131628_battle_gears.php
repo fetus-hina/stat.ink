@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151227_131628_battle_gears extends Migration
+final class m151227_131628_battle_gears extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [
@@ -21,6 +24,7 @@ class m151227_131628_battle_gears extends Migration
         $this->addForeignKey('fk_battle_15', 'battle', 'shoes_id', 'gear_configuration', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [

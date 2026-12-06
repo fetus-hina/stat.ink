@@ -5,14 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\validators;
 
+use Override;
 use Yii;
 use app\models\Special3;
 use app\models\Special3Alias;
 use yii\helpers\ArrayHelper;
 use yii\validators\Validator;
-use Override;
 
 use function array_shift;
 use function filter_var;
@@ -27,9 +29,6 @@ use const FILTER_VALIDATE_INT;
 
 final class SalmonSpecialUse3Validator extends Validator
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function init(): void
     {
@@ -61,7 +60,7 @@ final class SalmonSpecialUse3Validator extends Validator
      * @return array{string, array<string, mixed>}|null
      */
     #[Override]
-    protected function validateValue($value)
+    protected function validateValue($value): ?array
     {
         $errors = $this->validateValueImpl($value);
         if (!$errors) {
@@ -72,10 +71,9 @@ final class SalmonSpecialUse3Validator extends Validator
     }
 
     /**
-     * @param mixed $value
      * @return string[]
      */
-    private function validateValueImpl($value): array
+    private function validateValueImpl(mixed $value): array
     {
         if (
             $value === null ||

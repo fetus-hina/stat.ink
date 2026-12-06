@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets\s3PixelIcons;
 
+use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\TypeHelper;
@@ -37,19 +38,13 @@ abstract class AssetBundle extends BaseAssetBundle
 
     private bool $isDummyFilesProcessed = false;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
-    public function init()
+    #[Override]
+    public function init(): void
     {
         parent::init();
 
         if (!isset($this->publishOptions['afterCopy'])) {
-            $this->publishOptions['afterCopy'] = fn (string $from, string $to) => $this->onAfterCopy(
-                $from,
-                $to,
-            );
+            $this->publishOptions['afterCopy'] = $this->onAfterCopy(...);
         }
     }
 
@@ -117,6 +112,7 @@ abstract class AssetBundle extends BaseAssetBundle
         Yii::beginProfile("symlink({$from}, {$to})", __METHOD__);
         try {
             $cwd = TypeHelper::string(getcwd());
+            // phpcs:ignore Generic.PHP.NoSilencedErrors -- a directory that cannot be entered warns; the result tells it
             if (!@chdir($directory)) {
                 throw new ServerErrorHttpException(
                     "Could not chdir to {$directory}",
@@ -139,6 +135,7 @@ abstract class AssetBundle extends BaseAssetBundle
                     throw $e;
                 }
             } finally {
+                // phpcs:ignore Generic.PHP.NoSilencedErrors -- the previous directory may be gone; nothing can be done
                 @chdir($cwd);
             }
         } finally {

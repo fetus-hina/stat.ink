@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Override;
@@ -12,24 +14,31 @@ use ParagonIE\ConstantTime\Base32;
 use RangeException;
 use yii\base\Model;
 
+use function is_string;
 use function mb_check_encoding;
 
 final class EntireCombinedAgentForm extends Model
 {
     /** @var string|array<mixed>|null */
-    public $b32name;
+    public mixed $b32name = null;
 
     private ?AgentGroup $agentGroup = null;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             ['b32name', 'required'],
             ['b32name', 'match', 'pattern' => '/^[a-zA-Z2-7]+$/'],
-            ['b32name', function ($attr, $conf) {
+            ['b32name', function (string $attr): void {
+                // The match rule above has passed, as the rule is skipped on its error
+                $value = $this->$attr;
+                if (!is_string($value)) {
+                    return;
+                }
+
                 try {
-                    $decoded = Base32::decode($this->$attr);
+                    $decoded = Base32::decode($value);
                 } catch (RangeException $e) {
                     $decoded = '';
                 }

@@ -5,10 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\helpers;
 
 use Override;
-use RuntimeException;
 use Yii;
 use yii\base\Component;
 use yii\base\InvalidConfigException;
@@ -22,6 +23,9 @@ final class CriticalSection extends Component
     public int $timeout = 0;
     public Mutex $mutex;
 
+    /**
+     * @return Resource<string>
+     */
     public static function lock(
         string $name,
         int $timeout = 0,
@@ -49,6 +53,9 @@ final class CriticalSection extends Component
         }
     }
 
+    /**
+     * @return Resource<string>
+     */
     public function enter(): Resource
     {
         if (!$this->name) {
@@ -59,7 +66,7 @@ final class CriticalSection extends Component
             throw new InvalidConfigException('$mutex->timeout is now negative value.');
         }
 
-        Yii::trace(__METHOD__ . '(): Entering a critical section that named ' . $this->name);
+        Yii::debug(__METHOD__ . '(): Entering a critical section that named ' . $this->name);
         Yii::beginProfile(__METHOD__ . ', acquire');
         $status = $this->mutex->acquire($this->name, $this->timeout);
         Yii::endProfile(__METHOD__ . ', acquire');
@@ -71,13 +78,13 @@ final class CriticalSection extends Component
                 ]),
             );
 
-            throw new RuntimeException('Resource is busy.');
+            throw new CriticalSectionBusyException('Resource is busy.');
         }
 
-        Yii::trace(__METHOD__ . '(): Entered to a critical section that named ' . $this->name);
-        return new Resource($this->name, function ($name) {
+        Yii::debug(__METHOD__ . '(): Entered to a critical section that named ' . $this->name);
+        return new Resource($this->name, function ($name): void {
             $this->mutex->release($name);
-            Yii::trace(__METHOD__ . '(): Leave from a critical section that named ' . $name);
+            Yii::debug(__METHOD__ . '(): Leave from a critical section that named ' . $name);
         });
     }
 }

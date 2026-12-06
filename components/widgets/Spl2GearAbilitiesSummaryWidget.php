@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\GearAbilityNumberSwitcherAsset;
 use app\assets\Spl2WeaponAsset;
@@ -25,7 +26,7 @@ use function implode;
 use function sprintf;
 use function vsprintf;
 
-class Spl2GearAbilitiesSummaryWidget extends Widget
+final class Spl2GearAbilitiesSummaryWidget extends Widget
 {
     private static int $serial = 0;
     /**
@@ -33,7 +34,8 @@ class Spl2GearAbilitiesSummaryWidget extends Widget
      */
     public ?array $summary = null;
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         $table = $this->renderTable();
         if (!$table) {
@@ -54,7 +56,7 @@ class Spl2GearAbilitiesSummaryWidget extends Widget
             'div',
             GridView::widget([
                 'dataProvider' => Yii::createObject([
-                    '__class' => ArrayDataProvider::class,
+                    'class' => ArrayDataProvider::class,
                     'allModels' => $this->summary,
                     'pagination' => false,
                     'sort' => false,
@@ -184,7 +186,7 @@ class Spl2GearAbilitiesSummaryWidget extends Widget
                         ]),
                         'encodeLabel' => false,
                         'format' => 'raw',
-                        'contentOptions' => function (Ability2Info $model): array {
+                        'contentOptions' => static function (Ability2Info $model): array {
                             if ($model->ability?->primary_only) {
                                 return ['class' => 'text-center'];
                             }
@@ -237,7 +239,7 @@ class Spl2GearAbilitiesSummaryWidget extends Widget
                     [
                         'label' => Yii::t('app', 'Effects'),
                         'format' => 'ntext',
-                        'value' => fn (
+                        'value' => static fn (
                             Ability2Info $model,
                             $key,
                             $index,

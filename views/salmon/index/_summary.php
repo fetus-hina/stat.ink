@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\components\widgets\BattleSummaryItemWidget;
 use yii\helpers\Html;
@@ -22,12 +23,13 @@ $fmt = Yii::createObject([
     'nullDisplay' => 'N/A',
 ]);
 
-$cleared = function (?int $clearCount) use ($summary): ?float {
-    if ($summary['has_result'] < 1) {
+$cleared = static function (mixed $clearCount) use ($summary): ?float {
+    $hasResult = TypeHelper::intOrNull($summary['has_result']) ?? 0;
+    if ($hasResult < 1) {
         return null;
     }
 
-    return $clearCount / $summary['has_result'];
+    return (TypeHelper::intOrNull($clearCount) ?? 0) / $hasResult;
 };
 ?>
 <div class="row battles-summary mb-3">

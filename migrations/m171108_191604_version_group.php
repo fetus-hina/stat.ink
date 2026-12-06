@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m171108_191604_version_group extends Migration
+final class m171108_191604_version_group extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('splatoon_version_group2', [
@@ -25,6 +28,7 @@ class m171108_191604_version_group extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('splatoon_version_group2');

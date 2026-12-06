@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Salmon3UserStatsSpecial;
 use app\models\Special3;
@@ -57,7 +56,7 @@ $fmt = Yii::$app->formatter;
           <?= Icon::s3Special($special) . "\n" ?>
           <?= Html::encode(Yii::t('app-special3', $special->name)) . "\n" ?>
         </th>
-        <td class="text-center"><?= $fmt->asInteger($model->jobs) ?></th>
+        <td class="text-center"><?= $fmt->asInteger($model->jobs) ?></td>
         <td class="text-center"><?= $fmt->asPercent($model->jobs_cleared / $model->jobs, 1) ?></td>
         <td class="text-center"><?= $fmt->asDecimal($model->waves_cleared_avg, 2) ?></td>
         <td class="text-center"><?= $fmt->asDecimal($model->golden_egg_avg, 2) ?></td>

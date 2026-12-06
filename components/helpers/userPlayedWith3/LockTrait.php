@@ -20,6 +20,9 @@ use function sprintf;
 
 trait LockTrait
 {
+    /**
+     * @return Resource<string>|null
+     */
     private static function tryLock(string $tableName, User $user): ?Resource
     {
         try {

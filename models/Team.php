@@ -5,27 +5,28 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "team".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  * @property string $leader
  *
  * @property SplatfestTeam[] $splatfestTeams
  * @property Splatfest[] $fests
  */
-class Team extends ActiveRecord
+final class Team extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'team';
     }
@@ -33,7 +34,8 @@ class Team extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['id', 'name', 'leader'], 'required'],
@@ -45,7 +47,8 @@ class Team extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -54,18 +57,12 @@ class Team extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSplatfestTeams()
+    public function getSplatfestTeams(): ActiveQuery
     {
         return $this->hasMany(SplatfestTeam::class, ['team_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getFests()
+    public function getFests(): ActiveQuery
     {
         return $this->hasMany(Splatfest::class, ['id' => 'fest_id'])
             ->viaTable('splatfest_team', ['team_id' => 'id']);

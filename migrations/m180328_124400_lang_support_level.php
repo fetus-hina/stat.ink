@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m180328_124400_lang_support_level extends Migration
+final class m180328_124400_lang_support_level extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('{{support_level}}', [
@@ -33,6 +36,7 @@ class m180328_124400_lang_support_level extends Migration
         $this->execute('ALTER TABLE {{language}} ALTER COLUMN [[support_level_id]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{language}} DROP COLUMN [[support_level_id]]');

@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\festpower2\PowerDiffRow;
 use app\assets\EntireFestpower2Asset;
 use app\assets\TableResponsiveForceAsset;
 use app\components\widgets\AdWidget;
@@ -15,32 +16,30 @@ use app\components\widgets\FA;
 use app\components\widgets\SnsWidget;
 use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
-use yii\widgets\ActiveForm;
 
 /**
  * @var View $this
- * @var array<int, array<string, mixed>> $data
- * @var float|string|null $avgAll
- * @var float|string|null $avgMistake
- * @var float|string|null $avgNormal
- * @var float|string|null $medianAll
- * @var float|string|null $medianMistake
- * @var float|string|null $medianNormal
- * @var float|string|null $q1All
- * @var float|string|null $q1Mistake
- * @var float|string|null $q1Normal
- * @var float|string|null $q3All
- * @var float|string|null $q3Mistake
- * @var float|string|null $q3Normal
- * @var float|string|null $stddevAll
- * @var float|string|null $stddevMistake
- * @var float|string|null $stddevNormal
- * @var int|string $totalBattles
- * @var int|string|null $totalMistakeBattles
+ * @var array<int, PowerDiffRow> $data
+ * @var int|float|numeric-string|null $avgAll
+ * @var int|float|numeric-string|null $avgMistake
+ * @var int|float|numeric-string|null $avgNormal
+ * @var int|float|numeric-string|null $medianAll
+ * @var int|float|numeric-string|null $medianMistake
+ * @var int|float|numeric-string|null $medianNormal
+ * @var int|float|numeric-string|null $q1All
+ * @var int|float|numeric-string|null $q1Mistake
+ * @var int|float|numeric-string|null $q1Normal
+ * @var int|float|numeric-string|null $q3All
+ * @var int|float|numeric-string|null $q3Mistake
+ * @var int|float|numeric-string|null $q3Normal
+ * @var int|float|numeric-string|null $stddevAll
+ * @var int|float|numeric-string|null $stddevMistake
+ * @var int|float|numeric-string|null $stddevNormal
+ * @var int $totalBattles
+ * @var int $totalMistakeBattles
  */
 
 EntireFestpower2Asset::register($this);
@@ -79,7 +78,7 @@ function winRateColumn(int $diff, int $battles, int $win): ?string
 function getErrorPoint(int $battles, int $wins): ?float
 {
   $stdError = calcError($battles, $wins);
-  return ($stdError === null)
+  return $stdError === null
     ? null
     : $stdError * 100 * 3;
 }
@@ -92,7 +91,7 @@ function calcError(int $battles, int $wins): ?float
 
   // ref. http://lfics81.techblog.jp/archives/2982884.html
   $winRate = $wins / $battles;
-  $s = sqrt(($battles / ($battles - 1.5)) * $winRate * (1.0 - $winRate));
+  $s = sqrt($battles / ($battles - 1.5) * $winRate * (1.0 - $winRate));
   return $s / sqrt($battles);
 }
 
@@ -116,55 +115,43 @@ function getWinPctChartData(int $diff, int $battles, int $wins): array
 
 $chartData = [
   'all_battles' => array_values(array_map(
-    function (array $row): array {
-      return [(int)$row['diff'], (int)$row['battles']];
-    },
-    $data
+    static fn (PowerDiffRow $row): array => [$row->diff, $row->battles],
+    $data,
   )),
   'all_pct' => array_values(array_map(
-    function (array $row): array {
-      return getWinPctChartData(
-        $row['diff'],
-        $row['battles'],
-        $row['higher_wins']
-      );
-    },
-    $data
+    static fn (PowerDiffRow $row): array => getWinPctChartData(
+      $row->diff,
+      $row->battles,
+      $row->higher_wins,
+    ),
+    $data,
   )),
   'normal_battles' => array_values(array_map(
-    function (array $row): array {
-      return [
-        (int)$row['diff'],
-        (int)($row['battles'] - $row['mistake_battles']),
-      ];
-    },
-    $data
+    static fn (PowerDiffRow $row): array => [
+      $row->diff,
+      $row->battles - $row->mistake_battles,
+    ],
+    $data,
   )),
   'normal_pct' => array_values(array_map(
-    function (array $row): array {
-      return getWinPctChartData(
-        $row['diff'],
-        $row['battles'] - $row['mistake_battles'],
-        $row['higher_wins'] - $row['mistake_higher_wins'],
-      );
-    },
-    $data
+    static fn (PowerDiffRow $row): array => getWinPctChartData(
+      $row->diff,
+      $row->battles - $row->mistake_battles,
+      $row->higher_wins - $row->mistake_higher_wins,
+    ),
+    $data,
   )),
   'mistake_battles' => array_values(array_map(
-    function (array $row): array {
-      return [(int)$row['diff'], (int)$row['mistake_battles']];
-    },
-    $data
+    static fn (PowerDiffRow $row): array => [$row->diff, $row->mistake_battles],
+    $data,
   )),
   'mistake_pct' => array_values(array_map(
-    function (array $row): array {
-      return getWinPctChartData(
-        $row['diff'],
-        $row['mistake_battles'],
-        $row['mistake_higher_wins'],
-      );
-    },
-    $data
+    static fn (PowerDiffRow $row): array => getWinPctChartData(
+      $row->diff,
+      $row->mistake_battles,
+      $row->mistake_higher_wins,
+    ),
+    $data,
   )),
 ];
 ?>
@@ -185,7 +172,7 @@ $chartData = [
       [
         'url' => 'https://twitter.com/splatoonjp/status/998369650986569728',
         'date' => Yii::$app->formatter->asDate('2018-05-19', 'long'),
-      ]
+      ],
     ),
   ]) . "\n" ?>
   <table class="table table-bordered w-auto">
@@ -200,9 +187,9 @@ $chartData = [
     <tbody>
       <tr>
         <th class="text-right" scope="row"><?= Html::encode(Yii::t('app-festpower2', 'Battles')) ?></th>
-        <td class="text-right"><?= Yii::$app->formatter->asInteger((int)$totalBattles) ?></td>
-        <td class="text-right"><?= Yii::$app->formatter->asInteger((int)$totalBattles - (int)$totalMistakeBattles) ?></td>
-        <td class="text-right"><?= Yii::$app->formatter->asInteger((int)$totalMistakeBattles) ?></td>
+        <td class="text-right"><?= Yii::$app->formatter->asInteger($totalBattles) ?></td>
+        <td class="text-right"><?= Yii::$app->formatter->asInteger($totalBattles - $totalMistakeBattles) ?></td>
+        <td class="text-right"><?= Yii::$app->formatter->asInteger($totalMistakeBattles) ?></td>
       </tr>
       <tr>
         <th class="text-right" scope="row"><?= Html::encode(Yii::t('app-statistics', 'Average')) ?></th>
@@ -281,36 +268,32 @@ $chartData = [
         'contentOptions' => [
           'class' => 'text-right',
         ],
-        'value' => function (array $row) use ($totalBattles): string {
-          return vsprintf('%s (%s)', [
-            Yii::$app->formatter->asInteger($row['battles']),
-            $totalBattles > 0
-              ? Yii::$app->formatter->asPercent($row['battles'] / $totalBattles, 2)
-              : Yii::t('app-festpower2', 'N/A'),
-          ]);
-        },
+        'value' => static fn (PowerDiffRow $row): string => vsprintf('%s (%s)', [
+          Yii::$app->formatter->asInteger($row->battles),
+          $totalBattles > 0
+            ? Yii::$app->formatter->asPercent($row->battles / $totalBattles, 2)
+            : Yii::t('app-festpower2', 'N/A'),
+        ]),
       ],
       [
         'label' => Yii::t('app-festpower2', 'Greater Win % (all)'),
         'contentOptions' => [
           'class' => 'text-right',
         ],
-        'value' => function (array $row): ?string {
-          return winRateColumn(
-            (int)$row['diff'],
-            (int)$row['battles'],
-            (int)$row['higher_wins']
-          );
-        },
+        'value' => static fn (PowerDiffRow $row): ?string => winRateColumn(
+          $row->diff,
+          $row->battles,
+          $row->higher_wins,
+        ),
       ],
       [
         'label' => Yii::t('app-festpower2', 'Battles (normal)'),
         'contentOptions' => [
           'class' => 'text-right',
         ],
-        'value' => function (array $row) use ($totalBattles, $totalMistakeBattles): string {
-          $total = (int)$totalBattles - (int)$totalMistakeBattles;
-          $battles = $row['battles'] - $row['mistake_battles'];
+        'value' => static function (PowerDiffRow $row) use ($totalBattles, $totalMistakeBattles): string {
+          $total = $totalBattles - $totalMistakeBattles;
+          $battles = $row->battles - $row->mistake_battles;
           return vsprintf('%s (%s)', [
             Yii::$app->formatter->asInteger($battles),
             $total > 0
@@ -324,40 +307,34 @@ $chartData = [
         'contentOptions' => [
           'class' => 'text-right',
         ],
-        'value' => function (array $row): ?string {
-          return winRateColumn(
-            (int)$row['diff'],
-            $row['battles'] - $row['mistake_battles'],
-            $row['higher_wins'] - $row['mistake_higher_wins']
-          );
-        },
+        'value' => static fn (PowerDiffRow $row): ?string => winRateColumn(
+          $row->diff,
+          $row->battles - $row->mistake_battles,
+          $row->higher_wins - $row->mistake_higher_wins,
+        ),
       ],
       [
         'label' => Yii::t('app-festpower2', 'Battles (mistaken)'),
         'contentOptions' => [
           'class' => 'text-right',
         ],
-        'value' => function (array $row) use ($totalMistakeBattles): string {
-          return vsprintf('%s (%s)', [
-            Yii::$app->formatter->asInteger($row['mistake_battles']),
-            $totalMistakeBattles > 0
-              ? Yii::$app->formatter->asPercent($row['mistake_battles'] / $totalMistakeBattles, 2)
-              : Yii::t('app-festpower2', 'N/A'),
-          ]);
-        },
+        'value' => static fn (PowerDiffRow $row): string => vsprintf('%s (%s)', [
+          Yii::$app->formatter->asInteger($row->mistake_battles),
+          $totalMistakeBattles > 0
+            ? Yii::$app->formatter->asPercent($row->mistake_battles / $totalMistakeBattles, 2)
+            : Yii::t('app-festpower2', 'N/A'),
+        ]),
       ],
       [
         'label' => Yii::t('app-festpower2', 'Greater Win % (mistaken)'),
         'contentOptions' => [
           'class' => 'text-right',
         ],
-        'value' => function (array $row): ?string {
-          return winRateColumn(
-            (int)$row['diff'],
-            $row['mistake_battles'],
-            $row['mistake_higher_wins']
-          );
-        },
+        'value' => static fn (PowerDiffRow $row): ?string => winRateColumn(
+          $row->diff,
+          $row->mistake_battles,
+          $row->mistake_higher_wins,
+        ),
       ],
     ],
   ]) . "\n" ?>

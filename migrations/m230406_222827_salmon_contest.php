@@ -14,6 +14,7 @@ final class m230406_222827_salmon_contest extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -34,6 +35,7 @@ final class m230406_222827_salmon_contest extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%salmon3}}', 'is_eggstra_work');

@@ -19,7 +19,7 @@ use yii\web\View;
 
 echo Html::encode(Yii::t(
   'app-user',
-  'We\'ll send an email when you log in to the website or change your password.'
+  'We\'ll send an email when you log in to the website or change your password.',
 )) . '<br>';
 
 if ($user->email) {
@@ -34,5 +34,5 @@ echo Html::a(
     Html::encode(Yii::t('app', 'Update')),
   ]),
   ['user/edit-email'],
-  ['class' => 'btn btn-default']
+  ['class' => 'btn btn-default'],
 );

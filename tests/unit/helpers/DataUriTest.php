@@ -9,7 +9,7 @@ use app\components\helpers\DataUri;
 
 use function base64_encode;
 
-class DataUriTest extends Unit
+final class DataUriTest extends Unit
 {
     public function testParsePngBase64(): void
     {

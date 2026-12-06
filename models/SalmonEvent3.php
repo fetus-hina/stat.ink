@@ -10,14 +10,13 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "salmon_event3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *
@@ -26,15 +25,16 @@ use yii\db\ActiveRecord;
  * @property SalmonWave3[] $salmonWave3s
  * @property StatSalmon3TideEvent[] $statSalmon3TideEvents
  */
-class SalmonEvent3 extends ActiveRecord
+final class SalmonEvent3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_event3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -45,7 +45,7 @@ class SalmonEvent3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

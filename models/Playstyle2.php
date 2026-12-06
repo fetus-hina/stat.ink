@@ -5,26 +5,27 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "playstyle2".
  *
- * @property integer $ns_mode_id
- * @property integer $controller_mode_id
+ * @property int $ns_mode_id
+ * @property int $controller_mode_id
  *
  * @property ControllerMode2 $controllerMode
  * @property NsMode2 $nsMode
  */
-class Playstyle2 extends ActiveRecord
+final class Playstyle2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'playstyle2';
     }
@@ -32,7 +33,8 @@ class Playstyle2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['ns_mode_id', 'controller_mode_id'], 'required'],
@@ -51,7 +53,8 @@ class Playstyle2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'ns_mode_id' => 'Ns Mode ID',
@@ -59,18 +62,12 @@ class Playstyle2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getControllerMode()
+    public function getControllerMode(): ActiveQuery
     {
         return $this->hasOne(ControllerMode2::class, ['id' => 'controller_mode_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getNsMode()
+    public function getNsMode(): ActiveQuery
     {
         return $this->hasOne(NsMode2::class, ['id' => 'ns_mode_id']);
     }

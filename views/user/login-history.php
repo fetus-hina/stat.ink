@@ -41,7 +41,7 @@ $this->title = implode(' | ', [
         Yii::t('app', 'Back'),
       ]),
       ['user/profile'],
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ) . "\n" ?>
   </p>
   <p>
@@ -69,35 +69,29 @@ $this->title = implode(' | ', [
         [
           'label' => Yii::t('app', 'Location'),
           'format' => 'raw',
-          'value' => function (UserLoginHistory $model): string {
-            return LocationColumnWidget::widget([
-              'remoteAddr' => $model->remote_addr,
-              'remoteAddrMasked' => $model->remote_addr_masked,
-              'remoteHost' => $model->remote_host,
-            ]);
-          },
+          'value' => static fn (UserLoginHistory $model): string => LocationColumnWidget::widget([
+            'remoteAddr' => $model->remote_addr,
+            'remoteAddrMasked' => $model->remote_addr_masked,
+            'remoteHost' => $model->remote_host,
+          ]),
         ],
         [
           'label' => '',
           'format' => 'raw',
           'contentOptions' => ['class' => 'text-center'],
-          'value' => function (UserLoginHistory $model): string {
-            return BrowserIconWidget::widget([
-              'ua' => $model->userAgent->user_agent ?? null,
-              'size' => '2em',
-            ]);
-          },
+          'value' => static fn (UserLoginHistory $model): string => BrowserIconWidget::widget([
+            'ua' => $model->userAgent->user_agent ?? null,
+            'size' => '2em',
+          ]),
         ],
         [
           'label' => '',
           'format' => 'raw',
           'contentOptions' => ['class' => 'text-center'],
-          'value' => function (UserLoginHistory $model): string {
-            return OsIconWidget::widget([
-              'ua' => $model->userAgent->user_agent ?? null,
-              'size' => '2em',
-            ]);
-          },
+          'value' => static fn (UserLoginHistory $model): string => OsIconWidget::widget([
+            'ua' => $model->userAgent->user_agent ?? null,
+            'size' => '2em',
+          ]),
         ],
         [
           'attribute' => 'userAgent.user_agent',

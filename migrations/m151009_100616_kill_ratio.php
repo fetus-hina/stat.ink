@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151009_100616_kill_ratio extends Migration
+final class m151009_100616_kill_ratio extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ADD COLUMN [[kill_ratio]] NUMERIC(4,2)');
@@ -29,6 +32,7 @@ class m151009_100616_kill_ratio extends Migration
         $this->execute($update);
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[kill_ratio]]');

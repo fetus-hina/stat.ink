@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170828_102311_blackout2 extends Migration
+final class m170828_102311_blackout2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute(
@@ -17,6 +20,7 @@ class m170828_102311_blackout2 extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->execute(

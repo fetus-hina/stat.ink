@@ -5,11 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\DeathReasonType;
 use yii\db\Migration;
 
-class m151007_123045_death_reason extends Migration
+final class m151007_123045_death_reason extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('death_reason_type', [
@@ -42,8 +46,8 @@ class m151007_123045_death_reason extends Migration
         $this->makeDeathReason('sub', 'subweapon');
         $this->makeDeathReason('special', 'special');
 
-        $suicide = DeathReasonType::findOne(['key' => 'suicide'])->id;
-        $hoko = DeathReasonType::findOne(['key' => 'hoko'])->id;
+        $suicide = TypeHelper::instanceOf(DeathReasonType::findOne(['key' => 'suicide']), DeathReasonType::class)->id;
+        $hoko = TypeHelper::instanceOf(DeathReasonType::findOne(['key' => 'hoko']), DeathReasonType::class)->id;
         $this->batchInsert('death_reason', ['type_id', 'key', 'name'], [
             [ $suicide, 'oob', 'Out of Bounds' ],
             [ $suicide, 'drown', 'Drowning' ],
@@ -63,6 +67,7 @@ class m151007_123045_death_reason extends Migration
         $this->addForeignKey('fk_battle_death_reason_2', 'battle_death_reason', 'reason_id', 'death_reason', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('battle_death_reason');
@@ -70,9 +75,9 @@ class m151007_123045_death_reason extends Migration
         $this->dropTable('death_reason_type');
     }
 
-    private function makeDeathReason($type_key, $table)
+    private function makeDeathReason(string $type_key, string $table): void
     {
-        $typeId = DeathReasonType::findOne(['key' => $type_key])->id;
+        $typeId = TypeHelper::instanceOf(DeathReasonType::findOne(['key' => $type_key]), DeathReasonType::class)->id;
         $select = "SELECT {$typeId} AS [[type_id]], [[key]], [[name]] FROM {{{$table}}} ORDER BY [[id]]";
         $sql = 'INSERT INTO {{death_reason}} ( [[type_id]], [[key]], [[name]] ) ' . $select;
         $this->execute($sql);

@@ -17,7 +17,7 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "splatfest3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  * @property-read string $start_at
@@ -31,15 +31,16 @@ use yii\db\ExpressionInterface;
  * @property Splatfest3StatsWeapon[] $splatfest3StatsWeapons
  * @property SplatfestTeam3[] $splatfestTeam3s
  */
-class Splatfest3 extends ActiveRecord
+final class Splatfest3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splatfest3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name', 'start_at', 'end_at'], 'required'],
@@ -51,7 +52,7 @@ class Splatfest3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

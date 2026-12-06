@@ -16,23 +16,24 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "x_matching_group_version3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $minimum_version
- * @property integer $minimum_season_id
+ * @property int $minimum_season_id
  *
  * @property Season3 $minimumSeason
  * @property Weapon3[] $weapons
  * @property XMatchingGroupWeapon3[] $xMatchingGroupWeapon3s
  */
-class XMatchingGroupVersion3 extends ActiveRecord
+final class XMatchingGroupVersion3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'x_matching_group_version3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['minimum_version', 'minimum_season_id'], 'required'],
@@ -45,7 +46,7 @@ class XMatchingGroupVersion3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\widgets\Label;
 use app\models\Battle2;
 use yii\helpers\Html;
@@ -25,13 +27,13 @@ use yii\web\View;
         Html::tag(
           'div',
           implode('', [
-            // 勝敗表示 {{{
-            (function () use ($model) {
+            // 勝敗表示
+            (static function () use ($model): string {
               if ($model->is_win === null) {
                 return Html::tag(
                   'div',
                   Html::encode('?'),
-                  ['class' => 'simple-battle-result simple-battle-result-unk']
+                  ['class' => 'simple-battle-result simple-battle-result-unk'],
                 );
               }
               return Html::tag(
@@ -39,16 +41,15 @@ use yii\web\View;
                 implode('', [
                   Html::encode($model->is_win ? Yii::t('app-results', 'Won') : Yii::t('app-results', 'Lost')),
                   ($model->isGachi && $model->is_knockout !== null)
-                    ? ('<br>' . Html::encode($model->is_knockout ? Yii::t('app-results', 'K.O.') : Yii::t('app-results', 'Time')))
+                    ? '<br>' . Html::encode($model->is_knockout ? Yii::t('app-results', 'K.O.') : Yii::t('app-results', 'Time'))
                     : '',
                 ]),
                 ['class' => [
                   'simple-battle-result',
                   $model->is_win ? 'simple-battle-result-won' : 'simple-battle-result-lost',
-                ]]
+                ]],
               );
             })(),
-            // }}}
             // 詳細
             Html::tag(
               'div',
@@ -56,7 +57,7 @@ use yii\web\View;
                 Html::tag(
                   'div',
                   Html::encode(Yii::t('app-map2', $model->map->name ?? '?')),
-                  ['class' => 'simple-battle-rule omit']
+                  ['class' => 'simple-battle-rule omit'],
                 ),
                 Html::tag(
                   'div',
@@ -70,20 +71,18 @@ use yii\web\View;
                         ])
                         : null,
                     ],
-                    function (?string $value): bool {
-                      return $value !== null;
-                    }
+                    static fn (?string $value): bool => $value !== null,
                   )),
-                  ['class' => 'simple-battle-rule omit']
+                  ['class' => 'simple-battle-rule omit'],
                 ),
                 Html::tag(
                   'div',
                   Html::encode(Yii::t('app-weapon2', $model->weapon->name ?? '?')),
-                  ['class' => 'simple-battle-weapon omit']
+                  ['class' => 'simple-battle-weapon omit'],
                 ),
                 Html::tag(
                   'div',
-                  (function () use ($model) {
+                  (static function () use ($model): string {
                     if ($model->kill !== null && $model->death !== null) {
                       return sprintf(
                         '%s+%sK / %sD / %sS %s',
@@ -91,15 +90,15 @@ use yii\web\View;
                         Html::encode(
                           $model->kill_or_assist !== null
                             ? Yii::$app->formatter->asInteger($model->kill_or_assist - $model->kill)
-                            : '?'
+                            : '?',
                         ),
                         Html::encode(Yii::$app->formatter->asInteger((int)$model->death)),
                         Html::encode(
                           $model->special !== null
                             ? Yii::$app->formatter->asInteger($model->special)
-                            : '?'
+                            : '?',
                         ),
-                        (function (int $k, int $d) : string {
+                        (static function (int $k, int $d): string {
                           if ($k === $d) {
                             return Html::tag('span', Html::encode('='), ['class' => 'label label-default']);
                           } elseif ($k > $d) {
@@ -107,39 +106,39 @@ use yii\web\View;
                           } else {
                             return Html::tag('span', Html::encode('<'), ['class' => 'label label-danger']);
                           }
-                        })($model->kill, $model->death)
+                        })($model->kill, $model->death),
                       );
                     }
                     if ($model->kill_or_assist !== null) {
                       return sprintf(
                         '%s: %s',
                         Html::encode(Yii::t('app-results', 'Kill or Assist')),
-                        Html::encode(Yii::$app->formatter->asInteger($model->kill_or_assist))
+                        Html::encode(Yii::$app->formatter->asInteger($model->kill_or_assist)),
                       );
                     }
                     return '';
                   })(),
-                  ['class' => 'simple-battle-kill-death omit']
+                  ['class' => 'simple-battle-kill-death omit'],
                 ),
               ]),
-              ['class' => 'simple-battle-data']
+              ['class' => 'simple-battle-data'],
             ),
           ]),
-          ['class' => 'simple-battle-row-impl-main']
+          ['class' => 'simple-battle-row-impl-main'],
         ),
         Html::tag(
           'div',
-           Html::encode(
-             $model->end_at
-               ? Yii::$app->formatter->asDatetime($model->end_at, 'short')
-               : ''
+          Html::encode(
+            $model->end_at
+              ? Yii::$app->formatter->asDatetime($model->end_at, 'short')
+              : '',
           ),
-          ['class' => 'simple-battle-at']
+          ['class' => 'simple-battle-at'],
         ),
       ]),
-      ['class' => 'simple-battle-row-impl']
+      ['class' => 'simple-battle-row-impl'],
     ),
-    ['show-v2/battle', 'screen_name' => $model->user->screen_name, 'battle' => $model->id]
+    ['show-v2/battle', 'screen_name' => $model->user->screen_name, 'battle' => $model->id],
   ),
-  ['class' => 'simple-battle-row', 'data-period' => $model->period]
+  ['class' => 'simple-battle-row', 'data-period' => $model->period],
 ); ?>

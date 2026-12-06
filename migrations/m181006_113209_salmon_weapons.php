@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181006_113209_salmon_weapons extends Migration
+final class m181006_113209_salmon_weapons extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getData() as $k => $v) {
@@ -22,6 +23,7 @@ class m181006_113209_salmon_weapons extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(
@@ -31,6 +33,9 @@ class m181006_113209_salmon_weapons extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getData(): array
     {
         return [

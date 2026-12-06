@@ -7,7 +7,6 @@
     graph4: window.colorScheme._accent.orange
   };
   const convertToStatsData = json => {
-    // {{{
     const strings = JSON.parse($('#json-strings').text());
     const filtered = json.filter(v => (v.k !== null && v.d !== null));
     return [
@@ -90,10 +89,8 @@
         yaxis: 1
       }
     ];
-    // }}}
   };
   const drawStatsGraph = ($containers, dataIn) => {
-    // {{{
     const strings = JSON.parse($('#json-strings').text());
     $containers.each((i, el) => {
       const $graph = $(el);
@@ -138,7 +135,6 @@
         }
       });
     });
-    // }}}
   };
 
   global.convertToStatsData = convertToStatsData;

@@ -8,6 +8,8 @@
 declare(strict_types=1);
 
 use app\assets\SimpleBattleListAsset;
+use app\components\helpers\TypeHelper;
+use app\components\helpers\battleSummarizer\BattleSummary;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Battle2FilterWidget;
 use app\components\widgets\FA;
@@ -16,7 +18,6 @@ use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo2;
 use app\models\Battle2FilterForm;
 use app\models\User;
-use yii\bootstrap\ActiveForm;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -29,7 +30,7 @@ use yii\widgets\Pjax;
  * @var Battle2FilterForm $filter
  * @var User $user
  * @var View $this
- * @var stdClass $summary
+ * @var BattleSummary $summary
  * @var string $permLink
  */
 
@@ -46,7 +47,7 @@ $this->registerMetaTag([
   'name' => 'twitter:image',
   'content' => $user->iconUrl,
 ]);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag([
     'name' => 'twitter:creator',
     'content' => sprintf('@%s', $user->twitter),
@@ -60,7 +61,7 @@ SimpleBattleListAsset::register($this);
     <?= Html::encode($title) . "\n" ?>
   </h1>
   <?= SnsWidget::widget([
-    'tweetText' => (function () use ($title, $summary) {
+    'tweetText' => (static function () use ($title, $summary): string {
       $fmt = Yii::$app->formatter;
       return sprintf(
         '%s [ %s ]',
@@ -71,12 +72,12 @@ SimpleBattleListAsset::register($this);
           $summary->kd_present > 0 ? $fmt->asDecimal($summary->total_kill / $summary->kd_present, 2) : '-',
           $summary->kd_present > 0 ? $fmt->asDecimal($summary->total_death / $summary->kd_present, 2) : '-',
           $summary->kd_present > 0
-            ? ($summary->total_death == 0
-              ? ($summary->total_kill == 0 ? '-' : '∞')
+            ? (($summary->total_death ?? 0) === 0
+              ? (($summary->total_kill ?? 0) === 0 ? '-' : '∞')
               : $fmt->asDecimal($summary->total_kill / $summary->total_death, 2)
             )
             : '-',
-        ])
+        ]),
       );
     })(),
     'feedUrl' => Url::to(
@@ -85,7 +86,7 @@ SimpleBattleListAsset::register($this);
         'type' => 'rss',
         'lang' => preg_replace('/@.+$/', '', Yii::$app->language),
       ],
-      true
+      true,
     ),
   ]) . "\n" ?>
   <div class="row">
@@ -104,8 +105,8 @@ SimpleBattleListAsset::register($this);
         '/includes/battles-summary',
         [
           'headingText' => Yii::t('app', 'Summary: Based on the current filter'),
-          'summary' => $summary
-        ]
+          'summary' => $summary,
+        ],
       ) . "\n" ?>
       <div>
         <?= Html::a(
@@ -114,7 +115,7 @@ SimpleBattleListAsset::register($this);
             Html::encode(Yii::t('app', 'Search')),
           ]),
           '#filter-form',
-          ['class' => 'visible-xs-inline-block btn btn-info']
+          ['class' => 'visible-xs-inline-block btn btn-info'],
         ) . "\n" ?>
         <?= Html::a(
           implode(' ', [
@@ -122,7 +123,7 @@ SimpleBattleListAsset::register($this);
             Html::encode(Yii::t('app', 'Detailed List')),
           ]),
           array_merge($filter->toQueryParams(), ['show-v2/user', 'screen_name' => $user->screen_name, 'v' => 'standard']),
-          ['class' => 'btn btn-default', 'rel' => 'nofollow']
+          ['class' => 'btn btn-default', 'rel' => 'nofollow'],
         ) . "\n" ?>
       </div>
       <?php Pjax::begin(); echo "\n" ?>
@@ -132,8 +133,8 @@ SimpleBattleListAsset::register($this);
             'itemOptions' => [ 'tag' => false ],
             'layout' => '{pager}',
             'pager' => [
-              'maxButtonCount' => 5
-            ]
+              'maxButtonCount' => 5,
+            ],
           ]) . "\n" ?>
         </div>
         <div id="battles">
@@ -142,7 +143,7 @@ SimpleBattleListAsset::register($this);
               'dataProvider' => $battleDataProvider,
               'itemView' => 'battle.simple.tablerow.php',
               'itemOptions' => [ 'tag' => false ],
-              'layout' => '{items}'
+              'layout' => '{items}',
             ]) . "\n" ?>
           </ul>
         </div>
@@ -152,8 +153,8 @@ SimpleBattleListAsset::register($this);
             'itemOptions' => [ 'tag' => false ],
             'layout' => '{pager}',
             'pager' => [
-              'maxButtonCount' => 5
-            ]
+              'maxButtonCount' => 5,
+            ],
           ]) . "\n" ?>
         </div>
       <?php Pjax::end(); echo "\n" ?>

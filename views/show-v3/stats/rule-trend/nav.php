@@ -23,7 +23,7 @@ use yii\web\View;
  * @var View $this
  */
 
-$item = fn (string $label, array $url, bool $active): string => Html::tag(
+$item = static fn (string $label, array $url, bool $active): string => Html::tag(
   'li',
   Html::a($label, $url),
   [

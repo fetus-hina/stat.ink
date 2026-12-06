@@ -9,27 +9,30 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "battle_medal3".
  *
- * @property integer $id
- * @property integer $battle_id
- * @property integer $medal_id
+ * @property int $id
+ * @property int $battle_id
+ * @property int $medal_id
  *
  * @property Battle3 $battle
  * @property Medal3 $medal
  */
-class BattleMedal3 extends ActiveRecord
+final class BattleMedal3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'battle_medal3';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['battle_id', 'medal_id'], 'required'],
@@ -41,7 +44,8 @@ class BattleMedal3 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

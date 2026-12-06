@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\components\helpers\db\IntegerRange;
 use yii\base\Model;
 
 final class ApiV2BattleListForm extends Model
@@ -17,24 +18,24 @@ final class ApiV2BattleListForm extends Model
     use ValidateDataTrait;
 
     /** @var string|array<mixed>|null */
-    public $screen_name;
+    public mixed $screen_name = null;
     /** @var string|array<mixed>|null */
-    public $only;
+    public mixed $only = null;
     /** @var string|array<mixed>|null */
-    public $newer_than;
+    public mixed $newer_than = null;
     /** @var string|array<mixed>|null */
-    public $older_than;
+    public mixed $older_than = null;
     /** @var string|array<mixed>|null */
-    public $order;
+    public mixed $order = null;
     /** @var string|array<mixed>|null */
-    public $count;
+    public mixed $count = null;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['screen_name'], 'required',
-                'when' => fn ($model) => ($model->only === 'splatnet_number') ||
+                'when' => static fn (self $model): bool => ($model->only === 'splatnet_number') ||
                     ($model->order === 'splatnet_asc') ||
                     ($model->order === 'splatnet_desc'),
             ],
@@ -50,6 +51,8 @@ final class ApiV2BattleListForm extends Model
                 ],
             ],
             [['newer_than', 'older_than'], 'integer', 'min' => 1],
+            // The upper bound is another rule, skipped after an error of the rule above
+            [['newer_than', 'older_than'], 'integer', 'max' => IntegerRange::BIGINT_MAX],
             [['order'], 'string'],
             [['order'], 'in',
                 'range' => [
@@ -60,10 +63,10 @@ final class ApiV2BattleListForm extends Model
                 ],
             ],
             [['count'], 'integer', 'min' => 1, 'max' => 50,
-                'when' => fn ($model): bool => $model->only !== 'splatnet_number',
+                'when' => static fn (self $model): bool => $model->only !== 'splatnet_number',
             ],
             [['count'], 'integer', 'min' => 1, 'max' => 1000,
-                'when' => fn ($model): bool => $model->only === 'splatnet_number',
+                'when' => static fn (self $model): bool => $model->only === 'splatnet_number',
             ],
         ];
     }

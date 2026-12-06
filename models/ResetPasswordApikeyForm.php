@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
@@ -17,18 +20,22 @@ use yii\helpers\ArrayHelper;
 use yii\httpclient\Client;
 use yii\httpclient\CurlTransport;
 
+use function is_string;
+
 final class ResetPasswordApikeyForm extends Model
 {
-    public string|null $screen_name = null;
-    public string|null $api_key = null;
-    public string|null $password = null;
-    public string|null $password_repeat = null;
-    public string|null $cf_turnstile_response = null;
+    // The values come from the request as they are, so an array can come; the rules reject it
+    public mixed $screen_name = null;
+    public mixed $api_key = null;
+    public mixed $password = null;
+    public mixed $password_repeat = null;
+    public mixed $cf_turnstile_response = null;
 
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['screen_name', 'api_key', 'password', 'password_repeat'], 'required'],
@@ -52,14 +59,18 @@ final class ResetPasswordApikeyForm extends Model
             [['api_key'], 'validateApiKey'],
 
             [['password'], 'string', 'min' => 10],
-            [['password_repeat'], 'compare', 'compareAttribute' => 'password'],
+            [['password_repeat'], 'compare', 'compareAttribute' => 'password',
+                // CompareValidator converts the values to strings, which an array cannot be
+                'when' => fn (): bool => is_string($this->password),
+            ],
         ];
     }
 
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'screen_name' => Yii::t('app-user', 'Screen Name (Login Name)'),
@@ -101,10 +112,13 @@ final class ResetPasswordApikeyForm extends Model
                 ArrayHelper::getValue(Yii::$app->params, 'cloudflareTurnstile.secretKey'),
             ),
             'response' => $this->cf_turnstile_response,
-            'remoteip' => TypeHelper::string(
-                ArrayHelper::getValue(Yii::$app->request->headers, 'CF-Connecting-IP'),
-            ),
         ];
+
+        // The header is there only when the request comes through Cloudflare; the remote IP is optional
+        $remoteIp = TypeHelper::stringOrNull(Yii::$app->request->headers->get('CF-Connecting-IP'));
+        if ($remoteIp !== null) {
+            $cfData['remoteip'] = $remoteIp;
+        }
 
         try {
             $client = Yii::createObject(Client::class);
@@ -165,7 +179,7 @@ final class ResetPasswordApikeyForm extends Model
             // clients, so they are not trusted enough to re-enable a password.
             $this->user = User::find()
                 ->andWhere([
-                    '{{user}}.[[screen_name]]' => (string)$this->screen_name,
+                    '{{user}}.[[screen_name]]' => TypeHelper::stringOrEmpty($this->screen_name),
                     '{{user}}.[[apikey_password_reset]]' => true,
                 ])
                 ->andWhere(['not', ['{{user}}.[[password]]' => null]])

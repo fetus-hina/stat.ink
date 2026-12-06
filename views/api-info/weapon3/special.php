@@ -36,7 +36,7 @@ SortableTableAsset::register($this);
         <th data-sort="int" data-sort-onload="yes"></th>
         <th data-sort="string"><code>key</code></th>
         <th data-sort="string"><?= Html::encode(Yii::t('app-api-info', 'Aliases')) ?></th>
-<?php foreach ($langs as $i => $lang) { ?>
+<?php foreach ($langs as $lang) { ?>
         <?= Html::tag('th', Html::encode($lang->name), [
           'class' => $lang->htmlClasses,
           'data' => [
@@ -66,19 +66,19 @@ SortableTableAsset::register($this);
             'data' => [
               'sort-value' => $sp->key,
             ],
-          ]
+          ],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
           implode(', ', array_map(
-            fn (Special3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
+            static fn (Special3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
             ArrayHelper::sort(
               $sp->special3Aliases,
-              fn (Special3Alias $a, Special3Alias $b): int => strcmp($a->key, $b->key),
+              static fn (Special3Alias $a, Special3Alias $b): int => strcmp($a->key, $b->key),
             ),
           )),
         ) . "\n" ?>
-<?php foreach ($langs as $j => $lang) { ?>
+<?php foreach ($langs as $lang) { ?>
         <?= Html::tag(
           'td',
           ApiInfoName::widget([
@@ -89,7 +89,7 @@ SortableTableAsset::register($this);
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php } ?>
 <?php } ?>

@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use app\components\behaviors\CompressBehavior;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -14,22 +17,21 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "battle_events2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $events
  *
  * @property Battle2 $battle2
  */
-class BattleEvents2 extends ActiveRecord
+final class BattleEvents2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'battle_events2';
     }
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             [
@@ -42,7 +44,8 @@ class BattleEvents2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['id', 'events'], 'required'],
@@ -58,7 +61,8 @@ class BattleEvents2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -66,10 +70,7 @@ class BattleEvents2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle2()
+    public function getBattle2(): ActiveQuery
     {
         return $this->hasOne(Battle2::class, ['id' => 'id']);
     }

@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -14,19 +17,17 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "rank_group2".
  *
- * @property integer $id
- * @property integer $rank
+ * @property int $id
+ * @property int $rank
  * @property string $key
  * @property string $name
  *
  * @property Rank2[] $ranks
  */
-class RankGroup2 extends ActiveRecord
+final class RankGroup2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'rank_group2';
     }
@@ -34,7 +35,8 @@ class RankGroup2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['rank', 'key', 'name'], 'required'],
@@ -50,7 +52,8 @@ class RankGroup2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -60,10 +63,7 @@ class RankGroup2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRanks()
+    public function getRanks(): ActiveQuery
     {
         return $this->hasMany(Rank2::class, ['group_id' => 'id']);
     }

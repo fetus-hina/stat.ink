@@ -5,13 +5,17 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v3;
 
+use Override;
 use Throwable;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\db\Connection;
 use app\components\helpers\CriticalSection;
+use app\components\helpers\IPHelper;
 use app\components\helpers\UuidRegexp;
 use app\components\helpers\db\Now;
 use app\components\validators\AgentVersionValidator;
@@ -42,7 +46,6 @@ use app\models\api\v3\postSalmon\PlayerForm;
 use app\models\api\v3\postSalmon\WaveForm;
 use jp3cki\uuid\Uuid;
 use yii\base\Model;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 
 use function array_keys;
@@ -59,7 +62,6 @@ use function min;
 use function rtrim;
 use function strtotime;
 use function time;
-use function trim;
 use function vsprintf;
 
 /**
@@ -73,84 +75,49 @@ final class PostSalmonForm extends Model
     use TypeHelperTrait;
     use UserAgentTrait;
 
-    /** @var mixed */
-    public $test;
+    public mixed $test = null;
 
-    /** @var mixed */
-    public $uuid;
-    /** @var mixed */
-    public $private;
-    /** @var mixed */
-    public $big_run;
-    /** @var mixed */
-    public $eggstra_work;
-    /** @var mixed */
-    public $stage;
-    /** @var mixed */
-    public $danger_rate;
-    /** @var mixed */
-    public $clear_waves;
-    /** @var mixed */
-    public $fail_reason;
-    /** @var mixed */
-    public $king_smell;
-    /** @var mixed */
-    public $king_salmonid;
-    /** @var mixed */
-    public $clear_extra;
-    /** @var mixed */
-    public $title_before;
-    /** @var mixed */
-    public $title_exp_before;
-    /** @var mixed */
-    public $title_after;
-    /** @var mixed */
-    public $title_exp_after;
-    /** @var mixed */
-    public $golden_eggs;
-    /** @var mixed */
-    public $power_eggs;
-    /** @var mixed */
-    public $gold_scale;
-    /** @var mixed */
-    public $silver_scale;
-    /** @var mixed */
-    public $bronze_scale;
-    /** @var mixed */
-    public $job_point;
-    /** @var mixed */
-    public $job_score;
-    /** @var mixed */
-    public $job_rate;
-    /** @var mixed */
-    public $job_bonus;
-    /** @var mixed */
-    public $waves;
-    /** @var mixed */
-    public $players;
-    /** @var mixed */
-    public $bosses;
-    /** @var mixed */
-    public $note;
-    /** @var mixed */
-    public $private_note;
-    /** @var mixed */
-    public $link_url;
-    /** @var mixed */
-    public $agent;
-    /** @var mixed */
-    public $agent_version;
-    /** @var mixed */
-    public $automated;
-    /** @var mixed */
-    public $start_at;
-    /** @var mixed */
-    public $end_at;
+    public mixed $uuid = null;
+    public mixed $private = null;
+    public mixed $big_run = null;
+    public mixed $eggstra_work = null;
+    public mixed $stage = null;
+    public mixed $danger_rate = null;
+    public mixed $clear_waves = null;
+    public mixed $fail_reason = null;
+    public mixed $king_smell = null;
+    public mixed $king_salmonid = null;
+    public mixed $clear_extra = null;
+    public mixed $title_before = null;
+    public mixed $title_exp_before = null;
+    public mixed $title_after = null;
+    public mixed $title_exp_after = null;
+    public mixed $golden_eggs = null;
+    public mixed $power_eggs = null;
+    public mixed $gold_scale = null;
+    public mixed $silver_scale = null;
+    public mixed $bronze_scale = null;
+    public mixed $job_point = null;
+    public mixed $job_score = null;
+    public mixed $job_rate = null;
+    public mixed $job_bonus = null;
+    public mixed $waves = null;
+    public mixed $players = null;
+    public mixed $bosses = null;
+    public mixed $note = null;
+    public mixed $private_note = null;
+    public mixed $link_url = null;
+    public mixed $agent = null;
+    public mixed $agent_version = null;
+    public mixed $automated = null;
+    public mixed $start_at = null;
+    public mixed $end_at = null;
 
     /** @var array<string, string>|null */
-    public $agent_variables;
+    public mixed $agent_variables = null;
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             [
@@ -160,7 +127,8 @@ final class PostSalmonForm extends Model
         ];
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['eggstra_work'], 'default', 'value' => 'no'],
@@ -180,12 +148,12 @@ final class PostSalmonForm extends Model
             [['clear_waves'], 'integer',
                 'min' => 0,
                 'max' => 3,
-                'when' => fn (self $model): bool => !self::boolVal($model->eggstra_work),
+                'when' => static fn (self $model): bool => !self::boolVal($model->eggstra_work),
             ],
             [['clear_waves'], 'integer',
                 'min' => 0,
                 'max' => 5,
-                'when' => fn (self $model): bool => self::boolVal($model->eggstra_work) === true,
+                'when' => static fn (self $model): bool => self::boolVal($model->eggstra_work) === true,
             ],
             [['king_smell'], 'integer', 'min' => 0, 'max' => 5],
             [['title_exp_before', 'title_exp_after'], 'integer', 'min' => 0, 'max' => 999],
@@ -205,21 +173,21 @@ final class PostSalmonForm extends Model
                 'enableIDN' => false,
             ],
             [['agent', 'agent_version'], 'required',
-                'when' => fn () => trim((string)$this->agent) !== '' || trim((string)$this->agent_version) !== '',
+                'when' => fn (): bool => self::strVal($this->agent) !== null || self::strVal($this->agent_version) !== null,
             ],
             [['agent_version'], AgentVersionValidator::class,
                 'gameVersion' => 'splatoon3',
-                'when' => fn () => trim((string)$this->agent) !== '' && trim((string)$this->agent_version) !== '',
+                'when' => fn (): bool => self::strVal($this->agent) !== null && self::strVal($this->agent_version) !== null,
             ],
             [['stage'], KeyValidator::class,
                 'modelClass' => SalmonMap3::class,
                 'aliasClass' => SalmonMap3Alias::class,
-                'when' => fn (self $model): bool => self::boolVal($model->big_run) !== true,
+                'when' => static fn (self $model): bool => self::boolVal($model->big_run) !== true,
             ],
             [['stage'], KeyValidator::class,
                 'modelClass' => BigrunMap3::class,
                 'aliasClass' => BigrunMap3Alias::class,
-                'when' => fn (self $model): bool => self::boolVal($model->big_run) === true,
+                'when' => static fn (self $model): bool => self::boolVal($model->big_run) === true,
             ],
             [['fail_reason'], KeyValidator::class,
                 'modelClass' => SalmonFailReason2::class,
@@ -243,13 +211,13 @@ final class PostSalmonForm extends Model
                 'rule' => [SalmonWave3FormValidator::class, 'skipOnEmpty' => false],
                 'min' => 1,
                 'max' => 4,
-                'when' => fn (self $model): bool => !self::boolVal($model->eggstra_work),
+                'when' => static fn (self $model): bool => !self::boolVal($model->eggstra_work),
             ],
             [['waves'], ArrayValidator::class,
                 'rule' => [SalmonWave3FormValidator::class, 'skipOnEmpty' => false],
                 'min' => 1,
                 'max' => 5,
-                'when' => fn (self $model): bool => self::boolVal($model->eggstra_work) === true,
+                'when' => static fn (self $model): bool => self::boolVal($model->eggstra_work) === true,
             ],
             [['bosses'], SalmonBoss3Validator::class],
         ];
@@ -258,7 +226,8 @@ final class PostSalmonForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
         ];
@@ -292,10 +261,7 @@ final class PostSalmonForm extends Model
         return self::boolVal($this->test) === true;
     }
 
-    /**
-     * @return Salmon3|bool|null
-     */
-    public function save()
+    public function save(): Salmon3|true|null
     {
         if (!$this->validate()) {
             return null;
@@ -442,7 +408,7 @@ final class PostSalmonForm extends Model
             'is_deleted' => false,
             'has_broken_data' => $this->hasBrokenData(),
             'remote_addr' => Yii::$app->request->getUserIP() ?? '127.0.0.2',
-            'remote_port' => self::intVal($_SERVER['REMOTE_PORT'] ?? 0),
+            'remote_port' => IPHelper::getRemotePort() ?? 0,
             'created_at' => self::now(),
             'updated_at' => self::now(),
         ]);
@@ -461,7 +427,7 @@ final class PostSalmonForm extends Model
     {
         if (is_array($this->players)) {
             foreach ($this->players as $player) {
-                $value = self::boolVal(ArrayHelper::getValue($player, 'disconnected'));
+                $value = self::boolVal(is_array($player) ? ($player['disconnected'] ?? null) : null);
                 if ($value === true) {
                     return true;
                 }
@@ -480,7 +446,7 @@ final class PostSalmonForm extends Model
                 }
 
                 $form = Yii::createObject(BossForm::class);
-                $form->attributes = $data;
+                $form->attributes = self::attributesVal($data);
                 if ($form->appearances > 0) {
                     // https://github.com/frozenpandaman/s3s/issues/80#issuecomment-1328040023
                     if (
@@ -502,7 +468,7 @@ final class PostSalmonForm extends Model
         if (is_array($this->players)) {
             foreach ($this->players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = $player;
+                $model->attributes = self::attributesVal($player);
                 if (!$model->save($battle)) {
                     return false;
                 }
@@ -521,7 +487,7 @@ final class PostSalmonForm extends Model
                 }
 
                 $form = Yii::createObject(WaveForm::class);
-                $form->attributes = $data;
+                $form->attributes = self::attributesVal($data);
                 if (!$form->save($battle, $i + 1)) {
                     return false;
                 }
@@ -540,8 +506,9 @@ final class PostSalmonForm extends Model
                 }
 
                 $form = Yii::createObject(BossForm::class);
-                $form->attributes = $data;
-                if (!$form->save($battle, $key)) {
+                $form->attributes = self::attributesVal($data);
+                // A numeric key of the JSON, such as "4", is an int key of the PHP array
+                if (!$form->save($battle, (string)$key)) {
                     return false;
                 }
             }

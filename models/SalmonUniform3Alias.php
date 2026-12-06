@@ -10,28 +10,28 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "salmon_uniform3_alias".
  *
- * @property integer $id
- * @property integer $uniform_id
+ * @property int $id
+ * @property int $uniform_id
  * @property string $key
  *
  * @property SalmonUniform3 $uniform
  */
-class SalmonUniform3Alias extends ActiveRecord
+final class SalmonUniform3Alias extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_uniform3_alias';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['uniform_id', 'key'], 'required'],
@@ -44,7 +44,7 @@ class SalmonUniform3Alias extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

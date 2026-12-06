@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+use app\actions\show\userStatNawabari\MapInked;
+use app\actions\show\userStatNawabari\WinPctPoint;
 use app\assets\InlineListAsset;
 use app\assets\UserStatNawabariAsset;
 use app\components\helpers\TypeHelper;
@@ -21,8 +23,8 @@ use yii\web\View;
 /**
  * @var User $user
  * @var View $this
- * @var array<stdClass> $wp
- * @var array<string, stdClass> $inked
+ * @var list<WinPctPoint> $wp
+ * @var array<string, MapInked> $inked
  */
 
 $title = Yii::t('app-battle', '{name}\'s Battle Stats (Turf War)', ['name' => $user->name]);
@@ -36,7 +38,7 @@ $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:description', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 $this->registerMetaTag(['name' => 'twitter:image', 'content' => $user->iconUrl]);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => '@' . $user->twitter]);
 }
 
@@ -55,13 +57,11 @@ UserStatNawabariAsset::register($this);
         <nav>
 <?php InlineListAsset::register($this) ?>
           <ul class="inline-list"><?= implode('', array_map(
-            function (stdClass $map): string {
-              return Html::tag('li', Html::a(
-                Html::encode($map->name),
-                sprintf('#inked-%s', $map->key)
-              ));
-            },
-            $inked
+            static fn (MapInked $map): string => Html::tag('li', Html::a(
+              Html::encode($map->name),
+              sprintf('#inked-%s', $map->key),
+            )),
+            $inked,
           )) ?></ul>
         </nav>
       </aside>
@@ -77,13 +77,13 @@ UserStatNawabariAsset::register($this);
                   'rule' => 'nawabari',
                   'map' => $map->key,
                 ],
-              ]
+              ],
             ),
             $map->area
               ? Html::encode(sprintf('(%sp)', Yii::$app->formatter->asInteger($map->area)))
               : null,
           ])),
-          ['id' => sprintf('inked-%s', $map->key)]
+          ['id' => sprintf('inked-%s', $map->key)],
         ) . "\n" ?>
         <p><?= vsprintf('%s %s', [
           Html::encode(Yii::t('app-statistics', 'Average:')),
@@ -102,12 +102,7 @@ UserStatNawabariAsset::register($this);
         ]) . "\n" ?>
 <?php $this->registerJs(vsprintf('$(%s).turfInked(%s, %s, %s, %s);', [
   Json::encode('#stat-inked-' . $map->key),
-  Json::encode(array_map(
-    function (stdClass $item): array {
-      return [$item->index, $item->inked];
-    },
-    array_reverse($inked[$map->key]->battles ?? [])
-  )),
+  Json::encode($map->chartPoints()),
   Json::encode($map->stats),
   Json::encode($map->area),
   Json::encode([
@@ -131,9 +126,9 @@ UserStatNawabariAsset::register($this);
   Json::encode('#stat-wp-legend'),
   Json::encode($wp),
   Json::encode([
-    'wp'    => Yii::t('app-battle', 'Winning Percentage'),
-    'wp20'  => Yii::t('app-battle', 'Win % ({0} Battles)', [20]),
-    'wp50'  => Yii::t('app-battle', 'Win % ({0} Battles)', [50]),
+    'wp' => Yii::t('app-battle', 'Winning Percentage'),
+    'wp20' => Yii::t('app-battle', 'Win % ({0} Battles)', [20]),
+    'wp50' => Yii::t('app-battle', 'Win % ({0} Battles)', [50]),
   ]),
 ])) ?>
     </div>

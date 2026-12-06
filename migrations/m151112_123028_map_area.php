@@ -5,21 +5,26 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151112_123028_map_area extends Migration
+final class m151112_123028_map_area extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{map}} ADD COLUMN [[area]] INTEGER');
         parent::up();
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{map}} DROP COLUMN [[area]]');
     }
 
+    #[Override]
     public function safeUp()
     {
         $list = [

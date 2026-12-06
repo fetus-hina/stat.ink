@@ -16,31 +16,32 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_bigrun_distrib_user_abstract3".
  *
- * @property integer $schedule_id
- * @property integer $users
- * @property double $average
- * @property double|null $stddev
- * @property integer|null $min
- * @property integer|null $p05
- * @property integer|null $p25
- * @property integer|null $p50
- * @property integer|null $p75
- * @property integer|null $p80
- * @property integer|null $p95
- * @property integer|null $max
- * @property integer|null $histogram_width
+ * @property int $schedule_id
+ * @property int $users
+ * @property float $average
+ * @property float|null $stddev
+ * @property int|null $min
+ * @property int|null $p05
+ * @property int|null $p25
+ * @property int|null $p50
+ * @property int|null $p75
+ * @property int|null $p80
+ * @property int|null $p95
+ * @property int|null $max
+ * @property int|null $histogram_width
  *
  * @property SalmonSchedule3 $schedule
  */
-class StatBigrunDistribUserAbstract3 extends ActiveRecord
+final class StatBigrunDistribUserAbstract3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_bigrun_distrib_user_abstract3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['stddev', 'min', 'p05', 'p25', 'p50', 'p75', 'p80', 'p95', 'max', 'histogram_width'], 'default', 'value' => null],
@@ -54,7 +55,7 @@ class StatBigrunDistribUserAbstract3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'schedule_id' => 'Schedule ID',

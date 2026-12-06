@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 use app\models\Battle3;
 
-$t = function (?string $start, ?string $end): ?int {
+$t = static function (?string $start, ?string $end): ?int {
   if ($start === null || $end === null) {
     return null;
   }
-  
-  $tS = @strtotime($start);
-  $tE = @strtotime($end);
+
+  $tS = strtotime($start);
+  $tE = strtotime($end);
   return (is_int($tS) && is_int($tE) && $tE > $tS) ? $tE - $tS : null;
 };
 
@@ -24,7 +24,7 @@ return [
   'contentOptions' => ['class' => 'cell-elapsed text-right'],
   'headerOptions' => ['class' => 'cell-elapsed'],
   'label' => Yii::t('app-battle', 'Elapsed'),
-  'value' => function (Battle3 $model) use ($t): ?string {
+  'value' => static function (Battle3 $model) use ($t): ?string {
     $value = $t($model->start_at, $model->end_at);
     return $value
       ? sprintf('%d:%02d', (int)floor($value / 60), $value % 60)

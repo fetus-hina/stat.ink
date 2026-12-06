@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\assets;
 
 use Override;
@@ -14,10 +16,13 @@ use yii\web\AssetBundle;
 
 use function in_array;
 
-class BootswatchAsset extends AssetBundle
+final class BootswatchAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@node/bootswatch';
+    #[Override]
     public $css = [];
+    #[Override]
     public $depends = [
         BootstrapPluginAsset::class,
     ];

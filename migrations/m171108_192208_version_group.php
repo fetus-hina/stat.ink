@@ -5,12 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m171108_192208_version_group extends Migration
+final class m171108_192208_version_group extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute(
@@ -34,11 +38,15 @@ class m171108_192208_version_group extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('splatoon_version2', 'group_id');
     }
 
+    /**
+     * @return array<string, list<string>>
+     */
     private function getData(): array
     {
         return [
@@ -64,6 +72,9 @@ class m171108_192208_version_group extends Migration
         ];
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function getGroups(): array
     {
         return ArrayHelper::map(
@@ -71,8 +82,8 @@ class m171108_192208_version_group extends Migration
                 ->select(['id', 'tag'])
                 ->from('splatoon_version_group2')
                 ->all(),
-            'tag',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['tag']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 }

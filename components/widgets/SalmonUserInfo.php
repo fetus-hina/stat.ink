@@ -16,7 +16,6 @@ use app\components\i18n\Formatter;
 use app\models\SalmonStats2;
 use app\models\User;
 use yii\base\Event;
-use yii\base\Model;
 use yii\base\Widget;
 use yii\bootstrap\BootstrapAsset;
 use yii\helpers\Html;
@@ -46,12 +45,14 @@ class SalmonUserInfo extends Widget
         }
     }
 
-    public function getId($autoGenerate = true)
+    #[Override]
+    public function getId($autoGenerate = true): string
     {
         return 'user-miniinfo';
     }
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         return Html::tag(
             'div',
@@ -123,8 +124,9 @@ class SalmonUserInfo extends Widget
             'nullDisplay' => Yii::t('app', 'N/A'),
         ]);
         $stats = $this->getUserStats();
-        $avg = fn ($value, int $decimal = 1): string => $fmt->asDecimal(
-            $stats->work_count > 0 ? $value / $stats->work_count : null,
+        // A total that is null counts as 0, as it did
+        $avg = static fn (?int $value, int $decimal = 1): string => $fmt->asDecimal(
+            $stats->work_count > 0 ? ($value ?? 0) / $stats->work_count : null,
             $decimal,
         );
         $data = [
@@ -203,7 +205,7 @@ class SalmonUserInfo extends Widget
 
             Yii::$app->view->on(
                 View::EVENT_END_BODY,
-                function (Event $event) use ($historyWidgetHtml): void {
+                static function (Event $event) use ($historyWidgetHtml): void {
                     echo $historyWidgetHtml;
                 },
             );
@@ -238,7 +240,7 @@ class SalmonUserInfo extends Widget
         return Html::tag(
             'div',
             implode('', array_map(
-                fn (array $item): string => MiniinfoData::widget($item),
+                static fn (array $item): string => MiniinfoData::widget($item),
                 $data,
             )) . $datetime,
             ['class' => 'row'],

@@ -15,7 +15,7 @@ use yii\helpers\StringHelper;
  * The following variables are available in this view:
  *
  * @var string $className the new migration class name without namespace
- * @var string $namespace the new migration class namespace
+ * @var string|null $namespace the new migration class namespace
  * @var string[]|null $traits
  * @var bool $inTransaction
  * @var string|null $upCode
@@ -27,17 +27,15 @@ $inTransaction = (isset($inTransaction) && $inTransaction);
 $upFuncName = $inTransaction ? 'safeUp' : 'up';
 $downFuncName = $inTransaction ? 'safeDown' : 'down';
 
-$codeFmt = fn (?string $code, int $indent): string => ($code === null || $code === '')
+$codeFmt = static fn (?string $code, int $indent): string => ($code === null || $code === '')
     ? ''
-    : (
-        implode(
-            "\n",
-            array_map(
-                fn (string $line): string => rtrim(str_repeat(' ', $indent) . $line),
-                explode("\n", $code),
-            ),
-        ) . "\n"
-    );
+    : implode(
+        "\n",
+        array_map(
+            static fn (string $line): string => rtrim(str_repeat(' ', $indent) . $line),
+            explode("\n", $code),
+        ),
+    ) . "\n";
 
 $uses = [
     Migration::class,
@@ -48,7 +46,7 @@ if (isset($traits)) {
     $uses = array_merge(
         $uses,
         array_map(
-            fn (string $trait): string => ltrim($trait, '\\'),
+            static fn (string $trait): string => ltrim($trait, '\\'),
             $traits,
         ),
     );
@@ -59,13 +57,13 @@ $uses = array_unique($uses);
 echo "<?php\n";
 echo "\n";
 echo "/**\n";
-echo " * @copyright Copyright (C) 2015-" . gmdate('Y', time() + 9 * 3600) . " AIZAWA Hina\n";
+echo ' * @copyright Copyright (C) 2015-' . gmdate('Y', time() + 9 * 3600) . " AIZAWA Hina\n";
 echo " * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT\n";
 echo " */\n";
 echo "\n";
 echo "declare(strict_types=1);\n";
 
-if (!empty($namespace)) {
+if ($namespace !== null && $namespace !== '') {
     echo "\n";
     echo "namespace {$namespace};\n";
 }

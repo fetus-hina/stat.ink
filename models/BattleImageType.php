@@ -5,29 +5,30 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "battle_image_type".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  *
  * @property BattleImage[] $battleImages
  */
-class BattleImageType extends ActiveRecord
+final class BattleImageType extends ActiveRecord
 {
-    public const ID_JUDGE = 1;
-    public const ID_RESULT = 2;
-    public const ID_GEAR = 3;
+    public const int ID_JUDGE = 1;
+    public const int ID_RESULT = 2;
+    public const int ID_GEAR = 3;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'battle_image_type';
     }
@@ -35,7 +36,8 @@ class BattleImageType extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['id', 'name'], 'required'],
@@ -48,7 +50,8 @@ class BattleImageType extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -56,10 +59,7 @@ class BattleImageType extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattleImages()
+    public function getBattleImages(): ActiveQuery
     {
         return $this->hasMany(BattleImage::class, ['type_id' => 'id']);
     }

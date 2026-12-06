@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\models\Battle;
 use yii\helpers\Html;
 use yii\web\View;
@@ -30,34 +32,33 @@ $gears = [$headgear, $clothing, $shoes];
     </tr>
   </thead>
   <tbody>
-<?php if ($headgear?->gear_id || $clothing?->gear_id || $shoes?->gear_id): ?>
+<?php if ($headgear?->gear_id || $clothing?->gear_id || $shoes?->gear_id) : ?>
     <tr>
       <th><?= Html::encode(Yii::t('app-battle', 'Gear')) ?></th>
-<?php foreach ($gears as $gear): ?>
+<?php foreach ($gears as $gear) : ?>
       <td><?= Html::encode($gear?->gear_id ? Yii::t('app-gear', $gear->gear->name ?? '') : '?') ?></td>
 <?php endforeach ?>
     </tr>
 <?php endif ?>
     <tr>
       <th><?= Html::encode(Yii::t('app', 'Primary Ability')) ?></th>
-<?php foreach ($gears as $gear): ?>
+<?php foreach ($gears as $gear) : ?>
       <td><?= Html::encode($gear?->primaryAbility ? Yii::t('app-ability', $gear->primaryAbility->name) : '') ?></td>
 <?php endforeach ?>
     </tr>
-<?php foreach (range(0, 2) as $i): ?>
+<?php foreach (range(0, 2) as $i) : ?>
     <tr>
-<?php if ($i === 0): ?>
+<?php if ($i === 0) : ?>
       <th rowspan="3"><?= Html::encode(Yii::t('app-battle', 'Secondary Abilities')) ?></th>
 <?php endif ?>
-<?php foreach ($gears as $gear): ?>
-      <td><?=
-        Html::encode((count($gear->secondaries ?? []) > $i)
-          ? ($gear->secondaries[$i]->ability ?? null)
+<?php foreach ($gears as $gear) : ?>
+      <td><?= Html::encode(
+        count($gear->secondaries ?? []) > $i
+          ? $gear->secondaries[$i]->ability ?? null
             ? Yii::t('app-ability', $gear->secondaries[$i]->ability->name ?? '')
             : Yii::t('app-ability', '(Locked)')
-          : ''
-        )
-      ?></td>
+          : '',
+      ) ?></td>
 <?php endforeach ?>
     </tr>
 <?php endforeach ?>

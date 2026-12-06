@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Exception;
+use Override;
 use app\models\query\LanguageQuery;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -21,11 +22,11 @@ use function vsprintf;
 /**
  * This is the model class for table "language".
  *
- * @property integer $id
+ * @property int $id
  * @property string $lang
  * @property string $name
  * @property string $name_en
- * @property integer $support_level_id
+ * @property int $support_level_id
  *
  * @property SupportLevel $supportLevel
  * @property LanguageCharset[] $languageCharsets
@@ -38,19 +39,22 @@ use function vsprintf;
  * @property-read string $languageCode
  * @property-read string $languageId
  */
-class Language extends ActiveRecord
+final class Language extends ActiveRecord
 {
+    #[Override]
     public static function find(): LanguageQuery
     {
         return new LanguageQuery(static::class);
     }
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'language';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['lang', 'name', 'name_en', 'support_level_id'], 'required'],
@@ -67,7 +71,8 @@ class Language extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

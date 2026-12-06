@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\salmon3\randomLoan\LoanCount;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
@@ -51,19 +52,13 @@ OgpHelper::default($this, title: $this->title);
 $dataProvider = Yii::createObject([
   'class' => ArrayDataProvider::class,
   'allModels' => array_map(
-    fn (string $key, int $count): array => [
-      'count' => $count,
-      'key' => $key,
-      'weapon' => $weapons[$key] ?? null,
-    ],
+    static fn (string $key, int $count): LoanCount => new LoanCount($key, $count, $weapons[$key] ?? null),
     array_keys($counts),
     array_values($counts),
   ),
   'pagination' => false,
   'sort' => false,
 ]);
-
-$dropdownDatePattern = DateTimeHelper::formatDH();
 
 ?>
 <div class="container">
@@ -84,10 +79,10 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
     implode(
       '',
       array_map(
-        function (SalmonSchedule3 $model) use ($schedule): string {
+        static function (SalmonSchedule3 $model) use ($schedule): string {
           $isRareOnly = array_sum(
             array_map(
-              fn (SalmonScheduleWeapon3 $info): int => $info->random?->key === 'random_rare' ? 1 : 0,
+              static fn (SalmonScheduleWeapon3 $info): int => $info->random?->key === 'random_rare' ? 1 : 0,
               $model->salmonScheduleWeapon3s,
             ),
           ) === 4;
@@ -147,14 +142,14 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
           DateTimeHelper::formatYMDH(),
         ),
       ]),
-    )
+    ),
   ) . "\n" ?>
   <?= Html::tag(
     'ul',
     implode(
       '',
       array_map(
-        fn (string $html): string => Html::tag('li', $html),
+        static fn (string $html): string => Html::tag('li', $html),
         array_filter(
           array_merge(
             [
@@ -174,7 +169,7 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
               ),
             ],
             array_map(
-              fn (SalmonScheduleWeapon3 $info): string => $info->weapon
+              static fn (SalmonScheduleWeapon3 $info): string => $info->weapon
                 ? WeaponName::widget([
                   'model' => $info->weapon,
                   'showName' => true,
@@ -213,8 +208,8 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
             'class' => 'nobr',
           ],
           'format' => 'raw',
-          'value' => fn (array $model): string => WeaponName::widget([
-            'model' => $model['weapon'],
+          'value' => static fn (LoanCount $model): string => WeaponName::widget([
+            'model' => $model->weapon,
             'showName' => true,
             'subInfo' => false,
           ]),
@@ -241,8 +236,8 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
           ],
           'contentOptions' => ['class' => 'text-right nobr'],
           'format' => ['percent', 2],
-          'value' => fn (array $model): ?float => $total > 0
-            ? $model['count'] / $total
+          'value' => static fn (LoanCount $model): ?float => $total > 0
+            ? $model->count / $total
             : null,
         ],
         [
@@ -255,8 +250,8 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
           ],
           'contentOptions' => ['class' => 'text-left'],
           'format' => 'raw',
-          'value' => fn (array $model): string => Progress::widget([
-            'percent' => 100 * $model['count'] / $max,
+          'value' => static fn (LoanCount $model): string => Progress::widget([
+            'percent' => 100 * $model->count / $max,
             'barOptions' => [
               'class' => 'progress-bar-info',
             ],
@@ -270,7 +265,7 @@ $dropdownDatePattern = DateTimeHelper::formatDH();
           ]),
         ],
       ],
-      'beforeRow' => fn ($unused1, $unused2, int $index): ?string => $index === 0
+      'beforeRow' => static fn ($unused1, $unused2, int $index): ?string => $index === 0
         ? Html::tag('tr', implode('', [
           Html::tag('td', Html::encode(Yii::t('app', 'Total')), ['class' => 'text-center']),
           Html::tag('td', Yii::$app->formatter->asInteger($total), ['class' => 'text-right nobr']),

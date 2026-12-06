@@ -14,6 +14,7 @@ final class m221002_102833_fest3_lobby_only extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('{{%lobby3}}', ['key', 'name', 'rank'], [
@@ -27,6 +28,7 @@ final class m221002_102833_fest3_lobby_only extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%lobby3}}', [

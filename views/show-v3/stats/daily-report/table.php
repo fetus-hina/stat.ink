@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\actions\show\v3\stats\DailyReportAction;
 use app\components\widgets\Icon;
+use app\enums\BattleResultFilter3;
 use app\models\Battle3FilterForm;
 use app\models\Lobby3;
 use app\models\Map3;
@@ -62,7 +63,7 @@ $headers = [
 ];
 $colspan = count($headers);
 
-$shortLabel = fn (string $short, string $full): string => $short === $full
+$shortLabel = static fn (string $short, string $full): string => $short === $full
   ? Html::encode($full)
   : Html::tag('span', Html::encode($short), [
     'class' => 'auto-tooltip',
@@ -72,13 +73,13 @@ $shortLabel = fn (string $short, string $full): string => $short === $full
 /**
  * @param array<string, string> $filter
  */
-$searchLink = fn (string $date, array $filter): string => Html::a(
+$searchLink = static fn (string $date, array $filter): string => Html::a(
   Icon::search(),
   [
     'show-v3/user',
     'screen_name' => $user->screen_name,
     'f' => array_merge($filter, [
-      'result' => Battle3FilterForm::RESULT_WIN_OR_LOSE,
+      'result' => BattleResultFilter3::WinOrLose->value,
       'term' => 'term',
       'term_from' => $date . ' 00:00:00',
       'term_to' => $date . ' 23:59:59',

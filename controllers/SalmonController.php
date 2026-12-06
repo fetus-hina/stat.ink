@@ -9,8 +9,10 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
+use Override;
 use Yii;
 use app\actions\salmon\FeedAction;
+use app\components\helpers\TypeHelper;
 use app\components\web\Controller;
 use app\models\Salmon2;
 use app\models\Salmon2DeleteForm;
@@ -23,17 +25,19 @@ use yii\filters\VerbFilter;
 use yii\helpers\Url;
 use yii\web\Cookie;
 
-use function strpos;
-use function time;
 use function is_array;
+use function str_contains;
+use function time;
 
 use const SORT_DESC;
 
-class SalmonController extends Controller
+final class SalmonController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             [
@@ -62,7 +66,7 @@ class SalmonController extends Controller
                 ],
                 'ruleConfig' => [
                     'class' => AccessRule::class,
-                    'matchCallback' => function ($rule, $action): bool {
+                    'matchCallback' => static function ($rule, $action): bool {
                         $model = Salmon2::findOne([
                             'id' => Yii::$app->getRequest()->get('id'),
                         ]);
@@ -76,7 +80,8 @@ class SalmonController extends Controller
         ];
     }
 
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'feed' => FeedAction::class,
@@ -92,7 +97,7 @@ class SalmonController extends Controller
 
         // リスト表示モード切替
         $request = Yii::$app->getRequest();
-        if ($request->get('v') != '') {
+        if (!TypeHelper::isBlank($request->get('v'))) {
             $view = $request->get('v');
             if ($view === 'simple' || $view === 'standard') {
                 Yii::$app->response->cookies->add(

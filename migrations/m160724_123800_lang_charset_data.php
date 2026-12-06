@@ -5,12 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\Charset;
 use app\models\Language;
 use yii\db\Migration;
 
-class m160724_123800_lang_charset_data extends Migration
+final class m160724_123800_lang_charset_data extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $langs = $this->getLanguages();
@@ -31,25 +35,32 @@ class m160724_123800_lang_charset_data extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('language_charset');
     }
 
-    private function getLanguages()
+    /**
+     * @return array<string, int>
+     */
+    private function getLanguages(): array
     {
         $ret = [];
         foreach (Language::find()->asArray()->all() as $row) {
-            $ret[$row['lang']] = $row['id'];
+            $ret[TypeHelper::string($row['lang'])] = TypeHelper::int($row['id']);
         }
         return $ret;
     }
 
-    private function getCharsets()
+    /**
+     * @return array<string, int>
+     */
+    private function getCharsets(): array
     {
         $ret = [];
         foreach (Charset::find()->asArray()->all() as $row) {
-            $ret[$row['php_name']] = $row['id'];
+            $ret[TypeHelper::string($row['php_name'])] = TypeHelper::int($row['id']);
         }
         return $ret;
     }

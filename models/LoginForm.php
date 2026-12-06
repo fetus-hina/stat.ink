@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
@@ -18,19 +21,20 @@ final class LoginForm extends Model
     /**
      * @var string|null
      */
-    public $screen_name;
+    public mixed $screen_name = null;
     /**
      * @var string|null
      */
-    public $password;
+    public mixed $password = null;
     /**
      * @var bool|int|string|null
      */
-    public $remember_me;
+    public mixed $remember_me = null;
 
     private User|false|null $user = false;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['screen_name', 'password'], 'required'],
@@ -50,7 +54,8 @@ final class LoginForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'screen_name' => Yii::t('app-user', 'Screen Name (Login Name)'),
@@ -92,7 +97,7 @@ final class LoginForm extends Model
         }
 
         $appUser = Yii::$app->user;
-        $appUser->on(\yii\web\User::EVENT_AFTER_LOGIN, function ($event) use ($user): void {
+        $appUser->on(\yii\web\User::EVENT_AFTER_LOGIN, static function ($event) use ($user): void {
             UserLoginHistory::login($user, LoginMethod::METHOD_PASSWORD);
             User::onLogin($user, LoginMethod::METHOD_PASSWORD);
         });

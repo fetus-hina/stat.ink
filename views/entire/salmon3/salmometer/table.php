@@ -11,7 +11,6 @@ use app\components\helpers\StandardError;
 use app\components\widgets\Icon;
 use app\models\StatSalmon3Salmometer;
 use yii\bootstrap\Progress;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -28,7 +27,7 @@ if ($totalSamples < 1 || !$data) {
   return;
 }
 
-$maxSamples = max(array_map(fn (StatSalmon3Salmometer $model): int => $model->jobs, $data));
+$maxSamples = max(array_map(static fn (StatSalmon3Salmometer $model): int => $model->jobs, $data));
 
 ?>
 <table class="table table-bordered table-striped m-0">
@@ -44,10 +43,7 @@ $maxSamples = max(array_map(fn (StatSalmon3Salmometer $model): int => $model->jo
       <th colspan="2" class="text-center">(<?= Html::encode(Yii::t('app', 'Total')) ?>)</th>
       <?= Html::tag(
         'td',
-        $fmt->format(
-          [$totalSamples, $totalCleared],
-          function (array $data) use ($fmt): string {
-            [$totalSamples, $totalCleared] = $data;
+        (static function (int $totalSamples, int $totalCleared) use ($fmt): string {
             if ($err = StandardError::winpct($totalCleared, $totalSamples)) {
               return Html::tag(
                 'span',
@@ -62,8 +58,7 @@ $maxSamples = max(array_map(fn (StatSalmon3Salmometer $model): int => $model->jo
               );
             }
             return Html::encode($fmt->asPercent($totalCleared / $totalSamples, 2));
-          },
-        ),
+        })($totalSamples, $totalCleared),
         ['class' => 'text-center'],
       ) . "\n" ?>
       <td class="text-center"><?= Html::encode($fmt->asInteger($totalSamples)) ?></td>
@@ -72,7 +67,7 @@ $maxSamples = max(array_map(fn (StatSalmon3Salmometer $model): int => $model->jo
     <?= implode(
       '',
       array_map(
-        function (int $level) use ($data, $fmt, $maxSamples): string {
+        static function (int $level) use ($data, $fmt, $maxSamples): string {
           $row = $data[$level] ?? null;
           return Html::tag(
             'tr',
@@ -83,7 +78,7 @@ $maxSamples = max(array_map(fn (StatSalmon3Salmometer $model): int => $model->jo
                 'td',
                 $fmt->format(
                   $row,
-                  function (?StatSalmon3Salmometer $row) use ($fmt): string {
+                  static function (?StatSalmon3Salmometer $row) use ($fmt): string {
                     if (!$row || $row->jobs < 1) {
                       return '-';
                     }

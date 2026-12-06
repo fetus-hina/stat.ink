@@ -5,18 +5,21 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v1;
 
+use Override;
 use app\models\DeathReasonType;
 use yii\base\Model;
 use yii\db\ActiveQuery;
 
-class DeathReasonGetForm extends Model
+final class DeathReasonGetForm extends Model
 {
-    /** @var mixed */
-    public $type;
+    public mixed $type = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['type'], 'exist',
@@ -29,7 +32,8 @@ class DeathReasonGetForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
         ];

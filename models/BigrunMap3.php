@@ -17,14 +17,14 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "bigrun_map3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  * @property string $short_name
- * @property integer|null $area
+ * @property int|null $area
  * @property-read string|null $release_at
  * @property-write string|ExpressionInterface|null $release_at
- * @property boolean $bigrun
+ * @property bool $bigrun
  *
  * @property BigrunMap3Alias[] $bigrunMap3Aliases
  * @property Salmon3[] $salmon3s
@@ -33,15 +33,16 @@ use yii\db\ExpressionInterface;
  * @property StatSalmon3MapKing[] $statSalmon3MapKings
  * @property StatSalmon3TideEvent[] $statSalmon3TideEvents
  */
-class BigrunMap3 extends ActiveRecord
+final class BigrunMap3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'bigrun_map3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['area', 'release_at'], 'default', 'value' => null],
@@ -59,7 +60,7 @@ class BigrunMap3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

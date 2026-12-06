@@ -16,8 +16,6 @@ use yii\web\View;
  * @var int $seconds
  */
 
-$f = Yii::$app->formatter;
-
 if ($battles > 0) {
   $average = (int)round($seconds / $battles);
   echo Html::tag(
@@ -30,6 +28,6 @@ if ($battles > 0) {
     ]),
     [
       'class' => 'small mt-2 mb-0 omit',
-    ]
+    ],
   );
 }

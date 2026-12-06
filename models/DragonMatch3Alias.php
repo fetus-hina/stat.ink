@@ -9,26 +9,29 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "dragon_match3_alias".
  *
- * @property integer $id
- * @property integer $dragon_id
+ * @property int $id
+ * @property int $dragon_id
  * @property string $key
  *
  * @property DragonMatch3 $dragon
  */
-class DragonMatch3Alias extends ActiveRecord
+final class DragonMatch3Alias extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'dragon_match3_alias';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['dragon_id', 'key'], 'required'],
@@ -40,7 +43,8 @@ class DragonMatch3Alias extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

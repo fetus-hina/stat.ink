@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160912_124153_event_data extends Migration
+final class m160912_124153_event_data extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('event', ['date', 'name', 'icon'], [
@@ -65,6 +68,7 @@ class m160912_124153_event_data extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('event');

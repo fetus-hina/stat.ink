@@ -16,6 +16,7 @@ use app\models\Ability3;
 use yii\base\Action;
 
 use function array_map;
+use function array_values;
 
 use const SORT_ASC;
 
@@ -31,15 +32,15 @@ final class AbilityAction extends Action
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return list<array<string, mixed>>
      */
     public function run(bool $full = false): array
     {
-        return array_map(
-            fn (Ability3 $model): array => AbilityApiFormatter::toJson($model, $full),
+        return array_values(array_map(
+            static fn (Ability3 $model): array => AbilityApiFormatter::toJson($model, $full),
             Ability3::find()
                 ->orderBy(['rank' => SORT_ASC])
                 ->all(),
-        );
+        ));
     }
 }

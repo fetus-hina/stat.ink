@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\RatioAsset;
 use app\assets\TableResponsiveForceAsset;
 use app\models\Rule3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
@@ -41,8 +40,6 @@ if ($rule->key === 'nawabari') {
 RatioAsset::register($this);
 TableResponsiveForceAsset::register($this);
 
-$fmt = Yii::$app->formatter;
-
 $width = 100.0 / (20 + 1);
 
 $this->registerCss(
@@ -58,19 +55,16 @@ $this->registerCss(
   '@media screen and (min-width:768px){.table-responsive table.rule-table{table-layout:fixed}}',
 );
 
-$fragmentId = hash_hmac(
-  'sha256',
+// The fragment cache serializes the ID and the variations into its key
+$cacheVariations = [
   Json::encode($data),
-  vsprintf('%s?%s', [
-    __FILE__,
-    http_build_query([
-      'language' => Yii::$app->language,
-      'version' => 2,
-    ]),
-  ]),
-);
+  $lobbyKey,
+  $rule->key,
+  Yii::$app->language,
+  2, // cache version
+];
 
-if ($this->beginCache($fragmentId, ['duration' => 6 * 3600])) {
+if ($this->beginCache(__FILE__, ['duration' => 6 * 3600, 'variations' => $cacheVariations])) {
   echo Html::tag(
     'div',
     $this->render('table', compact('data', 'lobbyKey', 'rule')),

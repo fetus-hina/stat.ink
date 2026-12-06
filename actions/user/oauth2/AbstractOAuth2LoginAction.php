@@ -22,6 +22,9 @@ use yii\web\Controller;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
+use function is_int;
+use function is_string;
+
 abstract class AbstractOAuth2LoginAction extends Action
 {
     abstract protected function isProviderEnabled(): bool;
@@ -67,23 +70,24 @@ abstract class AbstractOAuth2LoginAction extends Action
             return $response->redirect(Url::to(['user/login'], true), 303);
         }
 
-        if ($request->get('code')) {
-            $expectedState = $session->get($sessionKey);
+        $code = TypeHelper::stringOrNull($request->get('code')) ?? '';
+        if ($code) {
+            $expectedState = TypeHelper::stringOrNull($session->get($sessionKey)) ?? '';
             $session->remove($sessionKey);
-            $actualState = (string)$request->get('state');
-            if (!$expectedState || $actualState !== (string)$expectedState) {
+            $actualState = TypeHelper::stringOrNull($request->get('state')) ?? '';
+            if (!$expectedState || $actualState !== $expectedState) {
                 throw new BadRequestHttpException('Invalid state parameter.');
             }
 
             $token = TypeHelper::instanceOf(
                 $provider->getAccessToken('authorization_code', [
-                    'code' => (string)$request->get('code'),
+                    'code' => $code,
                 ]),
                 AccessToken::class,
             );
             $resourceOwner = $provider->getResourceOwner($token);
             $externalId = $resourceOwner->getId();
-            if ($externalId !== null && $externalId !== '') {
+            if (is_int($externalId) || (is_string($externalId) && $externalId !== '')) {
                 $info = $this->findExistingLink($externalId);
                 if ($info && $info->login()) {
                     if (!$user = Yii::$app->user->identity) {

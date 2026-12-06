@@ -5,31 +5,36 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v1;
 
+use Override;
+use app\components\helpers\TypeHelper;
+use app\components\validators\NotArrayValidator;
 use app\models\Ability;
 use app\models\Gear;
 use yii\base\Model;
 
 use function count;
 use function is_array;
+use function is_scalar;
 use function sprintf;
 
 abstract class BaseGearForm extends Model
 {
-    /** @var mixed */
-    public $gear;
-    /** @var mixed */
-    public $primary_ability;
-    /** @var mixed */
-    public $secondary_abilities;
+    public mixed $gear = null;
+    public mixed $primary_ability = null;
+    public mixed $secondary_abilities = null;
 
     // subclass should return one of "headgear", "clothing" or "shoes".
     abstract public function getType(): string;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
+            [['gear', 'primary_ability'], NotArrayValidator::class],
             [['gear'], 'exist',
                 'targetClass' => Gear::class,
                 'targetAttribute' => 'key',
@@ -93,8 +98,13 @@ abstract class BaseGearForm extends Model
             return;
         }
         foreach ($values as $i => $value) {
+            if ($value !== null && !is_scalar($value)) {
+                $this->addError($attribute, "[{$i}] must be a key-string.");
+                continue;
+            }
+
             $value = (string)$value;
-            if ($value == '') {
+            if ($value === '') {
                 continue;
             }
             $ability = Ability::findOne(['key' => $value]);
@@ -109,9 +119,9 @@ abstract class BaseGearForm extends Model
     public function getGearModel(): ?Gear
     {
         if ($this->gearModel === false) {
-            $this->gearModel = $this->gear == ''
+            $this->gearModel = TypeHelper::isBlank($this->gear)
                 ? null
-                : Gear::findOne(['key' => (string)$this->gear]);
+                : Gear::findOne(['key' => TypeHelper::stringOrEmpty($this->gear)]);
         }
         return $this->gearModel;
     }

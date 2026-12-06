@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160201_113528_blog_entry extends Migration
+final class m160201_113528_blog_entry extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('blog_entry', [
@@ -20,6 +23,7 @@ class m160201_113528_blog_entry extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('blog_entry');

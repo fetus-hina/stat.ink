@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181021_163348_force_blackout extends Migration
+final class m181021_163348_force_blackout extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('force_blackout2', [
@@ -24,6 +25,7 @@ class m181021_163348_force_blackout extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('force_blackout2');

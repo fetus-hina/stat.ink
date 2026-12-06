@@ -7,16 +7,16 @@
 
 declare(strict_types=1);
 
+use app\components\grid\WinRateCorrelationFilter;
 use app\models\StatWeapon3Usage;
 use app\models\StatWeapon3UsagePerVersion;
 use app\models\StatWeapon3XUsage;
 use app\models\StatWeapon3XUsagePerVersion;
-use yii\helpers\Html;
 
-$calc = fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): float => $model->avg_kill + $model->avg_assist;
+$calc = static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): float => $model->avg_kill + $model->avg_assist;
 
 return [
-  'contentOptions' => fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
+  'contentOptions' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
     'class' => 'text-right',
     'data-sort-value' => $calc($model),
   ],
@@ -25,7 +25,7 @@ return [
     'data-sort' => 'float',
     'data-sort-default' => 'desc',
   ],
-  'filter' => (require __DIR__ . '/includes/correlation-filter.php')($calc),
+  'filter' => WinRateCorrelationFilter::create($calc),
   'filterOptions' => ['class' => 'text-right'],
   'label' => Yii::t('app-entire', 'Avg K+A'),
   'value' => $calc,

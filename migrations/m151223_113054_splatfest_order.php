@@ -5,16 +5,20 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\Region;
 use yii\db\Migration;
 
-class m151223_113054_splatfest_order extends Migration
+final class m151223_113054_splatfest_order extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{splatfest}} ADD COLUMN [[order]] INTEGER');
         $transaction = Yii::$app->db->beginTransaction();
-        $jp = Region::findOne(['key' => 'jp'])->id;
+        $jp = TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id;
         $jpStarts = [
             '2015-06-13 18:00:00+09',
             '2015-07-03 15:00:00+09',
@@ -38,6 +42,7 @@ class m151223_113054_splatfest_order extends Migration
         $this->createIndex('ix_splatfest_1', 'splatfest', ['region_id', 'order'], true);
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{splatfest}} DROP COLUMN [[order]]');

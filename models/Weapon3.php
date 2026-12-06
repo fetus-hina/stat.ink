@@ -17,12 +17,12 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "weapon3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
- * @property integer $mainweapon_id
- * @property integer|null $subweapon_id
- * @property integer|null $special_id
- * @property integer $canonical_id
+ * @property int $mainweapon_id
+ * @property int|null $subweapon_id
+ * @property int|null $special_id
+ * @property int $canonical_id
  * @property string $name
  * @property-read string $release_at
  * @property-write string|ExpressionInterface $release_at
@@ -62,15 +62,16 @@ use yii\db\ExpressionInterface;
  * @property Weapon3[] $weapon3s
  * @property XMatchingGroupWeapon3[] $xMatchingGroupWeapon3s
  */
-class Weapon3 extends ActiveRecord
+final class Weapon3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'weapon3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['subweapon_id', 'special_id'], 'default', 'value' => null],
@@ -92,7 +93,7 @@ class Weapon3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

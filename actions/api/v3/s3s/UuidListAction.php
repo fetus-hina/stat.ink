@@ -48,7 +48,7 @@ final class UuidListAction extends Action
         $resp->statusCode = 200;
         $resp->content = null;
         $resp->data = Yii::$app->db->transaction(
-            fn () => self::getList($user, $lobby),
+            static fn (): array => self::getList($user, $lobby),
             Transaction::REPEATABLE_READ,
         );
 
@@ -105,7 +105,7 @@ final class UuidListAction extends Action
     /**
      * @return int|int[]
      */
-    private static function getLobbyIdByKey(string $lobby)
+    private static function getLobbyIdByKey(string $lobby): array|int
     {
         if ($lobby === 'bankara') {
             return [

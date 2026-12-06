@@ -5,15 +5,19 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m180302_051616_quadhopper_id extends Migration
+final class m180302_051616_quadhopper_id extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('weapon2', ['splatnet' => 5040], ['key' => 'quadhopper_black']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('weapon2', ['splatnet' => null], ['key' => 'quadhopper_black']);

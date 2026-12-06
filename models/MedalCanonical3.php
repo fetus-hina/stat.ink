@@ -16,22 +16,23 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "medal_canonical3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
- * @property boolean $gold
+ * @property bool $gold
  * @property string $name
  *
  * @property Medal3[] $medal3s
  */
-class MedalCanonical3 extends ActiveRecord
+final class MedalCanonical3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'medal_canonical3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'gold', 'name'], 'required'],
@@ -43,7 +44,7 @@ class MedalCanonical3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

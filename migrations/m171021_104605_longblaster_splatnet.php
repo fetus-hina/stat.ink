@@ -5,15 +5,19 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m171021_104605_longblaster_splatnet extends Migration
+final class m171021_104605_longblaster_splatnet extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('weapon2', ['splatnet' => 220], ['key' => 'longblaster']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('weapon2', ['splatnet' => null], ['key' => 'longblaster']);

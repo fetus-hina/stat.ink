@@ -15,6 +15,7 @@ use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use SplFileInfo;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\i18n\IcuMessageChecker;
 use app\components\i18n\TranslationArgumentCollector;
 use app\components\i18n\TranslationCallExtractor;
@@ -24,6 +25,7 @@ use yii\base\InvalidConfigException;
 use yii\console\ExitCode;
 use yii\i18n\PhpMessageSource;
 
+use function array_filter;
 use function array_intersect;
 use function array_map;
 use function array_unique;
@@ -63,9 +65,9 @@ use const STDOUT;
  */
 final class CheckKeysAction extends Action
 {
-    private const MASTER_LANGUAGE = 'ja';
+    private const string MASTER_LANGUAGE = 'ja';
 
-    private const EXCLUDE_DIRS = [
+    private const array EXCLUDE_DIRS = [
         '.git',
         'messages',
         'node_modules',
@@ -78,7 +80,7 @@ final class CheckKeysAction extends Action
     /**
      * Translations that intentionally drop a placeholder
      */
-    private const ICU_CHECK_EXCEPTIONS = [
+    private const array ICU_CHECK_EXCEPTIONS = [
         // Splatoon 1 Splatfest titles; the French titles do not include the team name
         'fr/fest.php' => [
             '{0} Champion',
@@ -111,22 +113,22 @@ final class CheckKeysAction extends Action
             }
         }
 
-        $categories = array_unique(array_map(fn (array $c): string => $c['category'], $calls));
+        $categories = array_unique(array_map(static fn (array $c): string => $c['category'], $calls));
         $missing = TranslationKeyChecker::findMissing($calls, $this->loadCatalogs($categories));
         usort(
             $missing,
-            fn (array $a, array $b): int => [$a['file'], $a['line']] <=> [$b['file'], $b['line']],
+            static fn (array $a, array $b): int => [$a['file'], $a['line']] <=> [$b['file'], $b['line']],
         );
 
         foreach ($missing as $m) {
             fprintf(
                 STDOUT,
                 "%s:%d: [%s] %s (%s)\n",
-                $m['file'],
-                $m['line'],
+                TypeHelper::string($m['file']),
+                TypeHelper::int($m['line']),
                 $m['category'],
                 $m['message'],
-                $m['reason'],
+                $m['reason']->value,
             );
         }
 
@@ -237,20 +239,20 @@ final class CheckKeysAction extends Action
         $it = new RecursiveIteratorIterator(
             new RecursiveCallbackFilterIterator(
                 new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS),
-                fn (SplFileInfo $file, string $path, RecursiveDirectoryIterator $it): bool => $it->hasChildren()
+                static fn (SplFileInfo $file, string $path, RecursiveDirectoryIterator $it): bool => $it->hasChildren()
                     ? !($it->getSubPath() === '' && in_array($file->getFilename(), self::EXCLUDE_DIRS, true))
                     : $file->getExtension() === 'php',
             ),
         );
 
         foreach ($it as $file) {
-            yield $file->getPathname();
+            yield TypeHelper::instanceOf($file, SplFileInfo::class)->getPathname();
         }
     }
 
     /**
      * @param string[] $categories
-     * @return array<string, array<string, string>|null>
+     * @return array<string, array<array-key, string>|null>
      */
     private function loadCatalogs(array $categories): array
     {
@@ -262,7 +264,8 @@ final class CheckKeysAction extends Action
             }
 
             $catalog = file_exists($path) ? require $path : null;
-            $catalogs[$category] = is_array($catalog) ? $catalog : null;
+            // A message that is not a string is treated as missing
+            $catalogs[$category] = is_array($catalog) ? array_filter($catalog, is_string(...)) : null;
         }
         return $catalogs;
     }
@@ -281,7 +284,8 @@ final class CheckKeysAction extends Action
             return null;
         }
 
-        $file = $source->fileMap[$category] ?? str_replace('\\', '/', $category) . '.php';
+        $fileMap = $source instanceof PhpMessageSource ? $source->fileMap : [];
+        $file = TypeHelper::stringOrNull($fileMap[$category] ?? null) ?? str_replace('\\', '/', $category) . '.php';
         return $basePath . '/' . self::MASTER_LANGUAGE . '/' . $file;
     }
 }

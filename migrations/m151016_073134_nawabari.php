@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151016_073134_nawabari extends Migration
+final class m151016_073134_nawabari extends Migration
 {
+    #[Override]
     public function up()
     {
         $sql = 'ALTER TABLE {{battle}} ' . implode(', ', [
@@ -23,7 +26,7 @@ class m151016_073134_nawabari extends Migration
         $update = sprintf(
             'UPDATE {{battle}} SET %s FROM {{battle_nawabari}} AS {{t}} WHERE {{battle}}.[[id]] = {{t}}.[[id]]',
             implode(', ', array_map(
-                fn ($col) => sprintf('[[%1$s]] = {{t}}.[[%1$s]]', $col),
+                static fn ($col) => sprintf('[[%1$s]] = {{t}}.[[%1$s]]', $col),
                 [
                     'my_point',
                     'my_team_final_point',
@@ -37,6 +40,7 @@ class m151016_073134_nawabari extends Migration
         $this->dropTable('battle_nawabari');
     }
 
+    #[Override]
     public function down()
     {
         echo "m151016_073134_nawabari cannot be reverted.\n";

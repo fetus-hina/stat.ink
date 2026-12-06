@@ -14,7 +14,7 @@ use yii\web\View;
 return [
   'label' => Yii::t('app', 'Note (private)'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     if (
       $model->private_note === null ||
       trim((string)$model->private_note) === ''
@@ -35,19 +35,19 @@ return [
       $view->registerJs(
         '!function(a){"use strict";var o=a("#private-note-show"),e=a("#private-note"),n=a(".fa",o);' .
         'o.hover(function(){n.removeClass("fa-lock").addClass("fa-unlock-alt")},function(){' .
-        'n.removeClass("fa-unlock-alt").addClass("fa-lock")}).click(function(){o.hide(),e.show()})}(jQuery);'
+        'n.removeClass("fa-unlock-alt").addClass("fa-lock")}).click(function(){o.hide(),e.show()})}(jQuery);',
       );
     }
 
     return implode('', [
       Html::button(
         Html::tag('span', '', ['class' => 'fa fa-lock']),
-        ['class' => 'btn btn-default', 'id' => 'private-note-show']
+        ['class' => 'btn btn-default', 'id' => 'private-note-show'],
       ),
       Html::tag(
         'div',
         Yii::$app->formatter->asNtext($model->private_note),
-        ['id' => 'private-note']
+        ['id' => 'private-note'],
       ),
     ]);
   },

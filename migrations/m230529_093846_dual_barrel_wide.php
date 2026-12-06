@@ -17,6 +17,7 @@ final class m230529_093846_dual_barrel_wide extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -62,6 +63,7 @@ final class m230529_093846_dual_barrel_wide extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('dualsweeper_custom', salmon: false);
@@ -74,6 +76,7 @@ final class m230529_093846_dual_barrel_wide extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

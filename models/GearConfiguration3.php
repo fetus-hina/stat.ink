@@ -9,15 +9,16 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "gear_configuration3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $fingerprint
- * @property integer|null $ability_id
+ * @property int|null $ability_id
  *
  * @property Ability3|null $ability
  * @property BattlePlayer3[] $battlePlayer3s
@@ -25,14 +26,16 @@ use yii\db\ActiveRecord;
  * @property BattlePlayer3[] $battlePlayer3s1
  * @property GearConfigurationSecondary3[] $gearConfigurationSecondary3s
  */
-class GearConfiguration3 extends ActiveRecord
+final class GearConfiguration3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'gear_configuration3';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['fingerprint'], 'required'],
@@ -44,7 +47,8 @@ class GearConfiguration3 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

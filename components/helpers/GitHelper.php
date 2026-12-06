@@ -12,11 +12,9 @@ namespace app\components\helpers;
 use DateTimeImmutable;
 use Exception;
 use Yii;
-use yii\console\ExitCode;
 use yii\i18n\Formatter;
 
 use function escapeshellarg;
-use function exec;
 use function min;
 use function time;
 use function trim;
@@ -47,15 +45,13 @@ final class GitHelper
             escapeshellarg('%at%n%ct'),
             escapeshellarg($path),
         ]);
-        $status = null;
-        $lines = [];
-        @exec($cmdline, $lines, $status);
-        if ($status !== ExitCode::OK) {
+        $result = ShellCommand::run($cmdline);
+        if (!$result->isSuccessful()) {
             throw new Exception('Could not get commits');
         }
 
         $earliest = time();
-        foreach ($lines as $line) {
+        foreach ($result->lines as $line) {
             if (!$line = trim($line)) {
                 continue;
             }

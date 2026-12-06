@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\helpers;
 
 use DateTime;
@@ -12,14 +14,15 @@ use DateTimeZone;
 
 use function floor;
 use function is_float;
+use function is_int;
 use function sprintf;
 
-class DateTimeFormatter
+final class DateTimeFormatter
 {
     public static function unixTimeToString(mixed $unixtime, ?DateTimeZone $tz = null): string
     {
         $isFloat = is_float($unixtime);
-        $datetime = self::createDateTimeFromFloatedUnixtime((float)$unixtime);
+        $datetime = self::createDateTimeFromFloatedUnixtime(TypeHelper::floatOrNull($unixtime) ?? 0.0);
         $datetime->setTimeZone($tz ?? self::getDefaultTimeZone());
         return $datetime->format(
             $isFloat ? 'Y-m-d\TH:i:s.uP' : 'Y-m-d\TH:i:sP',
@@ -31,9 +34,10 @@ class DateTimeFormatter
      */
     public static function unixTimeToJsonArray(mixed $unixtime, ?DateTimeZone $tz = null): array
     {
+        $time = is_int($unixtime) ? $unixtime : (int)(TypeHelper::floatOrNull($unixtime) ?? 0.0);
         return [
-            'time' => (int)$unixtime,
-            'iso8601' => static::unixTimeToString((int)$unixtime, $tz),
+            'time' => $time,
+            'iso8601' => static::unixTimeToString($time, $tz),
         ];
     }
 

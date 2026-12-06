@@ -5,27 +5,28 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "fest_title_gender".
  *
- * @property integer $title_id
- * @property integer $gender_id
+ * @property int $title_id
+ * @property int $gender_id
  * @property string $name
  *
  * @property FestTitle $title
  * @property Gender $gender
  */
-class FestTitleGender extends ActiveRecord
+final class FestTitleGender extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'fest_title_gender';
     }
@@ -33,7 +34,8 @@ class FestTitleGender extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['title_id', 'gender_id', 'name'], 'required'],
@@ -45,7 +47,8 @@ class FestTitleGender extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'title_id' => 'Title ID',
@@ -54,18 +57,12 @@ class FestTitleGender extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTitle()
+    public function getTitle(): ActiveQuery
     {
         return $this->hasOne(FestTitle::class, ['id' => 'title_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGender()
+    public function getGender(): ActiveQuery
     {
         return $this->hasOne(Gender::class, ['id' => 'gender_id']);
     }

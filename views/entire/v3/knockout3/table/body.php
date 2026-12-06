@@ -34,10 +34,10 @@ use yii\web\View;
     'data' => ArrayHelper::map(
       array_filter(
         $data,
-        fn (Knockout3 $model): bool => $model->map_id === $mapId,
+        static fn (Knockout3 $model): bool => $model->map_id === $mapId,
       ),
       'rule_id',
-      fn (Knockout3 $v): Knockout3 => $v,
+      static fn (Knockout3 $v): Knockout3 => $v,
     ),
   ]) . "\n" ?>
 <?php } ?>

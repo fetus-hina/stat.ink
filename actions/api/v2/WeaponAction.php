@@ -12,6 +12,7 @@ namespace app\actions\api\v2;
 use Generator;
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Language;
 use app\models\Weapon2;
 use yii\helpers\ArrayHelper;
@@ -22,7 +23,7 @@ use function sprintf;
 
 use const SORT_ASC;
 
-class WeaponAction extends BaseAction
+final class WeaponAction extends BaseAction
 {
     /**
      * @return array<mixed>
@@ -47,33 +48,31 @@ class WeaponAction extends BaseAction
 
         //TODO: query filter
 
-        switch ((string)Yii::$app->request->get('format')) {
-            case 'csv':
-                $response->format = 'csv';
-                $response->setDownloadHeaders('statink-weapon2.csv', 'text/csv; charset=UTF-8');
-                return [
-                    'separator' => ',',
-                    'inputCharset' => Yii::$app->charset,
-                    'outputCharset' => 'UTF-8',
-                    'appendBOM' => true,
-                    'rows' => $this->formatCsvRows(
-                        $query
-                            ->innerJoinWith(['type', 'type.category'])
-                            ->orderBy([
-                                'weapon_category2.id' => SORT_ASC,
-                                'weapon_type2.id' => SORT_ASC,
-                                'weapon2.name' => SORT_ASC,
-                            ])
-                            ->all(),
-                    ),
-                ];
-
-            default:
-                return ArrayHelper::getColumn(
-                    $query->all(),
-                    fn (Weapon2 $weapon): array => $weapon->toJsonArray(),
-                );
+        if (TypeHelper::stringOrNull(Yii::$app->request->get('format')) === 'csv') {
+            $response->format = 'csv';
+            $response->setDownloadHeaders('statink-weapon2.csv', 'text/csv; charset=UTF-8');
+            return [
+                'separator' => ',',
+                'inputCharset' => Yii::$app->charset,
+                'outputCharset' => 'UTF-8',
+                'appendBOM' => true,
+                'rows' => $this->formatCsvRows(
+                    $query
+                        ->innerJoinWith(['type', 'type.category'])
+                        ->orderBy([
+                            'weapon_category2.id' => SORT_ASC,
+                            'weapon_type2.id' => SORT_ASC,
+                            'weapon2.name' => SORT_ASC,
+                        ])
+                        ->all(),
+                ),
+            ];
         }
+
+        return ArrayHelper::getColumn(
+            $query->all(),
+            static fn (Weapon2 $weapon): array => $weapon->toJsonArray(),
+        );
     }
 
     /**
@@ -92,7 +91,7 @@ class WeaponAction extends BaseAction
             ['category1', 'category2', 'key', 'subweapon', 'special', 'mainweapon', 'reskin', 'splatnet'],
             ArrayHelper::getColumn(
                 $langs,
-                fn (string $lang) => sprintf('[%s]', $lang),
+                static fn (string $lang): string => sprintf('[%s]', $lang),
             ),
         );
 
@@ -111,7 +110,7 @@ class WeaponAction extends BaseAction
                 ],
                 ArrayHelper::getColumn(
                     $langs,
-                    fn (string $langCode): string => $i18n->translate(
+                    static fn (string $langCode): string => $i18n->translate(
                         'app-weapon2',
                         $weapon->name,
                         [],

@@ -12,6 +12,7 @@ namespace app\actions\entire\v3;
 use LogicException;
 use Yii;
 use app\components\helpers\Season3Helper;
+use app\components\helpers\TypeHelper;
 use app\models\KDWin3FilterForm;
 use app\models\Lobby3;
 use app\models\Rule3;
@@ -52,7 +53,7 @@ final class KDWin3Action extends Action
                     ['entire/kd-win3',
                         'filter' => array_filter(
                             $filter->attributes,
-                            fn (?string $value): bool => trim((string)$value) !== '',
+                            static fn (mixed $value): bool => trim(TypeHelper::stringOrNull($value) ?? '') !== '',
                         ),
                     ],
                 );
@@ -62,7 +63,7 @@ final class KDWin3Action extends Action
         return $controller->render(
             'v3/kd-win3',
             Yii::$app->db->transaction(
-                fn (Connection $db): array => [
+                static fn (Connection $db): array => [
                     'data' => self::makeData($db, $filter),
                     'filter' => $filter,
                     'lobbies' => self::getLobbies($db),
@@ -119,9 +120,10 @@ final class KDWin3Action extends Action
         $results = [];
         $handle = $query->createCommand($db)->query();
         foreach ($handle as $row) {
-            $rule = (int)$row['rule_id'];
-            $k = (int)$row['kills'];
-            $d = (int)$row['deaths'];
+            $row = TypeHelper::array($row);
+            $rule = TypeHelper::int($row['rule_id']);
+            $k = TypeHelper::int($row['kills']);
+            $d = TypeHelper::int($row['deaths']);
 
             if (!isset($results[$rule])) {
                 $results[$rule] = [];
@@ -132,8 +134,8 @@ final class KDWin3Action extends Action
             }
 
             $results[$rule][$d][$k] = [
-                'battles' => (int)$row['battles'],
-                'wins' => (int)$row['wins'],
+                'battles' => TypeHelper::int($row['battles']),
+                'wins' => TypeHelper::int($row['wins']),
             ];
         }
 
@@ -145,10 +147,9 @@ final class KDWin3Action extends Action
      */
     private static function getSeasons(): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Season3Helper::getSeasons(),
             'key',
-            fn (Season3 $v): Season3 => $v,
         );
     }
 
@@ -157,13 +158,12 @@ final class KDWin3Action extends Action
      */
     private static function getLobbies(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Lobby3::find()
                 ->andWhere(['<>', 'key', 'private'])
                 ->orderBy(['rank' => SORT_ASC])
                 ->all($db),
             'key',
-            fn (Lobby3 $v): Lobby3 => $v,
         );
     }
 
@@ -172,13 +172,12 @@ final class KDWin3Action extends Action
      */
     private static function getRules(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Rule3::find()
                 ->andWhere(['<>', 'key', 'tricolor'])
                 ->orderBy(['rank' => SORT_ASC])
                 ->all($db),
             'id',
-            fn (Rule3 $v): Rule3 => $v,
         );
     }
 }

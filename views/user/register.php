@@ -7,8 +7,8 @@
 
 declare(strict_types=1);
 
-use app\actions\user\RegisterAction;
 use app\components\widgets\AdWidget;
+use app\enums\RegisterMethod;
 use app\models\RegisterForm;
 use yii\helpers\Html;
 use yii\web\View;
@@ -16,7 +16,7 @@ use yii\web\View;
 /**
  * @var RegisterForm $register
  * @var View $this
- * @var string $method
+ * @var RegisterMethod $method
  */
 
 $this->title = implode(' | ', [
@@ -34,9 +34,9 @@ $this->title = implode(' | ', [
       <?= Html::a(
         Yii::t('app-user', 'If you already have an account, please click here.'),
         ['user/login'],
-        []
+        [],
       ) . "\n" ?>
-      <?= $method === RegisterAction::METHOD_PASSWORD
+      <?= $method === RegisterMethod::Password
         ? $this->render('register/password', compact('register'))
         : $this->render('register/passkey', compact('register'))
       ?>
@@ -45,11 +45,11 @@ $this->title = implode(' | ', [
         Html::a(
           Html::encode(Yii::t('app', 'Login')),
           ['/user/login'],
-          ['class' => 'btn btn-default btn-block']
+          ['class' => 'btn btn-default btn-block'],
         ),
         ['style' => [
           'margin-top' => '15px',
-        ]]
+        ]],
       ) . "\n" ?>
     </div>
     <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6" style="padding:0 5%">

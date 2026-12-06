@@ -30,26 +30,34 @@ $labels = [];
 $dataSets = [];
 $rowId = 0;
 
-$make = fn (int $rowId, array $errInfo): array => [
-  'x' => $errInfo['rate'] * 100,
-  'xMax' => [$errInfo['max95ci'] * 100, $errInfo['max99ci'] * 100],
-  'xMin' => [$errInfo['min95ci'] * 100, $errInfo['min99ci'] * 100],
-  'y' => $rowId,
-];
+// The win % of the attackers and its confidence intervals, or null if it can not be estimated
+$make = static function (int $rowId, int $wins, int $battles): ?array {
+  $errInfo = StandardError::winpct($wins, $battles);
+  return $errInfo
+    ? [
+      'x' => $errInfo['rate'] * 100,
+      'xMax' => [$errInfo['max95ci'] * 100, $errInfo['max99ci'] * 100],
+      'xMin' => [$errInfo['min95ci'] * 100, $errInfo['min99ci'] * 100],
+      'y' => $rowId,
+    ]
+    : null;
+};
 
 if (
   count($tricolorStats) > 1 &&
-  $errInfo = StandardError::winpct(
+  $dataSet = $make(
+    $rowId,
     (int)array_sum(ArrayHelper::getColumn($tricolorStats, 'attacker_wins')),
     (int)array_sum(ArrayHelper::getColumn($tricolorStats, 'battles')),
   )
 ) {
   $labels[] = Yii::t('app', 'Total');
-  $dataSets[] = $make($rowId++, $errInfo);
+  $dataSets[] = $dataSet;
+  ++$rowId;
 }
 
 foreach ($tricolorStats as $row) {
-  if (!$errInfo = StandardError::winpct((int)$row['attacker_wins'], (int)$row['battles'])) {
+  if (!$dataSet = $make($rowId, (int)$row['attacker_wins'], (int)$row['battles'])) {
     continue;
   }
 
@@ -57,7 +65,8 @@ foreach ($tricolorStats as $row) {
     Yii::t('app-map3', $stages[$row['map_id']]->short_name ?? '') ?: sprintf('#%d', $row['map_id']),
     $fmt->asInteger($row['battles']),
   ]);
-  $dataSets[] = $make($rowId++, $errInfo);
+  $dataSets[] = $dataSet;
+  ++$rowId;
 }
 
 if (!$labels || !$dataSets) {
@@ -71,8 +80,8 @@ JqueryEasyChartjsAsset::register($this);
 
 $this->registerJs('$(".splatfest3-chart-attacker").easyChartJs();');
 
-$min99ci = min(array_map(fn (array $v): mixed => $v['xMin'][1], $dataSets));
-$max99ci = max(array_map(fn (array $v): mixed => $v['xMax'][1], $dataSets));
+$min99ci = min(array_map(static fn (array $v): mixed => $v['xMin'][1], $dataSets));
+$max99ci = max(array_map(static fn (array $v): mixed => $v['xMax'][1], $dataSets));
 
 $chartRangeOneSide = max(
     20,

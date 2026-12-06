@@ -16,12 +16,12 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "rule3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  * @property string $short_name
- * @property integer $rank
- * @property integer $group_id
+ * @property int $rank
+ * @property int $group_id
  *
  * @property Battle3[] $battle3s
  * @property EventSchedule3[] $eventSchedule3s
@@ -63,15 +63,16 @@ use yii\db\ActiveRecord;
  * @property User[] $users
  * @property User[] $users0
  */
-class Rule3 extends ActiveRecord
+final class Rule3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'rule3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name', 'short_name', 'rank', 'group_id'], 'required'],
@@ -84,7 +85,7 @@ class Rule3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

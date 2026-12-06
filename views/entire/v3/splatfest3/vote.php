@@ -23,7 +23,7 @@ $this->registerCss(
     implode(
         '',
         array_map(
-            fn (string $key): string => vsprintf('.progress-bar-%s{background-color:#%s}', [
+            static fn (string $key): string => vsprintf('.progress-bar-%s{background-color:#%s}', [
                 $key,
                 $colors[$key],
             ]),
@@ -62,7 +62,7 @@ $this->registerCss(
       <div class="col-xs-12 mb-3" style="max-width:400px">
         <?= Progress::widget([
           'bars' => array_map(
-            fn (string $key, int $count): array => [
+            static fn (string $key, int $count): array => [
               'percent' => 100.0 * $count / array_sum($votes),
               'label' => Yii::$app->formatter->asPercent($count / array_sum($votes), 0),
               'options' => [

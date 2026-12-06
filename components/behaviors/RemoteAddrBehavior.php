@@ -5,23 +5,28 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\behaviors;
 
+use Override;
 use Yii;
 use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveRecord;
 use yii\web\Request as WebRequest;
 
-class RemoteAddrBehavior extends AttributeBehavior
+final class RemoteAddrBehavior extends AttributeBehavior
 {
     /**
      * @var array<string, string[]>
      */
+    #[Override]
     public $attributes = [
         ActiveRecord::EVENT_BEFORE_INSERT => [ 'remote_addr' ],
     ];
 
-    protected function getValue($event)
+    #[Override]
+    protected function getValue($event): ?string
     {
         $request = Yii::$app->getRequest();
         return $request instanceof WebRequest ? $request->getUserIP() : null;

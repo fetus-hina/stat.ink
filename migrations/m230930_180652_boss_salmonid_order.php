@@ -16,6 +16,7 @@ final class m230930_180652_boss_salmonid_order extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $data = [
@@ -53,7 +54,7 @@ final class m230930_180652_boss_salmonid_order extends Migration
                     implode(
                         ' ',
                         array_map(
-                            fn (int $rank, string $key): string => vsprintf('WHEN %s THEN %d', [
+                            static fn (int $rank, string $key): string => vsprintf('WHEN %s THEN %d', [
                                 $db->quoteValue($key),
                                 $rank,
                             ]),
@@ -84,6 +85,7 @@ final class m230930_180652_boss_salmonid_order extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('salmon_boss3', 'rank');
@@ -94,6 +96,7 @@ final class m230930_180652_boss_salmonid_order extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

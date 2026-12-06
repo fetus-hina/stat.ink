@@ -8,11 +8,13 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m200403_120737_southeast_asia extends Migration
+final class m200403_120737_southeast_asia extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $tzGroupId = $this->upTzGroup();
@@ -31,23 +33,20 @@ class m200403_120737_southeast_asia extends Migration
                     'group_id' => $tzGroupId,
                 ]);
                 $this->insert('timezone_country', [
-                    'timezone_id' => (int)(new Query())
-                        ->select('id')
-                        ->from('timezone')
-                        ->where(['identifier' => $tzIdStr])
-                        ->scalar(),
+                    'timezone_id' => $this->key2id('timezone', $tzIdStr, 'identifier'),
                     'country_id' => $tldIdMap[$cctld],
                 ]);
             }
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $data = $this->getData();
 
         $tzIdentifiers = ArrayHelper::toFlatten(array_map(
-            fn (array $info): array => array_keys($info['tz']),
+            static fn (array $info): array => array_keys($info['tz']),
             array_values($data),
         ));
 
@@ -85,38 +84,36 @@ class m200403_120737_southeast_asia extends Migration
 
     private function getTzGroupId(): int
     {
-        return (int)(new Query())
-            ->select('id')
-            ->from('timezone_group')
-            ->where(['name' => 'Southeast Asia'])
-            ->scalar();
+        return $this->key2id('timezone_group', 'Southeast Asia', 'name');
     }
 
     private function getRegionId(): int
     {
-        return (int)(new Query())
-            ->select('id')
-            ->from('region')
-            ->where(['key' => 'jp'])
-            ->scalar();
+        return $this->key2id('region', 'jp');
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function upCountries(): array
     {
         $data = $this->getData();
         $this->batchInsert('country', ['key', 'name'], array_map(
-            fn (string $cctld, array $cInfo): array => [$cctld, $cInfo['name']],
+            static fn (string $cctld, array $cInfo): array => [$cctld, $cInfo['name']],
             array_keys($data),
             array_values($data),
         ));
 
         return ArrayHelper::map(
             (new Query())->select('*')->from('country')->where(['key' => array_keys($data)])->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 
+    /**
+     * @return array<string, array{name: string, tz: array<string, string>}>
+     */
     private function getData(): array
     {
         return [

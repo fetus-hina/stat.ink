@@ -14,6 +14,7 @@ final class m221021_052028_user_weapon3_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createIndex(
@@ -29,6 +30,7 @@ final class m221021_052028_user_weapon3_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('user_weapon3_usage_key', '{{%user_weapon3}}');

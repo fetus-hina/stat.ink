@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-use app\models\Battle3FilterForm;
+use app\enums\BattleResultFilter3;
 use app\models\Spl3YearMonthForm;
 use app\models\User;
 use yii\helpers\Html;
@@ -36,7 +36,7 @@ echo Html::tag(
       'show-v3/user',
       'screen_name' => $user->screen_name,
       'f' => array_merge($filter, [
-        'result' => Battle3FilterForm::RESULT_WIN_OR_LOSE,
+        'result' => BattleResultFilter3::WinOrLose->value,
         'term' => 'term',
         'term_from' => $form->getFirstDayOfMonth()->format('Y-m-d') . ' 00:00:00',
         'term_to' => $lastDay->format('Y-m-d') . ' 23:59:59',

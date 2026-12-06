@@ -5,15 +5,19 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\Rule;
 use app\models\TurfwarWinBonus;
 use yii\db\Migration;
 
-class m160819_094109_nawabari_bonus_update extends Migration
+final class m160819_094109_nawabari_bonus_update extends Migration
 {
+    #[Override]
     public function safeUp()
     {
-        $nawabari = Rule::findOne(['key' => 'nawabari'])->id;
+        $nawabari = TypeHelper::instanceOf(Rule::findOne(['key' => 'nawabari']), Rule::class)->id;
 
         $this->execute('LOCK TABLE {{battle}} IN EXCLUSIVE MODE');
         $this->execute(
@@ -21,7 +25,7 @@ class m160819_094109_nawabari_bonus_update extends Migration
         );
         $this->update(
             'battle',
-            ['bonus_id' => TurfwarWinBonus::find()->at('2015-05-28T00:00:01+09:00')->one()->id],
+            ['bonus_id' => $this->getBonusId('2015-05-28T00:00:01+09:00')],
             ['and',
                 ['rule_id' => $nawabari],
                 ['<', 'at', '2016-07-24T19:03:00+09:00'],
@@ -29,7 +33,7 @@ class m160819_094109_nawabari_bonus_update extends Migration
         );
         $this->update(
             'battle',
-            ['bonus_id' => TurfwarWinBonus::find()->at('2016-07-24T19:03:01+09:00')->one()->id],
+            ['bonus_id' => $this->getBonusId('2016-07-24T19:03:01+09:00')],
             ['and',
                 ['rule_id' => $nawabari],
                 ['>=', 'at', '2016-07-24T19:03:00+09:00'],
@@ -37,8 +41,17 @@ class m160819_094109_nawabari_bonus_update extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[bonus_id]]');
+    }
+
+    private function getBonusId(string $at): int
+    {
+        return TypeHelper::instanceOf(
+            TurfwarWinBonus::find()->at($at)->one(),
+            TurfwarWinBonus::class,
+        )->id;
     }
 }

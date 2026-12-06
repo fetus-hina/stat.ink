@@ -5,11 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m170611_093418_e3_death_reasons2 extends Migration
+final class m170611_093418_e3_death_reasons2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->registerWeapons();
@@ -17,6 +20,7 @@ class m170611_093418_e3_death_reasons2 extends Migration
         $this->registerSpecials();
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->unregisterSpecials();
@@ -27,7 +31,7 @@ class m170611_093418_e3_death_reasons2 extends Migration
     private function registerWeapons(): void
     {
         $this->register(
-            (int)(new Query())->select('id')->from('death_reason_type2')->where(['key' => 'main'])->scalar(),
+            $this->key2id('death_reason_type2', 'main'),
             'weapon2',
             [
                 'barrelspinner',
@@ -60,7 +64,7 @@ class m170611_093418_e3_death_reasons2 extends Migration
     private function registerSubweapons(): void
     {
         $this->register(
-            (int)(new Query())->select('id')->from('death_reason_type2')->where(['key' => 'sub'])->scalar(),
+            $this->key2id('death_reason_type2', 'sub'),
             'subweapon2',
             [
                 'rocketbomb',
@@ -85,7 +89,7 @@ class m170611_093418_e3_death_reasons2 extends Migration
     private function registerSpecials(): void
     {
         $this->register(
-            (int)(new Query())->select('id')->from('death_reason_type2')->where(['key' => 'special'])->scalar(),
+            $this->key2id('death_reason_type2', 'special'),
             'special2',
             ['amefurashi'],
             'special_id',
@@ -97,6 +101,9 @@ class m170611_093418_e3_death_reasons2 extends Migration
         $this->unregister(['amefurashi']);
     }
 
+    /**
+     * @param list<string> $keys
+     */
     private function register(int $typeId, string $table, array $keys, string $idCol): void
     {
         $this->batchInsert(
@@ -108,7 +115,7 @@ class m170611_093418_e3_death_reasons2 extends Migration
                 'name',
             ],
             array_map(
-                fn (array $row): array => [
+                static fn (array $row): array => [
                     $row['key'],
                     $typeId,
                     $row['id'],
@@ -124,6 +131,9 @@ class m170611_093418_e3_death_reasons2 extends Migration
         );
     }
 
+    /**
+     * @param list<string> $key
+     */
     private function unregister(array $key): void
     {
         $this->delete('death_reason2', ['key' => $key]);

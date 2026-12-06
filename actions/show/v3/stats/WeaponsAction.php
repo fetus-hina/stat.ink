@@ -10,7 +10,9 @@ declare(strict_types=1);
 namespace app\actions\show\v3\stats;
 
 use LogicException;
+use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Battle3;
 use app\models\Battle3FilterForm;
 use app\models\Rule3;
@@ -31,11 +33,8 @@ final class WeaponsAction extends Action
 {
     public ?User $user = null;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
-    public function init()
+    #[Override]
+    public function init(): void
     {
         parent::init();
 
@@ -82,10 +81,9 @@ final class WeaponsAction extends Action
      */
     private function getRules(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Rule3::find()->orderBy(['rank' => SORT_ASC])->all($db),
             'key',
-            fn (Rule3 $v): Rule3 => $v,
         );
     }
 
@@ -94,13 +92,12 @@ final class WeaponsAction extends Action
      */
     private function getWeapons(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Weapon3::find()
               ->with(['subweapon', 'special'])
               ->orderBy(['name' => SORT_ASC])
               ->all($db),
             'key',
-            fn (Weapon3 $v): Weapon3 => $v,
         );
     }
 
@@ -110,7 +107,6 @@ final class WeaponsAction extends Action
     private function makeStats(Connection $db, User $user, Battle3FilterForm $form): array
     {
         $q = Battle3::find()
-            ->asArray()
             ->innerJoinWith(
                 [
                     'lobby',
@@ -152,11 +148,11 @@ final class WeaponsAction extends Action
             ]);
         $form->decorateQuery($q);
 
-        return ArrayHelper::map(
-            $q->all($db),
-            'rule_key',
-            fn (array $row): array => $row,
-            'weapon_key',
-        );
+        $stats = [];
+        foreach ($q->createCommand($db)->queryAll() as $row) {
+            $stats[TypeHelper::string($row['weapon_key'])][TypeHelper::string($row['rule_key'])] = $row;
+        }
+
+        return $stats;
     }
 }

@@ -5,18 +5,24 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\i18n;
 
 use DateTime;
+use DateTimeInterface;
+use InvalidArgumentException;
 use NumberFormatter;
 use RuntimeException;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\TimestampColumnWidget;
 use yii\helpers\Html;
 
 use function gmdate;
 use function http_build_query;
 use function implode;
+use function is_float;
 use function is_int;
 use function is_numeric;
 use function is_string;
@@ -31,7 +37,7 @@ use function strtoupper;
 use function substr;
 use function vsprintf;
 
-class Formatter extends \yii\i18n\Formatter
+final class Formatter extends \yii\i18n\Formatter
 {
     public function asHtmlDatetime(mixed $value, ?string $format = null): string
     {
@@ -44,7 +50,7 @@ class Formatter extends \yii\i18n\Formatter
             return $this->asDatetime($value, $formatD);
         }
 
-        $timestamp = (int)$this->asTimestamp($value);
+        $timestamp = $this->toUnixTimestamp($value);
         return Html::tag(
             'time',
             Html::encode(implode(' ', [
@@ -61,7 +67,7 @@ class Formatter extends \yii\i18n\Formatter
             return $this->asRelativeTime($value);
         }
 
-        $timestamp = (int)$this->asTimestamp($value);
+        $timestamp = $this->toUnixTimestamp($value);
         return Html::tag(
             'time',
             Html::encode($this->asRelativeTime($timestamp)),
@@ -73,13 +79,28 @@ class Formatter extends \yii\i18n\Formatter
         );
     }
 
-    public function asTimestampColumn(mixed $value, bool $withReltime = true): ?string
+    public function asTimestampColumn(mixed $value, bool $withReltime = true): string
     {
         return TimestampColumnWidget::widget([
             'value' => $value,
             'showRelative' => $withReltime,
             'formatter' => $this,
         ]);
+    }
+
+    /**
+     * Converts a date/time value to a UNIX timestamp
+     *
+     * @throws InvalidArgumentException if the value is not a date/time value
+     */
+    public function toUnixTimestamp(mixed $value): int
+    {
+        return match (true) {
+            is_int($value) => $value,
+            is_float($value) => (int)$value,
+            is_string($value), $value instanceof DateTimeInterface => (int)$this->asTimestamp($value),
+            default => throw new InvalidArgumentException('The value is not a date/time value'),
+        };
     }
 
     public function asMetricPrefixed(mixed $value, int $decimal = 0): ?string
@@ -98,11 +119,13 @@ class Formatter extends \yii\i18n\Formatter
             'M' => pow(10, 6),
             'k' => pow(10, 3),
         ];
+        // Values that are not numbers are left to asDecimal() below, as before (e.g. '' is shown as 0)
+        $number = is_int($value) ? $value : (TypeHelper::floatOrNull($value) ?? 0.0);
         foreach ($prefixes as $prefix => $weight) {
-            if ($value >= $weight) {
+            if ($number >= $weight) {
                 return sprintf(
                     '%s%s',
-                    $this->asDecimal($value / $weight, $decimal),
+                    $this->asDecimal($number / $weight, $decimal),
                     $prefix,
                 );
             }
@@ -155,7 +178,7 @@ class Formatter extends \yii\i18n\Formatter
             return $this->nullDisplay ?? '';
         }
 
-        $text = Yii::t($category, (string)$value, $options);
+        $text = Yii::t($category, TypeHelper::stringOrNull($value) ?? '', $options);
         return $escape ? $this->asText($text) : $text;
     }
 

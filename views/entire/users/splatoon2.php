@@ -5,13 +5,23 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
 
 /**
  * @var View $this
- * @var array{term: array{s: array<string, mixed>, e: array<string, mixed>}, agents: list<array<string, mixed>>} $agents
+ * @var array{
+ *   term: array{s: array<string, mixed>, e: array<string, mixed>},
+ *   agents: list<array{
+ *     name: string,
+ *     battles: int,
+ *     users: int,
+ *     versions: list<array{version: string, battles: int, users: int}>,
+ *   }>,
+ * } $agents
  */
 
 $fmt = Yii::$app->formatter;
@@ -26,7 +36,7 @@ $fmt = Yii::$app->formatter;
       'label-battle' => Yii::t('app', 'Battles'),
       'label-user' => Yii::t('app', 'Users'),
     ],
-  ]
+  ],
 ) . "\n" ?>
 <h2 id="agent-2">
   <?= Html::encode(Yii::t('app-entire', 'User Agents in last 24 hours')) . "\n" ?>
@@ -54,33 +64,33 @@ $fmt = Yii::$app->formatter;
         <?= Html::tag(
           'th',
           Html::encode($agent['name']),
-          ['rowspan' => $rowspan, 'scope' => 'row']
+          ['rowspan' => $rowspan, 'scope' => 'row'],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
           Html::encode($fmt->asInteger($agent['battles'])),
-          ['rowspan' => $rowspan, 'class' => 'text-right']
+          ['rowspan' => $rowspan, 'class' => 'text-right'],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
           Html::encode($fmt->asInteger($agent['users'])),
-          ['rowspan' => $rowspan, 'class' => 'text-right']
+          ['rowspan' => $rowspan, 'class' => 'text-right'],
         ) . "\n" ?>
 <?php } ?>
         <?= Html::tag(
           'th',
           Html::encode($version['version']),
-          ['scope' => 'row']
+          ['scope' => 'row'],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
           Html::encode($fmt->asInteger($version['battles'])),
-          ['class' => 'text-right']
+          ['class' => 'text-right'],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
           Html::encode($fmt->asInteger($version['users'])),
-          ['class' => 'text-right']
+          ['class' => 'text-right'],
         ) . "\n" ?>
       </tr>
 <?php } ?>

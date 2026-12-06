@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\widgets\AbilityIcon;
 use app\models\Ability2;
-use yii\helpers\Html;
 use yii\web\View;
 
 /**

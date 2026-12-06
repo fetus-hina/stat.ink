@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\userStatByMapRuleDetail\MapName;
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
@@ -14,6 +15,8 @@ use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserDetailedStatsCell;
+use app\components\widgets\userDetailedStatsCell\CellData;
+use app\enums\FilterWidgetAction;
 use app\models\BattleFilterForm;
 use app\models\User;
 use yii\helpers\Html;
@@ -24,8 +27,8 @@ use yii\web\View;
  * @var BattleFilterForm $filter
  * @var User $user
  * @var View $this
- * @var array<string, array<string, stdClass>> $data
- * @var array<string, stdClass> $mapNames
+ * @var array<string, array<string, CellData>> $data
+ * @var array<string, MapName> $mapNames
  * @var array<string, string> $ruleNames
  */
 
@@ -43,7 +46,7 @@ $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:description', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 $this->registerMetaTag(['name' => 'twitter:image', 'content' => $user->iconUrl]);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => '@' . $user->twitter]);
 }
 
@@ -61,7 +64,7 @@ TableResponsiveForceAsset::register($this);
         Html::encode(Yii::t('app', 'Back')),
       ]),
       ['show/user-stat-by-map-rule', 'screen_name' => $user->screen_name],
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ),
     Html::a(
       implode(' ', [
@@ -73,7 +76,7 @@ TableResponsiveForceAsset::register($this);
         'visible-xs-inline',
         'btn',
         'btn-info',
-      ]]
+      ]],
     ),
   ]) ?></p>
   <div class="row">
@@ -90,7 +93,7 @@ TableResponsiveForceAsset::register($this);
                 'filter' => [
                   'rule' => $ruleKey,
                 ],
-              ]
+              ],
             ) ?></th>
 <?php } ?>
           </tr>
@@ -113,9 +116,9 @@ TableResponsiveForceAsset::register($this);
                 'filter' => [
                   'map' => $mapKey,
                 ],
-              ]
+              ],
             ) ?></th>
-<?php foreach ($ruleNames as $ruleKey => $ruleName) { ?>
+<?php foreach (array_keys($ruleNames) as $ruleKey) { ?>
             <td class="detail-data"><?= UserDetailedStatsCell::widget([
               'rule' => $ruleKey,
               'data' => $data[$mapKey][$ruleKey],
@@ -131,12 +134,12 @@ TableResponsiveForceAsset::register($this);
         'route' => 'show/user-stat-by-map-rule-detail',
         'screen_name' => $user->screen_name,
         'filter' => $filter,
-        'action' => 'summarize',
+        'action' => FilterWidgetAction::Summarize,
         'rule' => false,
         'map' => false,
         'result' => false,
       ]) . "\n" ?>
-      <?= $this->render("//includes/user-miniinfo", ["user" => $user]) . "\n" ?>
+      <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
       <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>

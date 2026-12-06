@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components;
 
 use DateTimeImmutable;
@@ -12,12 +14,12 @@ use DateTimeZone;
 use Exception;
 use Throwable;
 use Yii;
+use app\components\helpers\ShellCommand;
 
 use function array_filter;
 use function array_shift;
 use function count;
 use function escapeshellarg;
-use function exec;
 use function explode;
 use function file_exists;
 use function is_executable;
@@ -27,7 +29,7 @@ use function trim;
 use function usort;
 use function version_compare;
 
-class Version
+final class Version
 {
     private static string|false|null $revision = null;
     private static string|false|null $shortRevision = null;
@@ -77,9 +79,9 @@ class Version
             return [];
         }
 
-        $lines = array_filter($lines, fn (string $line): bool => !!preg_match('/^v?\d+\.\d+\.\d+/', $line));
+        $lines = array_filter($lines, static fn (string $line): bool => !!preg_match('/^v?\d+\.\d+\.\d+/', $line));
 
-        usort($lines, fn (string $a, string $b): int => version_compare($b, $a));
+        usort($lines, static fn (string $a, string $b): int => version_compare($b, $a));
 
         return $lines;
     }
@@ -149,11 +151,7 @@ class Version
             );
         }
 
-        $lines = $status = null;
-        exec($cmdline, $lines, $status);
-        if ($status !== 0) {
-            return false;
-        }
-        return $lines;
+        $result = ShellCommand::run($cmdline);
+        return $result->isSuccessful() ? $result->lines : false;
     }
 }

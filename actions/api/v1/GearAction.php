@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\v1;
 
 use Override;
@@ -15,7 +17,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_map;
 
-class GearAction extends BaseAction
+final class GearAction extends BaseAction
 {
     /**
      * @return array<mixed>
@@ -27,7 +29,7 @@ class GearAction extends BaseAction
         $response->format = 'json';
 
         $form = new GearGetForm();
-        $form->attributes = Yii::$app->getRequest()->get();
+        $form->load(Yii::$app->getRequest()->get(), '');
         if (!$form->validate()) {
             $response->statusCode = 400;
             return [
@@ -47,7 +49,7 @@ class GearAction extends BaseAction
         $form->filterQuery($query);
 
         return array_map(
-            fn ($gear) => $gear->toJsonArray(),
+            static fn ($gear): array => $gear->toJsonArray(),
             $query->all(),
         );
     }

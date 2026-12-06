@@ -5,27 +5,30 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "battle_edit_history".
  *
- * @property integer $id
- * @property integer $battle_id
+ * @property int $id
+ * @property int $battle_id
  * @property string $diff
- * @property string|null $at
+ * @property-read string|null $at
+ * @property-write string|ExpressionInterface|null $at
  *
- * @property Battle $battle
+ * @property Battle|null $battle
  */
-class BattleEditHistory extends ActiveRecord
+final class BattleEditHistory extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'battle_edit_history';
     }
@@ -33,7 +36,8 @@ class BattleEditHistory extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['battle_id', 'diff'], 'required'],
@@ -46,7 +50,8 @@ class BattleEditHistory extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -56,11 +61,8 @@ class BattleEditHistory extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle()
+    public function getBattle(): ActiveQuery
     {
-        return $this->hasMany(Battle::class, ['id' => 'battle_id']);
+        return $this->hasOne(Battle::class, ['id' => 'battle_id']);
     }
 }

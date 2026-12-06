@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\db\AutoKey;
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m221004_112533_salmon_weapon3 extends Migration
@@ -19,6 +18,7 @@ final class m221004_112533_salmon_weapon3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon_random3}}', [
@@ -46,12 +46,11 @@ final class m221004_112533_salmon_weapon3 extends Migration
         ]);
 
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $sql = vsprintf('INSERT INTO %s ( %s ) %s', [
             $db->quoteTableName('{{%salmon_weapon3}}'),
             implode(', ', array_map(
-                fn (string $columnName): string => $db->quoteColumnName($columnName),
+                static fn (string $columnName): string => $db->quoteColumnName($columnName),
                 ['key', 'name', 'weapon_id'],
             )),
             (new Query())
@@ -67,7 +66,7 @@ final class m221004_112533_salmon_weapon3 extends Migration
         $sql = vsprintf('INSERT INTO %s ( %s ) %s', [
             $db->quoteTableName('{{%salmon_weapon3_alias}}'),
             implode(', ', array_map(
-                fn (string $columnName): string => $db->quoteColumnName($columnName),
+                static fn (string $columnName): string => $db->quoteColumnName($columnName),
                 ['weapon_id', 'key'],
             )),
             (new Query())
@@ -104,6 +103,7 @@ final class m221004_112533_salmon_weapon3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -115,6 +115,7 @@ final class m221004_112533_salmon_weapon3 extends Migration
         return true;
     }
 
+    #[Override]
     public function vacuumTables(): array
     {
         return [

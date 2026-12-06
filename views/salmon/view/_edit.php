@@ -31,6 +31,6 @@ if (!$model->isEditable) {
     [
       'class' => 'btn btn-default',
       'rel' => 'nofollow',
-    ]
+    ],
   ) . "\n" ?>
 </div>

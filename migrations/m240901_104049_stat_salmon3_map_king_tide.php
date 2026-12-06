@@ -15,6 +15,7 @@ final class m240901_104049_stat_salmon3_map_king_tide extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%stat_salmon3_map_king_tide}}', [
@@ -86,7 +87,7 @@ final class m240901_104049_stat_salmon3_map_king_tide extends Migration
                 '{{%stat_salmon3_map_king_tide}}',
                 implode(', ', array_map(
                     $this->db->quoteColumnName(...),
-                    array_keys($select->select),
+                    array_keys($select->select ?? throw new LogicException('No columns selected')),
                 )),
                 $select->createCommand()->rawSql,
             ]),
@@ -98,6 +99,7 @@ final class m240901_104049_stat_salmon3_map_king_tide extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_salmon3_map_king_tide}}');
@@ -108,6 +110,7 @@ final class m240901_104049_stat_salmon3_map_king_tide extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

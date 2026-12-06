@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\show\v2;
 
 use DateInterval;
@@ -13,6 +15,8 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\Spl2YearMonthForm;
 use app\models\User;
@@ -25,10 +29,9 @@ use function array_map;
 use function implode;
 use function sprintf;
 use function strcmp;
-use function time;
 use function usort;
 
-class UserStatReportAction extends BaseAction
+final class UserStatReportAction extends BaseAction
 {
     private User $user;
 
@@ -52,11 +55,10 @@ class UserStatReportAction extends BaseAction
     #[Override]
     public function run(): string|Response
     {
-        $now = (int)($_SERVER['REQUEST_TIME'] ?? time());
         $request = Yii::$app->request;
 
         $form = Yii::createObject(Spl2YearMonthForm::class);
-        $form->attributes = $request->get();
+        $form->load($request->get(), '');
         if (!$form->validate()) {
             $now = $form->getCurrentTimestamp();
             return $this->controller->redirect(['show-v2/user-stat-report',
@@ -90,7 +92,7 @@ class UserStatReportAction extends BaseAction
         // クエリ可能な最大日時
         $upperBound = new DateTimeImmutable()
             ->setTimezone($tz)
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time());
+            ->setTimestamp(DateTimeHelper::requestTime());
 
         // クエリ可能な最小日時
         $lowerBound = new DateTimeImmutable()
@@ -119,7 +121,7 @@ class UserStatReportAction extends BaseAction
     }
 
     /**
-     * @return list<array<string, mixed>>
+     * @return list<UserStatReport2Row>
      */
     private function query(DateTimeImmutable $from, DateTimeImmutable $to): array
     {
@@ -129,7 +131,7 @@ class UserStatReportAction extends BaseAction
             'WHEN {{battle2}}.[[period]] IS NOT NULL THEN PERIOD2_TO_TIMESTAMP({{battle2}}.[[period]])',
             "ELSE {{battle2}}.[[created_at]] - '4 minutes'::interval",
         ]));
-        $query = Battle2::find() // {{{
+        $query = Battle2::find()
             ->innerJoinWith([
                 'lobby',
                 'mode',
@@ -208,23 +210,69 @@ class UserStatReportAction extends BaseAction
                 'mod_death' => 'MODE() WITHIN GROUP (ORDER BY {{battle2}}.[[death]])',
                 'mod_special' => 'MODE() WITHIN GROUP (ORDER BY {{battle2}}.[[special]])',
             ]);
-        // }}}
         $list = array_map(
-            function (array $row): array {
-                $row['rule_name'] = Yii::t('app-rule2', $row['rule_name']);
-                $row['map_name'] = Yii::t('app-map2', $row['map_name']);
-                $row['weapon_name'] = Yii::t('app-weapon2', $row['weapon_name']);
-                return $row;
-            },
+            static fn (array $row): array => self::toReportRow($row),
             $query->asArray()->all(),
         );
-        usort($list, fn (array $a, array $b): int => strcmp($b['date'], $a['date'])
+        usort($list, static fn (array $a, array $b): int => strcmp($b['date'], $a['date'])
                 ?: $a['lobby_id'] <=> $b['lobby_id']
                 ?: $a['mode_id'] <=> $b['mode_id']
-                ?: strcmp($a['team_id'], $b['team_id'])
+                ?: strcmp($a['team_id'] ?? '', $b['team_id'] ?? '')
                 ?: $a['rule_id'] <=> $b['rule_id']
                 ?: strcmp($a['map_name'], $b['map_name'])
                 ?: strcmp($a['weapon_name'], $b['weapon_name']));
         return $list;
+    }
+
+    /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
+     * @param array<mixed> $row
+     * @return UserStatReport2Row
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
+     */
+    private static function toReportRow(array $row): array
+    {
+        return [
+            'date' => TypeHelper::string($row['date']),
+            'lobby_id' => TypeHelper::int($row['lobby_id']),
+            'lobby_key' => TypeHelper::string($row['lobby_key']),
+            'mode_id' => TypeHelper::int($row['mode_id']),
+            'mode_key' => TypeHelper::string($row['mode_key']),
+            'rule_id' => TypeHelper::int($row['rule_id']),
+            'rule_key' => TypeHelper::string($row['rule_key']),
+            'rule_name' => Yii::t('app-rule2', TypeHelper::string($row['rule_name'])),
+            'team_id' => TypeHelper::stringOrNull($row['team_id']),
+            'map_key' => TypeHelper::string($row['map_key']),
+            'map_name' => Yii::t('app-map2', TypeHelper::string($row['map_name'])),
+            'weapon_key' => TypeHelper::string($row['weapon_key']),
+            'weapon_name' => Yii::t('app-weapon2', TypeHelper::string($row['weapon_name'])),
+            'version_tag' => TypeHelper::string($row['version_tag']),
+            'version_name' => TypeHelper::string($row['version_name']),
+            'battles' => TypeHelper::int($row['battles']),
+            'wins' => TypeHelper::int($row['wins']),
+            'kills_for_ratio' => TypeHelper::int($row['kills_for_ratio']),
+            'deaths_for_ratio' => TypeHelper::int($row['deaths_for_ratio']),
+            'avg_kill_or_assist' => TypeHelper::numericOrNull($row['avg_kill_or_assist']),
+            'avg_kill' => TypeHelper::numericOrNull($row['avg_kill']),
+            'avg_death' => TypeHelper::numericOrNull($row['avg_death']),
+            'avg_special' => TypeHelper::numericOrNull($row['avg_special']),
+            'min_kill_or_assist' => TypeHelper::numericOrNull($row['min_kill_or_assist']),
+            'min_kill' => TypeHelper::numericOrNull($row['min_kill']),
+            'min_death' => TypeHelper::numericOrNull($row['min_death']),
+            'min_special' => TypeHelper::numericOrNull($row['min_special']),
+            'max_kill_or_assist' => TypeHelper::numericOrNull($row['max_kill_or_assist']),
+            'max_kill' => TypeHelper::numericOrNull($row['max_kill']),
+            'max_death' => TypeHelper::numericOrNull($row['max_death']),
+            'max_special' => TypeHelper::numericOrNull($row['max_special']),
+            'med_kill_or_assist' => TypeHelper::numericOrNull($row['med_kill_or_assist']),
+            'med_kill' => TypeHelper::numericOrNull($row['med_kill']),
+            'med_death' => TypeHelper::numericOrNull($row['med_death']),
+            'med_special' => TypeHelper::numericOrNull($row['med_special']),
+            'mod_kill_or_assist' => TypeHelper::numericOrNull($row['mod_kill_or_assist']),
+            'mod_kill' => TypeHelper::numericOrNull($row['mod_kill']),
+            'mod_death' => TypeHelper::numericOrNull($row['mod_death']),
+            'mod_special' => TypeHelper::numericOrNull($row['mod_special']),
+        ];
     }
 }

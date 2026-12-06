@@ -16,22 +16,23 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "bigrun_official_border3".
  *
- * @property integer $schedule_id
- * @property integer $gold
- * @property integer $silver
- * @property integer $bronze
+ * @property int $schedule_id
+ * @property int $gold
+ * @property int $silver
+ * @property int $bronze
  *
  * @property SalmonSchedule3 $schedule
  */
-class BigrunOfficialBorder3 extends ActiveRecord
+final class BigrunOfficialBorder3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'bigrun_official_border3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['schedule_id', 'gold', 'silver', 'bronze'], 'required'],
@@ -43,7 +44,7 @@ class BigrunOfficialBorder3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'schedule_id' => 'Schedule ID',

@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m221222_223909_stat_special_use3 extends Migration
@@ -16,10 +15,10 @@ final class m221222_223909_stat_special_use3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->createTable('{{%stat_special_use3}}', [
             'id' => $this->primaryKey(),
@@ -52,8 +51,8 @@ final class m221222_223909_stat_special_use3 extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $column): string => $db->quoteColumnName($column),
-                        array_keys($select->select),
+                        static fn (string $column): string => $db->quoteColumnName($column),
+                        array_keys($select->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $select->createCommand($db)->rawSql,
@@ -68,6 +67,7 @@ final class m221222_223909_stat_special_use3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_special_use3}}');
@@ -75,6 +75,7 @@ final class m221222_223909_stat_special_use3 extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [
@@ -84,7 +85,7 @@ final class m221222_223909_stat_special_use3 extends Migration
 
     private function buildSelect(bool $rule): Query
     {
-        $percentile = fn (int $pct): string => sprintf(
+        $percentile = static fn (int $pct): string => sprintf(
             'percentile_disc(%.2f) WITHIN GROUP (ORDER BY {{bp}}.[[special]] ASC)',
             $pct / 100,
         );

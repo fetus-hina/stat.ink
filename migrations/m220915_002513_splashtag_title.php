@@ -14,6 +14,7 @@ final class m220915_002513_splashtag_title extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%splashtag_title3}}', [
@@ -32,6 +33,7 @@ final class m220915_002513_splashtag_title extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%battle_player3}}', 'splashtag_title_id');

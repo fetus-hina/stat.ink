@@ -16,6 +16,7 @@ final class m240722_171610_eggstra_work extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $scheduleId = $this->getScheduleId();
@@ -34,6 +35,7 @@ final class m240722_171610_eggstra_work extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $scheduleId = $this->getScheduleId();
@@ -62,6 +64,7 @@ final class m240722_171610_eggstra_work extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

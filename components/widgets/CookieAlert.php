@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets;
 
 use Jaybizzle\CrawlerDetect\CrawlerDetect;
+use Override;
 use Yii;
 use app\assets\CookieAlertAsset;
 use yii\base\Widget;
@@ -18,8 +19,9 @@ use yii\helpers\Html;
 use function implode;
 use function trim;
 
-class CookieAlert extends Widget
+final class CookieAlert extends Widget
 {
+    #[Override]
     public function run(): string
     {
         Yii::beginProfile(__METHOD__, __METHOD__);
@@ -33,7 +35,7 @@ class CookieAlert extends Widget
 
             return Yii::$app->cache->getOrSet(
                 [__METHOD__, Yii::$app->language],
-                fn (): string => Html::tag(
+                static fn (): string => Html::tag(
                     'div',
                     implode(' ', [
                         Html::encode(
@@ -76,7 +78,7 @@ class CookieAlert extends Widget
         $ua = trim((string)Yii::$app->request->userAgent);
         return Yii::$app->cache->getOrSet(
             [$method, $ua],
-            function () use ($method, $ua): ?bool {
+            static function () use ($method, $ua): ?bool {
                 Yii::beginProfile($ua, $method);
                 try {
                     $crawlerDetect = new CrawlerDetect();

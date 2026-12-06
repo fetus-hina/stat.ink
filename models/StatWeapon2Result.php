@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use app\models\query\StatWeapon2ResultQuery;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -14,20 +17,20 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_weapon2_result".
  *
- * @property integer $weapon_id
- * @property integer $rule_id
- * @property integer $map_id
- * @property integer $lobby_id
- * @property integer $mode_id
- * @property integer $rank_id
- * @property integer $version_id
- * @property integer $kill
- * @property integer $death
- * @property integer $assist
- * @property integer $special
- * @property integer $points
- * @property integer $battles
- * @property integer $wins
+ * @property int $weapon_id
+ * @property int $rule_id
+ * @property int $map_id
+ * @property int $lobby_id
+ * @property int $mode_id
+ * @property int $rank_id
+ * @property int $version_id
+ * @property int $kill
+ * @property int $death
+ * @property int $assist
+ * @property int $special
+ * @property int $points
+ * @property int $battles
+ * @property int $wins
  *
  * @property Lobby2 $lobby
  * @property Map2 $map
@@ -37,17 +40,16 @@ use yii\db\ActiveRecord;
  * @property SplatoonVersion2 $version
  * @property Weapon2 $weapon
  */
-class StatWeapon2Result extends ActiveRecord
+final class StatWeapon2Result extends ActiveRecord
 {
+    #[Override]
     public static function find(): StatWeapon2ResultQuery
     {
         return new StatWeapon2ResultQuery(static::class);
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_weapon2_result';
     }
@@ -55,7 +57,8 @@ class StatWeapon2Result extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['weapon_id', 'rule_id', 'map_id', 'lobby_id', 'mode_id', 'rank_id'], 'required'],
@@ -102,7 +105,8 @@ class StatWeapon2Result extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'weapon_id' => 'Weapon ID',
@@ -122,58 +126,37 @@ class StatWeapon2Result extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLobby()
+    public function getLobby(): ActiveQuery
     {
         return $this->hasOne(Lobby2::class, ['id' => 'lobby_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMap()
+    public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map2::class, ['id' => 'map_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMode()
+    public function getMode(): ActiveQuery
     {
         return $this->hasOne(Mode2::class, ['id' => 'mode_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRank()
+    public function getRank(): ActiveQuery
     {
         return $this->hasOne(Rank2::class, ['id' => 'rank_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getVersion()
+    public function getVersion(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersion2::class, ['id' => 'version_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
     }

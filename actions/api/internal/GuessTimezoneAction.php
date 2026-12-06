@@ -14,7 +14,7 @@ use app\components\helpers\UserTimeZone;
 use yii\base\Action;
 use yii\web\Response;
 
-class GuessTimezoneAction extends Action
+final class GuessTimezoneAction extends Action
 {
     public function run(): void
     {

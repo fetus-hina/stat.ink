@@ -5,9 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v1;
 
+use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
+use app\components\validators\NotArrayValidator;
 use app\models\Battle;
 use app\models\User;
 use app\models\openapi\Apikey;
@@ -23,29 +28,29 @@ use function vsprintf;
 
 use const FILTER_VALIDATE_INT;
 
-class DeleteBattleForm extends Model
+final class DeleteBattleForm extends Model
 {
     use Util;
 
     // API
-    /** @var mixed */
-    public $apikey;
-    /** @var mixed */
-    public $test;
+    public mixed $apikey = null;
+    public mixed $test = null;
 
     // target
-    /** @var mixed */
-    public $id;
+    public mixed $id = null;
 
     // read-only properties
     /** @var list<array{id: mixed, error: string|null}> */
-    public $deletedIdList = [];
+    public array $deletedIdList = [];
     /** @var list<array{id: mixed, error: string|null}> */
-    public $errorIdList = [];
+    public array $errorIdList = [];
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
+            // id takes a scalar or an array of them
+            [['apikey', 'test'], NotArrayValidator::class],
             [['apikey', 'id'], 'required'],
             [['apikey'], 'exist',
                 'targetClass' => User::class,
@@ -59,7 +64,8 @@ class DeleteBattleForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
         ];
@@ -119,8 +125,8 @@ class DeleteBattleForm extends Model
             return false;
         }
 
-        foreach ($this->id as $id) {
-            $battle = Battle::findOne(['id' => (int)(string)$id]);
+        foreach (is_array($this->id) ? $this->id : [] as $id) {
+            $battle = Battle::findOne(['id' => (int)TypeHelper::stringOrEmpty($id)]);
             if (!$battle) {
                 $this->errorIdList[] = [
                     'id' => $id,
@@ -129,7 +135,7 @@ class DeleteBattleForm extends Model
                 continue;
             }
 
-            if ($battle->user_id != $user->id) {
+            if ($battle->user_id !== $user->id) {
                 $this->errorIdList[] = [
                     'id' => $id,
                     'error' => 'user not match',

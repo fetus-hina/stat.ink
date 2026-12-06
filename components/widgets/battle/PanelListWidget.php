@@ -5,18 +5,22 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\widgets\battle;
 
 use Override;
+use RuntimeException;
 use Yii;
 use app\components\widgets\Icon;
 use yii\base\Widget;
 use yii\bootstrap\Html;
 
 use function implode;
+use function preg_last_error_msg;
 use function preg_replace_callback;
 
-class PanelListWidget extends Widget
+final class PanelListWidget extends Widget
 {
     public string $panelClass = 'panel panel-default';
     public string $template;
@@ -69,7 +73,8 @@ class PanelListWidget extends Widget
         }
     }
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         $replace = [
             '{title}' => Html::encode($this->title ?? ''),
@@ -80,9 +85,9 @@ class PanelListWidget extends Widget
         ];
         return preg_replace_callback(
             '/\{\w+\}/',
-            fn (array $match): string => $replace[$match[0]] ?? $match[0],
+            static fn (array $match): string => $replace[$match[0]] ?? $match[0],
             $this->template,
-        );
+        ) ?? throw new RuntimeException(preg_last_error_msg());
     }
 
     protected function renderList(): string
@@ -90,7 +95,7 @@ class PanelListWidget extends Widget
         $ret = [];
         foreach ($this->models as $model) {
             $tmp = $this->itemClass::widget(['model' => $model]);
-            if ($tmp != '') {
+            if ($tmp !== '') {
                 $ret[] = $tmp;
             }
         }

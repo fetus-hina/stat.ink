@@ -14,6 +14,7 @@ final class m221103_084007_gear_configuration3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%gear_configuration3}}', [
@@ -34,6 +35,7 @@ final class m221103_084007_gear_configuration3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([

@@ -16,31 +16,32 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "knockout3".
  *
- * @property integer $id
- * @property integer $season_id
- * @property integer $rule_id
- * @property integer|null $map_id
- * @property integer $battles
- * @property integer $knockout
- * @property double|null $avg_battle_time
- * @property double|null $stddev_battle_time
- * @property double|null $avg_knockout_time
- * @property double|null $stddev_knockout_time
- * @property integer|null $histogram_width
+ * @property int $id
+ * @property int $season_id
+ * @property int $rule_id
+ * @property int|null $map_id
+ * @property int $battles
+ * @property int $knockout
+ * @property float|null $avg_battle_time
+ * @property float|null $stddev_battle_time
+ * @property float|null $avg_knockout_time
+ * @property float|null $stddev_knockout_time
+ * @property int|null $histogram_width
  *
  * @property Map3|null $map
  * @property Rule3 $rule
  * @property Season3 $season
  */
-class Knockout3 extends ActiveRecord
+final class Knockout3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'knockout3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['map_id', 'avg_battle_time', 'stddev_battle_time', 'avg_knockout_time', 'stddev_knockout_time', 'histogram_width'], 'default', 'value' => null],
@@ -56,7 +57,7 @@ class Knockout3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

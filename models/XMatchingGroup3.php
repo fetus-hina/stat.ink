@@ -16,23 +16,24 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "x_matching_group3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  * @property string $short_name
  * @property string $color
- * @property integer $rank
+ * @property int $rank
  *
  * @property XMatchingGroupWeapon3[] $xMatchingGroupWeapon3s
  */
-class XMatchingGroup3 extends ActiveRecord
+final class XMatchingGroup3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'x_matching_group3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['name', 'short_name', 'color', 'rank'], 'required'],
@@ -48,7 +49,7 @@ class XMatchingGroup3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

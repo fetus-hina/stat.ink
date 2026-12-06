@@ -18,7 +18,7 @@ use yii\web\View;
 
 $this->registerCss('.cell-judge .progress{width:100%;min-width:150px;margin-bottom:0}');
 
-$draw = function (
+$draw = static function (
   float $ourValue,
   float $theirValue,
   ?float $thirdValue,
@@ -32,7 +32,7 @@ $draw = function (
   ?string $theirColor = null,
   ?string $thirdColor = null,
 ): string {
-  $bar = function (
+  $bar = static fn (
     ?float $curValue,
     ?float $otherValue1,
     ?float $otherValue2,
@@ -40,28 +40,26 @@ $draw = function (
     string $string,
     ?string $title = null,
     ?string $color = null,
-  ): string {
-    return ($curValue > 0)
-      ? Html::tag('div', Html::encode($string), [
-        'class' => [
-          'progress-bar',
-          $class,
-          $title === null ? '' : 'auto-tooltip',
+  ): string => $curValue > 0
+    ? Html::tag('div', Html::encode($string), [
+      'class' => [
+        'progress-bar',
+        $class,
+        $title === null ? '' : 'auto-tooltip',
+      ],
+      'style' => array_merge(
+        [
+          'width' => sprintf('%.f%%', $curValue * 100 / ($curValue + $otherValue1 + $otherValue2)),
+          'font-weight' => $curValue === max($curValue, $otherValue1, $otherValue2)
+            ? '700'
+            : '400',
         ],
-        'style' => array_merge(
-          [
-            'width' => sprintf('%.f%%', $curValue * 100 / ($curValue + $otherValue1 + $otherValue2)),
-            'font-weight' => ($curValue === max($curValue, $otherValue1, $otherValue2))
-              ? '700'
-              : '400',
-          ],
-          // $color ? ['background-color' => "#{$color}"] : [],
-          [],
-        ),
-        'title' => $title ?? '',
-      ])
-      : '';
-  };
+        // $color ? ['background-color' => "#{$color}"] : [],
+        [],
+      ),
+      'title' => $title ?? '',
+    ])
+    : '';
   return Html::tag(
     'div',
     implode('', [
@@ -87,10 +85,10 @@ if ($model->our_team_count !== null && $model->their_team_count !== null) {
     (float)$model->our_team_count,
     (float)$model->their_team_count,
     null,
-    $model->our_team_count == 100
+    $model->our_team_count === 100
       ? Yii::t('app-results', 'KNOCKOUT!')
       : (string)$model->our_team_count,
-    $model->their_team_count == 100
+    $model->their_team_count === 100
       ? Yii::t('app-results', 'KNOCKOUT!')
       : (string)$model->their_team_count,
     null,
@@ -120,17 +118,17 @@ if ($model->our_team_count !== null && $model->their_team_count !== null) {
   } elseif ($model->map && $model->map->area !== null) {
     $ourTitle = Yii::t('app-battle', '~{point}p', [
       'point' => $fmt->asInteger(round(
-        $model->our_team_percent * $model->map->area / 100
+        $model->our_team_percent * $model->map->area / 100,
       )),
     ]);
     $theirTitle = Yii::t('app-battle', '~{point}p', [
       'point' => $fmt->asInteger(round(
-        $model->their_team_percent * $model->map->area / 100
+        $model->their_team_percent * $model->map->area / 100,
       )),
     ]);
     $thirdTitle = Yii::t('app-battle', '~{point}p', [
       'point' => $fmt->asInteger(round(
-        $model->third_team_percent * $model->map->area / 100
+        $model->third_team_percent * $model->map->area / 100,
       )),
     ]);
   }

@@ -17,6 +17,7 @@ final class m230221_091623_l3d_rapid_deco extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -49,6 +50,7 @@ final class m230221_091623_l3d_rapid_deco extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('l3reelgun_d', salmon: false);
@@ -57,6 +59,7 @@ final class m230221_091623_l3d_rapid_deco extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m171103_185043_gear2 extends Migration
+final class m171103_185043_gear2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getData() as $d) {
@@ -16,6 +19,7 @@ class m171103_185043_gear2 extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->getData() as $d) {
@@ -23,6 +27,9 @@ class m171103_185043_gear2 extends Migration
         }
     }
 
+    /**
+     * @return list<array{string, string}>
+     */
     public function getData(): array
     {
         return [

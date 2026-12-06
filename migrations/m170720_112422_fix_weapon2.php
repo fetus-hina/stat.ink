@@ -5,12 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m170720_112422_fix_weapon2 extends Migration
+final class m170720_112422_fix_weapon2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->fix('manueuver', 'quickbomb', 'missile');
@@ -18,6 +21,7 @@ class m170720_112422_fix_weapon2 extends Migration
         $this->fix('splatroller', 'curlingbomb', null);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->fix('manueuver', 'curlingbomb', 'jetpack');

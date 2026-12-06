@@ -5,51 +5,52 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "stat_weapon2_use_count".
  *
- * @property integer $period
- * @property integer $rule_id
- * @property integer $weapon_id
- * @property integer $map_id
- * @property integer $battles
- * @property integer $wins
- * @property integer $kills
- * @property integer $deaths
- * @property integer $kd_available
- * @property integer $kills_with_time
- * @property integer $deaths_with_time
- * @property integer $kd_time_available
- * @property integer $kd_time_seconds
- * @property integer $specials
- * @property integer $specials_available
- * @property integer $specials_with_time
- * @property integer $specials_time_available
- * @property integer $specials_time_seconds
- * @property integer $inked
- * @property integer $inked_available
- * @property integer $inked_with_time
- * @property integer $inked_time_available
- * @property integer $inked_time_seconds
- * @property integer|null $knockout_wins
- * @property integer|null $timeup_wins
- * @property integer|null $knockout_loses
- * @property integer|null $timeup_loses
+ * @property int $period
+ * @property int $rule_id
+ * @property int $weapon_id
+ * @property int $map_id
+ * @property int $battles
+ * @property int $wins
+ * @property int $kills
+ * @property int $deaths
+ * @property int $kd_available
+ * @property int $kills_with_time
+ * @property int $deaths_with_time
+ * @property int $kd_time_available
+ * @property int $kd_time_seconds
+ * @property int $specials
+ * @property int $specials_available
+ * @property int $specials_with_time
+ * @property int $specials_time_available
+ * @property int $specials_time_seconds
+ * @property int $inked
+ * @property int $inked_available
+ * @property int $inked_with_time
+ * @property int $inked_time_available
+ * @property int $inked_time_seconds
+ * @property int|null $knockout_wins
+ * @property int|null $timeup_wins
+ * @property int|null $knockout_loses
+ * @property int|null $timeup_loses
  *
  * @property Rule2 $rule
  * @property Weapon2 $weapon
  */
-class StatWeapon2UseCount extends ActiveRecord
+final class StatWeapon2UseCount extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_weapon2_use_count';
     }
@@ -57,7 +58,8 @@ class StatWeapon2UseCount extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['period', 'rule_id', 'weapon_id', 'battles', 'wins', 'kills', 'deaths', 'kd_available'], 'required'],
@@ -89,7 +91,8 @@ class StatWeapon2UseCount extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'period' => 'Period',
@@ -122,26 +125,17 @@ class StatWeapon2UseCount extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMap()
+    public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map2::class, ['id' => 'map_id']);
     }

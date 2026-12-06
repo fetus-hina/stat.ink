@@ -11,6 +11,8 @@ namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\actions\show\userStatCauseOfDeath\DeathCount;
+use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\CauseOfDeathGroupForm;
 use app\models\DeathReason;
@@ -20,13 +22,10 @@ use yii\db\Query;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
+use function array_keys;
 use function array_map;
-use function array_merge;
-use function array_values;
-use function strcasecmp;
-use function usort;
 
-class UserStatCauseOfDeathAction extends BaseAction
+final class UserStatCauseOfDeathAction extends BaseAction
 {
     use UserStatFilterTrait;
 
@@ -57,7 +56,7 @@ class UserStatCauseOfDeathAction extends BaseAction
     }
 
     /**
-     * @return list<object{name: string, count: int}>
+     * @return list<DeathCount>
      */
     public function getList(
         User $user,
@@ -89,23 +88,16 @@ class UserStatCauseOfDeathAction extends BaseAction
             $this->filter($query, $filter);
         }
 
-        switch ($group->hasErrors() ? null : $group->level) {
-            default:
-                return $this->getListAsIs($query);
-
-            case 'canonical':
-                return $this->getListCanonical($query);
-
-            case 'main-weapon':
-                return $this->getListMainWeapon($query);
-
-            case 'type':
-                return $this->getListType($query);
-        }
+        return match ($group->hasErrors() ? null : $group->level) {
+            'canonical' => $this->getListCanonical($query),
+            'main-weapon' => $this->getListMainWeapon($query),
+            'type' => $this->getListType($query),
+            default => $this->getListAsIs($query),
+        };
     }
 
     /**
-     * @return list<object{name: string, count: int}>
+     * @return list<DeathCount>
      */
     protected function getListAsIs(Query $query): array
     {
@@ -116,30 +108,24 @@ class UserStatCauseOfDeathAction extends BaseAction
             ])
             ->groupBy('{{death_reason}}.[[id]]');
 
-        $list = $query->createCommand()->queryAll();
+        $counts = [];
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $row = TypeHelper::array($row);
+            $counts[TypeHelper::int($row['reason_id'])] = TypeHelper::int($row['count']);
+        }
 
-        // 必要な死因名の一覧を作る
-        $deathReasons = [];
-        array_map(
-            function ($o) use (&$deathReasons) {
-                $deathReasons[$o->id] = $o->getTranslatedName();
-            },
-            DeathReason::findAll(['id' => array_map(fn ($row) => $row['reason_id'], $list)]),
-        );
+        $deathReasons = $this->getDeathReasonNames(array_keys($counts));
 
-        $ret = array_map(
-            fn ($row) => (object)[
-                'name' => $deathReasons[$row['reason_id']] ?? '?',
-                'count' => (int)$row['count'],
-            ],
-            $list,
-        );
-        usort($ret, fn ($a, $b) => $b->count <=> $a->count ?: strcasecmp($a->name, $b->name));
-        return $ret;
+        $ret = [];
+        foreach ($counts as $reasonId => $count) {
+            $ret[] = new DeathCount($deathReasons[$reasonId] ?? '?', $count);
+        }
+
+        return DeathCount::sort($ret);
     }
 
     /**
-     * @return list<object{name: string, count: int}>
+     * @return list<DeathCount>
      */
     protected function getListCanonical(Query $query): array
     {
@@ -147,7 +133,7 @@ class UserStatCauseOfDeathAction extends BaseAction
     }
 
     /**
-     * @return list<object{name: string, count: int}>
+     * @return list<DeathCount>
      */
     protected function getListMainWeapon(Query $query): array
     {
@@ -155,7 +141,8 @@ class UserStatCauseOfDeathAction extends BaseAction
     }
 
     /**
-     * @return list<object{name: string, count: int}>
+     * @param 'canonical_id'|'main_group_id' $column
+     * @return list<DeathCount>
      */
     private function getListMainWeaponImpl(Query $query, string $column): array
     {
@@ -172,55 +159,45 @@ class UserStatCauseOfDeathAction extends BaseAction
             )
             ->groupBy('{{death_reason}}.[[id]]');
 
-        $list = $query->createCommand()->queryAll();
-
-        // 必要な死因名の一覧を作る
-        $deathReasons = [];
-        $tmp = DeathReason::findAll(['id' => array_map(fn ($row) => $row['reason_id'], $list)]);
-        foreach ($tmp as $o) {
-            $deathReasons[$o->id] = $o->getTranslatedName();
-        }
-
-        // 必要なブキ名の一覧を作る
-        $weapons = [];
-        $tmp = Weapon::findAll(['id' => array_map(fn ($row) => $row[$column], $list)]);
-        foreach ($tmp as $o) {
-            if ($column === 'canonical_id') {
-                $weapons[$o->id] = Yii::t('app-weapon', $o->name);
+        // The deaths by weapons are summed up for each group of weapons, and the others are listed as they are
+        $weaponCounts = [];
+        $otherCounts = [];
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $row = TypeHelper::array($row);
+            $count = TypeHelper::int($row['count']);
+            $weaponId = TypeHelper::intOrNull($row[$column]);
+            if ($weaponId === null) {
+                $otherCounts[] = [TypeHelper::int($row['reason_id']), $count];
             } else {
-                $weapons[$o->id] = Yii::t('app', '{0} etc.', [Yii::t('app-weapon', $o->name)]);
+                $weaponCounts[$weaponId] = ($weaponCounts[$weaponId] ?? 0) + $count;
             }
         }
 
-        $retWeapons = [];
-        $retOthers = [];
-        foreach ($list as $row) {
-            if ($row[$column] === null) {
-                $retOthers[] = (object)[
-                    'name' => $deathReasons[$row['reason_id']] ?? '?',
-                    'count' => (int)$row['count'],
-                ];
-            } else {
-                if (!isset($retWeapons[$row[$column]])) {
-                    $retWeapons[$row[$column]] = (object)[
-                        'name' => $weapons[$row[$column]] ?? '?',
-                        'count' => (int)$row['count'],
-                    ];
-                } else {
-                    $retWeapons[$row[$column]]->count += (int)$row['count'];
-                }
-            }
-        }
-        $ret = array_merge(
-            array_values($retWeapons),
-            $retOthers,
+        $deathReasons = $this->getDeathReasonNames(
+            array_map(static fn (array $other): int => $other[0], $otherCounts),
         );
-        usort($ret, fn ($a, $b) => $b->count <=> $a->count ?: strcasecmp($a->name, $b->name));
-        return $ret;
+
+        $weapons = [];
+        foreach (Weapon::findAll(['id' => array_keys($weaponCounts)]) as $weapon) {
+            $name = Yii::t('app-weapon', $weapon->name);
+            $weapons[$weapon->id] = $column === 'canonical_id'
+                ? $name
+                : Yii::t('app', '{0} etc.', [$name]);
+        }
+
+        $ret = [];
+        foreach ($weaponCounts as $weaponId => $count) {
+            $ret[] = new DeathCount($weapons[$weaponId] ?? '?', $count);
+        }
+        foreach ($otherCounts as [$reasonId, $count]) {
+            $ret[] = new DeathCount($deathReasons[$reasonId] ?? '?', $count);
+        }
+
+        return DeathCount::sort($ret);
     }
 
     /**
-     * @return list<object{name: string, count: int}>
+     * @return list<DeathCount>
      */
     protected function getListType(Query $query): array
     {
@@ -233,14 +210,29 @@ class UserStatCauseOfDeathAction extends BaseAction
             ->leftJoin('{{death_reason_type}}', '{{death_reason}}.[[type_id]] = {{death_reason_type}}.[[id]]')
             ->groupBy('{{death_reason_type}}.[[id]]');
 
-        $ret = array_map(
-            fn ($row) => (object)[
-                'name' => Yii::t('app-death', $row['id'] === null ? 'Unknown' : $row['name']),
-                'count' => (int)$row['count'],
-            ],
-            $query->createCommand()->queryAll(),
-        );
-        usort($ret, fn ($a, $b) => $b->count <=> $a->count ?: strcasecmp($a->name, $b->name));
-        return $ret;
+        $ret = [];
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $row = TypeHelper::array($row);
+            $ret[] = new DeathCount(
+                Yii::t('app-death', $row['id'] === null ? 'Unknown' : TypeHelper::string($row['name'])),
+                TypeHelper::int($row['count']),
+            );
+        }
+
+        return DeathCount::sort($ret);
+    }
+
+    /**
+     * @param int[] $ids
+     * @return array<int, string> The translated names of the causes of death, indexed by the IDs
+     */
+    private function getDeathReasonNames(array $ids): array
+    {
+        $names = [];
+        foreach (DeathReason::findAll(['id' => $ids]) as $deathReason) {
+            $names[$deathReason->id] = $deathReason->getTranslatedName();
+        }
+
+        return $names;
     }
 }

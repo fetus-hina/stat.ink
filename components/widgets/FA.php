@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets;
 
 use Override;
+use Stringable;
 use Yii;
 use app\assets\FontAwesomeAsset;
 use yii\base\Widget;
@@ -19,7 +20,7 @@ use yii\helpers\Html;
 use function array_filter;
 use function sprintf;
 
-class FA extends Widget
+final class FA extends Widget implements Stringable
 {
     public string $tag = 'span';
     public bool $isFW = false;
@@ -131,12 +132,14 @@ class FA extends Widget
         return $this;
     }
 
-    public function __toString()
+    #[Override]
+    public function __toString(): string
     {
         return $this->renderFA();
     }
 
-    public function run()
+    #[Override]
+    public function run(): void
     {
         echo $this->renderFA();
     }

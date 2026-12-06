@@ -1,5 +1,7 @@
 <?php //phpcs:disable PSR1.Files.SideEffects.FoundWithSymbols
 
+declare(strict_types=1);
+
 define('YII_ENV', 'test');
 defined('YII_DEBUG') || define('YII_DEBUG', true);
 

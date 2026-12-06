@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151227_125706_gear_configuration extends Migration
+final class m151227_125706_gear_configuration extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('gear_configuration', [
@@ -41,6 +44,7 @@ class m151227_125706_gear_configuration extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('gear_configuration_secondary');

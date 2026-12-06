@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\helpers\StandardError;
+use app\components\helpers\TypeHelper;
 use app\models\StatWeapon3Assist;
 use app\models\StatWeapon3AssistPerVersion;
 use app\models\StatWeapon3Death;
@@ -38,7 +39,7 @@ $datasetBattles = [
   'data' => array_values(
     ArrayHelper::getColumn(
       $data,
-      fn (
+      static fn (
         StatWeapon3Assist |
         StatWeapon3AssistPerVersion |
         StatWeapon3Death |
@@ -52,7 +53,7 @@ $datasetBattles = [
         StatWeapon3Special |
         StatWeapon3SpecialPerVersion $model,
       ): array => [
-        'x' => (int)ArrayHelper::getValue($model, $xGet),
+        'x' => (int)TypeHelper::floatOrNull(ArrayHelper::getValue($model, $xGet)),
         'y' => $model->battles,
       ],
     ),
@@ -64,7 +65,7 @@ $datasetBattles = [
 $winPctPoints = array_values(
   ArrayHelper::getColumn(
     $data,
-    fn (
+    static fn (
       StatWeapon3Assist |
       StatWeapon3AssistPerVersion |
       StatWeapon3Death |
@@ -78,7 +79,7 @@ $winPctPoints = array_values(
       StatWeapon3Special |
       StatWeapon3SpecialPerVersion $model,
     ): array => [
-      'x' => (int)ArrayHelper::getValue($model, $xGet),
+      'x' => (int)TypeHelper::floatOrNull(ArrayHelper::getValue($model, $xGet)),
       'y' => 100.0 * $model->wins / $model->battles,
       'n' => $model->battles,
     ],
@@ -88,7 +89,7 @@ $winPctPoints = array_values(
 $datasetWinPct = [
   'type' => 'line',
   'label' => Yii::t('app-results', 'Win %'),
-  'data' => array_values(array_filter($winPctPoints, fn (array $v): bool => $v['n'] >= 10)),
+  'data' => array_values(array_filter($winPctPoints, static fn (array $v): bool => $v['n'] >= 10)),
   'borderColor' => new JsExpression('window.colorScheme.graph1'),
   'backgroundColor' => new JsExpression('window.colorScheme.graph1'),
 ];
@@ -96,7 +97,7 @@ $datasetWinPct = [
 $datasetWinPctErrors = [
   'data' => ArrayHelper::getColumn(
     $data,
-    function (
+    static function (
       StatWeapon3Assist |
       StatWeapon3AssistPerVersion |
       StatWeapon3Death |
@@ -115,7 +116,7 @@ $datasetWinPctErrors = [
       }
 
       return [
-        'x' => (int)ArrayHelper::getValue($model, $xGet),
+        'x' => (int)TypeHelper::floatOrNull(ArrayHelper::getValue($model, $xGet)),
         'yMin' => [100 * $err['min95ci'], 100 * $err['min99ci']],
         'yMax' => [100 * $err['max95ci'], 100 * $err['max99ci']],
       ];

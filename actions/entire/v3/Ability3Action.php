@@ -44,7 +44,7 @@ use const SORT_ASC;
  */
 final class Ability3Action extends Action
 {
-    private const PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
+    private const string PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
 
     public function run(
         ?string $rule = null,
@@ -120,7 +120,7 @@ final class Ability3Action extends Action
             'xRange' => $xRange,
             'xRanges' => $this->getXPowerRanges($db, $season),
 
-            'seasonUrl' => fn (Season3 $season): string => Url::to(
+            'seasonUrl' => static fn (Season3 $season): string => Url::to(
                 ['entire/ability3',
                     'rule' => $rule->key,
                     'xp' => $xRange->id,
@@ -128,7 +128,7 @@ final class Ability3Action extends Action
                 ],
             ),
 
-            'ruleUrl' => fn (Rule3 $rule): string => Url::to(
+            'ruleUrl' => static fn (Rule3 $rule): string => Url::to(
                 ['entire/ability3',
                     'rule' => $rule->key,
                     'xp' => $xRange->id,
@@ -136,7 +136,7 @@ final class Ability3Action extends Action
                 ],
             ),
 
-            'xRangeUrl' => fn (StatWeapon3XUsageRange $range): string => Url::to(
+            'xRangeUrl' => static fn (StatWeapon3XUsageRange $range): string => Url::to(
                 ['entire/ability3',
                     'rule' => $rule->key,
                     'xp' => $range->id,
@@ -208,8 +208,8 @@ final class Ability3Action extends Action
         // The calculation is a bit heavy, so cache the results keyed by the inputs themselves
         return Yii::$app->cache->getOrSet(
             [__METHOD__, TypicalGearConfiguration3::VERSION, $gearTypes, $inputs],
-            fn (): array => array_map(
-                fn (array $averages): array => TypicalGearConfiguration3::build($gearTypes, $averages),
+            static fn (): array => array_map(
+                static fn (array $averages): array => TypicalGearConfiguration3::build($gearTypes, $averages),
                 $inputs,
             ),
             86400,
@@ -238,7 +238,7 @@ final class Ability3Action extends Action
         foreach ($candidates as $weaponId => $list) {
             $weapon = $weaponsById[$weaponId] ?? null;
             $results[$weaponId] = array_map(
-                fn (array $candidate): array => [
+                static fn (array $candidate): array => [
                     'error' => $candidate['error'],
                     'config' => $candidate['config'],
                     'sendouInkUrl' => SendouInk::getBuildUrl3FromConfig($weapon, $candidate['config'], $codes),
@@ -329,7 +329,7 @@ final class Ability3Action extends Action
             ])
             ->innerJoinWith(
                 [
-                    'weapon3Aliases' => function (Query $query): void {
+                    'weapon3Aliases' => static function (Query $query): void {
                         $query->andWhere(['~', '{{%weapon3_alias}}.[[key]]', '^[0-9]+$']);
                     },
                 ],

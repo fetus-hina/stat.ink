@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -16,6 +17,7 @@ final class m231204_101640_x_matching_group extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%x_matching_group_version3}}', [
@@ -42,6 +44,7 @@ final class m231204_101640_x_matching_group extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%x_matching_group_weapon3}}', [
@@ -67,6 +70,7 @@ final class m231204_101640_x_matching_group extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [
@@ -92,8 +96,8 @@ final class m231204_101640_x_matching_group extends Migration
                     'short_name' => ['S', 'M', 'L', 'C'],
                 ])
                 ->all(),
-            'short_name',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['short_name']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
 
         $weapons = ArrayHelper::map(
@@ -101,8 +105,8 @@ final class m231204_101640_x_matching_group extends Migration
                 ->select(['key', 'id'])
                 ->from('{{%weapon3}}')
                 ->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
 
         foreach (self::getRawData() as $groupKey => $weaponKeys) {

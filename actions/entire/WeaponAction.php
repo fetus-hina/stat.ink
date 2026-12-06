@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\entire;
 
 use Override;
@@ -73,10 +75,7 @@ final class WeaponAction extends Action
         }
     }
 
-    /**
-     * @return string|Response
-     */
-    public function run()
+    public function run(): Response|string
     {
         if (!$this->rule) {
             return TypeHelper::instanceOf($this->controller, Controller::class)->redirect(['entire/weapon',
@@ -103,10 +102,10 @@ final class WeaponAction extends Action
     public function getRules(): array
     {
         $list = Rule::find()->with('mode')->all();
-        array_walk($list, function ($a) {
+        array_walk($list, static function ($a): void {
             $a->name = Yii::t('app-rule', $a->name);
         });
-        usort($list, function ($a, $b) {
+        usort($list, static function ($a, $b): int {
             if ($a->mode_id !== $b->mode_id) {
                 return $a->mode->key === 'regular' ? -1 : 1;
             }
@@ -129,11 +128,11 @@ final class WeaponAction extends Action
             ->asArray()
             ->all();
         return array_values(array_map(
-            fn ($a) => [
-                'kill' => (int)$a['kill'],
-                'death' => (int)$a['death'],
-                'battle' => (int)$a['battle'],
-                'win' => (int)$a['win'],
+            static fn (array $a): array => [
+                'kill' => TypeHelper::int($a['kill']),
+                'death' => TypeHelper::int($a['death']),
+                'battle' => TypeHelper::int($a['battle']),
+                'win' => TypeHelper::int($a['win']),
             ],
             $tmp,
         ));
@@ -144,18 +143,16 @@ final class WeaponAction extends Action
      */
     public function getWeapons(): array
     {
-        return ArrayHelper::map(
-            WeaponType::find()->orderBy(['id' => SORT_ASC])->all(),
-            fn (WeaponType $type): string => Yii::t('app-weapon', $type->name),
-            fn (WeaponType $type): array => ArrayHelper::asort(
-                ArrayHelper::map(
-                    Weapon::find()->andWhere(['type_id' => $type->id])->all(),
-                    'key',
-                    fn (Weapon $model): string => Yii::t('app-weapon', $model->name),
-                ),
-                SORT_NATURAL,
-            ),
-        );
+        $results = [];
+        foreach (WeaponType::find()->orderBy(['id' => SORT_ASC])->all() as $type) {
+            $weapons = [];
+            foreach (Weapon::find()->andWhere(['type_id' => $type->id])->all() as $weapon) {
+                $weapons[$weapon->key] = Yii::t('app-weapon', $weapon->name);
+            }
+            $results[Yii::t('app-weapon', $type->name)] = ArrayHelper::asortStrings($weapons, SORT_NATURAL);
+        }
+
+        return $results;
     }
 
     /**
@@ -164,13 +161,13 @@ final class WeaponAction extends Action
     public function getMaps(): array
     {
         $ret = array_map(
-            fn ($row) => [
-                'key' => $row['key'],
-                'name' => Yii::t('app-map', $row['name']),
+            static fn (Map $row): array => [
+                'key' => $row->key,
+                'name' => Yii::t('app-map', $row->name),
             ],
-            Map::find()->asArray()->all(),
+            Map::find()->all(),
         );
-        usort($ret, fn ($a, $b) => strnatcasecmp($a['name'], $b['name']));
+        usort($ret, static fn ($a, $b): int => strnatcasecmp($a['name'], $b['name']));
         return $ret;
     }
 
@@ -194,16 +191,15 @@ final class WeaponAction extends Action
                 "{{{$table}}}.[[weapon_id]]" => $this->weapon?->id,
             ])
             ->groupBy("{{{$table}}}.[[map_id]]");
-        return (function ($rows) {
-            $tmp = [];
-            foreach ($rows as $row) {
-                $tmp[$row['map']] = [
-                    'battle' => (int)$row['battle'],
-                    'win' => (int)$row['win'],
-                ];
-            }
-            return $tmp;
-        })($query->createCommand()->queryAll());
+        $results = [];
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $results[TypeHelper::string($row['map'])] = [
+                'battle' => TypeHelper::int($row['battle']),
+                'win' => TypeHelper::int($row['win']),
+            ];
+        }
+
+        return $results;
     }
 
     /**
@@ -235,14 +231,23 @@ final class WeaponAction extends Action
             ->groupBy('isoyear, isoweek')
             ->having(['>', 'SUM([[battles]])', 0])
             ->orderBy('isoyear, isoweek');
-        return array_values(array_map(
-            fn (array $row): array => [
-                'date' => date('Y-m-d', TypeHelper::int(strtotime(sprintf('%04d-W%02d', $row['isoyear'], $row['isoweek'])))),
-                'battles' => (int)$row['all_battles'],
-                'use_pct' => $row['battles'] / $row['all_battles'] * 100,
-                'win_pct' => $row['battles'] > 0 ? $row['wins'] / $row['battles'] * 100 : 0,
-            ],
-            $query->createCommand()->queryAll(),
-        ));
+        $results = [];
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $allBattles = TypeHelper::int($row['all_battles']);
+            $battles = TypeHelper::int($row['battles']);
+            $wins = TypeHelper::int($row['wins']);
+            $results[] = [
+                'date' => date('Y-m-d', TypeHelper::int(strtotime(sprintf(
+                    '%04d-W%02d',
+                    TypeHelper::int($row['isoyear']),
+                    TypeHelper::int($row['isoweek']),
+                )))),
+                'battles' => $allBattles,
+                'use_pct' => $battles / $allBattles * 100,
+                'win_pct' => $battles > 0 ? $wins / $battles * 100 : 0,
+            ];
+        }
+
+        return $results;
     }
 }

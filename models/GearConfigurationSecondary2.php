@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -15,24 +18,23 @@ use const SORT_ASC;
 /**
  * This is the model class for table "gear_configuration_secondary2".
  *
- * @property integer $id
- * @property integer $config_id
- * @property integer|null $ability_id
+ * @property int $id
+ * @property int $config_id
+ * @property int|null $ability_id
  *
  * @property GearConfiguration2 $config
  * @property Ability2|null $ability
  */
-class GearConfigurationSecondary2 extends ActiveRecord
+final class GearConfigurationSecondary2 extends ActiveRecord
 {
-    public static function find()
+    #[Override]
+    public static function find(): ActiveQuery
     {
         return parent::find()->orderBy(['gear_configuration_secondary2.config_id' => SORT_ASC]);
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'gear_configuration_secondary2';
     }
@@ -40,7 +42,8 @@ class GearConfigurationSecondary2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['config_id'], 'required'],
@@ -60,7 +63,8 @@ class GearConfigurationSecondary2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -69,18 +73,12 @@ class GearConfigurationSecondary2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getConfig()
+    public function getConfig(): ActiveQuery
     {
         return $this->hasOne(GearConfiguration2::class, ['id' => 'config_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getAbility()
+    public function getAbility(): ActiveQuery
     {
         return $this->hasOne(Ability2::class, ['id' => 'ability_id']);
     }

@@ -19,16 +19,16 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "user_passkey".
  *
- * @property integer $id
- * @property integer $user_id
+ * @property int $id
+ * @property int $user_id
  * @property string $credential_id
  * @property string $public_key
- * @property integer $sign_count
+ * @property int $sign_count
  * @property string $aaguid
  * @property string $attestation_format
  * @property ArrayExpression $transports
- * @property boolean $backup_eligible
- * @property boolean $backup_state
+ * @property bool $backup_eligible
+ * @property bool $backup_state
  * @property string $nickname
  * @property string $created_at
  * @property string $updated_at
@@ -37,15 +37,16 @@ use yii\db\ExpressionInterface;
  *
  * @property UserPasskeyUser $user
  */
-class UserPasskey extends ActiveRecord
+final class UserPasskey extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'user_passkey';
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             TimestampBehavior::class,
@@ -53,7 +54,7 @@ class UserPasskey extends ActiveRecord
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['last_used_at'], 'default', 'value' => null],
@@ -74,7 +75,7 @@ class UserPasskey extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

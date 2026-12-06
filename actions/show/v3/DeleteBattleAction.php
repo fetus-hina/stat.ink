@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\show\v3;
 
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\UuidRegexp;
 use app\components\jobs\UserStatsJob;
 use app\models\Battle3;
@@ -23,7 +24,6 @@ use yii\web\ServerErrorHttpException;
 use function assert;
 use function date;
 use function preg_match;
-use function time;
 
 use const DATE_ATOM;
 
@@ -55,7 +55,7 @@ final class DeleteBattleAction extends Action
         }
 
         $model->is_deleted = true;
-        $model->updated_at = date(DATE_ATOM, $_SERVER['REQUEST_TIME'] ?? time());
+        $model->updated_at = date(DATE_ATOM, DateTimeHelper::requestTime());
         if (!$model->save(false)) {
             throw new ServerErrorHttpException();
         }

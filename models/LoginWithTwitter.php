@@ -5,9 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -19,8 +23,8 @@ use function trim;
 /**
  * This is the model class for table "login_with_twitter".
  *
- * @property integer $user_id
- * @property integer $twitter_id
+ * @property int $user_id
+ * @property int $twitter_id
  * @property string $screen_name
  * @property string $name
  *
@@ -28,10 +32,8 @@ use function trim;
  */
 final class LoginWithTwitter extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'login_with_twitter';
     }
@@ -39,14 +41,15 @@ final class LoginWithTwitter extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['user_id', 'twitter_id', 'screen_name', 'name'], 'trim'],
             [['name'], 'filter',
-                'filter' => function ($value) {
-                    $value = trim(mb_substr($value, 0, 32, 'UTF-8'));
-                    return $value == ''
+                'filter' => function (mixed $value): string {
+                    $value = trim(mb_substr(TypeHelper::stringOrEmpty($value), 0, 32, 'UTF-8'));
+                    return $value === ''
                         ? sprintf('@%s', $this->screen_name)
                         : $value;
                 },
@@ -68,7 +71,8 @@ final class LoginWithTwitter extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',
@@ -78,10 +82,7 @@ final class LoginWithTwitter extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
@@ -91,7 +92,7 @@ final class LoginWithTwitter extends ActiveRecord
         $user = $this->user;
 
         $appUser = Yii::$app->user;
-        $appUser->on(\yii\web\User::EVENT_AFTER_LOGIN, function ($event) use ($user): void {
+        $appUser->on(\yii\web\User::EVENT_AFTER_LOGIN, static function ($event) use ($user): void {
             UserLoginHistory::login($user, LoginMethod::METHOD_TWITTER);
             User::onLogin($user, LoginMethod::METHOD_TWITTER);
         });

@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\widgets\embedVideo;
 
+use Override;
 use yii\base\Widget;
 use yii\helpers\Html;
 
@@ -15,8 +18,9 @@ use function rawurlencode;
 use function round;
 use function sprintf;
 
-class Nicovideo extends Widget
+final class Nicovideo extends Widget
 {
+    #[Override]
     public static $autoIdPrefix = 'w-nico-';
 
     public ?string $videoId = null;
@@ -24,7 +28,8 @@ class Nicovideo extends Widget
     public int|float $width = 847;
     public int|float|null $height = null;
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         if ($this->height === null) {
             $this->height = round($this->width / 1.5);

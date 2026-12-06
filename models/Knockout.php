@@ -5,28 +5,29 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "knockout".
  *
- * @property integer $map_id
- * @property integer $rule_id
- * @property integer $battles
- * @property integer $knockouts
+ * @property int $map_id
+ * @property int $rule_id
+ * @property int $battles
+ * @property int $knockouts
  *
  * @property Map $map
  * @property Rule $rule
  */
-class Knockout extends ActiveRecord
+final class Knockout extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'knockout';
     }
@@ -34,7 +35,8 @@ class Knockout extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['map_id', 'rule_id', 'battles', 'knockouts'], 'required'],
@@ -45,7 +47,8 @@ class Knockout extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'map_id' => 'Map ID',
@@ -55,18 +58,12 @@ class Knockout extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMap()
+    public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map::class, ['id' => 'map_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }

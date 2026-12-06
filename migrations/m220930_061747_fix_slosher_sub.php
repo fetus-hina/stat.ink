@@ -14,6 +14,7 @@ final class m220930_061747_fix_slosher_sub extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -33,6 +34,7 @@ final class m220930_061747_fix_slosher_sub extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update(

@@ -5,29 +5,31 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use app\models\query\TurfwarWinBonusQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "turfwar_win_bonus".
  *
- * @property integer $id
- * @property integer $bonus
+ * @property int $id
+ * @property int $bonus
  * @property string $start_at
  */
-class TurfwarWinBonus extends ActiveRecord
+final class TurfwarWinBonus extends ActiveRecord
 {
+    #[Override]
     public static function find(): TurfwarWinBonusQuery
     {
         return new TurfwarWinBonusQuery(static::class);
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'turfwar_win_bonus';
     }
@@ -35,7 +37,8 @@ class TurfwarWinBonus extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['bonus', 'start_at'], 'required'],
@@ -47,7 +50,8 @@ class TurfwarWinBonus extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

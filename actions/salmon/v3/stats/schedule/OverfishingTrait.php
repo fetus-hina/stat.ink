@@ -113,7 +113,7 @@ trait OverfishingTrait
         User $user,
         SalmonSchedule3 $schedule,
     ): array {
-        $totalNight = fn (int $n): string => vsprintf(
+        $totalNight = static fn (int $n): string => vsprintf(
             'MAX(CASE WHEN %s.%s <= %d THEN %s.%s ELSE 0 END)',
             [
                 $db->quoteTableName('{{%tmp_salmon3_event_wave_count}}'),
@@ -185,6 +185,7 @@ trait OverfishingTrait
                 '{{%salmon3}}.[[user_id]]' => (int)$user->id,
             ])
             ->andWhere('{{%salmon_wave3}}.[[golden_delivered]] IS NOT NULL')
+            ->andWhere('{{%salmon_wave3}}.[[tide_id]] IS NOT NULL')
             ->groupBy([
                 $eventId,
                 '{{%salmon_wave3}}.[[tide_id]]',
@@ -194,6 +195,15 @@ trait OverfishingTrait
                 'tide_id' => SORT_ASC,
             ]);
 
-        return $select->createCommand($db)->queryAll();
+        $results = [];
+        foreach ($select->createCommand($db)->queryAll() as $row) {
+            $results[] = [
+                'event_id' => TypeHelper::int($row['event_id']),
+                'tide_id' => TypeHelper::int($row['tide_id']),
+                'golden_eggs' => TypeHelper::int($row['golden_eggs']),
+            ];
+        }
+
+        return $results;
     }
 }

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
+use Override;
 use app\actions\api\info\Ability3Action;
 use app\actions\api\info\BossSalmonid3Action;
 use app\actions\api\info\Gear2Action;
@@ -26,12 +27,11 @@ use app\components\web\Controller;
 
 final class ApiInfoController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
-    /**
-     * @inheritdoc
-     */
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'ability3' => Ability3Action::class,

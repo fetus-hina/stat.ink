@@ -27,7 +27,6 @@
 
     let timerId = null;
     const updatePlot = () => {
-      // {{{
       timerId = null;
 
       let needsUpdate = false;
@@ -183,7 +182,6 @@
       if (needsUpdate) {
         timerId = setTimeout(updatePlot, 20);
       }
-      // }}}
     };
 
     $(window).resize(() => {

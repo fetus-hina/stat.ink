@@ -9,33 +9,32 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 
 use function array_map;
-use function array_values;
 use function array_merge;
+use function array_values;
 
 use const SORT_ASC;
 
 /**
  * This is the model class for table "salmon_title2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer|null $splatnet
+ * @property int|null $splatnet
  */
-class SalmonTitle2 extends ActiveRecord
+final class SalmonTitle2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_title2';
     }
@@ -43,7 +42,8 @@ class SalmonTitle2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -58,7 +58,8 @@ class SalmonTitle2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -72,7 +73,7 @@ class SalmonTitle2 extends ActiveRecord
     {
         $text = $this->name;
         if ($gender) {
-            if ($gender->id == 1) {
+            if ($gender->id === 1) {
                 $text = "{boy}{$text}";
             } else {
                 $text = "{girl}{$text}";
@@ -92,7 +93,7 @@ class SalmonTitle2 extends ActiveRecord
     {
         $text = $this->name;
         if ($gender) {
-            if ($gender->id == 1) {
+            if ($gender->id === 1) {
                 $text = "{boy}{$text}";
             } else {
                 $text = "{girl}{$text}";
@@ -161,7 +162,7 @@ class SalmonTitle2 extends ActiveRecord
     public static function openapiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::find()
                 ->orderBy(['id' => SORT_ASC])
                 ->all(),

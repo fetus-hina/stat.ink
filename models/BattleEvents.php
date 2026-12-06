@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Override;
@@ -15,6 +17,7 @@ use function base64_decode;
 use function base64_encode;
 use function gzdecode;
 use function gzencode;
+use function str_starts_with;
 use function strlen;
 use function substr;
 
@@ -23,23 +26,23 @@ use const FORCE_GZIP;
 /**
  * This is the model class for table "battle_events".
  *
- * @property integer $id
+ * @property int $id
  * @property string $events
  */
-class BattleEvents extends ActiveRecord
+final class BattleEvents extends ActiveRecord
 {
     #[Override]
     public function init(): void
     {
-        $this->on(static::EVENT_AFTER_FIND, $this->decodeEvents(...));
-        $this->on(static::EVENT_BEFORE_INSERT, $this->encodeEvents(...));
-        $this->on(static::EVENT_BEFORE_UPDATE, $this->encodeEvents(...));
+        parent::init();
+
+        $this->on(self::EVENT_AFTER_FIND, $this->decodeEvents(...));
+        $this->on(self::EVENT_BEFORE_INSERT, $this->encodeEvents(...));
+        $this->on(self::EVENT_BEFORE_UPDATE, $this->encodeEvents(...));
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'battle_events';
     }
@@ -47,7 +50,8 @@ class BattleEvents extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['id', 'events'], 'required'],
@@ -59,7 +63,8 @@ class BattleEvents extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -85,15 +90,9 @@ class BattleEvents extends ActiveRecord
 
     public function decodeEvents(): void
     {
-        switch (substr($this->events, 0, 2)) {
-            case '[{':
-            default:
-                break;
-
-            case 'gz':
-                $binary = base64_decode(substr($this->events, 2));
-                $this->events = TypeHelper::string(gzdecode($binary));
-                break;
+        if (str_starts_with($this->events, 'gz')) {
+            $binary = base64_decode(substr($this->events, 2));
+            $this->events = TypeHelper::string(gzdecode($binary));
         }
     }
 }

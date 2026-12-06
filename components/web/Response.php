@@ -5,8 +5,10 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\web;
 
-class Response extends \yii\web\Response
+final class Response extends \yii\web\Response
 {
 }

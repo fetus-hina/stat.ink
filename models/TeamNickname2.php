@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\CriticalSection;
@@ -21,13 +22,13 @@ use function trim;
 /**
  * This is the model class for table "team_nickname2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  *
  * @property Battle2[] $battle2s
  * @property Battle2[] $battle2s0
  */
-class TeamNickname2 extends ActiveRecord
+final class TeamNickname2 extends ActiveRecord
 {
     public static function findOrCreate(string $name): ?self
     {
@@ -65,10 +66,8 @@ class TeamNickname2 extends ActiveRecord
         return null;
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'team_nickname2';
     }
@@ -76,7 +75,8 @@ class TeamNickname2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['name'], 'required'],
@@ -88,7 +88,8 @@ class TeamNickname2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -96,18 +97,12 @@ class TeamNickname2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle2s()
+    public function getBattle2s(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['my_team_nickname_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle2s0()
+    public function getBattle2s0(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['his_team_nickname_id' => 'id']);
     }

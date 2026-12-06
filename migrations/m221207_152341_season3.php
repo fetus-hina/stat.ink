@@ -15,6 +15,7 @@ final class m221207_152341_season3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%season3}}', [
@@ -58,6 +59,7 @@ final class m221207_152341_season3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%season3}}');
@@ -65,6 +67,9 @@ final class m221207_152341_season3 extends Migration
         return true;
     }
 
+    /**
+     * @return list<array{string, string, string, string}>
+     */
     private function getData(): array
     {
         return [
@@ -73,6 +78,7 @@ final class m221207_152341_season3 extends Migration
         ];
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

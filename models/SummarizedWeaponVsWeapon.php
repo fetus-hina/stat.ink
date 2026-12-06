@@ -5,9 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\Model;
 use yii\db\Query;
 
@@ -19,33 +23,15 @@ use const NAN;
 /**
  * @property-read float $winPct
  */
-class SummarizedWeaponVsWeapon extends Model
+final class SummarizedWeaponVsWeapon extends Model
 {
-    /**
-     * @var int|null
-     */
-    public $lhs_weapon_id;
-    /**
-     * @var int|null
-     */
-    public $rhs_weapon_id;
-    /**
-     * @var int|null
-     */
-    public $battle_count;
-    /**
-     * @var int|null
-     */
-    public $win_count;
+    public ?int $lhs_weapon_id = null;
+    public ?int $rhs_weapon_id = null;
+    public ?int $battle_count = null;
+    public ?int $win_count = null;
 
-    /**
-     * @var Weapon|false|null
-     */
-    public $lhsWeapon = false;
-    /**
-     * @var Weapon|false|null
-     */
-    public $rhsWeapon = false;
+    public Weapon|false|null $lhsWeapon = false;
+    public Weapon|false|null $rhsWeapon = false;
 
     /**
      * @return list<static>
@@ -78,18 +64,22 @@ class SummarizedWeaponVsWeapon extends Model
 
         $weapons = self::getAllWeapons();
         $result = array_map(
-            function ($row) use ($weapon_id, $weapons) {
+            static function ($row) use ($weapon_id, $weapons): self {
                 $o = Yii::createObject(['class' => static::class]);
-                if ($weapon_id == $row['wid1']) {
-                    $o->lhs_weapon_id = (int)$row['wid1'];
-                    $o->rhs_weapon_id = (int)$row['wid2'];
-                    $o->win_count = (int)$row['win_count'];
-                    $o->battle_count = (int)$row['battle_count'];
+                $wid1 = TypeHelper::int($row['wid1']);
+                $wid2 = TypeHelper::int($row['wid2']);
+                $wins = TypeHelper::int($row['win_count']);
+                $battles = TypeHelper::int($row['battle_count']);
+                if ($weapon_id === $wid1) {
+                    $o->lhs_weapon_id = $wid1;
+                    $o->rhs_weapon_id = $wid2;
+                    $o->win_count = $wins;
+                    $o->battle_count = $battles;
                 } else {
-                    $o->lhs_weapon_id = (int)$row['wid2'];
-                    $o->rhs_weapon_id = (int)$row['wid1'];
-                    $o->win_count = (int)$row['battle_count'] - (int)$row['win_count'];
-                    $o->battle_count = (int)$row['battle_count'];
+                    $o->lhs_weapon_id = $wid2;
+                    $o->rhs_weapon_id = $wid1;
+                    $o->win_count = $battles - $wins;
+                    $o->battle_count = $battles;
                 }
                 $o->lhsWeapon = $weapons[$o->lhs_weapon_id] ?? null;
                 $o->rhsWeapon = $weapons[$o->rhs_weapon_id] ?? null;
@@ -97,7 +87,7 @@ class SummarizedWeaponVsWeapon extends Model
             },
             $query->all(),
         );
-        usort($result, fn ($a, $b) => ($b->winPct <=> $a->winPct));
+        usort($result, static fn ($a, $b): int => ($b->winPct <=> $a->winPct));
         return $result;
     }
 
@@ -144,7 +134,8 @@ class SummarizedWeaponVsWeapon extends Model
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['lhs_weapon_id', 'rhs_weapon_id', 'battle_count', 'win_count'], 'required'],

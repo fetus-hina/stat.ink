@@ -23,12 +23,15 @@ use yii\web\View;
 
 use function vsprintf;
 
-class BattleSummaryDialogAsset extends AssetBundle
+final class BattleSummaryDialogAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'battle-summary-dialog.js',
     ];
+    #[Override]
     public $depends = [
         AppAsset::class,
         BootstrapAsset::class,
@@ -43,7 +46,7 @@ class BattleSummaryDialogAsset extends AssetBundle
     {
         parent::init();
 
-        Yii::$app->view->on(View::EVENT_END_BODY, function ($event): void {
+        Yii::$app->view->on(View::EVENT_END_BODY, static function ($event): void {
             $dialog = BattleSummaryDialog::begin();
             BattleSummaryDialog::end();
 

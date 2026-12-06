@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m150923_122013_map extends Migration
+final class m150923_122013_map extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('map', [
@@ -32,6 +35,7 @@ class m150923_122013_map extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('map');

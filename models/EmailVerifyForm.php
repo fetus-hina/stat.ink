@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\base\Model;
 
@@ -18,16 +19,28 @@ use function is_string;
  * @property-read string|null $realEmail
  * @property-write string $realEmail
  */
-class EmailVerifyForm extends Model
+final class EmailVerifyForm extends Model
 {
-    /** @var string|array<mixed>|null */
-    public $email;
-    /** @var string|array<mixed>|null */
-    public $verifyCode;
-    /** @var string|null */
-    public $validVerifyCode;
+    /**
+     * Session key for the verification codes issued by EditEmailAction
+     *
+     * Value: [email => ['code' => string, 'time' => int]]
+     */
+    public const string SESSION_KEY = 'email-verify';
 
-    public function rules()
+    /**
+     * Maximum number of verification codes kept in the session (oldest first out)
+     */
+    public const int SESSION_MAX_ENTRIES = 10;
+
+    /** @var string|array<mixed>|null */
+    public mixed $email = null;
+    /** @var string|array<mixed>|null */
+    public mixed $verifyCode = null;
+    public ?string $validVerifyCode = null;
+
+    #[Override]
+    public function rules(): array
     {
         return [
             [['email', 'verifyCode'], 'trim'],
@@ -47,7 +60,8 @@ class EmailVerifyForm extends Model
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'email' => Yii::t('app', 'Email'),

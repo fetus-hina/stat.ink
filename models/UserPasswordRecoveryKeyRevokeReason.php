@@ -16,25 +16,26 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "user_password_recovery_key_revoke_reason".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *
  * @property UserPasswordRecoveryKey[] $userPasswordRecoveryKeys
  */
-class UserPasswordRecoveryKeyRevokeReason extends ActiveRecord
+final class UserPasswordRecoveryKeyRevokeReason extends ActiveRecord
 {
-    public const REASON_USER_REQUEST = 1;
-    public const REASON_PASSWORD_CHANGED = 2;
-    public const REASON_SET_REGENERATED = 3;
+    public const int REASON_USER_REQUEST = 1;
+    public const int REASON_PASSWORD_CHANGED = 2;
+    public const int REASON_SET_REGENERATED = 3;
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'user_password_recovery_key_revoke_reason';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id', 'key', 'name'], 'required'],
@@ -48,7 +49,7 @@ class UserPasswordRecoveryKeyRevokeReason extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

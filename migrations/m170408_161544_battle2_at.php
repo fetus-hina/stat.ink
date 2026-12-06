@@ -5,16 +5,20 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170408_161544_battle2_at extends Migration
+final class m170408_161544_battle2_at extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle2}} RENAME COLUMN [[at]] TO [[created_at]]');
         $this->execute('ALTER TABLE {{battle2}} ADD COLUMN [[updated_at]] TIMESTAMP(0) WITH TIME ZONE NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle2}} DROP COLUMN [[updated_at]]');

@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\controllers;
 
+use Override;
 use app\actions\show\BattleAction;
 use app\actions\show\EditBattleAction;
 use app\actions\show\UserAction;
@@ -26,11 +29,13 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\filters\VerbFilter;
 
-class ShowController extends Controller
+final class ShowController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -52,13 +57,14 @@ class ShowController extends Controller
                 ],
                 'ruleConfig' => [
                     'class' => AccessRule::class,
-                    'matchCallback' => fn ($rule, $action) => $action->isEditable,
+                    'matchCallback' => static fn (AccessRule $rule, EditBattleAction $action): bool => $action->getIsEditable(),
                 ],
             ],
         ];
     }
 
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'battle' => [ 'class' => BattleAction::class ],

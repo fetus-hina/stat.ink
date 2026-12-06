@@ -5,15 +5,19 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m180531_152409_mongara_area extends Migration
+final class m180531_152409_mongara_area extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('map2', ['area' => 2338], ['key' => 'mongara']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('map2', ['area' => null], ['key' => 'mongara']);

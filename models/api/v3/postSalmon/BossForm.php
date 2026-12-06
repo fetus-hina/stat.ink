@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v3\postSalmon;
 
+use Override;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\models\Salmon3;
@@ -22,14 +25,12 @@ final class BossForm extends Model
 {
     use TypeHelperTrait;
 
-    /** @var mixed */
-    public $appearances;
-    /** @var mixed */
-    public $defeated;
-    /** @var mixed */
-    public $defeated_by_me;
+    public mixed $appearances = null;
+    public mixed $defeated = null;
+    public mixed $defeated_by_me = null;
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             [
@@ -39,7 +40,8 @@ final class BossForm extends Model
         ];
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['appearances', 'defeated', 'defeated_by_me'], 'required'],

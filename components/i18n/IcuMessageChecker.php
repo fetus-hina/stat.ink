@@ -44,22 +44,22 @@ use const PREG_SET_ORDER;
  */
 final class IcuMessageChecker
 {
-    public const INVALID_PATTERN = 'invalid_pattern';
-    public const MISSING_ARGUMENT = 'missing_argument';
-    public const UNRESOLVED_PLACEHOLDER = 'unresolved_placeholder';
+    public const string INVALID_PATTERN = 'invalid_pattern';
+    public const string MISSING_ARGUMENT = 'missing_argument';
+    public const string UNRESOLVED_PLACEHOLDER = 'unresolved_placeholder';
 
     /**
      * Arguments that translations may drop intentionally
      */
-    private const IGNORED_ARGUMENTS = [
+    private const array IGNORED_ARGUMENTS = [
         'boy', // gender marker of Salmon Run titles
         'girl',
     ];
-    private const IGNORED_ARGUMENT_PREFIX = 'translate_hint_';
+    private const string IGNORED_ARGUMENT_PREFIX = 'translate_hint_';
 
-    private const SOURCE_LOCALE = 'en_US';
+    private const string SOURCE_LOCALE = 'en_US';
 
-    private const PLURAL_TYPES = ['plural', 'selectordinal'];
+    private const array PLURAL_TYPES = ['plural', 'selectordinal'];
 
     /**
      * Values covering all plural categories of the supported languages
@@ -68,9 +68,9 @@ final class IcuMessageChecker
      * E.g., ru selects "one" for 1/21/101, "few" for 2/3/22, "many" for 0/5/11/37,
      * and "other" for 1.5; fr selects "one" for 0/1/1.5 and "many" for 1000000.
      */
-    private const PLURAL_VALUES = [0, 1, 2, 3, 5, 11, 21, 22, 37, 101, 1.5, 1000000];
+    private const array PLURAL_VALUES = [0, 1, 2, 3, 5, 11, 21, 22, 37, 101, 1.5, 1000000];
 
-    private const NUMERIC_TYPES = [
+    private const array NUMERIC_TYPES = [
         'duration',
         'number',
         'ordinal',
@@ -83,9 +83,9 @@ final class IcuMessageChecker
      * They are not in `PLURAL_VALUES`, so that the values are not mistaken for
      * each other in the formatted text.
      */
-    private const NUMBER_DIGITS = ['4', '6', '8', '9'];
-    private const DATE_TYPES = ['date', 'time'];
-    private const DATE_VALUE = 1700000000;
+    private const array NUMBER_DIGITS = ['4', '6', '8', '9'];
+    private const array DATE_TYPES = ['date', 'time'];
+    private const int DATE_VALUE = 1700000000;
 
     /**
      * @param list<string> $extraArguments

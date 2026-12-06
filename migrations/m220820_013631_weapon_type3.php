@@ -14,6 +14,7 @@ final class m220820_013631_weapon_type3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%weapon_type3}}', [
@@ -45,6 +46,7 @@ final class m220820_013631_weapon_type3 extends Migration
         return true;
     }
 
+    #[Override]
     public function vacuumTables(): array
     {
         return [
@@ -55,6 +57,7 @@ final class m220820_013631_weapon_type3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%weapon_type3}}');

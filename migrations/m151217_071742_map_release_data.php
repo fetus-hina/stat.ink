@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151217_071742_map_release_data extends Migration
+final class m151217_071742_map_release_data extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $data = [
@@ -50,6 +53,7 @@ class m151217_071742_map_release_data extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('map', ['release_at' => null]);

@@ -16,6 +16,7 @@ final class m231021_031845_fix_kugelschreiber_hue extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -30,6 +31,7 @@ final class m231021_031845_fix_kugelschreiber_hue extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update(
@@ -44,6 +46,7 @@ final class m231021_031845_fix_kugelschreiber_hue extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

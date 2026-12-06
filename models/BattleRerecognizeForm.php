@@ -5,9 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\IntegerRange;
 use yii\base\Model;
 
 use function array_find;
@@ -24,34 +28,39 @@ use function sprintf;
 
 use const JSON_THROW_ON_ERROR;
 
-class BattleRerecognizeForm extends Model
+final class BattleRerecognizeForm extends Model
 {
     /**
      * @var int|string|null
      */
-    public $id;
+    public mixed $id = null;
     /**
      * @var array<int|string, array<string, mixed>>|null
      */
-    public $players;
+    public mixed $players = null;
     /**
      * @var string|null
      */
-    public $agent;
+    public mixed $agent = null;
     /**
      * @var string|null
      */
-    public $agent_version;
+    public mixed $agent_version = null;
     /**
      * @var int|string|null
      */
-    public $recognition_at;
+    public mixed $recognition_at = null;
 
     private bool $playersChanged = false;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
+            [['id', 'players'], 'required'],
+            [['id'], 'integer'],
+            // The upper bound is another rule, skipped after an error of the rule above
+            [['id'], 'integer', 'max' => IntegerRange::BIGINT_MAX],
             [['id'], 'exist',
                 'targetClass' => Battle::class,
                 'targetAttribute' => 'id',
@@ -62,7 +71,8 @@ class BattleRerecognizeForm extends Model
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -83,8 +93,13 @@ class BattleRerecognizeForm extends Model
         }
 
         foreach ($this->$attr as $i => $row) {
+            if (!is_array($row)) {
+                $this->addError($attr, "{$attr}.{$i} is not an object");
+                return;
+            }
+
             $form = new BattleRerecognizePlayerForm();
-            $form->attributes = $row;
+            $form->setAttributes($row);
             if (!$form->validate()) {
                 foreach ($form->getFirstErrors() as $k => $v) {
                     $this->addError("{$attr}", "{$attr}.{$i} => {$k} : {$v}");
@@ -101,7 +116,7 @@ class BattleRerecognizeForm extends Model
     {
         return array_find(
             $this->players ?? [],
-            fn (array $p): bool => $p['is_me'] === 'yes' && $p['team'] === 'my',
+            static fn (array $p): bool => $p['is_me'] === 'yes' && $p['team'] === 'my',
         );
     }
 
@@ -142,9 +157,10 @@ class BattleRerecognizeForm extends Model
         }
 
         $uaVariables = $battle->ua_variables;
+        $uaVariables = is_string($uaVariables) ? json_decode($uaVariables, true) : $uaVariables;
         $battle->ua_variables = json_encode(
             array_merge(
-                (is_string($uaVariables) ? @json_decode($uaVariables, true) : $uaVariables) ?: [],
+                is_array($uaVariables) ? $uaVariables : [],
                 [
                     'rerecognized_agent' => sprintf('%s/%s', $this->agent ?: 'unknown', $this->agent_version ?: 'unknown'),
                     'rerecognized_at' => gmdate('Y-m-d\TH:i:sP', TypeHelper::int($this->recognition_at)),
@@ -160,17 +176,17 @@ class BattleRerecognizeForm extends Model
                     $this->id,
                     $k,
                     Weapon::findOne(['id' => $battle->getOldAttribute($k)])->key ?? null,
-                    $battle->getOldAttribute($k),
+                    TypeHelper::stringOrNull($battle->getOldAttribute($k)) ?? '',
                     Weapon::findOne(['id' => $battle->$k])->key ?? null,
-                    $battle->$k,
+                    TypeHelper::stringOrEmpty($battle->$k),
                 );
             } else {
                 printf(
                     "[%d]  %s = %s -> %s\n",
                     $this->id,
                     $k,
-                    $battle->getOldAttribute($k),
-                    $battle->$k,
+                    TypeHelper::stringOrNull($battle->getOldAttribute($k)) ?? '',
+                    TypeHelper::stringOrEmpty($battle->$k),
                 );
             }
         }
@@ -183,7 +199,7 @@ class BattleRerecognizeForm extends Model
         $players = $this->players ?? [];
         if (count($players) !== 8) {
             $count = BattlePlayer::find()->where(['battle_id' => $this->id])->count();
-            if (count($players) != $count) {
+            if (count($players) !== (int)$count) {
                 BattlePlayer::deleteAll([
                     'battle_id' => $this->id,
                 ]);
@@ -226,9 +242,9 @@ class BattleRerecognizeForm extends Model
                         $i,
                         $k,
                         Weapon::findOne(['id' => $model->getOldAttribute($k)])->key ?? null,
-                        $model->getOldAttribute($k),
+                        TypeHelper::stringOrNull($model->getOldAttribute($k)) ?? '',
                         Weapon::findOne(['id' => $model->$k])->key ?? null,
-                        $model->$k,
+                        TypeHelper::stringOrEmpty($model->$k),
                     );
                 } else {
                     printf(
@@ -236,8 +252,8 @@ class BattleRerecognizeForm extends Model
                         $this->id,
                         $i,
                         $k,
-                        $model->getOldAttribute($k),
-                        $model->$k,
+                        TypeHelper::stringOrNull($model->getOldAttribute($k)) ?? '',
+                        TypeHelper::stringOrEmpty($model->$k),
                     );
                 }
             }

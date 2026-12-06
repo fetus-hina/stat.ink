@@ -10,6 +10,8 @@ use DateTimeZone;
 use Yii;
 use app\models\Spl3YearMonthForm;
 
+use const DATE_ATOM;
+
 final class Spl3YearMonthFormTest extends Unit
 {
     public function testRequired(): void

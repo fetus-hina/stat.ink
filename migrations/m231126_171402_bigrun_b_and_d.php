@@ -14,6 +14,7 @@ final class m231126_171402_bigrun_b_and_d extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $id = $this->key2id('{{%map3}}', 'taraport');
@@ -30,6 +31,7 @@ final class m231126_171402_bigrun_b_and_d extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%map3}}', 'taraport');
@@ -46,6 +48,7 @@ final class m231126_171402_bigrun_b_and_d extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -10,10 +10,11 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use app\components\db\VersionMigration;
 
-class m191223_101719_splatoon2_v5_1_0 extends Migration
+final class m191223_101719_splatoon2_v5_1_0 extends Migration
 {
     use VersionMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upVersion2(
@@ -25,6 +26,7 @@ class m191223_101719_splatoon2_v5_1_0 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downVersion2('5.1.0', '5.0.1');

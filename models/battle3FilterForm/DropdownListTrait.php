@@ -10,7 +10,8 @@ declare(strict_types=1);
 namespace app\models\battle3FilterForm;
 
 use Yii;
-use app\models\Battle3FilterForm;
+use app\components\helpers\TypeHelper;
+use app\enums\BattleResultFilter3;
 use app\models\Lobby3;
 use app\models\Map3;
 use app\models\Result3;
@@ -21,6 +22,7 @@ use app\models\battle3FilterForm\dropdownList\WeaponDropdownListTrait;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 
+use function array_filter;
 use function array_merge;
 use function count;
 use function sprintf;
@@ -28,7 +30,6 @@ use function strcmp;
 use function uksort;
 
 use const SORT_ASC;
-use const SORT_LOCALE_STRING;
 
 trait DropdownListTrait
 {
@@ -112,9 +113,9 @@ trait DropdownListTrait
         $list = ArrayHelper::map(
             Result3::find()->all(),
             'key',
-            fn (Result3 $model): string => Yii::t('app-results', $model->name),
+            static fn (Result3 $model): string => Yii::t('app-results', $model->name),
         );
-        uksort($list, function (string $a, string $b) use ($order): int {
+        uksort($list, static function (string $a, string $b) use ($order): int {
             // どちらかがソート順に定義されていないなら、定義されていない方が後
             if (isset($order[$a]) !== isset($order[$b])) {
                 return isset($order[$a]) ? -1 : 1;
@@ -125,14 +126,16 @@ trait DropdownListTrait
                 : strcmp($a, $b);
         });
 
-        $list[Yii::t('app-filter', 'Advanced Options')] = [
-            Battle3FilterForm::RESULT_NOT_WIN => Yii::t('app-filter', 'Not Winning'),
-            Battle3FilterForm::RESULT_WIN_OR_LOSE => Yii::t('app-filter', 'Victory or Defeat'),
-            Battle3FilterForm::RESULT_VIRTUAL_LOSE => Yii::t('app-filter', 'Consider to be Defeated'),
-            Battle3FilterForm::RESULT_NOT_DRAW => Yii::t('app-filter', 'Not Draws'),
-        ];
-
-        $list[Battle3FilterForm::RESULT_UNKNOWN] = Yii::t('app-filter', 'Unknown Result');
+        // "Unknown Result" follows the group of the other virtual results, outside of it
+        $list[Yii::t('app-filter', 'Advanced Options')] = ArrayHelper::map(
+            array_filter(
+                BattleResultFilter3::cases(),
+                static fn (BattleResultFilter3 $result): bool => $result !== BattleResultFilter3::Unknown,
+            ),
+            static fn (BattleResultFilter3 $result): string => $result->value,
+            static fn (BattleResultFilter3 $result): string => $result->label(),
+        );
+        $list[BattleResultFilter3::Unknown->value] = BattleResultFilter3::Unknown->label();
 
         return [
             $list,
@@ -170,18 +173,20 @@ trait DropdownListTrait
         // 使いやすい形に加工する
 
         /**
-         * @var array<string, array{group: ActiveRecord, items: ActiveRecord[]}> $groups
+         * @var array<string, array{key: string, group: ActiveRecord, items: ActiveRecord[]}> $groups
          */
         $groups = [];
         foreach ($models as $model) {
-            $group = $model->{$groupAttr};
-            if (!isset($groups[$group->key])) {
-                $groups[$group->key] = [
+            $group = TypeHelper::instanceOf($model->{$groupAttr}, ActiveRecord::class);
+            $groupKey = TypeHelper::string($group->getAttribute('key'));
+            if (!isset($groups[$groupKey])) {
+                $groups[$groupKey] = [
+                    'key' => $groupKey,
                     'group' => $group,
                     'items' => [],
                 ];
             }
-            $groups[$group->key]['items'][] = $model;
+            $groups[$groupKey]['items'][] = $model;
         }
 
         $results = [];
@@ -191,11 +196,14 @@ trait DropdownListTrait
             }
 
             $group = $groupInfo['group'];
+            $groupName = TypeHelper::string($group->getAttribute('name'));
+            if ($translateCatalog !== null) {
+                $groupName = Yii::t($translateCatalog, $groupName);
+            }
+
             $tmp = [];
             if (count($groupInfo['items']) > 1) {
-                $tmp['@' . $group->key] = $translateCatalog === null
-                    ? $group->name
-                    : Yii::t($translateCatalog, $group->name);
+                $tmp['@' . $groupInfo['key']] = $groupName;
             }
 
             [$items,] = $this->getSimpleDropdown(
@@ -205,11 +213,6 @@ trait DropdownListTrait
                 $sort,
             );
             $tmp = array_merge($tmp, $items);
-
-            // make group
-            $groupName = $translateCatalog === null
-                ? $group->name
-                : Yii::t($translateCatalog, $group->name);
 
             $results[$groupName] = $tmp;
         }
@@ -230,16 +233,16 @@ trait DropdownListTrait
         ?string $promptText = null,
         bool $sort = true,
     ): array {
-        $list = ArrayHelper::map(
-            $models,
-            'key',
-            fn (ActiveRecord $model): string => $translateCatalog === null
-                ? $model->getAttribute('name')
-                : Yii::t($translateCatalog, $model->getAttribute('name')),
-        );
+        $list = [];
+        foreach ($models as $model) {
+            $name = TypeHelper::string($model->getAttribute('name'));
+            $list[TypeHelper::string($model->getAttribute('key'))] = $translateCatalog === null
+                ? $name
+                : Yii::t($translateCatalog, $name);
+        }
 
         return [
-            $sort ? ArrayHelper::asort($list, SORT_LOCALE_STRING) : $list,
+            $sort ? ArrayHelper::asortLocale($list) : $list,
             $promptText === null ? [] : ['prompt' => $promptText],
         ];
     }

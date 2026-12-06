@@ -17,12 +17,12 @@ final class FestViewForm extends Model
     use ValidateDataTrait;
 
     /** @var string|array<mixed>|null */
-    public $region;
+    public mixed $region = null;
     /** @var string|array<mixed>|null */
-    public $order;
+    public mixed $order = null;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['region', 'order'], 'required'],

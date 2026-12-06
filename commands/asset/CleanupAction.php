@@ -14,6 +14,7 @@ use DateTimeZone;
 use FilesystemIterator;
 use SplFileInfo;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use yii\base\Action;
 use yii\console\ExitCode;
@@ -37,13 +38,10 @@ use const STDERR;
 
 final class CleanupAction extends Action
 {
-    private const ASSET_PRESERVE_REVISIONS = 2; // 2 revisions
-    private const ASSET_PRESERVE_SECONDS = 3600; // 1 hour
+    private const int ASSET_PRESERVE_REVISIONS = 2; // 2 revisions
+    private const int ASSET_PRESERVE_SECONDS = 3600; // 1 hour
 
-    /**
-     * @return int
-     */
-    public function run()
+    public function run(): int
     {
         $baseDir = Yii::getAlias('@app/web/assets');
         if (!file_exists($baseDir) || !is_readable($baseDir) || !is_dir($baseDir)) {
@@ -98,7 +96,7 @@ final class CleanupAction extends Action
 
         uasort(
             $results,
-            fn (DateTimeImmutable $a, DateTimeImmutable $b): int => $b <=> $a,
+            static fn (DateTimeImmutable $a, DateTimeImmutable $b): int => $b <=> $a,
         );
 
         return $results;
@@ -112,7 +110,7 @@ final class CleanupAction extends Action
     {
         $threshold = new DateTimeImmutable()
             ->setTimezone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp($_SERVER['REQUEST_TIME'])
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->modify(sprintf('-%d second', self::ASSET_PRESERVE_SECONDS));
 
         $directories = array_slice(
@@ -123,7 +121,7 @@ final class CleanupAction extends Action
 
         return array_filter(
             $directories,
-            fn (DateTimeImmutable $time): bool => $time < $threshold,
+            static fn (DateTimeImmutable $time): bool => $time < $threshold,
         );
     }
 

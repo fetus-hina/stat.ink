@@ -9,13 +9,15 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use yii\base\Widget;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
+use function is_string;
 use function vsprintf;
 
-class MaxmindMessage extends Widget
+final class MaxmindMessage extends Widget
 {
     /**
      * @var array<string, mixed>
@@ -25,10 +27,12 @@ class MaxmindMessage extends Widget
         'class' => 'very-small',
     ];
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         $opt = $this->options;
         $tag = ArrayHelper::remove($opt, 'tag', 'div');
+        $tag = is_string($tag) || $tag === false || $tag === null ? $tag : 'div';
 
         return Html::tag(
             $tag,

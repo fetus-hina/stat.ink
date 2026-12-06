@@ -5,12 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m170329_125456_rank2 extends Migration
+final class m170329_125456_rank2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('rank2', [
@@ -43,6 +46,7 @@ class m170329_125456_rank2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('rank2');

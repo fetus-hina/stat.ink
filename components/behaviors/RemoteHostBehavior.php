@@ -9,22 +9,25 @@ declare(strict_types=1);
 
 namespace app\components\behaviors;
 
+use Override;
 use Yii;
 use app\components\helpers\IPHelper;
 use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveRecord;
 use yii\web\Request as WebRequest;
 
-class RemoteHostBehavior extends AttributeBehavior
+final class RemoteHostBehavior extends AttributeBehavior
 {
     /**
      * @var array<string, string[]>
      */
+    #[Override]
     public $attributes = [
         ActiveRecord::EVENT_BEFORE_INSERT => [ 'remote_host' ],
     ];
 
-    protected function getValue($event)
+    #[Override]
+    protected function getValue($event): ?string
     {
         $request = Yii::$app->getRequest();
         return IPHelper::reverseLookup(

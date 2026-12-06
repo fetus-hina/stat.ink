@@ -14,7 +14,7 @@ use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyResponse;
 use app\components\helpers\WebAuthnHelper;
-use app\models\PasskeyChallenge;
+use app\enums\PasskeyPurpose;
 use app\models\UserPasskey;
 use stdClass;
 use yii\helpers\ArrayHelper;
@@ -40,7 +40,7 @@ final class PasskeyReauthStartAction extends BaseAction
         $resp->format = 'json';
 
         $credentialIds = array_map(
-            fn (string $id): string => WebAuthnHelper::base64UrlDecode($id),
+            static fn (string $id): string => WebAuthnHelper::base64UrlDecode($id),
             ArrayHelper::getColumn(
                 UserPasskey::find()->andWhere(['user_id' => $ident->id])->all(),
                 'credential_id',
@@ -58,7 +58,7 @@ final class PasskeyReauthStartAction extends BaseAction
         );
 
         PasskeyChallengeStore::issue(
-            PasskeyChallenge::PURPOSE_REAUTH,
+            PasskeyPurpose::Reauth,
             $webAuthn->getChallenge()->getBinaryString(),
             (int)$ident->id,
         );

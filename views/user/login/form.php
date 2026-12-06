@@ -42,14 +42,14 @@ use yii\web\View;
       <div class="form-group mb-3">
         <?= Html::submitButton(
           Html::encode(Yii::t('app', 'Login')),
-          ['class' => 'btn btn-primary btn-block']
+          ['class' => 'btn btn-primary btn-block'],
         ) . "\n" ?>
       </div>
       <div class="form-group mb-3">
         <?= Html::a(
           Html::encode(Yii::t('app-user', 'Register')),
           ['/user/register'],
-          ['class' => 'btn btn-default btn-block']
+          ['class' => 'btn btn-default btn-block'],
         ) . "\n" ?>
       </div>
     <?php ActiveForm::end(); echo "\n" ?>

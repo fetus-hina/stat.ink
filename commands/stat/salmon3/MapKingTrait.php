@@ -9,18 +9,21 @@ declare(strict_types=1);
 
 namespace app\commands\stat\salmon3;
 
+use LogicException;
 use Yii;
 use app\models\StatSalmon3MapKing;
 use app\models\StatSalmon3MapKingTide;
 use yii\db\Connection;
 use yii\db\Query;
 use yii\db\Transaction;
-use LogicException;
 
+use function array_keys;
 use function array_map;
-use function assert;
+use function fwrite;
 use function implode;
 use function vsprintf;
+
+use const STDERR;
 
 trait MapKingTrait
 {
@@ -39,7 +42,7 @@ trait MapKingTrait
         fwrite(STDERR, "Vacuum analyze stat_salmon3_map_king{,_tide}...\n");
         $db
             ->createCommand(
-                'VACUUM (ANALYZE) {{%stat_salmon3_map_king}}, {{%stat_salmon3_map_king_tide}}'
+                'VACUUM (ANALYZE) {{%stat_salmon3_map_king}}, {{%stat_salmon3_map_king_tide}}',
             )
             ->execute();
 
@@ -156,7 +159,7 @@ trait MapKingTrait
                 '{{%salmon3}}.[[stage_id]]',
                 '{{%salmon3}}.[[big_stage_id]]',
                 '{{%salmon3}}.[[king_salmonid_id]]',
-                '{{%salmon_wave3}}.[[tide_id]]'
+                '{{%salmon_wave3}}.[[tide_id]]',
             ]);
 
         $sql = vsprintf('INSERT INTO %s ( %s ) %s', [

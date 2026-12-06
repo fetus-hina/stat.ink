@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\widgets\battle\panelItem;
 
 use DateTimeImmutable;
@@ -16,13 +18,12 @@ use app\models\Battle3;
 use function sprintf;
 use function vsprintf;
 
+/**
+ * @extends BaseWidget<Battle3>
+ */
 final class BattleItem3Widget extends BaseWidget
 {
-    /**
-     * @var Battle3
-     */
-    public $model;
-
+    #[Override]
     public function getBattleEndAt(): ?DateTimeImmutable
     {
         if (!$endAt = $this->model->end_at) {
@@ -32,11 +33,13 @@ final class BattleItem3Widget extends BaseWidget
             ->setTimezone(new DateTimeZone(Yii::$app->timeZone));
     }
 
+    #[Override]
     public function getIsKO(): ?bool
     {
         return $this->model->is_knockout;
     }
 
+    #[Override]
     public function getIsWin(): ?bool
     {
         if ($result = $this->model->result) {
@@ -46,6 +49,7 @@ final class BattleItem3Widget extends BaseWidget
         return null;
     }
 
+    #[Override]
     public function getIsDraw(): ?bool
     {
         if ($result = $this->model->result) {
@@ -80,6 +84,7 @@ final class BattleItem3Widget extends BaseWidget
         ];
     }
 
+    #[Override]
     public function getMapName(): string
     {
         if (!$map = $this->model->map) {
@@ -88,6 +93,7 @@ final class BattleItem3Widget extends BaseWidget
         return Yii::t('app-map3', $map->name);
     }
 
+    #[Override]
     public function getRuleName(): string
     {
         $rule = $this->model->rule;
@@ -102,6 +108,7 @@ final class BattleItem3Widget extends BaseWidget
         ]);
     }
 
+    #[Override]
     public function getWeaponName(): string
     {
         if (!$weapon = $this->model->weapon) {
@@ -110,16 +117,19 @@ final class BattleItem3Widget extends BaseWidget
         return Yii::t('app-weapon3', $weapon->name);
     }
 
+    #[Override]
     public function getWeaponIcon(): ?string
     {
         return null;
     }
 
+    #[Override]
     public function getSubSpIcon(): ?string
     {
         return null;
     }
 
+    #[Override]
     protected function renderKillDeathHtml(): string
     {
         if ($this->model->kill_or_assist !== null) {

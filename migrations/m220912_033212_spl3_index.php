@@ -14,6 +14,7 @@ final class m220912_033212_spl3_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createIndex('battle3_user_id_key', '{{%battle3}}', 'user_id', false);
@@ -24,6 +25,7 @@ final class m220912_033212_spl3_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('battle3_user_id_key', '{{%battle3}}');

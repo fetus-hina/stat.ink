@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use app\components\helpers\TypeHelper;
@@ -21,22 +22,24 @@ use const SORT_ASC;
 /**
  * This is the model class for table "main_power_up2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *
  * @property Weapon2[] $weapons
  */
-class MainPowerUp2 extends ActiveRecord
+final class MainPowerUp2 extends ActiveRecord
 {
     use openapi\Util;
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'main_power_up2';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -46,7 +49,8 @@ class MainPowerUp2 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

@@ -9,15 +9,19 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class GearAbilityNumberSwitcherAsset extends AssetBundle
+final class GearAbilityNumberSwitcherAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'gear-ability-number-switcher.js',
     ];
+    #[Override]
     public $depends = [
         JqueryAsset::class,
     ];

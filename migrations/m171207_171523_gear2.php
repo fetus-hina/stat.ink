@@ -5,11 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Expression;
 
-class m171207_171523_gear2 extends Migration
+final class m171207_171523_gear2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $data = $this->getUpdateData();
@@ -20,7 +23,7 @@ class m171207_171523_gear2 extends Migration
                 fn (string $key, int $value): string => sprintf(
                     'WHEN %s THEN %s',
                     $this->db->quoteValue($key),
-                    $this->db->quoteValue($value),
+                    $value,
                 ),
                 array_keys($data),
                 array_values($data),
@@ -38,6 +41,7 @@ class m171207_171523_gear2 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(
@@ -52,6 +56,9 @@ class m171207_171523_gear2 extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getUpdateData(): array
     {
         return [

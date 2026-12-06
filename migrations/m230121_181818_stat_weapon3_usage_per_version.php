@@ -8,6 +8,8 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
+use yii\db\ColumnSchemaBuilder;
 use yii\db\Connection;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
@@ -17,10 +19,10 @@ final class m230121_181818_stat_weapon3_usage_per_version extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->createTable('{{%stat_weapon3_usage_per_version}}', array_merge(
             [
@@ -47,8 +49,8 @@ final class m230121_181818_stat_weapon3_usage_per_version extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $name): string => $db->quoteColumnName($name),
-                        array_keys($select->select),
+                        static fn (string $name): string => $db->quoteColumnName($name),
+                        array_keys($select->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $select->createCommand($db)->rawSql,
@@ -61,6 +63,7 @@ final class m230121_181818_stat_weapon3_usage_per_version extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_weapon3_usage_per_version}}');
@@ -68,6 +71,9 @@ final class m230121_181818_stat_weapon3_usage_per_version extends Migration
         return true;
     }
 
+    /**
+     * @return array<string, ColumnSchemaBuilder>
+     */
     private function metrics(string $baseName, int $intPartSize = 2, int $decPartSize = 1, bool $mode = true): array
     {
         $size1 = $intPartSize + $decPartSize;
@@ -94,8 +100,8 @@ final class m230121_181818_stat_weapon3_usage_per_version extends Migration
     {
         $lobbies = ArrayHelper::map(
             (new Query())->select('*')->from('{{%lobby3}}')->all($db),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
 
         $selectPkey = [
@@ -173,6 +179,9 @@ final class m230121_181818_stat_weapon3_usage_per_version extends Migration
             ->groupBy(array_values($selectPkey));
     }
 
+    /**
+     * @return array<string, string>
+     */
     private function selectMetrics(string $baseName, string $column, bool $mode = true): array
     {
         $columns = [
@@ -203,6 +212,7 @@ final class m230121_181818_stat_weapon3_usage_per_version extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

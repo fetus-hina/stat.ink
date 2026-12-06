@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\widgets\Icon;
+use app\enums\BattleResultFilter3;
 use app\models\Rule3;
 use app\models\User;
 use yii\helpers\Html;
@@ -19,8 +20,6 @@ use yii\web\View;
  * @var View $this
  */
 
-$am = Yii::$app->assetManager;
-
 echo Html::tag(
   'th',
   implode(' ', [
@@ -30,7 +29,7 @@ echo Html::tag(
         'screen_name' => $user->screen_name,
         'f' => [
           'rule' => $rule->key,
-          'result' => '~win_lose',
+          'result' => BattleResultFilter3::WinOrLose->value,
         ],
       ],
     ),

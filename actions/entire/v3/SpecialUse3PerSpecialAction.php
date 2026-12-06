@@ -31,7 +31,7 @@ use const SORT_ASC;
 
 final class SpecialUse3PerSpecialAction extends Action
 {
-    private const PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
+    private const string PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
 
     public function run(string $special): Response|string
     {
@@ -71,14 +71,14 @@ final class SpecialUse3PerSpecialAction extends Action
             'special' => $specialModel,
             'specials' => $this->getSpecials($db),
 
-            'seasonUrl' => fn (Season3 $season): string => Url::to(
+            'seasonUrl' => static fn (Season3 $season): string => Url::to(
                 ['entire/special-use3-per-special',
                     self::PARAM_SEASON_ID => $season->id,
                     'special' => $specialModel->key,
                 ],
             ),
 
-            'specialUrl' => fn (Special3 $special): string => Url::to(
+            'specialUrl' => static fn (Special3 $special): string => Url::to(
                 ['entire/special-use3-per-special',
                     self::PARAM_SEASON_ID => $season->id,
                     'special' => $special->key,
@@ -130,15 +130,15 @@ final class SpecialUse3PerSpecialAction extends Action
             ])
             ->all();
 
-        return ArrayHelper::map(
-            $models,
-            'use_count',
-            fn (StatSpecialUseCount3 $v): array => [
-                'battles' => $v->sample_size,
-                'wins' => $v->win,
-            ],
-            'rule_id',
-        );
+        $results = [];
+        foreach ($models as $model) {
+            $results[$model->rule_id][$model->use_count] = [
+                'battles' => $model->sample_size,
+                'wins' => $model->win,
+            ];
+        }
+
+        return $results;
     }
 
     /**
@@ -146,10 +146,9 @@ final class SpecialUse3PerSpecialAction extends Action
      */
     private function getLobbies(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Lobby3::find()->orderBy(['rank' => SORT_ASC])->all(),
             'key',
-            fn (Lobby3 $v): Lobby3 => $v,
         );
     }
 
@@ -158,13 +157,12 @@ final class SpecialUse3PerSpecialAction extends Action
      */
     private function getRules(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Rule3::find()
                 ->andWhere(['not', ['key' => 'tricolor']])
                 ->orderBy(['rank' => SORT_ASC])
                 ->all($db),
             'id',
-            fn (Rule3 $v): Rule3 => $v,
         );
     }
 
@@ -173,10 +171,9 @@ final class SpecialUse3PerSpecialAction extends Action
      */
     private function getSpecials(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Special3::find()->orderBy(['rank' => SORT_ASC])->all($db),
             'id',
-            fn (Special3 $v): Special3 => $v,
         );
     }
 }

@@ -43,7 +43,7 @@ use const SORT_DESC;
 
 final class Weapons3Action extends Action
 {
-    private const PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
+    private const string PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
 
     public function run(
         ?string $lobby = null,
@@ -78,7 +78,7 @@ final class Weapons3Action extends Action
         ?string $ruleKey,
         ?string $xpFilter,
     ): Response|array {
-        $version = $this->getVersion($db, (string)Yii::$app->request->get('version'));
+        $version = $this->getVersion($db, TypeHelper::stringOrNull(Yii::$app->request->get('version')) ?? '');
         $season = $version ? null : Season3Helper::getUrlTargetSeason(self::PARAM_SEASON_ID);
         $lobby = $this->getLobby($db, $lobbyKey);
         $rule = $this->getRule($db, $ruleKey);
@@ -132,7 +132,7 @@ final class Weapons3Action extends Action
             'xRange' => $xRange,
             'xRanges' => $this->getXPowerRanges($db, $lobby, $season, $version),
 
-            'seasonUrl' => fn (Season3 $season): string => Url::to(
+            'seasonUrl' => static fn (Season3 $season): string => Url::to(
                 ['entire/weapons3',
                     'lobby' => $lobby->key,
                     'rule' => $rule->key,
@@ -157,7 +157,7 @@ final class Weapons3Action extends Action
                 ],
             ),
 
-            'lobbyUrl' => fn (Lobby3 $lobby): string => Url::to(
+            'lobbyUrl' => static fn (Lobby3 $lobby): string => Url::to(
                 ['entire/weapons3',
                     'lobby' => $lobby->key,
                     'rule' => match (true) {
@@ -171,7 +171,7 @@ final class Weapons3Action extends Action
                 ],
             ),
 
-            'versionUrl' => fn (SplatoonVersion3 $version): string => Url::to(
+            'versionUrl' => static fn (SplatoonVersion3 $version): string => Url::to(
                 ['entire/weapons3',
                     'lobby' => $lobby->key,
                     'rule' => $rule->key,
@@ -180,7 +180,7 @@ final class Weapons3Action extends Action
                 ],
             ),
 
-            'xRangeUrl' => fn (?StatWeapon3XUsageRange $range): string => Url::to(
+            'xRangeUrl' => static fn (?StatWeapon3XUsageRange $range): string => Url::to(
                 ['entire/weapons3',
                     'lobby' => $lobby->key,
                     'rule' => $rule->key,
@@ -320,7 +320,7 @@ final class Weapons3Action extends Action
      */
     private function getLobbies(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Lobby3::find()
                 ->andWhere([
                     'key' => [
@@ -332,7 +332,6 @@ final class Weapons3Action extends Action
                 ->orderBy(['rank' => SORT_ASC])
                 ->all(),
             'key',
-            fn (Lobby3 $v): Lobby3 => $v,
         );
     }
 
@@ -341,13 +340,12 @@ final class Weapons3Action extends Action
      */
     private function getRules(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Rule3::find()
                 ->andWhere(['not', ['key' => 'tricolor']])
                 ->orderBy(['rank' => SORT_ASC])
                 ->all($db),
             'id',
-            fn (Rule3 $v): Rule3 => $v,
         );
     }
 

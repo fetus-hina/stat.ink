@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151007_094737_api_update extends Migration
+final class m151007_094737_api_update extends Migration
 {
+    #[Override]
     public function up()
     {
         $sql = sprintf(
@@ -26,6 +29,7 @@ class m151007_094737_api_update extends Migration
         $this->addForeignKey('fk_battle_7', 'battle', 'rank_after_id', 'rank', 'id', 'RESTRICT');
     }
 
+    #[Override]
     public function down()
     {
         $sql = sprintf(

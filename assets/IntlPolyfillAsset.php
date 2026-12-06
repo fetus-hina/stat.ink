@@ -16,10 +16,13 @@ use yii\web\AssetBundle;
 use function http_build_query;
 use function implode;
 
-class IntlPolyfillAsset extends AssetBundle
+final class IntlPolyfillAsset extends AssetBundle
 {
+    #[Override]
     public $basePath = '@webroot';
+    #[Override]
     public $baseUrl = '@web';
+    #[Override]
     public $js = [];
 
     #[Override]

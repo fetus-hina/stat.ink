@@ -5,12 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\openapi;
 
 use Yii;
 use yii\base\Component;
 
-class Apikey extends Component
+final class Apikey extends Component
 {
     use Util;
 

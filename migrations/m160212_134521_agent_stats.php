@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160212_134521_agent_stats extends Migration
+final class m160212_134521_agent_stats extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('stat_agent_user', [
@@ -21,6 +24,7 @@ class m160212_134521_agent_stats extends Migration
         $this->createIndex('ix_stat_agent_user_1', 'stat_agent_user', ['agent', 'date'], true);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_agent_user');

@@ -5,12 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\openapi;
 
 use Yii;
 use app\models\Language;
 use yii\base\Component;
 
+use function array_values;
 use function strtr;
 
 use const SORT_ASC;
@@ -18,6 +21,13 @@ use const SORT_ASC;
 class Name extends Component
 {
     use Util;
+
+    /**
+     * The standard languages in the order of the codes
+     *
+     * @var list<Language>|null
+     */
+    private static ?array $languages = null;
 
     /**
      * @return array<string, mixed>
@@ -69,14 +79,12 @@ class Name extends Component
      */
     protected static function languages(): array
     {
-        static $cache = null;
-        if (!$cache) {
-            $cache = Language::find()
+        return self::$languages ??= array_values(
+            Language::find()
                 ->standard()
                 ->orderBy(['lang' => SORT_ASC])
-                ->all();
-        }
-        return $cache;
+                ->all(),
+        );
     }
 
     protected static function langCode(string $code): string

@@ -8,7 +8,7 @@ use Codeception\Test\Unit;
 use DomainException;
 use app\components\helpers\Color;
 
-class ColorTest extends Unit
+final class ColorTest extends Unit
 {
     /**
      * @dataProvider hueDataProvider
@@ -18,6 +18,9 @@ class ColorTest extends Unit
         $this->assertSame($expected, Color::getHueFromRGB($r, $g, $b));
     }
 
+    /**
+     * @return array<string, array{int, int, int, int}>
+     */
     public function hueDataProvider(): array
     {
         return [

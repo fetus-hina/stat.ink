@@ -5,11 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\WeaponType;
 use yii\db\Migration;
 
-class m150923_124509_weapon extends Migration
+final class m150923_124509_weapon extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('weapon', [
@@ -90,13 +94,14 @@ class m150923_124509_weapon extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('weapon');
     }
 
-    private function getType($key)
+    private function getType(string $key): int
     {
-        return WeaponType::findOne(['key' => $key])->id;
+        return TypeHelper::instanceOf(WeaponType::findOne(['key' => $key]), WeaponType::class)->id;
     }
 }

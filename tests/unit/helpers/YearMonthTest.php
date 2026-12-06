@@ -19,6 +19,9 @@ final class YearMonthTest extends Unit
         $this->assertSame($expected, YearMonth::fromDateString($input));
     }
 
+    /**
+     * @return array<string, array{string, int}>
+     */
     public function provideDateStrings(): array
     {
         return [

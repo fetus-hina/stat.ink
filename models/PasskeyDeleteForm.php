@@ -19,10 +19,10 @@ final class PasskeyDeleteForm extends Model
     /**
      * @var int|string|null
      */
-    public $id;
+    public mixed $id = null;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id'], 'required'],

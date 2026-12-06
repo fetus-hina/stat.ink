@@ -75,7 +75,7 @@ if ($totalSamples) {
         </thead>
         <tbody>
           <?= implode('', array_map(
-            fn (Lobby3 $lobby) => $this->render('dragon/row', [
+            fn (Lobby3 $lobby): string => $this->render('dragon/row', [
               'lobby' => $lobby,
               'dragonStats' => $dragonStats,
               'dragons' => $dragons,

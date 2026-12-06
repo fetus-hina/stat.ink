@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\user;
 
 use Yii;
@@ -36,7 +38,7 @@ final class ResetPasswordApikeyAction extends Action
         if ($request->isPost) {
             $params = $request->post();
             if ($form->load(is_array($params) ? $params : [])) {
-                $form->cf_turnstile_response = (string)$request->post('cf-turnstile-response');
+                $form->cf_turnstile_response = TypeHelper::stringOrNull($request->post('cf-turnstile-response')) ?? '';
                 if (
                     $form->validate() &&
                     $form->updatePassword()

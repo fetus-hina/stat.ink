@@ -5,10 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\v1;
 
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\User;
 use yii\db\Query;
@@ -18,9 +22,8 @@ use function array_shift;
 use function count;
 use function gmdate;
 use function is_scalar;
-use function time;
 
-class UserAction extends BaseAction
+final class UserAction extends BaseAction
 {
     /**
      * @return array<mixed>|null
@@ -33,7 +36,7 @@ class UserAction extends BaseAction
         $screenName = $request->get('screen_name');
 
         $user = null;
-        if ($screenName != '') {
+        if (!TypeHelper::isBlank($screenName)) {
             if (
                 !is_scalar($screenName) ||
                 !($user = User::findOne(['screen_name' => $screenName]))
@@ -46,7 +49,7 @@ class UserAction extends BaseAction
             }
         }
 
-        $now = @$_SERVER['REQUEST_TIME'] ?: time();
+        $now = DateTimeHelper::requestTime();
         $subQuery = new Query()
             ->select(['id' => 'MAX({{battle}}.[[id]])'])
             ->from('battle')

@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160609_092951_ikalog_version_2016060801 extends Migration
+final class m160609_092951_ikalog_version_2016060801 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('ikalog_requirement', [
@@ -17,6 +20,7 @@ class m160609_092951_ikalog_version_2016060801 extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('ikalog_requirement', ['from' => '2016-06-09 00:55:08+09:00']);

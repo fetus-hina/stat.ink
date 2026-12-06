@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\site;
 
 use Override;
@@ -14,8 +16,9 @@ use cebe\markdown\GithubMarkdown as Markdown;
 
 use function file_get_contents;
 
-class ApiDocAction extends SimpleAction
+final class ApiDocAction extends SimpleAction
 {
+    #[Override]
     public string|false $view = 'api.tpl';
 
     #[Override]

@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160724_120229_charset extends Migration
+final class m160724_120229_charset extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('charset', [
@@ -24,6 +27,7 @@ class m160724_120229_charset extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('charset');

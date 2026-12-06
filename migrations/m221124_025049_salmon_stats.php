@@ -15,6 +15,7 @@ final class m221124_025049_salmon_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%user_stat_salmon3}}', [
@@ -56,7 +57,7 @@ final class m221124_025049_salmon_stats extends Migration
         ]);
         $condKing = '{{%salmon3}}.[[king_salmonid_id]] IS NOT NULL';
 
-        $agg = fn (?string $additionalCond = null, string $then = '1', string $else = '0') => vsprintf(
+        $agg = static fn (?string $additionalCond = null, string $then = '1', string $else = '0') => vsprintf(
             'SUM(CASE WHEN %s AND %s THEN %s ELSE %s END)',
             [
                 $cond,
@@ -80,7 +81,7 @@ final class m221124_025049_salmon_stats extends Migration
                 'power_eggs' => $agg(null, '{{%salmon_player3}}.[[power_eggs]]'),
                 'rescues' => $agg(null, '{{%salmon_player3}}.[[rescue]]'),
                 'rescued' => $agg(null, '{{%salmon_player3}}.[[rescued]]'),
-                'peak_danger_rate' => vsprintf('MAX(CASE %s END)', [
+                'peak_danger_rate' => vsprintf('MAX(CASE %s %s END)', [
                     "WHEN {$cond} AND {{%salmon3}}.[[clear_waves]] >= 3 THEN {{%salmon3}}.[[danger_rate]]",
                     'ELSE NULL',
                 ]),
@@ -94,7 +95,7 @@ final class m221124_025049_salmon_stats extends Migration
             ->groupBy(['{{%salmon3}}.[[user_id]]']);
         $this->execute(
             vsprintf('INSERT INTO {{%%user_stat_salmon3}} (%s) %s', [
-                implode(', ', array_keys($query->select)),
+                implode(', ', array_keys($query->select ?? throw new LogicException('No columns selected'))),
                 $query->createCommand($this->db)->rawSql,
             ]),
         );
@@ -105,6 +106,7 @@ final class m221124_025049_salmon_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%user_stat_salmon3}}');
@@ -112,6 +114,7 @@ final class m221124_025049_salmon_stats extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return ['{{%user_stat_salmon3}}'];

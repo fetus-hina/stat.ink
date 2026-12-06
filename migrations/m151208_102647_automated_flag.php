@@ -5,11 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 use yii\db\Query;
 
-class m151208_102647_automated_flag extends Migration
+final class m151208_102647_automated_flag extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('agent_attribute', [
@@ -45,6 +48,7 @@ class m151208_102647_automated_flag extends Migration
         $this->execute('VACUUM {{battle}}');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[is_automated]]');

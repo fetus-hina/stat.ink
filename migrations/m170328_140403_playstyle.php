@@ -5,12 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m170328_140403_playstyle extends Migration
+final class m170328_140403_playstyle extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->upNSMode();
@@ -18,7 +21,7 @@ class m170328_140403_playstyle extends Migration
         $this->upPlaystyle();
     }
 
-    protected function upNSMode()
+    protected function upNSMode(): void
     {
         $this->createTable('ns_mode2', [
             'id' => $this->primaryKey(),
@@ -32,7 +35,7 @@ class m170328_140403_playstyle extends Migration
         ]);
     }
 
-    protected function upControllerMode()
+    protected function upControllerMode(): void
     {
         $this->createTable('controller_mode2', [
             'id' => $this->primaryKey(),
@@ -47,7 +50,7 @@ class m170328_140403_playstyle extends Migration
         ]);
     }
 
-    protected function upPlaystyle()
+    protected function upPlaystyle(): void
     {
         $ns = ArrayHelper::map(
             (new Query())->select(['key', 'id'])->from('ns_mode2')->all(),
@@ -75,6 +78,7 @@ class m170328_140403_playstyle extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('playstyle2');

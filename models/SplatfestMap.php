@@ -5,27 +5,28 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "splatfest_map".
  *
- * @property integer $id
- * @property integer $splatfest_id
- * @property integer $map_id
+ * @property int $id
+ * @property int $splatfest_id
+ * @property int $map_id
  *
  * @property Map $map
  * @property Splatfest $splatfest
  */
-class SplatfestMap extends ActiveRecord
+final class SplatfestMap extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splatfest_map';
     }
@@ -33,7 +34,8 @@ class SplatfestMap extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['splatfest_id', 'map_id'], 'required'],
@@ -44,7 +46,8 @@ class SplatfestMap extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -53,18 +56,12 @@ class SplatfestMap extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMap()
+    public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map::class, ['id' => 'map_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSplatfest()
+    public function getSplatfest(): ActiveQuery
     {
         return $this->hasOne(Splatfest::class, ['id' => 'splatfest_id']);
     }

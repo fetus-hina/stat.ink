@@ -16,8 +16,8 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "user_password_recovery_key".
  *
- * @property integer $id
- * @property integer $user_id
+ * @property int $id
+ * @property int $user_id
  * @property string $public_id
  * @property string $secret_hash
  * @property string $created_at
@@ -25,20 +25,21 @@ use yii\db\ActiveRecord;
  * @property string|null $used_at
  * @property string|null $used_ip
  * @property string|null $revoked_at
- * @property integer|null $revoked_reason
+ * @property int|null $revoked_reason
  *
  * @property UserPasswordRecoveryKeyRevokeReason|null $revokedReason
  * @property User $user
  */
-class UserPasswordRecoveryKey extends ActiveRecord
+final class UserPasswordRecoveryKey extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'user_password_recovery_key';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['created_ip', 'used_at', 'used_ip', 'revoked_at', 'revoked_reason'], 'default', 'value' => null],
@@ -55,7 +56,7 @@ class UserPasswordRecoveryKey extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

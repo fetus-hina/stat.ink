@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\kdWin;
 
+use Override;
 use Yii;
 use app\assets\EntireKDWinAsset;
 use yii\base\Widget;
@@ -19,13 +20,14 @@ use function array_map;
 use function implode;
 use function range;
 
-class LegendPercentageWidget extends Widget
+final class LegendPercentageWidget extends Widget
 {
     public int $maxPct = 90;
     public int $minPct = 10;
     public int $numCells = 7;
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         BootstrapAsset::register($this->view);
         EntireKDWinAsset::register($this->view);

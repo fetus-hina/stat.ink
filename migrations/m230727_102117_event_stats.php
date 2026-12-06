@@ -18,6 +18,7 @@ final class m230727_102117_event_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         return $this->upTables() && $this->initWeaponStats() && $this->initSpecialStats();
@@ -146,7 +147,7 @@ final class m230727_102117_event_stats extends Migration
                 ', ',
                 array_map(
                     $db->quoteColumnName(...),
-                    array_keys($select->select),
+                    array_keys($select->select ?? throw new LogicException('No columns selected')),
                 ),
             ),
             $select->createCommand()->rawSql,
@@ -159,6 +160,7 @@ final class m230727_102117_event_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -172,6 +174,7 @@ final class m230727_102117_event_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [
@@ -198,7 +201,7 @@ final class m230727_102117_event_stats extends Migration
                 "max_{$name}" => $this->integer()->notNull(),
                 "mode_{$name}" => $mode ? $this->integer()->null() : null,
             ],
-            fn (string|ColumnSchemaBuilder|null $v): bool => $v !== null,
+            static fn (string|ColumnSchemaBuilder|null $v): bool => $v !== null,
         );
     }
 
@@ -220,7 +223,7 @@ final class m230727_102117_event_stats extends Migration
                 "max_{$name}" => "MAX($srcColumn)",
                 "mode_{$name}" => $mode ? "MODE() WITHIN GROUP (ORDER BY $srcColumn)" : null,
             ],
-            fn (?string $v): bool => $v !== null,
+            static fn (?string $v): bool => $v !== null,
         );
     }
 }

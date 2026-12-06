@@ -28,13 +28,13 @@ final class UserNotifier
         return self::send(
             $user,
             '@app/views/email/login',
-            fn (array $params, string $language): string => Yii::t(
+            static fn (array $params, string $language): string => Yii::t(
                 'app-email',
                 '[{site}] {name} (@{screen_name}): Logged in',
                 $params,
                 $language,
             ),
-            fn (): array => ['method' => LoginMethod::findOne(['id' => $loginMethod])],
+            static fn (): array => ['method' => LoginMethod::findOne(['id' => $loginMethod])],
         );
     }
 
@@ -43,7 +43,7 @@ final class UserNotifier
         return self::send(
             $user,
             '@app/views/email/change-password',
-            fn (array $params, string $language): string => Yii::t(
+            static fn (array $params, string $language): string => Yii::t(
                 'app-email',
                 '[{site}] {name} (@{screen_name}): Changed your password',
                 $params,
@@ -57,7 +57,7 @@ final class UserNotifier
         return self::send(
             $user,
             '@app/views/email/disable-password',
-            fn (array $params, string $language): string => Yii::t(
+            static fn (array $params, string $language): string => Yii::t(
                 'app-email',
                 '[{site}] {name} (@{screen_name}): Disabled your password',
                 $params,
@@ -71,13 +71,13 @@ final class UserNotifier
         return self::send(
             $user,
             '@app/views/email/register-passkey',
-            fn (array $params, string $language): string => Yii::t(
+            static fn (array $params, string $language): string => Yii::t(
                 'app-email',
                 '[{site}] {name} (@{screen_name}): Passkey registered',
                 $params,
                 $language,
             ),
-            fn (): array => ['nickname' => $nickname],
+            static fn (): array => ['nickname' => $nickname],
         );
     }
 
@@ -86,13 +86,13 @@ final class UserNotifier
         return self::send(
             $user,
             '@app/views/email/delete-passkey',
-            fn (array $params, string $language): string => Yii::t(
+            static fn (array $params, string $language): string => Yii::t(
                 'app-email',
                 '[{site}] {name} (@{screen_name}): Passkey deleted',
                 $params,
                 $language,
             ),
-            fn (): array => ['nickname' => $nickname],
+            static fn (): array => ['nickname' => $nickname],
         );
     }
 

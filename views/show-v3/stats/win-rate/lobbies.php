@@ -10,9 +10,7 @@ declare(strict_types=1);
 use app\models\Lobby3;
 use app\models\LobbyGroup3;
 use app\models\Rule3;
-use app\models\User;
 use yii\helpers\ArrayHelper;
-use yii\helpers\Html;
 use yii\web\View;
 
 /**
@@ -25,7 +23,7 @@ use yii\web\View;
 $rules = ArrayHelper::map(
   Rule3::find()->with(['group'])->orderBy(['rank' => SORT_ASC])->all(),
   'id',
-  fn (Rule3 $rule): Rule3 => $rule,
+  static fn (Rule3 $rule): Rule3 => $rule,
 );
 
 echo implode(
@@ -37,7 +35,7 @@ echo implode(
       'rules' => $rules,
       'stats' => array_filter(
         $stats,
-        fn (array $row): bool => (int)$row['lobby_id'] === (int)$lobby->id,
+        static fn (array $row): bool => (int)$row['lobby_id'] === (int)$lobby->id,
       ),
     ]),
     $lobbies,

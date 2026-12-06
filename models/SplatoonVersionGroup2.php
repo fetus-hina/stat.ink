@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use DateTimeImmutable;
+use Override;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -20,18 +21,16 @@ use const SORT_DESC;
 /**
  * This is the model class for table "splatoon_version_group2".
  *
- * @property integer $id
+ * @property int $id
  * @property string|null $tag
  * @property string|null $name
  *
  * @property SplatoonVersion2[] $versions
  */
-class SplatoonVersionGroup2 extends ActiveRecord
+final class SplatoonVersionGroup2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splatoon_version_group2';
     }
@@ -39,7 +38,8 @@ class SplatoonVersionGroup2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['tag'], 'string', 'max' => 16],
@@ -52,7 +52,8 @@ class SplatoonVersionGroup2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -61,10 +62,7 @@ class SplatoonVersionGroup2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getVersions()
+    public function getVersions(): ActiveQuery
     {
         return $this->hasMany(SplatoonVersion2::class, ['group_id' => 'id']);
     }

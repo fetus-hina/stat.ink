@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use yii\db\ColumnSchemaBuilder;
 use yii\db\Query;
 
 final class m220829_090529_battle3 extends Migration
@@ -15,6 +16,7 @@ final class m220829_090529_battle3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         foreach ($this->tableData() as $tableName => $data) {
@@ -26,8 +28,8 @@ final class m220829_090529_battle3 extends Migration
                     $tableName,
                     $insertData[0],
                     array_map(
-                        fn (array $row): array => array_map(
-                            fn ($value) => $value instanceof Closure ? $value() : $value,
+                        static fn (array $row): array => array_map(
+                            static fn ($value) => $value instanceof Closure ? $value() : $value,
                             $row,
                         ),
                         $insertData[1],
@@ -42,6 +44,7 @@ final class m220829_090529_battle3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables(
@@ -53,6 +56,9 @@ final class m220829_090529_battle3 extends Migration
         return true;
     }
 
+    /**
+     * @return array<string, array{schema: array<ColumnSchemaBuilder|string>, insert: array{list<string>, list<list<bool|int|string|Closure(): int>>}|null}>
+     */
     private function tableData(): array
     {
         return [
@@ -258,6 +264,9 @@ final class m220829_090529_battle3 extends Migration
         return $this->getIntegerId('{{%splatoon_version_group3}}', ['tag' => $tag]);
     }
 
+    /**
+     * @param array<string, string> $where
+     */
     private function getIntegerId(string $table, array $where): int
     {
         $value = filter_var(

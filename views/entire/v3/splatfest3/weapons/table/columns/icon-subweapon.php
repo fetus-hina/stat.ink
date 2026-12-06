@@ -16,9 +16,9 @@ return [
     'data-sort' => 'string',
     'data-sort-default' => 'asc',
   ],
-  'contentOptions' => fn (Splatfest3StatsWeapon $model): array => [
+  'contentOptions' => static fn (Splatfest3StatsWeapon $model): array => [
     'data-sort-value' => Yii::t('app-subweapon3', $model->weapon?->subweapon->name ?? ''),
   ],
   'format' => 'raw',
-  'value' => fn (Splatfest3StatsWeapon $model): string => Icon::s3Subweapon($model->weapon->subweapon) ?? '',
+  'value' => static fn (Splatfest3StatsWeapon $model): string => Icon::s3Subweapon($model->weapon->subweapon) ?? '',
 ];

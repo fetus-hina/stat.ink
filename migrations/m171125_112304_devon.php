@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m171125_112304_devon extends Migration
+final class m171125_112304_devon extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('map2', [
@@ -18,6 +21,7 @@ class m171125_112304_devon extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => 'devon']);

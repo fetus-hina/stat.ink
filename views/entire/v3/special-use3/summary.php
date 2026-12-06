@@ -13,7 +13,6 @@ use app\models\Rule3;
 use app\models\Season3;
 use app\models\Special3;
 use app\models\StatSpecialUse3;
-use yii\bootstrap\Progress;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
@@ -30,15 +29,13 @@ use yii\web\View;
 
 TableResponsiveForceAsset::register($this);
 
-$fmt = Yii::$app->formatter;
-
 /**
  * @var array<int, array<int, StatSpecialUse3>> $data2
  */
 $data2 = ArrayHelper::map(
   ArrayHelper::toFlatten($data),
   'rule_id',
-  fn (StatSpecialUse3 $v): StatSpecialUse3 => $v,
+  static fn (StatSpecialUse3 $v): StatSpecialUse3 => $v,
   'special_id',
 );
 
@@ -91,7 +88,7 @@ $total2 = ArrayHelper::index($total, 'special_id');
                 'maxAvgUses' => $maxAvgUses,
               ]),
             ) . "\n" ?>
-<?php foreach ($rules as $rId => $rule) { ?>
+<?php foreach (array_keys($rules) as $rId) { ?>
             <?= Html::tag(
               'td',
               $this->render('avg-uses', [

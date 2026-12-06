@@ -5,20 +5,21 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v1;
 
+use Override;
 use yii\base\Model;
 
-class PostGearsForm extends Model
+final class PostGearsForm extends Model
 {
-    /** @var mixed */
-    public $headgear;
-    /** @var mixed */
-    public $clothing;
-    /** @var mixed */
-    public $shoes;
+    public mixed $headgear = null;
+    public mixed $clothing = null;
+    public mixed $shoes = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['headgear'], 'validateHeadgear'],
@@ -51,7 +52,7 @@ class PostGearsForm extends Model
             return;
         }
         $form = new $klass();
-        $form->attributes = $this->$attribute;
+        $form->load(InputValueHelper::attributesOf($this->$attribute), '');
         if ($form->validate()) {
             $this->$attribute = $form;
             return;

@@ -10,8 +10,10 @@ declare(strict_types=1);
 namespace app\actions\salmon\v3\stats;
 
 use LogicException;
+use Override;
 use Yii;
-use app\actions\salmon\v3\stats\bosses\BadgeStats;
+use app\actions\salmon\v3\stats\bosses\BossStats;
+use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
 use app\models\Salmon3FilterForm;
 use app\models\SalmonBoss3;
@@ -28,21 +30,16 @@ use function assert;
 
 final class BossesAction extends Action
 {
-    use BadgeStats;
-
     public ?User $user = null;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
-    public function init()
+    #[Override]
+    public function init(): void
     {
         parent::init();
 
         $this->user = User::find()
             ->andWhere([
-                'screen_name' => (string)Yii::$app->request->get('screen_name'),
+                'screen_name' => TypeHelper::stringOrNull(Yii::$app->request->get('screen_name')) ?? '',
             ])
             ->limit(1)
             ->one();
@@ -77,7 +74,6 @@ final class BossesAction extends Action
                     ->one($db);
 
                 return [
-                    'badges' => $this->makeStatsForBadge($db, $user, $cacheCondition),
                     'bosses' => $this->getBosses($db),
                     'filter' => $filter,
                     'stats' => $this->makeStats($db, $user, $filter, $cacheCondition),
@@ -99,17 +95,16 @@ final class BossesAction extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            fn () => ArrayHelper::map(
+            static fn (): array => ArrayHelper::index(
                 SalmonBoss3::find()->all($db),
                 'key',
-                fn (SalmonBoss3 $model): SalmonBoss3 => $model,
             ),
             86400,
         );
     }
 
     /**
-     * @return array<string, array{boss_key: string, appearances: int, defeated: int, defeated_by_me: int}>
+     * @return array<string, BossStats>
      */
     private function makeStats(
         Connection $db,
@@ -141,17 +136,25 @@ final class BossesAction extends Action
 
         $filter->decorateQuery($query);
 
-        return Yii::$app->cache->getOrSet(
+        // The cache keeps the arrays of the rows, so that the cached values do not depend on the class
+        $rows = Yii::$app->cache->getOrSet(
             [
                 $query->createCommand($db)->rawSql,
                 $cacheCondition,
             ],
-            fn (): array => ArrayHelper::map(
+            static fn (): array => ArrayHelper::index(
                 $query->asArray()->all($db),
                 'boss_key',
-                fn (array $row): array => $row,
             ),
             3600,
         );
+
+        $stats = [];
+        foreach (TypeHelper::array($rows) as $row) {
+            $row = BossStats::fromRow(TypeHelper::array($row));
+            $stats[$row->boss_key] = $row;
+        }
+
+        return $stats;
     }
 }

@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\Map;
 use app\models\Rule;
@@ -20,7 +23,7 @@ use yii\web\ViewAction as BaseAction;
 use function array_merge;
 use function asort;
 
-class UserStatByMapRuleAction extends BaseAction
+final class UserStatByMapRuleAction extends BaseAction
 {
     use UserStatFilterTrait;
 
@@ -101,11 +104,11 @@ class UserStatByMapRuleAction extends BaseAction
         }
 
         foreach ($query->createCommand()->queryAll() as $row) {
-            $row = (object)$row;
-            $mapKey = (string)$row->map_key;
-            $ruleKey = (string)$row->rule_key;
+            $row = TypeHelper::array($row);
+            $mapKey = TypeHelper::stringOrEmpty($row['map_key']);
+            $ruleKey = TypeHelper::stringOrEmpty($row['rule_key']);
             $cell = $ret[$mapKey][$ruleKey] ?? ['win' => 0, 'lose' => 0];
-            $cell[$row->result === 'win' ? 'win' : 'lose'] = (int)$row->count;
+            $cell[$row['result'] === 'win' ? 'win' : 'lose'] = TypeHelper::int($row['count']);
             $ret[$mapKey][$ruleKey] = $cell;
         }
 

@@ -18,10 +18,10 @@ final class EditIconForm extends Model
     use ValidateDataTrait;
 
     /** @var UploadedFile|null */
-    public $image;
+    public mixed $image = null;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['image'], 'required', 'message' => 'Please upload a file.'],

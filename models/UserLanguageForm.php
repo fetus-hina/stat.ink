@@ -19,15 +19,15 @@ final class UserLanguageForm extends Model
     /**
      * @var string|null
      */
-    public $language;
+    public mixed $language = null;
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['language'], 'required'],
             [['language'], 'exist',
-                'targetClass' => Language::className(),
+                'targetClass' => Language::class,
                 'targetAttribute' => 'lang',
             ],
         ];

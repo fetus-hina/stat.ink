@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo3;
@@ -32,13 +33,13 @@ $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:description', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 $this->registerMetaTag(['name' => 'twitter:image', 'content' => $user->iconUrl]);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => '@' . $user->twitter]);
 }
 
 $lobbyGroups = LobbyGroup3::find()
   ->with([
-    'lobby3s' => function (Query $query): void {
+    'lobby3s' => static function (Query $query): void {
       $query->orderBy(['{{%lobby3}}.[[rank]]' => SORT_ASC]);
     },
   ])
@@ -60,7 +61,7 @@ $lobbyGroups = LobbyGroup3::find()
           'lobbyGroup' => $lobbyGroup,
           'stats' => array_filter(
             $stats,
-            fn (array $info): bool => $info['lobby_group_id'] === $lobbyGroup->id,
+            static fn (array $info): bool => $info['lobby_group_id'] === $lobbyGroup->id,
           ),
         ]) . "\n" ?>
       </div>

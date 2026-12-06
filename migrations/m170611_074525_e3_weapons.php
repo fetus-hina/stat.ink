@@ -5,13 +5,17 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Expression;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m170611_074525_e3_weapons extends Migration
+final class m170611_074525_e3_weapons extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->registerWeapons(
@@ -21,6 +25,7 @@ class m170611_074525_e3_weapons extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->unregisterWeapons();
@@ -29,6 +34,9 @@ class m170611_074525_e3_weapons extends Migration
         $this->unregisterTypes();
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function registerSpecials(): array
     {
         $this->batchInsert('special2', ['key', 'name'], [
@@ -39,8 +47,8 @@ class m170611_074525_e3_weapons extends Migration
                 ->select(['id', 'key'])
                 ->from('special2')
                 ->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 
@@ -49,6 +57,9 @@ class m170611_074525_e3_weapons extends Migration
         $this->delete('special2', ['key' => 'amefurashi']);
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function registerSubs(): array
     {
         $this->batchInsert('subweapon2', ['key', 'name'], [
@@ -65,8 +76,8 @@ class m170611_074525_e3_weapons extends Migration
                 ->select(['id', 'key'])
                 ->from('subweapon2')
                 ->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 
@@ -85,6 +96,11 @@ class m170611_074525_e3_weapons extends Migration
         ]);
     }
 
+    /**
+     * @param array<string, int> $types
+     * @param array<string, int> $subs
+     * @param array<string, int> $specials
+     */
     private function registerWeapons(array $types, array $subs, array $specials): void
     {
         $this->insert('weapon2', [
@@ -139,11 +155,7 @@ class m170611_074525_e3_weapons extends Migration
             'subweapon_id' => $subs['splashbomb'],
             'special_id' => $specials['presser'],
             'canonical_id' => new Expression("currval('weapon2_id_seq'::regclass)"),
-            'main_group_id' => (new Query())
-                ->select('id')
-                ->from('weapon2')
-                ->where(['key' => 'splatcharger'])
-                ->scalar(),
+            'main_group_id' => $this->key2id('weapon2', 'splatcharger'),
         ]);
         $this->insert('weapon2', [
             'key' => 'bucketslosher',
@@ -181,21 +193,20 @@ class m170611_074525_e3_weapons extends Migration
         ]);
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function registerTypes(): array
     {
         $this->insert('weapon_type2', [
             'key' => 'slosher',
             'name' => 'Sloshers',
-            'category_id' => (new Query())
-                ->select('id')
-                ->from('weapon_category2')
-                ->where(['key' => 'slosher'])
-                ->scalar(),
+            'category_id' => $this->key2id('weapon_category2', 'slosher'),
         ]);
         return ArrayHelper::map(
             (new Query())->select(['id', 'key'])->from('weapon_type2')->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 

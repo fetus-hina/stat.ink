@@ -10,7 +10,9 @@ declare(strict_types=1);
 namespace app\actions\show\v3\stats;
 
 use LogicException;
+use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Rule3;
 use app\models\User;
 use yii\base\Action;
@@ -20,7 +22,6 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 
 use function array_map;
-use function array_values;
 use function assert;
 use function implode;
 use function sprintf;
@@ -31,16 +32,18 @@ final class WinRateAction extends Action
     public ?User $user = null;
 
     /**
-     * @inheritdoc
-     * @return void
+     * @var int[]|null
      */
-    public function init()
+    private static ?array $nawabariRuleIds = null;
+
+    #[Override]
+    public function init(): void
     {
         parent::init();
 
         $this->user = User::find()
             ->andWhere([
-                'screen_name' => (string)Yii::$app->request->get('screen_name'),
+                'screen_name' => TypeHelper::stringOrNull(Yii::$app->request->get('screen_name')) ?? '',
             ])
             ->limit(1)
             ->one();
@@ -112,16 +115,18 @@ final class WinRateAction extends Action
             ])
             ->all();
 
-        return array_values(array_map(
-            function (array $row): array {
-                foreach ($row as $k => $v) {
-                    $row[$k] = (int)$v;
-                }
+        $results = [];
+        foreach ($list as $row) {
+            $values = [];
+            // The aggregates are null without the battles, and the seconds may have fractions;
+            // both are cast to int as they were
+            foreach (TypeHelper::array($row) as $k => $v) {
+                $values[(string)$k] = (int)TypeHelper::numericOrNull($v);
+            }
+            $results[] = $values;
+        }
 
-                return $row;
-            },
-            $list,
-        ));
+        return $results;
     }
 
     private static function buildStatsAggregate(bool $filterIsWin, ?bool $filterIsKO): string
@@ -145,7 +150,7 @@ final class WinRateAction extends Action
                 // ナワバリバトル系統なら is_knockout は全て無視されるべき
                 vsprintf('WHEN {{%%battle3}}.[[rule_id]] IN (%s) THEN FALSE', [
                     implode(', ', array_map(
-                        fn (int $id): string => (string)$id,
+                        static fn (int $id): string => (string)$id,
                         self::getNawabariRuleIdList(),
                     )),
                 ]),
@@ -161,20 +166,12 @@ final class WinRateAction extends Action
      */
     private static function getNawabariRuleIdList(): array
     {
-        /**
-         * @var int[]|null $ret
-         */
-        static $ret = null;
-        if ($ret === null) {
-            $ret = ArrayHelper::getColumn(
-                Rule3::find()
-                    ->innerJoinWith(['group'], false)
-                    ->andWhere(['{{%rule_group3}}.[[key]]' => 'nawabari'])
-                    ->all(),
-                fn (Rule3 $model): int => (int)$model->id,
-            );
-        }
-
-        return $ret;
+        return self::$nawabariRuleIds ??= ArrayHelper::getColumn(
+            Rule3::find()
+                ->innerJoinWith(['group'], false)
+                ->andWhere(['{{%rule_group3}}.[[key]]' => 'nawabari'])
+                ->all(),
+            static fn (Rule3 $model): int => (int)$model->id,
+        );
     }
 }

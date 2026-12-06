@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -20,16 +23,16 @@ use function rtrim;
 /**
  * This is the model class for table "gear_configuration".
  *
- * @property integer $id
+ * @property int $id
  * @property string $finger_print
- * @property integer|null $gear_id
- * @property integer|null $primary_ability_id
+ * @property int|null $gear_id
+ * @property int|null $primary_ability_id
  *
  * @property Ability|null $primaryAbility
  * @property Gear|null $gear
  * @property GearConfigurationSecondary[] $secondaries
  */
-class GearConfiguration extends ActiveRecord
+final class GearConfiguration extends ActiveRecord
 {
     /**
      * @param array<int|null> $secondaryAbitilyIdList
@@ -65,10 +68,8 @@ class GearConfiguration extends ActiveRecord
         );
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'gear_configuration';
     }
@@ -76,7 +77,8 @@ class GearConfiguration extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['finger_print'], 'required'],
@@ -89,7 +91,8 @@ class GearConfiguration extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -99,26 +102,17 @@ class GearConfiguration extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getPrimaryAbility()
+    public function getPrimaryAbility(): ActiveQuery
     {
         return $this->hasOne(Ability::class, ['id' => 'primary_ability_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGear()
+    public function getGear(): ActiveQuery
     {
         return $this->hasOne(Gear::class, ['id' => 'gear_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSecondaries()
+    public function getSecondaries(): ActiveQuery
     {
         return $this->hasMany(GearConfigurationSecondary::class, ['config_id' => 'id']);
     }
@@ -133,7 +127,7 @@ class GearConfiguration extends ActiveRecord
             'primary_ability' => $this->primaryAbility ? $this->primaryAbility->toJsonArray() : null,
             'secondary_abilities' => $this->secondaries
                 ? array_map(
-                    fn ($o) => $o->toJsonArray(),
+                    static fn ($o): ?array => $o->toJsonArray(),
                     $this->secondaries,
                 )
                 : null,

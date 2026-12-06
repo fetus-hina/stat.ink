@@ -9,20 +9,25 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use jp3cki\yii2\jqueryColor\JqueryColorAsset;
 use yii\bootstrap\BootstrapAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class EntireKDWinAsset extends AssetBundle
+final class EntireKDWinAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'kd-win.css',
     ];
+    #[Override]
     public $js = [
         'kd-win.js',
     ];
+    #[Override]
     public $depends = [
         BootstrapAsset::class,
         ColorSchemeAsset::class,

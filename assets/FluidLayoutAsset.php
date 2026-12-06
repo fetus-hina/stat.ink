@@ -9,15 +9,19 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class FluidLayoutAsset extends AssetBundle
+final class FluidLayoutAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'fluid-layout.js',
     ];
+    #[Override]
     public $depends = [
         FontAwesomeAsset::class,
         JqueryAsset::class,

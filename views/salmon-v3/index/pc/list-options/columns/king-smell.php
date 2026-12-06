@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\widgets\Icon;
 use app\models\Salmon3;
-use yii\helpers\Html;
 
 return [
   '-label' => Yii::t('app-salmon3', 'Salmometer'),
@@ -17,7 +16,7 @@ return [
   'format' => 'raw',
   'headerOptions' => ['class' => 'cell-king-smell'],
   'label' => '',
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     $meter = $model->king_smell;
     return is_int($meter) && 0 <= $meter && $meter <= 5
       ? Icon::s3Salmometer(

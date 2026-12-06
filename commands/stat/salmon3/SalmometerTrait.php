@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\commands\stat\salmon3;
 
+use LogicException;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\models\SalmonTitle3;
@@ -16,7 +17,6 @@ use app\models\StatSalmon3Salmometer;
 use yii\db\Connection;
 use yii\db\Query;
 use yii\db\Transaction;
-use LogicException;
 
 use function array_keys;
 use function array_map;

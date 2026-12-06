@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\validators;
 
 use Override;
@@ -49,7 +51,7 @@ final class BattleAgentVariable3Validator extends Validator
      * @return array{string, array<string, mixed>}|null
      */
     #[Override]
-    protected function validateValue($value)
+    protected function validateValue($value): ?array
     {
         $errors = $this->validateValueImpl($value);
         if (!$errors) {
@@ -60,10 +62,9 @@ final class BattleAgentVariable3Validator extends Validator
     }
 
     /**
-     * @param mixed $value
      * @return string[]
      */
-    private function validateValueImpl($value): array
+    private function validateValueImpl(mixed $value): array
     {
         if (
             $value === null ||

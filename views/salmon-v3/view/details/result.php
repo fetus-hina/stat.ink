@@ -13,7 +13,7 @@ use app\models\Salmon3;
 return [
   'label' => Yii::t('app-results', 'Result'),
   'format' => 'raw',
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     if ($model->clear_waves === null) {
       return null;
     }

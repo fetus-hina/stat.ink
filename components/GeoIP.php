@@ -52,7 +52,7 @@ final class GeoIP extends Component
         Yii::beginProfile(__METHOD__, __METHOD__);
         try {
             $dbPath = (string)Yii::getAlias($dbPathAlias);
-            if (!@file_exists($dbPath)) {
+            if (!file_exists($dbPath)) {
                 return null;
             }
 

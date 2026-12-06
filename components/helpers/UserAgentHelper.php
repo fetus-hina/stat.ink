@@ -19,6 +19,7 @@ use function escapeshellarg;
 use function fclose;
 use function fwrite;
 use function implode;
+use function is_array;
 use function mb_convert_encoding;
 use function proc_close;
 use function proc_open;
@@ -27,7 +28,7 @@ use function stream_get_contents;
 use function trim;
 use function vsprintf;
 
-class UserAgentHelper
+final class UserAgentHelper
 {
     public static function summary(
         ?string $userAgent,
@@ -48,7 +49,7 @@ class UserAgentHelper
     }
 
     /**
-     * @return array<string, mixed>|null
+     * @return array<mixed>|null
      */
     public static function bowser(?string $userAgent): ?array
     {
@@ -70,73 +71,68 @@ class UserAgentHelper
             ['pipe', 'w'],
         ];
         $pipes = null;
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- proc_open() warns when it cannot start the process; the result tells it
         $handle = @proc_open($cmdline, $descSpec, $pipes);
         if (!$handle) {
             return null;
         }
-        fwrite($pipes[0], $userAgent);
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a process that ends early breaks the pipe; its status tells it
+        @fwrite($pipes[0], $userAgent);
         fclose($pipes[0]);
 
-        $json = @stream_get_contents($pipes[1]);
+        $json = stream_get_contents($pipes[1]);
         fclose($pipes[1]);
-        $status = @proc_close($handle);
-        if ($status != 0) {
+        $status = proc_close($handle);
+        if ($status !== 0) {
             return null;
         }
 
         try {
-            return Json::decode($json);
+            $data = Json::decode($json);
+            return is_array($data) ? $data : null;
         } catch (Throwable $e) {
             return null;
         }
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<mixed> $data
      */
     protected static function platformSummary(array $data, ?string $language): ?string
     {
-        switch (ArrayHelper::getValue($data, 'platform.type')) {
-            case 'desktop':
-                $type = Yii::t('app-device', 'PC', [], $language);
-                break;
-
-            case 'mobile':
-                $type = Yii::t('app-device', 'Mobile', [], $language);
-                break;
-
-            case 'tablet':
-                $type = Yii::t('app-device', 'Tablet', [], $language);
-                break;
-
-            case 'tv':
-                $type = Yii::t('app-device', 'TV', [], $language);
-                break;
-
-            default:
-                return null;
+        $type = match (ArrayHelper::getValue($data, 'platform.type')) {
+            'desktop' => Yii::t('app-device', 'PC', [], $language),
+            'mobile' => Yii::t('app-device', 'Mobile', [], $language),
+            'tablet' => Yii::t('app-device', 'Tablet', [], $language),
+            'tv' => Yii::t('app-device', 'TV', [], $language),
+            default => null,
+        };
+        if ($type === null) {
+            return null;
         }
 
-        $name = ArrayHelper::getValue($data, 'platform.model');
+        $name = TypeHelper::stringOrNull(ArrayHelper::getValue($data, 'platform.model'));
         return $name
             ? sprintf('%s (%s)', $name, $type)
             : $type;
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<mixed> $data
      */
     protected static function osSummary(array $data): ?string
     {
-        $name = ArrayHelper::getValue($data, 'os.name');
+        $name = TypeHelper::stringOrNull(ArrayHelper::getValue($data, 'os.name'));
         if (!$name) {
             return null;
         }
 
-        $version = ArrayHelper::getValue(
-            $data,
-            'os.versionName',
-            ArrayHelper::getValue($data, 'os.version'),
+        $version = TypeHelper::stringOrNull(
+            ArrayHelper::getValue(
+                $data,
+                'os.versionName',
+                ArrayHelper::getValue($data, 'os.version'),
+            ),
         );
         return $version
             ? ($name . ' ' . $version)
@@ -144,10 +140,10 @@ class UserAgentHelper
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<mixed> $data
      */
     protected static function browserSummary(array $data): ?string
     {
-        return ArrayHelper::getValue($data, 'browser.name');
+        return TypeHelper::stringOrNull(ArrayHelper::getValue($data, 'browser.name'));
     }
 }

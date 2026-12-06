@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -22,23 +25,21 @@ use const SORT_ASC;
 /**
  * This is the model class for table "brand".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer|null $strength_id
- * @property integer|null $weakness_id
+ * @property int|null $strength_id
+ * @property int|null $weakness_id
  *
  * @property Ability|null $strength
  * @property Ability|null $weakness
  */
-class Brand extends ActiveRecord
+final class Brand extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'brand';
     }
@@ -46,7 +47,8 @@ class Brand extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -59,7 +61,8 @@ class Brand extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -70,18 +73,12 @@ class Brand extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getStrength()
+    public function getStrength(): ActiveQuery
     {
         return $this->hasOne(Ability::class, ['id' => 'strength_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeakness()
+    public function getWeakness(): ActiveQuery
     {
         return $this->hasOne(Ability::class, ['id' => 'weakness_id']);
     }
@@ -152,7 +149,7 @@ class Brand extends ActiveRecord
             ->orderBy(['key' => SORT_ASC])
             ->all();
         return array_values(array_map(
-            fn ($model) => $model->toJsonArray(),
+            static fn ($model): array => $model->toJsonArray(),
             $models,
         ));
     }

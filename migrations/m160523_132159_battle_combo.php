@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160523_132159_battle_combo extends Migration
+final class m160523_132159_battle_combo extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [
@@ -17,6 +20,7 @@ class m160523_132159_battle_combo extends Migration
         ]));
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [

@@ -5,33 +5,38 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\base\Model;
 
 use function sprintf;
 
-class Weapon2StageFilterForm extends Model
+final class Weapon2StageFilterForm extends Model
 {
     /**
      * @var string|null
      */
-    public $result;
+    public mixed $result = null;
     /**
      * @var string|null
      */
-    public $rank;
+    public mixed $rank = null;
     /**
      * @var string|null
      */
-    public $version;
+    public mixed $version = null;
 
-    public function formName()
+    #[Override]
+    public function formName(): string
     {
         return 'stages';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['result', 'rank', 'version'], 'string'],
@@ -47,7 +52,8 @@ class Weapon2StageFilterForm extends Model
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'result' => 'Result',
@@ -66,8 +72,8 @@ class Weapon2StageFilterForm extends Model
         }
 
         $ret = [];
-        $push = function ($key, $value) use ($formName, &$ret) {
-            if ($formName != '') {
+        $push = static function (string $key, mixed $value) use ($formName, &$ret): void {
+            if ($formName !== '') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
             $ret[$key] = $value;

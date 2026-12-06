@@ -8,15 +8,15 @@
 declare(strict_types=1);
 
 use app\components\i18n\Formatter;
-use app\components\widgets\Label;
 use app\components\widgets\Icon;
+use app\components\widgets\Label;
 use app\models\Battle3;
 use yii\helpers\Html;
 
 return [
   'label' => Yii::t('app-battle', 'Clout'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     $festDragon = $model->festDragon;
     $cloutBefore = $model->clout_before;
     $cloutAfter = $model->clout_after;
@@ -54,7 +54,7 @@ return [
         $parts[] = Html::encode(
           vsprintf('+%s', [
             $f->asInteger($cloutChange),
-          ])
+          ]),
         );
       } else {
         $parts[] = trim(

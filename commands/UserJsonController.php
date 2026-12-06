@@ -5,12 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\commands;
 
 use Exception;
 use LogicException;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\ShellCommand;
 use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\User;
@@ -25,7 +29,6 @@ use function count;
 use function date;
 use function dirname;
 use function escapeshellarg;
-use function exec;
 use function fclose;
 use function fgets;
 use function file_exists;
@@ -38,6 +41,7 @@ use function fseek;
 use function ftruncate;
 use function fwrite;
 use function gzencode;
+use function is_bool;
 use function memory_get_usage;
 use function number_format;
 use function passthru;
@@ -61,36 +65,53 @@ use const SEEK_SET;
 /**
  * @property-read string $jsonPath
  */
-class UserJsonController extends Controller
+final class UserJsonController extends Controller
 {
+    #[Override]
     public $defaultAction = 'auto-update';
 
     /**
-     * @var string JSONの保存先のパス
+     * @var string JSONの保存先のパス (未指定か空なら runtime/user-json)
      */
-    public $basePath;
+    public string $basePath = '';
 
     /**
-     * @var int 対象にするユーザのID
+     * @var int|string|bool|null 対象にするユーザのID (値のない --userId は true になる)
      */
-    public $userId;
+    public int|string|bool|null $userId = null;
 
     /**
-     * @var string 対象にするユーザのscreen name
+     * @var string|bool|null 対象にするユーザのscreen name (値のない --screenName は true になる)
      */
-    public $screenName;
+    public string|bool|null $screenName = null;
 
     #[Override]
     public function init(): void
     {
         parent::init();
-        if ($this->basePath === null) {
-            $this->basePath = Yii::getAlias('@app/runtime/user-json');
-        }
         Yii::setAlias('@web', rtrim(Yii::$app->urlManager->baseUrl, '/'));
     }
 
-    public function options($actionId)
+    /**
+     * @inheritdoc
+     */
+    #[Override]
+    public function beforeAction($action): bool
+    {
+        if (!parent::beforeAction($action)) {
+            return false;
+        }
+
+        // The options are set after init(), before beforeAction()
+        if ($this->basePath === '') {
+            $this->basePath = Yii::getAlias('@app/runtime/user-json');
+        }
+
+        return true;
+    }
+
+    #[Override]
+    public function options($actionId): array
     {
         $ret = parent::options($actionId);
         if ($actionId === 'update') {
@@ -104,7 +125,7 @@ class UserJsonController extends Controller
     }
 
     /**
-     * @return array<string, array<string, mixed>>
+     * @return array<mixed>
      */
     #[Override]
     public function getActionOptionsHelp($action): array
@@ -144,23 +165,25 @@ class UserJsonController extends Controller
         echo $query->createCommand()->rawSql . "\n";
 
         foreach ($query->each() as $row) {
-            $jsonPath = $this->basePath . '/' . $row['user_id'] . '.json.gz';
-            if (!file_exists($jsonPath) || filemtime($jsonPath) < strtotime($row['last_updated'])) {
+            $row = TypeHelper::array($row);
+            $userId = TypeHelper::int($row['user_id']);
+            $jsonPath = $this->basePath . '/' . $userId . '.json.gz';
+            if (!file_exists($jsonPath) || filemtime($jsonPath) < strtotime(TypeHelper::string($row['last_updated']))) {
                 $cmdline = sprintf(
                     '/usr/bin/env %s user-json/update --userId=%s --basePath=%s',
                     escapeshellarg(dirname(__DIR__) . '/yii'),
-                    escapeshellarg($row['user_id']),
+                    escapeshellarg((string)$userId),
                     escapeshellarg($this->basePath),
                 );
                 passthru($cmdline);
             } else {
-                echo "Skip {$row['user_id']}\n";
+                echo "Skip {$userId}\n";
             }
             clearstatcache(true, $jsonPath);
         }
 
         fseek($lock, 0, SEEK_SET);
-        $content = $_SERVER['REQUEST_TIME'] . "\n";
+        $content = DateTimeHelper::requestTime() . "\n";
         fwrite($lock, $content);
         ftruncate($lock, strlen($content));
         flock($lock, LOCK_UN);
@@ -212,10 +235,11 @@ class UserJsonController extends Controller
     {
         if ($this->user === false) {
             $where = ['and'];
-            if ($this->userId) {
+            // An option without a value is true, which names no user
+            if (!is_bool($this->userId) && $this->userId) {
                 $where[] = ['{{user}}.[[id]]' => $this->userId];
             }
-            if ($this->screenName) {
+            if (!is_bool($this->screenName) && $this->screenName) {
                 $where[] = ['{{user}}.[[screen_name]]' => $this->screenName];
             }
             if (count($where) === 1) {
@@ -315,6 +339,7 @@ class UserJsonController extends Controller
             }
         }
 
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
         if (!$fh = @fopen($path, 'cb')) {
             throw new Exception('Could not open file in "c" mode: ' . $path);
         }
@@ -338,6 +363,7 @@ class UserJsonController extends Controller
         }
 
         // 書き換えを防ぐためにロックする
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
         if (!$fh = @fopen($mainPath, 'r+')) {
             throw new Exception('Could not open file in "r+" mode: ' . $mainPath);
         }
@@ -345,15 +371,18 @@ class UserJsonController extends Controller
         $mtime = TypeHelper::int(filemtime($mainPath));
 
         // 再圧縮処理
+        // The status of a pipeline is that of its last command, so test the file first: a broken file would be
+        // recompressed up to the broken part, and overwrite the main file
         echo "Recompressing...\n";
         $cmdline = sprintf(
-            '/usr/bin/zcat %s | /usr/bin/gzip -9c > %s',
-            $mainPath,
-            $tmpPath,
+            '/usr/bin/gzip -t %1$s && /usr/bin/zcat %1$s | /usr/bin/gzip -9c > %2$s',
+            escapeshellarg($mainPath),
+            escapeshellarg($tmpPath),
         );
-        exec($cmdline, $lines, $status);
-        if ($status !== 0) {
-            @unlink($tmpPath);
+        if (!ShellCommand::run($cmdline)->isSuccessful()) {
+            if (file_exists($tmpPath)) {
+                unlink($tmpPath);
+            }
             flock($fh, LOCK_UN);
             fclose($fh);
             throw new Exception('Could not recompress file');

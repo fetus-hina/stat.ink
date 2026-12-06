@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use RuntimeException;
 use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
@@ -16,93 +19,110 @@ use yii\base\Model;
 use function array_keys;
 use function array_merge;
 use function is_bool;
+use function is_scalar;
+use function is_string;
 use function preg_last_error_msg;
 use function preg_match;
 use function preg_replace;
 use function sprintf;
 use function trim;
 
-class Battle2Form extends Model
+final class Battle2Form extends Model
 {
     /**
      * @var int|string|null
      */
-    public $lobby_id;
+    public mixed $lobby_id = null;
     /**
      * @var int|string|null
      */
-    public $mode_id;
+    public mixed $mode_id = null;
     /**
      * @var int|string|null
      */
-    public $rule_id;
+    public mixed $rule_id = null;
     /**
      * @var int|string|null
      */
-    public $map_id;
+    public mixed $map_id = null;
     /**
      * @var int|string|null
      */
-    public $weapon_id;
+    public mixed $weapon_id = null;
     /**
      * @var string|null
      */
-    public $result;
+    public mixed $result = null;
     /**
      * @var int|string|null
      */
-    public $kill;
+    public mixed $kill = null;
     /**
      * @var int|string|null
      */
-    public $death;
+    public mixed $death = null;
     /**
      * @var int|string|null
      */
-    public $kill_or_assist;
+    public mixed $kill_or_assist = null;
     /**
      * @var int|string|null
      */
-    public $special;
+    public mixed $special = null;
     /**
      * @var int|string|null
      */
-    public $rank_id;
+    public mixed $rank_id = null;
     /**
      * @var int|string|null
      */
-    public $rank_after_id;
+    public mixed $rank_after_id = null;
     /**
      * @var int|string|null
      */
-    public $my_point;
+    public mixed $my_point = null;
     /**
      * @var string|null
      */
-    public $link_url;
+    public mixed $link_url = null;
     /**
      * @var string|null
      */
-    public $note;
+    public mixed $note = null;
     /**
      * @var string|null
      */
-    public $private_note;
+    public mixed $private_note = null;
 
-    public function behaviors()
+    /**
+     * Whether the mode that was set is not one of the modes
+     */
+    private bool $isXModeInvalid = false;
+
+    #[Override]
+    public function behaviors(): array
     {
         return array_merge(parent::behaviors(), [
             AutoTrimAttributesBehavior::class,
         ]);
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
-            [['lobby_id', 'mode_id', 'rule_id', 'map_id', 'weapon_id'], 'integer'],
+            [['lobby_id', 'mode_id', 'rule_id', 'map_id', 'weapon_id'], 'integer', 'min' => 1],
             [['kill', 'death', 'kill_or_assist', 'special'], 'integer', 'min' => 0, 'max' => 99],
             [['my_point'], 'integer', 'min' => 0],
-            [['rank_id', 'rank_after_id'], 'integer'],
+            [['rank_id', 'rank_after_id'], 'integer', 'min' => 1],
+            // The IDs and the inked point are INTEGER columns, out of which the exist validators and saving
+            // make a database error. The upper bound is another rule, which is skipped after an error of
+            // the rules above, as NumberValidator also compares a value that is not a number with it.
+            [
+                ['lobby_id', 'mode_id', 'rule_id', 'map_id', 'weapon_id', 'my_point', 'rank_id', 'rank_after_id'],
+                'integer',
+                'max' => 0x7fffffff,
+            ],
             [['result'], 'in', 'range' => ['win', 'lose']],
             [['link_url'], 'url', 'enableIDN' => true],
             [['link_url'], IdnToPunycodeFilterValidator::class],
@@ -131,7 +151,12 @@ class Battle2Form extends Model
                 'targetClass' => Rank2::class,
                 'targetAttribute' => 'id',
             ],
-            [['link_url', 'note', 'private_note'], 'filter', 'filter' => function ($value) {
+            [['link_url', 'note', 'private_note'], 'filter', 'filter' => static function (mixed $value): mixed {
+                // The values other than scalars are left as they are, which the validators above reject
+                if (!is_scalar($value) && $value !== null) {
+                    return $value;
+                }
+
                 $value = (string)$value;
                 $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                     ?? throw new RuntimeException(preg_last_error_msg());
@@ -142,13 +167,16 @@ class Battle2Form extends Model
             },
             ],
             [['xMode'], 'string'],
+            // The value is null for an input that setXMode() could not take, which is checked here
+            [['xMode'], 'validateXMode', 'skipOnEmpty' => false],
         ];
     }
 
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'lobby_id' => Yii::t('app', 'Lobby'),
@@ -255,44 +283,43 @@ class Battle2Form extends Model
         }
 
         if ($mode && $mode->key === 'fest') {
-            if ($lobby) {
-                switch ($lobby->key) {
-                    case 'squad_4':
-                        return 'squad_4-fest-nawabari';
-
-                    case 'fest_normal':
-                        return 'fest_normal-fest-nawabari';
-                }
-            }
-
-            return 'standard-fest-nawabari';
+            return match ($lobby?->key) {
+                'squad_4' => 'squad_4-fest-nawabari',
+                'fest_normal' => 'fest_normal-fest-nawabari',
+                default => 'standard-fest-nawabari',
+            };
         }
 
         if ($rule) {
-            switch ($rule->key) {
-                case 'nawabari':
-                    return 'standard-regular-nawabari';
-
-                case 'area':
-                case 'yagura':
-                case 'hoko':
-                case 'asari':
-                    return $lobby && ($lobby->key === 'squad_2' || $lobby->key === 'squad_4')
-                        ? sprintf('%s-gachi-%s', $lobby->key, $rule->key)
-                        : sprintf('standard-gachi-%s', $rule->key);
-
-                default:
-                    return null;
-            }
+            return match ($rule->key) {
+                'nawabari' => 'standard-regular-nawabari',
+                'area', 'yagura', 'hoko', 'asari' => $lobby && ($lobby->key === 'squad_2' || $lobby->key === 'squad_4')
+                    ? sprintf('%s-gachi-%s', $lobby->key, $rule->key)
+                    : sprintf('standard-gachi-%s', $rule->key),
+                default => null,
+            };
         }
         return null;
     }
 
-    public function setXMode(string $str): void
+    /**
+     * Takes any value as load() gives the input as it is. The IDs are left null for '' (unknown), and
+     * for a value that is not a mode, which validateXMode() reports.
+     */
+    public function setXMode(mixed $str): void
     {
         $this->lobby_id = null;
         $this->mode_id = null;
         $this->rule_id = null;
+        $this->isXModeInvalid = false;
+        if ($str === '' || $str === null) {
+            return;
+        }
+
+        if (!is_string($str)) {
+            $this->isXModeInvalid = true;
+            return;
+        }
 
         $lobbies = '(standard|fest_normal|squad_[24]|private)';
         $modes = '(regular|gachi|fest|private)';
@@ -310,21 +337,27 @@ class Battle2Form extends Model
             if ($_ = Rule2::findOne(['key' => $match[3]])) {
                 $this->rule_id = (int)$_->id;
             }
+        } else {
+            $this->isXModeInvalid = true;
+        }
+    }
+
+    public function validateXMode(string $attribute): void
+    {
+        if ($this->isXModeInvalid) {
+            $this->addError($attribute, Yii::t('yii', '{attribute} is invalid.', [
+                'attribute' => $this->getAttributeLabel($attribute),
+            ]));
         }
     }
 
     public function getIsWin(): ?bool
     {
-        switch ($this->result) {
-            case 'win':
-                return true;
-
-            case 'lose':
-                return false;
-
-            default:
-                return null;
-        }
+        return match ($this->result) {
+            'win' => true,
+            'lose' => false,
+            default => null,
+        };
     }
 
     public static function fromBattle(Battle2 $battle): self

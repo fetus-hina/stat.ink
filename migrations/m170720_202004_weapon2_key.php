@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170720_202004_weapon2_key extends Migration
+final class m170720_202004_weapon2_key extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute(
@@ -21,6 +24,7 @@ class m170720_202004_weapon2_key extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->execute(

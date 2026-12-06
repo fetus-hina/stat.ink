@@ -30,7 +30,7 @@
       }
     };
 
-    const makeData = (list, color, lineWidth) => ({ // {{{
+    const makeData = (list, color, lineWidth) => ({
       color,
       data: list.map((value, index, list) => ([
         -1 * (list.length - 1) + index,
@@ -43,7 +43,7 @@
       points: {
         show: true
       }
-    }); // }}}
+    });
 
     $.plot(this, [makeData(freshness, window.colorScheme.graph1, 3)], options);
 

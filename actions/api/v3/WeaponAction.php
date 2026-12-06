@@ -16,6 +16,7 @@ use app\models\Weapon3;
 use yii\web\ViewAction;
 
 use function array_map;
+use function array_values;
 
 use const SORT_ASC;
 
@@ -31,12 +32,13 @@ final class WeaponAction extends ViewAction
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return list<array<string, mixed>>
      */
+    #[Override]
     public function run(bool $full = false): array
     {
-        return array_map(
-            fn (Weapon3 $model): array => WeaponApiFormatter::toJson($model, $full),
+        return array_values(array_map(
+            static fn (Weapon3 $model): array => WeaponApiFormatter::toJson($model, $full),
             Weapon3::find()
                 ->joinWith(['mainweapon', 'mainweapon.type'], true)
                 ->with(['canonical', 'subweapon', 'weapon3Aliases'])
@@ -45,6 +47,6 @@ final class WeaponAction extends ViewAction
                     '{{%weapon3}}.[[key]]' => SORT_ASC,
                 ])
                 ->all(),
-        );
+        ));
     }
 }

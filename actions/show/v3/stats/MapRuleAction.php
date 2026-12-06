@@ -10,8 +10,10 @@ declare(strict_types=1);
 namespace app\actions\show\v3\stats;
 
 use LogicException;
+use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Battle3;
 use app\models\Battle3FilterForm;
 use app\models\Map3;
@@ -34,11 +36,8 @@ final class MapRuleAction extends Action
 {
     public ?User $user = null;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
-    public function init()
+    #[Override]
+    public function init(): void
     {
         parent::init();
 
@@ -87,7 +86,7 @@ final class MapRuleAction extends Action
     private function getMaps(Connection $db): array
     {
         return ArrayHelper::asort(
-            ArrayHelper::map(
+            ArrayHelper::index(
                 Map3::find()
                     ->andWhere(['and',
                         ['not', ['release_at' => null]],
@@ -95,9 +94,8 @@ final class MapRuleAction extends Action
                     ])
                     ->all($db),
                 'key',
-                fn (Map3 $v): Map3 => $v,
             ),
-            fn (Map3 $a, Map3 $b): int => strnatcasecmp(Yii::t('app-map3', $a->name), Yii::t('app-map3', $b->name))
+            static fn (Map3 $a, Map3 $b): int => strnatcasecmp(Yii::t('app-map3', $a->name), Yii::t('app-map3', $b->name))
                 ?: strnatcasecmp($a->name, $b->name)
                 ?: strcmp($a->name, $b->name),
         );
@@ -108,10 +106,9 @@ final class MapRuleAction extends Action
      */
     private function getRules(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Rule3::find()->orderBy(['rank' => SORT_ASC])->all(),
             'key',
-            fn (Rule3 $v): Rule3 => $v,
         );
     }
 
@@ -121,7 +118,6 @@ final class MapRuleAction extends Action
     private function makeMapStats(Connection $db, User $user, Battle3FilterForm $form): array
     {
         $q = Battle3::find()
-            ->asArray()
             ->innerJoinWith(['lobby', 'map', 'result', 'rule'], false)
             ->andWhere(['and',
                 [
@@ -154,12 +150,12 @@ final class MapRuleAction extends Action
             ]);
         $form->decorateQuery($q);
 
-        return ArrayHelper::map(
-            $q->all($db),
-            'rule_key',
-            fn (array $row): array => $row,
-            'map_key',
-        );
+        $stats = [];
+        foreach ($q->createCommand($db)->queryAll() as $row) {
+            $stats[TypeHelper::string($row['map_key'])][TypeHelper::string($row['rule_key'])] = $row;
+        }
+
+        return $stats;
     }
 
     /**
@@ -168,7 +164,6 @@ final class MapRuleAction extends Action
     private function makeTotalStats(Connection $db, User $user, Battle3FilterForm $form): array
     {
         $q = Battle3::find()
-            ->asArray()
             ->innerJoinWith(['lobby', 'map', 'result', 'rule'], false)
             ->andWhere(['and',
                 [
@@ -198,10 +193,11 @@ final class MapRuleAction extends Action
             ]);
         $form->decorateQuery($q);
 
-        return ArrayHelper::map(
-            $q->all($db),
-            'rule_key',
-            fn (array $row): array => $row,
-        );
+        $stats = [];
+        foreach ($q->createCommand($db)->queryAll() as $row) {
+            $stats[TypeHelper::string($row['rule_key'])] = $row;
+        }
+
+        return $stats;
     }
 }

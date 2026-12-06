@@ -21,7 +21,7 @@ final class UserExportJson3Job extends BaseObject implements RetryableJobInterfa
 {
     use JobPriority;
 
-    private const LOCK_TIMEOUT_SEC = 180;
+    private const int LOCK_TIMEOUT_SEC = 180;
 
     public int $user;
 
@@ -29,7 +29,7 @@ final class UserExportJson3Job extends BaseObject implements RetryableJobInterfa
      * @inheritdoc
      */
     #[Override]
-    public function execute($queue)
+    public function execute($queue): void
     {
         $userModel = User::find()
             ->andWhere(['id' => $this->user])

@@ -13,13 +13,13 @@ use ParagonIE\ConstantTime\Base32;
 use Random\Engine\Secure;
 use Random\Randomizer;
 use Yii;
+use app\components\helpers\ShellCommand;
 use app\components\helpers\TypeHelper;
 use yii\base\Action;
 use yii\console\ExitCode;
 
 use function bin2hex;
 use function escapeshellarg;
-use function exec;
 use function file_exists;
 use function file_get_contents;
 use function file_put_contents;
@@ -27,7 +27,6 @@ use function fprintf;
 use function hex2bin;
 use function implode;
 use function is_readable;
-use function is_string;
 use function preg_match;
 use function sprintf;
 use function trim;
@@ -41,10 +40,8 @@ final class UpRevisionAction extends Action
      *
      * You should be update the number on deploy action.
      * The number will be used in public asset path.
-     *
-     * @return int
      */
-    public function run()
+    public function run(): int
     {
         $path = (string)Yii::getAlias('@app/config/asset-revision.php');
         $revision = $this->getRevision();
@@ -98,9 +95,10 @@ final class UpRevisionAction extends Action
             escapeshellarg('HEAD'),
             '2>/dev/null',
         ]);
-        $line = @exec($cmdline, $lines, $status);
-        if ($status === ExitCode::OK && is_string($line)) {
-            $revision = trim((string)$line);
+        $result = ShellCommand::run($cmdline);
+        $line = $result->getLastLine();
+        if ($result->isSuccessful() && $line !== null) {
+            $revision = trim($line);
             if (preg_match('/^[0-9a-f]{40,}$/i', $revision)) {
                 return $this->makeGitShortRevision($revision);
             }

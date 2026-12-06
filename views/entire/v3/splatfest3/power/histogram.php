@@ -13,7 +13,6 @@ use app\assets\ColorSchemeAsset;
 use app\assets\JqueryEasyChartjsAsset;
 use app\assets\RatioAsset;
 use app\models\Splatfest3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\JsExpression;
 use yii\web\View;
@@ -24,11 +23,10 @@ use yii\web\View;
  */
 
 $abstract = $splatfest->splatfest3StatsPower;
-$histogram = ArrayHelper::map(
-  $splatfest->splatfest3StatsPowerHistograms,
-  'class_value',
-  'battles',
-);
+$histogram = [];
+foreach ($splatfest->splatfest3StatsPowerHistograms as $model) {
+  $histogram[$model->class_value] = $model->battles;
+}
 ksort($histogram, SORT_NUMERIC);
 
 if (!$abstract || !$histogram) {
@@ -53,7 +51,7 @@ $datasetHistogram = [
   'borderWidth' => 1,
   'categoryPercentage' => 1.0,
   'data' => array_map(
-    fn (int $x, int $y): array => compact('x', 'y'),
+    static fn (int $x, int $y): array => compact('x', 'y'),
     array_keys($histogram),
     array_values($histogram),
   ),
@@ -69,7 +67,7 @@ if (
   $abstract->stddev !== null &&
   $abstract->stddev > 0
 ) {
-  $makeDistributionData = function (NormalDistribution $nd) use ($abstract): array {
+  $makeDistributionData = static function (NormalDistribution $nd) use ($abstract): array {
     $results = [];
     $dataStep = (int)$abstract->histogram_width;
     $makeStep = 2;
@@ -115,7 +113,7 @@ if (
               $datasetNormalDistrib,
               $datasetHistogram,
             ],
-            fn ($v) => $v !== null,
+            static fn ($v): bool => $v !== null,
           ),
         ),
       ],
@@ -136,7 +134,7 @@ if (
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'offset' => true,
             'title' => [

@@ -17,7 +17,7 @@ use yii\helpers\Html;
 return [
   'label' => Yii::t('app', 'Season'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     if ($model->start_at === null) {
       return null;
     }

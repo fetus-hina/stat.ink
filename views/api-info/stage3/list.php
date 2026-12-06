@@ -39,7 +39,7 @@ $launch = new DateTimeImmutable('2022-09-09T00:00:00+00:00');
       <tr>
         <th></th>
 <?php foreach ($langs as $i => $lang) { ?>
-        <?= Html::tag('th', Html::encode($lang['name']), [
+        <?= Html::tag('th', Html::encode($lang->name), [
           'class' => $lang->htmlClasses,
           'data' => [
             'sort' => 'string',
@@ -48,6 +48,7 @@ $launch = new DateTimeImmutable('2022-09-09T00:00:00+00:00');
           'lang' => $lang->lang,
         ]) . "\n" ?>
 <?php if ($i === 0) { ?>
+        <th data-sort="string"><?= Html::encode(Yii::t('app', 'Stage (Short)')) ?></th>
         <th data-sort="string"><code>key</code></th>
         <th data-sort="string"><?= Html::encode(Yii::t('app-api-info', 'Aliases')) ?></th>
         <th data-sort="int"><?= Html::encode(Yii::t('app', 'Area')) ?></th>
@@ -71,18 +72,24 @@ $launch = new DateTimeImmutable('2022-09-09T00:00:00+00:00');
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php if ($i === 0) { ?>
+        <?= Html::tag(
+          'td',
+          Html::encode(Yii::t('app-map3', $stage->short_name, [], $lang->lang)),
+          [
+            'class' => $lang->htmlClasses,
+            'lang' => $lang->lang,
+          ],
+        ) . "\n" ?>
         <td><code><?= Html::encode($stage->key) ?></code></td>
         <td>
           <?= implode(', ', array_map(
-            function (Map3Alias $alias): string {
-              return Html::tag('code', Html::encode($alias->key));
-            },
+            static fn (Map3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
             ArrayHelper::sort(
               $stage->map3Aliases,
-              fn (Map3Alias $a, Map3Alias $b): int => strnatcasecmp($a->key, $b->key),
+              static fn (Map3Alias $a, Map3Alias $b): int => strnatcasecmp($a->key, $b->key),
             ),
           )) . "\n" ?>
         </td>
@@ -114,7 +121,7 @@ $launch = new DateTimeImmutable('2022-09-09T00:00:00+00:00');
                 ? '-1'
                 : (string)strtotime($stage->release_at),
             ],
-          ]
+          ],
         ) . "\n" ?>
 <?php } ?>
 <?php } ?>

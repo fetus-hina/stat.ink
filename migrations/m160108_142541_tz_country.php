@@ -5,12 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\models\Country;
 use app\models\Timezone;
 use yii\db\Migration;
 
-class m160108_142541_tz_country extends Migration
+final class m160108_142541_tz_country extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('timezone_country', [
@@ -21,8 +24,8 @@ class m160108_142541_tz_country extends Migration
         $this->addForeignKey('fk_timezone_country_1', 'timezone_country', 'timezone_id', 'timezone', 'id');
         $this->addForeignKey('fk_timezone_country_2', 'timezone_country', 'country_id', 'country', 'id');
 
-        $tz = $this->timezones;
-        $cc = $this->countries;
+        $tz = $this->getTimezones();
+        $cc = $this->getCountries();
         $this->batchInsert('timezone_country', ['timezone_id', 'country_id'], [
             [ $tz['Asia/Tokyo'], $cc['jp'] ],
 
@@ -55,12 +58,16 @@ class m160108_142541_tz_country extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('timezone_country');
     }
 
-    public function getTimezones()
+    /**
+     * @return array<string, int>
+     */
+    public function getTimezones(): array
     {
         $ret = [];
         foreach (Timezone::find()->all() as $tz) {
@@ -69,7 +76,10 @@ class m160108_142541_tz_country extends Migration
         return $ret;
     }
 
-    public function getCountries()
+    /**
+     * @return array<string, int>
+     */
+    public function getCountries(): array
     {
         $ret = [];
         foreach (Country::find()->all() as $cc) {

@@ -9,17 +9,19 @@ declare(strict_types=1);
 
 namespace app\components\widgets\kdWin;
 
+use Override;
 use Yii;
 use yii\base\Widget;
 use yii\helpers\Html;
 
 use function implode;
 
-class LegendWidget extends Widget
+final class LegendWidget extends Widget
 {
     public string $id = 'kdwin-legend';
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         return implode('', [
             Html::tag(

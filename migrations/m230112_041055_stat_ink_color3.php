@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m230112_041055_stat_ink_color3 extends Migration
@@ -16,10 +15,10 @@ final class m230112_041055_stat_ink_color3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->createTable('{{%stat_ink_color3}}', [
             'color1' => $this->char(8)->notNull(),
@@ -77,6 +76,7 @@ final class m230112_041055_stat_ink_color3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_ink_color3}}');
@@ -84,6 +84,7 @@ final class m230112_041055_stat_ink_color3 extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\validators;
 
 use Override;
@@ -18,12 +20,12 @@ use yii\validators\Validator;
 
 use function substr;
 
-class WeaponKeyValidator extends Validator
+final class WeaponKeyValidator extends Validator
 {
-    public const PREFIX_WEAPON_GROUP = '@';
-    public const PREFIX_MAIN_WEAPON = '~';
-    public const PREFIX_SUB_WEAPON = '+';
-    public const PREFIX_SPECIAL_WEAPON = '*';
+    public const string PREFIX_WEAPON_GROUP = '@';
+    public const string PREFIX_MAIN_WEAPON = '~';
+    public const string PREFIX_SUB_WEAPON = '+';
+    public const string PREFIX_SPECIAL_WEAPON = '*';
 
     public bool $enableWeaponGroup = true;
     public bool $enableMainWeapon = true;
@@ -43,7 +45,7 @@ class WeaponKeyValidator extends Validator
      * @return array{string, array<string, mixed>}|null
      */
     #[Override]
-    protected function validateValue($value)
+    protected function validateValue($value): ?array
     {
         if ($this->validateValueImpl($value)) {
             return null;
@@ -53,38 +55,34 @@ class WeaponKeyValidator extends Validator
 
     private function validateValueImpl(mixed $value): bool
     {
-        switch (substr($value, 0, 1)) {
-            case static::PREFIX_WEAPON_GROUP:
-                return $this->enableWeaponGroup &&
-                    (WeaponType::find()
-                        ->where(['key' => substr($value, 1)])
-                        ->count() == 1);
-
-            case static::PREFIX_MAIN_WEAPON:
-                return $this->enableMainWeapon &&
-                    (Weapon::find()
-                        ->where(['and',
-                            ['key' => substr($value, 1)],
-                            '[[id]] = [[main_group_id]]',
-                        ])
-                        ->count() == 1);
-
-            case static::PREFIX_SUB_WEAPON:
-                return $this->enableSubWeapon &&
-                    (Subweapon::find()
-                        ->where(['key' => substr($value, 1)])
-                        ->count() == 1);
-
-            case static::PREFIX_SPECIAL_WEAPON:
-                return $this->enableSpecialWeapon &&
-                    (Special::find()
-                        ->where(['key' => substr($value, 1)])
-                        ->count() == 1);
-
-            default:
-                return Weapon::find()
-                    ->where(['key' => $value])
-                    ->count() == 1;
+        $value = TypeHelper::stringOrNull($value);
+        if ($value === null) {
+            return false;
         }
+
+        return match (substr($value, 0, 1)) {
+            static::PREFIX_WEAPON_GROUP => $this->enableWeaponGroup &&
+                ((int)(WeaponType::find()
+                    ->where(['key' => substr($value, 1)])
+                    ->count()) === 1),
+            static::PREFIX_MAIN_WEAPON => $this->enableMainWeapon &&
+                ((int)(Weapon::find()
+                    ->where(['and',
+                        ['key' => substr($value, 1)],
+                        '[[id]] = [[main_group_id]]',
+                    ])
+                    ->count()) === 1),
+            static::PREFIX_SUB_WEAPON => $this->enableSubWeapon &&
+                ((int)(Subweapon::find()
+                    ->where(['key' => substr($value, 1)])
+                    ->count()) === 1),
+            static::PREFIX_SPECIAL_WEAPON => $this->enableSpecialWeapon &&
+                ((int)(Special::find()
+                    ->where(['key' => substr($value, 1)])
+                    ->count()) === 1),
+            default => (int)(Weapon::find()
+                ->where(['key' => $value])
+                ->count()) === 1,
+        };
     }
 }

@@ -13,7 +13,7 @@ use Override;
 use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\WebAuthnHelper;
-use app\models\PasskeyChallenge;
+use app\enums\PasskeyPurpose;
 use app\models\UserPasskey;
 use app\models\UserPasskeyUser;
 use stdClass;
@@ -40,8 +40,8 @@ final class PasskeyRegisterStartAction extends BaseAction
         }
 
         $excludeCredentialIds = [];
-        foreach (UserPasskey::find()->andWhere(['user_id' => $ident->id])->asArray()->all() as $row) {
-            $excludeCredentialIds[] = WebAuthnHelper::base64UrlDecode($row['credential_id']);
+        foreach (UserPasskey::find()->andWhere(['user_id' => $ident->id])->all() as $passkey) {
+            $excludeCredentialIds[] = WebAuthnHelper::base64UrlDecode($passkey->credential_id);
         }
 
         $webAuthn = WebAuthnHelper::create();
@@ -56,7 +56,7 @@ final class PasskeyRegisterStartAction extends BaseAction
         );
 
         PasskeyChallengeStore::issue(
-            PasskeyChallenge::PURPOSE_REGISTER,
+            PasskeyPurpose::Register,
             $webAuthn->getChallenge()->getBinaryString(),
             (int)$ident->id,
         );

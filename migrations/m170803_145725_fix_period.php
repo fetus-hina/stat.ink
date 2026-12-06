@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170803_145725_fix_period extends Migration
+final class m170803_145725_fix_period extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $guessBattleStart = sprintf(
@@ -30,6 +33,7 @@ class m170803_145725_fix_period extends Migration
         ));
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('{{battle2}}', ['period' => null]);

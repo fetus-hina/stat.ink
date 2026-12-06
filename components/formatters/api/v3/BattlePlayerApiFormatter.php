@@ -29,7 +29,7 @@ final class BattlePlayerApiFormatter
 
         return array_values(
             array_map(
-                fn (BattlePlayer3|BattleTricolorPlayer3 $model): array => [
+                static fn (BattlePlayer3|BattleTricolorPlayer3 $model): array => [
                     'me' => $model->is_me,
                     'rank_in_team' => $model->rank_in_team,
                     'name' => $model->name,

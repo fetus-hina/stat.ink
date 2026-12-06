@@ -9,30 +9,29 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
-use app\components\helpers\TypeHelper;
 
 use const SORT_ASC;
 
 /**
  * This is the model class for table "salmon_water_level2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  * @property string|null $splatnet
  */
-class SalmonWaterLevel2 extends ActiveRecord
+final class SalmonWaterLevel2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_water_level2';
     }
@@ -40,7 +39,8 @@ class SalmonWaterLevel2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -53,7 +53,8 @@ class SalmonWaterLevel2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

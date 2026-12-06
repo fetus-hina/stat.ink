@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m180629_181845_otoro extends Migration
+final class m180629_181845_otoro extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('map2', [
@@ -20,6 +23,7 @@ class m180629_181845_otoro extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => 'otoro']);

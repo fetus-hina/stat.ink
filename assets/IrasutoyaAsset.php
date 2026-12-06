@@ -5,17 +5,23 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\assets;
 
+use Override;
 use Yii;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\AssetBundle;
 
-class IrasutoyaAsset extends AssetBundle
+final class IrasutoyaAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/irasutoya';
+    #[Override]
     public $css = [];
+    #[Override]
     public $js = [];
 
     /**

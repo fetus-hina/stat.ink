@@ -5,11 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Expression;
 
-class m171104_130148_ability2_splatnet extends Migration
+final class m171104_130148_ability2_splatnet extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->addColumn('ability2', 'splatnet', 'INTEGER UNIQUE NULL');
@@ -19,11 +22,15 @@ class m171104_130148_ability2_splatnet extends Migration
         $this->execute('ALTER TABLE {{ability2}} ALTER COLUMN [[splatnet]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('ability2', 'splatnet');
     }
 
+    /**
+     * @return array<string, Expression>
+     */
     public function createUpdate(): array
     {
         return [
@@ -43,6 +50,9 @@ class m171104_130148_ability2_splatnet extends Migration
         ];
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getData(): array
     {
         return [

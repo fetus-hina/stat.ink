@@ -5,15 +5,19 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160409_072631_ua_variables extends Migration
+final class m160409_072631_ua_variables extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ADD COLUMN [[ua_variables]] jsonb');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[ua_variables]]');

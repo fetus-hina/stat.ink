@@ -19,8 +19,8 @@ use function trim;
 
 final class PasskeyNickname
 {
-    public const MAX_NICKNAME_LENGTH = 64;
-    public const ZERO_AAGUID = '00000000-0000-0000-0000-000000000000';
+    public const int MAX_NICKNAME_LENGTH = 64;
+    public const string ZERO_AAGUID = '00000000-0000-0000-0000-000000000000';
 
     /**
      * Builds the default nickname for a newly-registered passkey.

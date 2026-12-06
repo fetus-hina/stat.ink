@@ -9,71 +9,37 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\BattleSummaryDialogAsset;
 use yii\base\Widget;
 use yii\helpers\Html;
 use yii\helpers\Json;
 
-class BattleSummaryItemWidget extends Widget
+final class BattleSummaryItemWidget extends Widget
 {
-    /**
-     * @var int|float|string|null
-     */
-    public $battles;
-    /**
-     * @var int|float|string|null
-     */
-    public $total;
-    /**
-     * @var int|float|string|null
-     */
-    public $min;
-    /**
-     * @var int|float|string|null
-     */
-    public $max;
-    /**
-     * @var int|float|string|null
-     */
-    public $q1;
-    /**
-     * @var int|float|string|null
-     */
-    public $q3;
-    /**
-     * @var int|float|string|null
-     */
-    public $median;
-    /**
-     * @var int|float|string|null
-     */
-    public $pct5;
-    /**
-     * @var int|float|string|null
-     */
-    public $pct95;
-    /**
-     * @var int|float|string|null
-     */
-    public $stddev;
-    /**
-     * @var string|null
-     */
-    public $tooltipText;
+    public int|float|string|null $battles = null;
+    public int|float|string|null $total = null;
+    public int|float|string|null $min = null;
+    public int|float|string|null $max = null;
+    public int|float|string|null $q1 = null;
+    public int|float|string|null $q3 = null;
+    public int|float|string|null $median = null;
+    public int|float|string|null $pct5 = null;
+    public int|float|string|null $pct95 = null;
+    public int|float|string|null $stddev = null;
+    public ?string $tooltipText = null;
 
     /**
      * Translation category of $tooltipText
      */
     public string $tooltipCategory = 'app';
-    /**
-     * @var string|null
-     */
-    public $summary;
+    public ?string $summary = null;
 
     public int $decimalLabel = 2;
     public int $decimalValue = 2;
 
+    #[Override]
     public function run(): string
     {
         if ($this->battles < 1) {

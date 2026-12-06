@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160825_124015_rank2int extends Migration
+final class m160825_124015_rank2int extends Migration
 {
+    #[Override]
     public function up()
     {
         $list = ['c-', 'c', 'c+', 'b-', 'b', 'b+', 'a-', 'a', 'a+', 's', 's+'];
@@ -19,6 +22,7 @@ class m160825_124015_rank2int extends Migration
         $this->execute('ALTER TABLE {{rank}} ALTER COLUMN [[int_base]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{rank}} DROP COLUMN [[int_base]]');

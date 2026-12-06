@@ -17,6 +17,7 @@ final class m230217_141122_decoy_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -54,6 +55,7 @@ final class m230217_141122_decoy_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('nzap89', salmon: false);
@@ -62,6 +64,7 @@ final class m230217_141122_decoy_weapons extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

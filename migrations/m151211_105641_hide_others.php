@@ -5,15 +5,19 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151211_105641_hide_others extends Migration
+final class m151211_105641_hide_others extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{user}} ADD COLUMN [[is_black_out_others]] BOOLEAN DEFAULT FALSE');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{user}} DROP COLUMN [[is_black_out_others]]');

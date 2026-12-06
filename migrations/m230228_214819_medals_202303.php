@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\db\AutoKey;
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m230228_214819_medals_202303 extends Migration
 {
@@ -18,10 +17,10 @@ final class m230228_214819_medals_202303 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         foreach ($this->getData() as $canonicalName => $names) {
             $key = self::canonicalName2Key($canonicalName);
@@ -40,14 +39,14 @@ final class m230228_214819_medals_202303 extends Migration
                         implode(
                             ', ',
                             array_map(
-                                fn (string $c): string => $db->quoteColumnName($c),
+                                static fn (string $c): string => $db->quoteColumnName($c),
                                 ['name', 'canonical_id'],
                             ),
                         ),
                         implode(
                             ', ',
                             array_map(
-                                fn (string $name): string => vsprintf('(%s, %d)', [
+                                static fn (string $name): string => vsprintf('(%s, %d)', [
                                     $db->quoteValue($name),
                                     $id,
                                 ]),
@@ -69,6 +68,7 @@ final class m230228_214819_medals_202303 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         foreach (array_keys($this->getData()) as $canonicalName) {
@@ -90,6 +90,7 @@ final class m230228_214819_medals_202303 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [
@@ -105,7 +106,7 @@ final class m230228_214819_medals_202303 extends Migration
                 '/^#(\d) (.+)$/',
                 '$2 No.$1',
                 $name,
-            ),
+            ) ?? throw new RuntimeException(preg_last_error_msg()),
         );
     }
 

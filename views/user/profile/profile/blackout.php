@@ -8,39 +8,23 @@
 declare(strict_types=1);
 
 use app\assets\BlackoutHintAsset;
-use app\models\User;
+use app\enums\BlackoutMode;
 use yii\helpers\Html;
 use yii\web\View;
 
 /**
- * @var User $user
+ * @var BlackoutMode $conf the setting that applies
  * @var View $this
- * @var string $conf
  * @var string $id
+ * @var string|null $mode "splatoon2" for the setting of the details of Splatoon 2 battles
  */
 
 BlackoutHintAsset::register($this);
 ?>
 <p>
   <?= Html::encode(
-    (function () use ($conf) : string {
-      switch ($conf) {
-        case User::BLACKOUT_NOT_BLACKOUT:
-          return Yii::t('app-user', 'No black out');
-
-        case User::BLACKOUT_NOT_PRIVATE:
-          return Yii::t('app-user', 'Black out except private battle');
-
-        case User::BLACKOUT_NOT_FRIEND:
-          return Yii::t('app-user', 'Black out except private battle and teammate on squad battle (tri or quad)');
-
-        case User::BLACKOUT_ALWAYS:
-          return Yii::t('app-user', 'Black out other players');
-
-        default:
-          return "({$conf})";
-      }
-    })()
+    // The details of Splatoon 2 battles name the not-friend setting differently from the images
+    ($mode ?? null) === 'splatoon2' ? $conf->listLabel() : $conf->imageLabel(),
   ) . "\n" ?>
 </p>
 <div>
@@ -50,7 +34,7 @@ BlackoutHintAsset::register($this);
   ]) . "\n" ?>
 </div>
 <?php $this->registerJs(sprintf(
-  "updateBlackOutHint(%s,%s);",
-  \json_encode((string)$conf),
-  \json_encode('#' . $id)
+  'updateBlackOutHint(%s,%s);',
+  json_encode($conf->value),
+  json_encode('#' . $id),
 )) ?>

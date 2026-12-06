@@ -14,6 +14,7 @@ final class m221117_013447_salmon_boss3_id_alias extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $insert = [];
@@ -33,13 +34,14 @@ final class m221117_013447_salmon_boss3_id_alias extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete(
             '{{%salmon_boss3_alias}}',
             [
                 'key' => array_map(
-                    fn (int $id): string => (string)$id,
+                    static fn (int $id): string => (string)$id,
                     array_values($this->getList()),
                 ),
             ],
@@ -74,6 +76,7 @@ final class m221117_013447_salmon_boss3_id_alias extends Migration
         ];
     }
 
+    #[Override]
     public function vacuumTables(): array
     {
         return [

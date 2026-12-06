@@ -8,17 +8,16 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m230408_190231_eggstra_schedule extends Migration
 {
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->execute('ALTER TABLE {{%salmon_schedule3}} DROP CONSTRAINT [[salmon_schedule3_start_at_key]]');
         $this->addColumn(
@@ -49,6 +48,7 @@ final class m230408_190231_eggstra_schedule extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('salmon_schedule3_eggstra_start_at', '{{%salmon_schedule3}}');
@@ -65,6 +65,7 @@ final class m230408_190231_eggstra_schedule extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models\api\v3\postBattle;
 
 use LogicException;
+use Override;
 use Yii;
 use yii\base\Model;
 
@@ -17,18 +18,18 @@ use function is_array;
 
 final class GearsForm extends Model
 {
-    /** @var mixed */
-    public $headgear;
-    /** @var mixed */
-    public $clothing;
-    /** @var mixed */
-    public $shoes;
+    use TypeHelperTrait;
+
+    public mixed $headgear = null;
+    public mixed $clothing = null;
+    public mixed $shoes = null;
 
     public ?GearForm $headgearForm = null;
     public ?GearForm $clothingForm = null;
     public ?GearForm $shoesForm = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['headgear', 'clothing', 'shoes'], 'validateGear'],
@@ -52,7 +53,7 @@ final class GearsForm extends Model
         }
 
         $form = Yii::createObject(GearForm::class);
-        $form->attributes = $data;
+        $form->attributes = self::attributesVal($data);
         if ($form->validate()) {
             switch ($attribute) {
                 case 'headgear':

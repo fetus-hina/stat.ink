@@ -15,6 +15,7 @@ final class m241130_140301_seasons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $data = [];
@@ -38,6 +39,7 @@ final class m241130_140301_seasons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete(
@@ -72,6 +74,7 @@ final class m241130_140301_seasons extends Migration
                     6 => 'Sizzle',
                     9 => 'Drizzle',
                     12 => 'Chill',
+                    default => throw new LogicException('A season does not start in this month'),
                 },
                 (int)$start->format('Y'),
             ]),
@@ -90,6 +93,7 @@ final class m241130_140301_seasons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

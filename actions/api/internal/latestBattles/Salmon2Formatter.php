@@ -61,7 +61,7 @@ trait Salmon2Formatter
                     ],
                 ]
                 : null,
-            'summary' => (function () use ($battle): ?string {
+            'summary' => (static function () use ($battle): ?string {
                 if (!$battle->stage && $battle->clear_waves === null) {
                     return null;
                 }

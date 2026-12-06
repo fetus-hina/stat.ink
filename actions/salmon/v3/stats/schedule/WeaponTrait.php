@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\salmon\v3\stats\schedule;
 
+use app\components\helpers\TypeHelper;
 use app\models\SalmonSchedule3;
 use app\models\SalmonScheduleWeapon3;
 use app\models\SalmonWeapon3;
@@ -33,80 +34,91 @@ trait WeaponTrait
     {
         $waves = $schedule->is_eggstra_work ? 5 : 3;
         $maxWaves = $schedule->is_eggstra_work ? 5 : 4;
-        return ArrayHelper::index(
-            new Query()
-                ->select([
-                    'weapon_id' => '{{%salmon_player_weapon3}}.[[weapon_id]]',
-                    'normal_waves' => sprintf(
-                        'SUM(CASE %s END)',
-                        implode(' ', [
-                            "WHEN {{%salmon_player_weapon3}}.[[wave]] BETWEEN 1 AND {$waves} THEN 1",
-                            'ELSE 0',
-                        ]),
-                    ),
-                    'normal_cleared' => sprintf(
-                        'SUM(CASE %s END)',
-                        implode(' ', [
-                            vsprintf('WHEN (%s) AND (%s) THEN 1', [
-                                "{{%salmon_player_weapon3}}.[[wave]] BETWEEN 1 AND {$waves}",
-                                "{{%salmon3}}.[[clear_waves]] >= {$waves}",
-                            ]),
-                            'ELSE 0',
-                        ]),
-                    ),
-                    'xtra_waves' => sprintf(
-                        'SUM(CASE %s END)',
-                        implode(' ', [
-                            "WHEN {{%salmon_player_weapon3}}.[[wave]] <= {$waves} THEN 0",
-                            'WHEN {{%salmon3}}.[[king_salmonid_id]] IS NULL THEN 0',
-                            'WHEN {{%salmon3}}.[[clear_extra]] IS NULL THEN 0',
-                            'ELSE 1',
-                        ]),
-                    ),
-                    'xtra_cleared' => sprintf(
-                        'SUM(CASE %s END)',
-                        implode(' ', [
-                            "WHEN {{%salmon_player_weapon3}}.[[wave]] <= {$waves} THEN 0",
-                            'WHEN {{%salmon3}}.[[king_salmonid_id]] IS NULL THEN 0',
-                            'WHEN {{%salmon3}}.[[clear_extra]] <> TRUE THEN 0',
-                            'ELSE 1',
-                        ]),
-                    ),
-                ])
-                ->from('{{%salmon3}}')
-                ->innerJoin(
-                    '{{%salmon_player3}}',
-                    implode(' AND ', [
-                        '{{%salmon3}}.[[id]] = {{%salmon_player3}}.[[salmon_id]]',
-                        '{{%salmon_player3}}.[[is_me]] = TRUE',
+        $rows = new Query()
+            ->select([
+                'weapon_id' => '{{%salmon_player_weapon3}}.[[weapon_id]]',
+                'normal_waves' => sprintf(
+                    'SUM(CASE %s END)',
+                    implode(' ', [
+                        "WHEN {{%salmon_player_weapon3}}.[[wave]] BETWEEN 1 AND {$waves} THEN 1",
+                        'ELSE 0',
                     ]),
-                )
-                ->innerJoin(
-                    '{{%salmon_player_weapon3}}',
-                    '{{%salmon_player3}}.[[id]] = {{%salmon_player_weapon3}}.[[player_id]]',
-                )
-                ->andWhere(['and',
-                    [
-                        '{{%salmon3}}.[[is_deleted]]' => false,
-                        '{{%salmon3}}.[[is_private]]' => false,
-                        '{{%salmon3}}.[[schedule_id]]' => $schedule->id,
-                        '{{%salmon3}}.[[user_id]]' => $user->id,
-                    ],
-                    ['between', '{{%salmon_player_weapon3}}.[[wave]]', 1, $maxWaves],
-                    ['not', ['{{%salmon_player_weapon3}}.[[weapon_id]]' => null]],
-                ])
-                ->groupBy([
-                    '{{%salmon_player_weapon3}}.[[weapon_id]]',
-                ])
-                ->orderBy([
-                    'COUNT(*)' => SORT_DESC,
-                    'normal_waves' => SORT_DESC,
-                    'xtra_waves' => SORT_DESC,
-                    'weapon_id' => SORT_ASC,
-                ])
-                ->all($db),
-            'weapon_id',
-        );
+                ),
+                'normal_cleared' => sprintf(
+                    'SUM(CASE %s END)',
+                    implode(' ', [
+                        vsprintf('WHEN (%s) AND (%s) THEN 1', [
+                            "{{%salmon_player_weapon3}}.[[wave]] BETWEEN 1 AND {$waves}",
+                            "{{%salmon3}}.[[clear_waves]] >= {$waves}",
+                        ]),
+                        'ELSE 0',
+                    ]),
+                ),
+                'xtra_waves' => sprintf(
+                    'SUM(CASE %s END)',
+                    implode(' ', [
+                        "WHEN {{%salmon_player_weapon3}}.[[wave]] <= {$waves} THEN 0",
+                        'WHEN {{%salmon3}}.[[king_salmonid_id]] IS NULL THEN 0',
+                        'WHEN {{%salmon3}}.[[clear_extra]] IS NULL THEN 0',
+                        'ELSE 1',
+                    ]),
+                ),
+                'xtra_cleared' => sprintf(
+                    'SUM(CASE %s END)',
+                    implode(' ', [
+                        "WHEN {{%salmon_player_weapon3}}.[[wave]] <= {$waves} THEN 0",
+                        'WHEN {{%salmon3}}.[[king_salmonid_id]] IS NULL THEN 0',
+                        'WHEN {{%salmon3}}.[[clear_extra]] <> TRUE THEN 0',
+                        'ELSE 1',
+                    ]),
+                ),
+            ])
+            ->from('{{%salmon3}}')
+            ->innerJoin(
+                '{{%salmon_player3}}',
+                implode(' AND ', [
+                    '{{%salmon3}}.[[id]] = {{%salmon_player3}}.[[salmon_id]]',
+                    '{{%salmon_player3}}.[[is_me]] = TRUE',
+                ]),
+            )
+            ->innerJoin(
+                '{{%salmon_player_weapon3}}',
+                '{{%salmon_player3}}.[[id]] = {{%salmon_player_weapon3}}.[[player_id]]',
+            )
+            ->andWhere(['and',
+                [
+                    '{{%salmon3}}.[[is_deleted]]' => false,
+                    '{{%salmon3}}.[[is_private]]' => false,
+                    '{{%salmon3}}.[[schedule_id]]' => $schedule->id,
+                    '{{%salmon3}}.[[user_id]]' => $user->id,
+                ],
+                ['between', '{{%salmon_player_weapon3}}.[[wave]]', 1, $maxWaves],
+                ['not', ['{{%salmon_player_weapon3}}.[[weapon_id]]' => null]],
+            ])
+            ->groupBy([
+                '{{%salmon_player_weapon3}}.[[weapon_id]]',
+            ])
+            ->orderBy([
+                'COUNT(*)' => SORT_DESC,
+                'normal_waves' => SORT_DESC,
+                'xtra_waves' => SORT_DESC,
+                'weapon_id' => SORT_ASC,
+            ])
+            ->all($db);
+
+        $stats = [];
+        foreach ($rows as $row) {
+            $weaponId = TypeHelper::int($row['weapon_id']);
+            $stats[$weaponId] = [
+                'weapon_id' => $weaponId,
+                'normal_waves' => TypeHelper::int($row['normal_waves']),
+                'normal_cleared' => TypeHelper::int($row['normal_cleared']),
+                'xtra_waves' => TypeHelper::int($row['xtra_waves']),
+                'xtra_cleared' => TypeHelper::int($row['xtra_cleared']),
+            ];
+        }
+
+        return $stats;
     }
 
     /**
@@ -127,7 +139,7 @@ trait WeaponTrait
     {
         return array_reduce(
             $schedule->salmonScheduleWeapon3s,
-            fn (bool $carry, SalmonScheduleWeapon3 $weapon): bool => $carry || $weapon->random_id !== null,
+            static fn (bool $carry, SalmonScheduleWeapon3 $weapon): bool => $carry || $weapon->random_id !== null,
             false,
         );
     }

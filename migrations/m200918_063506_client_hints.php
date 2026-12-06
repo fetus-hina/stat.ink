@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m200918_063506_client_hints extends Migration
+final class m200918_063506_client_hints extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $hintExample = rtrim(base64_encode(hash('sha3-256', '', true)), '=');
@@ -33,6 +34,7 @@ class m200918_063506_client_hints extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('user_login_history', 'client_hint_id');

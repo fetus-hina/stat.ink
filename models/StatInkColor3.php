@@ -17,18 +17,19 @@ use yii\db\ActiveRecord;
  *
  * @property string $color1
  * @property string $color2
- * @property integer $battles
- * @property integer $wins
+ * @property int $battles
+ * @property int $wins
  */
-class StatInkColor3 extends ActiveRecord
+final class StatInkColor3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_ink_color3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['color1', 'color2', 'battles', 'wins'], 'required'],
@@ -40,7 +41,7 @@ class StatInkColor3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'color1' => 'Color1',

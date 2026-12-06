@@ -5,24 +5,28 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m171030_105641_asian_time extends Migration
+final class m171030_105641_asian_time extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->upKorea();
         $this->upChina();
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downChina();
         $this->downKorea();
     }
 
-    // korea {{{
+    // korea
     private function upKorea(): void
     {
         $this->update('timezone', ['name' => 'Japan & Korea Time'], ['identifier' => 'Asia/Tokyo']);
@@ -43,9 +47,7 @@ class m171030_105641_asian_time extends Migration
         $this->update('timezone', ['name' => 'Japan Time'], ['identifier' => 'Asia/Tokyo']);
     }
 
-    // }}}
-
-    // china and taiwan {{{
+    // china and taiwan
     private function upChina(): void
     {
         $this->batchInsert('country', ['key', 'name'], [['cn', 'China'], ['tw', 'Taiwan']]);
@@ -72,9 +74,7 @@ class m171030_105641_asian_time extends Migration
         $this->delete('country', ['key' => ['cn', 'tw']]);
     }
 
-    // }}}
-
-    // get id {{{
+    // get id
     private function timezone(string $key): int
     {
         return $this->getIdByKey('timezone', $key, 'identifier');
@@ -112,6 +112,4 @@ class m171030_105641_asian_time extends Migration
         }
         return (int)$ret;
     }
-
-    // }}}
 }

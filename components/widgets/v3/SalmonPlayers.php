@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\assets\SalmonPlayersAsset;
 use app\components\helpers\TypeHelper;
@@ -54,11 +55,8 @@ final class SalmonPlayers extends Widget
 
     public BaseFormatter $formatter;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
-    public function init()
+    #[Override]
+    public function init(): void
     {
         parent::init();
 
@@ -76,6 +74,7 @@ final class SalmonPlayers extends Widget
         }
     }
 
+    #[Override]
     public function run(): string
     {
         return Html::tag(
@@ -115,7 +114,7 @@ final class SalmonPlayers extends Widget
                             0,
                             4,
                         ),
-                        fn (?SalmonPlayer3 $player): string => Html::tag(
+                        static fn (?SalmonPlayer3 $player): string => Html::tag(
                             'th',
                             $player
                                 ? implode(' ', [
@@ -176,7 +175,7 @@ final class SalmonPlayers extends Widget
                         $this->renderRescued($players),
                         $this->renderBoss($players),
                     ],
-                    fn (?string $html): bool => $html !== null,
+                    static fn (?string $html): bool => $html !== null,
                 ),
             ),
         );
@@ -206,7 +205,7 @@ final class SalmonPlayers extends Widget
                                 $weapons = ArrayHelper::getColumn(
                                     ArrayHelper::sort(
                                         $player->salmonPlayerWeapon3s,
-                                        fn (SalmonPlayerWeapon3 $a, SalmonPlayerWeapon3 $b): int => $a->wave <=> $b->wave,
+                                        static fn (SalmonPlayerWeapon3 $a, SalmonPlayerWeapon3 $b): int => $a->wave <=> $b->wave,
                                     ),
                                     'weapon',
                                 );
@@ -221,7 +220,7 @@ final class SalmonPlayers extends Widget
                                 }
 
                                 return implode('', array_map(
-                                    function (?SalmonWeapon3 $weapon) use ($am): string {
+                                    static function (?SalmonWeapon3 $weapon) use ($am): string {
                                         if (!$am) {
                                             return '';
                                         }
@@ -505,7 +504,7 @@ final class SalmonPlayers extends Widget
     {
         return array_sum(
             array_map(
-                fn (SalmonSpecialUse3 $model): int => $model->special_id === $special->id
+                static fn (SalmonSpecialUse3 $model): int => $model->special_id === $special->id
                     ? $model->count
                     : 0,
                 $wave->salmonSpecialUse3s,

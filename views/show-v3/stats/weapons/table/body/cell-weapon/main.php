@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-use app\models\Battle3FilterForm;
+use app\enums\BattleResultFilter3;
 use app\models\User;
 use app\models\Weapon3;
 use yii\helpers\Html;
@@ -25,7 +25,7 @@ echo Html::a(
     'screen_name' => $user->screen_name,
     'f' => [
       'weapon' => $model->key,
-      'result' => '~win_lose',
+      'result' => BattleResultFilter3::WinOrLose->value,
     ],
   ],
   [

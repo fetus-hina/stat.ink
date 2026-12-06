@@ -9,28 +9,31 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "user_weapon3".
  *
- * @property integer $user_id
- * @property integer $weapon_id
- * @property integer $battles
+ * @property int $user_id
+ * @property int $weapon_id
+ * @property int $battles
  * @property string $last_used_at
  *
  * @property User $user
  * @property Weapon3 $weapon
  */
-class UserWeapon3 extends ActiveRecord
+final class UserWeapon3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'user_weapon3';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['user_id', 'weapon_id', 'battles', 'last_used_at'], 'required'],
@@ -43,7 +46,8 @@ class UserWeapon3 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

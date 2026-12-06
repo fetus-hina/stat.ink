@@ -10,8 +10,10 @@ declare(strict_types=1);
 namespace app\commands;
 
 use LogicException;
+use Override;
 use Yii;
 use app\components\helpers\Battle3Helper;
+use app\components\helpers\DateTimeHelper;
 use app\models\Language;
 use app\models\Lobby3;
 use app\models\Rule3;
@@ -43,6 +45,7 @@ use const SORT_ASC;
 
 final class Splatfest3Controller extends Controller
 {
+    #[Override]
     public $defaultAction = 'update';
 
     public function actionUpdate(bool $force = false): int
@@ -81,7 +84,7 @@ final class Splatfest3Controller extends Controller
      */
     private function getUpdateTargetFests(Connection $db, bool $force): array
     {
-        $threshold = $_SERVER['REQUEST_TIME'] - Battle3Helper::ENTIRE_STATS_RECALC_DAYS * 86400;
+        $threshold = DateTimeHelper::requestTime() - Battle3Helper::ENTIRE_STATS_RECALC_DAYS * 86400;
 
         return Splatfest3::find()
             ->orderBy(['id' => SORT_ASC])
@@ -107,7 +110,7 @@ final class Splatfest3Controller extends Controller
                 },
                 $targetFests,
             ),
-            callback: fn (bool $carry, bool $item): bool => $carry && $item,
+            callback: static fn (bool $carry, bool $item): bool => $carry && $item,
             initial: true,
         );
     }
@@ -203,7 +206,7 @@ final class Splatfest3Controller extends Controller
                     implode(
                         ', ',
                         array_map(
-                            fn (string $name): string => $db->quoteColumnName($name),
+                            static fn (string $name): string => $db->quoteColumnName($name),
                             array_keys($query->select ?? throw new LogicException('No columns selected')),
                         ),
                     ),
@@ -307,7 +310,7 @@ final class Splatfest3Controller extends Controller
                     implode(
                         ', ',
                         array_map(
-                            fn (string $name): string => $db->quoteColumnName($name),
+                            static fn (string $name): string => $db->quoteColumnName($name),
                             array_keys($query->select ?? throw new LogicException('No columns selected')),
                         ),
                     ),
@@ -332,7 +335,7 @@ final class Splatfest3Controller extends Controller
         $results = [];
         foreach ($fest->splatfestTeam3s as $team) {
             $results = array_merge($results, array_map(
-                fn (string $lang): string => Yii::t('db/splatfest3/team', $team->name, [], $lang),
+                static fn (string $lang): string => Yii::t('db/splatfest3/team', $team->name, [], $lang),
                 $langs,
             ));
         }
@@ -351,7 +354,7 @@ final class Splatfest3Controller extends Controller
             'fest_id' => ArrayHelper::getColumn($targetFests, 'id'),
         ]);
 
-        $stats = fn (string $key): array => [
+        $stats = static fn (string $key): array => [
             "avg_{$key}" => "AVG({{%battle_player3}}.[[{$key}]])",
             "sd_{$key}" => "STDDEV_SAMP({{%battle_player3}}.[[{$key}]])",
             "min_{$key}" => "MIN({{%battle_player3}}.[[{$key}]])",

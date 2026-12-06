@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\behaviors\ClientHintBehavior;
 use app\components\behaviors\RemoteAddrBehavior;
@@ -26,24 +27,29 @@ use function sprintf;
 /**
  * This is the model class for table "user_login_history".
  *
- * @property integer $id
- * @property integer $user_id
- * @property integer $method_id
+ * @property int $id
+ * @property int $user_id
+ * @property int $method_id
  * @property string $remote_addr
- * @property integer $remote_port
+ * @property int $remote_port
  * @property string|null $remote_host
- * @property integer|null $user_agent_id
+ * @property int|null $user_agent_id
  * @property string $created_at
  * @property string $updated_at
- * @property integer|null $client_hint_id
+ * @property int|null $client_hint_id
  *
  * @property HttpClientHint|null $clientHint
  * @property LoginMethod $method
  * @property User $user
  * @property HttpUserAgent|null $userAgent
  */
-class UserLoginHistory extends ActiveRecord
+final class UserLoginHistory extends ActiveRecord
 {
+    /**
+     * The last pseudo ID given in the process, which numbers the histories shown in order
+     */
+    private static int $pseudoIdCounter = 0;
+
     public ?string $remote_addr_masked = null;
 
     public static function login(User $user, int $methodId): ?self
@@ -56,11 +62,12 @@ class UserLoginHistory extends ActiveRecord
         return $model->save() ? $model : null;
     }
 
+    #[Override]
     public static function find(): ActiveQuery
     {
         $db = Yii::$app->db;
 
-        $makeMask = function (int $ipVer, int $maskLen) use ($db): string {
+        $makeMask = static function (int $ipVer, int $maskLen) use ($db): string {
             $column = $db->quoteColumnName('remote_addr');
             return sprintf(
                 'WHEN %d THEN %s',
@@ -84,12 +91,14 @@ class UserLoginHistory extends ActiveRecord
             ]);
     }
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'user_login_history';
     }
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             ClientHintBehavior::class,
@@ -101,7 +110,8 @@ class UserLoginHistory extends ActiveRecord
         ];
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['user_id', 'method_id'], 'required'],
@@ -135,7 +145,8 @@ class UserLoginHistory extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -173,12 +184,10 @@ class UserLoginHistory extends ActiveRecord
 
     public function getPseudoId(): ?string
     {
-        static $counter = 0;
-
         if ($this->isNewRecord) {
             return null;
         }
 
-        return (string)(++$counter);
+        return (string)(++self::$pseudoIdCounter);
     }
 }

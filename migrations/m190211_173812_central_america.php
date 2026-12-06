@@ -8,16 +8,19 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
-class m190211_173812_central_america extends Migration
+final class m190211_173812_central_america extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         return $this->upCountries() &&
             $this->upTimezones();
     }
 
+    #[Override]
     public function safeDown()
     {
         return $this->downTimezones() &&
@@ -31,7 +34,7 @@ class m190211_173812_central_america extends Migration
             'country',
             ['key', 'name'],
             array_map(
-                fn (string $cctld, array $data): array => [$cctld, $data['name']],
+                static fn (string $cctld, array $data): array => [$cctld, $data['name']],
                 array_keys($data),
                 array_values($data),
             ),
@@ -80,7 +83,7 @@ class m190211_173812_central_america extends Migration
         }
 
         $list = array_map(
-            fn (array $data): int => (int)$data['id'],
+            static fn (array $data): int => TypeHelper::int($data['id']),
             (new Query())
                 ->select('id')
                 ->from('timezone')
@@ -92,6 +95,9 @@ class m190211_173812_central_america extends Migration
         return true;
     }
 
+    /**
+     * @return array<string, array{name: string, timezones: array<string, string>}>
+     */
     private function getCountries(): array
     {
         return [
@@ -140,6 +146,9 @@ class m190211_173812_central_america extends Migration
         ];
     }
 
+    /**
+     * @param array<string, string> $where
+     */
     private function queryId(string $table, array $where): int
     {
         $query = (new Query())

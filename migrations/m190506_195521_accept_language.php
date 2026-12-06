@@ -11,8 +11,9 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m190506_195521_accept_language extends Migration
+final class m190506_195521_accept_language extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->createTable('accept_language', [
@@ -43,11 +44,15 @@ class m190506_195521_accept_language extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('accept_language');
     }
 
+    /**
+     * @return array<mixed>
+     */
     public function getLanguages(): array
     {
         return ArrayHelper::map(

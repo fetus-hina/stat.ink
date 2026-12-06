@@ -40,7 +40,7 @@ echo Html::tag(
         'mb-4',
         $stats ? null : 'text-muted',
       ],
-      fn (?string $class): bool => $class !== null,
+      static fn (?string $class): bool => $class !== null,
     ),
   ],
 );

@@ -29,53 +29,77 @@ final class UserPlayedWith3Helper
 
     public static function rebuildUserBattle(User $user): bool
     {
-        if (!self::tryLock(Battle3PlayedWith::tableName(), $user)) {
+        $lock = self::tryLock(Battle3PlayedWith::tableName(), $user);
+        if ($lock === null) {
             return false;
         }
 
-        return TypeHelper::instanceOf(Yii::$app->db, Connection::class)
-            ->transaction(
-                fn (Connection $db): true => self::rebuildBattleImpl($db, $user),
-                Transaction::REPEATABLE_READ,
-            );
+        // The lock is released when $lock is destroyed, so keep it until the transaction ends
+        try {
+            return TypeHelper::instanceOf(Yii::$app->db, Connection::class)
+                ->transaction(
+                    static fn (Connection $db): true => self::rebuildBattleImpl($db, $user),
+                    Transaction::REPEATABLE_READ,
+                );
+        } finally {
+            unset($lock);
+        }
     }
 
     public static function rebuildUserSalmon(User $user): bool
     {
-        if (!self::tryLock(Salmon3PlayedWith::tableName(), $user)) {
+        $lock = self::tryLock(Salmon3PlayedWith::tableName(), $user);
+        if ($lock === null) {
             return false;
         }
 
-        return TypeHelper::instanceOf(Yii::$app->db, Connection::class)
-            ->transaction(
-                fn (Connection $db): true => self::rebuildSalmonImpl($db, $user),
-                Transaction::REPEATABLE_READ,
-            );
+        // The lock is released when $lock is destroyed, so keep it until the transaction ends
+        try {
+            return TypeHelper::instanceOf(Yii::$app->db, Connection::class)
+                ->transaction(
+                    static fn (Connection $db): true => self::rebuildSalmonImpl($db, $user),
+                    Transaction::REPEATABLE_READ,
+                );
+        } finally {
+            unset($lock);
+        }
     }
 
     public static function updateBattle(User $user, Battle3 $battle): bool
     {
-        if (!self::tryLock(Battle3PlayedWith::tableName(), $user)) {
+        $lock = self::tryLock(Battle3PlayedWith::tableName(), $user);
+        if ($lock === null) {
             return false;
         }
 
-        return TypeHelper::instanceOf(Yii::$app->db, Connection::class)
-            ->transaction(
-                fn (Connection $db): true => self::updateBattleImpl($db, $user, $battle),
-                Transaction::REPEATABLE_READ,
-            );
+        // The lock is released when $lock is destroyed, so keep it until the transaction ends
+        try {
+            return TypeHelper::instanceOf(Yii::$app->db, Connection::class)
+                ->transaction(
+                    static fn (Connection $db): true => self::updateBattleImpl($db, $user, $battle),
+                    Transaction::REPEATABLE_READ,
+                );
+        } finally {
+            unset($lock);
+        }
     }
 
     public static function updateSalmon(User $user, Salmon3 $salmon): bool
     {
-        if (!self::tryLock(Salmon3PlayedWith::tableName(), $user)) {
+        $lock = self::tryLock(Salmon3PlayedWith::tableName(), $user);
+        if ($lock === null) {
             return false;
         }
 
-        return TypeHelper::instanceOf(Yii::$app->db, Connection::class)
-            ->transaction(
-                fn (Connection $db): true => self::updateSalmonImpl($db, $user, $salmon),
-                Transaction::REPEATABLE_READ,
-            );
+        // The lock is released when $lock is destroyed, so keep it until the transaction ends
+        try {
+            return TypeHelper::instanceOf(Yii::$app->db, Connection::class)
+                ->transaction(
+                    static fn (Connection $db): true => self::updateSalmonImpl($db, $user, $salmon),
+                    Transaction::REPEATABLE_READ,
+                );
+        } finally {
+            unset($lock);
+        }
     }
 }

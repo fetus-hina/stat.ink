@@ -31,8 +31,10 @@ use const PASSWORD_BCRYPT;
 use const PASSWORD_DEFAULT;
 use const PHP_VERSION;
 
-class Password
+final class Password
 {
+    private static ?string $dummyHash = null;
+
     public static function hash(#[SensitiveParameter] string $password): string
     {
         $algo = self::currentAlgo();
@@ -58,11 +60,10 @@ class Password
     {
         // Hashing takes as long as verifying, so the hash is cached to avoid
         // doubling the time of the first verification in a request
-        static $hash = null;
-        return $hash ??= TypeHelper::string(
+        return self::$dummyHash ??= TypeHelper::string(
             Yii::$app->cache->getOrSet(
                 [__METHOD__, self::currentAlgo()],
-                fn (): string => self::hash('dummy-password-for-timing-equalization'),
+                static fn (): string => self::hash('dummy-password-for-timing-equalization'),
                 86400 * 30,
             ),
         );
@@ -104,7 +105,7 @@ class Password
         // 7.2.x : PASSWORD_ARGON2I
         // 7.3.x : PASSWORD_ARGON2ID
         // が選択されるはず
-        $phpVersion = ArrayHelper::getValue(Yii::$app->params, 'minimumPHP', '7.1.0');
+        $phpVersion = TypeHelper::stringOrNull(ArrayHelper::getValue(Yii::$app->params, 'minimumPHP')) ?? '7.1.0';
         foreach (self::algoList() as $algoInfo) {
             if (version_compare($phpVersion, $algoInfo['php'], '>=')) {
                 return $algoInfo['algo'];

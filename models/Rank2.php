@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -14,22 +17,20 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "rank2".
  *
- * @property integer $id
- * @property integer $group_id
- * @property integer $rank
+ * @property int $id
+ * @property int $group_id
+ * @property int $rank
  * @property string $key
  * @property string $name
- * @property integer $int_base
+ * @property int $int_base
  *
  * @property Battle2[] $battles
  * @property RankGroup2 $group
  */
-class Rank2 extends ActiveRecord
+final class Rank2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'rank2';
     }
@@ -37,7 +38,8 @@ class Rank2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['group_id', 'rank', 'key', 'name', 'int_base'], 'required'],
@@ -57,7 +59,8 @@ class Rank2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -69,18 +72,12 @@ class Rank2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['rank_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGroup()
+    public function getGroup(): ActiveQuery
     {
         return $this->hasOne(RankGroup2::class, ['id' => 'group_id']);
     }

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\FallbackableImageAsset;
 use yii\base\Widget;
@@ -23,7 +24,7 @@ use function array_merge;
 use function count;
 use function vsprintf;
 
-class FallbackableImage extends Widget
+final class FallbackableImage extends Widget
 {
     /**
      * @var string|array<string|null>
@@ -34,13 +35,14 @@ class FallbackableImage extends Widget
      */
     public array $options = [];
 
+    #[Override]
     public function run(): string
     {
         $srcs = array_map(
-            fn (string $url): string => Url::to($url, true),
+            static fn (string $url): string => Url::to($url, true),
             array_filter(
                 (array)$this->srcs,
-                fn (?string $url): bool => $url !== null,
+                static fn (?string $url): bool => $url !== null,
             ),
         );
 

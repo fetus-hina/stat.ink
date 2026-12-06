@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\assets\SalmonBossesAsset;
 use app\components\i18n\Formatter;
@@ -25,7 +26,6 @@ use yii\i18n\Formatter as BaseFormatter;
 use yii\web\View;
 
 use function implode;
-use function is_int;
 use function max;
 use function sprintf;
 use function trim;
@@ -40,11 +40,8 @@ final class SalmonBosses extends Widget
 
     public BaseFormatter $formatter;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
-    public function init()
+    #[Override]
+    public function init(): void
     {
         parent::init();
 
@@ -62,6 +59,7 @@ final class SalmonBosses extends Widget
         }
     }
 
+    #[Override]
     public function run(): string
     {
         return Html::tag(

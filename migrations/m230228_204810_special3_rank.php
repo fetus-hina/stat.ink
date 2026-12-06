@@ -14,6 +14,7 @@ final class m230228_204810_special3_rank extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->update('{{%special3}}', ['rank' => 1250], ['key' => 'decoy']);
@@ -26,6 +27,7 @@ final class m230228_204810_special3_rank extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update('{{%special3}}', ['rank' => 1250], ['key' => 'teioika']);
@@ -38,6 +40,7 @@ final class m230228_204810_special3_rank extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

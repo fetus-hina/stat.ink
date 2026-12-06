@@ -18,7 +18,7 @@ use yii\web\View;
 return [
   'data' => array_filter(
     array_map(
-      function (int $uses, array $row): ?array {
+      static function (int $uses, array $row): ?array {
         if (!$err = StandardError::winpct($row['wins'], $row['battles'])) {
           return null;
         }
@@ -33,7 +33,7 @@ return [
       array_keys($data),
       array_values($data),
     ),
-    fn (?array $v): bool => $v !== null,
+    static fn (?array $v): bool => $v !== null,
   ),
   'errorBarColor' => 'rgba(50, 50, 50, 0.75)',
   'errorBarLineWidth' => 1,

@@ -16,6 +16,11 @@ use Exception;
 use Override;
 use Throwable;
 use Yii;
+use app\actions\entire\weapons2\GroupStats;
+use app\actions\entire\weapons2\RuleStats;
+use app\actions\entire\weapons2\RuleWeapons;
+use app\actions\entire\weapons2\WeaponEntry;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\YearMonth;
 use app\models\EntireWeapon2Form;
@@ -26,7 +31,6 @@ use app\models\SplatoonVersionGroup2;
 use app\models\StatWeapon2UseCountPerMonth;
 use app\models\Subweapon2;
 use app\models\Weapon2;
-use stdClass;
 use yii\db\Query;
 use yii\web\ViewAction as BaseAction;
 
@@ -34,9 +38,9 @@ use function array_first;
 use function array_last;
 use function array_map;
 use function array_merge;
+use function array_values;
 use function date;
 use function intval;
-use function pow;
 use function preg_match;
 use function sprintf;
 use function strnatcasecmp;
@@ -48,12 +52,28 @@ use const SORT_ASC;
 use const SORT_DESC;
 
 /**
- * @property-read array<int, array<string, mixed>> $weaponUses
+ * @property-read list<WeaponUse> $weaponUses
  *
- * @phpstan-type WeaponsByRule object{player_count: int, weapons: list<stdClass>}&stdClass
+ * @phpstan-type WeaponUse array{
+ *   date: string,
+ *   battles: int,
+ *   weapons: list<array{name: string, battles: int, pct: int|float|null}>,
+ *   others: int,
+ *   others_pct: int|float|null,
+ * }
  */
-class Weapons2Action extends BaseAction
+final class Weapons2Action extends BaseAction
 {
+    /**
+     * @var Subweapon2[]|null
+     */
+    private ?array $subweapons = null;
+
+    /**
+     * @var Special2[]|null
+     */
+    private ?array $specials = null;
+
     #[Override]
     public function run(): string
     {
@@ -68,12 +88,12 @@ class Weapons2Action extends BaseAction
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return list<WeaponUse>
      */
     public function getWeaponUses(): array
     {
-        $threshold = (function () {
-            $date = new DateTime('@' . $_SERVER['REQUEST_TIME'])
+        $threshold = (static function (): array {
+            $date = new DateTime('@' . DateTimeHelper::requestTime())
                 ->setTimezone(new DateTimeZone('Asia/Tokyo'))
                 ->sub(new DateInterval('P1W'));
             return [
@@ -101,19 +121,23 @@ class Weapons2Action extends BaseAction
                 'SUM([[battles]])' => SORT_DESC,
             ])
             ->limit(15);
-        if (!$trends = $qTrend->all()) {
+        $trendIds = array_map(
+            static fn (mixed $row): int => TypeHelper::int(TypeHelper::array($row)['weapon_id']),
+            $qTrend->all(),
+        );
+        if (!$trendIds) {
             return [];
         }
         $query = new Query()
             ->select(array_merge(
                 ['isoyear', 'isoweek', 'battles' => 'SUM([[battles]])'],
-                (function () use ($trends) {
+                (static function () use ($trendIds): array {
                     $ret = [];
-                    foreach ($trends as $trend) {
-                        $key = sprintf('w%d', $trend['weapon_id']);
+                    foreach ($trendIds as $weaponId) {
+                        $key = sprintf('w%d', $weaponId);
                         $ret[$key] = sprintf(
                             'SUM(CASE WHEN [[weapon_id]] = %d THEN [[battles]] ELSE 0 END)',
-                            $trend['weapon_id'],
+                            $weaponId,
                         );
                     }
                     return $ret;
@@ -133,67 +157,58 @@ class Weapons2Action extends BaseAction
             return [];
         }
 
-        $weapons = Weapon2::findAll([
-            'id' => array_map(fn ($_) => $_['weapon_id'], $trends),
-        ]);
+        $weaponNames = [];
+        foreach (Weapon2::findAll(['id' => $trendIds]) as $weapon) {
+            $weaponNames[$weapon->id] = $weapon->name;
+        }
 
-        return array_map(function (array $_) use ($trends, $weapons): array {
+        return array_values(array_map(static function (mixed $row) use ($trendIds, $weaponNames): array {
+            $row = TypeHelper::array($row);
+            $battles = TypeHelper::int($row['battles']);
             $w = [];
             $total = 0;
-            foreach ($trends as $trend) {
-                $key = 'w' . $trend['weapon_id'];
-                $count = (int)$_[$key];
-                $weapon = (function ($id) use ($weapons) {
-                    foreach ($weapons as $weapon) {
-                        if ($weapon->id == $id) {
-                            return $weapon;
-                        }
-                    }
-                    return null;
-                })($trend['weapon_id']);
-
+            foreach ($trendIds as $weaponId) {
+                $count = TypeHelper::intOrNull($row['w' . $weaponId]) ?? 0;
                 $w[] = [
-                    'name' => Yii::t('app-weapon2', $weapon->name ?? '?'),
+                    'name' => Yii::t('app-weapon2', $weaponNames[$weaponId] ?? '?'),
                     'battles' => $count,
-                    'pct' => $_['battles'] > 0 ? ($count * 100 / $_['battles']) : null,
+                    'pct' => $battles > 0 ? ($count * 100 / $battles) : null,
                 ];
                 $total += $count;
             }
+            $date = sprintf('%04d-W%02d', TypeHelper::int($row['isoyear']), TypeHelper::int($row['isoweek']));
             return [
-                'date' => date('Y-m-d', TypeHelper::int(strtotime(sprintf('%04d-W%02d', $_['isoyear'], $_['isoweek'])))),
-                'battles' => (int)$_['battles'],
+                'date' => date('Y-m-d', TypeHelper::int(strtotime($date))),
+                'battles' => $battles,
                 'weapons' => $w,
-                'others' => $_['battles'] - $total,
-                'others_pct' => $_['battles'] > 0 ? (($_['battles'] - $total) * 100 / $_['battles']) : null,
+                'others' => $battles - $total,
+                'others_pct' => $battles > 0 ? (($battles - $total) * 100 / $battles) : null,
             ];
-        }, $baselist);
+        }, $baselist));
     }
 
     /**
-     * @return stdClass[]
+     * @return list<RuleStats>
      */
     public function getEntireWeapons(EntireWeapon2Form $form): array
     {
         $rules = [];
         foreach (Rule2::find()->orderBy(['id' => SORT_ASC])->all() as $rule) {
             $weapons = $this->getEntireWeaponsByRule($rule, $form);
-            $rules[] = (object)[
-                'key' => $rule->key,
-                'name' => Yii::t('app-rule2', $rule->name),
-                'data' => $weapons,
-                'sub' => $this->convertWeapons2Sub($weapons),
-                'special' => $this->convertWeapons2Special($weapons),
-                'type' => $this->convertWeapons2Type($weapons),
-                'category' => $this->convertWeapons2Category($weapons),
-            ];
+            $rules[] = new RuleStats(
+                key: $rule->key,
+                name: Yii::t('app-rule2', $rule->name),
+                data: $weapons,
+                sub: $this->convertWeapons2Sub($weapons),
+                special: $this->convertWeapons2Special($weapons),
+                type: $this->convertWeapons2Type($weapons),
+                category: $this->convertWeapons2Category($weapons),
+            );
         }
         return $rules;
     }
 
-    /**
-     * @return WeaponsByRule
-     */
-    private function getEntireWeaponsByRule(Rule2 $rule, EntireWeapon2Form $form): stdClass
+    private function getEntireWeaponsByRule(Rule2 $rule, EntireWeapon2Form $form): RuleWeapons
     {
         $columns = [
             'weapon_key' => 'MAX({{weapon2}}.[[key]])',
@@ -273,7 +288,7 @@ class Weapons2Action extends BaseAction
             if ($form->hasErrors()) {
                 throw new Exception();
             }
-            if ($form->map != '') {
+            if (!TypeHelper::isBlank($form->map)) {
                 $query->innerJoinWith('map');
                 $query->andWhere([
                     '{{map2}}.[[key]]' => $form->map,
@@ -349,66 +364,83 @@ class Weapons2Action extends BaseAction
 
         $totalPlayers = 0;
         $list = array_map(
-            function ($model) use (&$totalPlayers) {
-                $totalPlayers += $model['count'];
-                return (object)[
-                    'key' => $model['weapon_key'],
-                    'name' => Yii::t('app-weapon2', $model['weapon_name']),
-                    'subweapon' => (object)[
-                        'key' => $model['subweapon_key'],
-                        'name' => Yii::t('app-subweapon2', $model['subweapon_name']),
-                    ],
-                    'special' => (object)[
-                        'key' => $model['special_key'],
-                        'name' => Yii::t('app-special2', $model['special_name']),
-                    ],
-                    'type' => (object)[
-                        'key' => $model['type_key'],
-                        'name' => Yii::t('app-weapon2', $model['type_name']),
-                    ],
-                    'category' => (object)[
-                        'key' => $model['category_key'],
-                        'name' => Yii::t('app-weapon2', $model['category_name']),
-                    ],
-                    'count' => (int)$model['count'],
-                    'avg_kill' => (float)$model['avg_kill'],
-                    'sum_kill' => (int)$model['sum_kill'],
-                    'kill_per_min' => (float)$model['kill_per_min'],
-                    'avg_death' => (float)$model['avg_death'],
-                    'sum_death' => (int)$model['sum_death'],
-                    'death_per_min' => (float)$model['death_per_min'],
-                    'kill_ratio' => $model['avg_death'] == 0
-                        ? ($model['avg_kill'] == 0 ? null : 99.99)
-                        : $model['avg_kill'] / $model['avg_death'],
-                    'wp' => (float)$model['wp'],
-                    'win_count' => (int)$model['win_count'],
-                    'avg_inked' => (float)$model['avg_inked'],
-                    'inked_per_min' => (float)$model['inked_per_min'],
-                    'avg_special' => (float)$model['avg_special'],
-                    'special_per_min' => (float)$model['special_per_min'],
-                    'sum_special' => (int)$model['sum_special'],
-                    'ink_performance' => $model['avg_death'] == 0
-                        ? null
-                        : (float)$model['avg_inked'] / (9 * (20 - (float)$model['avg_death'])),
-                ];
+            static function (mixed $model) use (&$totalPlayers): WeaponEntry {
+                $model = TypeHelper::array($model);
+                $count = self::toInt($model['count']);
+                $totalPlayers += $count;
+                $avgKill = self::toFloat($model['avg_kill']);
+                $avgDeath = self::toFloat($model['avg_death']);
+                return new WeaponEntry(
+                    key: TypeHelper::string($model['weapon_key']),
+                    name: Yii::t('app-weapon2', TypeHelper::string($model['weapon_name'])),
+                    subweapon: new KeyName(
+                        TypeHelper::string($model['subweapon_key']),
+                        Yii::t('app-subweapon2', TypeHelper::string($model['subweapon_name'])),
+                    ),
+                    special: new KeyName(
+                        TypeHelper::string($model['special_key']),
+                        Yii::t('app-special2', TypeHelper::string($model['special_name'])),
+                    ),
+                    type: new KeyName(
+                        TypeHelper::string($model['type_key']),
+                        Yii::t('app-weapon2', TypeHelper::string($model['type_name'])),
+                    ),
+                    category: new KeyName(
+                        TypeHelper::string($model['category_key']),
+                        Yii::t('app-weapon2', TypeHelper::string($model['category_name'])),
+                    ),
+                    count: $count,
+                    avg_kill: $avgKill,
+                    sum_kill: self::toInt($model['sum_kill']),
+                    kill_per_min: self::toFloat($model['kill_per_min']),
+                    avg_death: $avgDeath,
+                    sum_death: self::toInt($model['sum_death']),
+                    death_per_min: self::toFloat($model['death_per_min']),
+                    kill_ratio: $avgDeath === 0.0
+                        ? ($avgKill === 0.0 ? null : 99.99)
+                        : $avgKill / $avgDeath,
+                    wp: self::toFloat($model['wp']),
+                    win_count: self::toInt($model['win_count']),
+                    avg_inked: self::toFloat($model['avg_inked']),
+                    inked_per_min: self::toFloat($model['inked_per_min']),
+                    avg_special: self::toFloat($model['avg_special']),
+                    special_per_min: self::toFloat($model['special_per_min']),
+                    sum_special: self::toInt($model['sum_special']),
+                    ink_performance: WeaponEntry::inkPerformance(self::toFloat($model['avg_inked']), $avgDeath),
+                );
             },
             $query->createCommand()->queryAll(),
         );
 
-        usort($list, function ($a, $b) {
-            foreach (['count', 'wp', 'avg_kill', 'avg_death'] as $key) {
-                $tmp = $b->$key <=> $a->$key;
-                if ($tmp != 0) {
-                    return $tmp;
-                }
-            }
-            return strnatcasecmp($a->name, $b->name);
-        });
+        usort(
+            $list,
+            static fn (WeaponEntry $a, WeaponEntry $b): int => $b->count <=> $a->count
+                ?: $b->wp <=> $a->wp
+                ?: $b->avg_kill <=> $a->avg_kill
+                ?: $b->avg_death <=> $a->avg_death
+                ?: strnatcasecmp($a->name, $b->name),
+        );
 
-        return (object)[
-            'player_count' => $totalPlayers,
-            'weapons' => $list,
-        ];
+        return new RuleWeapons(
+            player_count: $totalPlayers,
+            weapons: $list,
+        );
+    }
+
+    /**
+     * Reads an integer column as the (int) cast did, with null as 0
+     */
+    private static function toInt(mixed $value): int
+    {
+        return TypeHelper::intOrNull($value) ?? 0;
+    }
+
+    /**
+     * Reads a numeric column as the (float) cast did, with null as 0.0
+     */
+    private static function toFloat(mixed $value): float
+    {
+        return TypeHelper::floatOrNull($value) ?? 0.0;
     }
 
     /**
@@ -428,230 +460,62 @@ class Weapons2Action extends BaseAction
     }
 
     /**
-     * @param WeaponsByRule $in
-     * @return stdClass[]
+     * @return list<GroupStats>
      */
-    private function convertWeapons2Sub(stdClass $in): array
+    private function convertWeapons2Sub(RuleWeapons $in): array
     {
-        static $subs = null;
-        if ($subs === null) {
-            $subs = Subweapon2::find()->all();
-        }
+        $this->subweapons ??= Subweapon2::find()->all();
 
-        /** @var array<string, stdClass> $ret */
-        $ret = [];
-        foreach ($subs as $sub) {
-            $ret[$sub->key] = (object)[
-                'name' => Yii::t('app-subweapon2', $sub->name),
-                'key' => $sub->key,
-                'count' => 0,
-                'sum_kill' => 0,
-                'sum_death' => 0,
-                'sum_special' => 0,
-                'win_count' => 0,
-                'avg_kill' => null,
-                'avg_death' => null,
-                'avg_special' => null,
-                'wp' => null,
-                'encounter_3' => null,
-                'encounter_4' => null,
-            ];
-        }
-        foreach ($in->weapons as $weapon) {
-            $o = $ret[$weapon->subweapon->key];
-            $o->count += $weapon->count;
-            $o->sum_kill += $weapon->sum_kill;
-            $o->sum_death += $weapon->sum_death;
-            $o->sum_special += $weapon->sum_special;
-            $o->win_count += $weapon->win_count;
-        }
-        foreach ($ret as $o) {
-            if ($o->count > 0) {
-                $o->avg_kill = $o->sum_kill / $o->count;
-                $o->avg_death = $o->sum_death / $o->count;
-                $o->avg_special = $o->sum_special / $o->count;
-                $o->wp = $o->win_count * 100 / $o->count;
-                $encounterRate = $o->count / $in->player_count;
-                $o->encounter_3 = 100 * (1 - pow(1 - $encounterRate, 3));
-                $o->encounter_4 = 100 * (1 - pow(1 - $encounterRate, 4));
-                if ($o->sum_death == 0) {
-                    $o->kill_ratio = ($o->sum_kill > 0 ? 99.99 : null);
-                } else {
-                    $o->kill_ratio = $o->sum_kill / $o->sum_death;
-                }
-            }
-        }
-
-        usort($ret, fn (stdClass $a, stdClass $b): int => $b->count <=> $a->count
-                ?: $b->wp <=> $a->wp
-                ?: $b->avg_kill <=> $a->avg_kill
-                ?: $b->avg_death <=> $b->avg_death
-                ?: strnatcasecmp($a->name, $b->name));
-        return $ret;
+        return GroupStats::aggregate(
+            $in->weapons,
+            $in->player_count,
+            static fn (WeaponEntry $weapon): KeyName => $weapon->subweapon,
+            array_map(
+                static fn (Subweapon2 $sub): KeyName => new KeyName($sub->key, Yii::t('app-subweapon2', $sub->name)),
+                array_values($this->subweapons),
+            ),
+        );
     }
 
     /**
-     * @param WeaponsByRule $in
-     * @return stdClass[]
+     * @return list<GroupStats>
      */
-    private function convertWeapons2Special(stdClass $in): array
+    private function convertWeapons2Special(RuleWeapons $in): array
     {
-        static $specials = null;
-        if ($specials === null) {
-            $specials = Special2::find()->all();
-        }
+        $this->specials ??= Special2::find()->all();
 
-        /** @var array<string, stdClass> $ret */
-        $ret = [];
-        foreach ($specials as $spe) {
-            $ret[$spe->key] = (object)[
-                'name' => Yii::t('app-special2', $spe->name),
-                'key' => $spe->key,
-                'count' => 0,
-                'sum_kill' => 0,
-                'sum_death' => 0,
-                'sum_special' => 0,
-                'win_count' => 0,
-                'avg_kill' => null,
-                'avg_death' => null,
-                'avg_special' => null,
-                'wp' => null,
-                'encounter_3' => null,
-                'encounter_4' => null,
-                'kill_ratio' => null,
-            ];
-        }
-        foreach ($in->weapons as $weapon) {
-            $o = $ret[$weapon->special->key];
-            $o->count += $weapon->count;
-            $o->sum_kill += $weapon->sum_kill;
-            $o->sum_death += $weapon->sum_death;
-            $o->sum_special += $weapon->sum_special;
-            $o->win_count += $weapon->win_count;
-        }
-        foreach ($ret as $o) {
-            if ($o->count > 0) {
-                $o->avg_kill = $o->sum_kill / $o->count;
-                $o->avg_death = $o->sum_death / $o->count;
-                $o->avg_special = $o->sum_special / $o->count;
-                $o->wp = $o->win_count * 100 / $o->count;
-                $encounterRate = $o->count / $in->player_count;
-                $o->encounter_3 = 100 * (1 - pow(1 - $encounterRate, 3));
-                $o->encounter_4 = 100 * (1 - pow(1 - $encounterRate, 4));
-                $o->encounter_r = $encounterRate * 100;
-                if ($o->sum_death == 0) {
-                    $o->kill_ratio = ($o->sum_kill > 0 ? 99.99 : null);
-                } else {
-                    $o->kill_ratio = $o->sum_kill / $o->sum_death;
-                }
-            }
-        }
-
-        usort($ret, fn (stdClass $a, stdClass $b): int => $b->count <=> $a->count
-                ?: $b->wp <=> $a->wp
-                ?: $b->avg_kill <=> $a->avg_kill
-                ?: $b->avg_death <=> $b->avg_death
-                ?: strnatcasecmp($a->name, $b->name));
-        return $ret;
+        return GroupStats::aggregate(
+            $in->weapons,
+            $in->player_count,
+            static fn (WeaponEntry $weapon): KeyName => $weapon->special,
+            array_map(
+                static fn (Special2 $spe): KeyName => new KeyName($spe->key, Yii::t('app-special2', $spe->name)),
+                array_values($this->specials),
+            ),
+        );
     }
 
     /**
-     * @param WeaponsByRule $in
-     * @return stdClass[]
+     * @return list<GroupStats>
      */
-    private function convertWeapons2Type(stdClass $in): array
+    private function convertWeapons2Type(RuleWeapons $in): array
     {
-        $weapons = $in->weapons;
-        $mergeKeys = [
-            'count',
-            'sum_kill',
-            'sum_death',
-            'sum_special',
-            'win_count',
-        ];
-        $ret = [];
-        foreach ($weapons as $weapon) {
-            if (!isset($ret[$weapon->type->key])) {
-                $tmp = clone $weapon;
-                $tmp->key = $weapon->type->key;
-                $tmp->name = $weapon->type->name;
-                unset($tmp->subweapon);
-                unset($tmp->special);
-                unset($tmp->type);
-                unset($tmp->category);
-                $ret[$weapon->type->key] = $tmp;
-            } else {
-                $tmp = $ret[$weapon->type->key];
-                foreach ($mergeKeys as $key) {
-                    $tmp->$key += $weapon->$key;
-                }
-
-                if ($tmp->count > 0) {
-                    $tmp->wp = $tmp->win_count * 100 / $tmp->count;
-                    $tmp->avg_kill = $tmp->sum_kill / $tmp->count;
-                    $tmp->avg_death = $tmp->sum_death / $tmp->count;
-                    $tmp->avg_special = $tmp->sum_special / $tmp->count;
-                }
-            }
-        }
-
-        usort($ret, fn (stdClass $a, stdClass $b): int => $b->count <=> $a->count
-                ?: $b->wp <=> $a->wp
-                ?: $b->avg_kill <=> $a->avg_kill
-                ?: $b->avg_death <=> $b->avg_death
-                ?: strnatcasecmp($a->name, $b->name));
-        return $ret;
+        return GroupStats::aggregate(
+            $in->weapons,
+            $in->player_count,
+            static fn (WeaponEntry $weapon): KeyName => $weapon->type,
+        );
     }
 
     /**
-     * @param WeaponsByRule $in
-     * @return stdClass[]
+     * @return list<GroupStats>
      */
-    private function convertWeapons2Category(stdClass $in): array
+    private function convertWeapons2Category(RuleWeapons $in): array
     {
-        $weapons = $in->weapons;
-        $mergeKeys = [
-            'count',
-            'sum_kill',
-            'sum_death',
-            'sum_special',
-            'win_count',
-        ];
-        $ret = [];
-        foreach ($weapons as $weapon) {
-            if (!isset($ret[$weapon->category->key])) {
-                $tmp = clone $weapon;
-                $tmp->key = $weapon->category->key;
-                $tmp->name = $weapon->category->name;
-                unset($tmp->subweapon);
-                unset($tmp->special);
-                unset($tmp->type);
-                unset($tmp->category);
-                $ret[$weapon->category->key] = $tmp;
-            } else {
-                $tmp = $ret[$weapon->category->key];
-                foreach ($mergeKeys as $key) {
-                    $tmp->$key += $weapon->$key;
-                }
-
-                if ($tmp->count > 0) {
-                    $tmp->wp = $tmp->win_count * 100 / $tmp->count;
-                    $tmp->avg_kill = $tmp->sum_kill / $tmp->count;
-                    $tmp->avg_death = $tmp->sum_death / $tmp->count;
-                    $tmp->avg_special = $tmp->sum_special / $tmp->count;
-                }
-            }
-        }
-
-        usort($ret, function ($a, $b) {
-            foreach (['count', 'wp', 'avg_kill', 'avg_death'] as $key) {
-                $tmp = $b->$key <=> $a->$key;
-                if ($tmp != 0) {
-                    return $tmp;
-                }
-            }
-            return strnatcasecmp($a->name, $b->name);
-        });
-        return $ret;
+        return GroupStats::aggregate(
+            $in->weapons,
+            $in->player_count,
+            static fn (WeaponEntry $weapon): KeyName => $weapon->category,
+        );
     }
 }

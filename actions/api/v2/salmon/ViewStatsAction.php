@@ -11,6 +11,7 @@ namespace app\actions\api\v2\salmon;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\SalmonStats2;
 use yii\web\BadRequestHttpException;
 use yii\web\NotFoundHttpException;
@@ -22,7 +23,7 @@ use function filter_var;
 use const FILTER_VALIDATE_INT;
 use const SORT_DESC;
 
-class ViewStatsAction extends ViewAction
+final class ViewStatsAction extends ViewAction
 {
     #[Override]
     public function init(): void
@@ -49,12 +50,13 @@ class ViewStatsAction extends ViewAction
             ->limit(1);
 
         $id = Yii::$app->request->get('id');
-        if ($id != '') {
-            if (filter_var($id, FILTER_VALIDATE_INT) === false) {
+        if (!TypeHelper::isBlank($id)) {
+            $intId = filter_var($id, FILTER_VALIDATE_INT);
+            if ($intId === false) {
                 throw new BadRequestHttpException('Bad Request: id');
             }
 
-            $query->andWhere(['id' => (int)$id]);
+            $query->andWhere(['id' => $intId]);
         }
 
         if (!$model = $query->one()) {

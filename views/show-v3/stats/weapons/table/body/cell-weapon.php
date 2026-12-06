@@ -7,8 +7,7 @@
 
 declare(strict_types=1);
 
-use app\models\Battle3FilterForm;
-use app\models\Rule3;
+use app\components\helpers\TypeHelper;
 use app\models\User;
 use app\models\Weapon3;
 use yii\helpers\ArrayHelper;
@@ -25,7 +24,7 @@ use yii\web\View;
 $totalBattles = 0;
 if ($stats) {
   foreach ($stats as $info) {
-    $totalBattles += (int)ArrayHelper::getValue($info, 'battles');
+    $totalBattles += TypeHelper::intOrNull(ArrayHelper::getValue($info, 'battles')) ?? 0;
   }
 }
 

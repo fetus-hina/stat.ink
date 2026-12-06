@@ -12,6 +12,7 @@ namespace app\components\widgets;
 use Override;
 use RuntimeException;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\Widget;
 use yii\bootstrap\BootstrapAsset;
 use yii\helpers\ArrayHelper;
@@ -28,23 +29,17 @@ final class Label extends Widget
     /**
      * @var string|array<mixed>|null
      */
-    public $link;
+    public string|array|null $link = null;
     /**
      * @var string|array<mixed>
      */
-    public $format = 'text';
-    /**
-     * @var mixed
-     */
-    public $content;
-    /**
-     * @var string|null
-     */
-    public $color = 'default';
+    public string|array $format = 'text';
+    public mixed $content = null;
+    public ?string $color = 'default';
     /**
      * @var array<string, mixed>
      */
-    public $options = [];
+    public array $options = [];
     public Formatter $formatter;
 
     #[Override]
@@ -57,7 +52,8 @@ final class Label extends Widget
         }
     }
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         BootstrapAsset::register($this->view);
 
@@ -76,7 +72,7 @@ final class Label extends Widget
             $class = trim(preg_replace(
                 '/\s+/',
                 ' ',
-                (string)$class . " label label-{$this->color}",
+                TypeHelper::stringOrEmpty($class) . " label label-{$this->color}",
             ) ?? throw new RuntimeException(preg_last_error_msg()));
         }
         $options['class'] = $class;
@@ -89,7 +85,7 @@ final class Label extends Widget
             );
         } else {
             return Html::tag(
-                $tag ?: 'span',
+                TypeHelper::stringOrNull($tag) ?: 'span',
                 $this->formatter->format($this->content, $this->format),
                 $options,
             );

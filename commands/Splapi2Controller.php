@@ -5,11 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\commands;
 
 use Exception;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Map2;
 use app\models\Rule2;
 use app\models\Schedule2;
@@ -28,21 +31,31 @@ use function count;
 use function sprintf;
 use function usort;
 
-class Splapi2Controller extends Controller
+final class Splapi2Controller extends Controller
 {
+    /**
+     * @var array<string, int>|null [ 'nawabari' => 1 ]
+     */
+    private ?array $ruleIds = null;
+
+    /**
+     * @var array<string, int>|null [ 'battera' => 1 ]
+     */
+    private ?array $mapIds = null;
+
     public function actionUpdate(): int
     {
         $json = $this->queryJson('https://splapi2.stat.ink/schedule');
-        $transaction = Yii::$app->db->beginTransaction();
-        foreach ($json as $modeKey => $json_) {
-            if (!$mode = ScheduleMode2::findOne(['key' => $modeKey])) {
-                $this->stderr("Unknown mode \"$modeKey\", skip...\n");
-                continue;
+        Yii::$app->db->transaction(function () use ($json): void {
+            foreach ((array)TypeHelper::instanceOf($json, stdClass::class) as $modeKey => $json_) {
+                if (!$mode = ScheduleMode2::findOne(['key' => $modeKey])) {
+                    $this->stderr("Unknown mode \"$modeKey\", skip...\n");
+                    continue;
+                }
+                $this->stderr('Process ' . $mode->name . "...\n");
+                $this->importSchedules($mode, TypeHelper::arrayOf($json_, stdClass::class));
             }
-            $this->stderr('Process ' . $mode->name . "...\n");
-            $this->importSchedules($mode, $json_);
-        }
-        $transaction->commit();
+        });
         return 0;
     }
 
@@ -51,7 +64,7 @@ class Splapi2Controller extends Controller
      */
     private function importSchedules(ScheduleMode2 $mode, array $list): void
     {
-        usort($list, fn ($a, $b) => $a->start->unixtime <=> $b->start->unixtime);
+        usort($list, static fn (stdClass $a, stdClass $b): int => self::startTime($a) <=> self::startTime($b));
         foreach ($list as $schedule) {
             $this->importSchedule($mode, $schedule);
         }
@@ -59,15 +72,9 @@ class Splapi2Controller extends Controller
 
     private function importSchedule(ScheduleMode2 $mode, stdClass $info): void
     {
-        static $rules; // [ 'nawabari' => 1 ]
-        if (!$rules) {
-            $rules = ArrayHelper::map(Rule2::find()->asArray()->all(), 'key', 'id');
-        }
-        static $maps; // [ 'battera' => 1 ]
-        if (!$maps) {
-            $maps = ArrayHelper::map(Map2::find()->asArray()->all(), 'key', 'id');
-        }
-        $period = BattleHelper::calcPeriod2($info->start->unixtime);
+        $rules = $this->ruleIds ??= ArrayHelper::map(Rule2::find()->all(), 'key', 'id');
+        $maps = $this->mapIds ??= ArrayHelper::map(Map2::find()->all(), 'key', 'id');
+        $period = BattleHelper::calcPeriod2(self::startTime($info));
         if (!$schedule = Schedule2::findOne(['period' => $period, 'mode_id' => $mode->id])) {
             $schedule = Yii::createObject([
                 'class' => Schedule2::class,
@@ -75,7 +82,8 @@ class Splapi2Controller extends Controller
                 'mode_id' => $mode->id,
             ]);
         }
-        $schedule->rule_id = $rules[$info->mode->key];
+        $ruleKey = TypeHelper::string(TypeHelper::instanceOf($info->mode, stdClass::class)->key);
+        $schedule->rule_id = $rules[$ruleKey] ?? throw new Exception("Unknown rule: {$ruleKey}");
         if ($schedule->isNewRecord || $schedule->dirtyAttributes) {
             if (!$schedule->save()) {
                 $this->stderr('Schedule insert/update error at line ' . __LINE__ . "\n");
@@ -84,27 +92,31 @@ class Splapi2Controller extends Controller
             echo 'Created or updated schedule ' . Json::encode($schedule) . "\n";
         }
 
+        $mapIds = array_map(
+            static function (stdClass $stage) use ($maps): int {
+                $key = TypeHelper::string($stage->key);
+                return $maps[$key] ?? throw new Exception("Unknown stage: {$key}");
+            },
+            TypeHelper::arrayOf($info->stages, stdClass::class),
+        );
+
         $exists = $schedule->getScheduleMaps()->count();
-        if ($exists == count($info->stages)) {
+        if ((int)$exists === count($mapIds)) {
             $matches = $schedule->getScheduleMaps()
-                ->andWhere(['in', 'map_id', array_map(
-                    fn (stdClass $stage): int => $maps[$stage->key],
-                    $info->stages,
-                ),
-                ])
+                ->andWhere(['in', 'map_id', $mapIds])
                 ->count();
-            if ($exists == $matches) {
+            if ((int)$exists === (int)$matches) {
                 $this->stderr('Nothing changed. ' . Json::encode($schedule) . "\n");
                 return;
             }
         }
         $this->stderr('Something changed (or new schedule) ' . Json::encode($schedule) . "\n");
         ScheduleMap2::deleteAll(['schedule_id' => $schedule->id]);
-        foreach ($info->stages as $st) {
+        foreach ($mapIds as $mapId) {
             $stage = Yii::createObject([
                 'class' => ScheduleMap2::class,
                 'schedule_id' => $schedule->id,
-                'map_id' => $maps[$st->key],
+                'map_id' => $mapId,
             ]);
             if (!$stage->save()) {
                 $this->stderr('Could not insert to schedule_map2. ' . Json::encode($stage) . "\n");
@@ -112,6 +124,11 @@ class Splapi2Controller extends Controller
             }
         }
         $this->stderr("  => updated\n");
+    }
+
+    private static function startTime(stdClass $info): int
+    {
+        return TypeHelper::int(TypeHelper::instanceOf($info->start, stdClass::class)->unixtime);
     }
 
     /**

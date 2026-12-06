@@ -9,29 +9,28 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use app\components\helpers\TypeHelper;
 
 /**
  * This is the model class for table "salmon_boss_appearance2".
  *
- * @property integer $salmon_id
- * @property integer $boss_id
- * @property integer $count
+ * @property int $salmon_id
+ * @property int $boss_id
+ * @property int $count
  *
  * @property Salmon2 $salmon
  * @property SalmonBoss2 $boss
  */
-class SalmonBossAppearance2 extends ActiveRecord
+final class SalmonBossAppearance2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_boss_appearance2';
     }
@@ -39,7 +38,8 @@ class SalmonBossAppearance2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['salmon_id', 'boss_id', 'count'], 'required'],
@@ -60,7 +60,8 @@ class SalmonBossAppearance2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'salmon_id' => 'Salmon ID',
@@ -69,18 +70,12 @@ class SalmonBossAppearance2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSalmon()
+    public function getSalmon(): ActiveQuery
     {
         return $this->hasOne(Salmon2::class, ['id' => 'salmon_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBoss()
+    public function getBoss(): ActiveQuery
     {
         return $this->hasOne(SalmonBoss2::class, ['id' => 'boss_id']);
     }

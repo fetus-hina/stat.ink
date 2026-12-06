@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Weapon3Migration;
 use app\models\Special3;
 use app\models\Subweapon3;
@@ -15,7 +17,7 @@ use yii\helpers\ArrayHelper;
 /**
  * @var View $this
  * @var string $className string the new migration class name without namespace
- * @var string $namespace string the new migration class namespace
+ * @var string|null $namespace string the new migration class namespace
  */
 
 $sub = implode(
@@ -56,7 +58,7 @@ $type = implode(
             "// type: {$type}",
             "// sub: {$sub}",
             "// special: {$special}",
-            "\$this->upWeapon3(",
+            '$this->upWeapon3(',
             "    key: 'key',",
             "    name: 'Name',",
             "    type: 'shooter',",
@@ -64,41 +66,41 @@ $type = implode(
             "    // special: 'nicedama',",
             "    // main: 'wakaba',",
             "    // canonical: 'wakaba',",
-            "    // salmon: false, // skip-salmon",
-            "    // aliases: [],",
-            "    // xGroup: null,",
+            '    // salmon: false, // skip-salmon',
+            '    // aliases: [],',
+            '    // xGroup: null,',
             "    // xGroup2: 'SMLC',",
             "    releaseAt: 'YYYY-MM-01T00:00:00+00:00',",
-            ");",
-            "",
-            "return true;",
+            ');',
+            '',
+            'return true;',
         ],
     ),
     'downCode' => implode(
         "\n",
         [
             "\$this->downWeapon3('key', salmon: false);",
-            "",
-            "return true;",
+            '',
+            'return true;',
         ],
     ),
     'extraCode' => implode(
         "\n",
         [
-            "/**",
-            " * @inheritdoc",
-            " */",
-            "#[Override]",
-            "protected function vacuumTables(): array",
-            "{",
-            "    return [",
+            '/**',
+            ' * @inheritdoc',
+            ' */',
+            '#[Override]',
+            'protected function vacuumTables(): array',
+            '{',
+            '    return [',
             "        '{{%mainweapon3}}',",
             "        '{{%weapon3}}',",
             "        '{{%weapon3_alias}}',",
             "        '{{%salmon_weapon3}}',",
             "        '{{%salmon_weapon3_alias}}',",
-            "    ];",
-            "}",
+            '    ];',
+            '}',
         ],
     ),
 ]) ?>

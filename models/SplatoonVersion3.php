@@ -9,29 +9,32 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "splatoon_version3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $tag
- * @property integer $group_id
+ * @property int $group_id
  * @property string $name
  * @property string $release_at
  *
  * @property Battle3[] $battle3s
  * @property SplatoonVersionGroup3 $group
  */
-class SplatoonVersion3 extends ActiveRecord
+final class SplatoonVersion3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splatoon_version3';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['tag', 'group_id', 'name', 'release_at'], 'required'],
@@ -44,7 +47,8 @@ class SplatoonVersion3 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

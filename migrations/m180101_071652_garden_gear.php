@@ -5,13 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m180101_071652_garden_gear extends Migration
+final class m180101_071652_garden_gear extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upGear2(
@@ -24,6 +27,7 @@ class m180101_071652_garden_gear extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downGear2(

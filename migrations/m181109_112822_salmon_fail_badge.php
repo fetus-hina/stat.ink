@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181109_112822_salmon_fail_badge extends Migration
+final class m181109_112822_salmon_fail_badge extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->addColumns('salmon_fail_reason2', [
@@ -20,7 +21,8 @@ class m181109_112822_salmon_fail_badge extends Migration
         return $this->db->transaction(fn (): bool => $this->safeUp());
     }
 
-    public function safeUp()
+    #[Override]
+    public function safeUp(): bool
     {
         $this->update(
             'salmon_fail_reason2',
@@ -35,6 +37,7 @@ class m181109_112822_salmon_fail_badge extends Migration
         return true;
     }
 
+    #[Override]
     public function down()
     {
         $status = $this->db->transaction(fn (): bool => $this->safeDown());
@@ -47,7 +50,8 @@ class m181109_112822_salmon_fail_badge extends Migration
         ]);
     }
 
-    public function safeDown()
+    #[Override]
+    public function safeDown(): bool
     {
         $this->update(
             'salmon_fail_reason2',
@@ -59,5 +63,6 @@ class m181109_112822_salmon_fail_badge extends Migration
             ['name' => 'Dead all players'],
             ['key' => 'wipe_out'],
         );
+        return true;
     }
 }

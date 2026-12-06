@@ -9,10 +9,12 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use RuntimeException;
 use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\web\Request as WebRequest;
 
 use function mb_convert_encoding;
 use function preg_last_error_msg;
@@ -22,20 +24,21 @@ use function trim;
 /**
  * This is the model class for table "http_user_agent".
  *
- * @property integer $id
+ * @property int $id
  * @property string $user_agent
  *
  * @property UserLoginHistory[] $userLoginHistories
  */
-class HttpUserAgent extends ActiveRecord
+final class HttpUserAgent extends ActiveRecord
 {
     public static function findOrCreate(?string $ua = null): ?self
     {
         if ($ua === null) {
-            $ua = (string)(Yii::$app->request->userAgent ?? '');
+            $request = Yii::$app->request;
+            $ua = $request instanceof WebRequest ? ($request->userAgent ?? '') : '';
         }
 
-        $ua = (string)@mb_convert_encoding($ua, 'UTF-8', 'UTF-8');
+        $ua = (string)mb_convert_encoding($ua, 'UTF-8', 'UTF-8');
         $ua = preg_replace('/[^\x20-\x7e]+/', ' ', $ua) ?? throw new RuntimeException(preg_last_error_msg());
         $ua = preg_replace('/\s+/', ' ', $ua);
         $ua = trim((string)$ua);
@@ -43,7 +46,7 @@ class HttpUserAgent extends ActiveRecord
             return null;
         }
 
-        return Yii::$app->db->transactionEx(function () use ($ua): ?self {
+        return Yii::$app->db->transactionEx(static function () use ($ua): ?self {
             if ($model = static::findOne(['user_agent' => $ua])) {
                 return $model;
             }
@@ -56,12 +59,14 @@ class HttpUserAgent extends ActiveRecord
         });
     }
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'http_user_agent';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['user_agent'], 'required'],
@@ -70,7 +75,8 @@ class HttpUserAgent extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

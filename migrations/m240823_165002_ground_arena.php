@@ -18,6 +18,7 @@ final class m240823_165002_ground_arena extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $id = (new Query())
@@ -45,6 +46,7 @@ final class m240823_165002_ground_arena extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%bigrun_map3}}', 'grand_arena');
@@ -58,6 +60,7 @@ final class m240823_165002_ground_arena extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

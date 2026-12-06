@@ -5,16 +5,20 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\GearMigration;
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use app\models\Ability2;
 use app\models\Brand2;
 use yii\helpers\ArrayHelper;
 
-class m180427_125916_v3_gears extends Migration
+final class m180427_125916_v3_gears extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         foreach ($this->upEach() as $item) {
@@ -22,6 +26,7 @@ class m180427_125916_v3_gears extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->upEach() as $item) {
@@ -29,20 +34,21 @@ class m180427_125916_v3_gears extends Migration
         }
     }
 
-    // generator
-    // [ str $key, str $name, str $type, str $brand, ?str $ability, ?int $splatnet ]
-    protected function upEach()
+    /**
+     * @return Generator<int, array{string, string, string, string, string, int}, mixed, void>
+     */
+    protected function upEach(): Generator
     {
         $brands = ArrayHelper::map(
             Brand2::find()->asArray()->all(),
-            'name',
-            'key',
+            static fn (array $row): string => TypeHelper::string($row['name']),
+            static fn (array $row): string => TypeHelper::string($row['key']),
         );
 
         $abilities = ArrayHelper::map(
             Ability2::find()->asArray()->all(),
-            'name',
-            'key',
+            static fn (array $row): string => TypeHelper::string($row['name']),
+            static fn (array $row): string => TypeHelper::string($row['key']),
         );
 
         $type = null;
@@ -56,7 +62,7 @@ class m180427_125916_v3_gears extends Migration
             }
 
             while (!feof($fh)) {
-                $line = trim(fgets($fh));
+                $line = trim((string)fgets($fh));
                 if ($line === '' || substr($line, 0, 1) === '#') {
                     continue;
                 }
@@ -86,7 +92,7 @@ class m180427_125916_v3_gears extends Migration
                 yield [
                     static::name2key($data[1]),
                     $data[1],
-                    $type,
+                    $type ?? throw new LogicException('No gear type before ' . $line),
                     $brands[$data[2]],
                     $abilities[$data[3]],
                     (int)$data[0],

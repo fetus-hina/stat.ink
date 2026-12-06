@@ -13,6 +13,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Yii;
 use app\components\helpers\GitHelper;
+use app\components\helpers\I18n as I18nHelper;
 use app\models\Language;
 use app\models\SalmonMainWeapon2;
 use app\models\SalmonWeapon3;
@@ -34,7 +35,6 @@ use function strcmp;
 use function uksort;
 use function vsprintf;
 
-use const ARRAY_FILTER_USE_BOTH;
 use const DIRECTORY_SEPARATOR;
 use const SORT_ASC;
 
@@ -71,7 +71,7 @@ trait WeaponShortNameTrait
                 fn (Language $locale): bool => $this->checkLocaleDirectory($locale),
                 $locales,
             ),
-            fn (bool $old, bool $new): bool => $old && $new,
+            static fn (bool $old, bool $new): bool => $old && $new,
             true,
         );
     }
@@ -136,7 +136,7 @@ trait WeaponShortNameTrait
                 fn (Language $locale): bool => $this->createLocale($locale),
                 $locales,
             ),
-            fn (bool $old, bool $new): bool => $old && $new,
+            static fn (bool $old, bool $new): bool => $old && $new,
             true,
         );
     }
@@ -152,45 +152,44 @@ trait WeaponShortNameTrait
 
         $data = [];
         if (file_exists($path)) {
-            $data = require $path;
+            $data = I18nHelper::loadTranslateTable($path);
         }
 
         // remove empty data
         $data = array_filter(
             $data,
-            fn (string $value, string $key): bool => $value !== '',
-            ARRAY_FILTER_USE_BOTH,
+            static fn (string $value): bool => $value !== '',
         );
 
         $i18n = Yii::$app->i18n;
 
         // Splatoon 1
-        foreach (Weapon::find()->asArray()->all() as $weapon) {
-            $name = $i18n->translate('app-weapon', $weapon['name'], [], $locale->lang);
+        foreach (Weapon::find()->all() as $weapon) {
+            $name = $i18n->translate('app-weapon', $weapon->name, [], $locale->lang);
             if (!isset($data[$name])) {
                 $data[$name] = '';
             }
         }
 
         // Splatoon 2
-        foreach (Weapon2::find()->asArray()->all() as $weapon) {
-            $name = $i18n->translate('app-weapon2', $weapon['name'], [], $locale->lang);
+        foreach (Weapon2::find()->all() as $weapon) {
+            $name = $i18n->translate('app-weapon2', $weapon->name, [], $locale->lang);
             if (!isset($data[$name])) {
                 $data[$name] = '';
             }
         }
 
         // Splatoon 3
-        foreach (Weapon3::find()->asArray()->all() as $weapon) {
-            $name = $i18n->translate('app-weapon3', $weapon['name'], [], $locale->lang);
+        foreach (Weapon3::find()->all() as $weapon) {
+            $name = $i18n->translate('app-weapon3', $weapon->name, [], $locale->lang);
             if (!isset($data[$name])) {
                 $data[$name] = '';
             }
         }
 
         // Splatoon 2 Salmon Run
-        foreach (SalmonMainWeapon2::find()->asArray()->all() as $weapon) {
-            $name = $i18n->translate('app-weapon2', $weapon['name'], [], $locale->lang);
+        foreach (SalmonMainWeapon2::find()->all() as $weapon) {
+            $name = $i18n->translate('app-weapon2', $weapon->name, [], $locale->lang);
             if (!isset($data[$name])) {
                 $data[$name] = '';
             }
@@ -204,9 +203,12 @@ trait WeaponShortNameTrait
             }
         }
 
-        uksort($data, fn (string $a, string $b): int => strcasecmp($a, $b) ?: strcmp($a, $b));
+        uksort(
+            $data,
+            static fn (int|string $a, int|string $b): int => strcasecmp((string)$a, (string)$b) ?: strcmp((string)$a, (string)$b),
+        );
 
-        $esc = fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
+        $esc = static fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
 
         $now = new DateTimeImmutable('now', new DateTimeZone(Yii::$app->timeZone));
         $commitAt = GitHelper::getEarliestCommitTimestamp($path)->setTimezone($now->getTimezone());
@@ -228,7 +230,7 @@ trait WeaponShortNameTrait
         $file[] = 'return [';
         foreach ($data as $k => $v) {
             $file[] = vsprintf("    '%s' => '%s',", [
-                $esc($k),
+                $esc((string)$k),
                 $esc($v),
             ]);
         }

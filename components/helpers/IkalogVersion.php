@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\helpers;
 
 use app\models\Agent;
@@ -15,10 +17,10 @@ use function in_array;
 use function preg_match;
 use function strtotime;
 
-class IkalogVersion
+final class IkalogVersion
 {
-    public const V2_7_0_MINIMUM_REVISION = '16bb777';
-    public const V2_8_0_MINIMUM_REVISION = '579408a';
+    public const string V2_7_0_MINIMUM_REVISION = '16bb777';
+    public const string V2_8_0_MINIMUM_REVISION = '579408a';
 
     public static function isOutdated(Battle $battle): bool
     {
@@ -47,16 +49,12 @@ class IkalogVersion
             return false;
         }
 
-        $minimumRevision = ARIkalogVersion::findOneByRevision((function ($tag) {
-            switch ($tag) {
-                case '2.7.0':
-                    return static::V2_7_0_MINIMUM_REVISION;
-                case '2.8.0':
-                    return static::V2_8_0_MINIMUM_REVISION;
-                default:
-                    return null;
-            }
-        })($gameVersion->tag));
+        // The tag is 2.7.0 or 2.8.0, as checked above
+        $minimumRevision = ARIkalogVersion::findOneByRevision(
+            $gameVersion->tag === '2.7.0'
+                ? self::V2_7_0_MINIMUM_REVISION
+                : self::V2_8_0_MINIMUM_REVISION,
+        );
         if (!$minimumRevision) {
             return false;
         }

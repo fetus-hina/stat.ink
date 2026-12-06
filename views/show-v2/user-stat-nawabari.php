@@ -5,7 +5,10 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\assets\UserStat2NawabariAsset;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo2;
@@ -13,7 +16,6 @@ use app\models\Battle2;
 use app\models\Map2;
 use app\models\Rule2;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
@@ -34,7 +36,7 @@ $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:description', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 $this->registerMetaTag(['name' => 'twitter:image', 'content' => $user->iconUrl]);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => '@' . $user->twitter]);
 }
 
@@ -51,18 +53,15 @@ UserStat2NawabariAsset::register($this);
         <li role="presentation" class="active">
           <a><?= Html::encode(Yii::t('app-rule2', 'Turf War')) ?></a>
         </li>
-<?php $_rules = ArrayHelper::map(
-  Rule2::find()->where(['not', ['key' => 'nawabari']])->asArray()->all(),
-  'key',
-  function (array $row): string {
-    return Yii::t('app-rule2', $row['name']);
-  }
-) ?>
+<?php $_rules = [] ?>
+<?php foreach (Rule2::find()->where(['not', ['key' => 'nawabari']])->all() as $_rule) { ?>
+<?php $_rules[$_rule->key] = Yii::t('app-rule2', $_rule->name) ?>
+<?php } ?>
 <?php asort($_rules) ?>
 <?php foreach ($_rules as $_k => $_n) { ?>
         <li role="presentation"><?= Html::a(
           Html::encode($_n),
-          ['show-v2/user-stat-gachi', 'screen_name' => $user->screen_name, 'rule' => $_k]
+          ['show-v2/user-stat-gachi', 'screen_name' => $user->screen_name, 'rule' => $_k],
         ) ?></li>
 <?php } ?>
       </ul>
@@ -101,7 +100,7 @@ UserStat2NawabariAsset::register($this);
       <div class="stage-inked">
         <div class="graph stat-inked"></div>
       </div>
-<?php foreach (Map2::getSortedMap() as $key => $name): ?>
+<?php foreach (Map2::getSortedMap() as $key => $name) : ?>
       <?= Html::beginTag('div', ['class' => 'stage-inked', 'id' => 'inked-' . $key]) . "\n" ?>
         <h3>
           <?= Html::tag('a', Html::tag('span', '', ['class' => 'fas fa-link']), [
@@ -164,24 +163,22 @@ foreach ($_query->batch(200) as $_i => $_rows) {
   }
   echo trim(
     Json::encode(array_map(
-      function ($battle) {
-        return [
-          'win' => $battle->is_win,
-          'ink' => $battle->inked,
-          'k' => $battle->kill,
-          'd' => $battle->death,
-          'as' => ($battle->kill !== null && $battle->kill_or_assist !== null)
-            ? ($battle->kill_or_assist - $battle->kill)
-            : null,
-          'sp' => $battle->special,
-          'sta' => $battle->map->key ?? null,
-          'wea' => $battle->weapon->key ?? null,
-          'ver' => $battle->version->tag ?? null,
-        ];
-      },
-      $_rows
+      static fn ($battle): array => [
+        'win' => $battle->is_win,
+        'ink' => $battle->inked,
+        'k' => $battle->kill,
+        'd' => $battle->death,
+        'as' => ($battle->kill !== null && $battle->kill_or_assist !== null)
+          ? $battle->kill_or_assist - $battle->kill
+          : null,
+        'sp' => $battle->special,
+        'sta' => $battle->map->key ?? null,
+        'wea' => $battle->weapon->key ?? null,
+        'ver' => $battle->version->tag ?? null,
+      ],
+      $_rows,
     )),
-    '[]'
+    '[]',
   );
 }
 echo "]\n";

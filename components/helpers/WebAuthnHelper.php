@@ -27,7 +27,7 @@ use function substr;
 
 final class WebAuthnHelper
 {
-    private const ALLOWED_TRANSPORTS = ['usb', 'nfc', 'ble', 'internal', 'hybrid', 'smart-card'];
+    private const array ALLOWED_TRANSPORTS = ['usb', 'nfc', 'ble', 'internal', 'hybrid', 'smart-card'];
 
     public static function create(): WebAuthn
     {
@@ -41,7 +41,7 @@ final class WebAuthnHelper
 
     public static function getRpId(): string
     {
-        return Yii::$app->request->hostName ?? 'stat.ink';
+        return TypeHelper::stringOrNull(Yii::$app->request->hostName) ?? 'stat.ink';
     }
 
     public static function generateUserHandleBase64(): string
@@ -95,7 +95,7 @@ final class WebAuthnHelper
 
         return array_values(array_filter(
             $transports,
-            fn ($v): bool => is_string($v) && in_array($v, self::ALLOWED_TRANSPORTS, true),
+            static fn ($v): bool => is_string($v) && in_array($v, self::ALLOWED_TRANSPORTS, true),
         ));
     }
 }

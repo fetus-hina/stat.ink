@@ -23,6 +23,16 @@ use function vsprintf;
 trait AggregateFunctionsTrait
 {
     /**
+     * @var string[]|null
+     */
+    private static ?array $statsCondBankara = null;
+
+    /**
+     * @var string[]|null
+     */
+    private static ?array $statsCondSplatfestChallenge = null;
+
+    /**
      * @param string[] $additionalConds
      */
     protected static function statsSum(string $valueExpr, array $additionalConds = []): string
@@ -46,7 +56,7 @@ trait AggregateFunctionsTrait
         string $valueExpr,
         array $additionalConds = [],
     ): string {
-        $positive = fn (string $column): string => vsprintf(
+        $positive = static fn (string $column): string => vsprintf(
             '(%1$s IS NOT NULL) AND (%1$s >= 0)',
             [
                 $column,
@@ -75,7 +85,7 @@ trait AggregateFunctionsTrait
             implode(
                 ' AND ',
                 array_map(
-                    fn (string $cond): string => sprintf('(%s)', $cond),
+                    static fn (string $cond): string => sprintf('(%s)', $cond),
                     $conds,
                 ),
             ),
@@ -99,11 +109,7 @@ trait AggregateFunctionsTrait
      */
     protected static function statsCondBankara(): array
     {
-        static $cache = null;
-        if (!$cache) {
-            $cache = self::statsCondLobby('bankara_%', true);
-        }
-        return $cache;
+        return self::$statsCondBankara ??= self::statsCondLobby('bankara_%', true);
     }
 
     /**
@@ -111,11 +117,7 @@ trait AggregateFunctionsTrait
      */
     protected static function statsCondSplatfestChallenge(): array
     {
-        static $cache = null;
-        if (!$cache) {
-            $cache = self::statsCondLobby('splatfest_challenge', false);
-        }
-        return $cache;
+        return self::$statsCondSplatfestChallenge ??= self::statsCondLobby('splatfest_challenge', false);
     }
 
     /**
@@ -140,7 +142,7 @@ trait AggregateFunctionsTrait
                 implode(
                     ', ',
                     array_map(
-                        fn (Lobby3 $model): string => (string)$model->id,
+                        static fn (Lobby3 $model): string => (string)$model->id,
                         $list,
                     ),
                 ),
@@ -152,31 +154,12 @@ trait AggregateFunctionsTrait
     {
         $date = new DateTimeImmutable('now', new DateTimeZone('Etc/UTC'))
             ->setTimestamp($period * 7200);
-        switch ((int)$date->format('n')) {
-            case 1:
-            case 2:
-                return sprintf('%04d-%02d-%02d', (int)$date->format('Y') - 1, 12, 1);
-
-            case 3:
-            case 4:
-            case 5:
-                return sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 3, 1);
-
-            case 6:
-            case 7:
-            case 8:
-                return sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 6, 1);
-
-            case 9:
-            case 10:
-            case 11:
-                return sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 9, 1);
-
-            case 12:
-                return sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 12, 1);
-
-            default:
-                throw new LogicException();
-        }
+        return match ((int)$date->format('n')) {
+            1, 2 => sprintf('%04d-%02d-%02d', (int)$date->format('Y') - 1, 12, 1),
+            3, 4, 5 => sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 3, 1),
+            6, 7, 8 => sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 6, 1),
+            9, 10, 11 => sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 9, 1),
+            12 => sprintf('%04d-%02d-%02d', (int)$date->format('Y'), 12, 1),
+        };
     }
 }

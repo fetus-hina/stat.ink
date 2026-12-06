@@ -9,24 +9,27 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "agent_attribute".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
- * @property boolean $is_automated
+ * @property bool $is_automated
  * @property string|null $link_url
  */
-class AgentAttribute extends ActiveRecord
+final class AgentAttribute extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'agent_attribute';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['name', 'is_automated'], 'required'],
@@ -37,7 +40,8 @@ class AgentAttribute extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

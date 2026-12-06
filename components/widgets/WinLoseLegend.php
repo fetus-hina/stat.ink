@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use yii\base\Widget;
 use yii\helpers\Html;
@@ -15,12 +18,13 @@ use function hash;
 use function implode;
 use function sprintf;
 
-class WinLoseLegend extends Widget
+final class WinLoseLegend extends Widget
 {
-    public function run()
+    #[Override]
+    public function run(): string
     {
         $base = sprintf('legend-%s', hash('crc32b', self::class . '&' . $this->id));
-        $mkLegend = function ($text, $color) use ($base) {
+        $mkLegend = static function (string $text, string $color) use ($base): string {
             $span = Html::tag('span', '', ['class' => "{$base}-bg", 'data' => ['color' => $color]]);
             return Html::tag(
                 'div',

@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -21,21 +24,19 @@ use const SORT_ASC;
 /**
  * This is the model class for table "ability".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *
  * @property Brand[] $strengthBrands
  * @property Brand[] $weaknessBrands
  */
-class Ability extends ActiveRecord
+final class Ability extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'ability';
     }
@@ -43,7 +44,8 @@ class Ability extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -55,7 +57,8 @@ class Ability extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -64,18 +67,12 @@ class Ability extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getStrengthBrands()
+    public function getStrengthBrands(): ActiveQuery
     {
         return $this->hasMany(Brand::class, ['strength_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeaknessBrands()
+    public function getWeaknessBrands(): ActiveQuery
     {
         return $this->hasMany(Brand::class, ['weakness_id' => 'id']);
     }
@@ -136,7 +133,7 @@ class Ability extends ActiveRecord
             ->orderBy(['key' => SORT_ASC])
             ->all();
         return array_values(array_map(
-            fn ($model) => $model->toJsonArray(),
+            static fn ($model): array => $model->toJsonArray(),
             $models,
         ));
     }

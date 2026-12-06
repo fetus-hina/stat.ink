@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\helpers\Html;
 
 ?>
@@ -19,5 +21,5 @@ use yii\helpers\Html;
       'label-battle' => Yii::t('app-salmon2', 'Jobs'),
       'label-user' => Yii::t('app', 'Users'),
     ],
-  ]
+  ],
 ) . "\n" ?>

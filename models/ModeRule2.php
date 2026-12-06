@@ -5,26 +5,27 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "mode_rule2".
  *
- * @property integer $mode_id
- * @property integer $rule_id
+ * @property int $mode_id
+ * @property int $rule_id
  *
  * @property Mode2 $mode
  * @property Rule2 $rule
  */
-class ModeRule2 extends ActiveRecord
+final class ModeRule2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'mode_rule2';
     }
@@ -32,7 +33,8 @@ class ModeRule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['mode_id', 'rule_id'], 'required'],
@@ -49,7 +51,8 @@ class ModeRule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'mode_id' => 'Mode ID',
@@ -57,18 +60,12 @@ class ModeRule2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMode()
+    public function getMode(): ActiveQuery
     {
         return $this->hasOne(Mode2::class, ['id' => 'mode_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);
     }

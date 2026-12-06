@@ -5,31 +5,32 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "support_level".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  *
  * @property Language[] $languages
  */
-class SupportLevel extends ActiveRecord
+final class SupportLevel extends ActiveRecord
 {
-    public const FULL = 1;
-    public const ALMOST = 2;
-    public const PARTIAL = 3;
-    public const FEW = 4;
-    public const MACHINE = 5;
+    public const int FULL = 1;
+    public const int ALMOST = 2;
+    public const int PARTIAL = 3;
+    public const int FEW = 4;
+    public const int MACHINE = 5;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'support_level';
     }
@@ -37,7 +38,8 @@ class SupportLevel extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['id', 'name'], 'required'],
@@ -51,7 +53,8 @@ class SupportLevel extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -59,10 +62,7 @@ class SupportLevel extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLanguages()
+    public function getLanguages(): ActiveQuery
     {
         return $this->hasMany(Language::class, ['support_level_id' => 'id']);
     }

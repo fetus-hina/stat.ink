@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160426_085705_slack extends Migration
+final class m160426_085705_slack extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('slack', [
@@ -27,6 +30,7 @@ class m160426_085705_slack extends Migration
         $this->addForeignKey('fk_slack_2', 'slack', 'language_id', 'language', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('slack');

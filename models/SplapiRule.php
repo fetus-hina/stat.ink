@@ -5,26 +5,27 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "splapi_rule".
  *
- * @property integer $id
- * @property integer $rule_id
+ * @property int $id
+ * @property int $rule_id
  * @property string $name
  *
  * @property Rule $rule
  */
-class SplapiRule extends ActiveRecord
+final class SplapiRule extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splapi_rule';
     }
@@ -32,7 +33,8 @@ class SplapiRule extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['rule_id', 'name'], 'required'],
@@ -45,7 +47,8 @@ class SplapiRule extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -54,10 +57,7 @@ class SplapiRule extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }

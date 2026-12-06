@@ -9,17 +9,18 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "rank3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
- * @property integer $group_id
+ * @property int $group_id
  * @property string $name
- * @property integer $rank
+ * @property int $rank
  *
  * @property Battle3[] $battle3s
  * @property Battle3[] $battle3s0
@@ -27,14 +28,16 @@ use yii\db\ActiveRecord;
  * @property UserStat3[] $userStat3s
  * @property UserStat3[] $userStat3s0
  */
-class Rank3 extends ActiveRecord
+final class Rank3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'rank3';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'group_id', 'name', 'rank'], 'required'],
@@ -48,7 +51,8 @@ class Rank3 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

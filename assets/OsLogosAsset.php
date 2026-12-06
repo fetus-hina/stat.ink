@@ -5,11 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
-class OsLogosAsset extends AssetBundle
+final class OsLogosAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/os-logos/logos';
 }

@@ -19,7 +19,7 @@ trait SplashtagTrait
 {
     use TypeHelperTrait;
 
-    protected static function splashtagTitle(?string $title): ?int
+    protected static function splashtagTitle(mixed $title): ?int
     {
         $title = self::strVal($title);
         if ($title === null) {

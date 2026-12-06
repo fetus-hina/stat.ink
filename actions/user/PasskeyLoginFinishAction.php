@@ -13,9 +13,9 @@ use Override;
 use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyResponse;
+use app\enums\PasskeyPurpose;
 use app\models\LoginMethod;
 use app\models\PasskeyAssertionForm;
-use app\models\PasskeyChallenge;
 use app\models\User;
 use app\models\UserAuthKey;
 use app\models\UserLoginHistory;
@@ -45,7 +45,7 @@ final class PasskeyLoginFinishAction extends BaseAction
         $resp->format = 'json';
 
         // The challenge is single-use; take it before anything can fail
-        $challenge = PasskeyChallengeStore::take(PasskeyChallenge::PURPOSE_LOGIN, null);
+        $challenge = PasskeyChallengeStore::take(PasskeyPurpose::Login, null);
         if (!$challenge) {
             return PasskeyResponse::failure('no_challenge');
         }
@@ -86,7 +86,7 @@ final class PasskeyLoginFinishAction extends BaseAction
         $appUser = Yii::$app->user;
         $appUser->on(
             \yii\web\User::EVENT_AFTER_LOGIN,
-            function () use ($user): void {
+            static function () use ($user): void {
                 UserLoginHistory::login($user, LoginMethod::METHOD_PASSKEY);
                 User::onLogin($user, LoginMethod::METHOD_PASSKEY);
             },

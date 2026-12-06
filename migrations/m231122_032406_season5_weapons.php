@@ -17,6 +17,7 @@ final class m231122_032406_season5_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -51,6 +52,7 @@ final class m231122_032406_season5_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('bottlegeyser_foil', salmon: false);
@@ -62,6 +64,7 @@ final class m231122_032406_season5_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

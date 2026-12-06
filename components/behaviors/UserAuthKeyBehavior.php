@@ -33,7 +33,7 @@ use const PASSWORD_BCRYPT;
  */
 final class UserAuthKeyBehavior extends Behavior
 {
-    public const RAW_KEY_BITS = 256;
+    public const int RAW_KEY_BITS = 256;
 
     public static function raw2hint(string $input): string
     {

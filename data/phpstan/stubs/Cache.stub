@@ -1,0 +1,25 @@
+<?php
+
+namespace yii\caching;
+
+// Types the return value of getOrSet() as that of the callable, assuming the cached value has
+// that type too. A value cached by an older deployment may have another shape, so change the
+// cache key when changing the shape of the value.
+//
+// See Connection.stub for why the class has neither a PHPDoc nor a parent. $dependency is typed as
+// object|null, not Dependency|null, for the same reason: the stub validation cannot see
+// yii\caching\Dependency. PHPStan does not report other objects passed as $dependency.
+abstract class Cache
+{
+    /**
+     * @template T
+     * @param mixed $key
+     * @param callable(static): T $callable
+     * @param int|null $duration
+     * @param object|null $dependency
+     * @return T
+     */
+    public function getOrSet($key, $callable, $duration = null, $dependency = null)
+    {
+    }
+}

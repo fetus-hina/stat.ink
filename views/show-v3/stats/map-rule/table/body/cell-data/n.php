@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\widgets\Icon;
+use app\enums\BattleResultFilter3;
 use app\models\Map3;
 use app\models\Rule3;
 use app\models\User;
@@ -32,9 +33,9 @@ echo Html::tag(
         'f' => [
           'rule' => $rule->key,
           'map' => $map?->key,
-          'result' => '~win_lose',
+          'result' => BattleResultFilter3::WinOrLose->value,
         ],
-      ]
+      ],
     ),
     Html::encode(Yii::$app->formatter->asInteger($n)),
   ]),

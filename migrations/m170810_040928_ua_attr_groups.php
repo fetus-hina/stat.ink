@@ -5,11 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
-use app\components\db\Migration;
-use yii\db\Query;
+declare(strict_types=1);
 
-class m170810_040928_ua_attr_groups extends Migration
+use app\components\db\Migration;
+
+final class m170810_040928_ua_attr_groups extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('agent_group', ['name' => 'SquidTracks']);
@@ -24,10 +26,11 @@ class m170810_040928_ua_attr_groups extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('agent_group_map', [
-            'name' => [
+            'agent_name' => [
                 'IkaRec2',
                 'SquidTracks',
                 'SplatTrack',
@@ -38,14 +41,6 @@ class m170810_040928_ua_attr_groups extends Migration
 
     private function getGroupId(string $name): int
     {
-        $ret = (new Query())
-            ->select('id')
-            ->from('agent_group')
-            ->where(['name' => $name])
-            ->scalar();
-        if (!$ret) {
-            throw new Exception('Invalid UA group name: ' . $name);
-        }
-        return (int)$ret;
+        return $this->key2id('agent_group', $name, 'name');
     }
 }

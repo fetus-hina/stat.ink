@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -16,14 +19,14 @@ use function sprintf;
 /**
  * This is the model class for table "ikalog_version".
  *
- * @property integer $id
+ * @property int $id
  * @property string $revision
  * @property string|null $summary
  * @property string $at
  *
  * @property WinikalogVersion[] $winikalogVersions
  */
-class IkalogVersion extends ActiveRecord
+final class IkalogVersion extends ActiveRecord
 {
     public static function findOneByRevision(string $rev): ?static
     {
@@ -33,10 +36,8 @@ class IkalogVersion extends ActiveRecord
             ->one();
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'ikalog_version';
     }
@@ -44,7 +45,8 @@ class IkalogVersion extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['revision', 'at'], 'required'],
@@ -58,7 +60,8 @@ class IkalogVersion extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -68,10 +71,7 @@ class IkalogVersion extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWinikalogVersions()
+    public function getWinikalogVersions(): ActiveQuery
     {
         return $this->hasMany(WinikalogVersion::class, ['revision_id' => 'id']);
     }

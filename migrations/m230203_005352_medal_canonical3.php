@@ -15,6 +15,7 @@ final class m230203_005352_medal_canonical3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%medal_canonical3}}', [
@@ -26,7 +27,7 @@ final class m230203_005352_medal_canonical3 extends Migration
 
         $data = ArrayHelper::getColumn(
             $this->getData(),
-            fn (string $text): array => [
+            static fn (string $text): array => [
                 self::medalKey($text),
                 self::isGold($text),
                 $text,
@@ -40,6 +41,7 @@ final class m230203_005352_medal_canonical3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%medal_canonical3}}');
@@ -50,6 +52,7 @@ final class m230203_005352_medal_canonical3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [
@@ -116,7 +119,7 @@ final class m230203_005352_medal_canonical3 extends Migration
                 'First Splat!',
                 'Record-Score Setter',
             ],
-            fn (string $a, string $b): int => strnatcmp(self::medalKey($a), self::medalKey($b)),
+            static fn (string $a, string $b): int => strnatcmp(self::medalKey($a), self::medalKey($b)),
         );
     }
 
@@ -151,7 +154,8 @@ final class m230203_005352_medal_canonical3 extends Migration
                     '/[^a-z0-9]+/',
                     '_',
                     strtolower(
-                        preg_replace('/^#(\d)\s+(.+)$/', '$2 No.$1', $name),
+                        preg_replace('/^#(\d)\s+(.+)$/', '$2 No.$1', $name)
+                            ?? throw new RuntimeException(preg_last_error_msg()),
                     ),
                 ),
                 '_',

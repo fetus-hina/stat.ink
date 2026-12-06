@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\Version;
 use yii\db\ActiveQuery;
@@ -21,7 +24,7 @@ use function trim;
 /**
  * This is the model class for table "agent".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  * @property string $version
  *
@@ -33,12 +36,10 @@ use function trim;
  * @property-read bool $isIkaLog
  * @property-read string|null $versionUrl
  */
-class Agent extends ActiveRecord
+final class Agent extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'agent';
     }
@@ -46,7 +47,8 @@ class Agent extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['name', 'version'], 'required'],
@@ -62,7 +64,8 @@ class Agent extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -71,10 +74,7 @@ class Agent extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['agent_id' => 'id']);
     }

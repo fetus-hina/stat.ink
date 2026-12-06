@@ -9,72 +9,58 @@ declare(strict_types=1);
 
 namespace app\models\api\v2;
 
+use Override;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\SalmonStats2;
 use app\models\openapi\Util;
 use yii\base\Model;
 use yii\helpers\Html;
 
+use function array_diff;
 use function array_keys;
 use function array_map;
 use function array_sum;
 use function implode;
+use function is_numeric;
 use function strtotime;
-use function time;
 
 use const SORT_DESC;
 
-class PostSalmonStatsForm extends Model
+final class PostSalmonStatsForm extends Model
 {
     use Util;
 
-    public const SPLATOON2_4_1_RELEASED_AT = 1538528400;
+    public const int SPLATOON2_4_1_RELEASED_AT = 1538528400;
 
-    /**
-     * @var mixed
-     */
-    public $work_count;
-    /**
-     * @var mixed
-     */
-    public $total_golden_eggs;
-    /**
-     * @var mixed
-     */
-    public $total_eggs;
-    /**
-     * @var mixed
-     */
-    public $total_rescued;
-    /**
-     * @var mixed
-     */
-    public $total_point;
-    /**
-     * @var mixed
-     */
-    public $as_of;
+    public mixed $work_count = null;
+    public mixed $total_golden_eggs = null;
+    public mixed $total_eggs = null;
+    public mixed $total_rescued = null;
+    public mixed $total_point = null;
+    public mixed $as_of = null;
 
-    /**
-     * @var int|null
-     */
-    public $created_id;
+    public ?int $created_id = null;
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             [
                 'class' => TrimAttributesBehavior::class,
-                'targets' => array_keys($this->attributes),
+                // created_id is an output, an int that trimming would turn into a string
+                'targets' => array_diff(array_keys($this->attributes), ['created_id']),
             ],
         ];
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
-            [['as_of'], 'default', 'value' => fn (self $model, string $attribute): int => $_SERVER['REQUEST_TIME'] ?? time()],
+            [['as_of'], 'default', 'value' => static fn (self $model, string $attribute): int => DateTimeHelper::requestTime()],
             [['work_count', 'total_golden_eggs', 'total_eggs'], 'integer', 'min' => 0],
             [['total_rescued', 'total_point'], 'integer', 'min' => 0],
             [['as_of'], 'integer', 'min' => static::SPLATOON2_4_1_RELEASED_AT],
@@ -108,7 +94,7 @@ class PostSalmonStatsForm extends Model
             'total_point',
         ];
         $mismatchCount = (int)array_sum(array_map(
-            fn (string $param): int => $model->$param != $this->$param ? 1 : 0,
+            fn (string $param): int => self::isSameValue(TypeHelper::intOrNull($model->$param), $this->$param) ? 0 : 1,
             $params,
         ));
         if ($mismatchCount > 0) {
@@ -116,6 +102,22 @@ class PostSalmonStatsForm extends Model
         }
 
         return $model;
+    }
+
+    /**
+     * Returns whether a posted value equals the saved one, as the loose comparison of this API told
+     *
+     * The posted value passed the trimming, which turns '' into null, and the integer validator, so it
+     * is null or an integer string. An integer string equals the same int ("05" equals 5), a posted
+     * null equals a saved 0 or null, and a saved null equals no posted string, not even "0".
+     */
+    private static function isSameValue(?int $saved, mixed $posted): bool
+    {
+        if ($posted === null) {
+            return $saved === null || $saved === 0;
+        }
+
+        return $saved !== null && is_numeric($posted) && (int)$posted === $saved;
     }
 
     public function save(): bool

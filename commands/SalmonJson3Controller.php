@@ -12,6 +12,7 @@ namespace app\commands;
 use Override;
 use Yii;
 use app\components\helpers\SalmonExportJson3Helper;
+use app\components\helpers\TypeHelper;
 use app\components\jobs\SalmonExportJson3Job;
 use app\models\User;
 use yii\console\Controller;
@@ -26,11 +27,9 @@ use const STDERR;
 
 final class SalmonJson3Controller extends Controller
 {
+    #[Override]
     public $defaultAction = 'auto-update';
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function init(): void
     {
@@ -49,7 +48,7 @@ final class SalmonJson3Controller extends Controller
 
         foreach ($select->each(200) as $row) {
             $user = User::find()
-            ->andWhere(['id' => $row['user_id']])
+            ->andWhere(['id' => TypeHelper::int(TypeHelper::array($row)['user_id'] ?? null)])
             ->limit(1)
             ->one();
             if ($user) {

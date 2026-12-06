@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\info;
 
 use Yii;
@@ -39,13 +41,13 @@ final class Gear2Action extends Action
             ])
             ->andWhere(['type_id' => $type->id])
             ->all();
-        usort($gears, fn (Gear2 $a, Gear2 $b): int => strnatcasecmp(
+        usort($gears, static fn (Gear2 $a, Gear2 $b): int => strnatcasecmp(
             $a->getTranslatedName(),
             $b->getTranslatedName(),
         ));
         $langs = Language::find()->standard()->all();
         $sysLang = Yii::$app->language;
-        usort($langs, function (Language $a, Language $b) use ($sysLang): int {
+        usort($langs, static function (Language $a, Language $b) use ($sysLang): int {
             if ($a->lang === $b->lang) {
                 return 0;
             } elseif ($a->lang === $sysLang) {

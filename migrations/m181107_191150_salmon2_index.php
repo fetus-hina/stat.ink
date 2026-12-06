@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181107_191150_salmon2_index extends Migration
+final class m181107_191150_salmon2_index extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createIndex(
@@ -28,6 +29,7 @@ class m181107_191150_salmon2_index extends Migration
         $this->execute('VACUUM ANALYZE {{salmon2}}');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropIndex('ix_salmon2_splatnet_number', 'salmon2');

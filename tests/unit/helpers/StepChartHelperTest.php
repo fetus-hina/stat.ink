@@ -19,6 +19,9 @@ final class StepChartHelperTest extends Unit
         $this->assertSame($expected, StepChartHelper::pointRadiiOnChange($values, 3));
     }
 
+    /**
+     * @return array<string, array{list<int>, list<float|null>}>
+     */
     public function providePointRadiiOnChange(): array
     {
         return [

@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -15,15 +18,16 @@ use const SORT_ASC;
 /**
  * This is the model class for table "timezone_group".
  *
- * @property integer $id
- * @property integer $order
+ * @property int $id
+ * @property int $order
  * @property string $name
  *
  * @property Timezone[] $timezones
  */
-class TimezoneGroup extends ActiveRecord
+final class TimezoneGroup extends ActiveRecord
 {
-    public static function find()
+    #[Override]
+    public static function find(): ActiveQuery
     {
         return parent::find()
             ->with('timezones')
@@ -32,10 +36,8 @@ class TimezoneGroup extends ActiveRecord
             ]);
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'timezone_group';
     }
@@ -43,7 +45,8 @@ class TimezoneGroup extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['order', 'name'], 'required'],
@@ -57,7 +60,8 @@ class TimezoneGroup extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -66,10 +70,7 @@ class TimezoneGroup extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTimezones()
+    public function getTimezones(): ActiveQuery
     {
         return $this->hasMany(Timezone::class, ['group_id' => 'id']);
     }

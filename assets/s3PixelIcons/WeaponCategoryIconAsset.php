@@ -9,16 +9,20 @@ declare(strict_types=1);
 
 namespace app\assets\s3PixelIcons;
 
+use Override;
+
 final class WeaponCategoryIconAsset extends AssetBundle
 {
     /**
      * @var string
      */
+    #[Override]
     public $sourcePath = '@s3-pixel-icons/Generic Weapon Icons';
 
     /**
      * @var array<string, string|string[]>
      */
+    #[Override]
     public array $fileNameMap = [
         'Blasters.png' => 'blaster.png',
         'Brellas.png' => 'brella.png',

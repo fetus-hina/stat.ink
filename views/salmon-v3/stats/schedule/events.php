@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\actions\salmon\v3\stats\schedule\EventTrait;
 use app\components\widgets\Icon;
 use app\models\Map3;
 use app\models\SalmonEvent3;
@@ -31,8 +30,6 @@ if (!$eventStats) {
   return;
 }
 
-$fmt = Yii::$app->formatter;
-
 ?>
 <h3><?= Html::encode(Yii::t('app-salmon3', 'Water Level and Events')) ?></h3>
 <div class="table-responsive">
@@ -48,7 +45,7 @@ $fmt = Yii::$app->formatter;
 <?php } ?>
       </tr>
       <tr>
-<?php foreach ($tides as $tide) { ?>
+<?php for ($i = count($tides); $i > 0; --$i) { ?>
         <th class="text-center"><?= Html::encode(Yii::t('app-salmon2', 'Waves')) ?></th>
         <th class="text-center"><?= Html::encode(Yii::t('app-salmon3', 'Occur %')) ?></th>
         <th class="text-center"><?= Html::encode(Yii::t('app-salmon2', 'Clear %')) ?></th>

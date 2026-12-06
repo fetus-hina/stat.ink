@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m220916_002751_spl3_1_1_1 extends Migration
@@ -16,6 +15,7 @@ final class m220916_002751_spl3_1_1_1 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%splatoon_version3}}', [
@@ -31,6 +31,7 @@ final class m220916_002751_spl3_1_1_1 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $versionId = $this->getVersionId('1.1.1');
@@ -58,7 +59,6 @@ final class m220916_002751_spl3_1_1_1 extends Migration
     private function tag2id(string $table, string $tag): int
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $id = (new Query())
             ->select(['id'])

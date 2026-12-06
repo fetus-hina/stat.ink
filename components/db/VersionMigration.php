@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\db;
 
 use DateTime;
@@ -76,7 +78,8 @@ trait VersionMigration
                 ? ['>=', 'start_at', $releasedAt->format(DateTime::ATOM)]
                 : ['>=', 'period', BattleHelper::calcPeriod2($releasedAt->getTimestamp())],
         );
-        return $this->findId($tableVersion, $versionTag);
+        return $this->findId($tableVersion, $versionTag)
+            ?? throw new Exception('Could not find the version ' . $versionTag);
     }
 
     protected function downVersion3(string $versionTag, string $oldVersionTag): void
@@ -114,7 +117,7 @@ trait VersionMigration
             ->from($tableVersion)
             ->where(['tag' => $versionTag])
             ->limit(1)
-            ->scalar();
+            ->scalar($this->db);
         if (!$groupId) {
             throw new Exception('Could not find version ' . $versionTag);
         }
@@ -132,8 +135,8 @@ trait VersionMigration
             ->select('COUNT(*)')
             ->from($tableVersion)
             ->where(['group_id' => $groupId])
-            ->scalar();
-        if ($count == 0) {
+            ->scalar($this->db);
+        if ((int)$count === 0) {
             $this->delete($tableGroup, ['id' => $groupId]);
         }
     }
@@ -179,7 +182,7 @@ trait VersionMigration
             ->from($table)
             ->where(['tag' => $tag])
             ->limit(1)
-            ->scalar();
+            ->scalar($this->db);
         return $id ? (int)$id : null;
     }
 }

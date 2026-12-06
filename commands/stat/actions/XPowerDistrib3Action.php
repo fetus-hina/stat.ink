@@ -31,7 +31,7 @@ use const STDERR;
 
 final class XPowerDistrib3Action extends Action
 {
-    private const TMP_USER_XPOWER_TABLE_NAME = '{{tmp_user_xpower}}';
+    private const string TMP_USER_XPOWER_TABLE_NAME = '{{tmp_user_xpower}}';
 
     public function run(): int
     {
@@ -145,7 +145,7 @@ final class XPowerDistrib3Action extends Action
 
     private function updateDistribAbstract(Connection $db): bool
     {
-        $percentile = fn (float $p): string => sprintf(
+        $percentile = static fn (float $p): string => sprintf(
             'PERCENTILE_CONT(%.2f) WITHIN GROUP (ORDER BY {{t}}.[[x_power]] ASC)',
             $p,
         );
@@ -173,7 +173,7 @@ final class XPowerDistrib3Action extends Action
             implode(
                 ', ',
                 array_map(
-                    fn (string $columnName): string => $db->quoteColumnName($columnName),
+                    static fn (string $columnName): string => $db->quoteColumnName($columnName),
                     array_keys($select->select ?? throw new LogicException('No columns selected')),
                 ),
             ),
@@ -237,7 +237,7 @@ final class XPowerDistrib3Action extends Action
             implode(
                 ', ',
                 array_map(
-                    fn (string $columnName): string => $db->quoteColumnName($columnName),
+                    static fn (string $columnName): string => $db->quoteColumnName($columnName),
                     array_keys($select->select ?? throw new LogicException('No columns selected')),
                 ),
             ),

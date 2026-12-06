@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\actions\api\v3\traits\ApiInitializerTrait;
 use app\components\formatters\api\v3\SalmonApiFormatter;
+use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
 use app\models\Salmon3FilterForm;
 use app\models\User;
@@ -36,9 +37,6 @@ final class GetUserSalmonAction extends Action
 {
     use ApiInitializerTrait;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function init(): void
     {
@@ -111,7 +109,7 @@ final class GetUserSalmonAction extends Action
         $resp = Yii::$app->response;
         $resp->headers->set('Access-Control-Allow-Origin', '*');
         $resp->data = array_map(
-            fn (Salmon3 $model): JsExpression => new JsExpression(
+            static fn (Salmon3 $model): JsExpression => new JsExpression(
                 Yii::$app->cache->getOrSet(
                     hash_hmac(
                         'sha256',
@@ -122,7 +120,7 @@ final class GetUserSalmonAction extends Action
                         ]),
                         __FILE__,
                     ),
-                    fn (): string => Json::encode(
+                    static fn (): string => Json::encode(
                         SalmonApiFormatter::toJson(
                             $model,
                             $isAuthenticated,
@@ -133,7 +131,7 @@ final class GetUserSalmonAction extends Action
                     86400,
                 ),
             ),
-            $dataProvider->getModels(),
+            TypeHelper::arrayOf($dataProvider->getModels(), Salmon3::class),
         );
 
         return $resp;

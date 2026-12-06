@@ -11,6 +11,7 @@ namespace app\components\jobs;
 
 use Override;
 use Yii;
+use app\enums\S3ImgGenPrefetchType;
 use app\models\Battle3;
 use app\models\Salmon3;
 use yii\base\BaseObject;
@@ -26,25 +27,29 @@ final class S3ImgGenPrefetchJob extends BaseObject implements JobInterface
 {
     use JobPriority;
 
-    public const TYPE_BATTLE = 'battle';
-    public const TYPE_SALMON = 'salmon';
-
     public string $uuid = '00000000-0000-0000-0000-000000000000';
 
     /**
-     * @var self::TYPE_* $type
+     * A value of S3ImgGenPrefetchType; a string, as the jobs in the queue keep it across deploys
      */
-    public string $type = self::TYPE_BATTLE;
+    public string $type = S3ImgGenPrefetchType::Battle->value;
 
     /**
      * @inheritdoc
      * @param Queue $queue
      */
     #[Override]
-    public function execute($queue)
+    public function execute($queue): void
     {
-        $item = $this->findItem($this->type, $this->uuid);
-        if (!$item) {
+        $type = S3ImgGenPrefetchType::tryFrom($this->type);
+        if ($type === null) {
+            Yii::warning("Unknown type of the job: {$this->type}", __METHOD__);
+            return;
+        }
+
+        // The item may have been deleted since the job was queued
+        $item = $this->findItem($type, $this->uuid);
+        if ($item === null) {
             return;
         }
 
@@ -63,7 +68,7 @@ final class S3ImgGenPrefetchJob extends BaseObject implements JobInterface
         ];
 
         foreach ($locales as $locale) {
-            $url = $this->generateUrl($item, $locale);
+            $url = $this->generateUrl($type, $item, $locale);
             if ($this->prefetch($url)) {
                 echo "Prefetched: {$url}\n";
             } else {
@@ -72,13 +77,10 @@ final class S3ImgGenPrefetchJob extends BaseObject implements JobInterface
         }
     }
 
-    /**
-     * @param self::TYPE_* $type
-     */
-    private function findItem(string $type, string $uuid): Battle3|Salmon3|null
+    private function findItem(S3ImgGenPrefetchType $type, string $uuid): Battle3|Salmon3|null
     {
         return match ($type) {
-            self::TYPE_BATTLE => Battle3::find()
+            S3ImgGenPrefetchType::Battle => Battle3::find()
                 ->andWhere([
                     'is_deleted' => false,
                     'uuid' => $uuid,
@@ -86,7 +88,7 @@ final class S3ImgGenPrefetchJob extends BaseObject implements JobInterface
                 ->limit(1)
                 ->one(),
 
-            self::TYPE_SALMON => Salmon3::find()
+            S3ImgGenPrefetchType::Salmon => Salmon3::find()
                 ->andWhere([
                     'is_deleted' => false,
                     'uuid' => $uuid,
@@ -96,15 +98,10 @@ final class S3ImgGenPrefetchJob extends BaseObject implements JobInterface
         };
     }
 
-    private function generateUrl(Battle3|Salmon3 $item, string $locale): string
+    private function generateUrl(S3ImgGenPrefetchType $type, Battle3|Salmon3 $item, string $locale): string
     {
         return vsprintf('https://s3-img-gen.stats.ink/%s/%s/%s.jpg', [
-            rawurlencode(
-                match ($this->type) {
-                    self::TYPE_BATTLE => 'results',
-                    self::TYPE_SALMON => 'salmon',
-                },
-            ),
+            rawurlencode($type->urlPath()),
             rawurlencode($locale),
             rawurlencode($item->uuid),
         ]);

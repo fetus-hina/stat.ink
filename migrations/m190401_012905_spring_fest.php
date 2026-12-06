@@ -10,10 +10,11 @@ declare(strict_types=1);
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m190401_012905_spring_fest extends Migration
+final class m190401_012905_spring_fest extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getGears() as $gearData) {
@@ -21,6 +22,7 @@ class m190401_012905_spring_fest extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->getGears() as $gearData) {
@@ -28,6 +30,9 @@ class m190401_012905_spring_fest extends Migration
         }
     }
 
+    /**
+     * @return list<array{string, string, string, string, ?string, ?int}>
+     */
     public function getGears(): array
     {
         return array_merge(
@@ -36,10 +41,13 @@ class m190401_012905_spring_fest extends Migration
         );
     }
 
+    /**
+     * @return list<array{string, string, string, string, null, null}>
+     */
     private function getHeadgears(): array
     {
         return array_map(
-            fn (string $name): array => [
+            static fn (string $name): array => [
                 static::name2key($name),
                 $name,
                 'headgear',
@@ -56,10 +64,13 @@ class m190401_012905_spring_fest extends Migration
         );
     }
 
+    /**
+     * @return list<array{string, string, string, string, null, null}>
+     */
     private function getShoes(): array
     {
         return array_map(
-            fn (string $name): array => [
+            static fn (string $name): array => [
                 static::name2key($name),
                 $name,
                 'shoes',

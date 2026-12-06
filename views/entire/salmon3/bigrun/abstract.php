@@ -33,7 +33,7 @@ if (!$model) {
 
 $fmt = Yii::$app->formatter;
 
-$fmtEggs = fn (int|float|null $value, bool $estimated = false): string => $value === null
+$fmtEggs = static fn (int|float|null $value, bool $estimated = false): string => $value === null
   ? Html::encode('-')
   : vsprintf('%3$s%1$s %2$s%4$s', [
     Icon::goldenEgg(),
@@ -70,7 +70,7 @@ $fmtEggs = fn (int|float|null $value, bool $estimated = false): string => $value
       'columns' => [
         [
           'label' => '',
-          'value' => fn (object $model): string => match (true) {
+          'value' => static fn (object $model): string => match (true) {
             $model instanceof BigrunOfficialBorder3 => Yii::t('app-salmon3', 'Official Thresholds'),
             $model instanceof BigrunOfficialResult3 => Yii::t('app', 'Official Results'),
             $model instanceof EggstraWorkOfficialResult3 => Yii::t('app', 'Official Results'),
@@ -85,7 +85,7 @@ $fmtEggs = fn (int|float|null $value, bool $estimated = false): string => $value
           'headerOptions' => ['class' => 'text-center'],
           'label' => Yii::t('app', 'Users'),
           'format' => 'raw',
-          'value' => fn (object $model): string => match (true) {
+          'value' => static fn (object $model): string => match (true) {
             $model instanceof BigrunOfficialBorder3 => Html::encode('-'),
             $model instanceof BigrunOfficialResult3 => Html::encode('-'),
             $model instanceof EggstraWorkOfficialResult3 => Html::encode('-'),
@@ -106,7 +106,7 @@ $fmtEggs = fn (int|float|null $value, bool $estimated = false): string => $value
           'headerOptions' => ['class' => 'text-center'],
           'label' => Yii::t('app-statistics', 'Average'),
           'format' => 'raw',
-          'value' => fn (object $model): string => match (true) {
+          'value' => static fn (object $model): string => match (true) {
             $model instanceof BigrunOfficialBorder3 => $fmtEggs(null),
             $model instanceof BigrunOfficialResult3 => $fmtEggs(null),
             $model instanceof EggstraWorkOfficialResult3 => $fmtEggs(null),
@@ -120,7 +120,7 @@ $fmtEggs = fn (int|float|null $value, bool $estimated = false): string => $value
           'contentOptions' => ['class' => 'text-center'],
           'headerOptions' => ['class' => 'text-center'],
           'label' => Yii::t('app-statistics', 'Std Dev'),
-          'value' => fn (object $model): string => match (true) {
+          'value' => static fn (object $model): string => match (true) {
             $model instanceof BigrunOfficialBorder3, $model instanceof BigrunOfficialResult3, $model instanceof EggstraWorkOfficialResult3 => '-',
             $model instanceof NormalDistribution => '(' . $fmt->asDecimal(sqrt($model->variance()), 2) . ')',
             $model instanceof StatBigrunDistribUserAbstract3 => $fmt->asDecimal($model->stddev, 2),
@@ -137,7 +137,7 @@ $fmtEggs = fn (int|float|null $value, bool $estimated = false): string => $value
             Html::encode(Yii::t('app-statistics', 'Top {percentile}%', ['percentile' => 5])),
           ]),
           'format' => 'raw',
-          'value' => fn (object $model): string => match (true) {
+          'value' => static fn (object $model): string => match (true) {
             $model instanceof BigrunOfficialBorder3 => $fmtEggs($model->gold),
             $model instanceof BigrunOfficialResult3 => $fmtEggs($model->gold),
             $model instanceof EggstraWorkOfficialResult3 => $fmtEggs($model->gold),
@@ -156,7 +156,7 @@ $fmtEggs = fn (int|float|null $value, bool $estimated = false): string => $value
             Html::encode(Yii::t('app-statistics', 'Top {percentile}%', ['percentile' => 20])),
           ]),
           'format' => 'raw',
-          'value' => fn (object $model): string => match (true) {
+          'value' => static fn (object $model): string => match (true) {
             $model instanceof BigrunOfficialBorder3 => $fmtEggs($model->silver),
             $model instanceof BigrunOfficialResult3 => $fmtEggs($model->silver),
             $model instanceof EggstraWorkOfficialResult3 => $fmtEggs($model->silver),
@@ -175,7 +175,7 @@ $fmtEggs = fn (int|float|null $value, bool $estimated = false): string => $value
             Html::encode(Yii::t('app-statistics', 'Top {percentile}%', ['percentile' => 50])),
           ]),
           'format' => 'raw',
-          'value' => fn (object $model): string => match (true) {
+          'value' => static fn (object $model): string => match (true) {
             $model instanceof BigrunOfficialBorder3 => $fmtEggs($model->bronze),
             $model instanceof BigrunOfficialResult3 => $fmtEggs($model->bronze),
             $model instanceof EggstraWorkOfficialResult3 => $fmtEggs($model->bronze),

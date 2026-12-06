@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m171020_105729_stat_weapon2 extends Migration
+final class m171020_105729_stat_weapon2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('stat_weapon2_result', [
@@ -43,6 +46,7 @@ class m171020_105729_stat_weapon2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon2_result');

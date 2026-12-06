@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\show\v2;
 
 use Override;
@@ -15,7 +17,6 @@ use app\models\Battle2DeleteForm;
 use app\models\Battle2Form;
 use app\models\Map2;
 use app\models\Rank2;
-use app\models\Weapon2;
 use app\models\WeaponType2;
 use yii\base\Action;
 use yii\helpers\ArrayHelper;
@@ -23,7 +24,6 @@ use yii\web\Controller;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
-use function array_merge;
 use function vsprintf;
 
 use const SORT_ASC;
@@ -108,20 +108,18 @@ final class EditBattleAction extends Action
     }
 
     /**
-     * @return array<string, string>
+     * @return array<int|string, string>
      */
     private function makeMaps(): array
     {
+        $maps = [];
+        foreach (Map2::find()->all() as $map) {
+            $maps[$map->id] = Yii::t('app-map2', $map->name);
+        }
+
         return self::arrayMerge(
             ['' => Yii::t('app', 'Unknown')],
-            ArrayHelper::asort(
-                ArrayHelper::map(
-                    Map2::find()->all(),
-                    'id',
-                    fn (Map2 $map): string => Yii::t('app-map2', $map->name),
-                ),
-                SORT_NATURAL,
-            ),
+            ArrayHelper::asortStrings($maps, SORT_NATURAL),
         );
     }
 
@@ -130,53 +128,50 @@ final class EditBattleAction extends Action
      */
     private function makeWeapons(): array
     {
-        return array_merge(
-            ['' => Yii::t('app', 'Unknown')],
-            ArrayHelper::map(
-                WeaponType2::find()
-                    ->with(['weapons'])
-                    ->innerJoinWith(['category'], true)
-                    ->orderBy([
-                        'weapon_category2.id' => SORT_ASC,
-                        'weapon_type2.id' => SORT_ASC,
-                    ])
-                    ->all(),
-                fn (WeaponType2 $type): string => $type->name === $type->category->name
-                    ? Yii::t('app-weapon2', $type->category->name)
-                    : vsprintf('%s » %s', [
-                        Yii::t('app-weapon2', $type->category->name),
-                        Yii::t('app-weapon2', $type->name),
-                    ]),
-                fn (WeaponType2 $type): array => ArrayHelper::asort(
-                    ArrayHelper::map(
-                        $type->weapons,
-                        'key',
-                        fn (Weapon2 $weapon): string => Yii::t('app-weapon2', $weapon->name),
-                    ),
-                    SORT_NATURAL,
-                ),
-            ),
-        );
+        $results = ['' => Yii::t('app', 'Unknown')];
+        $types = WeaponType2::find()
+            ->with(['weapons'])
+            ->innerJoinWith(['category'], true)
+            ->orderBy([
+                'weapon_category2.id' => SORT_ASC,
+                'weapon_type2.id' => SORT_ASC,
+            ])
+            ->all();
+        foreach ($types as $type) {
+            $label = $type->name === $type->category->name
+                ? Yii::t('app-weapon2', $type->category->name)
+                : vsprintf('%s » %s', [
+                    Yii::t('app-weapon2', $type->category->name),
+                    Yii::t('app-weapon2', $type->name),
+                ]);
+            $weapons = [];
+            foreach ($type->weapons as $weapon) {
+                $weapons[$weapon->key] = Yii::t('app-weapon2', $weapon->name);
+            }
+            $results[$label] = ArrayHelper::asortStrings($weapons, SORT_NATURAL);
+        }
+
+        return $results;
     }
 
     /**
-     * @return array<string, string>
+     * @return array<int|string, string>
      */
     private function makeRanks(): array
     {
-        return self::arrayMerge(
-            ['' => ''],
-            ArrayHelper::map(
-                Rank2::find()->orderBy(['id' => SORT_DESC])->all(),
-                'id',
-                fn (Rank2 $rank): string => Yii::t('app-rank2', $rank->name),
-            ),
-        );
+        $ranks = [];
+        foreach (Rank2::find()->orderBy(['id' => SORT_DESC])->all() as $rank) {
+            $ranks[$rank->id] = Yii::t('app-rank2', $rank->name);
+        }
+
+        return self::arrayMerge(['' => ''], $ranks);
     }
 
     /**
-     * @param array<array-key, mixed> ...$arrays
-     * @return array<array-key, mixed>
+     * @template TKey of array-key
+     * @template TValue
+     * @param array<TKey, TValue> ...$arrays
+     * @return array<TKey, TValue>
      */
     private static function arrayMerge(array ...$arrays): array
     {

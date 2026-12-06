@@ -5,91 +5,98 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Override;
+use RuntimeException;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
 use yii\db\ActiveRecord;
 
+use function array_filter;
 use function array_map;
 use function array_merge;
 use function date;
 use function in_array;
+use function is_array;
 use function is_scalar;
 use function mktime;
 use function preg_match;
 use function sprintf;
 use function strtotime;
 use function substr;
-use function time;
 use function trim;
 
-class BattleFilterForm extends Model
+final class BattleFilterForm extends Model
 {
     /**
      * @var string|null
      */
-    public $screen_name;
+    public mixed $screen_name = null;
 
     /**
      * @var string|null
      */
-    public $lobby;
+    public mixed $lobby = null;
     /**
      * @var string|null
      */
-    public $rule;
+    public mixed $rule = null;
     /**
      * @var string|null
      */
-    public $map;
+    public mixed $map = null;
     /**
      * @var string|null
      */
-    public $weapon;
+    public mixed $weapon = null;
     /**
      * @var string|null
      */
-    public $rank;
+    public mixed $rank = null;
     /**
      * @var string|null
      */
-    public $result;
+    public mixed $result = null;
     /**
      * @var string|null
      */
-    public $term;
+    public mixed $term = null;
     /**
      * @var string|null
      */
-    public $term_from;
+    public mixed $term_from = null;
     /**
      * @var string|null
      */
-    public $term_to;
+    public mixed $term_to = null;
     /**
      * @var string|null
      */
-    public $timezone;
+    public mixed $timezone = null;
     /**
      * @var string|null
      */
-    public $id_from;
+    public mixed $id_from = null;
     /**
      * @var string|null
      */
-    public $id_to;
+    public mixed $id_to = null;
 
-    public function formName()
+    #[Override]
+    public function formName(): string
     {
         return 'filter';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['screen_name'], 'exist',
@@ -103,10 +110,10 @@ class BattleFilterForm extends Model
             [['rule'], 'exist',
                 'targetClass' => Rule::class,
                 'targetAttribute' => 'key',
-                'when' => fn () => substr($this->rule ?? '', 0, 1) !== '@',
+                'when' => fn (): bool => substr($this->rule ?? '', 0, 1) !== '@',
             ],
             [['rule'], 'validateGameMode',
-                'when' => fn () => substr($this->rule ?? '', 0, 1) === '@',
+                'when' => fn (): bool => substr($this->rule ?? '', 0, 1) === '@',
             ],
             [['map'], 'exist',
                 'targetClass' => Map::class,
@@ -115,35 +122,35 @@ class BattleFilterForm extends Model
             [['weapon'], 'exist',
                 'targetClass' => Weapon::class,
                 'targetAttribute' => 'key',
-                'when' => fn () => !in_array(substr($this->weapon ?? '', 0, 1), ['@', '+', '*', '~'], true),
+                'when' => fn (): bool => !in_array(substr($this->weapon ?? '', 0, 1), ['@', '+', '*', '~'], true),
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => WeaponType::class,
                 ],
-                'when' => fn () => substr($this->weapon ?? '', 0, 1) === '@',
+                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '@',
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => Subweapon::class,
                 ],
-                'when' => fn () => substr($this->weapon ?? '', 0, 1) === '+',
+                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '+',
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => Special::class,
                 ],
-                'when' => fn () => substr($this->weapon ?? '', 0, 1) === '*',
+                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '*',
             ],
             [['weapon'], 'validateRepresentativeWeapon',
-                'when' => fn () => substr($this->weapon ?? '', 0, 1) === '~',
+                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '~',
             ],
             [['rank'], 'exist',
                 'targetClass' => Rank::class, 'targetAttribute' => 'key',
-                'when' => fn () => substr($this->rank ?? '', 0, 1) !== '~',
+                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) !== '~',
             ],
             [['rank'], 'validateRankGroup',
-                'when' => fn () => substr($this->rank ?? '', 0, 1) === '~',
+                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) === '~',
             ],
             [['result'], 'boolean', 'trueValue' => 'win', 'falseValue' => 'lose'],
             [['term'], 'in',
@@ -162,8 +169,8 @@ class BattleFilterForm extends Model
                         'term',
                     ],
                     array_map(
-                        fn ($a) => 'v' . $a['tag'],
-                        SplatoonVersion::find()->asArray()->all(),
+                        static fn (SplatoonVersion $a): string => 'v' . $a->tag,
+                        SplatoonVersion::find()->all(),
                     ),
                 ),
             ],
@@ -174,7 +181,8 @@ class BattleFilterForm extends Model
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'screen_name' => Yii::t('app', 'Screen Name'),
@@ -196,7 +204,7 @@ class BattleFilterForm extends Model
      * @param array<mixed> $data
      */
     #[Override]
-    public function load($data, $formName = null)
+    public function load($data, $formName = null): bool
     {
         foreach (['id_from', 'id_to'] as $key) {
             if (isset($data[$key])) {
@@ -209,9 +217,32 @@ class BattleFilterForm extends Model
         return parent::load($data, $formName);
     }
 
+    /**
+     * Drops the values from the request that are not scalars, such as filter[rule][]=x: the filter
+     * reads every attribute as a string, so an array would fail it, even after a failed validation
+     *
+     * @param mixed $values
+     */
+    #[Override]
+    public function setAttributes($values, $safeOnly = true): void
+    {
+        // load() passes filter=x as it is; the parent ignores a value that is not an array
+        if (!is_array($values)) {
+            return;
+        }
+
+        parent::setAttributes(
+            array_filter(
+                $values,
+                static fn (mixed $value): bool => $value === null || is_scalar($value),
+            ),
+            $safeOnly,
+        );
+    }
+
     public function validateGameMode(string $attr, mixed $params): void
     {
-        $value = substr($this->$attr, 1);
+        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
         $isExist = !!GameMode::findOne(['key' => $value]);
         if (!$isExist) {
             $this->addError(
@@ -228,7 +259,7 @@ class BattleFilterForm extends Model
      */
     public function validateWeapon(string $attr, mixed $params): void
     {
-        $value = substr($this->$attr, 1);
+        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
         $isExist = !!$params['modelClass']::findOne(['key' => $value]);
         if (!$isExist) {
             $this->addError(
@@ -242,7 +273,7 @@ class BattleFilterForm extends Model
 
     public function validateRepresentativeWeapon(string $attr, mixed $params): void
     {
-        $value = substr($this->$attr, 1);
+        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
         $count = Weapon::find()
             ->andWhere('{{weapon}}.[[id]] = {{weapon}}.[[main_group_id]]')
             ->andWhere(['key' => $value])
@@ -259,7 +290,7 @@ class BattleFilterForm extends Model
 
     public function validateRankGroup(string $attr, mixed $params): void
     {
-        $value = substr($this->$attr, 1);
+        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
         $count = RankGroup::find()
             ->andWhere(['key' => $value])
             ->count();
@@ -276,9 +307,9 @@ class BattleFilterForm extends Model
     public function validateTimezone(string $attr, mixed $params): void
     {
         $value = $this->$attr;
-        if (is_scalar($value) && $value != '') {
+        if (is_scalar($value) && !TypeHelper::isBlank($value)) {
             $c = Timezone::find()->where(['identifier' => $value])->orderBy(null)->count();
-            if ($c == 1) {
+            if ((int)$c === 1) {
                 return;
             }
         }
@@ -295,8 +326,8 @@ class BattleFilterForm extends Model
         }
 
         $ret = [];
-        $push = function ($key, $value) use ($formName, &$ret) {
-            if ($formName != '') {
+        $push = static function (string $key, mixed $value) use ($formName, &$ret): void {
+            if ($formName !== '') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
             $ret[$key] = $value;
@@ -309,7 +340,7 @@ class BattleFilterForm extends Model
             }
         }
 
-        $now = $_SERVER['REQUEST_TIME'] ?? time();
+        $now = DateTimeHelper::requestTime();
         $tz = Yii::$app->timeZone;
         switch ($this->term) {
             case 'this-period':
@@ -370,8 +401,10 @@ class BattleFilterForm extends Model
                         break;
                     }
                     $push('term', 'term');
-                    $push('term_from', date('Y-m-d H:i:s', strtotime($range['min_at'])));
-                    $push('term_to', date('Y-m-d H:i:s', strtotime($range['max_at'])));
+                    $minAt = strtotime($range['min_at']) ?: throw new RuntimeException('Invalid min_at');
+                    $maxAt = strtotime($range['max_at']) ?: throw new RuntimeException('Invalid max_at');
+                    $push('term_from', date('Y-m-d H:i:s', $minAt));
+                    $push('term_to', date('Y-m-d H:i:s', $maxAt));
                     $push('timezone', $tz);
                 } elseif (preg_match('/^v\d+/', $this->term ?? '')) {
                     $push('term', $this->term);
@@ -392,8 +425,8 @@ class BattleFilterForm extends Model
         }
 
         $ret = [];
-        $push = function ($key, $value) use ($formName, &$ret) {
-            if ($formName != '' && $key !== 'screen_name') {
+        $push = static function (string $key, mixed $value) use ($formName, &$ret): void {
+            if ($formName !== '' && $key !== 'screen_name') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
             $ret[$key] = $value;
@@ -404,11 +437,11 @@ class BattleFilterForm extends Model
             if (in_array($key, $termSubParams, true)) {
                 continue;
             }
-            if ((string)$value !== '') {
+            if ((TypeHelper::stringOrNull($value) ?? '') !== '') {
                 $push($key, $value);
                 if ($key === 'term') {
                     foreach ($termSubParams as $key2) {
-                        $value2 = (string)$this->attributes[$key2];
+                        $value2 = TypeHelper::stringOrNull($this->attributes[$key2]) ?? '';
                         if ($value2 !== '') {
                             $push($key2, $value2);
                         }

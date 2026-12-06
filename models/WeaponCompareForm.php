@@ -5,11 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\validators\WeaponKeyValidator;
-use yii\base\InvalidParamException;
+use yii\base\InvalidArgumentException;
 use yii\base\Model;
 
 use function array_map;
@@ -60,9 +64,9 @@ use function trim;
  * @property string|null $rule19
  * @property string|null $rule20
  */
-class WeaponCompareForm extends Model
+final class WeaponCompareForm extends Model
 {
-    public const NUMBER = 20;
+    public const int NUMBER = 20;
 
     /**
      * @var array<string, mixed>
@@ -80,7 +84,7 @@ class WeaponCompareForm extends Model
     public function getAttribute(string $name): mixed
     {
         if (!$this->hasAttribute($name)) {
-            throw new InvalidParamException(static::class . ' has no attribute named "' . $name . '".');
+            throw new InvalidArgumentException(static::class . ' has no attribute named "' . $name . '".');
         }
         return $this->attributes[$name] ?? null;
     }
@@ -88,13 +92,14 @@ class WeaponCompareForm extends Model
     public function setAttribute(string $name, mixed $value): self
     {
         if (!$this->hasAttribute($name)) {
-            throw new InvalidParamException(static::class . ' has no attribute named "' . $name . '".');
+            throw new InvalidArgumentException(static::class . ' has no attribute named "' . $name . '".');
         }
         $this->attributes[$name] = $value;
         return $this;
     }
 
-    public function __get($name)
+    #[Override]
+    public function __get($name): mixed
     {
         if ($this->hasAttribute($name)) {
             return $this->getAttribute($name);
@@ -103,7 +108,8 @@ class WeaponCompareForm extends Model
         }
     }
 
-    public function __set($name, $value)
+    #[Override]
+    public function __set($name, $value): void
     {
         if ($this->hasAttribute($name)) {
             $this->setAttribute($name, $value);
@@ -112,6 +118,7 @@ class WeaponCompareForm extends Model
         }
     }
 
+    #[Override]
     public function __isset($name): bool
     {
         if ($this->hasAttribute($name)) {
@@ -121,7 +128,8 @@ class WeaponCompareForm extends Model
         }
     }
 
-    public function __unset($name)
+    #[Override]
+    public function __unset($name): void
     {
         if ($this->hasAttribute($name)) {
             $this->setAttribute($name, null);
@@ -130,29 +138,32 @@ class WeaponCompareForm extends Model
         }
     }
 
-    public function formName()
+    #[Override]
+    public function formName(): string
     {
         return 'cmp';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
-        $weapons = array_map(fn ($i) => "weapon{$i}", range(1, static::NUMBER));
-        $rules = array_map(fn ($i) => "rule{$i}", range(1, static::NUMBER));
+        $weapons = array_map(static fn ($i): string => "weapon{$i}", range(1, static::NUMBER));
+        $rules = array_map(static fn ($i): string => "rule{$i}", range(1, static::NUMBER));
         return [
             [$weapons, WeaponKeyValidator::class],
             [$rules, 'safe',
-                'when' => fn ($model, $attribute) => $model->$attribute === '@gachi',
+                'when' => static fn ($model, $attribute): bool => $model->$attribute === '@gachi',
             ],
             [$rules, 'exist',
                 'targetClass' => Rule::class,
                 'targetAttribute' => 'key',
-                'when' => fn ($model, $attribute) => $model->$attribute !== '@gachi',
+                'when' => static fn ($model, $attribute): bool => $model->$attribute !== '@gachi',
             ],
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         $ret = [];
         foreach (range(1, static::NUMBER) as $i) {
@@ -173,8 +184,8 @@ class WeaponCompareForm extends Model
 
         $ret = [];
         $index = 1;
-        $push = function ($key, $value) use ($formName, &$ret) {
-            if ($formName != '') {
+        $push = static function (string $key, mixed $value) use ($formName, &$ret): void {
+            if ($formName !== '') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
             $ret[$key] = $value;
@@ -183,9 +194,9 @@ class WeaponCompareForm extends Model
         foreach (range(1, static::NUMBER) as $i) {
             $weaponKey = "weapon{$i}";
             $ruleKey = "rule{$i}";
-            if (trim($this->$weaponKey) !== '') {
+            if (trim(TypeHelper::stringOrEmpty($this->$weaponKey)) !== '') {
                 $push("weapon{$index}", $this->$weaponKey);
-                if (trim($this->$ruleKey) !== '') {
+                if (trim(TypeHelper::stringOrEmpty($this->$ruleKey)) !== '') {
                     $push("rule{$index}", $this->$ruleKey);
                 }
                 ++$index;

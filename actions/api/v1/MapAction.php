@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\v1;
 
 use Override;
@@ -14,7 +16,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_map;
 
-class MapAction extends BaseAction
+final class MapAction extends BaseAction
 {
     /**
      * @return array<mixed>
@@ -25,7 +27,7 @@ class MapAction extends BaseAction
         $response = Yii::$app->getResponse();
         $response->format = 'json';
         return array_map(
-            fn ($map) => $map->toJsonArray(),
+            static fn ($map): array => $map->toJsonArray(),
             Map::find()->orderBy('{{map}}.[[id]] ASC')->all(),
         );
     }

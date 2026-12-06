@@ -35,6 +35,7 @@ use yii\filters\auth\HttpBearerAuth;
 
 final class ApiV3Controller extends Controller
 {
+    #[Override]
     public $enableCsrfValidation = false;
 
     #[Override]
@@ -46,7 +47,8 @@ final class ApiV3Controller extends Controller
         parent::init();
     }
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -81,7 +83,8 @@ final class ApiV3Controller extends Controller
         ];
     }
 
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'ability' => AbilityAction::class,

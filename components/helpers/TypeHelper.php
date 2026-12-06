@@ -12,10 +12,13 @@ namespace app\components\helpers;
 use Stringable;
 use TypeError;
 
+use function array_map;
 use function filter_var;
 use function is_array;
+use function is_finite;
 use function is_float;
 use function is_int;
+use function is_numeric;
 use function is_object;
 use function is_scalar;
 use function is_string;
@@ -43,6 +46,31 @@ final class TypeHelper
     public static function stringOrNull(mixed $value): ?string
     {
         return is_scalar($value) || $value instanceof Stringable ? (string)$value : null;
+    }
+
+    /**
+     * Returns (string)$value for a scalar, Stringable or null, and '' otherwise
+     */
+    public static function stringOrEmpty(mixed $value): string
+    {
+        return self::stringOrNull($value) ?? '';
+    }
+
+    /**
+     * Returns whether the value is null, false or '' (or a Stringable that gives ''), as $value == '' tells
+     *
+     * It replaces the loose comparison with '', which matches these values together, and only these:
+     * 0, '0' and [] do not match it in PHP 8.
+     *
+     * @phpstan-assert-if-true =false|''|Stringable|null $value
+     * @phpstan-assert-if-false !=(false|''|null) $value
+     */
+    public static function isBlank(mixed $value): bool
+    {
+        return $value === null
+            || $value === false
+            || $value === ''
+            || ($value instanceof Stringable && (string)$value === '');
     }
 
     public static function int(mixed $value): int
@@ -83,6 +111,29 @@ final class TypeHelper
         return is_float($value) ? $value : null;
     }
 
+    /**
+     * Checks that the value is a finite number or null, keeping its representation
+     *
+     * Numeric strings are returned as they are, so that the precision of database values such as
+     * NUMERIC results is kept.
+     *
+     * Unlike intOrNull() and floatOrNull(), which return null for values they cannot parse, this
+     * throws TypeError for any value that is neither null nor a finite number (including NAN and
+     * INF), so that unexpected data is not shown as missing.
+     *
+     * @return int|float|numeric-string|null
+     * @throws TypeError
+     */
+    public static function numericOrNull(mixed $value): int|float|string|null
+    {
+        return match (true) {
+            $value === null, is_int($value) => $value,
+            is_float($value) && is_finite($value) => $value,
+            is_string($value) && is_numeric($value) => $value,
+            default => throw new TypeError('The value is not a numeric value'),
+        };
+    }
+
     public static function url(mixed $value): string
     {
         $value = filter_var(
@@ -105,6 +156,21 @@ final class TypeHelper
             is_array($value) => $value,
             default => throw new TypeError('The value is not an array'),
         };
+    }
+
+    /**
+     * Checks that the value is an array whose elements are all instances of the class
+     *
+     * @template T of object
+     * @param class-string<T> $class
+     * @return array<T>
+     */
+    public static function arrayOf(mixed $value, string $class): array
+    {
+        return array_map(
+            static fn (mixed $item): object => self::instanceOf($item, $class),
+            self::array($value),
+        );
     }
 
     /**

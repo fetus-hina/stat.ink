@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\entire\users;
 
 use DateInterval;
@@ -12,28 +14,35 @@ use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
 use Yii;
+use app\actions\entire\UsersAction;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
+use app\components\helpers\TypeHelper;
 use app\models\Battle3;
 use app\models\StatEntireUser3;
 use yii\db\Connection;
 use yii\db\Query;
 use yii\db\Transaction;
-use yii\helpers\ArrayHelper;
 
 use function array_last;
 use function array_map;
+use function array_values;
 use function sprintf;
-use function time;
 use function usort;
 use function version_compare;
 
 use const SORT_ASC;
 
+/**
+ * @phpstan-import-type AgentStats from UsersAction
+ * @phpstan-import-type AgentVersionStats from UsersAction
+ * @phpstan-import-type PostStats from UsersAction
+ */
 trait Splatoon3
 {
     /**
-     * @return array<int, array<string, mixed>>
+     * @return list<PostStats>
      */
     protected function getPostStats3(): array
     {
@@ -41,12 +50,15 @@ trait Splatoon3
             function (Connection $db): array {
                 $db->createCommand("SET LOCAL TIMEZONE TO 'Etc/UTC'")->execute();
 
-                $lastSummariedDate = null;
-                if ($stats = $this->getPostStatsSummarized3($db)) {
-                    $lastSummariedDate = array_last($stats)['date'];
-                } else {
-                    $stats = [];
-                }
+                $stats = array_map(
+                    static fn (StatEntireUser3 $model): array => [
+                        'date' => $model->date,
+                        'battle' => $model->battles,
+                        'user' => $model->users,
+                    ],
+                    array_values($this->getPostStatsSummarized3($db)),
+                );
+                $lastSummariedDate = array_last($stats)['date'] ?? null;
 
                 $query = new Query()
                     ->select([
@@ -60,25 +72,26 @@ trait Splatoon3
                     ->orderBy(['date' => SORT_ASC]);
 
                 if ($lastSummariedDate) {
+                    // The summary has every day up to $lastSummariedDate, so start on the next day
                     $query->andWhere([
                         '>=',
                         '{{%battle3}}.[[created_at]]',
-                        $lastSummariedDate . 'T00:00:00+00:00',
+                        new DateTimeImmutable($lastSummariedDate . 'T00:00:00+00:00')
+                            ->add(new DateInterval('P1D'))
+                            ->format(DateTime::ATOM),
                     ]);
                 }
 
                 foreach ($query->all($db) as $row) {
-                    $stats[] = $row;
+                    $row = TypeHelper::array($row);
+                    $stats[] = [
+                        'date' => TypeHelper::string($row['date']),
+                        'battle' => TypeHelper::int($row['battles']),
+                        'user' => TypeHelper::int($row['users']),
+                    ];
                 }
 
-                return ArrayHelper::getColumn(
-                    $stats,
-                    fn (StatEntireUser3|array $model): array => [
-                        'date' => ArrayHelper::getValue($model, 'date'),
-                        'battle' => ArrayHelper::getValue($model, 'battles'),
-                        'user' => ArrayHelper::getValue($model, 'users'),
-                    ],
-                );
+                return $stats;
             },
             Transaction::REPEATABLE_READ,
         );
@@ -95,7 +108,7 @@ trait Splatoon3
     }
 
     /**
-     * @return array{term: array<string, mixed>, agents: list<array<string, mixed>>}
+     * @return array{term: array{s: array<string, mixed>, e: array<string, mixed>}, agents: list<AgentStats>}
      */
     protected function getAgentStats3(): array
     {
@@ -103,33 +116,39 @@ trait Splatoon3
         try {
             $endAt = new DateTimeImmutable()
                 ->setTimeZone(new DateTimeZone('Etc/UTC'))
-                ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time());
+                ->setTimestamp(DateTimeHelper::requestTime());
             $startAt = $endAt->sub(new DateInterval('PT24H'));
-            $list = Battle3::find()
-                ->innerJoinWith(['agent'], false)
-                ->where(['and',
-                    ['{{%battle3}}.[[is_deleted]]' => false],
-                    ['>=', '{{%battle3}}.[[created_at]]', $startAt->format(DateTime::ATOM)],
-                    ['<', '{{%battle3}}.[[created_at]]', $endAt->format(DateTime::ATOM)],
-                ])
-                ->select([
-                    'name' => '{{agent}}.[[name]]',
-                    'battles' => 'COUNT(*)',
-                    'users' => 'COUNT(DISTINCT {{%battle3}}.[[user_id]])',
-                    'min_id' => 'MIN({{%battle3}}.[[id]])',
-                    'max_id' => 'MAX({{%battle3}}.[[id]])',
-                ])
-                ->groupBy(['{{agent}}.[[name]]'])
-                ->asArray()
-                ->all();
-            usort($list, function (array $a, array $b): int {
-                foreach (['battles', 'users', 'min_id'] as $key) {
-                    if ($a[$key] != $b[$key]) {
-                        return $b[$key] <=> $a[$key];
-                    }
-                }
-                return 0;
-            });
+            $list = array_map(
+                static fn (array $row): array => [
+                    'name' => TypeHelper::string($row['name']),
+                    'battles' => TypeHelper::int($row['battles']),
+                    'users' => TypeHelper::int($row['users']),
+                    'min_id' => TypeHelper::int($row['min_id']),
+                    'max_id' => TypeHelper::int($row['max_id']),
+                ],
+                Battle3::find()
+                    ->innerJoinWith(['agent'], false)
+                    ->where(['and',
+                        ['{{%battle3}}.[[is_deleted]]' => false],
+                        ['>=', '{{%battle3}}.[[created_at]]', $startAt->format(DateTime::ATOM)],
+                        ['<', '{{%battle3}}.[[created_at]]', $endAt->format(DateTime::ATOM)],
+                    ])
+                    ->select([
+                        'name' => '{{agent}}.[[name]]',
+                        'battles' => 'COUNT(*)',
+                        'users' => 'COUNT(DISTINCT {{%battle3}}.[[user_id]])',
+                        'min_id' => 'MIN({{%battle3}}.[[id]])',
+                        'max_id' => 'MAX({{%battle3}}.[[id]])',
+                    ])
+                    ->groupBy(['{{agent}}.[[name]]'])
+                    ->asArray()
+                    ->all(),
+            );
+            usort(
+                $list,
+                static fn (array $a, array $b): int => [$b['battles'], $b['users'], $b['min_id']]
+                    <=> [$a['battles'], $a['users'], $a['min_id']],
+            );
             return [
                 'term' => [
                     's' => DateTimeFormatter::unixTimeToJsonArray($startAt->getTimestamp()),
@@ -137,15 +156,15 @@ trait Splatoon3
                 ],
                 'agents' => array_map(
                     fn (array $row): array => [
-                        'name' => (string)$row['name'],
-                        'battles' => (int)$row['battles'],
-                        'users' => (int)$row['users'],
+                        'name' => $row['name'],
+                        'battles' => $row['battles'],
+                        'users' => $row['users'],
                         'versions' => $this->getAgentVersion3(
                             $row['name'],
                             $startAt,
                             $endAt,
-                            (int)$row['min_id'],
-                            (int)$row['max_id'],
+                            $row['min_id'],
+                            $row['max_id'],
                         ),
                     ],
                     $list,
@@ -157,7 +176,7 @@ trait Splatoon3
     }
 
     /**
-     * @return list<array{version: string, battles: int, users: int}>
+     * @return list<AgentVersionStats>
      */
     private function getAgentVersion3(
         string $name,
@@ -168,47 +187,50 @@ trait Splatoon3
     ): array {
         $tz = $this->utc3();
         try {
-            $versions = Battle3::find()
-                ->innerJoinWith(['agent'], false)
-                ->where(['and',
-                    [
-                        '{{agent}}.[[name]]' => $name,
-                        '{{%battle3}}.[[is_deleted]]' => false,
-                    ],
-                    ['between', '{{%battle3}}.[[id]]', $minId, $maxId],
-                    ['>=', '{{%battle3}}.[[created_at]]', $startAt->format(DateTime::ATOM)],
-                    ['<', '{{%battle3}}.[[created_at]]', $endAt->format(DateTime::ATOM)],
-                ])
-                ->select([
-                    'version' => 'MAX({{agent}}.[[version]])',
-                    'battles' => 'COUNT(*)',
-                    'users' => 'COUNT(DISTINCT {{%battle3}}.[[user_id]])',
-                ])
-                ->groupBy(['{{%battle3}}.[[agent_id]]'])
-                ->asArray()
-                ->all();
-            usort($versions, fn (array $a, array $b): int => version_compare($b['version'], $a['version']));
-            return array_map(
-                fn (array $row): array => [
-                    'version' => (string)$row['version'],
-                    'battles' => (int)$row['battles'],
-                    'users' => (int)$row['users'],
+            $versions = array_map(
+                static fn (array $row): array => [
+                    'version' => TypeHelper::string($row['version']),
+                    'battles' => TypeHelper::int($row['battles']),
+                    'users' => TypeHelper::int($row['users']),
                 ],
-                $versions,
+                Battle3::find()
+                    ->innerJoinWith(['agent'], false)
+                    ->where(['and',
+                        [
+                            '{{agent}}.[[name]]' => $name,
+                            '{{%battle3}}.[[is_deleted]]' => false,
+                        ],
+                        ['between', '{{%battle3}}.[[id]]', $minId, $maxId],
+                        ['>=', '{{%battle3}}.[[created_at]]', $startAt->format(DateTime::ATOM)],
+                        ['<', '{{%battle3}}.[[created_at]]', $endAt->format(DateTime::ATOM)],
+                    ])
+                    ->select([
+                        'version' => 'MAX({{agent}}.[[version]])',
+                        'battles' => 'COUNT(*)',
+                        'users' => 'COUNT(DISTINCT {{%battle3}}.[[user_id]])',
+                    ])
+                    ->groupBy(['{{%battle3}}.[[agent_id]]'])
+                    ->asArray()
+                    ->all(),
             );
+            usort($versions, static fn (array $a, array $b): int => version_compare($b['version'], $a['version']));
+            return $versions;
         } finally {
             unset($tz);
         }
     }
 
+    /**
+     * @return Resource<string>
+     */
     private function utc3(): Resource
     {
         $conn = Yii::$app->db;
 
-        $oldTZ = $conn->createCommand("SELECT CURRENT_SETTING('TIMEZONE')")->queryScalar();
+        $oldTZ = TypeHelper::string($conn->createCommand("SELECT CURRENT_SETTING('TIMEZONE')")->queryScalar());
         $conn->createCommand("SET TIMEZONE TO 'Etc/UTC'")->execute();
 
-        return new Resource($oldTZ, function (string $oldTZ) use ($conn): void {
+        return new Resource($oldTZ, static function (string $oldTZ) use ($conn): void {
             $conn->createCommand(sprintf('SET TIMEZONE TO %s', $conn->quoteValue($oldTZ)))
                 ->execute();
         });

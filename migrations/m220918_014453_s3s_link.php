@@ -14,6 +14,7 @@ final class m220918_014453_s3s_link extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('agent_attribute', [
@@ -28,6 +29,7 @@ final class m220918_014453_s3s_link extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('agent_attribute', ['name' => 's3s']);

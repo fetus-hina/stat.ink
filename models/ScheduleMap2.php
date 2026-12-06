@@ -5,26 +5,27 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "schedule_map2".
  *
- * @property integer $schedule_id
- * @property integer $map_id
+ * @property int $schedule_id
+ * @property int $map_id
  *
  * @property Map2 $map
  * @property Schedule2 $schedule
  */
-class ScheduleMap2 extends ActiveRecord
+final class ScheduleMap2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'schedule_map2';
     }
@@ -32,7 +33,8 @@ class ScheduleMap2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['schedule_id', 'map_id'], 'required'],
@@ -51,7 +53,8 @@ class ScheduleMap2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'schedule_id' => 'Schedule ID',
@@ -59,18 +62,12 @@ class ScheduleMap2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMap()
+    public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map2::class, ['id' => 'map_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSchedule()
+    public function getSchedule(): ActiveQuery
     {
         return $this->hasOne(Schedule2::class, ['id' => 'schedule_id']);
     }

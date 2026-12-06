@@ -5,11 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\models\SplatoonVersion;
 use yii\db\Migration;
 
-class m160305_104512_battle_splatoon_version extends Migration
+final class m160305_104512_battle_splatoon_version extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         // versions に取れるのはリリース時間とそのバージョンなので
@@ -45,6 +48,7 @@ class m160305_104512_battle_splatoon_version extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('battle', ['version_id' => null]);

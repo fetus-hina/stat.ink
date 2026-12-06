@@ -14,6 +14,7 @@ final class m240105_161658_session extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%session}}', [
@@ -32,6 +33,7 @@ final class m240105_161658_session extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%session}}');
@@ -42,6 +44,7 @@ final class m240105_161658_session extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

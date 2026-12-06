@@ -5,13 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m180914_064925_becchu_weapons extends Migration
+final class m180914_064925_becchu_weapons extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getWeapons() as $weaponData) {
@@ -19,6 +22,7 @@ class m180914_064925_becchu_weapons extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->getWeapons() as $weaponData) {
@@ -26,6 +30,9 @@ class m180914_064925_becchu_weapons extends Migration
         }
     }
 
+    /**
+     * @return list<array{string, string, string, string, string, ?string, ?string, ?int}>
+     */
     public function getWeapons(): array
     {
         return [

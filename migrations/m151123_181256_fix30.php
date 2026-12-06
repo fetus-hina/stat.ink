@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151123_181256_fix30 extends Migration
+final class m151123_181256_fix30 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         // https://github.com/fetus-hina/stat.ink/issues/30
@@ -20,7 +23,10 @@ class m151123_181256_fix30 extends Migration
         );
     }
 
-    // このコードは絶対に必要ない
+    /**
+     * このコードは絶対に必要ない
+     */
+    #[Override]
     public function safeDown()
     {
         $this->update(

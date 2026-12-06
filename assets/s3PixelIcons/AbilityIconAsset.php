@@ -9,16 +9,20 @@ declare(strict_types=1);
 
 namespace app\assets\s3PixelIcons;
 
+use Override;
+
 final class AbilityIconAsset extends AssetBundle
 {
     /**
      * @var string
      */
+    #[Override]
     public $sourcePath = '@s3-pixel-icons/Chunks Icons/Square Frames';
 
     /**
      * @var array<string, string|string[]>
      */
+    #[Override]
     public array $fileNameMap = [
         'Chunk - 2x Ability.png' => 'ability_doubler.png',
         'Chunk - Bomb Resist.png' => 'sub_resistance_up.png',

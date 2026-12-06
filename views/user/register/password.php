@@ -7,9 +7,9 @@
 
 declare(strict_types=1);
 
-use app\actions\user\RegisterAction;
 use app\components\widgets\Icon;
 use app\components\widgets\PasswordStrength;
+use app\enums\RegisterMethod;
 use app\models\RegisterForm;
 use yii\bootstrap\ActiveForm;
 use yii\helpers\Html;
@@ -26,12 +26,12 @@ use yii\web\View;
   <?= Html::a(
     Icon::help(),
     'https://github.com/fetus-hina/stat.ink/wiki/Store-Your-Password',
-    ['rel' => 'external']
+    ['rel' => 'external'],
   ) . "\n" ?>
 </p>
 <?php $_ = ActiveForm::begin([
   'id' => 'register-form',
-  'action' => ['user/register', 'method' => RegisterAction::METHOD_PASSWORD],
+  'action' => ['user/register', 'method' => RegisterMethod::Password->value],
 ]); echo "\n" ?>
   <?= $_->field($register, 'name')
     ->textInput(['autocomplete' => 'nickname']) . "\n"
@@ -51,7 +51,7 @@ use yii\web\View;
         'app-user',
         'This should be a random string of at least {n} characters and should not be the same as any other site',
         ['n' => 10],
-      )
+      ),
     ) . "\n"
   ?>
   <?= $_->field($register, 'password_repeat')->passwordInput([
@@ -63,7 +63,7 @@ use yii\web\View;
   ]) . "\n" ?>
   <?= Html::submitButton(
     Html::encode(Yii::t('app-user', 'Register')),
-    ['class' => 'btn btn-primary btn-block']
+    ['class' => 'btn btn-primary btn-block'],
   ) . "\n" ?>
 <?php ActiveForm::end(); echo "\n" ?>
 <p class="text-center" style="margin-top:15px">

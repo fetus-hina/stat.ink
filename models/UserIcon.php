@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Exception;
@@ -19,7 +21,6 @@ use yii\helpers\FileHelper;
 use yii\helpers\Url;
 
 use function dirname;
-use function file_exists;
 use function imagealphablending;
 use function imagecopyresampled;
 use function imagecreatefromstring;
@@ -41,7 +42,7 @@ use const PNG_ALL_FILTERS;
 /**
  * This is the model class for table "user_icon".
  *
- * @property integer $user_id
+ * @property int $user_id
  * @property string $filename
  *
  * @property string $url
@@ -49,10 +50,10 @@ use const PNG_ALL_FILTERS;
  *
  * @property User $user
  */
-class UserIcon extends ActiveRecord
+final class UserIcon extends ActiveRecord
 {
-    public const ICON_WIDTH = 500;
-    public const ICON_HEIGHT = 500;
+    public const int ICON_WIDTH = 500;
+    public const int ICON_HEIGHT = 500;
 
     private ?string $mode = null;
     private ?GdImage $imageResource = null;
@@ -86,10 +87,11 @@ class UserIcon extends ActiveRecord
 
     protected static function resizeImage(string $binary): GdImage
     {
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
         if (!$in = @imagecreatefromstring($binary)) {
             throw new Exception();
         }
-        $out = imagecreatetruecolor(static::ICON_WIDTH, static::ICON_HEIGHT);
+        $out = imagecreatetruecolor(self::ICON_WIDTH, self::ICON_HEIGHT);
         $inSize = min(imagesx($in), imagesy($in));
         $inX = (int)(imagesx($in) / 2 - $inSize / 2);
         $inY = (int)(imagesy($in) / 2 - $inSize / 2);
@@ -109,13 +111,10 @@ class UserIcon extends ActiveRecord
             $inSize,
         );
         return $out;
-        // }}}
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'user_icon';
     }
@@ -123,7 +122,8 @@ class UserIcon extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['user_id', 'filename'], 'required'],
@@ -140,7 +140,8 @@ class UserIcon extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',
@@ -148,10 +149,7 @@ class UserIcon extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
@@ -195,9 +193,8 @@ class UserIcon extends ActiveRecord
             case 'delete':
                 if ($this->filename) {
                     $realPath = Yii::getAlias('@app/web/profile-images') . '/' . $this->filename;
-                    if (file_exists($realPath)) {
-                        @unlink($realPath);
-                    }
+                    // phpcs:ignore Generic.PHP.NoSilencedErrors -- another request may remove the file first, which is fine
+                    @unlink($realPath);
                 }
                 break;
         }

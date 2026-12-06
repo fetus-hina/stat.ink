@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170329_090411_rule2 extends Migration
+final class m170329_090411_rule2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('rule2', [
@@ -24,6 +27,7 @@ class m170329_090411_rule2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('rule2');

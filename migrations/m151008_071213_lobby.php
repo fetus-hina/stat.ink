@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151008_071213_lobby extends Migration
+final class m151008_071213_lobby extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('lobby', [
@@ -29,6 +32,7 @@ class m151008_071213_lobby extends Migration
         $this->addForeignKey('fk_battle_8', 'battle', 'lobby_id', 'lobby', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[lobby_id]]');

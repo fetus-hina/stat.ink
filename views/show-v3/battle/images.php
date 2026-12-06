@@ -24,11 +24,11 @@ $imageUrls = array_values(
   array_filter(
     ArrayHelper::getColumn(
       $images,
-      fn (BattleImageGear3|BattleImageJudge3|BattleImageResult3|null $model): ?string => $model && $model->filename
+      static fn (BattleImageGear3|BattleImageJudge3|BattleImageResult3|null $model): ?string => $model && $model->filename
         ? Url::to(sprintf('@imageurl/%s', $model->filename), true)
         : null,
     ),
-    fn (?string $url): bool => $url !== null,
+    static fn (?string $url): bool => $url !== null,
   ),
 );
 

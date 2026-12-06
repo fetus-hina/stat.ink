@@ -7,9 +7,7 @@
 
 declare(strict_types=1);
 
-use app\actions\salmon\v3\stats\schedule\PlayerTrait;
 use app\components\widgets\Icon;
-use app\models\SalmonEvent3;
 use yii\helpers\Html;
 use yii\web\View;
 

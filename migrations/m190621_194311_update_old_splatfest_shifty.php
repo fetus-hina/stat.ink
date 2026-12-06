@@ -8,11 +8,13 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m190621_194311_update_old_splatfest_shifty extends Migration
+final class m190621_194311_update_old_splatfest_shifty extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $db = Yii::$app->db;
@@ -24,9 +26,9 @@ class m190621_194311_update_old_splatfest_shifty extends Migration
             $db->quoteColumnName('period'),
             implode(') AND (', [
                 sprintf('%s IS NOT NULL', $db->quoteColumnName('period')),
-                vsprintf('%s = %s', [
+                vsprintf('%s = %d', [
                     $db->quoteColumnName('map_id'),
-                    $db->quoteValue($stages['mystery']),
+                    $stages['mystery'],
                 ]),
             ]),
         ]));
@@ -45,6 +47,7 @@ class m190621_194311_update_old_splatfest_shifty extends Migration
         ]));
     }
 
+    #[Override]
     public function safeDown()
     {
         $stages = $this->getStages();
@@ -55,6 +58,9 @@ class m190621_194311_update_old_splatfest_shifty extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getStages(): array
     {
         $query = (new Query())
@@ -62,9 +68,16 @@ class m190621_194311_update_old_splatfest_shifty extends Migration
             ->from('map2')
             ->andWhere(['like', 'map2.key', 'mystery%', false]);
 
-        return ArrayHelper::map($query->all(), 'key', 'id');
+        return ArrayHelper::map(
+            $query->all(),
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
+        );
     }
 
+    /**
+     * @return array<string, list<array{int, int}>>
+     */
     public function getLayouts(): array
     {
         $result = [];
@@ -97,9 +110,12 @@ class m190621_194311_update_old_splatfest_shifty extends Migration
         return $result;
     }
 
-    private function loadLayoutData() //: generator
+    /**
+     * @return Generator<int, array{DateTimeImmutable, DateTimeImmutable, string}, mixed, void>
+     */
+    private function loadLayoutData(): Generator
     {
-        if (!$fh = @fopen(__FILE__, 'rt')) {
+        if (!$fh = fopen(__FILE__, 'rt')) {
             throw new Exception('Could not open the file');
         }
         fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
@@ -108,7 +124,7 @@ class m190621_194311_update_old_splatfest_shifty extends Migration
             if ($line === '' || $line[0] === '#') {
                 continue;
             }
-            $items = preg_split('/\s+/', $line, 3);
+            $items = preg_split('/\s+/', $line, 3) ?: throw new RuntimeException(preg_last_error_msg());
             yield [
                 new DateTimeImmutable($items[0]),
                 new DateTimeImmutable($items[1]),

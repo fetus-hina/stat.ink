@@ -16,25 +16,26 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_salmon3_map_king".
  *
- * @property integer|null $map_id
- * @property integer|null $big_map_id
- * @property integer $king_id
- * @property integer $jobs
- * @property integer $cleared
+ * @property int|null $map_id
+ * @property int|null $big_map_id
+ * @property int $king_id
+ * @property int $jobs
+ * @property int $cleared
  *
  * @property BigrunMap3|null $bigMap
  * @property SalmonKing3 $king
  * @property SalmonMap3|null $map
  */
-class StatSalmon3MapKing extends ActiveRecord
+final class StatSalmon3MapKing extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_salmon3_map_king';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['map_id', 'big_map_id'], 'default', 'value' => null],
@@ -49,7 +50,7 @@ class StatSalmon3MapKing extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'map_id' => 'Map ID',

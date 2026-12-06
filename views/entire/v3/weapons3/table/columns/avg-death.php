@@ -7,17 +7,15 @@
 
 declare(strict_types=1);
 
+use app\components\grid\WinRateCorrelationFilter;
 use app\components\widgets\BattleSummaryItemWidget;
 use app\models\StatWeapon3Usage;
 use app\models\StatWeapon3UsagePerVersion;
 use app\models\StatWeapon3XUsage;
 use app\models\StatWeapon3XUsagePerVersion;
-use yii\base\Model;
-use yii\grid\GridView;
-use yii\helpers\Html;
 
 return [
-  'contentOptions' => fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
+  'contentOptions' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
     'class' => 'text-right',
     'data-sort-value' => $model->avg_death,
   ],
@@ -26,10 +24,10 @@ return [
     'data-sort' => 'float',
     'data-sort-default' => 'desc',
   ],
-  'filter' => (require __DIR__ . '/includes/correlation-filter.php')('avg_death'),
+  'filter' => WinRateCorrelationFilter::create('avg_death'),
   'filterOptions' => ['class' => 'text-right'],
   'label' => Yii::t('app-results', 'Avg Deaths'),
-  'value' => fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string => BattleSummaryItemWidget::widget([
+  'value' => static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string => BattleSummaryItemWidget::widget([
     'battles' => $model->battles,
     'max' => $model->max_death,
     'median' => $model->p50_death,

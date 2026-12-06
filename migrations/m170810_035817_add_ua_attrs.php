@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170810_035817_add_ua_attrs extends Migration
+final class m170810_035817_add_ua_attrs extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('agent_attribute', ['name', 'is_automated', 'link_url'], [
@@ -21,6 +24,7 @@ class m170810_035817_add_ua_attrs extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('agent_attribute', [

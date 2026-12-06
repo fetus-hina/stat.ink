@@ -47,7 +47,7 @@ final class StatWeapon2KdWinRateQuery extends ActiveQuery
 
     public function filterStage(?string $key): self
     {
-        if ($key == '') {
+        if (($key ?? '') === '') {
             return $this;
         }
 
@@ -74,7 +74,7 @@ final class StatWeapon2KdWinRateQuery extends ActiveQuery
 
     public function filterRank(?string $key): self
     {
-        if ($key == '') {
+        if (($key ?? '') === '') {
             return $this;
         }
 
@@ -94,7 +94,7 @@ final class StatWeapon2KdWinRateQuery extends ActiveQuery
 
     public function filterWeapon(?string $key): self
     {
-        if ($key == '') {
+        if (($key ?? '') === '') {
             return $this;
         }
 
@@ -109,7 +109,7 @@ final class StatWeapon2KdWinRateQuery extends ActiveQuery
 
     public function filterVersion(?string $vstr): self
     {
-        if ($vstr == '' || $vstr === '*') {
+        if (($vstr ?? '') === '' || $vstr === '*') {
             return $this;
         }
 

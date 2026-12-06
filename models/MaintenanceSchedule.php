@@ -9,31 +9,35 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use app\models\query\MaintenanceScheduleQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "maintenance_schedule".
  *
- * @property integer $id
+ * @property int $id
  * @property string $reason
  * @property string $start_at
  * @property string $end_at
- * @property boolean $enabled
+ * @property bool $enabled
  */
-class MaintenanceSchedule extends ActiveRecord
+final class MaintenanceSchedule extends ActiveRecord
 {
+    #[Override]
     public static function find(): MaintenanceScheduleQuery
     {
         return new MaintenanceScheduleQuery(static::class);
     }
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'maintenance_schedule';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['reason', 'start_at', 'end_at'], 'required'],
@@ -43,7 +47,8 @@ class MaintenanceSchedule extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

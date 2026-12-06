@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\user;
 
 use Override;
@@ -15,7 +17,7 @@ use yii\web\BadRequestHttpException;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class SlackTestAction extends BaseAction
+final class SlackTestAction extends BaseAction
 {
     /**
      * @return array<string, mixed>

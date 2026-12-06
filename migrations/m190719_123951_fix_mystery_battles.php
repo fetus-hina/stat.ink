@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190719_123951_fix_mystery_battles extends Migration
+final class m190719_123951_fix_mystery_battles extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $startPeriod = (int)floor(strtotime('2019-07-18T21:00:00+09:00') / 7200) - 1;
@@ -38,13 +39,14 @@ class m190719_123951_fix_mystery_battles extends Migration
                 "((({{j}}.[[json]]->>0)::JSONB)->'stage'->>'id')::INTEGER = {{map2}}.[[splatnet]]",
                 'JSONB_TYPEOF({{j}}.[[json]]) = ' . $db->quoteValue('string'),
                 '{{battle2}}.[[map_id]] IS NULL',
-                '{{battle2}}.[[period]] >= ' . $db->quoteValue($startPeriod),
+                '{{battle2}}.[[period]] >= ' . $startPeriod,
             ]) . '))',
         );
 
         $this->execute("DROP INDEX {$index}");
     }
 
+    #[Override]
     public function safeDown()
     {
     }

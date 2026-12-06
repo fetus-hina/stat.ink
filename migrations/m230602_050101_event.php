@@ -14,6 +14,7 @@ final class m230602_050101_event extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%event3}}', [
@@ -57,6 +58,7 @@ final class m230602_050101_event extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -72,6 +74,7 @@ final class m230602_050101_event extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

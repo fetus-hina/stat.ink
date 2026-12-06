@@ -14,6 +14,7 @@ final class m231115_085522_stat_x_power_distrib_abstract3_percentile extends Mig
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumns('{{%stat_x_power_distrib_abstract3}}', [
@@ -30,6 +31,7 @@ final class m231115_085522_stat_x_power_distrib_abstract3_percentile extends Mig
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('{{%stat_x_power_distrib_abstract3}}', [
@@ -46,6 +48,7 @@ final class m231115_085522_stat_x_power_distrib_abstract3_percentile extends Mig
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

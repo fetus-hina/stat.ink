@@ -15,9 +15,9 @@ use Throwable;
 use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyResponse;
+use app\enums\PasskeyPurpose;
 use app\models\LoginMethod;
 use app\models\PasskeyAttestationForm;
-use app\models\PasskeyChallenge;
 use app\models\RegisterForm;
 use app\models\User;
 use app\models\UserLoginHistory;
@@ -49,7 +49,7 @@ final class PasskeySignupFinishAction extends BaseAction
         $resp->format = 'json';
 
         // The challenge is single-use; take it before anything can fail
-        $challenge = PasskeyChallengeStore::take(PasskeyChallenge::PURPOSE_SIGNUP, null);
+        $challenge = PasskeyChallengeStore::take(PasskeyPurpose::Signup, null);
         $pending = $challenge?->payload;
         if (
             !$challenge ||
@@ -82,7 +82,7 @@ final class PasskeySignupFinishAction extends BaseAction
 
         try {
             $user = Yii::$app->db->transaction(
-                function () use ($register, $attestation, $pending): User {
+                static function () use ($register, $attestation, $pending): User {
                     $user = $register->toUserModel();
                     if (!$user->save()) {
                         throw new RuntimeException('Failed to save the user');
@@ -125,7 +125,7 @@ final class PasskeySignupFinishAction extends BaseAction
         $appUser = Yii::$app->user;
         $appUser->on(
             \yii\web\User::EVENT_AFTER_LOGIN,
-            function () use ($user): void {
+            static function () use ($user): void {
                 UserLoginHistory::login($user, LoginMethod::METHOD_PASSKEY);
                 User::onLogin($user, LoginMethod::METHOD_PASSKEY);
             },

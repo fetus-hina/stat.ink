@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -23,24 +24,22 @@ use const SORT_ASC;
 /**
  * This is the model class for table "ability2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer|null $splatnet
- * @property boolean $primary_only
+ * @property int|null $splatnet
+ * @property bool $primary_only
  *
  * @property Brand2[] $strengthBrands
  * @property Brand2[] $weaknessBrands
  * @property Gear2[] $gears
  */
-class Ability2 extends ActiveRecord
+final class Ability2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'ability2';
     }
@@ -48,7 +47,8 @@ class Ability2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -64,7 +64,8 @@ class Ability2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -146,7 +147,7 @@ class Ability2 extends ActiveRecord
             ->orderBy(['key' => SORT_ASC])
             ->all();
         return array_values(array_map(
-            fn ($model) => $model->toJsonArray(),
+            static fn ($model): array => $model->toJsonArray(),
             $models,
         ));
     }

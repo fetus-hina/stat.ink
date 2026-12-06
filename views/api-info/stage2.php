@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
-use app\components\helpers\WeaponShortener;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
@@ -53,19 +52,19 @@ $fmt = Yii::$app->formatter;
         Html::encode(Yii::t('app-api-info', 'JSON format')),
       ]),
       ['api-v2/stage'],
-      ['class' => 'label label-default']
-    ) ."\n" ?>
+      ['class' => 'label label-default'],
+    ) . "\n" ?>
   </p>
   <div class="table-responsive table-responsive-force">
     <table class="table table-striped table-condensed table-sortable">
       <thead>
         <tr>
-<?php foreach ($langs as $i => $lang): ?>
-          <?= Html::tag('th', Html::encode($lang['name']), [
+<?php foreach ($langs as $i => $lang) : ?>
+          <?= Html::tag('th', Html::encode($lang->name), [
             'data-sort' => 'string',
             'lang' => $lang->lang,
           ]) . "\n" ?>
-<?php if ($i === 0): ?>
+<?php if ($i === 0) : ?>
           <th data-sort="string"><code>key</code></th>
           <th data-sort="int"><?= Html::encode(Yii::t('app-api-info', 'SplatNet 2')) ?></th>
           <th data-sort="int"><?= Html::encode(Yii::t('app', 'Area')) ?></th>
@@ -75,15 +74,15 @@ $fmt = Yii::$app->formatter;
         </tr>
       </thead>
       <tbody>
-<?php foreach ($stages as $stage): ?>
+<?php foreach ($stages as $stage) : ?>
         <tr>
-<?php foreach ($langs as $i => $lang): ?>
+<?php foreach ($langs as $i => $lang) : ?>
           <?= Html::tag(
             'td',
             Html::encode(Yii::t('app-map2', $stage->name, [], $lang->lang)),
-            ['lang' => $lang->lang]
+            ['lang' => $lang->lang],
           ) . "\n" ?>
-<?php if ($i === 0): ?>
+<?php if ($i === 0) : ?>
           <td><code><?= Html::encode($stage->key) ?></code></td>
           <?= Html::tag(
             'td',
@@ -92,14 +91,14 @@ $fmt = Yii::$app->formatter;
               : Html::tag('code', Html::encode((string)(int)$stage->splatnet)),
             ['data' => [
               'sort-value' => $stage->splatnet === null ? '-1' : (string)(int)$stage->splatnet,
-            ]]
+            ]],
           ) . "\n" ?>
           <?= Html::tag(
             'td',
             $stage->area === null ? '' : $fmt->asInteger($stage->area),
             ['data' => [
               'sort-value' => $stage->area === null ? -1 : (int)$stage->area,
-            ]]
+            ]],
           ) . "\n" ?>
           <?= Html::tag(
             'td',
@@ -108,11 +107,11 @@ $fmt = Yii::$app->formatter;
               : Html::tag(
                 'time',
                 Html::encode($fmt->asDateTime($stage->release_at)),
-                ['datetime' => gmdate(DateTime::ATOM, TypeHelper::int(strtotime($stage->release_at)))]
+                ['datetime' => gmdate(DateTime::ATOM, TypeHelper::int(strtotime($stage->release_at)))],
               ),
             ['data' => [
               'sort-value' => $stage->release_at === null ? -1 : strtotime($stage->release_at),
-            ]]
+            ]],
           ) . "\n" ?>
 <?php endif ?>
 <?php endforeach ?>

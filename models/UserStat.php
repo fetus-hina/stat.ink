@@ -5,9 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use LogicException;
+use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -16,43 +21,49 @@ use yii\db\Query;
 use function gmdate;
 use function implode;
 use function sprintf;
-use function time;
 
 /**
  * This is the model class for table "user_stat".
  *
- * @property integer $user_id
- * @property integer $battle_count
+ * @property int $user_id
+ * @property int $battle_count
  * @property numeric-string|null $wp
  * @property numeric-string|null $wp_short
- * @property integer $total_kill
- * @property integer $total_death
- * @property integer $nawabari_count
+ * @property int $total_kill
+ * @property int $total_death
+ * @property int $nawabari_count
  * @property numeric-string|null $nawabari_wp
- * @property integer $nawabari_kill
- * @property integer $nawabari_death
- * @property integer $gachi_count
+ * @property int $nawabari_kill
+ * @property int $nawabari_death
+ * @property int $gachi_count
  * @property numeric-string|null $gachi_wp
- * @property integer $gachi_kill
- * @property integer $gachi_death
- * @property integer $total_kd_battle_count
- * @property integer $nawabari_inked
- * @property integer $nawabari_inked_max
- * @property integer $nawabari_inked_battle
- * @property integer $gachi_kd_battle
- * @property integer $gachi_kill2
- * @property integer $gachi_death2
- * @property integer $gachi_total_time
- * @property integer $gachi_rank_peak
+ * @property int $gachi_kill
+ * @property int $gachi_death
+ * @property int $total_kd_battle_count
+ * @property int $nawabari_inked
+ * @property int $nawabari_inked_max
+ * @property int $nawabari_inked_battle
+ * @property int $gachi_kd_battle
+ * @property int $gachi_kill2
+ * @property int $gachi_death2
+ * @property int $gachi_total_time
+ * @property int $gachi_rank_peak
  *
  * @property User $user
  */
-class UserStat extends ActiveRecord
+final class UserStat extends ActiveRecord
 {
     /**
-     * @inheritdoc
+     * The IDs of the rules by their keys
+     *
+     * @var array<string, int>|null
      */
-    public static function tableName()
+    private static ?array $ruleIds = null;
+
+    private static ?int $privateLobbyId = null;
+
+    #[Override]
+    public static function tableName(): string
     {
         return 'user_stat';
     }
@@ -60,7 +71,8 @@ class UserStat extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['user_id'], 'required'],
@@ -78,7 +90,8 @@ class UserStat extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',
@@ -99,57 +112,47 @@ class UserStat extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
+    }
+
+    private static function ruleId(string $key): int
+    {
+        if (self::$ruleIds === null) {
+            self::$ruleIds = [];
+            foreach (Rule::find()->all() as $rule) {
+                self::$ruleIds[$rule->key] = $rule->id;
+            }
+        }
+
+        return self::$ruleIds[$key] ?? throw new LogicException("Unknown rule {$key}");
     }
 
     public function createCurrentData(): static
     {
         $db = Yii::$app->db;
-        static $rules = null;
-        if ($rules === null) {
-            $rules = [];
-            foreach (Rule::find()->asArray()->all() as $rule) {
-                $rules[$rule['key']] = (int)$rule['id'];
-            }
-        }
 
-        $condIsNawabari = sprintf(
-            '({{battle}}.[[rule_id]] = %s)',
-            $db->quoteValue($rules['nawabari']),
-        );
-        $condIsArea = sprintf(
-            '({{battle}}.[[rule_id]] = %s)',
-            $db->quoteValue($rules['area']),
-        );
-        $condIsYagura = sprintf(
-            '({{battle}}.[[rule_id]] = %s)',
-            $db->quoteValue($rules['yagura']),
-        );
-        $condIsHoko = sprintf(
-            '({{battle}}.[[rule_id]] = %s)',
-            $db->quoteValue($rules['hoko']),
-        );
+        $condIsNawabari = sprintf('({{battle}}.[[rule_id]] = %d)', self::ruleId('nawabari'));
+        $condIsArea = sprintf('({{battle}}.[[rule_id]] = %d)', self::ruleId('area'));
+        $condIsYagura = sprintf('({{battle}}.[[rule_id]] = %d)', self::ruleId('yagura'));
+        $condIsHoko = sprintf('({{battle}}.[[rule_id]] = %d)', self::ruleId('hoko'));
         $condIsGachi = sprintf('(%s)', implode(' OR ', [
             $condIsArea,
             $condIsYagura,
             $condIsHoko,
         ]));
 
-        static $private = null;
-        if ($private === null) {
-            $private = TypeHelper::instanceOf(Lobby::findOne(['key' => 'private']), Lobby::class)->id;
-        }
+        self::$privateLobbyId ??= TypeHelper::instanceOf(
+            Lobby::findOne(['key' => 'private']),
+            Lobby::class,
+        )->id;
         $condIsNotPrivate = sprintf(
-            '({{battle}}.[[lobby_id]] IS NULL OR {{battle}}.[[lobby_id]] <> %s)',
-            $db->quoteValue($private),
+            '({{battle}}.[[lobby_id]] IS NULL OR {{battle}}.[[lobby_id]] <> %d)',
+            self::$privateLobbyId,
         );
 
-        $now = $_SERVER['REQUEST_TIME'] ?? time();
+        $now = DateTimeHelper::requestTime();
         $cond24Hours = sprintf(
             '(({{battle}}.[[end_at]] IS NOT NULL) AND ({{battle}}.[[end_at]] BETWEEN %s AND %s))',
             $db->quoteValue(gmdate('Y-m-d H:i:sO', $now - 86400 + 1)),
@@ -451,7 +454,7 @@ class UserStat extends ActiveRecord
             ->leftJoin('rank rank_after', '{{battle}}.[[rank_after_id]] = {{rank_after}}.[[id]]')
             ->andWhere(['{{battle}}.[[user_id]]' => $this->user_id]);
 
-        $this->attributes = $query->createCommand()->queryOne() |> TypeHelper::array(...);
+        $this->setAttributes($query->createCommand()->queryOne() |> TypeHelper::array(...));
 
         $keys = [
             'battle_count', 'total_kill', 'total_death', 'total_kd_battle_count',

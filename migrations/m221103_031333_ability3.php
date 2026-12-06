@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 use app\components\db\AutoKey;
 use app\components\db\Migration;
-use yii\helpers\ArrayHelper;
 
 final class m221103_031333_ability3 extends Migration
 {
     use AutoKey;
 
+    #[Override]
     public function vacuumTables(): array
     {
         return ['{{%ability3}}'];
@@ -23,6 +23,7 @@ final class m221103_031333_ability3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%ability3}}', [
@@ -36,14 +37,14 @@ final class m221103_031333_ability3 extends Migration
         $this->batchInsert(
             '{{%ability3}}',
             ['key', 'name', 'rank', 'primary_only'],
-            ArrayHelper::getColumn(
-                $this->getData(),
-                fn (array $item): array => [
-                    (string)ArrayHelper::getValue($item, 'key'),
-                    (string)ArrayHelper::getValue($item, 'name'),
-                    (int)ArrayHelper::getValue($item, 'rank'),
-                    (bool)ArrayHelper::getValue($item, 'primary_only'),
+            array_map(
+                static fn (array $item): array => [
+                    $item['key'],
+                    $item['name'],
+                    $item['rank'],
+                    $item['primary_only'],
                 ],
+                $this->getData(),
             ),
         );
 
@@ -53,6 +54,7 @@ final class m221103_031333_ability3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%ability3}}');
@@ -60,6 +62,9 @@ final class m221103_031333_ability3 extends Migration
         return true;
     }
 
+    /**
+     * @return list<array{key: string, name: string, rank: int, primary_only: bool}>
+     */
     private function getData(): array
     {
         $abilities1 = [
@@ -102,22 +107,24 @@ final class m221103_031333_ability3 extends Migration
 
     /**
      * @param string[] $names
+     * @return list<array{key: string, name: string, rank: int, primary_only: bool}>
      */
     private function abilityNamesToData(array $names, int $baseRank, bool $primaryOnly): array
     {
-        return array_values(
-            array_map(
-                fn (string $name, int $i): array => $this->abilityNameToData(
-                    $name,
-                    $baseRank + $i * 10,
-                    $primaryOnly,
-                ),
-                array_values($names),
-                range(0, count($names) - 1),
+        return array_map(
+            fn (string $name, int $i): array => $this->abilityNameToData(
+                $name,
+                $baseRank + $i * 10,
+                $primaryOnly,
             ),
+            array_values($names),
+            range(0, count($names) - 1),
         );
     }
 
+    /**
+     * @return array{key: string, name: string, rank: int, primary_only: bool}
+     */
     private function abilityNameToData(string $name, int $rank, bool $primaryOnly): array
     {
         $name = trim($name);

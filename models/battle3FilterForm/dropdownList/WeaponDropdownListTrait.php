@@ -25,7 +25,6 @@ use function vsprintf;
 
 use const SORT_ASC;
 use const SORT_DESC;
-use const SORT_LOCALE_STRING;
 
 trait WeaponDropdownListTrait
 {
@@ -69,15 +68,16 @@ trait WeaponDropdownListTrait
         }
 
         $fmt = Yii::$app->formatter;
+        $weapons = [];
+        foreach ($list as $model) {
+            $weapons[$model->weapon->key] = vsprintf('%s (%s)', [
+                Yii::t('app-weapon3', $model->weapon->name),
+                $fmt->asInteger((int)$model->battles),
+            ]);
+        }
+
         return [
-            Yii::t('app', 'Favorite Weapons') => ArrayHelper::map(
-                $list,
-                'weapon.key',
-                fn (UserWeapon3 $model): string => vsprintf('%s (%s)', [
-                    Yii::t('app-weapon3', $model->weapon->name),
-                    $fmt->asInteger((int)$model->battles),
-                ]),
-            ),
+            Yii::t('app', 'Favorite Weapons') => $weapons,
         ];
     }
 
@@ -86,20 +86,17 @@ trait WeaponDropdownListTrait
      */
     private function getWeaponTypeDropdown(): array
     {
-        $weapons = ArrayHelper::map(
-            Weapon3::find()
-                ->with(['mainweapon'])
-                ->all(),
-            'key',
-            fn (Weapon3 $model): string => Yii::t('app-weapon3', $model->name),
-            fn (Weapon3 $model): int => $model->mainweapon->type_id,
-        );
+        $weapons = [];
+        foreach (Weapon3::find()->with(['mainweapon'])->all() as $model) {
+            $weapons[$model->mainweapon->type_id][$model->key] = Yii::t('app-weapon3', $model->name);
+        }
 
-        return ArrayHelper::map(
-            WeaponType3::find()->orderBy(['rank' => SORT_ASC])->all(),
-            fn (WeaponType3 $model): string => Yii::t('app-weapon3', $model->name),
-            fn (WeaponType3 $model): array => $this->renderWeaponTypeList($model, $weapons),
-        );
+        $results = [];
+        foreach (WeaponType3::find()->orderBy(['rank' => SORT_ASC])->all() as $model) {
+            $results[Yii::t('app-weapon3', $model->name)] = $this->renderWeaponTypeList($model, $weapons);
+        }
+
+        return $results;
     }
 
     /**
@@ -119,10 +116,7 @@ trait WeaponDropdownListTrait
                     Yii::t('app-weapon3', $type->name),
                 ]),
             ],
-            ArrayHelper::asort(
-                $weapons[$type->id] ?? [],
-                SORT_LOCALE_STRING,
-            ),
+            ArrayHelper::asortLocale($weapons[$type->id] ?? []),
         );
     }
 
@@ -131,18 +125,16 @@ trait WeaponDropdownListTrait
      */
     private function getSubweaponDropdown(): array
     {
+        $subs = [];
+        foreach (Subweapon3::find()->all() as $model) {
+            $subs[vsprintf('%s%s', [Battle3FilterForm::PREFIX_WEAPON_SUB, $model->key])] = Yii::t(
+                'app-subweapon3',
+                $model->name,
+            );
+        }
+
         return [
-            Yii::t('app', 'Sub Weapon') => ArrayHelper::asort(
-                ArrayHelper::map(
-                    Subweapon3::find()->all(),
-                    fn (Subweapon3 $model): string => vsprintf('%s%s', [
-                        Battle3FilterForm::PREFIX_WEAPON_SUB,
-                        $model->key,
-                    ]),
-                    fn (Subweapon3 $model): string => Yii::t('app-subweapon3', $model->name),
-                ),
-                SORT_LOCALE_STRING,
-            ),
+            Yii::t('app', 'Sub Weapon') => ArrayHelper::asortLocale($subs),
         ];
     }
 
@@ -151,18 +143,16 @@ trait WeaponDropdownListTrait
      */
     private function getSpecialDropdown(): array
     {
+        $specials = [];
+        foreach (Special3::find()->all() as $model) {
+            $specials[vsprintf('%s%s', [Battle3FilterForm::PREFIX_WEAPON_SPECIAL, $model->key])] = Yii::t(
+                'app-special3',
+                $model->name,
+            );
+        }
+
         return [
-            Yii::t('app', 'Special') => ArrayHelper::asort(
-                ArrayHelper::map(
-                    Special3::find()->all(),
-                    fn (Special3 $model): string => vsprintf('%s%s', [
-                        Battle3FilterForm::PREFIX_WEAPON_SPECIAL,
-                        $model->key,
-                    ]),
-                    fn (Special3 $model): string => Yii::t('app-special3', $model->name),
-                ),
-                SORT_LOCALE_STRING,
-            ),
+            Yii::t('app', 'Special') => ArrayHelper::asortLocale($specials),
         ];
     }
 }

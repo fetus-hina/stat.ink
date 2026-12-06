@@ -8,18 +8,13 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Query;
 
-class m190622_142314_death_reason_inkfurler extends Migration
+final class m190622_142314_death_reason_inkfurler extends Migration
 {
+    #[Override]
     public function safeUp()
     {
-        $type = (new Query())
-            ->select('id')
-            ->from('death_reason_type2')
-            ->where(['key' => 'gadget'])
-            ->limit(1)
-            ->scalar();
+        $type = $this->key2id('death_reason_type2', 'gadget');
 
         $this->insert('death_reason2', [
             'key' => 'piropiro',
@@ -29,6 +24,7 @@ class m190622_142314_death_reason_inkfurler extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2', ['key' => 'piropiro']);

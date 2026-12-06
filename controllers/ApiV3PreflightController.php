@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\controllers;
 
 use Override;
@@ -24,13 +26,11 @@ use const SORT_NATURAL;
 
 final class ApiV3PreflightController extends Controller
 {
+    #[Override]
     public $enableCsrfValidation = false;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
-    public function init()
+    #[Override]
+    public function init(): void
     {
         Yii::$app->language = 'en-US';
         Yii::$app->timeZone = 'Etc/UTC';

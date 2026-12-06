@@ -1,8 +1,11 @@
 includes:
   - vendor/mspirkov/yii2-phpstan/extension.neon
+  - data/phpstan/extensions.neon
 
 parameters:
-  level: 8
+  level: max
+  # #[Override] on the methods that override or implement a parent's (#2129)
+  checkMissingOverrideMethodAttribute: true
   phpVersion: 80500
 
   paths:
@@ -11,8 +14,11 @@ parameters:
     - commands/
     - components/
     - controllers/
+    - data/phpcs/
     - deploy/deploy.php
+    - enums/
     - messages/
+    - migrations/
     - models/
     - views/
 
@@ -23,6 +29,10 @@ parameters:
 
   scanDirectories:
     - deploy/vendor/deployer/deployer/src/
+    # PHP_CodeSniffer for the sniffs in data/phpcs/, which Composer does not autoload. Its
+    # autoloader is not used as a bootstrap file, since it comes before the class map of Yii and
+    # loads yii\helpers\ArrayHelper of the vendor in the tests that run PHPStan.
+    - vendor/squizlabs/php_codesniffer/src/
 
   ignoreErrors:
     -
@@ -45,10 +55,6 @@ parameters:
       identifier: booleanNot.alwaysFalse
       path: components/helpers/I18n.php
     -
-      # Used by the migrations, which are not analysed
-      identifier: trait.unused
-      path: components/db/*
-    -
       # Public or protected API; narrowing it is a signature change for callers and subclasses
       identifier: return.unusedType
       paths:
@@ -56,14 +62,9 @@ parameters:
         - components/formatters/api/v3/SalmonPlayerApiFormatter.php
         - components/formatters/api/v3/SalmonSpecialUseApiFormatter.php
         - components/formatters/api/v3/SalmonWaveApiFormatter.php
-        - components/widgets/BattleFilterWidget.php
         - components/widgets/BattleKillDeathColumn.php
-        - components/widgets/HappyNewYearWidget.php
         - components/widgets/Icon.php
-        - components/widgets/IndexI18nButtons.php
-        - components/widgets/Label.php
         - components/widgets/SnsWidget.php
-        - components/widgets/battle/panelItem/SalmonItem3Widget.php
     -
       # The return types match the callback type that the receiver documents,
       # and the never-returned members come only from PHPDoc types
@@ -86,19 +87,9 @@ parameters:
         - actions/api/v3/PostBattleAction.php
         - actions/api/v3/salmon/PostSalmonAction.php
     -
-      # Kept to document the category order with the other CATEGORY_* constants
-      identifier: classConstant.unused
-      path: actions/site/LicenseAction.php
-    -
-      # Every table keeps the same $compats/$remarks shape, even when it is empty
-      identifiers:
-        - isset.offset
-        - nullCoalesce.offset
-      path: commands/Api2MarkdownController.php
-    -
       # findMissing() keeps the extra fields of the calls (file, line), which its PHPDoc cannot express
       identifier: offsetAccess.notFound
-      message: '#^Offset ''(file|line)'' might not exist on array\{category: string, message: string, reason: string, \.\.\.\}\.$#'
+      message: '#^Offset ''(file|line)'' might not exist on array\{category: string, message: string, reason: app\\enums\\TranslationMissingReason, \.\.\.\}\.$#'
       path: commands/i18n/CheckKeysAction.php
     -
       # Runtime guard for values that only PHPDoc types
@@ -118,19 +109,10 @@ parameters:
       identifier: instanceof.alwaysTrue
       path: models/query/AcceptLanguageQuery.php
     -
-      # config/git-revision.php is generated at deployment and may be absent
-      # (the error is reported only when the file exists)
-      identifier: nullCoalesce.offset
-      path: views/layouts/footer.php
-      reportUnmatched: false
-    -
       # asArray() queries return arrays, but ActiveQuery types the results by the model
       identifier: argument.type
       message: '#^Parameter \#\d+ \$callback of function (array_map|usort) expects .+, Closure\(array(, array)?\): .+ given\.$#'
       paths:
-        - actions/api/info/GearAction.php
-        - actions/api/info/Weapon2Action.php
-        - actions/api/info/WeaponAction.php
         - actions/entire/users/Splatoon2.php
         - actions/show/v2/UserStatReportAction.php
     -
@@ -168,9 +150,13 @@ parameters:
   typeAliases:
     DailyData: 'array{rule_id: int, date: string, count: int, avg: float, final: ?float, max: float, max_id: int, min: float}'
     EventStats: 'array<int, array<int, array{tide_id: int, event_id: int, waves: int, cleared: int, total_quota: int, total_delivered: int}>>'
+    NumericOrNull: 'int|float|numeric-string|null'
     OverfishingStats: 'array{total: TotalEggs, waves: WaveStats[]}'
     PlayerStats: 'array{name: string, number: string, jobs: int, cleared: int, waves: int, max_danger_rate: int|float|numeric-string|null, clear_danger_rate: int|float|numeric-string|null, total_golden_result: int|null, avg_golden_result: int|float|numeric-string|null, max_golden_result: int|float|numeric-string|null, total_golden: int|null, avg_golden: int|float|numeric-string|null, max_golden: int|null, total_rescue: int|null, avg_rescue: int|float|numeric-string|null, total_rescued: int|null, avg_rescued: int|float|numeric-string|null, total_boss: int|null, avg_boss: int|float|numeric-string|null}'
+    ScheduleSpecialStats: 'array{special_id: int, count: int, cleared: int, avg_waves: NumericOrNull, max_golden: int|null, total_golden: int|null, avg_golden: NumericOrNull, max_power: int|null, total_power: int|null, avg_power: NumericOrNull, total_rescues: int|null, avg_rescues: NumericOrNull, total_rescued: int|null, avg_rescued: NumericOrNull, total_defeat_boss: int|null, avg_defeat_boss: NumericOrNull}'
+    SalmonMapTide3: 'array{stage_id: int|null, big_stage_id: int|null, total: int, clear: int, tides: array<int, int>, clears: array<int, int>}'
     TotalEggs: 'array{total_3_night: int|null, total_2_night: int|null, total_1_night: int|null, total_0_night: int|null}'
+    UserStatReport2Row: 'array{date: string, lobby_id: int, lobby_key: string, mode_id: int, mode_key: string, rule_id: int, rule_key: string, rule_name: string, team_id: string|null, map_key: string, map_name: string, weapon_key: string, weapon_name: string, version_tag: string, version_name: string, battles: int, wins: int, kills_for_ratio: int, deaths_for_ratio: int, avg_kill_or_assist: NumericOrNull, avg_kill: NumericOrNull, avg_death: NumericOrNull, avg_special: NumericOrNull, min_kill_or_assist: NumericOrNull, min_kill: NumericOrNull, min_death: NumericOrNull, min_special: NumericOrNull, max_kill_or_assist: NumericOrNull, max_kill: NumericOrNull, max_death: NumericOrNull, max_special: NumericOrNull, med_kill_or_assist: NumericOrNull, med_kill: NumericOrNull, med_death: NumericOrNull, med_special: NumericOrNull, mod_kill_or_assist: NumericOrNull, mod_kill: NumericOrNull, mod_death: NumericOrNull, mod_special: NumericOrNull}'
     WaveStats: 'array{event_id: int, tide_id: int, golden_eggs: int}'
     WeaponStats: 'array{weapon_id: int, normal_waves: int, normal_cleared: int, xtra_waves: int, xtra_cleared: int}'
     SAssists: '\app\models\StatWeapon3Assist[]|\app\models\StatWeapon3AssistPerVersion[]'
@@ -191,6 +177,10 @@ parameters:
   mspirkovYii2:
     enableAllRules: false
     enableValidationRules: true
+    # The assets are in node_modules and resources/.compiled, which the PHPStan job of CI
+    # neither installs nor builds
+    assetFileExistenceValidation:
+      enabled: false
     aliases:
       '@app': .
     yiiAppTypes:

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\helpers\salmonStatsV3;
 
 use DateTimeImmutable;
+use LogicException;
 use Throwable;
 use Yii;
 use app\models\Salmon3UserStatsGoldenEgg;
@@ -19,7 +20,6 @@ use app\models\User;
 use yii\db\ActiveRecord;
 use yii\db\Connection;
 use yii\db\Query;
-use LogicException;
 
 use function array_keys;
 use function array_map;
@@ -72,7 +72,7 @@ trait UserGoldenEggTrait
         User $user,
         DateTimeImmutable $now,
     ): void {
-        $q = fn (float $pos, bool $isTeam): string => vsprintf(
+        $q = static fn (float $pos, bool $isTeam): string => vsprintf(
             'PERCENTILE_CONT(%.2f) WITHIN GROUP (ORDER BY %s.%s)',
             [
                 $pos,
@@ -81,7 +81,7 @@ trait UserGoldenEggTrait
             ],
         );
 
-        $mode = fn (bool $isTeam): string => vsprintf('MODE() WITHIN GROUP (ORDER BY %s.%s)', [
+        $mode = static fn (bool $isTeam): string => vsprintf('MODE() WITHIN GROUP (ORDER BY %s.%s)', [
             $db->quoteTableName($isTeam ? '{{%salmon3}}' : '{{%salmon_player3}}'),
             $db->quoteColumnName('golden_eggs'),
         ]);

@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\v2;
 
 use Override;
@@ -16,7 +18,7 @@ use function array_map;
 
 use const SORT_ASC;
 
-class StageAction extends BaseAction
+final class StageAction extends BaseAction
 {
     /**
      * @return array<mixed>
@@ -27,7 +29,7 @@ class StageAction extends BaseAction
         $response = Yii::$app->getResponse();
         $response->format = 'json';
         return array_map(
-            fn (Map2 $map): array => $map->toJsonArray(),
+            static fn (Map2 $map): array => $map->toJsonArray(),
             Map2::find()->orderBy(['id' => SORT_ASC])->all(),
         );
     }

@@ -12,7 +12,6 @@ use app\models\Event3StatsPower;
 use app\models\Event3StatsPowerPeriod;
 use app\models\EventPeriod3;
 use app\models\EventSchedule3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 

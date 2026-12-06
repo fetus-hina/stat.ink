@@ -11,10 +11,12 @@ namespace app\components\widgets;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
 use app\assets\TimezoneDialogAsset;
+use app\components\helpers\DateTimeHelper;
 use app\models\Country;
 use app\models\Timezone;
 use app\models\TimezoneGroup;
@@ -38,11 +40,8 @@ use function vsprintf;
 
 final class TimezoneDialog extends Dialog
 {
-    /**
-     * @inheritdoc
-     * @return void
-     */
-    public function init()
+    #[Override]
+    public function init(): void
     {
         parent::init();
 
@@ -139,7 +138,7 @@ final class TimezoneDialog extends Dialog
     private function renderTimezoneDetail(Timezone $tz, bool $renderGroup): string
     {
         $flags = implode(' ', array_map(
-            function (?Country $country): string {
+            static function (?Country $country): string {
                 if (!$country) {
                     return (string)FlagIcon::fg('none');
                 }
@@ -245,7 +244,7 @@ final class TimezoneDialog extends Dialog
     private function renderOffset(Timezone $tz): string
     {
         $time = new DateTimeImmutable()
-            ->setTimestamp($_SERVER['REQUEST_TIME'])
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->setTimezone(new DateTimeZone($tz->identifier));
         $offset = $time->getOffset();
 
@@ -271,6 +270,7 @@ final class TimezoneDialog extends Dialog
         );
     }
 
+    #[Override]
     protected function renderFooter(): string
     {
         $close = Html::tag(

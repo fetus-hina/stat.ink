@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use app\components\helpers\TypeHelper;
@@ -18,25 +21,23 @@ use function array_merge;
 /**
  * This is the model class for table "gear".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
- * @property integer $type_id
- * @property integer $brand_id
+ * @property int $type_id
+ * @property int $brand_id
  * @property string $name
- * @property integer $ability_id
+ * @property int $ability_id
  *
  * @property Ability $ability
  * @property Brand $brand
  * @property GearType $type
  */
-class Gear extends ActiveRecord
+final class Gear extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'gear';
     }
@@ -44,7 +45,8 @@ class Gear extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'type_id', 'brand_id', 'name', 'ability_id'], 'required'],
@@ -57,7 +59,8 @@ class Gear extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -69,26 +72,17 @@ class Gear extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getAbility()
+    public function getAbility(): ActiveQuery
     {
         return $this->hasOne(Ability::class, ['id' => 'ability_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBrand()
+    public function getBrand(): ActiveQuery
     {
         return $this->hasOne(Brand::class, ['id' => 'brand_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getType()
+    public function getType(): ActiveQuery
     {
         return $this->hasOne(GearType::class, ['id' => 'type_id']);
     }

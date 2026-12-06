@@ -16,75 +16,76 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "splatfest3_stats_weapon".
  *
- * @property integer $fest_id
- * @property integer $lobby_id
- * @property integer $weapon_id
- * @property integer $battles
- * @property integer $wins
- * @property double|null $avg_kill
- * @property double|null $sd_kill
- * @property integer $min_kill
- * @property integer|null $p05_kill
- * @property integer|null $p25_kill
- * @property integer|null $p50_kill
- * @property integer|null $p75_kill
- * @property integer|null $p95_kill
- * @property integer $max_kill
- * @property integer|null $mode_kill
- * @property double|null $avg_assist
- * @property double|null $sd_assist
- * @property integer $min_assist
- * @property integer|null $p05_assist
- * @property integer|null $p25_assist
- * @property integer|null $p50_assist
- * @property integer|null $p75_assist
- * @property integer|null $p95_assist
- * @property integer $max_assist
- * @property integer|null $mode_assist
- * @property double|null $avg_death
- * @property double|null $sd_death
- * @property integer $min_death
- * @property integer|null $p05_death
- * @property integer|null $p25_death
- * @property integer|null $p50_death
- * @property integer|null $p75_death
- * @property integer|null $p95_death
- * @property integer $max_death
- * @property integer|null $mode_death
- * @property double|null $avg_special
- * @property double|null $sd_special
- * @property integer $min_special
- * @property integer|null $p05_special
- * @property integer|null $p25_special
- * @property integer|null $p50_special
- * @property integer|null $p75_special
- * @property integer|null $p95_special
- * @property integer $max_special
- * @property integer|null $mode_special
- * @property double|null $avg_inked
- * @property double|null $sd_inked
- * @property integer $min_inked
- * @property integer|null $p05_inked
- * @property integer|null $p25_inked
- * @property integer|null $p50_inked
- * @property integer|null $p75_inked
- * @property integer|null $p95_inked
- * @property integer $max_inked
- * @property integer|null $mode_inked
+ * @property int $fest_id
+ * @property int $lobby_id
+ * @property int $weapon_id
+ * @property int $battles
+ * @property int $wins
+ * @property float|null $avg_kill
+ * @property float|null $sd_kill
+ * @property int $min_kill
+ * @property int|null $p05_kill
+ * @property int|null $p25_kill
+ * @property int|null $p50_kill
+ * @property int|null $p75_kill
+ * @property int|null $p95_kill
+ * @property int $max_kill
+ * @property int|null $mode_kill
+ * @property float|null $avg_assist
+ * @property float|null $sd_assist
+ * @property int $min_assist
+ * @property int|null $p05_assist
+ * @property int|null $p25_assist
+ * @property int|null $p50_assist
+ * @property int|null $p75_assist
+ * @property int|null $p95_assist
+ * @property int $max_assist
+ * @property int|null $mode_assist
+ * @property float|null $avg_death
+ * @property float|null $sd_death
+ * @property int $min_death
+ * @property int|null $p05_death
+ * @property int|null $p25_death
+ * @property int|null $p50_death
+ * @property int|null $p75_death
+ * @property int|null $p95_death
+ * @property int $max_death
+ * @property int|null $mode_death
+ * @property float|null $avg_special
+ * @property float|null $sd_special
+ * @property int $min_special
+ * @property int|null $p05_special
+ * @property int|null $p25_special
+ * @property int|null $p50_special
+ * @property int|null $p75_special
+ * @property int|null $p95_special
+ * @property int $max_special
+ * @property int|null $mode_special
+ * @property float|null $avg_inked
+ * @property float|null $sd_inked
+ * @property int $min_inked
+ * @property int|null $p05_inked
+ * @property int|null $p25_inked
+ * @property int|null $p50_inked
+ * @property int|null $p75_inked
+ * @property int|null $p95_inked
+ * @property int $max_inked
+ * @property int|null $mode_inked
  *
  * @property Splatfest3 $fest
  * @property Lobby3 $lobby
  * @property Weapon3 $weapon
  */
-class Splatfest3StatsWeapon extends ActiveRecord
+final class Splatfest3StatsWeapon extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splatfest3_stats_weapon';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['avg_kill', 'sd_kill', 'p05_kill', 'p25_kill', 'p50_kill', 'p75_kill', 'p95_kill', 'mode_kill', 'avg_assist', 'sd_assist', 'p05_assist', 'p25_assist', 'p50_assist', 'p75_assist', 'p95_assist', 'mode_assist', 'avg_death', 'sd_death', 'p05_death', 'p25_death', 'p50_death', 'p75_death', 'p95_death', 'mode_death', 'avg_special', 'sd_special', 'p05_special', 'p25_special', 'p50_special', 'p75_special', 'p95_special', 'mode_special', 'avg_inked', 'sd_inked', 'p05_inked', 'p25_inked', 'p50_inked', 'p75_inked', 'p95_inked', 'mode_inked'], 'default', 'value' => null],
@@ -100,7 +101,7 @@ class Splatfest3StatsWeapon extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'fest_id' => 'Fest ID',

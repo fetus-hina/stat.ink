@@ -12,9 +12,7 @@ use app\assets\ColorSchemeAsset;
 use app\assets\JqueryEasyChartjsAsset;
 use app\assets\RatioAsset;
 use app\models\Knockout3Histogram;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
-use yii\helpers\Json;
 use yii\web\JsExpression;
 use yii\web\View;
 
@@ -34,11 +32,10 @@ RatioAsset::register($this);
 
 $this->registerJs('$(".histogram").easyChartJs();');
 
-$histogram = ArrayHelper::map(
-  $data,
-  fn (Knockout3Histogram $model): int => (int)$model->class_value,
-  fn (Knockout3Histogram $model): int => (int)$model->count,
-);
+$histogram = [];
+foreach ($data as $model) {
+  $histogram[$model->class_value] = $model->count;
+}
 
 $datasetHistogram = [
   'backgroundColor' => [
@@ -51,7 +48,7 @@ $datasetHistogram = [
   'borderWidth' => 1,
   'categoryPercentage' => 1.0,
   'data' => array_map(
-    fn (int $x, int $y): array => compact('x', 'y'),
+    static fn (int $x, int $y): array => compact('x', 'y'),
     array_keys($histogram),
     array_values($histogram),
   ),
@@ -85,7 +82,7 @@ echo Html::tag('div', '', [
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'offset' => false,
             'title' => [

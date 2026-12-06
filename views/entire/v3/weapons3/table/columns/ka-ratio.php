@@ -7,23 +7,22 @@
 
 declare(strict_types=1);
 
-use app\components\widgets\KillRatioBadgeWidget;
+use app\components\grid\WinRateCorrelationFilter;
 use app\models\StatWeapon3Usage;
 use app\models\StatWeapon3UsagePerVersion;
 use app\models\StatWeapon3XUsage;
 use app\models\StatWeapon3XUsagePerVersion;
-use yii\helpers\Html;
 
-$ratio = fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): ?float => $model->avg_death > 0
+$ratio = static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): ?float => $model->avg_death > 0
   ? ($model->avg_kill + $model->avg_assist) / $model->avg_death
   : null;
 
 return [
-  'contentOptions' => function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model) use ($ratio): array {
+  'contentOptions' => static function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model) use ($ratio): array {
     $kr = $ratio($model);
     return [
       'class' => 'text-right',
-      'data-sort-value' => $kr === null ? '0' : $kr,
+      'data-sort-value' => $kr ?? '0',
     ];
   },
   'format' => ['decimal', 3],
@@ -31,7 +30,7 @@ return [
     'data-sort' => 'float',
     'data-sort-default' => 'desc',
   ],
-  'filter' => (require __DIR__ . '/includes/correlation-filter.php')($ratio),
+  'filter' => WinRateCorrelationFilter::create($ratio),
   'filterOptions' => ['class' => 'text-right'],
   'label' => Yii::t('app-entire', 'K+A/D'),
   'value' => $ratio,

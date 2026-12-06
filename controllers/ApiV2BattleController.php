@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\controllers;
 
 use Override;
@@ -34,8 +36,9 @@ use function preg_match;
 use const SORT_ASC;
 use const SORT_DESC;
 
-class ApiV2BattleController extends Controller
+final class ApiV2BattleController extends Controller
 {
+    #[Override]
     public $enableCsrfValidation = false;
 
     #[Override]
@@ -46,7 +49,8 @@ class ApiV2BattleController extends Controller
         parent::init();
     }
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return array_merge(parent::behaviors(), [
             'contentNegotiator' => [
@@ -89,7 +93,8 @@ class ApiV2BattleController extends Controller
         ];
     }
 
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'create' => [
@@ -120,7 +125,7 @@ class ApiV2BattleController extends Controller
             return $model->getErrors();
         }
         return $this->createList(
-            $model->screen_name != ''
+            !TypeHelper::isBlank($model->screen_name)
                 ? User::findOne(['screen_name' => $model->screen_name])
                 : null,
             $model,
@@ -177,7 +182,6 @@ class ApiV2BattleController extends Controller
         } else {
             $query->withFreshness()
                 ->with([
-                    // {{{
                     'agent',
                     'agentGameVersion',
                     'battleDeathReasons',
@@ -224,7 +228,6 @@ class ApiV2BattleController extends Controller
                     'weapon.subweapon',
                     'weapon.type',
                     'weapon.type.category',
-                    // }}}
                 ]);
 
             foreach (['headgear', 'clothing', 'shoes'] as $_) {
@@ -240,18 +243,18 @@ class ApiV2BattleController extends Controller
         if ($user) {
             $query->andWhere(['{{battle2}}.[[user_id]]' => $user->id]);
         }
-        if ($model->newer_than != '') {
+        if (!TypeHelper::isBlank($model->newer_than)) {
             $query->andWhere(['>', '{{battle2}}.[[id]]', (int)$model->newer_than]);
         }
-        if ($model->older_than != '') {
+        if (!TypeHelper::isBlank($model->older_than)) {
             $query->andWhere(['<', '{{battle2}}.[[id]]', (int)$model->older_than]);
         }
-        if ($model->order != '') {
+        if (!TypeHelper::isBlank($model->order)) {
             switch ($model->order) {
                 case 'asc':
                 case 'desc':
                 default:
-                    $query->orderBy(['id' => ($model->order == 'asc' ? SORT_ASC : SORT_DESC)]);
+                    $query->orderBy(['id' => ($model->order === 'asc' ? SORT_ASC : SORT_DESC)]);
                     break;
 
                 case 'splatnet_asc':
@@ -263,7 +266,7 @@ class ApiV2BattleController extends Controller
                     break;
             }
         }
-        if ($model->count != '') {
+        if (!TypeHelper::isBlank($model->count)) {
             $query->limit((int)$model->count);
         }
         $res = Yii::$app->response;
@@ -272,12 +275,12 @@ class ApiV2BattleController extends Controller
             $query->select(['splatnet_number'])->asArray();
             $result = [];
             foreach ($query->each(100) as $row) {
-                $result[] = (int)$row['splatnet_number'];
+                $result[] = TypeHelper::int(TypeHelper::array($row)['splatnet_number']);
             }
             return $result;
         } else {
             return array_values(array_map(
-                fn ($model) => $model->toJsonArray(['events', 'splatnet_json']),
+                static fn ($model): array => $model->toJsonArray(['events', 'splatnet_json']),
                 $query->all(),
             ));
         }

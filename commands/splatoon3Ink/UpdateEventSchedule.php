@@ -12,9 +12,8 @@ namespace app\commands\splatoon3Ink;
 use DateTimeInterface;
 use Exception;
 use LogicException;
-use UnexpectedValueException;
 use Yii;
-use app\components\helpers\TypeHelper;
+use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\Event3;
 use app\models\EventMap3;
 use app\models\EventPeriod3;
@@ -23,14 +22,11 @@ use app\models\Rule3;
 use yii\console\ExitCode;
 use yii\db\Connection;
 use yii\db\Transaction;
-use yii\helpers\ArrayHelper;
 
 use function array_map;
 use function count;
 use function fwrite;
 use function gmdate;
-use function is_array;
-use function is_string;
 use function max;
 use function min;
 use function strtotime;
@@ -38,17 +34,18 @@ use function vfprintf;
 
 use const STDERR;
 
+/**
+ * @phpstan-import-type EventSchedule from ScheduleParser
+ * @phpstan-import-type Schedules from ScheduleParser
+ */
 trait UpdateEventSchedule
 {
     /**
-     * @param array<string, mixed> $schedules
+     * @param Schedules $schedules
      */
     protected function updateEventSchedule(array $schedules): int
     {
-        $events = ArrayHelper::getValue($schedules, 'event');
-        if (!is_array($events)) {
-            return ExitCode::UNSPECIFIED_ERROR;
-        }
+        $events = $schedules['event'];
 
         return Yii::$app->db->transaction(
             function (Connection $db) use ($events): int {
@@ -67,7 +64,7 @@ trait UpdateEventSchedule
     }
 
     /**
-     * @param array<string, mixed> $eventData
+     * @param EventSchedule $eventData
      */
     private function registerEventSchedule(array $eventData): bool
     {
@@ -80,14 +77,11 @@ trait UpdateEventSchedule
     }
 
     /**
-     * @param array<string, mixed> $eventData
+     * @param EventSchedule $eventData
      */
     private function registerEventBaseData(array $eventData): Event3
     {
-        $internalId = ArrayHelper::getValue($eventData, 'id');
-        if (!is_string($internalId)) {
-            throw new UnexpectedValueException('Event id does not exist');
-        }
+        $internalId = $eventData['id'];
 
         $model = Event3::find()
             ->andWhere(['internal_id' => $internalId])
@@ -100,9 +94,9 @@ trait UpdateEventSchedule
             ]);
         }
 
-        $name = TypeHelper::string(ArrayHelper::getValue($eventData, 'name'));
-        $desc = TypeHelper::stringOrNull(ArrayHelper::getValue($eventData, 'desc'));
-        $regu = TypeHelper::stringOrNull(ArrayHelper::getValue($eventData, 'regulation'));
+        $name = $eventData['name'];
+        $desc = $eventData['desc'];
+        $regu = $eventData['regulation'];
 
         if (
             $name !== $model->name ||
@@ -123,24 +117,24 @@ trait UpdateEventSchedule
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param EventSchedule $data
      */
     private function registerEventSchedule3(Event3 $event, array $data): EventSchedule3
     {
-        $periods = TypeHelper::array($data['periods']);
+        $periods = $data['periods'];
         if (!$periods) {
             throw new Exception('Invalid periods');
         }
 
         $startAt = min(
             array_map(
-                fn (array $period): int => $period['start_at'],
+                static fn (array $period): int => $period['start_at'],
                 $periods,
             ),
         );
         $endAt = max(
             array_map(
-                fn (array $period): int => $period['end_at'],
+                static fn (array $period): int => $period['end_at'],
                 $periods,
             ),
         );
@@ -149,7 +143,7 @@ trait UpdateEventSchedule
         }
 
         $rule = Rule3::find()
-            ->andWhere(['id' => ArrayHelper::getValue($data, 'rule_id')])
+            ->andWhere(['id' => $data['rule_id']])
             ->limit(1)
             ->one();
         if (!$rule) {
@@ -188,12 +182,12 @@ trait UpdateEventSchedule
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param EventSchedule $data
      */
     private function registerEventMaps(EventSchedule3 $schedule, array $data): void
     {
-        $mapIds = ArrayHelper::getValue($data, 'map_ids');
-        if (!is_array($mapIds) || !$mapIds) {
+        $mapIds = $data['map_ids'];
+        if (!$mapIds) {
             throw new Exception('Invalid stages');
         }
 
@@ -227,16 +221,16 @@ trait UpdateEventSchedule
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param EventSchedule $data
      */
     private function registerEventPeriods(EventSchedule3 $schedule, array $data): void
     {
         $convData = array_map(
-            fn (array $period): array => [
+            static fn (array $period): array => [
                 'start_at' => gmdate(DateTimeInterface::ATOM, $period['start_at']),
                 'end_at' => gmdate(DateTimeInterface::ATOM, $period['end_at']),
             ],
-            ArrayHelper::getValue($data, 'periods'),
+            $data['periods'],
         );
 
         $timeFilter = ['or'];

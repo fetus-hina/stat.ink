@@ -14,6 +14,7 @@ final class m221130_033254_donburako_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%salmon_map3_alias}}', [
@@ -27,6 +28,7 @@ final class m221130_033254_donburako_id extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%salmon_map3_alias}}', ['key' => '6']);

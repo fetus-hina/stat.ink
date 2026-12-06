@@ -15,7 +15,7 @@ use app\commands\asset\PublishAction;
 use app\commands\asset\UpRevisionAction;
 use yii\console\Controller;
 
-class AssetController extends Controller
+final class AssetController extends Controller
 {
     /**
      * @return array<string, class-string>

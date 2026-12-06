@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\user;
 
+use Generator;
 use Override;
 use Yii;
 use app\models\User;
@@ -17,7 +20,7 @@ use yii\web\ViewAction as BaseAction;
 use function is_scalar;
 use function sprintf;
 
-class DownloadAction extends BaseAction
+final class DownloadAction extends BaseAction
 {
     private User $user;
 
@@ -33,23 +36,18 @@ class DownloadAction extends BaseAction
         $this->user = $user;
 
         $type = Yii::$app->request->get('type');
-        if (is_scalar($type)) {
-            switch ((string)$type) {
-                case 'ikalog-csv':
-                    return $this->runIkaLogCsv();
-                case 'ikalog-json':
-                    return $this->runIkaLogJson();
-                case 'user-json':
-                    return $this->runUserJson();
-            }
-        }
-        throw new BadRequestHttpException(
-            Yii::t(
-                'yii',
-                'Invalid data received for parameter "{param}".',
-                ['param' => 'type'],
+        return match (is_scalar($type) ? (string)$type : null) {
+            'ikalog-csv' => $this->runIkaLogCsv(),
+            'ikalog-json' => $this->runIkaLogJson(),
+            'user-json' => $this->runUserJson(),
+            default => throw new BadRequestHttpException(
+                Yii::t(
+                    'yii',
+                    'Invalid data received for parameter "{param}".',
+                    ['param' => 'type'],
+                ),
             ),
-        );
+        };
     }
 
     /**
@@ -58,12 +56,12 @@ class DownloadAction extends BaseAction
     private function runIkaLogCsv(): array
     {
         $resp = Yii::$app->response;
-        $resp->setDownloadHeaders('statink-ikalog.csv', 'text/cvs; charset=Shift_JIS', false, null);
+        $resp->setDownloadHeaders('statink-ikalog.csv', 'text/csv; charset=Shift_JIS', false, null);
         $resp->format = 'csv';
         $battles = $this->user->getBattles()
             ->with(['rule', 'map'])
             ->orderBy('{{battle}}.[[id]] ASC');
-        $generator = function () use ($battles) {
+        $generator = static function () use ($battles): Generator {
             foreach ($battles->each() as $battle) {
                 yield $battle->toIkaLogCsv();
             }
@@ -90,7 +88,7 @@ class DownloadAction extends BaseAction
                 'battlePlayers', 'battlePlayers.rank', 'battlePlayers.weapon',
             ])
             ->orderBy('{{battle}}.[[id]] ASC');
-        $generator = function () use ($battles) {
+        $generator = static function () use ($battles): Generator {
             foreach ($battles->each() as $battle) {
                 yield $battle->toIkaLogJson();
             }

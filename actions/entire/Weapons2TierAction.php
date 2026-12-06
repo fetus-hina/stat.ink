@@ -11,6 +11,7 @@ namespace app\actions\entire;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\web\HttpErrorTrait;
 use app\models\Rule2;
 use app\models\SplatoonVersionGroup2;
@@ -23,7 +24,7 @@ use function substr;
 use const SORT_ASC;
 use const SORT_DESC;
 
-class Weapons2TierAction extends ViewAction
+final class Weapons2TierAction extends ViewAction
 {
     use HttpErrorTrait;
 
@@ -39,9 +40,9 @@ class Weapons2TierAction extends ViewAction
 
         $request = Yii::$app->request;
         $this->input = [
-            'version' => (string)$request->get('version'),
-            'month' => (string)$request->get('month'),
-            'rule' => (string)$request->get('rule'),
+            'version' => TypeHelper::stringOrNull($request->get('version')) ?? '',
+            'month' => TypeHelper::stringOrNull($request->get('month')) ?? '',
+            'rule' => TypeHelper::stringOrNull($request->get('rule')) ?? '',
         ];
     }
 

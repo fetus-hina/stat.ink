@@ -8,11 +8,12 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
-use yii\helpers\ArrayHelper;
 
-class m200117_094454_weapon_attack2 extends Migration
+final class m200117_094454_weapon_attack2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->createTable('weapon_attack2', [
@@ -26,7 +27,7 @@ class m200117_094454_weapon_attack2 extends Migration
             'PRIMARY KEY ([[weapon_id]], [[version_id]])',
         ]);
 
-        $f = fn (?float $value): ?string => $value === null ? null : sprintf('%.1f', $value);
+        $f = static fn (?float $value): ?string => $value === null ? null : sprintf('%.1f', $value);
 
         $data = [];
         foreach ($this->getData() as $key => $damages) {
@@ -48,6 +49,7 @@ class m200117_094454_weapon_attack2 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('weapon_attack2');
@@ -60,12 +62,21 @@ class m200117_094454_weapon_attack2 extends Migration
                 ->select(['id', 'tag'])
                 ->from('splatoon_version2')
                 ->all(),
-            fn (array $row): bool => version_compare($row['tag'], '1.0.0', '>='),
+            static fn (array $row): bool => version_compare(TypeHelper::string($row['tag']), '1.0.0', '>='),
         );
-        usort($versions, fn (array $a, array $b): int => version_compare($a['tag'], $b['tag']));
-        return (int)array_shift($versions)['id'];
+        usort(
+            $versions,
+            static fn (array $a, array $b): int => version_compare(
+                TypeHelper::string($a['tag']),
+                TypeHelper::string($b['tag']),
+            ),
+        );
+        return TypeHelper::int((array_shift($versions) ?? throw new LogicException('No versions found'))['id']);
     }
 
+    /**
+     * @return array<string, float|list<float|null>>
+     */
     protected function getData(): array
     {
         return [
@@ -120,6 +131,9 @@ class m200117_094454_weapon_attack2 extends Migration
         ];
     }
 
+    /**
+     * @return list<int>
+     */
     private function getWeaponIdsFromMainKey(string $key): array
     {
         $q = (new Query())
@@ -130,6 +144,6 @@ class m200117_094454_weapon_attack2 extends Migration
             ->innerJoin(['w' => 'weapon2'], 'mw.id = w.main_group_id')
             ->andWhere(['mw.key' => $key])
             ->orderBy(['w.id' => SORT_ASC]);
-        return ArrayHelper::getColumn($q->all(), 'id');
+        return array_values(array_map(TypeHelper::int(...), $q->column()));
     }
 }

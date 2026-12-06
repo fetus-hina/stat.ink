@@ -17,6 +17,7 @@ final class m231130_065730_fix_neo_stamper extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $id = $this->key2id('{{%weapon3}}', 'jimuwiper_hue');
@@ -42,6 +43,7 @@ final class m231130_065730_fix_neo_stamper extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%weapon3}}', 'jimuwiper_hue');
@@ -67,6 +69,7 @@ final class m231130_065730_fix_neo_stamper extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

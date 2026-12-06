@@ -12,7 +12,7 @@ use app\models\StatInkColor3;
 use yii\helpers\Html;
 
 return [
-  'contentOptions' => fn (StatInkColor3 $model): array => [
+  'contentOptions' => static fn (StatInkColor3 $model): array => [
     'class' => 'text-center small',
     'style' => [
       'background-color' => "#{$model->color1}",
@@ -26,7 +26,7 @@ return [
     'width' => '15%',
   ],
   'label' => Yii::t('app-entire', 'Color 1'),
-  'value' => function (StatInkColor3 $model): string {
+  'value' => static function (StatInkColor3 $model): string {
     $f = Yii::$app->formatter;
     [$luminance, ] = Color::getYUVFromRGB(
       intval(substr($model->color1, 0, 2), 16),

@@ -7,11 +7,12 @@
 
 declare(strict_types=1);
 
-use app\actions\show\v3\stats\BadgeAction;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo3;
+use app\enums\BadgeOrder3;
 use app\models\Rule3;
 use app\models\SalmonBoss3;
 use app\models\SalmonKing3;
@@ -29,7 +30,7 @@ use yii\helpers\Url;
 use yii\web\View;
 
 /**
- * @var BadgeAction::ORDER_* $order
+ * @var BadgeOrder3 $order
  * @var Rule3[] $rules
  * @var SalmonBoss3[] $bosses
  * @var SalmonKing3[] $kings
@@ -61,7 +62,7 @@ $this->registerMetaTag(['name' => 'twitter:image', 'content' => $user->iconUrl])
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:url', 'content' => $permLink]);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => '@' . $user->twitter]);
 }
 
@@ -124,17 +125,14 @@ if ($user->twitter != '') {
 <?php } ?>
       <nav class="mb-2">
         <ul class="nav nav-pills mb-0">
-<?php foreach ([BadgeAction::ORDER_DEFAULT, BadgeAction::ORDER_NUMBER] as $itemOrder) { ?>
+<?php foreach (BadgeOrder3::cases() as $itemOrder) { ?>
           <?= Html::tag(
             'li',
             Html::a(
-              match ($itemOrder) {
-                BadgeAction::ORDER_DEFAULT => Yii::t('app-show-v3', 'Default Order'),
-                BadgeAction::ORDER_NUMBER => Yii::t('app-show-v3', 'Highest First'),
-              },
+              $itemOrder->label(),
               ['show-v3/stats-badge',
                 'screen_name' => $user->screen_name,
-                'order' => $itemOrder ?: null,
+                'order' => $itemOrder->value ?: null,
               ],
             ),
             [

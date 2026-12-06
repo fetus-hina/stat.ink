@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\SalmonUserInfo;
 use app\components\widgets\SnsWidget;
@@ -27,7 +28,7 @@ $title = Yii::t('app-salmon2', 'Results of {userName}\'s job', [
 ]);
 $canonicalUrl = Url::to(
     ['salmon/view', 'screen_name' => $user->screen_name, 'id' => $model->id],
-    true
+    true,
 );
 
 $this->title = sprintf('%s | %s', Yii::$app->name, $title);
@@ -36,7 +37,7 @@ $this->registerMetaTag(['name' => 'twitter:card', 'content' => 'photo']);
 $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:url', 'content' => $canonicalUrl]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
     $this->registerMetaTag([
         'name' => 'twitter:creator',
         'content' => sprintf('@%s', $user->twitter),
@@ -48,7 +49,7 @@ if ($user->twitter != '') {
     <?= Yii::t('app-salmon2', 'Results of {userName}\'s job', [
       'userName' => Html::a(
         Html::encode($user->name),
-        ['salmon/index', 'screen_name' => $user->screen_name]
+        ['salmon/index', 'screen_name' => $user->screen_name],
       ),
     ]) . "\n" ?>
   </h1>

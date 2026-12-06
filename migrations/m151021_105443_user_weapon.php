@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151021_105443_user_weapon extends Migration
+final class m151021_105443_user_weapon extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('user_weapon', [
@@ -21,6 +24,7 @@ class m151021_105443_user_weapon extends Migration
         $this->addPrimaryKey('pk_user_weapon', 'user_weapon', ['user_id', 'weapon_id']);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('user_weapon');

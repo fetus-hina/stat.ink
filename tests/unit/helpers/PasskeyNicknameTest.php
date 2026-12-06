@@ -12,7 +12,7 @@ use app\components\helpers\PasskeyNickname;
 use function mb_strlen;
 use function str_repeat;
 
-class PasskeyNicknameTest extends Unit
+final class PasskeyNicknameTest extends Unit
 {
     /**
      * @dataProvider isKnownAaguidDataProvider
@@ -22,6 +22,9 @@ class PasskeyNicknameTest extends Unit
         $this->assertSame($expected, PasskeyNickname::isKnownAaguid($aaguid));
     }
 
+    /**
+     * @return array<string, array{string, bool}>
+     */
     public function isKnownAaguidDataProvider(): array
     {
         return [

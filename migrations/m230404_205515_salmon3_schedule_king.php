@@ -14,6 +14,7 @@ final class m230404_205515_salmon3_schedule_king extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -28,6 +29,7 @@ final class m230404_205515_salmon3_schedule_king extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%salmon_schedule3}}', 'king_id');

@@ -9,15 +9,20 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Closure;
+use LogicException;
+use Override;
 use Yii;
 use app\assets\GameModeIconsAsset;
 use app\assets\UserMiniinfoAsset;
+use app\components\helpers\TypeHelper;
 use app\models\Rule2;
 use app\models\User;
 use app\models\UserStat2;
 use yii\base\Widget;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
+use yii\i18n\Formatter;
 use yii\widgets\DetailView;
 
 use function array_any;
@@ -26,6 +31,8 @@ use function array_map;
 use function array_merge;
 use function chr;
 use function implode;
+use function is_array;
+use function is_string;
 use function mb_convert_encoding;
 use function pow;
 use function strtolower;
@@ -34,11 +41,12 @@ use function substr;
 
 use const SORT_ASC;
 
-class UserMiniInfo2 extends Widget
+final class UserMiniInfo2 extends Widget
 {
     public string $id = 'user-miniinfo';
     public User $user;
 
+    #[Override]
     public function run(): string
     {
         UserMiniinfoAsset::register($this->view);
@@ -130,7 +138,6 @@ class UserMiniInfo2 extends Widget
 
     private function renderStatsTotal(?UserStat2 $model): ?string
     {
-        // {{{
         if (!$model) {
             return null;
         }
@@ -167,7 +174,7 @@ class UserMiniInfo2 extends Widget
                     ],
                     [
                         'label' => Yii::t('app-results', 'Win %'),
-                        'value' => fn (UserStat2 $model): string => $model->have_win_lose < 1
+                        'value' => static fn (UserStat2 $model): string => $model->have_win_lose < 1
                                 ? Yii::t('app', 'N/A')
                                 : $fmt->asPercent($model->win_battles / $model->have_win_lose, 1),
                     ],
@@ -181,25 +188,25 @@ class UserMiniInfo2 extends Widget
                     // ],
                     [
                         'label' => Yii::t('app-results', 'Avg Kills'),
-                        'value' => fn (UserStat2 $model): string => $model->have_kill_death < 1
+                        'value' => static fn (UserStat2 $model): string => $model->have_kill_death < 1
                                 ? Yii::t('app', 'N/A')
                                 : $fmt->asDecimal($model->kill / $model->have_kill_death, 2),
                     ],
                     [
                         'label' => Yii::t('app-results', 'Avg Deaths'),
-                        'value' => fn (UserStat2 $model): string => $model->have_kill_death < 1
+                        'value' => static fn (UserStat2 $model): string => $model->have_kill_death < 1
                                 ? Yii::t('app', 'N/A')
                                 : $fmt->asDecimal($model->death / $model->have_kill_death, 2),
                     ],
                     [
                         'label' => Yii::t('app-results', 'Kill Ratio'),
-                        'value' => function (UserStat2 $model) use ($fmt): string {
+                        'value' => static function (UserStat2 $model) use ($fmt): string {
                             if ($model->have_kill_death < 1) {
                                 return Yii::t('app', 'N/A');
                             }
 
-                            if ($model->death == 0) {
-                                if ($model->kill == 0) {
+                            if ($model->death === 0) {
+                                if ($model->kill === 0) {
                                     return Yii::t('app', 'N/A');
                                 } else {
                                     return $fmt->asDecimal(99.99, 2);
@@ -210,7 +217,7 @@ class UserMiniInfo2 extends Widget
                     ],
                     [
                         'label' => Yii::t('app-results', 'Kills/min'),
-                        'value' => fn (UserStat2 $model): string => $model->have_kill_death_time < 1 || $model->total_seconds < 1
+                        'value' => static fn (UserStat2 $model): string => $model->have_kill_death_time < 1 || $model->total_seconds < 1
                                 ? Yii::t('app', 'N/A')
                                 : $fmt->asDecimal(
                                     $model->kill_with_time * 60 / $model->total_seconds,
@@ -219,7 +226,7 @@ class UserMiniInfo2 extends Widget
                     ],
                     [
                         'label' => Yii::t('app-results', 'Deaths/min'),
-                        'value' => fn (UserStat2 $model): string => $model->have_kill_death_time < 1 || $model->total_seconds < 1
+                        'value' => static fn (UserStat2 $model): string => $model->have_kill_death_time < 1 || $model->total_seconds < 1
                                 ? Yii::t('app', 'N/A')
                                 : $fmt->asDecimal(
                                     $model->death_with_time * 60 / $model->total_seconds,
@@ -228,11 +235,11 @@ class UserMiniInfo2 extends Widget
                     ],
                     [
                         'label' => Yii::t('app-results', 'Kill Rate'),
-                        'value' => function (UserStat2 $model) use ($fmt): string {
+                        'value' => static function (UserStat2 $model) use ($fmt): string {
                             if ($model->have_kill_death < 1) {
                                 return Yii::t('app', 'N/A');
                             }
-                            if ($model->death == 0 && $model->kill == 0) {
+                            if ($model->death === 0 && $model->kill === 0) {
                                 return Yii::t('app', 'N/A');
                             }
                             return $fmt->asPercent(
@@ -245,12 +252,10 @@ class UserMiniInfo2 extends Widget
             ]),
             ['class' => 'row'],
         );
-        // }}}
     }
 
     private function renderStatsRegular(?UserStat2 $model): ?string
     {
-        // {{{
         if (!$model) {
             return null;
         }
@@ -290,7 +295,7 @@ class UserMiniInfo2 extends Widget
                         ],
                         [
                             'label' => Yii::t('app-results', 'Win %'),
-                            'value' => fn (UserStat2 $model): string => $model->turf_have_win_lose < 1
+                            'value' => static fn (UserStat2 $model): string => $model->turf_have_win_lose < 1
                                     ? Yii::t('app', 'N/A')
                                     : $fmt->asPercent(
                                         $model->turf_win_battles / $model->turf_have_win_lose,
@@ -307,7 +312,7 @@ class UserMiniInfo2 extends Widget
                         // ],
                         [
                             'label' => Yii::t('app-results', 'Avg Kills'),
-                            'value' => fn (UserStat2 $model): string => $model->turf_have_kill_death < 1
+                            'value' => static fn (UserStat2 $model): string => $model->turf_have_kill_death < 1
                                     ? Yii::t('app', 'N/A')
                                     : $fmt->asDecimal(
                                         $model->turf_kill / $model->turf_have_kill_death,
@@ -316,7 +321,7 @@ class UserMiniInfo2 extends Widget
                         ],
                         [
                             'label' => Yii::t('app-results', 'Avg Deaths'),
-                            'value' => fn (UserStat2 $model): string => $model->turf_have_kill_death < 1
+                            'value' => static fn (UserStat2 $model): string => $model->turf_have_kill_death < 1
                                     ? Yii::t('app', 'N/A')
                                     : $fmt->asDecimal(
                                         $model->turf_death / $model->turf_have_kill_death,
@@ -325,12 +330,12 @@ class UserMiniInfo2 extends Widget
                         ],
                         [
                             'label' => Yii::t('app-results', 'Kill Ratio'),
-                            'value' => function ($model) use ($fmt): string {
+                            'value' => static function (UserStat2 $model) use ($fmt): string {
                                 if ($model->turf_have_kill_death < 1) {
                                     return Yii::t('app', 'N/A');
                                 }
-                                if ($model->turf_death == 0) {
-                                    if ($model->turf_kill == 0) {
+                                if ($model->turf_death === 0) {
+                                    if ($model->turf_kill === 0) {
                                         return Yii::t('app', 'N/A');
                                     } else {
                                         return $fmt->asDecimal(99.99, 2);
@@ -361,7 +366,7 @@ class UserMiniInfo2 extends Widget
                         ],
                         [
                             'label' => Yii::t('app-results', 'Avg Inked'),
-                            'value' => fn ($model): string => $model->turf_have_inked < 1
+                            'value' => static fn (UserStat2 $model): string => $model->turf_have_inked < 1
                                     ? Yii::t('app', 'N/A')
                                     : $fmt->asDecimal(
                                         $model->turf_total_inked / $model->turf_have_inked,
@@ -370,7 +375,7 @@ class UserMiniInfo2 extends Widget
                         ],
                         [
                             'label' => Yii::t('app-results', 'Max Inked'),
-                            'value' => fn ($model): string => $model->turf_have_inked < 1
+                            'value' => static fn (UserStat2 $model): string => $model->turf_have_inked < 1
                                     ? Yii::t('app', 'N/A')
                                     : $fmt->asInteger($model->turf_max_inked),
                         ],
@@ -379,12 +384,10 @@ class UserMiniInfo2 extends Widget
             ]),
             ['class' => 'row'],
         );
-        // }}}
     }
 
     private function renderStatsRanked(?UserStat2 $model): ?string
     {
-        // {{{
         if (!$model) {
             return null;
         }
@@ -405,8 +408,7 @@ class UserMiniInfo2 extends Widget
                 DetailView::widget([
                     'options' => ['tag' => 'div'],
                     'model' => $model,
-                    'template' => function ($attribute, $index, $widget): string {
-                        // {{{
+                    'template' => static function (array $attribute, int $index, DetailView $widget): string {
                         $html = Html::tag(
                             'div',
                             implode('', [
@@ -418,22 +420,7 @@ class UserMiniInfo2 extends Widget
                             ]),
                             ['class' => 'col-4 col-xs-4'],
                         );
-                        $captionOptions = Html::renderTagAttributes(
-                            ArrayHelper::getValue($attribute, 'captionOptions', []),
-                        );
-                        $contentOptions = Html::renderTagAttributes(
-                            ArrayHelper::getValue($attribute, 'contentOptions', []),
-                        );
-                        return strtr($html, [
-                            '{captionOptions}' => $captionOptions,
-                            '{contentOptions}' => $contentOptions,
-                            '{label}' => $attribute['label'],
-                            '{value}' => $widget->formatter->format(
-                                $attribute['value'],
-                                $attribute['format'],
-                            ),
-                        ]);
-                        // }}}
+                        return self::fillTemplate($html, $attribute, $widget);
                     },
                     'attributes' => [
                         [
@@ -443,7 +430,7 @@ class UserMiniInfo2 extends Widget
                         ],
                         [
                             'label' => Yii::t('app-results', 'Win %'),
-                            'value' => fn (UserStat2 $model): string => $model->gachi_have_win_lose < 1
+                            'value' => static fn (UserStat2 $model): string => $model->gachi_have_win_lose < 1
                                     ? Yii::t('app', 'N/A')
                                     : $fmt->asPercent(
                                         $model->gachi_win_battles / $model->gachi_have_win_lose,
@@ -460,7 +447,7 @@ class UserMiniInfo2 extends Widget
                         // ],
                         [
                             'label' => Yii::t('app-results', 'Avg Kills'),
-                            'value' => fn (UserStat2 $model): string => $model->gachi_have_kill_death < 1
+                            'value' => static fn (UserStat2 $model): string => $model->gachi_have_kill_death < 1
                                     ? Yii::t('app', 'N/A')
                                     : $fmt->asDecimal(
                                         $model->gachi_kill / $model->gachi_have_kill_death,
@@ -469,7 +456,7 @@ class UserMiniInfo2 extends Widget
                         ],
                         [
                             'label' => Yii::t('app-results', 'Avg Deaths'),
-                            'value' => fn (UserStat2 $model): string => $model->gachi_have_kill_death < 1
+                            'value' => static fn (UserStat2 $model): string => $model->gachi_have_kill_death < 1
                                     ? Yii::t('app', 'N/A')
                                     : $fmt->asDecimal(
                                         $model->gachi_death / $model->gachi_have_kill_death,
@@ -478,12 +465,12 @@ class UserMiniInfo2 extends Widget
                         ],
                         [
                             'label' => Yii::t('app-results', 'Kill Ratio'),
-                            'value' => function (UserStat2 $model) use ($fmt): string {
+                            'value' => static function (UserStat2 $model) use ($fmt): string {
                                 if ($model->gachi_have_kill_death < 1) {
                                     return Yii::t('app', 'N/A');
                                 }
-                                if ($model->gachi_death == 0) {
-                                    if ($model->gachi_kill == 0) {
+                                if ($model->gachi_death === 0) {
+                                    if ($model->gachi_kill === 0) {
                                         return Yii::t('app', 'N/A');
                                     } else {
                                         return $fmt->asDecimal(99.99, 2);
@@ -494,7 +481,7 @@ class UserMiniInfo2 extends Widget
                         ],
                         [
                             'label' => Yii::t('app-results', 'Kills/min'),
-                            'value' => function (UserStat2 $model) use ($fmt): string {
+                            'value' => static function (UserStat2 $model) use ($fmt): string {
                                 if (
                                     ($model->gachi_kill_death_time < 1) ||
                                     ($model->gachi_total_seconds < 1)
@@ -510,7 +497,7 @@ class UserMiniInfo2 extends Widget
                         ],
                         [
                             'label' => Yii::t('app-results', 'Deaths/min'),
-                            'value' => function (UserStat2 $model) use ($fmt): string {
+                            'value' => static function (UserStat2 $model) use ($fmt): string {
                                 if (
                                     ($model->gachi_kill_death_time < 1) ||
                                     ($model->gachi_total_seconds < 1)
@@ -526,11 +513,11 @@ class UserMiniInfo2 extends Widget
                         ],
                         [
                             'label' => Yii::t('app-results', 'Kill Rate'),
-                            'value' => function (UserStat2 $model) use ($fmt): string {
+                            'value' => static function (UserStat2 $model) use ($fmt): string {
                                 if ($model->gachi_have_kill_death < 1) {
                                     return Yii::t('app', 'N/A');
                                 }
-                                if ($model->gachi_death == 0 && $model->gachi_kill == 0) {
+                                if ($model->gachi_death === 0 && $model->gachi_kill === 0) {
                                     return Yii::t('app', 'N/A');
                                 }
                                 return $fmt->asPercent(
@@ -546,12 +533,10 @@ class UserMiniInfo2 extends Widget
             ]),
             ['class' => 'row'],
         );
-        // }}}
     }
 
     private function renderStatsRankedCurrent(UserStat2 $model): string
     {
-        // {{{
         $am = Yii::$app->assetManager;
         $asset = $am->getBundle(GameModeIconsAsset::class);
         $rules = [
@@ -597,8 +582,7 @@ class UserMiniInfo2 extends Widget
             DetailView::widget([
                 'options' => ['tag' => 'div'],
                 'model' => $model,
-                'template' => function ($attribute, $index, $widget): string {
-                    // {{{
+                'template' => static function (array $attribute, int $index, DetailView $widget): string {
                     $html = Html::tag(
                         'div',
                         implode('', [
@@ -609,25 +593,10 @@ class UserMiniInfo2 extends Widget
                         ]),
                         ['class' => 'col-3 col-xs-3'],
                     );
-                    $captionOptions = Html::renderTagAttributes(
-                        ArrayHelper::getValue($attribute, 'captionOptions', []),
-                    );
-                    $contentOptions = Html::renderTagAttributes(
-                        ArrayHelper::getValue($attribute, 'contentOptions', []),
-                    );
-                    return strtr($html, [
-                        '{captionOptions}' => $captionOptions,
-                        '{contentOptions}' => $contentOptions,
-                        '{label}' => $attribute['label'],
-                        '{value}' => $widget->formatter->format(
-                            $attribute['value'],
-                            $attribute['format'],
-                        ),
-                    ]);
-                    // }}}
+                    return self::fillTemplate($html, $attribute, $widget);
                 },
                 'attributes' => array_map(
-                    fn (array $info): array => [
+                    static fn (array $info): array => [
                         'attribute' => $info['attribute'],
                         'label' => Html::img($info['icon'], [
                             'alt' => $info['ruleName'],
@@ -635,7 +604,7 @@ class UserMiniInfo2 extends Widget
                             'title' => $info['label'],
                         ]),
                         'format' => 'raw',
-                        'value' => function (UserStat2 $model) use ($info): string {
+                        'value' => static function (UserStat2 $model) use ($info): string {
                             $value = $model->{$info['attribute']};
                             if ($model->gachi_battles < 1 || $value === null) {
                                 return Html::encode(Yii::t('app', 'N/A'));
@@ -654,9 +623,9 @@ class UserMiniInfo2 extends Widget
             ]),
         ];
 
-        if (array_any($rules, fn (array $rule): bool => $model->{$rule['attributeX']} > 0)) {
+        if (array_any($rules, static fn (array $rule): bool => $model->{$rule['attributeX']} > 0)) {
             $rows[] = implode('', array_map(
-                fn (array $rule): string => Html::tag(
+                static fn (array $rule): string => Html::tag(
                     'div',
                     $model->{$rule['attributeX']} > 0
                             ? Html::tag('small', Html::encode(
@@ -670,12 +639,10 @@ class UserMiniInfo2 extends Widget
         }
 
         return implode('', $rows);
-        // }}}
     }
 
     private function renderStatsRankedPeak(UserStat2 $model): string
     {
-        // {{{
         $am = Yii::$app->assetManager;
         $asset = $am->getBundle(GameModeIconsAsset::class);
         $rules = [
@@ -721,8 +688,7 @@ class UserMiniInfo2 extends Widget
             DetailView::widget([
                 'options' => ['tag' => 'div'],
                 'model' => $model,
-                'template' => function ($attribute, $index, $widget): string {
-                    // {{{
+                'template' => static function (array $attribute, int $index, DetailView $widget): string {
                     $html = Html::tag(
                         'div',
                         implode('', [
@@ -733,25 +699,10 @@ class UserMiniInfo2 extends Widget
                         ]),
                         ['class' => 'col-3 col-xs-3'],
                     );
-                    $captionOptions = Html::renderTagAttributes(
-                        ArrayHelper::getValue($attribute, 'captionOptions', []),
-                    );
-                    $contentOptions = Html::renderTagAttributes(
-                        ArrayHelper::getValue($attribute, 'contentOptions', []),
-                    );
-                    return strtr($html, [
-                        '{captionOptions}' => $captionOptions,
-                        '{contentOptions}' => $contentOptions,
-                        '{label}' => $attribute['label'],
-                        '{value}' => $widget->formatter->format(
-                            $attribute['value'],
-                            $attribute['format'],
-                        ),
-                    ]);
-                    // }}}
+                    return self::fillTemplate($html, $attribute, $widget);
                 },
                 'attributes' => array_map(
-                    fn (array $info): array => [
+                    static fn (array $info): array => [
                         'attribute' => $info['attribute'],
                         'label' => Html::img($info['icon'], [
                             'alt' => $info['ruleName'],
@@ -759,7 +710,7 @@ class UserMiniInfo2 extends Widget
                             'title' => $info['label'],
                         ]),
                         'format' => 'raw',
-                        'value' => function (UserStat2 $model) use ($info): string {
+                        'value' => static function (UserStat2 $model) use ($info): string {
                             $value = $model->{$info['attribute']};
                             if ($model->gachi_battles < 1) {
                                 return Html::encode(Yii::t('app', 'N/A'));
@@ -778,9 +729,9 @@ class UserMiniInfo2 extends Widget
             ]),
         ];
 
-        if (array_any($rules, fn (array $rule): bool => $model->{$rule['attributeX']} > 0)) {
+        if (array_any($rules, static fn (array $rule): bool => $model->{$rule['attributeX']} > 0)) {
             $rows[] = implode('', array_map(
-                fn (array $rule): string => Html::tag(
+                static fn (array $rule): string => Html::tag(
                     'div',
                     $model->{$rule['attributeX']} > 0
                             ? Html::tag('small', Html::encode(
@@ -794,7 +745,6 @@ class UserMiniInfo2 extends Widget
         }
 
         return implode('', $rows);
-        // }}}
     }
 
     private function renderActivity(): string
@@ -984,5 +934,30 @@ class UserMiniInfo2 extends Widget
         }
 
         return $formatted;
+    }
+
+    /**
+     * Fills a template of a DetailView row with the label, the value and the options of an attribute
+     *
+     * @param array<mixed> $attribute
+     */
+    private static function fillTemplate(string $html, array $attribute, DetailView $widget): string
+    {
+        $format = $attribute['format'];
+        if (!is_string($format) && !is_array($format) && !$format instanceof Closure) {
+            throw new LogicException('Unexpected format');
+        }
+
+        return strtr($html, [
+            '{captionOptions}' => Html::renderTagAttributes(
+                TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
+            ),
+            '{contentOptions}' => Html::renderTagAttributes(
+                TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
+            ),
+            '{label}' => TypeHelper::string($attribute['label']),
+            '{value}' => TypeHelper::instanceOf($widget->formatter, Formatter::class)
+                ->format($attribute['value'], $format),
+        ]);
     }
 }

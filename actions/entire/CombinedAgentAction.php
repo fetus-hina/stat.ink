@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\entire;
 
 use DateInterval;
@@ -86,7 +88,7 @@ final class CombinedAgentAction extends Action
             ->from(sprintf('%s t', StatAgentUser::tableName()))
             ->where([
                 '{{t}}.[[agent]]' => array_map(
-                    fn ($a) => $a['agent_name'],
+                    static fn (array $a): string => TypeHelper::string($a['agent_name']),
                     $this->agentGroup->getAgentGroupMaps()->asArray()->all(),
                 ),
             ])
@@ -95,10 +97,11 @@ final class CombinedAgentAction extends Action
 
         $ret = [];
         foreach ($query->all() as $a) {
-            $ret[$a['date']] = [
-                'date' => $a['date'],
-                'battle' => (int)$a['battle_count'],
-                'user' => (int)$a['user_count'],
+            $date = TypeHelper::string($a['date']);
+            $ret[$date] = [
+                'date' => $date,
+                'battle' => TypeHelper::int($a['battle_count']),
+                'user' => TypeHelper::int($a['user_count']),
             ];
         }
 

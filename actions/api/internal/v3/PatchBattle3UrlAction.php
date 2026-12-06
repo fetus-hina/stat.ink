@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\internal\v3;
 
 use Override;
@@ -73,7 +75,7 @@ final class PatchBattle3UrlAction extends Action
                         'battlePlayer3s.weapon.weapon3Aliases',
                     ],
                     array_map(
-                        fn (string $base): array => [
+                        static fn (string $base): array => [
                             "battlePlayer3s.{$base}",
                             "battlePlayer3s.{$base}.ability",
                             "battlePlayer3s.{$base}.gearConfigurationSecondary3s",
@@ -103,7 +105,7 @@ final class PatchBattle3UrlAction extends Action
     public function run(): array
     {
         $form = Yii::createObject(PatchBattle3UrlForm::class);
-        $form->attributes = $_POST;
+        $form->load($_POST, '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors());
         }

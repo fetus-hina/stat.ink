@@ -9,26 +9,29 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "special3_alias".
  *
- * @property integer $id
- * @property integer $special_id
+ * @property int $id
+ * @property int $special_id
  * @property string $key
  *
  * @property Special3 $special
  */
-class Special3Alias extends ActiveRecord
+final class Special3Alias extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'special3_alias';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['special_id', 'key'], 'required'],
@@ -41,7 +44,8 @@ class Special3Alias extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

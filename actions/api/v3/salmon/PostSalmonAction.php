@@ -15,6 +15,7 @@ use app\actions\api\v3\traits\ApiInitializerTrait;
 use app\components\formatters\api\v3\SalmonApiFormatter;
 use app\components\jobs\S3ImgGenPrefetchJob;
 use app\components\jobs\SalmonPlayedWith3Job;
+use app\enums\S3ImgGenPrefetchType;
 use app\models\Salmon3;
 use app\models\api\v3\PostSalmonForm;
 use yii\base\Action;
@@ -23,17 +24,14 @@ use yii\helpers\Url;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
+use function is_array;
 use function rawurlencode;
 use function vsprintf;
-use function is_array;
 
 final class PostSalmonAction extends Action
 {
     use ApiInitializerTrait;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function init(): void
     {
@@ -45,7 +43,7 @@ final class PostSalmonAction extends Action
     {
         $form = Yii::createObject(PostSalmonForm::class);
         $params = Yii::$app->request->getBodyParams();
-        $form->attributes = is_array($params) ? $params : [];
+        $form->load(is_array($params) ? $params : [], '');
 
         $battle = $form->save();
         if (!$battle) {
@@ -149,7 +147,7 @@ final class PostSalmonAction extends Action
                 ->priority(S3ImgGenPrefetchJob::getJobPriority())
                 ->push(
                     new S3ImgGenPrefetchJob([
-                        'type' => S3ImgGenPrefetchJob::TYPE_SALMON,
+                        'type' => S3ImgGenPrefetchType::Salmon->value,
                         'uuid' => $battle->uuid,
                     ]),
                 );

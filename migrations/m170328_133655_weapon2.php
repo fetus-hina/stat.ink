@@ -5,13 +5,17 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Expression;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m170328_133655_weapon2 extends Migration
+final class m170328_133655_weapon2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('weapon2', [
@@ -29,6 +33,7 @@ class m170328_133655_weapon2 extends Migration
         $transaction->commit();
     }
 
+    #[Override]
     public function safeUp()
     {
         $type = $this->getTypes();
@@ -72,32 +77,45 @@ class m170328_133655_weapon2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('weapon2');
     }
 
+    /**
+     * @return array<string, int>
+     */
     protected function getTypes(): array
     {
         return $this->getData('weapon_type2');
     }
 
+    /**
+     * @return array<string, int>
+     */
     protected function getSubweapons(): array
     {
         return $this->getData('subweapon2');
     }
 
+    /**
+     * @return array<string, int>
+     */
     protected function getSpecials(): array
     {
         return $this->getData('special2');
     }
 
+    /**
+     * @return array<string, int>
+     */
     protected function getData(string $table, string $key = 'key', string $id = 'id'): array
     {
         return ArrayHelper::map(
             (new Query())->select([$key, $id])->from($table)->all(),
-            $key,
-            $id,
+            static fn (array $row): string => TypeHelper::string($row[$key]),
+            static fn (array $row): int => TypeHelper::int($row[$id]),
         );
     }
 }

@@ -17,6 +17,7 @@ final class m240221_095229_season7_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -156,6 +157,7 @@ final class m240221_095229_season7_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $keys = [
@@ -184,6 +186,7 @@ final class m240221_095229_season7_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

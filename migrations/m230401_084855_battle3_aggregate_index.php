@@ -8,17 +8,16 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m230401_084855_battle3_aggregate_index extends Migration
 {
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->execute(
             vsprintf('CREATE INDEX %s ON %s (%s) WHERE %s', [
@@ -43,6 +42,7 @@ final class m230401_084855_battle3_aggregate_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('battle3_aggregatable', '{{%battle3}}');
@@ -53,6 +53,7 @@ final class m230401_084855_battle3_aggregate_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return ['{{%battle3}}'];

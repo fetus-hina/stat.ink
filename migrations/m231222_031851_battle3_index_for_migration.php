@@ -14,6 +14,7 @@ final class m231222_031851_battle3_index_for_migration extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createIndex(
@@ -29,6 +30,7 @@ final class m231222_031851_battle3_index_for_migration extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex(
@@ -42,6 +44,7 @@ final class m231222_031851_battle3_index_for_migration extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -8,17 +8,16 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m220922_101308_bankara_series extends Migration
 {
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->execute(vsprintf('ALTER TABLE %s %s', [
             $db->quoteTableName('{{%battle3}}'),
@@ -40,6 +39,7 @@ final class m220922_101308_bankara_series extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%battle3}}', 'challenge_lose');

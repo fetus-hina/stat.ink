@@ -5,12 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\openapi;
 
 use Yii;
 use yii\base\Component;
 
-class PermanentID extends Component
+final class PermanentID extends Component
 {
     use Util;
 

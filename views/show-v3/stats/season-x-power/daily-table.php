@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\actions\show\v3\stats\SeasonXPowerAction;
 use app\assets\TableResponsiveForceAsset;
 use app\models\Rule3;
 use app\models\Season3;
@@ -34,7 +33,7 @@ TableResponsiveForceAsset::register($this);
       $this->render('daily-table/thead', compact('rules', 'season', 'user')),
       Yii::$app->cache->getOrSet(
         [__FILE__, __LINE__, Yii::$app->getLocale(), $user->id, $dailyData],
-        fn () => $this->render('daily-table/tbody', [
+        fn (): string => $this->render('daily-table/tbody', [
           'dailyData' => $dailyData,
           'rules' => $rules,
           'season' => $season,

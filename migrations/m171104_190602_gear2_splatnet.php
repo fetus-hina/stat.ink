@@ -5,11 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m171104_190602_gear2_splatnet extends Migration
+final class m171104_190602_gear2_splatnet extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $code = file_get_contents(
@@ -17,7 +20,7 @@ class m171104_190602_gear2_splatnet extends Migration
             false,
             null,
             __COMPILER_HALT_OFFSET__,
-        );
+        ) ?: throw new RuntimeException('Could not read ' . __FILE__);
         preg_match_all(
             '/^\s+#?\s+(\d+)\s*:\s*\'(\w+)\'/m',
             $code,
@@ -29,8 +32,8 @@ class m171104_190602_gear2_splatnet extends Migration
                 ->select(['cnt' => 'COUNT(*)'])
                 ->from('gear2')
                 ->where(['key' => $match[2]])
-                ->scalar();
-            if ($cnt == 1) {
+                ->scalar($this->db);
+            if ((int)$cnt === 1) {
                 $this->update(
                     'gear2',
                     ['splatnet' => (int)$match[1]],
@@ -40,6 +43,7 @@ class m171104_190602_gear2_splatnet extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('gear2', ['splatnet' => null]);

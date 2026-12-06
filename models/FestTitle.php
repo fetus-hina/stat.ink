@@ -5,12 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
 
 use function array_filter;
 use function array_shift;
@@ -21,7 +23,7 @@ use const SORT_ASC;
 /**
  * This is the model class for table "fest_title".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *
@@ -29,17 +31,23 @@ use const SORT_ASC;
  * @property FestTitleGender[] $festTitleGenders
  * @property Gender[] $genders
  */
-class FestTitle extends ActiveRecord
+final class FestTitle extends ActiveRecord
 {
-    public static function find()
+    /**
+     * All the gendered names of the titles, by the title ID and the gender ID
+     *
+     * @var array<int, array<int, FestTitleGender>>|null
+     */
+    private static ?array $festTitleGenderCache = null;
+
+    #[Override]
+    public static function find(): ActiveQuery
     {
         return parent::find()->with('festTitleGenders');
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'fest_title';
     }
@@ -47,7 +55,8 @@ class FestTitle extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['id', 'key', 'name'], 'required'],
@@ -61,7 +70,8 @@ class FestTitle extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -70,26 +80,17 @@ class FestTitle extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['fest_title_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getFestTitleGenders()
+    public function getFestTitleGenders(): ActiveQuery
     {
         return $this->hasMany(FestTitleGender::class, ['title_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGenders()
+    public function getGenders(): ActiveQuery
     {
         return $this
             ->hasMany(Gender::class, ['id' => 'gender_id'])
@@ -111,16 +112,15 @@ class FestTitle extends ActiveRecord
     private function getFestTitleGender(Gender $gender): ?FestTitleGender
     {
         // フェスの称号は全件とっても大した件数ではないので全部取得してキャッシュする
-        static $cache = null;
-        if (!$cache) {
-            $cache = ArrayHelper::map(
-                FestTitleGender::find()->orderBy(['title_id' => SORT_ASC, 'gender_id' => SORT_ASC])->all(),
-                'gender_id',
-                fn (FestTitleGender $model): FestTitleGender => $model,
-                'title_id',
-            );
+        if (self::$festTitleGenderCache === null) {
+            $cache = [];
+            $models = FestTitleGender::find()->orderBy(['title_id' => SORT_ASC, 'gender_id' => SORT_ASC])->all();
+            foreach ($models as $model) {
+                $cache[$model->title_id][$model->gender_id] = $model;
+            }
+            self::$festTitleGenderCache = $cache;
         }
-        return $cache[$this->id][$gender->id] ?? null;
+        return self::$festTitleGenderCache[$this->id][$gender->id] ?? null;
     }
 
     /**
@@ -130,11 +130,11 @@ class FestTitle extends ActiveRecord
     {
         return [
             'key' => $this->key,
-            'name' => (function () use ($gender, $theme) {
+            'name' => (function () use ($gender, $theme): array {
                 if ($gender === null) {
                     return Translator::translateToAll('app-fest', $this->name);
                 }
-                $genders = array_filter($this->festTitleGenders, fn ($row) => $row->gender_id == $gender->id);
+                $genders = array_filter($this->festTitleGenders, static fn ($row): bool => $row->gender_id === $gender->id);
                 if (count($genders) !== 1) {
                     return Translator::translateToAll('app-fest', $this->name);
                 }

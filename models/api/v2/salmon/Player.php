@@ -9,9 +9,12 @@ declare(strict_types=1);
 
 namespace app\models\api\v2\salmon;
 
+use Override;
 use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
 use app\components\helpers\ApiInputFormatter;
+use app\components\helpers\TypeHelper;
+use app\components\validators\NotArrayValidator;
 use app\models\Gender;
 use app\models\Salmon2;
 use app\models\SalmonBoss2;
@@ -29,81 +32,55 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\validators\NumberValidator;
 
+use function array_diff;
+use function array_keys;
+use function array_map;
+use function array_values;
 use function count;
 use function implode;
 use function is_array;
+use function is_string;
 use function sprintf;
 use function strtolower;
 
 use const SORT_ASC;
 
-class Player extends Model
+final class Player extends Model
 {
     use OpenAPIUtil;
 
-    /**
-     * @var mixed
-     */
-    public $is_me;
-    /**
-     * @var mixed
-     */
-    public $splatnet_id;
-    /**
-     * @var mixed
-     */
-    public $name;
-    /**
-     * @var mixed
-     */
-    public $special;
-    /**
-     * @var mixed
-     */
-    public $rescue;
-    /**
-     * @var mixed
-     */
-    public $death;
-    /**
-     * @var mixed
-     */
-    public $golden_egg_delivered;
-    /**
-     * @var mixed
-     */
-    public $power_egg_collected;
-    /**
-     * @var mixed
-     */
-    public $species;
-    /**
-     * @var mixed
-     */
-    public $gender;
-    /**
-     * @var mixed
-     */
-    public $special_uses;
-    /**
-     * @var mixed
-     */
-    public $weapons;
-    /**
-     * @var mixed
-     */
-    public $boss_kills;
+    private const array ARRAY_ATTRIBUTES = ['special_uses', 'weapons', 'boss_kills'];
 
-    public function behaviors()
+    public mixed $is_me = null;
+    public mixed $splatnet_id = null;
+    public mixed $name = null;
+    public mixed $special = null;
+    public mixed $rescue = null;
+    public mixed $death = null;
+    public mixed $golden_egg_delivered = null;
+    public mixed $power_egg_collected = null;
+    public mixed $species = null;
+    public mixed $gender = null;
+    public mixed $special_uses = null;
+    public mixed $weapons = null;
+    public mixed $boss_kills = null;
+
+    #[Override]
+    public function behaviors(): array
     {
         return [
             AutoTrimAttributesBehavior::class,
         ];
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
+            [
+                array_values(array_diff(array_keys($this->attributes), self::ARRAY_ATTRIBUTES)),
+                NotArrayValidator::class,
+            ],
             [['is_me'], 'required'],
             [['splatnet_id'], 'string', 'max' => 16],
             [['name'], 'string', 'max' => 10],
@@ -122,7 +99,8 @@ class Player extends Model
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
         ];
@@ -130,7 +108,6 @@ class Player extends Model
 
     public function validateSpecialUses(): void
     {
-        // {{{
         if ($this->hasErrors('special_uses')) {
             return;
         }
@@ -173,12 +150,10 @@ class Player extends Model
                 continue;
             }
         }
-        // }}}
     }
 
     public function validateWeapons(): void
     {
-        // {{{
         if ($this->hasErrors('weapons')) {
             return;
         }
@@ -193,7 +168,7 @@ class Player extends Model
             return;
         }
 
-        if (empty($this->weapons)) {
+        if (!$this->weapons) {
             $this->weapons = null;
             return;
         }
@@ -209,18 +184,21 @@ class Player extends Model
                 break;
             }
 
+            if (!is_string($value)) {
+                $this->addError('weapons', "[{$i}] must be a key-string.");
+                continue;
+            }
+
             $model = SalmonMainWeapon2::findOne(['key' => $value]);
             if (!$model) {
                 $this->addError('weapons', sprintf('unknown key "%s"', (string)$value));
                 continue;
             }
         }
-        // }}}
     }
 
     public function validateBossKills(): void
     {
-        // {{{
         if ($this->hasErrors('boss_kills')) {
             return;
         }
@@ -235,7 +213,7 @@ class Player extends Model
             return;
         }
 
-        if (empty($this->boss_kills)) {
+        if (!$this->boss_kills) {
             $this->boss_kills = null;
             return;
         }
@@ -258,7 +236,6 @@ class Player extends Model
                 continue;
             }
         }
-        // }}}
     }
 
     public function save(Salmon2 $work): bool
@@ -294,18 +271,11 @@ class Player extends Model
                 'golden_egg_delivered' => $fmt->asInteger($this->golden_egg_delivered),
                 'power_egg_collected' => $fmt->asInteger($this->power_egg_collected),
                 'species_id' => $fmt->asKeyId($this->species, Species2::class),
-                'gender_id' => (function () use ($fmt): ?int {
-                    switch ($fmt->asString($this->gender)) {
-                        case 'boy':
-                            return 1;
-
-                        case 'girl':
-                            return 2;
-
-                        default:
-                            return null;
-                    }
-                })(),
+                'gender_id' => match ($fmt->asString($this->gender)) {
+                    'boy' => 1,
+                    'girl' => 2,
+                    default => null,
+                },
             ]);
             return $model->save() ? $model : null;
         });
@@ -313,14 +283,15 @@ class Player extends Model
 
     protected function saveSpecialUses(SalmonPlayer2 $player): bool
     {
-        if (!$this->special_uses) {
+        $specialUses = $this->special_uses;
+        if (!is_array($specialUses) || !$specialUses) {
             return true;
         }
 
-        return Yii::$app->db->transactionEx(function () use ($player): bool {
+        return Yii::$app->db->transactionEx(static function () use ($player, $specialUses): bool {
             $fmt = Yii::createObject(['class' => ApiInputFormatter::class]);
             for ($i = 0; $i < 3; ++$i) {
-                $data = $this->special_uses[$i] ?? null;
+                $data = $specialUses[$i] ?? null;
                 if ($data === null) {
                     break;
                 }
@@ -342,14 +313,15 @@ class Player extends Model
 
     protected function saveWeapons(SalmonPlayer2 $player): bool
     {
-        if (!$this->weapons) {
+        $weapons = $this->weapons;
+        if (!is_array($weapons) || !$weapons) {
             return true;
         }
 
-        return Yii::$app->db->transactionEx(function () use ($player): bool {
+        return Yii::$app->db->transactionEx(static function () use ($player, $weapons): bool {
             $fmt = Yii::createObject(['class' => ApiInputFormatter::class]);
             for ($i = 0; $i < 3; ++$i) {
-                $data = $this->weapons[$i] ?? null;
+                $data = $weapons[$i] ?? null;
                 if ($data === null) {
                     break;
                 }
@@ -371,13 +343,14 @@ class Player extends Model
 
     protected function saveBossKills(SalmonPlayer2 $player): bool
     {
-        if (!$this->boss_kills) {
+        $bossKills = $this->boss_kills;
+        if (!is_array($bossKills) || !$bossKills) {
             return true;
         }
 
-        return Yii::$app->db->transactionEx(function () use ($player): bool {
+        return Yii::$app->db->transactionEx(static function () use ($player, $bossKills): bool {
             $fmt = Yii::createObject(['class' => ApiInputFormatter::class]);
-            foreach ($this->boss_kills as $bossKey => $count) {
+            foreach ($bossKills as $bossKey => $count) {
                 if ($count < 1) {
                     continue;
                 }
@@ -386,7 +359,7 @@ class Player extends Model
                     'class' => SalmonPlayerBossKill2::class,
                     'player_id' => $player->id,
                     'boss_id' => $fmt->asKeyId($bossKey, SalmonBoss2::class),
-                    'count' => (int)$count,
+                    'count' => (int)TypeHelper::stringOrNull($count),
                 ]);
                 if (!$model->save()) {
                     return false;
@@ -429,12 +402,15 @@ class Player extends Model
                             ['splatnet'],
                         ),
                     ]),
-                    ArrayHelper::getColumn(
-                        SalmonSpecial2::find()
-                            ->orderBy(['key' => SORT_ASC])
-                            ->all(),
-                        'key',
-                        false,
+                    array_map(
+                        TypeHelper::string(...),
+                        ArrayHelper::getColumn(
+                            SalmonSpecial2::find()
+                                ->orderBy(['key' => SORT_ASC])
+                                ->all(),
+                            'key',
+                            false,
+                        ),
                     ),
                     true, // replace description
                 ),
@@ -484,13 +460,16 @@ class Player extends Model
                                 ->all(),
                         ),
                     ]),
-                    ArrayHelper::getColumn(
-                        Species2::find()
-                            ->orderBy(['id' => SORT_ASC])
-                            ->asArray()
-                            ->all(),
-                        'key',
-                        false,
+                    array_map(
+                        TypeHelper::string(...),
+                        ArrayHelper::getColumn(
+                            Species2::find()
+                                ->orderBy(['id' => SORT_ASC])
+                                ->asArray()
+                                ->all(),
+                            'key',
+                            false,
+                        ),
                     ),
                     true, // replace description
                 ),
@@ -510,14 +489,14 @@ class Player extends Model
                             Gender::find()
                                 ->orderBy(['id' => SORT_ASC])
                                 ->all(),
-                            fn (Gender $model): string => strtolower($model->name),
+                            static fn (Gender $model): string => strtolower($model->name),
                         ),
                     ]),
                     ArrayHelper::getColumn(
                         Gender::find()
                             ->orderBy(['id' => SORT_ASC])
                             ->all(),
-                        fn (Gender $model): string => strtolower($model->name),
+                        static fn (Gender $model): string => strtolower($model->name),
                         false,
                     ),
                     true, // replace description
@@ -572,12 +551,15 @@ class Player extends Model
                         implode("\n", [
                             Html::encode(Yii::t('app-apidoc2', 'Weapon')),
                         ]),
-                        ArrayHelper::getColumn(
-                            SalmonMainWeapon2::find()
-                                ->orderBy(['key' => SORT_ASC])
-                                ->all(),
-                            'key',
-                            false,
+                        array_map(
+                            TypeHelper::string(...),
+                            ArrayHelper::getColumn(
+                                SalmonMainWeapon2::find()
+                                    ->orderBy(['key' => SORT_ASC])
+                                    ->all(),
+                                'key',
+                                false,
+                            ),
                         ),
                         true, // replace description
                     ),
@@ -595,7 +577,7 @@ class Player extends Model
                     'properties' => ArrayHelper::map(
                         SalmonBoss2::find()->orderBy(['key' => SORT_ASC])->all(),
                         'key',
-                        fn (SalmonBoss2 $boss): array => [
+                        static fn (SalmonBoss2 $boss): array => [
                             'type' => 'integer',
                             'format' => 'int32',
                             'minimum' => 0,

@@ -17,7 +17,7 @@ use function preg_match;
 use function strlen;
 use function substr;
 
-class RandomFilenameTest extends Unit
+final class RandomFilenameTest extends Unit
 {
     public function testGenerateUuidV4Binary(): void
     {
@@ -69,6 +69,9 @@ class RandomFilenameTest extends Unit
         );
     }
 
+    /**
+     * @return list<array{string, string, int, string}>
+     */
     public function getFileNameDataset(): array
     {
         return [

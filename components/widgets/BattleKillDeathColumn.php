@@ -42,12 +42,13 @@ final class BattleKillDeathColumn extends Widget
         }
     }
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         return Html::tag(
             'div',
             implode('', array_map(
-                fn (string $html): string => Html::tag('div', $html),
+                static fn (string $html): string => Html::tag('div', $html),
                 array_filter(
                     [
                         implode(' ', array_filter(
@@ -55,16 +56,16 @@ final class BattleKillDeathColumn extends Widget
                                 $this->renderValues(),
                                 $this->renderLabel(),
                             ],
-                            fn (?string $v): bool => $v !== null,
+                            static fn (?string $v): bool => $v !== null,
                         )),
                         implode(' ', array_filter(
                             [
                                 $this->renderKillRatio(),
                             ],
-                            fn (?string $v): bool => $v !== null,
+                            static fn (?string $v): bool => $v !== null,
                         )),
                     ],
-                    fn (string $v): bool => $v !== '',
+                    static fn (string $v): bool => $v !== '',
                 ),
             )),
             ['id' => $this->id],

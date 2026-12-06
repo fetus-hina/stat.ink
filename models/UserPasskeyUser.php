@@ -20,7 +20,7 @@ use yii\db\IntegrityException;
 /**
  * This is the model class for table "user_passkey_user".
  *
- * @property integer $user_id
+ * @property int $user_id
  * @property string $user_handle
  * @property string $created_at
  * @property string $updated_at
@@ -28,9 +28,10 @@ use yii\db\IntegrityException;
  * @property User $user
  * @property UserPasskey[] $userPasskeys
  */
-class UserPasskeyUser extends ActiveRecord
+final class UserPasskeyUser extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'user_passkey_user';
     }
@@ -65,7 +66,7 @@ class UserPasskeyUser extends ActiveRecord
     }
 
     #[Override]
-    public function behaviors()
+    public function behaviors(): array
     {
         return [
             TimestampBehavior::class,
@@ -73,7 +74,7 @@ class UserPasskeyUser extends ActiveRecord
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'user_handle'], 'required'],
@@ -88,7 +89,7 @@ class UserPasskeyUser extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

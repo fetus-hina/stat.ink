@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m171223_203717_update_automated_flag extends Migration
+final class m171223_203717_update_automated_flag extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $sql = implode(' ', [
@@ -35,6 +38,7 @@ class m171223_203717_update_automated_flag extends Migration
         $this->execute($sql);
     }
 
+    #[Override]
     public function safeDown()
     {
     }

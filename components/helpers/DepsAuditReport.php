@@ -48,7 +48,7 @@ use const PHP_URL_PATH;
  */
 final class DepsAuditReport
 {
-    private const SEVERITY_RANK = [
+    private const array SEVERITY_RANK = [
         'critical' => 4,
         'high' => 3,
         'moderate' => 2,
@@ -58,7 +58,7 @@ final class DepsAuditReport
     ];
 
     /**
-     * @param array<string, mixed> $data parsed output of `composer audit --format=json`
+     * @param array<mixed> $data parsed output of `composer audit --format=json`
      * @return list<Advisory>
      */
     public static function parseComposerAudit(array $data): array
@@ -97,7 +97,7 @@ final class DepsAuditReport
     }
 
     /**
-     * @param array<string, mixed> $data parsed output of `composer audit --format=json`
+     * @param array<mixed> $data parsed output of `composer audit --format=json`
      * @return array<string, ?string> abandoned package name => replacement package (if any)
      */
     public static function parseComposerAbandoned(array $data): array
@@ -122,7 +122,7 @@ final class DepsAuditReport
      * Only actual advisory entries are collected. Entries that are vulnerable merely because
      * one of their dependencies is (`via` is a package name) are skipped to avoid noise.
      *
-     * @param array<string, mixed> $data parsed output of `npm audit --json` (auditReportVersion 2)
+     * @param array<mixed> $data parsed output of `npm audit --json` (auditReportVersion 2)
      * @return list<Advisory>
      */
     public static function parseNpmAudit(array $data): array
@@ -361,7 +361,7 @@ final class DepsAuditReport
                     $advisory['cve'] !== null ? strtoupper($advisory['cve']) : null,
                     self::extractLinkedId($advisory['link']),
                 ],
-                fn (?string $v): bool => $v !== null,
+                static fn (?string $v): bool => $v !== null,
             ),
         );
 
@@ -450,7 +450,7 @@ final class DepsAuditReport
     {
         usort(
             $advisories,
-            fn (array $a, array $b): int => (self::SEVERITY_RANK[$b['severity']] ?? -1)
+            static fn (array $a, array $b): int => (self::SEVERITY_RANK[$b['severity']] ?? -1)
                     <=> (self::SEVERITY_RANK[$a['severity']] ?? -1)
                 ?: strcmp($a['package'], $b['package'])
                 ?: strcmp($a['id'], $b['id']),

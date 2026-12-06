@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\show\v2;
 
 use Override;
@@ -14,7 +16,7 @@ use app\models\User;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class UserStatGachiAction extends BaseAction
+final class UserStatGachiAction extends BaseAction
 {
     private ?User $user = null;
 

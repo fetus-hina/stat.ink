@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\stage\month\RuleMaps;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
@@ -16,18 +17,17 @@ use yii\web\View;
 /**
  * @var DateTimeInterface $month
  * @var View $this
- * @var stdClass[] $rules
+ * @var list<RuleMaps> $rules
  * @var string|null $nextUrl
  * @var string|null $prevUrl
  */
 
 $formatter = Yii::$app->formatter;
 
-$date = $month->format('Y-m');
 $title = sprintf(
   '%s - %s',
   Yii::t('app', 'Stages'),
-  $month->format('Y-m')
+  $month->format('Y-m'),
 );
 $this->title = implode(' | ', [
     Yii::$app->name,
@@ -49,9 +49,9 @@ if ($prevUrl) {
         Html::encode(Yii::t('app', 'Prev. Month')),
       ]),
       $prevUrl,
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ),
-    ['class' => 'col-xs-6']
+    ['class' => 'col-xs-6'],
   );
 }
 if ($nextUrl) {
@@ -63,9 +63,9 @@ if ($nextUrl) {
         Icon::nextPage(),
       ]),
       $nextUrl,
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ),
-    ['class' => 'col-xs-6 pull-right text-right']
+    ['class' => 'col-xs-6 pull-right text-right'],
   );
 }
 
@@ -102,11 +102,11 @@ $this->registerCss('tr.max>td{font-weight:bold}');
 <?php $count = $_map->count ?>
 <?php $total += $count ?>
 <?php $maxCount = max($maxCount, $count) ?>
-          <?= Html::beginTag('tr', ['class' => ($count == $maxCount ? 'max' : '')]) . "\n" ?>
+          <?= Html::beginTag('tr', ['class' => ($count > 0 && $count === $maxCount ? 'max' : '')]) . "\n" ?>
             <td>
               <?= Html::a(
                 Html::encode(Yii::t('app-map', $map->name)),
-                ['stage/map', 'map' => $map->key, '#' => $rule->key]
+                ['stage/map', 'map' => $map->key, '#' => $rule->key],
               ) . "\n" ?>
             </td>
             <td class="text-right">

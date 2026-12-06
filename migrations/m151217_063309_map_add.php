@@ -5,11 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\Map;
 use yii\db\Migration;
 
-class m151217_063309_map_add extends Migration
+final class m151217_063309_map_add extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('map', ['key', 'name'], [
@@ -21,17 +25,18 @@ class m151217_063309_map_add extends Migration
             'splapi_map',
             ['map_id', 'name'],
             [
-                [ Map::findOne(['key' => 'shottsuru'])->id, 'ショッツル鉱山' ],
-                [ Map::findOne(['key' => 'anchovy'])->id, 'アンチョビットゲームズ' ],
+                [ TypeHelper::instanceOf(Map::findOne(['key' => 'shottsuru']), Map::class)->id, 'ショッツル鉱山' ],
+                [ TypeHelper::instanceOf(Map::findOne(['key' => 'anchovy']), Map::class)->id, 'アンチョビットゲームズ' ],
             ],
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('splapi_map', [
             'map_id' => array_map(
-                fn ($a) => $a->id,
+                static fn ($a) => $a->id,
                 Map::findAll(['key' => ['shottsuru', 'anchovy']]),
             ),
         ]);

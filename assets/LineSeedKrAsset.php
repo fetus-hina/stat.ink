@@ -9,10 +9,12 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 final class LineSeedKrAsset extends AssetBundle
 {
+    #[Override]
     public $css = [
         'https://fonts.stats.ink/lineseedkr/lineseedkr.min.css',
     ];

@@ -5,14 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\web;
 
 use Throwable;
 use yii\web\HttpException;
 
-class ServiceUnavailableHttpException extends HttpException
+final class ServiceUnavailableHttpException extends HttpException
 {
-    public function __construct($message = null, $code = 0, ?Throwable $previous = null)
+    public function __construct(?string $message = null, int $code = 0, ?Throwable $previous = null)
     {
         parent::__construct(503, $message, $code, $previous);
     }

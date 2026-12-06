@@ -18,7 +18,7 @@ return [
   'format' => 'raw',
   'headerOptions' => ['class' => 'cell-fest-power'],
   'label' => Yii::t('app-show-v3', 'Power'),
-  'value' => fn (Battle3 $model): ?string => match (true) {
+  'value' => static fn (Battle3 $model): ?string => match (true) {
     $model->fest_power !== null && $model->fest_power >= 0.1 => vsprintf('%s %s', [
       Icon::s3LobbySplatfest(),
       $f->asPower((float)$model->fest_power),

@@ -5,33 +5,37 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\Region;
 use app\models\Splatfest;
 use yii\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m160511_092026_14th_splatfest extends Migration
+final class m160511_092026_14th_splatfest extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('splatfest', ['region_id', 'name', 'start_at', 'end_at', 'order'], [
             [
-                'region_id' => Region::findOne(['key' => 'jp'])->id,
+                'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id,
                 'name' => 'オシャレなパーティー vs コスプレパーティー',
                 'start_at' => '2016-05-14 12:00:00+09',
                 'end_at' => '2016-05-15 19:00:00+09',
                 'order' => 14,
             ],
             [
-                'region_id' => Region::findOne(['key' => 'eu'])->id,
+                'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'eu']), Region::class)->id,
                 'name' => 'Black Tie Event vs Fancy Dress Party',
                 'start_at' => '2016-05-14 12:00:00+09',
                 'end_at' => '2016-05-15 19:00:00+09',
                 'order' => 14,
             ],
             [
-                'region_id' => Region::findOne(['key' => 'na'])->id,
+                'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'na']), Region::class)->id,
                 'name' => 'Fancy Party vs Costume Party',
                 'start_at' => '2016-05-14 12:00:00+09',
                 'end_at' => '2016-05-15 19:00:00+09',
@@ -65,6 +69,7 @@ class m160511_092026_14th_splatfest extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $ids = ArrayHelper::getColumn(

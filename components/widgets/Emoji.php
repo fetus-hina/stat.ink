@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use app\assets\JqueryTwemojiAsset;
 use yii\base\Widget;
 use yii\helpers\Html;
@@ -20,8 +21,8 @@ use function vsprintf;
 
 final class Emoji extends Widget
 {
-    public const CP_CROSS_MARK = 0x274c;
-    public const CP_PARTY_POPPER = 0x1f389;
+    public const int CP_CROSS_MARK = 0x274c;
+    public const int CP_PARTY_POPPER = 0x1f389;
 
     public string $text = '';
 
@@ -37,6 +38,7 @@ final class Emoji extends Widget
         ]);
     }
 
+    #[Override]
     public function run(): string
     {
         $id = $this->id;

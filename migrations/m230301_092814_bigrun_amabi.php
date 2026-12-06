@@ -14,6 +14,7 @@ final class m230301_092814_bigrun_amabi extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%map3_alias}}', [
@@ -27,6 +28,7 @@ final class m230301_092814_bigrun_amabi extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%map3_alias}}', ['key' => '102']);

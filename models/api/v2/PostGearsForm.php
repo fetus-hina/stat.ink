@@ -5,26 +5,32 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v2;
 
+use Override;
 use yii\base\Model;
 
-class PostGearsForm extends Model
+use function is_array;
+
+final class PostGearsForm extends Model
 {
     /**
-     * @var PostHeadgearForm|mixed
+     * @var mixed The request value, which the validation replaces with a PostHeadgearForm
      */
-    public $headgear;
+    public mixed $headgear = null;
     /**
-     * @var PostClothingForm|mixed
+     * @var mixed The request value, which the validation replaces with a PostClothingForm
      */
-    public $clothing;
+    public mixed $clothing = null;
     /**
-     * @var PostShoesForm|mixed
+     * @var mixed The request value, which the validation replaces with a PostShoesForm
      */
-    public $shoes;
+    public mixed $shoes = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['headgear'], 'validateHeadgear'],
@@ -57,7 +63,8 @@ class PostGearsForm extends Model
             return;
         }
         $form = new $klass();
-        $form->attributes = $this->$attribute;
+        $input = $this->$attribute;
+        $form->load(is_array($input) ? $input : [], '');
         if ($form->validate()) {
             $this->$attribute = $form;
             return;

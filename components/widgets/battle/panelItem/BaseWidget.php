@@ -11,6 +11,7 @@ namespace app\components\widgets\battle\panelItem;
 
 use DateTime;
 use DateTimeImmutable;
+use Override;
 use Yii;
 use app\assets\SimpleBattleListAsset;
 use app\models\Battle;
@@ -23,12 +24,15 @@ use function array_filter;
 use function implode;
 use function sprintf;
 
+/**
+ * @template TModel of Battle|Battle2|Battle3
+ */
 abstract class BaseWidget extends Widget
 {
     /**
-     * @var Battle|Battle2|Battle3
+     * @var TModel
      */
-    public $model;
+    public Battle|Battle2|Battle3 $model;
 
     abstract public function getBattleEndAt(): ?DateTimeImmutable;
 
@@ -67,7 +71,8 @@ abstract class BaseWidget extends Widget
         return null;
     }
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         SimpleBattleListAsset::register($this->view);
         return Html::tag(
@@ -183,11 +188,11 @@ abstract class BaseWidget extends Widget
                 $death === null ? '?' : (string)(int)$death,
             ),
             ' ',
-            (function () use ($kill, $death): string {
+            (static function () use ($kill, $death): string {
                 if ($kill === null || $death === null) {
                     return '';
                 }
-                if ($kill == $death) {
+                if ($kill === $death) {
                     return Html::tag('span', '=', ['class' => 'label label-default']);
                 } elseif ($kill > $death) {
                     return Html::tag('span', Html::encode('>'), ['class' => 'label label-success']);

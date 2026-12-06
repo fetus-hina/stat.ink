@@ -5,15 +5,19 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170825_085052_manta_id extends Migration
+final class m170825_085052_manta_id extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('map2', ['splatnet' => 6], ['key' => 'manta']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('map2', ['splatnet' => null], ['key' => 'manta']);

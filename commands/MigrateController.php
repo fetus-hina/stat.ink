@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\commands;
 
 use Override;
+use app\components\helpers\TypeHelper;
 use yii\base\InvalidConfigException;
 use yii\console\controllers\MigrateController as BaseController;
 
@@ -19,13 +20,14 @@ use function implode;
 use function is_string;
 use function sprintf;
 
-class MigrateController extends BaseController
+final class MigrateController extends BaseController
 {
+    #[Override]
     public $templateFile = '@app/views/migration/default_migration.php';
     /**
-     * @var string|bool|null
+     * @var string|bool|null The template of the migration: a key of $generatorTemplateFiles, or "default"
      */
-    public $template;
+    public string|bool|null $template = null;
 
     #[Override]
     public function init(): void
@@ -55,7 +57,8 @@ class MigrateController extends BaseController
         }
     }
 
-    public function options($actionID)
+    #[Override]
+    public function options($actionID): array
     {
         return array_merge(
             parent::options($actionID),
@@ -67,7 +70,7 @@ class MigrateController extends BaseController
      * @param array<string, mixed> $params
      */
     #[Override]
-    protected function generateMigrationSourceCode($params)
+    protected function generateMigrationSourceCode($params): string
     {
         $template = $this->template;
         if ($template !== 'default') {
@@ -78,7 +81,7 @@ class MigrateController extends BaseController
                 ));
             }
 
-            $this->templateFile = $this->generatorTemplateFiles[$template];
+            $this->templateFile = TypeHelper::string($this->generatorTemplateFiles[$template]);
         }
 
         return parent::generateMigrationSourceCode($params);

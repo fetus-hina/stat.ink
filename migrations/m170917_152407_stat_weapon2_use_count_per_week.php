@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170917_152407_stat_weapon2_use_count_per_week extends Migration
+final class m170917_152407_stat_weapon2_use_count_per_week extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute(
@@ -51,6 +54,7 @@ class m170917_152407_stat_weapon2_use_count_per_week extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon2_use_count_per_week');

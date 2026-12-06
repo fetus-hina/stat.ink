@@ -5,18 +5,22 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\Region;
 use app\models\Splatfest;
 use app\models\SplatfestTeam;
 use yii\db\Migration;
 
-class m160220_030838_jp11th_splatfest extends Migration
+final class m160220_030838_jp11th_splatfest extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $model = new Splatfest();
         $model->attributes = [
-            'region_id' => Region::findOne(['key' => 'jp'])->id,
+            'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id,
             'name' => 'ポケットモンスター 赤vs緑',
             'start_at' => '2016-02-20 06:00:00+09',
             'end_at' => '2016-02-21 06:00:00+09',
@@ -49,10 +53,11 @@ class m160220_030838_jp11th_splatfest extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $fest = Splatfest::findOne([
-            'region_id' => Region::findOne(['key' => 'jp'])->id,
+            'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id,
             'order' => 11,
         ]);
         if (!$fest) {

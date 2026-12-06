@@ -11,6 +11,7 @@ namespace app\models;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use RuntimeException;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
@@ -28,7 +29,7 @@ use function vsprintf;
 /**
  * This is the model class for table "splatfest2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name_a
  * @property string $name_b
  * @property string $term
@@ -43,14 +44,16 @@ use function vsprintf;
  * @property-read DateTimeImmutable $queryEndTime
  * @property-read string $permaID
  */
-class Splatfest2 extends ActiveRecord
+final class Splatfest2 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splatfest2';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['name_a', 'name_b', 'term', 'query_term'], 'required'],
@@ -59,7 +62,8 @@ class Splatfest2 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -109,7 +113,7 @@ class Splatfest2 extends ActiveRecord
         // 将来ネイティブに range に対応が入ればたぶんこうなるんじゃないかな…
         if (is_array($term)) {
             return $term;
-        } elseif (preg_match('/^[\[(](.*?)\s*,\s*(.*?)[)\]]$/', trim((string)$term), $match)) {
+        } elseif (preg_match('/^[\[(](.*?)\s*,\s*(.*?)[)\]]$/', trim(TypeHelper::stringOrNull($term) ?? ''), $match)) {
             return [
                 new DateTimeImmutable(trim($match[1], ' "\'')),
                 new DateTimeImmutable(trim($match[2], ' "\'')),

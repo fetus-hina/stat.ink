@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use app\models\User;
 use yii\base\Widget;
 use yii\helpers\Html;
@@ -17,7 +18,7 @@ use yii\helpers\Url;
 use function array_filter;
 use function implode;
 
-class UserIcon extends Widget
+final class UserIcon extends Widget
 {
     public User $user;
     /**
@@ -25,7 +26,8 @@ class UserIcon extends Widget
      */
     public array $options = [];
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         return implode('', [
             FallbackableImage::widget([
@@ -34,7 +36,7 @@ class UserIcon extends Widget
                         $this->user->userIcon->url ?? null,
                         $this->user->jdenticonUrl,
                     ],
-                    fn (?string $src): bool => $src !== null,
+                    static fn (?string $src): bool => $src !== null,
                 ),
                 'options' => $this->options,
             ]),

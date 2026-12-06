@@ -9,25 +9,28 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use app\components\helpers\Translator;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "freshness2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  * @property string $color
  * @property string $range
  */
-class Freshness2 extends ActiveRecord
+final class Freshness2 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'freshness2';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['name', 'color', 'range'], 'required'],
@@ -37,7 +40,8 @@ class Freshness2 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

@@ -17,6 +17,7 @@ final class m230905_165722_stat_bigrun_distrib_user extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -47,7 +48,7 @@ final class m230905_165722_stat_bigrun_distrib_user extends Migration
             'PRIMARY KEY ([[schedule_id]], [[class_value]])',
         ]);
 
-        $p = fn (float $pct): string => sprintf(
+        $p = static fn (float $pct): string => sprintf(
             'PERCENTILE_DISC(%.02f) WITHIN GROUP (ORDER BY %s)',
             $pct,
             '{{%user_stat_bigrun3}}.[[golden_eggs]]',
@@ -123,6 +124,7 @@ final class m230905_165722_stat_bigrun_distrib_user extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -136,6 +138,7 @@ final class m230905_165722_stat_bigrun_distrib_user extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\validators;
 
 use Override;
@@ -14,6 +16,7 @@ use yii\validators\Validator;
 use yii\web\UploadedFile;
 
 use function file_get_contents;
+use function getimagesizefromstring;
 use function imagecreatefromstring;
 use function imagesx;
 use function imagesy;
@@ -23,7 +26,7 @@ use function is_string;
 
 final class BattleImageValidator extends Validator
 {
-    public const FILESIZE_LIMIT = 3 * 1024 * 1024;
+    public const int FILESIZE_LIMIT = 3 * 1024 * 1024;
 
     #[Override]
     public function init(): void
@@ -52,7 +55,7 @@ final class BattleImageValidator extends Validator
      * @return array{string, array<string, mixed>}|null
      */
     #[Override]
-    protected function validateValue($value)
+    protected function validateValue($value): ?array
     {
         if ($this->validateValueImpl($value)) {
             return null;
@@ -61,10 +64,7 @@ final class BattleImageValidator extends Validator
         return [TypeHelper::string($this->message), []];
     }
 
-    /**
-     * @param mixed $value
-     */
-    private function validateValueImpl($value): bool
+    private function validateValueImpl(mixed $value): bool
     {
         if ($value === null || $value === '') {
             return true;
@@ -74,13 +74,13 @@ final class BattleImageValidator extends Validator
             if (
                 $value->hasError ||
                 $value->size > self::FILESIZE_LIMIT ||
-                is_file($value->tempName) ||
-                is_readable($value->tempName)
+                !is_file($value->tempName) ||
+                !is_readable($value->tempName)
             ) {
                 return false;
             }
 
-            if (!$value = @file_get_contents($value->tempName)) {
+            if (!$value = file_get_contents($value->tempName)) {
                 return false;
             }
         }
@@ -89,6 +89,15 @@ final class BattleImageValidator extends Validator
             return false;
         }
 
+        // Read the size from the header before decoding: a small file can hold an image so large that
+        // decoding it exhausts the memory. A format whose size is unknown here is left to the checks below.
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
+        $size = @getimagesizefromstring($value);
+        if ($size !== false && ($size[0] > 3840 || $size[1] > 2160)) {
+            return false;
+        }
+
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
         if (!$gd = @imagecreatefromstring($value)) {
             return false;
         }

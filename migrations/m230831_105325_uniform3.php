@@ -17,6 +17,7 @@ final class m230831_105325_uniform3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('{{%salmon_uniform3}}', ['key', 'name', 'rank'], [
@@ -58,6 +59,7 @@ final class m230831_105325_uniform3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $ids = [
@@ -75,6 +77,7 @@ final class m230831_105325_uniform3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

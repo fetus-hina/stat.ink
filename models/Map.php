@@ -5,9 +5,12 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use DateTimeZone;
+use Override;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\Translator;
@@ -25,10 +28,10 @@ use const SORT_ASC;
 /**
  * This is the model class for table "map".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer|null $area
+ * @property int|null $area
  * @property string|null $release_at
  * @property string $short_name
  *
@@ -41,10 +44,8 @@ final class Map extends ActiveRecord
     use SafeFindOneTrait;
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'map';
     }
@@ -52,7 +53,8 @@ final class Map extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name', 'short_name'], 'required'],
@@ -68,7 +70,8 @@ final class Map extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -80,10 +83,7 @@ final class Map extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['map_id' => 'id']);
     }
@@ -91,15 +91,12 @@ final class Map extends ActiveRecord
     /**
      * @return ActiveQuery<PeriodMap>
      */
-    public function getPeriodMaps()
+    public function getPeriodMaps(): ActiveQuery
     {
         return $this->hasMany(PeriodMap::class, ['map_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSplapiMaps()
+    public function getSplapiMaps(): ActiveQuery
     {
         return $this->hasMany(SplapiMap::class, ['map_id' => 'id']);
     }
@@ -178,7 +175,7 @@ final class Map extends ActiveRecord
             ->orderBy(['key' => SORT_ASC])
             ->all();
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             $values,
         ));
     }

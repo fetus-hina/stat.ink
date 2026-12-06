@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\internal;
 
+use Override;
 use yii\base\Model;
 
 final class PatchBattle3UrlForm extends Model
@@ -14,12 +17,13 @@ final class PatchBattle3UrlForm extends Model
     /**
      * @var string|null
      */
-    public $link_url;
+    public mixed $link_url = null;
 
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['link_url'], 'string'],
@@ -34,7 +38,8 @@ final class PatchBattle3UrlForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
         ];

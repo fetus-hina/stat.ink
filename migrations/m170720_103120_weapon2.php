@@ -5,12 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Expression;
-use yii\db\Query;
 
-class m170720_103120_weapon2 extends Migration
+final class m170720_103120_weapon2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon('wakaba', 'Splattershot Jr.', 'shooter', 'splashbomb', 'armor');
@@ -19,6 +21,7 @@ class m170720_103120_weapon2 extends Migration
         $this->upWeapon('soytuber', 'Goo Tuber', 'charger', 'kyubanbomb', 'chakuchi');
     }
 
+    #[Override]
     public function safeDown()
     {
         $keys = [
@@ -39,7 +42,7 @@ class m170720_103120_weapon2 extends Migration
         string $special,
         ?string $main = null,
         ?string $canonical = null,
-    ) {
+    ): void {
         $this->insert('weapon2', [
             'key' => $key,
             'name' => $name,
@@ -64,11 +67,6 @@ class m170720_103120_weapon2 extends Migration
 
     private function findId(string $table, string $key): int
     {
-        return (new Query())
-            ->select('id')
-            ->from($table)
-            ->where(['key' => $key])
-            ->limit(1)
-            ->scalar();
+        return $this->key2id($table, $key);
     }
 }

@@ -5,11 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\web;
 
 use yii\web\Controller as Base;
 
-class Controller extends Base
+abstract class Controller extends Base
 {
     use HttpErrorTrait;
 }

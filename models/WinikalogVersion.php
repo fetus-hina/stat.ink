@@ -5,26 +5,27 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "winikalog_version".
  *
- * @property integer $id
- * @property integer|null $revision_id
+ * @property int $id
+ * @property int|null $revision_id
  * @property string $build_at
  *
  * @property IkalogVersion|null $revision
  */
-class WinikalogVersion extends ActiveRecord
+final class WinikalogVersion extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'winikalog_version';
     }
@@ -32,7 +33,8 @@ class WinikalogVersion extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['revision_id'], 'integer'],
@@ -44,7 +46,8 @@ class WinikalogVersion extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -53,10 +56,7 @@ class WinikalogVersion extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRevision()
+    public function getRevision(): ActiveQuery
     {
         return $this->hasOne(IkalogVersion::class, ['id' => 'revision_id']);
     }

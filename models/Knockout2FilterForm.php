@@ -5,19 +5,23 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\base\Model;
 
-class Knockout2FilterForm extends Model
+final class Knockout2FilterForm extends Model
 {
     /** @var string|array<mixed>|null */
-    public $lobby;
+    public mixed $lobby = null;
     /** @var string|array<mixed>|null */
-    public $rank;
+    public mixed $rank = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['lobby', 'rank'], 'string'],
@@ -37,7 +41,8 @@ class Knockout2FilterForm extends Model
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'lobby' => Yii::t('app', 'Lobby'),

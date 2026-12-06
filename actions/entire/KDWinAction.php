@@ -11,18 +11,20 @@ namespace app\actions\entire;
 
 use Override;
 use Yii;
+use app\actions\entire\kdWin\RuleKDWin;
+use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\GameMode;
 use app\models\Map;
 use app\models\Rule;
 use app\models\StatWeaponKDWinRate;
 use app\models\WeaponType;
-use stdClass;
 use yii\db\Query;
 use yii\web\ViewAction as BaseAction;
 
 use function array_merge;
 use function asort;
+use function min;
 use function range;
 use function strcmp;
 use function substr;
@@ -32,9 +34,9 @@ use function usort;
  * @property-read array<string, string> $maps
  * @property-read array<string, string|array<string, string>> $weapons
  */
-class KDWinAction extends BaseAction
+final class KDWinAction extends BaseAction
 {
-    public const KD_LIMIT = 16;
+    public const int KD_LIMIT = 16;
 
     #[Override]
     public function run(): string
@@ -48,13 +50,13 @@ class KDWinAction extends BaseAction
         foreach ($modes as $mode) {
             $tmpData = [];
             foreach ($mode->rules as $rule) {
-                $tmpData[] = (object)[
-                    'key' => $rule->key,
-                    'name' => Yii::t('app-rule', $rule->name),
-                    'data' => $this->makeData($rule, $filter),
-                ];
+                $tmpData[] = new RuleKDWin(
+                    key: $rule->key,
+                    name: Yii::t('app-rule', $rule->name),
+                    data: $this->makeData($rule, $filter),
+                );
             }
-            usort($tmpData, fn (stdClass $a, stdClass $b): int => strcmp($a->name, $b->name));
+            usort($tmpData, static fn (RuleKDWin $a, RuleKDWin $b): int => strcmp($a->name, $b->name));
             $data = array_merge($data, $tmpData);
         }
 
@@ -84,12 +86,12 @@ class KDWinAction extends BaseAction
         }
 
         foreach ($this->query($rule, $filter) as $row) {
-            $i = $row['kill'] > static::KD_LIMIT ? static::KD_LIMIT : (int)$row['kill'];
-            $j = $row['death'] > static::KD_LIMIT ? static::KD_LIMIT : (int)$row['death'];
+            $i = min(static::KD_LIMIT, TypeHelper::int($row['kill']));
+            $j = min(static::KD_LIMIT, TypeHelper::int($row['death']));
             $cell = $ret[$i][$j];
             $ret[$i][$j] = [
-                'battle' => $cell['battle'] + (int)$row['count'],
-                'win' => $cell['win'] + (int)$row['win'],
+                'battle' => $cell['battle'] + TypeHelper::int($row['count']),
+                'win' => $cell['win'] + TypeHelper::int($row['win']),
             ];
         }
 
@@ -97,7 +99,7 @@ class KDWinAction extends BaseAction
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return array<array<string, mixed>>
      */
     private function query(Rule $rule, BattleFilterForm $filter): array
     {
@@ -114,11 +116,11 @@ class KDWinAction extends BaseAction
             ->groupBy(["{{{$t}}}.[[kill]]", "{{{$t}}}.[[death]]"]);
 
         if (!$filter->hasErrors()) {
-            if ($filter->map != '') {
+            if (!TypeHelper::isBlank($filter->map)) {
                 $query->innerJoin('map', "{{{$t}}}.[[map_id]] = {{map}}.[[id]]")
                     ->andWhere(['{{map}}.[[key]]' => $filter->map]);
             }
-            if ($filter->weapon != '') {
+            if (!TypeHelper::isBlank($filter->weapon)) {
                 $query->innerJoin('weapon', "{{{$t}}}.[[weapon_id]] = {{weapon}}.[[id]]");
                 switch (substr($filter->weapon, 0, 1)) {
                     default:
@@ -194,7 +196,7 @@ class KDWinAction extends BaseAction
                         Yii::t('app-weapon', $type->name),
                     ]),
                 ],
-                (function () use ($type): array {
+                (static function () use ($type): array {
                     $list = [];
                     foreach ($type->weapons as $weapon) {
                         $list[$weapon->key] = Yii::t('app-weapon', $weapon->name);

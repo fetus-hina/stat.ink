@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v1;
 
+use Override;
 use app\models\Special;
 use app\models\Subweapon;
 use app\models\Weapon;
@@ -14,18 +17,15 @@ use app\models\WeaponType;
 use yii\base\Model;
 use yii\db\ActiveQuery;
 
-class WeaponGetForm extends Model
+final class WeaponGetForm extends Model
 {
-    /** @var mixed */
-    public $weapon;
-    /** @var mixed */
-    public $type;
-    /** @var mixed */
-    public $sub;
-    /** @var mixed */
-    public $special;
+    public mixed $weapon = null;
+    public mixed $type = null;
+    public mixed $sub = null;
+    public mixed $special = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['weapon'], 'exist',
@@ -50,7 +50,8 @@ class WeaponGetForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
         ];

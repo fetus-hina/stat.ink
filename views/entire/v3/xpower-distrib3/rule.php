@@ -14,7 +14,6 @@ use app\models\Season3;
 use app\models\StatXPowerDistribAbstract3;
 use app\models\StatXPowerDistribHistogram3;
 use yii\helpers\ArrayHelper;
-use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
 
@@ -36,7 +35,7 @@ $histogramData = Yii::$app->cache->getOrSet(
     $rule->id,
     $abstract?->attributes,
   ],
-  fn (): array => StatXPowerDistribHistogram3::find()
+  static fn (): array => StatXPowerDistribHistogram3::find()
     ->andWhere([
       'season_id' => $season->id,
       'rule_id' => $rule->id,
@@ -47,7 +46,7 @@ $histogramData = Yii::$app->cache->getOrSet(
 );
 
 $histogramDataId = array_map(
-  fn (StatXPowerDistribHistogram3 $model): array => [$model->class_value, $model->users],
+  static fn (StatXPowerDistribHistogram3 $model): array => [$model->class_value, $model->users],
   $histogramData,
 );
 
@@ -69,7 +68,7 @@ $this->registerJs(vsprintf('$(%s).easyChartJs();', [
       __FILE__,
       __LINE__,
       Yii::$app->language,
-      @hash_file('sha256', __DIR__ . '/rule/abstract.php'),
+      hash_file('sha256', __DIR__ . '/rule/abstract.php'),
       $abstract?->attributes,
     ],
     fn (): string => $this->render('rule/abstract', ['model' => $abstract]),
@@ -81,10 +80,10 @@ $this->registerJs(vsprintf('$(%s).easyChartJs();', [
       __LINE__,
       $assetRevision,
       Yii::$app->language,
-      @hash_file('sha256', __DIR__ . '/rule/histogram.php'),
+      hash_file('sha256', __DIR__ . '/rule/histogram.php'),
       $histogramDataId,
     ],
-    fn (): string =>  $this->render(
+    fn (): string => $this->render(
       'rule/histogram',
       [
         'abstract' => $abstract,

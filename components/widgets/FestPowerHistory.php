@@ -30,7 +30,7 @@ use function vsprintf;
 
 use const SORT_DESC;
 
-class FestPowerHistory extends Widget
+final class FestPowerHistory extends Widget
 {
     public User $user;
     public Battle2 $current;
@@ -45,6 +45,7 @@ class FestPowerHistory extends Widget
         }
     }
 
+    #[Override]
     public function run(): string
     {
         if (!$history = $this->getHistory()) {
@@ -64,23 +65,23 @@ class FestPowerHistory extends Widget
                     'win' => Yii::t('app-results', 'Win'),
                 ],
                 array_map(
-                    fn (Battle2 $model): ?float => $model->fest_power < 1 ? null : (float)$model->fest_power,
+                    static fn (Battle2 $model): ?float => $model->fest_power < 1 ? null : (float)$model->fest_power,
                     $history,
                 ),
                 array_map(
-                    fn (Battle2 $model): ?float => $model->my_team_estimate_fest_power < 1
+                    static fn (Battle2 $model): ?float => $model->my_team_estimate_fest_power < 1
                             ? null
                             : (float)$model->my_team_estimate_fest_power,
                     $history,
                 ),
                 array_map(
-                    fn (Battle2 $model): ?float => $model->his_team_estimate_fest_power < 1
+                    static fn (Battle2 $model): ?float => $model->his_team_estimate_fest_power < 1
                             ? null
                             : (float)$model->his_team_estimate_fest_power,
                     $history,
                 ),
                 array_map(
-                    fn (Battle2 $model): ?bool => $model->is_win,
+                    static fn (Battle2 $model): ?bool => $model->is_win,
                     $history,
                 ),
             ])),
@@ -117,7 +118,6 @@ class FestPowerHistory extends Widget
      */
     public function getHistory(): ?array
     {
-        // {{{
         if (!$ruleTW = Rule2::findOne(['key' => 'nawabari'])) {
             return null;
         }
@@ -140,7 +140,7 @@ class FestPowerHistory extends Widget
         ) {
             return null;
         }
-        $festPowerFilter = fn (string $column): array => ['and',
+        $festPowerFilter = static fn (string $column): array => ['and',
             ['not', ["{{battle2}}.[[{$column}]]" => null]],
             ['>', "{{battle2}}.[[{$column}]]", 0],
         ];
@@ -168,7 +168,7 @@ class FestPowerHistory extends Widget
         $lastBattleTime = null;
         $history = array_filter(
             $history,
-            function (Battle2 $battle) use (&$isLost, &$lastBattleTime): bool {
+            static function (Battle2 $battle) use (&$isLost, &$lastBattleTime): bool {
                 if ($isLost) {
                     return false;
                 }
@@ -194,6 +194,5 @@ class FestPowerHistory extends Widget
 
         // old -> new
         return array_reverse($history);
-        // }}}
     }
 }

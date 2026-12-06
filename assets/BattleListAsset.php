@@ -9,16 +9,20 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class BattleListAsset extends AssetBundle
+final class BattleListAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'battle-list.js',
         'battle-list-config.js',
     ];
+    #[Override]
     public $depends = [
         AppAsset::class,
         JqueryAsset::class,

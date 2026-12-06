@@ -77,8 +77,8 @@ final class DepsLockfileDiff
      * is regenerated from scratch may hoist a different copy to the top level, which
      * must not be reported as a downgrade.
      *
-     * @param array<string, mixed> $oldData parsed old package-lock.json
-     * @param array<string, mixed> $newData parsed new package-lock.json
+     * @param array<mixed> $oldData parsed old package-lock.json
+     * @param array<mixed> $newData parsed new package-lock.json
      * @return list<array{name: string, oldVersion: string, newVersion: string}>
      */
     public static function findNpmDowngrades(array $oldData, array $newData): array
@@ -101,7 +101,7 @@ final class DepsLockfileDiff
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<mixed> $data
      * @return array<string, string>
      */
     private static function mapNpmHighestVersions(array $data): array
@@ -162,8 +162,8 @@ final class DepsLockfileDiff
     /**
      * Compute the version-level changes between two parsed `composer.lock` payloads.
      *
-     * @param array<string, mixed> $oldData parsed old composer.lock (may be empty)
-     * @param array<string, mixed> $newData parsed new composer.lock
+     * @param array<mixed> $oldData parsed old composer.lock (may be empty)
+     * @param array<mixed> $newData parsed new composer.lock
      * @return list<array{name: string, oldVersion: ?string, newVersion: ?string, repo: ?string}>
      */
     public static function diffComposerPackages(array $oldData, array $newData): array
@@ -190,7 +190,7 @@ final class DepsLockfileDiff
             ];
         }
 
-        usort($changes, fn (array $a, array $b): int => strcmp($a['name'], $b['name']));
+        usort($changes, static fn (array $a, array $b): int => strcmp($a['name'], $b['name']));
         return $changes;
     }
 
@@ -201,8 +201,8 @@ final class DepsLockfileDiff
      * are considered; nested dependencies under `node_modules/<x>/node_modules/...`
      * are skipped to avoid duplicate noise.
      *
-     * @param array<string, mixed> $oldData parsed old package-lock.json (may be empty)
-     * @param array<string, mixed> $newData parsed new package-lock.json
+     * @param array<mixed> $oldData parsed old package-lock.json (may be empty)
+     * @param array<mixed> $newData parsed new package-lock.json
      * @return list<array{name: string, oldVersion: ?string, newVersion: ?string}>
      */
     public static function diffNpmPackages(array $oldData, array $newData): array
@@ -225,12 +225,12 @@ final class DepsLockfileDiff
             ];
         }
 
-        usort($changes, fn (array $a, array $b): int => strcmp($a['name'], $b['name']));
+        usort($changes, static fn (array $a, array $b): int => strcmp($a['name'], $b['name']));
         return $changes;
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<mixed> $data
      * @return array<string, array{version: string, sourceUrl: ?string}>
      */
     private static function mapComposerPackages(array $data): array
@@ -266,7 +266,7 @@ final class DepsLockfileDiff
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<mixed> $data
      * @return array<string, string>
      */
     private static function mapNpmPackages(array $data): array

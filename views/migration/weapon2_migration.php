@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\models\Special2;
 use app\models\Subweapon2;
 use app\models\WeaponType2;
@@ -13,33 +15,22 @@ use yii\web\View;
 /**
  * @var View $this
  * @var string $className the new migration class name without namespace
- * @var string $namespace the new migration class namespace
+ * @var string|null $namespace the new migration class namespace
  */
 
-$sortUnique = function (array $values): array {
-    sort($values);
-    return $values |> array_unique(...) |> array_values(...);
-};
-
 $sub = implode(', ', array_map(
-    function (Subweapon2 $model): string {
-        return $model->key;
-    },
-    Subweapon2::find()->orderBy(['key' => SORT_ASC])->all()
+    static fn (Subweapon2 $model): string => $model->key,
+    Subweapon2::find()->orderBy(['key' => SORT_ASC])->all(),
 ));
 
 $special = implode(', ', array_map(
-    function (Special2 $model): string {
-        return $model->key;
-    },
-    Special2::find()->orderBy(['key' => SORT_ASC])->all()
+    static fn (Special2 $model): string => $model->key,
+    Special2::find()->orderBy(['key' => SORT_ASC])->all(),
 ));
 
 $type = implode(', ', array_map(
-    function (WeaponType2 $type): string {
-        return $type->key;
-    },
-    WeaponType2::find()->orderBy(['key' => SORT_ASC])->all()
+    static fn (WeaponType2 $type): string => $type->key,
+    WeaponType2::find()->orderBy(['key' => SORT_ASC])->all(),
 ));
 ?>
 <?= $this->renderFile(__DIR__ . '/migration.php', [
@@ -50,27 +41,27 @@ $type = implode(', ', array_map(
         'app\components\db\WeaponMigration',
     ],
     'upCode' => implode("\n", [
-        "foreach (\$this->getWeapons() as \$weaponData) {",
-        "    \$this->upWeapon(...\$weaponData);",
-        "}",
+        'foreach ($this->getWeapons() as $weaponData) {',
+        '    $this->upWeapon(...$weaponData);',
+        '}',
     ]),
     'downCode' => implode("\n", [
-        "foreach (\$this->getWeapons() as \$weaponData) {",
-        "    \$this->downWeapon(\$weaponData[0]);",
-        "}",
+        'foreach ($this->getWeapons() as $weaponData) {',
+        '    $this->downWeapon($weaponData[0]);',
+        '}',
     ]),
     'extraCode' => implode("\n", [
-        "public function getWeapons(): array",
-        "{",
+        'public function getWeapons(): array',
+        '{',
         "    // type: {$type}",
         "    // sub: {$sub}",
         "    // special: {$special}",
-        "    return [",
+        '    return [',
         "        ['key', 'Name', 'type', 'sub', 'special', 'main_ref', 'reskin_of', 42],",
         "        ['key', 'Name', 'type', 'sub', 'special', 'main_ref', 'reskin_of', 42],",
         "        ['key', 'Name', 'type', 'sub', 'special', 'main_ref', 'reskin_of', 42],",
         "        ['key', 'Name', 'type', 'sub', 'special', 'main_ref', 'reskin_of', 42],",
-        "    ];",
-        "}",
+        '    ];',
+        '}',
     ]),
 ]) ?>

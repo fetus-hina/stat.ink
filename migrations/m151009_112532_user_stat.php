@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151009_112532_user_stat extends Migration
+final class m151009_112532_user_stat extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('user_stat', [
@@ -30,6 +33,7 @@ class m151009_112532_user_stat extends Migration
         $this->addForeignKey('fk_user_stat_1', 'user_stat', 'user_id', 'user', 'id', 'CASCADE');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('user_stat');

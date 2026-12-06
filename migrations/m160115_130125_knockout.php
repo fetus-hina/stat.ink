@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160115_130125_knockout extends Migration
+final class m160115_130125_knockout extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('knockout', [
@@ -22,6 +25,7 @@ class m160115_130125_knockout extends Migration
         $this->addForeignKey('fk_knockout_2', 'knockout', 'rule_id', 'rule', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('knockout');

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets;
 
 use Override;
+use app\components\helpers\TypeHelper;
 use yii\base\Widget;
 use yii\bootstrap\BootstrapAsset;
 use yii\helpers\Html;
@@ -21,7 +22,7 @@ use function is_scalar;
 use const FILTER_VALIDATE_FLOAT;
 use const FILTER_VALIDATE_INT;
 
-class KillRatioBadgeWidget extends Widget
+final class KillRatioBadgeWidget extends Widget
 {
     public mixed $killRatio = null;
     public mixed $kill = null;
@@ -50,19 +51,21 @@ class KillRatioBadgeWidget extends Widget
         }
     }
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
-        if ($this->killRatio === null) {
+        $killRatio = TypeHelper::floatOrNull($this->killRatio);
+        if ($killRatio === null) {
             return $this->defaultValue;
         }
 
         BootstrapAsset::register($this->view);
 
-        if (abs($this->killRatio - 1.0) < 0.0001) {
+        if (abs($killRatio - 1.0) < 0.0001) {
             return Html::tag('span', Html::encode('='), ['class' => 'label label-default']);
         }
 
-        if ($this->killRatio > 1.0) {
+        if ($killRatio > 1.0) {
             return Html::tag('span', Html::encode('>'), ['class' => 'label label-success']);
         }
 

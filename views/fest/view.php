@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Splatfest;
@@ -18,7 +20,7 @@ use yii\web\View;
  * @var SplatfestTeam $alpha
  * @var SplatfestTeam $bravo
  * @var View $this
- * @var array<array{at: int|false, alpha: int, bravo: int}> $results
+ * @var list<array{at: int|false, alpha: int, bravo: int}> $results
  */
 
 $title = "フェス「{$fest->name}」の各チーム勝率";
@@ -42,7 +44,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     <?= Html::encode(Yii::$app->name) ?>へ投稿されたデータからチームを推測し、勝率を計算したデータです。利用者の偏りから正確な勝率を表していません。
   </p>
 
-<?php if ($fest->region->key === 'jp'): ?>
+<?php if ($fest->region->key === 'jp') : ?>
     <p>
       <a href="https://fest.ink/<?= Html::encode((string)$fest->order) ?>">
         公式サイトから取得したデータを基に推測した勝率はイカフェスレートで確認できます。
@@ -72,13 +74,13 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 if ($alpha->color_hue !== null) {
   $this->registerCss(sprintf(
     '.progress-bar[data-team="alpha"]{background-color:hsl(%d,67%%,48%%)}',
-    $alpha->color_hue
+    $alpha->color_hue,
   ));
 }
 if ($bravo->color_hue !== null) {
   $this->registerCss(sprintf(
     '.progress-bar[data-team="bravo"]{background-color:hsl(%d,67%%,48%%)}',
-    $bravo->color_hue
+    $bravo->color_hue,
   ));
 }
 $this->registerJs(
@@ -86,9 +88,9 @@ $this->registerJs(
     'window.fest={start:new Date(%d*1000),end:new Date(%d*1000),data:%s};',
     strtotime($fest->start_at),
     strtotime($fest->end_at),
-    Json::encode($results)
+    Json::encode($results),
   ),
-  View::POS_BEGIN
+  View::POS_BEGIN,
 );
 $this->registerJs(<<<'JS'
 (function($, info) {
@@ -105,7 +107,6 @@ $this->registerJs(<<<'JS'
 
   $('.total-rate').each(function(){
     var v = wp[$(this).attr('data-team')];
-    console.log(v);
     if (v === undefined || Number.isNaN(v)) {
       $(this).text('???');
     } else {
@@ -131,5 +132,4 @@ $this->registerJs(<<<'JS'
     }
   });
 })(jQuery, window.fest);
-JS
-);
+JS);

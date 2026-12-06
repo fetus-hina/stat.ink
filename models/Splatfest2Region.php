@@ -9,26 +9,29 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "splatfest2_region".
  *
- * @property integer $fest_id
- * @property integer $region_id
+ * @property int $fest_id
+ * @property int $region_id
  *
  * @property Splatfest2 $fest
  * @property Region2 $region
  */
-class Splatfest2Region extends ActiveRecord
+final class Splatfest2Region extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splatfest2_region';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['fest_id', 'region_id'], 'required'],
@@ -50,7 +53,8 @@ class Splatfest2Region extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'fest_id' => 'Fest ID',

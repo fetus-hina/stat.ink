@@ -20,7 +20,7 @@ use yii\web\View;
 
 BattleListGroupHeaderAsset::register($this);
 
-return function (Battle3 $model, int $key, int $index, GridView $widget): ?string {
+return static function (Battle3 $model, int $key, int $index, GridView $widget): ?string {
   static $lastPeriod = null;
   if ($model->period === null || $lastPeriod === $model->period) {
     return null;
@@ -66,7 +66,7 @@ return function (Battle3 $model, int $key, int $index, GridView $widget): ?strin
       [
         'class' => 'battle-row-group-header',
         'colspan' => (string)count($widget->columns),
-      ]
+      ],
     ),
   );
 };

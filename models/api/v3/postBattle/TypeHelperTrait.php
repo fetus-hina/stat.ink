@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v3\postBattle;
 
+use app\components\helpers\TypeHelper;
 use app\models\Event3;
 use app\models\EventPeriod3;
 use yii\db\ActiveRecord;
@@ -14,6 +17,7 @@ use yii\db\ActiveRecord;
 use function filter_var;
 use function floor;
 use function gmdate;
+use function is_array;
 use function is_bool;
 use function is_float;
 use function is_int;
@@ -102,6 +106,31 @@ trait TypeHelperTrait
         return $value !== '' ? $value : null;
     }
 
+    /**
+     * Converts a value to the form of `Model::$attributes`
+     *
+     * `Model::setAttributes()` ignores a non-array value and keys that are not attribute names,
+     * so dropping them here assigns the same values. (The debug log of unsafe attributes is no
+     * longer written for the dropped keys.)
+     *
+     * @return array<string, mixed>
+     */
+    protected static function attributesVal(mixed $value): array
+    {
+        if (!is_array($value)) {
+            return [];
+        }
+
+        $result = [];
+        foreach ($value as $k => $v) {
+            if (is_string($k)) {
+                $result[$k] = $v;
+            }
+        }
+
+        return $result;
+    }
+
     protected static function tsVal(mixed $value): ?string
     {
         $value = self::intVal($value);
@@ -113,12 +142,11 @@ trait TypeHelperTrait
     }
 
     /**
-     * @param string|null $value
      * @phpstan-param class-string<ActiveRecord> $modelClass
      * @phpstan-param class-string<ActiveRecord>|null $aliasClass
      */
     protected static function key2id(
-        $value,
+        mixed $value,
         string $modelClass,
         ?string $aliasClass = null,
         ?string $aliasAttr = null,
@@ -130,20 +158,20 @@ trait TypeHelperTrait
 
         $model = $modelClass::find()->andWhere(['key' => $value])->limit(1)->one();
         if ($model) {
-            return (int)$model->getAttribute('id');
+            return TypeHelper::int($model->getAttribute('id'));
         }
 
         if ($aliasClass && $aliasAttr) {
             $model = $aliasClass::find()->andWhere(['key' => $value])->limit(1)->one();
             if ($model && isset($model->$aliasAttr)) {
-                return (int)$model->$aliasAttr;
+                return (int)TypeHelper::numericOrNull($model->$aliasAttr);
             }
         }
 
         return null;
     }
 
-    protected static function eventIdVal(?string $idB64Str, ?int $startAt): ?int
+    protected static function eventIdVal(mixed $idB64Str, ?int $startAt): ?int
     {
         if (is_string($idB64Str)) {
             $model = Event3::find()

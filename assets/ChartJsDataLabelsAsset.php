@@ -9,14 +9,18 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
-class ChartJsDataLabelsAsset extends AssetBundle
+final class ChartJsDataLabelsAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@npm/chartjs-plugin-datalabels/dist';
+    #[Override]
     public $js = [
         'chartjs-plugin-datalabels.min.js',
     ];
+    #[Override]
     public $depends = [
         ChartJsAsset::class,
     ];

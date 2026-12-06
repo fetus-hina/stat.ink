@@ -9,16 +9,20 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\bootstrap\BootstrapAsset;
 use yii\bootstrap\BootstrapPluginAsset;
 use yii\web\AssetBundle;
 
-class ScheduleAsset extends AssetBundle
+final class ScheduleAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'schedule.css',
     ];
+    #[Override]
     public $depends = [
         AppAsset::class,
         BootstrapAsset::class,

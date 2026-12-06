@@ -14,6 +14,7 @@ final class m221217_072253_fest_theme_and_color extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%splatfest3_theme}}', [
@@ -36,6 +37,7 @@ final class m221217_072253_fest_theme_and_color extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('{{%battle3}}', [

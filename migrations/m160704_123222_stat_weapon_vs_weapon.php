@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160704_123222_stat_weapon_vs_weapon extends Migration
+final class m160704_123222_stat_weapon_vs_weapon extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute(sprintf(
@@ -27,6 +30,7 @@ class m160704_123222_stat_weapon_vs_weapon extends Migration
         ));
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon_vs_weapon');

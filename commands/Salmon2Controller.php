@@ -14,7 +14,7 @@ use app\models\Salmon2;
 use yii\console\Controller;
 use yii\helpers\Console;
 
-class Salmon2Controller extends Controller
+final class Salmon2Controller extends Controller
 {
     public function actionDelete(int $id): int
     {

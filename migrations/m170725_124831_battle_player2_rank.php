@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170725_124831_battle_player2_rank extends Migration
+final class m170725_124831_battle_player2_rank extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute(
@@ -17,6 +20,7 @@ class m170725_124831_battle_player2_rank extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle_player2}} DROP COLUMN [[rank_id]]');

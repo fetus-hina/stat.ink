@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\widgets\battle;
 
 use Override;
@@ -25,14 +27,11 @@ use function get_class;
 final class PanelListItemWidget extends Widget
 {
     /**
-     * @var array<class-string, class-string>
+     * @var array<class-string, class-string<Widget>>
      */
     public array $itemClasses = [];
 
-    /**
-     * @var Battle|Battle2|Battle3|Salmon2|Salmon3
-     */
-    public $model;
+    public Battle|Battle2|Battle3|Salmon2|Salmon3 $model;
 
     #[Override]
     public function init(): void
@@ -50,7 +49,8 @@ final class PanelListItemWidget extends Widget
         }
     }
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         $implClass = $this->itemClasses[get_class($this->model)];
         return $implClass::widget(['model' => $this->model]);

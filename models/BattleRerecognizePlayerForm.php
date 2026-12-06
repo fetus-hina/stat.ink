@@ -5,53 +5,57 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\base\Model;
 
 /**
  * @property-read Weapon|null $weaponModel
  */
-class BattleRerecognizePlayerForm extends Model
+final class BattleRerecognizePlayerForm extends Model
 {
     /**
      * @var string|null
      */
-    public $is_me;
+    public mixed $is_me = null;
     /**
      * @var string|null
      */
-    public $team;
+    public mixed $team = null;
     /**
      * @var int|string|null
      */
-    public $rank_in_team;
+    public mixed $rank_in_team = null;
     /**
      * @var int|string|null
      */
-    public $level;
+    public mixed $level = null;
     /**
      * @var string|null
      */
-    public $rank;
+    public mixed $rank = null;
     /**
      * @var string|null
      */
-    public $weapon;
+    public mixed $weapon = null;
     /**
      * @var int|string|null
      */
-    public $kill;
+    public mixed $kill = null;
     /**
      * @var int|string|null
      */
-    public $death;
+    public mixed $death = null;
     /**
      * @var int|string|null
      */
-    public $point;
+    public mixed $point = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['is_me', 'team', 'rank_in_team'], 'required'],

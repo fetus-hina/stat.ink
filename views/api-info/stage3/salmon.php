@@ -27,8 +27,6 @@ use yii\web\View;
 TableResponsiveForceAsset::register($this);
 SortableTableAsset::register($this);
 
-$fmt = Yii::$app->formatter;
-
 ?>
 <h2 id="salmon3">
   <?= Html::encode(Yii::t('app-salmon3', 'Salmon Run')) . "\n" ?>
@@ -39,7 +37,7 @@ $fmt = Yii::$app->formatter;
       <tr>
         <th></th>
 <?php foreach ($langs as $i => $lang) { ?>
-        <?= Html::tag('th', Html::encode($lang['name']), [
+        <?= Html::tag('th', Html::encode($lang->name), [
           'class' => $lang->htmlClasses,
           'data' => [
             'sort' => 'string',
@@ -48,6 +46,7 @@ $fmt = Yii::$app->formatter;
           'lang' => $lang->lang,
         ]) . "\n" ?>
 <?php if ($i === 0) { ?>
+        <th data-sort="string"><?= Html::encode(Yii::t('app', 'Stage (Short)')) ?></th>
         <th data-sort="string"><code>key</code></th>
         <th data-sort="string"><?= Html::encode(Yii::t('app-api-info', 'Aliases')) ?></th>
 <?php } ?>
@@ -69,19 +68,25 @@ $fmt = Yii::$app->formatter;
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php if ($i === 0) { ?>
+        <?= Html::tag(
+          'td',
+          Html::encode(Yii::t('app-map3', $stage->short_name, [], $lang->lang)),
+          [
+            'class' => $lang->htmlClasses,
+            'lang' => $lang->lang,
+          ],
+        ) . "\n" ?>
         <td><code><?= Html::encode($stage->key) ?></code></td>
         <td>
           <?= implode(', ', array_map(
-            function (SalmonMap3Alias $alias): string {
-              return Html::tag('code', Html::encode($alias->key));
-            },
+            static fn (SalmonMap3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
             ArrayHelper::sort(
               $stage->salmonMap3Aliases,
-              fn (SalmonMap3Alias $a, SalmonMap3Alias $b): int => strnatcasecmp($a->key, $b->key),
-            )
+              static fn (SalmonMap3Alias $a, SalmonMap3Alias $b): int => strnatcasecmp($a->key, $b->key),
+            ),
           )) . "\n" ?>
         </td>
 <?php } ?>

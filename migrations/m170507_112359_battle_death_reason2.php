@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170507_112359_battle_death_reason2 extends Migration
+final class m170507_112359_battle_death_reason2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('battle_death_reason2', [
@@ -19,6 +22,7 @@ class m170507_112359_battle_death_reason2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('battle_death_reason2');

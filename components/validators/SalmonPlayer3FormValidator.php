@@ -9,11 +9,11 @@ declare(strict_types=1);
 
 namespace app\components\validators;
 
+use Override;
 use Yii;
 use app\models\api\v3\postSalmon\PlayerForm;
 use yii\helpers\ArrayHelper;
 use yii\validators\Validator;
-use Override;
 
 use function array_shift;
 use function is_array;
@@ -21,9 +21,6 @@ use function vsprintf;
 
 final class SalmonPlayer3FormValidator extends Validator
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function init(): void
     {
@@ -54,7 +51,7 @@ final class SalmonPlayer3FormValidator extends Validator
      * @return array{string, array<string, mixed>}|null
      */
     #[Override]
-    protected function validateValue($value)
+    protected function validateValue($value): ?array
     {
         $errors = $this->validateValueImpl($value);
         if (!$errors) {
@@ -65,17 +62,16 @@ final class SalmonPlayer3FormValidator extends Validator
     }
 
     /**
-     * @param mixed $value
      * @return string[]
      */
-    private function validateValueImpl($value): array
+    private function validateValueImpl(mixed $value): array
     {
         if (!is_array($value) || !ArrayHelper::isAssociative($value)) {
             return ['{attribute} is invalid.'];
         }
 
         $form = Yii::createObject(PlayerForm::class);
-        $form->attributes = $value;
+        $form->setAttributes($value);
         if ($form->validate()) {
             return [];
         }

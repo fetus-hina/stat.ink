@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\models\Battle2;
 use yii\helpers\Html;
 use yii\web\View;
@@ -16,7 +18,7 @@ use yii\web\View;
 
 $this->registerCss('.cell-judge .progress{width:100%;min-width:150px;margin-bottom:0}');
 
-$draw = function (
+$draw = static function (
     float $lhsValue,
     float $rhsValue,
     string $lhsString,
@@ -24,28 +26,26 @@ $draw = function (
     ?string $lhsTitle = null,
     ?string $rhsTitle = null,
 ): string {
-    $bar = function (
+    $bar = static fn (
         float $curValue,
         float $otherValue,
         string $class,
         string $string,
         ?string $title = null,
-    ): string {
-        return ($curValue > 0)
-            ? Html::tag('div', Html::encode($string), [
-                'class' => [
-                    'progress-bar',
-                    $class,
-                    $title === null ? '' : 'auto-tooltip',
-                ],
-                'style' => [
-                    'width' => sprintf('%.f%%', $curValue * 100 / ($curValue + $otherValue)),
-                    'font-weight' => ($curValue >= $otherValue) ? '700' : '400',
-                ],
-                'title' => $title ?? '',
-            ])
-            : '';
-    };
+    ): string => $curValue > 0
+        ? Html::tag('div', Html::encode($string), [
+            'class' => [
+                'progress-bar',
+                $class,
+                $title === null ? '' : 'auto-tooltip',
+            ],
+            'style' => [
+                'width' => sprintf('%.f%%', $curValue * 100 / ($curValue + $otherValue)),
+                'font-weight' => $curValue >= $otherValue ? '700' : '400',
+            ],
+            'title' => $title ?? '',
+        ])
+        : '';
     return Html::tag(
         'div',
         implode('', [
@@ -56,7 +56,7 @@ $draw = function (
                 ? $bar($rhsValue, $lhsValue, 'progress-bar-danger', $rhsString, $rhsTitle)
                 : '',
         ]),
-        ['class' => 'progress']
+        ['class' => 'progress'],
     );
 };
 
@@ -74,12 +74,12 @@ if ($model->my_team_percent !== null && $model->his_team_percent !== null) {
     } elseif ($model->map && $model->map->area !== null) {
         $myTitle = Yii::t('app-battle', '~{point}p', [
             'point' => Yii::$app->formatter->asInteger(round(
-                $model->my_team_percent * $model->map->area / 100
+                $model->my_team_percent * $model->map->area / 100,
             )),
         ]);
         $hisTitle = Yii::t('app-battle', '~{point}p', [
             'point' => Yii::$app->formatter->asInteger(round(
-                $model->his_team_percent * $model->map->area / 100
+                $model->his_team_percent * $model->map->area / 100,
             )),
         ]);
     }
@@ -89,7 +89,7 @@ if ($model->my_team_percent !== null && $model->his_team_percent !== null) {
         $fmt->asPercent($model->my_team_percent / 100, 1),
         $fmt->asPercent($model->his_team_percent / 100, 1),
         $myTitle,
-        $hisTitle
+        $hisTitle,
     );
     echo "$v\n";
 } elseif ($model->my_team_point !== null && $model->his_team_point !== null) {
@@ -101,19 +101,19 @@ if ($model->my_team_percent !== null && $model->his_team_percent !== null) {
         ]),
         Yii::t('app-battle', '{point}p', [
             'point' => Yii::$app->formatter->asInteger((int)$model->his_team_point),
-        ])
+        ]),
     );
     echo "$v\n";
 } elseif ($model->my_team_count !== null && $model->his_team_count !== null) {
     $v = $draw(
         $model->my_team_count,
         $model->his_team_count,
-        $model->my_team_count == 100
+        $model->my_team_count === 100
           ? Yii::t('app-results', 'KNOCKOUT!')
           : (string)$model->my_team_count,
-        $model->his_team_count == 100
+        $model->his_team_count === 100
           ? Yii::t('app-results', 'KNOCKOUT!')
-          : (string)$model->his_team_count
+          : (string)$model->his_team_count,
     );
     echo "$v\n";
 }

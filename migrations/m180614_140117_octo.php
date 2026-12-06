@@ -5,13 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m180614_140117_octo extends Migration
+final class m180614_140117_octo extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $list = [
@@ -49,6 +52,7 @@ class m180614_140117_octo extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $list = [

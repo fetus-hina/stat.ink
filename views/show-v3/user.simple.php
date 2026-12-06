@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\assets\SimpleBattleListAsset;
 use app\components\helpers\OgpHelper;
+use app\components\helpers\battleSummarizer\BattleSummary;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Battle3FilterWidget;
 use app\components\widgets\Icon;
@@ -16,11 +17,9 @@ use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo3;
 use app\models\Battle3FilterForm;
 use app\models\User;
-use yii\bootstrap\ActiveForm;
 use yii\data\BaseDataProvider;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\web\View;
 use yii\widgets\ListView;
 use yii\widgets\Pjax;
@@ -30,7 +29,7 @@ use yii\widgets\Pjax;
  * @var Battle3FilterForm $filter
  * @var User $user
  * @var View $this
- * @var stdClass $summary
+ * @var BattleSummary $summary
  * @var string $permLink
  */
 
@@ -48,7 +47,7 @@ OgpHelper::profileV3($this, $user, $permLink);
     <?= Html::encode($title) . "\n" ?>
   </h1>
   <?= SnsWidget::widget([
-    'tweetText' => (function () use ($title, $summary) {
+    'tweetText' => (static function () use ($title, $summary): string {
       $fmt = Yii::$app->formatter;
       return sprintf(
         '%s [ %s ]',
@@ -59,12 +58,12 @@ OgpHelper::profileV3($this, $user, $permLink);
           $summary->kd_present > 0 ? $fmt->asDecimal($summary->total_kill / $summary->kd_present, 2) : '-',
           $summary->kd_present > 0 ? $fmt->asDecimal($summary->total_death / $summary->kd_present, 2) : '-',
           $summary->kd_present > 0
-            ? ($summary->total_death == 0
-              ? ($summary->total_kill == 0 ? '-' : '∞')
+            ? (($summary->total_death ?? 0) === 0
+              ? (($summary->total_kill ?? 0) === 0 ? '-' : '∞')
               : $fmt->asDecimal($summary->total_kill / $summary->total_death, 2)
             )
             : '-',
-        ])
+        ]),
       );
     })(),
     'feedUrl' => ['feed/user-v3',
@@ -88,8 +87,8 @@ OgpHelper::profileV3($this, $user, $permLink);
         '//includes/battles-summary',
         [
           'headingText' => Yii::t('app', 'Summary: Based on the current filter'),
-          'summary' => $summary
-        ]
+          'summary' => $summary,
+        ],
       ) . "\n" ?>
       <?= Html::tag(
         'div',
@@ -108,7 +107,7 @@ OgpHelper::profileV3($this, $user, $permLink);
               Html::encode(Yii::t('app', 'Detailed List')),
             ]),
             ['show-v3/user', 'screen_name' => $user->screen_name, 'v' => 'standard'],
-            ['class' => 'btn btn-default', 'rel' => 'nofollow']
+            ['class' => 'btn btn-default', 'rel' => 'nofollow'],
           ),
         ]),
       ) . "\n" ?>
@@ -119,8 +118,8 @@ OgpHelper::profileV3($this, $user, $permLink);
             'itemOptions' => [ 'tag' => false ],
             'layout' => '{pager}',
             'pager' => [
-              'maxButtonCount' => 5
-            ]
+              'maxButtonCount' => 5,
+            ],
           ]) . "\n" ?>
         </div>
         <div id="battles">
@@ -129,7 +128,7 @@ OgpHelper::profileV3($this, $user, $permLink);
               'dataProvider' => $battleDataProvider,
               'itemView' => 'battle.simple.tablerow.php',
               'itemOptions' => [ 'tag' => false ],
-              'layout' => '{items}'
+              'layout' => '{items}',
             ]) . "\n" ?>
           </ul>
         </div>
@@ -139,8 +138,8 @@ OgpHelper::profileV3($this, $user, $permLink);
             'itemOptions' => [ 'tag' => false ],
             'layout' => '{pager}',
             'pager' => [
-              'maxButtonCount' => 5
-            ]
+              'maxButtonCount' => 5,
+            ],
           ]) . "\n" ?>
         </div>
       <?php Pjax::end(); echo "\n" ?>

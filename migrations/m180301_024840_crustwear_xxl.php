@@ -5,13 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m180301_024840_crustwear_xxl extends Migration
+final class m180301_024840_crustwear_xxl extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upGear2(
@@ -24,6 +27,7 @@ class m180301_024840_crustwear_xxl extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downGear2(

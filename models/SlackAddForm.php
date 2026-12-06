@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\db\Now;
 use yii\base\Model;
@@ -26,28 +27,32 @@ use function vsprintf;
 final class SlackAddForm extends Model
 {
     /** @var string|null */
-    public $webhook_url;
+    public mixed $webhook_url = null;
 
     /** @var string|null */
-    public $username;
+    public mixed $username = null;
 
     /** @var string|null */
-    public $icon;
+    public mixed $icon = null;
 
     /** @var string|null */
-    public $channel;
+    public mixed $channel = null;
 
     /** @var int|null */
-    public $language_id;
+    public mixed $language_id = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         $discordError = Yii::t('app-user', 'Make empty this field when you are using Discord.');
 
         return [
             [['webhook_url', 'language_id'], 'required'],
             [['username', 'icon', 'channel'], 'filter',
-                'filter' => fn ($v) => trim($v) === '' ? null : trim($v),
+                // The values other than strings (null included) are left to the validators
+                'filter' => static fn (mixed $v): mixed => is_string($v)
+                    ? (trim($v) === '' ? null : trim($v))
+                    : $v,
             ],
             [['webhook_url'], 'url'],
             [['webhook_url'], 'validateWebhookUrl'],
@@ -60,7 +65,8 @@ final class SlackAddForm extends Model
                 'notEqual' => $discordError,
                 'tooLong' => $discordError,
                 'tooShort' => $discordError,
-                'when' => fn (self $model): bool => str_contains(strtolower((string)$model->webhook_url), '//discord'),
+                'when' => static fn (self $model): bool => is_string($model->webhook_url) &&
+                    str_contains(strtolower($model->webhook_url), '//discord'),
                 'whenClient' => '()=>$("#slackaddform-webhook_url").val().toLowerCase().includes("//discord")',
             ],
 
@@ -68,11 +74,11 @@ final class SlackAddForm extends Model
                 'pattern' => '/^[a-zA-Z0-9._-]{1,21}$/',
             ],
             [['icon'], 'match', 'pattern' => '/^:[a-zA-Z0-9+._-]+:$/',
-                'when' => fn (self $model): bool => is_string($model->icon) && !str_contains($model->icon, '//'),
+                'when' => static fn (self $model): bool => is_string($model->icon) && !str_contains($model->icon, '//'),
                 'whenClient' => '()=>!$("#slackaddform-icon").val().includes("//")',
             ],
             [['icon'], 'url',
-                'when' => fn (self $model): bool => is_string($model->icon) && str_contains($model->icon, '//'),
+                'when' => static fn (self $model): bool => is_string($model->icon) && str_contains($model->icon, '//'),
                 'whenClient' => '()=>$("#slackaddform-icon").val().includes("//")',
             ],
             [['channel'], 'match',
@@ -83,6 +89,11 @@ final class SlackAddForm extends Model
                     ]),
                 ]),
             ],
+            // Checked before the exist validator, which passes the value to the database as it is
+            [['language_id'], 'integer', 'min' => 1],
+            // The ID is an INTEGER column. The upper bound is another rule, which is skipped after an error
+            // of the rule above, as NumberValidator also compares a value that is not a number with it.
+            [['language_id'], 'integer', 'max' => 0x7fffffff],
             [['language_id'], 'exist',
                 'targetClass' => Language::class,
                 'targetAttribute' => 'id',
@@ -93,7 +104,8 @@ final class SlackAddForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'webhook_url' => Yii::t('app-user', 'Webhook URL'),
@@ -104,17 +116,15 @@ final class SlackAddForm extends Model
         ];
     }
 
-    /**
-     * @param string $attr
-     * @param mixed $params
-     */
-    public function validateWebhookUrl($attr, $params): void
+    public function validateWebhookUrl(string $attr, mixed $params): void
     {
-        if ($this->hasErrors($attr)) {
+        // The url validator above has reported a value other than a string
+        $url = $this->$attr;
+        if ($this->hasErrors($attr) || !is_string($url)) {
             return;
         }
 
-        $quote = fn (string $regex): string => preg_quote($regex, '/');
+        $quote = static fn (string $regex): string => preg_quote($regex, '/');
         $okUrls = [
             // Slack
             sprintf(
@@ -138,7 +148,7 @@ final class SlackAddForm extends Model
         ];
 
         foreach ($okUrls as $regex) {
-            if (preg_match($regex, $this->$attr)) {
+            if (preg_match($regex, $url)) {
                 return;
             }
         }

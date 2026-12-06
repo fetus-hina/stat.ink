@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170507_132605_battle2_domain extends Migration
+final class m170507_132605_battle2_domain extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER DOMAIN {{rgb}} DROP NOT NULL');
@@ -16,6 +19,7 @@ class m170507_132605_battle2_domain extends Migration
         $this->execute('ALTER DOMAIN {{httpurl}} DROP NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER DOMAIN {{rgb}} SET NOT NULL');

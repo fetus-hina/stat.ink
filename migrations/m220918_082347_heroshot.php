@@ -17,6 +17,7 @@ final class m220918_082347_heroshot extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%weapon3}}', [
@@ -39,6 +40,7 @@ final class m220918_082347_heroshot extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $weaponId = $this->key2id('{{%weapon3}}', 'heroshooter_replica');

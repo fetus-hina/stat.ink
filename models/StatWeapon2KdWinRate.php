@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use app\models\query\StatWeapon2KdWinRateQuery;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -18,15 +19,15 @@ use function array_merge;
 /**
  * This is the model class for table "stat_weapon2_kd_win_rate".
  *
- * @property integer $rule_id
- * @property integer $weapon_type_id
- * @property integer $map_id
- * @property integer $version_group_id
- * @property integer $rank_group_id
- * @property integer $kill
- * @property integer $death
- * @property integer $battles
- * @property integer $wins
+ * @property int $rule_id
+ * @property int $weapon_type_id
+ * @property int $map_id
+ * @property int $version_group_id
+ * @property int $rank_group_id
+ * @property int $kill
+ * @property int $death
+ * @property int $battles
+ * @property int $wins
  *
  * @property Map2 $map
  * @property RankGroup2 $rankGroup
@@ -34,19 +35,22 @@ use function array_merge;
  * @property SplatoonVersion2 $versionGroup
  * @property Weapon2 $weapon
  */
-class StatWeapon2KdWinRate extends ActiveRecord
+final class StatWeapon2KdWinRate extends ActiveRecord
 {
+    #[Override]
     public static function find(): StatWeapon2KdWinRateQuery
     {
         return new StatWeapon2KdWinRateQuery(static::class);
     }
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_weapon2_kd_win_rate';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         $pKeyGroup = [
             'rule_id',
@@ -90,7 +94,8 @@ class StatWeapon2KdWinRate extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'rule_id' => 'Rule ID',

@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use app\components\helpers\TypeHelper;
@@ -22,28 +25,26 @@ use const SORT_ASC;
 /**
  * This is the model class for table "gear2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
- * @property integer $type_id
- * @property integer $brand_id
+ * @property int $type_id
+ * @property int $brand_id
  * @property string $name
- * @property integer|null $ability_id
- * @property integer|null $splatnet
+ * @property int|null $ability_id
+ * @property int|null $splatnet
  *
  * @property Ability2|null $ability
  * @property Brand2 $brand
  * @property GearType $type
  */
-class Gear2 extends ActiveRecord
+final class Gear2 extends ActiveRecord
 {
     use openapi\Util;
 
     private ?string $translatedName = null;
 
-    /*
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'gear2';
     }
@@ -51,7 +52,8 @@ class Gear2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'type_id', 'brand_id', 'name'], 'required'],
@@ -78,7 +80,8 @@ class Gear2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -91,26 +94,17 @@ class Gear2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getAbility()
+    public function getAbility(): ActiveQuery
     {
         return $this->hasOne(Ability2::class, ['id' => 'ability_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBrand()
+    public function getBrand(): ActiveQuery
     {
         return $this->hasOne(Brand2::class, ['id' => 'brand_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getType()
+    public function getType(): ActiveQuery
     {
         return $this->hasOne(GearType::class, ['id' => 'type_id']);
     }
@@ -187,7 +181,7 @@ class Gear2 extends ActiveRecord
     public static function openapiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::find()
                 ->orderBy(['key' => SORT_ASC])
                 ->limit(5)

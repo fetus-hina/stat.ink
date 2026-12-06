@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151027_120258_user_env extends Migration
+final class m151027_120258_user_env extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('environment', [
@@ -24,6 +27,7 @@ class m151027_120258_user_env extends Migration
         $this->addForeignKey('fk_battle_11', 'battle', 'env_id', 'environment', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[env_id]]');

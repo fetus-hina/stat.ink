@@ -17,7 +17,7 @@ return [
   ],
   'format' => 'raw',
   'label' => Yii::t('app', 'URL related to this battle'),
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     $html = BattleEditableUrlWidget::widget(['model' => $model]);
     return $html ?: null;
   },

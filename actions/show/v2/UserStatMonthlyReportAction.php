@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\show\v2;
 
 use DateInterval;
@@ -13,11 +15,13 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Override;
 use Yii;
+use app\actions\show\v2\userStatMonthlyReport\MonthDates;
+use app\actions\show\v2\userStatMonthlyReport\WinLose;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\Spl2YearMonthForm;
 use app\models\User;
-use stdClass;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
@@ -25,7 +29,6 @@ use yii\web\ViewAction as BaseAction;
 
 use function implode;
 use function sprintf;
-use function time;
 
 final class UserStatMonthlyReportAction extends BaseAction
 {
@@ -51,7 +54,7 @@ final class UserStatMonthlyReportAction extends BaseAction
             'class' => Spl2YearMonthForm::class,
             'timeZone' => new DateTimeZone('Etc/UTC'),
         ]);
-        $form->attributes = Yii::$app->request->get();
+        $form->load(Yii::$app->request->get(), '');
         if (!$form->validate()) {
             $now = $form->getCurrentTimestamp();
             return $this->controller->redirect(['show-v2/user-stat-monthly-report',
@@ -91,7 +94,7 @@ final class UserStatMonthlyReportAction extends BaseAction
         ]);
     }
 
-    private function calcDates(Spl2YearMonthForm $form): stdClass
+    private function calcDates(Spl2YearMonthForm $form): MonthDates
     {
         $tz = new DateTimeZone('Etc/UTC');
 
@@ -112,7 +115,7 @@ final class UserStatMonthlyReportAction extends BaseAction
         // クエリ可能な最大日時
         $upperBound = new DateTimeImmutable()
             ->setTimezone($tz)
-            ->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()));
+            ->setTimestamp(DateTimeHelper::requestTime());
 
         // クエリ可能な最小日時
         $lowerBound = new DateTimeImmutable()
@@ -120,18 +123,18 @@ final class UserStatMonthlyReportAction extends BaseAction
             ->setTime(0, 0, 0)
             ->setDate(2017, 7, 1);
 
-        return (object)[
-            'from' => $from,
-            'to' => $to,
-            'nextMonth' => $next,
-            'prevMonth' => $prev,
-            'queryUpperBound' => $upperBound,
-            'queryLowerBound' => $lowerBound,
-        ];
+        return new MonthDates(
+            from: $from,
+            to: $to,
+            nextMonth: $next,
+            prevMonth: $prev,
+            queryUpperBound: $upperBound,
+            queryLowerBound: $lowerBound,
+        );
     }
 
     /**
-     * @return array<string, object{battles: int, wins: int, loses: int}>
+     * @return array<string, WinLose>
      */
     private function queryAbstract(DateTimeImmutable $from, DateTimeImmutable $to): array
     {
@@ -172,15 +175,15 @@ final class UserStatMonthlyReportAction extends BaseAction
                 'wins' => 'SUM(CASE WHEN {{battle2}}.[[is_win]] THEN 1 ELSE 0 END)',
             ]);
 
-        return ArrayHelper::map(
-            $query->asArray()->all(),
-            'group',
-            fn ($row) => (object)[
-                'battles' => (int)$row['battles'],
-                'wins' => (int)$row['wins'],
-                'loses' => (int)$row['battles'] - (int)$row['wins'],
-            ],
-        );
+        $results = [];
+        foreach ($query->asArray()->all() as $row) {
+            $row = TypeHelper::array($row);
+            $battles = TypeHelper::int($row['battles']);
+            $wins = TypeHelper::int($row['wins']);
+            $results[TypeHelper::string($row['group'])] = new WinLose($battles, $wins);
+        }
+
+        return $results;
     }
 
     /**
@@ -245,9 +248,9 @@ final class UserStatMonthlyReportAction extends BaseAction
 
         $results = [];
         foreach ($query->asArray()->all() as $row) {
-            $mode = $row['mode'];
-            $rule = $row['rule_key'];
-            $map = $row['map_key'];
+            $mode = TypeHelper::string($row['mode']);
+            $rule = TypeHelper::string($row['rule_key']);
+            $map = TypeHelper::string($row['map_key']);
 
             if (!isset($results[$mode])) {
                 $results[$mode] = [
@@ -259,16 +262,16 @@ final class UserStatMonthlyReportAction extends BaseAction
             if (!isset($results[$mode]['rules'][$rule])) {
                 $results[$mode]['rules'][$rule] = [
                     'key' => $rule,
-                    'name' => $row['rule_name'],
+                    'name' => TypeHelper::string($row['rule_name']),
                     'maps' => [],
                 ];
             }
 
             $results[$mode]['rules'][$rule]['maps'][$map] = [
                 'key' => $map,
-                'name' => $row['map_name'],
-                'battles' => (int)$row['battles'],
-                'wins' => (int)$row['wins'],
+                'name' => TypeHelper::string($row['map_name']),
+                'battles' => TypeHelper::int($row['battles']),
+                'wins' => TypeHelper::int($row['wins']),
             ];
         }
 
@@ -283,7 +286,7 @@ final class UserStatMonthlyReportAction extends BaseAction
     //         'WHEN {{battle2}}.[[period]] IS NOT NULL THEN PERIOD2_TO_TIMESTAMP({{battle2}}.[[period]])',
     //         "ELSE {{battle2}}.[[created_at]] - '4 minutes'::interval",
     //     ]));
-    //     $query = Battle2::find() // {{{
+    //     $query = Battle2::find()
     //         ->innerJoinWith([
     //             'lobby',
     //             'mode',
@@ -362,7 +365,6 @@ final class UserStatMonthlyReportAction extends BaseAction
     //             'mod_death'         => 'MODE() WITHIN GROUP (ORDER BY {{battle2}}.[[death]])',
     //             'mod_special'       => 'MODE() WITHIN GROUP (ORDER BY {{battle2}}.[[special]])',
     //         ]);
-    //     // }}}
     //     $list = array_map(
     //         function (array $row): array {
     //             $row['rule_name']   = Yii::t('app-rule2', $row['rule_name']);

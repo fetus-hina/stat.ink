@@ -5,36 +5,43 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\user;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
+use app\enums\RegisterMethod;
 use app\models\LoginForm;
 use app\models\RegisterForm;
 use yii\web\Response;
 use yii\web\ViewAction as BaseAction;
 
-class RegisterAction extends BaseAction
-{
-    public const METHOD_PASSKEY = 'passkey';
-    public const METHOD_PASSWORD = 'password';
+use function is_array;
 
+final class RegisterAction extends BaseAction
+{
     #[Override]
     public function run(): string|Response
     {
         $request = Yii::$app->getRequest();
 
         // Passkey registration is the default; the form itself is handled by PasskeySignup*Action
-        if (!$request->isPost && $request->get('method') !== self::METHOD_PASSWORD) {
+        $method = RegisterMethod::tryFrom(TypeHelper::stringOrEmpty($request->get('method')));
+        if (!$request->isPost && $method !== RegisterMethod::Password) {
             return $this->controller->render('register', [
-                'method' => self::METHOD_PASSKEY,
+                'method' => RegisterMethod::Passkey,
                 'register' => new RegisterForm(['scenario' => RegisterForm::SCENARIO_PASSKEY]),
             ]);
         }
 
         $form = new RegisterForm();
         if ($request->isPost) {
-            $form->attributes = $request->post('RegisterForm');
+            $values = $request->post('RegisterForm');
+            if (is_array($values)) {
+                $form->setAttributes($values);
+            }
             if ($form->validate()) {
                 $user = $form->toUserModel();
                 if ($user->save()) {
@@ -50,7 +57,7 @@ class RegisterAction extends BaseAction
         }
 
         return $this->controller->render('register', [
-            'method' => self::METHOD_PASSWORD,
+            'method' => RegisterMethod::Password,
             'register' => $form,
         ]);
     }

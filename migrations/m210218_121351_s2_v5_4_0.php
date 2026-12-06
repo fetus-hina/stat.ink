@@ -10,10 +10,11 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use app\components\db\VersionMigration;
 
-class m210218_121351_s2_v5_4_0 extends Migration
+final class m210218_121351_s2_v5_4_0 extends Migration
 {
     use VersionMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upVersion2(
@@ -25,6 +26,7 @@ class m210218_121351_s2_v5_4_0 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downVersion2('5.4.0', '5.3.1');

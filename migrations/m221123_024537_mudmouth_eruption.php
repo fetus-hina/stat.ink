@@ -17,6 +17,7 @@ final class m221123_024537_mudmouth_eruption extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -39,6 +40,7 @@ final class m221123_024537_mudmouth_eruption extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%salmon_event3_alias}}', [
@@ -54,6 +56,7 @@ final class m221123_024537_mudmouth_eruption extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

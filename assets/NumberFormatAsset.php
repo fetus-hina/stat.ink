@@ -19,10 +19,13 @@ use function hash;
 use function preg_match;
 use function sprintf;
 
-class NumberFormatAsset extends AssetBundle
+final class NumberFormatAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [];
+    #[Override]
     public $css = [];
 
     #[Override]

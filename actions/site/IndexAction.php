@@ -5,17 +5,20 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\site;
 
 use Override;
+use app\components\helpers\DateTimeHelper;
 use yii\web\ViewAction as BaseAction;
 
-class IndexAction extends BaseAction
+final class IndexAction extends BaseAction
 {
     #[Override]
     public function run(): string
     {
-        $time = $_SERVER['REQUEST_TIME'];
+        $time = DateTimeHelper::requestTime();
         return $this->controller->render('index', [
             'enableAnniversary' => (1474729200 <= $time && $time <= 1474988400),
         ]);

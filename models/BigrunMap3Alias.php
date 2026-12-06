@@ -16,21 +16,22 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "bigrun_map3_alias".
  *
- * @property integer $id
- * @property integer $map_id
+ * @property int $id
+ * @property int $map_id
  * @property string $key
  *
  * @property BigrunMap3 $map
  */
-class BigrunMap3Alias extends ActiveRecord
+final class BigrunMap3Alias extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'bigrun_map3_alias';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['map_id', 'key'], 'required'],
@@ -43,7 +44,7 @@ class BigrunMap3Alias extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

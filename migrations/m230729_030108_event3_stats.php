@@ -17,6 +17,7 @@ final class m230729_030108_event3_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%event3_stats_power}}', [
@@ -47,7 +48,7 @@ final class m230729_030108_event3_stats extends Migration
         ]);
 
         $db = TypeHelper::instanceOf($this->db, Connection::class);
-        $p = fn (float $p): string => vsprintf(
+        $p = static fn (float $p): string => vsprintf(
             'PERCENTILE_CONT(%.2f) WITHIN GROUP (ORDER BY %s.%s)',
             [
                 $p,
@@ -119,7 +120,7 @@ final class m230729_030108_event3_stats extends Migration
                     ', ',
                     array_map(
                         $db->quoteColumnName(...),
-                        array_keys($select->select),
+                        array_keys($select->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $select->createCommand($db)->rawSql,
@@ -181,7 +182,7 @@ final class m230729_030108_event3_stats extends Migration
                     ', ',
                     array_map(
                         $db->quoteColumnName(...),
-                        array_keys($select->select),
+                        array_keys($select->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $select->createCommand($db)->rawSql,
@@ -194,6 +195,7 @@ final class m230729_030108_event3_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -207,6 +209,7 @@ final class m230729_030108_event3_stats extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

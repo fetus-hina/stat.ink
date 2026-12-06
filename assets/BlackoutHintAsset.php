@@ -5,19 +5,26 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
-class BlackoutHintAsset extends AssetBundle
+final class BlackoutHintAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'blackout-hint.css',
     ];
+    #[Override]
     public $js = [
         'blackout-hint.js',
     ];
+    #[Override]
     public $depends = [
         'yii\web\JqueryAsset',
         'yii\bootstrap\BootstrapAsset',

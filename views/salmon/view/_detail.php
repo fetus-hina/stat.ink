@@ -21,7 +21,6 @@ use app\models\User;
 use yii\bootstrap\Progress;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
-use yii\helpers\Url;
 use yii\web\View;
 use yii\widgets\DetailView;
 
@@ -53,7 +52,7 @@ $widget = Yii::createObject([
     [
       'label' => Yii::t('app-results', 'Result'),
       'format' => 'raw',
-      'value' => function (Salmon2 $model, DetailView $widget): string {
+      'value' => static function (Salmon2 $model, DetailView $widget): string {
         $labels = [];
         $isCleared = $model->getIsCleared(); // true | false | null
         if ($isCleared === true) {
@@ -81,12 +80,12 @@ $widget = Yii::createObject([
     [
       'label' => Yii::t('app', 'Title'),
       'format' => 'raw',
-      'value' => function (Salmon2 $model, DetailView $widget): ?string {
+      'value' => static function (Salmon2 $model, DetailView $widget): ?string {
         if (!$model->title_before_id && !$model->title_after_id) {
           return null;
         }
 
-        $fmt = function (?SalmonTitle2 $title, ?int $exp) use ($widget): string {
+        $fmt = static function (?SalmonTitle2 $title, ?int $exp) use ($widget): string {
           if ($title === null) {
             return '?';
           }
@@ -127,7 +126,7 @@ $widget = Yii::createObject([
               'wave1' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asInteger($quota[0]),
               'wave2' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asInteger($quota[1]),
               'wave3' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asInteger($quota[2]),
-            ])
+            ]),
           ));
         }
 
@@ -149,7 +148,7 @@ $widget = Yii::createObject([
     [
       'attribute' => 'shift_period',
       'format' => 'raw',
-      'value' => function (Salmon2 $model, DetailView $widget): ?string {
+      'value' => static function (Salmon2 $model, DetailView $widget): ?string {
         $schedule = SalmonSchedule2::find()
             ->andWhere(['and',
                 ['<=', 'start_at', $model->start_at],
@@ -166,7 +165,7 @@ $widget = Yii::createObject([
             return null;
           }
 
-          list ($periodStart, ) = BattleHelper::periodToRange2($period);
+          [$periodStart, ] = BattleHelper::periodToRange2($period);
           return Yii::t('app-salmon2', 'From {shiftStart}', [
             'shiftStart' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asTimestampColumn($periodStart, false),
           ]);
@@ -191,8 +190,8 @@ $widget = Yii::createObject([
               'title' => Yii::t('app', 'Search {from} - {to}', [
                 'from' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asDateTime($schedule->start_at, 'short'),
                 'to' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asDateTime($schedule->end_at, 'short'),
-              ])
-            ]
+              ]),
+            ],
           ),
         ]);
       },
@@ -212,7 +211,7 @@ $widget = Yii::createObject([
     [
       'attribute' => 'agent_id',
       'format' => 'raw',
-      'value' => function (Salmon2 $model, DetailView $widget): ?string {
+      'value' => static function (Salmon2 $model, DetailView $widget): ?string {
         if (!$model->agent) {
           return null;
         }
@@ -221,14 +220,14 @@ $widget = Yii::createObject([
             ? Html::a(
               Html::encode($model->agent->name),
               $model->agent->productUrl,
-              ['target' => '_blank', 'rel' => 'nofollow']
+              ['target' => '_blank', 'rel' => 'nofollow'],
             )
             : Html::encode($model->agent->name),
           $model->agent->versionUrl
             ? Html::a(
               Html::encode($model->agent->version),
               $model->agent->versionUrl,
-              ['target' => '_blank', 'rel' => 'nofollow']
+              ['target' => '_blank', 'rel' => 'nofollow'],
             )
             : Html::encode($model->agent->version),
         ]);
@@ -241,8 +240,8 @@ $widget = Yii::createObject([
     [
       'attribute' => 'private_note',
       'format' => 'raw',
-      'value' => function (Salmon2 $model, DetailView $widget): ?string {
-        if ($model->private_note === null || $model->private_note == '') {
+      'value' => static function (Salmon2 $model, DetailView $widget): ?string {
+        if (TypeHelper::isBlank($model->private_note)) {
           return null;
         }
 
@@ -260,17 +259,21 @@ $widget = Yii::createObject([
 
   // Override \yii\widgets\DetailView::renderAttribute() to skip empty cell
   // https://github.com/yiisoft/yii2/blob/558cd482d8a0525fceec8646ea20ccc9b7c3fdf4/framework/widgets/DetailView.php#L167-L187
-  'template' => function (array $attribute, int $index, DetailView $widget): string {
-    $value = TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $attribute['format']);
-    if ($value == '') {
+  'template' => static function (array $attribute, int $index, DetailView $widget): string {
+    $format = $attribute['format'];
+    if (!is_string($format) && !is_array($format) && !$format instanceof Closure) {
+      throw new LogicException('Unexpected format');
+    }
+    $value = TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $format);
+    if ($value === '') {
       return '';
     }
 
     $captionOptions = Html::renderTagAttributes(
-      ArrayHelper::getValue($attribute, 'captionOptions', [])
+      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
     );
     $contentOptions = Html::renderTagAttributes(
-      ArrayHelper::getValue($attribute, 'contentOptions', [])
+      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
     );
     return strtr('<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>', [
       '{label}' => $attribute['label'],

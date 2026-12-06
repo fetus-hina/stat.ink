@@ -19,7 +19,7 @@ use function in_array;
 use function is_array;
 use function is_callable;
 
-class Connection extends \yii\db\Connection
+final class Connection extends \yii\db\Connection
 {
     public function setTimezone(string $timeZone): void
     {
@@ -31,7 +31,12 @@ class Connection extends \yii\db\Connection
     }
 
     /**
-     * @param array<mixed>|callable|null $rollBack
+     * Runs the callback in a transaction, and rolls it back when the result matches $rollBack
+     *
+     * @template T
+     * @param callable(static, Transaction): T $callback
+     * @param array<mixed>|callable(T, static): bool|null $rollBack
+     * @return T
      */
     public function transactionEx(
         callable $callback,

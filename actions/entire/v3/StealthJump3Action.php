@@ -32,11 +32,11 @@ use const SORT_DESC;
 
 final class StealthJump3Action extends Action
 {
-    private const PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
-    private const PARAM_RULE_ID = 'rule';
+    private const string PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
+    private const string PARAM_RULE_ID = 'rule';
 
-    private const FALLBACK_XP_AVG = 2000.0;
-    private const FALLBACK_XP_STDDEV = 290.0;
+    private const float FALLBACK_XP_AVG = 2000.0;
+    private const float FALLBACK_XP_STDDEV = 290.0;
 
     public function run(): Response|string
     {
@@ -100,13 +100,13 @@ final class StealthJump3Action extends Action
             'xpStdDev' => $xpDistrib && $xpDistrib->users >= 50 && $xpDistrib->stddev
                 ? (float)$xpDistrib->stddev
                 : self::FALLBACK_XP_STDDEV,
-            'ruleUrl' => fn (Rule3 $rule): string => Url::to(
+            'ruleUrl' => static fn (Rule3 $rule): string => Url::to(
                 ['entire/stealth-jump3',
                     self::PARAM_SEASON_ID => $season->id,
                     self::PARAM_RULE_ID => $rule->key,
                 ],
             ),
-            'seasonUrl' => fn (Season3 $season): string => Url::to(
+            'seasonUrl' => static fn (Season3 $season): string => Url::to(
                 ['entire/stealth-jump3',
                     self::PARAM_SEASON_ID => $season->id,
                     'rule' => $rule->key,
@@ -160,14 +160,13 @@ final class StealthJump3Action extends Action
      */
     private function getRules(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Rule3::find()
                 ->innerJoinWith('group', false)
                 ->andWhere(['{{%rule_group3}}.[[key]]' => 'gachi'])
                 ->orderBy(['{{%rule3}}.[[rank]]' => SORT_ASC])
                 ->all($db),
             'id',
-            fn (Rule3 $v): Rule3 => $v,
         );
     }
 }

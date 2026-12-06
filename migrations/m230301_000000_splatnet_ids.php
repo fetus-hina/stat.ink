@@ -11,12 +11,13 @@ use app\components\db\Migration;
 
 final class m230301_000000_splatnet_ids extends Migration
 {
-    private const ID_MAP_MANTA = '18';
-    private const ID_MAP_NAMPLA = '5';
+    private const string ID_MAP_MANTA = '18';
+    private const string ID_MAP_NAMPLA = '5';
 
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('{{%map3_alias}}', ['map_id', 'key'], [
@@ -36,6 +37,7 @@ final class m230301_000000_splatnet_ids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete(

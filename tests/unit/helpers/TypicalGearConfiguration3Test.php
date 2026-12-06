@@ -10,12 +10,11 @@ use app\components\helpers\TypicalGearConfiguration3;
 use function array_column;
 use function array_map;
 use function array_unique;
-use function count;
 use function json_encode;
 
 use const SORT_REGULAR;
 
-class TypicalGearConfiguration3Test extends Unit
+final class TypicalGearConfiguration3Test extends Unit
 {
     /**
      * Abilities in rank order. Value is the gear type for primary-only abilities.
@@ -248,6 +247,6 @@ class TypicalGearConfiguration3Test extends Unit
     {
         $this->assertNotNull($candidate);
 
-        return array_map(fn (array $gear): string => $gear['primary'], $candidate['config']);
+        return array_map(static fn (array $gear): string => $gear['primary'], $candidate['config']);
     }
 }

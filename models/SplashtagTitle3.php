@@ -16,22 +16,23 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "splashtag_title3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  *
  * @property BattlePlayer3[] $battlePlayer3s
  * @property BattleTricolorPlayer3[] $battleTricolorPlayer3s
  * @property SalmonPlayer3[] $salmonPlayer3s
  */
-class SplashtagTitle3 extends ActiveRecord
+final class SplashtagTitle3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splashtag_title3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['name'], 'required'],
@@ -41,7 +42,7 @@ class SplashtagTitle3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

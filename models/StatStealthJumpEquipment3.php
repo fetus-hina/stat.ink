@@ -16,25 +16,26 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_stealth_jump_equipment3".
  *
- * @property integer $season_id
- * @property integer $rule_id
+ * @property int $season_id
+ * @property int $rule_id
  * @property-read numeric-string $x_power
  * @property-write float|string $x_power
- * @property integer $players
- * @property integer $equipments
+ * @property int $players
+ * @property int $equipments
  *
  * @property Rule3 $rule
  * @property Season3 $season
  */
-class StatStealthJumpEquipment3 extends ActiveRecord
+final class StatStealthJumpEquipment3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_stealth_jump_equipment3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['season_id', 'rule_id', 'x_power', 'players', 'equipments'], 'required'],
@@ -48,7 +49,7 @@ class StatStealthJumpEquipment3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'season_id' => 'Season ID',

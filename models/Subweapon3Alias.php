@@ -9,26 +9,29 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "subweapon3_alias".
  *
- * @property integer $id
- * @property integer $subweapon_id
+ * @property int $id
+ * @property int $subweapon_id
  * @property string $key
  *
  * @property Subweapon3 $subweapon
  */
-class Subweapon3Alias extends ActiveRecord
+final class Subweapon3Alias extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'subweapon3_alias';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['subweapon_id', 'key'], 'required'],
@@ -41,7 +44,8 @@ class Subweapon3Alias extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

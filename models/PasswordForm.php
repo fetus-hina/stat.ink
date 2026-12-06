@@ -5,37 +5,41 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\base\Model;
 
-class PasswordForm extends Model
+final class PasswordForm extends Model
 {
     /**
      * Sets a new password for a user who has disabled their password.
      * The current password is not asked (they re-authenticate with a passkey).
      */
-    public const SCENARIO_SET = 'set';
+    public const string SCENARIO_SET = 'set';
 
     /**
      * @var string|null
      */
-    public $screen_name;
+    public mixed $screen_name = null;
     /**
      * @var string|null
      */
-    public $password;
+    public mixed $password = null;
     /**
      * @var string|null
      */
-    public $new_password;
+    public mixed $new_password = null;
     /**
      * @var string|null
      */
-    public $new_password_repeat;
+    public mixed $new_password_repeat = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['screen_name', 'new_password', 'new_password_repeat'], 'required'],
@@ -56,7 +60,8 @@ class PasswordForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'screen_name' => Yii::t('app-user', 'Screen Name (Login Name)'),

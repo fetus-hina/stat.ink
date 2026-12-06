@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\userStatReport\ReportRow;
 use app\assets\UserStatReportAsset;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
@@ -22,7 +23,7 @@ use yii\web\View;
 /**
  * @var User $user
  * @var View $this
- * @var array<array<string, mixed>> $list
+ * @var list<ReportRow> $list
  * @var string|null $next
  * @var string|null $prev
  */
@@ -40,7 +41,7 @@ $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:description', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 $this->registerMetaTag(['name' => 'twitter:image', 'content' => $user->iconUrl]);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => '@' . $user->twitter]);
 }
 
@@ -74,7 +75,7 @@ UserStatReportAsset::register($this);
         Html::encode(Yii::t('app', 'Prev. Month')),
       ]),
       $prev,
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ) ?></div>
 <?php } ?>
 <?php if ($next) { ?>
@@ -84,7 +85,7 @@ UserStatReportAsset::register($this);
         Icon::nextPage(),
       ]),
       $next,
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ) ?></div>
 <?php } ?>
   </div>
@@ -109,23 +110,21 @@ UserStatReportAsset::register($this);
       [
         'label' => '',
         'format' => 'raw',
-        'value' => function (array $row) use ($user): string {
-          return Html::a(
-            Icon::search(),
-            ['show/user',
-              'screen_name' => $user->screen_name,
-              'filter' => [
-                'lobby' => $row['lobby_key'],
-                'rule' => $row['rule_key'],
-                'map' => $row['map_key'],
-                'weapon' => $row['weapon_key'],
-                'term' => 'term',
-                'term_from' => $row['date'] . ' 00:00:00',
-                'term_to' => $row['date'] . ' 23:59:59',
-              ],
-            ]
-          );
-        },
+        'value' => static fn (ReportRow $row): string => Html::a(
+          Icon::search(),
+          ['show/user',
+            'screen_name' => $user->screen_name,
+            'filter' => [
+              'lobby' => $row->lobby_key,
+              'rule' => $row->rule_key,
+              'map' => $row->map_key,
+              'weapon' => $row->weapon_key,
+              'term' => 'term',
+              'term_from' => $row->date->format('Y-m-d') . ' 00:00:00',
+              'term_to' => $row->date->format('Y-m-d') . ' 23:59:59',
+            ],
+          ],
+        ),
       ],
       [
         'label' => Yii::t('app', 'Lobby'),
@@ -147,85 +146,65 @@ UserStatReportAsset::register($this);
         'label' => Yii::t('app', 'Battles'),
         'attribute' => 'battles',
         'format' => 'integer',
-        'contentOptions' => function (array $row): array {
-          return [
-            'class' => 'text-right',
-          ];
-        },
+        'contentOptions' => static fn (ReportRow $row): array => [
+          'class' => 'text-right',
+        ],
       ],
       [
         'label' => Yii::t('app-results', 'Win %'),
         'format' => ['percent', 1],
-        'contentOptions' => function (array $row): array {
-          return [
-            'class' => 'text-right',
-          ];
-        },
-        'value' => function (array $row): ?float {
-          return $row['battles'] < 1 ? null : ($row['wins'] / $row['battles']);
-        },
+        'contentOptions' => static fn (ReportRow $row): array => [
+          'class' => 'text-right',
+        ],
+        'value' => static fn (ReportRow $row): ?float => $row->winRate(),
       ],
       [
         'label' => Yii::t('app-results', 'Kills'),
         'format' => ['decimal', 2],
-        'contentOptions' => function (array $row): array {
-          return [
-            'class' => 'text-right',
-          ];
-        },
-        'value' => function (array $row): ?float {
-          return $row['battles'] < 1 ? null : ($row['kill'] / $row['battles']);
-        },
+        'contentOptions' => static fn (ReportRow $row): array => [
+          'class' => 'text-right',
+        ],
+        'value' => static fn (ReportRow $row): ?float => $row->killsPerBattle(),
       ],
       [
         'label' => Yii::t('app-results', 'Deaths'),
         'format' => ['decimal', 2],
-        'contentOptions' => function (array $row): array {
-          return [
-            'class' => 'text-right',
-          ];
-        },
-        'value' => function (array $row): ?float {
-          return $row['battles'] < 1 ? null : ($row['death'] / $row['battles']);
-        },
+        'contentOptions' => static fn (ReportRow $row): array => [
+          'class' => 'text-right',
+        ],
+        'value' => static fn (ReportRow $row): ?float => $row->deathsPerBattle(),
       ],
       [
         'label' => Yii::t('app-results', 'KR'),
         'format' => ['decimal', 3],
-        'contentOptions' => function (array $row): array {
-          return [
-            'class' => 'text-right',
-          ];
-        },
-        'value' => function (array $row): ?float {
-          if ($row['death'] > 0) {
-            return $row['kill'] / $row['death'];
-          }
-          return ($row['kill'] > 0) ? 99.999 : null;
-        },
+        'contentOptions' => static fn (ReportRow $row): array => [
+          'class' => 'text-right',
+        ],
+        'value' => static fn (ReportRow $row): ?float => $row->killRatio(),
       ],
     ],
-    'beforeRow' => function (
-      array $row,
+    'beforeRow' => static function (
+      ReportRow $row,
       $key,
       $index,
-      GridView $widget
+      GridView $widget,
     ) use (&$lastDate): string {
-      if ($row['date'] === $lastDate) {
+      $date = $row->date->format('Y-m-d');
+      if ($date === $lastDate) {
         return '';
       }
-      $lastDate = $row['date'];
+      $lastDate = $date;
       return Html::tag(
         'tr',
         Html::tag(
           'th',
-          Html::encode(Yii::$app->formatter->asDate($row['date'], 'full')),
+          Html::encode(Yii::$app->formatter->asDate($row->date, 'full')),
           [
-            'id' => 'date-' . $row['date'],
+            'id' => 'date-' . $date,
             'colspan' => count($widget->columns),
-          ]
+          ],
         ),
-        ['class' => 'row-date']
+        ['class' => 'row-date'],
       );
     },
   ]) . "\n" ?>

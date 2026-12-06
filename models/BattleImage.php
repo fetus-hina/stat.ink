@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Override;
@@ -24,11 +26,11 @@ use function unlink;
 /**
  * This is the model class for table "battle_image".
  *
- * @property integer $id
- * @property integer $battle_id
- * @property integer $type_id
+ * @property int $id
+ * @property int $battle_id
+ * @property int $type_id
  * @property string $filename
- * @property integer $bucket_id
+ * @property int $bucket_id
  *
  * @property Battle $battle
  * @property ImageBucket $bucket
@@ -36,12 +38,10 @@ use function unlink;
  *
  * @property-read string $url
  */
-class BattleImage extends ActiveRecord
+final class BattleImage extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'battle_image';
     }
@@ -65,7 +65,8 @@ class BattleImage extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['bucket_id'], 'default', 'value' => null],
@@ -83,7 +84,8 @@ class BattleImage extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'battle_id' => 'Battle ID',
@@ -94,10 +96,7 @@ class BattleImage extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle()
+    public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle::class, ['id' => 'battle_id']);
     }
@@ -107,10 +106,7 @@ class BattleImage extends ActiveRecord
         return $this->hasOne(ImageBucket::class, ['id' => 'bucket_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getType()
+    public function getType(): ActiveQuery
     {
         return $this->hasOne(BattleImageType::class, ['id' => 'type_id']);
     }
@@ -123,7 +119,8 @@ class BattleImage extends ActiveRecord
 
     private ?string $deleteFilename = null;
 
-    public function beforeDelete()
+    #[Override]
+    public function beforeDelete(): bool
     {
         if (!parent::beforeDelete()) {
             return false;

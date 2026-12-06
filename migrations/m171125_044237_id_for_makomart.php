@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m171125_044237_id_for_makomart extends Migration
+final class m171125_044237_id_for_makomart extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -18,6 +21,7 @@ class m171125_044237_id_for_makomart extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

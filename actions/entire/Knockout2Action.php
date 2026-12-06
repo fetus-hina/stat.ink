@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\entire;
 
 use Override;
@@ -12,10 +14,9 @@ use Yii;
 use app\components\helpers\TypeHelper;
 use app\models\Knockout2;
 use app\models\Knockout2FilterForm;
-use yii\helpers\ArrayHelper;
 use yii\web\ViewAction as BaseAction;
 
-class Knockout2Action extends BaseAction
+final class Knockout2Action extends BaseAction
 {
     #[Override]
     public function run(): string
@@ -37,39 +38,38 @@ class Knockout2Action extends BaseAction
             ]);
 
         if ($form->load($_GET) && $form->validate()) {
-            if ($form->lobby != '') {
+            if (!TypeHelper::isBlank($form->lobby)) {
                 $query
                     ->innerJoinWith('lobby', false)
                     ->andWhere([
-                        '{{lobby2}}.[[key]]' => (function (string $lobby) {
-                            switch ($lobby) {
-                                case 'squad':
-                                    return ['squad_2', 'squad_4'];
-
-                                case 'standard':
-                                case 'squad_2':
-                                case 'squad_4':
-                                    return $lobby;
-
-                                default:
-                                    return 'ERROR';
-                            }
+                        '{{lobby2}}.[[key]]' => (static fn (string $lobby): array|string => match ($lobby) {
+                            'squad' => ['squad_2', 'squad_4'],
+                            'standard', 'squad_2', 'squad_4' => $lobby,
+                            default => 'ERROR',
                         })(TypeHelper::string($form->lobby)),
                     ]);
             }
-            if ($form->rank != '') {
+            if (!TypeHelper::isBlank($form->rank)) {
                 $query
                     ->innerJoinWith('rank.group', false)
                     ->andWhere(['{{rank_group2}}.[[key]]' => $form->rank]);
             }
         }
 
-        $data = ArrayHelper::map(
-            $query->all(),
-            'rule',
-            fn (array $row): array => $row,
-            'map',
-        );
+        // $data[map][rule]
+        $data = [];
+        foreach ($query->all() as $row) {
+            $rule = TypeHelper::string($row['rule']);
+            $map = TypeHelper::string($row['map']);
+            $data[$map][$rule] = [
+                'rule' => $rule,
+                'map' => $map,
+                'battles' => TypeHelper::int($row['battles']),
+                'knockouts' => TypeHelper::int($row['knockouts']),
+                'avg_game_time' => TypeHelper::numericOrNull($row['avg_game_time']),
+                'avg_knockout_time' => TypeHelper::numericOrNull($row['avg_knockout_time']),
+            ];
+        }
 
         return $this->controller->render('knockout2.php', [
             'data' => $data,

@@ -14,6 +14,7 @@ final class m240229_140806_fix_octoshooter_replica_release_date extends Migratio
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -28,6 +29,7 @@ final class m240229_140806_fix_octoshooter_replica_release_date extends Migratio
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->update(
@@ -42,6 +44,7 @@ final class m240229_140806_fix_octoshooter_replica_release_date extends Migratio
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

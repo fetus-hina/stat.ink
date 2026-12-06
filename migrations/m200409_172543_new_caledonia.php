@@ -8,13 +8,15 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
 // ニューカレドニア（フランス領）の国旗が出ない (flag-icon に fc がない) ので、
 // フランスを登録の上、国をフランスに書き換える
-class m200409_172543_new_caledonia extends Migration
+final class m200409_172543_new_caledonia extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('country', [
@@ -29,6 +31,7 @@ class m200409_172543_new_caledonia extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $cc = $this->getCountryIds();
@@ -42,13 +45,12 @@ class m200409_172543_new_caledonia extends Migration
 
     private function getTimezoneId(): int
     {
-        return (int)(new Query())
-            ->select('id')
-            ->from('timezone')
-            ->where(['identifier' => 'Pacific/Noumea'])
-            ->scalar();
+        return $this->key2id('timezone', 'Pacific/Noumea', 'identifier');
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function getCountryIds(): array
     {
         return ArrayHelper::map(
@@ -57,8 +59,8 @@ class m200409_172543_new_caledonia extends Migration
                 ->from('country')
                 ->where(['key' => ['fc', 'fr']])
                 ->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 }

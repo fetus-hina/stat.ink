@@ -12,7 +12,6 @@ use app\components\helpers\TypeHelper;
 use app\models\Event3StatsSpecial;
 use app\models\Event3StatsWeapon;
 use statink\yii2\sortableTable\SortableTableAsset;
-use yii\base\InvalidConfigException;
 use yii\data\ActiveDataProvider;
 use yii\db\ActiveQuery;
 use yii\grid\GridView;
@@ -33,30 +32,39 @@ if (
   throw new LogicException('Unexpected model class');
 }
 
+$models = [];
+foreach ($provider->getModels() as $model) {
+  $models[] = $model instanceof Event3StatsSpecial || $model instanceof Event3StatsWeapon
+    ? $model
+    : throw new LogicException('Unexpected model');
+}
+
+// phpcs:ignore SlevomatCodingStandard.Variables.UnusedVariable -- used by the columns required below
 $maxUseRate = $samples > 0
   ? max(
     0.0,
     ...array_map(
-      fn (Event3StatsSpecial|Event3StatsWeapon $model): float => $model->battles / $samples,
-      $provider->getModels(),
+      static fn (Event3StatsSpecial|Event3StatsWeapon $model): float => $model->battles / $samples,
+      $models,
     ),
   )
   : 0.0;
 
+// phpcs:ignore SlevomatCodingStandard.Variables.UnusedVariable -- used by the columns required below
 $maxWinRate = min(
   0.75,
   max(
     0.0,
     ...array_filter(
       array_map(
-        function (Event3StatsSpecial|Event3StatsWeapon $model): ?float {
+        static function (Event3StatsSpecial|Event3StatsWeapon $model): ?float {
           $wins = $model->wins;
           $battles = $model->battles;
           return $battles > 0 ? $wins / $battles : null;
         },
-        $provider->getModels(),
+        $models,
       ),
-      fn (?float $v): bool => $v !== null,
+      static fn (?float $v): bool => $v !== null,
     ),
   ),
 );

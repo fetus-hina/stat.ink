@@ -134,7 +134,9 @@ foreach ($list as $dstRelPath => $srcUrl) {
             ]),
         );
     } finally {
-        @unlink($tmpPath);
+        if (file_exists($tmpPath)) {
+            unlink($tmpPath);
+        }
     }
 }
 

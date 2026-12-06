@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\AppAsset;
 use yii\base\Widget;
@@ -19,9 +20,10 @@ use function array_map;
 use function array_values;
 use function implode;
 
-class BattleSummaryDialog extends Widget
+final class BattleSummaryDialog extends Widget
 {
-    public function run()
+    #[Override]
+    public function run(): string
     {
         return Html::tag(
             'div',
@@ -147,7 +149,7 @@ class BattleSummaryDialog extends Widget
         return Html::tag(
             'table',
             Html::tag('tbody', implode('', array_map(
-                fn (string $key, string $label): string => Html::tag('tr', implode('', [
+                static fn (string $key, string $label): string => Html::tag('tr', implode('', [
                     Html::tag('td', "{$label} :", ['class' => 'text-right w-50']),
                     Html::tag('td', '', ['data-key' => $key]),
                 ])),

@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m230115_093323_stat_special_use_count3 extends Migration
@@ -16,10 +15,10 @@ final class m230115_093323_stat_special_use_count3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->createTable('{{%stat_special_use_count3}}', [
             'season_id' => $this->pkRef('{{%season3}}')->notNull(),
@@ -105,6 +104,7 @@ final class m230115_093323_stat_special_use_count3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_special_use_count3}}');
@@ -115,6 +115,7 @@ final class m230115_093323_stat_special_use_count3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function vacuumTables(): array
     {
         return [

@@ -5,11 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\models\Map;
 use yii\db\Migration;
 
-class m151203_080433_splapi_map extends Migration
+final class m151203_080433_splapi_map extends Migration
 {
+    #[Override]
     public function up()
     {
         $map = []; // [ 'arowana' => 42, ... ]
@@ -47,6 +50,7 @@ class m151203_080433_splapi_map extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('splapi_map');

@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160912_123842_events extends Migration
+final class m160912_123842_events extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('event', [
@@ -19,6 +22,7 @@ class m160912_123842_events extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('event');

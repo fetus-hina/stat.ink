@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets\zxcvbn;
 
+use Override;
 use yii\web\AssetBundle;
 
 /**
@@ -19,10 +20,12 @@ use yii\web\AssetBundle;
  */
 abstract class ZxcvbnAsset extends AssetBundle
 {
+    #[Override]
     public $js = [
         'zxcvbn-ts.js',
     ];
 
+    #[Override]
     public $publishOptions = [
         'only' => [
             'zxcvbn-ts.js',

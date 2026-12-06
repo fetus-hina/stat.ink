@@ -34,10 +34,9 @@ trait Weapon2Trait
 
     private function makeStatWeapon2Result(): void
     {
-        // {{{
         $pointNormalize = 50;
         $dummyRank = TypeHelper::instanceOf(Rank2::findOne(['key' => 'c-']), Rank2::class)->id;
-        $select = Battle2::find() // {{{
+        $select = Battle2::find()
             ->select([
                 'weapon_id' => 'battle_player2.weapon_id',
                 'rule_id' => 'battle2.rule_id',
@@ -68,7 +67,7 @@ trait Weapon2Trait
                 ])),
             ])
             ->innerJoinWith([
-                'battlePlayers' => function (Query $q): void {
+                'battlePlayers' => static function (Query $q): void {
                     $q->orderBy(null);
                 },
                 'lobby',
@@ -148,36 +147,32 @@ trait Weapon2Trait
                 ],
             ])
             ->orderBy(null);
-        // }}}
         $insert = sprintf(
-            // {{{
             'INSERT INTO stat_weapon2_result ( %s ) %s %s',
             implode(', ', array_map(
-                fn (string $column): string => "[[{$column}]]",
+                static fn (string $column): string => "[[{$column}]]",
                 array_keys($select->select ?? throw new LogicException('No columns selected')),
             )),
             $select->createCommand()->rawSql,
             sprintf(
                 'ON CONFLICT ( %s ) DO UPDATE SET %s',
                 implode(', ', array_map(
-                    fn (string $column): string => "[[{$column}]]",
+                    static fn (string $column): string => "[[{$column}]]",
                     array_filter(
                         array_keys($select->select ?? throw new LogicException('No columns selected')),
-                        fn (string $column): bool => !in_array($column, ['battles', 'wins'], true),
+                        static fn (string $column): bool => !in_array($column, ['battles', 'wins'], true),
                     ),
                 )),
                 implode(', ', array_map(
-                    fn (string $column): string => "[[{$column}]] = {{excluded}}.[[{$column}]]",
+                    static fn (string $column): string => "[[{$column}]] = {{excluded}}.[[{$column}]]",
                     ['battles', 'wins'],
                 )),
             ),
-            // }}}
         );
         echo "Updating stat_weapon2_result...\n";
         Yii::$app->db->createCommand($insert)->execute();
         echo "Vacuum...\n";
         Yii::$app->db->createCommand('VACUUM ANALYZE stat_weapon2_result')->execute();
-        // }}}
     }
 
     private function makeStatWeapon2KDWinRate(): void
@@ -211,13 +206,13 @@ trait Weapon2Trait
         $sql = vsprintf('INSERT INTO %s (%s) %s ON CONFLICT ON CONSTRAINT %s DO UPDATE SET %s', [
             $db->quoteTableName('stat_weapon2_kd_win_rate'),
             implode(', ', array_map(
-                fn (string $cName): string => $db->quoteColumnName($cName),
+                static fn (string $cName): string => $db->quoteColumnName($cName),
                 array_keys($select->select ?? throw new LogicException('No columns selected')),
             )),
             $select->createCommand()->rawSql,
             $db->quoteColumnName('stat_weapon2_kd_win_rate_pkey'),
             implode(', ', array_map(
-                fn (string $cName): string => vsprintf('%1$s = %2$s.%1$s', [
+                static fn (string $cName): string => vsprintf('%1$s = %2$s.%1$s', [
                     $db->quoteColumnName($cName),
                     $db->quoteTableName('excluded'),
                 ]),

@@ -19,6 +19,7 @@ final class m230217_134014_kraken_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -57,6 +58,7 @@ final class m230217_134014_kraken_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('96gal_deco', salmon: false);
@@ -65,6 +67,7 @@ final class m230217_134014_kraken_weapons extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

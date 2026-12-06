@@ -10,33 +10,33 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "salmon3_user_stats_weapon".
  *
- * @property integer $user_id
- * @property integer $weapon_id
- * @property integer $total_waves
- * @property integer $normal_waves
- * @property integer $normal_waves_cleared
- * @property integer $xtra_waves
- * @property integer $xtra_waves_cleared
+ * @property int $user_id
+ * @property int $weapon_id
+ * @property int $total_waves
+ * @property int $normal_waves
+ * @property int $normal_waves_cleared
+ * @property int $xtra_waves
+ * @property int $xtra_waves_cleared
  *
  * @property User $user
  * @property SalmonWeapon3 $weapon
  */
-class Salmon3UserStatsWeapon extends ActiveRecord
+final class Salmon3UserStatsWeapon extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon3_user_stats_weapon';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['xtra_waves_cleared'], 'default', 'value' => 0],
@@ -51,7 +51,7 @@ class Salmon3UserStatsWeapon extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

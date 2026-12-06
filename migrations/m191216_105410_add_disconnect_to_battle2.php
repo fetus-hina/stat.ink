@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m191216_105410_add_disconnect_to_battle2 extends Migration
+final class m191216_105410_add_disconnect_to_battle2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -20,6 +21,7 @@ class m191216_105410_add_disconnect_to_battle2 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('battle2', 'has_disconnect');

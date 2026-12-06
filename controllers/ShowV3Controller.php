@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
+use Override;
 use app\actions\show\v3\BattleAction;
 use app\actions\show\v3\DeleteBattleAction;
 use app\actions\show\v3\UserAction;
@@ -32,7 +33,8 @@ final class ShowV3Controller extends Controller
     /**
      * @inheritdoc
      */
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -63,7 +65,8 @@ final class ShowV3Controller extends Controller
         ];
     }
 
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'battle' => BattleAction::class,

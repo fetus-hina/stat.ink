@@ -8,8 +8,8 @@
 declare(strict_types=1);
 
 use app\components\widgets\Icon;
-use app\models\User;
 use app\models\SalmonExportJson3;
+use app\models\User;
 use yii\helpers\Html;
 use yii\web\View;
 

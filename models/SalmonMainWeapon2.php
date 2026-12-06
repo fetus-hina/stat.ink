@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use app\models\query\SalmonMainWeapon2Query;
@@ -18,35 +19,32 @@ use yii\helpers\ArrayHelper;
 
 use function array_map;
 use function array_values;
-use function implode;
-use function sprintf;
 
 use const SORT_ASC;
 
 /**
  * This is the model class for table "salmon_main_weapon2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer|null $splatnet
- * @property integer|null $weapon_id
+ * @property int|null $splatnet
+ * @property int|null $weapon_id
  *
  * @property Weapon2|null $weapon
  */
-class SalmonMainWeapon2 extends ActiveRecord
+final class SalmonMainWeapon2 extends ActiveRecord
 {
     use openapi\Util;
 
+    #[Override]
     public static function find(): SalmonMainWeapon2Query
     {
         return new SalmonMainWeapon2Query(static::class);
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_main_weapon2';
     }
@@ -54,7 +52,8 @@ class SalmonMainWeapon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -73,7 +72,8 @@ class SalmonMainWeapon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -84,10 +84,7 @@ class SalmonMainWeapon2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
     }
@@ -149,7 +146,7 @@ class SalmonMainWeapon2 extends ActiveRecord
     public static function openapiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::find()
                 ->andWhere([
                     'key' => [

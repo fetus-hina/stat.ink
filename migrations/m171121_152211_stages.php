@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m171121_152211_stages extends Migration
+final class m171121_152211_stages extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('map2', ['key', 'name', 'short_name', 'release_at'], [
@@ -18,6 +21,7 @@ class m171121_152211_stages extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => ['zatou', 'arowana', 'hakofugu']]);

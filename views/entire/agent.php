@@ -12,13 +12,14 @@ use app\assets\EntireAgentAsset;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
+use app\models\AgentGroup;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
 
 /**
  * @var View $this
- * @var array<int, array<string, mixed>> $combineds
+ * @var AgentGroup[] $combineds
  * @var list<array{date: string, battle: int, user: int}> $posts
  * @var string $name
  */
@@ -26,7 +27,7 @@ use yii\web\View;
 $title = sprintf(
   '%s - %s',
   Yii::t('app-entire', 'Battles and Users'),
-  $name
+  $name,
 );
 $this->title = implode(' | ', [
   Yii::$app->name,
@@ -57,23 +58,23 @@ $this->registerCss('#graph{height:300px}');
             Html::encode(Yii::t('app', 'Back')),
           ]),
           ['entire/users'],
-          ['class' => 'btn btn-default']
+          ['class' => 'btn btn-default'],
         ) . "\n" ?>
       </p>
     </div>
-<?php if ($combineds): ?>
+<?php if ($combineds) : ?>
     <div class="col-xs-6">
       <p class="text-right">
-<?php foreach ($combineds as $_combined): ?>
+<?php foreach ($combineds as $_combined) : ?>
         <?= Html::a(
           implode('', [
             Html::encode(
-              sprintf('%s %s', $_combined['name'], Yii::t('app-entire', '(combined)'))
+              sprintf('%s %s', $_combined->name, Yii::t('app-entire', '(combined)')),
             ),
             Icon::subPage(),
           ]),
-          ['entire/combined-agent', 'b32name' => Base32::encodeUnpadded($_combined['name'])],
-          ['class' => 'btn btn-default']
+          ['entire/combined-agent', 'b32name' => Base32::encodeUnpadded($_combined->name)],
+          ['class' => 'btn btn-default'],
         ) . "\n" ?>
 <?php endforeach ?>
       </p>

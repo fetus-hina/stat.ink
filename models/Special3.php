@@ -16,10 +16,10 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "special3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer $rank
+ * @property int $rank
  *
  * @property Event3StatsSpecial[] $event3StatsSpecials
  * @property Salmon3UserStatsSpecial[] $salmon3UserStatsSpecials
@@ -35,15 +35,16 @@ use yii\db\ActiveRecord;
  * @property SalmonWave3[] $waves
  * @property Weapon3[] $weapon3s
  */
-class Special3 extends ActiveRecord
+final class Special3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'special3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name', 'rank'], 'required'],
@@ -58,7 +59,7 @@ class Special3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

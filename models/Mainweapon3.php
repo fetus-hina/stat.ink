@@ -16,24 +16,25 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "mainweapon3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
- * @property integer $type_id
+ * @property int $type_id
  * @property string $name
  * @property numeric-string|null $matching_range
  *
  * @property WeaponType3 $type
  * @property Weapon3[] $weapon3s
  */
-class Mainweapon3 extends ActiveRecord
+final class Mainweapon3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'mainweapon3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['matching_range'], 'default', 'value' => null],
@@ -50,7 +51,7 @@ class Mainweapon3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

@@ -21,7 +21,7 @@ use yii\web\View;
  */
 
 // '[2000.0,)' => [(float)2000.0, null]|null
-$extractRange = function (string $value): ?array {
+$extractRange = static function (string $value): ?array {
   $parts = explode(',', trim($value, '[]()'), 2);
   return count($parts) === 2
     ? array_map(TypeHelper::floatOrNull(...), $parts)

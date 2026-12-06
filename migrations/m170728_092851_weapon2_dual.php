@@ -5,17 +5,20 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Expression;
-use yii\db\Query;
 
-class m170728_092851_weapon2_dual extends Migration
+final class m170728_092851_weapon2_dual extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon('dualsweeper', 'Dual Squelcher', 'maneuver', 'pointsensor', 'missile');
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2', ['key' => 'dualsweeper']);
@@ -30,7 +33,7 @@ class m170728_092851_weapon2_dual extends Migration
         string $special,
         ?string $main = null,
         ?string $canonical = null,
-    ) {
+    ): void {
         $this->insert('weapon2', [
             'key' => $key,
             'name' => $name,
@@ -55,11 +58,6 @@ class m170728_092851_weapon2_dual extends Migration
 
     private function findId(string $table, string $key): int
     {
-        return (new Query())
-            ->select('id')
-            ->from($table)
-            ->where(['key' => $key])
-            ->limit(1)
-            ->scalar();
+        return $this->key2id($table, $key);
     }
 }

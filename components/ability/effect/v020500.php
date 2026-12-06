@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\ability\effect;
 
 use Override;
@@ -184,33 +186,23 @@ class v020500 extends Base
 
     protected function getSpecialChargeDefaultPoint(): ?int
     {
-        switch ($this->battle->weapon->special->key ?? null) {
-            case null:
-                return null;
-            case 'supershot':
-                return 220;
-            case 'supersensor':
-                return 200;
-            case 'daioika':
-                return 200;
-            case 'megaphone':
-                return 160;
-            default:
-                return 180;
-        }
+        return match ($this->battle->weapon->special->key ?? null) {
+            null, '' => null,
+            'supershot' => 220,
+            'supersensor' => 200,
+            'daioika' => 200,
+            'megaphone' => 160,
+            default => 180,
+        };
     }
 
     protected function getSpecialDurationDefaultSec(): int|float|null
     {
-        switch ($this->battle->weapon->special->key ?? null) {
-            case null:
-                return null;
-            case 'barrier':
-                return 5;
-            case 'supersensor':
-                return 12;
-            default:
-                return 6;
-        }
+        return match ($this->battle->weapon->special->key ?? null) {
+            null, '' => null,
+            'barrier' => 5,
+            'supersensor' => 12,
+            default => 6,
+        };
     }
 }

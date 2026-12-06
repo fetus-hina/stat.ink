@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181027_155926_fix_salmon_main_weapon extends Migration
+final class m181027_155926_fix_salmon_main_weapon extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -26,6 +27,7 @@ class m181027_155926_fix_salmon_main_weapon extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

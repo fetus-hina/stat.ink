@@ -5,11 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\models\Rule;
 use yii\db\Migration;
 
-class m151203_101156_splapi_rule extends Migration
+final class m151203_101156_splapi_rule extends Migration
 {
+    #[Override]
     public function up()
     {
         $rule = []; // [ 'arowana' => 42, ... ]
@@ -37,6 +40,7 @@ class m151203_101156_splapi_rule extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('splapi_rule');

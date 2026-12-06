@@ -5,32 +5,34 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "battle_death_reason".
  *
- * @property integer $battle_id
- * @property integer $reason_id
- * @property integer $count
+ * @property int $battle_id
+ * @property int $reason_id
+ * @property int $count
  *
  * @property Battle $battle
  * @property DeathReason $reason
  */
-class BattleDeathReason extends ActiveRecord
+final class BattleDeathReason extends ActiveRecord
 {
-    public static function find()
+    #[Override]
+    public static function find(): ActiveQuery
     {
         return parent::find()->with('reason');
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'battle_death_reason';
     }
@@ -38,7 +40,8 @@ class BattleDeathReason extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['battle_id', 'reason_id', 'count'], 'required'],
@@ -49,7 +52,8 @@ class BattleDeathReason extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'battle_id' => 'Battle ID',
@@ -58,18 +62,12 @@ class BattleDeathReason extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle()
+    public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle::class, ['id' => 'battle_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getReason()
+    public function getReason(): ActiveQuery
     {
         return $this->hasOne(DeathReason::class, ['id' => 'reason_id']);
     }

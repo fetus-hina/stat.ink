@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace app\components\openapi\doc;
 
+use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Ability2;
 use app\models\Brand2;
 use app\models\Gear2;
@@ -37,10 +39,31 @@ use yii\helpers\Html;
 use yii\helpers\UnsetArrayValue;
 use yii\helpers\Url;
 
-class V2 extends Base
+use function array_filter;
+use function array_map;
+use function array_merge;
+use function array_values;
+use function implode;
+use function is_array;
+use function preg_match;
+use function sprintf;
+use function str_replace;
+use function vsprintf;
+
+use const SORT_ASC;
+
+final class V2 extends Base
 {
     use OpenApiUtil;
 
+    /**
+     * The standard languages in the order of the codes, which make the name columns of the CSV
+     *
+     * @var list<Language>|null
+     */
+    private ?array $standardLanguages = null;
+
+    #[Override]
     public function getTitle(): string
     {
         return Yii::t('app-apidoc2', 'stat.ink API for Splatoon 2');
@@ -49,6 +72,7 @@ class V2 extends Base
     /**
      * @return array<string, mixed>
      */
+    #[Override]
     public function getPaths(): array
     {
         return [
@@ -79,7 +103,6 @@ class V2 extends Base
      */
     protected function getPathInfoGear(): array
     {
-        // {{{
         $this->registerSchema(Gear2::class);
         $this->registerTag('general');
         return [
@@ -89,22 +112,22 @@ class V2 extends Base
                 'description' => implode("\n\n", [
                     Html::encode(Yii::t(
                         'app-apidoc2',
-                        'Returns an array of gear information'
+                        'Returns an array of gear information',
                     )),
                     vsprintf('%s: %s', [
                         Html::encode(Yii::t('app-apidoc2', 'HTML version')),
                         implode(' / ', [
                             Html::a(
                                 Html::encode(Yii::t('app-gear', 'Headgear')),
-                                'https://stat.ink/api-info/gear2-headgear'
+                                'https://stat.ink/api-info/gear2-headgear',
                             ),
                             Html::a(
                                 Html::encode(Yii::t('app-gear', 'Clothing')),
-                                'https://stat.ink/api-info/gear2-clothing'
+                                'https://stat.ink/api-info/gear2-clothing',
                             ),
                             Html::a(
                                 Html::encode(Yii::t('app-gear', 'Shoes')),
-                                'https://stat.ink/api-info/gear2-shoes'
+                                'https://stat.ink/api-info/gear2-shoes',
                             ),
                         ]),
                     ]),
@@ -129,7 +152,6 @@ class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -137,7 +159,6 @@ class V2 extends Base
      */
     protected function getPathInfoGearCsv(): array
     {
-        // {{{
         $this->registerSchema(SplatNet2ID::class);
         $this->registerTag('general');
         return [
@@ -147,32 +168,32 @@ class V2 extends Base
                 'description' => implode("\n\n", [
                     Html::encode(Yii::t(
                         'app-apidoc2',
-                        'Returns all of gear information in CSV (RFC 4180) format.'
+                        'Returns all of gear information in CSV (RFC 4180) format.',
                     )),
                     Html::encode(Yii::t(
                         'app-apidoc2',
                         'As the number of supported languages changes, the position of items ' .
-                        'may change.'
+                        'may change.',
                     )),
                     Html::encode(Yii::t(
                         'app-apidoc2',
                         'Be sure to check the header on the first line (or use JSON version) if ' .
-                        'you use this data for automatic processing.'
+                        'you use this data for automatic processing.',
                     )),
                     vsprintf('%s: %s', [
                         Html::encode(Yii::t('app-apidoc2', 'HTML version')),
                         implode(' / ', [
                             Html::a(
                                 Html::encode(Yii::t('app-gear', 'Headgear')),
-                                'https://stat.ink/api-info/gear2-headgear'
+                                'https://stat.ink/api-info/gear2-headgear',
                             ),
                             Html::a(
                                 Html::encode(Yii::t('app-gear', 'Clothing')),
-                                'https://stat.ink/api-info/gear2-clothing'
+                                'https://stat.ink/api-info/gear2-clothing',
                             ),
                             Html::a(
                                 Html::encode(Yii::t('app-gear', 'Shoes')),
-                                'https://stat.ink/api-info/gear2-shoes'
+                                'https://stat.ink/api-info/gear2-shoes',
                             ),
                         ]),
                     ]),
@@ -192,7 +213,7 @@ class V2 extends Base
                                         'type' => 'object',
                                         'description' => Yii::t(
                                             'app-apidoc2',
-                                            'Gear information'
+                                            'Gear information',
                                         ),
                                         'properties' => array_merge([
                                             'type' => static::oapiKey(
@@ -204,7 +225,7 @@ class V2 extends Base
                                                         'app-gear',
                                                         GearType::find()
                                                             ->orderBy(['id' => SORT_ASC])
-                                                            ->all()
+                                                            ->all(),
                                                     ),
                                                 ]),
                                                 ArrayHelper::getColumn(
@@ -212,9 +233,9 @@ class V2 extends Base
                                                         ->orderBy(['id' => SORT_ASC])
                                                         ->all(),
                                                     'key',
-                                                    false
+                                                    false,
                                                 ),
-                                                true
+                                                true,
                                             ),
                                             'brand' => static::oapiKey(
                                                 implode("\n", [
@@ -225,7 +246,7 @@ class V2 extends Base
                                                         'app-brand2',
                                                         Brand2::find()
                                                             ->orderBy(['key' => SORT_ASC])
-                                                            ->all()
+                                                            ->all(),
                                                     ),
                                                 ]),
                                                 ArrayHelper::getColumn(
@@ -233,9 +254,9 @@ class V2 extends Base
                                                         ->orderBy(['key' => SORT_ASC])
                                                         ->all(),
                                                     'key',
-                                                    false
+                                                    false,
                                                 ),
-                                                true
+                                                true,
                                             ),
                                             'splatnet' => static::oapiRef(SplatNet2ID::class),
                                             'primary_ability' => array_merge(
@@ -246,12 +267,12 @@ class V2 extends Base
                                                         static::oapiKeyValueTable(
                                                             Yii::t(
                                                                 'app-apidoc2',
-                                                                'Primary ability'
+                                                                'Primary ability',
                                                             ),
                                                             'app-ability2',
                                                             Ability2::find()
                                                                 ->orderBy(['key' => SORT_ASC])
-                                                                ->all()
+                                                                ->all(),
                                                         ),
                                                     ]),
                                                     ArrayHelper::getColumn(
@@ -259,19 +280,15 @@ class V2 extends Base
                                                             ->orderBy(['key' => SORT_ASC])
                                                             ->all(),
                                                         'key',
-                                                        false
+                                                        false,
                                                     ),
-                                                    true
+                                                    true,
                                                 ),
-                                                ['nullable' => true]
+                                                ['nullable' => true],
                                             ),
                                         ], (function (): array {
-                                            $langs = Language::find()
-                                                ->standard()
-                                                ->orderBy(['lang' => SORT_ASC])
-                                                ->all();
                                             $ret = [];
-                                            foreach ($langs as $lang) {
+                                            foreach ($this->standardLanguages() as $lang) {
                                                 $ret['[' . $lang->lang . ']'] = [
                                                     'type' => 'string',
                                                     'description' => $lang->name,
@@ -283,13 +300,6 @@ class V2 extends Base
                                 ],
                                 'example' => implode("\n", array_map(
                                     function (Gear2 $gear): string {
-                                        static $langs = null;
-                                        if ($langs === null) {
-                                            $langs = Language::find()
-                                                ->standard()
-                                                ->orderBy(['lang' => SORT_ASC])
-                                                ->all();
-                                        }
                                         $row = [
                                             (string)$gear->type->key,
                                             (string)$gear->brand->key,
@@ -297,23 +307,23 @@ class V2 extends Base
                                             (string)$gear->splatnet,
                                             (string)($gear->ability->key ?? ''),
                                         ];
-                                        foreach ($langs as $lang) {
+                                        foreach ($this->standardLanguages() as $lang) {
                                             $row[] = (string)Yii::$app->i18n->translate(
                                                 'app-gear2',
                                                 $gear->name,
                                                 [],
-                                                $lang->lang
+                                                $lang->lang,
                                             );
                                         }
                                         return implode(',', array_map(
-                                            function (string $cell): string {
+                                            static function (string $cell): string {
                                                 if (!preg_match('/["\x0d\x0a,]/', $cell)) {
                                                     return $cell;
                                                 }
 
                                                 return '"' . str_replace('"', '""', $cell) . '"';
                                             },
-                                            $row
+                                            $row,
                                         ));
                                     },
                                     Gear2::find()
@@ -331,7 +341,7 @@ class V2 extends Base
                                             '{{gear2}}.[[key]]' => SORT_ASC,
                                         ])
                                         ->limit(5)
-                                        ->all()
+                                        ->all(),
                                 )),
                             ],
                         ],
@@ -339,7 +349,6 @@ class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -347,7 +356,6 @@ class V2 extends Base
      */
     protected function getPathInfoMode(): array
     {
-        // {{{
         $this->registerSchema(Mode2::class);
         $this->registerTag('general');
         return [
@@ -356,7 +364,7 @@ class V2 extends Base
                 'summary' => Yii::t('app-apidoc2', 'Get modes'),
                 'description' => Yii::t(
                     'app-apidoc2',
-                    'Returns an array of mode information'
+                    'Returns an array of mode information',
                 ),
                 'tags' => [
                     'general',
@@ -377,7 +385,6 @@ class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -385,7 +392,6 @@ class V2 extends Base
      */
     protected function getPathInfoStage(): array
     {
-        // {{{
         $this->registerSchema(Map2::class);
         $this->registerTag('general');
         return [
@@ -395,11 +401,11 @@ class V2 extends Base
                 'description' => implode("\n\n", [
                     Html::encode(Yii::t(
                         'app-apidoc2',
-                        'Returns an array of stage information'
+                        'Returns an array of stage information',
                     )),
                     Html::a(
                         Html::encode(Yii::t('app-apidoc2', 'HTML version')),
-                        'https://stat.ink/api-info/stage2'
+                        'https://stat.ink/api-info/stage2',
                     ),
                 ]),
                 'tags' => [
@@ -421,7 +427,6 @@ class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -429,7 +434,6 @@ class V2 extends Base
      */
     protected function getPathInfoWeapon(): array
     {
-        // {{{
         $this->registerSchema(Weapon2::class);
         $this->registerTag('general');
         return [
@@ -439,11 +443,11 @@ class V2 extends Base
                 'description' => implode("\n\n", [
                     Html::encode(Yii::t(
                         'app-apidoc2',
-                        'Returns an array of weapon information'
+                        'Returns an array of weapon information',
                     )),
                     Html::a(
                         Html::encode(Yii::t('app-apidoc2', 'HTML version')),
-                        'https://stat.ink/api-info/weapon2'
+                        'https://stat.ink/api-info/weapon2',
                     ),
                 ]),
                 'tags' => [
@@ -465,7 +469,6 @@ class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -473,7 +476,6 @@ class V2 extends Base
      */
     protected function getPathInfoWeaponCsv(): array
     {
-        // {{{
         $this->registerSchema(SplatNet2ID::class);
         $this->registerTag('general');
         return [
@@ -483,21 +485,21 @@ class V2 extends Base
                 'description' => implode("\n\n", [
                     Html::encode(Yii::t(
                         'app-apidoc2',
-                        'Returns all of weapon information in CSV (RFC 4180) format.'
+                        'Returns all of weapon information in CSV (RFC 4180) format.',
                     )),
                     Html::encode(Yii::t(
                         'app-apidoc2',
                         'As the number of supported languages changes, the position of items ' .
-                        'may change.'
+                        'may change.',
                     )),
                     Html::encode(Yii::t(
                         'app-apidoc2',
                         'Be sure to check the header on the first line (or use JSON version) if ' .
-                        'you use this data for automatic processing.'
+                        'you use this data for automatic processing.',
                     )),
                     Html::a(
                         Html::encode(Yii::t('app-apidoc2', 'HTML version')),
-                        'https://stat.ink/api-info/weapon2'
+                        'https://stat.ink/api-info/weapon2',
                     ),
                 ]),
                 'tags' => [
@@ -514,7 +516,7 @@ class V2 extends Base
                                         'type' => 'object',
                                         'description' => Yii::t(
                                             'app-apidoc2',
-                                            'Weapon information'
+                                            'Weapon information',
                                         ),
                                         'properties' => array_merge([
                                             'category1' => static::oapiKey(
@@ -529,40 +531,38 @@ class V2 extends Base
                                                                 '<th><code>category2</code></th>',
                                                                 Html::tag('th', Html::encode(Yii::t(
                                                                     'app-apidoc2',
-                                                                    'Weapon category'
+                                                                    'Weapon category',
                                                                 ))),
                                                             ]),
                                                         )),
                                                         Html::tag('tbody', implode('', array_map(
-                                                            function (WeaponType2 $type): string {
-                                                                return Html::tag('tr', implode('', [
-                                                                    sprintf(
-                                                                        '<td><code>%s</code></td>',
-                                                                        Html::encode(
-                                                                            $type->category->key
-                                                                        )
+                                                            static fn (WeaponType2 $type): string => Html::tag('tr', implode('', [
+                                                                sprintf(
+                                                                    '<td><code>%s</code></td>',
+                                                                    Html::encode(
+                                                                        $type->category->key,
                                                                     ),
-                                                                    sprintf(
-                                                                        '<td><code>%s</code></td>',
-                                                                        Html::encode(
-                                                                            $type->key
-                                                                        )
+                                                                ),
+                                                                sprintf(
+                                                                    '<td><code>%s</code></td>',
+                                                                    Html::encode(
+                                                                        $type->key,
                                                                     ),
-                                                                    Html::tag('td', Html::encode(
-                                                                        Yii::t(
-                                                                            'app-weapon2',
-                                                                            $type->name
-                                                                        )
-                                                                    )),
-                                                                ]));
-                                                            },
+                                                                ),
+                                                                Html::tag('td', Html::encode(
+                                                                    Yii::t(
+                                                                        'app-weapon2',
+                                                                        $type->name,
+                                                                    ),
+                                                                )),
+                                                            ])),
                                                             WeaponType2::find()
                                                                 ->with(['category'])
                                                                 ->orderBy([
                                                                     'category_id' => SORT_ASC,
                                                                     'rank' => SORT_ASC,
                                                                 ])
-                                                                ->all()
+                                                                ->all(),
                                                         ))),
                                                     ])),
                                                 ]),
@@ -571,9 +571,9 @@ class V2 extends Base
                                                         ->orderBy(['id' => SORT_ASC])
                                                         ->all(),
                                                     'key',
-                                                    false
+                                                    false,
                                                 ),
-                                                true
+                                                true,
                                             ),
                                             'category2' => static::oapiKey(
                                                 Yii::t('app-apidoc2', 'Refer "category1"'),
@@ -585,15 +585,13 @@ class V2 extends Base
                                                         ])
                                                         ->all(),
                                                     'key',
-                                                    false
+                                                    false,
                                                 ),
-                                                true
+                                                true,
                                             ),
                                             'key' => static::oapiKey(null, array_map(
-                                                function (Weapon2 $weapon): string {
-                                                    return $weapon->key;
-                                                },
-                                                Weapon2::find()->orderBy(['key' => SORT_ASC])->all()
+                                                static fn (Weapon2 $weapon): string => $weapon->key,
+                                                Weapon2::find()->orderBy(['key' => SORT_ASC])->all(),
                                             )),
                                             'subweapon' => static::oapiKey(
                                                 implode("\n", [
@@ -604,18 +602,16 @@ class V2 extends Base
                                                         'app-subweapon2',
                                                         Subweapon2::find()
                                                             ->orderBy(['key' => SORT_ASC])
-                                                            ->all()
+                                                            ->all(),
                                                     ),
                                                 ]),
                                                 array_map(
-                                                    function (Subweapon2 $sub): string {
-                                                        return $sub->key;
-                                                    },
+                                                    static fn (Subweapon2 $sub): string => $sub->key,
                                                     Subweapon2::find()
                                                         ->orderBy(['key' => SORT_ASC])
-                                                        ->all()
+                                                        ->all(),
                                                 ),
-                                                true // replace description
+                                                true, // replace description
                                             ),
                                             'special' => static::oapiKey(
                                                 implode("\n", [
@@ -626,60 +622,50 @@ class V2 extends Base
                                                         'app-special2',
                                                         Special2::find()
                                                             ->orderBy(['key' => SORT_ASC])
-                                                            ->all()
+                                                            ->all(),
                                                     ),
                                                 ]),
                                                 array_map(
-                                                    function (Special2 $sp): string {
-                                                        return $sp->key;
-                                                    },
+                                                    static fn (Special2 $sp): string => $sp->key,
                                                     Special2::find()
                                                         ->orderBy(['key' => SORT_ASC])
-                                                        ->all()
+                                                        ->all(),
                                                 ),
-                                                true // replace description
+                                                true, // replace description
                                             ),
                                             'mainweapon' => static::oapiKey(
                                                 Yii::t(
                                                     'app-apidoc2',
-                                                    'This points to the main weapon.'
+                                                    'This points to the main weapon.',
                                                 ),
                                                 array_map(
-                                                    function (Weapon2 $w): string {
-                                                        return $w->key;
-                                                    },
+                                                    static fn (Weapon2 $w): string => $w->key,
                                                     Weapon2::find()
                                                         ->orderBy(['key' => SORT_ASC])
                                                         ->andWhere('[[id]] = [[main_group_id]]')
-                                                        ->all()
+                                                        ->all(),
                                                 ),
-                                                true // replace description
+                                                true, // replace description
                                             ),
                                             'reskin' => static::oapiKey(
                                                 Yii::t(
                                                     'app-apidoc2',
                                                     'If it is a weapon that only looks ' .
                                                     'different, like the Hero series, this ' .
-                                                    'points to the original weapon.'
+                                                    'points to the original weapon.',
                                                 ),
                                                 array_map(
-                                                    function (Weapon2 $w): string {
-                                                        return $w->key;
-                                                    },
+                                                    static fn (Weapon2 $w): string => $w->key,
                                                     Weapon2::find()
                                                         ->orderBy(['key' => SORT_ASC])
-                                                        ->all()
+                                                        ->all(),
                                                 ),
-                                                true // replace description
+                                                true, // replace description
                                             ),
                                             'splatnet' => static::oapiRef(SplatNet2ID::class),
                                         ], (function (): array {
-                                            $langs = Language::find()
-                                                ->standard()
-                                                ->orderBy(['lang' => SORT_ASC])
-                                                ->all();
                                             $ret = [];
-                                            foreach ($langs as $lang) {
+                                            foreach ($this->standardLanguages() as $lang) {
                                                 $ret['[' . $lang->lang . ']'] = [
                                                     'type' => 'string',
                                                     'description' => $lang->name,
@@ -691,13 +677,6 @@ class V2 extends Base
                                 ],
                                 'example' => implode("\n", array_map(
                                     function (Weapon2 $weapon): string {
-                                        static $langs = null;
-                                        if ($langs === null) {
-                                            $langs = Language::find()
-                                                ->standard()
-                                                ->orderBy(['lang' => SORT_ASC])
-                                                ->all();
-                                        }
                                         $row = [
                                             (string)$weapon->type->category->key,
                                             (string)$weapon->type->key,
@@ -708,23 +687,23 @@ class V2 extends Base
                                             (string)$weapon->canonical->key,
                                             (string)$weapon->splatnet,
                                         ];
-                                        foreach ($langs as $lang) {
+                                        foreach ($this->standardLanguages() as $lang) {
                                             $row[] = (string)Yii::$app->i18n->translate(
                                                 'app-weapon2',
                                                 $weapon->name,
                                                 [],
-                                                $lang->lang
+                                                $lang->lang,
                                             );
                                         }
                                         return implode(',', array_map(
-                                            function (string $cell): string {
+                                            static function (string $cell): string {
                                                 if (!preg_match('/["\x0d\x0a,]/', $cell)) {
                                                     return $cell;
                                                 }
 
                                                 return '"' . str_replace('"', '""', $cell) . '"';
                                             },
-                                            $row
+                                            $row,
                                         ));
                                     },
                                     Weapon2::find()
@@ -742,9 +721,10 @@ class V2 extends Base
                                             'sshooter',
                                             'sshooter_becchu',
                                             'sshooter_collabo',
-                                        ]])
+                                        ],
+                                        ])
                                         ->orderBy(['splatnet' => SORT_ASC])
-                                        ->all()
+                                        ->all(),
                                 )),
                             ],
                         ],
@@ -752,7 +732,6 @@ class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -760,7 +739,6 @@ class V2 extends Base
      */
     protected function getPathInfoUserStats(): array
     {
-        // {{{
         $this->registerSchema(UserStat2::class);
         $this->registerTag('battle');
         return [
@@ -770,7 +748,7 @@ class V2 extends Base
                 'description' => implode("\n", [
                     Html::encode(Yii::t(
                         'app-apidoc2',
-                        'Returns specified user\'s stats (e.g., how many kills)'
+                        'Returns specified user\'s stats (e.g., how many kills)',
                     )),
                 ]),
                 'tags' => [
@@ -789,7 +767,6 @@ class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -808,7 +785,6 @@ class V2 extends Base
      */
     protected function getPathInfoSalmonGet(): array
     {
-        // {{{
         $this->registerSchema(Salmon2::class);
         $this->registerTag('salmon');
         return [
@@ -818,7 +794,7 @@ class V2 extends Base
                 'description' => implode("\n\n", [
                     Html::encode(Yii::t(
                         'app-apidoc2',
-                        'Returns Salmon Run results.'
+                        'Returns Salmon Run results.',
                     )),
                 ]),
                 'tags' => [
@@ -838,7 +814,7 @@ class V2 extends Base
                             '',
                             Html::encode(Yii::t(
                                 'app-apidoc2',
-                                'This parameter is required if you set `only` = `splatnet_number`.'
+                                'This parameter is required if you set `only` = `splatnet_number`.',
                             )),
                         ]),
                     ],
@@ -866,7 +842,7 @@ class V2 extends Base
                                 ],
                                 'k',
                                 'v',
-                                Html::encode(Yii::t('app-apidoc2', 'Value'))
+                                Html::encode(Yii::t('app-apidoc2', 'Value')),
                             ),
                         ]),
                     ],
@@ -877,11 +853,11 @@ class V2 extends Base
                         'schema' => static::oapiKey(
                             '',
                             ArrayHelper::getColumn(
-                                SalmonMap2::find()->orderBy(['key' => SORT_ASC])->asArray()->all(),
+                                SalmonMap2::find()->orderBy(['key' => SORT_ASC])->all(),
                                 'key',
-                                false
+                                false,
                             ),
-                            true
+                            true,
                         ),
                         'description' => implode("\n", [
                             Html::encode(Yii::t('app-apidoc2', 'Filter by stage')),
@@ -891,7 +867,7 @@ class V2 extends Base
                                 'app-salmon-map2',
                                 SalmonMap2::find()
                                     ->orderBy(['key' => SORT_ASC])
-                                    ->all()
+                                    ->all(),
                             ),
                         ]),
                     ],
@@ -908,7 +884,7 @@ class V2 extends Base
                             '',
                             Yii::t(
                                 'app-apidoc2',
-                                'You\'ll get `newer_than` &lt; `id` &lt; `older_than`.'
+                                'You\'ll get `newer_than` &lt; `id` &lt; `older_than`.',
                             ),
                         ]),
                     ],
@@ -925,7 +901,7 @@ class V2 extends Base
                             '',
                             Yii::t(
                                 'app-apidoc2',
-                                'You\'ll get `newer_than` &lt; `id` &lt; `older_than`.'
+                                'You\'ll get `newer_than` &lt; `id` &lt; `older_than`.',
                             ),
                         ]),
                     ],
@@ -968,7 +944,7 @@ class V2 extends Base
                                     ],
                                 ],
                                 'k',
-                                'v'
+                                'v',
                             ),
                         ]),
                     ],
@@ -989,11 +965,11 @@ class V2 extends Base
                             implode("<br>\n", [
                                 Html::encode(Yii::t(
                                     'app-apidoc2',
-                                    'Accepts `1`-`1000` (if `only` = `splatnet_number`)'
+                                    'Accepts `1`-`1000` (if `only` = `splatnet_number`)',
                                 )),
                                 Html::encode(Yii::t(
                                     'app-apidoc2',
-                                    'Accepts `1`-`50` (otherwise)'
+                                    'Accepts `1`-`50` (otherwise)',
                                 )),
                             ]),
                         ]),
@@ -1018,7 +994,7 @@ class V2 extends Base
                                                 'minimum' => 0,
                                                 'description' => Yii::t(
                                                     'app-apidoc2',
-                                                    'Shift number in SplatNet 2'
+                                                    'Shift number in SplatNet 2',
                                                 ),
                                                 'example' => 42,
                                             ],
@@ -1034,7 +1010,6 @@ class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -1042,7 +1017,6 @@ class V2 extends Base
      */
     private function getPathInfoSalmonPost(): array
     {
-        // {{{
         $this->registerSecurityScheme(ApiToken::class);
         $this->registerTag('salmon');
         $this->registerSchema(PostSalmonForm::class);
@@ -1085,7 +1059,7 @@ class V2 extends Base
                                         'screen_name' => 'fetus_hina',
                                         'id' => 137857,
                                     ],
-                                    true
+                                    true,
                                 ),
                             ],
                             'X-API-Location' => [
@@ -1095,11 +1069,11 @@ class V2 extends Base
                                 ],
                                 'description' => Yii::t(
                                     'app-apidoc2',
-                                    'URL for API call that created'
+                                    'URL for API call that created',
                                 ),
                                 'example' => Url::to(
                                     ['api-v2-salmon/view', 'id' => 137857],
-                                    true
+                                    true,
                                 ),
                             ],
                         ],
@@ -1118,7 +1092,7 @@ class V2 extends Base
                                         'screen_name' => 'fetus_hina',
                                         'id' => 137857,
                                     ],
-                                    true
+                                    true,
                                 ),
                             ],
                             'X-API-Location' => [
@@ -1128,11 +1102,11 @@ class V2 extends Base
                                 ],
                                 'description' => Yii::t(
                                     'app-apidoc2',
-                                    'URL for API call that created'
+                                    'URL for API call that created',
                                 ),
                                 'example' => Url::to(
                                     ['api-v2-salmon/view', 'id' => 137857],
-                                    true
+                                    true,
                                 ),
                             ],
                         ],
@@ -1146,7 +1120,6 @@ class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -1154,7 +1127,6 @@ class V2 extends Base
      */
     protected function getPathInfoSalmonWithID(): array
     {
-        // {{{
         $this->registerSchema(Salmon2::class);
         $this->registerTag('salmon');
         return [
@@ -1164,7 +1136,7 @@ class V2 extends Base
                 'description' => implode("\n\n", [
                     Html::encode(Yii::t(
                         'app-apidoc2',
-                        'Returns the Salmon Run results.'
+                        'Returns the Salmon Run results.',
                     )),
                 ]),
                 'tags' => [
@@ -1195,7 +1167,6 @@ class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -1203,7 +1174,6 @@ class V2 extends Base
      */
     protected function getPathInfoUserSalmon(): array
     {
-        // {{{
         $data = ArrayHelper::merge(static::getPathInfoSalmon(), [
             'get' => [
                 'operationId' => 'getUserSalmon',
@@ -1211,11 +1181,11 @@ class V2 extends Base
                 'description' => implode("\n\n", [
                     Html::encode(Yii::t(
                         'app-apidoc2',
-                        'Returns Salmon Run results.'
+                        'Returns Salmon Run results.',
                     )),
                     Html::encode(Yii::t(
                         'app-apidoc2',
-                        'You can only get data for user who is authenticated by API token.'
+                        'You can only get data for user who is authenticated by API token.',
                     )),
                 ]),
                 'security' => [
@@ -1231,15 +1201,14 @@ class V2 extends Base
         ]);
 
         // remove "screen_name" parameter
-        $data['get']['parameters'] = array_values(array_filter(
-            $data['get']['parameters'],
-            function (array $param): bool {
-                return $param['name'] !== 'screen_name';
-            }
+        $get = TypeHelper::array($data['get']);
+        $get['parameters'] = array_values(array_filter(
+            TypeHelper::array($get['parameters']),
+            static fn (mixed $param): bool => !is_array($param) || ($param['name'] ?? null) !== 'screen_name',
         ));
 
-        return $data;
-        // }}}
+        // The post operation is unset above, so the get operation is the only one
+        return ['get' => $get];
     }
 
     /**
@@ -1258,7 +1227,6 @@ class V2 extends Base
      */
     private function getPathInfoSalmonStatsGet(): array
     {
-        // {{{
         $this->registerSchema(SalmonStats2::class);
         $this->registerSecurityScheme(ApiToken::class);
         $this->registerTag('salmon');
@@ -1269,11 +1237,11 @@ class V2 extends Base
                 'description' => implode("\n\n", [
                     Html::encode(Yii::t(
                         'app-apidoc2',
-                        'Returns Salmon Run stats.'
+                        'Returns Salmon Run stats.',
                     )),
                     Html::encode(Yii::t(
                         'app-apidoc2',
-                        'You can only get data for user who is authenticated by API token.'
+                        'You can only get data for user who is authenticated by API token.',
                     )),
                 ]),
                 'tags' => [
@@ -1296,18 +1264,18 @@ class V2 extends Base
                             Html::encode(Yii::t('app-apidoc2', 'Permanent ID')),
                             Yii::t(
                                 'app-apidoc2',
-                                'If you omitted the <code>id</code>, you will get a latest data.'
+                                'If you omitted the <code>id</code>, you will get a latest data.',
                             ),
                             Yii::t(
                                 'app-apidoc2',
                                 'The value of <code>id</code> is obtained in the Location header ' .
-                                'of the POST API.'
+                                'of the POST API.',
                             ),
                             Yii::t(
                                 'app-apidoc2',
                                 'If you specified other player\'s <code>id</code> value, you ' .
-                                'will get the 404 error.'
-                            )
+                                'will get the 404 error.',
+                            ),
                         ]),
                     ],
                 ],
@@ -1333,7 +1301,6 @@ class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -1341,7 +1308,6 @@ class V2 extends Base
      */
     private function getPathInfoSalmonStatsPost(): array
     {
-        // {{{
         $this->registerSecurityScheme(ApiToken::class);
         $this->registerTag('salmon');
         $this->registerSchema(PostSalmonStatsForm::class);
@@ -1380,11 +1346,11 @@ class V2 extends Base
                                 ],
                                 'description' => Yii::t(
                                     'app-apidoc2',
-                                    'URL for API call that created'
+                                    'URL for API call that created',
                                 ),
                                 'example' => Url::to(
                                     ['api-v2-salmon/view-stats', 'id' => 42],
-                                    true
+                                    true,
                                 ),
                             ],
                         ],
@@ -1400,7 +1366,7 @@ class V2 extends Base
                                 'description' => Yii::t('app-apidoc2', 'URL for API call'),
                                 'example' => Url::to(
                                     ['api-v2-salmon/view-stats', 'id' => 42],
-                                    true
+                                    true,
                                 ),
                             ],
                         ],
@@ -1414,7 +1380,6 @@ class V2 extends Base
                 ],
             ],
         ];
-        // }}}
     }
 
     /**
@@ -1422,7 +1387,6 @@ class V2 extends Base
      */
     protected function getPathInfoMap(): array
     {
-        // {{{
         $this->registerTag('general');
         $this->registerTag('obsoleted');
         return [
@@ -1456,6 +1420,18 @@ class V2 extends Base
                 ],
             ],
         ];
-        // }}}
+    }
+
+    /**
+     * @return list<Language>
+     */
+    private function standardLanguages(): array
+    {
+        return $this->standardLanguages ??= array_values(
+            Language::find()
+                ->standard()
+                ->orderBy(['lang' => SORT_ASC])
+                ->all(),
+        );
     }
 }

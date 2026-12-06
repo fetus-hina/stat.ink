@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -20,15 +23,15 @@ use function version_compare;
 /**
  * This is the model class for table "weapon_attack".
  *
- * @property integer $id
- * @property integer $main_weapon_id
- * @property integer $version_id
+ * @property int $id
+ * @property int $main_weapon_id
+ * @property int $version_id
  * @property numeric-string $damage
  *
  * @property SplatoonVersion $version
  * @property Weapon $mainWeapon
  */
-class WeaponAttack extends ActiveRecord
+final class WeaponAttack extends ActiveRecord
 {
     public static function findByWeaponAndVersion(Weapon $weapon, SplatoonVersion $version): ?static
     {
@@ -39,19 +42,17 @@ class WeaponAttack extends ActiveRecord
             ->all();
 
         // 指定バージョンより先のバージョンは捨てる
-        $list = array_filter($list, fn ($target) => version_compare($target->version->tag, $version->tag, '<='));
+        $list = array_filter($list, static fn ($target): bool => version_compare($target->version->tag, $version->tag, '<='));
 
         // 新しい順に並び替える
-        usort($list, fn ($a, $b) => version_compare($b->version->tag, $a->version->tag));
+        usort($list, static fn ($a, $b): int => version_compare($b->version->tag, $a->version->tag));
 
         // 最初の要素が目的の代物
         return $list ? array_shift($list) : null;
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'weapon_attack';
     }
@@ -59,7 +60,8 @@ class WeaponAttack extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['main_weapon_id', 'damage'], 'required'],
@@ -83,7 +85,8 @@ class WeaponAttack extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -93,18 +96,12 @@ class WeaponAttack extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getVersion()
+    public function getVersion(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersion::class, ['id' => 'version_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMainWeapon()
+    public function getMainWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'main_weapon_id']);
     }
@@ -116,20 +113,14 @@ class WeaponAttack extends ActiveRecord
 
     public function getDamageCap(): ?float
     {
-        switch ($this->getHitToKill()) {
-            case 1:
-                return 999.9;
-            case 2:
-                return 99.9;
-            case 3:
-                return 49.9;
-            case 4:
-                return 33.3;
-            case 5:
-                return 24.9;
-        }
-
-        return null;
+        return match ($this->getHitToKill()) {
+            1.0 => 999.9,
+            2.0 => 99.9,
+            3.0 => 49.9,
+            4.0 => 33.3,
+            5.0 => 24.9,
+            default => null,
+        };
     }
 
     public function getVirtualDamage(float|int $ratio): float|int

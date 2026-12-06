@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\VersionMigration;
 use app\models\SplatoonVersion3;
 use yii\web\View;
@@ -12,7 +14,7 @@ use yii\web\View;
 /**
  * @var View $this
  * @var string $className the new migration class name without namespace
- * @var string $namespace the new migration class namespace
+ * @var string|null $namespace the new migration class namespace
  */
 
 $latestVersion = SplatoonVersion3::find()

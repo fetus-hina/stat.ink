@@ -5,15 +5,19 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\commands;
 
 use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
 use Exception;
+use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Map2;
 use app\models\Rule2;
 use app\models\SalmonMap2;
@@ -33,8 +37,8 @@ use yii\httpclient\Exception as HttpClientException;
 
 use function array_filter;
 use function array_map;
+use function array_values;
 use function count;
-use function is_object;
 use function preg_match;
 use function sprintf;
 use function strtotime;
@@ -42,9 +46,20 @@ use function usort;
 
 use const SORT_ASC;
 
-class Splatoon2InkController extends Controller
+final class Splatoon2InkController extends Controller
 {
+    #[Override]
     public $defaultAction = 'update';
+
+    /**
+     * @var array<string, int>|null splatoon2.ink's rule key => rule ID
+     */
+    private ?array $ruleIds = null;
+
+    /**
+     * @var array<int|string, int>|null SplatNet's stage ID => map ID
+     */
+    private ?array $mapIds = null;
 
     public function actionUpdate(): int
     {
@@ -60,13 +75,13 @@ class Splatoon2InkController extends Controller
 
         $transaction = Yii::$app->db->beginTransaction();
         try {
-            foreach ($json as $modeKey => $json_) {
+            foreach ((array)TypeHelper::instanceOf($json, stdClass::class) as $modeKey => $json_) {
                 if (!$mode = ScheduleMode2::findOne(['key' => $modeKey])) {
                     $this->stderr("Unknown mode \"$modeKey\", skip...\n");
                     continue;
                 }
                 $this->stderr('Process ' . $mode->name . "...\n");
-                $this->importSchedules($mode, $json_);
+                $this->importSchedules($mode, TypeHelper::arrayOf($json_, stdClass::class));
             }
             $transaction->commit();
             return 0;
@@ -78,14 +93,12 @@ class Splatoon2InkController extends Controller
         }
     }
 
-    // スケジュール 実装 {{{
-
     /**
      * @param stdClass[] $list
      */
     private function importSchedules(ScheduleMode2 $mode, array $list): void
     {
-        usort($list, fn (stdClass $a, stdClass $b): int => $a->start_time <=> $b->start_time);
+        usort($list, static fn (stdClass $a, stdClass $b): int => $a->start_time <=> $b->start_time);
         foreach ($list as $schedule) {
             $this->importSchedule($mode, $schedule);
         }
@@ -93,14 +106,9 @@ class Splatoon2InkController extends Controller
 
     private function importSchedule(ScheduleMode2 $mode, stdClass $info): void
     {
-        static $rules;
-        if (!$rules) {
-            $tmpRules = ArrayHelper::map(
-                Rule2::find()->asArray()->all(),
-                'key',
-                'id',
-            );
-            $rules = [
+        if ($this->ruleIds === null) {
+            $tmpRules = ArrayHelper::map(Rule2::find()->all(), 'key', 'id');
+            $this->ruleIds = [
                 'turf_war' => $tmpRules['nawabari'],
                 'splat_zones' => $tmpRules['area'],
                 'tower_control' => $tmpRules['yagura'],
@@ -109,19 +117,16 @@ class Splatoon2InkController extends Controller
             ];
         }
 
-        static $maps; // [ 'battera' => 1 ]
-        if (!$maps) {
-            $maps = ArrayHelper::map(
-                Map2::find()
-                    ->andWhere(['not', ['splatnet' => null]])
-                    ->asArray()
-                    ->all(),
-                'splatnet',
-                'id',
-            );
-        }
+        $rules = $this->ruleIds;
+        $maps = $this->mapIds ??= ArrayHelper::map(
+            Map2::find()
+                ->andWhere(['not', ['splatnet' => null]])
+                ->all(),
+            'splatnet',
+            'id',
+        );
 
-        $period = BattleHelper::calcPeriod2($info->start_time);
+        $period = BattleHelper::calcPeriod2(TypeHelper::int($info->start_time));
         if (!$schedule = Schedule2::findOne(['period' => $period, 'mode_id' => $mode->id])) {
             $schedule = Yii::createObject([
                 'class' => Schedule2::class,
@@ -129,7 +134,8 @@ class Splatoon2InkController extends Controller
                 'mode_id' => $mode->id,
             ]);
         }
-        $schedule->rule_id = $rules[$info->rule->key];
+        $ruleKey = TypeHelper::string(TypeHelper::instanceOf($info->rule, stdClass::class)->key);
+        $schedule->rule_id = $rules[$ruleKey] ?? throw new Exception("Unknown rule: {$ruleKey}");
         if ($schedule->isNewRecord || $schedule->dirtyAttributes) {
             if (!$schedule->save()) {
                 $this->stderr('Schedule insert/update error at line ' . __LINE__ . "\n");
@@ -139,21 +145,30 @@ class Splatoon2InkController extends Controller
         }
 
         $exists = $schedule->getScheduleMaps()->count();
-        $stages = array_filter([
-            $info->stage_a ?? null,
-            $info->stage_b ?? null,
-            $info->stage_c ?? null,
-        ]);
+        $stages = TypeHelper::arrayOf(
+            array_filter([
+                $info->stage_a ?? null,
+                $info->stage_b ?? null,
+                $info->stage_c ?? null,
+            ]),
+            stdClass::class,
+        );
 
-        if ($exists == count($stages)) {
+        // The map IDs of the stages; null for an unknown stage
+        $mapIds = array_map(
+            static fn (stdClass $stage): ?int => $maps[TypeHelper::int($stage->id)] ?? null,
+            $stages,
+        );
+
+        if ((int)$exists === count($stages)) {
             $matches = $schedule->getScheduleMaps()
                 ->andWhere(['in', 'map_id', array_map(
-                    fn (stdClass $stage): int => $maps[$stage->id] ?? -1,
-                    $stages,
+                    static fn (?int $mapId): int => $mapId ?? -1,
+                    $mapIds,
                 ),
                 ])
                 ->count();
-            if ($exists == $matches) {
+            if ((int)$exists === (int)$matches) {
                 $this->stderr('Nothing changed. ' . Json::encode($schedule) . "\n");
                 return;
             }
@@ -161,15 +176,15 @@ class Splatoon2InkController extends Controller
 
         $this->stderr('Something changed (or new schedule) ' . Json::encode($schedule) . "\n");
         ScheduleMap2::deleteAll(['schedule_id' => $schedule->id]);
-        foreach ($stages as $st) {
-            if (!isset($maps[$st->id])) {
+        foreach ($mapIds as $mapId) {
+            if ($mapId === null) {
                 continue;
             }
 
             $stage = Yii::createObject([
                 'class' => ScheduleMap2::class,
                 'schedule_id' => $schedule->id,
-                'map_id' => $maps[$st->id],
+                'map_id' => $mapId,
             ]);
 
             if (!$stage->save()) {
@@ -181,15 +196,14 @@ class Splatoon2InkController extends Controller
         $this->stderr("  => updated\n");
     }
 
-    // }}}
-
     public function actionUpdateCoopSchedule(): int
     {
         $json = $this->queryJson('https://splatoon2.ink/data/coop-schedules.json');
 
         $transaction = Yii::$app->db->beginTransaction();
         try {
-            if ($this->importCoopSchedules($json->details)) {
+            $details = TypeHelper::instanceOf($json, stdClass::class)->details ?? null;
+            if ($this->importCoopSchedules(TypeHelper::arrayOf($details, stdClass::class))) {
                 $transaction->commit();
                 return 0;
             }
@@ -201,14 +215,12 @@ class Splatoon2InkController extends Controller
         return 1;
     }
 
-    // スケジュール 実装 {{{
-
     /**
      * @param stdClass[] $list
      */
     private function importCoopSchedules(array $list): bool
     {
-        usort($list, fn (stdClass $a, stdClass $b): int => $a->start_time <=> $b->start_time);
+        usort($list, static fn (stdClass $a, stdClass $b): int => $a->start_time <=> $b->start_time);
         $ret = true;
         foreach ($list as $schedule) {
             $ret = $this->importCoopSchedule($schedule) && $ret;
@@ -218,8 +230,8 @@ class Splatoon2InkController extends Controller
 
     private function importCoopSchedule(stdClass $json): bool
     {
-        $startTime = $this->dateTimeFromTimestamp($json->start_time);
-        $endTime = $this->dateTimeFromTimestamp($json->end_time);
+        $startTime = $this->dateTimeFromTimestamp(TypeHelper::int($json->start_time));
+        $endTime = $this->dateTimeFromTimestamp(TypeHelper::int($json->end_time));
 
         echo 'Schedule: ' . $startTime->format(DateTime::ATOM) . ' - ' . $endTime->format(DateTime::ATOM) . "\n";
 
@@ -234,8 +246,8 @@ class Splatoon2InkController extends Controller
         if ($schedules) {
             foreach ($schedules as $_) {
                 if (
-                    @strtotime($_['start_at']) === $startTime->getTimestamp() &&
-                    @strtotime($_['end_at']) === $endTime->getTimestamp()
+                    strtotime($_->start_at) === $startTime->getTimestamp() &&
+                    strtotime($_->end_at) === $endTime->getTimestamp()
                 ) {
                     $schedule = $_;
                     echo 'Found same term schedule data, id = ' . $_->id . "\n";
@@ -258,13 +270,15 @@ class Splatoon2InkController extends Controller
             ]);
         }
 
-        $map = SalmonMap2::findOne(['name' => $json->stage->name ?? '?']);
+        $stage = $json->stage ?? null;
+        $stageName = $stage instanceof stdClass ? TypeHelper::stringOrNull($stage->name ?? null) : null;
+        $map = SalmonMap2::findOne(['name' => $stageName ?? '?']);
         if (!$map) {
-            echo 'Unknown stage: ' . ($json->stage->name ?? '??') . "\n";
+            echo 'Unknown stage: ' . ($stageName ?? '??') . "\n";
             return false;
         }
 
-        if ($schedule->map_id != $map->id) {
+        if ($schedule->map_id !== $map->id) {
             $schedule->map_id = $map->id;
             if (!$schedule->save()) {
                 echo "Could not create/update schedule\n";
@@ -273,23 +287,23 @@ class Splatoon2InkController extends Controller
             echo "Schedule created.\n";
         }
 
-        $jsonWeapons = array_filter(
+        $jsonWeapons = array_values(array_filter(
             array_map(
-                function ($weapon): ?int {
-                    $id = is_object($weapon) && $weapon instanceof stdClass
-                        ? ($weapon->id ?? null)
+                static function (mixed $weapon): ?int {
+                    $id = $weapon instanceof stdClass
+                        ? TypeHelper::stringOrNull($weapon->id ?? null)
                         : null;
                     return $id !== null && preg_match('/^\d+$/', $id)
                         ? (int)$id
                         : null;
                 },
-                $json->weapons,
+                TypeHelper::array($json->weapons),
             ),
-            fn (?int $id): bool => $id !== null,
-        );
+            static fn (?int $id): bool => $id !== null,
+        ));
 
         $currentWeapons = array_map(
-            fn (SalmonWeapon2 $weapon): ?int => $weapon->weapon?->splatnet,
+            static fn (SalmonWeapon2 $weapon): ?int => $weapon->weapon?->splatnet,
             SalmonWeapon2::find()
                 ->with('weapon')
                 ->andWhere(['schedule_id' => $schedule->id])
@@ -328,8 +342,6 @@ class Splatoon2InkController extends Controller
 
         return true;
     }
-
-    // }}}
 
     /**
      * @param array<string, mixed> $data

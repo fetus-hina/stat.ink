@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\user;
 
 use Exception;
@@ -20,8 +22,10 @@ use yii\web\UploadedFile;
 use yii\web\ViewAction as BaseAction;
 
 use function file_get_contents;
+use function is_file;
+use function is_readable;
 
-class EditIconAction extends BaseAction
+final class EditIconAction extends BaseAction
 {
     #[Override]
     public function run(): string|Response
@@ -33,7 +37,7 @@ class EditIconAction extends BaseAction
         if ($request->isPost) {
             $message = null;
             try {
-                switch ((string)$request->post('action')) {
+                switch (TypeHelper::stringOrNull($request->post('action')) ?? '') {
                     case 'delete':
                         if ($current = $user->userIcon) {
                             $transaction = Yii::$app->db->beginTransaction();
@@ -64,7 +68,10 @@ class EditIconAction extends BaseAction
                                 }
                             }
                             $image = TypeHelper::instanceOf($model->image, UploadedFile::class);
-                            if (!$binary = @file_get_contents($image->tempName)) {
+                            if (!is_file($image->tempName) || !is_readable($image->tempName)) {
+                                throw new Exception();
+                            }
+                            if (!$binary = file_get_contents($image->tempName)) {
                                 throw new Exception();
                             }
                             $icon = UserIcon::createNew($user->id, $binary);

@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\query;
 
 use DateTimeZone;
@@ -26,10 +28,7 @@ final class TurfwarWinBonusQuery extends ActiveQuery
         return $this->at(new Now());
     }
 
-    /**
-     * @param Expression|int|string $time
-     */
-    public function at($time): self
+    public function at(Expression|int|string $time): self
     {
         return $this
             ->orderBy('[[start_at]] DESC')

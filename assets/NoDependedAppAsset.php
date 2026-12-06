@@ -9,12 +9,17 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
-class NoDependedAppAsset extends AssetBundle
+final class NoDependedAppAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [];
+    #[Override]
     public $css = [];
+    #[Override]
     public $depends = [];
 }

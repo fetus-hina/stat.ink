@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -18,7 +21,7 @@ use const SORT_ASC;
 /**
  * This is the model class for table "game_mode".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *
@@ -29,10 +32,8 @@ final class GameMode extends ActiveRecord
     use SafeFindOneTrait;
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'game_mode';
     }
@@ -40,7 +41,8 @@ final class GameMode extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -54,7 +56,8 @@ final class GameMode extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -63,10 +66,7 @@ final class GameMode extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRules()
+    public function getRules(): ActiveQuery
     {
         return $this->hasMany(Rule::class, ['mode_id' => 'id']);
     }

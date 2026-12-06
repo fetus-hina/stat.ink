@@ -5,29 +5,37 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
+use app\components\helpers\db\IntegerRange;
 use yii\base\Model;
 use yii\web\ServerErrorHttpException;
 
-class Battle2DeleteForm extends Model
+final class Battle2DeleteForm extends Model
 {
     /**
      * @var int|string|null
      */
-    public $battle;
+    public mixed $battle = null;
     /**
      * @var string|null
      */
-    public $agree;
+    public mixed $agree = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         $agreeErrorMessage = Yii::t('app', 'You must agree to the above to delete this battle.');
         return [
             [['battle'], 'required'],
             [['agree'], 'required', 'message' => $agreeErrorMessage],
+            [['battle'], 'integer'],
+            // The upper bound is another rule, skipped after an error of the rule above
+            [['battle'], 'integer', 'max' => IntegerRange::BIGINT_MAX],
             [['battle'], 'exist',
                 'targetClass' => Battle2::class,
                 'targetAttribute' => 'id',
@@ -38,7 +46,8 @@ class Battle2DeleteForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'agree' => Yii::t('app', 'Agreement'),
@@ -53,7 +62,7 @@ class Battle2DeleteForm extends Model
         if (!$model = Battle2::findOne(['id' => $this->battle])) {
             return false;
         }
-        if ($model->user_id != Yii::$app->user->id) {
+        if ($model->user_id !== Yii::$app->user->id) {
             throw new ServerErrorHttpException('User mismatch and logic error');
         }
         return !!$model->delete();

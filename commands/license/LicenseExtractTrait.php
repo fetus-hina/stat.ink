@@ -12,6 +12,7 @@ namespace app\commands\license;
 use DirectoryIterator;
 use RuntimeException;
 use Yii;
+use app\components\helpers\TypeHelper;
 use stdClass;
 use yii\helpers\ArrayHelper;
 use yii\helpers\FileHelper;
@@ -25,6 +26,7 @@ use function file_exists;
 use function file_get_contents;
 use function fwrite;
 use function implode;
+use function is_array;
 use function pathinfo;
 use function preg_last_error_msg;
 use function preg_match;
@@ -52,7 +54,7 @@ trait LicenseExtractTrait
     }
 
     /**
-     * @return array<string, array<string, mixed>>
+     * @return array<mixed> the "dependencies" of the composer output, keyed by the package name
      */
     private function getPackages(): array
     {
@@ -60,21 +62,25 @@ trait LicenseExtractTrait
             escapeshellarg(Yii::getAlias('@app/composer.phar')),
             escapeshellarg('json'),
         ]);
-        return ArrayHelper::getValue(
-            Json::decode($this->execCommand($cmdline) ?? ''),
-            'dependencies',
+        return TypeHelper::array(
+            ArrayHelper::getValue(
+                TypeHelper::array(Json::decode($this->execCommand($cmdline) ?? '')),
+                'dependencies',
+            ),
         );
     }
 
     /**
-     * @param array<string, array<string, mixed>> $packages
+     * @param array<mixed> $packages
      */
     private function extractPackages(array $packages): void
     {
         foreach ($packages as $name => $info) {
+            $name = (string)$name;
+            $version = trim(TypeHelper::stringOrNull(is_array($info) ? ($info['version'] ?? null) : null) ?? '');
             $this->extractPackage(
-                isset($info['version']) && trim((string)$info['version']) !== ''
-                    ? "{$name}@{$info['version']}"
+                $version !== ''
+                    ? "{$name}@{$version}"
                     : $name,
                 Yii::getAlias('@app/vendor') . '/' . $name,
             );
@@ -145,7 +151,7 @@ trait LicenseExtractTrait
             return null;
         }
 
-        usort($files, fn (stdClass $a, stdClass $b): int => $a->precedence <=> $b->precedence
+        usort($files, static fn (stdClass $a, stdClass $b): int => $a->precedence <=> $b->precedence
                 ?: strnatcasecmp($a->basename, $b->basename)
                 ?: strcasecmp($a->basename, $b->basename)
                 ?: strcmp($a->basename, $b->basename));

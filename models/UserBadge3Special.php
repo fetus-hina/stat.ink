@@ -16,22 +16,23 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "user_badge3_special".
  *
- * @property integer $user_id
- * @property integer $special_id
- * @property integer $count
+ * @property int $user_id
+ * @property int $special_id
+ * @property int $count
  *
  * @property Special3 $special
  * @property User $user
  */
-class UserBadge3Special extends ActiveRecord
+final class UserBadge3Special extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'user_badge3_special';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'special_id', 'count'], 'required'],
@@ -44,7 +45,7 @@ class UserBadge3Special extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

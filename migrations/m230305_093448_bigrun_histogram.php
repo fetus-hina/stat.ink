@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m230305_093448_bigrun_histogram extends Migration
@@ -16,10 +15,10 @@ final class m230305_093448_bigrun_histogram extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->createTable('{{%stat_bigrun_distrib3}}', [
             'schedule_id' => $this->pkRef('{{%salmon_schedule3}}')->notNull(),
@@ -69,7 +68,7 @@ final class m230305_093448_bigrun_histogram extends Migration
             'PRIMARY KEY ([[schedule_id]])',
         ]);
 
-        $percentile = fn (float $pos): string => sprintf(
+        $percentile = static fn (float $pos): string => sprintf(
             'PERCENTILE_DISC(%.2f) WITHIN GROUP (ORDER BY [[golden_eggs]] DESC)',
             $pos,
         );
@@ -80,7 +79,7 @@ final class m230305_093448_bigrun_histogram extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $columnName): string => $db->quoteColumnName($columnName),
+                        static fn (string $columnName): string => $db->quoteColumnName($columnName),
                         [
                             'schedule_id',
                             'users',
@@ -123,6 +122,7 @@ final class m230305_093448_bigrun_histogram extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -136,6 +136,7 @@ final class m230305_093448_bigrun_histogram extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

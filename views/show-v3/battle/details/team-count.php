@@ -8,17 +8,12 @@
 declare(strict_types=1);
 
 use app\models\Battle3;
-use app\models\User;
-use yii\base\Widget;
 use yii\bootstrap\Html;
-use yii\helpers\ArrayHelper;
-use yii\web\View;
-use yii\widgets\DetailView;
 
 return [
   'label' => Yii::t('app-battle', 'Final Count'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     if ($model->our_team_count !== null && $model->their_team_count !== null) {
       $ourCount = (int)$model->our_team_count;
       $theirCount = (int)$model->their_team_count;
@@ -38,7 +33,7 @@ return [
                     ? ['background-color' => "#{$model->our_team_color}"]
                     : [],
                 ),
-              ]
+              ],
             ),
             Html::tag(
               'div',
@@ -51,10 +46,10 @@ return [
                     ? ['background-color' => "#{$model->their_team_color}"]
                     : [],
                 ),
-              ]
-            )
+              ],
+            ),
           ]),
-          ['class' => 'progress', 'style' => 'width:100%;max-width:400px']
+          ['class' => 'progress', 'style' => 'width:100%;max-width:400px'],
         );
       }
     }

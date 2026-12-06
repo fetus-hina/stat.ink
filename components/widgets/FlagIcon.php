@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets;
 
 use Override;
+use Stringable;
 use Yii;
 use app\assets\FlagIconCssAsset;
 use yii\base\Widget;
@@ -20,7 +21,7 @@ use function array_filter;
 use function array_merge_recursive;
 use function trim;
 
-final class FlagIcon extends Widget
+final class FlagIcon extends Widget implements Stringable
 {
     public string $tag = 'span';
     public bool $isBackground = false; // deprecated
@@ -98,12 +99,14 @@ final class FlagIcon extends Widget
         return $this;
     }
 
-    public function __toString()
+    #[Override]
+    public function __toString(): string
     {
         return $this->renderIcon();
     }
 
-    public function run()
+    #[Override]
+    public function run(): void
     {
         echo $this->renderIcon();
     }
@@ -121,7 +124,7 @@ final class FlagIcon extends Widget
                             "fi-{$this->cc}",
                             $this->isSquare ? 'fis' : null,
                         ],
-                        fn (?string $v): bool => trim((string)$v) !== '',
+                        static fn (?string $v): bool => trim((string)$v) !== '',
                     ),
                     'id' => $this->id,
                 ],

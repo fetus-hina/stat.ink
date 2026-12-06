@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\LanguageDialogAsset;
 use app\assets\TimezoneDialogAsset;
@@ -25,7 +26,8 @@ use function vsprintf;
 
 final class IndexI18nButtons extends Widget
 {
-    public function run()
+    #[Override]
+    public function run(): string
     {
         return Html::tag(
             'div',
@@ -87,7 +89,7 @@ final class IndexI18nButtons extends Widget
             Icon::timezone(),
             $tz
                 ? array_map(
-                    fn (Country $country): string => (string)FlagIcon::fg($country->key),
+                    static fn (Country $country): string => (string)FlagIcon::fg($country->key),
                     $tz->countries,
                 )
                 : [],

@@ -14,6 +14,7 @@ final class m231126_163934_jaw extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%salmon_king3}}', [
@@ -42,6 +43,7 @@ final class m231126_163934_jaw extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%salmon_king3}}', 'jaw');
@@ -54,6 +56,7 @@ final class m231126_163934_jaw extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

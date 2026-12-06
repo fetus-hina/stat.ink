@@ -5,17 +5,22 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\filters\auth;
 
+use Override;
 use yii\filters\auth\AuthMethod;
+use yii\web\IdentityInterface;
 
 use function is_string;
 
-class RequestBodyAuth extends AuthMethod
+final class RequestBodyAuth extends AuthMethod
 {
     public string $tokenParam = 'access-token';
 
-    public function authenticate($user, $request, $response)
+    #[Override]
+    public function authenticate($user, $request, $response): ?IdentityInterface
     {
         $accessToken = $request->post($this->tokenParam);
         if (is_string($accessToken)) {

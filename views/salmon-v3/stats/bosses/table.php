@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\salmon\v3\stats\bosses\BossStats;
 use app\models\SalmonBoss3;
 use app\models\User;
 use yii\data\ArrayDataProvider;
@@ -18,7 +19,7 @@ use yii\web\View;
  * @var User $user
  * @var View $this
  * @var array<string, SalmonBoss3> $bosses
- * @var array<string, array{boss_key: string, appearances: int, defeated: int, defeated_by_me: int}> $stats
+ * @var array<string, BossStats> $stats
  */
 
 $dataProvider = Yii::createObject([

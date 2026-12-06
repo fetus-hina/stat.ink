@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m161226_112257_stat_weapon_map_trend extends Migration
+final class m161226_112257_stat_weapon_map_trend extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('stat_weapon_map_trend', [
@@ -21,6 +24,7 @@ class m161226_112257_stat_weapon_map_trend extends Migration
         $this->createIndex('ix_stat_weapon_map_trend_1', 'stat_weapon_map_trend', ['rule_id', 'map_id', 'battles']);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon_map_trend');

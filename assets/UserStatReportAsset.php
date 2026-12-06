@@ -5,16 +5,22 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
-class UserStatReportAsset extends AssetBundle
+final class UserStatReportAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'user-stat-report.css',
     ];
+    #[Override]
     public $depends = [
         AppAsset::class,
     ];

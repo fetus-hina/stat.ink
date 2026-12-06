@@ -9,26 +9,29 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "stat_eggstra_work_distrib3".
  *
- * @property integer $schedule_id
- * @property integer $golden_egg
- * @property integer $users
+ * @property int $schedule_id
+ * @property int $golden_egg
+ * @property int $users
  *
  * @property SalmonSchedule3 $schedule
  */
-class StatEggstraWorkDistrib3 extends ActiveRecord
+final class StatEggstraWorkDistrib3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_eggstra_work_distrib3';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['schedule_id', 'golden_egg', 'users'], 'required'],
@@ -39,7 +42,8 @@ class StatEggstraWorkDistrib3 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'schedule_id' => 'Schedule ID',

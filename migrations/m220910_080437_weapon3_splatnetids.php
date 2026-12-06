@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Expression;
 use yii\db\Query;
 
@@ -17,12 +16,10 @@ final class m220910_080437_weapon3_splatnetids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
-        if (!$db instanceof Connection) {
-            throw new LogicException();
-        }
 
         // Copy splatnet2's ID as weapon3's alias
         $sql = vsprintf('INSERT INTO %1$s ( %2$s, %3$s ) %4$s', [
@@ -53,6 +50,7 @@ final class m220910_080437_weapon3_splatnetids extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%weapon3_alias}}', ['and',

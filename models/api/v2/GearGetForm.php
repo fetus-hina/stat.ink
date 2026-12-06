@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v2;
 
+use Override;
 use Yii;
 use app\models\Ability2;
 use app\models\Brand2;
@@ -21,24 +24,25 @@ use function implode;
 
 use const SORT_ASC;
 
-class GearGetForm extends Model
+final class GearGetForm extends Model
 {
     use OapiUtil;
 
     /**
      * @var string|array<mixed>|null
      */
-    public $type;
+    public mixed $type = null;
     /**
      * @var string|array<mixed>|null
      */
-    public $brand;
+    public mixed $brand = null;
     /**
      * @var string|array<mixed>|null
      */
-    public $ability;
+    public mixed $ability = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['type', 'brand', 'ability'], 'string'],
@@ -60,7 +64,8 @@ class GearGetForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
         ];

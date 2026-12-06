@@ -11,6 +11,7 @@ namespace app\components\helpers\splatoon3ink\scheduleParser;
 
 use Throwable;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\Map3;
 use app\models\Map3Alias;
 use app\models\Rule3;
@@ -26,6 +27,9 @@ use function strtolower;
 
 use const STDERR;
 
+/**
+ * @phpstan-import-type EventSchedule from ScheduleParser
+ */
 trait Event
 {
     use Common;
@@ -33,12 +37,12 @@ trait Event
 
     /**
      * @param array<mixed> $nodes
-     * @return list<array<string, mixed>>
+     * @return list<EventSchedule>
      */
     protected static function event(array $nodes): array
     {
         return array_map(
-            fn (array $schedule): ?array => self::processEventSchedule($schedule),
+            static fn (mixed $schedule): ?array => self::processEventSchedule(TypeHelper::array($schedule)),
             $nodes,
         )
             |> array_filter(...)
@@ -46,8 +50,10 @@ trait Event
     }
 
     /**
+     * Returns null when the content of the schedule is invalid
+     *
      * @param array<mixed> $schedule
-     * @return array<string, mixed>|null
+     * @return EventSchedule|null
      */
     private static function processEventSchedule(array $schedule): ?array
     {
@@ -79,32 +85,32 @@ trait Event
                     ),
                 ),
                 'map_ids' => array_map(
-                    fn (array $stage): int => TypeHelper::int(
+                    static fn (mixed $stage): int => TypeHelper::int(
                         self::key2id(
                             (string)TypeHelper::int(
-                                ArrayHelper::getValue($stage, 'vsStageId'),
+                                ArrayHelper::getValue(TypeHelper::array($stage), 'vsStageId'),
                             ),
                             Map3::class,
                             Map3Alias::class,
                             'map_id',
                         ),
                     ),
-                    ArrayHelper::getValue($schedule, 'leagueMatchSetting.vsStages'),
+                    TypeHelper::array(ArrayHelper::getValue($schedule, 'leagueMatchSetting.vsStages')),
                 ),
                 'periods' => array_map(
-                    fn (array $period): array => [
+                    static fn (mixed $period): array => [
                         'start_at' => self::parseTimestamp(
                             TypeHelper::string(
-                                ArrayHelper::getValue($period, 'startTime'),
+                                ArrayHelper::getValue(TypeHelper::array($period), 'startTime'),
                             ),
                         ),
                         'end_at' => self::parseTimestamp(
                             TypeHelper::string(
-                                ArrayHelper::getVAlue($period, 'endTime'),
+                                ArrayHelper::getValue(TypeHelper::array($period), 'endTime'),
                             ),
                         ),
                     ],
-                    ArrayHelper::getValue($schedule, 'timePeriods'),
+                    TypeHelper::array(ArrayHelper::getValue($schedule, 'timePeriods')),
                 ),
             ];
         } catch (Throwable $e) {

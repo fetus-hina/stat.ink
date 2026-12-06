@@ -15,6 +15,7 @@ final class m240817_064141_pt_br extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('language', [
@@ -37,6 +38,7 @@ final class m240817_064141_pt_br extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('language', 'pt-BR', 'lang');
@@ -50,6 +52,7 @@ final class m240817_064141_pt_br extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

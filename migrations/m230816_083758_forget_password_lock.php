@@ -14,6 +14,7 @@ final class m230816_083758_forget_password_lock extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -28,6 +29,7 @@ final class m230816_083758_forget_password_lock extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{user}}', 'apikey_password_reset');
@@ -38,6 +40,7 @@ final class m230816_083758_forget_password_lock extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

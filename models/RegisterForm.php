@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use Override;
@@ -12,34 +14,35 @@ use Yii;
 use app\components\helpers\Password;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
+use app\enums\BlackoutMode;
 use yii\base\Model;
 
-class RegisterForm extends Model
+final class RegisterForm extends Model
 {
     /**
      * Registration without password; the user signs in with the passkey created at the same time
      */
-    public const SCENARIO_PASSKEY = 'passkey';
+    public const string SCENARIO_PASSKEY = 'passkey';
 
     /**
      * @var string|null
      */
-    public $screen_name;
+    public mixed $screen_name = null;
     /**
      * @var string|null
      */
-    public $password;
+    public mixed $password = null;
     /**
      * @var string|null
      */
-    public $password_repeat;
+    public mixed $password_repeat = null;
     /**
      * @var string|null
      */
-    public $name;
+    public mixed $name = null;
 
     #[Override]
-    public function scenarios()
+    public function scenarios(): array
     {
         return [
             self::SCENARIO_DEFAULT => ['screen_name', 'password', 'password_repeat', 'name'],
@@ -47,7 +50,8 @@ class RegisterForm extends Model
         ];
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['screen_name', 'password', 'password_repeat'], 'required'],
@@ -76,7 +80,8 @@ class RegisterForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'screen_name' => Yii::t('app-user', 'Screen Name (Login Name)'),
@@ -91,13 +96,13 @@ class RegisterForm extends Model
         $screenName = TypeHelper::string($this->screen_name);
 
         $u = new User();
-        $u->name = $this->name == '' ? $screenName : TypeHelper::string($this->name);
+        $u->name = TypeHelper::isBlank($this->name) ? $screenName : TypeHelper::string($this->name);
         $u->screen_name = $screenName;
         $u->password = $this->scenario === self::SCENARIO_PASSKEY
             ? null
             : Password::hash(TypeHelper::string($this->password));
         $u->api_key = User::generateNewApiKey();
-        $u->blackout = User::BLACKOUT_NOT_BLACKOUT;
+        $u->blackout = BlackoutMode::No->value;
         $u->default_language_id = $this->getCurrentLanguageId();
         $u->region_id = $this->getCurrentRegionId();
         $u->link_mode_id = $this->getDefaultLinkModeId();

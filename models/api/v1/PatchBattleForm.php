@@ -5,40 +5,46 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v1;
 
+use Override;
 use RuntimeException;
+use app\components\helpers\TypeHelper;
+use app\components\validators\NotArrayValidator;
 use app\models\Battle;
 use app\models\User;
 use yii\base\Model;
+use yii\db\ActiveQuery;
 use yii\web\ServerErrorHttpException;
 
+use function array_keys;
 use function preg_last_error_msg;
 use function preg_replace;
 use function trim;
 
-class PatchBattleForm extends Model
+use const PHP_INT_MAX;
+
+final class PatchBattleForm extends Model
 {
-    public const DELETE_MARK = '<<DELETE>>';
+    public const string DELETE_MARK = '<<DELETE>>';
 
     // API
-    /** @var mixed */
-    public $apikey;
-    /** @var mixed */
-    public $test;
+    public mixed $apikey = null;
+    public mixed $test = null;
 
-    /** @var mixed */
-    public $id;
-    /** @var mixed */
-    public $link_url;
-    /** @var mixed */
-    public $note;
-    /** @var mixed */
-    public $private_note;
+    public mixed $id = null;
+    public mixed $link_url = null;
+    public mixed $note = null;
+    public mixed $private_note = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
+            // Every attribute takes a scalar
+            [array_keys($this->attributes), NotArrayValidator::class],
             [['apikey', 'id', 'link_url', 'note', 'private_note'], 'trim'],
 
             [['apikey', 'id'], 'required'],
@@ -47,10 +53,12 @@ class PatchBattleForm extends Model
                 'targetAttribute' => 'api_key',
             ],
             [['test'], 'in', 'range' => ['validate', 'dry_run']],
+            [['id'], 'integer', 'min' => 1, 'max' => PHP_INT_MAX],
             [['id'], 'exist',
                 'targetClass' => Battle::class,
-                'targetAttribute' => '{{battle}}.[[id]]',
-                'filter' => function ($query) {
+                // ExistValidator prefixes the column with the table name itself
+                'targetAttribute' => 'id',
+                'filter' => function (ActiveQuery $query): void {
                     $query->innerJoinWith('user');
                     $query->andWhere(['{{user}}.[[api_key]]' => $this->apikey]);
                 },
@@ -58,14 +66,14 @@ class PatchBattleForm extends Model
             ],
 
             [['link_url'], 'url',
-                'when' => fn ($model, $attr) => $model->$attr !== static::DELETE_MARK,
+                'when' => static fn ($model, $attr): bool => $model->$attr !== static::DELETE_MARK,
             ],
             [['link_url'], 'safe',
-                'when' => fn ($model, $attr) => $model->$attr === static::DELETE_MARK,
+                'when' => static fn ($model, $attr): bool => $model->$attr === static::DELETE_MARK,
             ],
             [['note', 'private_note'], 'string'],
-            [['note', 'private_note'], 'filter', 'filter' => function ($value) {
-                $value = (string)$value;
+            [['note', 'private_note'], 'filter', 'filter' => static function (mixed $value): ?string {
+                $value = TypeHelper::stringOrEmpty($value);
                 $value = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", $value)
                     ?? throw new RuntimeException(preg_last_error_msg());
                 $value = preg_replace('/(?:\x0d\x0a|\x0d|\x0a){3,}/', "\n\n", $value)
@@ -80,7 +88,8 @@ class PatchBattleForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
         ];
@@ -101,18 +110,18 @@ class PatchBattleForm extends Model
             throw new ServerErrorHttpException();
         }
 
-        if ($this->link_url != '') {
+        if (!TypeHelper::isBlank($this->link_url)) {
             $battle->link_url = $this->link_url === static::DELETE_MARK
                 ? null
-                : $this->link_url;
+                : TypeHelper::stringOrNull($this->link_url);
         }
 
         $keys = ['note', 'private_note'];
         foreach ($keys as $key) {
-            if ($this->$key != '') {
+            if (!TypeHelper::isBlank($this->$key)) {
                 $battle->$key = $this->$key === static::DELETE_MARK
                     ? null
-                    : $this->$key;
+                    : TypeHelper::stringOrNull($this->$key);
             }
         }
 

@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170801_111420_fix_maneuver_collabo extends Migration
+final class m170801_111420_fix_maneuver_collabo extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach (['weapon2', 'death_reason2'] as $table) {
@@ -20,6 +23,7 @@ class m170801_111420_fix_maneuver_collabo extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach (['weapon2', 'death_reason2'] as $table) {

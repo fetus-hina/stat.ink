@@ -9,15 +9,19 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class LinkExternalAsset extends AssetBundle
+final class LinkExternalAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'link-external.js',
     ];
+    #[Override]
     public $depends = [
         JqueryAsset::class,
     ];

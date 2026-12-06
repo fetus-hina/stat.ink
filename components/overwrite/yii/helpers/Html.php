@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace yii\helpers;
 
 use Override;
@@ -57,10 +59,9 @@ class Html extends BaseHtml
     /**
      * @param array<mixed>|string $url
      * @param array<string, mixed> $options
-     * @return string
      */
     #[Override]
-    public static function cssFile($url, $options = [])
+    public static function cssFile($url, $options = []): string
     {
         if (static::$enableServerPush && !isset($options['condition'])) {
             $resp = Yii::$app->response;
@@ -89,10 +90,9 @@ class Html extends BaseHtml
     /**
      * @param string $url
      * @param array<string, mixed> $options
-     * @return string
      */
     #[Override]
-    public static function jsFile($url, $options = [])
+    public static function jsFile($url, $options = []): string
     {
         if (static::$enableServerPush && !isset($options['condition'])) {
             $resp = Yii::$app->response;
@@ -120,13 +120,12 @@ class Html extends BaseHtml
 
     /**
      * @param array<string, string> $style
-     * @return string|null
      */
     #[Override]
-    public static function cssStyleFromArray(array $style)
+    public static function cssStyleFromArray(array $style): ?string
     {
         $result = implode(';', array_filter(array_map(
-            function (string $name, string $value): ?string {
+            static function (string $name, string $value): ?string {
                 $name = trim($name);
                 $value = trim($value);
                 if ($name === '' || $value === '') {
@@ -146,7 +145,7 @@ class Html extends BaseHtml
     public static function renderCss(array $styles): string
     {
         return implode('', array_map(
-            fn (string $selector, array $style): string => sprintf('%s{%s}', $selector, static::cssStyleFromArray($style)),
+            static fn (string $selector, array $style): string => sprintf('%s{%s}', $selector, static::cssStyleFromArray($style)),
             array_keys($styles),
             array_values($styles),
         ));

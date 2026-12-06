@@ -14,6 +14,7 @@ final class m221217_114013_tricolor extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%rule_group3}}', [
@@ -36,6 +37,7 @@ final class m221217_114013_tricolor extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%rule3}}', ['key' => 'tricolor']);

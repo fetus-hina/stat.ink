@@ -10,9 +10,11 @@ declare(strict_types=1);
 namespace app\models;
 
 use DateTime;
+use Override;
 use Yii;
 use app\components\behaviors\TimestampBehavior;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\helpers\Html;
@@ -28,28 +30,30 @@ use const FILTER_VALIDATE_INT;
 /**
  * This is the model class for table "salmon_stats2".
  *
- * @property integer $id
- * @property integer $user_id
- * @property integer|null $work_count
- * @property integer|null $total_golden_eggs
- * @property integer|null $total_eggs
- * @property integer|null $total_rescued
- * @property integer|null $total_point
+ * @property int $id
+ * @property int $user_id
+ * @property int|null $work_count
+ * @property int|null $total_golden_eggs
+ * @property int|null $total_eggs
+ * @property int|null $total_rescued
+ * @property int|null $total_point
  * @property string $as_of
  * @property string $created_at
  *
  * @property User $user
  */
-class SalmonStats2 extends ActiveRecord
+final class SalmonStats2 extends ActiveRecord
 {
     use openapi\Util;
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_stats2';
     }
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             [
@@ -61,17 +65,15 @@ class SalmonStats2 extends ActiveRecord
         ];
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['user_id', 'as_of'], 'required'],
             [['as_of'], 'filter',
-                'filter' => function ($value) {
-                    if (filter_var($value, FILTER_VALIDATE_INT) !== false) {
-                        return gmdate(DateTime::ATOM, (int)$value);
-                    }
-
-                    return $value;
+                'filter' => static function (mixed $value): mixed {
+                    $unixTime = filter_var($value, FILTER_VALIDATE_INT);
+                    return $unixTime !== false ? gmdate(DateTime::ATOM, $unixTime) : $value;
                 },
             ],
             [['user_id'], 'integer'],
@@ -85,7 +87,8 @@ class SalmonStats2 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -110,19 +113,19 @@ class SalmonStats2 extends ActiveRecord
      */
     public function toJsonArray(): array
     {
-        $int = function ($value): ?int {
+        $int = static function (mixed $value): ?int {
             if ($value === null || $value === '') {
                 return null;
             }
             $value = filter_var($value, FILTER_VALIDATE_INT);
-            return $value === false ? null : (int)$value;
+            return $value === false ? null : $value;
         };
 
-        $timestamp = function ($value): ?array {
+        $timestamp = static function (mixed $value): ?array {
             if ($value === null || $value === '') {
                 return null;
             }
-            $value = strtotime((string)$value);
+            $value = strtotime(TypeHelper::stringOrEmpty($value));
             if ($value === false) {
                 return null;
             }
@@ -145,7 +148,7 @@ class SalmonStats2 extends ActiveRecord
      */
     public static function openApiSchema(): array
     {
-        $nullableBigint = fn (
+        $nullableBigint = static fn (
             string $descriptionEn,
             ?int $minValue = null,
             ?int $maxValue = null,
@@ -158,10 +161,10 @@ class SalmonStats2 extends ActiveRecord
                 'nullable' => true,
                 'description' => Html::encode(Yii::t('app-apidoc2', $descriptionEn)),
             ],
-            fn ($value): bool => $value !== null,
+            static fn ($value): bool => $value !== null,
         );
 
-        $timestamp = fn (string $descriptionEn, bool $nullable): array => array_merge(openapi\DateTime::openApiSchema(), [
+        $timestamp = static fn (string $descriptionEn, bool $nullable): array => array_merge(openapi\DateTime::openApiSchema(), [
             'nullable' => $nullable,
             'description' => Html::encode(Yii::t('app-apidoc2', $descriptionEn)),
         ]);
@@ -196,7 +199,7 @@ class SalmonStats2 extends ActiveRecord
      */
     public static function openapiExample(): array
     {
-        $ts = fn (string $timestamp): array => $timestamp |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...);
+        $ts = static fn (string $timestamp): array => $timestamp |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...);
 
         return [
             'work_count' => 388,

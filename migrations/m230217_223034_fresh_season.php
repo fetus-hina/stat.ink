@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Expression;
 
 final class m230217_223034_fresh_season extends Migration
@@ -16,10 +15,10 @@ final class m230217_223034_fresh_season extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->insert('{{%season3}}', [
             'key' => 'season202303',
@@ -41,6 +40,7 @@ final class m230217_223034_fresh_season extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%season3}}', ['key' => 'season202303']);
@@ -51,6 +51,7 @@ final class m230217_223034_fresh_season extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -16,21 +16,22 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_eggstra_work_distrib_user_histogram3".
  *
- * @property integer $schedule_id
- * @property integer $class_value
- * @property integer $count
+ * @property int $schedule_id
+ * @property int $class_value
+ * @property int $count
  *
  * @property SalmonSchedule3 $schedule
  */
-class StatEggstraWorkDistribUserHistogram3 extends ActiveRecord
+final class StatEggstraWorkDistribUserHistogram3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_eggstra_work_distrib_user_histogram3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['schedule_id', 'class_value', 'count'], 'required'],
@@ -42,7 +43,7 @@ class StatEggstraWorkDistribUserHistogram3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'schedule_id' => 'Schedule ID',

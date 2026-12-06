@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\widgets\Icon;
-use app\models\User;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -43,7 +42,7 @@ $iconSize = $panelSize - $panelPadding * 2;
 ]) . "\n" ?>
   <div class="panel-body" style="position:relative">
     <?= Html::tag(
-      $count > 0 ? null : 'span', 
+      $count > 0 ? null : 'span',
       Icon::s3Weapon($key, "{$iconSize}px") ?? '',
       [
         'style' => [

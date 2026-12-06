@@ -50,7 +50,7 @@ trait WeaponTrait
             $sql = vsprintf('INSERT INTO %s ( %s ) %s', [
                 $db->quoteTableName(UserWeapon3::tableName()),
                 implode(', ', array_map(
-                    fn (string $column): string => $db->quoteColumnName($column),
+                    static fn (string $column): string => $db->quoteColumnName($column),
                     ['user_id', 'weapon_id', 'battles', 'last_used_at'],
                 )),
                 $query->createCommand($db)->rawSql,

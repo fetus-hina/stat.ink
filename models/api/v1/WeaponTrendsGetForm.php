@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v1;
 
+use Override;
 use app\models\Map;
 use app\models\Rule;
 use yii\base\Model;
@@ -15,14 +18,13 @@ use yii\base\Model;
  * @property-read int|null $mapId
  * @property-read int|null $ruleId
  */
-class WeaponTrendsGetForm extends Model
+final class WeaponTrendsGetForm extends Model
 {
-    /** @var mixed */
-    public $rule;
-    /** @var mixed */
-    public $map;
+    public mixed $rule = null;
+    public mixed $map = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['rule', 'map'], 'required'],
@@ -37,7 +39,8 @@ class WeaponTrendsGetForm extends Model
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'rule' => 'Mode(rule) Key',

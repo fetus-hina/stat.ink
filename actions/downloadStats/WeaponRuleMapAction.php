@@ -5,11 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\downloadStats;
 
 use Generator;
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\web\CsvResponseFormatter;
 use app\models\Charset;
 use yii\db\Query;
@@ -19,7 +22,7 @@ use function is_string;
 use function ord;
 use function sprintf;
 
-class WeaponRuleMapAction extends BaseAction
+final class WeaponRuleMapAction extends BaseAction
 {
     /**
      * @return array<string, mixed>
@@ -34,17 +37,29 @@ class WeaponRuleMapAction extends BaseAction
 
         $charset = Charset::findOne(['php_name' => $this->config?->charset ?: 'UTF-8']);
 
+        // tsv and bom passed the boolean validator, which compares them loosely with '1' and '0'
+        $isTsv = (int)($this->config->tsv ?? '0') === 1;
+
         $resp = Yii::$app->response;
-        $resp->setDownloadHeaders('weapon-rule-map.csv', 'text/cvs', false, null);
+        $resp->setDownloadHeaders(
+            $isTsv ? 'weapon-rule-map.tsv' : 'weapon-rule-map.csv',
+            sprintf(
+                '%s; charset=%s',
+                $isTsv ? 'text/tab-separated-values' : 'text/csv',
+                $charset->http_name ?? 'UTF-8',
+            ),
+            false,
+            null,
+        );
         $resp->format = 'csv';
         return [
-            'separator' => ($this->config->tsv ?? '0') == '1'
+            'separator' => $isTsv
                     ? CsvResponseFormatter::SEPARATOR_TSV
                     : CsvResponseFormatter::SEPARATOR_CSV,
             'inputCharset' => 'UTF-8',
             'outputCharset' => $charset->php_name ?? 'UTF-8',
             'substituteCharacter' => $charset->substitute ?? ord('?'),
-            'appendBOM' => ($this->config->bom ?? '0') == '1',
+            'appendBOM' => (int)($this->config->bom ?? '0') === 1,
             'rows' => $this->generateData(),
         ];
     }
@@ -85,37 +100,40 @@ class WeaponRuleMapAction extends BaseAction
             'map' => $this->getMaps(),
         ];
 
-        return (function ($rows) use ($dict) {
-            // header
-            yield [
-                '# weapon(key)',
-                'weapon(name)',
-                'mode(key)',
-                'mode(name)',
-                'stage(key)',
-                'stage(name)',
-                'battles',
-                'win',
-                'win rate',
-                // 'avg kill',
-                // 'avg death',
-            ];
+        // header
+        yield [
+            '# weapon(key)',
+            'weapon(name)',
+            'mode(key)',
+            'mode(name)',
+            'stage(key)',
+            'stage(name)',
+            'battles',
+            'win',
+            'win rate',
+            // 'avg kill',
+            // 'avg death',
+        ];
 
-            foreach ($rows as $row) {
-                yield [
-                    $row['weapon'],
-                    $dict['weapon'][$row['weapon']] ?? '',
-                    $row['rule'],
-                    $dict['rule'][$row['rule']] ?? '',
-                    $row['map'],
-                    $dict['map'][$row['map']] ?? '',
-                    (string)(int)$row['battle'],
-                    (string)(int)$row['win'],
-                    sprintf('%.6f', (int)$row['win'] / (int)$row['battle']),
-                    // sprintf('%.4f', (int)$row['kill'] / (int)$row['battle']),
-                    // sprintf('%.4f', (int)$row['death'] / (int)$row['battle']),
-                ];
-            }
-        })($query->createCommand()->queryAll());
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $weapon = TypeHelper::string($row['weapon']);
+            $rule = TypeHelper::string($row['rule']);
+            $map = TypeHelper::string($row['map']);
+            $battles = TypeHelper::int($row['battle']);
+            $wins = TypeHelper::int($row['win']);
+            yield [
+                $weapon,
+                $dict['weapon'][$weapon] ?? '',
+                $rule,
+                $dict['rule'][$rule] ?? '',
+                $map,
+                $dict['map'][$map] ?? '',
+                (string)$battles,
+                (string)$wins,
+                sprintf('%.6f', $wins / $battles),
+                // sprintf('%.4f', (int)$row['kill'] / (int)$row['battle']),
+                // sprintf('%.4f', (int)$row['death'] / (int)$row['battle']),
+            ];
+        }
     }
 }

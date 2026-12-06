@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190429_205003_maintenance_schedule extends Migration
+final class m190429_205003_maintenance_schedule extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->createTable('maintenance_schedule', [
@@ -22,6 +23,7 @@ class m190429_205003_maintenance_schedule extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('maintenance_schedule');

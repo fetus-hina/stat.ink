@@ -14,7 +14,7 @@ use app\models\Battle3;
 return [
   'label' => Yii::t('app', 'Level'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     if ($model->level_before === null && $model->level_after === null) {
       return null;
     }

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -27,16 +28,16 @@ use const SORT_ASC;
 /**
  * This is the model class for table "weapon2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
- * @property integer $type_id
- * @property integer $subweapon_id
- * @property integer $special_id
+ * @property int $type_id
+ * @property int $subweapon_id
+ * @property int $special_id
  * @property string $name
- * @property integer $canonical_id
- * @property integer $main_group_id
- * @property integer|null $splatnet
- * @property integer $main_power_up_id
+ * @property int $canonical_id
+ * @property int $main_group_id
+ * @property int|null $splatnet
+ * @property int $main_power_up_id
  *
  * @property Special2 $special
  * @property Subweapon2 $subweapon
@@ -46,14 +47,12 @@ use const SORT_ASC;
  * @property WeaponAttack2[] $weaponAttacks
  * @property-read MainPowerUp2 $mainPowerUp
  */
-class Weapon2 extends ActiveRecord
+final class Weapon2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'weapon2';
     }
@@ -61,7 +60,8 @@ class Weapon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'type_id', 'subweapon_id', 'special_id', 'name', 'canonical_id'], 'required'],
@@ -114,7 +114,8 @@ class Weapon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -173,13 +174,13 @@ class Weapon2 extends ActiveRecord
                     ->with(['version'])
                     ->andWhere(['weapon_id' => $this->id])
                     ->all(),
-                fn (WeaponAttack2 $model): bool => version_compare(
+                static fn (WeaponAttack2 $model): bool => version_compare(
                     $model->version->tag,
                     $version->tag,
                     '<=',
                 ),
             ),
-            fn (WeaponAttack2 $a, WeaponAttack2 $b): int => version_compare(
+            static fn (WeaponAttack2 $a, WeaponAttack2 $b): int => version_compare(
                 $b->version->tag,
                 $a->version->tag,
             ),
@@ -274,7 +275,7 @@ class Weapon2 extends ActiveRecord
     public static function openapiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::find()
                 ->andWhere(['key' => [
                     'heroshooter_replica',

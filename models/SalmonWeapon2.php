@@ -9,25 +9,24 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "salmon_weapon2".
  *
- * @property integer $id
- * @property integer $schedule_id
- * @property integer|null $weapon_id
+ * @property int $id
+ * @property int $schedule_id
+ * @property int|null $weapon_id
  *
  * @property SalmonSchedule2 $schedule
  * @property Weapon2|null $weapon
  */
-class SalmonWeapon2 extends ActiveRecord
+final class SalmonWeapon2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_weapon2';
     }
@@ -35,7 +34,8 @@ class SalmonWeapon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['schedule_id'], 'required'],
@@ -55,7 +55,8 @@ class SalmonWeapon2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -64,18 +65,12 @@ class SalmonWeapon2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSchedule()
+    public function getSchedule(): ActiveQuery
     {
         return $this->hasOne(SalmonSchedule2::class, ['id' => 'schedule_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
     }

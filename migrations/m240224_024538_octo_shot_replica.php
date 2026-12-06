@@ -17,6 +17,7 @@ final class m240224_024538_octo_shot_replica extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->delete('{{%weapon3_alias}}', ['key' => '46']);
@@ -42,6 +43,7 @@ final class m240224_024538_octo_shot_replica extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('octoshooter_replica', salmon: false);
@@ -56,6 +58,7 @@ final class m240224_024538_octo_shot_replica extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

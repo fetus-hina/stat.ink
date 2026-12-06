@@ -16,6 +16,7 @@ final class m231124_010248_subweapon_rank extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $ranks = [
@@ -48,9 +49,9 @@ final class m231124_010248_subweapon_rank extends Migration
                     implode(
                         ' ',
                         array_map(
-                            fn (string $key, int $value): string => vsprintf('WHEN %s THEN %s', [
+                            static fn (string $key, int $value): string => vsprintf('WHEN %s THEN %s', [
                                 $db->quoteValue($key),
-                                (string)$db->quoteValue($value),
+                                (string)$value,
                             ]),
                             array_keys($ranks),
                             array_values($ranks),
@@ -72,6 +73,7 @@ final class m231124_010248_subweapon_rank extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('{{%subweapon3}}', [
@@ -84,6 +86,7 @@ final class m231124_010248_subweapon_rank extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -9,16 +9,20 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\AutoTooltipAsset;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
+use app\enums\FilterWidgetAction;
+use app\enums\PlayedWithSide3;
 use app\models\Battle3FilterForm;
 use app\models\Battle3PlayedWith;
 use app\models\User;
 use yii\base\Widget;
 use yii\bootstrap\ActiveField;
 use yii\bootstrap\ActiveForm;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -49,8 +53,9 @@ final class Battle3FilterWidget extends Widget
     public bool $playedWith = false;
     // public bool $filterText = false;
     // public bool $withTeam = false;
-    public string $action = 'search'; // search or summarize
+    public FilterWidgetAction $action = FilterWidgetAction::Search;
 
+    #[Override]
     public function run(): string
     {
         ob_start();
@@ -306,10 +311,11 @@ final class Battle3FilterWidget extends Widget
                 Html::activeDropDownList(
                     $filter,
                     'played_with_side',
-                    [
-                        Battle3FilterForm::PLAYED_WITH_SIDE_GOOD_GUYS => Yii::t('app-filter', 'As an ally'),
-                        Battle3FilterForm::PLAYED_WITH_SIDE_BAD_GUYS => Yii::t('app-filter', 'As an enemy'),
-                    ],
+                    ArrayHelper::map(
+                        PlayedWithSide3::cases(),
+                        static fn (PlayedWithSide3 $side): string => $side->value,
+                        static fn (PlayedWithSide3 $side): string => $side->label(),
+                    ),
                     [
                         'prompt' => Yii::t('app-filter', 'Ally / Enemy'),
                         'class' => 'filter-played-with-side auto-tooltip',
@@ -358,9 +364,9 @@ final class Battle3FilterWidget extends Widget
         );
     }
 
-    private function drawActionButton(string $action): string
+    private function drawActionButton(FilterWidgetAction $action): string
     {
-        if ($action === 'summarize') {
+        if ($action === FilterWidgetAction::Summarize) {
             return Html::tag(
                 'button',
                 implode(' ', [

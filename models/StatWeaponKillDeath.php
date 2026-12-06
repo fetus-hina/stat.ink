@@ -5,30 +5,31 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "stat_weapon_kill_death".
  *
- * @property integer $weapon_id
- * @property integer $rule_id
- * @property integer $kill
- * @property integer $death
- * @property integer $battle
- * @property integer $win
+ * @property int $weapon_id
+ * @property int $rule_id
+ * @property int $kill
+ * @property int $death
+ * @property int $battle
+ * @property int $win
  *
  * @property Rule $rule
  * @property Weapon $weapon
  */
-class StatWeaponKillDeath extends ActiveRecord
+final class StatWeaponKillDeath extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_weapon_kill_death';
     }
@@ -36,7 +37,8 @@ class StatWeaponKillDeath extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['weapon_id', 'rule_id', 'kill', 'death', 'battle', 'win'], 'required'],
@@ -47,7 +49,8 @@ class StatWeaponKillDeath extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'weapon_id' => 'Weapon ID',
@@ -59,18 +62,12 @@ class StatWeaponKillDeath extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);
     }

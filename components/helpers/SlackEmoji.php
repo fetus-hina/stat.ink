@@ -31,13 +31,13 @@ final class SlackEmoji
     /**
      * The shortcodes of iamcal/emoji-data, which Slack uses
      */
-    private const SHORTCODES_PATH = '@app/node_modules/emojibase-data/en/shortcodes/iamcal.json';
+    private const string SHORTCODES_PATH = '@app/node_modules/emojibase-data/en/shortcodes/iamcal.json';
 
     /**
      * The emoji data. Unlike the hexcodes, its "unicode" keeps U+FE0F (emoji presentation
      * selector), which twemoji needs to recognize e.g. U+2600 as an emoji.
      */
-    private const EMOJI_PATH = '@app/node_modules/emojibase-data/en/compact.json';
+    private const string EMOJI_PATH = '@app/node_modules/emojibase-data/en/compact.json';
 
     /**
      * @var array<string, string>|null
@@ -72,7 +72,7 @@ final class SlackEmoji
             $emoji = $unicodes[$hexcode] ?? implode(
                 '',
                 array_map(
-                    fn (string $hex): string => mb_chr((int)hexdec($hex), 'UTF-8'),
+                    static fn (string $hex): string => mb_chr((int)hexdec($hex), 'UTF-8'),
                     explode('-', $hexcode),
                 ),
             );

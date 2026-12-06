@@ -14,6 +14,7 @@ use LogicException;
 use Override;
 use Yii;
 use app\components\helpers\PasskeyNickname;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\WebAuthnHelper;
 use lbuchs\WebAuthn\WebAuthnException;
 use stdClass;
@@ -32,10 +33,10 @@ final class PasskeyAttestationForm extends Model
     // Rough upper bounds for the base64url-encoded payload:
     //   - clientDataJSON is a tiny JSON object (a few hundred bytes)
     //   - attestationObject depends on the attestation format; even packed/tpm rarely exceeds a few KB
-    private const MAX_CLIENT_DATA_LEN = 4096;
-    private const MAX_ATTESTATION_OBJECT_LEN = 16384;
+    private const int MAX_CLIENT_DATA_LEN = 4096;
+    private const int MAX_ATTESTATION_OBJECT_LEN = 16384;
 
-    private const BASE64URL_PATTERN = '/\A[A-Za-z0-9_-]+\z/';
+    private const string BASE64URL_PATTERN = '/\A[A-Za-z0-9_-]+\z/';
 
     public string $client_data_json = '';
     public string $attestation_object = '';
@@ -65,7 +66,7 @@ final class PasskeyAttestationForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['client_data_json', 'attestation_object'], 'required'],
@@ -117,17 +118,18 @@ final class PasskeyAttestationForm extends Model
             throw new LogicException('The attestation has not been verified yet');
         }
 
-        $aaguid = WebAuthnHelper::binaryToUuidString($data->AAGUID);
+        $aaguid = WebAuthnHelper::binaryToUuidString(TypeHelper::string($data->AAGUID));
         $now = new DateTimeImmutable();
 
         return Yii::createObject([
             'class' => UserPasskey::class,
             'user_id' => $userId,
-            'credential_id' => WebAuthnHelper::base64UrlEncode($data->credentialId),
-            'public_key' => (string)$data->credentialPublicKey,
-            'sign_count' => (int)$data->signatureCounter,
+            'credential_id' => WebAuthnHelper::base64UrlEncode(TypeHelper::string($data->credentialId)),
+            'public_key' => TypeHelper::stringOrEmpty($data->credentialPublicKey),
+            // The library leaves the counter null for an authenticator without it
+            'sign_count' => TypeHelper::intOrNull($data->signatureCounter) ?? 0,
             'aaguid' => $aaguid,
-            'attestation_format' => (string)$data->attestationFormat,
+            'attestation_format' => TypeHelper::stringOrEmpty($data->attestationFormat),
             'transports' => new ArrayExpression($this->transports, 'text', 1),
             'backup_eligible' => (bool)($data->isBackupEligible ?? false),
             'backup_state' => (bool)($data->isBackedUp ?? false),

@@ -11,6 +11,7 @@ namespace app\actions\api\internal\v3;
 
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\models\Lobby3;
 use app\models\Schedule3;
 use app\models\ScheduleMap3;
@@ -20,7 +21,6 @@ use yii\db\Query;
 use function array_combine;
 use function array_map;
 use function array_values;
-use function time;
 
 use const SORT_ASC;
 
@@ -33,7 +33,7 @@ final class CurrentSchedule3Action extends Action
     {
         Yii::$app->response->format = YII_ENV_PROD ? 'compact-json' : 'json';
 
-        $now = (int)($_SERVER['REQUEST_TIME'] ?? time());
+        $now = DateTimeHelper::requestTime();
         $period = BattleHelper::calcPeriod2($now);
 
         return [
@@ -54,7 +54,7 @@ final class CurrentSchedule3Action extends Action
             'start_at' => $startAt,
             'end_at' => $endAt,
             'lobbies' => array_combine(
-                array_map(fn (Lobby3 $lobby): string => $lobby->key, $lobbies),
+                array_map(static fn (Lobby3 $lobby): string => $lobby->key, $lobbies),
                 array_map(
                     fn (Lobby3 $lobby): array => $this->buildLobbyPayload($period, $lobby),
                     $lobbies,
@@ -93,7 +93,7 @@ final class CurrentSchedule3Action extends Action
         $schedule = Schedule3::find()
             ->with([
                 'rule',
-                'scheduleMap3s' => fn (Query $q) => $q->orderBy(['id' => SORT_ASC]),
+                'scheduleMap3s' => static fn (Query $q): Query => $q->orderBy(['id' => SORT_ASC]),
                 'scheduleMap3s.map',
             ])
             ->andWhere([
@@ -117,7 +117,7 @@ final class CurrentSchedule3Action extends Action
                 'name' => Yii::t('app-rule3', $rule->name),
             ],
             'stages' => array_values(array_map(
-                function (ScheduleMap3 $entry): array {
+                static function (ScheduleMap3 $entry): array {
                     $map = $entry->map;
                     return [
                         'key' => $map?->key,

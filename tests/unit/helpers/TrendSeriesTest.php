@@ -58,6 +58,7 @@ final class TrendSeriesTest extends Unit
     }
 
     /**
+     * @param list<int> $expected
      * @dataProvider providePickIndices
      */
     public function testPickIndices(array $expected, int $count, int $max): void
@@ -65,6 +66,9 @@ final class TrendSeriesTest extends Unit
         $this->assertSame($expected, TrendSeries::pickIndices($count, $max));
     }
 
+    /**
+     * @return array<string, array{list<int>, int, int}>
+     */
     public function providePickIndices(): array
     {
         return [

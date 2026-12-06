@@ -69,7 +69,7 @@ final class Weapon3Action extends Action
         $sysLang = Yii::$app->language;
         return ArrayHelper::sort(
             Language::find()->standard()->all(),
-            fn (Language $a, Language $b): int => ($a->lang === $sysLang ? -1 : 0)
+            static fn (Language $a, Language $b): int => ($a->lang === $sysLang ? -1 : 0)
                 ?: ($b->lang === $sysLang ? 1 : 0)
                 ?: strnatcasecmp($a->name, $b->name),
         );
@@ -93,7 +93,7 @@ final class Weapon3Action extends Action
     {
         return ArrayHelper::sort(
             Subweapon3::find()->with(['subweapon3Aliases'])->all(),
-            function (Subweapon3 $a, Subweapon3 $b): int {
+            static function (Subweapon3 $a, Subweapon3 $b): int {
                 $aN = Yii::t('app-subweapon3', $a->name);
                 $bN = Yii::t('app-subweapon3', $b->name);
                 return strnatcasecmp($aN, $bN)
@@ -120,7 +120,7 @@ final class Weapon3Action extends Action
                     'weapon3Aliases',
                 ])
                 ->all(),
-            function (Weapon3 $a, Weapon3 $b): int {
+            static function (Weapon3 $a, Weapon3 $b): int {
                 $aN = Yii::t('app-weapon3', $a->name);
                 $bN = Yii::t('app-weapon3', $b->name);
                 return $a->mainweapon->type->rank <=> $b->mainweapon->type->rank
@@ -142,7 +142,7 @@ final class Weapon3Action extends Action
                 ->with(['salmonWeapon3Aliases'])
                 ->andWhere(['weapon_id' => null])
                 ->all(),
-            function (SalmonWeapon3 $a, SalmonWeapon3 $b): int {
+            static function (SalmonWeapon3 $a, SalmonWeapon3 $b): int {
                 $aN = Yii::t('app-weapon3', $a->name);
                 $bN = Yii::t('app-weapon3', $b->name);
                 return strnatcasecmp($aN, $bN)
@@ -185,7 +185,7 @@ final class Weapon3Action extends Action
 
         $allGroups = ArrayHelper::sort(
             XMatchingGroupVersion3::find()->all(),
-            fn (XMatchingGroupVersion3 $a, XMatchingGroupVersion3 $b): int => version_compare(
+            static fn (XMatchingGroupVersion3 $a, XMatchingGroupVersion3 $b): int => version_compare(
                 $b->minimum_version,
                 $a->minimum_version,
             ),

@@ -25,8 +25,8 @@ use function is_string;
  */
 final class PasskeyAssertionForm extends Model
 {
-    public const SCENARIO_LOGIN = 'login';
-    public const SCENARIO_REAUTH = 'reauth';
+    public const string SCENARIO_LOGIN = 'login';
+    public const string SCENARIO_REAUTH = 'reauth';
 
     // Upper bounds for the base64url-encoded payloads (~= ceil(n * 4 / 3)):
     //   - credential id: at most 1023 raw bytes (WebAuthn spec)
@@ -34,13 +34,13 @@ final class PasskeyAssertionForm extends Model
     //   - client data: tiny JSON object
     //   - authenticator data: at most a few hundred bytes
     //   - signature: ECDSA/RSA/EdDSA, at most ~1 KB
-    private const MAX_CREDENTIAL_ID_LEN = 1400;
-    private const MAX_USER_HANDLE_LEN = 128;
-    private const MAX_CLIENT_DATA_LEN = 4096;
-    private const MAX_AUTHENTICATOR_DATA_LEN = 2048;
-    private const MAX_SIGNATURE_LEN = 2048;
+    private const int MAX_CREDENTIAL_ID_LEN = 1400;
+    private const int MAX_USER_HANDLE_LEN = 128;
+    private const int MAX_CLIENT_DATA_LEN = 4096;
+    private const int MAX_AUTHENTICATOR_DATA_LEN = 2048;
+    private const int MAX_SIGNATURE_LEN = 2048;
 
-    private const BASE64URL_PATTERN = '/\A[A-Za-z0-9_-]+\z/';
+    private const string BASE64URL_PATTERN = '/\A[A-Za-z0-9_-]+\z/';
 
     public string $credential_id = '';
     public string $client_data_json = '';
@@ -64,7 +64,7 @@ final class PasskeyAssertionForm extends Model
     }
 
     #[Override]
-    public function scenarios()
+    public function scenarios(): array
     {
         $common = ['credential_id', 'client_data_json', 'authenticator_data', 'signature'];
         return [
@@ -74,7 +74,7 @@ final class PasskeyAssertionForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         $all = ['credential_id', 'client_data_json', 'authenticator_data', 'signature', 'user_handle'];
         return [

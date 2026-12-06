@@ -5,17 +5,22 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\controllers;
 
+use Override;
 use app\actions\fest\ViewAction;
 use app\components\web\Controller;
 use yii\filters\VerbFilter;
 
-class FestController extends Controller
+final class FestController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -27,7 +32,8 @@ class FestController extends Controller
         ];
     }
 
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'view' => [ 'class' => ViewAction::class ],

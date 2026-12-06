@@ -7,26 +7,27 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\weapons\GroupStats;
+use app\actions\entire\weapons\RuleStats;
+use app\actions\entire\weapons\UserWeapon;
+use app\actions\entire\weapons\WeaponEntry;
 use app\assets\InlineListAsset;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\FA;
 use app\components\widgets\SnsWidget;
 use statink\yii2\sortableTable\SortableTableAsset;
-use yii\bootstrap\Nav;
 use yii\bootstrap\Progress;
 use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
 use yii\helpers\Html;
-use yii\helpers\Json;
 use yii\web\Controller;
 use yii\web\View;
 
 /**
  * @var View $this
- * @var array<int, array<string, mixed>> $uses
- * @var stdClass[] $entire
- * @var stdClass[] $users
+ * @var list<RuleStats> $entire
+ * @var list<UserWeapon> $users
  */
 
 TypeHelper::instanceOf($this->context, Controller::class)->layout = 'main';
@@ -62,28 +63,26 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
   <p><?= Html::encode(
     Yii::t(
       'app-entire',
-      'Excluded: The uploader, All players (Private Battle), Uploader\'s teammates (Squad Battle or Splatfest Battle)'
-    )
+      'Excluded: The uploader, All players (Private Battle), Uploader\'s teammates (Squad Battle or Splatfest Battle)',
+    ),
   ) ?></p>
   <p><?= Html::encode(
     Yii::t(
       'app-entire',
-      '* This exclusion is an attempt to minimize overcounting in weapon usage statistics.'
-    )
+      '* This exclusion is an attempt to minimize overcounting in weapon usage statistics.',
+    ),
   ) ?></p>
   
 <?php InlineListAsset::register($this) ?>
   <nav><ul class="inline-list"><?= implode('', array_map(
-    function (stdClass $rule): string {
-      return Html::tag(
-        'li',
-        Html::a(
-          Html::encode($rule->name),
-          ['entire/weapons', '#' => sprintf('weapon-%s', $rule->key)]
-        )
-      );
-    },
-    $entire
+    static fn (RuleStats $rule): string => Html::tag(
+      'li',
+      Html::a(
+        Html::encode($rule->name),
+        ['entire/weapons', '#' => sprintf('weapon-%s', $rule->key)],
+      ),
+    ),
+    $entire,
   )) ?></ul></nav>
 
   <h3 id="trends"><?= Html::encode(Yii::t('app', 'Trends')) ?></h3>
@@ -93,7 +92,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
       Html::encode(Yii::t('app-entire', 'Compare number of uses')),
     ]),
     ['entire/weapons-use'],
-    ['class' => 'btn btn-default']
+    ['class' => 'btn btn-default'],
   ) ?></p>
 
 <?php foreach ($entire as $rule) { ?>
@@ -128,126 +127,103 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     ],
     'columns' => array_filter([
       [
-        'label' => Yii::t('app', 'Weapon'), // {{{
+        'label' => Yii::t('app', 'Weapon'),
         'headerOptions' => ['data-sort' => 'string'],
-        'contentOptions' => function (stdClass $w): array {
-          return ['data-sort-value' => $w->name];
-        },
+        'contentOptions' => static fn (WeaponEntry $w): array => ['data-sort-value' => $w->name],
         'format' => 'raw',
-        'value' => function (stdClass $w) use ($rule): string {
-          return Html::a(
-            Html::encode($w->name),
-            ['entire/weapon', 'weapon' => $w->key, 'rule' => $rule->key],
-            [
-              'class' => 'auto-tooltip',
-              'title' => implode(' / ', [
-                implode('', [
-                  Yii::t('app', 'Sub:'),
-                  $w->subweapon->name ?? '',
-                ]),
-                implode('', [
-                  Yii::t('app', 'Special:'),
-                  $w->special->name ?? '',
-                ]),
+        'value' => static fn (WeaponEntry $w): string => Html::a(
+          Html::encode($w->name),
+          ['entire/weapon', 'weapon' => $w->key, 'rule' => $rule->key],
+          [
+            'class' => 'auto-tooltip',
+            'title' => implode(' / ', [
+              implode('', [
+                Yii::t('app', 'Sub:'),
+                $w->subweapon->name,
               ]),
-            ]
-          );
-        },
-        // }}}
+              implode('', [
+                Yii::t('app', 'Special:'),
+                $w->special->name,
+              ]),
+            ]),
+          ],
+        ),
       ],
       [
-        // Players {{{
+        // Players
         'label' => implode(' ', [
           Html::encode(Yii::t('app', 'Players')),
           Html::tag('span', (string)FA::fas('angle-down'), ['class' => 'arrow']),
         ]),
         'encodeLabel' => false,
         'headerOptions' => ['data-sort' => 'int'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => (string)(int)$w->count,
-          ];
-        },
+        'contentOptions' => static fn (WeaponEntry $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => (string)(int)$w->count,
+        ],
         'format' => 'raw',
-        'value' => function (stdClass $w) use ($rule): string {
+        'value' => static function (WeaponEntry $w) use ($rule): string {
           if ($w->count < 1) {
             return Yii::$app->formatter->asInteger(0);
           }
-          
+
           return Html::tag('span', Yii::$app->formatter->asInteger($w->count), [
             'class' => 'auto-tooltip',
             'title' => Yii::$app->formatter->asPercent($w->count / $rule->data->player_count, 2),
           ]);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Kills'), // {{{
+        'label' => Yii::t('app-results', 'Avg Kills'),
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => (string)(float)$w->avg_kill,
-          ];
-        },
+        'contentOptions' => static fn (WeaponEntry $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => (string)(float)$w->avg_kill,
+        ],
         'format' => ['decimal', 2],
         'attribute' => 'avg_kill',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Deaths'), // {{{
+        'label' => Yii::t('app-results', 'Avg Deaths'),
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => (string)(float)$w->avg_death,
-          ];
-        },
+        'contentOptions' => static fn (WeaponEntry $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => (string)(float)$w->avg_death,
+        ],
         'format' => ['decimal', 2],
         'attribute' => 'avg_death',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg KR'), // {{{
+        'label' => Yii::t('app-results', 'Avg KR'),
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => $w->kr,
-          ];
-        },
+        'contentOptions' => static fn (WeaponEntry $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => $w->kr,
+        ],
         'format' => ['decimal', 2],
         'attribute' => 'kr',
-        // }}}
       ],
       $rule->key === 'nawabari'
         ? [
-          'label' => Yii::t('app-results', 'Avg Inked'), // {{{
+          'label' => Yii::t('app-results', 'Avg Inked'),
           'headerOptions' => ['data-sort' => 'float'],
-          'contentOptions' => function (stdClass $w): array {
-            return [
-              'class' => 'text-right',
-              'data-sort-value' => $w->avg_inked,
-            ];
-          },
+          'contentOptions' => static fn (WeaponEntry $w): array => [
+            'class' => 'text-right',
+            'data-sort-value' => $w->avg_inked,
+          ],
           'format' => ['decimal', 1],
           'attribute' => 'avg_inked',
-          // }}}
         ]
         : null,
       [
-        'label' => Yii::t('app-results', 'Win %'), // {{{
+        'label' => Yii::t('app-results', 'Win %'),
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => $w->wp,
-          ];
-        },
+        'contentOptions' => static fn (WeaponEntry $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => $w->wp,
+        ],
         'format' => ['percent', 2],
         'attribute' => 'wp',
-        // }}}
       ],
     ]),
   ]) . "\n" ?>
@@ -268,102 +244,83 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     ],
     'columns' => [
       [
-        'label' => Yii::t('app', 'Sub Weapon'), // {{{
+        'label' => Yii::t('app', 'Sub Weapon'),
         'headerOptions' => ['data-sort' => 'string'],
         'attribute' => 'name',
-        // }}}
       ],
       [
-        // Players {{{
+        // Players
         'label' => implode(' ', [
           Html::encode(Yii::t('app', 'Players')),
           Html::tag('span', (string)FA::fas('angle-down'), ['class' => 'arrow']),
         ]),
         'encodeLabel' => false,
         'headerOptions' => ['data-sort' => 'int'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => (string)(int)$w->count,
-          ];
-        },
+        'contentOptions' => static fn (GroupStats $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => (string)(int)$w->count,
+        ],
         'format' => 'raw',
-        'value' => function (stdClass $w) use ($rule): string {
+        'value' => static function (GroupStats $w) use ($rule): string {
           if ($w->count < 1) {
             return Yii::$app->formatter->asInteger(0);
           }
-          
+
           return Html::tag('span', Yii::$app->formatter->asInteger($w->count), [
             'class' => 'auto-tooltip',
             'title' => Yii::$app->formatter->asPercent($w->count / $rule->data->player_count, 2),
           ]);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Kills'), // {{{
+        'label' => Yii::t('app-results', 'Avg Kills'),
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => (string)(float)$w->avg_kill,
-          ];
-        },
+        'contentOptions' => static fn (GroupStats $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => (string)(float)$w->avg_kill,
+        ],
         'format' => ['decimal', 2],
         'attribute' => 'avg_kill',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Deaths'), // {{{
+        'label' => Yii::t('app-results', 'Avg Deaths'),
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => (string)(float)$w->avg_death,
-          ];
-        },
+        'contentOptions' => static fn (GroupStats $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => (string)(float)$w->avg_death,
+        ],
         'format' => ['decimal', 2],
         'attribute' => 'avg_death',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg KR'), // {{{
+        'label' => Yii::t('app-results', 'Avg KR'),
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => $w->kr,
-          ];
-        },
+        'contentOptions' => static fn (GroupStats $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => $w->kr,
+        ],
         'format' => ['decimal', 2],
         'attribute' => 'kr',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Win %'), // {{{
+        'label' => Yii::t('app-results', 'Win %'),
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => $w->wp,
-          ];
-        },
+        'contentOptions' => static fn (GroupStats $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => $w->wp,
+        ],
         'format' => ['percent', 2],
         'attribute' => 'wp',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-entire', 'Encounter Ratio'), // {{{
+        'label' => Yii::t('app-entire', 'Encounter Ratio'),
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => $w->encounter_4,
-          ];
-        },
+        'contentOptions' => static fn (GroupStats $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => $w->encounter_4,
+        ],
         'format' => ['percent', 2],
         'attribute' => 'encounter_4',
-        // }}}
       ],
     ],
   ]) . "\n" ?>
@@ -384,102 +341,83 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     ],
     'columns' => [
       [
-        'label' => Yii::t('app', 'Special'), // {{{
+        'label' => Yii::t('app', 'Special'),
         'headerOptions' => ['data-sort' => 'string'],
         'attribute' => 'name',
-        // }}}
       ],
       [
-        // Players {{{
+        // Players
         'label' => implode(' ', [
           Html::encode(Yii::t('app', 'Players')),
           Html::tag('span', (string)FA::fas('angle-down'), ['class' => 'arrow']),
         ]),
         'encodeLabel' => false,
         'headerOptions' => ['data-sort' => 'int'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => (string)(int)$w->count,
-          ];
-        },
+        'contentOptions' => static fn (GroupStats $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => (string)(int)$w->count,
+        ],
         'format' => 'raw',
-        'value' => function (stdClass $w) use ($rule): string {
+        'value' => static function (GroupStats $w) use ($rule): string {
           if ($w->count < 1) {
             return Yii::$app->formatter->asInteger(0);
           }
-          
+
           return Html::tag('span', Yii::$app->formatter->asInteger($w->count), [
             'class' => 'auto-tooltip',
             'title' => Yii::$app->formatter->asPercent($w->count / $rule->data->player_count, 2),
           ]);
         },
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Kills'), // {{{
+        'label' => Yii::t('app-results', 'Avg Kills'),
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => (string)(float)$w->avg_kill,
-          ];
-        },
+        'contentOptions' => static fn (GroupStats $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => (string)(float)$w->avg_kill,
+        ],
         'format' => ['decimal', 2],
         'attribute' => 'avg_kill',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg Deaths'), // {{{
+        'label' => Yii::t('app-results', 'Avg Deaths'),
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => (string)(float)$w->avg_death,
-          ];
-        },
+        'contentOptions' => static fn (GroupStats $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => (string)(float)$w->avg_death,
+        ],
         'format' => ['decimal', 2],
         'attribute' => 'avg_death',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Avg KR'), // {{{
+        'label' => Yii::t('app-results', 'Avg KR'),
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => $w->kr,
-          ];
-        },
+        'contentOptions' => static fn (GroupStats $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => $w->kr,
+        ],
         'format' => ['decimal', 2],
         'attribute' => 'kr',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-results', 'Win %'), // {{{
+        'label' => Yii::t('app-results', 'Win %'),
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => $w->wp,
-          ];
-        },
+        'contentOptions' => static fn (GroupStats $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => $w->wp,
+        ],
         'format' => ['percent', 2],
         'attribute' => 'wp',
-        // }}}
       ],
       [
-        'label' => Yii::t('app-entire', 'Encounter Ratio'), // {{{
+        'label' => Yii::t('app-entire', 'Encounter Ratio'),
         'headerOptions' => ['data-sort' => 'float'],
-        'contentOptions' => function (stdClass $w): array {
-          return [
-            'class' => 'text-right',
-            'data-sort-value' => $w->encounter_4,
-          ];
-        },
+        'contentOptions' => static fn (GroupStats $w): array => [
+          'class' => 'text-right',
+          'data-sort-value' => $w->encounter_4,
+        ],
         'format' => ['percent', 2],
         'attribute' => 'encounter_4',
-        // }}}
       ],
     ],
   ]) . "\n" ?>
@@ -487,13 +425,11 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 <?php } ?>
 
   <h2><?= Html::encode(
-    Yii::t('app-entire', 'Favorite Weapons of This Site Member')
+    Yii::t('app-entire', 'Favorite Weapons of This Site Member'),
   ) ?></h2>
 <?php $_max = max(0, ...array_map(
-  function (stdClass $a): int {
-    return $a->user_count;
-  },
-  $users
+  static fn (UserWeapon $a): int => $a->user_count,
+  $users,
 )) ?>
   <?= GridView::widget([
     'dataProvider' => Yii::createObject([
@@ -512,19 +448,15 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     'columns' => [
       [
         'label' => Yii::t('app', 'Weapon'),
-        'value' => function (stdClass $row): string {
-          return Yii::t('app-weapon', $row->weapon->name ?? '?');
-        }
+        'value' => static fn (UserWeapon $row): string => Yii::t('app-weapon', $row->weapon->name ?? '?'),
       ],
       [
         'label' => Yii::t('app', 'Users'),
         'format' => 'raw',
-        'value' => function (stdClass $row) use ($_max): string {
-          return Progress::widget([
-            'percent' => 100 * $row->user_count / $_max,
-            'label' => Yii::$app->formatter->asInteger($row->user_count),
-          ]);
-        },
+        'value' => static fn (UserWeapon $row): string => Progress::widget([
+          'percent' => 100 * $row->user_count / $_max,
+          'label' => Yii::$app->formatter->asInteger($row->user_count),
+        ]),
       ],
     ],
   ]) . "\n" ?>

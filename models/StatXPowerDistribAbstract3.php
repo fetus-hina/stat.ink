@@ -16,11 +16,11 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_x_power_distrib_abstract3".
  *
- * @property integer $season_id
- * @property integer $rule_id
- * @property integer $users
- * @property double $average
- * @property double|null $stddev
+ * @property int $season_id
+ * @property int $rule_id
+ * @property int $users
+ * @property float $average
+ * @property float|null $stddev
  * @property-read numeric-string|null $median
  * @property-write float|string|null $median
  * @property-read numeric-string|null $pct5
@@ -33,20 +33,21 @@ use yii\db\ActiveRecord;
  * @property-write float|string|null $pct80
  * @property-read numeric-string|null $pct95
  * @property-write float|string|null $pct95
- * @property integer|null $histogram_width
+ * @property int|null $histogram_width
  *
  * @property Rule3 $rule
  * @property Season3 $season
  */
-class StatXPowerDistribAbstract3 extends ActiveRecord
+final class StatXPowerDistribAbstract3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_x_power_distrib_abstract3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['stddev', 'median', 'pct5', 'pct25', 'pct75', 'pct80', 'pct95', 'histogram_width'], 'default', 'value' => null],
@@ -61,7 +62,7 @@ class StatXPowerDistribAbstract3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'season_id' => 'Season ID',

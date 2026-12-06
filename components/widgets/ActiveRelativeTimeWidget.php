@@ -5,11 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\widgets;
 
 use DateTimeInterface;
+use Override;
 use Yii;
 use app\assets\ActiveReltimeAsset;
+use app\components\helpers\DateTimeHelper;
 use yii\base\Widget;
 use yii\helpers\Html;
 use yii\helpers\Json;
@@ -18,14 +22,14 @@ use yii\web\View;
 use function floor;
 use function hash;
 use function sprintf;
-use function time;
 
-class ActiveRelativeTimeWidget extends Widget
+final class ActiveRelativeTimeWidget extends Widget
 {
     public DateTimeInterface $datetime;
     public string $mode = 'long';
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         ActiveReltimeAsset::register($this->view);
         $this->view->registerJs(
@@ -52,30 +56,27 @@ class ActiveRelativeTimeWidget extends Widget
     protected function formatReltime(): string
     {
         $formatter = Yii::$app->getFormatter();
-        $now = $_SERVER['REQUEST_TIME'] ?? time();
+        $now = DateTimeHelper::requestTime();
 
-        switch ($this->mode) {
-            case 'long':
-            default:
-                return $formatter->asRelativeTime($this->datetime, $now);
+        if ($this->mode !== 'short') {
+            return $formatter->asRelativeTime($this->datetime, $now);
+        }
 
-            case 'short':
-                $diff = $now - $this->datetime->getTimestamp();
-                if ($diff >= 31536000) {
-                    return Yii::t('app-reltime', '{delta} yr', ['delta' => (int)floor($diff / 31536000)]);
-                } elseif ($diff >= 2592000) {
-                    return Yii::t('app-reltime', '{delta} mo', ['delta' => (int)floor($diff / 2592000)]);
-                } elseif ($diff >= 86400) {
-                    return Yii::t('app-reltime', '{delta} d', ['delta' => (int)floor($diff / 86400)]);
-                } elseif ($diff >= 3600) {
-                    return Yii::t('app-reltime', '{delta} h', ['delta' => (int)floor($diff / 3600)]);
-                } elseif ($diff >= 60) {
-                    return Yii::t('app-reltime', '{delta} m', ['delta' => (int)floor($diff / 60)]);
-                } elseif ($diff >= 15) {
-                    return Yii::t('app-reltime', '{delta} s', ['delta' => (int)$diff]);
-                } else {
-                    return Yii::t('app-reltime', 'now');
-                }
+        $diff = $now - $this->datetime->getTimestamp();
+        if ($diff >= 31536000) {
+            return Yii::t('app-reltime', '{delta} yr', ['delta' => (int)floor($diff / 31536000)]);
+        } elseif ($diff >= 2592000) {
+            return Yii::t('app-reltime', '{delta} mo', ['delta' => (int)floor($diff / 2592000)]);
+        } elseif ($diff >= 86400) {
+            return Yii::t('app-reltime', '{delta} d', ['delta' => (int)floor($diff / 86400)]);
+        } elseif ($diff >= 3600) {
+            return Yii::t('app-reltime', '{delta} h', ['delta' => (int)floor($diff / 3600)]);
+        } elseif ($diff >= 60) {
+            return Yii::t('app-reltime', '{delta} m', ['delta' => (int)floor($diff / 60)]);
+        } elseif ($diff >= 15) {
+            return Yii::t('app-reltime', '{delta} s', ['delta' => (int)$diff]);
+        } else {
+            return Yii::t('app-reltime', 'now');
         }
     }
 
@@ -84,7 +85,6 @@ class ActiveRelativeTimeWidget extends Widget
      */
     protected function getFormats(): array
     {
-        // {{{
         return [
             'short' => [
                 'one' => [
@@ -127,6 +127,5 @@ class ActiveRelativeTimeWidget extends Widget
                 ],
             ],
         ];
-        // }}}
     }
 }

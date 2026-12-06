@@ -20,12 +20,12 @@ use function is_int;
  */
 final class PasskeyReauth
 {
-    public const SESSION_KEY_STATE = 'passkey.reauth.state';
+    public const string SESSION_KEY_STATE = 'passkey.reauth.state';
 
     /**
      * Seconds the re-authentication stays valid
      */
-    public const TTL = 300;
+    public const int TTL = 300;
 
     /**
      * @return array{user_id: int, at: int}
@@ -58,7 +58,7 @@ final class PasskeyReauth
     {
         Yii::$app->session->set(
             self::SESSION_KEY_STATE,
-            self::buildState($userId, TypeHelper::int($_SERVER['REQUEST_TIME'])),
+            self::buildState($userId, DateTimeHelper::requestTime()),
         );
     }
 
@@ -71,6 +71,6 @@ final class PasskeyReauth
         $state = $session->get(self::SESSION_KEY_STATE);
         $session->remove(self::SESSION_KEY_STATE);
 
-        return self::isVerified($state, $userId, TypeHelper::int($_SERVER['REQUEST_TIME']));
+        return self::isVerified($state, $userId, DateTimeHelper::requestTime());
     }
 }

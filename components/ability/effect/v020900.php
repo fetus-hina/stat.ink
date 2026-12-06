@@ -5,11 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\ability\effect;
 
 use Override;
 
-class v020900 extends v020800
+final class v020900 extends v020800
 {
     #[Override]
     public function getCalculatorVersion(): string
@@ -20,28 +22,19 @@ class v020900 extends v020800
     #[Override]
     protected function getSpecialDurationDefaultSec(): int|float|null
     {
-        switch ($this->battle->weapon->special->key ?? null) {
-            case 'barrier':
-                return 4.5;
-
-            case 'daioika':
-                return 5;
-
-            default:
-                return parent::getSpecialDurationDefaultSec();
-        }
+        return match ($this->battle->weapon->special->key ?? null) {
+            'barrier' => 4.5,
+            'daioika' => 5,
+            default => parent::getSpecialDurationDefaultSec(),
+        };
     }
 
     #[Override]
     protected function getSpecialDurationUpPattern(): int
     {
-        switch ($this->battle->weapon->special->key ?? null) {
-            case 'barrier':
-            case 'daioika':
-                return static::SPECIAL_DURATION_60PCT;
-
-            default:
-                return parent::getSpecialDurationUpPattern();
-        }
+        return match ($this->battle->weapon->special->key ?? null) {
+            'barrier', 'daioika' => static::SPECIAL_DURATION_60PCT,
+            default => parent::getSpecialDurationUpPattern(),
+        };
     }
 }

@@ -9,15 +9,19 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\bootstrap\BootstrapAsset;
 use yii\web\AssetBundle;
 
-class BootstrapNotifyAsset extends AssetBundle
+final class BootstrapNotifyAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@node/bootstrap-notify';
+    #[Override]
     public $js = [
         'bootstrap-notify.min.js',
     ];
+    #[Override]
     public $depends = [
         BootstrapAsset::class,
     ];

@@ -34,6 +34,7 @@ use function date;
 use function implode;
 use function range;
 use function sprintf;
+use function str_starts_with;
 use function strnatcasecmp;
 use function strtotime;
 use function substr;
@@ -97,7 +98,7 @@ final class WeaponsUseAction extends Action
             $typeName = Yii::t('app-weapon', $type->name);
             $ret[$typeName] = array_merge(
                 ["@{$type->key}" => Yii::t('app-weapon', 'All of {0}', [$typeName])],
-                (function (WeaponType $type): array {
+                (static function (WeaponType $type): array {
                     $ret = [];
                     foreach ($type->weapons as $weapon) {
                         $ret[$weapon->key] = Yii::t('app-weapon', $weapon->name);
@@ -115,24 +116,22 @@ final class WeaponsUseAction extends Action
      */
     public function getMainWeapon(): array
     {
-        return array_merge(
-            ...ArrayHelper::getColumn(
-                WeaponType::find()->orderBy(['id' => SORT_ASC])->all(),
-                fn (WeaponType $type): array => ArrayHelper::asort(
-                    ArrayHelper::map(
-                        Weapon::find()
-                            ->andWhere(['type_id' => $type->id])
-                            ->andWhere('[[id]] = [[main_group_id]]')
-                            ->all(),
-                        fn (Weapon $weapon): string => sprintf('~%s', $weapon->key),
-                        fn (Weapon $weapon): string => Yii::t('app', '{0} etc.', [
-                            Yii::t('app-weapon', $weapon['name']),
-                        ]),
-                    ),
-                    SORT_NATURAL,
-                ),
-            ),
-        );
+        $results = [];
+        foreach (WeaponType::find()->orderBy(['id' => SORT_ASC])->all() as $type) {
+            $weapons = [];
+            $models = Weapon::find()
+                ->andWhere(['type_id' => $type->id])
+                ->andWhere('[[id]] = [[main_group_id]]')
+                ->all();
+            foreach ($models as $weapon) {
+                $weapons[sprintf('~%s', $weapon->key)] = Yii::t('app', '{0} etc.', [
+                    Yii::t('app-weapon', $weapon->name),
+                ]);
+            }
+            $results = array_merge($results, ArrayHelper::asortStrings($weapons, SORT_NATURAL));
+        }
+
+        return $results;
     }
 
     /**
@@ -140,14 +139,12 @@ final class WeaponsUseAction extends Action
      */
     public function getSubWeapon(): array
     {
-        return ArrayHelper::asort(
-            ArrayHelper::map(
-                Subweapon::find()->all(),
-                fn (Subweapon $model): string => sprintf('+%s', $model->key),
-                fn (Subweapon $model): string => Yii::t('app-subweapon', $model->name),
-            ),
-            SORT_NATURAL,
-        );
+        $results = [];
+        foreach (Subweapon::find()->all() as $model) {
+            $results[sprintf('+%s', $model->key)] = Yii::t('app-subweapon', $model->name);
+        }
+
+        return ArrayHelper::asortStrings($results, SORT_NATURAL);
     }
 
     /**
@@ -155,14 +152,12 @@ final class WeaponsUseAction extends Action
      */
     public function getSpecialWeapon(): array
     {
-        return ArrayHelper::asort(
-            ArrayHelper::map(
-                Special::find()->all(),
-                fn (Special $model): string => sprintf('*%s', $model->key),
-                fn (Special $model): string => Yii::t('app-special', $model->name),
-            ),
-            SORT_NATURAL,
-        );
+        $results = [];
+        foreach (Special::find()->all() as $model) {
+            $results[sprintf('*%s', $model->key)] = Yii::t('app-special', $model->name);
+        }
+
+        return ArrayHelper::asortStrings($results, SORT_NATURAL);
     }
 
     /**
@@ -170,37 +165,33 @@ final class WeaponsUseAction extends Action
      */
     public function getRules(): array
     {
-        return array_merge(
-            ['' => Yii::t('app-rule', 'Any Mode')],
-            ArrayHelper::map(
-                GameMode::find()
-                    ->with(['rules'])
-                    ->orderBy(['id' => SORT_ASC])
-                    ->all(),
-                fn (GameMode $mode): string => Yii::t('app-rule', $mode->name),
-                fn (GameMode $mode): array => array_merge(
-                    count($mode->rules) > 1
-                        ? [
-                            "@{$mode->key}" => Yii::t('app-rule', 'All of {0}', [
-                                Yii::t('app-rule', $mode->name),
-                            ]),
-                        ]
-                        : [],
-                    ArrayHelper::asort(
-                        ArrayHelper::map(
-                            $mode->rules,
-                            'key',
-                            fn (Rule $rule): string => Yii::t('app-rule', $rule->name),
-                        ),
-                        SORT_NATURAL,
-                    ),
-                ),
-            ),
-        );
+        $results = ['' => Yii::t('app-rule', 'Any Mode')];
+        $modes = GameMode::find()
+            ->with(['rules'])
+            ->orderBy(['id' => SORT_ASC])
+            ->all();
+        foreach ($modes as $mode) {
+            $rules = [];
+            foreach ($mode->rules as $rule) {
+                $rules[$rule->key] = Yii::t('app-rule', $rule->name);
+            }
+            $results[Yii::t('app-rule', $mode->name)] = array_merge(
+                count($mode->rules) > 1
+                    ? [
+                        "@{$mode->key}" => Yii::t('app-rule', 'All of {0}', [
+                            Yii::t('app-rule', $mode->name),
+                        ]),
+                    ]
+                    : [],
+                ArrayHelper::asortStrings($rules, SORT_NATURAL),
+            );
+        }
+
+        return $results;
     }
 
     /**
-     * @return array{data: list<array{legend: string, data: list<array{string, float|int|null}>}>, events: array<int, array{string, string, mixed}>}
+     * @return array{data: list<array{legend: string, data: list<array{string, float|int|null}>}>, events: list<array{string, string, string}>}
      */
     public function getData(WeaponCompareForm $form): array
     {
@@ -218,15 +209,15 @@ final class WeaponsUseAction extends Action
             $ret['data'][] = [
                 'legend' => $this->makeLegend($form->{"weapon{$i}"}, $form->{"rule{$i}"}),
                 'data' => array_values(array_map(
-                    function (array $row) use ($columnKey, $bColumnKey): array {
-                        $battles = (int)$row[$bColumnKey];
+                    static function (array $row) use ($columnKey, $bColumnKey): array {
+                        $battles = TypeHelper::int($row[$bColumnKey]);
                         return [
                             date('Y-m-d', TypeHelper::int(strtotime(sprintf(
                                 '%04d-W%02d',
-                                $row['isoyear'],
-                                $row['isoweek'],
+                                TypeHelper::int($row['isoyear']),
+                                TypeHelper::int($row['isoweek']),
                             )))),
-                            $battles > 0 ? $row[$columnKey] * 100 / $battles : null,
+                            $battles > 0 ? TypeHelper::int($row[$columnKey]) * 100 / $battles : null,
                         ];
                     },
                     $list,
@@ -239,12 +230,20 @@ final class WeaponsUseAction extends Action
     /**
      * @param array<string, mixed> $firstData
      * @param array<string, mixed> $lastData
-     * @return array<int, array{string, string, mixed}>
+     * @return list<array{string, string, string}>
      */
     protected function getEventData(array $firstData, array $lastData): array
     {
-        $first = TypeHelper::int(strtotime(sprintf('%04d-W%02d', $firstData['isoyear'], $firstData['isoweek'])));
-        $last = TypeHelper::int(strtotime(sprintf('%04d-W%02d', $lastData['isoyear'], $lastData['isoweek'])));
+        $first = TypeHelper::int(strtotime(sprintf(
+            '%04d-W%02d',
+            TypeHelper::int($firstData['isoyear']),
+            TypeHelper::int($firstData['isoweek']),
+        )));
+        $last = TypeHelper::int(strtotime(sprintf(
+            '%04d-W%02d',
+            TypeHelper::int($lastData['isoyear']),
+            TypeHelper::int($lastData['isoweek']),
+        )));
 
         $query = Event::find()
             ->andWhere(['between',
@@ -254,20 +253,16 @@ final class WeaponsUseAction extends Action
             ])
             ->orderBy('[[date]] ASC');
 
-        return array_map(fn (array $row): array => [
-            date('Y-m-d', TypeHelper::int(strtotime(date('o-\WW', TypeHelper::int(strtotime($row['date'])))))),
-            Yii::t('app-event', $row['name']),
-            $row['icon'],
-        ], $query->asArray()->all());
+        return array_values(array_map(static fn (Event $event): array => [
+            date('Y-m-d', TypeHelper::int(strtotime(date('o-\WW', TypeHelper::int(strtotime($event->date)))))),
+            Yii::t('app-event', $event->name),
+            $event->icon,
+        ], $query->all()));
     }
 
-    /**
-     * @param string|null $weapon
-     * @param string|null $rule
-     */
-    protected function makeLegend($weapon, $rule): string
+    protected function makeLegend(?string $weapon, ?string $rule): string
     {
-        $weaponName = (function ($key) {
+        $weaponName = (static function ($key): string {
             switch (substr($key ?? '', 0, 1)) {
                 case WeaponKeyValidator::PREFIX_WEAPON_GROUP:
                     $type = WeaponType::findOne(['key' => substr($key, 1)]);
@@ -293,29 +288,27 @@ final class WeaponsUseAction extends Action
             }
         })($weapon);
 
-        $ruleName = (function ($key) {
-            if ($key == '') {
+        $ruleName = (static function ($key): string {
+            if (($key ?? '') === '') {
                 return '';
             }
-            switch (substr($key, 0, 1)) {
-                case '@':
-                    $mode = GameMode::findOne(['key' => substr($key, 1)]);
-                    return Yii::t('app-rule', $mode->name ?? $key);
-
-                default:
-                    $rule = Rule::findOne(['key' => $key]);
-                    return Yii::t('app-rule', $rule->name ?? $key);
+            if (str_starts_with($key, '@')) {
+                $mode = GameMode::findOne(['key' => substr($key, 1)]);
+                return Yii::t('app-rule', $mode->name ?? $key);
             }
+
+            $rule = Rule::findOne(['key' => $key]);
+            return Yii::t('app-rule', $rule->name ?? $key);
         })($rule);
 
-        if ($ruleName != '') {
+        if ($ruleName !== '') {
             return sprintf('%s (%s)', $weaponName, $ruleName);
         }
         return (string)$weaponName;
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return array<array<string, mixed>>
      */
     protected function queryData(WeaponCompareForm $form): array
     {
@@ -348,7 +341,7 @@ final class WeaponsUseAction extends Action
             $when = [];
             $whenRule = [];
             $weapon = $form->{"weapon{$i}"};
-            if ($weapon == '') {
+            if (TypeHelper::isBlank($weapon)) {
                 continue;
             }
             switch (substr($weapon, 0, 1)) {
@@ -374,7 +367,7 @@ final class WeaponsUseAction extends Action
             }
 
             $rule = $form->{"rule{$i}"};
-            if ($rule != '') {
+            if (!TypeHelper::isBlank($rule)) {
                 if (substr($rule, 0, 1) === '@') {
                     $when[] = '{{game_mode}}.[[key]] = ' . $db->quoteValue(substr($rule, 1));
                     $whenRule[] = '{{game_mode}}.[[key]] = ' . $db->quoteValue(substr($rule, 1));

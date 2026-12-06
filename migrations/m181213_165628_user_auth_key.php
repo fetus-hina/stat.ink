@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181213_165628_user_auth_key extends Migration
+final class m181213_165628_user_auth_key extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('user_auth_key', [
@@ -26,6 +27,7 @@ class m181213_165628_user_auth_key extends Migration
         $this->createIndex('ix_userAuthKey_authKeyHint', 'user_auth_key', 'auth_key_hint');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('user_auth_key');

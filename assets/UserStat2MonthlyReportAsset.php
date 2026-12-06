@@ -9,15 +9,19 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
 final class UserStat2MonthlyReportAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'user-stat-2-monthly-report-pie-winpct.js',
     ];
+    #[Override]
     public $depends = [
         ChartJsAsset::class,
         ChartJsDataLabelsAsset::class,

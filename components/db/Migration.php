@@ -9,7 +9,8 @@ declare(strict_types=1);
 
 namespace app\components\db;
 
-use Yii;
+use Override;
+use app\components\helpers\TypeHelper;
 use yii\base\InvalidArgumentException;
 use yii\db\ColumnSchemaBuilder;
 use yii\db\Migration as BaseMigration;
@@ -35,6 +36,7 @@ class Migration extends BaseMigration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function up()
     {
         $this->beforeUp();
@@ -49,6 +51,7 @@ class Migration extends BaseMigration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function down()
     {
         $this->beforeDown();
@@ -109,7 +112,7 @@ class Migration extends BaseMigration
                 ->from($tableName)
                 ->where([$keyColumn => $key])
                 ->limit(1)
-                ->scalar(),
+                ->scalar($this->db),
             FILTER_VALIDATE_INT,
         );
 
@@ -259,7 +262,7 @@ class Migration extends BaseMigration
             implode(
                 ', ',
                 array_map(
-                    fn (string $column): string => vsprintf('DROP COLUMN %s', [
+                    static fn (string $column): string => vsprintf('DROP COLUMN %s', [
                         $db->quoteColumnName($column),
                     ]),
                     $columns,
@@ -291,7 +294,7 @@ class Migration extends BaseMigration
 
     public function isTableExists(string $table, string $schema = 'public'): bool
     {
-        $db = Yii::$app->db;
+        $db = $this->getDb();
         $sql = sprintf(
             'SELECT to_regclass(%s)',
             $db->quoteValue(sprintf(
@@ -301,6 +304,6 @@ class Migration extends BaseMigration
             )),
         );
         $result = $db->createCommand($sql)->queryScalar();
-        return $result != '';
+        return !TypeHelper::isBlank($result);
     }
 }

@@ -14,6 +14,7 @@ final class m221217_205313_their_team_inked extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumns('{{%battle3}}', [
@@ -27,6 +28,7 @@ final class m221217_205313_their_team_inked extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('{{%battle3}}', ['third_team_inked', 'third_team_percent']);

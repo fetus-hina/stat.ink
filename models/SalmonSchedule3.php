@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\ExpressionInterface;
@@ -18,16 +17,16 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "salmon_schedule3".
  *
- * @property integer $id
- * @property integer|null $map_id
+ * @property int $id
+ * @property int|null $map_id
  * @property-read string $start_at
  * @property-write string|ExpressionInterface $start_at
  * @property-read string $end_at
  * @property-write string|ExpressionInterface $end_at
- * @property integer|null $big_map_id
- * @property integer|null $king_id
- * @property boolean $is_eggstra_work
- * @property boolean $is_random_map_big_run
+ * @property int|null $big_map_id
+ * @property int|null $king_id
+ * @property bool $is_eggstra_work
+ * @property bool $is_random_map_big_run
  *
  * @property BigrunMap3|null $bigMap
  * @property BigrunOfficialBorder3|null $bigrunOfficialBorder3
@@ -50,15 +49,16 @@ use yii\db\ExpressionInterface;
  * @property User[] $users
  * @property User[] $users0
  */
-class SalmonSchedule3 extends ActiveRecord
+final class SalmonSchedule3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_schedule3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['map_id', 'big_map_id', 'king_id'], 'default', 'value' => null],
@@ -75,7 +75,7 @@ class SalmonSchedule3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

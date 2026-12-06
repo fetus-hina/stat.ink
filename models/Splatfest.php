@@ -5,23 +5,26 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
+use app\components\helpers\DateTimeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 use function gmdate;
-use function time;
 
 /**
  * This is the model class for table "splatfest".
  *
- * @property integer $id
- * @property integer $region_id
+ * @property int $id
+ * @property int $region_id
  * @property string $name
  * @property string $start_at
  * @property string $end_at
- * @property integer $order
+ * @property int $order
  *
  * @property Region $region
  * @property SplatfestBattleSummary[] $splatfestBattleSummaries
@@ -29,11 +32,11 @@ use function time;
  * @property SplatfestTeam[] $splatfestTeams
  * @property Team[] $teams
  */
-class Splatfest extends ActiveRecord
+final class Splatfest extends ActiveRecord
 {
     public static function findCurrentFest(): ActiveQuery
     {
-        $t = gmdate('Y-m-d\TH:i:sP', (int)(@$_SERVER['REQUEST_TIME'] ?: time()));
+        $t = gmdate('Y-m-d\TH:i:sP', DateTimeHelper::requestTime());
         return static::find()
             ->innerJoinWith('region', false)
             ->andWhere(['and',
@@ -42,10 +45,8 @@ class Splatfest extends ActiveRecord
             ]);
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splatfest';
     }
@@ -53,7 +54,8 @@ class Splatfest extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['region_id', 'name', 'start_at', 'end_at', 'order'], 'required'],
@@ -69,7 +71,8 @@ class Splatfest extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -81,42 +84,27 @@ class Splatfest extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRegion()
+    public function getRegion(): ActiveQuery
     {
         return $this->hasOne(Region::class, ['id' => 'region_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSplatfestBattleSummaries()
+    public function getSplatfestBattleSummaries(): ActiveQuery
     {
         return $this->hasMany(SplatfestBattleSummary::class, ['fest_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSplatfestMaps()
+    public function getSplatfestMaps(): ActiveQuery
     {
         return $this->hasMany(SplatfestMap::class, ['splatfest_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSplatfestTeams()
+    public function getSplatfestTeams(): ActiveQuery
     {
         return $this->hasMany(SplatfestTeam::class, ['fest_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTeams()
+    public function getTeams(): ActiveQuery
     {
         return $this->hasMany(Team::class, ['id' => 'team_id'])->viaTable('splatfest_team', ['fest_id' => 'id']);
     }

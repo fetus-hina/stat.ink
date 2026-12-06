@@ -5,9 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\ability\effect\Base as AbilityEffect;
+use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
+use yii\i18n\Formatter;
 use yii\web\View;
 use yii\widgets\DetailView;
 
@@ -22,7 +27,7 @@ if (!$effects = $battle->abilityEffects) {
 
 $f = Yii::$app->formatter;
 
-$percent = function ($value, $number = 1) use ($f) : string {
+$percent = static function ($value, $number = 1) use ($f): string {
   if ($value === null) {
     return '';
   }
@@ -33,17 +38,19 @@ $percent = function ($value, $number = 1) use ($f) : string {
 <h2 id="effect"><?= Html::encode(Yii::t('app-show', 'Ability Effect')) ?></h2>
 <?= DetailView::widget([
   'model' => $effects,
-  'template' => function ($attribute, $index, $widget) : string {
-    $value = trim($widget->formatter->format($attribute['value'], $attribute['format']));
-    if ($value === '') {
+  'template' => static function (array $attribute, int $index, DetailView $widget): string {
+    // Every attribute of this view has a string format
+    $value = TypeHelper::instanceOf($widget->formatter, Formatter::class)
+      ->format($attribute['value'], TypeHelper::string($attribute['format']));
+    if (trim($value) === '') {
       return '';
     }
-    $captionOptions = Html::renderTagAttributes(ArrayHelper::getValue($attribute, 'captionOptions', []));
-    $contentOptions = Html::renderTagAttributes(ArrayHelper::getValue($attribute, 'contentOptions', []));
+    $captionOptions = Html::renderTagAttributes(TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])));
+    $contentOptions = Html::renderTagAttributes(TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])));
     $template = '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>';
     return strtr($template, [
-      '{label}' => Html::encode($attribute['label']),
-      '{value}' => $widget->formatter->format($attribute['value'], $attribute['format']),
+      '{label}' => Html::encode(TypeHelper::string($attribute['label'])),
+      '{value}' => $value,
       '{captionOptions}' => $captionOptions,
       '{contentOptions}' => $contentOptions,
     ]);
@@ -69,7 +76,7 @@ $percent = function ($value, $number = 1) use ($f) : string {
     ],
     [
       'label' => Yii::t('app-gearstat', 'Ink Recovery'),
-      'value' => function ($effects) use ($f) {
+      'value' => static function (AbilityEffect $effects) use ($f): string {
         $sec = $effects->inkRecoverySec;
         if ($sec === null) {
           return '';
@@ -86,7 +93,7 @@ $percent = function ($value, $number = 1) use ($f) : string {
     ],
     [
       'label' => Yii::t('app-gearstat', 'Swim Speed'),
-      'value' => function ($effects) use ($f, $battle) {
+      'value' => static function (AbilityEffect $effects) use ($f, $battle): string {
         $pct = $effects->swimSpeedPct;
         if ($pct === null) {
           return '';
@@ -101,7 +108,7 @@ $percent = function ($value, $number = 1) use ($f) : string {
     ],
     [
       'label' => Yii::t('app-gearstat', 'Special Charge'),
-      'value' => function ($effects) use ($f, $battle) {
+      'value' => static function (AbilityEffect $effects) use ($f, $battle): string {
         $value = $effects->specialChargePoint;
         if ($value === null) {
           return '';
@@ -116,7 +123,7 @@ $percent = function ($value, $number = 1) use ($f) : string {
     ],
     [
       'label' => Yii::t('app-gearstat', 'Special Duration'),
-      'value' => function ($effects) use ($f, $battle) {
+      'value' => static function (AbilityEffect $effects) use ($f, $battle): string {
         $value = $effects->specialDurationSec;
         if ($value === null) {
           return '';
@@ -125,7 +132,7 @@ $percent = function ($value, $number = 1) use ($f) : string {
         $value2 = $effects->specialDurationCount;
         $weapon = $battle->weapon;
         return implode(' ', array_filter([
-          ($value2 === null)
+          $value2 === null
             ? Yii::t('app-show', '{sec} seconds', [
               'sec' => $f->asDecimal($value, 2),
             ])
@@ -135,13 +142,13 @@ $percent = function ($value, $number = 1) use ($f) : string {
             ]),
           $weapon
             ? '(' . Yii::t('app-special', $weapon->special->name) . ')'
-            : null
+            : null,
         ]));
       },
     ],
     [
       'label' => Yii::t('app-gearstat', 'Special Save'),
-      'value' => function ($effects) use ($f, $battle) {
+      'value' => static function (AbilityEffect $effects) use ($f, $battle): string {
         $value = $effects->specialLossPct;
         if ($value === null) {
           return '';
@@ -154,7 +161,7 @@ $percent = function ($value, $number = 1) use ($f) : string {
           ]),
           $weapon
             ? '(' . Yii::t('app-weapon', $weapon->name) . ')'
-            : null
+            : null,
         ]));
       },
     ],
@@ -167,21 +174,19 @@ $percent = function ($value, $number = 1) use ($f) : string {
     [
       'label' => Yii::t('app-gearstat', 'Jump'),
       'format' => 'raw',
-      'value' => function ($effects) use ($f) {
+      'value' => static function (AbilityEffect $effects) use ($f): string {
         $values = $effects->superJumpSecs;
         if ($values === null) {
           return '';
         }
 
-        $_ = function (float $sec, ?string $label) use ($f) : string {
-          return Html::tag(
-            'span',
-            Html::encode(Yii::t('app-show', '{sec} seconds', ['sec' => $f->asDecimal($sec, 2)])),
-            $label !== null
-              ? ['class' => 'auto-tooltip', 'title' => $label]
-              : []
-          );
-        };
+        $_ = static fn (float $sec, ?string $label): string => Html::tag(
+          'span',
+          Html::encode(Yii::t('app-show', '{sec} seconds', ['sec' => $f->asDecimal($sec, 2)])),
+          $label !== null
+            ? ['class' => 'auto-tooltip', 'title' => $label]
+            : [],
+        );
 
         return vsprintf('%s + %s + %s + %s = %s', [
           $_($values['prepare'], Yii::t('app-gearstat', 'Prepare')),
@@ -190,7 +195,7 @@ $percent = function ($value, $number = 1) use ($f) : string {
           $_($values['rigid'], Yii::t('app-gearstat', 'Stiffen')),
           $_(
             $values['prepare'] + $values['pullup'] + $values['pulldown'] + $values['rigid'],
-            null
+            null,
           ),
         ]);
       },
@@ -209,6 +214,6 @@ $percent = function ($value, $number = 1) use ($f) : string {
   [<?= Html::encode($effects->calculatorVersion) ?>]<br>
   Powered by <?= Html::a(
     Html::encode('ギアパワー検証 - スプラトゥーン(Splatoon) for 2ch Wiki*'),
-    'http://wikiwiki.jp/splatoon2ch/?%A5%AE%A5%A2%A5%D1%A5%EF%A1%BC%B8%A1%BE%DA'
+    'http://wikiwiki.jp/splatoon2ch/?%A5%AE%A5%A2%A5%D1%A5%EF%A1%BC%B8%A1%BE%DA',
   ) . "\n" ?>
 </p>

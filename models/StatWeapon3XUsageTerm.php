@@ -16,21 +16,22 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_weapon3_x_usage_term".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $term
  *
  * @property StatWeapon3XUsageRange[] $statWeapon3XUsageRanges
  */
-class StatWeapon3XUsageTerm extends ActiveRecord
+final class StatWeapon3XUsageTerm extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_weapon3_x_usage_term';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'term'], 'required'],
@@ -41,7 +42,7 @@ class StatWeapon3XUsageTerm extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

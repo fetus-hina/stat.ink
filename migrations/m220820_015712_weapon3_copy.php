@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\db\AutoKey;
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Expression;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
@@ -21,6 +20,7 @@ final class m220820_015712_weapon3_copy extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upMainWeapon();
@@ -33,6 +33,7 @@ final class m220820_015712_weapon3_copy extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [
@@ -45,6 +46,7 @@ final class m220820_015712_weapon3_copy extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%weapon3_alias}}');
@@ -57,7 +59,6 @@ final class m220820_015712_weapon3_copy extends Migration
     private function upMainWeapon(): void
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $select = (new Query())
             ->select([
@@ -77,7 +78,7 @@ final class m220820_015712_weapon3_copy extends Migration
         $sql = vsprintf('INSERT INTO %s ( %s ) %s', [
             $db->quoteTableName('{{%mainweapon3}}'),
             implode(', ', array_map(
-                fn (string $columnName): string => $db->quoteColumnName($columnName),
+                static fn (string $columnName): string => $db->quoteColumnName($columnName),
                 ['key', 'type_id', 'name'],
             )),
             $select->createCommand()->rawSql,
@@ -103,7 +104,6 @@ final class m220820_015712_weapon3_copy extends Migration
         ];
 
         $db = $this->db;
-        assert($db instanceof Connection);
 
         return vsprintf('(CASE %s %s END)', [
             vsprintf('%s.%s', [
@@ -124,7 +124,6 @@ final class m220820_015712_weapon3_copy extends Migration
     private function upWeapon(): void
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         // ローンチ時点では、Splatoon 2 の「基本となるメインウェポン」と少数の追加ブキが使用可能
         // upMainWeapon で「基本となるメインウェポン」を mainweapon3 にコピーしてあるので
@@ -146,7 +145,7 @@ final class m220820_015712_weapon3_copy extends Migration
         $sql = vsprintf('INSERT INTO %s ( %s ) %s', [
             $db->quoteTableName('{{%weapon3}}'),
             implode(', ', array_map(
-                fn (string $columnName): string => $db->quoteColumnName($columnName),
+                static fn (string $columnName): string => $db->quoteColumnName($columnName),
                 ['key', 'mainweapon_id', 'name'],
             )),
             $select->createCommand()->rawSql,
@@ -171,7 +170,7 @@ final class m220820_015712_weapon3_copy extends Migration
         $existKeys = ArrayHelper::getColumn($weapons, 'key');
 
         /**
-         * @phpstan-var array{int, string} $inserts
+         * @var list<array{int, string}> $inserts
          */
         $inserts = [];
         foreach ($weapons as $w) {

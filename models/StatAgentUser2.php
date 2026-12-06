@@ -5,25 +5,26 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "stat_agent_user2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $agent
  * @property string $date
- * @property integer $battle_count
- * @property integer $user_count
+ * @property int $battle_count
+ * @property int $user_count
  */
-class StatAgentUser2 extends ActiveRecord
+final class StatAgentUser2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_agent_user2';
     }
@@ -31,7 +32,8 @@ class StatAgentUser2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['id', 'agent', 'date', 'battle_count', 'user_count'], 'required'],
@@ -48,7 +50,8 @@ class StatAgentUser2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

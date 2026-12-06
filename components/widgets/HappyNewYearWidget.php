@@ -11,6 +11,7 @@ namespace app\components\widgets;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use Yii;
 use app\assets\IrasutoyaAsset;
 use app\assets\PaintballAsset;
@@ -22,7 +23,8 @@ use function substr;
 
 final class HappyNewYearWidget extends Widget
 {
-    public function run()
+    #[Override]
+    public function run(): string
     {
         $now = new DateTimeImmutable(
             'now',
@@ -79,15 +81,10 @@ final class HappyNewYearWidget extends Widget
         );
 
         $lang = Yii::$app->language;
-        switch (substr($lang, 0, 2)) {
-            case 'ja':
-            case 'ko':
-            case 'zh':
-                return $img;
-
-            default:
-                return Html::a($img, 'https://en.wikipedia.org/wiki/Sexagenary_cycle');
-        }
+        return match (substr($lang, 0, 2)) {
+            'ja', 'ko', 'zh' => $img,
+            default => Html::a($img, 'https://en.wikipedia.org/wiki/Sexagenary_cycle'),
+        };
     }
 
     protected function renderText(): string

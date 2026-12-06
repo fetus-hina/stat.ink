@@ -11,13 +11,12 @@ namespace app\actions\entire;
 
 use Override;
 use Yii;
+use app\actions\entire\festpower2\PowerDiffRow;
 use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\db\Transaction;
-use yii\helpers\ArrayHelper;
 use yii\web\ViewAction;
 
-use function array_filter;
 use function array_merge;
 use function ceil;
 use function floor;
@@ -28,10 +27,10 @@ use function vsprintf;
 
 use const SORT_ASC;
 
-class Festpower2Action extends ViewAction
+final class Festpower2Action extends ViewAction
 {
-    public const MISTAKE_BEGIN = '2018-05-19T04:00:00+00:00';
-    public const MISTAKE_END = '2018-05-20T14:00:00+00:00';
+    public const string MISTAKE_BEGIN = '2018-05-19T04:00:00+00:00';
+    public const string MISTAKE_END = '2018-05-20T14:00:00+00:00';
 
     #[Override]
     public function run(): string
@@ -51,7 +50,7 @@ class Festpower2Action extends ViewAction
     }
 
     /**
-     * @return array<array<string, mixed>>
+     * @return array<int, PowerDiffRow>
      */
     public function getData(): array
     {
@@ -97,22 +96,33 @@ class Festpower2Action extends ViewAction
             ->andHaving(['>=', 'COUNT(*)', 100])
             ->orderBy([$diff => SORT_ASC]);
 
+        // Keep the rows up to the first gap in the differences
         $prev = -10;
-        return array_filter(ArrayHelper::map(
-            $query->all(),
-            'diff',
-            function (array $row) use (&$prev): ?array {
-                if ((int)$row['diff'] !== $prev + 10) {
-                    return null;
-                }
-                $prev = (int)$row['diff'];
-                return $row;
-            },
-        ));
+        $results = [];
+        foreach ($query->all() as $row) {
+            $row = TypeHelper::array($row);
+            $diff = TypeHelper::int($row['diff']);
+            if ($diff !== $prev + 10) {
+                continue;
+            }
+            $prev = $diff;
+            $results[$diff] = new PowerDiffRow(
+                diff: $diff,
+                battles: TypeHelper::int($row['battles']),
+                higher_wins: TypeHelper::int($row['higher_wins']),
+                mistake_battles: TypeHelper::int($row['mistake_battles']),
+                mistake_higher_wins: TypeHelper::int($row['mistake_higher_wins']),
+            );
+        }
+
+        return $results;
     }
 
     /**
-     * @return array<string, mixed>
+     * The statistics are kept as the database returns them (a numeric string or a float), so that the
+     * view rounds them the same way
+     *
+     * @return array{totalBattles: int, totalMistakeBattles: int}&array<string, int|float|numeric-string|null>
      */
     public function getTotalCounts(): array
     {
@@ -170,6 +180,18 @@ class Festpower2Action extends ViewAction
                 ['not', ['{{battle2}}.[[is_win]]' => null]],
                 ['not', ['{{battle2}}.[[period]]' => null]],
             ]);
-        return TypeHelper::array($query->one());
+        $row = TypeHelper::array($query->one());
+        $results = [
+            'totalBattles' => TypeHelper::int($row['totalBattles']),
+            // SUM() of no rows is NULL
+            'totalMistakeBattles' => TypeHelper::intOrNull($row['totalMistakeBattles']) ?? 0,
+        ];
+        foreach (['avg', 'median', 'q1', 'q3', 'stddev'] as $stat) {
+            foreach (['All', 'Mistake', 'Normal'] as $period) {
+                $results[$stat . $period] = TypeHelper::numericOrNull($row[$stat . $period]);
+            }
+        }
+
+        return $results;
     }
 }

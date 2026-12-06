@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -15,12 +18,12 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "death_reason2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
- * @property integer|null $type_id
- * @property integer|null $weapon_id
- * @property integer|null $subweapon_id
- * @property integer|null $special_id
+ * @property int|null $type_id
+ * @property int|null $weapon_id
+ * @property int|null $subweapon_id
+ * @property int|null $special_id
  * @property string $name
  *
  * @property DeathReasonType2|null $type
@@ -28,12 +31,10 @@ use yii\db\ActiveRecord;
  * @property Subweapon2|null $subweapon
  * @property Weapon2|null $weapon
  */
-class DeathReason2 extends ActiveRecord
+final class DeathReason2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'death_reason2';
     }
@@ -41,7 +42,8 @@ class DeathReason2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -71,7 +73,8 @@ class DeathReason2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -84,34 +87,22 @@ class DeathReason2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getType()
+    public function getType(): ActiveQuery
     {
         return $this->hasOne(DeathReasonType2::class, ['id' => 'type_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSpecial()
+    public function getSpecial(): ActiveQuery
     {
         return $this->hasOne(Special2::class, ['id' => 'special_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSubweapon()
+    public function getSubweapon(): ActiveQuery
     {
         return $this->hasOne(Subweapon2::class, ['id' => 'subweapon_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
     }
@@ -138,35 +129,21 @@ class DeathReason2 extends ActiveRecord
      */
     public function getTranslatedNameList(): array
     {
-        if ($this->type) {
-            switch ($this->type->key) {
-                case 'main':
-                    return Translator::translateToAll('app-weapon2', $this->name);
-
-                case 'sub':
-                    return Translator::translateToAll('app-subweapon2', $this->name);
-
-                case 'special':
-                    return Translator::translateToAll('app-special2', $this->name);
-            }
-        }
-        return Translator::translateToAll('app-death2', $this->name);
+        return match ($this->type?->key) {
+            'main' => Translator::translateToAll('app-weapon2', $this->name),
+            'sub' => Translator::translateToAll('app-subweapon2', $this->name),
+            'special' => Translator::translateToAll('app-special2', $this->name),
+            default => Translator::translateToAll('app-death2', $this->name),
+        };
     }
 
     public function getTranslatedName(?string $language = null): string
     {
-        if ($this->type) {
-            switch ($this->type->key) {
-                case 'main':
-                    return Yii::t('app-weapon2', $this->name, [], $language);
-
-                case 'sub':
-                    return Yii::t('app-subweapon2', $this->name, [], $language);
-
-                case 'special':
-                    return Yii::t('app-special2', $this->name, [], $language);
-            }
-        }
-        return Yii::t('app-death2', $this->name, [], $language);
+        return match ($this->type?->key) {
+            'main' => Yii::t('app-weapon2', $this->name, [], $language),
+            'sub' => Yii::t('app-subweapon2', $this->name, [], $language),
+            'special' => Yii::t('app-special2', $this->name, [], $language),
+            default => Yii::t('app-death2', $this->name, [], $language),
+        };
     }
 }

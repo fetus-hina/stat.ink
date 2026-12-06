@@ -5,23 +5,27 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 
-class m171201_164553_gear_v2 extends Migration
+final class m171201_164553_gear_v2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         if (!$data = $this->getData()) {
             return false;
         }
-        $types = $this->types;
-        $brands = $this->brands;
-        $abilities = $this->abilities;
+        $types = $this->getTypes();
+        $brands = $this->getBrands();
+        $abilities = $this->getAbilities();
         $insert = array_map(
-            fn (array $row): array => [
+            static fn (array $row): array => [
                 $row['key'],
                 $types[$row['type']],
                 $brands[$row['brand']],
@@ -37,6 +41,7 @@ class m171201_164553_gear_v2 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         if (!$data = $this->getData()) {
@@ -44,12 +49,15 @@ class m171201_164553_gear_v2 extends Migration
         }
         $this->delete('gear2', [
             'key' => array_map(
-                fn (array $row): string => $row['key'],
+                static fn (array $row): string => $row['key'],
                 $data,
             ),
         ]);
     }
 
+    /**
+     * @return list<array{key: string, type: string, brand: string, name: string, ability: string}>|null
+     */
     public function getData(): ?array
     {
         $result = [];
@@ -58,39 +66,55 @@ class m171201_164553_gear_v2 extends Migration
         }
         fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
         while (!feof($fh)) {
-            $line = trim(fgets($fh));
-            if ($line != '') {
-                $result[] = Json::decode($line);
+            $line = trim((string)fgets($fh));
+            if ($line !== '') {
+                $row = TypeHelper::array(Json::decode($line));
+                $result[] = [
+                    'key' => TypeHelper::string($row['key']),
+                    'type' => TypeHelper::string($row['type']),
+                    'brand' => TypeHelper::string($row['brand']),
+                    'name' => TypeHelper::string($row['name']),
+                    'ability' => TypeHelper::string($row['ability']),
+                ];
             }
         }
         fclose($fh);
         return $result;
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getTypes(): array
     {
         return ArrayHelper::map(
             (new Query())->select(['id', 'key'])->from('gear_type')->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getBrands(): array
     {
         return ArrayHelper::map(
             (new Query())->select(['id', 'key'])->from('brand2')->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getAbilities(): array
     {
         return ArrayHelper::map(
             (new Query())->select(['id', 'key'])->from('ability2')->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 }

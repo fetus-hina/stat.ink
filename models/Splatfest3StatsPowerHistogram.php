@@ -16,21 +16,22 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "splatfest3_stats_power_histogram".
  *
- * @property integer $splatfest_id
- * @property integer $class_value
- * @property integer $battles
+ * @property int $splatfest_id
+ * @property int $class_value
+ * @property int $battles
  *
  * @property Splatfest3 $splatfest
  */
-class Splatfest3StatsPowerHistogram extends ActiveRecord
+final class Splatfest3StatsPowerHistogram extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splatfest3_stats_power_histogram';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['splatfest_id', 'class_value', 'battles'], 'required'],
@@ -42,7 +43,7 @@ class Splatfest3StatsPowerHistogram extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'splatfest_id' => 'Splatfest ID',

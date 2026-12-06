@@ -26,9 +26,7 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\web\ViewAction;
 
-use function array_filter;
 use function array_merge;
-use function array_values;
 use function preg_replace;
 
 abstract class BaseLatestBattlesAction extends ViewAction
@@ -97,7 +95,7 @@ abstract class BaseLatestBattlesAction extends ViewAction
                 ['now' => Yii::t('app-reltime', 'now')],
                 ArrayHelper::getColumn(
                     $reltimes,
-                    fn (string $format): array => [
+                    static fn (string $format): array => [
                         'one' => preg_replace(
                             '/\b1\b/',
                             '{delta}',
@@ -119,32 +117,22 @@ abstract class BaseLatestBattlesAction extends ViewAction
      */
     private function getBattles(): array
     {
-        return ArrayHelper::getColumn(
-            $this->fetchBattles(),
-            function ($battle): ?array {
-                switch ($battle::class) {
-                    case Battle::class:
-                        return $this->formatBattle1($battle);
+        $results = [];
+        foreach ($this->fetchBattles() as $battle) {
+            $row = match (true) {
+                $battle instanceof Battle => $this->formatBattle1($battle),
+                $battle instanceof Battle2 => $this->formatBattle2($battle),
+                $battle instanceof Battle3 => $this->formatBattle3($battle),
+                $battle instanceof Salmon2 => $this->formatSalmon2($battle),
+                $battle instanceof Salmon3 => $this->formatSalmon3($battle),
+            };
+            // The rows that could not be formatted are skipped, as array_filter() did
+            if ($row) {
+                $results[] = $row;
+            }
+        }
 
-                    case Battle2::class:
-                        return $this->formatBattle2($battle);
-
-                    case Battle3::class:
-                        return $this->formatBattle3($battle);
-
-                    case Salmon2::class:
-                        return $this->formatSalmon2($battle);
-
-                    case Salmon3::class:
-                        return $this->formatSalmon3($battle);
-
-                    default:
-                        return null;
-                }
-            },
-        )
-            |> array_filter(...)
-            |> array_values(...);
+        return $results;
     }
 
     /**

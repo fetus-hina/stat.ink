@@ -9,26 +9,29 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "map3_alias".
  *
- * @property integer $id
- * @property integer $map_id
+ * @property int $id
+ * @property int $map_id
  * @property string $key
  *
  * @property Map3 $map
  */
-class Map3Alias extends ActiveRecord
+final class Map3Alias extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'map3_alias';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['map_id', 'key'], 'required'],
@@ -41,7 +44,8 @@ class Map3Alias extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

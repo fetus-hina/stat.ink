@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\widgets\FA;
 use app\components\widgets\Icon;
 use app\models\User;
 use yii\helpers\Html;
@@ -39,12 +38,12 @@ echo Html::tag(
         ['salmon-v3/index',
           'screen_name' => $user->screen_name,
           'v' => 'simple',
-        ]
+        ],
       ),
       [
         'class' => 'btn btn-default',
         'rel' => 'nofollow',
-      ]
+      ],
     ),
   ]),
 );

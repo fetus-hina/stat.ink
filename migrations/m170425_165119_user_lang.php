@@ -5,18 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
-use app\components\db\Migration;
-use yii\db\Query;
+declare(strict_types=1);
 
-class m170425_165119_user_lang extends Migration
+use app\components\db\Migration;
+
+final class m170425_165119_user_lang extends Migration
 {
+    #[Override]
     public function up()
     {
-        $langId = (new Query())
-            ->select(['id'])
-            ->from('language')
-            ->where(['lang' => 'ja-JP'])
-            ->scalar();
+        $langId = $this->key2id('language', 'ja-JP', 'lang');
 
         $this->execute(
             'ALTER TABLE {{user}} ' .
@@ -25,6 +23,7 @@ class m170425_165119_user_lang extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{user}} ' . implode(', ', [

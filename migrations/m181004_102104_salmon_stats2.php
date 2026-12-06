@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181004_102104_salmon_stats2 extends Migration
+final class m181004_102104_salmon_stats2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('salmon_stats2', [
@@ -27,6 +28,7 @@ class m181004_102104_salmon_stats2 extends Migration
         $this->createIndex('ix_salmon_stats2_1', 'salmon_stats2', ['user_id', 'as_of']);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('salmon_stats2');

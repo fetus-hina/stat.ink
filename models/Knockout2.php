@@ -5,34 +5,35 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "knockout2".
  *
- * @property integer $rule_id
- * @property integer $map_id
- * @property integer $lobby_id
- * @property integer $rank_id
- * @property integer $battles
- * @property integer $knockouts
- * @property double $avg_game_time
- * @property double $avg_knockout_time
+ * @property int $rule_id
+ * @property int $map_id
+ * @property int $lobby_id
+ * @property int $rank_id
+ * @property int $battles
+ * @property int $knockouts
+ * @property float $avg_game_time
+ * @property float $avg_knockout_time
  *
  * @property Lobby2 $lobby
  * @property Map2 $map
  * @property Rank2 $rank
  * @property Rule2 $rule
  */
-class Knockout2 extends ActiveRecord
+final class Knockout2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'knockout2';
     }
@@ -40,7 +41,8 @@ class Knockout2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['rule_id', 'map_id', 'lobby_id', 'rank_id', 'battles', 'knockouts'], 'required'],
@@ -73,7 +75,8 @@ class Knockout2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'rule_id' => 'Rule ID',
@@ -87,34 +90,22 @@ class Knockout2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLobby()
+    public function getLobby(): ActiveQuery
     {
         return $this->hasOne(Lobby2::class, ['id' => 'lobby_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMap()
+    public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map2::class, ['id' => 'map_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRank()
+    public function getRank(): ActiveQuery
     {
         return $this->hasOne(Rank2::class, ['id' => 'rank_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);
     }

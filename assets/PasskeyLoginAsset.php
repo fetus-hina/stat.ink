@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 use yii\web\YiiAsset;
@@ -18,11 +19,13 @@ final class PasskeyLoginAsset extends AssetBundle
     /**
      * @var string
      */
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
 
     /**
      * @var list<string>
      */
+    #[Override]
     public $css = [
         'passkey-login.css',
     ];
@@ -30,6 +33,7 @@ final class PasskeyLoginAsset extends AssetBundle
     /**
      * @var list<string>
      */
+    #[Override]
     public $js = [
         'passkey-login.js',
     ];
@@ -37,6 +41,7 @@ final class PasskeyLoginAsset extends AssetBundle
     /**
      * @var list<class-string<AssetBundle>>
      */
+    #[Override]
     public $depends = [
         ApiFetchAsset::class,
         FontAwesomeAsset::class,

@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\commands\i18n;
 
+use app\components\helpers\I18n as I18nHelper;
 use app\models\Gear2;
 
 use function array_filter;
@@ -20,7 +23,6 @@ use function time;
 use function uksort;
 use function vsprintf;
 
-use const ARRAY_FILTER_USE_BOTH;
 use const DIRECTORY_SEPARATOR;
 
 trait GearNameTrait
@@ -35,18 +37,17 @@ trait GearNameTrait
         ]);
 
         $this->stderr('[JapaneseGear2] Updating ' . $path . "\n");
-        $data = require $path;
+        $data = I18nHelper::loadTranslateTable($path);
 
         // remove empty data
         $data = array_filter(
             $data,
-            fn (string $value, string $key): bool => $value !== '',
-            ARRAY_FILTER_USE_BOTH,
+            static fn (string $value): bool => $value !== '',
         );
 
         $changed = false;
-        foreach (Gear2::find()->asArray()->all() as $gear) {
-            $name = $gear['name'];
+        foreach (Gear2::find()->all() as $gear) {
+            $name = $gear->name;
             if (!isset($data[$name])) {
                 $data[$name] = '';
                 $changed = true;
@@ -58,9 +59,9 @@ trait GearNameTrait
             return 0;
         }
 
-        uksort($data, fn (string $a, string $b): int => strcmp($a . "'", $b . "'"));
+        uksort($data, static fn (int|string $a, int|string $b): int => strcmp($a . "'", $b . "'"));
 
-        $esc = fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
+        $esc = static fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
 
         $file = [];
         $file[] = '<?php';
@@ -75,7 +76,7 @@ trait GearNameTrait
         $file[] = 'return [';
         foreach ($data as $k => $v) {
             $file[] = vsprintf("    '%s' => '%s',", [
-                $esc($k),
+                $esc((string)$k),
                 $esc($v),
             ]);
         }

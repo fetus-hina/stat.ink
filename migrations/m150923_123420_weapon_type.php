@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m150923_123420_weapon_type extends Migration
+final class m150923_123420_weapon_type extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('weapon_type', [
@@ -25,6 +28,7 @@ class m150923_123420_weapon_type extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('weapon_type');

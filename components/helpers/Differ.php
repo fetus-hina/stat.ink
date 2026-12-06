@@ -5,13 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\helpers;
 
 use Exception;
 use Yii;
 
 use function escapeshellarg;
-use function exec;
 use function file_exists;
 use function file_put_contents;
 use function gmdate;
@@ -20,10 +21,9 @@ use function mkdir;
 use function sprintf;
 use function str_starts_with;
 use function tempnam;
-use function time;
 use function unlink;
 
-class Differ
+final class Differ
 {
     public static function diff(
         string $before,
@@ -39,10 +39,10 @@ class Differ
             escapeshellarg($fBefore->get()),
             escapeshellarg($fAfter->get()),
         );
-        $status = $lines = null;
-        @exec($cmdline, $lines, $status);
-        if ($status != 1) {
-            if ($status == 0) {
+        $result = ShellCommand::run($cmdline);
+        $lines = $result->lines;
+        if ($result->status !== 1) {
+            if ($result->status === 0) {
                 return null;
             }
             throw new Exception('Could not create diff');
@@ -54,13 +54,16 @@ class Differ
             && isset($lines[1])
             && str_starts_with($lines[1], '+++ ')
         ) {
-            $time = gmdate('Y-m-d H:i:s', $_SERVER['REQUEST_TIME'] ?? time()) . '.000000000 +0000';
+            $time = gmdate('Y-m-d H:i:s', DateTimeHelper::requestTime()) . '.000000000 +0000';
             $lines[0] = "--- $nameBefore\t$time";
             $lines[1] = "+++ $nameAfter\t$time";
         }
         return implode("\n", $lines);
     }
 
+    /**
+     * @return Resource<string>
+     */
     private static function createTmpFile(string $data): Resource
     {
         $directory = Yii::getAlias('@app/runtime/diff');
@@ -69,16 +72,19 @@ class Differ
                 throw new Exception('Could not create temporary directory');
             }
         }
-        $ret = new Resource(
-            tempnam($directory, 'diff-'),
-            function ($path) {
-                @unlink($path);
-            },
-        );
-        if ($ret->get() === false) {
+        $path = tempnam($directory, 'diff-');
+        if ($path === false) {
             throw new Exception('Could not create temporary file');
         }
-        if (file_put_contents($ret->get(), $data) === false) {
+        $ret = new Resource(
+            $path,
+            static function ($path): void {
+                if (file_exists($path)) {
+                    unlink($path);
+                }
+            },
+        );
+        if (file_put_contents($path, $data) === false) {
             throw new Exception('Could not write to temporary file');
         }
         return $ret;

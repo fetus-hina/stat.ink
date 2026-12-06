@@ -5,6 +5,9 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\DeathReasonType;
 use app\models\Special;
 use app\models\Subweapon;
@@ -13,8 +16,9 @@ use app\models\WeaponType;
 use yii\db\Expression;
 use yii\db\Migration;
 
-class m160304_132438_weapon extends Migration
+final class m160304_132438_weapon extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert(
@@ -23,49 +27,50 @@ class m160304_132438_weapon extends Migration
             [
                 [
                     new Expression("nextval('weapon_id_seq'::regclass)"),
-                    WeaponType::findOne(['key' => 'shooter'])->id,
+                    TypeHelper::instanceOf(WeaponType::findOne(['key' => 'shooter']), WeaponType::class)->id,
                     'sshooter_wasabi',
                     'Wasabi Splattershot',
-                    Subweapon::findOne(['key' => 'splashbomb'])->id,
-                    Special::findOne(['key' => 'tornado'])->id,
+                    TypeHelper::instanceOf(Subweapon::findOne(['key' => 'splashbomb']), Subweapon::class)->id,
+                    TypeHelper::instanceOf(Special::findOne(['key' => 'tornado']), Special::class)->id,
                     new Expression("currval('weapon_id_seq'::regclass)"),
-                    Weapon::findOne(['key' => 'sshooter'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'sshooter']), Weapon::class)->id,
                 ],
                 [
                     new Expression("nextval('weapon_id_seq'::regclass)"),
-                    WeaponType::findOne(['key' => 'shooter'])->id,
+                    TypeHelper::instanceOf(WeaponType::findOne(['key' => 'shooter']), WeaponType::class)->id,
                     'prime_berry',
                     'Berry Splattershot Pro',
-                    Subweapon::findOne(['key' => 'kyubanbomb'])->id,
-                    Special::findOne(['key' => 'bombrush'])->id,
+                    TypeHelper::instanceOf(Subweapon::findOne(['key' => 'kyubanbomb']), Subweapon::class)->id,
+                    TypeHelper::instanceOf(Special::findOne(['key' => 'bombrush']), Special::class)->id,
                     new Expression("currval('weapon_id_seq'::regclass)"),
-                    Weapon::findOne(['key' => 'prime'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'prime']), Weapon::class)->id,
                 ],
                 [
                     new Expression("nextval('weapon_id_seq'::regclass)"),
-                    WeaponType::findOne(['key' => 'charger'])->id,
+                    TypeHelper::instanceOf(WeaponType::findOne(['key' => 'charger']), WeaponType::class)->id,
                     'squiclean_g',
                     'Fresh Squiffer',
-                    Subweapon::findOne(['key' => 'kyubanbomb'])->id,
-                    Special::findOne(['key' => 'daioika'])->id,
+                    TypeHelper::instanceOf(Subweapon::findOne(['key' => 'kyubanbomb']), Subweapon::class)->id,
+                    TypeHelper::instanceOf(Special::findOne(['key' => 'daioika']), Special::class)->id,
                     new Expression("currval('weapon_id_seq'::regclass)"),
-                    Weapon::findOne(['key' => 'squiclean_a'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'squiclean_a']), Weapon::class)->id,
                 ],
             ],
         );
 
-        $type = DeathReasonType::findOne(['key' => 'main'])->id;
+        $type = TypeHelper::instanceOf(DeathReasonType::findOne(['key' => 'main']), DeathReasonType::class)->id;
         $this->batchInsert(
             'death_reason',
             ['type_id', 'key', 'name', 'weapon_id'],
             [
-                [ $type, 'sshooter_wasabi', 'Wasabi Splattershot', Weapon::findOne(['key' => 'sshooter_wasabi'])->id ],
-                [ $type, 'prime_berry', 'Berry Splattershot Pro',Weapon::findOne(['key' => 'prime_berry'])->id ],
-                [ $type, 'squiclean_g', 'Fresh Squiffer', Weapon::findOne(['key' => 'squiclean_g'])->id ],
+                [ $type, 'sshooter_wasabi', 'Wasabi Splattershot', TypeHelper::instanceOf(Weapon::findOne(['key' => 'sshooter_wasabi']), Weapon::class)->id ],
+                [ $type, 'prime_berry', 'Berry Splattershot Pro',TypeHelper::instanceOf(Weapon::findOne(['key' => 'prime_berry']), Weapon::class)->id ],
+                [ $type, 'squiclean_g', 'Fresh Squiffer', TypeHelper::instanceOf(Weapon::findOne(['key' => 'squiclean_g']), Weapon::class)->id ],
             ],
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason', ['key' => ['sshooter_wasabi', 'prime_berry', 'squiclean_g']]);

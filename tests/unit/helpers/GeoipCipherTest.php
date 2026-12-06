@@ -26,8 +26,8 @@ use const OPENSSL_RAW_DATA;
 
 final class GeoipCipherTest extends Unit
 {
-    private const SECRET = 'O3AbjqYVYCnP3SexD2xPV3hmLbNuIoAZlgNqhbRgz4E';
-    private const CONTEXT = 'GeoLite2-City.tar.xz';
+    private const string SECRET = 'O3AbjqYVYCnP3SexD2xPV3hmLbNuIoAZlgNqhbRgz4E';
+    private const string CONTEXT = 'GeoLite2-City.tar.xz';
 
     /**
      * @dataProvider providePlaintext
@@ -39,6 +39,9 @@ final class GeoipCipherTest extends Unit
         $this->assertSame($plaintext, GeoipCipher::decrypt($encrypted, self::SECRET, self::CONTEXT));
     }
 
+    /**
+     * @return array<string, array{string}>
+     */
     public function providePlaintext(): array
     {
         return [
@@ -105,6 +108,9 @@ final class GeoipCipherTest extends Unit
         $method->invoke(null, $cipher);
     }
 
+    /**
+     * @return array<string, array{string, string}>
+     */
     public function provideMismatchedCipher(): array
     {
         return [
@@ -162,6 +168,9 @@ final class GeoipCipherTest extends Unit
         GeoipCipher::decrypt($tampered, self::SECRET, self::CONTEXT);
     }
 
+    /**
+     * @return array<string, array{int}>
+     */
     public function provideTamperOffset(): array
     {
         return [
@@ -201,6 +210,9 @@ final class GeoipCipherTest extends Unit
         GeoipCipher::decrypt($encrypted, $secret, self::CONTEXT);
     }
 
+    /**
+     * @return array<string, array{string}>
+     */
     public function provideInvalidSecret(): array
     {
         return [

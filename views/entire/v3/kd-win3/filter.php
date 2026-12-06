@@ -38,7 +38,7 @@ echo Html::tag(
     ->label(false)
     ->dropDownList(
       array_map(
-        fn (Lobby3 $model): string => Yii::t('app-lobby3', $model->name),
+        static fn (Lobby3 $model): string => Yii::t('app-lobby3', $model->name),
         $lobbies,
       ),
       ['prompt' => Yii::t('app-lobby3', 'Any Lobby')],
@@ -52,7 +52,7 @@ echo Html::tag(
     ->label(false)
     ->dropDownList(
       array_map(
-        fn (Season3 $model): string => Yii::t('app-season3', $model->name),
+        static fn (Season3 $model): string => Yii::t('app-season3', $model->name),
         $seasons,
       ),
     ),

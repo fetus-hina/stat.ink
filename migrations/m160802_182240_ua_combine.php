@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160802_182240_ua_combine extends Migration
+final class m160802_182240_ua_combine extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('agent_group', [
@@ -24,6 +27,7 @@ class m160802_182240_ua_combine extends Migration
         $this->addForeignKey('fk_agent_group_map_1', 'agent_group_map', 'group_id', 'agent_group', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('agent_group_map');

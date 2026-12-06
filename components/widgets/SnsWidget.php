@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Closure;
 use Override;
 use Yii;
 use app\assets\PermalinkDialogAsset;
@@ -18,7 +19,6 @@ use yii\helpers\Html;
 use yii\helpers\Url;
 
 use function implode;
-use function is_callable;
 use function lcfirst;
 use function pathinfo;
 use function preg_match;
@@ -33,6 +33,7 @@ use const PATHINFO_EXTENSION;
  */
 final class SnsWidget extends Widget
 {
+    #[Override]
     public static $autoIdPrefix = 'sns-';
     public string $template;
 
@@ -98,7 +99,8 @@ final class SnsWidget extends Widget
         );
     }
 
-    public function __set($key, $value)
+    #[Override]
+    public function __set($key, $value): void
     {
         $this->init();
         if (preg_match('/^tweet(.+)$/', $key, $match)) {
@@ -109,7 +111,8 @@ final class SnsWidget extends Widget
         }
     }
 
-    public function run()
+    #[Override]
+    public function run(): ?string
     {
         $replace = [
             'feed' => fn (): ?string => $this->procFeed(),
@@ -121,10 +124,10 @@ final class SnsWidget extends Widget
         ];
         return preg_replace_callback(
             '/\{(\w+)\}/',
-            function (array $match) use ($replace): string {
+            static function (array $match) use ($replace): string {
                 if (isset($replace[$match[1]])) {
                     $value = $replace[$match[1]];
-                    return (string)(is_callable($value) ? $value() : $value);
+                    return (string)($value instanceof Closure ? $value() : $value);
                 }
 
                 return $match[0];

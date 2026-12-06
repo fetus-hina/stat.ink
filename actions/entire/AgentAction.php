@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\entire;
 
 use DateInterval;
@@ -19,6 +21,7 @@ use app\models\AgentGroup;
 use app\models\EntireAgentForm;
 use app\models\StatAgentUser;
 use yii\base\Action;
+use yii\db\ActiveQuery;
 use yii\web\NotFoundHttpException;
 
 use function array_keys;
@@ -30,7 +33,7 @@ use function min;
 use const SORT_ASC;
 
 /**
- * @property-read array<int, array<string, mixed>> $combineds
+ * @property-read AgentGroup[] $combineds
  * @property-read list<array{date: string, battle: int, user: int}> $postStats
  */
 final class AgentAction extends Action
@@ -83,10 +86,11 @@ final class AgentAction extends Action
         }
         $ret = [];
         foreach ($list as $a) {
-            $ret[$a['date']] = [
-                'date' => $a['date'],
-                'battle' => (int)$a['battle_count'],
-                'user' => (int)$a['user_count'],
+            $date = TypeHelper::string($a['date']);
+            $ret[$date] = [
+                'date' => $date,
+                'battle' => TypeHelper::int($a['battle_count']),
+                'user' => TypeHelper::int($a['user_count']),
             ];
         }
 
@@ -117,14 +121,14 @@ final class AgentAction extends Action
     }
 
     /**
-     * @return array<int, array<string, mixed>>
+     * @return AgentGroup[]
      */
     public function getCombineds(): array
     {
         try {
             return AgentGroup::find()
                 ->innerJoinWith([
-                    'agentGroupMaps' => function ($q) {
+                    'agentGroupMaps' => static function (ActiveQuery $q): void {
                         $q->orderBy(null);
                     },
                 ], false)
@@ -132,7 +136,6 @@ final class AgentAction extends Action
                     '{{agent_group_map}}.[[agent_name]]' => Base32::decode(TypeHelper::string($this->form?->b32name)),
                 ])
                 ->orderBy(['{{agent_group}}.[[name]]' => SORT_ASC])
-                ->asArray()
                 ->all();
         } catch (RangeException $e) {
             return [];

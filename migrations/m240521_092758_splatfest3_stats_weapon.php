@@ -15,6 +15,7 @@ final class m240521_092758_splatfest3_stats_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upTable();
@@ -26,6 +27,7 @@ final class m240521_092758_splatfest3_stats_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%splatfest3_stats_weapon}}');
@@ -70,7 +72,7 @@ final class m240521_092758_splatfest3_stats_weapon extends Migration
 
     private function upData(): void
     {
-        $stats = fn (string $key): array => [
+        $stats = static fn (string $key): array => [
             "avg_{$key}" => "AVG({{battle_player3}}.[[{$key}]])",
             "sd_{$key}" => "STDDEV_SAMP({{battle_player3}}.[[{$key}]])",
             "min_{$key}" => "MIN({{battle_player3}}.[[{$key}]])",
@@ -152,7 +154,7 @@ final class m240521_092758_splatfest3_stats_weapon extends Migration
                 ', ',
                 array_map(
                     $this->db->quoteColumnName(...),
-                    array_keys($query->select),
+                    array_keys($query->select ?? throw new LogicException('No columns selected')),
                 ),
             ),
             $query->createCommand()->rawSql,
@@ -164,6 +166,7 @@ final class m240521_092758_splatfest3_stats_weapon extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

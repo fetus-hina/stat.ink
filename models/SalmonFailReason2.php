@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -23,7 +24,7 @@ use const SORT_ASC;
 /**
  * This is the model class for table "salmon_fail_reason2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *
@@ -31,14 +32,12 @@ use const SORT_ASC;
  * @property string|null $color
  * @property string|null $short_name
  */
-class SalmonFailReason2 extends ActiveRecord
+final class SalmonFailReason2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_fail_reason2';
     }
@@ -46,7 +45,8 @@ class SalmonFailReason2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -59,7 +59,8 @@ class SalmonFailReason2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -68,10 +69,7 @@ class SalmonFailReason2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSalmon2s()
+    public function getSalmon2s(): ActiveQuery
     {
         return $this->hasMany(Salmon2::class, ['fail_reason_id' => 'id']);
     }
@@ -131,7 +129,7 @@ class SalmonFailReason2 extends ActiveRecord
     public static function openapiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::find()
                 ->orderBy(['id' => SORT_ASC])
                 ->all(),

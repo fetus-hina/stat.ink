@@ -11,12 +11,13 @@ namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\actions\show\userStatGachi\UserRankStat;
+use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\Map;
 use app\models\User;
 use stdClass;
 use yii\db\Query;
-use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
@@ -26,8 +27,7 @@ use function array_shift;
 use function array_slice;
 use function array_sum;
 use function count;
-use function intdiv;
-use function round;
+use function is_array;
 use function strnatcasecmp;
 use function uasort;
 
@@ -37,9 +37,9 @@ use const SORT_DESC;
  * @property-read array<string, string> $maps
  * @property-read list<stdClass> $recentRankData
  * @property-read list<stdClass> $recentWPData
- * @property-read object|null $userRankStat
+ * @property-read UserRankStat|null $userRankStat
  */
-class UserStatGachiAction extends BaseAction
+final class UserStatGachiAction extends BaseAction
 {
     private User $user;
 
@@ -74,13 +74,13 @@ class UserStatGachiAction extends BaseAction
             ->innerJoinWith([
                 'rule',
                 'rule.mode',
-                'rankAfter' => function (Query $q): void {
+                'rankAfter' => static function (Query $q): void {
                     $q->from('rank rank_after');
                 },
             ])
             ->joinWith([
                 'lobby',
-                'rank' => function (Query $q): void {
+                'rank' => static function (Query $q): void {
                     $q->from('rank rank_before');
                 },
             ])
@@ -106,12 +106,13 @@ class UserStatGachiAction extends BaseAction
         $index = 0;
         $ret = [];
         foreach ($query->asArray()->each(200) as $model) {
+            $model = TypeHelper::array($model);
             $ret[] = (object)[
                 'index' => $index--,
-                'rule' => $model['rule']['key'],
+                'rule' => TypeHelper::string(TypeHelper::array($model['rule'])['key']),
                 'exp' => $this->calcGraphExp(
-                    $model['rankAfter']['key'],
-                    $model['rank_exp_after'],
+                    TypeHelper::string(TypeHelper::array($model['rankAfter'])['key']),
+                    TypeHelper::intOrNull($model['rank_exp_after']),
                 ),
                 'movingAvg' => null,
                 'movingAvg50' => null,
@@ -164,11 +165,13 @@ class UserStatGachiAction extends BaseAction
 
         $battles = [];
         foreach ($query->asArray()->each(200) as $battle) {
+            $battle = TypeHelper::array($battle);
+            $map = $battle['map'] ?? null;
             $battles[] = (object)[
                 'index' => -1 * count($battles),
                 'is_win' => $battle['is_win'],
-                'rule' => $battle['rule']['key'],
-                'map' => $battle['map']['key'] ?? null,
+                'rule' => TypeHelper::string(TypeHelper::array($battle['rule'])['key']),
+                'map' => is_array($map) ? TypeHelper::string($map['key']) : null,
                 'totalWP' => null,
                 'movingWP' => null,
                 'movingWP50' => null,
@@ -179,13 +182,13 @@ class UserStatGachiAction extends BaseAction
         }
 
         $battles = array_reverse($battles);
-        $fMoving = function (int $range, int $currentIndex) use (&$battles): ?float {
+        $fMoving = static function (int $range, int $currentIndex) use (&$battles): ?float {
             if ($currentIndex + 1 < $range) {
                 return null;
             }
 
             $tmp = array_slice($battles, $currentIndex + 1 - $range, $range);
-            $win = count(array_filter($tmp, fn (stdClass $a): bool => (bool)$a->is_win));
+            $win = count(array_filter($tmp, static fn (stdClass $a): bool => (bool)$a->is_win));
             return $win * 100 / $range;
         };
         $totalWin = 0;
@@ -203,7 +206,7 @@ class UserStatGachiAction extends BaseAction
         return $battles;
     }
 
-    public function getUserRankStat(): ?stdClass
+    public function getUserRankStat(): ?UserRankStat
     {
         $subQuery = new Query()
             ->select(['id' => 'MAX({{battle}}.[[id]])'])
@@ -218,99 +221,29 @@ class UserStatGachiAction extends BaseAction
             return null;
         }
 
-        $deviation = null;
-        $avgRank = null;
-        $avgRankExp = null;
-        if ($entire = $this->getEntireRankStat()) {
-            $ranks = ['C-', 'C', 'C+', 'B-', 'B', 'B+', 'A-', 'A', 'A+', 'S', 'S+'];
-            $avgExp = (int)round($entire->average);
-            $avgRank = Yii::t('app-rank', $ranks[intdiv($avgExp, 100)]);
-            $avgRankExp = $avgExp % 100;
-        }
-
-        return (object)[
-            'rank' => Yii::t('app-rank', $battle->rankAfter->name ?? ''),
-            'rankExp' => (int)$battle->rank_exp_after,
-            'deviation' => $deviation,
-            'avgRank' => $avgRank,
-            'avgRankExp' => $avgRankExp,
-        ];
+        return new UserRankStat(
+            rank: Yii::t('app-rank', $battle->rankAfter->name ?? ''),
+            rankExp: $battle->rank_exp_after ?? 0,
+        );
     }
 
-    private function calcGraphExp(?string $key, mixed $exp): int
+    private function calcGraphExp(?string $key, ?int $exp): int
     {
-        $exp = (int)$exp;
-        switch ($key) {
-            case 's+':
-                $exp += 1000;
-                break;
-            case 's':
-                $exp += 900;
-                break;
-            case 'a+':
-                $exp += 800;
-                break;
-            case 'a':
-                $exp += 700;
-                break;
-            case 'a-':
-                $exp += 600;
-                break;
-            case 'b+':
-                $exp += 500;
-                break;
-            case 'b':
-                $exp += 400;
-                break;
-            case 'b-':
-                $exp += 300;
-                break;
-            case 'c+':
-                $exp += 200;
-                break;
-            case 'c':
-                $exp += 100;
-                break;
-            case 'c-':
-                $exp += 0;
-                break;
-        }
+        $exp ??= 0;
+        $exp += match ($key) {
+            's+' => 1000,
+            's' => 900,
+            'a+' => 800,
+            'a' => 700,
+            'a-' => 600,
+            'b+' => 500,
+            'b' => 400,
+            'b-' => 300,
+            'c+' => 200,
+            'c' => 100,
+            default => 0,
+        };
         return $exp;
-    }
-
-    private function getEntireRankStat(): ?stdClass
-    {
-        $subQuery = new Query()
-            ->select(['id' => 'MAX({{battle}}.[[id]])'])
-            ->from('battle')
-            ->andWhere(['and',
-                ['not', ['{{battle}}.[[rank_after_id]]' => null]],
-                ['not', ['{{battle}}.[[rank_exp_after]]' => null]],
-            ])
-            ->groupBy('{{battle}}.[[user_id]]');
-
-        $query = new Query()
-            ->select([
-                'rank_key' => '{{rank}}.[[key]]',
-                'rank_exp' => '{{battle}}.[[rank_exp_after]]',
-            ])
-            ->from('battle')
-            ->innerJoin('rank', '{{battle}}.[[rank_after_id]] = {{rank}}.[[id]]')
-            ->andWhere(['{{battle}}.[[id]]' => $subQuery]);
-
-        $exps = [];
-        foreach ($query->createCommand()->query() as $row) {
-            $exps[] = $this->calcGraphExp($row['rank_key'], $row['rank_exp']);
-        }
-        if (count($exps) < 1) {
-            return null;
-        }
-
-        $avgExp = array_sum($exps) / count($exps);
-
-        return (object)[
-            'average' => $avgExp,
-        ];
     }
 
     /**
@@ -318,11 +251,10 @@ class UserStatGachiAction extends BaseAction
      */
     public function getMaps(): array
     {
-        $list = ArrayHelper::map(
-            Map::find()->all(),
-            'key',
-            fn (Map $map): string => Yii::t('app-map', $map->name),
-        );
+        $list = [];
+        foreach (Map::find()->all() as $map) {
+            $list[$map->key] = Yii::t('app-map', $map->name);
+        }
         uasort($list, strnatcasecmp(...));
         return $list;
     }

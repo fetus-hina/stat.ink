@@ -17,7 +17,7 @@ return [
   'format' => 'raw',
   'headerOptions' => ['class' => 'cell-fest-power-before'],
   'label' => Yii::t('app-show-v3', 'Power'),
-  'value' => fn (Battle3 $model): ?string => match (true) {
+  'value' => static fn (Battle3 $model): ?string => match (true) {
     $model->bankara_power_before !== null && $model->bankara_power_before >= 0.1 => vsprintf('%s %s', [
       Icon::s3LobbyBankara(),
       $f->asPower((float)$model->bankara_power_before),

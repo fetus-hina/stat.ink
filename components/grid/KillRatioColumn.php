@@ -101,9 +101,7 @@ class KillRatioColumn extends DataColumn
      */
     protected function getKillRatio(Model $model): ?float
     {
-        return $model->getAttribute('kill_ratio') !== null
-            ? (float)$model->getAttribute('kill_ratio')
-            : null;
+        return TypeHelper::floatOrNull($model->getAttribute('kill_ratio'));
     }
 
     /**
@@ -111,8 +109,7 @@ class KillRatioColumn extends DataColumn
      */
     protected function getKillRate(Model $model): ?float
     {
-        return $model->getAttribute('kill_rate') !== null
-            ? (float)$model->getAttribute('kill_rate') / 100.0
-            : null;
+        $rate = TypeHelper::floatOrNull($model->getAttribute('kill_rate'));
+        return $rate !== null ? $rate / 100.0 : null;
     }
 }

@@ -9,26 +9,29 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "timezone_country".
  *
- * @property integer $timezone_id
- * @property integer $country_id
+ * @property int $timezone_id
+ * @property int $country_id
  *
  * @property Country $country
  * @property Timezone $timezone
  */
-class TimezoneCountry extends ActiveRecord
+final class TimezoneCountry extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'timezone_country';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['timezone_id', 'country_id'], 'required'],
@@ -50,7 +53,8 @@ class TimezoneCountry extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'timezone_id' => 'Timezone ID',

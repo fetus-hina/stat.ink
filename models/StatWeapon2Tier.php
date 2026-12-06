@@ -9,12 +9,14 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
+use app\components\helpers\TypeHelper;
 use app\models\query\StatWeapon2TierQuery;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\Query;
-use yii\helpers\ArrayHelper;
 
+use function array_map;
 use function max;
 use function min;
 use function sqrt;
@@ -27,43 +29,46 @@ use function vsprintf;
 /**
  * This is the model class for table "stat_weapon2_tier".
  *
- * @property integer $id
- * @property integer $version_group_id
+ * @property int $id
+ * @property int $version_group_id
  * @property string $month
- * @property integer $rule_id
- * @property integer $weapon_id
- * @property integer $players_count
- * @property integer $win_count
- * @property double $win_percent
- * @property double $avg_kill
- * @property double $med_kill
- * @property double $stderr_kill
- * @property double $stddev_kill
- * @property double $avg_death
- * @property double $med_death
- * @property double $stderr_death
- * @property double $stddev_death
+ * @property int $rule_id
+ * @property int $weapon_id
+ * @property int $players_count
+ * @property int $win_count
+ * @property float $win_percent
+ * @property float $avg_kill
+ * @property float $med_kill
+ * @property float $stderr_kill
+ * @property float $stddev_kill
+ * @property float $avg_death
+ * @property float $med_death
+ * @property float $stderr_death
+ * @property float $stddev_death
  * @property string $updated_at
  *
  * @property Rule2 $rule
  * @property SplatoonVersionGroup2 $versionGroup
  * @property Weapon2 $weapon
  */
-class StatWeapon2Tier extends ActiveRecord
+final class StatWeapon2Tier extends ActiveRecord
 {
-    public const PLAYERS_COUNT_THRESHOLD = 50;
+    public const int PLAYERS_COUNT_THRESHOLD = 50;
 
+    #[Override]
     public static function find(): StatWeapon2TierQuery
     {
         return new StatWeapon2TierQuery(static::class);
     }
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_weapon2_tier';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [
@@ -127,7 +132,8 @@ class StatWeapon2Tier extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -210,37 +216,44 @@ class StatWeapon2Tier extends ActiveRecord
      */
     public static function getDateVersionPatterns(Rule2 $rule): array
     {
-        $list = new Query()
-            ->select([
-                'vtag' => 'MAX({{v}}.[[tag]])',
-                'vname' => 'MAX({{v}}.[[name]])',
-                'month' => '{{t}}.[[month]]',
-            ])
-            ->from(['t' => static::tableName()])
-            ->innerJoin(
-                ['v' => SplatoonVersionGroup2::tableName()],
-                '{{t}}.[[version_group_id]] = {{v}}.[[id]]',
-            )
-            ->andWhere(['{{t}}.[[rule_id]]' => $rule->id])
-            ->groupBy([
-                't.version_group_id',
-                't.month',
-            ])
-            ->andHaving(['>=', 'MAX({{t}}.[[players_count]])', static::PLAYERS_COUNT_THRESHOLD])
-            ->all();
-        usort($list, fn (array $a, array $b): int => version_compare($b['vtag'], $a['vtag'])
+        $list = array_map(
+            // The tag and the name of a version group are nullable; show them as empty, as before
+            static fn (array $row): array => [
+                'vtag' => TypeHelper::stringOrNull($row['vtag']) ?? '',
+                'vname' => TypeHelper::stringOrNull($row['vname']) ?? '',
+                'month' => TypeHelper::string($row['month']),
+            ],
+            new Query()
+                ->select([
+                    'vtag' => 'MAX({{v}}.[[tag]])',
+                    'vname' => 'MAX({{v}}.[[name]])',
+                    'month' => '{{t}}.[[month]]',
+                ])
+                ->from(['t' => static::tableName()])
+                ->innerJoin(
+                    ['v' => SplatoonVersionGroup2::tableName()],
+                    '{{t}}.[[version_group_id]] = {{v}}.[[id]]',
+                )
+                ->andWhere(['{{t}}.[[rule_id]]' => $rule->id])
+                ->groupBy([
+                    't.version_group_id',
+                    't.month',
+                ])
+                ->andHaving(['>=', 'MAX({{t}}.[[players_count]])', static::PLAYERS_COUNT_THRESHOLD])
+                ->all(),
+        );
+        usort($list, static fn (array $a, array $b): int => version_compare($b['vtag'], $a['vtag'])
                 ?: strcmp($b['month'], $a['month']));
-        return ArrayHelper::map(
-            $list,
-            fn (array $row): string => vsprintf('v%s@%s', [
-                $row['vtag'],
-                substr($row['month'], 0, 7),
-            ]),
-            fn (array $row): array => [
-                'month' => substr($row['month'], 0, 7),
+        $results = [];
+        foreach ($list as $row) {
+            $month = substr($row['month'], 0, 7);
+            $results[vsprintf('v%s@%s', [$row['vtag'], $month])] = [
+                'month' => $month,
                 'vTag' => $row['vtag'],
                 'vName' => $row['vname'],
-            ],
-        );
+            ];
+        }
+
+        return $results;
     }
 }

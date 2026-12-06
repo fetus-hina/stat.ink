@@ -5,12 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\behaviors;
 
 use Override;
 use app\components\helpers\db\Now;
 
-class TimestampBehavior extends \yii\behaviors\TimestampBehavior
+final class TimestampBehavior extends \yii\behaviors\TimestampBehavior
 {
     #[Override]
     public function init(): void

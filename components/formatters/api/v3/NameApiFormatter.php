@@ -11,7 +11,6 @@ namespace app\components\formatters\api\v3;
 
 use Yii;
 use app\models\Language;
-use yii\helpers\ArrayHelper;
 
 use function array_map;
 use function str_replace;
@@ -20,6 +19,11 @@ use const SORT_ASC;
 
 final class NameApiFormatter
 {
+    /**
+     * @var string[]|null
+     */
+    private static ?array $availableLanguageCodes = null;
+
     /**
      * @return array<string, string>|null
      */
@@ -36,16 +40,13 @@ final class NameApiFormatter
      */
     private static function translateToAll(string $usName, string $msgCategory, array $languages): array
     {
-        static $i18n = null;
-        if ($i18n === null) {
-            $i18n = Yii::$app->i18n;
+        $i18n = Yii::$app->i18n;
+        $results = [];
+        foreach ($languages as $lang) {
+            $results[str_replace('-', '_', $lang)] = $i18n->translate($msgCategory, $usName, [], $lang);
         }
 
-        return ArrayHelper::map(
-            $languages,
-            fn (string $lang): string => str_replace('-', '_', $lang),
-            fn (string $lang): string => $i18n->translate($msgCategory, $usName, [], $lang),
-        );
+        return $results;
     }
 
     /**
@@ -63,18 +64,12 @@ final class NameApiFormatter
      */
     private static function getAvailableLanguageCodes(): array
     {
-        /** @var string[]|null $cache */
-        static $cache = null;
-        if ($cache === null) {
-            $cache = array_map(
-                fn (Language $model): string => $model->lang,
-                Language::find()
-                    ->standard()
-                    ->orderBy(['lang' => SORT_ASC])
-                    ->all(),
-            );
-        }
-
-        return $cache;
+        return self::$availableLanguageCodes ??= array_map(
+            static fn (Language $model): string => $model->lang,
+            Language::find()
+                ->standard()
+                ->orderBy(['lang' => SORT_ASC])
+                ->all(),
+        );
     }
 }

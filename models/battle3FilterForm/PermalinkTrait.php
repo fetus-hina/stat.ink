@@ -14,6 +14,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Throwable;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Season3;
 
@@ -27,15 +28,14 @@ use function trim;
 trait PermalinkTrait
 {
     /**
-     * @param string|false $formName
      * @return array<string, string>
      */
-    public function toPermLink($formName = false): array
+    public function toPermLink(string|false $formName = false): array
     {
         $formName = trim(is_string($formName) ? $formName : $this->formName());
 
         $ret = [];
-        $push = function (string $key, string $value) use ($formName, &$ret): void {
+        $push = static function (string $key, string $value) use ($formName, &$ret): void {
             if ($formName !== '') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
@@ -62,7 +62,7 @@ trait PermalinkTrait
 
         $termValue = trim((string)$this->term);
         if ($termValue !== '') {
-            $pushTerm = function (int $from, int $to) use ($push): void {
+            $pushTerm = static function (int $from, int $to) use ($push): void {
                 $push('term', 'term');
                 $push('term_from', "@{$from}");
                 $push('term_to', "@{$to}");
@@ -90,7 +90,7 @@ trait PermalinkTrait
      */
     private function permaLink24H(callable $push): void
     {
-        $now = $_SERVER['REQUEST_TIME'];
+        $now = DateTimeHelper::requestTime();
         $push($now - 86400, $now - 1);
     }
 
@@ -99,7 +99,7 @@ trait PermalinkTrait
      */
     private function permaLinkPeriod(callable $push, int $offset): void
     {
-        $currentPeriod = (int)floor($_SERVER['REQUEST_TIME'] / 7200);
+        $currentPeriod = (int)floor(DateTimeHelper::requestTime() / 7200);
         $targetPeriod = $offset + $currentPeriod;
         $push(
             $targetPeriod * 7200,
@@ -148,7 +148,7 @@ trait PermalinkTrait
     private function permaLinkDay(callable $push, int $offset): void
     {
         $now = new DateTimeImmutable('now', new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp($_SERVER['REQUEST_TIME']);
+            ->setTimestamp(DateTimeHelper::requestTime());
         $today = $now->setTime(0, 0, 0);
         $target = match (true) {
             $offset < 0 => $today->sub(new DateInterval(sprintf('P%dD', -1 * $offset))),

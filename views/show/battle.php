@@ -44,7 +44,7 @@ TypeHelper::instanceOf($this->context, Controller::class)->layout = 'main';
 $user = $battle->user;
 $canonicalUrl = Url::to(
   ['show/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id],
-  true
+  true,
 );
 $title = Yii::t('app-battle', 'Results of {name}\'s Battle', ['name' => $user->name]);
 $this->title = sprintf('%s | %s', Yii::$app->name, $title);
@@ -65,7 +65,7 @@ $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:url', 'content' => $canonicalUrl]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 $this->registerMetaTag(['name' => 'twitter:description', 'content' => implode(' | ', $summary)]);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag([
     'name' => 'twitter:creator',
     'content' => sprintf('@%s', $user->twitter),
@@ -79,7 +79,7 @@ if ($battle->previousBattle) {
         'screen_name' => $user->screen_name,
         'battle' => $battle->previousBattle->id,
       ],
-      true
+      true,
     ),
   ]);
 }
@@ -91,7 +91,7 @@ if ($battle->nextBattle) {
         'screen_name' => $user->screen_name,
         'battle' => $battle->nextBattle->id,
       ],
-      true
+      true,
     ),
   ]);
 }
@@ -105,7 +105,6 @@ $this->registerCss(implode('', [
   '.image-container{margin-bottom:15px}',
 ]));
 
-$specials = Special::find()->asArray()->all();
 ?>
 <div itemscope itemtype="http://schema.org/BlogPosting" class="container">
   <span itemscope itemtype="http://schema.org/BreadcrumbList">
@@ -120,7 +119,7 @@ $specials = Special::find()->asArray()->all();
           ['show/user',
             'screen_name' => $user->screen_name,
           ],
-          true
+          true,
         ),
       ]) . "\n" ?>
       <?= Html::tag('meta', '', ['itemprop' => 'title', 'content' => $user->name]) . "\n" ?>
@@ -130,7 +129,7 @@ $specials = Special::find()->asArray()->all();
     Yii::t('app-battle', 'Results of {name}\'s Battle', [
       'name' => Html::a(
         Html::encode($user->name),
-        ['show/user', 'screen_name' => $user->screen_name]
+        ['show/user', 'screen_name' => $user->screen_name],
       ),
     ])
   ?></h1>
@@ -141,13 +140,13 @@ $specials = Special::find()->asArray()->all();
     Html::encode(
       Yii::t(
         'app-show',
-        'This battle was recorded with an outdated version of IkaLog. Please upgrade to the latest version.'
-      )
+        'This battle was recorded with an outdated version of IkaLog. Please upgrade to the latest version.',
+      ),
     ),
     ['style' => [
       'font-weight' => 'bold',
       'color' => '#f00',
-    ]]
+    ]],
   ) . "\n" ?>
 <?php } ?>
 
@@ -172,7 +171,7 @@ $specials = Special::find()->asArray()->all();
             'itemscope' => null,
             'itemprop' => 'image',
             'itemtype' => 'http://schema.org/ImageObject',
-          ]
+          ],
         ) . "\n" ?>
       </div>
 <?php } ?>
@@ -192,7 +191,7 @@ $specials = Special::find()->asArray()->all();
             'itemscope' => null,
             'itemprop' => 'image',
             'itemtype' => 'http://schema.org/ImageObject',
-          ]
+          ],
         ) . "\n" ?>
       </div>
       <?= Html::tag('meta', '', [
@@ -218,7 +217,7 @@ $specials = Special::find()->asArray()->all();
               'screen_name' => $user->screen_name,
               'battle' => $battle->previousBattle->id,
             ],
-            ['class' => 'btn btn-default']
+            ['class' => 'btn btn-default'],
           ) . "\n" ?>
         </div>
 <?php } ?>
@@ -233,7 +232,7 @@ $specials = Special::find()->asArray()->all();
               'screen_name' => $user->screen_name,
               'battle' => $battle->nextBattle->id,
             ],
-            ['class' => 'btn btn-default']
+            ['class' => 'btn btn-default'],
           ) . "\n" ?>
         </div>
 <?php } ?>
@@ -253,7 +252,7 @@ $specials = Special::find()->asArray()->all();
 <?php if ($battle->lobby) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Lobby')) ?></th>
-            <td><?= Html::encode(Yii::t('app-rule', $battle->lobby->name)) ?></th>
+            <td><?= Html::encode(Yii::t('app-rule', $battle->lobby->name)) ?></td>
           </tr>
 <?php } ?>
 <?php if ($battle->rule) { ?>
@@ -262,7 +261,7 @@ $specials = Special::find()->asArray()->all();
               Html::encode(Yii::t('app', 'Mode')),
               Html::a(
                 Icon::stats(),
-                ['show/user-stat-by-rule', 'screen_name' => $user->screen_name]
+                ['show/user-stat-by-rule', 'screen_name' => $user->screen_name],
               ),
             ]) ?></th>
             <td><?= implode(' ', [
@@ -273,7 +272,7 @@ $specials = Special::find()->asArray()->all();
                   'filter' => [
                     'rule' => $battle->rule->key,
                   ],
-                ]
+                ],
               ),
               Html::encode(Yii::t('app-rule', $battle->rule->name)),
             ]) ?></td>
@@ -296,12 +295,12 @@ $specials = Special::find()->asArray()->all();
                   'filter' => [
                     'map' => $battle->map->key,
                   ],
-                ]
+                ],
               ),
               Html::tag(
                 'span',
                 Html::encode(Yii::t('app-map', $battle->map->name)),
-                ['itemprop' => 'contentLocation']
+                ['itemprop' => 'contentLocation'],
               ),
             ]) ?></td>
           </tr>
@@ -317,7 +316,7 @@ $specials = Special::find()->asArray()->all();
                   'filter' => [
                     'weapon' => $battle->weapon->key,
                   ],
-                ]
+                ],
               ),
               Html::encode(Yii::t('app-weapon', $battle->weapon->name)),
               Html::encode(sprintf('(%s)', implode(' / ', [
@@ -330,25 +329,25 @@ $specials = Special::find()->asArray()->all();
 <?php if ($battle->rank || $battle->rankAfter) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Rank')) ?></th>
-            <td><?= implode(' ', array_filter(ArrayHelper::toFlatten([
-              ($battle->rank)
+            <td><?= implode(' ', array_map(TypeHelper::string(...), array_filter(ArrayHelper::toFlatten([
+              $battle->rank
                 ? [
                   Html::encode(Yii::t('app-rank', $battle->rank->name)),
-                  ($battle->rank_exp !== null)
+                  $battle->rank_exp !== null
                     ? Html::encode((string)$battle->rank_exp)
-                    : ''
+                    : '',
                 ]
                 : '?',
               (string)FA::fas('arrow-right')->fw(),
-              ($battle->rankAfter)
+              $battle->rankAfter
                 ? [
                   Html::encode(Yii::t('app-rank', $battle->rankAfter->name)),
-                  ($battle->rank_exp_after !== null)
+                  $battle->rank_exp_after !== null
                     ? Html::encode((string)$battle->rank_exp_after)
-                    : ''
+                    : '',
                 ]
                 : '?',
-            ]))) ?></td>
+            ])))) ?></td>
           </tr>
 <?php } ?>
 <?php if ($battle->level || $battle->level_after) { ?>
@@ -371,36 +370,36 @@ $specials = Special::find()->asArray()->all();
                 (string)FA::fas('square')->fw(),
                 ['style' => [
                   'color' => '#' . $battle->my_team_color_rgb,
-                ]]
+                ]],
               ) . "\n" ?>
 <?php } ?>
-              <?= implode(' ', array_filter(ArrayHelper::toFlatten([
-                ($battle->festTitle)
+              <?= implode(' ', array_map(TypeHelper::string(...), array_filter(ArrayHelper::toFlatten([
+                $battle->festTitle
                   ? [
                     Html::encode(Yii::t('app-fest', $battle->festTitle->getName($battle->gender), [
                       '***',
                       '***',
                     ])),
-                    ($battle->fest_exp !== null)
+                    $battle->fest_exp !== null
                       ? Html::encode((string)$battle->fest_exp)
                       : '',
                   ]
                   : '?',
                 (string)FA::fas('arrow-right')->fw(),
-                ($battle->festTitleAfter)
+                $battle->festTitleAfter
                   ? [
                     Html::encode(
                       Yii::t('app-fest', $battle->festTitleAfter->getName($battle->gender), [
                         '***',
                         '***',
-                      ])
+                      ]),
                     ),
-                    ($battle->fest_exp_after !== null)
+                    $battle->fest_exp_after !== null
                       ? Html::encode((string)$battle->fest_exp_after)
                       : '',
                   ]
                   : '?',
-              ]))) . "\n" ?>
+              ])))) . "\n" ?>
             </td>
           </tr>
 <?php } ?>
@@ -426,7 +425,7 @@ $specials = Special::find()->asArray()->all();
             <td>
 <?php if ($battle->isGachi && $battle->is_knock_out !== null) { ?>
               <?= (
-                ($battle->is_knock_out)
+                $battle->is_knock_out
                   ? Html::tag('span', Html::encode(Yii::t('app-results', 'Knockout')), [
                     'class' => 'label label-info',
                   ])
@@ -436,7 +435,7 @@ $specials = Special::find()->asArray()->all();
               ) . "\n" ?>
 <?php } ?>
               <?= (
-                ($battle->is_win)
+                $battle->is_win
                   ? Html::tag('span', Html::encode(Yii::t('app-results', 'Won')), [
                     'class' => 'label label-success',
                   ])
@@ -458,10 +457,10 @@ $specials = Special::find()->asArray()->all();
             <th><?= Html::encode(Yii::t('app-results', 'Kills / Deaths')) ?></th>
             <td>
               <?= Html::encode(vsprintf('%s / %s', [
-                ($battle->kill === null)
+                $battle->kill === null
                   ? '?'
                   : Yii::$app->formatter->asInteger((int)$battle->kill),
-                ($battle->death === null)
+                $battle->death === null
                   ? '?'
                   : Yii::$app->formatter->asInteger((int)$battle->death),
               ])) . "\n" ?>
@@ -477,14 +476,14 @@ $specials = Special::find()->asArray()->all();
 <?php if ($battle->kill !== null && $battle->death !== null) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-results', 'Kill Ratio')) ?></th>
-            <td><?= ($battle->kill_ratio === null)
+            <td><?= $battle->kill_ratio === null
               ? Html::encode(Yii::t('app', 'N/A'))
               : Html::encode(Yii::$app->formatter->asDecimal((float)$battle->kill_ratio, 2))
             ?></td>
           </tr>
           <tr>
             <th><?= Html::encode(Yii::t('app-results', 'Kill Rate')) ?></th>
-            <td><?= ($battle->kill_rate === null)
+            <td><?= $battle->kill_rate === null
               ? Html::encode(Yii::t('app', 'N/A'))
               : Html::encode(Yii::$app->formatter->asPercent((float)$battle->kill_rate, 1))
             ?></td>
@@ -519,14 +518,14 @@ $specials = Special::find()->asArray()->all();
                     <td><?= Html::encode(
                       $deathReason->reason->translatedName
                         ? $deathReason->reason->translatedName
-                        : '?'
+                        : '?',
                     ) ?></td>
                     <td style="padding:0 10px">:</td>
                     <td><?= Html::encode(
                       Yii::t('app', '{nFormatted} {n, plural, =1{time} other{times}}', [
                         'n' => $deathReason->count,
                         'nFormatted' => Yii::$app->formatter->asDecimal($deathReason->count),
-                      ])
+                      ]),
                     ) ?></td>
                   </tr>
 <?php } ?>
@@ -539,7 +538,7 @@ $specials = Special::find()->asArray()->all();
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Turf Inked + Bonus')) ?></th>
             <td><?= Html::encode(vsprintf('%s P', [
-              ($battle->inked === null)
+              $battle->inked === null
                 ? Yii::$app->formatter->asInteger((int)$battle->my_point)
                 : (
                   ($battle->is_win && $battle->bonus)
@@ -548,7 +547,7 @@ $specials = Special::find()->asArray()->all();
                       Yii::$app->formatter->asInteger((int)$battle->bonus->bonus),
                     ])
                     : Yii::$app->formatter->asInteger((int)$battle->inked)
-                )
+                ),
             ])) ?></td>
           </tr>
 <?php } ?>
@@ -591,11 +590,11 @@ $specials = Special::find()->asArray()->all();
             <th><?= Html::encode(Yii::t('app-battle', 'Cash')) ?></th>
             <td>
               <?= implode(' ', [
-                ($battle->cash === null)
+                $battle->cash === null
                   ? Html::encode('?')
                   : Html::encode(Yii::$app->formatter->asInteger((int)$battle->cash)),
                 (string)FA::fas('arrow-right')->fw(),
-                ($battle->cash_after === null)
+                $battle->cash_after === null
                   ? Html::encode('?')
                   : Html::encode(Yii::$app->formatter->asInteger((int)$battle->cash_after)),
               ]) . "\n" ?>
@@ -618,7 +617,7 @@ $specials = Special::find()->asArray()->all();
                     ],
                   ]),
                 ]),
-                Url::to($battle->battleImageGear->url, true)
+                Url::to($battle->battleImageGear->url, true),
               ) ?></span>
 <?php } ?>
             </th>
@@ -628,7 +627,7 @@ $specials = Special::find()->asArray()->all();
           </tr>
 <?php } ?>
 <?php $_editable = Yii::$app->user->getIdentity()?->id === $battle->user_id ?>
-<?php if ($battle->link_url != '' || $_editable) { ?>
+<?php if (!TypeHelper::isBlank($battle->link_url) || $_editable) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Link')) ?></th>
             <td id="link-cell">
@@ -639,11 +638,11 @@ $specials = Special::find()->asArray()->all();
                   'url' => $battle->link_url,
                 ],
               ]) . "\n" ?>
-<?php if ($battle->link_url != '') { ?>
+<?php if (!TypeHelper::isBlank($battle->link_url)) { ?>
                 <?= Html::a(
                   Html::encode($battle->link_url), //TODO: decode IDN
                   $battle->link_url,
-                  ['rel' => 'nofollow']
+                  ['rel' => 'nofollow'],
                 ) . "\n" ?>
 <?php } ?>
 <?php if ($_editable) { ?>
@@ -670,7 +669,7 @@ $specials = Special::find()->asArray()->all();
                     'data' => [
                       'error' => Yii::t('app-battle', 'Could not be updated.'),
                     ],
-                   ]
+                  ],
                 ) . "\n" ?>
               </div>
 <?php } ?>
@@ -679,20 +678,20 @@ $specials = Special::find()->asArray()->all();
 <?php } ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Battle Start')) ?></th>
-            <td><?= ($battle->start_at)
+            <td><?= $battle->start_at
               ? TimestampColumnWidget::widget([
                 'value' => $battle->start_at,
-                'showRelative' => true
+                'showRelative' => true,
               ])
               : '?'
             ?></td>
           </tr>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Battle End')) ?></th>
-            <td><?= ($battle->end_at)
+            <td><?= $battle->end_at
               ? TimestampColumnWidget::widget([
                 'value' => $battle->end_at,
-                'showRelative' => true
+                'showRelative' => true,
               ])
               : '?'
             ?></td>
@@ -703,7 +702,7 @@ $specials = Special::find()->asArray()->all();
 <?php if ($battle->at && ($_t = strtotime($battle->at))) { ?>
               <?= TimestampColumnWidget::widget([
                 'value' => $battle->at,
-                'showRelative' => true
+                'showRelative' => true,
               ]) . "\n" ?>
 <?php foreach (['dateCreated', 'dateModified', 'datePublished'] as $itemprop) { ?>
               <?= Html::tag('meta', '', [
@@ -718,24 +717,24 @@ $specials = Special::find()->asArray()->all();
           <tr>
             <th><?= Html::encode(Yii::t('app', 'User Agent')) ?></th>
             <td><?= vsprintf('%s / %s', [
-              ($battle->agent->productUrl)
+              $battle->agent->productUrl
                 ? Html::a(
                   Html::encode($battle->agent->name),
                   $battle->agent->productUrl,
                   [
                     'target' => '_blank',
                     'rel' => 'nofollow',
-                  ]
+                  ],
                 )
                 : Html::encode($battle->agent->name),
-              ($battle->agent->versionUrl)
+              $battle->agent->versionUrl
                 ? Html::a(
                   Html::encode($battle->agent->version),
                   $battle->agent->versionUrl,
                   [
                     'target' => '_blank',
                     'rel' => 'nofollow',
-                  ]
+                  ],
                 )
                 : Html::encode($battle->agent->version),
             ]) ?></td>
@@ -750,7 +749,7 @@ $specials = Special::find()->asArray()->all();
 <?php foreach ($battle->extraData as $k => $v) { ?>
                   <tr>
                     <th scope="row"><?= Html::encode(Yii::t('app-ua-vars', $k)) ?></th>
-                    <td><?= Html::encode(Yii::t('app-ua-vars-v', $v)) ?></td>
+                    <td><?= Html::encode(Yii::t('app-ua-vars-v', TypeHelper::stringOrNull($v) ?? '')) ?></td>
                   </tr>
 <?php } ?>
                 </tbody>
@@ -758,14 +757,14 @@ $specials = Special::find()->asArray()->all();
             </td>
           </tr>
 <?php } ?>
-<?php if ($battle->note != '') { ?>
+<?php if (!TypeHelper::isBlank($battle->note)) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Note')) ?></th>
             <td><?= $battle->note |> Html::encode(...) |> nl2br(...) ?></td>
           </tr>
 <?php } ?>
 <?php if (
-  $battle->private_note != '' &&
+  !TypeHelper::isBlank($battle->private_note) &&
   Yii::$app->user->getIdentity()?->id === $user->id
 ) { ?>
 <?php BattlePrivateNoteAsset::register($this) ?>
@@ -784,7 +783,7 @@ $specials = Special::find()->asArray()->all();
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Game Version')) ?></th>
             <td><?=
-              ($battle->splatoonVersion)
+              $battle->splatoonVersion
                 ? Html::encode($battle->splatoonVersion->name)
                 : Html::encode(Yii::t('app', 'Unknown'))
             ?></td>
@@ -798,7 +797,7 @@ $specials = Special::find()->asArray()->all();
           'screen_name' => $user->screen_name,
           'battle' => $battle->id,
         ],
-        ['class' => 'btn btn-default']
+        ['class' => 'btn btn-default'],
       ) ?></p>
 <?php } ?>
 <?php $hasExtendedData = false ?>
@@ -854,7 +853,7 @@ $hasExtendedData = true;
               [
                 'class' => 'col-kr auto-tooltip',
                 'title' => Yii::t('app-results', 'Kill Ratio'),
-              ]
+              ],
             ) . "\n" ?>
             <?= Html::tag(
               'th',
@@ -862,13 +861,13 @@ $hasExtendedData = true;
               [
                 'class' => 'col-kr auto-tooltip',
                 'title' => Yii::t('app-results', 'Kill Rate'),
-              ]
+              ],
             ) . "\n" ?>
           </tr>
         </thead>
         <tbody>
 <?php
-$teams = ($battle->is_win === false) ? ['his', 'my'] : ['my', 'his'];
+$teams = $battle->is_win === false ? ['his', 'my'] : ['my', 'his'];
 $bonus = $battle->bonus->bonus ?? 300;
 ?>
 <?php foreach ($teams as $i => $teamKey) { ?>
@@ -902,7 +901,7 @@ foreach ($battle->$attr as $player) {
 }
 ?>
             <?= Html::beginTag('tr', ['class' => 'bg-' . $teamKey]) . "\n" ?>
-              <th colspan="2"><?= ($teamKey === 'my')
+              <th colspan="2"><?= $teamKey === 'my'
                 ? Html::encode(Yii::t('app', 'Good Guys'))
                 : Html::encode(Yii::t('app', 'Bad Guys'))
               ?></th>
@@ -911,13 +910,13 @@ foreach ($battle->$attr as $player) {
               <td></td>
 <?php } ?>
 <?php if (!$hidePoint) { ?>
-              <td class="text-right"><?= ($totalPoint !== null)
+              <td class="text-right"><?= $totalPoint !== null
                 ? Html::encode(Yii::$app->formatter->asInteger($totalPoint))
                 : ''
               ?></td>
 <?php } ?>
               <td class="text-center"><?=
-                ($hasNull)
+                $hasNull
                   ? ''
                   : Html::encode(vsprintf('%s / %s', [
                     Yii::$app->formatter->asInteger($totalKill),
@@ -925,20 +924,20 @@ foreach ($battle->$attr as $player) {
                   ]))
               ?></td>
               <td class="text-right"><?=
-                ($hasNull || ($totalDeath == 0) && ($totalKill == 0))
+                ($hasNull || ($totalDeath === 0) && ($totalKill === 0))
                   ? ''
                   : Html::encode(Yii::$app->formatter->asDecimal(
-                    ($totalDeath == 0)
+                    $totalDeath === 0
                       ? 99.99
-                      : ($totalKill / $totalDeath),
-                    2
+                      : $totalKill / $totalDeath,
+                    2,
                   ))
               ?></td>
               <td class="text-right">
 <?php if (!$hasNull && ($totalDeath > 0 || $totalKill > 0)) { ?>
                 <?= Html::encode(Yii::$app->formatter->asPercent(
                   $totalKill / ($totalKill + $totalDeath),
-                  1
+                  1,
                 )) . "\n" ?>
 <?php } ?>
               </td>
@@ -963,45 +962,47 @@ foreach ($battle->$attr as $player) {
                         Yii::t('app-special', $player->weapon->special->name),
                       ]),
                     ]),
-                  ]
+                  ],
                 ) . "\n" ?>
 <?php } ?>
               </td>
               <td class="col-level text-right"><?= Html::encode((string)$player->level) ?></td>
 <?php if (!$hideRank) { ?>
               <td class="col-rank text-center"><?= Html::encode(
-                Yii::t('app-rank', $player->rank->name ?? '')
+                Yii::t('app-rank', $player->rank->name ?? ''),
               ) ?></td>
 <?php } ?>
 <?php if (!$hidePoint) { ?>
               <td class="col-point text-right"><?= Html::encode(
-                ($player->point !== null)
+                $player->point !== null
                   ? Yii::$app->formatter->asInteger($player->point)
-                  : ''
+                  : '',
               ) ?></td>
 <?php } ?>
               <td class="col-kd text-center">
-                <?= (($player->kill === null) ? '?' : Html::encode((string)$player->kill)) . "\n" ?>
+                <?= ($player->kill === null ? '?' : Html::encode((string)$player->kill)) . "\n" ?>
 <?php if ($hasMyKill && $teamKey === 'his') { ?>
-                (<?= ($player->my_kill === null) ? '?' : Html::encode((string)$player->my_kill) ?>)
+                (<?= $player->my_kill === null ? '?' : Html::encode((string)$player->my_kill) ?>)
 <?php } ?>
                 /
-                <?= (($player->death === null) ? '?' : Html::encode((string)$player->death)) . "\n" ?>
+                <?= ($player->death === null ? '?' : Html::encode((string)$player->death)) . "\n" ?>
                 <?= KillRatioBadgeWidget::widget([
                   'kill' => $player->kill,
                   'death' => $player->death,
                 ]) . "\n" ?>
               </td>
               <td class="col-kr text-right"><?php
-                if ($player->death == 0) {
-                  if ($player->kill > 0) {
-                    echo Html::encode(Yii::$app->formatter->asDecimal(99.99, 2));
+                if ($player->kill !== null && $player->death !== null) {
+                  if ($player->death === 0) {
+                    if ($player->kill > 0) {
+                      echo Html::encode(Yii::$app->formatter->asDecimal(99.99, 2));
+                    }
+                  } else {
+                    echo Html::encode(Yii::$app->formatter->asDecimal(
+                      $player->kill / $player->death,
+                      2,
+                    ));
                   }
-                } else {
-                  echo Html::encode(Yii::$app->formatter->asDecimal(
-                    $player->kill / $player->death,
-                    2
-                  ));
                 }
               ?></td>
               <td class="col-kr text-right"><?php
@@ -1009,7 +1010,7 @@ foreach ($battle->$attr as $player) {
                   if ($player->kill > 0 || $player->death > 0) {
                     echo Html::encode(Yii::$app->formatter->asPercent(
                       $player->kill / ($player->kill + $player->death),
-                      1
+                      1,
                     ));
                   }
                 }
@@ -1021,7 +1022,7 @@ foreach ($battle->$attr as $player) {
       </table>
 <?php } ?>
 <?php if ($battle->events) { ?>
-<?php $events = @json_decode($battle->events, false) ?>
+<?php $events = json_decode($battle->events, false) ?>
 <?php if ($events) { ?>
 <?php
 BattleTimelineAsset::register($this);
@@ -1045,25 +1046,25 @@ $this->registerJsVar('deathReasons', $battle->getDeathReasonNamesFromEvents());
               ]) . "\n" ?>
 <?php if ($battle->rule->key === 'yagura' || $battle->rule->key === 'hoko') { ?>
               <?= Html::encode(
-                Yii::t('app-show', 'Enable noise reduction (position of the objective)')
+                Yii::t('app-show', 'Enable noise reduction (position of the objective)'),
               ) . "\n" ?>
 <?php } elseif ($battle->rule->key === 'area') { ?>
               <?= Html::encode(
-                Yii::t('app-show', 'Enable noise reduction (count)')
+                Yii::t('app-show', 'Enable noise reduction (count)'),
               ) . "\n" ?>
 <?php } ?>
             </label>
           </p>
 <?php } ?>
 <?php
-$iconLoad = function (string $path): JsExpression {
+$iconLoad = static function (string $path): JsExpression {
   $am = Yii::$app->assetManager;
   return new JsExpression(vsprintf('imgLoad(%s)', [
     Json::encode($am->getAssetUrl($am->getBundle(GraphIconAsset::class), $path)),
   ]));
 };
 $this->registerJsVar('imgLoad', new JsExpression(
-  'function(n){var r=new Image;return r.src=n,r}'
+  'function(n){var r=new Image;return r.src=n,r}',
 ));
 $this->registerJsVar('graphIcon', [
   'dead' => $iconLoad('dead/default.png'),
@@ -1072,11 +1073,9 @@ $this->registerJsVar('graphIcon', [
   'lowInk' => $iconLoad('low_ink.png'),
   'specialCharged' => $iconLoad('special_charged.png'),
   'specials' => ArrayHelper::map(
-    Special::find()->asArray()->all(),
+    Special::find()->all(),
     'key',
-    function (array $item) use ($iconLoad): JsExpression {
-      return $iconLoad('specials/' . $item['key'] . '.png');
-    }
+    static fn (Special $special): JsExpression => $iconLoad('specials/' . $special->key . '.png'),
   ),
 ]);
 if ($battle->rule) {
@@ -1099,9 +1098,7 @@ $this->registerJs($js, View::POS_BEGIN);
 $this->registerJsVar('specialNames', ArrayHelper::map(
   Special::find()->orderBy('key')->all(),
   'key',
-  function (Special $sp): string {
-    return Yii::t('app-special', $sp->name);
-  }
+  static fn (Special $sp): string => Yii::t('app-special', $sp->name),
 ));
 $this->registerJsVar('timelineTranslates', [
   'badGuys' => Yii::t('app', 'Bad Guys'),
@@ -1140,12 +1137,12 @@ if ($effects) {
       <p class="text-right"><?= Html::a(
           Html::encode(Yii::t('app', 'Edit')),
           ['show/edit-battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id],
-          ['class' => 'btn btn-default']
+          ['class' => 'btn btn-default'],
       ) ?></p>
 <?php } ?>
     </div>
     <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
-      <?= $this->render("//includes/user-miniinfo", ["user" => $user]) . "\n" ?>
+      <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
       <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
@@ -1159,9 +1156,9 @@ if ($effects) {
         'content' => Url::to(
           Yii::$app->getAssetManager()->getAssetUrl(
             Yii::$app->getAssetManager()->getBundle(AppAsset::class),
-            'favicon.png'
+            'favicon.png',
           ),
-          true
+          true,
         ),
       ]) . "\n" ?>
       <meta itemprop="width" content="512">

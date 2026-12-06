@@ -50,7 +50,7 @@ final class SalmonStatsV3
     {
         $now = new DateTimeImmutable('now', new DateTimeZone('Etc/UTC'));
         return Yii::$app->db->transaction(
-            fn (Connection $db): bool => self::createImpl($db, $user, $now),
+            static fn (Connection $db): bool => self::createImpl($db, $user, $now),
             Transaction::REPEATABLE_READ,
         );
     }
@@ -58,17 +58,17 @@ final class SalmonStatsV3
     private static function createImpl(Connection $db, User $user, DateTimeImmutable $now): bool
     {
         $tasks = [
-            'createUserStats' => fn () => self::createUserStats($db, $user, $now),
-            'createUserGoldenEggStats' => fn () => self::createUserGoldenEggStats($db, $user, $now),
-            'createBigrunStats' => fn () => self::createBigrunStats($db, $user, $now),
-            'createEggstraWorkStats' => fn () => self::createEggstraWorkStats($db, $user, $now),
-            'createBadgeProgress' => fn () => self::createBadgeProgress($db, $user, $now),
-            'createUserEventStats' => fn () => self::createUserEventStats($db, $user),
-            'createUserSpecialStats' => fn () => self::createUserSpecialStats($db, $user),
-            'createUserWeaponStats' => fn () => self::createUserWeaponStats($db, $user),
-            'createPlayedWithStats' => fn () => self::createPlayedWithStats($db, $user),
-            'createBigrunHistogramStats' => fn () => self::createBigrunHistogramStats($db, true),
-            'createEggstraWorkHistogramStats' => fn () => self::createEggstraWorkHistogramStats($db),
+            'createUserStats' => static fn (): bool => self::createUserStats($db, $user, $now),
+            'createUserGoldenEggStats' => static fn (): bool => self::createUserGoldenEggStats($db, $user, $now),
+            'createBigrunStats' => static fn (): bool => self::createBigrunStats($db, $user, $now),
+            'createEggstraWorkStats' => static fn (): bool => self::createEggstraWorkStats($db, $user, $now),
+            'createBadgeProgress' => static fn (): bool => self::createBadgeProgress($db, $user, $now),
+            'createUserEventStats' => static fn (): bool => self::createUserEventStats($db, $user),
+            'createUserSpecialStats' => static fn (): bool => self::createUserSpecialStats($db, $user),
+            'createUserWeaponStats' => static fn (): bool => self::createUserWeaponStats($db, $user),
+            'createPlayedWithStats' => static fn (): bool => self::createPlayedWithStats($db, $user),
+            'createBigrunHistogramStats' => static fn (): bool => self::createBigrunHistogramStats($db, true),
+            'createEggstraWorkHistogramStats' => static fn (): bool => self::createEggstraWorkHistogramStats($db),
         ];
 
         foreach ($tasks as $label => $task) {
@@ -88,7 +88,7 @@ final class SalmonStatsV3
     public static function updateBigrunHistogram(): bool
     {
         return Yii::$app->db->transaction(
-            fn (Connection $db): bool => self::createBigrunHistogramStats($db, true),
+            static fn (Connection $db): bool => self::createBigrunHistogramStats($db, true),
             Transaction::REPEATABLE_READ,
         );
     }

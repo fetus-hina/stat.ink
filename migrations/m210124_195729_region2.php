@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m210124_195729_region2 extends Migration
+final class m210124_195729_region2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->createTable('region2', [
@@ -25,6 +26,7 @@ class m210124_195729_region2 extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('region2');

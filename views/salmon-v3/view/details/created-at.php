@@ -13,10 +13,8 @@ use app\models\Salmon3;
 return [
   'label' => Yii::t('app', 'Data Sent'),
   'format' => 'raw',
-  'value' => function (Salmon3 $model): string {
-    return TimestampColumnWidget::widget([
-      'value' => $model->created_at,
-      'showRelative' => true,
-    ]);
-  },
+  'value' => static fn (Salmon3 $model): string => TimestampColumnWidget::widget([
+    'value' => $model->created_at,
+    'showRelative' => true,
+  ]),
 ];

@@ -7,11 +7,10 @@
 
 declare(strict_types=1);
 
-use app\actions\salmon\v3\stats\schedule\OverfishingTrait;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
+use app\enums\SalmonLobbyFilter3;
 use app\models\Map3;
-use app\models\Salmon3;
 use app\models\SalmonEvent3;
 use app\models\SalmonMap3;
 use app\models\SalmonSchedule3;
@@ -40,7 +39,7 @@ use yii\widgets\DetailView;
 $fmt = clone Yii::$app->formatter;
 $fmt->nullDisplay = '-';
 
-$totalAndAvg = fn (string $attrTotal, string $attrAvg, string $attrSD): string => sprintf(
+$totalAndAvg = static fn (string $attrTotal, string $attrAvg, string $attrSD): string => sprintf(
   '%s (σ=%s) / %s: %s',
   Html::tag(
     'span',
@@ -108,7 +107,7 @@ echo DetailView::widget([
           'label' => Yii::t('app-salmon3', 'Supplied Weapons'),
           'format' => 'raw',
           'value' => implode(' ', array_map(
-            fn (SalmonScheduleWeapon3 $model): ?string => match (true) {
+            static fn (SalmonScheduleWeapon3 $model): ?string => match (true) {
               $model->weapon !== null => Icon::s3Weapon($model->weapon)
                 ?? Html::tag('span', Icon::unknown(), [
                   'class' => 'auto-tooltip',
@@ -131,11 +130,11 @@ echo DetailView::widget([
             ['salmon-v3/index',
               'screen_name' => $user->screen_name,
               'f' => [
-                'lobby' => match (true) {
-                  $schedule?->big_map_id !== null => 'bigrun',
-                  $schedule?->is_eggstra_work => 'eggstra',
-                  default => 'normal',
-                },
+                'lobby' => (match (true) {
+                  $schedule?->big_map_id !== null => SalmonLobbyFilter3::BigRun,
+                  $schedule?->is_eggstra_work => SalmonLobbyFilter3::EggstraWork,
+                  default => SalmonLobbyFilter3::Normal,
+                })->value,
                 'term' => $schedule ? 'term' : null,
                 'term_from' => $schedule ? sprintf('@%d', strtotime($schedule->start_at)) : null,
                 'term_to' => $schedule ? sprintf('@%d', strtotime($schedule->end_at)) : null,
@@ -406,6 +405,6 @@ echo DetailView::widget([
         'value' => $totalAndAvg('total_defeat_boss', 'avg_defeat_boss', 'sd_defeat_boss'),
       ],
     ],
-    fn (?array $row): bool => $row !== null && $row['value'] !== null,
+    static fn (?array $row): bool => $row !== null && $row['value'] !== null,
   ),
 ]);

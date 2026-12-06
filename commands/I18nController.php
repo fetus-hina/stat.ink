@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\commands;
 
 use DateTimeImmutable;
@@ -14,6 +16,7 @@ use Iterator;
 use Override;
 use Yii;
 use app\components\helpers\GitHelper;
+use app\components\helpers\I18n as I18nHelper;
 use app\models\Language;
 use yii\console\Controller;
 
@@ -42,7 +45,8 @@ final class I18nController extends Controller
     use i18n\GearNameTrait;
     use i18n\WeaponShortNameTrait;
 
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'check-keys' => i18n\CheckKeysAction::class,
@@ -106,6 +110,9 @@ final class I18nController extends Controller
         return $status ? 0 : 1;
     }
 
+    /**
+     * @return Iterator<string>
+     */
     private function findJapaneseFiles(): Iterator
     {
         $it = new DirectoryIterator(Yii::getAlias('@messages/ja'));
@@ -130,8 +137,8 @@ final class I18nController extends Controller
         }
 
         $changed = false;
-        $inData = include $inPath;
-        $current = file_exists($outPath) ? include($outPath) : [];
+        $inData = I18nHelper::loadTranslateTable($inPath);
+        $current = file_exists($outPath) ? I18nHelper::loadTranslateTable($outPath) : [];
         foreach (array_keys($inData) as $enText) {
             if (!isset($current[$enText])) {
                 $current[$enText] = '';
@@ -152,9 +159,13 @@ final class I18nController extends Controller
         }
 
         setlocale(LC_COLLATE, 'C');
-        uksort($current, fn (string $a, string $b): int => strnatcasecmp($a, $b) ?: strcmp($a, $b));
+        uksort(
+            $current,
+            static fn (int|string $a, int|string $b): int => strnatcasecmp((string)$a, (string)$b)
+                ?: strcmp((string)$a, (string)$b),
+        );
 
-        $esc = fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
+        $esc = static fn (string $text): string => str_replace(['\\', "'"], ['\\\\', "\\'"], $text);
 
         $now = new DateTimeImmutable('now', new DateTimeZone(Yii::$app->timeZone));
         $commitAt = GitHelper::getEarliestCommitTimestamp($outPath)->setTimezone($now->getTimezone());
@@ -176,7 +187,7 @@ final class I18nController extends Controller
         $file[] = 'return [';
         foreach ($current as $key => $value) {
             $file[] = vsprintf("    '%s' => '%s',", [
-                $esc($key),
+                $esc((string)$key),
                 $esc($value),
             ]);
         }

@@ -16,32 +16,33 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "event3_stats_power_period".
  *
- * @property integer $period_id
- * @property integer $users
- * @property integer $battles
- * @property integer $agg_battles
- * @property double $average
- * @property double|null $stddev
- * @property double|null $minimum
- * @property double|null $p05
- * @property double|null $p25
- * @property double|null $p50
- * @property double|null $p75
- * @property double|null $p80
- * @property double|null $p95
- * @property double|null $maximum
+ * @property int $period_id
+ * @property int $users
+ * @property int $battles
+ * @property int $agg_battles
+ * @property float $average
+ * @property float|null $stddev
+ * @property float|null $minimum
+ * @property float|null $p05
+ * @property float|null $p25
+ * @property float|null $p50
+ * @property float|null $p75
+ * @property float|null $p80
+ * @property float|null $p95
+ * @property float|null $maximum
  *
  * @property EventPeriod3 $period
  */
-class Event3StatsPowerPeriod extends ActiveRecord
+final class Event3StatsPowerPeriod extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'event3_stats_power_period';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['stddev', 'minimum', 'p05', 'p25', 'p50', 'p75', 'p80', 'p95', 'maximum'], 'default', 'value' => null],
@@ -55,7 +56,7 @@ class Event3StatsPowerPeriod extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'period_id' => 'Period ID',

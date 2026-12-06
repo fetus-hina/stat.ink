@@ -10,6 +10,7 @@ declare(strict_types=1);
 use app\assets\AppAsset;
 use app\assets\BootstrapNotifyAsset;
 use app\components\helpers\I18n;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\ColorSchemeDialog;
 use app\components\widgets\CookieAlert;
 use app\components\widgets\LanguageDialog;
@@ -32,15 +33,14 @@ if ($flashes) {
   BootstrapNotifyAsset::register($this);
   foreach ($flashes as $key => $messages) {
     if (is_array($messages)) {
-      $i = 0;
       foreach ($messages as $message) {
         $this->registerJs(
           sprintf(
             '(function($){$.notify(%s)})(jQuery);',
             Json::encode([
-              'message' => Html::encode($message),
+              'message' => Html::encode(TypeHelper::stringOrNull($message) ?? ''),
               'type' => Html::encode($key),
-            ])
+            ]),
           ),
         );
       }
@@ -49,13 +49,13 @@ if ($flashes) {
         sprintf(
           '(function($){$.notify(%s,%s)})(jQuery);',
           Json::encode([
-            'message' => Html::encode($messages),
+            'message' => Html::encode(TypeHelper::stringOrNull($messages) ?? ''),
           ]),
           Json::encode([
             'type' => Html::encode($key),
             'z_index' => 11031,
-          ])
-        )
+          ]),
+        ),
       );
     }
   }
@@ -87,7 +87,7 @@ $isApple = str_contains($ua, 'iPad') || str_contains($ua, 'iPhone') || str_conta
     <?= Html::csrfMetaTags() ?>
     <?= Html::tag(
       'title',
-      Html::encode(trim((string)$this->title) === '' ? Yii::$app->name : $this->title)
+      Html::encode(trim((string)$this->title) === '' ? Yii::$app->name : $this->title),
     ) . "\n" ?>
     <?= I18n::languageLinkTags() ?>
     <?php $this->head(); echo "\n" ?>

@@ -10,53 +10,53 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "salmon3_user_stats_golden_egg".
  *
- * @property integer $user_id
- * @property integer $map_id
- * @property integer $shifts
- * @property double|null $average_team
- * @property double|null $stddev_team
- * @property integer|null $histogram_width_team
- * @property double|null $average_individual
- * @property double|null $stddev_individual
- * @property integer|null $histogram_width_individual
- * @property integer|null $min_team
+ * @property int $user_id
+ * @property int $map_id
+ * @property int $shifts
+ * @property float|null $average_team
+ * @property float|null $stddev_team
+ * @property int|null $histogram_width_team
+ * @property float|null $average_individual
+ * @property float|null $stddev_individual
+ * @property int|null $histogram_width_individual
+ * @property int|null $min_team
  * @property-read numeric-string|null $q1_team
  * @property-write float|string|null $q1_team
  * @property-read numeric-string|null $q2_team
  * @property-write float|string|null $q2_team
  * @property-read numeric-string|null $q3_team
  * @property-write float|string|null $q3_team
- * @property integer|null $max_team
- * @property integer|null $mode_team
- * @property integer|null $min_individual
+ * @property int|null $max_team
+ * @property int|null $mode_team
+ * @property int|null $min_individual
  * @property-read numeric-string|null $q1_individual
  * @property-write float|string|null $q1_individual
  * @property-read numeric-string|null $q2_individual
  * @property-write float|string|null $q2_individual
  * @property-read numeric-string|null $q3_individual
  * @property-write float|string|null $q3_individual
- * @property integer|null $max_individual
- * @property integer|null $mode_individual
+ * @property int|null $max_individual
+ * @property int|null $mode_individual
  *
  * @property SalmonMap3 $map
  * @property User $user
  */
-class Salmon3UserStatsGoldenEgg extends ActiveRecord
+final class Salmon3UserStatsGoldenEgg extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon3_user_stats_golden_egg';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['average_team', 'stddev_team', 'histogram_width_team', 'average_individual', 'stddev_individual', 'histogram_width_individual', 'min_team', 'q1_team', 'q2_team', 'q3_team', 'max_team', 'mode_team', 'min_individual', 'q1_individual', 'q2_individual', 'q3_individual', 'max_individual', 'mode_individual'], 'default', 'value' => null],
@@ -71,7 +71,7 @@ class Salmon3UserStatsGoldenEgg extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

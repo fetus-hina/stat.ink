@@ -21,15 +21,12 @@ final class SalmonExportJson3Job extends BaseObject implements RetryableJobInter
 {
     use JobPriority;
 
-    private const LOCK_TIMEOUT_SEC = 180;
+    private const int LOCK_TIMEOUT_SEC = 180;
 
     public int $user;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public function execute($queue)
+    public function execute($queue): void
     {
         $userModel = User::find()
             ->andWhere(['id' => $this->user])

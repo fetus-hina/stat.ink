@@ -6,12 +6,19 @@ namespace tests\helpers;
 
 use ArrayObject;
 use Codeception\Test\Unit;
+use Override;
 use Stringable;
 use TypeError;
 use app\components\helpers\TypeHelper;
 use stdClass;
 
-class TypeHelperTest extends Unit
+use function get_debug_type;
+use function var_export;
+
+use const INF;
+use const NAN;
+
+final class TypeHelperTest extends Unit
 {
     public function testStringFromString(): void
     {
@@ -44,6 +51,34 @@ class TypeHelperTest extends Unit
         $this->assertNull(TypeHelper::stringOrNull(null));
         $this->assertNull(TypeHelper::stringOrNull([]));
         $this->assertNull(TypeHelper::stringOrNull(new stdClass()));
+    }
+
+    public function testStringOrEmptyCastsScalarsLikeStringCast(): void
+    {
+        $this->assertSame('abc', TypeHelper::stringOrEmpty('abc'));
+        $this->assertSame('123', TypeHelper::stringOrEmpty(123));
+        $this->assertSame('1.5', TypeHelper::stringOrEmpty(1.5));
+        $this->assertSame('1', TypeHelper::stringOrEmpty(true));
+        $this->assertSame('', TypeHelper::stringOrEmpty(false));
+        $this->assertSame('', TypeHelper::stringOrEmpty(null));
+    }
+
+    public function testStringOrEmptyCastsStringable(): void
+    {
+        $obj = new class implements Stringable {
+            public function __toString(): string
+            {
+                return 'stringable';
+            }
+        };
+        $this->assertSame('stringable', TypeHelper::stringOrEmpty($obj));
+    }
+
+    public function testStringOrEmptyReturnsEmptyForOtherValues(): void
+    {
+        $this->assertSame('', TypeHelper::stringOrEmpty([]));
+        $this->assertSame('', TypeHelper::stringOrEmpty(['x']));
+        $this->assertSame('', TypeHelper::stringOrEmpty(new stdClass()));
     }
 
     public function testIntFromInt(): void
@@ -92,6 +127,28 @@ class TypeHelperTest extends Unit
         $this->assertSame(2.5, TypeHelper::floatOrNull(2.5));
     }
 
+    public function testNumericOrNullKeepsTheRepresentation(): void
+    {
+        $this->assertSame(3, TypeHelper::numericOrNull(3));
+        $this->assertSame(1.5, TypeHelper::numericOrNull(1.5));
+        $this->assertSame('5.3333333333333333', TypeHelper::numericOrNull('5.3333333333333333'));
+        $this->assertSame('1e3', TypeHelper::numericOrNull('1e3'));
+        $this->assertSame(' 1', TypeHelper::numericOrNull(' 1'));
+        $this->assertNull(TypeHelper::numericOrNull(null));
+    }
+
+    public function testNumericOrNullRejectsNonNumeric(): void
+    {
+        foreach (['abc', '', true, [1], NAN, INF] as $value) {
+            try {
+                TypeHelper::numericOrNull($value);
+                $this->fail('TypeError was not thrown for ' . var_export($value, true));
+            } catch (TypeError) {
+                $this->addToAssertionCount(1);
+            }
+        }
+    }
+
     public function testUrlValid(): void
     {
         $this->assertSame(
@@ -124,6 +181,26 @@ class TypeHelperTest extends Unit
         TypeHelper::array('not array');
     }
 
+    public function testArrayOfReturnsTheArrayWhenEveryElementMatches(): void
+    {
+        $a = new stdClass();
+        $b = new stdClass();
+        $this->assertSame(['x' => $a, 'y' => $b], TypeHelper::arrayOf(['x' => $a, 'y' => $b], stdClass::class));
+        $this->assertSame([], TypeHelper::arrayOf([], stdClass::class));
+    }
+
+    public function testArrayOfRejectsNonArrayAndMismatchedElements(): void
+    {
+        foreach ([null, 'abc', new stdClass(), [new stdClass(), 'abc'], [new ArrayObject()]] as $value) {
+            try {
+                TypeHelper::arrayOf($value, stdClass::class);
+                $this->fail('TypeError was not thrown for ' . get_debug_type($value));
+            } catch (TypeError) {
+                $this->addToAssertionCount(1);
+            }
+        }
+    }
+
     public function testInstanceOfReturnsObjectOnMatch(): void
     {
         $obj = new ArrayObject();
@@ -134,5 +211,48 @@ class TypeHelperTest extends Unit
     {
         $this->expectException(TypeError::class);
         TypeHelper::instanceOf(new stdClass(), ArrayObject::class);
+    }
+
+    /**
+     * The expected values are those of the loose comparison $value == '' in PHP 8
+     *
+     * @dataProvider provideIsBlank
+     */
+    public function testIsBlankMatchesTheLooseComparisonWithAnEmptyString(mixed $value, bool $expected): void
+    {
+        $this->assertSame($expected, TypeHelper::isBlank($value));
+    }
+
+    /**
+     * @return array<string, array{mixed, bool}>
+     */
+    public function provideIsBlank(): array
+    {
+        return [
+            'null' => [null, true],
+            'false' => [false, true],
+            'empty string' => ['', true],
+            'empty Stringable' => [self::stringable(''), true],
+            'zero string' => ['0', false],
+            'zero' => [0, false],
+            'empty array' => [[], false],
+            'string' => ['a', false],
+            'Stringable' => [self::stringable('a'), false],
+        ];
+    }
+
+    private static function stringable(string $value): Stringable
+    {
+        return new class ($value) implements Stringable {
+            public function __construct(private readonly string $value)
+            {
+            }
+
+            #[Override]
+            public function __toString(): string
+            {
+                return $this->value;
+            }
+        };
     }
 }

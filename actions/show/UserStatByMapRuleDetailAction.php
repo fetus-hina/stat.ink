@@ -11,7 +11,9 @@ namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\actions\show\userStatByMapRuleDetail\MapName;
 use app\components\helpers\TypeHelper;
+use app\components\widgets\userDetailedStatsCell\CellData;
 use app\models\BattleFilterForm;
 use app\models\Map;
 use app\models\Rule;
@@ -24,8 +26,9 @@ use function array_merge;
 use function asort;
 use function implode;
 use function sprintf;
+use function uasort;
 
-class UserStatByMapRuleDetailAction extends BaseAction
+final class UserStatByMapRuleDetailAction extends BaseAction
 {
     use UserStatFilterTrait;
 
@@ -54,14 +57,24 @@ class UserStatByMapRuleDetailAction extends BaseAction
 
     /**
      * @return array{
-     *   data: array<string, array<string, object>>,
-     *   mapNames: array<string, object>,
+     *   data: array<string, array<string, CellData>>,
+     *   mapNames: array<string, MapName>,
      *   ruleNames: array<string, string>
      * }
      */
     private function getData(User $user, BattleFilterForm $filter): array
     {
         $nawabari = TypeHelper::instanceOf(Rule::findOne(['key' => 'nawabari']), Rule::class)->id;
+        $noKillDeath = [
+            'WHEN {{battle}}.[[kill]] IS NULL THEN 0',
+            'WHEN {{battle}}.[[death]] IS NULL THEN 0',
+        ];
+        $noTime = [
+            'WHEN {{battle}}.[[start_at]] IS NULL THEN 0',
+            'WHEN {{battle}}.[[end_at]] IS NULL THEN 0',
+            'WHEN {{battle}}.[[start_at]] >= {{battle}}.[[end_at]] THEN 0',
+            "WHEN ({{battle}}.[[end_at]] - {{battle}}.[[start_at]]) >= '10 minutes'::interval THEN 0",
+        ];
         $query = new Query()
             ->select([
                 'map_key' => 'MAX({{map}}.[[key]])',
@@ -113,6 +126,14 @@ class UserStatByMapRuleDetailAction extends BaseAction
                 ])),
                 'kill_sum' => 'SUM(COALESCE({{battle}}.[[kill]], 0))',
                 'death_sum' => 'SUM(COALESCE({{battle}}.[[death]], 0))',
+                'kill_sum_kd' => sprintf('SUM(CASE %s END)', implode(' ', [
+                    ...$noKillDeath,
+                    'ELSE {{battle}}.[[kill]]',
+                ])),
+                'death_sum_kd' => sprintf('SUM(CASE %s END)', implode(' ', [
+                    ...$noKillDeath,
+                    'ELSE {{battle}}.[[death]]',
+                ])),
 
                 // ポイント
                 'battles_pt' => sprintf('SUM(CASE %s END)', implode(' ', [
@@ -140,20 +161,26 @@ class UserStatByMapRuleDetailAction extends BaseAction
                     'ELSE {{battle}}.[[my_point]]',
                 ])),
 
-                // 試合時間
+                // 試合時間 (キル/分・デス/分用に、キルとデスがある試合に限る)
                 'battles_time' => sprintf('SUM(CASE %s END)', implode(' ', [
-                    'WHEN {{battle}}.[[start_at]] IS NULL THEN 0',
-                    'WHEN {{battle}}.[[end_at]] IS NULL THEN 0',
-                    'WHEN {{battle}}.[[start_at]] >= {{battle}}.[[end_at]] THEN 0',
-                    "WHEN ({{battle}}.[[end_at]] - {{battle}}.[[start_at]]) >= '10 minutes'::interval THEN 0",
+                    ...$noKillDeath,
+                    ...$noTime,
                     'ELSE 1',
                 ])),
                 'time_sum' => sprintf('SUM(CASE %s END)', implode(' ', [
-                    'WHEN {{battle}}.[[start_at]] IS NULL THEN 0',
-                    'WHEN {{battle}}.[[end_at]] IS NULL THEN 0',
-                    'WHEN {{battle}}.[[start_at]] >= {{battle}}.[[end_at]] THEN 0',
-                    "WHEN ({{battle}}.[[end_at]] - {{battle}}.[[start_at]]) >= '10 minutes'::interval THEN 0",
+                    ...$noKillDeath,
+                    ...$noTime,
                     'ELSE EXTRACT(EPOCH FROM ({{battle}}.[[end_at]] - {{battle}}.[[start_at]]))',
+                ])),
+                'kill_sum_time' => sprintf('SUM(CASE %s END)', implode(' ', [
+                    ...$noKillDeath,
+                    ...$noTime,
+                    'ELSE {{battle}}.[[kill]]',
+                ])),
+                'death_sum_time' => sprintf('SUM(CASE %s END)', implode(' ', [
+                    ...$noKillDeath,
+                    ...$noTime,
+                    'ELSE {{battle}}.[[death]]',
                 ])),
             ])
             ->from('battle')
@@ -184,41 +211,24 @@ class UserStatByMapRuleDetailAction extends BaseAction
 
         $ret = [];
         foreach ($maps as $map) {
-            $tmp = [];
             foreach ($rules as $rule) {
-                $tmp[$rule->key] = (object)[
-                    'win' => 0,
-                    'lose' => 0,
-                    'win_ko' => 0,
-                    'lose_ko' => 0,
-                    'win_to' => 0,
-                    'lose_to' => 0,
-                    'battles_kd' => 0,
-                    'kill_sum' => 0,
-                    'death_sum' => 0,
-                    'battles_pt' => 0,
-                    'point_sum' => 0,
-                    'point_max' => 0,
-                    'battles_time' => 0,
-                    'time_sum' => 0,
-                ];
+                $ret[$map->key][$rule->key] = CellData::empty();
             }
-            $ret[$map->key] = $tmp;
         }
 
         foreach ($query->createCommand()->queryAll() as $row) {
-            $row = (object)$row;
-            $ret[$row->map_key][$row->rule_key] = $row;
+            $row = TypeHelper::array($row);
+            $ret[TypeHelper::string($row['map_key'])][TypeHelper::string($row['rule_key'])] = CellData::fromRow($row);
         }
 
         $maps2 = [];
         foreach ($maps as $map) {
-            $maps2[$map->key] = (object)[
-                'name' => Yii::t('app-map', $map->name),
-                'short' => Yii::t('app-map', $map->short_name),
-            ];
+            $maps2[$map->key] = new MapName(
+                name: Yii::t('app-map', $map->name),
+                short: Yii::t('app-map', $map->short_name),
+            );
         }
-        asort($maps2);
+        uasort($maps2, MapName::compare(...));
 
         $rules2 = [];
         foreach ($rules as $rule) {

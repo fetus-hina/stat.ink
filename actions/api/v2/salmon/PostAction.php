@@ -16,13 +16,13 @@ use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\ViewAction;
 
-use function sprintf;
 use function is_array;
+use function sprintf;
 
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
-class PostAction extends ViewAction
+final class PostAction extends ViewAction
 {
     #[Override]
     public function init(): void
@@ -41,7 +41,7 @@ class PostAction extends ViewAction
     {
         $form = Yii::createObject(PostForm::class);
         $params = Yii::$app->request->post();
-        $form->attributes = is_array($params) ? $params : [];
+        $form->load(is_array($params) ? $params : [], '');
         if (!$model = $form->save()) {
             return $this->error($form->getErrors(), 400);
         }
@@ -105,7 +105,7 @@ class PostAction extends ViewAction
     {
         Yii::warning(sprintf(
             'API/Salmon Error: RemoteAddr=[%s], Data=%s',
-            $_SERVER['REMOTE_ADDR'],
+            Yii::$app->request->getUserIP(),
             Json::encode(
                 ['error' => $errors],
                 JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE,

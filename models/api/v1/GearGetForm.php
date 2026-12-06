@@ -5,24 +5,25 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v1;
 
+use Override;
 use app\models\Ability;
 use app\models\Brand;
 use app\models\GearType;
 use yii\base\Model;
 use yii\db\ActiveQuery;
 
-class GearGetForm extends Model
+final class GearGetForm extends Model
 {
-    /** @var mixed */
-    public $type;
-    /** @var mixed */
-    public $brand;
-    /** @var mixed */
-    public $ability;
+    public mixed $type = null;
+    public mixed $brand = null;
+    public mixed $ability = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['type'], 'exist',
@@ -43,7 +44,8 @@ class GearGetForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
         ];

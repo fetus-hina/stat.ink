@@ -28,7 +28,7 @@ $title = sprintf(
   '%s - %s %s',
   Yii::t('app-entire', 'Battles and Users'),
   $name,
-  Yii::t('app-entire', '(combined)')
+  Yii::t('app-entire', '(combined)'),
 );
 $this->title = implode(' | ', [
   Yii::$app->name,
@@ -57,12 +57,12 @@ $this->registerCss('#graph{height:300px}');
         Html::encode(Yii::t('app', 'Back')),
       ]),
       ['entire/users'],
-      ['class' => 'btn btn-default']
+      ['class' => 'btn btn-default'],
     ) . "\n" ?>
   </p>
 
   <ul>
-<?php foreach ($group->agentGroupMaps as $_): ?>
+<?php foreach ($group->agentGroupMaps as $_) : ?>
     <li>
       <?= Html::a(
         Html::encode($_->agent_name),

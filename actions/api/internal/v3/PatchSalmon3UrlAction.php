@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\internal\v3;
 
 use Override;
@@ -100,7 +102,7 @@ final class PatchSalmon3UrlAction extends Action
     public function run(): array
     {
         $form = Yii::createObject(PatchBattle3UrlForm::class);
-        $form->attributes = $_POST;
+        $form->load($_POST, '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors());
         }

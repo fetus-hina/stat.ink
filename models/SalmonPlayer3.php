@@ -10,29 +10,28 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "salmon_player3".
  *
- * @property integer $id
- * @property integer $salmon_id
- * @property boolean $is_me
+ * @property int $id
+ * @property int $salmon_id
+ * @property bool $is_me
  * @property string|null $name
  * @property string|null $number
- * @property integer|null $splashtag_title_id
- * @property integer|null $uniform_id
- * @property integer|null $special_id
- * @property integer|null $golden_eggs
- * @property integer|null $golden_assist
- * @property integer|null $power_eggs
- * @property integer|null $rescue
- * @property integer|null $rescued
- * @property integer|null $defeat_boss
- * @property boolean $is_disconnected
- * @property integer|null $species_id
+ * @property int|null $splashtag_title_id
+ * @property int|null $uniform_id
+ * @property int|null $special_id
+ * @property int|null $golden_eggs
+ * @property int|null $golden_assist
+ * @property int|null $power_eggs
+ * @property int|null $rescue
+ * @property int|null $rescued
+ * @property int|null $defeat_boss
+ * @property bool $is_disconnected
+ * @property int|null $species_id
  *
  * @property Salmon3 $salmon
  * @property SalmonPlayerWeapon3[] $salmonPlayerWeapon3s
@@ -41,15 +40,16 @@ use yii\db\ActiveRecord;
  * @property SplashtagTitle3|null $splashtagTitle
  * @property SalmonUniform3|null $uniform
  */
-class SalmonPlayer3 extends ActiveRecord
+final class SalmonPlayer3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_player3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['name', 'number', 'splashtag_title_id', 'uniform_id', 'special_id', 'golden_eggs', 'golden_assist', 'power_eggs', 'rescue', 'rescued', 'defeat_boss', 'species_id'], 'default', 'value' => null],
@@ -68,7 +68,7 @@ class SalmonPlayer3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

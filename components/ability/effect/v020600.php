@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\ability\effect;
 
 use Override;
@@ -66,13 +68,9 @@ class v020600 extends v020500
 
     protected function getSpecialDurationUpPattern(): int
     {
-        switch ($this->battle->weapon->special->key ?? null) {
-            case 'supershot':
-            case 'bombrush':
-                return static::SPECIAL_DURATION_60PCT;
-
-            default:
-                return static::SPECIAL_DURATION_40PCT;
-        }
+        return match ($this->battle->weapon->special->key ?? null) {
+            'supershot', 'bombrush' => static::SPECIAL_DURATION_60PCT,
+            default => static::SPECIAL_DURATION_40PCT,
+        };
     }
 }

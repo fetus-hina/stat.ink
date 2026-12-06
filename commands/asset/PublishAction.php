@@ -21,10 +21,9 @@ use function sprintf;
 
 use const STDERR;
 
-class PublishAction extends Action
+final class PublishAction extends Action
 {
-    /** @return int */
-    public function run()
+    public function run(): int
     {
         $url = Url::to(['site/asset-publish'], true);
         [$host, $port] = $this->getHostAndPortFromURL($url);

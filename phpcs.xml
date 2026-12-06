@@ -9,36 +9,77 @@
   <arg value="s"/><!-- show sniff -->
     
   <file>.</file>
-  <exclude-pattern>./bin/</exclude-pattern>
-  <exclude-pattern>./data/</exclude-pattern>
-  <exclude-pattern>./doc/</exclude-pattern>
-  <exclude-pattern>./docker/</exclude-pattern>
-  <exclude-pattern>./messages/*.php</exclude-pattern>
-  <exclude-pattern>./node_modules/</exclude-pattern>
-  <exclude-pattern>./resources/</exclude-pattern>
-  <exclude-pattern>./runtime/</exclude-pattern>
-  <exclude-pattern>./salmon*.php</exclude-pattern>
-  <exclude-pattern>./test*.php</exclude-pattern>
-  <exclude-pattern>./tests/_support/</exclude-pattern>
-  <exclude-pattern>./vendor/</exclude-pattern>
-  <exclude-pattern>./views/</exclude-pattern>
+  <!--
+    Patterns are regular expressions ("*" becomes ".*"), matched case-insensitively against the
+    absolute path, so a pattern also matches in the middle of the path.
+    A "relative" pattern is matched against the path relative to the checked directory instead;
+    it is used only where the name also appears elsewhere, as it does not work when phpcs checks
+    a subdirectory or a single file.
+  -->
+  <!-- Anywhere (deploy/vendor/, nested node_modules/, ...) -->
+  <exclude-pattern>node_modules/</exclude-pattern>
+  <exclude-pattern>vendor/</exclude-pattern>
+  <!-- Directories at the root; these names do not appear elsewhere -->
+  <exclude-pattern>/bin/</exclude-pattern>
+  <!-- also tests/unit/phpstan/data/ (PHPStan test fixtures), but not the sniffs of the project -->
+  <exclude-pattern>/data/(?!phpcs/)</exclude-pattern>
+  <exclude-pattern>/docker/</exclude-pattern>
+  <exclude-pattern>/messages/</exclude-pattern>
+  <exclude-pattern>/resources/</exclude-pattern>
+  <exclude-pattern>/runtime/</exclude-pattern>
+  <exclude-pattern>/tests/_support/</exclude-pattern>
+  <exclude-pattern>/views/</exclude-pattern>
+  <!-- components/openapi/doc/ must be checked -->
+  <exclude-pattern type="relative">^doc/</exclude-pattern>
+  <!-- Local scripts at the root (ignored by .gitignore); lower case only, not class files -->
+  <exclude-pattern type="relative">(?-i)^salmon[^/]{0,}\.php$</exclude-pattern>
+  <exclude-pattern type="relative">(?-i)^test[^/]{0,}\.php$</exclude-pattern>
 
   <!-- todo -->
   <exclude-pattern>*/schedule/</exclude-pattern>
 
   <rule ref="JP3CKI">
-    <exclude name="SlevomatCodingStandard.Operators.DisallowEqualOperators"/><!-- "==" -> "==="; this project has legacy code... -->
-    <exclude name="SlevomatCodingStandard.TypeHints.DeclareStrictTypes"/>
-    <exclude name="SlevomatCodingStandard.TypeHints.ParameterTypeHint"/>
-    <exclude name="SlevomatCodingStandard.TypeHints.PropertyTypeHint"/>
-    <exclude name="SlevomatCodingStandard.TypeHints.ReturnTypeHint"/>
     <exclude name="SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable"/><!-- $_SERVER ないのはつらい -->
     <exclude name="Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps"/>
-    <exclude name="Universal.Operators.StrictComparisons.LooseEqual"/><!-- "==" -> "==="; this project has legacy code... -->
-    <exclude name="Universal.Operators.StrictComparisons.LooseNotEqual"/><!-- "!=" -> "!==" -->
 
     <!-- TODO -->
     <exclude name="Squiz.NamingConventions.ValidVariableName"/><!-- like $screen_name -->
+  </rule>
+
+  <!-- Typed class constants (#2124) -->
+  <rule ref="SlevomatCodingStandard.TypeHints.ClassConstantTypeHint"/>
+
+  <!-- Final or abstract classes (#2128) -->
+  <rule ref="SlevomatCodingStandard.Classes.RequireAbstractOrFinal">
+    <!-- Used as they are and extended by other classes -->
+    <exclude-pattern>/actions/site/SimpleAction\.php$</exclude-pattern>
+    <exclude-pattern>/components/ability/effect/v0(205|206|207|208)00\.php$</exclude-pattern>
+    <exclude-pattern>/components/behaviors/TrimAttributesBehavior\.php$</exclude-pattern>
+    <exclude-pattern>/components/grid/KillRatioColumn\.php$</exclude-pattern>
+    <exclude-pattern>/components/widgets/(Alert|Dialog|SalmonUserInfo)\.php$</exclude-pattern>
+    <exclude-pattern>/components/widgets/v3/ChallengeProgress\.php$</exclude-pattern>
+    <exclude-pattern>/models/User\.php$</exclude-pattern>
+    <exclude-pattern>/models/openapi/Name\.php$</exclude-pattern>
+    <!-- Extended by the migrations -->
+    <exclude-pattern>/components/db/Migration\.php$</exclude-pattern>
+    <!-- Replace the classes of Yii through the class map, which the vendors may extend
+         (yii2-bootstrap extends Html) -->
+    <exclude-pattern>/components/overwrite/</exclude-pattern>
+    <!-- Extended by anonymous classes in the tests -->
+    <exclude-pattern>/components/widgets/EmbedVideo\.php$</exclude-pattern>
+    <exclude-pattern>/models/UserAuthKey\.php$</exclude-pattern>
+  </rule>
+
+  <!-- Closures: static fn > static function > fn > function (#2113) -->
+  <rule ref="SlevomatCodingStandard.Functions.StaticClosure"/>
+  <rule ref="SlevomatCodingStandard.Functions.RequireArrowFunction"/>
+
+  <!-- Typed properties instead of the static variables of the functions (#2131) -->
+  <rule ref="./data/phpcs/StatInk/Sniffs/Functions/DisallowStaticVariableSniff.php"/>
+
+  <!-- Codeception hooks such as _before() -->
+  <rule ref="PSR2.Methods.MethodDeclaration.Underscore">
+    <exclude-pattern>/tests/unit/</exclude-pattern><!-- rule-specific patterns are always absolute -->
   </rule>
 
   <rule ref="JP3CKI">
@@ -57,8 +98,15 @@
     <exclude name="Generic.Files.LineLength"/>
   </rule>
 
-  <rule ref="JP3CKI">
-    <file>*/model/*</file>
-    <exclude name="SlevomatCodingStandard.TypeHints.LongTypeHints.UsedLongTypeHint"/>
+  <!-- No error suppression (#2130); a use that stays needs a phpcs:ignore with its reason -->
+  <rule ref="Generic.PHP.NoSilencedErrors">
+    <properties>
+      <property name="error" value="true"/>
+    </properties>
+  </rule>
+
+  <!-- Native property types (#2121). After the JP3CKI rules, which exclude this code again -->
+  <rule ref="SlevomatCodingStandard.TypeHints.PropertyTypeHint.MissingNativeTypeHint">
+    <severity>5</severity>
   </rule>
 </ruleset>

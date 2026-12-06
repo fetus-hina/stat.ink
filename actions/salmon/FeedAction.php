@@ -15,6 +15,9 @@ use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version as FeedVersion;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\FeedEntryContent;
+use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\models\Salmon2;
 use app\models\Salmon2FeedForm;
@@ -25,18 +28,16 @@ use yii\base\Action;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use app\components\helpers\TypeHelper;
 
 use function array_map;
 use function implode;
 use function sprintf;
 use function strtotime;
-use function time;
 use function vsprintf;
 
 use const SORT_DESC;
 
-class FeedAction extends Action
+final class FeedAction extends Action
 {
     #[Override]
     public function init(): void
@@ -81,7 +82,7 @@ class FeedAction extends Action
 
         $now = new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()));
+            ->setTimestamp(DateTimeHelper::requestTime());
 
         $feed = new FeedWriter();
         $feed->setGenerator(
@@ -200,7 +201,7 @@ class FeedAction extends Action
                     true,
                 ),
             );
-            $entry->setTitle($this->makeEntryTitle($model, $lang));
+            $entry->setTitle(FeedEntryContent::title($this->makeEntryTitle($model, $lang), $feedType));
             $entry->setContent($this->makeEntryContent($model, $lang));
             $feed->addEntry($entry);
         }
@@ -221,7 +222,7 @@ class FeedAction extends Action
     {
         $result = [];
         if ($model->clear_waves !== null) {
-            if ($model->clear_waves == 3) {
+            if ($model->clear_waves === 3) {
                 $result[] = Yii::t('app-salmon2', 'Cleared', [], $lang);
             } else {
                 $result[] = Yii::t('app-salmon2', 'Failed in wave {waveNumber}', [
@@ -234,11 +235,11 @@ class FeedAction extends Action
         }
 
         return vsprintf('%s - %s (#%d)', [
-            implode(' / ', ArrayHelper::toFlatten([
+            implode(' / ', array_map(TypeHelper::string(...), ArrayHelper::toFlatten([
                 Yii::t('app-salmon2', 'Salmon Run', [], $lang),
                 Yii::t('app-salmon-map2', $model->stage->name ?? '?', [], $lang),
                 $result ?: '?',
-            ])),
+            ]))),
             $model->user->name,
             $model->id,
         ]);
@@ -247,7 +248,7 @@ class FeedAction extends Action
     protected function makeEntryContent(Salmon2 $model, string $lang): string
     {
         $fmt = Yii::createObject([
-            '__class' => Formatter::class,
+            'class' => Formatter::class,
             'language' => $lang,
             'locale' => $lang,
             'nullDisplay' => '?',
@@ -282,6 +283,6 @@ class FeedAction extends Action
             ],
         ];
 
-        return Html::tag('dl', implode('', array_map(fn (array $row): string => Html::tag('dt', Html::encode($row[0])) . Html::tag('dd', Html::encode($row[1])), $data)));
+        return Html::tag('dl', implode('', array_map(static fn (array $row): string => Html::tag('dt', Html::encode($row[0])) . Html::tag('dd', Html::encode($row[1])), $data)));
     }
 }

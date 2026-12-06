@@ -8,23 +8,17 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
-class m200405_202903_mongolia extends Migration
+final class m200405_202903_mongolia extends Migration
 {
+    #[Override]
     public function safeUp()
     {
-        $region = (new Query())
-            ->select('id')
-            ->from('region')
-            ->where(['key' => 'jp'])
-            ->scalar();
+        $region = $this->key2id('region', 'jp');
 
-        $tzGroup = (new Query())
-            ->select('id')
-            ->from('timezone_group')
-            ->where(['name' => 'East Asia'])
-            ->scalar();
+        $tzGroup = $this->key2id('timezone_group', 'East Asia', 'name');
 
         $order = (new Query())
             ->select('MAX([[order]])')
@@ -37,28 +31,24 @@ class m200405_202903_mongolia extends Migration
                 'Asia/Ulaanbaatar',
                 'Mongolia',
                 (int)$order + 1,
-                (int)$region,
-                (int)$tzGroup,
+                $region,
+                $tzGroup,
             ],
             [
                 'Asia/Hovd',
                 'Mongolia (West)',
                 (int)$order + 2,
-                (int)$region,
-                (int)$tzGroup,
+                $region,
+                $tzGroup,
             ],
         ]);
 
         $this->insert('country', ['key' => 'mn', 'name' => 'Mongolia']);
 
-        $country = (new Query())
-            ->select('id')
-            ->from('country')
-            ->where(['key' => 'mn'])
-            ->scalar();
+        $country = $this->key2id('country', 'mn');
 
         $this->batchInsert('timezone_country', ['timezone_id', 'country_id'], array_map(
-            fn (array $row): array => [(int)$row['id'], (int)$country],
+            static fn (array $row): array => [TypeHelper::int($row['id']), $country],
             (new Query())
                 ->select('*')
                 ->from('timezone')
@@ -67,16 +57,13 @@ class m200405_202903_mongolia extends Migration
         ));
     }
 
+    #[Override]
     public function safeDown()
     {
-        $country = (new Query())
-            ->select('id')
-            ->from('country')
-            ->where(['key' => 'mn'])
-            ->scalar();
+        $country = $this->key2id('country', 'mn');
 
-        $this->delete('timezone_country', ['country_id' => (int)$country]);
+        $this->delete('timezone_country', ['country_id' => $country]);
         $this->delete('timezone', ['identifier' => ['Asia/Ulaanbaatar', 'Asia/Hovd']]);
-        $this->delete('country', ['id' => (int)$country]);
+        $this->delete('country', ['id' => $country]);
     }
 }

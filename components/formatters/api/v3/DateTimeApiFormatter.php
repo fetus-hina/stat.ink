@@ -21,10 +21,9 @@ use function strtotime;
 final class DateTimeApiFormatter
 {
     /**
-     * @param DateTimeInterface|int|string|null $value
      * @return array<string, mixed>|null
      */
-    public static function toJson($value): ?array
+    public static function toJson(DateTimeInterface|int|string|null $value): ?array
     {
         $value = self::convert($value);
         return $value === null
@@ -32,17 +31,14 @@ final class DateTimeApiFormatter
             : DateTimeFormatter::unixTimeToJsonArray($value, new DateTimeZone('Etc/UTC'));
     }
 
-    /**
-     * @param DateTimeInterface|int|string|null $value
-     */
-    private static function convert($value): ?int
+    private static function convert(DateTimeInterface|int|string|null $value): ?int
     {
         if ($value === null || is_int($value)) {
             return $value;
         } elseif ($value instanceof DateTimeInterface) {
             return $value->getTimestamp();
         } elseif (is_string($value)) {
-            $t = @strtotime($value);
+            $t = strtotime($value);
             if (is_int($t)) {
                 return $t;
             }

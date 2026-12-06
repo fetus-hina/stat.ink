@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use app\components\helpers\TypeHelper;
@@ -21,11 +24,11 @@ use const SORT_ASC;
 /**
  * This is the model class for table "death_reason".
  *
- * @property integer $id
- * @property integer|null $type_id
+ * @property int $id
+ * @property int|null $type_id
  * @property string $key
  * @property string $name
- * @property integer|null $weapon_id
+ * @property int|null $weapon_id
  *
  * @property BattleDeathReason[] $battleDeathReasons
  * @property Battle[] $battles
@@ -33,19 +36,18 @@ use const SORT_ASC;
  * @property Weapon|null $weapon
  * @property-read string $translatedName
  */
-class DeathReason extends ActiveRecord
+final class DeathReason extends ActiveRecord
 {
     use openapi\Util;
 
-    public static function find()
+    #[Override]
+    public static function find(): ActiveQuery
     {
         return parent::find()->with('type');
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'death_reason';
     }
@@ -53,7 +55,8 @@ class DeathReason extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['type_id', 'weapon_id'], 'integer'],
@@ -68,7 +71,8 @@ class DeathReason extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -78,38 +82,26 @@ class DeathReason extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattleDeathReasons()
+    public function getBattleDeathReasons(): ActiveQuery
     {
         return $this->hasMany(BattleDeathReason::class, ['reason_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this
             ->hasMany(Battle::class, ['id' => 'battle_id'])
             ->viaTable('battle_death_reason', ['reason_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getType()
+    public function getType(): ActiveQuery
     {
         return $this->hasOne(DeathReasonType::class, ['id' => 'type_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
-        return $this->hasOne(Weapon::class, ['id' => 'type_id']);
+        return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);
     }
 
     /**
@@ -134,36 +126,22 @@ class DeathReason extends ActiveRecord
      */
     public function getTranslatedNameList(): array
     {
-        if ($this->type) {
-            switch ($this->type->key) {
-                case 'main':
-                    return Translator::translateToAll('app-weapon', $this->name);
-
-                case 'sub':
-                    return Translator::translateToAll('app-subweapon', $this->name);
-
-                case 'special':
-                    return Translator::translateToAll('app-special', $this->name);
-            }
-        }
-        return Translator::translateToAll('app-death', $this->name);
+        return match ($this->type?->key) {
+            'main' => Translator::translateToAll('app-weapon', $this->name),
+            'sub' => Translator::translateToAll('app-subweapon', $this->name),
+            'special' => Translator::translateToAll('app-special', $this->name),
+            default => Translator::translateToAll('app-death', $this->name),
+        };
     }
 
     public function getTranslatedName(): string
     {
-        if ($this->type) {
-            switch ($this->type->key) {
-                case 'main':
-                    return Yii::t('app-weapon', $this->name);
-
-                case 'sub':
-                    return Yii::t('app-subweapon', $this->name);
-
-                case 'special':
-                    return Yii::t('app-special', $this->name);
-            }
-        }
-        return Yii::t('app-death', $this->name);
+        return match ($this->type?->key) {
+            'main' => Yii::t('app-weapon', $this->name),
+            'sub' => Yii::t('app-subweapon', $this->name),
+            'special' => Yii::t('app-special', $this->name),
+            default => Yii::t('app-death', $this->name),
+        };
     }
 
     /**
@@ -184,14 +162,14 @@ class DeathReason extends ActiveRecord
                 'key' => static::oapiKey(
                     static::oapiKeyValueTable(
                         Yii::t('app-apidoc1', 'Death Reason'),
-                        function (self $model): string {
+                        static function (self $model): string {
                             $map = [
                                 'main' => 'app-weapon',
                                 'sub' => 'app-subweapon',
                                 'special' => 'app-special',
                             ];
                             $type = ArrayHelper::getValue($model, 'type.key');
-                            return $map[$type] ?? 'app-death';
+                            return $map[$type ?? ''] ?? 'app-death';
                         },
                         $values,
                     ),

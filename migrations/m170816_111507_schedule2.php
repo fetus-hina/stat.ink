@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170816_111507_schedule2 extends Migration
+final class m170816_111507_schedule2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('schedule_mode2', [
@@ -35,6 +38,7 @@ class m170816_111507_schedule2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('schedule_map2');

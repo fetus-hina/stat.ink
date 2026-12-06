@@ -16,20 +16,21 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "user_badge3_adjust".
  *
- * @property integer $user_id
+ * @property int $user_id
  * @property array<string, mixed> $data
  *
  * @property User $user
  */
-class UserBadge3Adjust extends ActiveRecord
+final class UserBadge3Adjust extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'user_badge3_adjust';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'data'], 'required'],
@@ -42,7 +43,7 @@ class UserBadge3Adjust extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

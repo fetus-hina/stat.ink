@@ -9,26 +9,29 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "battle_agent_variable3".
  *
- * @property integer $battle_id
- * @property integer $variable_id
+ * @property int $battle_id
+ * @property int $variable_id
  *
  * @property Battle3 $battle
  * @property AgentVariable3 $variable
  */
-class BattleAgentVariable3 extends ActiveRecord
+final class BattleAgentVariable3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'battle_agent_variable3';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['battle_id', 'variable_id'], 'required'],
@@ -40,7 +43,8 @@ class BattleAgentVariable3 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'battle_id' => 'Battle ID',

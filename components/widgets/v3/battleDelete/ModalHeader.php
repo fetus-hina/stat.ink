@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets\v3\battleDelete;
 
 use LogicException;
+use Override;
 use Yii;
 use app\components\widgets\Icon;
 use app\models\Battle3;
@@ -23,6 +24,7 @@ final class ModalHeader extends Widget
 {
     public Battle3|Salmon3|null $model = null;
 
+    #[Override]
     public function run(): string
     {
         if (!$model = $this->model) {

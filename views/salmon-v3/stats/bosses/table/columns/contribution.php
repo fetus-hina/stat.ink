@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-use yii\helpers\ArrayHelper;
+use app\actions\salmon\v3\stats\bosses\BossStats;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -16,14 +16,10 @@ use yii\web\View;
  */
 
 return [
-  'contentOptions' => function (array $row): array {
-    $team = (int)ArrayHelper::getValue($row, 'defeated');
-    $me = (int)ArrayHelper::getValue($row, 'defeated_by_me');
-    return [
-      'class' => 'text-center',
-      'data-sort-value' => $team < 1 ? -1.0 : ($me / $team),
-    ];
-  },
+  'contentOptions' => static fn (BossStats $row): array => [
+    'class' => 'text-center',
+    'data-sort-value' => $row->contribution() ?? -1.0,
+  ],
   'encodeLabel' => false,
   'format' => 'raw',
   'headerOptions' => [
@@ -34,18 +30,17 @@ return [
     ],
   ],
   'label' => Yii::t('app-salmon3', 'Contribution'),
-  'value' => function (array $row): string {
-    $team = (int)ArrayHelper::getValue($row, 'defeated');
-    $me = (int)ArrayHelper::getValue($row, 'defeated_by_me');
-    return $team < 1
+  'value' => static function (BossStats $row): string {
+    $contribution = $row->contribution();
+    return $contribution === null
       ? ''
       : Html::tag(
         'span',
-        Yii::$app->formatter->asPercent($me / $team, 1),
+        Yii::$app->formatter->asPercent($contribution, 1),
         [
           'class' => [
             'label',
-            $me / $team > 0.25 ? 'label-success' : 'label-danger',
+            $contribution > 0.25 ? 'label-success' : 'label-danger',
           ],
         ],
       );

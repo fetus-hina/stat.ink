@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 use app\assets\BattleDetailAsset;
 use app\components\formatters\v3\BattleSummaryFormatter;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
-use app\components\widgets\EmbedVideo;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo3;
 use app\components\widgets\v3\BattlePrevNext;
@@ -38,7 +38,7 @@ $canonicalUrl = Url::to(
     'screen_name' => $user->screen_name,
     'battle' => $model->uuid,
   ],
-  true
+  true,
 );
 
 $isS3ImgGenAvailable = ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') &&
@@ -87,7 +87,7 @@ if ($twitterCardImageCandidates) {
   $this->registerMetaTag(['name' => 'twitter:card', 'content' => 'summary']);
 }
 
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag([
     'name' => 'twitter:creator',
     'content' => sprintf('@%s', $user->twitter),
@@ -103,7 +103,7 @@ if ($prevBattle) {
     'rel' => 'prev',
     'href' => Url::to(
       ['show-v3/battle', 'screen_name' => $user->screen_name, 'battle' => $prevBattle->uuid],
-      true
+      true,
     ),
   ]);
 }
@@ -113,7 +113,7 @@ if ($nextBattle) {
     'rel' => 'next',
     'href' => Url::to(
       ['show-v3/battle', 'screen_name' => $user->screen_name, 'battle' => $nextBattle->uuid],
-      true
+      true,
     ),
   ]);
 }
@@ -139,7 +139,7 @@ BattleDetailAsset::register($this);
     <?= Yii::t('app-battle', 'Results of {name}\'s Battle', [
       'name' => Html::a(
         Html::encode($user->name),
-        ['show-v3/user', 'screen_name' => $user->screen_name]
+        ['show-v3/user', 'screen_name' => $user->screen_name],
       ),
     ]) . "\n" ?>
   </h1>
@@ -149,9 +149,9 @@ BattleDetailAsset::register($this);
   ]) . "\n" ?>
   <?= $this->render('battle/images', [
     'images' => [
-       $model->battleImageJudge3,
-       $model->battleImageResult3,
-       $model->battleImageGear3,
+      $model->battleImageJudge3,
+      $model->battleImageResult3,
+      $model->battleImageGear3,
     ],
     'fallbackImageUrl' => $s3ImgGenUrl,
   ]) . "\n" ?>

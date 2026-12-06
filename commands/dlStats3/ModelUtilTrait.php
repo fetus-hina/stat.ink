@@ -36,22 +36,27 @@ use const SORT_STRING;
 
 trait ModelUtilTrait
 {
+    /**
+     * @var list<array{start: int|false, end: int|false, name: string}>|null
+     */
+    private static ?array $seasons = null;
+
     private static function season(Battle3|Salmon3 $battle): string
     {
-        static $seasons = [];
-        if (!$seasons) {
-            $seasons = ArrayHelper::getColumn(
-                Season3::find()->orderBY(['start_at' => SORT_ASC])->all(),
-                fn (Season3 $model): array => [
+        if (self::$seasons === null) {
+            $seasons = [];
+            foreach (Season3::find()->orderBY(['start_at' => SORT_ASC])->all() as $model) {
+                $seasons[] = [
                     'start' => strtotime($model->start_at),
                     'end' => strtotime($model->end_at),
                     'name' => $model->name,
-                ],
-            );
+                ];
+            }
+            self::$seasons = $seasons;
         }
 
         $t = strtotime($battle->start_at ?? '');
-        foreach ($seasons as $season) {
+        foreach (self::$seasons as $season) {
             if ($season['start'] <= $t && $t < $season['end']) {
                 return $season['name'];
             }
@@ -103,7 +108,7 @@ trait ModelUtilTrait
             // サブ
             $subs = ArrayHelper::sort(
                 $gear->gearConfigurationSecondary3s,
-                fn (GearConfigurationSecondary3 $a, GearConfigurationSecondary3 $b): int => $a->id <=> $b->id,
+                static fn (GearConfigurationSecondary3 $a, GearConfigurationSecondary3 $b): int => $a->id <=> $b->id,
             );
 
             foreach (array_slice($subs, 0, 3) as $sub) {
@@ -117,7 +122,7 @@ trait ModelUtilTrait
         ksort($results, SORT_STRING);
         uasort(
             $results,
-            function (int|bool $a, int|bool $b): int {
+            static function (int|bool $a, int|bool $b): int {
                 if (gettype($a) !== gettype($b)) {
                     return is_bool($a) ? 1 : -1;
                 }
@@ -128,7 +133,7 @@ trait ModelUtilTrait
 
         return Json::encode(
             array_map(
-                fn (int|bool $v) => is_int($v) ? $v / 10 : $v,
+                static fn (int|bool $v): bool|float|int => is_int($v) ? $v / 10 : $v,
                 $results,
             ),
         );

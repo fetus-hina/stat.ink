@@ -5,19 +5,23 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\base\Model;
 
-class BattleDeleteForm extends Model
+final class BattleDeleteForm extends Model
 {
     /**
      * @var string|null
      */
-    public $agree;
+    public mixed $agree = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         $agreeErrorMessage = Yii::t('app', 'You must agree to the above to delete this battle.');
         return [
@@ -33,7 +37,8 @@ class BattleDeleteForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'agree' => Yii::t('app', 'Agreement'),

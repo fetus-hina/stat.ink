@@ -15,7 +15,6 @@ use app\models\Map2;
 use app\models\RankGroup2;
 use app\models\Rule2;
 use statink\yii2\stages\spl2\Spl2Stage;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
@@ -24,7 +23,14 @@ use yii\widgets\ActiveForm;
 /**
  * @var Knockout2FilterForm $form
  * @var View $this
- * @var array<string, array<string, array<string, mixed>>> $data
+ * @var array<string, array<string, array{
+ *   rule: string,
+ *   map: string,
+ *   battles: int,
+ *   knockouts: int,
+ *   avg_game_time: NumericOrNull,
+ *   avg_knockout_time: NumericOrNull,
+ * }>> $data
  */
 
 $title = Yii::t('app-entire', 'Knockout Rate');
@@ -37,34 +43,23 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 
 EntireKnockoutAsset::register($this);
 
-$rules = ArrayHelper::map(
-    Rule2::find()
-        ->where(['<>', 'key', 'nawabari'])
-        ->orderBy(['id' => SORT_ASC])
-        ->asArray()
-        ->all(),
-    'key',
-    function (array $row): string {
-        return Yii::t('app-rule2', $row['name']);
-    }
-);
+$rules = [];
+foreach (Rule2::find()->where(['<>', 'key', 'nawabari'])->orderBy(['id' => SORT_ASC])->all() as $_rule) {
+  $rules[$_rule->key] = Yii::t('app-rule2', $_rule->name);
+}
 
-$maps = ArrayHelper::map(
-    Map2::find()
-        ->where(['and',
-            ['<>', 'key', 'mystery'],
-            ['not', ['like', 'key', 'mystery_%', false]],
-        ])
-        ->asArray()
-        ->all(),
-    'key',
-    function (array $row): string {
-        return Yii::t('app-map2', $row['name']);
-    }
-);
+$maps = [];
+$_query = Map2::find()
+  ->where(['and',
+    ['<>', 'key', 'mystery'],
+    ['not', ['like', 'key', 'mystery_%', false]],
+  ]);
+foreach ($_query->all() as $_map) {
+  $maps[$_map->key] = Yii::t('app-map2', $_map->name);
+}
 asort($maps);
 
-// ルール別の合計データを作成する {{{
+// ルール別の合計データを作成する
 $_total = [];
 foreach ($rules as $_key => $_name) {
   $_total[$_key] = [
@@ -81,7 +76,6 @@ foreach ($data as $_map) {
     ];
   }
 }
-// }}}
 
 $this->registerCss(Html::renderCss([
   'table' => [
@@ -126,11 +120,11 @@ $this->registerCss(Html::renderCss([
     <?= $_form->field($form, 'lobby')
       ->label(false)
       ->dropDownList([
-        ''          => Yii::t('app-rule2', 'Any Lobby'),
-        'standard'  => Yii::t('app-rule2', 'Ranked Battle (Solo)'),
-        'squad'     => Yii::t('app-rule2', 'League Battle'),
-        'squad_2'   => '┣ ' . Yii::t('app-rule2', 'League Battle (Twin)'),
-        'squad_4'   => '┗ ' . Yii::t('app-rule2', 'League Battle (Quad)'),
+        '' => Yii::t('app-rule2', 'Any Lobby'),
+        'standard' => Yii::t('app-rule2', 'Ranked Battle (Solo)'),
+        'squad' => Yii::t('app-rule2', 'League Battle'),
+        'squad_2' => '┣ ' . Yii::t('app-rule2', 'League Battle (Twin)'),
+        'squad_4' => '┗ ' . Yii::t('app-rule2', 'League Battle (Quad)'),
       ], [
         'onchange' => 'document.getElementById("filter-form").submit()',
       ]) . "\n"
@@ -139,16 +133,13 @@ $this->registerCss(Html::renderCss([
       ->label(false)
       ->dropDownList(array_merge(
         ['' => Yii::t('app-rank2', 'Any Rank')],
-        ArrayHelper::map(
-          RankGroup2::find()
-            ->orderBy(['rank' => SORT_DESC])
-            ->asArray()
-            ->all(),
-          'key',
-          function (array $group) : string {
-            return Yii::t('app-rank2', $group['name']);
+        (static function (): array {
+          $groups = [];
+          foreach (RankGroup2::find()->orderBy(['rank' => SORT_DESC])->all() as $group) {
+            $groups[$group->key] = Yii::t('app-rank2', $group->name);
           }
-        )
+          return $groups;
+        })(),
       ), [
         'onchange' => 'document.getElementById("filter-form").submit()',
       ]) . "\n"
@@ -158,7 +149,7 @@ $this->registerCss(Html::renderCss([
     <table class="table table-condensed graph-container">
       <thead>
         <tr>
-<?php $_width = (100 / (count($rules) + 1)) ?>
+<?php $_width = 100 / (count($rules) + 1) ?>
           <?= Html::tag('th', '', [
             'style' => [
               'width' => $_width . '%',
@@ -178,7 +169,7 @@ $this->registerCss(Html::renderCss([
       <tbody>
         <tr>
           <th><?= $this->render('knockout/legends') ?></th>
-<?php foreach ($rules as $_key => $_name) { ?>
+<?php foreach (array_keys($rules) as $_key) { ?>
           <td>
 <?php if ($_total[$_key]['battle'] > 0) { ?>
             <?= Html::tag('div', '', [
@@ -197,10 +188,10 @@ $this->registerCss(Html::renderCss([
             <?= Html::encode($_mapName) ?><br>
             <?= Spl2Stage::img('daytime', $_mapKey, ['class' => 'map-image']) . "\n" ?>
           </th>
-<?php foreach ($rules as $_ruleKey => $_ruleName) { ?>
+<?php foreach (array_keys($rules) as $_ruleKey) { ?>
           <td>
 <?php $_data = $data[$_mapKey][$_ruleKey] ?? null ?>
-<?php if ($_data && ($_data['battles'] ?? 0) > 0) { ?>
+<?php if ($_data && $_data['battles'] > 0) { ?>
             <?= Html::tag('div', '', [
               'class' => 'pie-flot-container',
               'data' => [
@@ -219,11 +210,11 @@ $this->registerCss(Html::renderCss([
                 'Avg. game in {time}',
                 [
                   'time' => sprintf('%d:%02d', floor($_t / 60), $_t % 60),
-                ]
+                ],
               )),
               [
                 'class' => 'text-center small m-0',
-              ]
+              ],
             ) . "\n" ?>
 <?php } ?>
 <?php $_t = (int)round((float)($_data['avg_knockout_time'] ?? 300)); ?>
@@ -235,11 +226,11 @@ $this->registerCss(Html::renderCss([
                 'Avg. K.O. in {time}',
                 [
                   'time' => sprintf('%d:%02d', floor($_t / 60), $_t % 60),
-                ]
+                ],
               )),
               [
                 'class' => 'text-center small m-0',
-              ]
+              ],
             ) . "\n" ?>
 <?php } ?>
 <?php } ?>

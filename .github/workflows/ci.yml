@@ -7,9 +7,14 @@ env:
   NODE_VERSION: '24'
 jobs:
   ciDoesNotSkip:
-    name: 'Tag Check: `[ci skip]`'
+    name: 'Check Whether to Skip CI'
     runs-on: ubuntu-26.04
-    if: "!contains(github.event.head_commit.message, '[ci skip]')"
+    # A pull request from this repository is tested by the push of its branch, so skip the
+    # pull_request run to avoid running the same jobs twice. Pull requests from forks have no
+    # push run here, so they still run on pull_request.
+    if: >-
+      (github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository)
+      && !contains(github.event.head_commit.message, '[ci skip]')
     steps:
       -
         run: |
@@ -80,6 +85,9 @@ jobs:
       -
         name: 'Run PHPCS'
         run: 'php vendor/bin/phpcs -p'
+      -
+        name: 'Run PHPCS (views)'
+        run: 'php vendor/bin/phpcs -p --standard=phpcs-views.xml'
   phpStan:
     name: 'PHPStan'
     runs-on: ubuntu-26.04
@@ -405,9 +413,9 @@ jobs:
             experimental: false
             image: '18'
           -
-            version: '19'
+            version: 'latest'
             experimental: false
-            image: '19'
+            image: 'latest'
     services:
       postgres:
         image: 'postgres:${{ matrix.pgsql.image }}'

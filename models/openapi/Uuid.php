@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\openapi;
 
 use Yii;
@@ -12,7 +14,7 @@ use yii\base\Component;
 
 use function implode;
 
-class Uuid extends Component
+final class Uuid extends Component
 {
     use Util;
 

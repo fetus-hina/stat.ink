@@ -24,8 +24,9 @@ use yii\web\Response;
 use function array_merge;
 use function implode;
 
-class ApiV2SalmonController extends Controller
+final class ApiV2SalmonController extends Controller
 {
+    #[Override]
     public $enableCsrfValidation = false;
 
     #[Override]
@@ -36,7 +37,8 @@ class ApiV2SalmonController extends Controller
         Yii::$app->timeZone = 'Etc/UTC';
     }
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return array_merge(parent::behaviors(), [
             'contentNegotiator' => [
@@ -74,7 +76,8 @@ class ApiV2SalmonController extends Controller
         ];
     }
 
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'create' => [

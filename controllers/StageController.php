@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\controllers;
 
+use Override;
 use app\actions\stage\IndexAction;
 use app\actions\stage\MapAction;
 use app\actions\stage\MapDetailAction;
@@ -14,11 +17,13 @@ use app\actions\stage\MapHistoryJsonAction;
 use app\actions\stage\MonthAction;
 use app\components\web\Controller;
 
-class StageController extends Controller
+final class StageController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'index' => [ 'class' => IndexAction::class ],

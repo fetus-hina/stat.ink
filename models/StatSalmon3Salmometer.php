@@ -15,19 +15,20 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_salmon3_salmometer".
  *
- * @property integer $king_smell
- * @property integer $jobs
- * @property integer $cleared
+ * @property int $king_smell
+ * @property int $jobs
+ * @property int $cleared
  */
-class StatSalmon3Salmometer extends ActiveRecord
+final class StatSalmon3Salmometer extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_salmon3_salmometer';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['king_smell', 'jobs', 'cleared'], 'required'],
@@ -38,7 +39,7 @@ class StatSalmon3Salmometer extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'king_smell' => 'King Smell',

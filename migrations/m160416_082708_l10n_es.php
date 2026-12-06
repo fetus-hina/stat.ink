@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160416_082708_l10n_es extends Migration
+final class m160416_082708_l10n_es extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('language', ['lang', 'name', 'name_en'], [
@@ -17,6 +20,7 @@ class m160416_082708_l10n_es extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('language', ['lang' => ['es-ES', 'es-MX']]);

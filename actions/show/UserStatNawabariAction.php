@@ -10,31 +10,31 @@ declare(strict_types=1);
 namespace app\actions\show;
 
 use Override;
+use TypeError;
 use Yii;
+use app\actions\show\userStatNawabari\MapInked;
+use app\actions\show\userStatNawabari\WinPctPoint;
+use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\Map;
 use app\models\User;
-use stdClass;
-use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
-use function array_filter;
-use function array_reverse;
-use function array_slice;
 use function array_sum;
 use function count;
 use function implode;
+use function is_bool;
 use function max;
 use function sprintf;
 use function strnatcasecmp;
 use function uasort;
 
 /**
- * @property-read array<string, stdClass> $inkedData
- * @property-read list<stdClass> $wpData
+ * @property-read array<string, MapInked> $inkedData
+ * @property-read list<WinPctPoint> $wpData
  */
-class UserStatNawabariAction extends BaseAction
+final class UserStatNawabariAction extends BaseAction
 {
     private User $user;
 
@@ -58,7 +58,7 @@ class UserStatNawabariAction extends BaseAction
     }
 
     /**
-     * @return array<string, stdClass>
+     * @return array<string, MapInked>
      */
     public function getInkedData(): array
     {
@@ -66,7 +66,7 @@ class UserStatNawabariAction extends BaseAction
             'WHEN battle.is_win THEN (battle.my_point - turfwar_win_bonus.bonus)',
             'ELSE battle.my_point',
         ]));
-        $stats = Battle::find()
+        $rows = Battle::find()
             ->innerJoinWith(['rule', 'bonus', 'map'])
             ->joinWith(['lobby'])
             ->andWhere([
@@ -91,15 +91,16 @@ class UserStatNawabariAction extends BaseAction
             ->asArray()
             ->createCommand()
             ->queryAll();
-        $stats = ArrayHelper::map($stats, 'map', function (array $row): array {
-            $result = [];
-            foreach ($row as $k => $v) {
-                if ($k !== 'map') {
-                    $result[$k] = $v === null ? null : (float)$v;
-                }
-            }
-            return $result;
-        });
+        $stats = [];
+        foreach ($rows as $row) {
+            $row = TypeHelper::array($row);
+            $stats[TypeHelper::string($row['map'])] = [
+                'pct5' => self::floatOrNull($row['pct5']),
+                'pct50' => self::floatOrNull($row['pct50']),
+                'pct95' => self::floatOrNull($row['pct95']),
+                'avg' => self::floatOrNull($row['avg']),
+            ];
+        }
 
         $query = Battle::find()
             ->with(['rule', 'map', 'bonus'])
@@ -117,44 +118,41 @@ class UserStatNawabariAction extends BaseAction
             ])
             ->orderBy('{{battle}}.[[id]] DESC');
 
-        /** @var array<string, stdClass> $maps */
-        $maps = [];
-        foreach (Map::find()->asArray()->all() as $map) {
-            $maps[$map['key']] = (object)[
-                'key' => $map['key'],
-                'name' => Yii::t('app-map', $map['name']),
-                'area' => $map['area'],
-                'battles' => [],
-                'stats' => $stats[$map['key']] ?? [],
-                'avgInked' => $stats[$map['key']]['avg'] ?? null,
-            ];
-        }
-
+        // The turf inked of each battle, newest first, by the stage key
+        $inkedByMap = [];
         foreach ($query->asArray()->each(200) as $battle) {
-            $tmp = $maps[$battle['map']['key']];
-            $tmp->battles[] = (object)[
-                'index' => -1 * count($tmp->battles),
-                'inked' => max(
-                    0,
-                    $battle['my_point'] - ($battle['is_win'] ? $battle['bonus']['bonus'] : 0),
-                ),
-            ];
+            $battle = TypeHelper::array($battle);
+            $mapKey = TypeHelper::string(TypeHelper::array($battle['map'])['key']);
+            $bonus = TypeHelper::int(TypeHelper::array($battle['bonus'])['bonus']);
+            $inkedByMap[$mapKey][] = max(
+                0,
+                TypeHelper::int($battle['my_point']) - ($battle['is_win'] ? $bonus : 0),
+            );
         }
 
-        foreach ($maps as $map) {
-            if ($map->battles) {
-                $sum = array_sum(ArrayHelper::getColumn($map->battles, 'inked', false));
-                $map->avgInked = $sum / count($map->battles);
-            }
+        $maps = [];
+        foreach (Map::find()->all() as $map) {
+            $mapInked = $inkedByMap[$map->key] ?? [];
+            $mapStats = $stats[$map->key] ?? [];
+            $maps[$map->key] = new MapInked(
+                key: $map->key,
+                name: Yii::t('app-map', $map->name),
+                area: $map->area,
+                inked: $mapInked,
+                stats: $mapStats,
+                avgInked: $mapInked
+                    ? array_sum($mapInked) / count($mapInked)
+                    : ($mapStats['avg'] ?? null),
+            );
         }
 
-        uasort($maps, fn (stdClass $a, stdClass $b): int => strnatcasecmp($a->name, $b->name));
+        uasort($maps, static fn (MapInked $a, MapInked $b): int => strnatcasecmp($a->name, $b->name));
 
         return $maps;
     }
 
     /**
-     * @return list<stdClass>
+     * @return list<WinPctPoint>
      */
     public function getWPData(): array
     {
@@ -173,43 +171,17 @@ class UserStatNawabariAction extends BaseAction
             ])
             ->orderBy('{{battle}}.[[id]] DESC');
 
-        $battles = [];
+        $results = [];
         foreach ($query->asArray()->each(200) as $battle) {
-            $battles[] = (object)[
-                'index' => -1 * count($battles),
-                'is_win' => $battle['is_win'],
-                'rule' => $battle['rule']['key'],
-                'totalWP' => null,
-                'movingWP' => null,
-                'movingWP50' => null,
-            ];
-        }
-        if (!$battles) {
-            return [];
+            $isWin = TypeHelper::array($battle)['is_win'];
+            $results[] = is_bool($isWin) ? $isWin : throw new TypeError('is_win is not a boolean');
         }
 
-        $battles = array_reverse($battles);
-        $fMoving = function ($range, $currentIndex) use (&$battles): ?float {
-            if ($currentIndex + 1 < $range) {
-                return null;
-            }
+        return WinPctPoint::series($results, 'nawabari');
+    }
 
-            $tmp = array_slice($battles, $currentIndex + 1 - $range, $range);
-            $win = count(array_filter($tmp, fn ($a): bool => (bool)$a->is_win));
-            return $win * 100 / $range;
-        };
-        $totalWin = 0;
-        $totalCount = 0;
-        foreach ($battles as $i => $battle) {
-            ++$totalCount;
-            if ($battle->is_win) {
-                ++$totalWin;
-            }
-            $battle->totalWP = $totalWin * 100 / $totalCount;
-            $battle->movingWP = $fMoving(20, $i);
-            $battle->movingWP50 = $fMoving(50, $i);
-        }
-
-        return $battles;
+    private static function floatOrNull(mixed $value): ?float
+    {
+        return $value === null ? null : TypeHelper::float($value);
     }
 }

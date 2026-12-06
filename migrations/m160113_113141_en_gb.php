@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160113_113141_en_gb extends Migration
+final class m160113_113141_en_gb extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('language', [
@@ -24,6 +27,7 @@ class m160113_113141_en_gb extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('language', ['lang' => 'en-GB']);

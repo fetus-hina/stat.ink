@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use DateInterval;
@@ -12,26 +14,30 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use yii\base\Model;
 
 use function array_keys;
 use function array_merge;
 use function array_reverse;
-use function array_shift;
 use function count;
 use function sprintf;
-use function time;
 use function usort;
 use function version_compare;
 
 use const SORT_DESC;
 
-class EntireWeapon2Form extends Model
+final class EntireWeapon2Form extends Model
 {
+    /**
+     * @var array<string, string>|null
+     */
+    private ?array $termList = null;
+
     /** @var string|array<mixed>|null */
-    public $term;
+    public mixed $term = null;
     /** @var string|array<mixed>|null */
-    public $map;
+    public mixed $map = null;
 
     #[Override]
     public function init(): void
@@ -49,12 +55,14 @@ class EntireWeapon2Form extends Model
         return $latest !== null ? 'v' . $latest->tag : '';
     }
 
-    public function formName()
+    #[Override]
+    public function formName(): string
     {
         return 'filter';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['term', 'map'], 'string'],
@@ -68,7 +76,8 @@ class EntireWeapon2Form extends Model
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'term' => 'Term',
@@ -86,8 +95,8 @@ class EntireWeapon2Form extends Model
         }
 
         $ret = [];
-        $push = function (string $key, $value) use ($formName, &$ret) {
-            if ($formName != '') {
+        $push = static function (string $key, $value) use ($formName, &$ret): void {
+            if (($formName ?? '') !== '') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
             $ret[$key] = $value;
@@ -103,15 +112,14 @@ class EntireWeapon2Form extends Model
      */
     public function getTermList(): array
     {
-        static $list;
-        if (!$list) {
-            $list = array_merge(
+        if ($this->termList === null) {
+            $this->termList = array_merge(
                 ['' => Yii::t('app', 'Any Time')],
                 $this->getVersionList(),
                 $this->getMonthList(),
             );
         }
-        return $list;
+        return $this->termList;
     }
 
     /**
@@ -120,32 +128,42 @@ class EntireWeapon2Form extends Model
     private function getVersionList(): array
     {
         $result = [];
-        $groups = SplatoonVersionGroup2::find()->with('versions')->asArray()->all();
-        usort($groups, fn (array $a, array $b): int => version_compare($b['tag'], $a['tag']));
+        $groups = SplatoonVersionGroup2::find()->with('versions')->all();
+        usort(
+            $groups,
+            static fn (SplatoonVersionGroup2 $a, SplatoonVersionGroup2 $b): int => version_compare(
+                (string)$b->tag,
+                (string)$a->tag,
+            ),
+        );
         foreach ($groups as $group) {
-            switch (count($group['versions'])) {
+            $versions = $group->versions;
+            switch (count($versions)) {
                 case 0:
                     break;
 
                 case 1:
-                    $version = array_shift($group['versions']);
-                    $result['v' . $version['tag']] = Yii::t('app', 'Version {0}', [
-                        Yii::t('app-version2', $version['name']),
+                    $version = $versions[0];
+                    $result['v' . $version->tag] = Yii::t('app', 'Version {0}', [
+                        Yii::t('app-version2', $version->name),
                     ]);
                     break;
 
                 default:
-                    $result['~v' . $group['tag']] = Yii::t('app', 'Version {0}', [
-                        Yii::t('app-version2', $group['name']),
+                    $result['~v' . $group->tag] = Yii::t('app', 'Version {0}', [
+                        Yii::t('app-version2', (string)$group->name),
                     ]);
-                    usort($group['versions'], fn (array $a, array $b): int => version_compare($b['tag'], $a['tag']));
-                    $n = count($group['versions']);
-                    foreach ($group['versions'] as $i => $version) {
-                        $result['v' . $version['tag']] = sprintf(
+                    usort(
+                        $versions,
+                        static fn (SplatoonVersion2 $a, SplatoonVersion2 $b): int => version_compare($b->tag, $a->tag),
+                    );
+                    $n = count($versions);
+                    foreach ($versions as $i => $version) {
+                        $result['v' . $version->tag] = sprintf(
                             '%s %s',
                             $i === $n - 1 ? '┗' : '┣',
                             Yii::t('app', 'Version {0}', [
-                                Yii::t('app-version2', $version['name']),
+                                Yii::t('app-version2', $version->name),
                             ]),
                         );
                     }
@@ -167,7 +185,7 @@ class EntireWeapon2Form extends Model
             ->setTime(0, 0, 0);
         $limit = new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time());
+            ->setTimestamp(DateTimeHelper::requestTime());
         // The keys are UTC year-months (matching stat_weapon2_use_count_per_month.year_month),
         // so the display labels must be rendered in UTC too — otherwise a user-local timezone
         // west of UTC would shift midnight back into the previous month.

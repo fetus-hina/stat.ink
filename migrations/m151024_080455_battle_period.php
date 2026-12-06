@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151024_080455_battle_period extends Migration
+final class m151024_080455_battle_period extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ADD COLUMN [[period]] INTEGER');
@@ -30,6 +33,7 @@ class m151024_080455_battle_period extends Migration
         $this->execute('ALTER TABLE {{battle}} ALTER COLUMN [[period]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[period]]');

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -16,23 +17,25 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "salmon_player_boss_kill2".
  *
- * @property integer $player_id
- * @property integer $boss_id
- * @property integer $count
+ * @property int $player_id
+ * @property int $boss_id
+ * @property int $count
  *
  * @property SalmonBoss2 $boss
  * @property SalmonPlayer2 $player
  */
-class SalmonPlayerBossKill2 extends ActiveRecord
+final class SalmonPlayerBossKill2 extends ActiveRecord
 {
     use openapi\Util;
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_player_boss_kill2';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['player_id', 'boss_id', 'count'], 'required'],
@@ -50,7 +53,8 @@ class SalmonPlayerBossKill2 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'player_id' => 'Player ID',

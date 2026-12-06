@@ -15,6 +15,7 @@ final class m221015_041843_has_disconnect extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -40,6 +41,7 @@ final class m221015_041843_has_disconnect extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%battle3}}', 'has_disconnect');

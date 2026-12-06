@@ -5,15 +5,19 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\Lobby;
 use yii\db\Migration;
 
-class m151010_131258_ikalog_workaround2 extends Migration
+final class m151010_131258_ikalog_workaround2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
-        $lobbyStandard = Lobby::findOne(['key' => 'standard'])->id;
-        $lobbyFest = Lobby::findOne(['key' => 'fest'])->id;
+        $lobbyStandard = TypeHelper::instanceOf(Lobby::findOne(['key' => 'standard']), Lobby::class)->id;
+        $lobbyFest = TypeHelper::instanceOf(Lobby::findOne(['key' => 'fest']), Lobby::class)->id;
 
         $this->update(
             'battle',
@@ -26,6 +30,7 @@ class m151010_131258_ikalog_workaround2 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
     }

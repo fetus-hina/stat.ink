@@ -18,7 +18,7 @@ return [
   'headerOptions' => ['class' => 'cell-result'],
   'contentOptions' => ['class' => 'cell-result nobr'],
   'format' => 'raw',
-  'value' => function (Salmon3 $model, $key, $index, Column $column): ?string {
+  'value' => static function (Salmon3 $model, $key, $index, Column $column): ?string {
     $clearWaves = $model->clear_waves;
     if ($clearWaves === null) {
       return null;

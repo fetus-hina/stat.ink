@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\models\Battle;
 use app\models\BattleDeleteForm;
 use app\models\BattleForm;
@@ -37,14 +39,14 @@ $this->title = implode(' | ', [
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-<?php if ($battle->battleImageJudge || $battle->battleImageResult): ?>
+<?php if ($battle->battleImageJudge || $battle->battleImageResult) : ?>
   <div class="row">
-<?php if ($battle->battleImageJudge): ?>
+<?php if ($battle->battleImageJudge) : ?>
     <div class="col-xs-12 col-md-6 image-container">
       <?= Html::img($battle->battleImageJudge->url, ['style' => 'max-width:100%;height:auto']) . "\n" ?>
     </div>
 <?php endif ?>
-<?php if ($battle->battleImageResult): ?>
+<?php if ($battle->battleImageResult) : ?>
     <div class="col-xs-12 col-md-6 image-container">
       <?= Html::img($battle->battleImageResult->url, ['style' => 'max-width:100%;height:auto']) . "\n" ?>
     </div>
@@ -97,14 +99,14 @@ $this->title = implode(' | ', [
     </table>
     <?= Html::submitButton(
       Html::encode(Yii::t('app', 'Update')),
-      ['class' => 'btn btn-lg btn-primary btn-block']
+      ['class' => 'btn btn-lg btn-primary btn-block'],
     ) . "\n" ?>
   <?php ActiveForm::end(); echo "\n" ?>
   <div style="margin-top:15px">
     <?= Html::a(
       Html::encode(Yii::t('app', 'Back')),
       ['show/battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id],
-      ['class' => 'btn btn-lg btn-default btn-block']
+      ['class' => 'btn btn-lg btn-default btn-block'],
     ) . "\n" ?>
   </div>
 
@@ -125,14 +127,14 @@ $this->title = implode(' | ', [
         <?= Html::encode(Yii::t('app-battle', 'If you misuse this feature, you will be banned.')) ?>
       </li>
     </ul>
-    <?php $_ = ActiveForm::begin(['id' => "delete-form", 'action' => ['show/edit-battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id]]); echo "\n" ?>
+    <?php $_ = ActiveForm::begin(['id' => 'delete-form', 'action' => ['show/edit-battle', 'screen_name' => $user->screen_name, 'battle' => $battle->id]]); echo "\n" ?>
       <?= Html::hiddenInput('_action', 'delete') . "\n" ?>
       <?= $_->field($delete, 'agree')
         ->label(Yii::t('app-battle', 'I agree. Delete this battle.'))
         ->checkbox(['value' => 'yes', 'uncheck' => null]) . "\n" ?>
       <?= Html::submitButton(
         Html::encode(Yii::t('app', 'Delete')),
-        ['class' => 'btn btn-lg btn-danger btn-block']
+        ['class' => 'btn btn-lg btn-danger btn-block'],
       ) . "\n" ?>
     <?php ActiveForm::end() ?>
   </div>
@@ -141,5 +143,4 @@ $this->title = implode(' | ', [
 th{width:15em}
 @media(max-width:30em){th{width:auto}}
 .image-container{margin-bottom:15px}
-CSS
-) ?>
+CSS) ?>

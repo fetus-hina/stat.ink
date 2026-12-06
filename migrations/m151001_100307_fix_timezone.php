@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151001_100307_fix_timezone extends Migration
+final class m151001_100307_fix_timezone extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -18,6 +21,7 @@ class m151001_100307_fix_timezone extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

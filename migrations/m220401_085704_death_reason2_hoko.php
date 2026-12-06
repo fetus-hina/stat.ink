@@ -12,15 +12,16 @@ use yii\db\Query;
 
 final class m220401_085704_death_reason2_hoko extends Migration
 {
-    private const TYPE_KEY_HOKO = 'hoko';
+    private const string TYPE_KEY_HOKO = 'hoko';
 
-    private const REASON_KEY_BARRIER = 'hoko_barrier';
-    private const REASON_KEY_INKSPLODE = 'hoko_inksplode';
-    private const REASON_KEY_SHOT = 'hoko_shot';
+    private const string REASON_KEY_BARRIER = 'hoko_barrier';
+    private const string REASON_KEY_INKSPLODE = 'hoko_inksplode';
+    private const string REASON_KEY_SHOT = 'hoko_shot';
 
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('death_reason_type2', [
@@ -42,6 +43,7 @@ final class m220401_085704_death_reason2_hoko extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $typeHoko = $this->getHokoTypeId();

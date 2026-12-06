@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\DataUri;
@@ -34,11 +35,12 @@ use const STDERR;
 
 final class PasskeyAaguidController extends Controller
 {
-    private const SOURCE_URL =
+    private const string SOURCE_URL =
         'https://raw.githubusercontent.com/passkeydeveloper/passkey-authenticator-aaguids/refs/heads/main/combined_aaguid.json';
 
-    private const AAGUID_REGEX = '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i';
+    private const string AAGUID_REGEX = '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i';
 
+    #[Override]
     public $defaultAction = 'update';
 
     public function actionUpdate(): int

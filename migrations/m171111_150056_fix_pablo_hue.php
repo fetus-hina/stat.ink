@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m171111_150056_fix_pablo_hue extends Migration
+final class m171111_150056_fix_pablo_hue extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -23,6 +26,7 @@ class m171111_150056_fix_pablo_hue extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

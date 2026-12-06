@@ -5,9 +5,12 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use DateTimeZone;
+use Override;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\Translator;
@@ -31,27 +34,26 @@ use function substr;
 /**
  * This is the model class for table "map2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  * @property string $short_name
- * @property integer|null $area
+ * @property int|null $area
  * @property string|null $release_at
- * @property integer|null $splatnet
+ * @property int|null $splatnet
  */
-class Map2 extends ActiveRecord
+final class Map2 extends ActiveRecord
 {
     use openapi\Util;
 
+    #[Override]
     public static function find(): Map2Query
     {
         return new Map2Query(static::class);
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'map2';
     }
@@ -74,10 +76,10 @@ class Map2 extends ActiveRecord
                     Yii::$app->language,
                     $query->createCommand()->rawSql,
                 ],
-                fn (): array => ArrayHelper::map(
+                static fn (): array => ArrayHelper::map(
                     self::sort($query->all()),
                     'key',
-                    fn (self $row): string => Yii::t('app-map2', $row->name),
+                    static fn (self $row): string => Yii::t('app-map2', $row->name),
                 ),
                 86400,
             );
@@ -89,7 +91,8 @@ class Map2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name', 'short_name'], 'required'],
@@ -106,7 +109,8 @@ class Map2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -151,7 +155,7 @@ class Map2 extends ActiveRecord
         try {
             return ArrayHelper::sort(
                 $list,
-                fn (self $a, self $b): int => self::compare($a, $b),
+                static fn (self $a, self $b): int => self::compare($a, $b),
             );
         } finally {
             Yii::endProfile($profile, __METHOD__);
@@ -232,7 +236,7 @@ class Map2 extends ActiveRecord
     public static function openapiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::sort(
                 static::find()
                     ->andWhere([

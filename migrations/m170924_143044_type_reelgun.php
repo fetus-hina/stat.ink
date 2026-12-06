@@ -5,11 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
-use app\components\db\Migration;
-use yii\db\Query;
+declare(strict_types=1);
 
-class m170924_143044_type_reelgun extends Migration
+use app\components\db\Migration;
+
+final class m170924_143044_type_reelgun extends Migration
 {
+    #[Override]
     public function up()
     {
         $list = [
@@ -29,11 +31,7 @@ class m170924_143044_type_reelgun extends Migration
         $this->insert('weapon_type2', [
             'key' => 'reelgun',
             'name' => 'Nozzlenose',
-            'category_id' => (new Query())
-                ->select(['id'])
-                ->from('weapon_category2')
-                ->where(['key' => 'shooter'])
-                ->scalar(),
+            'category_id' => $this->key2id('weapon_category2', 'shooter'),
         ]);
         foreach ($list as $key => $rank) {
             $this->update('weapon_type2', ['rank' => $rank], ['key' => $key]);
@@ -41,11 +39,7 @@ class m170924_143044_type_reelgun extends Migration
         $this->update(
             'weapon2',
             ['type_id' =>
-                (new Query())
-                    ->select('id')
-                    ->from('weapon_type2')
-                    ->where(['key' => 'reelgun'])
-                    ->scalar(),
+                $this->key2id('weapon_type2', 'reelgun'),
             ],
             ['key' => ['l3reelgun', 'h3reelgun']],
         );
@@ -54,23 +48,16 @@ class m170924_143044_type_reelgun extends Migration
         $this->createIndex('ix_weapon_type2_1', 'weapon_type2', ['category_id', 'rank'], true);
     }
 
+    #[Override]
     public function down()
     {
         $this->update(
             'weapon2',
             ['type_id' =>
-                (new Query())
-                    ->select('id')
-                    ->from('weapon_type2')
-                    ->where(['key' => 'shooter'])
-                    ->scalar(),
+                $this->key2id('weapon_type2', 'shooter'),
             ],
             ['type_id' =>
-                (new Query())
-                    ->select('id')
-                    ->from('weapon_type2')
-                    ->where(['key' => 'reelgun'])
-                    ->scalar(),
+                $this->key2id('weapon_type2', 'reelgun'),
             ],
         );
         $this->dropIndex('ix_weapon_type2_1', 'weapon_type2');

@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160824_190053_user_stat_nawabari extends Migration
+final class m160824_190053_user_stat_nawabari extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{user_stat}} ' . implode(', ', [
@@ -18,6 +21,7 @@ class m160824_190053_user_stat_nawabari extends Migration
         ]));
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{user_stat}} ' . implode(', ', [

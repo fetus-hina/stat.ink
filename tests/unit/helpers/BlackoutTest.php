@@ -6,17 +6,17 @@ namespace tests\helpers;
 
 use Codeception\Test\Unit;
 use app\components\helpers\Blackout;
-use app\models\User;
+use app\enums\BlackoutMode;
 
 use function array_values;
 
-class BlackoutTest extends Unit
+final class BlackoutTest extends Unit
 {
     public function testFalsyMyPositionReturnsEmpty(): void
     {
         $this->assertSame([], Blackout::getBlackoutTargetList(
             'standard',
-            User::BLACKOUT_ALWAYS,
+            BlackoutMode::Always,
             false,
         ));
     }
@@ -25,7 +25,7 @@ class BlackoutTest extends Unit
     {
         $this->assertSame([], Blackout::getBlackoutTargetList(
             'standard',
-            User::BLACKOUT_NOT_BLACKOUT,
+            BlackoutMode::No,
             1,
         ));
     }
@@ -34,7 +34,7 @@ class BlackoutTest extends Unit
     {
         $this->assertSame([], Blackout::getBlackoutTargetList(
             'private',
-            User::BLACKOUT_NOT_PRIVATE,
+            BlackoutMode::NotPrivate,
             1,
         ));
     }
@@ -43,7 +43,7 @@ class BlackoutTest extends Unit
     {
         $result = array_values(Blackout::getBlackoutTargetList(
             'standard',
-            User::BLACKOUT_NOT_PRIVATE,
+            BlackoutMode::NotPrivate,
             3,
         ));
         $this->assertSame([1, 2, 4, 5, 6, 7, 8], $result);
@@ -54,7 +54,7 @@ class BlackoutTest extends Unit
         // squad_4 in position 2 -> alpha team is 1..4, blackout 5..8.
         $result = array_values(Blackout::getBlackoutTargetList(
             'squad_4',
-            User::BLACKOUT_NOT_FRIEND,
+            BlackoutMode::NotFriend,
             2,
         ));
         $this->assertSame([5, 6, 7, 8], $result);
@@ -64,7 +64,7 @@ class BlackoutTest extends Unit
     {
         $result = array_values(Blackout::getBlackoutTargetList(
             'squad_3',
-            User::BLACKOUT_NOT_FRIEND,
+            BlackoutMode::NotFriend,
             6,
         ));
         $this->assertSame([1, 2, 3, 4], $result);
@@ -74,7 +74,7 @@ class BlackoutTest extends Unit
     {
         $this->assertSame([], Blackout::getBlackoutTargetList(
             'private',
-            User::BLACKOUT_NOT_FRIEND,
+            BlackoutMode::NotFriend,
             5,
         ));
     }
@@ -83,7 +83,7 @@ class BlackoutTest extends Unit
     {
         $result = array_values(Blackout::getBlackoutTargetList(
             'standard',
-            User::BLACKOUT_NOT_FRIEND,
+            BlackoutMode::NotFriend,
             2,
         ));
         $this->assertSame([1, 3, 4, 5, 6, 7, 8], $result);
@@ -93,7 +93,7 @@ class BlackoutTest extends Unit
     {
         $result = array_values(Blackout::getBlackoutTargetList(
             'standard',
-            User::BLACKOUT_ALWAYS,
+            BlackoutMode::Always,
             4,
         ));
         $this->assertSame([1, 2, 3, 5, 6, 7, 8], $result);

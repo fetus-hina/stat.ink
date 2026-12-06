@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\TableResponsiveForceAsset;
 use app\components\widgets\ApiInfoName;
-use app\components\widgets\FA;
 use app\components\widgets\Icon;
 use app\models\Language;
 use app\models\SalmonWeapon3;
@@ -64,7 +63,7 @@ SortableTableAsset::register($this);
         <th><?= Icon::s3Salmon() ?></th>
         <th data-sort="string"><code>key</code></th>
         <th data-sort="string"><?= Html::encode(Yii::t('app-api-info', 'Aliases')) ?></th>
-<?php foreach ($langs as $i => $lang) { ?>
+<?php foreach ($langs as $lang) { ?>
         <?= Html::tag('th', Html::encode($lang->name), [
           'class' => $lang->htmlClasses,
           'data' => [
@@ -87,19 +86,19 @@ SortableTableAsset::register($this);
             'data' => [
               'sort-value' => $weapon->key,
             ],
-          ]
+          ],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
           implode(', ', array_map(
-            fn (SalmonWeapon3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
+            static fn (SalmonWeapon3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
             ArrayHelper::sort(
               $weapon->salmonWeapon3Aliases,
-              fn (SalmonWeapon3Alias $a, SalmonWeapon3Alias $b): int => strcmp($a->key, $b->key),
+              static fn (SalmonWeapon3Alias $a, SalmonWeapon3Alias $b): int => strcmp($a->key, $b->key),
             ),
           )),
         ) . "\n" ?>
-<?php foreach ($langs as $j => $lang) { ?>
+<?php foreach ($langs as $lang) { ?>
         <?= Html::tag(
           'td',
           ApiInfoName::widget([
@@ -110,7 +109,7 @@ SortableTableAsset::register($this);
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php } ?>
 <?php } ?>

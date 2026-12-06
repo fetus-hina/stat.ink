@@ -9,7 +9,10 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3\userMiniInfo;
 
+use Override;
+use TypeError;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\v3\Rank;
 use app\models\Rank3;
 use app\models\User;
@@ -21,6 +24,7 @@ use yii\widgets\DetailView;
 
 use function array_map;
 use function implode;
+use function is_string;
 
 use const SORT_ASC;
 
@@ -34,6 +38,7 @@ final class PerLobby extends Widget
      */
     public ?array $peakRank = null;
 
+    #[Override]
     public function run(): string
     {
         $user = $this->user;
@@ -93,22 +98,13 @@ final class PerLobby extends Widget
      */
     private function getListAttributes(User $user, UserStat3 $model): array
     {
-        switch ($model->lobby?->key) {
-            case 'regular':
-            case 'splatfest_challenge':
-            case 'splatfest_open':
-                return $this->getListAttributesForTurfWar($user, $model);
-
-            case 'bankara_challenge':
-            case 'bankara_open':
-                return $this->getListAttributesForBankara($user, $model);
-
-            case 'xmatch':
-                return $this->getListAttributesForXMatch($user, $model);
-            // case 'league':
-        }
-
-        return $this->getListDefaultAttributes($user, $model);
+        return match ($model->lobby?->key) {
+            'regular', 'splatfest_challenge', 'splatfest_open' => $this->getListAttributesForTurfWar($user, $model),
+            'bankara_challenge', 'bankara_open' => $this->getListAttributesForBankara($user, $model),
+            'xmatch' => $this->getListAttributesForXMatch($user, $model),
+            // 'league'
+            default => $this->getListDefaultAttributes($user, $model),
+        };
     }
 
     /**
@@ -117,12 +113,12 @@ final class PerLobby extends Widget
     private function getListDefaultAttributes(User $user, UserStat3 $model): array
     {
         return [
-            require __DIR__ . '/items/battles.php',
-            require __DIR__ . '/items/win-pct.php',
-            require __DIR__ . '/items/inked-per-min.php',
-            require __DIR__ . '/items/kill-per-min.php',
-            require __DIR__ . '/items/death-per-min.php',
-            require __DIR__ . '/items/kill-ratio.php',
+            self::attribute(require __DIR__ . '/items/battles.php'),
+            self::attribute(require __DIR__ . '/items/win-pct.php'),
+            self::attribute(require __DIR__ . '/items/inked-per-min.php'),
+            self::attribute(require __DIR__ . '/items/kill-per-min.php'),
+            self::attribute(require __DIR__ . '/items/death-per-min.php'),
+            self::attribute(require __DIR__ . '/items/kill-ratio.php'),
         ];
     }
 
@@ -132,14 +128,14 @@ final class PerLobby extends Widget
     private function getListAttributesForTurfWar(User $user, UserStat3 $model): array
     {
         return [
-            require __DIR__ . '/items/battles.php',
-            require __DIR__ . '/items/win-pct.php',
+            self::attribute(require __DIR__ . '/items/battles.php'),
+            self::attribute(require __DIR__ . '/items/win-pct.php'),
             $model->lobby?->key === 'splatfest_challenge'
-                ? require __DIR__ . '/items/fest-power.php'
-                : require __DIR__ . '/items/inked.php',
-            require __DIR__ . '/items/kill.php',
-            require __DIR__ . '/items/death.php',
-            require __DIR__ . '/items/kill-ratio.php',
+                ? self::attribute(require __DIR__ . '/items/fest-power.php')
+                : self::attribute(require __DIR__ . '/items/inked.php'),
+            self::attribute(require __DIR__ . '/items/kill.php'),
+            self::attribute(require __DIR__ . '/items/death.php'),
+            self::attribute(require __DIR__ . '/items/kill-ratio.php'),
         ];
     }
 
@@ -149,12 +145,12 @@ final class PerLobby extends Widget
     private function getListAttributesForBankara(User $user, UserStat3 $model): array
     {
         return [
-            require __DIR__ . '/items/battles.php',
-            require __DIR__ . '/items/win-pct.php',
+            self::attribute(require __DIR__ . '/items/battles.php'),
+            self::attribute(require __DIR__ . '/items/win-pct.php'),
             $this->attrPeakRank(),
-            require __DIR__ . '/items/kill-per-min.php',
-            require __DIR__ . '/items/death-per-min.php',
-            require __DIR__ . '/items/kill-ratio.php',
+            self::attribute(require __DIR__ . '/items/kill-per-min.php'),
+            self::attribute(require __DIR__ . '/items/death-per-min.php'),
+            self::attribute(require __DIR__ . '/items/kill-ratio.php'),
         ];
     }
 
@@ -164,12 +160,12 @@ final class PerLobby extends Widget
     private function getListAttributesForXMatch(User $user, UserStat3 $model): array
     {
         return [
-            require __DIR__ . '/items/battles.php',
-            require __DIR__ . '/items/win-pct.php',
-            require __DIR__ . '/items/empty.php',
-            require __DIR__ . '/items/kill-per-min.php',
-            require __DIR__ . '/items/death-per-min.php',
-            require __DIR__ . '/items/kill-ratio.php',
+            self::attribute(require __DIR__ . '/items/battles.php'),
+            self::attribute(require __DIR__ . '/items/win-pct.php'),
+            self::attribute(require __DIR__ . '/items/empty.php'),
+            self::attribute(require __DIR__ . '/items/kill-per-min.php'),
+            self::attribute(require __DIR__ . '/items/death-per-min.php'),
+            self::attribute(require __DIR__ . '/items/kill-ratio.php'),
         ];
     }
 
@@ -180,13 +176,13 @@ final class PerLobby extends Widget
     {
         $peakRank = $this->peakRank;
         if (!$peakRank) {
-            return require __DIR__ . '/items/empty.php';
+            return self::attribute(require __DIR__ . '/items/empty.php');
         }
 
         return [
             'label' => Yii::t('app', 'Peak'),
             'format' => 'raw',
-            'value' => function () use ($peakRank): string {
+            'value' => static function () use ($peakRank): string {
                 [$rank, $sPlus] = $peakRank;
                 return Rank::widget([
                     'model' => $rank,
@@ -207,7 +203,7 @@ final class PerLobby extends Widget
         return implode(
             '',
             array_map(
-                fn (UserStat3XMatch $model): string => Html::tag(
+                static fn (UserStat3XMatch $model): string => Html::tag(
                     'div',
                     implode(
                         '',
@@ -239,9 +235,9 @@ final class PerLobby extends Widget
                                         ['class' => 'col-4 col-xs-4'],
                                     ),
                                     'attributes' => [
-                                        require __DIR__ . '/items/battles.php',
-                                        require __DIR__ . '/items/win-pct.php',
-                                        require __DIR__ . '/items/x-power.php',
+                                        self::attribute(require __DIR__ . '/items/battles.php'),
+                                        self::attribute(require __DIR__ . '/items/win-pct.php'),
+                                        self::attribute(require __DIR__ . '/items/x-power.php'),
                                     ],
                                 ]),
                                 ['class' => 'row'],
@@ -253,5 +249,21 @@ final class PerLobby extends Widget
                 $models,
             ),
         );
+    }
+
+    /**
+     * Checks an attribute of the DetailView, which an item file returns
+     *
+     * @return array<string, mixed>
+     * @throws TypeError
+     */
+    private static function attribute(mixed $config): array
+    {
+        $attribute = [];
+        foreach (TypeHelper::array($config) as $key => $value) {
+            $attribute[is_string($key) ? $key : throw new TypeError('The key of an attribute is not a string')] = $value;
+        }
+
+        return $attribute;
     }
 }

@@ -5,7 +5,7 @@ jQuery($ => {
   // スペシャルのデータがあることを確認する
   const isIdentifiedWhoseSpecial = ((window.mySpecial !== null) && (window.battleEvents.filter(v => (v.at && v.type === 'special_weapon' && v.me)).length > 0));
 
-  // 抱え落ち判定データを追加 {{{
+  // 抱え落ち判定データを追加
   (() => {
     if (!isIdentifiedWhoseSpecial) {
       return;
@@ -45,7 +45,7 @@ jQuery($ => {
           ignoreUntil = v.at + 1;
         }
       });
-  })(); // }}}
+  })();
 
   function drawTimelineGraph () {
     const $graph_ = $graphs.filter('#timeline');
@@ -59,7 +59,6 @@ jQuery($ => {
 
     // ガチエリアのカウント
     // ペナルティは未実装
-    // {{{
     let myAreaData = [];
     let hisAreaData = [];
     if (window.isGachi && window.ruleKey === 'area') {
@@ -119,10 +118,8 @@ jQuery($ => {
         }
       }
     }
-    // }}}
 
     // ヤグラ・ホコのカウント
-    // {{{
     let objectiveData = (window.isGachi && window.ruleKey !== 'area')
       ? window.battleEvents
         .filter(v => v.type === 'objective')
@@ -146,11 +143,10 @@ jQuery($ => {
       }
       objectiveData = window.smoothedObjectiveData;
     }
-    // }}}
 
     // window.battleEvents からヤグラ・ホコ時の対象位置→ポイント変換
     // isPositive: 自分のチームを対象にするとき true, 相手チームの時 false
-    const createObjectPositionPoint = (isPositive) => { // {{{
+    const createObjectPositionPoint = (isPositive) => {
       const coeffient = isPositive ? 1 : -1;
       // const list = objectiveData.map(v => {at: v[0], position: v[1] * coeffient});
 
@@ -184,7 +180,7 @@ jQuery($ => {
       ret.push([lastEventAt, coeffient * max]);
 
       return ret;
-    }; // }}}
+    };
 
     const pointColorFromHue = h => {
       const rgb = window.hsv2rgb(h, 0.48, 0.97);

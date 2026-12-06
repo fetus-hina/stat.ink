@@ -8,13 +8,15 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
-class m200220_100511_iceland_time extends Migration
+final class m200220_100511_iceland_time extends Migration
 {
-    private const ICELAND_TLD = 'is';
-    private const ICELAND_TZ = 'Atlantic/Reykjavik';
+    private const string ICELAND_TLD = 'is';
+    private const string ICELAND_TZ = 'Atlantic/Reykjavik';
 
+    #[Override]
     public function safeUp()
     {
         $uktz = $this->getUKTimeZone();
@@ -25,7 +27,7 @@ class m200220_100511_iceland_time extends Migration
         $this->insert('timezone', [
             'identifier' => static::ICELAND_TZ,
             'name' => 'Iceland',
-            'order' => $this->createTimezoneOrderNear($uktz->order),
+            'order' => $this->createTimezoneOrderNear(TypeHelper::int($uktz->order)),
             'region_id' => $uktz->region_id,
             'group_id' => $uktz->group_id,
         ]);
@@ -35,6 +37,7 @@ class m200220_100511_iceland_time extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $country = $this->getIcelandID();
@@ -50,46 +53,32 @@ class m200220_100511_iceland_time extends Migration
 
     private function getIcelandicTZID(): int
     {
-        return filter_var(
-            (new Query())
-                ->select('id')
-                ->from('timezone')
-                ->andWhere(['timezone.identifier' => static::ICELAND_TZ])
-                ->limit(1)
-                ->scalar(),
-            FILTER_VALIDATE_INT,
-        );
+        return $this->key2id('timezone', static::ICELAND_TZ, 'identifier');
     }
 
     private function getIcelandID(): int
     {
-        return filter_var(
-            (new Query())
-                ->select('id')
-                ->from('country')
-                ->andWhere(['country.key' => static::ICELAND_TLD])
-                ->limit(1)
-                ->scalar(),
-            FILTER_VALIDATE_INT,
-        );
+        return $this->key2id('country', static::ICELAND_TLD, 'key');
     }
 
     private function getUKTimeZone(): stdClass
     {
-        return (object)(
-            (new Query())
-                ->select('*')
-                ->from('timezone')
-                ->andWhere(['timezone.identifier' => 'Europe/London'])
-                ->limit(1)
-                ->one()
-        );
+        $row = (new Query())
+            ->select('*')
+            ->from('timezone')
+            ->andWhere(['timezone.identifier' => 'Europe/London'])
+            ->limit(1)
+            ->one();
+
+        return is_array($row)
+            ? (object)$row
+            : throw new RuntimeException('Could not find the timezone Europe/London');
     }
 
     private function createTimezoneOrderNear(int $refId): int
     {
         $exists = array_map(
-            fn ($row): int => filter_var($row, FILTER_VALIDATE_INT),
+            static fn ($row): int => TypeHelper::int($row),
             (new Query())
                 ->select('order')
                 ->from('timezone')

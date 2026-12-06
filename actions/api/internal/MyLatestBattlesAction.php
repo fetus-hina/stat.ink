@@ -25,8 +25,9 @@ final class MyLatestBattlesAction extends BaseLatestBattlesAction
 {
     use UserFormatter;
 
-    private const BATTLE_LIMIT = 12;
+    private const int BATTLE_LIMIT = 12;
 
+    #[Override]
     protected function isPrecheckOK(): bool
     {
         return !Yii::$app->user->isGuest;
@@ -35,6 +36,7 @@ final class MyLatestBattlesAction extends BaseLatestBattlesAction
     /**
      * @return array<Battle|Battle2|Battle3|Salmon2|Salmon3>
      */
+    #[Override]
     protected function fetchBattles(): array
     {
         if (!$user = Yii::$app->user->identity) {
@@ -42,7 +44,7 @@ final class MyLatestBattlesAction extends BaseLatestBattlesAction
         }
 
         return Yii::$app->db->transaction(
-            fn (): array => CombinedBattles::getUserRecentBattles(
+            static fn (): array => CombinedBattles::getUserRecentBattles(
                 $user,
                 static::BATTLE_LIMIT,
             ),
@@ -67,6 +69,7 @@ final class MyLatestBattlesAction extends BaseLatestBattlesAction
         return $json;
     }
 
+    #[Override]
     protected function getHeading(): string
     {
         return Yii::t('app', '{name}\'s Battles');

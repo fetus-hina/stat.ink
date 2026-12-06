@@ -16,25 +16,25 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "user_badge3_series_win".
  *
- * @property integer $user_id
- * @property integer $lobby_id
- * @property integer $count
+ * @property int $user_id
+ * @property int $lobby_id
+ * @property int $count
  * @property string $created_at
  * @property string $updated_at
  *
  * @property Lobby3 $lobby
  * @property User $user
  */
-class UserBadge3SeriesWin extends ActiveRecord
+final class UserBadge3SeriesWin extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'user_badge3_series_win';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'lobby_id', 'count', 'created_at', 'updated_at'], 'required'],
@@ -48,7 +48,7 @@ class UserBadge3SeriesWin extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets;
 
 use Override;
+use RuntimeException;
 use Yii;
 use app\assets\SalmonStatsHistoryAsset;
 use app\models\User;
@@ -28,6 +29,7 @@ use function fclose;
 use function fopen;
 use function fseek;
 use function implode;
+use function preg_last_error_msg;
 use function preg_replace_callback;
 use function sprintf;
 use function stream_get_contents;
@@ -36,7 +38,7 @@ use function vsprintf;
 
 use const SEEK_SET;
 
-class SalmonStatsHistoryWidget extends Widget
+final class SalmonStatsHistoryWidget extends Widget
 {
     public User $user;
     public string $html;
@@ -50,7 +52,8 @@ class SalmonStatsHistoryWidget extends Widget
         }
     }
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         SalmonStatsHistoryAsset::register($this->view);
         $this->view->registerJs(vsprintf('$(%s).salmonStatsHistoryDialog();', [
@@ -59,41 +62,25 @@ class SalmonStatsHistoryWidget extends Widget
 
         return preg_replace_callback(
             '/\{(\w+)\}/',
-            function (array $match): string {
-                switch ($match[1]) {
-                    case 'id':
-                        return Html::encode($this->id ?? '');
-
-                    case 'apiUrl':
-                        return Html::encode(
-                            Url::to(
-                                ['api-internal/salmon-stats2',
-                                    'screen_name' => $this->user->screen_name,
-                                ],
-                                true,
-                            ),
-                        );
-
-                    case 'close':
-                        return Yii::t('app', 'Close');
-
-                    case 'closeIcon':
-                        return (string)FA::fas('times');
-
-                    case 'title':
-                        return Html::encode(Yii::t('app-salmon2', 'Grizzco Point Card'));
-
-                    case 'tabs':
-                        return $this->renderTabs();
-
-                    case 'body':
-                        return $this->renderBody();
-                }
-
-                return $match[0];
+            fn (array $match): string => match ($match[1]) {
+                'id' => Html::encode($this->id ?? ''),
+                'apiUrl' => Html::encode(
+                    Url::to(
+                        ['api-internal/salmon-stats2',
+                            'screen_name' => $this->user->screen_name,
+                        ],
+                        true,
+                    ),
+                ),
+                'close' => Yii::t('app', 'Close'),
+                'closeIcon' => (string)FA::fas('times'),
+                'title' => Html::encode(Yii::t('app-salmon2', 'Grizzco Point Card')),
+                'tabs' => $this->renderTabs(),
+                'body' => $this->renderBody(),
+                default => $match[0],
             },
             $this->html,
-        );
+        ) ?? throw new RuntimeException(preg_last_error_msg());
     }
 
     protected function renderTabs(): string
@@ -102,7 +89,7 @@ class SalmonStatsHistoryWidget extends Widget
         return Html::tag(
             'ul',
             implode('', array_map(
-                fn (string $key, string $short) => Html::tag(
+                fn (string $key, string $short): string => Html::tag(
                     'li',
                     Html::a(
                         Html::encode($short),
@@ -247,7 +234,7 @@ class SalmonStatsHistoryWidget extends Widget
 
     protected function loadDefaultTemplate(): string
     {
-        if (!$fh = @fopen(__FILE__, 'rt')) {
+        if (!$fh = fopen(__FILE__, 'rt')) {
             throw new ServerErrorHttpException();
         }
         try {

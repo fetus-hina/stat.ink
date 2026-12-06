@@ -7,10 +7,6 @@
 
 declare(strict_types=1);
 
-use app\actions\salmon\v3\stats\schedule\EventTrait;
-use app\actions\salmon\v3\stats\schedule\OverfishingTrait;
-use app\actions\salmon\v3\stats\schedule\PlayerTrait;
-use app\actions\salmon\v3\stats\schedule\WeaponTrait;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
@@ -82,7 +78,7 @@ $this->title = implode(
       ]),
       Yii::$app->name,
     ],
-    fn (?string $t): bool => $t !== null,
+    static fn (?string $t): bool => $t !== null,
   ),
 );
 

@@ -18,7 +18,7 @@ use yii\base\Action;
 use yii\helpers\ArrayHelper;
 use yii\web\ServerErrorHttpException;
 
-class UserStatsAction extends Action
+final class UserStatsAction extends Action
 {
     #[Override]
     public function init(): void

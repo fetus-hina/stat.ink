@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\bootstrap\BootstrapPluginAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
@@ -16,12 +17,15 @@ use yii\web\JqueryAsset;
 /**
  * Mitigation for CVE-2024-6485 (Bootstrap 3 button plugin XSS)
  */
-class BootstrapButtonPatchAsset extends AssetBundle
+final class BootstrapButtonPatchAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'bootstrap-button-patch.js',
     ];
+    #[Override]
     public $depends = [
         BootstrapPluginAsset::class,
         JqueryAsset::class,

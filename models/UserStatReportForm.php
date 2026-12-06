@@ -19,11 +19,11 @@ final class UserStatReportForm extends Model
     /**
      * @var int|string|null
      */
-    public $year;
+    public mixed $year = null;
     /**
      * @var int|string|null
      */
-    public $month;
+    public mixed $month = null;
 
     private int $maxYear = 0;
 
@@ -36,7 +36,7 @@ final class UserStatReportForm extends Model
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['year'], 'required'],

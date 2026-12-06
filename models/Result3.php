@@ -9,29 +9,32 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "result3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property boolean $is_win
- * @property boolean $aggregatable
+ * @property bool $is_win
+ * @property bool $aggregatable
  * @property string $label_color
  *
  * @property Battle3[] $battle3s
  */
-class Result3 extends ActiveRecord
+final class Result3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'result3';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['id', 'key', 'name', 'is_win', 'aggregatable', 'label_color'], 'required'],
@@ -44,7 +47,8 @@ class Result3 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

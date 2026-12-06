@@ -10,8 +10,9 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Expression as DbExpr;
 
-class m181206_132203_salmon_map_short extends Migration
+final class m181206_132203_salmon_map_short extends Migration
 {
+    #[Override]
     public function up()
     {
         $names = $this->getShortNames();
@@ -38,11 +39,15 @@ class m181206_132203_salmon_map_short extends Migration
         $this->execute('ALTER TABLE {{salmon_map2}} ALTER COLUMN [[short_name]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('salmon_map2', 'short_name');
     }
 
+    /**
+     * @return array<string, string>
+     */
     private function getShortNames(): array
     {
         return [

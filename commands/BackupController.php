@@ -5,9 +5,12 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\commands;
 
 use DirectoryIterator;
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use yii\console\Controller;
@@ -34,10 +37,11 @@ use function stream_get_contents;
 use function time;
 use function unlink;
 
-class BackupController extends Controller
+final class BackupController extends Controller
 {
-    public const KEEP_ENTRIES = 7;
+    public const int KEEP_ENTRIES = 7;
 
+    #[Override]
     public $defaultAction = 'save';
 
     public function actionSave(bool $cleanup = true): int
@@ -59,6 +63,7 @@ class BackupController extends Controller
             ['pipe', 'w'],
         ];
         $pipes = [];
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- proc_open() warns when it cannot start the process; the result tells it
         $proc = @proc_open(
             $execinfo['cmdline'],
             $descriptorspec,
@@ -114,7 +119,9 @@ class BackupController extends Controller
             $targets = array_reverse(array_slice($files, static::KEEP_ENTRIES));
             foreach ($targets as $path) {
                 $this->stderr("DELETE {$path}\n");
-                @unlink($path);
+                if (file_exists($path)) {
+                    unlink($path);
+                }
             }
         }
 
@@ -126,25 +133,27 @@ class BackupController extends Controller
      */
     private function createDumpCommandLine(string $outPath): array
     {
-        $config = include __DIR__ . '/../config/db.php';
-        $gpg = include __DIR__ . '/../config/backup-gpg.php';
-        $dsn = $this->parseDsn($config['dsn']);
+        $config = TypeHelper::array(include __DIR__ . '/../config/db.php');
+        $gpg = TypeHelper::array(include __DIR__ . '/../config/backup-gpg.php');
+        $dsn = $this->parseDsn(TypeHelper::string($config['dsn']));
+        $host = TypeHelper::stringOrNull($dsn['host'] ?? null) ?? '';
+        $port = TypeHelper::stringOrNull($dsn['port'] ?? null) ?? '';
         $cmdline = sprintf(
             '/usr/bin/env %s -F c -Z 0 %s %s -U %s %s | %s -6 | %s -e -r %s --compress-algo %s --cipher-algo %s -o %s',
             escapeshellarg('pg_dump'),
-            @$dsn['host'] ? '-h ' . escapeshellarg($dsn['host']) : '',
-            @$dsn['port'] ? '-p ' . escapeshellarg($dsn['port']) : '',
-            escapeshellarg($config['username']),
-            escapeshellarg($dsn['dbname']),
+            $host !== '' ? '-h ' . escapeshellarg($host) : '',
+            $port !== '' ? '-p ' . escapeshellarg($port) : '',
+            escapeshellarg(TypeHelper::string($config['username'])),
+            escapeshellarg(TypeHelper::string($dsn['dbname'] ?? null)),
             escapeshellarg('xz'),
             escapeshellarg('gpg2'),
-            escapeshellarg($gpg['userId']), // recipient (gpg)
+            escapeshellarg(TypeHelper::string($gpg['userId'])), // recipient (gpg)
             escapeshellarg('none'), // compress algo (gpg)
             escapeshellarg('AES256'), // cipher algo (gpg)
             escapeshellarg($outPath),
         );
         $env = [
-            'PGPASSWORD' => $config['password'],
+            'PGPASSWORD' => TypeHelper::string($config['password']),
         ];
         $copies = [
             'CPATH',

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\AppLinkAsset;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\FlagIcon;
 use app\components\widgets\Icon;
 use yii\helpers\Html;
@@ -18,19 +19,13 @@ use yii\web\View;
  */
 
 $icon = AppLinkAsset::register($this);
-$jp = function (): string {
-  return (string)FlagIcon::fg('jp');
-};
-$eu = function (): string {
-  return (string)FlagIcon::fg('eu');
-};
-$us = function (): string {
-  return (String)FlagIcon::fg('us');
-};
+$jp = static fn (): string => (string)FlagIcon::fg('jp');
+$eu = static fn (): string => (string)FlagIcon::fg('eu');
+$us = static fn (): string => (string)FlagIcon::fg('us');
 
 $list = [
   [
-    // S3 official {{{
+    // S3 official
     'name' => implode(' ', [
       Icon::splatoon3(),
       Html::encode(Yii::t('app-layouts', '{title} Official Website', [
@@ -60,11 +55,10 @@ $list = [
         ]),
       ],
     ],
-    // }}}
   ],
   [
-    // S2 official {{{
-    'name' => implode(' ',[
+    // S2 official
+    'name' => implode(' ', [
       Icon::splatoon2(),
       Html::encode(Yii::t('app-layouts', '{title} Official Website', [
         'title' => Yii::t('app', 'Splatoon 2'),
@@ -93,11 +87,10 @@ $list = [
         ]),
       ],
     ],
-    // }}}
   ],
   [
-    // S1 official {{{
-    'name' => implode(' ',[
+    // S1 official
+    'name' => implode(' ', [
       Icon::splatoon1(),
       Html::encode(Yii::t('app-layouts', '{title} Official Website', [
         'title' => Yii::t('app', 'Splatoon'),
@@ -126,10 +119,9 @@ $list = [
         ]),
       ],
     ],
-    // }}}
   ],
   [
-    // Twitter {{{
+    // Twitter
     'name' => implode(' ', [
       Icon::twitter(),
       Html::encode(Yii::t('app-layouts', 'Official Twitter')),
@@ -174,10 +166,9 @@ $list = [
         ]),
       ],
     ],
-    // }}}
   ],
   [
-    // Splatoon Base website {{{
+    // Splatoon Base website
     'name' => Html::encode(Yii::t('app-layouts', 'Splatoon Base Official Website')),
     'sub' => [
       [
@@ -195,10 +186,9 @@ $list = [
         ]),
       ],
     ],
-    // }}}
   ],
   [
-    // Official app {{{
+    // Official app
     'name' => Html::encode(Yii::t('app-layouts', 'Nintendo Switch Online app')),
     'sub' => [
       [
@@ -216,7 +206,6 @@ $list = [
         ]),
       ],
     ],
-    // }}}
   ],
   [],
   [
@@ -378,28 +367,41 @@ $list = [
   ],
 ];
 
-$renderEntry = function (array $entry) use (&$renderEntry) : string {
-  return $entry
-    ? Html::tag(
-      'li',
-      implode('', [
-        Html::a(
-          $entry['name'],
-          $entry['url'] ?? '#',
-          ($entry['sub'] ?? null) ? ['data-toggle' => 'dropdown'] : []
-        ),
-        ($entry['sub'] ?? null)
-          ? Html::tag(
-            'ul',
-            implode('', array_map($renderEntry, $entry['sub'])),
-            ['class' => 'dropdown-menu']
-          )
-          : ''
-      ]),
-      ['class' => ($entry['sub'] ?? null) ? 'dropdown-submenu' : '']
-    )
-    : Html::tag('li', '', ['class' => 'divider']);
-}
+// An entry is an empty array for a divider, or has a name, a URL and optionally the sub entries
+$renderEntry = static function (array $entry) use (&$renderEntry): string {
+  if (!$entry) {
+    return Html::tag('li', '', ['class' => 'divider']);
+  }
+
+  $sub = isset($entry['sub']) ? TypeHelper::array($entry['sub']) : [];
+  // A URL or a route, as Html::a() accepts
+  $url = $entry['url'] ?? '#';
+  if (!is_string($url) && !is_array($url)) {
+    throw new TypeError('The URL of a link is not a string or an array');
+  }
+
+  return Html::tag(
+    'li',
+    implode('', [
+      Html::a(
+        TypeHelper::string($entry['name']),
+        $url,
+        $sub ? ['data-toggle' => 'dropdown'] : [],
+      ),
+      $sub
+        ? Html::tag(
+          'ul',
+          implode('', array_map(
+            static fn (mixed $subEntry): string => $renderEntry(TypeHelper::array($subEntry)),
+            $sub,
+          )),
+          ['class' => 'dropdown-menu'],
+        )
+        : '',
+    ]),
+    ['class' => $sub ? 'dropdown-submenu' : ''],
+  );
+};
 ?>
 <?= Html::a(
   implode('', [
@@ -417,6 +419,6 @@ $renderEntry = function (array $entry) use (&$renderEntry) : string {
     'role' => 'button',
     'aria-haspopup' => 'true',
     'aria-expanded' => 'false',
-  ]
+  ],
 ) . "\n" ?>
 <?= Html::tag('ul', implode('', array_map($renderEntry, $list)), ['class' => 'dropdown-menu']) ?>

@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\helpers;
 
 use Override;
@@ -22,7 +24,7 @@ use function trim;
 
 use const DIRECTORY_SEPARATOR;
 
-class WeaponShortener extends Component
+final class WeaponShortener extends Component
 {
     public mixed $dictionary = null;
 
@@ -43,11 +45,12 @@ class WeaponShortener extends Component
 
     public function get(string $localizedName): string
     {
-        return $this->dictionary[$localizedName] ?? $localizedName;
+        $shortName = is_array($this->dictionary) ? ($this->dictionary[$localizedName] ?? null) : null;
+        return TypeHelper::stringOrNull($shortName) ?? $localizedName;
     }
 
     /**
-     * @return array<string, string>
+     * @return array<array-key, string>
      */
     protected function setupDictionary(): array
     {
@@ -57,7 +60,7 @@ class WeaponShortener extends Component
 
         // try to load "@app/messages/<lang>/weapon-short.php"
         $paths = array_map(
-            fn (string $langCode): string => implode(DIRECTORY_SEPARATOR, [
+            static fn (string $langCode): string => implode(DIRECTORY_SEPARATOR, [
                 Yii::getAlias('@app'),
                 'messages',
                 $langCode,
@@ -73,8 +76,8 @@ class WeaponShortener extends Component
         foreach ($paths as $path) {
             if (file_exists($path)) {
                 $list = array_merge($list, array_filter(
-                    include($path),
-                    fn (string $value): bool => trim((string)$value) !== '',
+                    I18n::loadTranslateTable($path),
+                    static fn (string $value): bool => trim($value) !== '',
                 ));
             }
         }

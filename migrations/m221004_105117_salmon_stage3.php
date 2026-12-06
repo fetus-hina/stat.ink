@@ -17,6 +17,7 @@ final class m221004_105117_salmon_stage3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon_map3}}', [
@@ -58,6 +59,7 @@ final class m221004_105117_salmon_stage3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables(['{{%salmon_map3_alias}}', '{{%salmon_map3}}']);

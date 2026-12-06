@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\controllers;
 
 use Override;
@@ -14,7 +16,7 @@ use app\actions\feed\UserAction;
 use app\components\web\Controller;
 use yii\web\Response;
 
-class FeedController extends Controller
+final class FeedController extends Controller
 {
     public function actionCompatUser(string $screen_name, string $lang, string $type): Response
     {
@@ -30,7 +32,7 @@ class FeedController extends Controller
     }
 
     #[Override]
-    public function actions()
+    public function actions(): array
     {
         return [
             'user' => [ 'class' => UserAction::class ],

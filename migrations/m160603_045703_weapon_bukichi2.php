@@ -5,6 +5,9 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\DeathReasonType;
 use app\models\Special;
 use app\models\Subweapon;
@@ -13,8 +16,9 @@ use app\models\WeaponType;
 use yii\db\Expression;
 use yii\db\Migration;
 
-class m160603_045703_weapon_bukichi2 extends Migration
+final class m160603_045703_weapon_bukichi2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert(
@@ -23,81 +27,82 @@ class m160603_045703_weapon_bukichi2 extends Migration
             [
                 [
                     new Expression("nextval('weapon_id_seq'::regclass)"),
-                    WeaponType::findOne(['key' => 'shooter'])->id,
+                    TypeHelper::instanceOf(WeaponType::findOne(['key' => 'shooter']), WeaponType::class)->id,
                     'longblaster_necro',
                     'Grim Range Blaster',
-                    Subweapon::findOne(['key' => 'quickbomb'])->id,
-                    Special::findOne(['key' => 'megaphone'])->id,
+                    TypeHelper::instanceOf(Subweapon::findOne(['key' => 'quickbomb']), Subweapon::class)->id,
+                    TypeHelper::instanceOf(Special::findOne(['key' => 'megaphone']), Special::class)->id,
                     new Expression("currval('weapon_id_seq'::regclass)"),
-                    Weapon::findOne(['key' => 'longblaster'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'longblaster']), Weapon::class)->id,
                 ],
                 [
                     new Expression("nextval('weapon_id_seq'::regclass)"),
-                    WeaponType::findOne(['key' => 'charger'])->id,
+                    TypeHelper::instanceOf(WeaponType::findOne(['key' => 'charger']), WeaponType::class)->id,
                     'splatcharger_bento',
                     'Bento Splat Charger',
-                    Subweapon::findOne(['key' => 'splashshield'])->id,
-                    Special::findOne(['key' => 'supersensor'])->id,
+                    TypeHelper::instanceOf(Subweapon::findOne(['key' => 'splashshield']), Subweapon::class)->id,
+                    TypeHelper::instanceOf(Special::findOne(['key' => 'supersensor']), Special::class)->id,
                     new Expression("currval('weapon_id_seq'::regclass)"),
-                    Weapon::findOne(['key' => 'splatcharger'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'splatcharger']), Weapon::class)->id,
                 ],
                 [
                     new Expression("nextval('weapon_id_seq'::regclass)"),
-                    WeaponType::findOne(['key' => 'charger'])->id,
+                    TypeHelper::instanceOf(WeaponType::findOne(['key' => 'charger']), WeaponType::class)->id,
                     'splatscope_bento',
                     'Bento Splatterscope',
-                    Subweapon::findOne(['key' => 'splashshield'])->id,
-                    Special::findOne(['key' => 'supersensor'])->id,
+                    TypeHelper::instanceOf(Subweapon::findOne(['key' => 'splashshield']), Subweapon::class)->id,
+                    TypeHelper::instanceOf(Special::findOne(['key' => 'supersensor']), Special::class)->id,
                     new Expression("currval('weapon_id_seq'::regclass)"),
-                    Weapon::findOne(['key' => 'splatcharger'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'splatcharger']), Weapon::class)->id,
                 ],
                 [
                     new Expression("nextval('weapon_id_seq'::regclass)"),
-                    WeaponType::findOne(['key' => 'shooter'])->id,
+                    TypeHelper::instanceOf(WeaponType::findOne(['key' => 'shooter']), WeaponType::class)->id,
                     'nzap83',
                     'N-ZAP \'83',
-                    Subweapon::findOne(['key' => 'pointsensor'])->id,
-                    Special::findOne(['key' => 'daioika'])->id,
+                    TypeHelper::instanceOf(Subweapon::findOne(['key' => 'pointsensor']), Subweapon::class)->id,
+                    TypeHelper::instanceOf(Special::findOne(['key' => 'daioika']), Special::class)->id,
                     new Expression("currval('weapon_id_seq'::regclass)"),
-                    Weapon::findOne(['key' => 'nzap85'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'nzap85']), Weapon::class)->id,
                 ],
                 [
                     new Expression("nextval('weapon_id_seq'::regclass)"),
-                    WeaponType::findOne(['key' => 'roller'])->id,
+                    TypeHelper::instanceOf(WeaponType::findOne(['key' => 'roller']), WeaponType::class)->id,
                     'splatroller_corocoro',
                     'CoroCoro Splat Roller',
-                    Subweapon::findOne(['key' => 'splashshield'])->id,
-                    Special::findOne(['key' => 'supershot'])->id,
+                    TypeHelper::instanceOf(Subweapon::findOne(['key' => 'splashshield']), Subweapon::class)->id,
+                    TypeHelper::instanceOf(Special::findOne(['key' => 'supershot']), Special::class)->id,
                     new Expression("currval('weapon_id_seq'::regclass)"),
-                    Weapon::findOne(['key' => 'splatroller'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'splatroller']), Weapon::class)->id,
                 ],
             ],
         );
 
-        $type = DeathReasonType::findOne(['key' => 'main'])->id;
+        $type = TypeHelper::instanceOf(DeathReasonType::findOne(['key' => 'main']), DeathReasonType::class)->id;
         $this->batchInsert(
             'death_reason',
             ['type_id', 'key', 'name', 'weapon_id'],
             [
-                [$type, 'longblaster_necro', 'Grim Range Blaster', Weapon::findOne(['key' => 'longblaster_necro'])->id],
+                [$type, 'longblaster_necro', 'Grim Range Blaster', TypeHelper::instanceOf(Weapon::findOne(['key' => 'longblaster_necro']), Weapon::class)->id],
                 [
                     $type,
                     'splatcharger_bento',
                     'Bento Splat Charger',
-                    Weapon::findOne(['key' => 'splatcharger_bento'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'splatcharger_bento']), Weapon::class)->id,
                 ],
-                [$type, 'splatscope_bento', 'Bento Splatterscope', Weapon::findOne(['key' => 'splatscope_bento'])->id],
-                [$type, 'nzap83', 'N-ZAP \'83', Weapon::findOne(['key' => 'nzap83'])->id],
+                [$type, 'splatscope_bento', 'Bento Splatterscope', TypeHelper::instanceOf(Weapon::findOne(['key' => 'splatscope_bento']), Weapon::class)->id],
+                [$type, 'nzap83', 'N-ZAP \'83', TypeHelper::instanceOf(Weapon::findOne(['key' => 'nzap83']), Weapon::class)->id],
                 [
                     $type,
                     'splatroller_corocoro',
                     'CoroCoro Splat Roller',
-                    Weapon::findOne(['key' => 'splatroller_corocoro'])->id,
+                    TypeHelper::instanceOf(Weapon::findOne(['key' => 'splatroller_corocoro']), Weapon::class)->id,
                 ],
             ],
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $keys = [

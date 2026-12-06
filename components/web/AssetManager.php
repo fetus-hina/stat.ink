@@ -9,8 +9,10 @@ declare(strict_types=1);
 
 namespace app\components\web;
 
+use Override;
 use ParagonIE\ConstantTime\Base32;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 use yii\web\AssetManager as FWAssetManager;
@@ -31,16 +33,16 @@ final class AssetManager extends FWAssetManager
 {
     /**
      * @param string $path
-     * @return string
      */
-    protected function hash($path)
+    #[Override]
+    protected function hash($path): string
     {
         if (is_callable($this->hashCallback)) {
-            return call_user_func($this->hashCallback, $path);
+            return TypeHelper::string(call_user_func($this->hashCallback, $path));
         }
 
         $options = [
-            'assetRevision' => (string)ArrayHelper::getValue(Yii::$app->params, 'assetRevision', -1),
+            'assetRevision' => TypeHelper::stringOrNull(ArrayHelper::getValue(Yii::$app->params, 'assetRevision')) ?? '-1',
             'linkAssets' => !!$this->linkAssets,
         ];
         Yii::info("Asset revision = {$options['assetRevision']}", __METHOD__);

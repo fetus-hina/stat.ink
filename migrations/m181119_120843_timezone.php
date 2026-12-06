@@ -10,8 +10,9 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m181119_120843_timezone extends Migration
+final class m181119_120843_timezone extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach ($this->namesTable() as $ident => $upd) {
@@ -35,6 +36,7 @@ class m181119_120843_timezone extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete(
@@ -64,6 +66,9 @@ class m181119_120843_timezone extends Migration
         ]);
     }
 
+    /**
+     * @return array<string, array{string, string}>
+     */
     public function namesTable(): array
     {
         return [
@@ -92,7 +97,7 @@ class m181119_120843_timezone extends Migration
         ];
     }
 
-    // get id {{{
+    // get id
     private function timezone(string $key): int
     {
         return $this->getIdByKey('timezone', $key, 'identifier');
@@ -130,6 +135,4 @@ class m181119_120843_timezone extends Migration
         }
         return (int)$ret;
     }
-
-    // }}}
 }

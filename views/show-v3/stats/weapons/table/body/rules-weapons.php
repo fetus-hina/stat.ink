@@ -7,10 +7,9 @@
 
 declare(strict_types=1);
 
-use app\models\Weapon3;
 use app\models\Rule3;
 use app\models\User;
-use yii\helpers\ArrayHelper;
+use app\models\Weapon3;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -24,10 +23,10 @@ use yii\web\View;
 
 // Empty statement on purpose: without it, PHPStan attaches the @var block above
 // to the foreach and the closures in the loop cannot see $this and the others.
-;
+; // phpcs:ignore SlevomatCodingStandard.PHP.UselessSemicolon.UselessSemicolon
 
 foreach ($weapons as $weaponKey => $weapon) {
-  $weaponStats = ArrayHelper::getValue($stats, $weaponKey);
+  $weaponStats = $stats[$weaponKey] ?? null;
   if (!$weaponStats) {
     continue;
   }
@@ -46,7 +45,7 @@ foreach ($weapons as $weaponKey => $weapon) {
           array_map(
             fn (string $ruleKey, Rule3 $rule): string => $this->render('cell-data', [
               'rule' => $rule,
-              'stats' => ArrayHelper::getValue($weaponStats, $ruleKey),
+              'stats' => $weaponStats[$ruleKey] ?? null,
               'user' => $user,
               'weapon' => $weapon,
             ]),

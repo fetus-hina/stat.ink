@@ -5,11 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
-use app\components\db\Migration;
-use yii\db\Query;
+declare(strict_types=1);
 
-class m171002_124420_link_from_others extends Migration
+use app\components\db\Migration;
+
+final class m171002_124420_link_from_others extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('link_mode', [
@@ -35,19 +37,16 @@ class m171002_124420_link_from_others extends Migration
                 30,
             ],
         ]);
-        $inGame = (new Query())
-            ->select(['id'])
-            ->from('link_mode')
-            ->where(['key' => 'in_game'])
-            ->scalar();
+        $inGame = $this->key2id('link_mode', 'in_game');
         $this->execute(
             'ALTER TABLE {{user}} ' .
             'ADD COLUMN [[link_mode_id]] INTEGER NOT NULL ' .
-            'DEFAULT ' . $this->db->quoteValue($inGame) . ' ' .
+            'DEFAULT ' . $inGame . ' ' .
             'REFERENCES {{link_mode}}([[id]])',
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('{{user}}', 'link_mode_id');

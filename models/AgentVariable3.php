@@ -9,13 +9,14 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "agent_variable3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $value
  *
@@ -24,14 +25,16 @@ use yii\db\ActiveRecord;
  * @property Salmon3[] $salmon
  * @property SalmonAgentVariable3[] $salmonAgentVariable3s
  */
-class AgentVariable3 extends ActiveRecord
+final class AgentVariable3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'agent_variable3';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'value'], 'required'],
@@ -41,7 +44,8 @@ class AgentVariable3 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

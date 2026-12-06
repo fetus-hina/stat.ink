@@ -17,6 +17,7 @@ final class m230902_102400_salmon3_salmometer extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%stat_salmon3_salmometer}}', [
@@ -79,6 +80,7 @@ final class m230902_102400_salmon3_salmometer extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_salmon3_salmometer}}');
@@ -89,6 +91,7 @@ final class m230902_102400_salmon3_salmometer extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

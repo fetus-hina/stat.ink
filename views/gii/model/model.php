@@ -5,7 +5,10 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\helpers\GitHelper;
+use app\components\helpers\TypeHelper;
 use yii\db\ColumnSchema;
 use yii\db\Schema;
 use yii\db\TableSchema;
@@ -16,7 +19,7 @@ use yii\web\View;
  * @var Generator $generator
  * @var TableSchema $tableSchema
  * @var View $this
- * @var array<string, array<int, mixed>> $relations array list of relations (name => relation declaration)
+ * @var array<string, array{string, string, bool}> $relations list of relations (name => [code, class name, has many])
  * @var array<string, string> $labels list of attribute labels
  * @var string $className class name
  * @var string $queryClassName query class name
@@ -27,7 +30,7 @@ use yii\web\View;
 $path = Yii::getAlias('@app/models/' . $className . '.php');
 
 // The type accepted on assignment, when it differs from the type read from the DB
-$writeType = fn (ColumnSchema $column): ?string => match ($column->type) {
+$writeType = static fn (ColumnSchema $column): ?string => match ($column->type) {
   Schema::TYPE_DECIMAL => 'float|string',
   Schema::TYPE_DATE,
   Schema::TYPE_DATETIME,
@@ -35,13 +38,20 @@ $writeType = fn (ColumnSchema $column): ?string => match ($column->type) {
   Schema::TYPE_TIMESTAMP => 'string|ExpressionInterface',
   default => null,
 };
-$nullable = fn (ColumnSchema $column, ?string $type): ?string => $type !== null && $column->allowNull
+// The native name of the PHP type of a column, which ColumnSchema::$phpType gives as gettype() does
+$nativeTypeName = static fn (string $type): string => match ($type) {
+  'integer' => 'int',
+  'boolean' => 'bool',
+  'double' => 'float',
+  default => $type,
+};
+$nullable = static fn (ColumnSchema $column, ?string $type): ?string => $type !== null && $column->allowNull
   ? $type . '|null'
   : $type;
 // A hasOne relation is non-null only when its link is a foreign key of this table whose columns are all NOT NULL
-$relationNullable = function (array $relation) use ($tableSchema): bool {
-  if ($relation[2] || !preg_match('/->hasOne\(\s*[\w\\\\]+::class(?:Name\(\))?,\s*\[(.*?)\]\s*\)/s', $relation[0], $match)) {
-    return !$relation[2];
+$relationNullable = static function (string $code, bool $hasMany) use ($tableSchema): bool {
+  if ($hasMany || !preg_match('/->hasOne\(\s*[\w\\\\]+::class(?:Name\(\))?,\s*\[(.*?)\]\s*\)/s', $code, $match)) {
+    return !$hasMany;
   }
 
   preg_match_all("/'(\\w+)'\\s*=>\\s*'(\\w+)'/", $match[1], $pairs, PREG_SET_ORDER);
@@ -49,13 +59,17 @@ $relationNullable = function (array $relation) use ($tableSchema): bool {
   foreach ($pairs as [, $refColumn, $ownColumn]) {
     $link[$ownColumn] = $refColumn;
   }
+  // The pairs of a foreign key may come in another order
+  ksort($link);
 
   foreach ($tableSchema->foreignKeys as $foreignKey) {
+    $foreignKey = TypeHelper::array($foreignKey);
     unset($foreignKey[0]);
-    if ($link && $foreignKey == $link) {
+    ksort($foreignKey);
+    if ($link && $foreignKey === $link) {
       return array_any(
         array_keys($link),
-        fn (string $column): bool => $tableSchema->getColumn($column)->allowNull ?? true,
+        static fn (string $column): bool => $tableSchema->getColumn($column)->allowNull ?? true,
       );
     }
   }
@@ -64,7 +78,7 @@ $relationNullable = function (array $relation) use ($tableSchema): bool {
 };
 $useExpressionInterface = array_any(
   $tableSchema->columns,
-  fn (ColumnSchema $column): bool => str_contains((string)$writeType($column), 'ExpressionInterface'),
+  static fn (ColumnSchema $column): bool => str_contains((string)$writeType($column), 'ExpressionInterface'),
 );
 
 echo "<?php\n";
@@ -77,12 +91,18 @@ echo "\n";
 
 declare(strict_types=1);
 
-namespace <?= $generator->ns ?>;
+namespace <?= TypeHelper::string($generator->ns) ?>;
 
 use Override;
 use Yii;
+<?php if ($generator->db !== 'db'): ?>
+use app\components\helpers\TypeHelper;
+<?php endif; ?>
 use yii\db\ActiveQuery;
 use <?= ltrim($generator->baseClass, '\\') ?>;
+<?php if ($generator->db !== 'db'): ?>
+use yii\db\Connection;
+<?php endif; ?>
 <?php if ($useExpressionInterface): ?>
 use yii\db\ExpressionInterface;
 <?php endif; ?>
@@ -91,7 +111,7 @@ use yii\db\ExpressionInterface;
  * This is the model class for table "<?= $generator->generateTableName($tableName) ?>".
  *
 <?php foreach ($tableSchema->columns as $column): ?>
-<?php $columnReadType = $nullable($column, $column->type === Schema::TYPE_DECIMAL ? 'numeric-string' : $column->phpType); ?>
+<?php $columnReadType = $nullable($column, $column->type === Schema::TYPE_DECIMAL ? 'numeric-string' : $nativeTypeName($column->phpType)); ?>
 <?php if (($columnWriteType = $nullable($column, $writeType($column))) === null): ?>
  * @property <?= "{$columnReadType} \${$column->name}\n" ?>
 <?php else: ?>
@@ -99,35 +119,37 @@ use yii\db\ExpressionInterface;
  * @property-write <?= "{$columnWriteType} \${$column->name}\n" ?>
 <?php endif; ?>
 <?php endforeach; ?>
-<?php if (!empty($relations)): ?>
+<?php if ($relations): ?>
  *
 <?php foreach ($relations as $name => $relation): ?>
- * @property <?= $relation[1] . ($relation[2] ? '[]' : '') . ($relationNullable($relation) ? '|null' : '') . ' $' . lcfirst($name) . "\n" ?>
+ * @property <?= $relation[1] . ($relation[2] ? '[]' : '') . ($relationNullable($relation[0], $relation[2]) ? '|null' : '') . ' $' . lcfirst($name) . "\n" ?>
 <?php endforeach; ?>
 <?php endif; ?>
  */
-class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$1', $generator->baseClass) . "\n" ?>
+final class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$1', $generator->baseClass) . "\n" ?>
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return '<?= $generator->generateTableName($tableName) ?>';
     }
 <?php if ($generator->db !== 'db'): ?>
 
-    public static function getDb()
+    #[Override]
+    public static function getDb(): Connection
     {
-        return Yii::$app->get('<?= $generator->db ?>');
+        return TypeHelper::instanceOf(Yii::$app->get('<?= TypeHelper::string($generator->db) ?>'), Connection::class);
     }
 <?php endif; ?>
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [<?= "\n            " . preg_replace('/::className\(\)/', '::class', implode(",\n            ", $rules)) . ",\n        " ?>];
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
 <?php foreach ($labels as $name => $label): ?>
@@ -144,10 +166,11 @@ class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$1', $g
 <?php endforeach; ?>
 <?php if ($queryClassName): ?>
 <?php
-    $queryClassFullName = ($generator->ns === $generator->queryNs) ? $queryClassName : '\\' . $generator->queryNs . '\\' . $queryClassName;
+    $queryClassFullName = $generator->ns === $generator->queryNs ? $queryClassName : '\\' . TypeHelper::string($generator->queryNs) . '\\' . $queryClassName;
     echo "\n";
 ?>
-    public static function find()
+    #[Override]
+    public static function find(): <?= $queryClassFullName ?>
     {
         return new <?= $queryClassFullName ?>(get_called_class());
     }

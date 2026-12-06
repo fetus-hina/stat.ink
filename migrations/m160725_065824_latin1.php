@@ -5,15 +5,19 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160725_065824_latin1 extends Migration
+final class m160725_065824_latin1 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('charset', ['name' => 'Latin-1'], ['php_name' => 'CP1252']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('charset', ['name' => 'Windows-1252'], ['php_name' => 'CP1252']);

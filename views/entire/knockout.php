@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\knockout\MapKnockouts;
 use app\assets\EntireKnockoutAsset;
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
@@ -20,7 +21,7 @@ use yii\web\View;
 
 /**
  * @var View $this
- * @var array<string, stdClass> $data
+ * @var array<string, MapKnockouts> $data
  * @var array<string, string> $rules
  */
 
@@ -49,13 +50,13 @@ $this->registerCss(Html::renderCss([
   ],
 ]));
 
-$ruleTotal = function (string $ruleKey) use ($data): ?array {
+$ruleTotal = static function (string $ruleKey) use ($data): ?array {
   $b = 0;
   $k = 0;
   foreach ($data as $map) {
-    if ($tmp = $map->rules->{$ruleKey}) {
-      $b += (int)$tmp->battles;
-      $k += (int)$tmp->knockouts;
+    if ($tmp = $map->rules[$ruleKey] ?? null) {
+      $b += $tmp->battles;
+      $k += $tmp->knockouts;
     }
   }
   if ($b < 1) {
@@ -95,7 +96,7 @@ $ruleTotal = function (string $ruleKey) use ($data): ?array {
       <tbody>
         <tr>
           <th><?= $this->render('knockout/legends') ?></th>
-<?php foreach ($rules as $ruleKey => $ruleName) { ?>
+<?php foreach (array_keys($rules) as $ruleKey) { ?>
           <td><?php
             if ($json = $ruleTotal($ruleKey)) {
               echo Html::tag('div', '', [
@@ -115,16 +116,16 @@ $ruleTotal = function (string $ruleKey) use ($data): ?array {
             echo Html::encode($map->name) . '<br>';
             echo Spl1Stage::img('daytime', $map->key, ['class' => 'map-image']);
           ?></th>
-<?php foreach ($rules as $ruleKey => $ruleName) { ?>
+<?php foreach (array_keys($rules) as $ruleKey) { ?>
           <td><?php
-            $tmp = $_->rules->{$ruleKey};
+            $tmp = $_->rules[$ruleKey] ?? null;
             if ($tmp && $tmp->battles > 0) {
               echo Html::tag('div', '', [
                 'class' => 'pie-flot-container',
                 'data' => [
                   'json' => Json::encode([
-                    'battle' => (int)$tmp->battles,
-                    'ko' => (int)$tmp->knockouts,
+                    'battle' => $tmp->battles,
+                    'ko' => $tmp->knockouts,
                   ]),
                 ],
               ]);

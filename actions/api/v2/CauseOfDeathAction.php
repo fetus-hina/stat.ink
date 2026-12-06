@@ -11,6 +11,7 @@ namespace app\actions\api\v2;
 
 use Generator;
 use Yii;
+use app\enums\CauseOfDeathFormat;
 use app\models\DeathReason2;
 use yii\base\Action;
 use yii\web\Response;
@@ -24,15 +25,10 @@ use const SORT_ASC;
 
 final class CauseOfDeathAction extends Action
 {
-    public const FORMAT_DEFAULT = '';
-    public const FORMAT_REDUCED = 'reduced';
-    public const FORMAT_IKALOG = 'ikalog';
-
-    public function run(string $format = self::FORMAT_DEFAULT): Response
+    public function run(string $format = CauseOfDeathFormat::Default->value): Response
     {
-        if ($format !== self::FORMAT_REDUCED && $format !== self::FORMAT_IKALOG) {
-            $format = self::FORMAT_DEFAULT;
-        }
+        // An unknown format falls back to the default one
+        $format = CauseOfDeathFormat::tryFrom($format) ?? CauseOfDeathFormat::Default;
 
         $response = Yii::$app->response;
         $response->format = 'json';
@@ -63,7 +59,7 @@ final class CauseOfDeathAction extends Action
         $db = Yii::$app->db;
         $typeOrder = vsprintf('(CASE %s ELSE %d END)', [
             implode(' ', array_map(
-                fn (int $index, string $typeKey): string => vsprintf('WHEN %s.%s = %s THEN %d', [
+                static fn (int $index, string $typeKey): string => vsprintf('WHEN %s.%s = %s THEN %d', [
                     $db->quoteTableName('death_reason_type2'),
                     $db->quoteColumnName('key'),
                     $db->quoteValue($typeKey),
@@ -92,20 +88,15 @@ final class CauseOfDeathAction extends Action
     }
 
     /**
-     * @param self::FORMAT_DEFAULT|self::FORMAT_REDUCED|self::FORMAT_IKALOG $format
      * @return array<string, mixed>
      */
-    private function toJson(DeathReason2 $model, string $format): array
+    private function toJson(DeathReason2 $model, CauseOfDeathFormat $format): array
     {
-        switch ($format) {
-            case self::FORMAT_REDUCED:
-                return $this->toReducedJson($model);
-
-            case self::FORMAT_IKALOG:
-                return $this->toIkalogJson($model);
-        }
-
-        return $this->toDefaultJson($model);
+        return match ($format) {
+            CauseOfDeathFormat::Default => $this->toDefaultJson($model),
+            CauseOfDeathFormat::Reduced => $this->toReducedJson($model),
+            CauseOfDeathFormat::Ikalog => $this->toIkalogJson($model),
+        };
     }
 
     /**

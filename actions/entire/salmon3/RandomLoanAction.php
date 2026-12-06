@@ -12,6 +12,8 @@ namespace app\actions\entire\salmon3;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Yii;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\SalmonSchedule3;
 use app\models\SalmonScheduleWeapon3;
 use app\models\SalmonWeapon3;
@@ -38,7 +40,7 @@ final class RandomLoanAction extends Action
     {
         return Yii::$app->db->transaction(
             function (Connection $db) use ($id): string|Response {
-                $now = new DateTimeImmutable()->setTimestamp($_SERVER['REQUEST_TIME']);
+                $now = new DateTimeImmutable()->setTimestamp(DateTimeHelper::requestTime());
 
                 $schedules = $this->getRandomSchedules($now);
                 if (!$schedules) {
@@ -74,7 +76,7 @@ final class RandomLoanAction extends Action
                     'weapons' => ArrayHelper::map(
                         SalmonWeapon3::find()->all(),
                         'key',
-                        fn (SalmonWeapon3 $model): SalmonWeapon3 => $model,
+                        static fn (SalmonWeapon3 $model): SalmonWeapon3 => $model,
                     ),
                 ]);
             },
@@ -161,10 +163,12 @@ final class RandomLoanAction extends Action
                 '{{%salmon_weapon3}}.[[key]]' => SORT_ASC,
             ]);
 
-        return ArrayHelper::map(
-            $query->all(),
-            'key',
-            fn (array $row): int => (int)$row['count'],
-        );
+        $counts = [];
+        foreach ($query->all() as $row) {
+            $row = TypeHelper::array($row);
+            $counts[TypeHelper::string($row['key'])] = TypeHelper::int($row['count']);
+        }
+
+        return $counts;
     }
 }

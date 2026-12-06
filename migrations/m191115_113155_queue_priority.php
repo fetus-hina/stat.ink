@@ -10,8 +10,9 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m191115_113155_queue_priority extends Migration
+final class m191115_113155_queue_priority extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         if (!$this->hasQueueTable()) {
@@ -22,7 +23,7 @@ class m191115_113155_queue_priority extends Migration
         $sql = vsprintf('UPDATE {{queue}} SET [[priority]] = %s', [
             vsprintf('(CASE %s ELSE 1024 END)', [
                 implode(' ', array_map(
-                    fn (string $jobName, int $priority): string => vsprintf('WHEN %s THEN %d', [
+                    static fn (string $jobName, int $priority): string => vsprintf('WHEN %s THEN %d', [
                         sprintf('[[job]] LIKE %s', Yii::$app->db->quoteValue(
                             '%' . $jobName . '%', // 既知の値しか入らないのでエスケープ省略
                         )),
@@ -36,6 +37,7 @@ class m191115_113155_queue_priority extends Migration
         $this->execute($sql);
     }
 
+    #[Override]
     public function safeDown()
     {
         if (!$this->hasQueueTable()) {
@@ -56,6 +58,9 @@ class m191115_113155_queue_priority extends Migration
         return $q->scalar() > 0;
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function getPriorities(): array
     {
         $defautPriority = 1024;

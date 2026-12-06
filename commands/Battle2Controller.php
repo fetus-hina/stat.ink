@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\commands;
 
 use Yii;
@@ -16,6 +18,7 @@ use app\models\Slack;
 use app\models\User;
 use app\models\UserStat2;
 use yii\console\Controller;
+use yii\db\ActiveQuery;
 use yii\db\Expression as DbExpr;
 use yii\helpers\Console;
 
@@ -30,7 +33,7 @@ use function version_compare;
 
 use const SORT_ASC;
 
-class Battle2Controller extends Controller
+final class Battle2Controller extends Controller
 {
     public function actionUserStat(string $id): int
     {
@@ -60,41 +63,45 @@ class Battle2Controller extends Controller
 
     public function actionDelete(string $id): int
     {
-        $transaction = Yii::$app->db->beginTransaction();
         $battle = Battle2::findOne(['id' => (int)(string)$id]);
         if (!$battle) {
             $this->stderr("Could not find specified battle \"{$id}\"\n", Console::FG_RED);
             return 1;
         }
-        $battle->delete();
-        $transaction->commit();
+        Yii::$app->db->transaction(static fn (): int|false => $battle->delete());
         $this->stderr("updated.\n");
         return 0;
     }
 
     public function actionFixSquidtracks(): void
     {
-        $transaction = Yii::$app->db->beginTransaction();
+        Yii::$app->db->transaction(function (): void {
+            $this->fixSquidtracks();
+        });
+    }
+
+    private function fixSquidtracks(): void
+    {
         $this->stderr("Getting target agents...\n");
         $agentIds = array_filter(array_map(
-            function (array $agent): ?int {
+            function (Agent $agent): ?int {
                 if (
-                    version_compare($agent['version'], '0.1.4', '>') &&
-                    version_compare($agent['version'], '0.2.3', '<=')
+                    version_compare($agent->version, '0.1.4', '>') &&
+                    version_compare($agent->version, '0.2.3', '<=')
                 ) {
-                    $this->stderr(sprintf("  version=%s, id=%d\n", $agent['version'], $agent['id']));
-                    return $agent['id'];
+                    $this->stderr(sprintf("  version=%s, id=%d\n", $agent->version, $agent->id));
+                    return $agent->id;
                 }
                 return null;
             },
-            Agent::find()->andWhere(['name' => 'SquidTracks'])->asArray()->all(),
+            Agent::find()->andWhere(['name' => 'SquidTracks'])->all(),
         ));
         $this->stderr('done. id = [' . implode(', ', $agentIds) . "]\n");
 
         $query = Battle2::find()
             ->innerJoinWith('rule', false)
             ->with([
-                'battlePlayers' => function ($query) {
+                'battlePlayers' => static function (ActiveQuery $query): void {
                     $query->andWhere(['and',
                         ['not', ['is_my_team' => null]],
                         ['not', ['point' => null]],
@@ -149,8 +156,6 @@ class Battle2Controller extends Controller
         }
 
         echo "OK\n";
-
-        $transaction->commit();
     }
 
     public function actionTestSlack(string $id): ?int

@@ -5,20 +5,23 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\query;
 
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\BattleSummarizer;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\battleSummarizer\BattleSummary;
 use app\models\Battle;
 use app\models\BattleFilterForm;
 use app\models\BattleImageType;
 use app\models\SplatoonVersion;
 use app\models\Timezone;
 use app\models\Weapon;
-use stdClass;
 use yii\db\ActiveQuery;
 
 use function date;
@@ -30,21 +33,20 @@ use function mktime;
 use function preg_match;
 use function strtotime;
 use function substr;
-use function time;
 use function trim;
 
 /**
  * @extends ActiveQuery<Battle>
  *
- * @property-read stdClass $summary
+ * @property-read BattleSummary $summary
  */
-class BattleQuery extends ActiveQuery
+final class BattleQuery extends ActiveQuery
 {
     public function hasResultImage(): self
     {
         return $this->innerJoinWith(
             [
-                'battleImages' => function (ActiveQuery $query): void {
+                'battleImages' => static function (ActiveQuery $query): void {
                     $query->onCondition(['{{battle_image}}.[[type_id]]' => BattleImageType::ID_RESULT]);
                 },
             ],
@@ -159,17 +161,14 @@ class BattleQuery extends ActiveQuery
         if (substr($rank ?? '', 0, 1) === '~') {
             $this->innerJoinWith(['rank', 'rank.group']);
             $this->andWhere(['{{rank_group}}.[[key]]' => substr($rank, 1)]);
-        } elseif ($rank != '') {
+        } elseif (($rank ?? '') !== '') {
             $this->innerJoinWith('rank');
             $this->andWhere(['{{rank}}.[[key]]' => $rank]);
         }
         return $this;
     }
 
-    /**
-     * @param string|bool|null $result
-     */
-    public function filterByResult($result): self
+    public function filterByResult(string|bool|null $result): self
     {
         if ($result === 'win' || $result === true) {
             $this->andWhere(['{{battle}}.[[is_win]]' => true]);
@@ -180,24 +179,24 @@ class BattleQuery extends ActiveQuery
     }
 
     /**
-     * @param array<string, mixed> $options
+     * @param array{filter?: BattleFilterForm, from?: mixed, to?: mixed, tz?: mixed} $options
      */
     public function filterByTerm(?string $value, array $options = []): self
     {
         $raii = null;
         try {
-            $now = (int)($_SERVER['REQUEST_TIME'] ?? time());
+            $now = DateTimeHelper::requestTime();
             $currentPeriod = BattleHelper::calcPeriod($now);
 
             // 指定されたタイムゾーンで処理する
             // この関数を抜けると元のタイムゾーンに戻る
-            $tzIdent = @$options['tz'] ?? Yii::$app->timeZone;
+            $tzIdent = $options['tz'] ?? Yii::$app->timeZone;
             if (!is_scalar($tzIdent) || !$tzModel = Timezone::findOne(['identifier' => $tzIdent])) {
                 $tzModel = Timezone::findOne(['identifier' => Yii::$app->timeZone]);
             }
             if ($tzModel) {
                 $oldTz = date_default_timezone_get();
-                $raii = new Resource(true, function () use ($oldTz): void {
+                $raii = new Resource(true, static function () use ($oldTz): void {
                     date_default_timezone_set($oldTz);
                 });
                 date_default_timezone_set($tzModel->identifier);
@@ -231,13 +230,15 @@ class BattleQuery extends ActiveQuery
                     break;
 
                 case 'term':
-                    if (isset($options['from']) && $options['from'] != '') {
-                        if ($t = @strtotime($options['from'])) {
+                    $from = TypeHelper::stringOrNull($options['from'] ?? null) ?? '';
+                    if ($from !== '') {
+                        if ($t = strtotime($from)) {
                             $this->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
                         }
                     }
-                    if (isset($options['to']) && $options['to'] != '') {
-                        if ($t = @strtotime($options['to'])) {
+                    $to = TypeHelper::stringOrNull($options['to'] ?? null) ?? '';
+                    if ($to !== '') {
+                        if ($t = strtotime($to)) {
                             $this->andWhere(['<=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
                         }
                     }
@@ -270,16 +271,16 @@ class BattleQuery extends ActiveQuery
 
     public function filterByIdRange(int|string|null $idFrom, int|string|null $idTo): self
     {
-        if ($idFrom != '' && $idFrom > 0) {
+        if (!TypeHelper::isBlank($idFrom) && $idFrom > 0) {
             $this->andWhere(['>=', '{{battle}}.[[id]]', (int)$idFrom]);
         }
-        if ($idTo != '' && $idTo > 0) {
+        if (!TypeHelper::isBlank($idTo) && $idTo > 0) {
             $this->andWhere(['<=', '{{battle}}.[[id]]', (int)$idTo]);
         }
         return $this;
     }
 
-    public function getSummary(): stdClass
+    public function getSummary(): BattleSummary
     {
         return BattleSummarizer::getSummary($this);
     }

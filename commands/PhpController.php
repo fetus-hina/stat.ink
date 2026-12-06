@@ -116,7 +116,7 @@ final class PhpController extends Controller
         }
 
         $versions = array_values(
-            array_filter($versions, fn (string $version): bool => (bool)preg_match(
+            array_filter($versions, static fn (string $version): bool => (bool)preg_match(
                 sprintf('/^%s/', preg_quote($series . '.', '/')),
                 $version,
             )),
@@ -144,7 +144,7 @@ final class PhpController extends Controller
                 $versions[] = $match[1];
             }
         }
-        usort($versions, fn ($a, $b) => version_compare($b, $a));
+        usort($versions, static fn ($a, $b): int => version_compare($b, $a));
         return $versions;
     }
 

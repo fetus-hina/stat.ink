@@ -5,13 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m180208_090239_soytuber_custom extends Migration
+final class m180208_090239_soytuber_custom extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -26,6 +29,7 @@ class m180208_090239_soytuber_custom extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('soytuber_custom');

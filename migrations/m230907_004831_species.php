@@ -14,6 +14,7 @@ final class m230907_004831_species extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%species3}}', [
@@ -46,6 +47,7 @@ final class m230907_004831_species extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $tables = [
@@ -67,6 +69,7 @@ final class m230907_004831_species extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

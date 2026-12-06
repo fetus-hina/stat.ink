@@ -10,21 +10,20 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "salmon_wave3".
  *
- * @property integer $id
- * @property integer $salmon_id
- * @property integer $wave
- * @property integer|null $tide_id
- * @property integer|null $event_id
- * @property integer|null $golden_quota
- * @property integer|null $golden_delivered
- * @property integer|null $golden_appearances
+ * @property int $id
+ * @property int $salmon_id
+ * @property int $wave
+ * @property int|null $tide_id
+ * @property int|null $event_id
+ * @property int|null $golden_quota
+ * @property int|null $golden_delivered
+ * @property int|null $golden_appearances
  * @property-read numeric-string|null $danger_rate
  * @property-write float|string|null $danger_rate
  *
@@ -34,15 +33,16 @@ use yii\db\ActiveRecord;
  * @property Special3[] $specials
  * @property SalmonWaterLevel2|null $tide
  */
-class SalmonWave3 extends ActiveRecord
+final class SalmonWave3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_wave3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['tide_id', 'event_id', 'golden_quota', 'golden_delivered', 'golden_appearances', 'danger_rate'], 'default', 'value' => null],
@@ -58,7 +58,7 @@ class SalmonWave3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

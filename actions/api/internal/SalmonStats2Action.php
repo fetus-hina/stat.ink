@@ -11,17 +11,17 @@ namespace app\actions\api\internal;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\InternalSalmonStats2Form;
 use app\models\SalmonStats2;
 use app\models\User;
 use yii\base\Action;
 use yii\web\BadRequestHttpException;
 use yii\web\NotFoundHttpException;
-use app\components\helpers\TypeHelper;
 
 use const SORT_DESC;
 
-class SalmonStats2Action extends Action
+final class SalmonStats2Action extends Action
 {
     #[Override]
     public function init(): void
@@ -31,9 +31,9 @@ class SalmonStats2Action extends Action
     }
 
     /**
-     * @return array<int, array<string, mixed>>|null
+     * @return array<int, array<string, mixed>>
      */
-    public function run(): ?array
+    public function run(): array
     {
         $input = $this->getInputForm();
         if ($input->hasErrors()) {
@@ -45,7 +45,7 @@ class SalmonStats2Action extends Action
             throw new NotFoundHttpException();
         }
 
-        return Yii::$app->db->transactionEx(function ($db) use ($user): array {
+        return Yii::$app->db->transactionEx(static function ($db) use ($user): array {
             $query = SalmonStats2::find()
                 ->andWhere(['user_id' => $user->id])
                 ->orderBy(['as_of' => SORT_DESC])

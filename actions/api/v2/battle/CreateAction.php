@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\v2\battle;
 
 use Override;
@@ -29,10 +31,11 @@ use function is_string;
 use function json_encode;
 use function sprintf;
 
+use const JSON_INVALID_UTF8_SUBSTITUTE;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
-class CreateAction extends BaseAction
+final class CreateAction extends BaseAction
 {
     /**
      * @return array<string, mixed>|Response
@@ -40,20 +43,19 @@ class CreateAction extends BaseAction
     #[Override]
     public function run(): array|Response
     {
-        // {{{
         $request = Yii::$app->getRequest();
         $form = new PostBattleForm();
         $params = $request->getBodyParams();
-        $form->attributes = is_array($params) ? $params : [];
+        $form->load(is_array($params) ? $params : [], '');
         foreach (['image_judge', 'image_result', 'image_gear'] as $key) {
-            if ($form->$key == '') {
+            if (TypeHelper::isBlank($form->$key)) {
                 $form->$key = UploadedFile::getInstanceByName($key);
             }
         }
         if (!$form->validate()) {
             $this->logError(array_merge(
                 $form->getErrors(),
-                ['req' => @base64_encode($request->getRawBody())],
+                ['req' => base64_encode($request->getRawBody())],
             ));
             return $this->formatError($form->getErrors(), 400);
         }
@@ -81,6 +83,7 @@ class CreateAction extends BaseAction
         try {
             $battle = $this->saveData($form);
             if (!$battle instanceof Battle2) {
+                $transaction->rollBack();
                 return $battle;
             }
             $transaction->commit();
@@ -88,10 +91,11 @@ class CreateAction extends BaseAction
             $transaction->rollback();
             $this->logError([
                 'system' => [ $e->getMessage() ],
-            ]);
-            return $this->formatError([
-                'system' => [ $e->getMessage() ],
                 'stackTrace' => $e->getTraceAsString(),
+            ]);
+            // The message can hold the SQL and the values of a database error; it is kept in the log only
+            return $this->formatError([
+                'system' => [ Yii::t('app-api', 'Could not save {0}', ['battle']) ],
             ], 500);
         }
         unset($userLock);
@@ -104,7 +108,6 @@ class CreateAction extends BaseAction
         $this->registerBackgroundJob($battle);
 
         return $this->created($battle);
-        // }}}
     }
 
     /**
@@ -112,7 +115,6 @@ class CreateAction extends BaseAction
      */
     private function saveData(PostBattleForm $form): Battle2|array
     {
-        // {{{
         $battle = $form->toBattle();
         if (!$battle->isMeaningful) {
             $this->logError([
@@ -136,11 +138,11 @@ class CreateAction extends BaseAction
             if (!$events->save()) {
                 $this->logError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_events']) ],
-                    'system_' => $battle->getErrors(),
+                    'system_' => $events->getErrors(),
                 ]);
                 return $this->formatError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_events']) ],
-                    'system_' => $battle->getErrors(),
+                    'system_' => $events->getErrors(),
                 ], 500);
             }
         }
@@ -148,11 +150,11 @@ class CreateAction extends BaseAction
             if (!$json->save()) {
                 $this->logError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle2_splatnet']) ],
-                    'system_' => $battle->getErrors(),
+                    'system_' => $json->getErrors(),
                 ]);
                 return $this->formatError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle2_splatnet']) ],
-                    'system_' => $battle->getErrors(),
+                    'system_' => $json->getErrors(),
                 ], 500);
             }
         }
@@ -230,7 +232,7 @@ class CreateAction extends BaseAction
             //     $user = Yii::$app->getUser()->getIdentity();
             //     $blackoutList = \app\components\helpers\Blackout::getBlackoutTargetList(
             //         $form->lobby,
-            //         $user->blackout,
+            //         $user->blackoutMode,
             //         (($form->result === 'win') ? 0 : 4) + $form->rank_in_team
             //     );
             // }
@@ -305,7 +307,6 @@ class CreateAction extends BaseAction
         }
 
         return $battle;
-        // }}}
     }
 
     private function registerBackgroundJob(Battle2 $battle): void
@@ -345,11 +346,11 @@ class CreateAction extends BaseAction
     {
         $output = json_encode(
             ['error' => $errors],
-            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE,
+            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE,
         );
         $text = sprintf(
             'API/Battle Error: RemoteAddr=[%s], Data=%s',
-            $_SERVER['REMOTE_ADDR'],
+            Yii::$app->request->getUserIP(),
             $output,
         );
         if (isset($errors['system'])) {

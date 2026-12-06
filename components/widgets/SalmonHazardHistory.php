@@ -32,7 +32,7 @@ use function str_replace;
 
 use const SORT_DESC;
 
-class SalmonHazardHistory extends Widget
+final class SalmonHazardHistory extends Widget
 {
     public User $user;
     public Salmon2 $current;
@@ -47,6 +47,7 @@ class SalmonHazardHistory extends Widget
         }
     }
 
+    #[Override]
     public function run(): string
     {
         $history = Salmon2::find()
@@ -70,7 +71,7 @@ class SalmonHazardHistory extends Widget
         $series1 = [
             'color' => '#f5a101',
             'data' => array_map(
-                fn (Salmon2 $model, int $index): array => [$index, (float)$model->danger_rate],
+                static fn (Salmon2 $model, int $index): array => [$index, (float)$model->danger_rate],
                 array_reverse($history), // 古い順に取得
                 range(-1 * (count($history) - 1), 0), // 最新が 0 になるように
             ),
@@ -95,7 +96,7 @@ class SalmonHazardHistory extends Widget
         $series2 = [
             'color' => '#3169b3',
             'data' => array_map(
-                fn (Salmon2 $model, int $index): ?array => $model->clear_waves >= 3
+                static fn (Salmon2 $model, int $index): ?array => $model->clear_waves >= 3
                         ? [$index, (float)$model->danger_rate]
                         : null,
                 array_reverse($history), // 古い順に取得
@@ -116,7 +117,7 @@ class SalmonHazardHistory extends Widget
         $series3 = [
             'color' => '#ec6110',
             'data' => array_map(
-                fn (Salmon2 $model, int $index): ?array => $model->clear_waves < 3
+                static fn (Salmon2 $model, int $index): ?array => $model->clear_waves < 3
                         ? [$index, (float)$model->danger_rate]
                         : null,
                 array_reverse($history), // 古い順に取得

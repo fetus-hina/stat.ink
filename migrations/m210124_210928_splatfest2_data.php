@@ -8,36 +8,39 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m210124_210928_splatfest2_data extends Migration
+final class m210124_210928_splatfest2_data extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $anHour = new DateInterval('PT1H');
 
         foreach ($this->createDataset() as $row) {
             $this->insert('splatfest2', [
-                'name_a' => $row->alpha,
-                'name_b' => $row->bravo,
+                'name_a' => $row['alpha'],
+                'name_b' => $row['bravo'],
                 'term' => vsprintf('[%s, %s)', [
-                    $row->start->format(DateTime::ATOM),
-                    $row->end->format(DateTime::ATOM),
+                    $row['start']->format(DateTime::ATOM),
+                    $row['end']->format(DateTime::ATOM),
                 ]),
                 'query_term' => vsprintf('[%s, %s)', [
-                    $row->start->sub($anHour)->format(DateTime::ATOM),
-                    $row->end->add($anHour)->format(DateTime::ATOM),
+                    $row['start']->sub($anHour)->format(DateTime::ATOM),
+                    $row['end']->add($anHour)->format(DateTime::ATOM),
                 ]),
             ]);
-            $id = (int)$this->db->lastInsertID;
+            $id = (int)$this->db->getLastInsertID();
             $this->batchInsert('splatfest2_region', ['fest_id', 'region_id'], array_map(
-                fn (int $regionID): array => [$id, $regionID],
-                $row->regions,
+                static fn (int $regionID): array => [$id, $regionID],
+                $row['regions'],
             ));
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach (['splatfest2_region', 'splatfest2'] as $tableName) {
@@ -51,6 +54,7 @@ class m210124_210928_splatfest2_data extends Migration
         $this->doVacuumTables();
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [
@@ -59,18 +63,27 @@ class m210124_210928_splatfest2_data extends Migration
         ];
     }
 
+    /**
+     * @return list<array{
+     *   start: DateTimeImmutable,
+     *   end: DateTimeImmutable,
+     *   alpha: string,
+     *   bravo: string,
+     *   regions: list<int>,
+     * }>
+     */
     private function createDataset(): array
     {
         $regions = ArrayHelper::map(
             (new Query())->select('*')->from('region2')->orderBy(['key' => SORT_ASC])->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
 
         $results = [];
         foreach ($this->readData() as $row) {
             if (!isset($results[$row->rowid])) {
-                $results[$row->rowid] = (object)[
+                $results[$row->rowid] = [
                     'start' => $row->start,
                     'end' => $row->end,
                     'alpha' => $row->alpha,
@@ -79,24 +92,28 @@ class m210124_210928_splatfest2_data extends Migration
                 ];
             }
 
-            $results[$row->rowid]->regions[] = $regions[$row->region];
-            sort($results[$row->rowid]->regions, SORT_NUMERIC);
+            $results[$row->rowid]['regions'][] = $regions[$row->region]
+                ?? throw new LogicException('Unknown region: ' . $row->region);
+            sort($results[$row->rowid]['regions'], SORT_NUMERIC);
         }
 
-        usort($results, fn (stdClass $a, stdClass $b): int => $a->start->getTimestamp() <=> $b->start->getTimestamp()
-                ?: strnatcasecmp(implode(',', $a->regions), implode(',', $b->regions))
-                ?: strcasecmp($a->alpha, $b->alpha)
-                ?: strcasecmp($a->bravo, $b->bravo));
+        usort($results, static fn (array $a, array $b): int => $a['start']->getTimestamp() <=> $b['start']->getTimestamp()
+                ?: strnatcasecmp(implode(',', $a['regions']), implode(',', $b['regions']))
+                ?: strcasecmp($a['alpha'], $b['alpha'])
+                ?: strcasecmp($a['bravo'], $b['bravo']));
 
         return $results;
     }
 
-    private function readData()
+    /**
+     * @return Generator<int, object{rowid: string, region: string, start: DateTimeImmutable, end: DateTimeImmutable, alpha: string, bravo: string}&stdClass, mixed, void>
+     */
+    private function readData(): Generator
     {
-        $locale = setlocale(LC_CTYPE, '0');
+        $locale = TypeHelper::string(setlocale(LC_CTYPE, '0'));
         setlocale(LC_CTYPE, ['en_US.utf8', 'ja_JP.utf8', 'C']);
         try {
-            $fh = fopen(__FILE__, 'rt');
+            $fh = fopen(__FILE__, 'rt') ?: throw new RuntimeException('Could not open ' . __FILE__);
             fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
             try {
                 while (!feof($fh)) {
@@ -106,7 +123,7 @@ class m210124_210928_splatfest2_data extends Migration
                     }
                     $line = trim((string)$line);
                     if ($line !== '') {
-                        $data = str_getcsv($line, ',', '"', '');
+                        $data = array_map(TypeHelper::string(...), str_getcsv($line, ',', '"', ''));
                         if (count($data) === 5) {
                             $start = new DateTimeImmutable($data[1], new DateTimeZone('Etc/UTC'));
                             yield (object)[

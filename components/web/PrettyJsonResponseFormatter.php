@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\web;
 
 use Override;
@@ -15,7 +17,7 @@ use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
-class PrettyJsonResponseFormatter extends JsonResponseFormatter
+final class PrettyJsonResponseFormatter extends JsonResponseFormatter
 {
     /**
      * @inheritdoc

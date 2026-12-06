@@ -9,63 +9,54 @@ declare(strict_types=1);
 
 namespace app\models\api\v2\salmon;
 
+use Override;
 use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
+use app\components\helpers\TypeHelper;
+use app\components\validators\NotArrayValidator;
 use app\models\Salmon2;
 use app\models\SalmonEvent2;
 use app\models\SalmonWaterLevel2;
 use app\models\SalmonWave2;
 use app\models\openapi\Util as OpenAPIUtil;
 use yii\base\Model;
+use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
+use function array_keys;
+use function array_map;
 use function filter_var;
 use function implode;
-use function is_array;
 
 use const FILTER_VALIDATE_INT;
 use const SORT_ASC;
 
-class Wave extends Model
+final class Wave extends Model
 {
     use OpenAPIUtil;
 
-    /**
-     * @var mixed
-     */
-    public $known_occurrence;
-    /**
-     * @var mixed
-     */
-    public $water_level;
-    /**
-     * @var mixed
-     */
-    public $golden_egg_quota;
-    /**
-     * @var mixed
-     */
-    public $golden_egg_appearances;
-    /**
-     * @var mixed
-     */
-    public $golden_egg_delivered;
-    /**
-     * @var mixed
-     */
-    public $power_egg_collected;
+    public mixed $known_occurrence = null;
+    public mixed $water_level = null;
+    public mixed $golden_egg_quota = null;
+    public mixed $golden_egg_appearances = null;
+    public mixed $golden_egg_delivered = null;
+    public mixed $power_egg_collected = null;
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             AutoTrimAttributesBehavior::class,
         ];
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
+            // Every attribute takes a scalar
+            [array_keys($this->attributes), NotArrayValidator::class],
             [['known_occurrence', 'water_level'], 'string'],
             [['golden_egg_quota'], 'integer',
                 'min' => 1,
@@ -85,7 +76,8 @@ class Wave extends Model
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'known_occurrence' => Yii::t('app-salmon2', 'Known Occurrence'),
@@ -104,7 +96,7 @@ class Wave extends Model
         }
 
         return Yii::$app->db->transactionEx(function () use ($work, $waveNumber): bool {
-            $int = function ($value): ?int {
+            $int = static function ($value): ?int {
                 if ($value === '' || $value === null) {
                     return null;
                 }
@@ -117,24 +109,27 @@ class Wave extends Model
                 return $value2;
             };
 
-            $keyValue = function (string $class, ?string $key): ?int {
+            $keyValue = static function (string $class, ?string $key): ?int {
                 if ($key === null) {
                     return null;
                 }
 
-                if (!$model = $class::findOne(['key' => $key])) {
-                    return null;
-                }
-
-                return (int)$model->id;
+                $model = $class::findOne(['key' => $key]);
+                return $model instanceof ActiveRecord ? TypeHelper::int($model->getAttribute('id')) : null;
             };
 
             $model = Yii::createObject([
                 'class' => SalmonWave2::class,
                 'salmon_id' => (int)$work->id,
                 'wave' => (int)$waveNumber,
-                'event_id' => $keyValue(SalmonEvent2::class, $this->known_occurrence),
-                'water_id' => $keyValue(SalmonWaterLevel2::class, $this->water_level),
+                'event_id' => $keyValue(
+                    SalmonEvent2::class,
+                    TypeHelper::stringOrNull($this->known_occurrence),
+                ),
+                'water_id' => $keyValue(
+                    SalmonWaterLevel2::class,
+                    TypeHelper::stringOrNull($this->water_level),
+                ),
                 'golden_egg_quota' => $int($this->golden_egg_quota),
                 'golden_egg_appearances' => $int($this->golden_egg_appearances),
                 'golden_egg_delivered' => $int($this->golden_egg_delivered),
@@ -147,15 +142,11 @@ class Wave extends Model
 
             // copy errors
             foreach ($model->getErrors() as $attrName => $errors) {
-                switch ($attrName) {
-                    case 'event_id':
-                        $attrName = 'known_occurrence';
-                        break;
-
-                    case 'water_id':
-                        $attrName = 'water_level';
-                        break;
-                }
+                $attrName = match ($attrName) {
+                    'event_id' => 'known_occurrence',
+                    'water_id' => 'water_level',
+                    default => $attrName,
+                };
 
                 foreach ($errors as $error) {
                     $this->addError($attrName, $error);
@@ -195,13 +186,16 @@ class Wave extends Model
                             ['splatnet'],
                         ),
                     ]),
-                    ArrayHelper::getColumn(
-                        SalmonEvent2::find()
-                            ->orderBy(['key' => SORT_ASC])
-                            ->asArray()
-                            ->all(),
-                        'key',
-                        false,
+                    array_map(
+                        TypeHelper::string(...),
+                        ArrayHelper::getColumn(
+                            SalmonEvent2::find()
+                                ->orderBy(['key' => SORT_ASC])
+                                ->asArray()
+                                ->all(),
+                            'key',
+                            false,
+                        ),
                     ),
                     true, // replace description
                 ),
@@ -222,13 +216,16 @@ class Wave extends Model
                             ['splatnet'],
                         ),
                     ]),
-                    ArrayHelper::getColumn(
-                        SalmonWaterLevel2::find()
-                            ->orderBy(['id' => SORT_ASC])
-                            ->asArray()
-                            ->all(),
-                        'key',
-                        false,
+                    array_map(
+                        TypeHelper::string(...),
+                        ArrayHelper::getColumn(
+                            SalmonWaterLevel2::find()
+                                ->orderBy(['id' => SORT_ASC])
+                                ->asArray()
+                                ->all(),
+                            'key',
+                            false,
+                        ),
                     ),
                     true, // replace description
                 ),

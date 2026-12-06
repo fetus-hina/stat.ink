@@ -8,12 +8,13 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
 final class m221018_073816_lobby_group3 extends Migration
 {
+    #[Override]
     protected function vacuumTables(): array
     {
         return [
@@ -25,6 +26,7 @@ final class m221018_073816_lobby_group3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upTable();
@@ -55,17 +57,17 @@ final class m221018_073816_lobby_group3 extends Migration
     {
         $idMap = ArrayHelper::map(
             (new Query())->select(['id', 'key'])->from('{{%lobby_group3}}')->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
 
         $updateMap = [
-            'bankara_challenge' => (int)$idMap['bankara'],
-            'bankara_open' => (int)$idMap['bankara'],
-            'private' => (int)$idMap['private'],
-            'regular' => (int)$idMap['regular'],
-            'splatfest_challenge' => (int)$idMap['splatfest'],
-            'splatfest_open' => (int)$idMap['splatfest'],
+            'bankara_challenge' => $idMap['bankara'],
+            'bankara_open' => $idMap['bankara'],
+            'private' => $idMap['private'],
+            'regular' => $idMap['regular'],
+            'splatfest_challenge' => $idMap['splatfest'],
+            'splatfest_open' => $idMap['splatfest'],
         ];
         unset($idMap);
 
@@ -76,14 +78,13 @@ final class m221018_073816_lobby_group3 extends Migration
         );
 
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $sql = vsprintf('UPDATE %s SET [[group_id]] = %s', [
             $db->quoteTableName('{{%lobby3}}'),
             vsprintf('(CASE %s %s END)', [
                 $db->quoteColumnName('key'),
                 implode(' ', array_map(
-                    fn (string $key, $id): string => vsprintf('WHEN %s THEN %d', [
+                    static fn (string $key, $id): string => vsprintf('WHEN %s THEN %d', [
                         $db->quoteValue($key),
                         (int)$id,
                     ]),
@@ -104,6 +105,7 @@ final class m221018_073816_lobby_group3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%lobby3}}', 'group_id');

@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\commands;
 
+use Override;
 use Random\Randomizer;
 use app\components\helpers\Password;
 use yii\console\Controller;
@@ -18,10 +21,11 @@ use function printf;
 
 use const STDERR;
 
-class PasswordController extends Controller
+final class PasswordController extends Controller
 {
-    public const PASSWORD_LENGTH = 32;
+    public const int PASSWORD_LENGTH = 32;
 
+    #[Override]
     public $defaultAction = 'generate';
 
     public function actionGenerate(int $num = 1): int
@@ -55,7 +59,7 @@ class PasswordController extends Controller
         $randomizer = new Randomizer();
 
         while (true) {
-            $password = $randomizer->getBytesFromString($passwordChars, static::PASSWORD_LENGTH);
+            $password = $randomizer->getBytesFromString($passwordChars, self::PASSWORD_LENGTH);
 
             if (
                 preg_match('/[0-9]/', $password) &&

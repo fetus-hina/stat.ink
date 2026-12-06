@@ -10,9 +10,9 @@ use app\models\ch\SfItem;
 use function base64_encode;
 use function random_bytes;
 
-class SfItemTest extends Unit
+final class SfItemTest extends Unit
 {
-    public function testInteger()
+    public function testInteger(): void
     {
         $model = SfItem::create('12345');
         $this->assertInstanceOf(SfItem::class, $model);
@@ -35,7 +35,7 @@ class SfItemTest extends Unit
         $this->assertEquals('12345;a="1";b=2', (string)$model);
     }
 
-    public function testDecimal()
+    public function testDecimal(): void
     {
         $model = SfItem::create('12345.678');
         $this->assertInstanceOf(SfItem::class, $model);
@@ -57,7 +57,7 @@ class SfItemTest extends Unit
         $this->assertEquals('12345.678;z=1.234', (string)$model);
     }
 
-    public function testBoolean()
+    public function testBoolean(): void
     {
         $model = SfItem::create('?0');
         $this->assertInstanceOf(SfItem::class, $model);
@@ -78,7 +78,7 @@ class SfItemTest extends Unit
         $this->assertEquals('?1;f=?0;t=?1', (string)$model);
     }
 
-    public function testString()
+    public function testString(): void
     {
         $model = SfItem::create('"abc"');
         $this->assertInstanceOf(SfItem::class, $model);
@@ -97,7 +97,7 @@ class SfItemTest extends Unit
         $this->assertEquals('a\b"c', $model->value);
     }
 
-    public function testBinary()
+    public function testBinary(): void
     {
         $binary = random_bytes(32);
         $b64 = base64_encode($binary);

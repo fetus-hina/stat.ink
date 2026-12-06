@@ -9,27 +9,30 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "gear_configuration_secondary3".
  *
- * @property integer $id
- * @property integer $config_id
- * @property integer|null $ability_id
+ * @property int $id
+ * @property int $config_id
+ * @property int|null $ability_id
  *
  * @property Ability3|null $ability
  * @property GearConfiguration3 $config
  */
-class GearConfigurationSecondary3 extends ActiveRecord
+final class GearConfigurationSecondary3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'gear_configuration_secondary3';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['config_id'], 'required'],
@@ -40,7 +43,8 @@ class GearConfigurationSecondary3 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

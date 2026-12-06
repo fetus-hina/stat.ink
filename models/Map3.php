@@ -17,14 +17,14 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "map3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  * @property string $short_name
- * @property integer|null $area
+ * @property int|null $area
  * @property-read string|null $release_at
  * @property-write string|ExpressionInterface|null $release_at
- * @property boolean $bigrun
+ * @property bool $bigrun
  *
  * @property Battle3[] $battle3s
  * @property EventMap3[] $eventMap3s
@@ -34,15 +34,16 @@ use yii\db\ExpressionInterface;
  * @property ScheduleMap3[] $scheduleMap3s
  * @property EventSchedule3[] $schedules
  */
-class Map3 extends ActiveRecord
+final class Map3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'map3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['area', 'release_at'], 'default', 'value' => null],
@@ -62,7 +63,7 @@ class Map3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

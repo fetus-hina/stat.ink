@@ -12,7 +12,6 @@ use app\components\widgets\ApiInfoName;
 use app\components\widgets\Icon;
 use app\models\Ability3;
 use app\models\Language;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -44,7 +43,7 @@ TableResponsiveForceAsset::register($this);
       <tr>
         <td><?= Icon::s3Ability($ability) ?></td>
         <td><code><?= Html::encode($ability->key) ?></code></td>
-<?php foreach ($langs as $i => $lang) { ?>
+<?php foreach ($langs as $lang) { ?>
         <?= Html::tag(
           'td',
           ApiInfoName::widget([
@@ -55,7 +54,7 @@ TableResponsiveForceAsset::register($this);
           [
             'class' => $lang->htmlClasses,
             'lang' => $lang->lang,
-          ]
+          ],
         ) . "\n" ?>
 <?php } ?>
       </tr>

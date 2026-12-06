@@ -14,8 +14,8 @@ use yii\helpers\Html;
 return [
   'label' => Yii::t('app-salmon3', 'Eggs'),
   'format' => 'raw',
-  'value' => function (Salmon3 $model): ?string {
-    if ($model->golden_eggs == null || $model->power_eggs === null) {
+  'value' => static function (Salmon3 $model): ?string {
+    if ($model->golden_eggs === null || $model->power_eggs === null) {
       return null;
     }
 
@@ -23,31 +23,29 @@ return [
       'golden-egg' => $model->golden_eggs,
       'power-egg' => $model->power_eggs,
     ];
-    
+
     return implode('', array_map(
-      function (string $key, ?int $count): string {
-        return Html::tag(
-          'span',
-          vsprintf('%s %s', [
-            match ($key) {
-              'golden-egg' => Icon::goldenEgg(),
-              'power-egg' => Icon::powerEgg(),
-            },
-            Html::tag(
-              'span',
-              Html::encode($count === null ? '-' : Yii::$app->formatter->asInteger($count)),
-              [
-                'class' => 'auto-tooltip',
-                'title' => match ($key) {
-                  'golden-egg' => Yii::t('app-salmon2', 'Golden Eggs'),
-                  'power-egg' => Yii::t('app-salmon2', 'Power Eggs'),
-                },
-              ],
-            ),
-          ]),
-          ['class' => 'mr-2'],
-        );
-      },
+      static fn (string $key, ?int $count): string => Html::tag(
+        'span',
+        vsprintf('%s %s', [
+          match ($key) {
+            'golden-egg' => Icon::goldenEgg(),
+            'power-egg' => Icon::powerEgg(),
+          },
+          Html::tag(
+            'span',
+            Html::encode($count === null ? '-' : Yii::$app->formatter->asInteger($count)),
+            [
+              'class' => 'auto-tooltip',
+              'title' => match ($key) {
+                'golden-egg' => Yii::t('app-salmon2', 'Golden Eggs'),
+                'power-egg' => Yii::t('app-salmon2', 'Power Eggs'),
+              },
+            ],
+          ),
+        ]),
+        ['class' => 'mr-2'],
+      ),
       array_keys($data),
       array_values($data),
     ));

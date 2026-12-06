@@ -5,23 +5,17 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
-use app\components\db\Migration;
-use yii\db\Query;
+declare(strict_types=1);
 
-class m170707_123117_special2_death extends Migration
+use app\components\db\Migration;
+
+final class m170707_123117_special2_death extends Migration
 {
+    #[Override]
     public function safeUp()
     {
-        $typeId = (int)(new Query())
-            ->select('id')
-            ->from('death_reason_type2')
-            ->where(['key' => 'special'])
-            ->scalar();
-        $specialId = (int)(new Query())
-            ->select('id')
-            ->from('special2')
-            ->where(['key' => 'sphere'])
-            ->scalar();
+        $typeId = $this->key2id('death_reason_type2', 'special');
+        $specialId = $this->key2id('special2', 'sphere');
         $this->insert('death_reason2', [
             'key' => 'sphere',
             'name' => 'Baller',
@@ -30,6 +24,7 @@ class m170707_123117_special2_death extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2', ['key' => 'sphere']);

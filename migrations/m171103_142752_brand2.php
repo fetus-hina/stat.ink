@@ -5,12 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m171103_142752_brand2 extends Migration
+final class m171103_142752_brand2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('brand2', [
@@ -44,6 +47,7 @@ class m171103_142752_brand2 extends Migration
         $this->analyze('brand2');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('brand2');

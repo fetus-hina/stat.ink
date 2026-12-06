@@ -9,32 +9,35 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "login_method".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  *
  * @property UserLoginHistory[] $userLoginHistories
  */
-class LoginMethod extends ActiveRecord
+final class LoginMethod extends ActiveRecord
 {
-    public const METHOD_PASSWORD = 1;
-    public const METHOD_COOKIE = 2;
-    public const METHOD_TWITTER = 3;
-    public const METHOD_PASSKEY = 4;
-    public const METHOD_GOOGLE = 5;
-    public const METHOD_DISCORD = 6;
+    public const int METHOD_PASSWORD = 1;
+    public const int METHOD_COOKIE = 2;
+    public const int METHOD_TWITTER = 3;
+    public const int METHOD_PASSKEY = 4;
+    public const int METHOD_GOOGLE = 5;
+    public const int METHOD_DISCORD = 6;
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'login_method';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['id', 'name'], 'required'],
@@ -45,7 +48,8 @@ class LoginMethod extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

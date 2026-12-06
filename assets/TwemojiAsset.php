@@ -9,11 +9,14 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
 final class TwemojiAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@node/@twemoji/api/dist';
+    #[Override]
     public $js = [
         'twemoji.min.js',
     ];

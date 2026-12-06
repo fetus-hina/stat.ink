@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\commands;
 
 use DateInterval;
@@ -16,6 +18,7 @@ use Throwable;
 use Yii;
 use ZipArchive;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\BattlePlayer2;
@@ -41,7 +44,6 @@ use function str_replace;
 use function stream_copy_to_stream;
 use function strtotime;
 use function tempnam;
-use function time;
 use function tmpfile;
 use function unlink;
 use function usort;
@@ -49,10 +51,11 @@ use function usort;
 use const SEEK_SET;
 use const SORT_ASC;
 
-class DlStats2Controller extends Controller
+final class DlStats2Controller extends Controller
 {
-    public const BASE_BATTLE_RESULTS_CSV = '@app/runtime/dl-stats/splatoon-2/battle-results-csv';
+    public const string BASE_BATTLE_RESULTS_CSV = '@app/runtime/dl-stats/splatoon-2/battle-results-csv';
 
+    #[Override]
     public $defaultAction = 'create';
 
     #[Override]
@@ -91,14 +94,13 @@ class DlStats2Controller extends Controller
 
     private function createBattleResultsCsv(DateTimeImmutable $date, string $outPath): bool
     {
-        // {{{
         $header = false;
         if (!$fh = tmpfile()) {
             echo "tmpfile() failed\n";
             return false;
         }
         try {
-            $playerColumns = fn (string $prefix): array => [
+            $playerColumns = static fn (string $prefix): array => [
                 $prefix . '-weapon',
                 $prefix . '-kill-assist',
                 $prefix . '-kill',
@@ -109,17 +111,17 @@ class DlStats2Controller extends Controller
                 $prefix . '-rank',
                 $prefix . '-level',
             ];
-            $playerCsv = function (Battle2 $b, ?BattlePlayer2 $p): array {
+            $playerCsv = static function (Battle2 $b, ?BattlePlayer2 $p): array {
                 if (!$p) {
                     return ['', '', '', '', '', '', '', '', ''];
                 }
 
-                $inked = function (?int $point) use ($b, $p): ?int {
+                $inked = static function (?int $point) use ($b, $p): ?int {
                     if ($point === null) {
                         return null;
                     }
 
-                    if ($b->is_win == $p->is_my_team) {
+                    if ((bool)$b->is_win === (bool)$p->is_my_team) {
                         if ($b->rule?->key === 'nawabari') {
                             return $point - 1000;
                         }
@@ -139,7 +141,7 @@ class DlStats2Controller extends Controller
                     (string)$p->special,
                     (string)$inked($p->point),
                     $p->rank ? $p->rank->key : '',
-                    (string)(((int)$p->star_rank * 99) + $p->level),
+                    $p->level === null ? '' : (string)(((int)$p->star_rank * 99) + $p->level),
                 ];
             };
 
@@ -206,7 +208,7 @@ class DlStats2Controller extends Controller
                     ]);
 
                     $team = $battle->myTeamPlayers;
-                    usort($team, function ($a, $b) {
+                    usort($team, static function ($a, $b): int {
                         if ($a->is_me) {
                             return -1;
                         } elseif ($b->is_me) {
@@ -249,18 +251,16 @@ class DlStats2Controller extends Controller
         } finally {
             fclose($fh);
         }
-        // }}}
     }
 
     private function createBattleResultsCsvZip(): bool
     {
-        // {{{
         if (!$tmpFile = tempnam('/tmp', 'zip-')) {
             return false;
         }
         try {
             $zip = new ZipArchive();
-            if (!$zip->open($tmpFile, ZipArchive::CREATE)) {
+            if ($zip->open($tmpFile, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
                 return false;
             }
             if (!$zip->addEmptyDir(basename(Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV)))) {
@@ -281,18 +281,20 @@ class DlStats2Controller extends Controller
             if (!$zip->close()) {
                 return false;
             }
-            copy(
-                $tmpFile,
-                implode('/', [
-                    Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV),
-                    basename(Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV)) . '.zip',
-                ]),
-            );
+            $outPath = implode('/', [
+                Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV),
+                basename(Yii::getAlias(static::BASE_BATTLE_RESULTS_CSV)) . '.zip',
+            ]);
+            if (!copy($tmpFile, $outPath)) {
+                $this->stderr("Could not copy the zip file to {$outPath}\n");
+                return false;
+            }
             return true;
         } finally {
+            // Discard the archive first: if it is still open, its destructor writes it to $tmpFile again
+            unset($zip);
             unlink($tmpFile);
         }
-        // }}}
     }
 
     private static function startDay(): DateTimeImmutable
@@ -307,7 +309,7 @@ class DlStats2Controller extends Controller
     {
         return new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone('Asia/Tokyo'))
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time())
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->setTime(0, 0, 0);
     }
 
@@ -317,7 +319,7 @@ class DlStats2Controller extends Controller
     private static function csvRow(array $cols): string
     {
         return implode(',', array_map(
-            function (string $col): string {
+            static function (string $col): string {
                 if (
                     !str_contains($col, ',') &&
                     !str_contains($col, "\n") &&

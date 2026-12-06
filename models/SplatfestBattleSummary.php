@@ -5,30 +5,31 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "splatfest_battle_summary".
  *
- * @property integer $fest_id
+ * @property int $fest_id
  * @property string $timestamp
- * @property integer $alpha_win
- * @property integer $alpha_lose
- * @property integer $bravo_win
- * @property integer $bravo_lose
+ * @property int $alpha_win
+ * @property int $alpha_lose
+ * @property int $bravo_win
+ * @property int $bravo_lose
  * @property string $summarized_at
  *
  * @property Splatfest $fest
  */
-class SplatfestBattleSummary extends ActiveRecord
+final class SplatfestBattleSummary extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splatfest_battle_summary';
     }
@@ -36,7 +37,8 @@ class SplatfestBattleSummary extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['fest_id', 'timestamp', 'alpha_win', 'alpha_lose', 'bravo_win', 'bravo_lose'], 'required'],
@@ -49,7 +51,8 @@ class SplatfestBattleSummary extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'fest_id' => 'Fest ID',
@@ -62,10 +65,7 @@ class SplatfestBattleSummary extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getFest()
+    public function getFest(): ActiveQuery
     {
         return $this->hasOne(Splatfest::class, ['id' => 'fest_id']);
     }

@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190621_112921_shifty_stations extends Migration
+final class m190621_112921_shifty_stations extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->alterColumn('map2', 'name', $this->string(48)->notNull());
@@ -214,11 +215,12 @@ class m190621_112921_shifty_stations extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('map2', [
             'key' => array_map(
-                fn (int $i): string => sprintf('mystery_%02d', $i),
+                static fn (int $i): string => sprintf('mystery_%02d', $i),
                 range(1, 24),
             ),
         ]);

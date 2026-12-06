@@ -10,10 +10,11 @@ declare(strict_types=1);
 use app\components\db\AutoKey;
 use app\components\db\Migration;
 
-class m200107_074759_main_power_up extends Migration
+final class m200107_074759_main_power_up extends Migration
 {
     use AutoKey;
 
+    #[Override]
     public function up()
     {
         $status = parent::up();
@@ -22,6 +23,7 @@ class m200107_074759_main_power_up extends Migration
         }
     }
 
+    #[Override]
     public function safeUp()
     {
         $this->createTable('main_power_up2', [
@@ -31,22 +33,26 @@ class m200107_074759_main_power_up extends Migration
         ]);
 
         $data = $this->getInsertData();
-        usort($data, fn (array $a, array $b): int => strcmp($a[0], $b[0]));
+        usort($data, static fn (array $a, array $b): int => strcmp($a[0], $b[0]));
         $this->batchInsert('main_power_up2', ['key', 'name'], $data);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('main_power_up2');
     }
 
+    /**
+     * @return list<array{string, string}>
+     */
     public function getInsertData(): array
     {
         return array_map(
-            function (string $name): array {
+            static function (string $name): array {
                 $name4key = $name;
-                $name4key = preg_replace('/^Increases?\b/i', ' ', $name4key);
-                $name4key = preg_replace('/\bbrella\b/i', ' ', $name4key);
+                $name4key = preg_replace('/^Increases?\b/i', ' ', $name4key) ?? throw new RuntimeException(preg_last_error_msg());
+                $name4key = preg_replace('/\bbrella\b/i', ' ', $name4key) ?? throw new RuntimeException(preg_last_error_msg());
                 return [
                     static::name2key($name4key),
                     $name,

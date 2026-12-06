@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\show;
 
 use Override;
@@ -14,7 +16,7 @@ use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\web\ViewAction as BaseAction;
 
-class BattleAction extends BaseAction
+final class BattleAction extends BaseAction
 {
     #[Override]
     public function run(): string|Response

@@ -34,7 +34,7 @@ AboutAsset::register($this);
 
 $languages = ArrayHelper::sort(
   Language::find()->standard()->cache(86400)->all(),
-  fn (Language $a, Language $b): int => strcmp($a->name, $b->name),
+  static fn (Language $a, Language $b): int => strcmp($a->name, $b->name),
 );
 
 ?>

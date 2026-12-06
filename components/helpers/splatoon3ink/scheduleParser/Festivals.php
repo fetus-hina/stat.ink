@@ -11,6 +11,7 @@ namespace app\components\helpers\splatoon3ink\scheduleParser;
 
 use Throwable;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\api\v3\postBattle\TypeHelperTrait;
 use yii\helpers\ArrayHelper;
 
@@ -25,6 +26,10 @@ use function vsprintf;
 
 use const STDERR;
 
+/**
+ * @phpstan-import-type Festival from ScheduleParser
+ * @phpstan-import-type FestivalTeam from ScheduleParser
+ */
 trait Festivals
 {
     use TypeHelperTrait;
@@ -32,7 +37,7 @@ trait Festivals
 
     /**
      * @param array<mixed> $nodes
-     * @return array<string, array<string, mixed>>
+     * @return array<string, Festival>
      */
     protected static function festivals(array $nodes): array
     {
@@ -44,8 +49,8 @@ trait Festivals
             $festNodes = ArrayHelper::getValue($nodes, [$regionCode, 'data', 'festRecords', 'nodes']);
             if (is_array($festNodes) && $festNodes) {
                 foreach ($festNodes as $festNode) {
-                    $id = ArrayHelper::getValue($festNode, '__splatoon3ink_id');
-                    if (!$id || !is_string($id)) {
+                    $id = is_array($festNode) ? ArrayHelper::getValue($festNode, '__splatoon3ink_id') : null;
+                    if (!is_array($festNode) || !$id || !is_string($id)) {
                         fwrite(STDERR, "Festival ID is not string\n");
                         continue;
                     }
@@ -66,7 +71,7 @@ trait Festivals
 
         uasort(
             $festivals,
-            fn (array $a, array $b): int => ($a['startAt'] ?? 0) <=> ($b['startAt'] ?? 0),
+            static fn (array $a, array $b): int => $a['startAt'] <=> $b['startAt'],
         );
 
         return $festivals;
@@ -74,7 +79,7 @@ trait Festivals
 
     /**
      * @param array<mixed> $node
-     * @return array<string, mixed>
+     * @return Festival
      */
     private static function parseFestivalNode(array $node): array
     {
@@ -103,7 +108,7 @@ trait Festivals
 
     /**
      * @param array<mixed> $node
-     * @return array{name: string, color: string}
+     * @return FestivalTeam
      */
     private static function parseFestivalTeam(array $node): array
     {

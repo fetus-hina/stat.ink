@@ -50,7 +50,8 @@ final class SalmonItem3Widget extends Widget
         }
     }
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         return Html::tag(
             'tr',

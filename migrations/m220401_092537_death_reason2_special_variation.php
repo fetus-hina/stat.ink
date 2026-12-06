@@ -12,17 +12,18 @@ use yii\db\Query;
 
 final class m220401_092537_death_reason2_special_variation extends Migration
 {
-    private const TYPE_KEY_SPECIAL = 'special';
+    private const string TYPE_KEY_SPECIAL = 'special';
 
-    private const SPECIAL_KEY_JETPACK = 'jetpack';
-    private const SPECIAL_KEY_SPHERE = 'sphere';
+    private const string SPECIAL_KEY_JETPACK = 'jetpack';
+    private const string SPECIAL_KEY_SPHERE = 'sphere';
 
-    private const KEY_JETPACK_EXHAUST = 'jetpack_exhaust';
-    private const KEY_SPHERE_SPLASH = 'sphere_splash';
+    private const string KEY_JETPACK_EXHAUST = 'jetpack_exhaust';
+    private const string KEY_SPHERE_SPLASH = 'sphere_splash';
 
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $typeIdSpecial = $this->findIdByKey('death_reason_type2', self::TYPE_KEY_SPECIAL);
@@ -48,6 +49,7 @@ final class m220401_092537_death_reason2_special_variation extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete(

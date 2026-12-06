@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170707_115730_map2 extends Migration
+final class m170707_115730_map2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('map2', ['key', 'name', 'short_name', 'area', 'release_at'], [
@@ -36,6 +39,7 @@ class m170707_115730_map2 extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('map2', [

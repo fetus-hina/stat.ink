@@ -10,9 +10,9 @@ declare(strict_types=1);
 use app\assets\IrasutoyaAsset;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\FA;
+use app\enums\BlackoutMode;
 use app\models\Battle2;
 use app\models\BattlePlayer2;
-use app\models\User;
 use statink\yii2\anonymizer\AnonymizerAsset;
 use yii\bootstrap\Html;
 use yii\web\View;
@@ -26,8 +26,8 @@ use yii\web\View;
  */
 
 $namePartInner = trim(implode(' ', [
-  // identicon {{{
-  (function () use ($player): string {
+  // identicon
+  (static function () use ($player): string {
     if (!$url = $player->iconUrl) {
       return '';
     }
@@ -35,19 +35,18 @@ $namePartInner = trim(implode(' ', [
       $url,
       [
         'class' => 'auto-tooltip',
-        'title' => (trim((string)$player->splatnet_id) !== '')
+        'title' => trim((string)$player->splatnet_id) !== ''
           ? sprintf('ID: %s', $player->splatnet_id)
           : '',
         'style' => [
           'width' => '1.2em',
           'height' => 'auto',
         ],
-      ]
+      ],
     );
   })(),
-  // }}}
-  // top player {{{
-  (function () use ($player): string {
+  // top player
+  (static function () use ($player): string {
     if (!$player->top_500) {
       return '';
     }
@@ -56,8 +55,7 @@ $namePartInner = trim(implode(' ', [
       'class' => 'fas fa-chess-queen',
     ]);
   })(),
-  // }}}
-  // name {{{
+  // name
   (function () use ($battle, $player, $teamKey): string {
     $anonymize = false;
     if ($player->is_me) {
@@ -75,35 +73,17 @@ $namePartInner = trim(implode(' ', [
         $anonymize = false;
       } else {
         // respect user's setting
-        $blackoutMode = $battle->user->blackout_list ?? 'always';
-        switch ($blackoutMode) {
-          case User::BLACKOUT_NOT_BLACKOUT:
-            $anonymize = false;
-            break;
-
-          case User::BLACKOUT_NOT_PRIVATE:
-            if (($battle->lobby->key ?? '') === 'private' || ($battle->mode->key ?? '') === 'private') {
-              $anonymize = false;
-            } else {
-              $anonymize = true;
-            }
-            break;
-
-          case User::BLACKOUT_NOT_FRIEND:
-            if (($battle->lobby->key ?? '') === 'private' || ($battle->mode->key ?? '') === 'private') {
-              $anonymize = false;
-            } elseif ($battle->isGachi && ($battle->lobby->key ?? '') === 'squad_4' && ($teamKey === 'my')) {
-              $anonymize = false;
-            } else {
-              $anonymize = true;
-            }
-            break;
-
-          case User::BLACKOUT_ALWAYS:
-          default:
-            $anonymize = true;
-            break;
-        }
+        $isPrivate = ($battle->lobby->key ?? '') === 'private' || ($battle->mode->key ?? '') === 'private';
+        $anonymize = match ($battle->user->blackoutListMode) {
+          BlackoutMode::No => false,
+          BlackoutMode::NotPrivate => !$isPrivate,
+          BlackoutMode::NotFriend => match (true) {
+            $isPrivate => false,
+            $battle->isGachi && ($battle->lobby->key ?? '') === 'squad_4' && ($teamKey === 'my') => false,
+            default => true,
+          },
+          BlackoutMode::Always => true,
+        };
       }
     }
     if (!$anonymize && trim((string)$player->name) !== '') {
@@ -117,24 +97,21 @@ $namePartInner = trim(implode(' ', [
           'title' => Yii::t('app', 'Anonymized'),
           'class' => 'auto-tooltip anonymize',
           'data' => [
-            'anonymize' => (function (string $raw) : string {
-              return substr(
-                hash(
-                  'sha256',
-                  (preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $raw, $match))
-                    ? TypeHelper::string(hex2bin($match[1]))
-                    : $raw
-                ),
-                0,
-                40
-              );
-            })($player->anonymizeSeed),
+            'anonymize' => (static fn (string $raw): string => substr(
+              hash(
+                'sha256',
+                preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $raw, $match)
+                  ? TypeHelper::string(hex2bin($match[1]))
+                  : $raw,
+              ),
+              0,
+              40,
+            ))($player->anonymizeSeed),
           ],
-        ]
+        ],
       );
     }
   })(),
-  // }}}
 ]));
 
 $user = $player->getUser();
@@ -185,7 +162,7 @@ if (
         'n' => $historyCount,
         'nFormatted' => Yii::$app->formatter->asInteger($historyCount),
       ]),
-    ]
+    ],
   );
 }
 
@@ -204,5 +181,5 @@ echo Html::tag(
       'align-items' => 'center',
       'justify-content' => 'space-between',
     ],
-  ]
+  ],
 );

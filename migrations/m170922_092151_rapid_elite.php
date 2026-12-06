@@ -5,13 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m170922_092151_rapid_elite extends Migration
+final class m170922_092151_rapid_elite extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -23,6 +26,7 @@ class m170922_092151_rapid_elite extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('rapid_elite');

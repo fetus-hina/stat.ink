@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\query;
 
 use app\models\StatWeaponVsWeapon;
@@ -16,10 +18,7 @@ use yii\db\ActiveQuery;
  */
 final class StatWeaponVsWeaponQuery extends ActiveQuery
 {
-    /**
-     * @param Weapon|int|string $weapon
-     */
-    public function weapon($weapon): self
+    public function weapon(Weapon|int|string $weapon): self
     {
         return $this->weaponImpl(
             $weapon instanceof Weapon ? $weapon->id : (int)$weapon,

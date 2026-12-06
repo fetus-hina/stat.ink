@@ -16,6 +16,7 @@ final class m231129_122649_stat_weapon3_x_usage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%stat_weapon3_x_usage_term}}', [
@@ -76,8 +77,8 @@ final class m231129_122649_stat_weapon3_x_usage extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $name): string => "[[{$name}]]",
-                        array_keys($select->select),
+                        static fn (string $name): string => "[[{$name}]]",
+                        array_keys($select->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $select->createCommand()->rawSql,
@@ -109,14 +110,14 @@ final class m231129_122649_stat_weapon3_x_usage extends Migration
                 "max_{$columnName}" => $this->integer()->notNull(),
                 "mode_{$columnName}" => $hasMode ? $this->integer()->null() : null,
             ],
-            fn (mixed $v): bool => $v !== null,
+            static fn (mixed $v): bool => $v !== null,
         );
     }
 
     private function createSelect(): Query
     {
-        $stats = function (string $baseName, string $column, bool $hasMode = true): array {
-            $percentile = fn (string $column, int $percentile): string => sprintf(
+        $stats = static function (string $baseName, string $column, bool $hasMode = true): array {
+            $percentile = static fn (string $column, int $percentile): string => sprintf(
                 'PERCENTILE_CONT(%.2f) WITHIN GROUP (ORDER BY %s)',
                 $percentile / 100.0,
                 $column,
@@ -217,6 +218,7 @@ final class m231129_122649_stat_weapon3_x_usage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -231,6 +233,7 @@ final class m231129_122649_stat_weapon3_x_usage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

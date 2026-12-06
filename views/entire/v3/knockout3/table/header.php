@@ -7,11 +7,9 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Rule3;
 use yii\helpers\Html;
-use yii\web\AssetManager;
 use yii\web\View;
 
 /**
@@ -24,8 +22,6 @@ $cellStyle = [
   'min-width' => '200px',
   'width' => $cellWidth,
 ];
-
-$am = TypeHelper::instanceOf(Yii::$app->assetManager, AssetManager::class);
 
 ?>
 <thead>

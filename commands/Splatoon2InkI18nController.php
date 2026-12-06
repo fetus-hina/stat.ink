@@ -11,7 +11,6 @@ namespace app\commands;
 
 use Normalizer;
 use Override;
-use Throwable;
 use Yii;
 use app\components\helpers\I18n as I18nHelper;
 use app\components\helpers\TypeHelper;
@@ -36,6 +35,9 @@ use function fopen;
 use function fprintf;
 use function fwrite;
 use function implode;
+use function is_array;
+use function is_string;
+use function json_validate;
 use function mb_convert_kana;
 use function sprintf;
 use function trim;
@@ -46,7 +48,7 @@ use const STDERR;
 /**
  * @property-read array<string, string> $localeMap
  */
-class Splatoon2InkI18nController extends Controller
+final class Splatoon2InkI18nController extends Controller
 {
     #[Override]
     public function init(): void
@@ -97,7 +99,6 @@ class Splatoon2InkI18nController extends Controller
 
     public function actionDownloadAll(bool $force = false): int
     {
-        // {{{
         foreach ($this->localeMap as $lang => $s2inkLang) {
             $path = $this->getCacheFilePath($s2inkLang);
             if (!FileHelper::createDirectory(dirname($path))) {
@@ -116,12 +117,10 @@ class Splatoon2InkI18nController extends Controller
         }
 
         return 0;
-        // }}}
     }
 
     public function actionDownload(string $locale, string $outPath): int
     {
-        // {{{
         $locales = $this->localeMap;
         if (!isset($locales[$locale])) {
             fwrite(STDERR, "Unknown locale \"{$locale}\".\n");
@@ -150,9 +149,7 @@ class Splatoon2InkI18nController extends Controller
             return 1;
         }
         $body = $response->content;
-        try {
-            Json::decode($body);
-        } catch (Throwable $e) {
+        if (!json_validate($body)) {
             fwrite(STDERR, "JSON decode failed\n");
             return 1;
         }
@@ -162,6 +159,7 @@ class Splatoon2InkI18nController extends Controller
             return 0;
         }
 
+        // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
         if (!$fh = @fopen($outPath, 'wb')) {
             fwrite(STDERR, "Couldn't open output file\n");
             return 1;
@@ -170,7 +168,6 @@ class Splatoon2InkI18nController extends Controller
         fwrite($fh, $body);
         fclose($fh);
         return 0;
-        // }}}
     }
 
     public function actionUpdateAll(): int
@@ -206,7 +203,6 @@ class Splatoon2InkI18nController extends Controller
             Weapon2::find()
                 ->andWhere(['not', ['splatnet' => null]])
                 ->orderBy(['splatnet' => SORT_ASC])
-                ->asArray()
                 ->all(),
             'splatnet',
             'name',
@@ -238,7 +234,6 @@ class Splatoon2InkI18nController extends Controller
             Map2::find()
                 ->andWhere(['not', ['splatnet' => null]])
                 ->orderBy(['splatnet' => SORT_ASC])
-                ->asArray()
                 ->all(),
             'splatnet',
             'name',
@@ -272,8 +267,8 @@ class Splatoon2InkI18nController extends Controller
 
     private function updateGear(string $locale, string $type, string $jsonKey): int
     {
-        $type = GearType::findOne(['key' => $type]);
-        if (!$type) {
+        $gearType = GearType::findOne(['key' => $type]);
+        if (!$gearType) {
             fprintf(STDERR, "Unknown type: %s\n", $type);
             return 1;
         }
@@ -281,10 +276,9 @@ class Splatoon2InkI18nController extends Controller
             Gear2::find()
                 ->andWhere(['and',
                     ['not', ['splatnet' => null]],
-                    ['type_id' => $type->id],
+                    ['type_id' => $gearType->id],
                 ])
                 ->orderBy(['splatnet' => SORT_ASC])
-                ->asArray()
                 ->all(),
             'splatnet',
             'name',
@@ -293,7 +287,7 @@ class Splatoon2InkI18nController extends Controller
     }
 
     /**
-     * @return array<int|string, mixed>|null
+     * @return array<int|string, string>|null
      */
     private function getEnglishData(string $jsonKey): ?array
     {
@@ -303,19 +297,26 @@ class Splatoon2InkI18nController extends Controller
             return null;
         }
 
-        $json = ArrayHelper::getValue(
-            Json::decode(TypeHelper::string(file_get_contents($cachePath))),
-            $jsonKey,
-        );
+        $decoded = Json::decode(TypeHelper::string(file_get_contents($cachePath)));
+        $json = is_array($decoded) ? ArrayHelper::getValue($decoded, $jsonKey) : null;
+        if (!is_array($json)) {
+            fprintf(STDERR, "No data for %s in %s\n", $jsonKey, $cachePath);
+            return null;
+        }
+
+        // Skip the entries without an English name
         $data = [];
         foreach ($json as $id => $value) {
-            $data[$id] = $value['name'];
+            $name = is_array($value) ? ($value['name'] ?? null) : null;
+            if (is_string($name)) {
+                $data[$id] = $name;
+            }
         }
         return $data;
     }
 
     /**
-     * @param array<int|string, mixed> $englishData
+     * @param array<int|string, string> $englishData
      */
     private function update(
         string $locale, // "ja-JP"
@@ -323,7 +324,6 @@ class Splatoon2InkI18nController extends Controller
         string $jsonKey, // "weapons"
         array $englishData, // [0 => "Sploosh-o-matic"]
     ): bool {
-        // {{{
         if (!$shortLocale = $this->localeMap[$locale] ?? null) {
             fprintf(STDERR, "Unknown locale %s\n", $locale);
             return false;
@@ -338,18 +338,21 @@ class Splatoon2InkI18nController extends Controller
         fprintf(STDERR, "Checking translations (%s, %s)\n", $fileName, $locale);
 
         $filePath = Yii::getAlias('@app/messages') . "/{$shortLocale}/{$fileName}.php";
-        $currentData = require $filePath;
-        $splatNetData = ArrayHelper::getValue(
-            Json::decode(TypeHelper::string(file_get_contents($cachePath))),
-            $jsonKey,
-        );
+        $currentData = I18nHelper::loadTranslateTable($filePath);
+        // A locale without the data changes nothing, as the names are looked up one by one
+        $decoded = Json::decode(TypeHelper::string(file_get_contents($cachePath)));
+        $splatNetData = is_array($decoded) ? ArrayHelper::getValue($decoded, $jsonKey) : null;
+        if (!is_array($splatNetData)) {
+            $splatNetData = [];
+        }
         $updated = false;
         foreach ($englishData as $splatNetId => $englishName) {
-            $splatNetName = $splatNetData[$splatNetId]['name'] ?? null;
+            $item = $splatNetData[$splatNetId] ?? null;
+            $splatNetName = is_array($item) ? ($item['name'] ?? null) : null;
             if (!$splatNetName) {
                 continue;
             }
-            $splatNetName = self::normalize($splatNetName);
+            $splatNetName = self::normalize(TypeHelper::string($splatNetName));
             $oldName = $currentData[$englishName] ?? null;
             if ($oldName !== $splatNetName) {
                 fprintf(STDERR, "    %s => %s\n", $oldName ?: $englishName, $splatNetName);
@@ -368,7 +371,6 @@ class Splatoon2InkI18nController extends Controller
         fwrite(STDERR, "  => UPDATED.\n");
 
         return true;
-        // }}}
     }
 
     private static function normalize(string $string): string

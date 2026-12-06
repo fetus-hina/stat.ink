@@ -18,18 +18,19 @@ use yii\db\ExpressionInterface;
  *
  * @property-read string $date
  * @property-write string|ExpressionInterface $date
- * @property integer $jobs
- * @property integer $users
+ * @property int $jobs
+ * @property int $users
  */
-class StatEntireSalmon3 extends ActiveRecord
+final class StatEntireSalmon3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_entire_salmon3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['date', 'jobs', 'users'], 'required'],
@@ -41,7 +42,7 @@ class StatEntireSalmon3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'date' => 'Date',

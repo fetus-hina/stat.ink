@@ -1,0 +1,27 @@
+# Project-specific PHPStan extensions, shared by phpstan.neon and the tests
+parameters:
+  stubFiles:
+    - stubs/Cache.stub
+    - stubs/CacheInterface.stub
+    - stubs/Connection.stub
+    - stubs/Query.stub
+    - stubs/Command.stub
+    - stubs/Migration.stub
+
+services:
+  -
+    class: app\components\phpstan\YiiParamsGetValueReturnTypeExtension
+    tags:
+      - phpstan.broker.dynamicStaticMethodReturnTypeExtension
+  -
+    class: app\components\phpstan\ArrayHelperGetColumnReturnTypeExtension
+    tags:
+      - phpstan.broker.dynamicStaticMethodReturnTypeExtension
+  -
+    class: app\components\phpstan\ArrayHelperIndexReturnTypeExtension
+    tags:
+      - phpstan.broker.dynamicStaticMethodReturnTypeExtension
+  -
+    class: app\components\phpstan\ArrayHelperMapReturnTypeExtension
+    tags:
+      - phpstan.broker.dynamicStaticMethodReturnTypeExtension

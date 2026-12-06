@@ -11,13 +11,13 @@ use app\models\Battle3;
 
 return [
   'label' => Yii::t('app-battle', 'Elapsed Time'),
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     if ($model->start_at === null || $model->end_at === null) {
       return null;
     }
 
-    $t1 = @strtotime($model->start_at);
-    $t2 = @strtotime($model->end_at);
+    $t1 = strtotime($model->start_at);
+    $t2 = strtotime($model->end_at);
     if ($t1 === false || $t2 === false) {
       return null;
     }

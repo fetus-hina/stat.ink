@@ -16,27 +16,28 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_salmon3_tide_event".
  *
- * @property integer|null $stage_id
- * @property integer|null $big_stage_id
- * @property integer $tide_id
- * @property integer|null $event_id
- * @property integer $jobs
- * @property integer $cleared
+ * @property int|null $stage_id
+ * @property int|null $big_stage_id
+ * @property int $tide_id
+ * @property int|null $event_id
+ * @property int $jobs
+ * @property int $cleared
  *
  * @property BigrunMap3|null $bigStage
  * @property SalmonEvent3|null $event
  * @property SalmonMap3|null $stage
  * @property SalmonWaterLevel2 $tide
  */
-class StatSalmon3TideEvent extends ActiveRecord
+final class StatSalmon3TideEvent extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_salmon3_tide_event';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['stage_id', 'big_stage_id', 'event_id'], 'default', 'value' => null],
@@ -51,7 +52,7 @@ class StatSalmon3TideEvent extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'stage_id' => 'Stage ID',

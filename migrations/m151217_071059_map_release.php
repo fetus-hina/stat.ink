@@ -5,15 +5,19 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151217_071059_map_release extends Migration
+final class m151217_071059_map_release extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{map}} ADD COLUMN [[release_at]] TIMESTAMP(0) WITH TIME ZONE NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{map}} DROP COLUMN [[release_at]]');

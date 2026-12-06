@@ -5,34 +5,36 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "language_charset".
  *
- * @property integer $language_id
- * @property integer $charset_id
- * @property boolean $is_win_acp
+ * @property int $language_id
+ * @property int $charset_id
+ * @property bool $is_win_acp
  *
  * @property Charset $charset
  * @property Language $language
  */
-class LanguageCharset extends ActiveRecord
+final class LanguageCharset extends ActiveRecord
 {
-    public static function find()
+    #[Override]
+    public static function find(): ActiveQuery
     {
         return parent::find()
             ->innerJoinWith('charset')
             ->orderBy('{{charset}}.[[order]] ASC');
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'language_charset';
     }
@@ -40,7 +42,8 @@ class LanguageCharset extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['language_id', 'charset_id', 'is_win_acp'], 'required'],
@@ -60,7 +63,8 @@ class LanguageCharset extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'language_id' => 'Language ID',
@@ -69,18 +73,12 @@ class LanguageCharset extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getCharset()
+    public function getCharset(): ActiveQuery
     {
         return $this->hasOne(Charset::class, ['id' => 'charset_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLanguage()
+    public function getLanguage(): ActiveQuery
     {
         return $this->hasOne(Language::class, ['id' => 'language_id']);
     }

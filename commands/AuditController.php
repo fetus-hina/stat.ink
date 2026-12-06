@@ -10,8 +10,10 @@ declare(strict_types=1);
 namespace app\commands;
 
 use DirectoryIterator;
+use Override;
 use RuntimeException;
 use Yii;
+use app\components\helpers\ShellCommand;
 use app\components\helpers\TypeHelper;
 use yii\console\Controller;
 use yii\console\ExitCode;
@@ -22,14 +24,11 @@ use function array_map;
 use function array_merge;
 use function array_values;
 use function basename;
-use function chdir;
 use function escapeshellarg;
-use function exec;
 use function fclose;
 use function feof;
 use function fgets;
 use function fopen;
-use function getcwd;
 use function implode;
 use function in_array;
 use function natsort;
@@ -39,9 +38,15 @@ use function vsprintf;
 
 final class AuditController extends Controller
 {
-    private const TARGET_DIRECTORY = '@app/data/audit';
+    private const string TARGET_DIRECTORY = '@app/data/audit';
 
+    #[Override]
     public $defaultAction = 'audit';
+
+    /**
+     * @var string[]|null
+     */
+    private ?array $installedPackages = null;
 
     public function actionAudit(): int
     {
@@ -103,7 +108,7 @@ final class AuditController extends Controller
                 }
             }
         } finally {
-            @fclose($fh);
+            fclose($fh);
         }
 
         return $ok;
@@ -114,18 +119,17 @@ final class AuditController extends Controller
      */
     private function getInstalledPackages(): array
     {
-        static $cache = false;
-        if ($cache === false) {
+        if ($this->installedPackages === null) {
             $list = array_merge(
                 $this->getComposerInstalledPackages(),
                 $this->getNpmInstalledPackages(),
             );
 
             natsort($list);
-            $cache = array_values($list);
+            $this->installedPackages = array_values($list);
         }
 
-        return $cache;
+        return $this->installedPackages;
     }
 
     /**
@@ -136,8 +140,8 @@ final class AuditController extends Controller
         $jsonText = $this->execCommand(['./composer.phar', 'show', '--locked', '--format', 'json']);
         $json = Json::decode($jsonText);
         return ArrayHelper::getColumn(
-            TypeHelper::array(ArrayHelper::getValue($json, 'locked')),
-            function (mixed $item): string {
+            TypeHelper::array(TypeHelper::array($json)['locked'] ?? null),
+            static function (mixed $item): string {
                 $item = TypeHelper::array($item);
                 return vsprintf('composer::%s@%s', [
                     TypeHelper::string($item['name']),
@@ -156,7 +160,7 @@ final class AuditController extends Controller
         $json = Json::decode($jsonText);
         $result = [];
 
-        $dependencies = TypeHelper::array(ArrayHelper::getValue($json, 'dependencies'));
+        $dependencies = TypeHelper::array(TypeHelper::array($json)['dependencies'] ?? null);
         foreach ($dependencies as $name => $info) {
             $result[] = vsprintf('npm::%s@%s', [
                 $name,
@@ -179,38 +183,16 @@ final class AuditController extends Controller
      */
     private function execCommand(array $command): string
     {
-        $pwd = TypeHelper::string(getcwd());
-        try {
-            chdir(TypeHelper::string(Yii::getAlias('@app')));
-
-            $output = [];
-            $status = ExitCode::OK;
-            TypeHelper::string(
-                exec(
-                    implode(
-                        ' ',
-                        array_map(
-                            escapeshellarg(...),
-                            $command,
-                        ),
-                    ),
-                    $output,
-                    $status,
-                ),
+        $result = ShellCommand::run(implode(' ', array_map(escapeshellarg(...), $command)));
+        if (!$result->isSuccessful()) {
+            throw new RuntimeException(
+                vsprintf('Command failed with status %d: %s', [
+                    $result->status,
+                    implode(' ', $command),
+                ]),
             );
-
-            if ($status !== ExitCode::OK) {
-                throw new RuntimeException(
-                    vsprintf('Command failed with status %d: %s', [
-                        $status,
-                        implode(' ', $command),
-                    ]),
-                );
-            }
-
-            return implode("\n", $output) . "\n";
-        } finally {
-            @chdir($pwd);
         }
+
+        return implode("\n", $result->lines) . "\n";
     }
 }

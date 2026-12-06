@@ -18,14 +18,14 @@ use yii\db\ActiveRecord;
  *
  * Distribution of the |in-team MR spread difference| and wins of the wider-spread team.
  *
- * @property integer $season_id
- * @property integer $lobby_id
- * @property integer $x_power_class
- * @property integer $rule_id
+ * @property int $season_id
+ * @property int $lobby_id
+ * @property int $x_power_class
+ * @property int $rule_id
  * @property-read numeric-string $spread_diff
  * @property-write float|string $spread_diff
- * @property integer $battles
- * @property integer|null $wider_wins
+ * @property int $battles
+ * @property int|null $wider_wins
  * @property string $created_at
  * @property string $updated_at
  *
@@ -33,16 +33,16 @@ use yii\db\ActiveRecord;
  * @property Rule3 $rule
  * @property Season3 $season
  */
-class StatMatchingRangeSpreadDiff3 extends ActiveRecord
+final class StatMatchingRangeSpreadDiff3 extends ActiveRecord
 {
     #[Override]
-    public static function tableName()
+    public static function tableName(): string
     {
         return 'stat_matching_range_spread_diff3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'spread_diff', 'battles', 'created_at', 'updated_at'], 'required'],
@@ -60,7 +60,7 @@ class StatMatchingRangeSpreadDiff3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'season_id' => 'Season ID',

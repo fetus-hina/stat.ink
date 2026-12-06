@@ -11,6 +11,7 @@ namespace app\commands\license;
 
 use Throwable;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\InvalidArgumentException;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
@@ -95,11 +96,12 @@ trait LicenseCheckTrait
                 escapeshellarg('json'),
             ]),
             'dependencies',
-            function (array $json): array {
+            static function (array $json): array {
                 $results = [];
                 foreach ($json as $key => $values) {
-                    $version = $values['version'] ?? 'NONE';
-                    $package = "{$key}@${version}";
+                    $values = TypeHelper::array($values);
+                    $version = TypeHelper::stringOrNull($values['version'] ?? null) ?? 'NONE';
+                    $package = "{$key}@{$version}";
                     $license = $values['license'] ?? null;
                     if (is_array($license) && count($license) === 1) {
                         $license = array_shift($license);
@@ -120,9 +122,9 @@ trait LicenseCheckTrait
                 escapeshellarg('license-checker-rseidelsohn'),
             ]),
             null,
-            fn (array $json): array => array_map(
-                function (array $values): string {
-                    $tmp = $values['licenses'] ?? null;
+            static fn (array $json): array => array_map(
+                static function (mixed $values): string {
+                    $tmp = TypeHelper::array($values)['licenses'] ?? null;
                     return is_string($tmp) ? $tmp : Json::encode($tmp);
                 },
                 $json,
@@ -157,14 +159,23 @@ trait LicenseCheckTrait
                 $json = call_user_func($normalizer, $json);
             }
 
-            return $this->doCheck($manager, $json);
+            if (!is_array($json)) {
+                fwrite(STDERR, "Failed to get the packages: is not an array\n");
+                return 1;
+            }
+
+            // A license that is not a string is checked as an empty (unknown) license
+            return $this->doCheck($manager, array_map(
+                static fn (mixed $license): string => TypeHelper::stringOrNull($license) ?? '',
+                $json,
+            ));
         } catch (Throwable $e) {
             return 1;
         }
     }
 
     /**
-     * @param array<string, string> $json
+     * @param array<array-key, string> $json
      */
     private function doCheck(string $manager, array $json): int
     {
@@ -221,7 +232,7 @@ trait LicenseCheckTrait
                 $list = Json::decode($license);
                 if (is_array($list)) {
                     foreach ($list as $tmp) {
-                        if ($this->isSafeLicense($tmp)) {
+                        if (is_string($tmp) && $this->isSafeLicense($tmp)) {
                             return true;
                         }
                     }

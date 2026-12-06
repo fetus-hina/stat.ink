@@ -12,7 +12,6 @@ use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\BigrunMap3;
-use app\models\SalmonEvent3;
 use app\models\SalmonKing3;
 use app\models\SalmonMap3;
 use app\models\SalmonWaterLevel2;

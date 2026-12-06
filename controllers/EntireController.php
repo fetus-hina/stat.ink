@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
+use Override;
 use app\actions\entire\AgentAction;
 use app\actions\entire\CombinedAgentAction;
 use app\actions\entire\Festpower2Action;
@@ -49,12 +50,14 @@ use yii\filters\VerbFilter;
 
 final class EntireController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
     /**
      * @inheritdoc
      */
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -69,7 +72,8 @@ final class EntireController extends Controller
     /**
      * @inheritdoc
      */
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'ability3' => Ability3Action::class,

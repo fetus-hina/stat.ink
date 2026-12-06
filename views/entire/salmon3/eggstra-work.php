@@ -8,18 +8,14 @@
 declare(strict_types=1);
 
 use MathPHP\Probability\Distribution\Continuous\Normal as NormalDistribution;
-use app\assets\NotoSansMathAsset;
 use app\components\helpers\OgpHelper;
-use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
-use app\models\StatEggstraWorkDistribUserAbstract3;
 use app\models\SalmonSchedule3;
-use yii\helpers\ArrayHelper;
+use app\models\StatEggstraWorkDistribUserAbstract3;
 use yii\helpers\Html;
 use yii\helpers\Url;
-use yii\web\AssetManager;
 use yii\web\View;
 
 /**
@@ -43,8 +39,6 @@ $this->title = implode(' | ', [
 OgpHelper::default($this, title: $this->title);
 
 $fmt = Yii::$app->formatter;
-
-$am = TypeHelper::instanceOf(Yii::$app->assetManager, AssetManager::class);
 
 ?>
 <div class="container">
@@ -84,7 +78,7 @@ $am = TypeHelper::instanceOf(Yii::$app->assetManager, AssetManager::class);
     <?= Html::tag(
       'select',
       implode('', array_map(
-        fn (SalmonSchedule3 $model): string => Html::tag(
+        static fn (SalmonSchedule3 $model): string => Html::tag(
           'option',
           Html::encode(
             vsprintf('%s (%s)', [

@@ -40,7 +40,8 @@ final class DepsAuditReportTest extends Unit
                 'link' => 'https://github.com/advisories/GHSA-c2w2-prh8-qm98',
                 'affected' => '<2.12.3',
                 'fix' => null,
-            ]],
+            ],
+            ],
             DepsAuditReport::parseComposerAudit($data),
         );
     }

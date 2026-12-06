@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\query;
 
+use app\components\helpers\TypeHelper;
 use app\models\Battle2FilterForm;
 use app\models\StatWeapon2Result;
 use app\models\Weapon2StageFilterForm;
@@ -35,14 +38,14 @@ final class StatWeapon2ResultQuery extends ActiveQuery
         if ($filter->hasErrors()) {
             return $this;
         }
-        if ($filter->rank != '') {
+        if (!TypeHelper::isBlank($filter->rank)) {
             $this
                 ->innerJoinWith('rank.group', false)
                 ->andWhere([
                     'rank_group2.key' => $filter->rank,
                 ]);
         }
-        if ($filter->version != '') {
+        if (!TypeHelper::isBlank($filter->version)) {
             $this
                 ->innerJoinWith('version', false)
                 ->andWhere([
@@ -57,11 +60,11 @@ final class StatWeapon2ResultQuery extends ActiveQuery
         if ($filter->hasErrors()) {
             return $this;
         }
-        if ($filter->map != '') {
+        if (!TypeHelper::isBlank($filter->map)) {
             $this->innerJoinWith('map', false)
                 ->andWhere(['map2.key' => $filter->map]);
         }
-        if ($filter->rank != '') {
+        if (!TypeHelper::isBlank($filter->rank)) {
             if (substr($filter->rank, 0, 1) === '~') {
                 $this
                     ->innerJoinWith('rank.group', false)
@@ -72,7 +75,7 @@ final class StatWeapon2ResultQuery extends ActiveQuery
                     ->andWhere(['rank2.key' => $filter->rank]);
             }
         }
-        if ($filter->weapon != '') {
+        if (!TypeHelper::isBlank($filter->weapon)) {
             if (substr($filter->weapon, 0, 1) === '@') {
                 $this->innerJoinWith('weapon.type', false)
                     ->andWhere(['weapon_type2.key' => substr($filter->weapon, 1)]);
@@ -81,7 +84,7 @@ final class StatWeapon2ResultQuery extends ActiveQuery
                     ->andWhere(['weapon2.key' => $filter->weapon]);
             }
         }
-        if ($filter->term != '') {
+        if (!TypeHelper::isBlank($filter->term)) {
             if (substr($filter->term, 0, 1) === 'v') {
                 $this
                     ->innerJoinWith('version', false)

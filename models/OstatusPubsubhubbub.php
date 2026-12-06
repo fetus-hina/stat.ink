@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use app\components\behaviors\TimestampBehavior;
 use app\models\query\OstatusPubsubhubbubQuery;
 use yii\db\ActiveQuery;
@@ -15,8 +18,8 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "ostatus_pubsubhubbub".
  *
- * @property integer $id
- * @property integer $topic
+ * @property int $id
+ * @property int $topic
  * @property string $callback
  * @property string|null $lease_until
  * @property string|null $secret
@@ -25,8 +28,9 @@ use yii\db\ActiveRecord;
  *
  * @property User $topicUser
  */
-class OstatusPubsubhubbub extends ActiveRecord
+final class OstatusPubsubhubbub extends ActiveRecord
 {
+    #[Override]
     public static function find(): OstatusPubsubhubbubQuery
     {
         $query = new OstatusPubsubhubbubQuery(static::class);
@@ -34,15 +38,14 @@ class OstatusPubsubhubbub extends ActiveRecord
         return $query;
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'ostatus_pubsubhubbub';
     }
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             TimestampBehavior::class,
@@ -52,7 +55,8 @@ class OstatusPubsubhubbub extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['topic', 'callback'], 'required'],
@@ -70,7 +74,8 @@ class OstatusPubsubhubbub extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -83,15 +88,12 @@ class OstatusPubsubhubbub extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTopicUser()
+    public function getTopicUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'topic']);
     }
 
-    public function notify(Battle $battle): ?string
+    public function notify(Battle $battle): null
     {
         return null;
     }

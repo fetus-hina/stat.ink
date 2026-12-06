@@ -17,7 +17,7 @@ use app\models\UserStat3XMatch;
 return [
     'label' => Yii::t('app', 'X Power'),
     'format' => 'raw',
-    'value' => fn (UserStat3XMatch $model): string => UserMiniInfoPowerValue::widget([
+    'value' => static fn (UserStat3XMatch $model): string => UserMiniInfoPowerValue::widget([
         'value' => TypeHelper::floatOrNull($model->peak_x_power),
     ]),
 ];

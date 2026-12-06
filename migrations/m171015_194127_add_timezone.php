@@ -5,30 +5,20 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
-use app\components\db\Migration;
-use yii\db\Query;
+declare(strict_types=1);
 
-class m171015_194127_add_timezone extends Migration
+use app\components\db\Migration;
+
+final class m171015_194127_add_timezone extends Migration
 {
+    #[Override]
     public function safeUp()
     {
-        $regionNA = (new Query())
-            ->select(['id'])
-            ->from('region')
-            ->where(['key' => 'na'])
-            ->scalar();
+        $regionNA = $this->key2id('region', 'na');
 
-        $groupOceania = (new Query())
-            ->select(['id'])
-            ->from('timezone_group')
-            ->where(['name' => 'Australia/Oceania'])
-            ->scalar();
+        $groupOceania = $this->key2id('timezone_group', 'Australia/Oceania', 'name');
 
-        $countryUS = (new Query())
-            ->select(['id'])
-            ->from('country')
-            ->where(['key' => 'us'])
-            ->scalar();
+        $countryUS = $this->key2id('country', 'us');
 
         $this->insert('timezone', [
             'identifier' => 'Pacific/Guam',
@@ -37,24 +27,17 @@ class m171015_194127_add_timezone extends Migration
             'region_id' => $regionNA,
             'group_id' => $groupOceania,
         ]);
-        $tz = (new Query())
-            ->select(['id'])
-            ->from('timezone')
-            ->where(['identifier' => 'Pacific/Guam'])
-            ->scalar();
+        $tz = $this->key2id('timezone', 'Pacific/Guam', 'identifier');
         $this->insert('timezone_country', [
             'timezone_id' => $tz,
             'country_id' => $countryUS,
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
-        $tz = (new Query())
-            ->select(['id'])
-            ->from('timezone')
-            ->where(['identifier' => 'Pacific/Guam'])
-            ->scalar();
+        $tz = $this->key2id('timezone', 'Pacific/Guam', 'identifier');
 
         $this->delete('timezone_country', ['timezone_id' => $tz]);
         $this->delete('timezone', ['id' => $tz]);

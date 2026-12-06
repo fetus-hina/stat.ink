@@ -12,8 +12,6 @@ namespace app\models\battle3FilterForm\dropdownList;
 use Yii;
 use app\components\helpers\Season3Helper;
 use app\models\Battle3FilterForm;
-use app\models\Season3;
-use yii\helpers\ArrayHelper;
 
 use function array_merge;
 use function sprintf;
@@ -64,12 +62,13 @@ trait TermDropdownListTrait
      */
     private function getTermSeasonDropdown(): array
     {
+        $seasons = [];
+        foreach (Season3Helper::getSeasons() as $m) {
+            $seasons[sprintf('%s%s', Battle3FilterForm::PREFIX_TERM_SEASON, $m->key)] = Yii::t('app-season3', $m->name);
+        }
+
         return [
-            Yii::t('app', 'Season') => ArrayHelper::map(
-                Season3Helper::getSeasons(),
-                fn (Season3 $m): string => sprintf('%s%s', Battle3FilterForm::PREFIX_TERM_SEASON, $m->key),
-                fn (Season3 $m): string => Yii::t('app-season3', $m->name),
-            ),
+            Yii::t('app', 'Season') => $seasons,
         ];
     }
 

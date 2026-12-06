@@ -56,11 +56,11 @@ use const STDERR;
 
 final class DepsController extends Controller
 {
-    private const LLM_TIMEOUT = 180;
-    private const LLM_RETRY = 2;
-    private const HTTP_TIMEOUT = 30;
-    private const NOTES_PER_PACKAGE_LIMIT = 1500;
-    private const FALLBACK_BODY = 'This is an automated pull-request';
+    private const int LLM_TIMEOUT = 180;
+    private const int LLM_RETRY = 2;
+    private const int HTTP_TIMEOUT = 30;
+    private const int NOTES_PER_PACKAGE_LIMIT = 1500;
+    private const string FALLBACK_BODY = 'This is an automated pull-request';
 
     public function actionSummarizeChanges(): int
     {
@@ -153,7 +153,7 @@ final class DepsController extends Controller
                 ? DepsLockfileDiff::findNpmDowngrades($oldData, $newData)
                 : array_filter(
                     DepsLockfileDiff::diffComposerPackages($oldData, $newData),
-                    fn (array $c): bool => DepsLockfileDiff::isDowngrade($c['oldVersion'], $c['newVersion']),
+                    static fn (array $c): bool => DepsLockfileDiff::isDowngrade($c['oldVersion'], $c['newVersion']),
                 );
             foreach ($downgrades as $change) {
                 $lines[] = vsprintf('- `%s` (%s): %s -> %s', [
@@ -191,7 +191,7 @@ final class DepsController extends Controller
     /**
      * Load the HEAD and working-tree versions of a lock file.
      *
-     * @return array{array<string, mixed>, array<string, mixed>}|string the parsed pair, or an error message
+     * @return array{array<mixed>, array<mixed>}|string the parsed pair, or an error message
      */
     private function loadLockfilePair(string $path): array|string
     {
@@ -296,8 +296,8 @@ final class DepsController extends Controller
 
         $rules = [];
         foreach ($config as $i => $entry) {
-            $id = $entry['id'] ?? null;
-            $package = $entry['package'] ?? null;
+            $id = is_array($entry) ? ($entry['id'] ?? null) : null;
+            $package = is_array($entry) ? ($entry['package'] ?? null) : null;
             if (
                 !is_string($id) ||
                 trim($id) === '' ||
@@ -317,7 +317,7 @@ final class DepsController extends Controller
     }
 
     /**
-     * @return array<string, mixed>|null
+     * @return array<mixed>|null
      */
     private function runComposerAudit(string $dir): ?array
     {
@@ -335,7 +335,7 @@ final class DepsController extends Controller
     }
 
     /**
-     * @return array<string, mixed>|null
+     * @return array<mixed>|null
      */
     private function runNpmAudit(string $dir): ?array
     {
@@ -350,7 +350,7 @@ final class DepsController extends Controller
      * by whether stdout is a JSON object.
      *
      * @param list<string> $command
-     * @return array<string, mixed>|null
+     * @return array<mixed>|null
      */
     private function runAuditCommand(array $command, string $cwd): ?array
     {
@@ -833,7 +833,7 @@ PROMPT;
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param array<mixed> $data
      */
     private function extractMessageContent(array $data): ?string
     {

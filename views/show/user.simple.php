@@ -5,6 +5,10 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
+use app\components\helpers\battleSummarizer\BattleSummary;
 use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\Icon;
@@ -12,7 +16,6 @@ use app\components\widgets\SnsWidget;
 use app\models\BattleFilterForm;
 use app\models\Language;
 use app\models\User;
-use yii\bootstrap\ActiveForm;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -24,7 +27,7 @@ use yii\widgets\ListView;
  * @var BattleFilterForm $filter
  * @var User $user
  * @var View $this
- * @var stdClass $summary
+ * @var BattleSummary $summary
  * @var string $permLink
  */
 
@@ -42,7 +45,7 @@ $this->registerMetaTag(['name' => 'twitter:url', 'content' => $permLink]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 $this->registerMetaTag(['name' => 'twitter:image', 'content' => $user->iconUrl]);
 
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => '@' . $user->twitter]);
 }
 
@@ -57,7 +60,7 @@ foreach (Language::find()->standard()->all() as $lang) {
         'type' => 'rss',
         'lang' => $lang->lang,
       ],
-      true
+      true,
     ),
     'hreflang' => $lang->lang,
   ]);
@@ -71,9 +74,9 @@ foreach (Language::find()->standard()->all() as $lang) {
         'type' => 'atom',
         'lang' => $lang->lang,
       ],
-      true
+      true,
     ),
-    'hreflang'  => $lang->lang,
+    'hreflang' => $lang->lang,
   ]);
 }
 
@@ -86,10 +89,11 @@ $f = Yii::$app->formatter;
   <h1><?= Html::encode($title) ?></h1>
   
 <?php
-if ($battle &&
-    $battle->agent &&
-    $battle->agent->isIkaLog &&
-    $battle->agent->getIsOldIkalogAsAtTheTime($battle->at)
+if (
+  $battle &&
+  $battle->agent &&
+  $battle->agent->isIkaLog &&
+  $battle->agent->getIsOldIkalogAsAtTheTime($battle->at)
 ) {
 ?>
 <?php $this->registerCss('.old-ikalog{font-weight:bold;color:#f00}') ?>
@@ -97,8 +101,8 @@ if ($battle &&
     <?= Html::encode(
       Yii::t(
         'app-show',
-        'These battles were recorded with an outdated version of IkaLog. Please upgrade to the latest version.'
-      )
+        'These battles were recorded with an outdated version of IkaLog. Please upgrade to the latest version.',
+      ),
     ) . "\n" ?>
   </p>
 <?php } ?>
@@ -110,7 +114,7 @@ if ($battle &&
         'type' => 'rss',
         'lang' => preg_replace('/@.+$/', '', Yii::$app->language),
       ],
-      true
+      true,
     ),
     'tweetText' => sprintf(
       '%s [ %s ]',
@@ -138,8 +142,8 @@ if ($battle &&
               )
             )
             : '-',
-        ]
-      )
+        ],
+      ),
     ),
   ]) . "\n" ?>
 
@@ -151,16 +155,16 @@ if ($battle &&
           'itemOptions' => [ 'tag' => false ],
           'layout' => '{pager}',
           'pager' => [
-            'maxButtonCount' => 5
-          ]
+            'maxButtonCount' => 5,
+          ],
         ]) . "\n" ?>
       </div>
       <?= $this->render(
         '//includes/battles-summary',
         [
           'headingText' => Yii::t('app', 'Summary: Based on the current filter'),
-          'summary' => $summary
-        ]
+          'summary' => $summary,
+        ],
       ) . "\n" ?>
       <div>
         <?= Html::a(
@@ -177,7 +181,7 @@ if ($battle &&
             Html::encode(Yii::t('app', 'Detailed List')),
           ]),
           array_merge($filter->toQueryParams(), ['show/user', 'v' => 'standard']),
-          ['class' => 'btn btn-default', 'rel' => 'nofollow']
+          ['class' => 'btn btn-default', 'rel' => 'nofollow'],
         ) . "\n" ?>
       </div>
       <div id="battles">
@@ -186,7 +190,7 @@ if ($battle &&
             'dataProvider' => $battleDataProvider,
             'itemView' => '_battle.simple.tablerow.php',
             'itemOptions' => [ 'tag' => false ],
-            'layout' => '{items}'
+            'layout' => '{items}',
           ]) . "\n" ?>
         </ul>
       </div>
@@ -197,14 +201,14 @@ if ($battle &&
           'itemOptions' => [ 'tag' => false ],
           'layout' => '{pager}',
           'pager' => [
-            'maxButtonCount' => 5
-          ]
+            'maxButtonCount' => 5,
+          ],
         ]) . "\n" ?>
       </div>
     </div>
     <div class="col-xs-12 col-sm-4 col-lg-3">
       <?= BattleFilterWidget::widget(['route' => 'show/user', 'screen_name' => $user->screen_name, 'filter' => $filter]) . "\n" ?>
-      <?= $this->render("//includes/user-miniinfo", ["user" => $user]) . "\n" ?>
+      <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
       <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>

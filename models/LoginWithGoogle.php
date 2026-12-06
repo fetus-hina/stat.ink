@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveQuery;
@@ -18,7 +21,7 @@ use function headers_sent;
 /**
  * This is the model class for table "login_with_google".
  *
- * @property integer $user_id
+ * @property int $user_id
  * @property string $google_id
  * @property string|null $email
  * @property string $name
@@ -29,10 +32,8 @@ use function headers_sent;
  */
 final class LoginWithGoogle extends ActiveRecord implements OAuth2LoginLinkInterface
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'login_with_google';
     }
@@ -40,7 +41,8 @@ final class LoginWithGoogle extends ActiveRecord implements OAuth2LoginLinkInter
     /**
      * @inheritdoc
      */
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             [
@@ -53,7 +55,8 @@ final class LoginWithGoogle extends ActiveRecord implements OAuth2LoginLinkInter
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['user_id', 'google_id', 'email', 'name'], 'trim'],
@@ -74,7 +77,8 @@ final class LoginWithGoogle extends ActiveRecord implements OAuth2LoginLinkInter
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',
@@ -84,20 +88,18 @@ final class LoginWithGoogle extends ActiveRecord implements OAuth2LoginLinkInter
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
-    public function login()
+    #[Override]
+    public function login(): bool
     {
         $user = $this->user;
 
         $appUser = Yii::$app->user;
-        $appUser->on(\yii\web\User::EVENT_AFTER_LOGIN, function ($event) use ($user): void {
+        $appUser->on(\yii\web\User::EVENT_AFTER_LOGIN, static function ($event) use ($user): void {
             UserLoginHistory::login($user, LoginMethod::METHOD_GOOGLE);
             User::onLogin($user, LoginMethod::METHOD_GOOGLE);
         });

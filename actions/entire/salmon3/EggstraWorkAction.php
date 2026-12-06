@@ -11,6 +11,7 @@ namespace app\actions\entire\salmon3;
 
 use MathPHP\Probability\Distribution\Continuous\Normal as NormalDistribution;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\EggstraWorkOfficialResult3;
 use app\models\SalmonSchedule3;
@@ -180,7 +181,7 @@ final class EggstraWorkAction extends Action
         $version = 1; // cache version
         $stats = Yii::$app->cache->getOrSet(
             [__METHOD__, $abstract->attributes, [$lower, $upper], $version],
-            fn (): array => TypeHelper::array(
+            static fn (): array => TypeHelper::array(
                 new Query()
                     ->select([
                         'average' => 'AVG([[golden_eggs]])',
@@ -203,7 +204,11 @@ final class EggstraWorkAction extends Action
         assert(abs($z5 - $z20) > 0.000001);
         assert(abs($z5) > 0.000001);
 
-        $nd = new NormalDistribution((float)$stats['average'], (float)$stats['stddev']);
+        // AVG() and STDDEV_SAMP() are null without enough rows, which count as 0 as they did
+        $nd = new NormalDistribution(
+            (float)TypeHelper::numericOrNull($stats['average']),
+            (float)TypeHelper::numericOrNull($stats['stddev']),
+        );
 
         // 第一回はこの数字で正しくなるらしい
         // var_dump(
@@ -229,12 +234,12 @@ final class EggstraWorkAction extends Action
      */
     private static function getSchedules(Connection $db): array
     {
-        $date = gmdate('Y-m-d', $_SERVER['REQUEST_TIME']);
+        $date = gmdate('Y-m-d', DateTimeHelper::requestTime());
         $version = 2;
 
         return Yii::$app->cache->getOrSet(
             [__METHOD__, $date, $version],
-            fn (): array => ArrayHelper::map(
+            static fn (): array => ArrayHelper::index(
                 SalmonSchedule3::find()
                     ->with(['map'])
                     ->andWhere(['is_eggstra_work' => true])
@@ -242,7 +247,6 @@ final class EggstraWorkAction extends Action
                     ->orderBy(['start_at' => SORT_DESC])
                     ->all($db),
                 'id',
-                fn (SalmonSchedule3 $v): SalmonSchedule3 => $v,
             ),
             YII_ENV_PROD ? 86400 : 10,
         );

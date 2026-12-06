@@ -14,6 +14,7 @@ final class m230615_012948_salmon3_played_with extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->execute(
@@ -39,6 +40,7 @@ final class m230615_012948_salmon3_played_with extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropIndex('salmon_player3_played_with', '{{%salmon_player3}}');

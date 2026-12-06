@@ -5,15 +5,19 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151116_080511_kinmedai_area extends Migration
+final class m151116_080511_kinmedai_area extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('map', ['area' => 2443], ['key' => 'kinmedai']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('map', ['area' => null], ['key' => 'kinmedai']);

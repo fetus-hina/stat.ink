@@ -9,10 +9,11 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use app\components\helpers\TypeHelper;
 
 use function array_map;
 use function array_merge;
@@ -30,18 +31,18 @@ use const SORT_DESC;
 /**
  * This is the model class for table "salmon_player2".
  *
- * @property integer $id
- * @property integer $work_id
- * @property boolean $is_me
+ * @property int $id
+ * @property int $work_id
+ * @property bool $is_me
  * @property string|null $splatnet_id
  * @property string|null $name
- * @property integer|null $special_id
- * @property integer|null $rescue
- * @property integer|null $death
- * @property integer|null $golden_egg_delivered
- * @property integer|null $power_egg_collected
- * @property integer|null $species_id
- * @property integer|null $gender_id
+ * @property int|null $special_id
+ * @property int|null $rescue
+ * @property int|null $death
+ * @property int|null $golden_egg_delivered
+ * @property int|null $power_egg_collected
+ * @property int|null $species_id
+ * @property int|null $gender_id
  *
  * @property SalmonBoss2[] $bosses
  * @property Gender|null $gender
@@ -62,19 +63,21 @@ use const SORT_DESC;
  * @property-read string $jdenticonHash
  * @property-read User|null $user
  */
-class SalmonPlayer2 extends ActiveRecord
+final class SalmonPlayer2 extends ActiveRecord
 {
     use openapi\Util;
 
     public bool $top_500 = false; // compat with BattlePlayer2 and used by PlayerName2Widget
     private User|false|null $user = false;
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_player2';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['work_id', 'is_me'], 'required'],
@@ -106,7 +109,8 @@ class SalmonPlayer2 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -280,28 +284,29 @@ class SalmonPlayer2 extends ActiveRecord
                 : null,
             'special_uses' => $this->specialUses
                 ? array_map(
-                    fn ($model) => (int)$model->count,
+                    static fn ($model): int => (int)$model->count,
                     $this->specialUses,
                 )
                 : null,
             'weapons' => $this->weapons
                 ? array_map(
-                    fn ($model) => $model->weapon->toJsonArray(),
+                    static fn ($model): array => $model->weapon->toJsonArray(),
                     $this->weapons,
                 )
                 : null,
             'boss_kills' => $this->bossKills
                 ? array_map(
-                    fn ($model) => $model->toJsonArray(),
+                    static fn ($model): array => $model->toJsonArray(),
                     $this->bossKills,
                 )
                 : null,
         ];
     }
 
-    public function delete()
+    #[Override]
+    public function delete(): int|false
     {
-        return Yii::$app->db->transactionEx(function (): bool {
+        return Yii::$app->db->transactionEx(function (): int|false {
             $profile = "Delete salmon_player2 (id={$this->id})";
             Yii::beginProfile($profile, __METHOD__);
 
@@ -323,10 +328,10 @@ class SalmonPlayer2 extends ActiveRecord
                 }
             }
 
-            $result = !!parent::delete();
+            $result = parent::delete();
             Yii::endProfile($profile, __METHOD__);
             return $result;
-        });
+        }, static fn (int|false $result): bool => !$result);
     }
 
     /**

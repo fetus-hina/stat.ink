@@ -6,6 +6,7 @@ namespace tests\helpers;
 
 use Codeception\Test\Unit;
 use app\components\helpers\Battle3SeriesWin;
+use app\enums\SeriesWinLobby3;
 use yii\db\Query;
 
 final class Battle3SeriesWinTest extends Unit
@@ -20,7 +21,7 @@ final class Battle3SeriesWinTest extends Unit
 
     public function testSingleLobbyCondition(): void
     {
-        $sql = self::buildSql(Battle3SeriesWin::condition([Battle3SeriesWin::LOBBY_XMATCH]));
+        $sql = self::buildSql(Battle3SeriesWin::condition([SeriesWinLobby3::Xmatch]));
 
         $this->assertStringContainsString("'xmatch'", $sql);
         $this->assertStringNotContainsString("'bankara_challenge'", $sql);
@@ -29,7 +30,7 @@ final class Battle3SeriesWinTest extends Unit
     /**
      * @dataProvider provideLobbies
      */
-    public function testMinVersionRequired(string $lobby): void
+    public function testMinVersionRequired(SeriesWinLobby3 $lobby): void
     {
         $sql = self::buildSql(Battle3SeriesWin::condition([$lobby]));
 
@@ -37,13 +38,13 @@ final class Battle3SeriesWinTest extends Unit
     }
 
     /**
-     * @return array<string, array{string}>
+     * @return array<string, array{SeriesWinLobby3}>
      */
     public function provideLobbies(): array
     {
         return [
-            'Anarchy Battle (Series)' => [Battle3SeriesWin::LOBBY_BANKARA_CHALLENGE],
-            'X Battle' => [Battle3SeriesWin::LOBBY_XMATCH],
+            'Anarchy Battle (Series)' => [SeriesWinLobby3::BankaraChallenge],
+            'X Battle' => [SeriesWinLobby3::Xmatch],
         ];
     }
 

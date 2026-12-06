@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\user;
 
 use GuzzleHttp\Client as GuzzleClient;
@@ -25,11 +27,12 @@ use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
 use function is_array;
+use function is_string;
 
 final class LoginWithTwitterAction extends Action
 {
-    private const SESSION_KEY_TEMP_CREDS = 'oauth1tempcreds.twitter';
-    private const TWITTER_V2_USERS_ME = 'https://api.twitter.com/2/users/me';
+    private const string SESSION_KEY_TEMP_CREDS = 'oauth1tempcreds.twitter';
+    private const string TWITTER_V2_USERS_ME = 'https://api.twitter.com/2/users/me';
 
     #[Override]
     public function init(): void
@@ -59,13 +62,13 @@ final class LoginWithTwitterAction extends Action
 
                 $tokenCredentials = $twitter->getTokenCredentials(
                     $tempCreds,
-                    (string)$request->get('oauth_token'),
-                    (string)$request->get('oauth_verifier'),
+                    TypeHelper::stringOrNull($request->get('oauth_token')) ?? '',
+                    TypeHelper::stringOrNull($request->get('oauth_verifier')) ?? '',
                 );
 
                 $user = $this->fetchTwitterV2User($twitter, $tokenCredentials);
-                if (isset($user['data']['id'])) {
-                    $info = LoginWithTwitter::findOne(['twitter_id' => $user['data']['id']]);
+                if ($user !== null) {
+                    $info = LoginWithTwitter::findOne(['twitter_id' => $user['id']]);
                     if ($info && $info->login()) {
                         if (!$identity = Yii::$app->user->identity) {
                             throw new ServerErrorHttpException();
@@ -109,24 +112,44 @@ final class LoginWithTwitterAction extends Action
 
     private function restoreTemporaryCredentials(mixed $stored): ?TemporaryCredentials
     {
-        if (!is_array($stored) || !isset($stored['identifier'], $stored['secret'])) {
+        $identifier = is_array($stored) ? ($stored['identifier'] ?? null) : null;
+        $secret = is_array($stored) ? ($stored['secret'] ?? null) : null;
+        if (!is_string($identifier) || !is_string($secret)) {
             return null;
         }
         $tempCreds = new TemporaryCredentials();
-        $tempCreds->setIdentifier((string)$stored['identifier']);
-        $tempCreds->setSecret((string)$stored['secret']);
+        $tempCreds->setIdentifier($identifier);
+        $tempCreds->setSecret($secret);
         return $tempCreds;
     }
 
     /**
-     * @return array<string, mixed>
+     * Returns null when the response has no user ID
+     *
+     * @return array{id: int, username: string|null, name: string|null}|null
      */
-    private function fetchTwitterV2User(TwitterServer $twitter, TokenCredentials $tokenCredentials): array
+    private function fetchTwitterV2User(TwitterServer $twitter, TokenCredentials $tokenCredentials): ?array
     {
         $url = self::TWITTER_V2_USERS_ME;
         $headers = $twitter->getHeaders($tokenCredentials, 'GET', $url);
         $client = new GuzzleClient();
         $response = $client->get($url, ['headers' => $headers]);
-        return (array)Json::decode((string)$response->getBody());
+        $json = Json::decode((string)$response->getBody());
+        $data = is_array($json) ? ($json['data'] ?? null) : null;
+        if (!is_array($data)) {
+            return null;
+        }
+
+        // The ID comes as a string; the column is an integer
+        $id = TypeHelper::intOrNull($data['id'] ?? null);
+        if ($id === null) {
+            return null;
+        }
+
+        return [
+            'id' => $id,
+            'username' => TypeHelper::stringOrNull($data['username'] ?? null),
+            'name' => TypeHelper::stringOrNull($data['name'] ?? null),
+        ];
     }
 }

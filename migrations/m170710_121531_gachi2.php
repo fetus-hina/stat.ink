@@ -5,11 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
-class m170710_121531_gachi2 extends Migration
+final class m170710_121531_gachi2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('lobby2', ['key', 'name'], [
@@ -29,13 +33,9 @@ class m170710_121531_gachi2 extends Migration
             ['hoko', 'Rainmaker', 'RM'],
         ]);
 
-        $modeId = (new Query())
-            ->select('id')
-            ->from('mode2')
-            ->where(['key' => 'gachi'])
-            ->scalar();
+        $modeId = $this->key2id('mode2', 'gachi');
         $this->batchInsert('mode_rule2', ['mode_id', 'rule_id'], array_map(
-            fn (int $ruleId): array => [(int)$modeId, $ruleId],
+            static fn (mixed $ruleId): array => [$modeId, TypeHelper::int($ruleId)],
             (new Query())
                 ->select('id')
                 ->from('rule2')
@@ -44,6 +44,7 @@ class m170710_121531_gachi2 extends Migration
         ));
     }
 
+    #[Override]
     public function safeDown()
     {
         $rules = (new Query())
@@ -54,5 +55,6 @@ class m170710_121531_gachi2 extends Migration
         $this->delete('mode_rule2', ['rule_id' => $rules]);
         $this->delete('rule2', ['id' => $rules]);
         $this->delete('mode2', ['key' => 'gachi']);
+        $this->delete('lobby2', ['key' => ['squad_2', 'squad_3', 'squad_4']]);
     }
 }

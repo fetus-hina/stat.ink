@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -21,8 +24,8 @@ use const SORT_ASC;
 /**
  * This is the model class for table "rule".
  *
- * @property integer $id
- * @property integer $mode_id
+ * @property int $id
+ * @property int $mode_id
  * @property string $key
  * @property string $name
  * @property string $short_name
@@ -39,10 +42,8 @@ final class Rule extends ActiveRecord
     use SafeFindOneTrait;
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'rule';
     }
@@ -50,7 +51,8 @@ final class Rule extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['mode_id', 'key', 'name', 'short_name'], 'required'],
@@ -65,7 +67,8 @@ final class Rule extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -75,50 +78,32 @@ final class Rule extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['rule_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMode()
+    public function getMode(): ActiveQuery
     {
         return $this->hasOne(GameMode::class, ['id' => 'mode_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSplapiRules()
+    public function getSplapiRules(): ActiveQuery
     {
         return $this->hasMany(SplapiRule::class, ['rule_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getStatWeapons()
+    public function getStatWeapons(): ActiveQuery
     {
         return $this->hasMany(StatWeapon::class, ['rule_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapons()
+    public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(Weapon::class, ['id' => 'weapon_id'])->viaTable('stat_weapon', ['rule_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getStatWeaponBattleCount()
+    public function getStatWeaponBattleCount(): ActiveQuery
     {
         return $this->hasOne(StatWeaponBattleCount::class, ['rule_id' => 'id']);
     }
@@ -184,7 +169,7 @@ final class Rule extends ActiveRecord
             ->orderBy(['id' => SORT_ASC])
             ->all();
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             $values,
         ));
     }

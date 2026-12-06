@@ -39,7 +39,7 @@ if ($theme || $role) {
           ])
           : null,
       ],
-      fn (?string $v): bool => $v !== null,
+      static fn (?string $v): bool => $v !== null,
     ),
   );
 } else {

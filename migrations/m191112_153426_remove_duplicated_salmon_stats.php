@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m191112_153426_remove_duplicated_salmon_stats extends Migration
+final class m191112_153426_remove_duplicated_salmon_stats extends Migration
 {
+    #[Override]
     public function up()
     {
         Yii::$app->db->transaction(function () {
@@ -21,7 +22,7 @@ class m191112_153426_remove_duplicated_salmon_stats extends Migration
                     'MIN([[id]])',
                     '{{salmon_stats2}}',
                     implode(', ', array_map(
-                        fn (string $column): string => "[[{$column}]]",
+                        static fn (string $column): string => "[[{$column}]]",
                         [
                             'user_id',
                             'work_count',
@@ -38,6 +39,7 @@ class m191112_153426_remove_duplicated_salmon_stats extends Migration
         $this->execute('VACUUM FULL {{salmon_stats2}}');
     }
 
+    #[Override]
     public function down()
     {
     }

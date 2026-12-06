@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\show\v3\stats;
 
 use LogicException;
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\models\Battle3;
@@ -36,17 +37,14 @@ final class MedalAction extends Action
 {
     public ?User $user = null;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
-    public function init()
+    #[Override]
+    public function init(): void
     {
         parent::init();
 
         $this->user = User::find()
             ->andWhere([
-                'screen_name' => (string)Yii::$app->request->get('screen_name'),
+                'screen_name' => TypeHelper::stringOrNull(Yii::$app->request->get('screen_name')) ?? '',
             ])
             ->limit(1)
             ->one();
@@ -89,10 +87,9 @@ final class MedalAction extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            fn () => ArrayHelper::map(
+            static fn (): array => ArrayHelper::index(
                 MedalCanonical3::find()->all($db),
                 'key',
-                fn (MedalCanonical3 $model): MedalCanonical3 => $model,
             ),
             86400,
         );
@@ -105,10 +102,9 @@ final class MedalAction extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            fn () => ArrayHelper::map(
+            static fn (): array => ArrayHelper::index(
                 Rule3::find()->orderBy(['rank' => SORT_ASC])->all($db),
                 'key',
-                fn (Rule3 $model): Rule3 => $model,
             ),
             86400,
         );
@@ -169,14 +165,15 @@ final class MedalAction extends Action
 
         return Yii::$app->cache->getOrSet(
             $cacheKey,
-            function () use ($db, $query): array {
+            static function () use ($db, $query): array {
                 $results = [];
                 foreach ($query->asArray()->all($db) as $row) {
-                    if (!isset($results[$row['medal_key']])) {
-                        $results[$row['medal_key']] = [];
+                    $medalKey = TypeHelper::string($row['medal_key']);
+                    if (!isset($results[$medalKey])) {
+                        $results[$medalKey] = [];
                     }
 
-                    $results[$row['medal_key']][$row['rule_key']] = (int)$row['count'];
+                    $results[$medalKey][TypeHelper::string($row['rule_key'])] = TypeHelper::int($row['count']);
                 }
 
                 return $results;

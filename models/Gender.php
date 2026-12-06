@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -22,21 +25,19 @@ use const SORT_ASC;
 /**
  * This is the model class for table "gender".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  *
  * @property Battle[] $battles
  * @property FestTitleGender[] $festTitleGenders
  * @property FestTitle[] $titles
  */
-class Gender extends ActiveRecord
+final class Gender extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'gender';
     }
@@ -44,7 +45,8 @@ class Gender extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['id', 'name'], 'required'],
@@ -57,7 +59,8 @@ class Gender extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -65,26 +68,17 @@ class Gender extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['gender_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getFestTitleGenders()
+    public function getFestTitleGenders(): ActiveQuery
     {
         return $this->hasMany(FestTitleGender::class, ['gender_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTitles()
+    public function getTitles(): ActiveQuery
     {
         return $this
             ->hasMany(FestTitle::class, ['id' => 'title_id'])
@@ -121,11 +115,11 @@ class Gender extends ActiveRecord
                         Yii::t('app-apidoc2', 'Gender'),
                         'app',
                         $values,
-                        fn (self $model): string => strtolower($model->name),
+                        static fn (self $model): string => strtolower($model->name),
                     ),
                     ArrayHelper::getColumn(
                         $values,
-                        fn (self $model): string => strtolower($model->name),
+                        static fn (self $model): string => strtolower($model->name),
                         false,
                     ),
                 ),
@@ -156,7 +150,7 @@ class Gender extends ActiveRecord
     public static function openApiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::find()
                 ->orderBy(['id' => SORT_ASC])
                 ->all(),

@@ -5,12 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m171015_172713_timezone_group_data extends Migration
+final class m171015_172713_timezone_group_data extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->addColumn(
@@ -22,6 +26,7 @@ class m171015_172713_timezone_group_data extends Migration
         $this->execute('ALTER TABLE {{timezone}} ALTER COLUMN [[group_id]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('timezone', 'group_id');
@@ -30,7 +35,6 @@ class m171015_172713_timezone_group_data extends Migration
     private function upData(): void
     {
         $list = [
-            // {{{
             'East Asia' => [
                 'Asia/Tokyo',
             ],
@@ -77,7 +81,6 @@ class m171015_172713_timezone_group_data extends Migration
             'Others' => [
                 'Etc/UTC',
             ],
-            // }}}
         ];
         $groups = $this->getGroups();
         foreach ($list as $groupName => $timeZones) {
@@ -92,6 +95,9 @@ class m171015_172713_timezone_group_data extends Migration
         }
     }
 
+    /**
+     * @return array<string, int>
+     */
     private function getGroups(): array
     {
         return ArrayHelper::map(
@@ -99,8 +105,8 @@ class m171015_172713_timezone_group_data extends Migration
                 ->select(['id', 'name'])
                 ->from('timezone_group')
                 ->all(),
-            'name',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['name']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 }

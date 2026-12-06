@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m170321_195247_user_switch_friend extends Migration
+final class m170321_195247_user_switch_friend extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{user}} ' . implode(', ', [
@@ -16,6 +19,7 @@ class m170321_195247_user_switch_friend extends Migration
         ]));
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{user}} ' . implode(', ', [

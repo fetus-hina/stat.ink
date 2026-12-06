@@ -28,7 +28,7 @@ $items = [null, ...array_values($rules)];
     implode(
       '',
       array_map(
-        function (?Rule3 $item) use ($rule, $ruleUrl): string {
+        static function (?Rule3 $item) use ($rule, $ruleUrl): string {
           $isActive = $item?->key === $rule?->key;
           return Html::tag(
             'li',

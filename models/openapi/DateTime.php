@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\openapi;
 
 use DateTimeImmutable;
@@ -18,7 +20,7 @@ use function is_int;
 
 use const FILTER_VALIDATE_INT;
 
-class DateTime extends Component
+final class DateTime extends Component
 {
     use Util;
 

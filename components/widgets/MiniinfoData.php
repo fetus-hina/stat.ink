@@ -18,11 +18,12 @@ use yii\base\Widget;
 use yii\bootstrap\BootstrapAsset;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
+use yii\i18n\Formatter as YiiFormatter;
 
 use function is_array;
 use function is_string;
 
-class MiniinfoData extends Widget
+final class MiniinfoData extends Widget
 {
     public ?string $label = null;
     public ?string $labelTitle = null;
@@ -60,9 +61,13 @@ class MiniinfoData extends Widget
         'class' => 'user-number text-right auto-tooltip',
     ];
     /**
-     * @var \yii\i18n\Formatter|class-string|array{class: class-string, ...}|null
+     * The config uses the class key. __class? is listed only so that the type matches the parameter
+     * of Yii::createObject(), which also accepts it; without it, the unsealed shape would allow any
+     * value for __class.
+     *
+     * @var YiiFormatter|class-string|array{class: class-string, __class?: class-string, ...}|null
      */
-    public $formatter;
+    public YiiFormatter|string|array|null $formatter = null;
 
     #[Override]
     public function init(): void
@@ -73,12 +78,13 @@ class MiniinfoData extends Widget
         }
         if (is_array($this->formatter) || is_string($this->formatter)) {
             $formatter = Yii::createObject($this->formatter);
-            $this->formatter = $formatter instanceof \yii\i18n\Formatter
+            $this->formatter = $formatter instanceof YiiFormatter
                 ? $formatter
                 : Yii::createObject(Formatter::class);
         }
     }
 
+    #[Override]
     public function run(): string
     {
         BootstrapAsset::register($this->view);
@@ -86,6 +92,7 @@ class MiniinfoData extends Widget
 
         $options = $this->options;
         $tag = ArrayHelper::remove($options, 'tag', 'div');
+        $tag = is_string($tag) || $tag === false || $tag === null ? $tag : 'div';
         if (!isset($options['id'])) {
             $options['id'] = $this->id;
         }
@@ -134,11 +141,12 @@ class MiniinfoData extends Widget
         string|array $nullDisplayFormat,
     ): string {
         $tag = ArrayHelper::remove($options, 'tag', 'div');
-        if (!isset($options['title']) && $valueTitle != '') {
+        $tag = is_string($tag) || $tag === false || $tag === null ? $tag : 'div';
+        if (!isset($options['title']) && ($valueTitle ?? '') !== '') {
             $options['title'] = $valueTitle;
         }
 
-        $f = TypeHelper::instanceOf($this->formatter, \yii\i18n\Formatter::class);
+        $f = TypeHelper::instanceOf($this->formatter, YiiFormatter::class);
         if ($value === null && $nullDisplay !== null) {
             $value = $nullDisplay;
             $format = $nullDisplayFormat;

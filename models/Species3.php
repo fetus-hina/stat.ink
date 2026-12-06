@@ -16,7 +16,7 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "species3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *
@@ -24,15 +24,16 @@ use yii\db\ActiveRecord;
  * @property BattleTricolorPlayer3[] $battleTricolorPlayer3s
  * @property SalmonPlayer3[] $salmonPlayer3s
  */
-class Species3 extends ActiveRecord
+final class Species3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'species3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -43,7 +44,7 @@ class Species3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

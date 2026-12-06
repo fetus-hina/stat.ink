@@ -5,11 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\DeathReasonType;
 use yii\db\Migration;
 
-class m160122_062721_propeller extends Migration
+final class m160122_062721_propeller extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('death_reason_type', [
@@ -18,12 +22,13 @@ class m160122_062721_propeller extends Migration
         ]);
 
         $this->insert('death_reason', [
-            'type_id' => DeathReasonType::findOne(['key' => 'gadget'])->id,
+            'type_id' => TypeHelper::instanceOf(DeathReasonType::findOne(['key' => 'gadget']), DeathReasonType::class)->id,
             'key' => 'propeller',
             'name' => 'Ink from a propeller',
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason', ['key' => 'propeller']);

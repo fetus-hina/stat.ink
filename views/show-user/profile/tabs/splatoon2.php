@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\BattleSummarizer;
 use app\components\widgets\battle\PanelListWidget;
 use app\models\Battle2;
 use app\models\Salmon2;

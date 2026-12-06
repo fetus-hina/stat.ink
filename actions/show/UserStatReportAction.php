@@ -15,6 +15,9 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Override;
 use Yii;
+use app\actions\show\userStatReport\ReportRow;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\User;
 use app\models\UserStatReportForm;
 use yii\db\Query;
@@ -22,12 +25,9 @@ use yii\helpers\Url;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
-use function array_map;
-use function strcmp;
-use function time;
 use function usort;
 
-class UserStatReportAction extends BaseAction
+final class UserStatReportAction extends BaseAction
 {
     private User $user;
 
@@ -53,7 +53,7 @@ class UserStatReportAction extends BaseAction
     {
         $now = new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time());
+            ->setTimestamp(DateTimeHelper::requestTime());
 
         $request = Yii::$app->request;
         $form = UserStatReportForm::validateData([
@@ -94,7 +94,7 @@ class UserStatReportAction extends BaseAction
 
         $upperBound = new DateTimeImmutable()
             ->setTimeZone($tz)
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time());
+            ->setTimestamp(DateTimeHelper::requestTime());
 
         $lowerBound = new DateTimeImmutable('2015-09-01T00:00:00', $tz);
 
@@ -104,6 +104,7 @@ class UserStatReportAction extends BaseAction
                 $from->format(DateTime::ATOM),
                 $to->format(DateTime::ATOM),
                 '{{battle}}.[[at]]::date',
+                $tz,
             ),
             'next' => $next <= $upperBound
                 ? Url::to(['show/user-stat-report',
@@ -128,9 +129,10 @@ class UserStatReportAction extends BaseAction
     }
 
     /**
-     * @return list<array<string, mixed>>
+     * @param DateTimeZone $tz The time zone that the database uses for the date
+     * @return list<ReportRow>
      */
-    private function query(string $from, string $to, string $date): array
+    private function query(string $from, string $to, string $date, DateTimeZone $tz): array
     {
         $query = new Query()
             ->select([
@@ -169,21 +171,11 @@ class UserStatReportAction extends BaseAction
                 '{{battle}}.[[map_id]]',
                 '{{battle}}.[[weapon_id]]',
             ]);
-        $list = array_map(
-            function ($row) {
-                $row['lobby_name'] = Yii::t('app-rule', $row['lobby_name']);
-                $row['rule_name'] = Yii::t('app-rule', $row['rule_name']);
-                $row['map_name'] = Yii::t('app-map', $row['map_name']);
-                $row['weapon_name'] = Yii::t('app-weapon', $row['weapon_name']);
-                return $row;
-            },
-            $query->createCommand()->queryAll(),
-        );
-        usort($list, fn ($a, $b) => strcmp($b['date'], $a['date'])
-                ?: $a['lobby_id'] <=> $b['lobby_id']
-                ?: strcmp($a['rule_name'], $b['rule_name'])
-                ?: strcmp($a['map_name'], $b['map_name'])
-                ?: strcmp($a['weapon_name'], $b['weapon_name']));
+        $list = [];
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $list[] = ReportRow::fromRow(TypeHelper::array($row), $tz);
+        }
+        usort($list, ReportRow::compare(...));
         return $list;
     }
 }

@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170328_131728_weapon_category2 extends Migration
+final class m170328_131728_weapon_category2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('weapon_category2', [
@@ -25,6 +28,7 @@ class m170328_131728_weapon_category2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('weapon_category2');

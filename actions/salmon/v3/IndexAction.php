@@ -33,10 +33,7 @@ use function vsprintf;
 
 final class IndexAction extends Action
 {
-    /**
-     * @return string|Response
-     */
-    public function run(string $screen_name)
+    public function run(string $screen_name): string|Response
     {
         if (!$user = User::findOne(['screen_name' => $screen_name])) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
@@ -47,7 +44,7 @@ final class IndexAction extends Action
 
         // リスト表示モード切替
         $request = Yii::$app->request;
-        if ((string)$request->get('v') !== '') {
+        if ((TypeHelper::stringOrNull($request->get('v')) ?? '') !== '') {
             $view = $request->get('v');
             if ($view === 'simple' || $view === 'standard') {
                 Yii::$app->response->cookies->add(
@@ -72,7 +69,7 @@ final class IndexAction extends Action
                 'bigStage',
                 'failReason',
                 'kingSalmonid',
-                'salmonPlayer3s' => function (ActiveQuery $query): void {
+                'salmonPlayer3s' => static function (ActiveQuery $query): void {
                     $query->onCondition(['{{%salmon_player3}}.[[is_me]]' => true]);
                 },
                 'salmonPlayer3s.salmonPlayerWeapon3s.weapon',

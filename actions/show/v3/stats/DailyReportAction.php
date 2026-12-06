@@ -94,7 +94,7 @@ final class DailyReportAction extends Action
         parent::init();
 
         $this->user = User::find()
-            ->andWhere(['screen_name' => (string)Yii::$app->request->get('screen_name')])
+            ->andWhere(['screen_name' => TypeHelper::stringOrNull(Yii::$app->request->get('screen_name')) ?? ''])
             ->limit(1)
             ->one();
 
@@ -109,7 +109,7 @@ final class DailyReportAction extends Action
         $controller = TypeHelper::instanceOf($this->controller, Controller::class);
 
         $form = Yii::createObject(Spl3YearMonthForm::class);
-        $form->attributes = Yii::$app->request->get();
+        $form->load(Yii::$app->request->get(), '');
         if (!$form->validate()) {
             $now = $form->getCurrentTimestamp();
             return $controller->redirect([
@@ -138,8 +138,8 @@ final class DailyReportAction extends Action
         }
 
         // GROUPING(...) = 1 means the row is the daily total (grouped by date only)
-        $dailyRows = array_values(array_filter($rows, fn (array $row): bool => (int)$row['is_daily'] === 1));
-        $detailRows = array_values(array_filter($rows, fn (array $row): bool => (int)$row['is_daily'] !== 1));
+        $dailyRows = array_values(array_filter($rows, static fn (array $row): bool => TypeHelper::int($row['is_daily']) === 1));
+        $detailRows = array_values(array_filter($rows, static fn (array $row): bool => TypeHelper::int($row['is_daily']) !== 1));
 
         $lobbies = self::fetchModels(Lobby3::class, $detailRows, 'lobby_id');
         $rules = self::fetchModels(Rule3::class, $detailRows, 'rule_id');
@@ -164,10 +164,10 @@ final class DailyReportAction extends Action
             }
 
             $days[$date]['rows'][] = [
-                'lobby' => TypeHelper::instanceOf($lobbies[(int)$row['lobby_id']] ?? null, Lobby3::class),
-                'rule' => TypeHelper::instanceOf($rules[(int)$row['rule_id']] ?? null, Rule3::class),
-                'map' => TypeHelper::instanceOf($maps[(int)$row['map_id']] ?? null, Map3::class),
-                'weapon' => TypeHelper::instanceOf($weapons[(int)$row['weapon_id']] ?? null, Weapon3::class),
+                'lobby' => TypeHelper::instanceOf($lobbies[TypeHelper::int($row['lobby_id'])] ?? null, Lobby3::class),
+                'rule' => TypeHelper::instanceOf($rules[TypeHelper::int($row['rule_id'])] ?? null, Rule3::class),
+                'map' => TypeHelper::instanceOf($maps[TypeHelper::int($row['map_id'])] ?? null, Map3::class),
+                'weapon' => TypeHelper::instanceOf($weapons[TypeHelper::int($row['weapon_id'])] ?? null, Weapon3::class),
                 'summary' => self::makeSummary($row),
             ];
         }
@@ -175,7 +175,7 @@ final class DailyReportAction extends Action
         foreach ($days as &$day) {
             usort(
                 $day['rows'],
-                fn (array $a, array $b): int => $a['lobby']->rank <=> $b['lobby']->rank
+                static fn (array $a, array $b): int => $a['lobby']->rank <=> $b['lobby']->rank
                     ?: $a['rule']->rank <=> $b['rule']->rank
                     ?: strnatcasecmp(Yii::t('app-map3', $a['map']->name), Yii::t('app-map3', $b['map']->name))
                     ?: strnatcasecmp(
@@ -269,7 +269,7 @@ final class DailyReportAction extends Action
         /** @var list<array<string, mixed>> */
         return Yii::$app->cache->getOrSet(
             [__METHOD__, $command->rawSql],
-            fn (): array => $command->queryAll(),
+            static fn (): array => $command->queryAll(),
             self::CACHE_DURATION,
         );
     }
@@ -331,7 +331,7 @@ final class DailyReportAction extends Action
     {
         $ids = array_values(
             array_unique(
-                array_map(fn (array $row): int => TypeHelper::int($row[$column]), $rows),
+                array_map(static fn (array $row): int => TypeHelper::int($row[$column]), $rows),
             ),
         );
 

@@ -19,6 +19,7 @@ final class m220908_012012_lact450 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upMainWeapon();
@@ -31,12 +32,13 @@ final class m220908_012012_lact450 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%weapon3_alias}}', [
-            'key' => ArrayHelper::getColumn(
+            'key' => array_map(
+                static fn (array $data): string => self::name2key3($data['name']),
                 $this->getWeaponData(),
-                fn (array $data): string => self::name2key3($data['name']),
             ),
         ]);
 
@@ -63,7 +65,7 @@ final class m220908_012012_lact450 extends Migration
         );
 
         $this->batchInsert('{{%mainweapon3}}', ['key', 'type_id', 'name'], array_map(
-            fn (array $item): array => [
+            static fn (array $item): array => [
                 $item['key'],
                 (int)$types[$item['type']],
                 $item['name'],
@@ -90,7 +92,7 @@ final class m220908_012012_lact450 extends Migration
         );
 
         $this->batchInsert('{{%weapon3}}', ['key', 'mainweapon_id', 'name'], array_map(
-            fn (array $item): array => [
+            static fn (array $item): array => [
                 $item['key'],
                 $mains[$item['key']],
                 $item['name'],
@@ -117,7 +119,7 @@ final class m220908_012012_lact450 extends Migration
         );
 
         $this->batchInsert('{{%weapon3_alias}}', ['weapon_id', 'key'], array_map(
-            fn (array $item): array => [
+            static fn (array $item): array => [
                 $weapons[$item['key']],
                 self::name2key3($item['name']),
             ],
@@ -125,6 +127,9 @@ final class m220908_012012_lact450 extends Migration
         ));
     }
 
+    /**
+     * @return list<array{key: string, type: string, name: string}>
+     */
     private function getWeaponData(): array
     {
         return [

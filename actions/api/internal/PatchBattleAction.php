@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\internal;
 
 use Override;
@@ -20,7 +22,7 @@ use yii\web\ViewAction;
 use function is_string;
 use function preg_match;
 
-class PatchBattleAction extends ViewAction
+final class PatchBattleAction extends ViewAction
 {
     public Battle $battle;
 
@@ -52,7 +54,7 @@ class PatchBattleAction extends ViewAction
             throw new NotFoundHttpException();
         }
 
-        if ($battle->user_id != Yii::$app->user->getIdentity()?->id) {
+        if ($battle->user_id !== Yii::$app->user->getIdentity()?->id) {
             throw new ForbiddenHttpException();
         }
 
@@ -66,7 +68,7 @@ class PatchBattleAction extends ViewAction
     public function run(): array
     {
         $form = new Form();
-        $form->attributes = $_POST;
+        $form->load($_POST, '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors());
         }

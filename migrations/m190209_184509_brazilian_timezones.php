@@ -10,8 +10,9 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m190209_184509_brazilian_timezones extends Migration
+final class m190209_184509_brazilian_timezones extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('country', ['key' => 'br', 'name' => 'Brazil']);
@@ -43,6 +44,7 @@ class m190209_184509_brazilian_timezones extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $countryId = $this->queryId('country', ['key' => 'br']);
@@ -59,6 +61,9 @@ class m190209_184509_brazilian_timezones extends Migration
         $this->delete('country', ['id' => $countryId]);
     }
 
+    /**
+     * @param array<string, string> $where
+     */
     private function queryId(string $table, array $where): int
     {
         $query = (new Query())

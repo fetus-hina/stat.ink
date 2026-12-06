@@ -21,7 +21,6 @@ use yii\web\YiiAsset;
 use function array_keys;
 use function array_map;
 use function array_merge;
-use function array_reduce;
 use function array_unique;
 use function array_values;
 use function class_exists;
@@ -29,7 +28,7 @@ use function natsort;
 use function preg_match;
 use function substr;
 
-class AssetPublishAction extends Action
+final class AssetPublishAction extends Action
 {
     /**
      * @var array<string, string>
@@ -68,14 +67,13 @@ class AssetPublishAction extends Action
      */
     protected function enumerateClasses(): array
     {
-        $list = array_reduce(
-            array_map(
+        $list = array_merge(
+            $this->classes,
+            ...array_map(
                 $this->enumerateDirectoryClasses(...),
                 array_keys($this->directories),
                 array_values($this->directories),
             ),
-            array_merge(...),
-            $this->classes,
         );
         natsort($list);
         return $list |> array_unique(...) |> array_values(...);

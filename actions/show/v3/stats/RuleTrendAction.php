@@ -100,7 +100,7 @@ final class RuleTrendAction extends Action
         parent::init();
 
         $this->user = User::find()
-            ->andWhere(['screen_name' => (string)Yii::$app->request->get('screen_name')])
+            ->andWhere(['screen_name' => TypeHelper::stringOrNull(Yii::$app->request->get('screen_name')) ?? ''])
             ->limit(1)
             ->one();
 
@@ -217,7 +217,7 @@ final class RuleTrendAction extends Action
         /** @var RuleTrendData */
         return Yii::$app->cache->getOrSet(
             [__METHOD__, $command->rawSql],
-            fn (): array => self::makeData(self::convertRows(array_values($command->queryAll()))),
+            static fn (): array => self::makeData(self::convertRows(array_values($command->queryAll()))),
             self::CACHE_DURATION,
         );
     }
@@ -266,7 +266,7 @@ final class RuleTrendAction extends Action
         /** @var RuleTrendSeries $series */
         $series = array_merge(
             [
-                'battle' => array_map(fn (int $i): int => $i + 1, array_keys($rows)),
+                'battle' => array_map(static fn (int $i): int => $i + 1, array_keys($rows)),
                 'winRate20' => TrendSeries::movingRate($wins, 20),
                 'winRate50' => TrendSeries::movingRate($wins, 50),
                 'inked' => array_column($rows, 'inked'),
@@ -283,12 +283,12 @@ final class RuleTrendAction extends Action
         return [
             'battles' => $battles,
             'thinned' => count($indices) < $battles,
-            'all' => self::mapSeries($series, fn (array $values): array => TrendSeries::pick($values, $indices)),
+            'all' => self::mapSeries($series, static fn (array $values): array => TrendSeries::pick($values, $indices)),
             'recent' => $battles > self::RECENT_BATTLES
                 ? array_merge(
                     self::mapSeries(
                         $series,
-                        fn (array $values): array => array_slice($values, -self::RECENT_BATTLES),
+                        static fn (array $values): array => array_slice($values, -self::RECENT_BATTLES),
                     ),
                     // Cumulative values within the recent battles
                     self::makeCumulativeSeries(array_slice($rows, -self::RECENT_BATTLES)),
@@ -315,7 +315,7 @@ final class RuleTrendAction extends Action
 
         // Kills and deaths are counted only when both of them are known
         $hasKD = array_map(
-            fn (array $row): bool => $row['kill'] !== null && $row['death'] !== null,
+            static fn (array $row): bool => $row['kill'] !== null && $row['death'] !== null,
             $rows,
         );
 
@@ -323,10 +323,10 @@ final class RuleTrendAction extends Action
             'winRate' => TrendSeries::cumulativeRate(array_column($rows, 'is_win')),
             'killRatio' => TrendSeries::cumulativeRatio($kills, $deaths),
             'avgKill' => TrendSeries::cumulativeAverage(
-                array_map(fn (?int $v, bool $ok): ?int => $ok ? $v : null, $kills, $hasKD),
+                array_map(static fn (?int $v, bool $ok): ?int => $ok ? $v : null, $kills, $hasKD),
             ),
             'avgDeath' => TrendSeries::cumulativeAverage(
-                array_map(fn (?int $v, bool $ok): ?int => $ok ? $v : null, $deaths, $hasKD),
+                array_map(static fn (?int $v, bool $ok): ?int => $ok ? $v : null, $deaths, $hasKD),
             ),
             'avgSpecial' => TrendSeries::cumulativeAverage(array_column($rows, 'special')),
             'avgInked' => TrendSeries::cumulativeAverage(array_column($rows, 'inked')),
@@ -372,13 +372,15 @@ final class RuleTrendAction extends Action
     }
 
     /**
-     * @param list<array<string, mixed>> $rows
+     * @param array<mixed> $rows
      * @return list<TrendRow>
      */
     private static function convertRows(array $rows): array
     {
-        return array_map(
-            fn (array $row): array => [
+        $results = [];
+        foreach ($rows as $row) {
+            $row = TypeHelper::array($row);
+            $results[] = [
                 'is_win' => (bool)$row['is_win'],
                 'kill' => TypeHelper::intOrNull($row['kill']),
                 'death' => TypeHelper::intOrNull($row['death']),
@@ -389,8 +391,9 @@ final class RuleTrendAction extends Action
                     TypeHelper::intOrNull($row['rank_s_plus']),
                 ),
                 'x_power' => TypeHelper::floatOrNull($row['x_power']),
-            ],
-            $rows,
-        );
+            ];
+        }
+
+        return $results;
     }
 }

@@ -16,7 +16,7 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "event3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $internal_id
  * @property string $name
  * @property string|null $desc
@@ -25,15 +25,16 @@ use yii\db\ActiveRecord;
  * @property Battle3[] $battle3s
  * @property EventSchedule3[] $eventSchedule3s
  */
-class Event3 extends ActiveRecord
+final class Event3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'event3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['desc', 'regulation'], 'default', 'value' => null],
@@ -45,7 +46,7 @@ class Event3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

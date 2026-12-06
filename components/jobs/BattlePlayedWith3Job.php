@@ -24,11 +24,8 @@ final class BattlePlayedWith3Job extends BaseObject implements JobInterface
     public int $user = 0;
     public int|null $id = null;
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
-    public function execute($queue)
+    public function execute($queue): void
     {
         $user = User::find()
             ->andWhere(['id' => (int)$this->user])

@@ -5,12 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m170507_103656_death_reason_data extends Migration
+final class m170507_103656_death_reason_data extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert(
@@ -44,9 +48,9 @@ class m170507_103656_death_reason_data extends Migration
             'death_reason2',
             ['type_id', 'weapon_id', 'key', 'name'],
             array_map(
-                fn ($row) => [
+                static fn (array $row): array => [
                     (int)$types['main'],
-                    (int)$row['id'],
+                    TypeHelper::int($row['id']),
                     $row['key'],
                     $row['name'],
                 ],
@@ -62,9 +66,9 @@ class m170507_103656_death_reason_data extends Migration
             'death_reason2',
             ['type_id', 'subweapon_id', 'key', 'name'],
             array_map(
-                fn ($row) => [
+                static fn (array $row): array => [
                     (int)$types['sub'],
-                    (int)$row['id'],
+                    TypeHelper::int($row['id']),
                     $row['key'],
                     $row['name'],
                 ],
@@ -80,9 +84,9 @@ class m170507_103656_death_reason_data extends Migration
             'death_reason2',
             ['type_id', 'special_id', 'key', 'name'],
             array_map(
-                fn ($row) => [
+                static fn (array $row): array => [
                     (int)$types['special'],
-                    (int)$row['id'],
+                    TypeHelper::int($row['id']),
                     $row['key'],
                     $row['name'],
                 ],
@@ -95,12 +99,16 @@ class m170507_103656_death_reason_data extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2');
         $this->delete('death_reason_type2');
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getReasonTypes(): array
     {
         return ArrayHelper::map(
@@ -108,8 +116,8 @@ class m170507_103656_death_reason_data extends Migration
                 ->select(['id', 'key'])
                 ->from('death_reason_type2')
                 ->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 }

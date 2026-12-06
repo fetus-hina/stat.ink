@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m161114_123753_login_with_twitter extends Migration
+final class m161114_123753_login_with_twitter extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('login_with_twitter', [
@@ -19,6 +22,7 @@ class m161114_123753_login_with_twitter extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('login_with_twitter');

@@ -13,7 +13,7 @@ use Override;
 use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\WebAuthnHelper;
-use app\models\PasskeyChallenge;
+use app\enums\PasskeyPurpose;
 use stdClass;
 use yii\web\BadRequestHttpException;
 use yii\web\ViewAction as BaseAction;
@@ -38,7 +38,7 @@ final class PasskeyLoginStartAction extends BaseAction
         );
 
         PasskeyChallengeStore::issue(
-            PasskeyChallenge::PURPOSE_LOGIN,
+            PasskeyPurpose::Login,
             $webAuthn->getChallenge()->getBinaryString(),
             null,
         );

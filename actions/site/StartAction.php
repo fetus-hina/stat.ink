@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\site;
 
 use Override;
@@ -13,17 +15,14 @@ use yii\web\ViewAction as BaseAction;
 
 use function strtolower;
 
-class StartAction extends BaseAction
+final class StartAction extends BaseAction
 {
     #[Override]
     public function run(): string
     {
-        switch (strtolower(Yii::$app->language)) {
-            case 'ja-jp':
-                return $this->controller->render('start.ja.php');
-
-            default:
-                return $this->controller->render('start.en.php');
-        }
+        return match (strtolower(Yii::$app->language)) {
+            'ja-jp' => $this->controller->render('start.ja.php'),
+            default => $this->controller->render('start.en.php'),
+        };
     }
 }

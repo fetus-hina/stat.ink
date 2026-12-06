@@ -7,9 +7,7 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
-use app\models\Map3;
 use app\models\Special3;
 use app\models\User;
 use yii\helpers\Html;
@@ -19,24 +17,7 @@ use yii\web\View;
  * @var User $user
  * @var View $this
  * @var array<int, Special3> $specials
- * @var array<int, array{
- *   special_id: int,
- *   count: int,
- *   cleared: int,
- *   avg_waves: int|float|numeric-string,
- *   max_golden: int,
- *   total_golden: int,
- *   avg_golden: int|float|numeric-string,
- *   max_power: int,
- *   total_power: int,
- *   avg_power: int|float|numeric-string,
- *   total_rescues: int,
- *   avg_rescues: int|float|numeric-string,
- *   total_rescued: int,
- *   avg_rescued: int|float|numeric-string,
- *   total_defeat_boss: int,
- *   avg_defeat_boss: int|float|numeric-string
- * }> $specialStats
+ * @var array<int, ScheduleSpecialStats> $specialStats
  */
 
 if (!$specialStats) {
@@ -74,7 +55,7 @@ $fmt = Yii::$app->formatter;
           <?= Icon::s3Special($special) . "\n" ?>
           <?= Html::encode(Yii::t('app-special3', $special->name)) . "\n" ?>
         </th>
-        <td class="text-center"><?= $fmt->asInteger($row['count']) ?></th>
+        <td class="text-center"><?= $fmt->asInteger($row['count']) ?></td>
         <td class="text-center"><?= $fmt->asPercent($row['cleared'] / $row['count'], 1) ?></td>
         <td class="text-center"><?= $fmt->asDecimal($row['avg_waves'], 2) ?></td>
         <td class="text-center"><?= $fmt->asDecimal($row['avg_golden'], 2) ?></td>

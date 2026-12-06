@@ -13,7 +13,6 @@ use app\assets\ColorSchemeAsset;
 use app\assets\JqueryEasyChartjsAsset;
 use app\components\helpers\StandardError;
 use app\models\StatSalmon3Salmometer;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\JsExpression;
 use yii\web\View;
@@ -29,7 +28,7 @@ if (!$totalSamples || !$data) {
   return;
 }
 
-$makeData = fn (int $index, int $jobs, int $cleared): ?array => $jobs > 0
+$makeData = static fn (int $index, int $jobs, int $cleared): ?array => $jobs > 0
   ? (($err = StandardError::winpct($cleared, $jobs))
     ? [
       'x' => $err['rate'] * 100,
@@ -106,7 +105,7 @@ echo Html::tag('div', '', [
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'offset' => false,
             'title' => [

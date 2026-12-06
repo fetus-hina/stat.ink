@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170906_154159_playerid_map extends Migration
+final class m170906_154159_playerid_map extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('splatnet2_user_map', [
@@ -31,6 +34,7 @@ class m170906_154159_playerid_map extends Migration
         $this->execute('VACUUM ANALYZE {{splatnet2_user_map}}');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('splatnet2_user_map');

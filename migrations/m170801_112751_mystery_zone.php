@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170801_112751_mystery_zone extends Migration
+final class m170801_112751_mystery_zone extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{map2}}', [
@@ -19,6 +22,7 @@ class m170801_112751_mystery_zone extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{map2}}', ['key' => 'mystery']);

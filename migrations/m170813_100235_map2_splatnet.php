@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170813_100235_map2_splatnet extends Migration
+final class m170813_100235_map2_splatnet extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->addColumn('map2', 'splatnet', 'INTEGER NULL');
@@ -31,6 +34,7 @@ class m170813_100235_map2_splatnet extends Migration
         $transaction->commit();
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('map2', 'splatnet');

@@ -5,15 +5,18 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m180616_103147_octo_gears extends Migration
+final class m180616_103147_octo_gears extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         $abilities = $this->abilities();
@@ -30,6 +33,7 @@ class m180616_103147_octo_gears extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->updateList() as $name => $data) {
@@ -42,7 +46,10 @@ class m180616_103147_octo_gears extends Migration
         }
     }
 
-    public function updateList()
+    /**
+     * @return array<string, array{oldid: int, newid: int, ability: string|null}>
+     */
+    public function updateList(): array
     {
         return [
             // headgear
@@ -113,7 +120,10 @@ class m180616_103147_octo_gears extends Migration
         ];
     }
 
-    public function abilities()
+    /**
+     * @return array<mixed>
+     */
+    public function abilities(): array
     {
         $query = (new Query())
             ->select(['id', 'key'])

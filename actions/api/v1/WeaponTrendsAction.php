@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\v1;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\StatWeaponMapTrend;
 use app\models\api\v1\WeaponTrendsGetForm as Form;
 use yii\web\ViewAction as BaseAction;
@@ -16,7 +19,7 @@ use yii\web\ViewAction as BaseAction;
 use function implode;
 use function ini_set;
 
-class WeaponTrendsAction extends BaseAction
+final class WeaponTrendsAction extends BaseAction
 {
     #[Override]
     public function init(): void
@@ -35,7 +38,7 @@ class WeaponTrendsAction extends BaseAction
         $response->format = 'json';
 
         $form = Yii::createObject(Form::class);
-        $form->attributes = Yii::$app->getRequest()->get();
+        $form->load(Yii::$app->getRequest()->get(), '');
         if (!$form->validate()) {
             $response->statusCode = 400;
             return [
@@ -54,7 +57,7 @@ class WeaponTrendsAction extends BaseAction
                 'stat_weapon_map_trend.weapon_id',
             ]));
 
-        $totalCount = (clone $query)->orderBy(null)->sum('stat_weapon_map_trend.battles');
+        $totalCount = TypeHelper::intOrNull((clone $query)->orderBy(null)->sum('stat_weapon_map_trend.battles')) ?? 0;
         $json = [];
         $rank = 0;
         $lastCount = null;

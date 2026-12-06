@@ -5,23 +5,28 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\Weapon;
 use yii\db\Migration;
 
-class m160207_091109_weapon_group_set extends Migration
+final class m160207_091109_weapon_group_set extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->updateMainGroupId();
         $this->updateCanonicalId();
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->execute('UPDATE {{weapon}} SET [[canonical_id]] = [[id]], [[main_group_id]] = [[id]]');
     }
 
-    protected function updateMainGroupId()
+    protected function updateMainGroupId(): void
     {
         $list = [
             '52gal' => ['52gal_deco'],
@@ -63,12 +68,12 @@ class m160207_091109_weapon_group_set extends Migration
             'splatspinner' => ['splatspinner_collabo'],
         ];
         foreach ($list as $main => $aliases) {
-            $id = Weapon::findOne(['key' => $main])->id;
+            $id = TypeHelper::instanceOf(Weapon::findOne(['key' => $main]), Weapon::class)->id;
             $this->update('weapon', ['main_group_id' => $id], ['key' => $aliases]);
         }
     }
 
-    protected function updateCanonicalId()
+    protected function updateCanonicalId(): void
     {
         $list = [
             'splatcharger' => 'herocharger_replica',
@@ -77,7 +82,7 @@ class m160207_091109_weapon_group_set extends Migration
             'sshooter_collabo' => 'octoshooter_replica',
         ];
         foreach ($list as $canonical => $alias) {
-            $canonical_id = Weapon::findOne(['key' => $canonical])->id;
+            $canonical_id = TypeHelper::instanceOf(Weapon::findOne(['key' => $canonical]), Weapon::class)->id;
             $this->update('weapon', ['canonical_id' => $canonical_id], ['key' => $alias]);
         }
     }

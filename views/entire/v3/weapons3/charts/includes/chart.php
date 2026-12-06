@@ -7,9 +7,11 @@
 
 declare(strict_types=1);
 
-use MathPHP\Statistics\Correlation;
+use MathPHP\Exception\BadDataException;
 use MathPHP\Statistics\Regression\Linear as LinearRegression;
+use app\components\grid\WinRateCorrelationFilter;
 use app\components\helpers\StandardError;
+use app\components\helpers\TypeHelper;
 use app\models\StatWeapon3Usage;
 use app\models\StatWeapon3UsagePerVersion;
 use app\models\StatWeapon3XUsage;
@@ -21,57 +23,57 @@ use yii\web\View;
 
 /**
  * @var StatWeapon3Usage[]|StatWeapon3UsagePerVersion[]|StatWeapon3XUsage[]|StatWeapon3XUsagePerVersion[] $data
- * @var string|string[]|Closure(StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion): (int|float|null) $getX
+ * @var string|Closure(StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion): (int|float|null) $getX
  * @var string $xLabel
  * @var View $this
  */
 
 // Empty statement on purpose: without it, PHPStan attaches the @var block above
 // to the assignment to $data and the right-hand side cannot see $data and the others.
-;
+; // phpcs:ignore SlevomatCodingStandard.PHP.UselessSemicolon.UselessSemicolon
 
 $data = array_values(
   array_filter(
     $data,
-    fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): bool => $model->battles > 10 && $model->avg_death > 0,
+    // The same weapons as the correlation coefficient in the table
+    static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): bool => $model->battles >= WinRateCorrelationFilter::MIN_BATTLES,
   ),
 );
 if (!$data) {
   return;
 }
 
-$xyPoints = array_map(
-  fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
-    'x' => ArrayHelper::getValue($model, $getX),
-    'y' => 100.0 * $model->wins / $model->battles,
-  ],
-  $data,
-);
-
-// 相関係数
-try {
-  $correlationCoefficient = Correlation::r(
-    ArrayHelper::getColumn($xyPoints, 'x'),
-    ArrayHelper::getColumn($xyPoints, 'y'),
-  );
-} catch (DivisionByZeroError $e) {
-  $correlationCoefficient = null;
+// Weapons without a value are not plotted; $plotted keeps the weapons of $xyPoints in the same order
+$plotted = [];
+$xyPoints = [];
+foreach ($data as $model) {
+  $x = TypeHelper::floatOrNull(ArrayHelper::getValue($model, $getX));
+  if ($x !== null) {
+    $plotted[] = $model;
+    $xyPoints[] = [
+      'x' => $x,
+      'y' => 100.0 * $model->wins / $model->battles,
+    ];
+  }
 }
+if (!$xyPoints) {
+  return;
+}
+
+// 相関係数 (null if too few weapons or undefined)
+$correlationCoefficient = WinRateCorrelationFilter::coefficient($plotted, $getX);
 
 // 回帰直線
 try {
   $regression = $correlationCoefficient !== null && abs($correlationCoefficient) >= 0.2
     ? new LinearRegression(
-      ArrayHelper::getColumn(
+      array_map(
+        static fn (array $v): array => [$v['x'], $v['y']],
         $xyPoints,
-        fn (array $v): array => [
-          ArrayHelper::getValue($v, 'x'),
-          ArrayHelper::getValue($v, 'y'),
-        ],
       ),
     )
     : null;
-} catch (\MathPHP\Exception\BadDataException $e) {
+} catch (BadDataException) {
   $regression = null;
 }
 
@@ -79,7 +81,7 @@ $datasetPoints = [
   'type' => 'scatter',
   'label' => Yii::t('app-results', 'Win %'),
   'labels' => array_map(
-    function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string {
+    static function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string {
       $weaponName = Yii::t('app-weapon3', $model->weapon->name ?? '?');
       $err = StandardError::winpct($model->wins, $model->battles);
       $f = Yii::$app->formatter;
@@ -97,7 +99,7 @@ $datasetPoints = [
         ])
         : $weaponName;
     },
-    $data,
+    $plotted,
   ),
   'data' => $xyPoints,
   'backgroundColor' => new JsExpression('window.colorScheme.graph2'),
@@ -105,7 +107,7 @@ $datasetPoints = [
 
 $datasetLinerRegression = null;
 if ($regression) {
-  $tmpXList = array_map(fn (array $v): mixed => $v['x'], $xyPoints);
+  $tmpXList = array_map(static fn (array $v): float => $v['x'], $xyPoints);
   $tmpMinX = min($tmpXList);
   $tmpMaxX = max($tmpXList);
 
@@ -212,7 +214,7 @@ echo Html::tag(
               $regression ? $regression->getEquation() : Yii::t('app', 'N/A'),
             ]),
           ),
-          ['class' => 'small text-muted text-right mb-1']
+          ['class' => 'small text-muted text-right mb-1'],
         ),
       ]),
       ['class' => 'panel-body pb-2'],

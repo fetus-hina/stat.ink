@@ -5,25 +5,26 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "agent_group".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  *
  * @property AgentGroupMap[] $agentGroupMaps
  */
-class AgentGroup extends ActiveRecord
+final class AgentGroup extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'agent_group';
     }
@@ -31,7 +32,8 @@ class AgentGroup extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['name'], 'required'],
@@ -42,7 +44,8 @@ class AgentGroup extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -50,10 +53,7 @@ class AgentGroup extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getAgentGroupMaps()
+    public function getAgentGroupMaps(): ActiveQuery
     {
         return $this->hasMany(AgentGroupMap::class, ['group_id' => 'id'])
             ->orderBy('{{agent_group_map}}.[[agent_name]] ASC');

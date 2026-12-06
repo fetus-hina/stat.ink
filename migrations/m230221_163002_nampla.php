@@ -17,6 +17,7 @@ final class m230221_163002_nampla extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->insert('{{%map3}}', [
@@ -38,6 +39,7 @@ final class m230221_163002_nampla extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->key2id('{{%map3}}', 'nampla');

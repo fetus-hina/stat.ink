@@ -5,17 +5,21 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
+use TypeError;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\Resource;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\Query;
-use yii\helpers\ArrayHelper;
 use yii\web\Application;
 use yii\web\JsExpression;
 
@@ -27,6 +31,7 @@ use function http_build_query;
 use function implode;
 use function is_array;
 use function is_float;
+use function is_numeric;
 use function microtime;
 use function sprintf;
 use function str_contains;
@@ -40,45 +45,45 @@ use const SORT_DESC;
 /**
  * This is the model class for table "user_stat2".
  *
- * @property integer $user_id
- * @property integer $battles
- * @property integer $have_win_lose
- * @property integer $win_battles
- * @property integer $have_kill_death
- * @property integer $kill
- * @property integer $death
- * @property integer $have_kill_death_time
- * @property integer $kill_with_time
- * @property integer $death_with_time
- * @property integer $total_seconds
- * @property integer $turf_battles
- * @property integer $turf_have_win_lose
- * @property integer $turf_win_battles
- * @property integer $turf_have_kill_death
- * @property integer $turf_kill
- * @property integer $turf_death
- * @property integer $turf_have_inked
- * @property integer $turf_total_inked
- * @property integer $turf_max_inked
- * @property integer $gachi_battles
- * @property integer $gachi_have_win_lose
- * @property integer $gachi_win_battles
- * @property integer $gachi_have_kill_death
- * @property integer $gachi_kill
- * @property integer $gachi_death
- * @property integer $gachi_kill_death_time
- * @property integer $gachi_kill_with_time
- * @property integer $gachi_death_with_time
- * @property integer $gachi_total_seconds
- * @property integer $area_rank_peak
- * @property integer $yagura_rank_peak
- * @property integer $hoko_rank_peak
+ * @property int $user_id
+ * @property int $battles
+ * @property int $have_win_lose
+ * @property int $win_battles
+ * @property int $have_kill_death
+ * @property int $kill
+ * @property int $death
+ * @property int $have_kill_death_time
+ * @property int $kill_with_time
+ * @property int $death_with_time
+ * @property int $total_seconds
+ * @property int $turf_battles
+ * @property int $turf_have_win_lose
+ * @property int $turf_win_battles
+ * @property int $turf_have_kill_death
+ * @property int $turf_kill
+ * @property int $turf_death
+ * @property int $turf_have_inked
+ * @property int $turf_total_inked
+ * @property int $turf_max_inked
+ * @property int $gachi_battles
+ * @property int $gachi_have_win_lose
+ * @property int $gachi_win_battles
+ * @property int $gachi_have_kill_death
+ * @property int $gachi_kill
+ * @property int $gachi_death
+ * @property int $gachi_kill_death_time
+ * @property int $gachi_kill_with_time
+ * @property int $gachi_death_with_time
+ * @property int $gachi_total_seconds
+ * @property int $area_rank_peak
+ * @property int $yagura_rank_peak
+ * @property int $hoko_rank_peak
  * @property string $updated_at
- * @property integer $asari_rank_peak
- * @property integer|null $area_current_rank
- * @property integer|null $yagura_current_rank
- * @property integer|null $hoko_current_rank
- * @property integer|null $asari_current_rank
+ * @property int $asari_rank_peak
+ * @property int|null $area_current_rank
+ * @property int|null $yagura_current_rank
+ * @property int|null $hoko_current_rank
+ * @property int|null $asari_current_rank
  * @property numeric-string|null $area_current_x_power
  * @property numeric-string|null $yagura_current_x_power
  * @property numeric-string|null $hoko_current_x_power
@@ -90,19 +95,28 @@ use const SORT_DESC;
  *
  * @property User $user
  */
-class UserStat2 extends ActiveRecord
+final class UserStat2 extends ActiveRecord
 {
     use openapi\Util;
 
+    /**
+     * The names of the ranks for the JSON by the rank numbers, null for an unknown rank
+     *
+     * @var array<int, string|null>
+     */
+    private static array $rankNames = [];
+
+    /**
+     * @return bool|Resource<string>
+     */
     public static function getLock(int $userId, float $timeout = 10.0, bool $autoRelease = true): bool|Resource
     {
-        // {{{
         $mutex = Yii::$app->pgMutex;
         $lockName = http_build_query([
             'method' => __METHOD__,
             'id' => (string)$userId,
         ], '', '&');
-        Yii::trace(sprintf(
+        Yii::debug(sprintf(
             'Try to get UserStat2 lock for user #%d (%s)',
             $userId,
             Yii::$app instanceof Application ? 'webapp' : 'console',
@@ -110,7 +124,7 @@ class UserStat2 extends ActiveRecord
         $time = microtime(true);
         do {
             if ($mutex->acquire($lockName)) {
-                Yii::trace(sprintf(
+                Yii::debug(sprintf(
                     'Got a UserStat2 lock for user #%d (%s)',
                     $userId,
                     Yii::$app instanceof Application ? 'webapp' : 'console',
@@ -118,7 +132,7 @@ class UserStat2 extends ActiveRecord
                 if ($autoRelease) {
                     return true;
                 } else {
-                    return new Resource($lockName, function ($lockName) {
+                    return new Resource($lockName, static function ($lockName): void {
                         $mutex = Yii::$app->pgMutex;
                         $mutex->release($lockName);
                     });
@@ -126,19 +140,16 @@ class UserStat2 extends ActiveRecord
             }
             usleep(50000);
         } while (microtime(true) - $time < $timeout);
-        Yii::trace(sprintf(
+        Yii::debug(sprintf(
             'Failed to get a lock for user #%d (%s)',
             $userId,
             Yii::$app instanceof Application ? 'webapp' : 'console',
         ));
         return false;
-        // }}}
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'user_stat2';
     }
@@ -146,7 +157,8 @@ class UserStat2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['user_id'], 'required'],
@@ -202,7 +214,8 @@ class UserStat2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',
@@ -255,7 +268,8 @@ class UserStat2 extends ActiveRecord
         ];
     }
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             [
@@ -264,15 +278,12 @@ class UserStat2 extends ActiveRecord
                     ActiveRecord::EVENT_BEFORE_INSERT => ['updated_at'],
                     ActiveRecord::EVENT_BEFORE_UPDATE => ['updated_at'],
                 ],
-                'value' => fn () => new Now(),
+                'value' => static fn (): Now => new Now(),
             ],
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
@@ -304,9 +315,8 @@ class UserStat2 extends ActiveRecord
         ];
         // EXTRACT returns NUMERIC (e.g. "340.000000") since PostgreSQL 14, which fails the
         // integer validation. The columns are TIMESTAMP(0), so the cast loses nothing.
-        $timestamp = fn (string $column): string => sprintf('EXTRACT(EPOCH FROM %s)::BIGINT', $column);
+        $timestamp = static fn (string $column): string => sprintf('EXTRACT(EPOCH FROM %s)::BIGINT', $column);
         $gachiRankPeak = function (string $ruleKey) use ($excludePrivate): string {
-            // {{{
             $db = $this->getDb();
             return sprintf('MAX(CASE %s END)', implode(' ', array_merge(
                 $excludePrivate,
@@ -336,10 +346,8 @@ class UserStat2 extends ActiveRecord
                     ),
                 ],
             )));
-            // }}}
         };
         $xPowerPeak = function (string $ruleKey) use ($excludePrivate): string {
-            // {{{
             $db = $this->getDb();
             return sprintf('NULLIF(MAX(CASE %s END), 0.0)', implode(' ', array_merge(
                 $excludePrivate,
@@ -355,11 +363,10 @@ class UserStat2 extends ActiveRecord
                     ]),
                 ],
             )));
-            // }}}
         };
         $query = new Query()
             ->select([
-                // 総合 {{{
+                // 総合
                 'battles' => 'COUNT(*)',
                 'have_win_lose' => sprintf('SUM(CASE %s END)', implode(' ', array_merge(
                     $excludeHaventWinLose,
@@ -422,8 +429,7 @@ class UserStat2 extends ActiveRecord
                         ),
                     ],
                 ))),
-                // }}}
-                // ナワバリ {{{
+                // ナワバリ
                 'turf_battles' => sprintf('SUM(CASE %s END)', implode(' ', array_merge(
                     $excludePrivate,
                     $excludeNonTurfWar,
@@ -498,8 +504,7 @@ class UserStat2 extends ActiveRecord
                         'ELSE {{battle2}}.[[my_point]]',
                     ],
                 ))),
-                // }}}
-                // ガチ {{{
+                // ガチ
                 'gachi_battles' => sprintf('SUM(CASE %s END)', implode(' ', array_merge(
                     $excludePrivate,
                     $excludeNonGachi,
@@ -596,7 +601,6 @@ class UserStat2 extends ActiveRecord
                 'yagura_x_power_peak' => $xPowerPeak('yagura'),
                 'hoko_x_power_peak' => $xPowerPeak('hoko'),
                 'asari_x_power_peak' => $xPowerPeak('asari'),
-                // }}}
             ])
             ->from('battle2')
             ->leftJoin('lobby2', '{{battle2}}.[[lobby_id]] = {{lobby2}}.[[id]]')
@@ -617,27 +621,28 @@ class UserStat2 extends ActiveRecord
                 $this->$k = 0;
             }
         } else {
+            // The aggregates are null without the battles, which are cast to 0 as they were
             foreach ($row as $k => $v) {
                 if (str_contains($k, 'x_power')) {
-                    $this->$k = (float)$v;
+                    $this->$k = (float)TypeHelper::numericOrNull($v);
                 } else {
-                    $this->$k = (int)$v;
+                    $this->$k = (int)TypeHelper::numericOrNull($v);
                 }
             }
             $rules = ['area', 'yagura', 'hoko', 'asari'];
             foreach ($rules as $rule) {
-                $_ = $this->getLastBattle($rule);
-                $this->{$rule . '_current_rank'} = $_['rank'] ?? null;
-                $this->{$rule . '_current_x_power'} = $_['xpower'] ?? null;
+                $last = $this->getLastBattle($rule);
+                $this->{$rule . '_current_rank'} = $last['rank'] ?? null;
+                $this->{$rule . '_current_x_power'} = $last['xpower'] ?? null;
             }
         }
         return $this;
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array{rank: int, xpower: numeric-string|null}|null
      */
-    private function getLastBattle(string $ruleKey): array
+    private function getLastBattle(string $ruleKey): ?array
     {
         $query = new Query()
             ->from('battle2')
@@ -682,7 +687,19 @@ class UserStat2 extends ActiveRecord
                 ])),
             ]);
         $row = $query->one();
-        return is_array($row) ? $row : [];
+        if (!is_array($row)) {
+            return null;
+        }
+
+        $xpower = TypeHelper::stringOrNull($row['xpower']);
+        return [
+            'rank' => TypeHelper::int($row['rank']),
+            'xpower' => match (true) {
+                $xpower === null => null,
+                is_numeric($xpower) => $xpower,
+                default => throw new TypeError('The X Power is not a numeric value'),
+            },
+        ];
     }
 
     /**
@@ -691,7 +708,10 @@ class UserStat2 extends ActiveRecord
     public function toJsonArray(): array
     {
         return [
-            'updated_at' => $this->updated_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...),
+            // A new instance for a user without the stats has no time, which gives false as before
+            'updated_at' => (string)$this->updated_at
+                |> strtotime(...)
+                |> DateTimeFormatter::unixTimeToJsonArray(...),
             'entire' => [
                 'battles' => $this->battles,
                 'win_pct' => $this->have_win_lose > 0
@@ -795,48 +815,69 @@ class UserStat2 extends ActiveRecord
                 'death_per_min' => $this->gachi_kill_death_time > 0 && $this->gachi_total_seconds > 0
                     ? ($this->gachi_death_with_time * 60 / $this->gachi_total_seconds)
                     : null,
-                'rules' => ArrayHelper::map(
-                    ['area', 'yagura', 'hoko', 'asari'],
-                    fn (string $key): string => $key,
-                    fn (string $key): array => [
-                        'rank_peak' => $this->rankFormatForJson(
-                            $this->{$key . '_rank_peak'},
-                        ),
-                        'rank_current' => $this->rankFormatForJson(
-                            $this->{$key . '_current_rank'},
-                        ),
-                        'x_power_peak' => $this->xPowerFormatForJson(
-                            $this->{$key . '_x_power_peak'},
-                        ),
-                        'x_power_current' => $this->xPowerFormatForJson(
-                            $this->{$key . '_current_x_power'},
-                        ),
-                    ],
-                ),
+                'rules' => [
+                    'area' => $this->rankedRuleForJson(
+                        $this->area_rank_peak,
+                        $this->area_current_rank,
+                        $this->area_x_power_peak,
+                        $this->area_current_x_power,
+                    ),
+                    'yagura' => $this->rankedRuleForJson(
+                        $this->yagura_rank_peak,
+                        $this->yagura_current_rank,
+                        $this->yagura_x_power_peak,
+                        $this->yagura_current_x_power,
+                    ),
+                    'hoko' => $this->rankedRuleForJson(
+                        $this->hoko_rank_peak,
+                        $this->hoko_current_rank,
+                        $this->hoko_x_power_peak,
+                        $this->hoko_current_x_power,
+                    ),
+                    'asari' => $this->rankedRuleForJson(
+                        $this->asari_rank_peak,
+                        $this->asari_current_rank,
+                        $this->asari_x_power_peak,
+                        $this->asari_current_x_power,
+                    ),
+                ],
             ],
+        ];
+    }
+
+    /**
+     * @return array{rank_peak: string|null, rank_current: string|null, x_power_peak: JsExpression, x_power_current: JsExpression}
+     */
+    private function rankedRuleForJson(
+        ?int $rankPeak,
+        ?int $currentRank,
+        int|float|string|null $xPowerPeak,
+        int|float|string|null $currentXPower,
+    ): array {
+        return [
+            'rank_peak' => $this->rankFormatForJson($rankPeak),
+            'rank_current' => $this->rankFormatForJson($currentRank),
+            'x_power_peak' => $this->xPowerFormatForJson($xPowerPeak),
+            'x_power_current' => $this->xPowerFormatForJson($currentXPower),
         ];
     }
 
     private function rankFormatForJson(?int $value): ?string
     {
-        static $cache = [];
-
         if ($value === null) {
             return null;
         }
 
-        if (!array_key_exists($value, $cache)) {
-            $cache[$value] = (function () use ($value) {
-                if (!$info = Rank2::parseRankNumber($value)) {
-                    return null;
-                }
-                return $info[1] === null
-                    ? $info[0] // S+ 以外
-                    : implode(' ', [$info[0], (string)$info[1]]); // e.g., "S+ 5"
-            })();
+        if (!array_key_exists($value, self::$rankNames)) {
+            $info = Rank2::parseRankNumber($value);
+            self::$rankNames[$value] = match (true) {
+                $info === null => null,
+                $info[1] === null => $info[0], // S+ 以外
+                default => implode(' ', [$info[0], (string)$info[1]]), // e.g., "S+ 5"
+            };
         }
 
-        return $cache[$value];
+        return self::$rankNames[$value];
     }
 
     private function xPowerFormatForJson(mixed $value): JsExpression
@@ -1185,7 +1226,7 @@ class UserStat2 extends ActiveRecord
     public static function openapiExample(): array
     {
         $model = Yii::createObject([
-            '__class' => static::class,
+            'class' => static::class,
             'battles' => 9432,
             'have_win_lose' => 9432,
             'win_battles' => 5264,

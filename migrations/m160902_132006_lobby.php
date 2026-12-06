@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160902_132006_lobby extends Migration
+final class m160902_132006_lobby extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getData() as $key => $names) {
@@ -16,6 +19,7 @@ class m160902_132006_lobby extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->getData() as $key => $names) {
@@ -23,7 +27,10 @@ class m160902_132006_lobby extends Migration
         }
     }
 
-    private function getData()
+    /**
+     * @return array<string, array{string, string}>
+     */
+    private function getData(): array
     {
         return [
             'standard' => [

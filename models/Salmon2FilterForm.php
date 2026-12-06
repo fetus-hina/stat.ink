@@ -17,12 +17,12 @@ use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
 use yii\base\Model;
 use yii\db\ActiveQuery;
-use yii\helpers\ArrayHelper;
 
-use function array_filter;
 use function array_keys;
 use function array_map;
 use function explode;
@@ -33,43 +33,39 @@ use function preg_quote;
 use function sprintf;
 use function strpos;
 use function substr;
-use function time;
 use function trim;
 use function version_compare;
 
 use const SORT_DESC;
 
-class Salmon2FilterForm extends Model
+final class Salmon2FilterForm extends Model
 {
-    /**
-     * @var mixed
-     */
-    public $user;
+    public mixed $user = null;
 
     /**
      * @var string|null
      */
-    public $stage;
+    public mixed $stage = null;
     /**
      * @var string|null
      */
-    public $special;
+    public mixed $special = null;
     /**
      * @var string|null
      */
-    public $result;
+    public mixed $result = null;
     /**
      * @var string|null
      */
-    public $reason;
+    public mixed $reason = null;
     /**
      * @var string|null
      */
-    public $term;
+    public mixed $term = null;
     /**
      * @var string|null
      */
-    public $filter;
+    public mixed $filter = null;
 
     /**
      * @var array{int, int}|null
@@ -80,7 +76,8 @@ class Salmon2FilterForm extends Model
      */
     private array $versions = [];
 
-    public function formName()
+    #[Override]
+    public function formName(): string
     {
         return 'filter';
     }
@@ -92,7 +89,8 @@ class Salmon2FilterForm extends Model
         $this->versions = $this->initVersions();
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['stage', 'special', 'result', 'reason', 'term', 'filter'], 'string'],
@@ -118,22 +116,20 @@ class Salmon2FilterForm extends Model
                 'targetAttribute' => 'key',
             ],
             [['term'], 'match',
-                'pattern' => sprintf('/^(?:(?:%s))$/', implode(')|(?:', ArrayHelper::toFlatten([
+                'pattern' => sprintf('/^(?:(?:%s))$/', implode(')|(?:', [
                     '\d{4}-\d{2}', // YYYY-MM
-                    array_map(
-                        fn (string $fixedPattern): string => preg_quote($fixedPattern, '/'),
-                        ArrayHelper::toFlatten([
-                            ['this-rotation', 'prev-rotation'],
-                            array_keys($this->getValidVersions()),
-                        ]),
+                    ...array_map(
+                        static fn (string $fixedPattern): string => preg_quote($fixedPattern, '/'),
+                        ['this-rotation', 'prev-rotation', ...array_keys($this->getValidVersions())],
                     ),
-                ]))),
+                ])),
             ],
             [['filter'], 'validateFilter', 'skipOnEmpty' => true],
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'stage' => Yii::t('app', 'Stage'),
@@ -147,7 +143,7 @@ class Salmon2FilterForm extends Model
 
     public function validateFilter(string $attr, mixed $params): void
     {
-        $value = trim((string)($this->$attr));
+        $value = trim(TypeHelper::stringOrEmpty($this->$attr));
         if ($value === '' || $this->hasErrors($attr)) {
             return;
         }
@@ -164,23 +160,20 @@ class Salmon2FilterForm extends Model
                     throw new Exception();
                 }
 
-                switch (substr($v, 0, $pos)) {
-                    case 'rotation':
-                        $v = substr($v, $pos + 1);
-                        if (preg_match('/^\d+$/', $v)) {
-                            $this->filterRotation = [(int)$v, (int)$v];
-                        } elseif (preg_match('/^(\d+)-(\d+)$/', $v, $match)) {
-                            $this->filterRotation = [
-                                (int)$match[1],
-                                (int)$match[2],
-                            ];
-                        } else {
-                            throw new Exception();
-                        }
-                        return;
+                if (substr($v, 0, $pos) !== 'rotation') {
+                    throw new Exception();
+                }
 
-                    default:
-                        throw new Exception();
+                $v = substr($v, $pos + 1);
+                if (preg_match('/^\d+$/', $v)) {
+                    $this->filterRotation = [(int)$v, (int)$v];
+                } elseif (preg_match('/^(\d+)-(\d+)$/', $v, $match)) {
+                    $this->filterRotation = [
+                        (int)$match[1],
+                        (int)$match[2],
+                    ];
+                } else {
+                    throw new Exception();
                 }
             }
         } catch (Throwable $e) {
@@ -277,7 +270,7 @@ class Salmon2FilterForm extends Model
             } elseif (preg_match('/^(\d{4})-(\d{2})$/', $this->term, $match)) {
                 $now = new DateTimeImmutable()
                     ->setTimezone(new DateTimeZone('Etc/UTC'))
-                    ->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()));
+                    ->setTimestamp(DateTimeHelper::requestTime());
                 $year = (int)$match[1];
                 $month = (int)$match[2];
                 if (
@@ -339,7 +332,7 @@ class Salmon2FilterForm extends Model
                 continue;
             }
 
-            $value = trim((string)$value);
+            $value = trim(TypeHelper::stringOrNull($value) ?? '');
             if ($value !== '') {
                 $results[$attr] = $value;
             }
@@ -375,13 +368,14 @@ class Salmon2FilterForm extends Model
      */
     public function getValidVersions(): array
     {
-        return ArrayHelper::map(
-            $this->versions,
-            fn (SplatoonVersionGroup2 $v): string => 'v' . $v->tag,
-            fn (SplatoonVersionGroup2 $v): string => Yii::t('app', 'Version {0}', [
+        $results = [];
+        foreach ($this->versions as $v) {
+            $results['v' . $v->tag] = Yii::t('app', 'Version {0}', [
                 Yii::t('app-version2', $v->name ?? ''),
-            ]),
-        );
+            ]);
+        }
+
+        return $results;
     }
 
     /**
@@ -389,28 +383,29 @@ class Salmon2FilterForm extends Model
      */
     private function initVersions(): array
     {
-        $versionGroupIds = array_filter(
-            ArrayHelper::getColumn(
-                SplatoonVersion2::find()
-                    ->andWhere(['and',
-                        ['<=', 'released_at', new Now()],
-                    ])
-                    ->asArray()
-                    ->all(),
-                fn (array $row): ?int => version_compare('4.0.0', $row['tag'], '<=')
-                        ? (int)$row['group_id']
-                        : null,
-            ),
-            fn (?int $value): bool => $value !== null,
-        );
+        $versionGroupIds = [];
+        $versions = SplatoonVersion2::find()
+            ->andWhere(['and',
+                ['<=', 'released_at', new Now()],
+            ])
+            ->all();
+        foreach ($versions as $version) {
+            if (version_compare('4.0.0', $version->tag, '<=')) {
+                $versionGroupIds[] = $version->group_id;
+            }
+        }
 
-        return ArrayHelper::map(
-            SplatoonVersionGroup2::find()
-                ->andWhere(['id' => $versionGroupIds])
-                ->orderBy(['tag' => SORT_DESC])
-                ->all(),
-            'tag',
-            fn (SplatoonVersionGroup2 $row): SplatoonVersionGroup2 => $row,
-        );
+        $groups = SplatoonVersionGroup2::find()
+            ->andWhere(['id' => $versionGroupIds])
+            ->orderBy(['tag' => SORT_DESC])
+            ->all();
+
+        // A group without the tag goes under '', as ArrayHelper::map() put it
+        $results = [];
+        foreach ($groups as $group) {
+            $results[(string)$group->tag] = $group;
+        }
+
+        return $results;
     }
 }

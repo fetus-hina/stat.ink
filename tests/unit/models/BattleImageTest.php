@@ -12,7 +12,7 @@ use function in_array;
 use function preg_match;
 use function substr;
 
-class BattleImageTest extends Unit
+final class BattleImageTest extends Unit
 {
     public function testGenerateFilename(): void
     {

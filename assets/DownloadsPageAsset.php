@@ -5,16 +5,22 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
-class DownloadsPageAsset extends AssetBundle
+final class DownloadsPageAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'downloads.css',
     ];
+    #[Override]
     public $depends = [
         'yii\bootstrap\BootstrapAsset',
         AppAsset::class,

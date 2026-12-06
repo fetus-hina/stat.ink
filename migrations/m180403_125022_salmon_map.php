@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m180403_125022_salmon_map extends Migration
+final class m180403_125022_salmon_map extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('salmon_map2', [
@@ -36,6 +39,7 @@ class m180403_125022_salmon_map extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('salmon_map2');

@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\v2;
 
 use Override;
@@ -14,7 +16,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_map;
 
-class RuleAction extends BaseAction
+final class RuleAction extends BaseAction
 {
     /**
      * @return array<mixed>
@@ -25,7 +27,7 @@ class RuleAction extends BaseAction
         $response = Yii::$app->getResponse();
         $response->format = 'json';
         return array_map(
-            fn (Mode2 $mode): array => $mode->toJsonArray(),
+            static fn (Mode2 $mode): array => $mode->toJsonArray(),
             Mode2::find()->with('rules')->all(),
         );
     }

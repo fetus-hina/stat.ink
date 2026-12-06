@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Expression;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
@@ -17,6 +18,7 @@ final class m241010_034216_stat_ability3_x_usage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $columns = [
@@ -33,8 +35,8 @@ final class m241010_034216_stat_ability3_x_usage extends Migration
                 ->from('{{%ability3}}')
                 ->orderBy(['rank' => SORT_ASC])
                 ->all($this->db),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
 
         $zero = new Expression('0.0::double precision');
@@ -121,6 +123,7 @@ final class m241010_034216_stat_ability3_x_usage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_ability3_x_usage}}');
@@ -131,6 +134,7 @@ final class m241010_034216_stat_ability3_x_usage extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

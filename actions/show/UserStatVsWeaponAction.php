@@ -11,22 +11,20 @@ namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\actions\show\userStatVsWeapon\VersusRow;
+use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\DeathReason;
 use app\models\User;
 use yii\db\Query;
-use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
-use function array_map;
 use function implode;
-use function is_int;
 use function sprintf;
-use function strcasecmp;
 use function uasort;
 
-class UserStatVsWeaponAction extends BaseAction
+final class UserStatVsWeaponAction extends BaseAction
 {
     use UserStatFilterTrait;
 
@@ -57,35 +55,20 @@ class UserStatVsWeaponAction extends BaseAction
         return Yii::$app->db->transaction(
             function (): string {
                 $this->createTemporaryTables();
-                $data = array_map(
-                    function (array $data): array {
-                        $battles = $data['battles'] ?? null;
-                        $wins = $data['wins'] ?? null;
-                        $data['win_pct'] = is_int($battles) && is_int($wins) && $battles > 0
-                            ? 100 * $wins / $battles
-                            : null;
+                $data = $this->queryVersus();
+                foreach ($this->queryDeath() as $key => $death) {
+                    // A numeric key has become an int as an array key
+                    $key = (string)$key;
 
-                        $deaths = $data['deaths'] ?? null;
-                        $data['deaths_per_game'] = is_int($battles) && is_int($deaths) && $battles > 0
-                            ? $deaths / $battles
-                            : null;
-                        return $data;
-                    },
-                    ArrayHelper::merge($this->queryVersus(), $this->queryDeath()),
-                );
-                uasort($data, function (array $a, array $b): int {
-                    if ($a['win_pct'] === null) {
-                        if ($b['win_pct'] === null) {
-                            return strcasecmp($a['weapon_name'], $b['weapon_name']);
-                        }
-                        return 1;
-                    }
-                    if ($b['win_pct'] === null) {
-                        return -1;
-                    }
-                    return $b['win_pct'] <=> $a['win_pct']
-                        ?: strcasecmp($a['weapon_name'], $b['weapon_name']);
-                });
+                    // The deaths by a weapon go to its row, and the name of the death reason wins
+                    $row = $data[$key] ??= new VersusRow($key, $death['name']);
+                    $row->weapon_name = $death['name'];
+                    $row->deaths = $death['deaths'];
+                }
+                foreach ($data as $row) {
+                    $row->updateRates();
+                }
+                uasort($data, VersusRow::compare(...));
 
                 return $this->controller->render('user-stat-vs-weapon', [
                     'user' => $this->user,
@@ -180,7 +163,7 @@ class UserStatVsWeaponAction extends BaseAction
     }
 
     /**
-     * @return array<string, array<string, mixed>>
+     * @return array<string, VersusRow>
      */
     protected function queryVersus(): array
     {
@@ -209,43 +192,46 @@ class UserStatVsWeaponAction extends BaseAction
             ->andWhere('{{battle_player}}.[[is_my_team]] = FALSE')
             ->groupBy('{{battle_player}}.[[weapon_id]]');
         foreach ($query->createCommand($db)->queryAll() as $row) {
-            $row['weapon_name'] = Yii::t('app-weapon', $row['weapon_name']);
-            $ret[$row['weapon_key']] = $row;
+            $row = TypeHelper::array($row);
+            $battles = TypeHelper::int($row['battles']);
+            $wins = TypeHelper::int($row['wins']);
+            $subName = TypeHelper::string($row['sub_name']);
+            $specialName = TypeHelper::string($row['special_name']);
 
-            if (!isset($ret[$row['sub_key']])) {
-                $ret[$row['sub_key']] = [
-                    'weapon_key' => $row['sub_key'],
-                    'weapon_name' => Yii::t('app-subweapon', $row['sub_name']),
-                    'battles' => $row['battles'],
-                    'wins' => $row['wins'],
-                ];
-            } else {
-                $ret[$row['sub_key']]['battles'] += $row['battles'];
-                $ret[$row['sub_key']]['wins'] += $row['wins'];
-            }
+            $weapon = new VersusRow(
+                TypeHelper::string($row['weapon_key']),
+                Yii::t('app-weapon', TypeHelper::string($row['weapon_name'])),
+                $subName,
+                $specialName,
+            );
+            $weapon->battles = $battles;
+            $weapon->wins = $wins;
+            $ret[$weapon->weapon_key] = $weapon;
 
-            if (!isset($ret[$row['special_key']])) {
-                $ret[$row['special_key']] = [
-                    'weapon_key' => $row['special_key'],
-                    'weapon_name' => Yii::t('app-special', $row['special_name']),
-                    'battles' => $row['battles'],
-                    'wins' => $row['wins'],
-                ];
-            } else {
-                $ret[$row['special_key']]['battles'] += $row['battles'];
-                $ret[$row['special_key']]['wins'] += $row['wins'];
+            // The sub weapons and special weapons sum up the weapons that have them
+            foreach (
+                [
+                    [TypeHelper::string($row['sub_key']), Yii::t('app-subweapon', $subName)],
+                    [TypeHelper::string($row['special_key']), Yii::t('app-special', $specialName)],
+                ] as [$key, $name]
+            ) {
+                $group = $ret[$key] ??= new VersusRow($key, $name);
+                $group->battles = ($group->battles ?? 0) + $battles;
+                $group->wins = ($group->wins ?? 0) + $wins;
             }
         }
         return $ret;
     }
 
     /**
-     * @return array<string, array<string, mixed>>
+     * The deaths by each reason, with its translated name
+     *
+     * @return array<string, array{name: string, deaths: int}>
      */
     protected function queryDeath(): array
     {
         $names = [];
-        foreach (DeathReason::find()->all() as $obj) {
+        foreach (DeathReason::find()->with('type')->all() as $obj) {
             $names[$obj->key] = $obj->getTranslatedName();
         }
 
@@ -267,8 +253,12 @@ class UserStatVsWeaponAction extends BaseAction
             )
             ->groupBy('{{battle_death_reason}}.[[reason_id]]');
         foreach ($query->createCommand($db)->queryAll() as $row) {
-            $row['weapon_name'] = $names[$row['weapon_key']] ?? $row['weapon_key'];
-            $ret[$row['weapon_key']] = $row;
+            $row = TypeHelper::array($row);
+            $key = TypeHelper::string($row['weapon_key']);
+            $ret[$key] = [
+                'name' => $names[$key] ?? $key,
+                'deaths' => TypeHelper::int($row['deaths']),
+            ];
         }
         return $ret;
     }

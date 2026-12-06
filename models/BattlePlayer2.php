@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
@@ -28,27 +31,27 @@ use const SORT_DESC;
 /**
  * This is the model class for table "battle_player2".
  *
- * @property integer $id
- * @property integer $battle_id
- * @property boolean $is_my_team
- * @property boolean $is_me
- * @property integer|null $weapon_id
- * @property integer|null $level
- * @property integer|null $rank_in_team
- * @property integer|null $kill
- * @property integer|null $death
- * @property integer|null $point
- * @property integer|null $my_kill
- * @property integer|null $kill_or_assist
- * @property integer|null $special
- * @property integer|null $rank_id
+ * @property int $id
+ * @property int $battle_id
+ * @property bool $is_my_team
+ * @property bool $is_me
+ * @property int|null $weapon_id
+ * @property int|null $level
+ * @property int|null $rank_in_team
+ * @property int|null $kill
+ * @property int|null $death
+ * @property int|null $point
+ * @property int|null $my_kill
+ * @property int|null $kill_or_assist
+ * @property int|null $special
+ * @property int|null $rank_id
  * @property string|null $name
- * @property integer|null $gender_id
- * @property integer|null $fest_title_id
+ * @property int|null $gender_id
+ * @property int|null $fest_title_id
  * @property string|null $splatnet_id
- * @property integer|null $star_rank
- * @property boolean|null $top_500
- * @property integer|null $species_id
+ * @property int|null $star_rank
+ * @property bool|null $top_500
+ * @property int|null $species_id
  *
  * @property Battle2 $battle
  * @property FestTitle|null $festTitle
@@ -63,11 +66,12 @@ use const SORT_DESC;
  * @property-read string $anonymizeSeed
  * @property-read bool $isDisconnected
  */
-class BattlePlayer2 extends ActiveRecord
+final class BattlePlayer2 extends ActiveRecord
 {
     private User|false|null $user = false;
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             // [
@@ -77,10 +81,8 @@ class BattlePlayer2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'battle_player2';
     }
@@ -88,7 +90,8 @@ class BattlePlayer2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['battle_id', 'is_my_team', 'is_me'], 'required'],
@@ -132,7 +135,8 @@ class BattlePlayer2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -159,26 +163,17 @@ class BattlePlayer2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle()
+    public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle2::class, ['id' => 'battle_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRank()
+    public function getRank(): ActiveQuery
     {
         return $this->hasOne(Rank2::class, ['id' => 'rank_id']);
     }
@@ -232,8 +227,8 @@ class BattlePlayer2 extends ActiveRecord
         if ($this->kill === null || $this->death === null) {
             return null;
         }
-        if ($this->death == 0) {
-            if ($this->kill == 0) {
+        if ($this->death === 0) {
+            if ($this->kill === 0) {
                 return NAN;
             }
             return INF;
@@ -262,7 +257,7 @@ class BattlePlayer2 extends ActiveRecord
         if ($this->kill === null || $this->death === null) {
             return null;
         }
-        if ($this->kill == 0 && $this->death == 0) {
+        if ($this->kill === 0 && $this->death === 0) {
             return NAN;
         }
         return $this->kill * 100 / ($this->kill + $this->death);
@@ -308,7 +303,7 @@ class BattlePlayer2 extends ActiveRecord
         if ((string)$this->point === '') {
             return false;
         }
-        return $this->point == 0;
+        return $this->point === 0;
     }
 
     public function getAnonymizeSeed(): string

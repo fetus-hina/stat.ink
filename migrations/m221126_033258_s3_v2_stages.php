@@ -17,6 +17,7 @@ final class m221126_033258_s3_v2_stages extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $at = '2022-12-01T00:00:00+00:00';
@@ -42,6 +43,7 @@ final class m221126_033258_s3_v2_stages extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $ids = [
@@ -55,6 +57,7 @@ final class m221126_033258_s3_v2_stages extends Migration
         return true;
     }
 
+    #[Override]
     public function vacuumTables(): array
     {
         return [

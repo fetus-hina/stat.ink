@@ -16,7 +16,6 @@ use yii\db\Query;
 use yii\db\Transaction;
 
 use function array_map;
-use function assert;
 use function implode;
 use function vsprintf;
 
@@ -35,7 +34,7 @@ trait TideEventTrait
                         implode(
                             ', ',
                             array_map(
-                                fn (string $columnName): string => $db->quoteColumnName($columnName),
+                                static fn (string $columnName): string => $db->quoteColumnName($columnName),
                                 ['stage_id', 'big_stage_id', 'tide_id', 'event_id', 'jobs', 'cleared'],
                             ),
                         ),

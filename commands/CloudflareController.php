@@ -47,7 +47,7 @@ use const FILTER_FLAG_IPV6;
 use const FILTER_VALIDATE_IP;
 use const STDERR;
 
-class CloudflareController extends Controller
+final class CloudflareController extends Controller
 {
     public function actionUpdateIpRanges(): int
     {
@@ -85,16 +85,16 @@ class CloudflareController extends Controller
             $this->downloadIpRangesFile('https://www.cloudflare.com/ips-v6', FILTER_FLAG_IPV6) ?: [],
         );
 
-        $removeNetmask = fn (string $cidr): string => (($pos = strpos($cidr, '/')) === false)
+        $removeNetmask = static fn (string $cidr): string => (($pos = strpos($cidr, '/')) === false)
                 ? $cidr
                 : substr($cidr, 0, $pos);
 
-        $isIPv4 = function (string $cidr) use ($removeNetmask): bool {
+        $isIPv4 = static function (string $cidr) use ($removeNetmask): bool {
             $filtered = filter_var($removeNetmask($cidr), FILTER_VALIDATE_IP, FILTER_FLAG_IPV4);
             return $filtered !== false;
         };
 
-        usort($list, function (string $a, string $b) use ($removeNetmask, $isIPv4): int {
+        usort($list, static function (string $a, string $b) use ($removeNetmask, $isIPv4): int {
             $aAddr = $removeNetmask($a);
             $bAddr = $removeNetmask($b);
 

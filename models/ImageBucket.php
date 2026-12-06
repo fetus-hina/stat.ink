@@ -9,26 +9,29 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "image_bucket".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  *
  * @property BattleImage2[] $battleImage2s
  * @property BattleImage[] $battleImages
  */
-class ImageBucket extends ActiveRecord
+final class ImageBucket extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'image_bucket';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['name'], 'required'],
@@ -36,7 +39,8 @@ class ImageBucket extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

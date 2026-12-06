@@ -5,17 +5,20 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\user;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\UserLanguageForm;
 use yii\web\Cookie;
 use yii\web\ViewAction as BaseAction;
 
 use function time;
 
-class LanguageAction extends BaseAction
+final class LanguageAction extends BaseAction
 {
     private ?string $previousLanguage = null;
 
@@ -37,7 +40,7 @@ class LanguageAction extends BaseAction
         $response->format = 'json';
 
         $form = $this->makeValidationModel();
-        $form->language = Yii::$app->getRequest()->post('language');
+        $form->language = TypeHelper::stringOrNull(Yii::$app->getRequest()->post('language'));
         if (!$form->validate()) {
             $response->statusCode = 400;
             return ['errors' => $form->getErrors()];

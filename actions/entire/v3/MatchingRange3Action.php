@@ -29,6 +29,7 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 
+use function array_find;
 use function array_keys;
 use function array_map;
 use function in_array;
@@ -47,8 +48,8 @@ use const SORT_NUMERIC;
  */
 final class MatchingRange3Action extends Action
 {
-    private const PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
-    private const PARAM_RULE_ID = 'rule';
+    private const string PARAM_SEASON_ID = Season3Helper::DEFAULT_SEASON_PARAM_NAME;
+    private const string PARAM_RULE_ID = 'rule';
 
     public function run(): Response|string
     {
@@ -73,10 +74,8 @@ final class MatchingRange3Action extends Action
         $ruleKey = Yii::$app->request->get(self::PARAM_RULE_ID);
         $rule = null;
         if (is_string($ruleKey) && $ruleKey !== '') {
-            $rule = ArrayHelper::getValue(
-                ArrayHelper::index($rules, 'key'),
-                $ruleKey,
-            ) ?? throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
+            $rule = array_find($rules, static fn (Rule3 $v): bool => $v->key === $ruleKey)
+                ?? throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 
         $seasons = $this->getSeasons($db);
@@ -90,7 +89,7 @@ final class MatchingRange3Action extends Action
         }
 
         // Seasons without data are not selectable in the season selector
-        if (!in_array($season->id, array_map(fn (Season3 $v): int => $v->id, $seasons), true)) {
+        if (!in_array($season->id, array_map(static fn (Season3 $v): int => $v->id, $seasons), true)) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 
@@ -106,13 +105,13 @@ final class MatchingRange3Action extends Action
             'spread' => $this->getCountRows($db, StatMatchingRangeSpread3::class, 'spread', 'teams', $season, $rule, $series),
             'mrDiff' => $this->getWinRows($db, StatMatchingRangeDiff3::class, 'mr_diff', 'higher_wins', $season, $rule, $series),
             'spreadDiff' => $this->getWinRows($db, StatMatchingRangeSpreadDiff3::class, 'spread_diff', 'wider_wins', $season, $rule, $series),
-            'ruleUrl' => fn (?Rule3 $rule): string => Url::to(
+            'ruleUrl' => static fn (?Rule3 $rule): string => Url::to(
                 ['entire/matching-range3',
                     self::PARAM_SEASON_ID => $season->id,
                     self::PARAM_RULE_ID => $rule?->key,
                 ],
             ),
-            'seasonUrl' => fn (Season3 $season): string => Url::to(
+            'seasonUrl' => static fn (Season3 $season): string => Url::to(
                 ['entire/matching-range3',
                     self::PARAM_SEASON_ID => $season->id,
                     self::PARAM_RULE_ID => $rule?->key,
@@ -141,14 +140,13 @@ final class MatchingRange3Action extends Action
      */
     private function getRules(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Rule3::find()
                 ->innerJoinWith('group', false)
                 ->andWhere(['{{%rule_group3}}.[[key]]' => 'gachi'])
                 ->orderBy(['{{%rule3}}.[[rank]]' => SORT_ASC])
                 ->all($db),
             'id',
-            fn (Rule3 $v): Rule3 => $v,
         );
     }
 
@@ -157,10 +155,9 @@ final class MatchingRange3Action extends Action
      */
     private function getSeries(Connection $db): array
     {
-        $lobbies = ArrayHelper::map(
+        $lobbies = ArrayHelper::index(
             Lobby3::find()->andWhere(['key' => ['xmatch', 'bankara_challenge']])->all($db),
             'key',
-            fn (Lobby3 $v): Lobby3 => $v,
         );
 
         $threshold = Yii::$app->formatter->asPower(MatchingRange3Helper::X_POWER_THRESHOLD, 0);

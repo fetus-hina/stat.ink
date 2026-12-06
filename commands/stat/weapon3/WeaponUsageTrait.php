@@ -50,7 +50,9 @@ trait WeaponUsageTrait
         $db = Yii::$app->db;
 
         $db->transaction(
-            fn (Connection $db) => $this->makeStatWeapon3UsageImpl($db),
+            function (Connection $db): void {
+                $this->makeStatWeapon3UsageImpl($db);
+            },
             Transaction::REPEATABLE_READ,
         );
 
@@ -93,7 +95,7 @@ trait WeaponUsageTrait
             implode(
                 ', ',
                 array_map(
-                    fn (string $columnName): string => $db->quoteColumnName($columnName),
+                    static fn (string $columnName): string => $db->quoteColumnName($columnName),
                     array_keys($select->select ?? throw new LogicException('No columns selected')),
                 ),
             ),
@@ -117,7 +119,7 @@ trait WeaponUsageTrait
             implode(
                 ', ',
                 array_map(
-                    fn (string $columnName): string => $db->quoteColumnName($columnName),
+                    static fn (string $columnName): string => $db->quoteColumnName($columnName),
                     array_keys($select->select ?? throw new LogicException('No columns selected')),
                 ),
             ),
@@ -141,7 +143,7 @@ trait WeaponUsageTrait
             implode(
                 ', ',
                 array_map(
-                    fn (string $columnName): string => $db->quoteColumnName($columnName),
+                    static fn (string $columnName): string => $db->quoteColumnName($columnName),
                     array_keys($select->select ?? throw new LogicException('No columns selected')),
                 ),
             ),
@@ -165,7 +167,7 @@ trait WeaponUsageTrait
             implode(
                 ', ',
                 array_map(
-                    fn (string $columnName): string => $db->quoteColumnName($columnName),
+                    static fn (string $columnName): string => $db->quoteColumnName($columnName),
                     array_keys($select->select ?? throw new LogicException('No columns selected')),
                 ),
             ),
@@ -308,7 +310,7 @@ trait WeaponUsageTrait
                     : null,
                 'weapon_id' => '{{%battle_player3}}.[[weapon_id]]',
             ],
-            fn (mixed $v): bool => $v !== null,
+            static fn (mixed $v): bool => $v !== null,
         );
 
         $select = new Query()
@@ -418,7 +420,7 @@ trait WeaponUsageTrait
      */
     private function buildSelectMetricsForWeapon3Usage(string $baseName, string $column, bool $mode = true): array
     {
-        $percentile = fn (string $column, int $percentile): string => sprintf(
+        $percentile = static fn (string $column, int $percentile): string => sprintf(
             'PERCENTILE_CONT(%.2f) WITHIN GROUP (ORDER BY %s)',
             $percentile / 100.0,
             $column,

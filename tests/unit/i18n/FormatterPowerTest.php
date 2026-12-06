@@ -7,7 +7,7 @@ namespace tests\i18n;
 use Codeception\Test\Unit;
 use app\components\i18n\Formatter;
 
-class FormatterPowerTest extends Unit
+final class FormatterPowerTest extends Unit
 {
     private function createFormatter(string $locale): Formatter
     {

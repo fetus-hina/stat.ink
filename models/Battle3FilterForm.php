@@ -11,9 +11,13 @@ namespace app\models;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\DateTimeLocal;
+use app\components\helpers\TypeHelper;
+use app\enums\BattleResultFilter3;
+use app\enums\PlayedWithSide3;
 use app\models\battle3FilterForm\DropdownListTrait;
 use app\models\battle3FilterForm\PermalinkTrait;
 use app\models\battle3FilterForm\QueryDecoratorTrait;
@@ -21,13 +25,13 @@ use yii\base\Model;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 
+use function array_column;
 use function array_merge;
 use function filter_var;
 use function is_array;
 use function is_int;
 use function is_string;
 use function preg_match;
-use function sprintf;
 use function substr;
 
 use const FILTER_VALIDATE_INT;
@@ -39,22 +43,13 @@ final class Battle3FilterForm extends Model
     use PermalinkTrait;
     use QueryDecoratorTrait;
 
-    public const PREFIX_WEAPON_MAIN = '~';
-    public const PREFIX_WEAPON_SPECIAL = '*';
-    public const PREFIX_WEAPON_SUB = '+';
-    public const PREFIX_WEAPON_TYPE = '@';
-    public const PREFIX_TERM_SEASON = '@';
+    public const string PREFIX_WEAPON_MAIN = '~';
+    public const string PREFIX_WEAPON_SPECIAL = '*';
+    public const string PREFIX_WEAPON_SUB = '+';
+    public const string PREFIX_WEAPON_TYPE = '@';
+    public const string PREFIX_TERM_SEASON = '@';
 
-    public const RESULT_NOT_DRAW = '~not_draw';
-    public const RESULT_NOT_WIN = '~not_win';
-    public const RESULT_UNKNOWN = '~unknown';
-    public const RESULT_VIRTUAL_LOSE = '~lose';
-    public const RESULT_WIN_OR_LOSE = '~win_lose';
-
-    public const LOBBY_NOT_PRIVATE = '!private';
-
-    public const PLAYED_WITH_SIDE_GOOD_GUYS = 'good_guys';
-    public const PLAYED_WITH_SIDE_BAD_GUYS = 'bad_guys';
+    public const string LOBBY_NOT_PRIVATE = '!private';
 
     public ?string $lobby = null;
     public ?string $rule = null;
@@ -68,10 +63,8 @@ final class Battle3FilterForm extends Model
     public ?string $played_with = null;
     public ?string $played_with_side = null;
 
-    /**
-     * @inheritdoc
-     */
-    public function formName()
+    #[Override]
+    public function formName(): string
     {
         return 'f';
     }
@@ -79,7 +72,8 @@ final class Battle3FilterForm extends Model
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['lobby', 'rule', 'map', 'weapon', 'result', 'knockout', 'term'], 'string'],
@@ -112,13 +106,10 @@ final class Battle3FilterForm extends Model
                 ),
             ],
             [['result'], 'in',
-                'range' => array_merge(self::getKeyList(Result3::class), [
-                    self::RESULT_NOT_DRAW,
-                    self::RESULT_NOT_WIN,
-                    self::RESULT_UNKNOWN,
-                    self::RESULT_VIRTUAL_LOSE,
-                    self::RESULT_WIN_OR_LOSE,
-                ]),
+                'range' => array_merge(
+                    self::getKeyList(Result3::class),
+                    array_column(BattleResultFilter3::cases(), 'value'),
+                ),
             ],
             [['knockout'], 'in',
                 'range' => ['yes', 'no'],
@@ -129,24 +120,21 @@ final class Battle3FilterForm extends Model
 
             [['term_from', 'term_to'], 'filter', 'filter' => DateTimeLocal::toFormValue(...)],
             [['term_from', 'term_to'], 'required',
-                'when' => fn (self $model): bool => $model->term === 'term',
+                'when' => static fn (self $model): bool => $model->term === 'term',
             ],
             [['term_from', 'term_to'], 'datetime',
                 'format' => 'php:Y-m-d H:i:s',
-                'when' => fn (self $model, string $attribute): bool => substr((string)$model->$attribute, 0, 1) !== '@',
+                'when' => static fn (self $model, string $attribute): bool => substr(TypeHelper::stringOrEmpty($model->$attribute), 0, 1) !== '@',
             ],
             [['term_from', 'term_to'], 'match',
                 'pattern' => '/^@\d+$/',
-                'when' => fn (self $model, string $attribute): bool => substr((string)$model->$attribute, 0, 1) === '@',
+                'when' => static fn (self $model, string $attribute): bool => substr(TypeHelper::stringOrEmpty($model->$attribute), 0, 1) === '@',
             ],
             [['played_with'], 'match',
                 'pattern' => '/^[0-9a-f]{32}$/',
             ],
             [['played_with_side'], 'in',
-                'range' => [
-                    self::PLAYED_WITH_SIDE_GOOD_GUYS,
-                    self::PLAYED_WITH_SIDE_BAD_GUYS,
-                ],
+                'range' => array_column(PlayedWithSide3::cases(), 'value'),
             ],
         ];
     }
@@ -154,7 +142,8 @@ final class Battle3FilterForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'knockout' => Yii::t('app-results', 'Knockout'),
@@ -210,9 +199,7 @@ final class Battle3FilterForm extends Model
     {
         return ArrayHelper::getColumn(
             $modelClass::find()->orderBy(['key' => SORT_ASC])->all(),
-            fn (ActiveRecord $model): string => $prefix !== null
-                ? sprintf('%s%s', $prefix, $model->getAttribute('key'))
-                : $model->getAttribute('key'),
+            static fn (ActiveRecord $model): string => $prefix . TypeHelper::string($model->getAttribute('key')),
         );
     }
 

@@ -16,6 +16,7 @@ final class m230601_041054_turf extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -51,6 +52,7 @@ final class m230601_041054_turf extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -87,7 +89,7 @@ final class m230601_041054_turf extends Migration
             implode(
                 ' ',
                 array_map(
-                    fn (string $key, ?int $value): string => vsprintf('WHEN %s THEN %s', [
+                    static fn (string $key, ?int $value): string => vsprintf('WHEN %s THEN %s', [
                         $db->quoteValue($key),
                         $value === null ? 'NULL' : (string)$value,
                     ]),
@@ -101,6 +103,7 @@ final class m230601_041054_turf extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

@@ -16,6 +16,7 @@ use app\components\formatters\api\v3\BattleApiFormatter;
 use app\components\jobs\BattlePlayedWith3Job;
 use app\components\jobs\S3ImgGenPrefetchJob;
 use app\components\jobs\SlackJob;
+use app\enums\S3ImgGenPrefetchType;
 use app\models\Battle3;
 use app\models\api\v3\PostBattleForm;
 use app\models\api\v3\postBattle\PlayerForm;
@@ -45,7 +46,7 @@ final class PostBattleAction extends Action
     {
         $form = Yii::createObject(PostBattleForm::class);
         $params = Yii::$app->request->getBodyParams();
-        $form->attributes = is_array($params) ? $params : [];
+        $form->load(is_array($params) ? $params : [], '');
         foreach (['image_judge', 'image_result', 'image_gear'] as $key) {
             if (!$form->$key) {
                 $form->$key = UploadedFile::getInstanceByName($key);
@@ -67,7 +68,9 @@ final class PostBattleAction extends Action
                 if (is_array($form->$attr) && $form->$attr) {
                     foreach ($form->$attr as $player) {
                         $playerModel = Yii::createObject(PlayerForm::class);
-                        $playerModel->attributes = $player;
+                        if (is_array($player)) {
+                            $playerModel->setAttributes($player);
+                        }
                         if (!$playerModel->validate() && $playerModel->hasErrors('weapon')) {
                             Yii::warning(
                                 'Player Weapon Error: ' .
@@ -104,7 +107,7 @@ final class PostBattleAction extends Action
                         'battlePlayer3s.weapon.weapon3Aliases',
                     ],
                     array_map(
-                        fn (string $base): array => [
+                        static fn (string $base): array => [
                             "battlePlayer3s.{$base}",
                             "battlePlayer3s.{$base}.ability",
                             "battlePlayer3s.{$base}.gearConfigurationSecondary3s",
@@ -193,7 +196,7 @@ final class PostBattleAction extends Action
                 ->priority(S3ImgGenPrefetchJob::getJobPriority())
                 ->push(
                     new S3ImgGenPrefetchJob([
-                        'type' => S3ImgGenPrefetchJob::TYPE_BATTLE,
+                        'type' => S3ImgGenPrefetchType::Battle->value,
                         'uuid' => $battle->uuid,
                     ]),
                 );

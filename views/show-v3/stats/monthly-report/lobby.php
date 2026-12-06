@@ -23,7 +23,7 @@ use yii\web\View;
  */
 
 // Columns: 2 (xs - md), 4 (lg)
-$clearfix = fn (int $count): string => implode('', array_filter([
+$clearfix = static fn (int $count): string => implode('', array_filter([
   $count % 2 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-xs-block visible-sm-block visible-md-block']) : null,
   $count % 4 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-lg-block']) : null,
 ]));

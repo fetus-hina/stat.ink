@@ -81,7 +81,7 @@ return [
         ])
         ->asArray()
         ->all(),
-      fn (array $v): ?float => TypeHelper::floatOrNull($v['x_power'] ?? null),
+      static fn (array $v): ?float => TypeHelper::floatOrNull($v['x_power'] ?? null),
     );
     if (count($xPowerList) < 2) {
       return null;
@@ -115,7 +115,7 @@ return [
             'stepped' => 'before',
             'type' => 'line',
             'data' => array_map(
-              fn (int $x, ?float $y) => compact('x', 'y'),
+              static fn (int $x, ?float $y): array => compact('x', 'y'),
               range(-1 * count($xPowerList) + 1, 0),
               $xPowerList,
             ),

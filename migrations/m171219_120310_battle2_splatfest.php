@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m171219_120310_battle2_splatfest extends Migration
+final class m171219_120310_battle2_splatfest extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle2}} ' . implode(', ', [
@@ -17,6 +20,7 @@ class m171219_120310_battle2_splatfest extends Migration
         ]));
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle2}} ' . implode(', ', [

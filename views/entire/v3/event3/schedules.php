@@ -31,8 +31,8 @@ $placeholder = '--id--';
     (string)$schedule->id,
     ArrayHelper::map(
       $schedules,
-      fn (EventSchedule3 $schedule): string => (string)$schedule->id,
-      fn (EventSchedule3 $schedule): string => vsprintf('%s (%s)', [
+      static fn (EventSchedule3 $schedule): string => (string)$schedule->id,
+      static fn (EventSchedule3 $schedule): string => vsprintf('%s (%s)', [
         Yii::$app->formatter->asDate($schedule->start_at),
         Yii::t('app-rule3', $schedule->rule->name ?? '?'),
       ]),

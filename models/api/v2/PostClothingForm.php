@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v2;
 
 use Override;
@@ -12,9 +14,10 @@ use app\components\behaviors\FixAttributesBehavior;
 
 use function array_merge;
 
-class PostClothingForm extends BaseGearForm
+final class PostClothingForm extends BaseGearForm
 {
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return array_merge(parent::behaviors(), [
             [

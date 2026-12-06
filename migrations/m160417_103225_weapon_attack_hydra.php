@@ -5,16 +5,20 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\SplatoonVersion;
 use app\models\Weapon;
 use yii\db\Migration;
 
-class m160417_103225_weapon_attack_hydra extends Migration
+final class m160417_103225_weapon_attack_hydra extends Migration
 {
+    #[Override]
     public function safeUp()
     {
-        $version = SplatoonVersion::findOne(['tag' => '2.7.0'])->id;
-        $weapon = Weapon::findOne(['key' => 'hydra'])->id;
+        $version = TypeHelper::instanceOf(SplatoonVersion::findOne(['tag' => '2.7.0']), SplatoonVersion::class)->id;
+        $weapon = TypeHelper::instanceOf(Weapon::findOne(['key' => 'hydra']), Weapon::class)->id;
         $this->insert('weapon_attack', [
             'version_id' => $version,
             'main_weapon_id' => $weapon,
@@ -22,10 +26,11 @@ class m160417_103225_weapon_attack_hydra extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
-        $version = SplatoonVersion::findOne(['tag' => '2.7.0'])->id;
-        $weapon = Weapon::findOne(['key' => 'hydra'])->id;
+        $version = TypeHelper::instanceOf(SplatoonVersion::findOne(['tag' => '2.7.0']), SplatoonVersion::class)->id;
+        $weapon = TypeHelper::instanceOf(Weapon::findOne(['key' => 'hydra']), Weapon::class)->id;
         $this->delete('weapon_attack', [
             'version_id' => $version,
             'main_weapon_id' => $weapon,

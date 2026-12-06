@@ -9,20 +9,23 @@ declare(strict_types=1);
 
 namespace app\components\behaviors;
 
+use Override;
 use app\models\HttpUserAgent;
 use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveRecord;
 
-class UserAgentBehavior extends AttributeBehavior
+final class UserAgentBehavior extends AttributeBehavior
 {
     /**
      * @var array<string, string[]>
      */
+    #[Override]
     public $attributes = [
         ActiveRecord::EVENT_BEFORE_INSERT => [ 'user_agent_id' ],
     ];
 
-    protected function getValue($event)
+    #[Override]
+    protected function getValue($event): ?int
     {
         if (!$model = HttpUserAgent::findOrCreate()) {
             return null;

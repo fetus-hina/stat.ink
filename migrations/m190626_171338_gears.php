@@ -10,10 +10,11 @@ declare(strict_types=1);
 use app\components\db\GearMigration;
 use app\components\db\Migration;
 
-class m190626_171338_gears extends Migration
+final class m190626_171338_gears extends Migration
 {
     use GearMigration;
 
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getGears() as $gearData) {
@@ -21,6 +22,7 @@ class m190626_171338_gears extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->getGears() as $gearData) {
@@ -28,6 +30,9 @@ class m190626_171338_gears extends Migration
         }
     }
 
+    /**
+     * @return list<array{string, string, string, string, string|null, int|null}>
+     */
     public function getGears(): array
     {
         return [

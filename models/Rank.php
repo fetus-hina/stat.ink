@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -19,11 +22,11 @@ use const SORT_DESC;
 /**
  * This is the model class for table "rank".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer $group_id
- * @property integer $int_base
+ * @property int $group_id
+ * @property int $int_base
  *
  * @property Battle[] $battles
  * @property RankGroup $group
@@ -32,10 +35,8 @@ final class Rank extends ActiveRecord
 {
     use SafeFindOneTrait;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'rank';
     }
@@ -43,7 +44,8 @@ final class Rank extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name', 'int_base'], 'required'],
@@ -57,7 +59,8 @@ final class Rank extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -66,18 +69,12 @@ final class Rank extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['rank_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGroup()
+    public function getGroup(): ActiveQuery
     {
         return $this->hasOne(RankGroup::class, ['id' => 'group_id']);
     }
@@ -104,7 +101,6 @@ final class Rank extends ActiveRecord
             ->andWhere(['<=', '{{rank}}.[[int_base]]', $intRank])
             ->orderBy(['int_base' => SORT_DESC])
             ->limit(1)
-            ->asArray()
             ->one();
 
         if (!$rank) {
@@ -113,8 +109,8 @@ final class Rank extends ActiveRecord
 
         return sprintf(
             '%s %d',
-            Yii::t('app-rank', $rank['name']),
-            $intRank - $rank['int_base'],
+            Yii::t('app-rank', $rank->name),
+            $intRank - $rank->int_base,
         );
     }
 }

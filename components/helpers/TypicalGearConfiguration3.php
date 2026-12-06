@@ -71,6 +71,11 @@ final class TypicalGearConfiguration3
     private const float EPSILON = 1.0e-9;
 
     /**
+     * @var array<string, list<list<int>>> "{$n}:{$k}" => combinations
+     */
+    private static array $combinations = [];
+
+    /**
      * @param array<string, string|null> $abilities Ability keys in rank order.
      *   The value is the gear type key for the primary-only abilities, null otherwise.
      * @param array<string, float> $averages Ability key => average GP
@@ -102,7 +107,7 @@ final class TypicalGearConfiguration3
 
         // The error of the primary-only abilities when none of them are mounted
         $baseError = array_sum(
-            array_map(fn (array $info): float => $info['average'] ** 2, $primaryOnlys),
+            array_map(static fn (array $info): float => $info['average'] ** 2, $primaryOnlys),
         );
 
         $regularKeys = array_keys($regulars);
@@ -136,12 +141,12 @@ final class TypicalGearConfiguration3
                     continue;
                 }
 
-                $regularPrimaries = array_map(fn (int $i): string => $regularKeys[$i], $indices);
+                $regularPrimaries = array_map(static fn (int $i): string => $regularKeys[$i], $indices);
 
                 // Stable sort: ties keep the rank order
                 usort(
                     $regularPrimaries,
-                    fn (string $a, string $b): int => $regulars[$b] <=> $regulars[$a],
+                    static fn (string $a, string $b): int => $regulars[$b] <=> $regulars[$a],
                 );
 
                 $primaries = $pattern;
@@ -159,7 +164,7 @@ final class TypicalGearConfiguration3
 
         $rankOrder = array_keys($abilities);
         return array_map(
-            fn (array $candidate): array => [
+            static fn (array $candidate): array => [
                 'error' => $candidate['error'],
                 'config' => self::makeConfig(
                     $candidate['primaries'],
@@ -314,9 +319,7 @@ final class TypicalGearConfiguration3
      */
     private static function combinations(int $n, int $k): array
     {
-        static $cache = [];
-
-        return $cache["{$n}:{$k}"] ??= self::combinationsImpl($n, $k, 0);
+        return self::$combinations["{$n}:{$k}"] ??= self::combinationsImpl($n, $k, 0);
     }
 
     /**
@@ -369,10 +372,10 @@ final class TypicalGearConfiguration3
             $totals[$key] = ($totals[$key] ?? 0) + self::PRIMARY_GP;
         }
         $displayOrder = $rankOrder;
-        usort($displayOrder, fn (string $a, string $b): int => $totals[$b] <=> $totals[$a]);
+        usort($displayOrder, static fn (string $a, string $b): int => $totals[$b] <=> $totals[$a]);
 
-        $free = array_map(fn (): int => self::SECONDARY_SLOTS, $primaries);
-        $placed = array_map(fn (): array => [], $primaries);
+        $free = array_map(static fn (): int => self::SECONDARY_SLOTS, $primaries);
+        $placed = array_map(static fn (): array => [], $primaries);
 
         foreach ($primaries as $gearType => $key) {
             $n = min($counts[$key] ?? 0, $free[$gearType]);
@@ -383,9 +386,9 @@ final class TypicalGearConfiguration3
             }
         }
 
-        $items = array_filter($counts, fn (int $n): bool => $n > 0);
+        $items = array_filter($counts, static fn (int $n): bool => $n > 0);
         $itemKeys = array_keys($items);
-        usort($itemKeys, fn (string $a, string $b): int => $items[$b] <=> $items[$a]);
+        usort($itemKeys, static fn (string $a, string $b): int => $items[$b] <=> $items[$a]);
 
         foreach ($itemKeys as $key) {
             $rest = $items[$key];
@@ -403,7 +406,7 @@ final class TypicalGearConfiguration3
             $list = [];
             $orderedKeys = array_merge(
                 [$primaryKey],
-                array_values(array_filter($displayOrder, fn (string $k): bool => $k !== $primaryKey)),
+                array_values(array_filter($displayOrder, static fn (string $k): bool => $k !== $primaryKey)),
             );
             foreach ($orderedKeys as $key) {
                 for ($i = 0; $i < ($placed[$gearType][$key] ?? 0); ++$i) {

@@ -17,9 +17,9 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "event_schedule3".
  *
- * @property integer $id
- * @property integer $event_id
- * @property integer $rule_id
+ * @property int $id
+ * @property int $event_id
+ * @property int $rule_id
  * @property-read string $start_at
  * @property-write string|ExpressionInterface $start_at
  * @property-read string $end_at
@@ -37,15 +37,16 @@ use yii\db\ExpressionInterface;
  * @property Special3[] $specials
  * @property Weapon3[] $weapons
  */
-class EventSchedule3 extends ActiveRecord
+final class EventSchedule3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'event_schedule3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['event_id', 'rule_id', 'start_at', 'end_at'], 'required'],
@@ -58,7 +59,7 @@ class EventSchedule3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

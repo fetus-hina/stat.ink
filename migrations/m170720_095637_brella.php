@@ -5,11 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
-use app\components\db\Migration;
-use yii\db\Query;
+declare(strict_types=1);
 
-class m170720_095637_brella extends Migration
+use app\components\db\Migration;
+
+final class m170720_095637_brella extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('weapon_category2', [
@@ -19,14 +21,11 @@ class m170720_095637_brella extends Migration
         $this->insert('weapon_type2', [
             'key' => 'brella',
             'name' => 'Brellas',
-            'category_id' => (new Query())
-                ->select('id')
-                ->from('weapon_category2')
-                ->where(['key' => 'brella'])
-                ->scalar(),
+            'category_id' => $this->key2id('weapon_category2', 'brella'),
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('weapon_type2', ['key' => 'brella']);

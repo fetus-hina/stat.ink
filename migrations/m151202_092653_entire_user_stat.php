@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151202_092653_entire_user_stat extends Migration
+final class m151202_092653_entire_user_stat extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('stat_entire_user', [
@@ -18,6 +21,7 @@ class m151202_092653_entire_user_stat extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('stat_entire_user');

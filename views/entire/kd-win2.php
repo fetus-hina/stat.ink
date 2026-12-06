@@ -20,7 +20,6 @@ use app\models\Rule2;
 use app\models\SplatoonVersionGroup2;
 use app\models\WeaponType2;
 use yii\bootstrap\ActiveForm;
-use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
@@ -48,7 +47,7 @@ TableResponsiveForceAsset::register($this);
   <p>
     <?= Html::encode(Yii::t(
       'app-entire',
-      'This website has color-blind support. Please check "Color-Blind Support" in the "Username/Guest" menu of the navbar to enable it.'
+      'This website has color-blind support. Please check "Color-Blind Support" in the "Username/Guest" menu of the navbar to enable it.',
     )) . "\n" ?>
   </p>
   <?= AdWidget::widget() . "\n" ?>
@@ -60,7 +59,6 @@ TableResponsiveForceAsset::register($this);
     <li><?= Html::a('Splatoon', ['entire/kd-win']) ?></li>
   </ul>
 
-<?php // filter {{{ ?>
 <?php $this->registerCss('.help-block{display:none}') ?>
   <?php $_form = ActiveForm::begin([
     'id' => 'filter-form',
@@ -78,7 +76,7 @@ TableResponsiveForceAsset::register($this);
       ->label(false)
       ->dropDownList(array_merge(
         ['' => Yii::t('app-map2', 'Any Stage')],
-        Map2::getSortedMap()
+        Map2::getSortedMap(),
       )) . "\n"
     ?>
     <?= $_form->field($filter, 'rank')
@@ -88,13 +86,10 @@ TableResponsiveForceAsset::register($this);
         ArrayHelper::map(
           RankGroup2::find()
             ->orderBy(['id' => SORT_DESC])
-            ->asArray()
             ->all(),
           'key',
-          function (array $row): string {
-            return Yii::t('app-rank2', $row['name']);
-          }
-        )
+          static fn (RankGroup2 $row): string => Yii::t('app-rank2', $row->name),
+        ),
       )) . "\n"
     ?>
     <?= $_form->field($filter, 'weapon')
@@ -107,19 +102,14 @@ TableResponsiveForceAsset::register($this);
               'category_id' => SORT_ASC,
               'rank' => SORT_ASC,
             ])
-            ->asArray()
             ->all(),
           'key',
-          function (array $row): string {
-            return Yii::t('app-weapon2', $row['name']);
-          }
-        )
+          static fn (WeaponType2 $row): string => Yii::t('app-weapon2', $row->name),
+        ),
       )) . "\n"
     ?>
-<?php $versions = SplatoonVersionGroup2::find()->asArray()->all() ?>
-<?php usort($versions, function (array $a, array $b): int {
-  return version_compare($b['tag'], $a['tag']);
-}) ?>
+<?php $versions = SplatoonVersionGroup2::find()->all() ?>
+<?php usort($versions, static fn (SplatoonVersionGroup2 $a, SplatoonVersionGroup2 $b): int => version_compare((string)$b->tag, (string)$a->tag)) ?>
     <?= $_form->field($filter, 'version')
       ->label(false)
       ->dropDownList(array_merge(
@@ -127,24 +117,21 @@ TableResponsiveForceAsset::register($this);
         ArrayHelper::map(
           $versions,
           'tag',
-          function (array $row): string {
-            return Yii::t('app', 'Version {0}', [
-              Yii::t('app-version2', $row['name']),
-            ]);
-          }
-        )
+          static fn (SplatoonVersionGroup2 $row): string => Yii::t('app', 'Version {0}', [
+            Yii::t('app-version2', (string)$row->name),
+          ]),
+        ),
       )) . "\n"
     ?>
     <?= Html::tag(
       'div',
       Html::submitButton(
         Html::encode(Yii::t('app', 'Summarize')),
-        ['class' => 'btn btn-primary']
+        ['class' => 'btn btn-primary'],
       ),
-      ['class' => 'form-group']
+      ['class' => 'form-group'],
     ) . "\n" ?>
   <?php ActiveForm::end(); echo "\n" ?>
-<?php // }}} ?>
 
   <?= LegendWidget::widget() . "\n" ?>
 
@@ -161,7 +148,7 @@ if ($filter->rank) {
   <?= Html::tag(
     'h2',
     Html::encode(Yii::t('app-rule2', $rule->name)),
-    ['id' => $rule->key]
+    ['id' => $rule->key],
   ) . "\n" ?>
   <div class="table-responsive table-responsive-force">
     <?= KDWinTable::widget([

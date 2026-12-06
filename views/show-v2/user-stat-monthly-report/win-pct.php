@@ -38,7 +38,7 @@ echo implode("\n", [
     Html::encode(vsprintf('n=%s', [
       Yii::$app->formatter->asInteger($battles),
     ])),
-    ['class' => 'text-center small text-muted font-italic']
+    ['class' => 'text-center small text-muted font-italic'],
   ),
   '',
 ]);

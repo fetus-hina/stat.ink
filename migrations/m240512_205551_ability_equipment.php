@@ -17,6 +17,7 @@ final class m240512_205551_ability_equipment extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -105,7 +106,7 @@ final class m240512_205551_ability_equipment extends Migration
                     ', ',
                     array_map(
                         $db->quoteColumnName(...),
-                        array_keys($select->select),
+                        array_keys($select->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $select->createCommand($db)->rawSql,
@@ -118,6 +119,7 @@ final class m240512_205551_ability_equipment extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_stealth_jump_equipment3}}');
@@ -128,6 +130,7 @@ final class m240512_205551_ability_equipment extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

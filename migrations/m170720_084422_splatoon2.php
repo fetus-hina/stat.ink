@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170720_084422_splatoon2 extends Migration
+final class m170720_084422_splatoon2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('splatoon_version2', [
@@ -18,6 +21,7 @@ class m170720_084422_splatoon2 extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('splatoon_version2', ['tag' => '1.0.0']);

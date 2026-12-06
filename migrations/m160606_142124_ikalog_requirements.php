@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160606_142124_ikalog_requirements extends Migration
+final class m160606_142124_ikalog_requirements extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('ikalog_requirement', [
@@ -21,6 +24,7 @@ class m160606_142124_ikalog_requirements extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('ikalog_requirement');

@@ -29,7 +29,7 @@ final class Stage2Action extends ViewAction
         $stages = Map2::find()->all();
         $sysLang = Yii::$app->language;
 
-        usort($langs, function (Language $a, Language $b) use ($sysLang): int {
+        usort($langs, static function (Language $a, Language $b) use ($sysLang): int {
             if ($a->lang === $sysLang) {
                 return -1;
             }
@@ -39,7 +39,7 @@ final class Stage2Action extends ViewAction
             return strnatcasecmp($a->name, $b->name);
         });
 
-        usort($stages, function (Map2 $a, Map2 $b): int {
+        usort($stages, static function (Map2 $a, Map2 $b): int {
             if (
                 str_starts_with($a->key, 'mystery') &&
                 !str_starts_with($b->key, 'mystery')

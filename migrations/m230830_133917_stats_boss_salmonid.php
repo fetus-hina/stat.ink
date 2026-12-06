@@ -14,6 +14,7 @@ final class m230830_133917_stats_boss_salmonid extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -28,6 +29,7 @@ final class m230830_133917_stats_boss_salmonid extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%user_stat_salmon3}}', 'boss_defeated');

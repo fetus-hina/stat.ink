@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160507_052718_image_gear extends Migration
+final class m160507_052718_image_gear extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('battle_image_type', [
@@ -17,6 +20,7 @@ class m160507_052718_image_gear extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('battle_image_type', ['id' => 3]);

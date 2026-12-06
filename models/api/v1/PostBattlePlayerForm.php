@@ -5,38 +5,37 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v1;
 
+use Override;
+use app\components\validators\NotArrayValidator;
 use app\models\Rank;
 use app\models\Weapon;
 use yii\base\Model;
 
-class PostBattlePlayerForm extends Model
-{
-    /** @var mixed */
-    public $team;
-    /** @var mixed */
-    public $is_me;
-    /** @var mixed */
-    public $weapon;
-    /** @var mixed */
-    public $rank;
-    /** @var mixed */
-    public $level;
-    /** @var mixed */
-    public $rank_in_team;
-    /** @var mixed */
-    public $kill;
-    /** @var mixed */
-    public $death;
-    /** @var mixed */
-    public $point;
-    /** @var mixed */
-    public $my_kill;
+use function array_keys;
 
-    public function rules()
+final class PostBattlePlayerForm extends Model
+{
+    public mixed $team = null;
+    public mixed $is_me = null;
+    public mixed $weapon = null;
+    public mixed $rank = null;
+    public mixed $level = null;
+    public mixed $rank_in_team = null;
+    public mixed $kill = null;
+    public mixed $death = null;
+    public mixed $point = null;
+    public mixed $my_kill = null;
+
+    #[Override]
+    public function rules(): array
     {
         return [
+            // Every attribute takes a scalar
+            [array_keys($this->attributes), NotArrayValidator::class],
             [['team', 'is_me'], 'required'],
             [['team'], 'in', 'range' => [ 'my', 'his' ]],
             [['is_me'], 'boolean', 'trueValue' => 'yes', 'falseValue' => 'no'],
@@ -58,7 +57,8 @@ class PostBattlePlayerForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
         ];

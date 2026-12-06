@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
+use Override;
 use app\actions\user\ClearLoginWithDiscordAction;
 use app\actions\user\ClearLoginWithGoogleAction;
 use app\actions\user\ClearLoginWithTwitterAction;
@@ -62,9 +63,11 @@ use yii\filters\VerbFilter;
 
 final class UserController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             'access' => [
@@ -212,7 +215,8 @@ final class UserController extends Controller
         ];
     }
 
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'clear-login-with-discord' => ClearLoginWithDiscordAction::class,

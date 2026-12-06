@@ -5,13 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m180216_153944_screwslosher_neo extends Migration
+final class m180216_153944_screwslosher_neo extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon(
@@ -26,6 +29,7 @@ class m180216_153944_screwslosher_neo extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('screwslosher_neo');

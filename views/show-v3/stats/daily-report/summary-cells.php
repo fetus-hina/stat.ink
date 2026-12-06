@@ -24,7 +24,7 @@ use yii\web\View;
 
 $fmt = Yii::$app->formatter;
 
-$formatStat = fn (?float $value, int $decimals): string => $value === null
+$formatStat = static fn (?float $value, int $decimals): string => $value === null
   ? ''
   : $fmt->asDecimal($value, $decimals);
 

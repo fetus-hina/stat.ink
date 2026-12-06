@@ -16,23 +16,24 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "battle_player_gear_power3".
  *
- * @property integer $id
- * @property integer $player_id
- * @property integer $ability_id
- * @property integer $gear_power
+ * @property int $id
+ * @property int $player_id
+ * @property int $ability_id
+ * @property int $gear_power
  *
  * @property Ability3 $ability
  * @property BattlePlayer3 $player
  */
-class BattlePlayerGearPower3 extends ActiveRecord
+final class BattlePlayerGearPower3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'battle_player_gear_power3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['player_id', 'ability_id', 'gear_power'], 'required'],
@@ -45,7 +46,7 @@ class BattlePlayerGearPower3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

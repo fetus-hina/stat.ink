@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\assets\Spl2AbilityAsset;
 use yii\base\Widget;
@@ -18,7 +19,7 @@ use yii\web\AssetBundle;
 use function array_merge_recursive;
 use function sprintf;
 
-class AbilityIcon extends Widget
+final class AbilityIcon extends Widget
 {
     public ?string $icon = null;
     public AssetBundle $asset;
@@ -39,7 +40,8 @@ class AbilityIcon extends Widget
         ]);
     }
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         return Html::img(
             Yii::$app->assetManager->getAssetUrl(

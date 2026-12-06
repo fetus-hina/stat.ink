@@ -9,8 +9,11 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
+use Stringable;
 use Yii;
 use app\assets\FlexboxAsset;
+use app\enums\DialogSize;
 use yii\base\Widget;
 use yii\bootstrap\BootstrapAsset;
 use yii\bootstrap\BootstrapPluginAsset;
@@ -18,14 +21,12 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
 use function implode;
+use function is_string;
 
-class Dialog extends Widget
+class Dialog extends Widget implements Stringable
 {
-    public const FOOTER_OK = '{ok}';
-    public const FOOTER_CLOSE = '{close}';
-    public const SIZE_SMALL = 'modal-sm';
-    public const SIZE_MEDIUM = '';
-    public const SIZE_LARGE = 'modal-lg';
+    public const string FOOTER_OK = '{ok}';
+    public const string FOOTER_CLOSE = '{close}';
 
     public ?string $title = null;
     public bool $hasClose = true;
@@ -33,7 +34,7 @@ class Dialog extends Widget
     public string|false|null $footer = null;
     public bool $fade = true;
     public bool $verticalCenter = false;
-    public string $size = self::SIZE_MEDIUM;
+    public DialogSize $size = DialogSize::Medium;
     public string $titleFormat = 'text';
     /**
      * @var array<string, mixed>
@@ -41,11 +42,13 @@ class Dialog extends Widget
     public array $headerOptions = [];
     public bool $wrapBody = true;
 
-    public function __toString()
+    #[Override]
+    public function __toString(): string
     {
         return $this->run();
     }
 
+    #[Override]
     public function run(): string
     {
         BootstrapAsset::register($this->view);
@@ -77,7 +80,7 @@ class Dialog extends Widget
                 'class' => [
                     'modal-dialog',
                     $this->verticalCenter ? 'modal-dialog-center' : '',
-                    $this->size,
+                    $this->size->value,
                 ],
                 'role' => 'document',
             ]),
@@ -96,6 +99,7 @@ class Dialog extends Widget
     {
         $options = $this->headerOptions;
         $tag = ArrayHelper::getValue($options, 'tag', 'h4');
+        $tag = is_string($tag) || $tag === false || $tag === null ? $tag : 'h4';
         $classes = (array)ArrayHelper::getValue($options, 'class', []);
         $classes[] = 'modal-title';
         $options['class'] = $classes;

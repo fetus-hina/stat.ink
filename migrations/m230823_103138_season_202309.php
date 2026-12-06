@@ -17,6 +17,7 @@ final class m230823_103138_season_202309 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $startAt = '2023-09-01T00:00:00+00:00';
@@ -43,6 +44,7 @@ final class m230823_103138_season_202309 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete(
@@ -56,6 +58,7 @@ final class m230823_103138_season_202309 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

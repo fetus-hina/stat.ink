@@ -5,15 +5,17 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\validators;
 
+use Override;
 use Yii;
 use app\models\SalmonBoss3;
 use app\models\SalmonBoss3Alias;
 use app\models\api\v3\postSalmon\BossForm;
 use yii\helpers\ArrayHelper;
 use yii\validators\Validator;
-use Override;
 
 use function array_shift;
 use function in_array;
@@ -22,9 +24,6 @@ use function vsprintf;
 
 final class SalmonBoss3Validator extends Validator
 {
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function init(): void
     {
@@ -55,7 +54,7 @@ final class SalmonBoss3Validator extends Validator
      * @return array{string, array<string, mixed>}|null
      */
     #[Override]
-    protected function validateValue($value)
+    protected function validateValue($value): ?array
     {
         $errors = $this->validateValueImpl($value);
         if (!$errors) {
@@ -66,10 +65,9 @@ final class SalmonBoss3Validator extends Validator
     }
 
     /**
-     * @param mixed $value
      * @return string[]
      */
-    private function validateValueImpl($value): array
+    private function validateValueImpl(mixed $value): array
     {
         if (
             $value === null ||
@@ -96,7 +94,7 @@ final class SalmonBoss3Validator extends Validator
 
             $boss = self::getBossByKey((string)$k);
             if (!$boss) {
-                return ["{attribute} is invalid. unknown boss {$boss}"];
+                return ["{attribute} is invalid. unknown boss \"{$k}\""];
             }
 
             if (in_array($boss->key, $exists, true)) {
@@ -109,7 +107,7 @@ final class SalmonBoss3Validator extends Validator
             $exists[] = $boss->key;
 
             $subForm = Yii::createObject(BossForm::class);
-            $subForm->attributes = $v;
+            $subForm->setAttributes($v);
             if (!$subForm->validate()) {
                 foreach ($subForm->getFirstErrors() as $subKey => $subError) {
                     return [

@@ -14,6 +14,7 @@ final class m240823_152743_switch_bigrun_map3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->execute(
@@ -40,6 +41,7 @@ final class m240823_152743_switch_bigrun_map3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->execute(
@@ -66,6 +68,7 @@ final class m240823_152743_switch_bigrun_map3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

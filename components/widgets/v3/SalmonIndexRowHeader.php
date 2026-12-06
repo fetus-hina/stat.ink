@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets\v3;
 
+use Override;
 use Yii;
 use app\assets\BattleListGroupHeaderAsset;
 use app\components\helpers\TypeHelper;
@@ -33,6 +34,7 @@ final class SalmonIndexRowHeader extends Widget
     private static int|false|null $lastScheduleId = false;
     private static bool|null $lastIsPrivate = null;
 
+    #[Override]
     public function run(): ?string
     {
         $widget = TypeHelper::instanceOf($this->gridView, GridView::class);
@@ -87,7 +89,7 @@ final class SalmonIndexRowHeader extends Widget
                         // $this->renderHighScore($model, $schedule),
                         $this->renderStats($schedule),
                     ],
-                    fn (?string $html): bool => $html !== null,
+                    static fn (?string $html): bool => $html !== null,
                 ),
             ),
             $widget,
@@ -106,8 +108,8 @@ final class SalmonIndexRowHeader extends Widget
     private function renderTerm(SalmonSchedule3 $schedule, Formatter $formatter): string
     {
         $f = match (true) {
-            $formatter instanceof FormatterEx => fn (mixed $v): string => $formatter->asHtmlDatetimeEx($v, 'medium', 'short'),
-            default => fn (mixed $v): string => $formatter->asDatetime($v, 'medium'),
+            $formatter instanceof FormatterEx => static fn (string $v): string => $formatter->asHtmlDatetimeEx($v, 'medium', 'short'),
+            default => static fn (string $v): string => $formatter->asDatetime($v, 'medium'),
         };
 
         return Yii::t('app', '{from} - {to}', [

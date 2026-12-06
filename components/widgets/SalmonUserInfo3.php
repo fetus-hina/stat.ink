@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\components\i18n\Formatter;
 use app\models\UserStatSalmon3;
@@ -23,6 +24,7 @@ use function vsprintf;
 
 final class SalmonUserInfo3 extends SalmonUserInfo
 {
+    #[Override]
     protected function renderData(): string
     {
         $fmt = Yii::createObject([
@@ -31,7 +33,7 @@ final class SalmonUserInfo3 extends SalmonUserInfo
         ]);
 
         $stats = $this->getUserStats();
-        $avg = fn ($value, int $decimal = 1): string => $fmt->asDecimal(
+        $avg = static fn (?int $value, int $decimal = 1): string => $fmt->asDecimal(
             $value !== null && $stats->agg_jobs > 0 ? $value / $stats->agg_jobs : null,
             $decimal,
         );
@@ -173,7 +175,7 @@ final class SalmonUserInfo3 extends SalmonUserInfo
             implode(
                 '',
                 array_map(
-                    fn (array $item): string => MiniinfoData::widget($item),
+                    static fn (array $item): string => MiniinfoData::widget($item),
                     $data,
                 ),
             ),
@@ -181,6 +183,7 @@ final class SalmonUserInfo3 extends SalmonUserInfo
         );
     }
 
+    #[Override]
     protected function renderLinkToBattles(): string
     {
         return Html::tag(
@@ -207,6 +210,7 @@ final class SalmonUserInfo3 extends SalmonUserInfo
         );
     }
 
+    #[Override]
     protected function renderActivity(): string
     {
         return Html::tag(
@@ -233,6 +237,7 @@ final class SalmonUserInfo3 extends SalmonUserInfo
         );
     }
 
+    #[Override]
     protected function renderLinks(): string
     {
         $user = $this->user;
@@ -245,7 +250,7 @@ final class SalmonUserInfo3 extends SalmonUserInfo
         return Html::tag(
             'ul',
             implode('', array_map(
-                fn (string $text, array $link): string => Html::tag(
+                static fn (string $text, array $link): string => Html::tag(
                     'li',
                     implode(' ', [
                         Icon::stats(),

@@ -15,6 +15,7 @@ final class m240829_013653_season extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
@@ -53,8 +54,11 @@ final class m240829_013653_season extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
+        $db = $this->db;
+
         $this->delete('{{%season3}}', ['key' => 'season202409']);
 
         $this->update(
@@ -77,6 +81,7 @@ final class m240829_013653_season extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

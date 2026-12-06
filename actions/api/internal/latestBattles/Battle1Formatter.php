@@ -59,7 +59,7 @@ trait Battle1Formatter
                     ],
                 ]
                 : null,
-            'summary' => (function () use ($battle): ?string {
+            'summary' => (static function () use ($battle): ?string {
                 if (!$battle->map && $battle->is_win === null) {
                     return null;
                 }
@@ -73,7 +73,7 @@ trait Battle1Formatter
                 }
                 return sprintf('%s @%s', $result, $map);
             })(),
-            'summary2' => (function () use ($battle): ?string {
+            'summary2' => (static function () use ($battle): ?string {
                 $lobby = $battle->lobby;
                 $rule = $battle->rule;
                 if (!$lobby || !$rule) {
@@ -93,21 +93,11 @@ trait Battle1Formatter
                         if (in_array($rule->key, ['area', 'yagura', 'hoko'], true)) {
                             return vsprintf('%s, %s', [
                                 Yii::t('app-rule', $rule->name),
-                                (function () use ($lobby): string {
-                                    switch ($lobby->key) {
-                                        case 'squad_2':
-                                            return Yii::t('app-rule', 'Squad Battle (Twin)');
-
-                                        case 'squad_3':
-                                            return Yii::t('app-rule', 'Squad Battle (Tri)');
-
-                                        case 'squad_4':
-                                            return Yii::t('app-rule', 'Squad Battle (Quad)');
-
-                                        default:
-                                            return '';
-                                    }
-                                })(),
+                                match ($lobby->key) {
+                                    'squad_2' => Yii::t('app-rule', 'Squad Battle (Twin)'),
+                                    'squad_3' => Yii::t('app-rule', 'Squad Battle (Tri)'),
+                                    'squad_4' => Yii::t('app-rule', 'Squad Battle (Quad)'),
+                                },
                             ]);
                         }
                         break;

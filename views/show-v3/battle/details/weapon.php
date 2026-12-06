@@ -15,7 +15,7 @@ return [
   'attribute' => 'weapon_id',
   'label' => Yii::t('app', 'Weapon'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): string {
+  'value' => static function (Battle3 $model): string {
     $weapon = $model->weapon;
     return $weapon
       ? WeaponName::widget([

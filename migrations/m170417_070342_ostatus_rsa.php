@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170417_070342_ostatus_rsa extends Migration
+final class m170417_070342_ostatus_rsa extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('ostatus_rsa', [
@@ -23,6 +26,7 @@ class m170417_070342_ostatus_rsa extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('ostatus_rsa');

@@ -28,7 +28,7 @@ final class SalmonStatsJob extends BaseObject implements JobInterface
     public ?int $version = null;
 
     #[Override]
-    public function execute($queue)
+    public function execute($queue): void
     {
         $user = User::find()
             ->andWhere(['id' => (int)$this->user])

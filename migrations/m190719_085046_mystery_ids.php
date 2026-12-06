@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190719_085046_mystery_ids extends Migration
+final class m190719_085046_mystery_ids extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $db = Yii::$app->db;
@@ -18,9 +19,9 @@ class m190719_085046_mystery_ids extends Migration
         $case = vsprintf('(CASE %s %s END)', [
             $db->quoteColumnName('key'),
             implode(' ', array_map(
-                fn (string $key, int $id): string => vsprintf('WHEN %s THEN %s', [
+                static fn (string $key, int $id): string => vsprintf('WHEN %s THEN %s', [
                     $db->quoteValue($key),
-                    $db->quoteValue($id),
+                    $id,
                 ]),
                 array_keys($data),
                 array_values($data),
@@ -30,7 +31,7 @@ class m190719_085046_mystery_ids extends Migration
             $db->quoteTableName('map2'),
             $db->quoteColumnName('key'),
             implode(', ', array_map(
-                fn (string $key) => $db->quoteValue($key),
+                static fn (string $key) => $db->quoteValue($key),
                 array_keys($data),
             )),
             $db->quoteColumnName('splatnet'),
@@ -39,6 +40,7 @@ class m190719_085046_mystery_ids extends Migration
         $this->execute($sql);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(
@@ -48,6 +50,9 @@ class m190719_085046_mystery_ids extends Migration
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getData(): array
     {
         return [

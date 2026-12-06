@@ -8,22 +8,19 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Query;
 
-class m190509_101024_accept_language_de extends Migration
+final class m190509_101024_accept_language_de extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('accept_language', [
             'rule' => 'de*',
-            'language_id' => (new Query())
-                ->select('id')
-                ->from('language')
-                ->where(['lang' => 'de-DE'])
-                ->scalar(),
+            'language_id' => $this->key2id('language', 'de-DE', 'lang'),
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('accept_language', [

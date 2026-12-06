@@ -61,7 +61,7 @@ trait Salmon3Formatter
                 ],
             },
             'stage' => $this->salmonStage3($battle),
-            'summary' => (function () use ($battle): ?string {
+            'summary' => (static function () use ($battle): ?string {
                 $stage = $battle->stage ?? $battle->bigStage;
                 if (!$stage && $battle->clear_waves === null) {
                     return null;
@@ -141,7 +141,7 @@ trait Salmon3Formatter
         $am = TypeHelper::instanceOf(Yii::$app->assetManager, AssetManager::class);
         return $am->getAssetUrl(
             $am->getBundle(ModeBackgroundAsset::class),
-            "salmon.png",
+            'salmon.png',
         );
     }
 

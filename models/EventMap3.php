@@ -16,22 +16,23 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "event_map3".
  *
- * @property integer $id
- * @property integer $schedule_id
- * @property integer $map_id
+ * @property int $id
+ * @property int $schedule_id
+ * @property int $map_id
  *
  * @property Map3 $map
  * @property EventSchedule3 $schedule
  */
-class EventMap3 extends ActiveRecord
+final class EventMap3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'event_map3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['schedule_id', 'map_id'], 'required'],
@@ -44,7 +45,7 @@ class EventMap3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

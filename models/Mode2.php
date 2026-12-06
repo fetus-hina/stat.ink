@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -21,21 +24,19 @@ use const SORT_ASC;
 /**
  * This is the model class for table "mode2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *
  * @property ModeRule2[] $modeRules
  * @property Rule2[] $rules
  */
-class Mode2 extends ActiveRecord
+final class Mode2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'mode2';
     }
@@ -43,7 +44,8 @@ class Mode2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name'], 'required'],
@@ -57,7 +59,8 @@ class Mode2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -66,18 +69,12 @@ class Mode2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getModeRules()
+    public function getModeRules(): ActiveQuery
     {
         return $this->hasMany(ModeRule2::class, ['mode_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRules()
+    public function getRules(): ActiveQuery
     {
         return $this->hasMany(Rule2::class, ['id' => 'rule_id'])
             ->viaTable('mode_rule2', ['mode_id' => 'id']);
@@ -94,7 +91,7 @@ class Mode2 extends ActiveRecord
         ];
         if ($withRules) {
             $ret['rules'] = array_map(
-                fn (Rule2 $rule): array => $rule->toJsonArray(),
+                static fn (Rule2 $rule): array => $rule->toJsonArray(),
                 $this->rules,
             );
         }
@@ -148,7 +145,7 @@ class Mode2 extends ActiveRecord
     public static function openapiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::find()
                 ->with(['rules'])
                 ->orderBy(['key' => SORT_ASC])

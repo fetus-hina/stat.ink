@@ -16,28 +16,29 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_weapon3_special_per_version".
  *
- * @property integer $version_id
- * @property integer $lobby_id
- * @property integer $rule_id
- * @property integer $weapon_id
- * @property integer $special
- * @property integer $battles
- * @property integer $wins
+ * @property int $version_id
+ * @property int $lobby_id
+ * @property int $rule_id
+ * @property int $weapon_id
+ * @property int $special
+ * @property int $battles
+ * @property int $wins
  *
  * @property Lobby3 $lobby
  * @property Rule3 $rule
  * @property SplatoonVersion3 $version
  * @property Weapon3 $weapon
  */
-class StatWeapon3SpecialPerVersion extends ActiveRecord
+final class StatWeapon3SpecialPerVersion extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_weapon3_special_per_version';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['version_id', 'lobby_id', 'rule_id', 'weapon_id', 'special', 'battles', 'wins'], 'required'],
@@ -52,7 +53,7 @@ class StatWeapon3SpecialPerVersion extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'version_id' => 'Version ID',

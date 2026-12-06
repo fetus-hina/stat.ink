@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\show;
 
 use Override;
@@ -22,9 +24,8 @@ use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
 
 use function asort;
-use function func_get_args;
 
-class EditBattleAction extends BaseAction
+final class EditBattleAction extends BaseAction
 {
     private ?Battle $battle = null;
 
@@ -176,16 +177,20 @@ class EditBattleAction extends BaseAction
     }
 
     /**
-     * @return array<array-key, mixed>
+     * @template TKey of array-key
+     * @template TValue
+     * @param array<TKey, TValue> ...$arrays
+     * @return array<TKey, TValue>
      */
-    private static function arrayMerge(): array
+    private static function arrayMerge(array ...$arrays): array
     {
         $ret = [];
-        foreach (func_get_args() as $arg) {
-            foreach ($arg as $k => $v) {
+        foreach ($arrays as $a) {
+            foreach ($a as $k => $v) {
                 $ret[$k] = $v;
             }
         }
+
         return $ret;
     }
 }

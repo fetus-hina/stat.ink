@@ -11,7 +11,7 @@
   const axis1 = '<span class="fas fa-arrow-left"></span>';
   const axis2 = '<span class="fas fa-arrow-right"></span>';
   const update = () => {
-    const formatDate = date => { // {{{
+    const formatDate = date => {
       const zeroPad = number => {
         number = String(number);
         return (number.length > 1)
@@ -23,7 +23,7 @@
         zeroPad(date.getUTCMonth() + 1),
         zeroPad(date.getUTCDate())
       ].join('-');
-    }; // }}}
+    };
     const date2unixTime = d => (new Date(String(d) + 'T00:00:00Z')).getTime();
 
     const $graphs = $('.graph');
@@ -32,10 +32,10 @@
       $graph.height($graph.width() * 9 / 16);
     });
 
-    // Use %, Win % {{{
+    // Use %, Win %
     ($graphs => {
       $graphs.each((i, el) => {
-        $.plot( // {{{
+        $.plot(
           $(el),
           [
             {
@@ -104,8 +104,8 @@
               position: 'nw'
             }
           }
-        ); // }}}
-        $(el).on('plothover', (event, pos, item) => { // {{{
+        );
+        $(el).on('plothover', (event, pos, item) => {
           if (!item) {
             $tooltip.hide();
             return;
@@ -125,15 +125,14 @@
                 : (item.pageX - ($tooltip.width() + 10))
             })
             .show();
-        }); // }}}
+        });
       });
     })($graphs.filter('.stat-use-pct'));
-    // }}}
 
-    // Kills, Deaths, Specials and Inked {{{
+    // Kills, Deaths, Specials and Inked
     ($graphs => {
       $graphs.each((i, el) => {
-        $.plot( // {{{
+        $.plot(
           $(el),
           [
             {
@@ -208,8 +207,8 @@
               position: 'nw'
             }
           }
-        ); // }}}
-        $(el).on('plothover', (event, pos, item) => { // {{{
+        );
+        $(el).on('plothover', (event, pos, item) => {
           if (!item) {
             $tooltip.hide();
             return;
@@ -239,10 +238,9 @@
                 : (item.pageX - ($tooltip.width() + 10))
             })
             .show();
-        }); // }}}
+        });
       });
     })($graphs.filter('.stat-kd-sp-inked'));
-    // }}}
   };
 
   // Update all graph data on resized a window, or init phase.

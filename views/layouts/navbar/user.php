@@ -72,7 +72,7 @@ if (!$user) {
     'class' => 'dropdown-toggle',
     'data' => ['toggle' => 'dropdown'],
     'role' => 'button',
-  ]
+  ],
 ) . "\n" ?>
 <?= Html::tag('ul', implode('', array_merge(
   $user
@@ -82,14 +82,14 @@ if (!$user) {
           Icon::user(),
           Html::encode(Yii::t('app-site', 'Your Battles')),
         ]),
-        ['/show-user/profile', 'screen_name' => $user->screen_name]
+        ['/show-user/profile', 'screen_name' => $user->screen_name],
       )),
       Html::tag('li', Html::a(
         implode('', [
           Html::tag('span', '┣', ['class' => 'fa']),
           Html::encode(Yii::t('app', 'Splatoon 3')),
         ]),
-        ['/show-v3/user', 'screen_name' => $user->screen_name]
+        ['/show-v3/user', 'screen_name' => $user->screen_name],
       )),
       Html::tag('li', Html::a(
         implode('', [
@@ -104,7 +104,7 @@ if (!$user) {
           Html::tag('span', '┣', ['class' => 'fa']),
           Html::encode(Yii::t('app', 'Splatoon 2')),
         ]),
-        ['/show-v2/user', 'screen_name' => $user->screen_name]
+        ['/show-v2/user', 'screen_name' => $user->screen_name],
       )),
       Html::tag('li', Html::a(
         implode('', [
@@ -112,28 +112,28 @@ if (!$user) {
           Html::tag('span', '┗', ['class' => 'fa']),
           Html::encode(Yii::t('app-salmon2', 'Salmon Run')),
         ]),
-        ['salmon/index', 'screen_name' => $user->screen_name]
+        ['salmon/index', 'screen_name' => $user->screen_name],
       )),
       Html::tag('li', Html::a(
         implode('', [
           Html::tag('span', '┗', ['class' => 'fa']),
           Html::encode(Yii::t('app', 'Splatoon')),
         ]),
-        ['/show/user', 'screen_name' => $user->screen_name]
+        ['/show/user', 'screen_name' => $user->screen_name],
       )),
       Html::tag('li', Html::a(
         implode(' ', [
           Icon::config(),
           Html::encode(Yii::t('app-user', 'Profile and Settings')),
         ]),
-        ['/user/profile']
+        ['/user/profile'],
       )),
       Html::tag('li', Html::a(
         implode('', [
           Icon::loginHistory(),
           Html::encode(Yii::t('app-user', 'Login History')),
         ]),
-        ['/user/login-history']
+        ['/user/login-history'],
       )),
       Html::tag('li', '', ['class' => 'divider']),
       Html::tag('li', Html::a(
@@ -141,7 +141,7 @@ if (!$user) {
           Icon::logout(),
           Html::encode(Yii::t('app-layouts', 'Logout')),
         ]),
-        ['/user/logout']
+        ['/user/logout'],
       )),
     ]
     : [
@@ -150,7 +150,7 @@ if (!$user) {
           Icon::login(),
           Html::encode(Yii::t('app', 'Login')),
         ]),
-        ['/user/login']
+        ['/user/login'],
       )),
       Html::tag('li', Html::a(
         implode('', [
@@ -174,7 +174,7 @@ if (!$user) {
             ' ',
             Html::encode(Yii::t('app-user', 'Log in with Discord')),
           ]),
-          ['/user/login-with-discord']
+          ['/user/login-with-discord'],
         ))
         : '',
       $googleEnabled
@@ -185,7 +185,7 @@ if (!$user) {
             ' ',
             Html::encode(Yii::t('app-user', 'Log in with Google')),
           ]),
-          ['/user/login-with-google']
+          ['/user/login-with-google'],
         ))
         : '',
       $twitterEnabled
@@ -196,7 +196,7 @@ if (!$user) {
             ' ',
             Html::encode(Yii::t('app-user', 'Log in with Twitter')),
           ]),
-          ['/user/login-with-twitter']
+          ['/user/login-with-twitter'],
         ))
         : '',
       Html::tag('li', Html::a(
@@ -204,7 +204,7 @@ if (!$user) {
           Icon::userAdd(),
           Html::encode(Yii::t('app-user', 'Register')),
         ]),
-        ['/user/register']
+        ['/user/register'],
       )),
     ],
   [
@@ -219,7 +219,7 @@ if (!$user) {
         [
           'data-toggle' => 'modal',
           'aria-haspopup' => 'true',
-        ]
+        ],
       ),
     ]), ['class' => 'dropdown-submenu']),
     Html::tag('li', Html::a(
@@ -228,7 +228,7 @@ if (!$user) {
         Html::encode(Yii::t('app-layouts', 'Use full width of the screen')),
       ]),
       '#',
-      ['id' => 'toggle-use-fluid']
+      ['id' => 'toggle-use-fluid'],
     )),
-  ]
+  ],
 )), ['class' => 'dropdown-menu']) ?>

@@ -5,23 +5,24 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "ikalog_requirement".
  *
- * @property integer $id
+ * @property int $id
  * @property string $from
  * @property string $version_date
  */
-class IkalogRequirement extends ActiveRecord
+final class IkalogRequirement extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'ikalog_requirement';
     }
@@ -29,7 +30,8 @@ class IkalogRequirement extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['from', 'version_date'], 'required'],
@@ -41,7 +43,8 @@ class IkalogRequirement extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

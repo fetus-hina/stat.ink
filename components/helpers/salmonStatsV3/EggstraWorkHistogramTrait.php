@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 namespace app\components\helpers\salmonStatsV3;
 
+use LogicException;
 use Throwable;
 use Yii;
 use app\models\StatEggstraWorkDistribUserAbstract3;
 use app\models\StatEggstraWorkDistribUserHistogram3;
 use yii\db\Connection;
 use yii\db\Query;
-use LogicException;
 
 use function array_keys;
 use function array_map;
@@ -94,7 +94,7 @@ trait EggstraWorkHistogramTrait
     {
         StatEggstraWorkDistribUserAbstract3::deleteAll();
 
-        $percentile = fn (float $pos): string => sprintf(
+        $percentile = static fn (float $pos): string => sprintf(
             'PERCENTILE_DISC(%.2f) WITHIN GROUP (ORDER BY [[golden_eggs]] ASC)',
             $pos,
         );

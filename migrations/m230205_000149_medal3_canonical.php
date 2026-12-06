@@ -8,13 +8,13 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m230205_000149_medal3_canonical extends Migration
 {
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn(
@@ -31,6 +31,7 @@ final class m230205_000149_medal3_canonical extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%medal3}}', 'canonical_id');
@@ -41,6 +42,7 @@ final class m230205_000149_medal3_canonical extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [
@@ -51,7 +53,6 @@ final class m230205_000149_medal3_canonical extends Migration
     private function createInsertSQL(): string
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $insertDataList = [];
         foreach ($this->getData() as $key => $textList) {
@@ -66,7 +67,7 @@ final class m230205_000149_medal3_canonical extends Migration
             implode(
                 ', ',
                 array_map(
-                    fn (string $c): string => $db->quoteColumnName($c),
+                    static fn (string $c): string => $db->quoteColumnName($c),
                     ['name', 'canonical_id'],
                 ),
             ),

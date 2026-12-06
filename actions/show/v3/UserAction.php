@@ -49,7 +49,7 @@ final class UserAction extends Action
     {
         $request = Yii::$app->request;
         $user = User::findOne([
-            'screen_name' => (string)$request->get('screen_name'),
+            'screen_name' => TypeHelper::stringOrNull($request->get('screen_name')) ?? '',
         ]);
         if (!$user) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
@@ -58,7 +58,7 @@ final class UserAction extends Action
         // リスト表示モード切替
         if (
             $this->format !== Response::FORMAT_JSON &&
-            (string)$request->get('v') !== ''
+            (TypeHelper::stringOrNull($request->get('v')) ?? '') !== ''
         ) {
             $view = $request->get('v');
             if ($view === 'simple' || $view === 'standard') {
@@ -177,7 +177,7 @@ final class UserAction extends Action
                     'weapon.weapon3Aliases',
                 ],
                 array_map(
-                    fn (string $base): array => [
+                    static fn (string $base): array => [
                         "battlePlayer3s.{$base}",
                         "battlePlayer3s.{$base}.ability",
                         "battlePlayer3s.{$base}.gearConfigurationSecondary3s",
@@ -195,7 +195,7 @@ final class UserAction extends Action
         $response->format = 'compact-json';
         $response->headers->set('Access-Control-Allow-Origin', '*');
         $response->data = array_map(
-            fn (Battle3 $model): ?array => $cache->getOrSet(
+            static fn (Battle3 $model): array => $cache->getOrSet(
                 hash_hmac(
                     'sha256',
                     http_build_query([
@@ -206,14 +206,14 @@ final class UserAction extends Action
                     ]),
                     __METHOD__,
                 ),
-                fn (): array => BattleApiFormatter::toJson(
+                static fn (): array => BattleApiFormatter::toJson(
                     model: $model,
                     isAuthenticated: false,
                     fullTranslate: $fullTranslate,
                 ),
                 duration: 7200,
             ),
-            $battleDataProvider->getModels(),
+            TypeHelper::arrayOf($battleDataProvider->getModels(), Battle3::class),
         );
 
         return $response;

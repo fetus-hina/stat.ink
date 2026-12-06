@@ -12,7 +12,9 @@ namespace app\commands;
 use DateInterval;
 use DateTime;
 use DateTimeImmutable;
+use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\models\UserAuthKey;
 use app\models\UserLoginHistory;
 use yii\console\Controller;
@@ -23,6 +25,7 @@ final class CleanupController extends Controller
     /**
      * @var string
      */
+    #[Override]
     public $defaultAction = 'cleanup';
 
     public function actionCleanup(): int
@@ -46,7 +49,7 @@ final class CleanupController extends Controller
     public function actionLoginHistory(): int
     {
         $time = new DateTimeImmutable()
-            ->setTimestamp($_SERVER['REQUEST_TIME'])
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->sub(new DateInterval('P30D'));
 
         $this->stdout("Delete login history before {$time->format(DateTime::ATOM)}\n");
@@ -64,7 +67,7 @@ final class CleanupController extends Controller
     public function actionUserAuthKey(): int
     {
         $time = new DateTimeImmutable()
-            ->setTimestamp($_SERVER['REQUEST_TIME'])
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->sub(new DateInterval('P1D'));
 
         $this->stdout("Delete user auth key expired before {$time->format(DateTime::ATOM)}\n");

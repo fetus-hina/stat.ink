@@ -17,6 +17,7 @@ final class m230223_174625_fresh_4_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon3(
@@ -70,6 +71,7 @@ final class m230223_174625_fresh_4_weapons extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon3('sharp_neo', salmon: false);
@@ -80,6 +82,7 @@ final class m230223_174625_fresh_4_weapons extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

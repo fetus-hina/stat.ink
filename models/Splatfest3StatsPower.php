@@ -17,35 +17,36 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "splatfest3_stats_power".
  *
- * @property integer $splatfest_id
- * @property integer $users
- * @property integer $battles
- * @property integer $agg_battles
- * @property double|null $average
- * @property double|null $stddev
- * @property double|null $minimum
- * @property double|null $p05
- * @property double|null $p25
- * @property double|null $p50
- * @property double|null $p75
- * @property double|null $p80
- * @property double|null $p95
- * @property double|null $maximum
- * @property integer|null $histogram_width
+ * @property int $splatfest_id
+ * @property int $users
+ * @property int $battles
+ * @property int $agg_battles
+ * @property float|null $average
+ * @property float|null $stddev
+ * @property float|null $minimum
+ * @property float|null $p05
+ * @property float|null $p25
+ * @property float|null $p50
+ * @property float|null $p75
+ * @property float|null $p80
+ * @property float|null $p95
+ * @property float|null $maximum
+ * @property int|null $histogram_width
  * @property-read string $last_posted_at
  * @property-write string|ExpressionInterface $last_posted_at
  *
  * @property Splatfest3 $splatfest
  */
-class Splatfest3StatsPower extends ActiveRecord
+final class Splatfest3StatsPower extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splatfest3_stats_power';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['average', 'stddev', 'minimum', 'p05', 'p25', 'p50', 'p75', 'p80', 'p95', 'maximum', 'histogram_width'], 'default', 'value' => null],
@@ -60,7 +61,7 @@ class Splatfest3StatsPower extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'splatfest_id' => 'Splatfest ID',

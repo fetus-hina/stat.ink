@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use Yii;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
@@ -21,23 +24,21 @@ use const SORT_ASC;
 /**
  * This is the model class for table "weapon_type2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
- * @property integer $category_id
+ * @property int $category_id
  * @property string $name
  *
  * @property Weapon2[] $weapons
  * @property Weapon2[] $weapon2s
  * @property WeaponCategory2 $category
  */
-class WeaponType2 extends ActiveRecord
+final class WeaponType2 extends ActiveRecord
 {
     use openapi\Util;
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'weapon_type2';
     }
@@ -45,7 +46,8 @@ class WeaponType2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'category_id', 'name'], 'required'],
@@ -64,7 +66,8 @@ class WeaponType2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -74,26 +77,17 @@ class WeaponType2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapons()
+    public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(Weapon2::class, ['type_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon2s()
+    public function getWeapon2s(): ActiveQuery
     {
         return $this->getWeapons();
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getCategory()
+    public function getCategory(): ActiveQuery
     {
         return $this->hasOne(WeaponCategory2::class, ['id' => 'category_id']);
     }
@@ -158,7 +152,7 @@ class WeaponType2 extends ActiveRecord
     public static function openapiExample(): array
     {
         return array_values(array_map(
-            fn (self $model): array => $model->toJsonArray(),
+            static fn (self $model): array => $model->toJsonArray(),
             static::find()
                 ->orderBy(['id' => SORT_ASC])
                 ->limit(1)

@@ -27,7 +27,7 @@ use function vsprintf;
 
 use const SORT_DESC;
 
-class FreshnessHistory extends Widget
+final class FreshnessHistory extends Widget
 {
     public User $user;
     public Battle2 $current;
@@ -42,6 +42,7 @@ class FreshnessHistory extends Widget
         }
     }
 
+    #[Override]
     public function run(): string
     {
         if (!$history = $this->getHistory()) {
@@ -53,7 +54,7 @@ class FreshnessHistory extends Widget
             Json::encode('#' . $this->id),
             implode(', ', array_map(Json::encode(...), [
                 array_map(
-                    fn (Battle2 $model): ?float => $model->freshness === null ? null : (float)$model->freshness,
+                    static fn (Battle2 $model): ?float => $model->freshness === null ? null : (float)$model->freshness,
                     $history,
                 ),
             ])),
@@ -86,7 +87,6 @@ class FreshnessHistory extends Widget
      */
     public function getHistory(): ?array
     {
-        // {{{
         if (!$ruleTW = Rule2::findOne(['key' => 'nawabari'])) {
             return null;
         }
@@ -131,6 +131,5 @@ class FreshnessHistory extends Widget
 
         // old -> new
         return array_reverse($history);
-        // }}}
     }
 }

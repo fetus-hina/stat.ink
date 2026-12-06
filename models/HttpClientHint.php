@@ -10,7 +10,9 @@ declare(strict_types=1);
 namespace app\models;
 
 use LogicException;
+use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\ch\SfItem;
 use app\models\ch\SfList;
 use yii\db\ActiveQuery;
@@ -32,13 +34,13 @@ use const SORT_STRING;
 /**
  * This is the model class for table "http_client_hint".
  *
- * @property integer $id
+ * @property int $id
  * @property string $hash
  * @property array<string, string> $value
  *
  * @property UserLoginHistory[] $userLoginHistories
  */
-class HttpClientHint extends ActiveRecord
+final class HttpClientHint extends ActiveRecord
 {
     /**
      * @param array<string, mixed>|null $data
@@ -56,31 +58,35 @@ class HttpClientHint extends ActiveRecord
 
         $json = [];
         foreach ($data as $k => $v) {
-            $json[$k] = (string)$v;
+            $json[$k] = TypeHelper::stringOrNull($v) ?? '';
         }
         $jsonStr = Json::encode($json);
         $hash = rtrim(base64_encode(hash('sha3-256', $jsonStr, true)), '=');
 
-        return Yii::$app->db->transactionEx(function () use ($jsonStr, $hash): ?self {
+        return Yii::$app->db->transactionEx(static function () use ($json, $hash): ?self {
             if ($model = static::findOne(['hash' => $hash])) {
                 return $model;
             }
 
+            // The array, which the jsonb column stores as an object; a string would be stored as a
+            // JSON string
             $model = Yii::createObject([
                 'class' => static::class,
                 'hash' => $hash,
-                'value' => $jsonStr,
+                'value' => $json,
             ]);
             return $model->save() ? $model : null;
         });
     }
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'http_client_hint';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['hash', 'value'], 'required'],
@@ -90,7 +96,8 @@ class HttpClientHint extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -144,7 +151,6 @@ class HttpClientHint extends ActiveRecord
 
             foreach ($list->items as $item) {
                 if (
-                    !($item instanceof SfItem) ||
                     !is_string($item->value) ||
                     !preg_match('/\A[\x20-\x7e]+\z/', (string)$item->value)
                 ) {

@@ -9,28 +9,31 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "lobby_group3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer $rank
- * @property integer $importance
+ * @property int $rank
+ * @property int $importance
  *
  * @property Lobby3[] $lobby3s
  */
-class LobbyGroup3 extends ActiveRecord
+final class LobbyGroup3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'lobby_group3';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name', 'rank', 'importance'], 'required'],
@@ -43,7 +46,8 @@ class LobbyGroup3 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

@@ -22,7 +22,7 @@ use function range;
 use function sprintf;
 use function vsprintf;
 
-class KDWinTable extends Widget
+final class KDWinTable extends Widget
 {
     /**
      * @var array<int, array<int, array{battle: int, win: int}>>
@@ -41,7 +41,8 @@ class KDWinTable extends Widget
         }
     }
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         BootstrapAsset::register($this->view);
 

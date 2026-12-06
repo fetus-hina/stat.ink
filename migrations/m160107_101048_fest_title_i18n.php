@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160107_101048_fest_title_i18n extends Migration
+final class m160107_101048_fest_title_i18n extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{fest_title}} ADD COLUMN [[name]] VARCHAR(32)');
@@ -22,6 +25,7 @@ class m160107_101048_fest_title_i18n extends Migration
         $this->execute('ALTER TABLE {{fest_title}} ALTER COLUMN [[name]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{fest_title}} DROP COLUMN [[name]]');

@@ -7,7 +7,9 @@ namespace tests\i18n;
 use Codeception\Test\Unit;
 use app\components\i18n\TranslationCallExtractor;
 
-class TranslationCallExtractorTest extends Unit
+use function array_column;
+
+final class TranslationCallExtractorTest extends Unit
 {
     public function testExtractsLiteralCall(): void
     {

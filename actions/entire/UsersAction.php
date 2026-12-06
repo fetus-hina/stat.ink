@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\entire;
 
 use Yii;
@@ -12,6 +14,7 @@ use app\actions\entire\users\Salmon3;
 use app\actions\entire\users\Splatoon1;
 use app\actions\entire\users\Splatoon2;
 use app\actions\entire\users\Splatoon3;
+use app\components\helpers\TypeHelper;
 use app\models\Agent;
 use app\models\AgentGroup;
 use app\models\StatAgentUser;
@@ -24,7 +27,12 @@ use function assert;
 use function strnatcasecmp;
 use function usort;
 
-class UsersAction extends Action
+/**
+ * @phpstan-type PostStats array{date: string, battle: int, user: int}
+ * @phpstan-type AgentVersionStats array{version: string, battles: int, users: int}
+ * @phpstan-type AgentStats array{name: string, battles: int, users: int, versions: list<AgentVersionStats>}
+ */
+final class UsersAction extends Action
 {
     use Salmon3;
     use Splatoon1;
@@ -55,7 +63,7 @@ class UsersAction extends Action
 
     /**
      * @param int[] $idList
-     * @return array<int, mixed>
+     * @return array<int, Agent>
      */
     private function queryAgentDetails(array $idList): array
     {
@@ -75,10 +83,10 @@ class UsersAction extends Action
             ->select(['agent'])
             ->from(StatAgentUser::tableName())
             ->groupBy('agent');
-        $list = array_map(
-            fn ($a) => $a['agent'],
-            $query->createCommand()->queryAll(),
-        );
+        $list = [];
+        foreach ($query->createCommand()->queryAll() as $row) {
+            $list[] = TypeHelper::string(TypeHelper::array($row)['agent']);
+        }
         usort($list, strnatcasecmp(...));
         return $list;
     }
@@ -89,8 +97,8 @@ class UsersAction extends Action
     protected function getCombineds(): array
     {
         $list = array_map(
-            fn (array $a): string => $a['name'] ?? '',
-            AgentGroup::find()->asArray()->all(),
+            static fn (AgentGroup $a): string => $a->name,
+            AgentGroup::find()->all(),
         );
         usort($list, strnatcasecmp(...));
         return $list;

@@ -9,11 +9,13 @@ declare(strict_types=1);
 
 use app\assets\StatByMapRuleAsset;
 use app\assets\TableResponsiveForceAsset;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\WinLoseLegend;
+use app\enums\FilterWidgetAction;
 use app\models\BattleFilterForm;
 use app\models\User;
 use yii\helpers\Html;
@@ -38,7 +40,7 @@ $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:description', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 $this->registerMetaTag(['name' => 'twitter:image', 'content' => $user->iconUrl]);
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => '@' . $user->twitter]);
 }
 
@@ -62,7 +64,7 @@ $this->registerCss(implode('', [
         Icon::nextPage(),
       ]),
       ['show/user-stat-by-map-rule-detail', 'screen_name' => $user->screen_name],
-      ['class' => 'btn btn-success']
+      ['class' => 'btn btn-success'],
     ) . "\n" ?>
   </p>
 
@@ -74,22 +76,20 @@ $this->registerCss(implode('', [
           <tr>
             <th><?= WinLoseLegend::widget() ?></th>
             <?= implode('', array_map(
-              function (string $key, string $name) use ($user): string {
-                return Html::tag(
-                  'th',
-                  Html::a(
-                    Html::encode($name),
-                    ['show/user',
-                      'screen_name' => $user->screen_name,
-                      'filter' => [
-                        'rule' => $key,
-                      ],
-                    ]
-                  )
-                );
-              },
+              static fn (string $key, string $name): string => Html::tag(
+                'th',
+                Html::a(
+                  Html::encode($name),
+                  ['show/user',
+                    'screen_name' => $user->screen_name,
+                    'filter' => [
+                      'rule' => $key,
+                    ],
+                  ],
+                ),
+              ),
               array_keys($ruleNames),
-              array_values($ruleNames)
+              array_values($ruleNames),
             )) . "\n" ?>
           </tr>
         </thead>
@@ -103,29 +103,27 @@ $this->registerCss(implode('', [
                 'filter' => [
                   'map' => $mapKey,
                 ],
-              ]
+              ],
             ) ?></th>
             <?= implode('', array_map(
-              function (string $ruleKey, string $ruleName) use ($mapKey, $user, $data): string {
-                return Html::tag(
-                  'td',
-                  Html::tag('div', '', [
-                    'class' => 'pie-flot-container',
-                    'data' => [
-                      'json' => Json::encode($data[$mapKey][$ruleKey]),
-                      'click-href' => Url::to(['show/user',
-                        'screen_name' => $user->screen_name,
-                        'filter' => [
-                          'rule' => $ruleKey,
-                          'map' => $mapKey,
-                        ],
-                      ]),
-                    ],
-                  ])
-                );
-              },
+              static fn (string $ruleKey, string $ruleName): string => Html::tag(
+                'td',
+                Html::tag('div', '', [
+                  'class' => 'pie-flot-container',
+                  'data' => [
+                    'json' => Json::encode($data[$mapKey][$ruleKey]),
+                    'click-href' => Url::to(['show/user',
+                      'screen_name' => $user->screen_name,
+                      'filter' => [
+                        'rule' => $ruleKey,
+                        'map' => $mapKey,
+                      ],
+                    ]),
+                  ],
+                ]),
+              ),
               array_keys($ruleNames),
-              array_values($ruleNames)
+              array_values($ruleNames),
             )) . "\n" ?>
           </tr>
 <?php } ?>
@@ -137,12 +135,12 @@ $this->registerCss(implode('', [
         'route' => 'show/user-stat-by-map-rule',
         'screen_name' => $user->screen_name,
         'filter' => $filter,
-        'action' => 'summarize',
+        'action' => FilterWidgetAction::Summarize,
         'rule' => false,
         'map' => false,
         'result' => false,
       ]) . "\n" ?>
-      <?= $this->render("//includes/user-miniinfo", ["user" => $user]) . "\n" ?>
+      <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
       <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>

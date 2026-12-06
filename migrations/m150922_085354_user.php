@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m150922_085354_user extends Migration
+final class m150922_085354_user extends Migration
 {
+    #[Override]
     public function up()
     {
         $sha256HashLength = (int)ceil(256 / 8 * 4 / 3);
@@ -22,6 +25,7 @@ class m150922_085354_user extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('user');

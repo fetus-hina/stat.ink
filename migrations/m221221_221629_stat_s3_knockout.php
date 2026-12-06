@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Query;
 
 final class m221221_221629_stat_s3_knockout extends Migration
@@ -16,10 +15,10 @@ final class m221221_221629_stat_s3_knockout extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $this->createTable('{{%knockout3}}', [
             'id' => $this->primaryKey(),
@@ -92,8 +91,8 @@ final class m221221_221629_stat_s3_knockout extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $columnName) => $db->quoteColumnName($columnName),
-                        array_keys($query->select),
+                        static fn (string $columnName) => $db->quoteColumnName($columnName),
+                        array_keys($query->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $query->createCommand($db)->rawSql,
@@ -112,8 +111,8 @@ final class m221221_221629_stat_s3_knockout extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $columnName) => $db->quoteColumnName($columnName),
-                        array_keys($query->select),
+                        static fn (string $columnName) => $db->quoteColumnName($columnName),
+                        array_keys($query->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $query->createCommand($db)->rawSql,
@@ -126,6 +125,7 @@ final class m221221_221629_stat_s3_knockout extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%knockout3}}');
@@ -133,6 +133,7 @@ final class m221221_221629_stat_s3_knockout extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

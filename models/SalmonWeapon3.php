@@ -10,18 +10,17 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "salmon_weapon3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer|null $weapon_id
- * @property integer $rank
+ * @property int|null $weapon_id
+ * @property int $rank
  *
  * @property Salmon3UserStatsWeapon[] $salmon3UserStatsWeapons
  * @property SalmonPlayerWeapon3[] $salmonPlayerWeapon3s
@@ -30,15 +29,16 @@ use yii\db\ActiveRecord;
  * @property User[] $users
  * @property Weapon3|null $weapon
  */
-class SalmonWeapon3 extends ActiveRecord
+final class SalmonWeapon3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_weapon3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['weapon_id'], 'default', 'value' => null],
@@ -54,7 +54,7 @@ class SalmonWeapon3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

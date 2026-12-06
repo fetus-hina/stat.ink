@@ -17,29 +17,29 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "user_stat3".
  *
- * @property integer $id
- * @property integer $user_id
- * @property integer|null $lobby_id
- * @property integer $battles
- * @property integer $agg_battles
- * @property integer $agg_seconds
- * @property integer $wins
- * @property integer $kills
- * @property integer $assists
- * @property integer $deaths
- * @property integer $specials
- * @property integer $inked
- * @property integer $max_inked
- * @property integer|null $peak_rank_id
- * @property integer|null $peak_s_plus
+ * @property int $id
+ * @property int $user_id
+ * @property int|null $lobby_id
+ * @property int $battles
+ * @property int $agg_battles
+ * @property int $agg_seconds
+ * @property int $wins
+ * @property int $kills
+ * @property int $assists
+ * @property int $deaths
+ * @property int $specials
+ * @property int $inked
+ * @property int $max_inked
+ * @property int|null $peak_rank_id
+ * @property int|null $peak_s_plus
  * @property-read numeric-string|null $peak_x_power
  * @property-write float|string|null $peak_x_power
  * @property-read numeric-string|null $peak_fest_power
  * @property-write float|string|null $peak_fest_power
  * @property-read string|null $peak_season
  * @property-write string|ExpressionInterface|null $peak_season
- * @property integer|null $current_rank_id
- * @property integer|null $current_s_plus
+ * @property int|null $current_rank_id
+ * @property int|null $current_s_plus
  * @property-read numeric-string|null $current_x_power
  * @property-write float|string|null $current_x_power
  * @property-read string|null $current_season
@@ -52,15 +52,16 @@ use yii\db\ExpressionInterface;
  * @property Rank3|null $peakRank
  * @property User $user
  */
-class UserStat3 extends ActiveRecord
+final class UserStat3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'user_stat3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['lobby_id', 'peak_rank_id', 'peak_s_plus', 'peak_x_power', 'peak_fest_power', 'peak_season', 'current_rank_id', 'current_s_plus', 'current_x_power', 'current_season'], 'default', 'value' => null],
@@ -79,7 +80,7 @@ class UserStat3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

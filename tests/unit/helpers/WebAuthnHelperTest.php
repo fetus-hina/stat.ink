@@ -11,7 +11,7 @@ use app\components\helpers\WebAuthnHelper;
 use function hex2bin;
 use function str_repeat;
 
-class WebAuthnHelperTest extends Unit
+final class WebAuthnHelperTest extends Unit
 {
     /**
      * @dataProvider binaryToUuidStringProvider
@@ -24,6 +24,9 @@ class WebAuthnHelperTest extends Unit
         );
     }
 
+    /**
+     * @return array<string, array{string, string}>
+     */
     public static function binaryToUuidStringProvider(): array
     {
         return [
@@ -54,6 +57,9 @@ class WebAuthnHelperTest extends Unit
         WebAuthnHelper::binaryToUuidString($binary);
     }
 
+    /**
+     * @return array<string, array{string}>
+     */
     public static function invalidLengthProvider(): array
     {
         return [
@@ -95,6 +101,9 @@ class WebAuthnHelperTest extends Unit
         $this->assertSame([], WebAuthnHelper::normalizeTransports($value));
     }
 
+    /**
+     * @return array<string, array{mixed}>
+     */
     public static function nonArrayProvider(): array
     {
         return [

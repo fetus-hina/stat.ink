@@ -9,14 +9,15 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "weapon_attack2".
  *
- * @property integer $weapon_id
- * @property integer $version_id
+ * @property int $weapon_id
+ * @property int $version_id
  * @property numeric-string $damage
  * @property numeric-string|null $damage2
  * @property numeric-string|null $damage3
@@ -24,14 +25,16 @@ use yii\db\ActiveRecord;
  * @property SplatoonVersion2 $version
  * @property Weapon2 $weapon
  */
-class WeaponAttack2 extends ActiveRecord
+final class WeaponAttack2 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'weapon_attack2';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['weapon_id', 'version_id', 'damage'], 'required'],
@@ -54,7 +57,8 @@ class WeaponAttack2 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'weapon_id' => 'Weapon ID',

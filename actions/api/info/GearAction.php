@@ -46,39 +46,35 @@ final class GearAction extends Action
     {
         $type = $this->getType();
         $gears = array_map(
-            fn (array $gear): array => [
-                'key' => $gear['key'],
-                'name' => Yii::t('app-gear', $gear['name']),
-                'names' => Translator::translateToAll('app-gear', $gear['name'], [], null),
-                'brand' => Yii::t('app-brand', $gear['brand']['name'] ?? null),
-                'ability' => Yii::t('app-ability', $gear['ability']['name'] ?? null),
+            static fn (Gear $gear): array => [
+                'key' => $gear->key,
+                'name' => Yii::t('app-gear', $gear->name),
+                'names' => Translator::translateToAll('app-gear', $gear->name, [], null),
+                'brand' => Yii::t('app-brand', $gear->brand->name),
+                'ability' => Yii::t('app-ability', $gear->ability->name),
             ],
             Gear::find()
                 ->with(['brand', 'ability'])
                 ->andWhere(['type_id' => $type?->id])
-                ->asArray()
                 ->all(),
         );
-        usort($gears, fn (array $a, array $b): int => strnatcasecmp($a['name'], $b['name']));
+        usort($gears, static fn (array $a, array $b): int => strnatcasecmp($a['name'], $b['name']));
 
-        $langs = Language::find()
-            ->standard()
-            ->asArray()
-            ->all();
+        $langs = Language::find()->standard()->all();
         $sysLang = Yii::$app->language;
-        usort($langs, function (array $a, array $b) use ($sysLang): int {
-            if ($a['lang'] === $sysLang) {
+        usort($langs, static function (Language $a, Language $b) use ($sysLang): int {
+            if ($a->lang === $sysLang) {
                 return -1;
             }
-            if ($b['lang'] === $sysLang) {
+            if ($b->lang === $sysLang) {
                 return 1;
             }
-            return strnatcasecmp($a['name'], $b['name']);
+            return strnatcasecmp($a->name, $b->name);
         });
 
         return $this->controller->render('gear', [
             'type' => $type,
-            'types' => GearType::find()->asArray()->orderBy(['id' => SORT_ASC])->all(),
+            'types' => GearType::find()->orderBy(['id' => SORT_ASC])->all(),
             'langs' => $langs,
             'gears' => $gears,
         ]);

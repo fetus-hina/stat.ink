@@ -16,6 +16,7 @@ final class m240726_071442_players_id_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function up()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -46,6 +47,7 @@ final class m240726_071442_players_id_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function down()
     {
         $this->execute('DROP INDEX CONCURRENTLY [[battle_player3_name_number]]');
@@ -58,6 +60,7 @@ final class m240726_071442_players_id_index extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

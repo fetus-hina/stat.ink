@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
+use Override;
 use app\actions\show\v2\BattleAction;
 use app\actions\show\v2\EditBattleAction;
 use app\actions\show\v2\UserAction;
@@ -24,11 +25,13 @@ use yii\filters\AccessControl;
 use yii\filters\AccessRule;
 use yii\filters\VerbFilter;
 
-class ShowV2Controller extends Controller
+final class ShowV2Controller extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -50,13 +53,14 @@ class ShowV2Controller extends Controller
                 ],
                 'ruleConfig' => [
                     'class' => AccessRule::class,
-                    'matchCallback' => fn (AccessRule $rule, EditBattleAction $action): bool => (bool)$action->isEditable,
+                    'matchCallback' => static fn (AccessRule $rule, EditBattleAction $action): bool => (bool)$action->isEditable,
                 ],
             ],
         ];
     }
 
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'battle' => [ 'class' => BattleAction::class ],

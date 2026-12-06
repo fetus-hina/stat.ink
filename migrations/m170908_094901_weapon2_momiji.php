@@ -5,18 +5,22 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use app\components\db\WeaponMigration;
 
-class m170908_094901_weapon2_momiji extends Migration
+final class m170908_094901_weapon2_momiji extends Migration
 {
     use WeaponMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upWeapon('momiji', 'Custom Splattershot Jr.', 'shooter', 'robotbomb', 'amefurashi');
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downWeapon('momiji');

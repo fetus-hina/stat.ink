@@ -25,7 +25,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function is_array;
 
-class EditPasswordAction extends BaseAction
+final class EditPasswordAction extends BaseAction
 {
     #[Override]
     public function run(): string|Response
@@ -77,7 +77,7 @@ class EditPasswordAction extends BaseAction
     private function changePassword(User $user, #[SensitiveParameter] string $newPassword): bool
     {
         try {
-            Yii::$app->db->transaction(function () use ($user, $newPassword): void {
+            Yii::$app->db->transaction(static function () use ($user, $newPassword): void {
                 if (!$user->changePassword($newPassword)) {
                     throw new RuntimeException('Failed to change password');
                 }

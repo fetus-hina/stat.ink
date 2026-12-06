@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m150930_123505_timezone extends Migration
+final class m150930_123505_timezone extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('timezone', [
@@ -34,6 +37,7 @@ class m150930_123505_timezone extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('timezone');

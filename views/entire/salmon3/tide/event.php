@@ -11,7 +11,6 @@ use app\models\BigrunMap3;
 use app\models\SalmonEvent3;
 use app\models\SalmonMap3;
 use app\models\SalmonWaterLevel2;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -21,7 +20,7 @@ use yii\web\View;
  * @var array<int, SalmonEvent3> $events
  * @var array<int, SalmonMap3> $maps
  * @var array<int, SalmonWaterLevel2> $tides
- * @var list<array<string, mixed>> $mapTides
+ * @var list<SalmonMapTide3> $mapTides
  */
 
 echo Html::tag(

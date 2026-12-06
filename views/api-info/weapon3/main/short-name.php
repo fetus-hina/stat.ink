@@ -24,5 +24,5 @@ $shortName = WeaponShortener::makeShorter($name);
   $name === $shortName
     ? ''
     : Html::encode($shortName),
-  []
+  [],
 ) ?>

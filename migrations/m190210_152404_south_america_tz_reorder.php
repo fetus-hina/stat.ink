@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190210_152404_south_america_tz_reorder extends Migration
+final class m190210_152404_south_america_tz_reorder extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach ($this->getData() as $ident => $_) {
@@ -31,6 +32,7 @@ class m190210_152404_south_america_tz_reorder extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         foreach ($this->getData() as $ident => $_) {
@@ -51,6 +53,9 @@ class m190210_152404_south_america_tz_reorder extends Migration
         }
     }
 
+    /**
+     * @return array<string, array{int, int}>
+     */
     private function getData(): array
     {
         return [

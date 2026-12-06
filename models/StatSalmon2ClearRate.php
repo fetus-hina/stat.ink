@@ -9,22 +9,23 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "stat_salmon2_clear_rate".
  *
- * @property integer $stage_id
- * @property integer $plays
+ * @property int $stage_id
+ * @property int $plays
  * @property numeric-string $avg_clear_waves
  * @property numeric-string $sd_clear_waves
- * @property integer $cleared
- * @property integer $fail_wave1
- * @property integer $fail_wave2
- * @property integer $fail_wave3
- * @property integer $fail_wiped
- * @property integer $fail_timed
+ * @property int $cleared
+ * @property int $fail_wave1
+ * @property int $fail_wave2
+ * @property int $fail_wave3
+ * @property int $fail_wiped
+ * @property int $fail_timed
  * @property numeric-string|null $avg_golden_eggs
  * @property numeric-string|null $sd_golden_eggs
  * @property numeric-string|null $avg_power_eggs
@@ -35,14 +36,16 @@ use yii\db\ActiveRecord;
  *
  * @property SalmonMap2 $stage
  */
-class StatSalmon2ClearRate extends ActiveRecord
+final class StatSalmon2ClearRate extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_salmon2_clear_rate';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['stage_id', 'plays', 'avg_clear_waves', 'sd_clear_waves', 'cleared'], 'required'],
@@ -68,7 +71,8 @@ class StatSalmon2ClearRate extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'stage_id' => 'Stage ID',

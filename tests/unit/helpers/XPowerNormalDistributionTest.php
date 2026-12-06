@@ -12,7 +12,7 @@ use function array_first;
 use function array_last;
 use function max;
 
-class XPowerNormalDistributionTest extends Unit
+final class XPowerNormalDistributionTest extends Unit
 {
     public function testDistributionSpansClampedRange(): void
     {

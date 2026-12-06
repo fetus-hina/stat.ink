@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-use yii\helpers\ArrayHelper;
+use app\actions\salmon\v3\stats\bosses\BossStats;
 use yii\web\View;
 
 /**
@@ -16,9 +16,9 @@ use yii\web\View;
 
 return [
   'attribute' => 'appearances',
-  'contentOptions' => fn (array $row): array => [
+  'contentOptions' => static fn (BossStats $row): array => [
     'class' => 'text-right',
-    'data-sort-value' => (int)ArrayHelper::getValue($row, 'appearances'),
+    'data-sort-value' => $row->appearances,
   ],
   'format' => 'integer',
   'headerOptions' => [

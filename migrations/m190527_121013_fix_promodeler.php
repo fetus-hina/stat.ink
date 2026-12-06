@@ -11,8 +11,9 @@ use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m190527_121013_fix_promodeler extends Migration
+final class m190527_121013_fix_promodeler extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $w = static::getWeapons();
@@ -23,6 +24,7 @@ class m190527_121013_fix_promodeler extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $w = static::getWeapons();
@@ -33,6 +35,9 @@ class m190527_121013_fix_promodeler extends Migration
         );
     }
 
+    /**
+     * @return array<mixed>
+     */
     public static function getWeapons(): array
     {
         return ArrayHelper::map(

@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\helpers;
 
 use DomainException;
@@ -28,18 +30,11 @@ final class Color
         }
         $max = max($r, $g, $b);
         $min = min($r, $g, $b);
-        switch ($max) {
-            case $r:
-                $hue = 60 * ($g - $b) / ($max - $min);
-                break;
-
-            case $g:
-                $hue = 60 * (($b - $r) / ($max - $min)) + 120;
-                break;
-
-            default:
-                $hue = 60 * (($r - $g) / ($max - $min)) + 240;
-        }
+        $hue = match ($max) {
+            $r => 60 * ($g - $b) / ($max - $min),
+            $g => 60 * (($b - $r) / ($max - $min)) + 120,
+            default => 60 * (($r - $g) / ($max - $min)) + 240,
+        };
 
         $hue = (int)round($hue);
         while ($hue >= 360) {

@@ -5,15 +5,20 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v3;
 
+use Override;
 use Throwable;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\db\Connection;
 use app\components\helpers\Battle3Helper;
 use app\components\helpers\CriticalSection;
+use app\components\helpers\IPHelper;
 use app\components\helpers\ImageConverter;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\UuidRegexp;
 use app\components\helpers\db\Now;
 use app\components\validators\AgentVersionValidator;
@@ -69,7 +74,9 @@ use function floor;
 use function hash_hmac;
 use function in_array;
 use function is_array;
+use function is_file;
 use function is_int;
+use function is_readable;
 use function is_string;
 use function rtrim;
 use function strtolower;
@@ -90,173 +97,101 @@ final class PostBattleForm extends Model
     use TypeHelperTrait;
     use UserAgentTrait;
 
-    /** @var mixed */
-    public $test;
+    public mixed $test = null;
 
-    /** @var mixed */
-    public $uuid;
-    /** @var mixed */
-    public $lobby;
-    /** @var mixed */
-    public $rule;
-    /** @var mixed */
-    public $stage;
-    /** @var mixed */
-    public $weapon;
-    /** @var mixed */
-    public $result;
-    /** @var mixed */
-    public $knockout;
-    /** @var mixed */
-    public $rank_in_team;
-    /** @var mixed */
-    public $kill;
-    /** @var mixed */
-    public $assist;
-    /** @var mixed */
-    public $kill_or_assist;
-    /** @var mixed */
-    public $death;
-    /** @var mixed */
-    public $special;
-    /** @var mixed */
-    public $signal;
-    /** @var mixed */
-    public $inked;
-    /** @var mixed */
-    public $our_team_inked;
-    /** @var mixed */
-    public $their_team_inked;
-    /** @var mixed */
-    public $third_team_inked;
-    /** @var mixed */
-    public $our_team_percent;
-    /** @var mixed */
-    public $their_team_percent;
-    /** @var mixed */
-    public $third_team_percent;
-    /** @var mixed */
-    public $our_team_count;
-    /** @var mixed */
-    public $their_team_count;
-    /** @var mixed */
-    public $level_before;
-    /** @var mixed */
-    public $level_after;
-    /** @var mixed */
-    public $rank_before;
-    /** @var mixed */
-    public $rank_before_s_plus;
-    /** @var mixed */
-    public $rank_before_exp;
-    /** @var mixed */
-    public $rank_after;
-    /** @var mixed */
-    public $rank_after_s_plus;
-    /** @var mixed */
-    public $rank_after_exp;
-    /** @var mixed */
-    public $rank_exp_change;
-    /** @var mixed */
-    public $rank_up_battle;
-    /** @var mixed */
-    public $challenge_win;
-    /** @var mixed */
-    public $challenge_lose;
-    /** @var mixed */
-    public $x_power_before;
-    /** @var mixed */
-    public $x_power_after;
-    /** @var mixed */
-    public $fest_power;
-    /** @var mixed */
-    public $fest_dragon;
-    /** @var mixed */
-    public $conch_clash;
-    /** @var mixed */
-    public $bankara_power_before;
-    /** @var mixed */
-    public $bankara_power_after;
-    /** @var mixed */
-    public $series_weapon_power_before;
-    /** @var mixed */
-    public $series_weapon_power_after;
-    /** @var mixed */
-    public $clout_before;
-    /** @var mixed */
-    public $clout_after;
-    /** @var mixed */
-    public $clout_change;
-    /** @var mixed */
-    public $event;
-    /** @var mixed */
-    public $event_power;
-    /** @var mixed */
-    public $cash_before;
-    /** @var mixed */
-    public $cash_after;
-    /** @var mixed */
-    public $our_team_color;
-    /** @var mixed */
-    public $their_team_color;
-    /** @var mixed */
-    public $third_team_color;
-    /** @var mixed */
-    public $our_team_role;
-    /** @var mixed */
-    public $their_team_role;
-    /** @var mixed */
-    public $third_team_role;
-    /** @var mixed */
-    public $our_team_theme;
-    /** @var mixed */
-    public $their_team_theme;
-    /** @var mixed */
-    public $third_team_theme;
-    /** @var mixed */
-    public $our_team_players;
-    /** @var mixed */
-    public $their_team_players;
-    /** @var mixed */
-    public $third_team_players;
-    /** @var mixed */
-    public $note;
-    /** @var mixed */
-    public $private_note;
-    /** @var mixed */
-    public $link_url;
-    /** @var mixed */
-    public $agent;
-    /** @var mixed */
-    public $agent_version;
-    /** @var mixed */
-    public $automated;
-    /** @var mixed */
-    public $start_at;
-    /** @var mixed */
-    public $end_at;
+    public mixed $uuid = null;
+    public mixed $lobby = null;
+    public mixed $rule = null;
+    public mixed $stage = null;
+    public mixed $weapon = null;
+    public mixed $result = null;
+    public mixed $knockout = null;
+    public mixed $rank_in_team = null;
+    public mixed $kill = null;
+    public mixed $assist = null;
+    public mixed $kill_or_assist = null;
+    public mixed $death = null;
+    public mixed $special = null;
+    public mixed $signal = null;
+    public mixed $inked = null;
+    public mixed $our_team_inked = null;
+    public mixed $their_team_inked = null;
+    public mixed $third_team_inked = null;
+    public mixed $our_team_percent = null;
+    public mixed $their_team_percent = null;
+    public mixed $third_team_percent = null;
+    public mixed $our_team_count = null;
+    public mixed $their_team_count = null;
+    public mixed $level_before = null;
+    public mixed $level_after = null;
+    public mixed $rank_before = null;
+    public mixed $rank_before_s_plus = null;
+    public mixed $rank_before_exp = null;
+    public mixed $rank_after = null;
+    public mixed $rank_after_s_plus = null;
+    public mixed $rank_after_exp = null;
+    public mixed $rank_exp_change = null;
+    public mixed $rank_up_battle = null;
+    public mixed $challenge_win = null;
+    public mixed $challenge_lose = null;
+    public mixed $x_power_before = null;
+    public mixed $x_power_after = null;
+    public mixed $fest_power = null;
+    public mixed $fest_dragon = null;
+    public mixed $conch_clash = null;
+    public mixed $bankara_power_before = null;
+    public mixed $bankara_power_after = null;
+    public mixed $series_weapon_power_before = null;
+    public mixed $series_weapon_power_after = null;
+    public mixed $clout_before = null;
+    public mixed $clout_after = null;
+    public mixed $clout_change = null;
+    public mixed $event = null;
+    public mixed $event_power = null;
+    public mixed $cash_before = null;
+    public mixed $cash_after = null;
+    public mixed $our_team_color = null;
+    public mixed $their_team_color = null;
+    public mixed $third_team_color = null;
+    public mixed $our_team_role = null;
+    public mixed $their_team_role = null;
+    public mixed $third_team_role = null;
+    public mixed $our_team_theme = null;
+    public mixed $their_team_theme = null;
+    public mixed $third_team_theme = null;
+    public mixed $our_team_players = null;
+    public mixed $their_team_players = null;
+    public mixed $third_team_players = null;
+    public mixed $note = null;
+    public mixed $private_note = null;
+    public mixed $link_url = null;
+    public mixed $agent = null;
+    public mixed $agent_version = null;
+    public mixed $automated = null;
+    public mixed $start_at = null;
+    public mixed $end_at = null;
 
-    /** @var string[] */
-    public $medals;
+    /** @var string[]|null */
+    public mixed $medals = null;
 
     /** @var array<string, string>|null */
-    public $agent_variables;
+    public mixed $agent_variables = null;
 
     /** @var UploadedFile|string|null */
-    public $image_judge;
+    public mixed $image_judge = null;
 
     /** @var UploadedFile|string|null */
-    public $image_result;
+    public mixed $image_result = null;
 
     /** @var UploadedFile|string|null */
-    public $image_gear;
+    public mixed $image_gear = null;
 
-    /** @var mixed */
-    public $splatnet_json;
+    public mixed $splatnet_json = null;
 
     public ?bool $isCreated = null;
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             [
@@ -266,7 +201,8 @@ final class PostBattleForm extends Model
         ];
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['uuid', 'lobby', 'rule', 'stage', 'weapon', 'result', 'rank_before', 'rank_after', 'note'], 'string'],
@@ -291,11 +227,11 @@ final class PostBattleForm extends Model
             [['agent'], 'string', 'max' => 64],
             [['agent_version'], 'string', 'max' => 255],
             [['agent', 'agent_version'], 'required',
-                'when' => fn () => trim((string)$this->agent) !== '' || trim((string)$this->agent_version) !== '',
+                'when' => fn (): bool => self::strVal($this->agent) !== null || self::strVal($this->agent_version) !== null,
             ],
             [['agent_version'], AgentVersionValidator::class,
                 'gameVersion' => 'splatoon3',
-                'when' => fn () => trim((string)$this->agent) !== '' && trim((string)$this->agent_version) !== '',
+                'when' => fn (): bool => self::strVal($this->agent) !== null && self::strVal($this->agent_version) !== null,
             ],
             [['event'], Base64Validator::class],
 
@@ -324,18 +260,18 @@ final class PostBattleForm extends Model
             ],
 
             [['challenge_win'], 'integer', 'min' => 0, 'max' => 5,
-                'when' => fn (self $model): bool => self::boolVal($model->rank_up_battle) !== true ||
+                'when' => static fn (self $model): bool => self::boolVal($model->rank_up_battle) !== true ||
                         self::strVal($model->lobby) === 'xmatch',
             ],
             [['challenge_win'], 'integer', 'min' => 0, 'max' => 3,
-                'when' => fn (self $model): bool => self::boolVal($model->rank_up_battle) === true &&
+                'when' => static fn (self $model): bool => self::boolVal($model->rank_up_battle) === true &&
                         self::strVal($model->lobby) !== 'xmatch',
             ],
             [['challenge_lose'], 'integer', 'min' => 0, 'max' => 3,
-                'when' => fn (self $model): bool => self::strVal($model->lobby) !== 'xmatch',
+                'when' => static fn (self $model): bool => self::strVal($model->lobby) !== 'xmatch',
             ],
             [['challenge_lose'], 'integer', 'min' => 0, 'max' => 5,
-                'when' => fn (self $model): bool => self::strVal($model->lobby) === 'xmatch',
+                'when' => static fn (self $model): bool => self::strVal($model->lobby) === 'xmatch',
             ],
 
             [['our_team_color', 'their_team_color', 'third_team_color'], 'match',
@@ -369,7 +305,11 @@ final class PostBattleForm extends Model
 
             [['our_team_players', 'their_team_players', 'third_team_players'], 'each',
                 'message' => '{attribute} must be an array',
-                'rule' => Yii::createObject(BattlePlayer3FormValidator::class),
+                'rule' => Yii::createObject([
+                    'class' => BattlePlayer3FormValidator::class,
+                    // null or '' is not a player; without this it passes and fails while saving
+                    'skipOnEmpty' => false,
+                ]),
             ],
 
             [['medals'], 'each',
@@ -390,7 +330,8 @@ final class PostBattleForm extends Model
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
         ];
@@ -424,10 +365,7 @@ final class PostBattleForm extends Model
         return $this->test === 'yes' || $this->test === true;
     }
 
-    /**
-     * @return Battle3|bool|null
-     */
-    public function save()
+    public function save(): Battle3|true|null
     {
         if (!$this->validate()) {
             return null;
@@ -574,7 +512,7 @@ final class PostBattleForm extends Model
             'end_at' => self::tsVal(self::intVal($this->end_at) ?? time()),
             'period' => self::guessPeriod(self::intVal($this->start_at), self::intVal($this->end_at)),
             'remote_addr' => Yii::$app->request->getUserIP() ?? '127.0.0.2',
-            'remote_port' => self::intVal($_SERVER['REMOTE_PORT'] ?? 0),
+            'remote_port' => IPHelper::getRemotePort() ?? 0,
             'created_at' => self::now(),
             'updated_at' => self::now(),
             'is_deleted' => false,
@@ -647,7 +585,7 @@ final class PostBattleForm extends Model
         if (is_array($this->our_team_players) && $this->our_team_players) {
             foreach ($this->our_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = $player;
+                $model->attributes = self::attributesVal($player);
                 if (self::boolVal($model->disconnected)) {
                     return true;
                 }
@@ -657,7 +595,7 @@ final class PostBattleForm extends Model
         if (is_array($this->their_team_players) && $this->their_team_players) {
             foreach ($this->their_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = $player;
+                $model->attributes = self::attributesVal($player);
                 if (self::boolVal($model->disconnected)) {
                     return true;
                 }
@@ -667,7 +605,7 @@ final class PostBattleForm extends Model
         if (is_array($this->third_team_players) && $this->third_team_players) {
             foreach ($this->third_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = $player;
+                $model->attributes = self::attributesVal($player);
                 if (self::boolVal($model->disconnected)) {
                     return true;
                 }
@@ -690,7 +628,8 @@ final class PostBattleForm extends Model
             }
 
             foreach ($players as $player) {
-                if (!$this->savePlayerImpl($battle, $player, $isOurTeam, $tricolorTeamNumber)) {
+                // Each player has been validated as an array by BattlePlayer3FormValidator
+                if (!$this->savePlayerImpl($battle, TypeHelper::array($player), $isOurTeam, $tricolorTeamNumber)) {
                     return false;
                 }
             }
@@ -709,7 +648,7 @@ final class PostBattleForm extends Model
         int $tricolorTeamNumber,
     ): bool {
         $form = Yii::createObject(PlayerForm::class);
-        $form->attributes = $playerData;
+        $form->load($playerData, '');
         $model = $form->save($battle, $isOurTeam, $tricolorTeamNumber);
         if (!$model) {
             return false;
@@ -898,9 +837,14 @@ final class PostBattleForm extends Model
             return true;
         }
 
-        $binary = $this->$attribute instanceof UploadedFile
-            ? (string)@file_get_contents($this->$attribute->tempName)
-            : $this->$attribute;
+        $value = $this->$attribute;
+        $binary = match (true) {
+            $value instanceof UploadedFile => is_file($value->tempName) && is_readable($value->tempName)
+                ? file_get_contents($value->tempName)
+                : false,
+            is_string($value) => $value,
+            default => false,
+        };
 
         if (
             !ImageConverter::convert(
@@ -1053,7 +997,7 @@ final class PostBattleForm extends Model
             $isMeCount = 0;
             foreach ($this->our_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = $player;
+                $model->attributes = self::attributesVal($player);
 
                 ++$playerCount;
                 if (self::boolVal($model->me)) {
@@ -1075,7 +1019,7 @@ final class PostBattleForm extends Model
         if (is_array($this->their_team_players) && $this->their_team_players) {
             foreach ($this->their_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = $player;
+                $model->attributes = self::attributesVal($player);
 
                 ++$playerCount;
                 if (self::boolVal($model->me)) {
@@ -1093,7 +1037,7 @@ final class PostBattleForm extends Model
         if (is_array($this->third_team_players) && $this->third_team_players) {
             foreach ($this->third_team_players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = $player;
+                $model->attributes = self::attributesVal($player);
 
                 ++$playerCount;
                 if (self::boolVal($model->me)) {

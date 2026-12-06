@@ -9,9 +9,9 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Throwable;
 use Yii;
-use yii\base\InvalidParamException;
 use yii\behaviors\AttributeTypecastBehavior;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -23,33 +23,33 @@ use function array_merge;
 use function is_array;
 use function is_object;
 use function is_string;
+use function json_validate;
 
 /**
  * This is the model class for table "battle2_splatnet".
  *
- * @property integer $id
+ * @property int $id
  * @property-read array<string, mixed>|object $json
  * @property-write array<string, mixed>|object|string $json
  *
  * @property Battle2 $battle
  */
-class Battle2Splatnet extends ActiveRecord
+final class Battle2Splatnet extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'battle2_splatnet';
     }
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return array_merge(parent::behaviors(), [
             'typecast' => [
                 'class' => AttributeTypecastBehavior::class,
                 'attributeTypes' => [
-                    'json' => fn ($value): ?object => static::convertToObject($value),
+                    'json' => static fn ($value): ?object => static::convertToObject($value),
                 ],
                 'typecastAfterValidate' => true,
                 'typecastBeforeSave' => false,
@@ -62,7 +62,8 @@ class Battle2Splatnet extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['id', 'json'], 'required'],
@@ -78,7 +79,8 @@ class Battle2Splatnet extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -86,10 +88,7 @@ class Battle2Splatnet extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle()
+    public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle2::class, ['id' => 'id']);
     }
@@ -100,14 +99,10 @@ class Battle2Splatnet extends ActiveRecord
             return;
         }
 
-        if (is_object($this->$attr)) {
-            return;
-        }
-
-        try {
-            Json::decode($this->$attr);
-        } catch (InvalidParamException $e) {
-            $this->addError($attr, Json::$jsonErrorMessages['JSON_ERROR_STATE_MISMATCH']);
+        // Only an object or a JSON string is valid (a number such as 123 is not the data of SplatNet)
+        $value = $this->$attr;
+        if (!is_object($value) && !(is_string($value) && json_validate($value))) {
+            $this->addError($attr, 'Invalid or malformed JSON');
         }
     }
 
@@ -117,25 +112,25 @@ class Battle2Splatnet extends ActiveRecord
         Yii::beginProfile($profileId, __METHOD__);
         try {
             if (is_object($value)) {
-                Yii::trace('value is an object', __METHOD__);
+                Yii::debug('value is an object', __METHOD__);
                 return $value;
             }
 
             if (is_array($value) && ArrayHelper::isAssociative($value)) {
-                Yii::trace('value is an associative array', __METHOD__);
+                Yii::debug('value is an associative array', __METHOD__);
                 return (object)$value;
             }
 
             if (is_string($value)) {
-                Yii::trace('value is a string', __METHOD__);
+                Yii::debug('value is a string', __METHOD__);
                 Yii::beginProfile('Decode JSON string', __METHOD__);
                 try {
                     $value = Json::decode($value, false);
                     if (is_object($value)) {
-                        Yii::trace('decoded value is an object', __METHOD__);
+                        Yii::debug('decoded value is an object', __METHOD__);
                         return $value;
                     } else {
-                        Yii::trace('decoded value is NOT an object', __METHOD__);
+                        Yii::debug('decoded value is NOT an object', __METHOD__);
                     }
                 } finally {
                     Yii::endProfile('Decode JSON string', __METHOD__);

@@ -25,7 +25,7 @@ $eventStats = array_values(
     ? $stats
     : array_filter(
       $stats,
-      fn (StatSalmon3TideEvent $model): bool => $model->event_id === $event?->id,
+      static fn (StatSalmon3TideEvent $model): bool => $model->event_id === $event?->id,
     ),
 );
 
@@ -64,16 +64,16 @@ if (!$eventStats) {
             'tide' => $tide,
             'tideJobs' => array_sum(
               array_map(
-                fn (StatSalmon3TideEvent $model): int => $model->jobs,
+                static fn (StatSalmon3TideEvent $model): int => $model->jobs,
                 array_filter(
                   $stats,
-                  fn (StatSalmon3TideEvent $model): bool => $model->tide_id === $tide->id,
+                  static fn (StatSalmon3TideEvent $model): bool => $model->tide_id === $tide->id,
                 ),
               ),
             ),
             'totalJobs' => array_sum(
               array_map(
-                fn (StatSalmon3TideEvent $model): int => $model->jobs,
+                static fn (StatSalmon3TideEvent $model): int => $model->jobs,
                 $stats,
               ),
             ),

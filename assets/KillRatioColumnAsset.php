@@ -9,16 +9,20 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use jp3cki\yii2\jqueryColor\JqueryColorAsset;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class KillRatioColumnAsset extends AssetBundle
+final class KillRatioColumnAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'kill-ratio-column.js',
     ];
+    #[Override]
     public $depends = [
         ColorSchemeAsset::class,
         JqueryAsset::class,

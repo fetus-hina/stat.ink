@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\assets;
 
+use Override;
 use Yii;
 use yii\helpers\Html;
 use yii\web\AssetBundle;
@@ -20,9 +23,11 @@ use yii\web\AssetBundle;
  * @property-read string $inkipedia
  * @property-read string $squidTracks
  */
-class AppLinkAsset extends AssetBundle
+final class AppLinkAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/app-link-logos';
+    #[Override]
     public $depends = [
         FontAwesomeAsset::class,
     ];

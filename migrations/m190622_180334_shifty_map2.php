@@ -8,12 +8,14 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Expression;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m190622_180334_shifty_map2 extends Migration
+final class m190622_180334_shifty_map2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->createTable('shifty_map2', [
@@ -31,7 +33,7 @@ class m190622_180334_shifty_map2 extends Migration
             'shifty_map2',
             ['period_range', 'range_hint', 'map_id'],
             array_map(
-                fn (array $row): array => [
+                static fn (array $row): array => [
                     new Expression(vsprintf('%s::int4range', [
                         $db->quoteValue(vsprintf('[%d,%d)', [
                             static::timestamp2period($row[0]) - 1,
@@ -51,11 +53,15 @@ class m190622_180334_shifty_map2 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->dropTable('shifty_map2');
     }
 
+    /**
+     * @return array<string, int>
+     */
     public function getStages(): array
     {
         $query = (new Query())
@@ -63,12 +69,19 @@ class m190622_180334_shifty_map2 extends Migration
             ->from('map2')
             ->andWhere(['like', 'map2.key', 'mystery_%', false]);
 
-        return ArrayHelper::map($query->all(), 'key', 'id');
+        return ArrayHelper::map(
+            $query->all(),
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
+        );
     }
 
-    public function getLayouts() //: generator
+    /**
+     * @return Generator<int, array{DateTimeImmutable, DateTimeImmutable, string}, mixed, void>
+     */
+    public function getLayouts(): Generator
     {
-        if (!$fh = @fopen(__FILE__, 'rt')) {
+        if (!$fh = fopen(__FILE__, 'rt')) {
             throw new Exception('Could not open the file');
         }
 
@@ -78,7 +91,7 @@ class m190622_180334_shifty_map2 extends Migration
             if ($line === '' || $line[0] === '#') {
                 continue;
             }
-            $items = preg_split('/\s+/', $line, 3);
+            $items = preg_split('/\s+/', $line, 3) ?: throw new RuntimeException(preg_last_error_msg());
             yield [
                 new DateTimeImmutable($items[0]),
                 new DateTimeImmutable($items[1]),

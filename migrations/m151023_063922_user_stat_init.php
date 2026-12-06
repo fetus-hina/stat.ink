@@ -5,12 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\models\User;
 use app\models\UserStat;
 use yii\db\Migration;
 
-class m151023_063922_user_stat_init extends Migration
+final class m151023_063922_user_stat_init extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         foreach (User::find()->orderBy('id')->all() as $user) {
@@ -23,6 +26,7 @@ class m151023_063922_user_stat_init extends Migration
         }
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('user_stat');

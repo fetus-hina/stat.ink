@@ -57,7 +57,7 @@ $rows[] = implode(' ', [
     ]),
     ['style' => [
       'font-size' => '75%',
-    ]]
+    ]],
   ),
 ]);
 
@@ -76,7 +76,7 @@ if (
     ]),
     ['style' => [
       'margin-left' => '2.5em',
-    ]]
+    ]],
   );
 }
 
@@ -101,9 +101,7 @@ if (
 echo Html::tag(
   'div',
   implode('', array_map(
-    function (string $html): string {
-      return Html::tag('div', $html);
-    },
-    $rows
-  ))
+    static fn (string $html): string => Html::tag('div', $html),
+    $rows,
+  )),
 );

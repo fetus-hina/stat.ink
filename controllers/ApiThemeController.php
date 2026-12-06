@@ -9,13 +9,16 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
+use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\web\Controller;
 use yii\filters\VerbFilter;
 
-class ApiThemeController extends Controller
+final class ApiThemeController extends Controller
 {
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -33,7 +36,7 @@ class ApiThemeController extends Controller
         $resp->format = 'json';
 
         $theme = Yii::$app->theme;
-        $themeId = (string)Yii::$app->request->post('theme');
+        $themeId = TypeHelper::stringOrNull(Yii::$app->request->post('theme')) ?? '';
         if ($theme->isValidTheme($themeId)) {
             Yii::$app->theme->setTheme($themeId);
             return true;

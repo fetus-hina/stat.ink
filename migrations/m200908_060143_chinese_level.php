@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m200908_060143_chinese_level extends Migration
+final class m200908_060143_chinese_level extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -20,6 +21,7 @@ class m200908_060143_chinese_level extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

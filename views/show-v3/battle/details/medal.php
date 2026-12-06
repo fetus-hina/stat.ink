@@ -11,12 +11,11 @@ use app\components\widgets\Icon;
 use app\models\Battle3;
 use app\models\BattleMedal3;
 use yii\helpers\Html;
-use yii\web\AssetManager;
 
 return [
   'label' => Yii::t('app-show-v3', 'Medals'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     $intermediates = BattleMedal3::find()
       ->with(['medal', 'medal.canonical'])
       ->andWhere(['battle_id' => $model->id])

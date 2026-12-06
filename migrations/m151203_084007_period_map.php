@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151203_084007_period_map extends Migration
+final class m151203_084007_period_map extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('period_map', [
@@ -22,6 +25,7 @@ class m151203_084007_period_map extends Migration
         $this->addForeignKey('fk_period_map_2', 'period_map', 'map_id', 'map', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('period_map');

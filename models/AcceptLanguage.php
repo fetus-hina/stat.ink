@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use app\models\query\AcceptLanguageQuery;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -25,14 +26,15 @@ use function strtolower;
 /**
  * This is the model class for table "accept_language".
  *
- * @property integer $id
+ * @property int $id
  * @property string $rule
- * @property integer $language_id
+ * @property int $language_id
  *
  * @property Language $language
  */
-class AcceptLanguage extends ActiveRecord
+final class AcceptLanguage extends ActiveRecord
 {
+    #[Override]
     public static function find(): AcceptLanguageQuery
     {
         return new AcceptLanguageQuery(static::class);
@@ -42,11 +44,12 @@ class AcceptLanguage extends ActiveRecord
     {
         return array_find(
             static::find()->all(),
-            fn (self $self): bool => $self->isMatch($test),
+            static fn (self $self): bool => $self->isMatch($test),
         );
     }
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'accept_language';
     }
@@ -76,7 +79,8 @@ class AcceptLanguage extends ActiveRecord
         return StringHelper::matchWildcard($this->rule, $test);
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['rule', 'language_id'], 'required'],
@@ -91,7 +95,8 @@ class AcceptLanguage extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

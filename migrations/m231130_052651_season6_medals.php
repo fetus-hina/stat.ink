@@ -19,6 +19,7 @@ final class m231130_052651_season6_medals extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -40,14 +41,14 @@ final class m231130_052651_season6_medals extends Migration
                         implode(
                             ', ',
                             array_map(
-                                fn (string $c): string => $db->quoteColumnName($c),
+                                static fn (string $c): string => $db->quoteColumnName($c),
                                 ['name', 'canonical_id'],
                             ),
                         ),
                         implode(
                             ', ',
                             array_map(
-                                fn (string $name): string => vsprintf('(%s, %d)', [
+                                static fn (string $name): string => vsprintf('(%s, %d)', [
                                     $db->quoteValue($name),
                                     $id,
                                 ]),
@@ -69,6 +70,7 @@ final class m231130_052651_season6_medals extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         foreach (array_keys($this->getData()) as $canonicalName) {
@@ -90,6 +92,7 @@ final class m231130_052651_season6_medals extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [
@@ -105,7 +108,7 @@ final class m231130_052651_season6_medals extends Migration
                 '/^#(\d) (.+)$/',
                 '$2 No.$1',
                 $name,
-            ),
+            ) ?? throw new RuntimeException(preg_last_error_msg()),
         );
     }
 

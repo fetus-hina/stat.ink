@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use jp3cki\yii2\flot\FlotAsset;
 use jp3cki\yii2\flot\FlotTimeAsset;
 use yii\bootstrap\BootstrapAsset;
@@ -21,11 +22,13 @@ final class SalmonStatsHistoryAsset extends AssetBundle
     /**
      * @var string
      */
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
 
     /**
      * @var list<string>
      */
+    #[Override]
     public $js = [
         'salmon-stats-history.js',
     ];
@@ -33,6 +36,7 @@ final class SalmonStatsHistoryAsset extends AssetBundle
     /**
      * @var list<class-string<AssetBundle>>
      */
+    #[Override]
     public $depends = [
         ApiFetchAsset::class,
         BootstrapAsset::class,

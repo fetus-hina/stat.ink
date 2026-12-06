@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\controllers;
 
+use Override;
 use Yii;
 use app\actions\site\IndexAction;
 use app\actions\site\LicenseAction;
@@ -33,9 +36,10 @@ use yii\web\YiiAsset;
 use function defined;
 use function implode;
 
-class SiteController extends Controller
+final class SiteController extends Controller
 {
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             [
@@ -51,7 +55,8 @@ class SiteController extends Controller
         ];
     }
 
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'error' => [
@@ -118,68 +123,66 @@ class SiteController extends Controller
         $resp = Yii::$app->response;
         $resp->format = 'raw';
         $resp->headers->set('Content-Type', 'text/plain; charset=UTF-8');
-        switch (defined('YII_ENV') ? YII_ENV : '') {
-            case 'prod':
-                $disallow = [
-                    'Disallow: /api/internal/',
-                    'Disallow: /login',
-                    'Disallow: /logout',
-                    'Disallow: /register',
-                    'Disallow: /user/',
-                    'Disallow: /*?filter',
-                    'Disallow: /*?f%5B',
-                ];
-                $resp->content = implode("\n", [
-                    'User-agent: *',
-                    ...$disallow,
-                    '',
-                    'User-agent: Googlebot',
-                    'User-agent: Bingbot',
-                    'User-agent: DuckDuckBot',
-                    'User-agent: YandexBot',
-                    'User-agent: Slurp',
-                    'User-agent: Applebot',
-                    ...$disallow,
-                    'Crawl-delay: 20',
-                    '',
-                    'User-agent: GPTBot',
-                    'User-agent: ChatGPT-User',
-                    'User-agent: OAI-SearchBot',
-                    'User-agent: ClaudeBot',
-                    'User-agent: Claude-User',
-                    'User-agent: Claude-SearchBot',
-                    'User-agent: anthropic-ai',
-                    'User-agent: Google-Extended',
-                    'User-agent: Applebot-Extended',
-                    'User-agent: Meta-ExternalAgent',
-                    'User-agent: Meta-ExternalFetcher',
-                    'User-agent: PerplexityBot',
-                    'User-agent: Perplexity-User',
-                    'User-agent: Bytespider',
-                    'User-agent: CCBot',
-                    'User-agent: Amazonbot',
-                    'User-agent: cohere-ai',
-                    'User-agent: DuckAssistBot',
-                    ...$disallow,
-                    'Crawl-delay: 60',
-                    '',
-                    'User-agent: AhrefsBot',
-                    'User-agent: SemrushBot',
-                    'User-agent: MJ12bot',
-                    'User-agent: DotBot',
-                    'User-agent: PetalBot',
-                    'Disallow: /',
-                    '',
-                    'User-agent: Baiduspider',
-                    'Disallow: /',
-                ]);
-                break;
-
-            default:
-                $resp->content = implode("\n", [
-                    'User-agent: *',
-                    'Disallow: /',
-                ]);
+        if ((defined('YII_ENV') ? YII_ENV : '') !== 'prod') {
+            $resp->content = implode("\n", [
+                'User-agent: *',
+                'Disallow: /',
+            ]);
+            return;
         }
+
+        $disallow = [
+            'Disallow: /api/internal/',
+            'Disallow: /login',
+            'Disallow: /logout',
+            'Disallow: /register',
+            'Disallow: /user/',
+            'Disallow: /*?filter',
+            'Disallow: /*?f%5B',
+        ];
+        $resp->content = implode("\n", [
+            'User-agent: *',
+            ...$disallow,
+            '',
+            'User-agent: Googlebot',
+            'User-agent: Bingbot',
+            'User-agent: DuckDuckBot',
+            'User-agent: YandexBot',
+            'User-agent: Slurp',
+            'User-agent: Applebot',
+            ...$disallow,
+            'Crawl-delay: 20',
+            '',
+            'User-agent: GPTBot',
+            'User-agent: ChatGPT-User',
+            'User-agent: OAI-SearchBot',
+            'User-agent: ClaudeBot',
+            'User-agent: Claude-User',
+            'User-agent: Claude-SearchBot',
+            'User-agent: anthropic-ai',
+            'User-agent: Google-Extended',
+            'User-agent: Applebot-Extended',
+            'User-agent: Meta-ExternalAgent',
+            'User-agent: Meta-ExternalFetcher',
+            'User-agent: PerplexityBot',
+            'User-agent: Perplexity-User',
+            'User-agent: Bytespider',
+            'User-agent: CCBot',
+            'User-agent: Amazonbot',
+            'User-agent: cohere-ai',
+            'User-agent: DuckAssistBot',
+            ...$disallow,
+            'Crawl-delay: 60',
+            '',
+            'User-agent: AhrefsBot',
+            'User-agent: SemrushBot',
+            'User-agent: MJ12bot',
+            'User-agent: DotBot',
+            'User-agent: PetalBot',
+            'Disallow: /',
+            '',
+            'User-agent: Baiduspider',
+            'Disallow: /',
+        ]);
     }
 }

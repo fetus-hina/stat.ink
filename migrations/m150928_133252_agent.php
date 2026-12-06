@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m150928_133252_agent extends Migration
+final class m150928_133252_agent extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('agent', [
@@ -41,6 +44,7 @@ class m150928_133252_agent extends Migration
         $this->dropColumn('battle', 'agent_version');
     }
 
+    #[Override]
     public function down()
     {
         echo "m150928_133252_agent cannot be reverted.\n";

@@ -12,6 +12,7 @@ namespace app\actions\show\v3\stats;
 use Yii;
 use app\actions\show\v3\stats\badge\DataCreator;
 use app\components\helpers\TypeHelper;
+use app\enums\BadgeOrder3;
 use app\models\User;
 use yii\base\Action;
 use yii\web\Controller;
@@ -25,10 +26,7 @@ final class BadgeAction extends Action
 {
     use DataCreator;
 
-    public const ORDER_DEFAULT = '';
-    public const ORDER_NUMBER = 'number';
-
-    public function run(string $order = self::ORDER_DEFAULT): string
+    public function run(string $order = BadgeOrder3::Default->value): string
     {
         $screenName = TypeHelper::instanceOf(Yii::$app->request, Request::class)->get('screen_name');
         $user = User::find()
@@ -49,10 +47,8 @@ final class BadgeAction extends Action
                 array_merge($this->createData($user), [
                     'isEditable' => Yii::$app->user->getIdentity()?->id === $user->id,
                     'isEditing' => false,
-                    'order' => match ($order) {
-                        self::ORDER_NUMBER => self::ORDER_NUMBER,
-                        default => self::ORDER_DEFAULT,
-                    },
+                    // An unknown order falls back to the default one
+                    'order' => BadgeOrder3::tryFrom($order) ?? BadgeOrder3::Default,
                 ]),
             );
     }

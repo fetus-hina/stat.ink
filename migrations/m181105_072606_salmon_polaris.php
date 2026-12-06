@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181105_072606_salmon_polaris extends Migration
+final class m181105_072606_salmon_polaris extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('salmon_map2', [
@@ -20,6 +21,7 @@ class m181105_072606_salmon_polaris extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('salmon_map2', ['key' => 'polaris']);

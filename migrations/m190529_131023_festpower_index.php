@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m190529_131023_festpower_index extends Migration
+final class m190529_131023_festpower_index extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->execute(
@@ -25,6 +26,7 @@ class m190529_131023_festpower_index extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->execute('DROP INDEX {{battle2_festpower_diff}}');

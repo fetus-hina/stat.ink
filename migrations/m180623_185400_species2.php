@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m180623_185400_species2 extends Migration
+final class m180623_185400_species2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('{{species2}}', [
@@ -33,6 +36,7 @@ class m180623_185400_species2 extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle2}} DROP COLUMN [[species_id]]');

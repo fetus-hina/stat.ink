@@ -5,21 +5,19 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m170922_201548_russian_time extends Migration
+final class m170922_201548_russian_time extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('country', ['key' => 'ru', 'name' => 'Russia']);
         $russia = $this->getRussiaId();
-        $euRegion = (new Query())
-            ->select(['id'])
-            ->from('region')
-            ->where(['key' => 'eu'])
-            ->limit(1)
-            ->scalar();
+        $euRegion = $this->key2id('region', 'eu');
         $this->batchInsert('timezone', ['identifier', 'name', 'order', 'region_id'], [
             [ 'Europe/Kaliningrad', 'Russia Time (Kaliningrad)', 51, $euRegion ],
             [ 'Europe/Moscow', 'Russia Time (Moscow)', 52, $euRegion ],
@@ -37,7 +35,7 @@ class m170922_201548_russian_time extends Migration
             'timezone_country',
             ['timezone_id', 'country_id'],
             array_map(
-                fn (array $row): array => [
+                static fn (array $row): array => [
                     $row['id'],
                     $russia,
                 ],
@@ -65,6 +63,7 @@ class m170922_201548_russian_time extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $russia = $this->getRussiaId();
@@ -89,11 +88,6 @@ class m170922_201548_russian_time extends Migration
 
     private function getRussiaId(): int
     {
-        return (new Query())
-            ->select(['id'])
-            ->from('country')
-            ->where(['key' => 'ru'])
-            ->limit(1)
-            ->scalar();
+        return $this->key2id('country', 'ru');
     }
 }

@@ -11,9 +11,9 @@ use app\models\ch\SfItem;
 use app\models\ch\SfList;
 use yii\web\HeaderCollection;
 
-class HttpClientHintTest extends Unit
+final class HttpClientHintTest extends Unit
 {
-    public function testCreateFromHeaders()
+    public function testCreateFromHeaders(): void
     {
         $headers = Yii::createObject(HeaderCollection::class);
         $headers->set('Sec-CH-UA', '"\\\\Not\\"A;Brand";v="99", "Chromium";v="84", "Google Chrome";v="84"'); //phpcs:disable
@@ -25,7 +25,7 @@ class HttpClientHintTest extends Unit
         $this->assertInstanceof(SfItem::class, $data['sec-ch-ua-mobile']);
     }
 
-    public function testCreateFromEmptyHeaders()
+    public function testCreateFromEmptyHeaders(): void
     {
         $headers = Yii::createObject(HeaderCollection::class);
 

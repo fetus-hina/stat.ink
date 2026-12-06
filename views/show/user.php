@@ -5,7 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\assets\BattleListAsset;
+use app\components\helpers\TypeHelper;
+use app\components\helpers\battleSummarizer\BattleSummary;
 use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\Icon;
@@ -13,7 +17,6 @@ use app\components\widgets\SnsWidget;
 use app\models\BattleFilterForm;
 use app\models\Language;
 use app\models\User;
-use yii\bootstrap\ActiveForm;
 use yii\data\ActiveDataProvider;
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -25,7 +28,7 @@ use yii\widgets\ListView;
  * @var BattleFilterForm $filter
  * @var User $user
  * @var View $this
- * @var stdClass $summary
+ * @var BattleSummary $summary
  * @var string $permLink
  */
 
@@ -45,7 +48,7 @@ $this->registerMetaTag(['name' => 'twitter:url', 'content' => $permLink]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 $this->registerMetaTag(['name' => 'twitter:image', 'content' => $user->iconUrl]);
 
-if ($user->twitter != '') {
+if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => '@' . $user->twitter]);
 }
 
@@ -60,9 +63,9 @@ foreach (Language::find()->standard()->all() as $lang) {
         'type' => 'rss',
         'lang' => $lang->lang,
       ],
-      true
+      true,
     ),
-    'hreflang'  => $lang->lang,
+    'hreflang' => $lang->lang,
   ]);
   $this->registerLinkTag([
     'rel' => 'alternate',
@@ -74,9 +77,9 @@ foreach (Language::find()->standard()->all() as $lang) {
         'type' => 'atom',
         'lang' => $lang->lang,
       ],
-      true
+      true,
     ),
-    'hreflang'  => $lang->lang,
+    'hreflang' => $lang->lang,
   ]);
 }
 
@@ -87,18 +90,19 @@ $f = Yii::$app->formatter;
   <h1><?= Html::encode($title) ?></h1>
   
 <?php
-if ($battle &&
-    $battle->agent &&
-    $battle->agent->isIkaLog &&
-    $battle->agent->getIsOldIkalogAsAtTheTime($battle->at)
+if (
+  $battle &&
+  $battle->agent &&
+  $battle->agent->isIkaLog &&
+  $battle->agent->getIsOldIkalogAsAtTheTime($battle->at)
 ) { ?>
 <?php $this->registerCss('.old-ikalog{font-weight:bold;color:#f00}') ?>
   <p class="old-ikalog">
     <?= Html::encode(
       Yii::t(
         'app-show',
-        'These battles were recorded with an outdated version of IkaLog. Please upgrade to the latest version.'
-      )
+        'These battles were recorded with an outdated version of IkaLog. Please upgrade to the latest version.',
+      ),
     ) . "\n" ?>
   </p>
 <?php } ?>
@@ -110,7 +114,7 @@ if ($battle &&
         'type' => 'rss',
         'lang' => Yii::$app->language,
       ],
-      true
+      true,
     ),
     'tweetText' => sprintf(
       '%s [ %s ]',
@@ -136,8 +140,8 @@ if ($battle &&
               )
             )
             : '-',
-        ]
-      )
+        ],
+      ),
     ),
   ]) . "\n" ?>
 
@@ -150,16 +154,16 @@ if ($battle &&
           'itemOptions' => [ 'tag' => false ],
           'layout' => '{pager}',
           'pager' => [
-            'maxButtonCount' => 5
-          ]
+            'maxButtonCount' => 5,
+          ],
         ]) . "\n" ?>
       </div>
       <?= $this->render(
         '//includes/battles-summary',
         [
           'headingText' => Yii::t('app', 'Summary: Based on the current filter'),
-          'summary' => $summary
-        ]
+          'summary' => $summary,
+        ],
       ) . "\n" ?>
       <div>
         <?= Html::a(
@@ -181,7 +185,7 @@ if ($battle &&
         <?= Html::a(
           '<span class="fa fa-list"></span>' . Html::encode(Yii::t('app', 'Simplified List')),
           array_merge($filter->toQueryParams(), ['show/user', 'v' => 'simple']),
-          ['class' => 'btn btn-default', 'rel' => 'nofollow']
+          ['class' => 'btn btn-default', 'rel' => 'nofollow'],
         ) . "\n" ?>
       </div>
       <div class="table-responsive" id="battles">
@@ -216,7 +220,7 @@ if ($battle &&
               'dataProvider' => $battleDataProvider,
               'itemView' => '_battle.tablerow.php',
               'itemOptions' => [ 'tag' => false ],
-              'layout' => '{items}'
+              'layout' => '{items}',
             ]) . "\n" ?>
           </tbody>
         </table>
@@ -228,8 +232,8 @@ if ($battle &&
           'itemOptions' => [ 'tag' => false ],
           'layout' => '{pager}',
           'pager' => [
-            'maxButtonCount' => 5
-          ]
+            'maxButtonCount' => 5,
+          ],
         ]) . "\n" ?>
       </div>
     </div>
@@ -244,7 +248,7 @@ if ($battle &&
       <div>
         <label>
           <input type="checkbox" id="table-hscroll" value="1"> <?= Html::encode(Yii::t('app', 'Always enable horizontal scroll')) . "\n" ?>
-        <label>
+        </label>
       </div>
       <div class="row">
 <?php $_list = [
@@ -329,7 +333,7 @@ if ($battle &&
     'text' => Yii::t('app', 'Relative Time'),
   ],
 ] ?>
-<?php foreach ($_list as $_item): ?>
+<?php foreach ($_list as $_item) : ?>
         <?= Html::tag(
           'div',
           Html::tag('label', implode(' ', [
@@ -340,7 +344,7 @@ if ($battle &&
             ]),
             Html::encode($_item['text']),
           ])),
-          ['class' => 'col-xs-6 col-sm-4 col-lg-3']
+          ['class' => 'col-xs-6 col-sm-4 col-lg-3'],
         ) . "\n" ?>
 <?php endforeach ?>
       </div>

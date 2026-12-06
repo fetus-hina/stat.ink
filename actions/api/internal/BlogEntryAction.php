@@ -14,13 +14,11 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\models\BlogEntry;
-use yii\helpers\ArrayHelper;
 use yii\web\ViewAction;
 
-use function time;
-
-class BlogEntryAction extends ViewAction
+final class BlogEntryAction extends ViewAction
 {
     /**
      * @return array<int, array<string, mixed>>
@@ -32,26 +30,25 @@ class BlogEntryAction extends ViewAction
         $response->format = 'compact-json';
 
         $f = Yii::$app->formatter;
-        $now = (int)($_SERVER['REQUEST_TIME'] ?? time());
+        $now = DateTimeHelper::requestTime();
         $tz = new DateTimeZone('Etc/UTC');
 
-        return ArrayHelper::getColumn(
-            BlogEntry::find()->latest()->limit(3)->all(),
-            function (BlogEntry $entry) use ($f, $now, $tz): array {
-                $at = new DateTimeImmutable($entry->at)->setTimezone($tz);
+        $results = [];
+        foreach (BlogEntry::find()->latest()->limit(3)->all() as $entry) {
+            $at = new DateTimeImmutable($entry->at)->setTimezone($tz);
+            $results[] = [
+                'id' => $entry->uuid,
+                'title' => $entry->title,
+                'url' => $entry->url,
+                'at' => [
+                    'time' => $at->getTimestamp(),
+                    'iso8601' => $at->format(DateTime::ATOM),
+                    'natural' => $f->asDatetime($at, 'medium'),
+                    'relative' => $f->asRelativeTime($at, $now),
+                ],
+            ];
+        }
 
-                return [
-                    'id' => $entry->uuid,
-                    'title' => $entry->title,
-                    'url' => $entry->url,
-                    'at' => [
-                        'time' => $at->getTimestamp(),
-                        'iso8601' => $at->format(DateTime::ATOM),
-                        'natural' => $f->asDatetime($at, 'medium'),
-                        'relative' => $f->asRelativeTime($at, $now),
-                    ],
-                ];
-            },
-        );
+        return $results;
     }
 }

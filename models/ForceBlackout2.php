@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveRecord;
 
 /**
@@ -15,12 +18,10 @@ use yii\db\ActiveRecord;
  * @property string $splatnet_id
  * @property string|null $note
  */
-class ForceBlackout2 extends ActiveRecord
+final class ForceBlackout2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'force_blackout2';
     }
@@ -28,7 +29,8 @@ class ForceBlackout2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['splatnet_id'], 'required'],
@@ -41,7 +43,8 @@ class ForceBlackout2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'splatnet_id' => 'Splatnet ID',

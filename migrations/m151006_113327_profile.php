@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151006_113327_profile extends Migration
+final class m151006_113327_profile extends Migration
 {
+    #[Override]
     public function up()
     {
         $sql = sprintf(
@@ -22,6 +25,7 @@ class m151006_113327_profile extends Migration
         $this->execute($sql);
     }
 
+    #[Override]
     public function down()
     {
         $sql = sprintf(

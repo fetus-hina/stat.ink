@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\ability\effect;
 
 use app\models\Battle;
@@ -33,8 +35,8 @@ use function pow;
  */
 abstract class Base extends Component
 {
-    public const SPECIAL_DURATION_40PCT = 75;
-    public const SPECIAL_DURATION_60PCT = 50;
+    public const int SPECIAL_DURATION_40PCT = 75;
+    public const int SPECIAL_DURATION_60PCT = 50;
 
     public Battle $battle;
     public ?string $version = null;
@@ -87,20 +89,14 @@ abstract class Base extends Component
 
     protected function getSpecialFrameInterval(): ?int
     {
-        switch ($this->battle->weapon->special->key ?? null) {
-            case 'quickbomb':
-                return 22;
-            case 'splashbomb':
-                return 33;
-            case 'kyubanbomb':
-                return 33;
-            case 'chasebomb':
-                return 38;
-            case 'supershot':
-                return 64;
-            default:
-                return null;
-        }
+        return match ($this->battle->weapon->special->key ?? null) {
+            'quickbomb' => 22,
+            'splashbomb' => 33,
+            'kyubanbomb' => 33,
+            'chasebomb' => 38,
+            'supershot' => 64,
+            default => null,
+        };
     }
 
     /**

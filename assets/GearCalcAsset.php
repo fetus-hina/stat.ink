@@ -5,13 +5,18 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
-class GearCalcAsset extends AssetBundle
+final class GearCalcAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/gears';
+    #[Override]
     public $js = [
         'calc.js',
     ];

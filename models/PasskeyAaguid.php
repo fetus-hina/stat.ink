@@ -23,15 +23,16 @@ use yii\db\ActiveRecord;
  *
  * @property PasskeyAaguidIcon[] $passkeyAaguidIcons
  */
-class PasskeyAaguid extends ActiveRecord
+final class PasskeyAaguid extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'passkey_aaguid';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['aaguid', 'name', 'created_at', 'updated_at'], 'required'],
@@ -42,7 +43,7 @@ class PasskeyAaguid extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'aaguid' => 'Aaguid',

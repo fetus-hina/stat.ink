@@ -5,34 +5,36 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use app\components\helpers\Battle;
+use app\components\helpers\DateTimeHelper;
 use stdClass;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
-use function time;
-
 /**
  * This is the model class for table "period_map".
  *
- * @property integer $id
- * @property integer $period
- * @property integer $rule_id
- * @property integer $map_id
+ * @property int $id
+ * @property int $period
+ * @property int $rule_id
+ * @property int $map_id
  *
  * @property Map $map
  * @property Rule $rule
  */
-class PeriodMap extends ActiveRecord
+final class PeriodMap extends ActiveRecord
 {
     public static function findCurrentRegular(): ActiveQuery
     {
         return static::findByModeAndPeriod(
             'regular',
             Battle::calcPeriod(
-                @$_SERVER['REQUEST_TIME'] ?: time(),
+                DateTimeHelper::requestTime(),
             ),
         );
     }
@@ -42,27 +44,7 @@ class PeriodMap extends ActiveRecord
         return static::findByModeAndPeriod(
             'gachi',
             Battle::calcPeriod(
-                @$_SERVER['REQUEST_TIME'] ?: time(),
-            ),
-        );
-    }
-
-    public static function findNextRegular(): ActiveQuery
-    {
-        return static::findByModeAndPeriod(
-            'regular',
-            Battle::calcPeriod(
-                @$_SERVER['REQUEST_TIME'] ?: time(),
-            ),
-        );
-    }
-
-    public static function findNextGachi(): ActiveQuery
-    {
-        return static::findByModeAndPeriod(
-            'gachi',
-            Battle::calcPeriod(
-                @$_SERVER['REQUEST_TIME'] ?: time(),
+                DateTimeHelper::requestTime(),
             ),
         );
     }
@@ -85,35 +67,39 @@ class PeriodMap extends ActiveRecord
     public static function getSchedule(): stdClass
     {
         $currentPeriod = Battle::calcPeriod(
-            @$_SERVER['REQUEST_TIME'] ?: time(),
+            DateTimeHelper::requestTime(),
         );
-        $ret = (object)[
-            'current' => (object)[
-                't' => Battle::periodToRange($currentPeriod),
-                'regular' => [],
-                'gachi' => [],
-            ],
-            'next' => (object)[
-                't' => Battle::periodToRange($currentPeriod + 1),
-                'regular' => [],
-                'gachi' => [],
-            ],
+        /** @var array<'current'|'next', array<'regular'|'gachi', list<self>>> $maps */
+        $maps = [
+            'current' => ['regular' => [], 'gachi' => []],
+            'next' => ['regular' => [], 'gachi' => []],
         ];
         $list = static::findByModeAndPeriod(
             ['regular', 'gachi'],
             [$currentPeriod, $currentPeriod + 1],
         )->all();
         foreach ($list as $o) {
-            $key = $o->period == $currentPeriod ? 'current' : 'next';
-            $ret->$key->{$o->rule->mode->key}[] = $o;
+            $key = $o->period === $currentPeriod ? 'current' : 'next';
+            $mode = $o->rule->mode->key;
+            if ($mode === 'regular' || $mode === 'gachi') {
+                $maps[$key][$mode][] = $o;
+            }
         }
-        return $ret;
+
+        return (object)[
+            'current' => (object)[
+                't' => Battle::periodToRange($currentPeriod),
+                ...$maps['current'],
+            ],
+            'next' => (object)[
+                't' => Battle::periodToRange($currentPeriod + 1),
+                ...$maps['next'],
+            ],
+        ];
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'period_map';
     }
@@ -121,7 +107,8 @@ class PeriodMap extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['period', 'rule_id', 'map_id'], 'required'],
@@ -132,7 +119,8 @@ class PeriodMap extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -142,18 +130,12 @@ class PeriodMap extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMap()
+    public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map::class, ['id' => 'map_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }

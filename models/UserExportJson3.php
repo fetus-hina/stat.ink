@@ -17,23 +17,24 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "user_export_json3".
  *
- * @property integer $user_id
- * @property integer $last_battle_id
+ * @property int $user_id
+ * @property int $last_battle_id
  * @property-read string $updated_at
  * @property-write string|ExpressionInterface $updated_at
  *
  * @property Battle3 $lastBattle
  * @property User $user
  */
-class UserExportJson3 extends ActiveRecord
+final class UserExportJson3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'user_export_json3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'last_battle_id', 'updated_at'], 'required'],
@@ -47,7 +48,7 @@ class UserExportJson3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

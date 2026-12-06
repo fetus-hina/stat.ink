@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\widgets\embedVideo;
 
+use Override;
 use yii\base\Widget;
 use yii\helpers\Html;
 
@@ -19,8 +22,9 @@ use function sprintf;
 
 use const FILTER_VALIDATE_INT;
 
-class Youtube extends Widget
+final class Youtube extends Widget
 {
+    #[Override]
     public static $autoIdPrefix = 'w-youtube-';
 
     public ?string $videoId = null;
@@ -31,7 +35,8 @@ class Youtube extends Widget
     public bool $noCookie = true;
     public bool $rel = false;
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         $params = [];
         if (!$this->rel) {
@@ -41,7 +46,7 @@ class Youtube extends Widget
             if (filter_var($this->timeCode, FILTER_VALIDATE_INT)) {
                 $params['start'] = (string)(int)$this->timeCode;
             } elseif (preg_match('/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/', $this->timeCode, $match)) {
-                $fConv = function (int $index) use ($match): int {
+                $fConv = static function (int $index) use ($match): int {
                     if (!isset($match[$index])) {
                         return 0;
                     }

@@ -15,9 +15,9 @@ use yii\web\Cookie;
 use yii\web\ServerErrorHttpException;
 use yii\web\UserEvent;
 
-return (function (): array {
+return (static function (): array {
     $authKeyFile = dirname(__DIR__) . '/authkey-secret.php';
-    $authKeySecret = @file_exists($authKeyFile)
+    $authKeySecret = file_exists($authKeyFile)
         ? require($authKeyFile)
         : null;
 
@@ -37,7 +37,7 @@ return (function (): array {
         ],
         'identityFixedKey' => $authKeySecret,
         'loginUrl' => ['user/login'],
-        'on afterLogin' => function (UserEvent $event): void {
+        'on afterLogin' => static function (UserEvent $event): void {
             if (!$event->cookieBased) {
                 // 通常ログインはこのフックでは記録しない。
                 // 適切な箇所で UserLoginHistory::login() を呼び出すこと。

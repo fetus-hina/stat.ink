@@ -14,7 +14,6 @@ use app\assets\RatioAsset;
 use app\models\StatBigrunDistribUserAbstract3;
 use app\models\StatEggstraWorkDistribUserAbstract3;
 use yii\helpers\Html;
-use yii\helpers\Json;
 use yii\web\JsExpression;
 use yii\web\View;
 
@@ -49,7 +48,7 @@ for ($x = $abstract->histogram_width / 2; $x <= $keyMax; $x += (int)$abstract->h
     'y' => array_sum(
       array_filter(
         $histogram,
-        fn (int $v): bool => $v <= $x,
+        static fn (int $v): bool => $v <= $x,
         ARRAY_FILTER_USE_KEY,
       ),
     ) / $totalUsers,
@@ -67,7 +66,7 @@ $datasetHistogram = [
   'type' => 'bar',
 ];
 
-$makeDistributionData = function (NormalDistribution $nd) use ($chartMax): array {
+$makeDistributionData = static function (NormalDistribution $nd) use ($chartMax): array {
   assert($chartMax > 0);
 
   $results = [];
@@ -200,7 +199,7 @@ if ($chartMax > 0) {
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'min' => 0,
             'max' => $chartMax,

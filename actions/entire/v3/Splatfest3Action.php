@@ -12,6 +12,7 @@ namespace app\actions\entire\v3;
 use LogicException;
 use TypeError;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\web\HttpErrorTrait;
 use app\models\Language;
@@ -56,7 +57,7 @@ final class Splatfest3Action extends Action
         $controller = TypeHelper::instanceOf($this->controller, Controller::class);
         if ($id === null) {
             $model = Splatfest3::find()
-                ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, $_SERVER['REQUEST_TIME'])])
+                ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, DateTimeHelper::requestTime())])
                 ->orderBy(['start_at' => SORT_DESC])
                 ->limit(1)
                 ->one();
@@ -74,7 +75,7 @@ final class Splatfest3Action extends Action
 
         $model = Splatfest3::find()
             ->andWhere(['id' => $id])
-            ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, $_SERVER['REQUEST_TIME'])])
+            ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, DateTimeHelper::requestTime())])
             ->orderBy(['start_at' => SORT_DESC])
             ->limit(1)
             ->one();
@@ -86,7 +87,7 @@ final class Splatfest3Action extends Action
             function (Connection $db) use ($model): array {
                 $teams = ArrayHelper::sort(
                     $model->splatfestTeam3s,
-                    fn (SplatfestTeam3 $a, SplatfestTeam3 $b) => $a->camp_id <=> $b->camp_id,
+                    static fn (SplatfestTeam3 $a, SplatfestTeam3 $b): int => $a->camp_id <=> $b->camp_id,
                 );
                 if (count($teams) !== 3) {
                     throw new LogicException();
@@ -140,7 +141,7 @@ final class Splatfest3Action extends Action
     private function getFestList(Connection $db): array
     {
         return Splatfest3::find()
-            ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, $_SERVER['REQUEST_TIME'])])
+            ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, DateTimeHelper::requestTime())])
             ->orderBy([
                 'start_at' => SORT_DESC,
                 'id' => SORT_DESC,
@@ -179,7 +180,7 @@ final class Splatfest3Action extends Action
         );
 
         $names = array_map(
-            fn (string $lang): string => Yii::t('db/splatfest3/team', $team->name, [], $lang),
+            static fn (string $lang): string => Yii::t('db/splatfest3/team', $team->name, [], $lang),
             $langs,
         )
             |> array_unique(...)
@@ -189,13 +190,13 @@ final class Splatfest3Action extends Action
             Splatfest3Theme::find()
                 ->andWhere(['name' => $names])
                 ->all($db),
-            fn (Splatfest3Theme $theme): int => TypeHelper::int($theme->id),
+            static fn (Splatfest3Theme $theme): int => TypeHelper::int($theme->id),
         );
     }
 
     /**
      * @param array<string, int[]> $themes
-     * @return array<int, array<string, mixed>>
+     * @return array<array<string, mixed>>
      */
     private function getVotes(Connection $db, Splatfest3 $fest, array $themes): array
     {
@@ -268,7 +269,7 @@ final class Splatfest3Action extends Action
                     implode(
                         ', ',
                         array_map(
-                            fn (int $id): string => (string)$id,
+                            static fn (int $id): string => (string)$id,
                             $ids,
                         ),
                     ),
@@ -289,7 +290,7 @@ final class Splatfest3Action extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            fn (): array => ArrayHelper::getColumn(
+            static fn (): array => ArrayHelper::getColumn(
                 Lobby3::find()
                     ->andWhere(['key' => ['splatfest_challenge', 'splatfest_open']])
                     ->all(),
@@ -306,7 +307,7 @@ final class Splatfest3Action extends Action
     {
         return Yii::$app->cache->getOrSet(
             __METHOD__,
-            fn (): array => ArrayHelper::getColumn(
+            static fn (): array => ArrayHelper::getColumn(
                 Rule3::find()
                     ->andWhere(['key' => 'nawabari'])
                     ->all(),
@@ -420,9 +421,16 @@ final class Splatfest3Action extends Action
                 'map_id' => SORT_DESC,
             ]);
 
-        return $query->createCommand($db)
-            ->cache(300)
-            ->queryAll();
+        $results = [];
+        foreach ($query->createCommand($db)->cache(300)->queryAll() as $row) {
+            $results[] = [
+                'map_id' => TypeHelper::int($row['map_id']),
+                'battles' => TypeHelper::int($row['battles']),
+                'attacker_wins' => TypeHelper::int($row['attacker_wins']),
+            ];
+        }
+
+        return $results;
     }
 
     /**
@@ -441,7 +449,7 @@ final class Splatfest3Action extends Action
 
     /**
      * @param int[] $themeIds
-     * @return array{lobby_id: int, fest_dragon_id: int, battles: int}[]
+     * @return array{lobby_id: int, fest_dragon_id: int|null, battles: int}[]
      */
     private function getDragonStats(Connection $db, Splatfest3 $fest, array $themeIds): array
     {
@@ -514,9 +522,16 @@ final class Splatfest3Action extends Action
                 '{{%battle3}}.[[lobby_id]]' => SORT_ASC,
                 '{{%battle3}}.[[fest_dragon_id]]' => SORT_ASC,
             ]);
-        return $query->createCommand($db)
-            ->cache(300)
-            ->queryAll();
+        $results = [];
+        foreach ($query->createCommand($db)->cache(300)->queryAll() as $row) {
+            $results[] = [
+                'lobby_id' => TypeHelper::int($row['lobby_id']),
+                'fest_dragon_id' => TypeHelper::intOrNull($row['fest_dragon_id']),
+                'battles' => TypeHelper::int($row['battles']),
+            ];
+        }
+
+        return $results;
     }
 
     /**

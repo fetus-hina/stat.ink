@@ -26,7 +26,7 @@ use const SORT_DESC;
 
 final class Season3Helper
 {
-    public const DEFAULT_SEASON_PARAM_NAME = 'season';
+    public const string DEFAULT_SEASON_PARAM_NAME = 'season';
 
     public static function getUrlTargetSeason(
         string $paramName = self::DEFAULT_SEASON_PARAM_NAME,
@@ -84,7 +84,7 @@ final class Season3Helper
 
     private static function timestamp(?string $offset = null): DateTimeInterface
     {
-        $timestamp = new DateTimeImmutable()->setTimestamp($_SERVER['REQUEST_TIME']);
+        $timestamp = new DateTimeImmutable()->setTimestamp(DateTimeHelper::requestTime());
         return $offset !== null
             ? $timestamp->sub(new DateInterval($offset))
             : $timestamp;

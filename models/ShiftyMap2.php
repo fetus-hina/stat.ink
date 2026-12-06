@@ -9,27 +9,30 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "shifty_map2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $period_range
  * @property string $range_hint
- * @property integer $map_id
+ * @property int $map_id
  *
  * @property Map2 $map
  */
-class ShiftyMap2 extends ActiveRecord
+final class ShiftyMap2 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'shifty_map2';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['period_range', 'range_hint', 'map_id'], 'required'],
@@ -44,7 +47,8 @@ class ShiftyMap2 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

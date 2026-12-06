@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151016_080823_gachi extends Migration
+final class m151016_080823_gachi extends Migration
 {
+    #[Override]
     public function up()
     {
         $sql = 'ALTER TABLE {{battle}} ' . implode(', ', [
@@ -21,7 +24,7 @@ class m151016_080823_gachi extends Migration
         $update = sprintf(
             'UPDATE {{battle}} SET %s FROM {{battle_gachi}} AS {{t}} WHERE {{battle}}.[[id]] = {{t}}.[[id]]',
             implode(', ', array_map(
-                fn ($col) => sprintf('[[%1$s]] = {{t}}.[[%1$s]]', $col),
+                static fn ($col) => sprintf('[[%1$s]] = {{t}}.[[%1$s]]', $col),
                 [
                     'is_knock_out',
                     'my_team_count',
@@ -33,6 +36,7 @@ class m151016_080823_gachi extends Migration
         $this->dropTable('battle_gachi');
     }
 
+    #[Override]
     public function down()
     {
         echo "m151016_080823_gachi cannot be reverted.\n";

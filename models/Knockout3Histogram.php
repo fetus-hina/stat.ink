@@ -16,26 +16,27 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "knockout3_histogram".
  *
- * @property integer $id
- * @property integer $season_id
- * @property integer $rule_id
- * @property integer|null $map_id
- * @property integer $class_value
- * @property integer $count
+ * @property int $id
+ * @property int $season_id
+ * @property int $rule_id
+ * @property int|null $map_id
+ * @property int $class_value
+ * @property int $count
  *
  * @property Map3|null $map
  * @property Rule3 $rule
  * @property Season3 $season
  */
-class Knockout3Histogram extends ActiveRecord
+final class Knockout3Histogram extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'knockout3_histogram';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['map_id'], 'default', 'value' => null],
@@ -50,7 +51,7 @@ class Knockout3Histogram extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

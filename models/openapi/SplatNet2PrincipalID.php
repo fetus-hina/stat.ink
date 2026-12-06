@@ -12,7 +12,7 @@ namespace app\models\openapi;
 use Yii;
 use yii\base\Component;
 
-class SplatNet2PrincipalID extends Component
+final class SplatNet2PrincipalID extends Component
 {
     use Util;
 
@@ -41,7 +41,7 @@ class SplatNet2PrincipalID extends Component
     /**
      * @param array<int|string, mixed> $options
      */
-    public static function example(string $category, string $value, array $options = []): ?string
+    public static function example(string $category, string $value, array $options = []): string
     {
         return '3f6fb10a91b0c551';
     }

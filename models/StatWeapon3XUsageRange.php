@@ -16,8 +16,8 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_weapon3_x_usage_range".
  *
- * @property integer $id
- * @property integer $term_id
+ * @property int $id
+ * @property int $term_id
  * @property string $x_power_range
  *
  * @property StatAbility3XUsage[] $statAbility3XUsages
@@ -25,15 +25,16 @@ use yii\db\ActiveRecord;
  * @property StatWeapon3XUsage[] $statWeapon3XUsages
  * @property StatWeapon3XUsageTerm $term
  */
-class StatWeapon3XUsageRange extends ActiveRecord
+final class StatWeapon3XUsageRange extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_weapon3_x_usage_range';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['term_id', 'x_power_range'], 'required'],
@@ -45,7 +46,7 @@ class StatWeapon3XUsageRange extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

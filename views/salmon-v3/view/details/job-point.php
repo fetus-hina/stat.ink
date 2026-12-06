@@ -9,12 +9,11 @@ declare(strict_types=1);
 
 use app\components\widgets\v3\SalmonJobPoint;
 use app\models\Salmon3;
-use yii\web\View;
 
 return [
   'label' => Yii::t('app-salmon3', 'Job Points'),
   'format' => 'raw',
-  'value' => function (Salmon3 $model): ?string {
+  'value' => static function (Salmon3 $model): ?string {
     if (
       $model->is_private ||
       $model->job_point === null ||

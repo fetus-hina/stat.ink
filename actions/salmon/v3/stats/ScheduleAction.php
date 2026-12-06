@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\salmon\v3\stats;
 
 use LogicException;
+use Override;
 use Yii;
 use app\actions\salmon\v3\stats\schedule\AbstractTrait;
 use app\actions\salmon\v3\stats\schedule\BossSalmonidTrait;
@@ -50,11 +51,8 @@ final class ScheduleAction extends Action
     public ?User $user = null;
     public ?SalmonSchedule3 $schedule = null;
 
-    /**
-     * @inheritdoc
-     * @return void
-     */
-    public function init()
+    #[Override]
+    public function init(): void
     {
         parent::init();
 
@@ -148,20 +146,21 @@ final class ScheduleAction extends Action
         User $user,
         SalmonSchedule3 $schedule,
     ): array {
-        return TypeHelper::array(
-            new Query()
-                ->select([
-                    'max' => 'MAX([[id]])',
-                    'count' => 'COUNT(*)',
-                ])
-                ->from('{{%salmon3}}')
-                ->andWhere([
-                    'is_deleted' => false,
-                    'is_private' => false,
-                    'schedule_id' => $schedule->id,
-                    'user_id' => $user->id,
-                ])
-                ->one($db),
-        );
+        // An aggregate query without GROUP BY always returns a row
+        $row = new Query()
+            ->select([
+                'max' => 'MAX([[id]])',
+                'count' => 'COUNT(*)',
+            ])
+            ->from('{{%salmon3}}')
+            ->andWhere([
+                'is_deleted' => false,
+                'is_private' => false,
+                'schedule_id' => $schedule->id,
+                'user_id' => $user->id,
+            ])
+            ->one($db);
+
+        return $row !== false ? $row : throw new LogicException('The aggregate query returned no rows');
     }
 }

@@ -9,31 +9,33 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Throwable;
 use app\models\query\BlogEntryQuery;
 use jp3cki\uuid\Uuid;
 use yii\db\ActiveRecord;
 
+use function is_string;
+
 /**
  * This is the model class for table "blog_entry".
  *
- * @property integer $id
+ * @property int $id
  * @property string $uuid
  * @property string $url
  * @property string $title
  * @property string $at
  */
-class BlogEntry extends ActiveRecord
+final class BlogEntry extends ActiveRecord
 {
+    #[Override]
     public static function find(): BlogEntryQuery
     {
         return new BlogEntryQuery(static::class);
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'blog_entry';
     }
@@ -41,7 +43,8 @@ class BlogEntry extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['uuid', 'url', 'title', 'at'], 'required'],
@@ -49,13 +52,14 @@ class BlogEntry extends ActiveRecord
             [['url', 'title'], 'string', 'max' => 256],
             [['uuid'], 'string'],
             [['uuid'],
-                function ($attribute, $params) {
-                    if ($this->hasErrors($attribute)) {
+                function (string $attribute): void {
+                    $value = $this->$attribute;
+                    if ($this->hasErrors($attribute) || !is_string($value)) {
                         return;
                     }
                     // error check and normalize
                     try {
-                        $this->$attribute = new Uuid($this->$attribute)->__toString();
+                        $this->$attribute = new Uuid($value)->__toString();
                     } catch (Throwable $e) {
                         $this->addError($attribute, 'invalid uuid given');
                         return;
@@ -69,7 +73,8 @@ class BlogEntry extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

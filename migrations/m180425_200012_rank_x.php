@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m180425_200012_rank_x extends Migration
+final class m180425_200012_rank_x extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->addColumn(
@@ -23,6 +26,7 @@ class m180425_200012_rank_x extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('battle2', 'estimate_x_power');

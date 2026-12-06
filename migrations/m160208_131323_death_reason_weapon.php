@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m160208_131323_death_reason_weapon extends Migration
+final class m160208_131323_death_reason_weapon extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{death_reason}} ADD COLUMN [[weapon_id]] INTEGER');
@@ -23,6 +26,7 @@ class m160208_131323_death_reason_weapon extends Migration
         $this->execute($update, [':mainWeapon' => 'main']);
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{death_reason}} DROP COLUMN [[weapon_id]]');

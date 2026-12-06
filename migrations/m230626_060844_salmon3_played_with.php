@@ -17,6 +17,7 @@ final class m230626_060844_salmon3_played_with extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%salmon3_user_stats_played_with}}', [
@@ -160,8 +161,8 @@ final class m230626_060844_salmon3_played_with extends Migration
                 implode(
                     ', ',
                     array_map(
-                        fn (string $column): string => $db->quoteColumnName($column), // PHP 8.1
-                        array_keys($query->select),
+                        static fn (string $column): string => $db->quoteColumnName($column), // PHP 8.1
+                        array_keys($query->select ?? throw new LogicException('No columns selected')),
                     ),
                 ),
                 $query->createCommand($db)->rawSql,
@@ -174,6 +175,7 @@ final class m230626_060844_salmon3_played_with extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -186,6 +188,7 @@ final class m230626_060844_salmon3_played_with extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [
@@ -198,7 +201,7 @@ final class m230626_060844_salmon3_played_with extends Migration
      */
     private static function stats(string $prefix, string $column): array
     {
-        $pct = fn (float $p): string => vsprintf('PERCENTILE_DISC(%.2f) WITHIN GROUP (ORDER BY %s)', [
+        $pct = static fn (float $p): string => vsprintf('PERCENTILE_DISC(%.2f) WITHIN GROUP (ORDER BY %s)', [
             $p,
             $column,
         ]);

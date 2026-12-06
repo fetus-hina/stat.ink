@@ -5,24 +5,25 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "event".
  *
- * @property integer $id
+ * @property int $id
  * @property string $date
  * @property string $name
  * @property string $icon
  */
-class Event extends ActiveRecord
+final class Event extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'event';
     }
@@ -30,7 +31,8 @@ class Event extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['date', 'name', 'icon'], 'required'],
@@ -43,7 +45,8 @@ class Event extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

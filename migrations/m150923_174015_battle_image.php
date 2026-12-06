@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m150923_174015_battle_image extends Migration
+final class m150923_174015_battle_image extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('battle_image_type', [
@@ -31,6 +34,7 @@ class m150923_174015_battle_image extends Migration
         $this->addForeignKey('fk_battle_image_2', 'battle_image', 'type_id', 'battle_image_type', 'id', 'RESTRICT');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('battle_image');

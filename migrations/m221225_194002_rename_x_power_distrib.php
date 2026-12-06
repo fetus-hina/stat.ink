@@ -14,6 +14,7 @@ final class m221225_194002_rename_x_power_distrib extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->renameTable('stat_x_power_distrib', 'stat_x_power_distrib3');
@@ -25,6 +26,7 @@ final class m221225_194002_rename_x_power_distrib extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->renameTable('stat_x_power_distrib3', 'stat_x_power_distrib');

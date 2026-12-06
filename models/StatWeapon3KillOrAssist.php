@@ -16,28 +16,29 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "stat_weapon3_kill_or_assist".
  *
- * @property integer $season_id
- * @property integer $lobby_id
- * @property integer $rule_id
- * @property integer $weapon_id
- * @property integer $kill_or_assist
- * @property integer $battles
- * @property integer $wins
+ * @property int $season_id
+ * @property int $lobby_id
+ * @property int $rule_id
+ * @property int $weapon_id
+ * @property int $kill_or_assist
+ * @property int $battles
+ * @property int $wins
  *
  * @property Lobby3 $lobby
  * @property Rule3 $rule
  * @property Season3 $season
  * @property Weapon3 $weapon
  */
-class StatWeapon3KillOrAssist extends ActiveRecord
+final class StatWeapon3KillOrAssist extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_weapon3_kill_or_assist';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['season_id', 'lobby_id', 'rule_id', 'weapon_id', 'kill_or_assist', 'battles', 'wins'], 'required'],
@@ -52,7 +53,7 @@ class StatWeapon3KillOrAssist extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'season_id' => 'Season ID',

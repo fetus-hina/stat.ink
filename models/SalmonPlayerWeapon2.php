@@ -9,27 +9,30 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "salmon_player_weapon2".
  *
- * @property integer $player_id
- * @property integer $wave
- * @property integer $weapon_id
+ * @property int $player_id
+ * @property int $wave
+ * @property int $weapon_id
  *
  * @property SalmonMainWeapon2 $weapon
  * @property SalmonPlayer2 $player
  */
-class SalmonPlayerWeapon2 extends ActiveRecord
+final class SalmonPlayerWeapon2 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_player_weapon2';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['player_id', 'wave', 'weapon_id'], 'required'],
@@ -47,7 +50,8 @@ class SalmonPlayerWeapon2 extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'player_id' => 'Player ID',

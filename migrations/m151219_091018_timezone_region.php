@@ -5,11 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\Region;
 use yii\db\Migration;
 
-class m151219_091018_timezone_region extends Migration
+final class m151219_091018_timezone_region extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{timezone}} ADD COLUMN [[region_id]] INTEGER');
@@ -18,14 +22,14 @@ class m151219_091018_timezone_region extends Migration
         // Japan
         $this->update(
             'timezone',
-            ['region_id' => Region::findOne(['key' => 'jp'])->id],
+            ['region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id],
             ['identifier' => 'Asia/Tokyo'],
         );
 
         // Europe/Oceania
         $this->update(
             'timezone',
-            ['region_id' => Region::findOne(['key' => 'eu'])->id],
+            ['region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'eu']), Region::class)->id],
             ['or like',
                 'identifier',
                 [
@@ -40,7 +44,7 @@ class m151219_091018_timezone_region extends Migration
         // North America
         $this->update(
             'timezone',
-            ['region_id' => Region::findOne(['key' => 'na'])->id],
+            ['region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'na']), Region::class)->id],
             ['or like',
                 'identifier',
                 [
@@ -54,6 +58,7 @@ class m151219_091018_timezone_region extends Migration
         $this->execute('ALTER TABLE {{timezone}} ALTER COLUMN [[region_id]] SET NOT NULL');
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{timezone}} DROP COLUMN [[region_id]]');

@@ -17,18 +17,18 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "user_stat3_x_match".
  *
- * @property integer $user_id
- * @property integer $rule_id
- * @property integer $battles
- * @property integer $agg_battles
- * @property integer $agg_seconds
- * @property integer $wins
- * @property integer $kills
- * @property integer $assists
- * @property integer $deaths
- * @property integer $specials
- * @property integer $inked
- * @property integer $max_inked
+ * @property int $user_id
+ * @property int $rule_id
+ * @property int $battles
+ * @property int $agg_battles
+ * @property int $agg_seconds
+ * @property int $wins
+ * @property int $kills
+ * @property int $assists
+ * @property int $deaths
+ * @property int $specials
+ * @property int $inked
+ * @property int $max_inked
  * @property-read numeric-string|null $peak_x_power
  * @property-write float|string|null $peak_x_power
  * @property-read string|null $peak_season
@@ -43,15 +43,16 @@ use yii\db\ExpressionInterface;
  * @property Rule3 $rule
  * @property User $user
  */
-class UserStat3XMatch extends ActiveRecord
+final class UserStat3XMatch extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'user_stat3_x_match';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['peak_x_power', 'peak_season', 'current_x_power', 'current_season'], 'default', 'value' => null],
@@ -67,7 +68,7 @@ class UserStat3XMatch extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

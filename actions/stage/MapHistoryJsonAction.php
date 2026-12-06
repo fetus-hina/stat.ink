@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\stage;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Map;
 use app\models\PeriodMap;
 use app\models\Rule;
@@ -16,7 +19,7 @@ use yii\db\Query;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class MapHistoryJsonAction extends BaseAction
+final class MapHistoryJsonAction extends BaseAction
 {
     public ?Map $map = null;
     public ?Rule $rule = null;
@@ -57,7 +60,8 @@ class MapHistoryJsonAction extends BaseAction
             ->orderBy('date ASC');
         $ret = [];
         foreach ($query->all() as $row) {
-            $ret[$row['date']] = (int)$row['count'];
+            $row = TypeHelper::array($row);
+            $ret[TypeHelper::string($row['date'])] = TypeHelper::int($row['count']);
         }
         return $ret;
     }

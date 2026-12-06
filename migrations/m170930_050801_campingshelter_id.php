@@ -5,15 +5,19 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170930_050801_campingshelter_id extends Migration
+final class m170930_050801_campingshelter_id extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update('weapon2', ['splatnet' => 6010], ['key' => 'campingshelter']);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update('weapon2', ['splatnet' => null], ['key' => 'campingshelter']);

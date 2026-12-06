@@ -5,13 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use app\components\db\VersionMigration;
 
-class m180326_180617_v2_3_3 extends Migration
+final class m180326_180617_v2_3_3 extends Migration
 {
     use VersionMigration;
 
+    #[Override]
     public function safeUp()
     {
         $this->upVersion2(
@@ -23,6 +26,7 @@ class m180326_180617_v2_3_3 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->downVersion2('2.3.3', '2.3.2');

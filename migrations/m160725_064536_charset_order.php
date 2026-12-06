@@ -5,11 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\Charset;
 use yii\db\Migration;
 
-class m160725_064536_charset_order extends Migration
+final class m160725_064536_charset_order extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{charset}} ' . implode(', ', [
@@ -24,7 +28,7 @@ class m160725_064536_charset_order extends Migration
             'CP932' => 12,
         ];
         foreach (Charset::find()->asArray()->all() as $charset) {
-            $name = $charset['php_name'];
+            $name = TypeHelper::string($charset['php_name']);
             $this->update(
                 'charset',
                 [
@@ -41,6 +45,7 @@ class m160725_064536_charset_order extends Migration
         $this->createIndex('ix_charset_order', 'charset', 'order', true);
     }
 
+    #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{charset}} DROP COLUMN [[is_unicode]], DROP COLUMN [[order]]');

@@ -67,7 +67,7 @@ final class Battle3Controller extends Controller
             return ExitCode::UNSPECIFIED_ERROR;
         }
 
-        usort($players, fn ($a, $b) => $a->id <=> $b->id);
+        usort($players, static fn ($a, $b): int => $a->id <=> $b->id);
 
         $results = [];
         foreach ($players as $player) {
@@ -164,7 +164,7 @@ final class Battle3Controller extends Controller
         $minimumId = null;
         do {
             $continue = Yii::$app->db->transaction(
-                function (Connection $db) use ($query, &$exclude1, $abilityMap, &$minimumId): bool {
+                static function (Connection $db) use ($query, &$exclude1, $abilityMap, &$minimumId): bool {
                     $exclude1->where('player_id > :id', [':id' => $minimumId]);
 
                     $thisQuery = clone $query;

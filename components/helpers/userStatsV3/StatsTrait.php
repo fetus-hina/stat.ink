@@ -14,6 +14,7 @@ use DateTimeInterface;
 use LogicException;
 use PDO;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Battle3;
 use app\models\Lobby3;
 use app\models\Rank3;
@@ -151,11 +152,11 @@ trait StatsTrait
 
         $model = Yii::createObject(UserStat3::class);
         $model->attributes = $row;
-        $model->id = ((int)$user->id << 32) | (int)$row['lobby_id'];
+        $model->id = ((int)$user->id << 32) | (TypeHelper::intOrNull($row['lobby_id']) ?? 0);
 
         if ($lobby !== null && str_starts_with($lobby->key, 'bankara_')) {
             $rankModel = Rank3::find()
-                ->andWhere(['rank' => (int)$row['_peak_rank_rank']])
+                ->andWhere(['rank' => TypeHelper::intOrNull($row['_peak_rank_rank']) ?? 0])
                 ->limit(1)
                 ->one();
             if ($rankModel) {

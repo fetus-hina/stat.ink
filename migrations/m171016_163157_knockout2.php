@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m171016_163157_knockout2 extends Migration
+final class m171016_163157_knockout2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->dropTable('knockout2');
@@ -25,6 +28,7 @@ class m171016_163157_knockout2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('knockout2');

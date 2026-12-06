@@ -16,22 +16,23 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "splatfest_camp3".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
  *
  * @property Splatfest3[] $fests
  * @property SplatfestTeam3[] $splatfestTeam3s
  */
-class SplatfestCamp3 extends ActiveRecord
+final class SplatfestCamp3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'splatfest_camp3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id', 'key', 'name'], 'required'],
@@ -45,7 +46,7 @@ class SplatfestCamp3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

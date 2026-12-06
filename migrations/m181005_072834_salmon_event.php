@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m181005_072834_salmon_event extends Migration
+final class m181005_072834_salmon_event extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('salmon_event2', [
@@ -29,6 +30,7 @@ class m181005_072834_salmon_event extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('salmon_event2');

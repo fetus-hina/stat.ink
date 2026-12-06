@@ -12,15 +12,16 @@ namespace app\actions\site;
 use Override;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
+use RuntimeException;
+use SplFileInfo;
 use Yii;
+use app\actions\site\license\License;
 use cebe\markdown\GithubMarkdown as Markdown;
-use stdClass;
 use yii\helpers\Html;
 
 use function array_merge;
 use function call_user_func;
 use function file_get_contents;
-use function ltrim;
 use function preg_match;
 use function preg_replace;
 use function str_ends_with;
@@ -33,13 +34,9 @@ use function substr;
 use function trim;
 use function usort;
 
-class LicenseAction extends SimpleAction
+final class LicenseAction extends SimpleAction
 {
-    private const CATEGORY_APP = 0;
-    private const CATEGORY_COMPOSER = 1;
-    private const CATEGORY_MANUAL = 1;
-    private const CATEGORY_NPM = 1;
-
+    #[Override]
     public string|false $view = 'license';
     private Markdown $mdParser;
 
@@ -54,17 +51,17 @@ class LicenseAction extends SimpleAction
     #[Override]
     public function run(): string
     {
-        $this->params['myself'] = (object)[
-            'category' => null,
-            'name' => Yii::$app->name,
-            'html' => $this->loadPlain(Yii::getAlias('@app/LICENSE')),
-        ];
+        $this->params['myself'] = new License(
+            name: Yii::$app->name,
+            html: $this->loadPlain(Yii::getAlias('@app/LICENSE'))
+                ?? throw new RuntimeException('Failed to read the license of the app'),
+        );
         $this->params['depends'] = $this->loadDepends();
         return parent::run();
     }
 
     /**
-     * @return stdClass[]
+     * @return list<License>
      */
     private function loadDepends(): array
     {
@@ -75,25 +72,25 @@ class LicenseAction extends SimpleAction
         );
         usort(
             $ret,
-            function (stdClass $a, stdClass $b): int {
-                if ($a->category !== $b->category) {
-                    return $a->category <=> $b->category;
-                }
-
-                $aName = trim(preg_replace('/[^0-9A-Za-z]+/', ' ', $a->name));
-                $aName2 = ltrim($aName, '@');
-                $bName = trim(preg_replace('/[^0-9A-Za-z]+/', ' ', $b->name));
-                $bName2 = ltrim($bName, '@');
-                return strnatcasecmp($aName2, $bName2)
-                    ?: strnatcasecmp($aName, $bName)
-                    ?: strcmp($aName, $bName);
+            // The dependencies of all the package managers are listed together by their names
+            static function (License $a, License $b): int {
+                $aName = trim(
+                    preg_replace('/[^0-9A-Za-z]+/', ' ', $a->name)
+                        ?? throw new RuntimeException('Failed to normalize the name'),
+                );
+                $bName = trim(
+                    preg_replace('/[^0-9A-Za-z]+/', ' ', $b->name)
+                        ?? throw new RuntimeException('Failed to normalize the name'),
+                );
+                return strnatcasecmp($aName, $bName)
+                    ?: strcmp($a->name, $b->name);
             },
         );
         return $ret;
     }
 
     /**
-     * @return stdClass[]
+     * @return list<License>
      */
     private function loadManualLicenses(): array
     {
@@ -103,7 +100,7 @@ class LicenseAction extends SimpleAction
             new RecursiveDirectoryIterator($basedir),
         );
         foreach ($it as $entry) {
-            if (!$entry->isFile()) {
+            if (!$entry instanceof SplFileInfo || !$entry->isFile()) {
                 continue;
             }
 
@@ -113,25 +110,30 @@ class LicenseAction extends SimpleAction
             }
             $basename = substr($pathname, strlen($basedir));
 
+            // Skip a file that could not be read, as for the other packages
             if (str_ends_with(strtolower($basename), '.md')) {
-                $ret[] = (object)[
-                    'category' => self::CATEGORY_MANUAL,
-                    'name' => substr($basename, 0, strlen($basename) - 3),
-                    'html' => $this->loadMarkdown($entry->getPathname()),
-                ];
+                $html = $this->loadMarkdown($entry->getPathname());
+                if ($html !== null) {
+                    $ret[] = new License(
+                        name: substr($basename, 0, strlen($basename) - 3),
+                        html: $html,
+                    );
+                }
             } else {
-                $ret[] = (object)[
-                    'category' => self::CATEGORY_MANUAL,
-                    'name' => $basename,
-                    'html' => $this->loadPlain($entry->getPathname()),
-                ];
+                $html = $this->loadPlain($entry->getPathname());
+                if ($html !== null) {
+                    $ret[] = new License(
+                        name: $basename,
+                        html: $html,
+                    );
+                }
             }
         }
         return $ret;
     }
 
     /**
-     * @return stdClass[]
+     * @return list<License>
      */
     private function loadComposerDepends(): array
     {
@@ -141,7 +143,7 @@ class LicenseAction extends SimpleAction
             new RecursiveDirectoryIterator($basedir),
         );
         foreach ($it as $entry) {
-            if (!$entry->isFile()) {
+            if (!$entry instanceof SplFileInfo || !$entry->isFile()) {
                 continue;
             }
 
@@ -156,14 +158,13 @@ class LicenseAction extends SimpleAction
             $basename = substr($pathname, strlen($basedir));
             $html = $this->loadPlain(
                 $entry->getPathname(),
-                fn (string $t): bool => (bool)preg_match('/copyright|licen[cs]e/i', $t),
+                static fn (string $t): bool => (bool)preg_match('/copyright|licen[cs]e/i', $t),
             );
             if ($html) {
-                $ret[] = (object)[
-                    'category' => self::CATEGORY_COMPOSER,
-                    'name' => substr($basename, 0, strlen($basename) - 12),
-                    'html' => $html,
-                ];
+                $ret[] = new License(
+                    name: substr($basename, 0, strlen($basename) - 12),
+                    html: $html,
+                );
             }
         }
 
@@ -171,7 +172,7 @@ class LicenseAction extends SimpleAction
     }
 
     /**
-     * @return stdClass[]
+     * @return list<License>
      */
     private function loadNpmDepends(): array
     {
@@ -181,7 +182,7 @@ class LicenseAction extends SimpleAction
             new RecursiveDirectoryIterator($basedir),
         );
         foreach ($it as $entry) {
-            if (!$entry->isFile()) {
+            if (!$entry instanceof SplFileInfo || !$entry->isFile()) {
                 continue;
             }
 
@@ -196,14 +197,13 @@ class LicenseAction extends SimpleAction
             $basename = substr($pathname, strlen($basedir));
             $html = $this->loadPlain(
                 $entry->getPathname(),
-                fn (string $t): bool => (bool)preg_match('/copyright|licen[cs]e/i', $t),
+                static fn (string $t): bool => (bool)preg_match('/copyright|licen[cs]e/i', $t),
             );
             if ($html) {
-                $ret[] = (object)[
-                    'category' => self::CATEGORY_NPM,
-                    'name' => substr($basename, 0, strlen($basename) - 12),
-                    'html' => $html,
-                ];
+                $ret[] = new License(
+                    name: substr($basename, 0, strlen($basename) - 12),
+                    html: $html,
+                );
             }
         }
 

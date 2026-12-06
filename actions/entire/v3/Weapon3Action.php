@@ -16,6 +16,7 @@ use DateTimeZone;
 use LogicException;
 use Yii;
 use app\components\helpers\Season3Helper;
+use app\components\helpers\TypeHelper;
 use app\models\Lobby3;
 use app\models\Rule3;
 use app\models\Season3;
@@ -84,7 +85,7 @@ final class Weapon3Action extends Action
         ?string $ruleKey,
         ?string $weaponKey,
     ): Response|array {
-        $version = $this->getVersion($db, (string)Yii::$app->request->get('version'));
+        $version = $this->getVersion($db, TypeHelper::stringOrNull(Yii::$app->request->get('version')) ?? '');
         $season = $version ? null : Season3Helper::getUrlTargetSeason('season');
         $lobby = $this->getLobby($db, $lobbyKey);
         $rule = $this->getRule($db, $ruleKey);
@@ -142,7 +143,7 @@ final class Weapon3Action extends Action
             'weapon' => $weapon,
             'weapons' => $this->getWeapons($db),
 
-            'seasonUrl' => fn (Season3 $season): string => Url::to(
+            'seasonUrl' => static fn (Season3 $season): string => Url::to(
                 ['entire/weapon3',
                     'lobby' => $lobby->key,
                     'rule' => $rule->key,
@@ -167,7 +168,7 @@ final class Weapon3Action extends Action
                 ],
             ),
 
-            'lobbyUrl' => fn (Lobby3 $lobby): string => Url::to(
+            'lobbyUrl' => static fn (Lobby3 $lobby): string => Url::to(
                 ['entire/weapon3',
                     'lobby' => $lobby->key,
                     'rule' => match (true) {
@@ -181,7 +182,7 @@ final class Weapon3Action extends Action
                 ],
             ),
 
-            'versionUrl' => fn (SplatoonVersion3 $version): string => Url::to(
+            'versionUrl' => static fn (SplatoonVersion3 $version): string => Url::to(
                 ['entire/weapon3',
                     'lobby' => $lobby->key,
                     'rule' => $rule->key,
@@ -190,7 +191,7 @@ final class Weapon3Action extends Action
                 ],
             ),
 
-            'weaponUrl' => fn (Weapon3 $weapon): string => Url::to(
+            'weaponUrl' => static fn (Weapon3 $weapon): string => Url::to(
                 ['entire/weapon3',
                     'lobby' => $lobby->key,
                     'rule' => $rule->key,
@@ -278,7 +279,10 @@ final class Weapon3Action extends Action
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @return DataType
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private function getData(
         Connection $db,
@@ -299,7 +303,10 @@ final class Weapon3Action extends Action
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @return SAssists
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private function getAssistData(
         Connection $db,
@@ -337,7 +344,10 @@ final class Weapon3Action extends Action
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @return SDeaths
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private function getDeathData(
         Connection $db,
@@ -375,7 +385,10 @@ final class Weapon3Action extends Action
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @return SInkeds
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private function getInkedData(
         Connection $db,
@@ -413,7 +426,10 @@ final class Weapon3Action extends Action
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @return SKillOrAssists
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private function getKillOrAssistData(
         Connection $db,
@@ -451,7 +467,10 @@ final class Weapon3Action extends Action
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @return SKills
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private function getKillData(
         Connection $db,
@@ -489,7 +508,10 @@ final class Weapon3Action extends Action
     }
 
     /**
+     * The type alias comes from phpstan.neon, which phpcs does not read.
+     *
      * @return SSpecials
+     * @phpcsSuppress SlevomatCodingStandard.TypeHints.ReturnTypeHint.MissingTraversableTypeHintSpecification
      */
     private function getSpecialData(
         Connection $db,
@@ -531,7 +553,7 @@ final class Weapon3Action extends Action
      */
     private function getLobbies(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Lobby3::find()
                 ->andWhere([
                     'key' => [
@@ -543,7 +565,6 @@ final class Weapon3Action extends Action
                 ->orderBy(['rank' => SORT_ASC])
                 ->all(),
             'key',
-            fn (Lobby3 $v): Lobby3 => $v,
         );
     }
 
@@ -552,13 +573,12 @@ final class Weapon3Action extends Action
      */
     private function getRules(Connection $db): array
     {
-        return ArrayHelper::map(
+        return ArrayHelper::index(
             Rule3::find()
                 ->andWhere(['not', ['key' => 'tricolor']])
                 ->orderBy(['rank' => SORT_ASC])
                 ->all($db),
             'id',
-            fn (Rule3 $v): Rule3 => $v,
         );
     }
 

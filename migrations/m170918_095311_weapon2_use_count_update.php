@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170918_095311_weapon2_use_count_update extends Migration
+final class m170918_095311_weapon2_use_count_update extends Migration
 {
+    #[Override]
     public function up()
     {
         foreach (['stat_weapon2_use_count', 'stat_weapon2_use_count_per_week'] as $table) {
@@ -39,11 +42,12 @@ class m170918_095311_weapon2_use_count_update extends Migration
         }
     }
 
+    #[Override]
     public function down()
     {
         foreach (['stat_weapon2_use_count', 'stat_weapon2_use_count_per_week'] as $table) {
             $this->execute("ALTER TABLE {{{$table}}} " . implode(', ', array_map(
-                fn (string $column): string => 'DROP COLUMN [[' . $column . ']]',
+                static fn (string $column): string => 'DROP COLUMN [[' . $column . ']]',
                 [
                     'kills',
                     'deaths',

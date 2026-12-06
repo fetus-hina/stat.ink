@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\users\AgentStatsRow;
 use app\components\helpers\OgpHelper;
 use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
@@ -14,21 +15,35 @@ use app\components\widgets\SnsWidget;
 use jp3cki\yii2\flot\FlotAsset;
 use jp3cki\yii2\flot\FlotTimeAsset;
 use yii\bootstrap\Tabs;
-use yii\data\ArrayDataProvider;
-use yii\grid\GridView;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
 
 /**
  * @var View $this
- * @var array<int, array<string, mixed>> $agents
- * @var array<int, array<string, mixed>> $posts
- * @var array<int, array<string, mixed>> $posts2
- * @var array<int, array<string, mixed>> $posts3
- * @var array<int, array<string, mixed>> $postsSalmon3
- * @var array{term: array{s: array<string, mixed>, e: array<string, mixed>}, agents: list<array<string, mixed>>} $agents2
- * @var array{term: array{s: array<string, mixed>, e: array<string, mixed>}, agents: list<array<string, mixed>>} $agents3
+ * @var list<AgentStatsRow> $agents
+ * @var list<array{date: string, battle: int, user: int}> $posts
+ * @var list<array{date: string, battle: int, user: int}> $posts2
+ * @var list<array{date: string, battle: int, user: int}> $posts3
+ * @var list<array{date: string, job: int, user: int}> $postsSalmon3
+ * @var array{
+ *   term: array{s: array<string, mixed>, e: array<string, mixed>},
+ *   agents: list<array{
+ *     name: string,
+ *     battles: int,
+ *     users: int,
+ *     versions: list<array{version: string, battles: int, users: int}>,
+ *   }>,
+ * } $agents2
+ * @var array{
+ *   term: array{s: array<string, mixed>, e: array<string, mixed>},
+ *   agents: list<array{
+ *     name: string,
+ *     battles: int,
+ *     users: int,
+ *     versions: list<array{version: string, battles: int, users: int}>,
+ *   }>,
+ * } $agents3
  * @var string[] $agentNames
  * @var string[] $combineds
  */
@@ -53,22 +68,22 @@ FlotTimeAsset::register($this);
   <?= Html::tag(
     'script',
     Json::encode($posts, 0),
-    ['id' => 'posts1', 'type' => 'application/json']
+    ['id' => 'posts1', 'type' => 'application/json'],
   ) . "\n" ?>
   <?= Html::tag(
     'script',
     Json::encode($posts2, 0),
-    ['id' => 'posts2', 'type' => 'application/json']
+    ['id' => 'posts2', 'type' => 'application/json'],
   ) . "\n" ?>
   <?= Html::tag(
     'script',
     Json::encode($posts3, 0),
-    ['id' => 'posts3', 'type' => 'application/json']
+    ['id' => 'posts3', 'type' => 'application/json'],
   ) . "\n" ?>
   <?= Html::tag(
     'script',
     Json::encode($postsSalmon3, 0),
-    ['id' => 'postsSalmon3', 'type' => 'application/json']
+    ['id' => 'postsSalmon3', 'type' => 'application/json'],
   ) . "\n" ?>
   <?= Tabs::widget([
     'items' => [
@@ -201,5 +216,4 @@ $this->registerJs(<<<'EoJS'
     $(window).resize();
   });
 })(jQuery);
-EoJS
-);
+EoJS);

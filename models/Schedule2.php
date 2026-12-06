@@ -5,36 +5,37 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use app\components\helpers\Battle;
+use app\components\helpers\DateTimeHelper;
 use stdClass;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 
 use function array_merge;
-use function time;
 
 /**
  * This is the model class for table "schedule2".
  *
- * @property integer $id
- * @property integer $period
- * @property integer $mode_id
- * @property integer $rule_id
+ * @property int $id
+ * @property int $period
+ * @property int $mode_id
+ * @property int $rule_id
  *
  * @property Rule2 $rule
  * @property ScheduleMode2 $mode
  * @property ScheduleMap2[] $scheduleMaps
  * @property Map2[] $maps
  */
-class Schedule2 extends ActiveRecord
+final class Schedule2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'schedule2';
     }
@@ -42,7 +43,8 @@ class Schedule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['period', 'mode_id', 'rule_id'], 'required'],
@@ -65,7 +67,8 @@ class Schedule2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -75,34 +78,22 @@ class Schedule2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRule()
+    public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMode()
+    public function getMode(): ActiveQuery
     {
         return $this->hasOne(ScheduleMode2::class, ['id' => 'mode_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getScheduleMaps()
+    public function getScheduleMaps(): ActiveQuery
     {
         return $this->hasMany(ScheduleMap2::class, ['schedule_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getMaps()
+    public function getMaps(): ActiveQuery
     {
         return $this->hasMany(Map2::class, ['id' => 'map_id'])->viaTable('schedule_map2', ['schedule_id' => 'id']);
     }
@@ -110,9 +101,9 @@ class Schedule2 extends ActiveRecord
     public static function getInfo(): stdClass
     {
         $currentPeriod = Battle::calcPeriod2(
-            (int)($_SERVER['REQUEST_TIME'] ?? time()),
+            DateTimeHelper::requestTime(),
         );
-        $formatter = fn (int $period): array => array_merge(
+        $formatter = static fn (int $period): array => array_merge(
             ['_t' => Battle::periodToRange2($period)],
             ArrayHelper::map(
                 static::find()
@@ -120,7 +111,7 @@ class Schedule2 extends ActiveRecord
                         ->with(['mode', 'rule', 'maps'])
                         ->all(),
                 'mode.key',
-                fn (self $model) => (object)[
+                static fn (self $model): stdClass => (object)[
                     'rule' => $model->rule,
                     'maps' => $model->maps,
                 ],

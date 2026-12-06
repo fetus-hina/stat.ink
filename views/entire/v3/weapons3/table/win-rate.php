@@ -33,10 +33,10 @@ if (!$data) {
 
 $data = ArrayHelper::sort(
   $data,
-  fn (
+  static fn (
     StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $a,
     StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $b,
-  ): int => ($b->wins / $b->battles) <=> ($a->wins / $a->battles)
+  ): int => $b->wins / $b->battles <=> $a->wins / $a->battles
     ?: $a->battles <=> $b->battles,
 );
 
@@ -44,7 +44,7 @@ $valueData = [
   'backgroundColor' => new JsExpression('window.colorScheme.graph1'),
   'borderColor' => new JsExpression('window.colorScheme.graph1'),
   'data' => array_map(
-    function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model, int $i): array {
+    static function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model, int $i): array {
       $data = StandardError::winpct($model->wins, $model->battles);
       return $data
         ? [
@@ -81,7 +81,7 @@ $valueData = [
           $valueData,
         ],
         'labels' => array_map(
-          fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string => vsprintf('%s (%s)', [
+          static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): string => vsprintf('%s (%s)', [
             Yii::t('app-weapon3', $model->weapon->name),
             Yii::$app->formatter->asInteger($model->battles),
           ]),
@@ -105,7 +105,7 @@ $valueData = [
         'scales' => [
           'x' => [
             'grid' => [
-               'offset' => false,
+              'offset' => false,
             ],
             'max' => 100,
             'min' => 0,

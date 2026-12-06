@@ -5,17 +5,20 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\User;
 use yii\db\Query;
 use yii\web\NotFoundHttpException;
 use yii\web\ViewAction as BaseAction;
 
-class UserStatByRuleAction extends BaseAction
+final class UserStatByRuleAction extends BaseAction
 {
     use UserStatFilterTrait;
 
@@ -78,23 +81,23 @@ class UserStatByRuleAction extends BaseAction
 
         $modes = [];
         foreach ($query->createCommand()->queryAll() as $row) {
-            $row = (object)$row;
-            $modeKey = (string)$row->mode_key;
-            $ruleKey = (string)$row->rule_key;
+            $row = TypeHelper::array($row);
+            $modeKey = TypeHelper::stringOrEmpty($row['mode_key']);
+            $ruleKey = TypeHelper::stringOrEmpty($row['rule_key']);
             if (!isset($modes[$modeKey])) {
                 $modes[$modeKey] = [
-                    'name' => Yii::t('app-rule', $row->mode_name),
+                    'name' => Yii::t('app-rule', TypeHelper::string($row['mode_name'])),
                     'rules' => [],
                 ];
             }
             if (!isset($modes[$modeKey]['rules'][$ruleKey])) {
                 $modes[$modeKey]['rules'][$ruleKey] = [
-                    'name' => Yii::t('app-rule', $row->rule_name),
+                    'name' => Yii::t('app-rule', TypeHelper::string($row['rule_name'])),
                     'win' => 0,
                     'lose' => 0,
                 ];
             }
-            $modes[$modeKey]['rules'][$ruleKey][$row->result === 'win' ? 'win' : 'lose'] = (int)$row->count;
+            $modes[$modeKey]['rules'][$ruleKey][$row['result'] === 'win' ? 'win' : 'lose'] = TypeHelper::int($row['count']);
         }
         return $modes;
     }

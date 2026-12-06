@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 use yii\db\Expression;
 
 final class m221224_021204_special3_rank extends Migration
@@ -16,10 +15,10 @@ final class m221224_021204_special3_rank extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $map = [
             'ultrashot' => 100,
@@ -50,7 +49,7 @@ final class m221224_021204_special3_rank extends Migration
                     implode(
                         ' ',
                         array_map(
-                            fn (string $key, int $rank): string => vsprintf('WHEN %s THEN %d', [
+                            static fn (string $key, int $rank): string => vsprintf('WHEN %s THEN %d', [
                                 $db->quoteValue($key),
                                 $rank,
                             ]),
@@ -74,6 +73,7 @@ final class m221224_021204_special3_rank extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%special3}}', 'rank');

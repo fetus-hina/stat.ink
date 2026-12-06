@@ -10,30 +10,30 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "salmon3_user_stats_golden_egg_team_histogram".
  *
- * @property integer $user_id
- * @property integer $map_id
- * @property integer $class_value
- * @property integer $count
+ * @property int $user_id
+ * @property int $map_id
+ * @property int $class_value
+ * @property int $count
  *
  * @property SalmonMap3 $map
  * @property User $user
  */
-class Salmon3UserStatsGoldenEggTeamHistogram extends ActiveRecord
+final class Salmon3UserStatsGoldenEggTeamHistogram extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon3_user_stats_golden_egg_team_histogram';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'map_id', 'class_value', 'count'], 'required'],
@@ -46,7 +46,7 @@ class Salmon3UserStatsGoldenEggTeamHistogram extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

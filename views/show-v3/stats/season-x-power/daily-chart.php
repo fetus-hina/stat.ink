@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\actions\show\v3\stats\SeasonXPowerAction;
 use app\assets\ChartJsLuxonAsset;
 use app\assets\ColorSchemeAsset;
 use app\assets\JqueryEasyChartjsAsset;
@@ -27,27 +26,20 @@ use yii\web\View;
  * @var View $this
  */
 
-$makeLineDataset = function (Rule3 $rule, array $dailyData): array {
+$makeLineDataset = static function (Rule3 $rule) use ($dailyData): array {
+  $data = [];
+  foreach ($dailyData as $current) {
+    if ($current['rule_id'] === $rule->id) {
+      $data[] = [
+        'x' => $current['date'],
+        'y' => $current['final'],
+      ];
+    }
+  }
+
   return [
     'label' => Yii::t('app-rule3', $rule->name),
-    'data' => array_values(
-      array_filter(
-        array_map(
-          function (array $current) use ($rule): ?array {
-            if ($current['rule_id'] !== $rule->id) {
-              return null;
-            }
-
-            return [
-              'x' => $current['date'],
-              'y' => $current['final'],
-            ];
-          },
-          $dailyData,
-        ),
-        fn ($value): bool => is_array($value),
-      ),
-    ),
+    'data' => $data,
     'fill' => false,
     'borderColor' => new JsExpression(sprintf('window.colorScheme[%s]', Json::encode($rule->key))),
     'backgroundColor' => new JsExpression(sprintf('window.colorScheme[%s]', Json::encode($rule->key))),
@@ -61,7 +53,7 @@ ColorSchemeAsset::register($this);
 JqueryEasyChartjsAsset::register($this);
 RatioAsset::register($this);
 
-$date = fn (string $at, string $offset = 'P0D'): string => new DateTimeImmutable($at)
+$date = static fn (string $at, string $offset = 'P0D'): string => new DateTimeImmutable($at)
   ->setTimezone(new DateTimeZone('Etc/UTC'))
   ->sub(new DateInterval($offset))
   ->format('Y-m-d');
@@ -75,7 +67,7 @@ echo Html::tag(
         'type' => 'line',
         'data' => [
           'datasets' => array_map(
-            fn (Rule3 $rule) => $makeLineDataset($rule, $dailyData),
+            static fn (Rule3 $rule): array => $makeLineDataset($rule),
             $rules,
           ),
         ],

@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151219_094823_splatfest_map extends Migration
+final class m151219_094823_splatfest_map extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('splatfest_map', [
@@ -20,6 +23,7 @@ class m151219_094823_splatfest_map extends Migration
         $this->addForeignKey('fk_splatfest_map_2', 'splatfest_map', 'map_id', 'map', 'id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('splatfest_map');

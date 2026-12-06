@@ -5,16 +5,22 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 
-class UserMiniinfoAsset extends AssetBundle
+final class UserMiniinfoAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $css = [
         'user-miniinfo.css',
     ];
+    #[Override]
     public $depends = [
         AppAsset::class,
     ];

@@ -13,6 +13,7 @@ use DateTimeInterface;
 use Exception;
 use LogicException;
 use Yii;
+use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\Splatfest3;
 use app\models\SplatfestTeam3;
 use yii\console\ExitCode;
@@ -22,10 +23,14 @@ use yii\db\Transaction;
 use function gmdate;
 use function strtotime;
 
+/**
+ * @phpstan-import-type Festival from ScheduleParser
+ * @phpstan-import-type FestivalTeam from ScheduleParser
+ */
 trait UpdateSplatfestSchedule
 {
     /**
-     * @param array<string, array<string, mixed>> $festivals
+     * @param array<string, Festival> $festivals
      */
     protected function updateSplatfestSchedule(array $festivals): int
     {
@@ -46,7 +51,7 @@ trait UpdateSplatfestSchedule
     }
 
     /**
-     * @param array<string, mixed> $festData
+     * @param Festival $festData
      */
     private function registerSplatfestSchedule(string $key, array $festData): bool
     {
@@ -61,7 +66,7 @@ trait UpdateSplatfestSchedule
     }
 
     /**
-     * @param array<string, mixed> $festData
+     * @param Festival $festData
      */
     private function registerSplatfestBaseData(string $key, array $festData): Splatfest3
     {
@@ -80,11 +85,11 @@ trait UpdateSplatfestSchedule
             $model->name = $festData['title'];
         }
 
-        if (!$model->start_at || @strtotime($model->start_at) !== $festData['startAt']) {
+        if (!$model->start_at || strtotime($model->start_at) !== $festData['startAt']) {
             $model->start_at = gmdate(DateTimeInterface::ATOM, $festData['startAt']);
         }
 
-        if (!$model->end_at || @strtotime($model->end_at) !== $festData['endAt']) {
+        if (!$model->end_at || strtotime($model->end_at) !== $festData['endAt']) {
             $model->end_at = gmdate(DateTimeInterface::ATOM, $festData['endAt']);
         }
 
@@ -98,7 +103,7 @@ trait UpdateSplatfestSchedule
     }
 
     /**
-     * @param array<string, mixed> $teamData
+     * @param FestivalTeam $teamData
      */
     private function registerSplatfestTeam(Splatfest3 $fest, string $teamKey, array $teamData): bool
     {

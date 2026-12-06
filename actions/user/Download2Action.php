@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\user;
 
+use Generator;
 use Override;
 use Yii;
 use app\models\User;
@@ -16,7 +19,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function is_scalar;
 
-class Download2Action extends BaseAction
+final class Download2Action extends BaseAction
 {
     private User $user;
 
@@ -32,25 +35,18 @@ class Download2Action extends BaseAction
         $this->user = $user;
 
         $type = Yii::$app->request->get('type');
-        if (is_scalar($type)) {
-            switch ((string)$type) {
-                case 'ikalog-csv':
-                    return $this->runIkaLogCsv();
-
-                case 'csv':
-                    return $this->runCsv();
-
-                // case 'ikalog-json':
-                //     return $this->runIkaLogJson();
-            }
-        }
-        throw new BadRequestHttpException(
-            Yii::t(
-                'yii',
-                'Invalid data received for parameter "{param}".',
-                ['param' => 'type'],
+        return match (is_scalar($type) ? (string)$type : null) {
+            'ikalog-csv' => $this->runIkaLogCsv(),
+            'csv' => $this->runCsv(),
+            // 'ikalog-json' => $this->runIkaLogJson(),
+            default => throw new BadRequestHttpException(
+                Yii::t(
+                    'yii',
+                    'Invalid data received for parameter "{param}".',
+                    ['param' => 'type'],
+                ),
             ),
-        );
+        };
     }
 
     /**
@@ -59,15 +55,15 @@ class Download2Action extends BaseAction
     private function runIkaLogCsv(): array
     {
         $charsets = [
-            'de-DE' => [ 'ISO-8859-1', 'Latin-1' ],
-            'es-ES' => [ 'ISO-8859-1', 'Latin-1' ],
-            'es-MX' => [ 'ISO-8859-1', 'Latin-1' ],
-            'fr-CA' => [ 'ISO-8859-1', 'Latin-1' ],
-            'fr-FR' => [ 'ISO-8859-1', 'Latin-1' ],
-            'it-IT' => [ 'ISO-8859-1', 'Latin-1' ],
+            'de-DE' => [ 'ISO-8859-1', 'ISO-8859-1' ],
+            'es-ES' => [ 'ISO-8859-1', 'ISO-8859-1' ],
+            'es-MX' => [ 'ISO-8859-1', 'ISO-8859-1' ],
+            'fr-CA' => [ 'ISO-8859-1', 'ISO-8859-1' ],
+            'fr-FR' => [ 'ISO-8859-1', 'ISO-8859-1' ],
+            'it-IT' => [ 'ISO-8859-1', 'ISO-8859-1' ],
             'ja-JP' => [ 'CP932', 'Shift_JIS' ],
-            'ko-KR' => [ 'CP949', 'ks_c_5601' ],
-            'nl-NL' => [ 'ISO-8859-1', 'Latin-1' ],
+            'ko-KR' => [ 'CP949', 'EUC-KR' ],
+            'nl-NL' => [ 'ISO-8859-1', 'ISO-8859-1' ],
             'ru-RU' => [ 'CP1251', 'Windows-1251' ],
             'zh-CN' => [ 'CP936', 'gb2312' ],
             'zh-TW' => [ 'BIG-5', 'big5' ],
@@ -85,7 +81,7 @@ class Download2Action extends BaseAction
         $battles = $this->user->getBattle2s()
             ->with(['rule', 'map'])
             ->orderBy('{{battle2}}.[[id]] ASC');
-        $generator = function () use ($battles) {
+        $generator = static function () use ($battles): Generator {
             foreach ($battles->each() as $battle) {
                 yield $battle->toIkaLogCsv();
             }
@@ -109,7 +105,7 @@ class Download2Action extends BaseAction
         $battles = $this->user->getBattle2s()
             ->with(['lobby', 'mode', 'rule', 'map', 'weapon', 'rank', 'rankAfter'])
             ->orderBy('{{battle2}}.[[id]] ASC');
-        $generator = function () use ($battles) {
+        $generator = static function () use ($battles): Generator {
             yield [
                 Yii::t('app', 'Date Time'),
                 Yii::t('app', 'Date Time'),

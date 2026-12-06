@@ -14,7 +14,7 @@ use yii\helpers\Html;
 
 return [
   'format' => 'raw',
-  'value' => fn (Battle3 $model): string => trim(
+  'value' => static fn (Battle3 $model): string => trim(
     implode(' ', [
       Html::a(
         Html::encode(Yii::t('app', 'Detail')),
@@ -22,9 +22,9 @@ return [
           'screen_name' => $model->user->screen_name,
           'battle' => $model->uuid,
         ],
-        ['class' => 'btn btn-primary btn-xs']
+        ['class' => 'btn btn-primary btn-xs'],
       ),
-      (!$model->link_url)
+      !$model->link_url
         ? ''
         : Html::a(
           EmbedVideo::isSupported($model->link_url)

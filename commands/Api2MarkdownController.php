@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace app\commands;
 
 use IntlChar;
+use Override;
+use RuntimeException;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\models\Ability2;
@@ -39,6 +41,7 @@ use function implode;
 use function max;
 use function ob_get_clean;
 use function ob_start;
+use function preg_last_error_msg;
 use function preg_replace_callback;
 use function preg_split;
 use function rtrim;
@@ -52,8 +55,9 @@ use const GRAPHEME_EXTR_MAXCHARS;
 use const SORT_ASC;
 use const SORT_DESC;
 
-class Api2MarkdownController extends Controller
+final class Api2MarkdownController extends Controller
 {
+    #[Override]
     public $defaultAction = 'update';
 
     public function actionUpdate(): int
@@ -66,7 +70,6 @@ class Api2MarkdownController extends Controller
 
     public function actionUpdateBattle(): int
     {
-        // {{{
         $path = Yii::getAlias('@app/doc/api-2/post-battle.md');
 
         $actionMap = [
@@ -98,12 +101,10 @@ class Api2MarkdownController extends Controller
         file_put_contents($path, $markdown);
         echo "Updated $path\n";
         return 0;
-        // }}}
     }
 
     public function actionUpdateSalmon(): int
     {
-        // {{{
         $path = Yii::getAlias('@app/doc/api-2/post-salmon.md');
 
         $actionMap = [
@@ -138,12 +139,11 @@ class Api2MarkdownController extends Controller
         file_put_contents($path, $markdown);
         echo "Updated $path\n";
         return 0;
-        // }}}
     }
 
     public function actionWeapon(): int
     {
-        // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [
             'maneuver_collabo' => 'manueuver_collabo',
             'maneuver' => 'manueuver',
@@ -172,32 +172,31 @@ class Api2MarkdownController extends Controller
                 $weapons = Weapon2::find()
                     ->andWhere(['type_id' => $type->id])
                     ->orderBy(['key' => SORT_ASC])
-                    ->asArray()
                     ->all();
                 foreach ($weapons as $weapon) {
                     $remarks = [];
-                    if (isset($compats[$weapon['key']])) {
+                    if (isset($compats[$weapon->key])) {
                         $remarks[] = sprintf(
                             '互換性のため %s も受け付けます',
                             implode(', ', array_map(
-                                fn (string $value): string => '`' . $value . '`',
-                                (array)$compats[$weapon['key']],
+                                static fn (string $value): string => '`' . $value . '`',
+                                (array)$compats[$weapon->key],
                             )),
                         );
                         $remarks[] = sprintf(
                             'Also accepts %s for compatibility',
                             implode(', ', array_map(
-                                fn (string $value): string => '`' . $value . '`',
-                                (array)$compats[$weapon['key']],
+                                static fn (string $value): string => '`' . $value . '`',
+                                (array)$compats[$weapon->key],
                             )),
                         );
                     }
                     $data[] = [
-                        sprintf('`%s`', $weapon['key']),
-                        isset($weapon['splatnet']) ? sprintf('`%d`', $weapon['splatnet']) : '',
+                        sprintf('`%s`', $weapon->key),
+                        $weapon->splatnet !== null ? sprintf('`%d`', $weapon->splatnet) : '',
                         implode('<br>', [
-                            Yii::t('app-weapon2', $weapon['name'], [], 'ja-JP'),
-                            $weapon['name'],
+                            Yii::t('app-weapon2', $weapon->name, [], 'ja-JP'),
+                            $weapon->name,
                         ]),
                         implode('<br>', $remarks),
                     ];
@@ -206,19 +205,19 @@ class Api2MarkdownController extends Controller
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionStage(): int
     {
-        // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [
             'kombu' => 'combu',
         ];
+        /** @var array<string, list<string>> $remarks */
         $remarks = [
         ];
         $maps = Map2::find()->all();
-        usort($maps, function (Map2 $a, Map2 $b): int {
+        usort($maps, static function (Map2 $a, Map2 $b): int {
             if ($a->key === $b->key) {
                 return 0;
             } elseif (
@@ -245,20 +244,19 @@ class Api2MarkdownController extends Controller
             ],
         ];
         foreach ($maps as $map) {
-            // {{{
             $colRemarks = $remarks[$map->key] ?? [];
             if (isset($compats[$map->key])) {
                 $colRemarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$map->key],
                     )),
                 );
                 $colRemarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$map->key],
                     )),
                 );
@@ -272,17 +270,16 @@ class Api2MarkdownController extends Controller
                 ]),
                 implode('<br>', $colRemarks),
             ];
-            // }}}
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionAbility(): int
     {
-        // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [];
+        /** @var array<string, list<string>> $remarks */
         $remarks = [];
         $abilities = Ability2::find()->orderBy(['key' => SORT_ASC])->all();
 
@@ -295,20 +292,19 @@ class Api2MarkdownController extends Controller
             ],
         ];
         foreach ($abilities as $ability) {
-            // {{{
             $colRemarks = $remarks[$ability->key] ?? [];
             if (isset($compats[$ability->key])) {
                 $colRemarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$ability->key],
                     )),
                 );
                 $colRemarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$ability->key],
                     )),
                 );
@@ -322,16 +318,13 @@ class Api2MarkdownController extends Controller
                 ]),
                 implode('<br>', $colRemarks),
             ];
-            // }}}
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionDeathReason(): int
     {
-        // {{{
         $db = Yii::$app->db;
         $typeOrder = sprintf('(CASE {{death_reason_type2}}.[[key]] %s END)', implode(' ', [
             sprintf('WHEN %s THEN 0', $db->quoteValue('oob')),
@@ -356,7 +349,6 @@ class Api2MarkdownController extends Controller
             ],
         ];
         foreach ($reasons as $reason) {
-            // {{{
             $data[] = [
                 sprintf('`%s`', $reason->key),
                 implode('<br>', [
@@ -364,17 +356,16 @@ class Api2MarkdownController extends Controller
                     $reason->name,
                 ]),
             ];
-            // }}}
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionSalmonTitle(): int
     {
-        // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [];
+        /** @var array<string, list<string>> $remarks */
         $remarks = [];
         $titles = SalmonTitle2::find()->orderBy(['id' => SORT_ASC])->all();
 
@@ -387,20 +378,19 @@ class Api2MarkdownController extends Controller
             ],
         ];
         foreach ($titles as $title) {
-            // {{{
             $colRemarks = $remarks[$title->key] ?? [];
             if (isset($compats[$title->key])) {
                 $colRemarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$title->key],
                     )),
                 );
                 $colRemarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$title->key],
                     )),
                 );
@@ -414,17 +404,16 @@ class Api2MarkdownController extends Controller
                 ]),
                 implode('<br>', $colRemarks),
             ];
-            // }}}
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionSalmonBoss(): int
     {
-        // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [];
+        /** @var array<string, list<string>> $remarks */
         $remarks = [];
         $titles = SalmonBoss2::find()->orderBy(['key' => SORT_ASC])->all();
 
@@ -437,20 +426,19 @@ class Api2MarkdownController extends Controller
             ],
         ];
         foreach ($titles as $title) {
-            // {{{
             $colRemarks = $remarks[$title->key] ?? [];
             if (isset($compats[$title->key])) {
                 $colRemarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$title->key],
                     )),
                 );
                 $colRemarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$title->key],
                     )),
                 );
@@ -471,17 +459,16 @@ class Api2MarkdownController extends Controller
                 ]),
                 implode('<br>', $colRemarks),
             ];
-            // }}}
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionSalmonWaterLevel(): int
     {
-        // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [];
+        /** @var array<string, list<string>> $remarks */
         $remarks = [];
         $rows = SalmonWaterLevel2::find()->orderBy(['id' => SORT_ASC])->all();
 
@@ -494,20 +481,19 @@ class Api2MarkdownController extends Controller
             ],
         ];
         foreach ($rows as $row) {
-            // {{{
             $colRemarks = $remarks[$row->key] ?? [];
             if (isset($compats[$row->key])) {
                 $colRemarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$row->key],
                     )),
                 );
                 $colRemarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$row->key],
                     )),
                 );
@@ -521,17 +507,16 @@ class Api2MarkdownController extends Controller
                 ]),
                 implode('<br>', $colRemarks),
             ];
-            // }}}
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionSalmonEvent(): int
     {
-        // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [];
+        /** @var array<string, list<string>> $remarks */
         $remarks = [];
         $rows = SalmonEvent2::find()->orderBy(['id' => SORT_ASC])->all();
 
@@ -544,20 +529,19 @@ class Api2MarkdownController extends Controller
             ],
         ];
         foreach ($rows as $row) {
-            // {{{
             $colRemarks = $remarks[$row->key] ?? [];
             if (isset($compats[$row->key])) {
                 $colRemarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$row->key],
                     )),
                 );
                 $colRemarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
+                        static fn (string $value): string => '`' . $value . '`',
                         (array)$compats[$row->key],
                     )),
                 );
@@ -571,16 +555,14 @@ class Api2MarkdownController extends Controller
                 ]),
                 implode('<br>', $colRemarks),
             ];
-            // }}}
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionSalmonWeapon(): int
     {
-        // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [];
         $data = [
             [
@@ -599,31 +581,31 @@ class Api2MarkdownController extends Controller
             ->all();
         foreach ($weapons as $weapon) {
             $remarks = [];
-            if (isset($compats[$weapon['key']])) {
+            if (isset($compats[$weapon->key])) {
                 $remarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
-                        (array)$compats[$weapon['key']],
+                        static fn (string $value): string => '`' . $value . '`',
+                        (array)$compats[$weapon->key],
                     )),
                 );
                 $remarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
-                        (array)$compats[$weapon['key']],
+                        static fn (string $value): string => '`' . $value . '`',
+                        (array)$compats[$weapon->key],
                     )),
                 );
             }
             $data[] = [
-                sprintf('`%s`', $weapon['key']),
-                isset($weapon['splatnet']) ? sprintf('`%d`', $weapon['splatnet']) : '',
+                sprintf('`%s`', $weapon->key),
+                $weapon->splatnet !== null ? sprintf('`%d`', $weapon->splatnet) : '',
                 implode('<br>', [
                     Yii::t('app-salmon2', '{weapon}', [
-                        'weapon' => Yii::t('app-weapon2', $weapon['name'], [], 'ja-JP'),
+                        'weapon' => Yii::t('app-weapon2', $weapon->name, [], 'ja-JP'),
                     ], 'ja-JP'),
                     Yii::t('app-salmon2', '{weapon}', [
-                        'weapon' => $weapon['name'],
+                        'weapon' => $weapon->name,
                     ], 'en-US'),
                 ]),
                 implode('<br>', $remarks),
@@ -631,12 +613,11 @@ class Api2MarkdownController extends Controller
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionSalmonSpecial(): int
     {
-        // {{{
+        /** @var array<string, string|list<string>> $compats */
         $compats = [];
         $data = [
             [
@@ -653,40 +634,38 @@ class Api2MarkdownController extends Controller
             ->all();
         foreach ($weapons as $weapon) {
             $remarks = [];
-            if (isset($compats[$weapon['key']])) {
+            if (isset($compats[$weapon->key])) {
                 $remarks[] = sprintf(
                     '互換性のため %s も受け付けます',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
-                        (array)$compats[$weapon['key']],
+                        static fn (string $value): string => '`' . $value . '`',
+                        (array)$compats[$weapon->key],
                     )),
                 );
                 $remarks[] = sprintf(
                     'Also accepts %s for compatibility',
                     implode(', ', array_map(
-                        fn (string $value): string => '`' . $value . '`',
-                        (array)$compats[$weapon['key']],
+                        static fn (string $value): string => '`' . $value . '`',
+                        (array)$compats[$weapon->key],
                     )),
                 );
             }
             $data[] = [
-                sprintf('`%s`', $weapon['key']),
-                isset($weapon['splatnet']) ? sprintf('`%d`', $weapon['splatnet']) : '',
+                sprintf('`%s`', $weapon->key),
+                $weapon->splatnet !== null ? sprintf('`%d`', $weapon->splatnet) : '',
                 implode('<br>', [
-                    Yii::t('app-special2', $weapon['name'], [], 'ja-JP'),
-                    $weapon['name'],
+                    Yii::t('app-special2', $weapon->name, [], 'ja-JP'),
+                    $weapon->name,
                 ]),
                 implode('<br>', $remarks),
             ];
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
     public function actionSalmonStage(): int
     {
-        // {{{
         $data = [
             [
                 '指定文字列<br>Key String',
@@ -701,20 +680,19 @@ class Api2MarkdownController extends Controller
             ->all();
         foreach ($stages as $stage) {
             $data[] = [
-                sprintf('`%s`', $stage['key']),
+                sprintf('`%s`', $stage->key),
                 implode('<br>', [
-                    Yii::t('app-salmon-map2', $stage['name'], [], 'ja-JP'),
-                    $stage['name'],
+                    Yii::t('app-salmon-map2', $stage->name, [], 'ja-JP'),
+                    $stage->name,
                 ]),
-                $stage['splatnet_hint'] ? sprintf('`%s`', $stage['splatnet_hint']) : ' ',
+                $stage->splatnet_hint ? sprintf('`%s`', $stage->splatnet_hint) : ' ',
             ];
         }
         echo self::createTable($data);
         return 0;
-        // }}}
     }
 
-    // Markdown Table {{{
+    // Markdown Table
 
     /**
      * @param array<array<string>> $rows
@@ -734,17 +712,15 @@ class Api2MarkdownController extends Controller
 
     private static function calcStringWidth(string $text, int $minWidth = 1): int
     {
-        // {{{
-        $lines = TypeHelper::array(preg_split('/\x0d\x0a|\x0d|\x0a/s', $text));
+        $lines = preg_split('/\x0d\x0a|\x0d|\x0a/s', $text) ?: throw new RuntimeException(preg_last_error_msg());
         return array_reduce(
             array_map(
-                fn (string $line): int => self::strwidth($line),
+                static fn (string $line): int => self::strwidth($line),
                 $lines,
             ),
-            fn (int $a, int $b): int => max($a, $b),
+            static fn (int $a, int $b): int => max($a, $b),
             $minWidth,
         );
-        // }}}
     }
 
     /**
@@ -752,7 +728,6 @@ class Api2MarkdownController extends Controller
      */
     private static function createTable(array $rows): string
     {
-        // {{{
         $widths = self::calcWidths($rows);
 
         $result = '';
@@ -760,13 +735,12 @@ class Api2MarkdownController extends Controller
             $result .= self::createTableRow($row, $widths) . "\n";
             if ($i === 0) {
                 $result .= sprintf("|%s|\n", implode('|', array_map(
-                    fn (int $cellWidth): string => str_repeat('-', $cellWidth),
+                    static fn (int $cellWidth): string => str_repeat('-', $cellWidth),
                     $widths,
                 )));
             }
         }
         return $result;
-        // }}}
     }
 
     /**
@@ -805,10 +779,8 @@ class Api2MarkdownController extends Controller
             } else {
                 $width += 1;
             }
-            $current = $next;
+            $current = TypeHelper::int($next);
         }
         return $width;
     }
-
-    // }}}
 }

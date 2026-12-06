@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets;
 
 use GeoIp2\Model\City;
+use GeoIp2\Record\AbstractNamedRecord;
 use Override;
 use Throwable;
 use Yii;
@@ -25,7 +26,7 @@ use function implode;
 use function str_contains;
 use function strtolower;
 
-class LocationColumnWidget extends Widget
+final class LocationColumnWidget extends Widget
 {
     public GeoIP $geoip;
     private City|false|null $cityInfo = false;
@@ -43,7 +44,8 @@ class LocationColumnWidget extends Widget
         }
     }
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         return Html::tag(
             'div',
@@ -89,7 +91,7 @@ class LocationColumnWidget extends Widget
         return Html::tag(
             'div',
             implode('', array_map(
-                fn (string $html): string => Html::tag('div', $html),
+                static fn (string $html): string => Html::tag('div', $html),
                 array_filter([
                     $this->renderLocation(),
                     $this->renderIpAddress(),
@@ -124,9 +126,9 @@ class LocationColumnWidget extends Widget
         }
     }
 
-    protected function renderLocationText(City $city): ?string
+    protected function renderLocationText(City $city): string
     {
-        $get = function ($obj): ?string {
+        $get = function (?AbstractNamedRecord $obj): ?string {
             if (!$obj) {
                 return null;
             }

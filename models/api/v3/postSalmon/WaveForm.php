@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v3\postSalmon;
 
+use Override;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\validators\KeyValidator;
@@ -33,22 +36,16 @@ final class WaveForm extends Model
 {
     use TypeHelperTrait;
 
-    /** @var mixed */
-    public $tide;
-    /** @var mixed */
-    public $event;
-    /** @var mixed */
-    public $golden_quota;
-    /** @var mixed */
-    public $golden_delivered;
-    /** @var mixed */
-    public $golden_appearances;
-    /** @var mixed */
-    public $special_uses;
-    /** @var mixed */
-    public $danger_rate;
+    public mixed $tide = null;
+    public mixed $event = null;
+    public mixed $golden_quota = null;
+    public mixed $golden_delivered = null;
+    public mixed $golden_appearances = null;
+    public mixed $special_uses = null;
+    public mixed $danger_rate = null;
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             [
@@ -58,7 +55,8 @@ final class WaveForm extends Model
         ];
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['tide', 'event'], 'string'],

@@ -10,13 +10,15 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Expression;
 
-class m200909_082721_shifty_names extends Migration
+final class m200909_082721_shifty_names extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->updateName('');
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->updateName('Shifty: ');
@@ -33,7 +35,7 @@ class m200909_082721_shifty_names extends Migration
                 'name' => new Expression(vsprintf('CASE %s %s END', [
                     $db->quoteColumnName('key'),
                     implode(' ', array_map(
-                        fn (string $key, string $name): string => vsprintf('WHEN %s THEN %s', [
+                        static fn (string $key, string $name): string => vsprintf('WHEN %s THEN %s', [
                             $db->quoteValue($key),
                             $db->quoteValue($prefix . $name),
                         ]),
@@ -46,6 +48,9 @@ class m200909_082721_shifty_names extends Migration
         );
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getData(): array
     {
         return [

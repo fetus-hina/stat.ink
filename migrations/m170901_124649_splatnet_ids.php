@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170901_124649_splatnet_ids extends Migration
+final class m170901_124649_splatnet_ids extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{battle2}} ' . implode(', ', [
@@ -28,6 +31,7 @@ class m170901_124649_splatnet_ids extends Migration
         $this->createIndex('ix_battle_player2_splatnet_id', 'battle_player2', 'splatnet_id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('battle_player2', 'splatnet_id');

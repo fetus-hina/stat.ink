@@ -14,7 +14,7 @@ use app\models\Battle3;
 return [
   'label' => Yii::t('app-show-v3', 'Anarchy Power'),
   'format' => 'raw',
-  'value' => function (Battle3 $model): ?string {
+  'value' => static function (Battle3 $model): ?string {
     $before = $model->bankara_power_before;
     $after = $model->bankara_power_after;
     if ($before === null && $after === null) {

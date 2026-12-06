@@ -5,18 +5,23 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\controllers;
 
+use Override;
 use app\actions\downloadStats\IndexAction;
 use app\actions\downloadStats\WeaponRuleMapAction;
 use app\components\web\Controller;
 use yii\filters\VerbFilter;
 
-class DownloadStatsController extends Controller
+final class DownloadStatsController extends Controller
 {
+    #[Override]
     public $layout = 'main';
 
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             'verbs' => [
@@ -28,7 +33,8 @@ class DownloadStatsController extends Controller
         ];
     }
 
-    public function actions()
+    #[Override]
+    public function actions(): array
     {
         return [
             'index' => [ 'class' => IndexAction::class ],

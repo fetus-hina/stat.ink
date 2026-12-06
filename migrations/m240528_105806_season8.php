@@ -14,14 +14,15 @@ use yii\db\Expression;
 
 final class m240528_105806_season8 extends Migration
 {
-    private const KEY = 'season202406';
-    private const NAME = 'Sizzle Season 2024';
-    private const START_AT = '2024-06-01T00:00:00+00:00';
-    private const END_AT = '2024-09-01T00:00:00+00:00';
+    private const string KEY = 'season202406';
+    private const string NAME = 'Sizzle Season 2024';
+    private const string START_AT = '2024-06-01T00:00:00+00:00';
+    private const string END_AT = '2024-09-01T00:00:00+00:00';
 
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $db = TypeHelper::instanceOf($this->db, Connection::class);
@@ -47,6 +48,7 @@ final class m240528_105806_season8 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->delete('{{%season3}}', ['key' => self::KEY]);
@@ -57,6 +59,7 @@ final class m240528_105806_season8 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

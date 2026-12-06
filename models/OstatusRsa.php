@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use app\components\behaviors\TimestampBehavior;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -14,8 +17,8 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "ostatus_rsa".
  *
- * @property integer $user_id
- * @property integer $bits
+ * @property int $user_id
+ * @property int $bits
  * @property string $privkey
  * @property string $pubkey
  * @property string $modulus
@@ -25,19 +28,18 @@ use yii\db\ActiveRecord;
  *
  * @property User $user
  */
-class OstatusRsa extends ActiveRecord
+final class OstatusRsa extends ActiveRecord
 {
-    public function behaviors()
+    #[Override]
+    public function behaviors(): array
     {
         return [
             TimestampBehavior::class,
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'ostatus_rsa';
     }
@@ -45,7 +47,8 @@ class OstatusRsa extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['user_id', 'bits', 'privkey', 'pubkey', 'modulus', 'exponent'], 'required'],
@@ -62,7 +65,8 @@ class OstatusRsa extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',
@@ -76,10 +80,7 @@ class OstatusRsa extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUser()
+    public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }

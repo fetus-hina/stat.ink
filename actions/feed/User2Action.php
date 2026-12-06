@@ -15,6 +15,8 @@ use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version;
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\FeedEntryContent;
 use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\User;
@@ -28,13 +30,12 @@ use yii\web\ViewAction as BaseAction;
 use function implode;
 use function sprintf;
 use function strtotime;
-use function time;
 use function version_compare;
 use function vsprintf;
 
 use const SORT_DESC;
 
-class User2Action extends BaseAction
+final class User2Action extends BaseAction
 {
     #[Override]
     public function init(): void
@@ -80,7 +81,7 @@ class User2Action extends BaseAction
 
         $now = new DateTimeImmutable()
             ->setTimeZone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()));
+            ->setTimestamp(DateTimeHelper::requestTime());
 
         $feed = new FeedWriter();
         $feed->setGenerator(
@@ -221,19 +222,22 @@ class User2Action extends BaseAction
                 ),
             );
             $entry->setTitle(
-                vsprintf('%s / %s / %s - %s (#%d)', [
-                    $battle->rule
-                        ? Yii::t('app-rule2', $battle->rule->name, [], $lang)
-                        : '???',
-                    $battle->map
-                        ? Yii::t('app-map2', $battle->map->name, [], $lang)
-                        : '???',
-                    $battle->is_win !== null
-                        ? Yii::t('app-results', $battle->is_win ? 'Won' : 'Lost', [], $lang)
-                        : '???',
-                    $user->name,
-                    $battle->id,
-                ]),
+                FeedEntryContent::title(
+                    vsprintf('%s / %s / %s - %s (#%d)', [
+                        $battle->rule
+                            ? Yii::t('app-rule2', $battle->rule->name, [], $lang)
+                            : '???',
+                        $battle->map
+                            ? Yii::t('app-map2', $battle->map->name, [], $lang)
+                            : '???',
+                        $battle->is_win !== null
+                            ? Yii::t('app-results', $battle->is_win ? 'Won' : 'Lost', [], $lang)
+                            : '???',
+                        $user->name,
+                        $battle->id,
+                    ]),
+                    $feedType,
+                ),
             );
             $entry->setContent($this->makeEntryContent($battle, $lang));
             $feed->addEntry($entry);
@@ -254,6 +258,8 @@ class User2Action extends BaseAction
     protected function makeEntryContent(Battle2 $battle, string $lang): string
     {
         $html = '';
+        // The img tags are written by hand: Html::img() omits the slash of the void element, and
+        // the Atom renderer of laminas-feed loads the content as XML (unless ext-tidy is loaded)
         if ($battle->battleImageResult || $battle->battleImageJudge) {
             $html .= Html::tag('p', implode('', [
                 $battle->battleImageResult
@@ -265,21 +271,20 @@ class User2Action extends BaseAction
             ]));
         }
         $dl = [];
-        $_ = function ($label, $value) use (&$dl) {
+        $addItem = static function (string $label, string $value) use (&$dl): void {
             $dl[] = Html::tag('dt', Html::encode($label));
             $dl[] = Html::tag('dd', Html::encode($value));
         };
-        $__ = function ($label, $value, $category) use ($_, $lang) {
-            $_(
+        $addTranslatedItem = static function (string $label, string $value, string $category) use ($addItem, $lang): void {
+            $addItem(
                 Yii::t('app', $label, [], $lang),
                 Yii::t($category, $value, [], $lang),
             );
         };
         if ($battle->lobby) {
-            $_(
+            $addItem(
                 Yii::t('app', 'Lobby', [], $lang),
-                (function () use ($battle, $lang) {
-                    // {{{
+                (static function () use ($battle, $lang): string {
                     switch ($battle->mode->key ?? '') {
                         default:
                             return '?';
@@ -308,36 +313,30 @@ class User2Action extends BaseAction
                             return Yii::t('app-rule2', 'Splatfest', [], $lang);
 
                         case 'gachi':
-                            switch ($battle->lobby->key ?? '') {
-                                case 'standard':
-                                    return Yii::t('app-rule2', 'Ranked Battle (Solo)', [], $lang);
-
-                                case 'squad_2':
-                                    return Yii::t('app-rule2', 'League Battle (Twin)', [], $lang);
-
-                                case 'squad_4':
-                                    return Yii::t('app-rule2', 'League Battle (Quad)', [], $lang);
-                            }
-                            return Yii::t('app-rule2', 'Ranked Battle', [], $lang);
+                            return match ($battle->lobby->key ?? '') {
+                                'standard' => Yii::t('app-rule2', 'Ranked Battle (Solo)', [], $lang),
+                                'squad_2' => Yii::t('app-rule2', 'League Battle (Twin)', [], $lang),
+                                'squad_4' => Yii::t('app-rule2', 'League Battle (Quad)', [], $lang),
+                                default => Yii::t('app-rule2', 'Ranked Battle', [], $lang),
+                            };
 
                         case 'private':
                             return Yii::t('app-rule2', 'Private Battle', [], $lang);
                     }
-                    // }}}
                 })(),
             );
         }
         if ($battle->rule) {
-            $__('Mode', $battle->rule->name, 'app-rule2');
+            $addTranslatedItem('Mode', $battle->rule->name, 'app-rule2');
         }
         if ($battle->map) {
-            $__('Stage', $battle->map->name, 'app-map2');
+            $addTranslatedItem('Stage', $battle->map->name, 'app-map2');
         }
         if ($battle->weapon) {
-            $__('Weapon', $battle->weapon->name, 'app-weapon2');
+            $addTranslatedItem('Weapon', $battle->weapon->name, 'app-weapon2');
         }
         if ($battle->rank || $battle->rankAfter) {
-            $_(
+            $addItem(
                 Yii::t('app', 'Rank', [], $lang),
                 sprintf(
                     '%s → %s',
@@ -359,10 +358,10 @@ class User2Action extends BaseAction
             );
         }
         if ($battle->level) {
-            $_(Yii::t('app', 'Level', [], $lang), $battle->level);
+            $addItem(Yii::t('app', 'Level', [], $lang), (string)$battle->level);
         }
         if ($battle->is_win !== null) {
-            $_(
+            $addItem(
                 Yii::t('app-results', 'Result', [], $lang),
                 Yii::t('app-results', $battle->is_win ? 'Won' : 'Lost', [], $lang),
             );
@@ -373,11 +372,11 @@ class User2Action extends BaseAction
             }
         }
         if ($battle->kill !== null && $battle->death !== null) {
-            $_(
+            $addItem(
                 Yii::t('app-results', 'Kills / Deaths', [], $lang),
                 sprintf('%d / %d', $battle->kill, $battle->death),
             );
-            $_(
+            $addItem(
                 Yii::t('app-results', 'Kill Ratio', [], $lang),
                 $battle->kill_ratio === null
                     ? Yii::t('app', 'N/A', [], $lang)

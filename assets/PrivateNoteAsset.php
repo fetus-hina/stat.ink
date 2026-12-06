@@ -9,15 +9,19 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use yii\web\AssetBundle;
 use yii\web\JqueryAsset;
 
-class PrivateNoteAsset extends AssetBundle
+final class PrivateNoteAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/.compiled/stat.ink';
+    #[Override]
     public $js = [
         'private-note.js',
     ];
+    #[Override]
     public $depends = [
         JqueryAsset::class,
         FontAwesomeAsset::class,

@@ -9,9 +9,11 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Override;
 use Yii;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
+use app\enums\FilterWidgetAction;
 use app\models\Salmon3FilterForm;
 use app\models\User;
 use yii\base\Widget;
@@ -30,9 +32,6 @@ use function vsprintf;
 
 final class Salmon3FilterWidget extends Widget
 {
-    public const ACTION_SEARCH = 'search';
-    public const ACTION_SUMMARIZE = 'summarize';
-
     public string $id = 'filter-form';
     public string|null $route = null;
     public User|null $user = null;
@@ -43,11 +42,9 @@ final class Salmon3FilterWidget extends Widget
     public bool $result = true;
     public bool $term = true;
 
-    /**
-     * @var self::ACTION_SEARCH|self::ACTION_SUMMARIZE
-     */
-    public string $action = self::ACTION_SEARCH;
+    public FilterWidgetAction $action = FilterWidgetAction::Search;
 
+    #[Override]
     public function run(): string
     {
         ob_start();
@@ -219,10 +216,10 @@ final class Salmon3FilterWidget extends Widget
         );
     }
 
-    private function drawActionButton(string $action): string
+    private function drawActionButton(FilterWidgetAction $action): string
     {
         return match ($action) {
-            self::ACTION_SUMMARIZE => Html::tag(
+            FilterWidgetAction::Summarize => Html::tag(
                 'button',
                 implode(' ', [
                     Icon::filter(),
@@ -236,7 +233,7 @@ final class Salmon3FilterWidget extends Widget
                     ],
                 ],
             ),
-            default => Html::tag(
+            FilterWidgetAction::Search => Html::tag(
                 'button',
                 implode(' ', [
                     Icon::search(),

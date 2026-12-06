@@ -16,21 +16,22 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "translate_message".
  *
- * @property integer $id
+ * @property int $id
  * @property string $language
  * @property string $translation
  *
  * @property TranslateSourceMessage $id0
  */
-class TranslateMessage extends ActiveRecord
+final class TranslateMessage extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'translate_message';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id', 'language', 'translation'], 'required'],
@@ -45,7 +46,7 @@ class TranslateMessage extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

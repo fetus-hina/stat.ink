@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\db\Migration;
 
-class m151126_103013_index extends Migration
+final class m151126_103013_index extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createIndex('ix_battle_1', 'battle', 'user_id');
@@ -17,6 +20,7 @@ class m151126_103013_index extends Migration
         $this->createIndex('ix_battle_player_1', 'battle_player', 'battle_id');
     }
 
+    #[Override]
     public function down()
     {
         $this->dropIndex('ix_battle_1', 'battle');

@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\BattleFilterForm;
 use app\models\User;
@@ -23,7 +26,7 @@ use function array_merge;
 use function str_contains;
 use function time;
 
-class UserAction extends BaseAction
+final class UserAction extends BaseAction
 {
     #[Override]
     public function run(): ?string
@@ -35,7 +38,7 @@ class UserAction extends BaseAction
         }
 
         // リスト表示モード切替
-        if ($request->get('v') != '') {
+        if (!TypeHelper::isBlank($request->get('v'))) {
             $view = $request->get('v');
             if ($view === 'simple' || $view === 'standard') {
                 Yii::$app->response->cookies->add(

@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use Override;
 use app\components\helpers\SalmonStatsV3;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\UserStatsV3;
 use app\components\jobs\SalmonStatsJob;
 use app\components\jobs\UserStatsJob;
@@ -28,6 +30,7 @@ use const STDERR;
 
 final class UserStat3Controller extends Controller
 {
+    #[Override]
     public $defaultAction = 'update';
 
     public function actionUpdate(string $id): int
@@ -95,9 +98,10 @@ final class UserStat3Controller extends Controller
             ->groupBy(['user_id'])
             ->orderBy(['user_id' => SORT_ASC]);
         foreach ($query->each() as $row) {
-            fprintf(STDERR, "[regen-all / battle] user id=%d\n", $row['user_id']);
+            $userId = TypeHelper::int(TypeHelper::array($row)['user_id']);
+            fprintf(STDERR, "[regen-all / battle] user id=%d\n", $userId);
 
-            $user = User::find()->andWhere(['id' => $row['user_id']])->limit(1)->one();
+            $user = User::find()->andWhere(['id' => $userId])->limit(1)->one();
             if (!$user) {
                 continue;
             }
@@ -117,9 +121,10 @@ final class UserStat3Controller extends Controller
             ->groupBy(['user_id'])
             ->orderBy(['user_id' => SORT_ASC]);
         foreach ($query->each() as $row) {
-            fprintf(STDERR, "[regen-all / salmon] user id=%d\n", $row['user_id']);
+            $userId = TypeHelper::int(TypeHelper::array($row)['user_id']);
+            fprintf(STDERR, "[regen-all / salmon] user id=%d\n", $userId);
 
-            $user = User::find()->andWhere(['id' => $row['user_id']])->limit(1)->one();
+            $user = User::find()->andWhere(['id' => $userId])->limit(1)->one();
             if (!$user) {
                 continue;
             }

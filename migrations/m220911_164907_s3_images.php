@@ -14,6 +14,7 @@ final class m220911_164907_s3_images extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $tables = [
@@ -36,6 +37,7 @@ final class m220911_164907_s3_images extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([

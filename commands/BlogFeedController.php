@@ -9,12 +9,14 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use DateTimeInterface;
 use Exception;
 use GuzzleHttp\Client as GuzzleHttpClient;
 use Laminas\Feed\Reader\Entry\EntryInterface;
 use Laminas\Feed\Reader\Http\ClientInterface as FeedReaderHttpClientInterface;
 use Laminas\Feed\Reader\Http\Psr7ResponseDecorator;
 use Laminas\Feed\Reader\Reader as FeedReader;
+use Override;
 use TypeError;
 use Yii;
 use app\components\helpers\TypeHelper;
@@ -48,7 +50,8 @@ final class BlogFeedController extends Controller
         echo "Fetching feed...\n";
         FeedReader::setHttpClient(
             new class () implements FeedReaderHttpClientInterface {
-                public function get($uri)
+                #[Override]
+                public function get($uri): Psr7ResponseDecorator
                 {
                     return new Psr7ResponseDecorator(
                         new GuzzleHttpClient()->request('GET', $uri),
@@ -67,7 +70,7 @@ final class BlogFeedController extends Controller
         }
         usort(
             $ret,
-            fn ($a, $b): int => ($a->getDateCreated()?->getTimestamp() ?? 0)
+            static fn ($a, $b): int => ($a->getDateCreated()?->getTimestamp() ?? 0)
                 <=> ($b->getDateCreated()?->getTimestamp() ?? 0),
         );
         printf("%d entries\n", count($ret));
@@ -75,9 +78,10 @@ final class BlogFeedController extends Controller
         return $ret;
     }
 
-    private function processEntry(mixed $entry): void
+    private function processEntry(EntryInterface $entry): void
     {
-        $id = $entry->getId() ?? $entry->getLink() ?? false;
+        // The interface declares string, but the readers return null when the value is missing
+        $id = TypeHelper::stringOrNull($entry->getId()) ?? TypeHelper::stringOrNull($entry->getLink());
         if (!$id) {
             return;
         }
@@ -101,7 +105,9 @@ final class BlogFeedController extends Controller
             'uuid' => $uuid,
             'url' => $link,
             'title' => $entry->getTitle(),
-            'at' => $entry->getDateCreated()->format('Y-m-d\TH:i:sP'),
+            // fetchFeed() drops the entries without a date
+            'at' => TypeHelper::instanceOf($entry->getDateCreated(), DateTimeInterface::class)
+                ->format('Y-m-d\TH:i:sP'),
         ];
         if (!$model->save()) {
             echo "Could not create new blog entry\n";

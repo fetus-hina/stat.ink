@@ -5,12 +5,15 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m171103_171937_gear2 extends Migration
+final class m171103_171937_gear2 extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $t = $this->getList('gear_type');
@@ -288,6 +291,7 @@ class m171103_171937_gear2 extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('gear2');

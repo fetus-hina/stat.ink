@@ -5,43 +5,45 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "battle_player".
  *
- * @property integer $id
- * @property integer $battle_id
- * @property boolean $is_my_team
- * @property boolean $is_me
- * @property integer|null $weapon_id
- * @property integer|null $rank_id
- * @property integer|null $level
- * @property integer|null $rank_in_team
- * @property integer|null $kill
- * @property integer|null $death
- * @property integer|null $point
- * @property integer|null $my_kill
+ * @property int $id
+ * @property int $battle_id
+ * @property bool $is_my_team
+ * @property bool $is_me
+ * @property int|null $weapon_id
+ * @property int|null $rank_id
+ * @property int|null $level
+ * @property int|null $rank_in_team
+ * @property int|null $kill
+ * @property int|null $death
+ * @property int|null $point
+ * @property int|null $my_kill
  *
  * @property Battle $battle
  * @property Rank|null $rank
  * @property Weapon|null $weapon
  */
-class BattlePlayer extends ActiveRecord
+final class BattlePlayer extends ActiveRecord
 {
-    public static function find()
+    #[Override]
+    public static function find(): ActiveQuery
     {
         return parent::find()
             ->with(['rank', 'weapon']);
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'battle_player';
     }
@@ -49,7 +51,8 @@ class BattlePlayer extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['battle_id', 'is_my_team', 'is_me'], 'required'],
@@ -62,7 +65,8 @@ class BattlePlayer extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -80,26 +84,17 @@ class BattlePlayer extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getBattle()
+    public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle::class, ['id' => 'battle_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRank()
+    public function getRank(): ActiveQuery
     {
         return $this->hasOne(Rank::class, ['id' => 'rank_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapon()
+    public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);
     }

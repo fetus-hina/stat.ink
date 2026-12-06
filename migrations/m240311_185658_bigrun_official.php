@@ -15,6 +15,7 @@ final class m240311_185658_bigrun_official extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $id = $this->getScheduleId();
@@ -33,6 +34,7 @@ final class m240311_185658_bigrun_official extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = $this->getScheduleId();
@@ -46,6 +48,7 @@ final class m240311_185658_bigrun_official extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

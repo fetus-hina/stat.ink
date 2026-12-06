@@ -17,6 +17,7 @@ final class m230518_031315_sizzle_stages extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->batchInsert('{{%map3}}', ['key', 'name', 'short_name', 'area', 'release_at'], [
@@ -52,6 +53,7 @@ final class m230518_031315_sizzle_stages extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $taraport = $this->key2id('{{%map3}}', 'taraport');
@@ -69,6 +71,7 @@ final class m230518_031315_sizzle_stages extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

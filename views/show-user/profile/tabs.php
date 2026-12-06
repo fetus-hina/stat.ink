@@ -30,7 +30,7 @@ $tabs = [
       Html::encode(Yii::t('app', 'Splatoon 3')),
     ]),
     'active' => false,
-    'content' => fn () => $this->render('//show-user/profile/tabs/splatoon3', ['user' => $user]),
+    'content' => fn (): string => $this->render('//show-user/profile/tabs/splatoon3', ['user' => $user]),
   ],
   [
     'id' => '2',
@@ -40,7 +40,7 @@ $tabs = [
       Html::encode(Yii::t('app', 'Splatoon 2')),
     ]),
     'active' => false,
-    'content' => fn() => $this->render('//show-user/profile/tabs/splatoon2', ['user' => $user]),
+    'content' => fn (): string => $this->render('//show-user/profile/tabs/splatoon2', ['user' => $user]),
   ],
   [
     'id' => '1',
@@ -50,7 +50,7 @@ $tabs = [
       Html::encode(Yii::t('app', 'Splatoon')),
     ]),
     'active' => false,
-    'content' => fn () => $this->render('//show-user/profile/tabs/splatoon', ['user' => $user]),
+    'content' => fn (): string => $this->render('//show-user/profile/tabs/splatoon', ['user' => $user]),
   ],
 ];
 
@@ -66,7 +66,7 @@ Pjax::begin([
 echo "\n";
 echo Tabs::widget([
   'items' => array_map(
-    function (array $data) use ($tab, $user): array {
+    static function (array $data) use ($tab, $user): array {
       if ($tab === $data['id']) {
         $data['active'] = true;
         $data['content'] = $data['content'](); // render the content
@@ -78,7 +78,7 @@ echo Tabs::widget([
             ['show-user/profile',
                 'screen_name' => $user->screen_name,
                 'tab' => $data['id'] !== '' ? $data['id'] : null,
-            ]
+            ],
         );
       }
       unset($data['id']);

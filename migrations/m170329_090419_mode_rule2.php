@@ -5,12 +5,16 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-class m170329_090419_mode_rule2 extends Migration
+final class m170329_090419_mode_rule2 extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('mode_rule2', [
@@ -26,26 +30,33 @@ class m170329_090419_mode_rule2 extends Migration
         ]);
     }
 
+    #[Override]
     public function down()
     {
         $this->dropTable('mode_rule2');
     }
 
+    /**
+     * @return array<string, int>
+     */
     protected function getModes(): array
     {
         return ArrayHelper::map(
             ((new Query())->select(['key', 'id'])->from('mode2')->all()),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 
+    /**
+     * @return array<string, int>
+     */
     protected function getRules(): array
     {
         return ArrayHelper::map(
             ((new Query())->select(['key', 'id'])->from('rule2')->all()),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 }

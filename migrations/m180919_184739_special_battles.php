@@ -9,8 +9,9 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 
-class m180919_184739_special_battles extends Migration
+final class m180919_184739_special_battles extends Migration
 {
+    #[Override]
     public function up()
     {
         $this->createTable('special_battle2', [
@@ -29,6 +30,7 @@ class m180919_184739_special_battles extends Migration
         );
     }
 
+    #[Override]
     public function down()
     {
         $this->dropColumn('battle2', 'special_battle_id');

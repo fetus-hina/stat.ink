@@ -14,6 +14,7 @@ final class m221208_142359_tricolor_role extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%tricolor_role3}}', [
@@ -43,6 +44,7 @@ final class m221208_142359_tricolor_role extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumns('{{%battle3}}', [
@@ -56,6 +58,7 @@ final class m221208_142359_tricolor_role extends Migration
         return true;
     }
 
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

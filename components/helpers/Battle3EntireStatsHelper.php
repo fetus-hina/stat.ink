@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use app\enums\EntireStatsExclusionReason3;
 use app\models\Battle3;
 use app\models\BattleTricolorPlayer3;
 
@@ -24,23 +25,15 @@ use function strtotime;
  */
 final class Battle3EntireStatsHelper
 {
-    public const REASON_NOT_AUTOMATED = 'not-automated';
-    public const REASON_INCOMPLETE_DATA = 'incomplete-data';
-    public const REASON_NO_START_TIME = 'no-start-time';
-    public const REASON_FUTURE_START_TIME = 'future-start-time';
-    public const REASON_UPLOADED_TOO_LATE = 'uploaded-too-late';
-    public const REASON_UNKNOWN_EVENT = 'unknown-event';
-    public const REASON_INVALID_PLAYERS = 'invalid-players';
-
     /**
      * 以前の最大許容遅延時間 (秒)
      */
-    private const LEGACY_MAX_DELAY = 86400;
+    private const int LEGACY_MAX_DELAY = 86400;
 
-    private const PAIR_CUP_EVENT_ID = 'TGVhZ3VlTWF0Y2hFdmVudC1QYWlyQ3Vw';
+    private const string PAIR_CUP_EVENT_ID = 'TGVhZ3VlTWF0Y2hFdmVudC1QYWlyQ3Vw';
 
     /**
-     * @return list<string>
+     * @return list<EntireStatsExclusionReason3>
      */
     public static function getExclusionReasons(Battle3 $model): array
     {
@@ -84,7 +77,7 @@ final class Battle3EntireStatsHelper
 
     /**
      * @param array{int, int, int} $teamPlayerCounts 自チーム・相手チーム・第3チームの人数
-     * @return list<string>
+     * @return list<EntireStatsExclusionReason3>
      */
     public static function detectExclusionReasons(
         bool $isAutomated,
@@ -100,27 +93,27 @@ final class Battle3EntireStatsHelper
         $reasons = [];
 
         if (!$isAutomated) {
-            $reasons[] = self::REASON_NOT_AUTOMATED;
+            $reasons[] = EntireStatsExclusionReason3::NotAutomated;
         }
 
         if ($lobbyKey === null || $ruleKey === null) {
-            $reasons[] = self::REASON_INCOMPLETE_DATA;
+            $reasons[] = EntireStatsExclusionReason3::IncompleteData;
         }
 
         $delay = null;
         if ($startAt === null) {
-            $reasons[] = self::REASON_NO_START_TIME;
+            $reasons[] = EntireStatsExclusionReason3::NoStartTime;
         } elseif ($startAt > $uploadedAt) {
-            $reasons[] = self::REASON_FUTURE_START_TIME;
+            $reasons[] = EntireStatsExclusionReason3::FutureStartTime;
         } else {
             $delay = $uploadedAt - $startAt;
             if ($delay > Battle3Helper::ENTIRE_STATS_MAX_DELAY_DAYS * 86400) {
-                $reasons[] = self::REASON_UPLOADED_TOO_LATE;
+                $reasons[] = EntireStatsExclusionReason3::UploadedTooLate;
             }
         }
 
         if ($lobbyKey === 'event' && $eventInternalId === null) {
-            $reasons[] = self::REASON_UNKNOWN_EVENT;
+            $reasons[] = EntireStatsExclusionReason3::UnknownEvent;
         } elseif (
             $lobbyKey !== null &&
             $ruleKey !== null &&
@@ -133,13 +126,13 @@ final class Battle3EntireStatsHelper
                 $otherTeamsMeCount,
             )
         ) {
-            $reasons[] = self::REASON_INVALID_PLAYERS;
+            $reasons[] = EntireStatsExclusionReason3::InvalidPlayers;
         }
 
         // 以前は最大許容遅延時間が 24 時間だったため、その頃に投稿されたバトルは
         // 他に理由が見当たらなければ投稿が遅かったためと推定する
         if (!$reasons && $delay !== null && $delay > self::LEGACY_MAX_DELAY) {
-            $reasons[] = self::REASON_UPLOADED_TOO_LATE;
+            $reasons[] = EntireStatsExclusionReason3::UploadedTooLate;
         }
 
         return $reasons;

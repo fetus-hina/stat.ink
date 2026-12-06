@@ -16,6 +16,7 @@ final class m230105_114920_x_matching_group extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->createTable('{{%x_matching_group_version3}}', [
@@ -163,6 +164,7 @@ final class m230105_114920_x_matching_group extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropTables([
@@ -177,6 +179,7 @@ final class m230105_114920_x_matching_group extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     protected function vacuumTables(): array
     {
         return [

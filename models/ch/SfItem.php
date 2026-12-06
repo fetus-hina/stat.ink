@@ -11,6 +11,8 @@ namespace app\models\ch;
 
 use DomainException;
 use LogicException;
+use Override;
+use Stringable;
 use Yii;
 use yii\base\Model;
 
@@ -40,16 +42,13 @@ use function vsprintf;
 use const PREG_UNMATCHED_AS_NULL;
 use const SORT_STRING;
 
-class SfItem extends Model
+final class SfItem extends Model implements Stringable
 {
-    /**
-     * @var int|float|string|bool|null
-     */
-    public $value;
+    public int|float|string|bool|null $value = null;
     /**
      * @var array<string, int|float|string|bool|null>
      */
-    public $params = [];
+    public array $params = [];
 
     public static function create(string $text): ?self
     {
@@ -67,7 +66,7 @@ class SfItem extends Model
      */
     public static function parseAndCreate(string $text): ?array // [?self, string]
     {
-        $obj = Yii::createObject(['__class' => static::class]);
+        $obj = Yii::createObject(['class' => static::class]);
         $remains = $obj->parse($text);
         if ($remains === null) {
             return null;
@@ -75,7 +74,8 @@ class SfItem extends Model
         return [$obj, $remains];
     }
 
-    public function __toString()
+    #[Override]
+    public function __toString(): string
     {
         return $this->renderBareItem($this->value) . $this->renderParameters($this->params);
     }
@@ -143,7 +143,7 @@ class SfItem extends Model
         return vsprintf('"%s"', [
             preg_replace_callback(
                 '/([\x22\x5c])/',
-                fn (array $match): string => '\\' . $match[1],
+                static fn (array $match): string => '\\' . $match[1],
                 $value,
             ),
         ]);
@@ -179,13 +179,13 @@ class SfItem extends Model
         $params = "(?:(?:;[\\x20\\x09]*{$param})*)";
         $sfItem = "(?:(?<bareItem>{$bareItem})(?<params>{$params}))";
 
-        $parseValue = function (string $encoded) use (
+        $parseValue = static function (string $encoded) use (
             $sfBinary,
             $sfBoolean,
             $sfDecimal,
             $sfInteger,
             $sfString
-        ) {
+        ): float|int|string|bool|null {
             if (preg_match("/\\A{$sfDecimal}\\z/", $encoded, $match)) {
                 return floatval($match[0]);
             } elseif (preg_match("/\\A{$sfInteger}\\z/", $encoded, $match)) {

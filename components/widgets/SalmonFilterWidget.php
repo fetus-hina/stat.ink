@@ -13,7 +13,10 @@ use DateInterval;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
+use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Salmon2;
 use app\models\Salmon2FilterForm;
 use app\models\SalmonFailReason2;
@@ -22,9 +25,7 @@ use app\models\SalmonSpecial2;
 use app\models\User;
 use yii\base\Widget;
 use yii\bootstrap\ActiveForm;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
-use app\components\helpers\TypeHelper;
 
 use function array_merge;
 use function asort;
@@ -32,19 +33,19 @@ use function implode;
 use function ob_end_clean;
 use function ob_get_contents;
 use function ob_start;
-use function time;
 use function trim;
 use function vsprintf;
 
 use const SORT_ASC;
 use const SORT_STRING;
 
-class SalmonFilterWidget extends Widget
+final class SalmonFilterWidget extends Widget
 {
     public User $user;
     public Salmon2FilterForm $filter;
 
-    public function run()
+    #[Override]
+    public function run(): string
     {
         $this->view->registerCss(Html::renderCss([
             '#' . $this->id => [
@@ -98,11 +99,10 @@ class SalmonFilterWidget extends Widget
 
     protected function renderStageField(ActiveForm $form): string
     {
-        $stages = ArrayHelper::map(
-            SalmonMap2::find()->asArray()->all(),
-            'key',
-            fn (array $row): string => Yii::t('app-salmon-map2', $row['name']),
-        );
+        $stages = [];
+        foreach (SalmonMap2::find()->all() as $stage) {
+            $stages[$stage->key] = Yii::t('app-salmon-map2', $stage->name);
+        }
         asort($stages, SORT_STRING);
 
         return $form->field($this->filter, 'stage')
@@ -115,11 +115,10 @@ class SalmonFilterWidget extends Widget
 
     protected function renderSpecialField(ActiveForm $form): string
     {
-        $specials = ArrayHelper::map(
-            SalmonSpecial2::find()->asArray()->all(),
-            'key',
-            fn (array $row): string => Yii::t('app-special2', $row['name']),
-        );
+        $specials = [];
+        foreach (SalmonSpecial2::find()->all() as $special) {
+            $specials[$special->key] = Yii::t('app-special2', $special->name);
+        }
         asort($specials, SORT_STRING);
 
         return $form->field($this->filter, 'special')
@@ -159,11 +158,10 @@ class SalmonFilterWidget extends Widget
 
     protected function renderReasonField(ActiveForm $form): string
     {
-        $reasons = ArrayHelper::map(
-            SalmonFailReason2::find()->orderBy(['id' => SORT_ASC])->asArray()->all(),
-            'key',
-            fn (array $row): string => Yii::t('app-salmon2', $row['name']),
-        );
+        $reasons = [];
+        foreach (SalmonFailReason2::find()->orderBy(['id' => SORT_ASC])->all() as $reason) {
+            $reasons[$reason->key] = Yii::t('app-salmon2', $reason->name);
+        }
 
         return $form->field($this->filter, 'reason')
             ->dropDownList($reasons, [
@@ -210,9 +208,9 @@ class SalmonFilterWidget extends Widget
         $utc = new DateTimeZone('Etc/UTC');
         $now = new DateTimeImmutable()
             ->setTimezone($utc)
-            ->setTimestamp((int)($_SERVER['REQUEST_TIME'] ?? time()));
-        $firstCreatedAt = Salmon2::find()->min('created_at') ?: $now->format(DateTime::ATOM);
-        $minDate = (new DateTimeImmutable($firstCreatedAt, $utc));
+            ->setTimestamp(DateTimeHelper::requestTime());
+        $firstCreatedAt = TypeHelper::stringOrNull(Salmon2::find()->min('created_at')) ?: $now->format(DateTime::ATOM);
+        $minDate = new DateTimeImmutable($firstCreatedAt, $utc);
         $minDate = $minDate
             ->setTime(0, 0, 0)
             ->setDate((int)$minDate->format('Y'), (int)$minDate->format('n'), 1);

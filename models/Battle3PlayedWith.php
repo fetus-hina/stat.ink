@@ -16,26 +16,27 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "battle3_played_with".
  *
- * @property integer $user_id
+ * @property int $user_id
  * @property string $name
  * @property string $number
  * @property string $ref_id
- * @property integer $count
- * @property integer $disconnect
- * @property integer|null $count_teammate
- * @property integer|null $count_opponent
+ * @property int $count
+ * @property int $disconnect
+ * @property int|null $count_teammate
+ * @property int|null $count_opponent
  *
  * @property User $user
  */
-class Battle3PlayedWith extends ActiveRecord
+final class Battle3PlayedWith extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'battle3_played_with';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['user_id', 'name', 'number', 'ref_id', 'count', 'disconnect'], 'required'],
@@ -50,7 +51,7 @@ class Battle3PlayedWith extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',

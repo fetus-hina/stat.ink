@@ -9,29 +9,32 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
  * This is the model class for table "stat_salmon2_weapon_clear_rate".
  *
- * @property integer $stage_id
- * @property integer $weapon_id
- * @property integer $plays
- * @property integer $cleared
+ * @property int $stage_id
+ * @property int $weapon_id
+ * @property int $plays
+ * @property int $cleared
  * @property string $last_data_at
  *
  * @property SalmonMap2 $stage
  * @property Weapon2 $weapon
  */
-class StatSalmon2WeaponClearRate extends ActiveRecord
+final class StatSalmon2WeaponClearRate extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'stat_salmon2_weapon_clear_rate';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['stage_id', 'weapon_id', 'plays', 'cleared', 'last_data_at'], 'required'],
@@ -54,7 +57,8 @@ class StatSalmon2WeaponClearRate extends ActiveRecord
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'stage_id' => 'Stage ID',

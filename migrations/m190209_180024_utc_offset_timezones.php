@@ -10,15 +10,16 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m190209_180024_utc_offset_timezones extends Migration
+final class m190209_180024_utc_offset_timezones extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $dummyRegionId = $this->queryId('region', ['key' => 'eu']);
         $groupEtc = $this->queryId('timezone_group', ['name' => 'Others']);
         $order = 100;
         $data = array_filter(array_map(
-            function (int $offset) use (&$order, $dummyRegionId, $groupEtc): ?array {
+            static function (int $offset) use (&$order, $dummyRegionId, $groupEtc): ?array {
                 if ($offset === 0) {
                     return null;
                 }
@@ -40,11 +41,15 @@ class m190209_180024_utc_offset_timezones extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('timezone', "identifier LIKE 'Etc/GMT%'");
     }
 
+    /**
+     * @param array<string, string> $where
+     */
     private function queryId(string $table, array $where): int
     {
         $query = (new Query())

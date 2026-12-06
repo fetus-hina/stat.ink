@@ -7,13 +7,10 @@
 
 declare(strict_types=1);
 
-use app\actions\salmon\v3\stats\schedule\WeaponTrait;
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\SalmonSchedule3;
 use app\models\SalmonScheduleWeapon3;
 use app\models\SalmonWeapon3;
-use app\models\User;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
@@ -38,7 +35,7 @@ if ($normalWaves < 1 || $xtraWaves < 0) {
 
 $isRandomSchedule = array_sum(
   array_map(
-    fn (SalmonScheduleWeapon3 $w): int => $w->random_id === null ? 0 : 1,
+    static fn (SalmonScheduleWeapon3 $w): int => $w->random_id === null ? 0 : 1,
     $schedule->salmonScheduleWeapon3s,
   ),
 ) > 0;

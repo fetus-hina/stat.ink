@@ -5,31 +5,36 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
+use app\components\helpers\TypeHelper;
 use app\models\DeathReasonType;
 use app\models\Special;
 use app\models\Subweapon;
 use app\models\WeaponType;
 use yii\db\Migration;
 
-class m151110_100826_weapon extends Migration
+final class m151110_100826_weapon extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('weapon', [
-            'type_id' => WeaponType::findOne(['key' => 'shooter'])->id,
+            'type_id' => TypeHelper::instanceOf(WeaponType::findOne(['key' => 'shooter']), WeaponType::class)->id,
             'key' => 'bold_neo',
             'name' => 'Neo Sploosh-o-matic',
-            'subweapon_id' => Subweapon::findOne(['key' => 'pointsensor'])->id,
-            'special_id' => Special::findOne(['key' => 'daioika'])->id,
+            'subweapon_id' => TypeHelper::instanceOf(Subweapon::findOne(['key' => 'pointsensor']), Subweapon::class)->id,
+            'special_id' => TypeHelper::instanceOf(Special::findOne(['key' => 'daioika']), Special::class)->id,
         ]);
 
         $this->insert('death_reason', [
-            'type_id' => DeathReasonType::findOne(['key' => 'main'])->id,
+            'type_id' => TypeHelper::instanceOf(DeathReasonType::findOne(['key' => 'main']), DeathReasonType::class)->id,
             'key' => 'bold_neo',
             'name' => 'Neo Sploosh-o-matic',
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('death_reason', ['key' => 'bold_neo']);

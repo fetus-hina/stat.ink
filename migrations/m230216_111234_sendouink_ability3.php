@@ -8,13 +8,13 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
-use yii\db\Connection;
 
 final class m230216_111234_sendouink_ability3 extends Migration
 {
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $this->addColumn('{{%ability3}}', 'sendouink', (string)$this->string(3)->unique());
@@ -27,6 +27,7 @@ final class m230216_111234_sendouink_ability3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $this->dropColumn('{{%ability3}}', 'sendouink');
@@ -37,7 +38,6 @@ final class m230216_111234_sendouink_ability3 extends Migration
     private function getUpdateSql(): string
     {
         $db = $this->db;
-        assert($db instanceof Connection);
 
         $data = $this->getData();
 
@@ -49,7 +49,7 @@ final class m230216_111234_sendouink_ability3 extends Migration
                 implode(
                     ' ',
                     array_map(
-                        fn (string $key, string $value): string => vsprintf('WHEN %s THEN %s', [
+                        static fn (string $key, string $value): string => vsprintf('WHEN %s THEN %s', [
                             $db->quoteValue($key),
                             $db->quoteValue($value),
                         ]),
@@ -61,6 +61,9 @@ final class m230216_111234_sendouink_ability3 extends Migration
         ]);
     }
 
+    /**
+     * @return array<string, string>
+     */
     private function getData(): array
     {
         return [

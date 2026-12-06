@@ -29,7 +29,7 @@ final class ZxcvbnLanguage
      * Language packages to load in addition to the always-loaded ones (common, en and ja),
      * keyed by the language part of the application language
      */
-    private const ADDITIONAL_PACKAGES = [
+    private const array ADDITIONAL_PACKAGES = [
         'de' => [ZxcvbnLanguageDeAsset::class, 'language-de'],
         'es' => [ZxcvbnLanguageEsEsAsset::class, 'language-es-es'],
         'fr' => [ZxcvbnLanguageFrAsset::class, 'language-fr'],

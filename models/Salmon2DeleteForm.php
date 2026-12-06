@@ -9,22 +9,21 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use Yii;
 use yii\base\Model;
 use yii\web\ServerErrorHttpException;
 
-class Salmon2DeleteForm extends Model
+final class Salmon2DeleteForm extends Model
 {
-    /**
-     * @var Salmon2|null
-     */
-    public $model;
+    public ?Salmon2 $model = null;
     /**
      * @var string|null
      */
-    public $agree;
+    public mixed $agree = null;
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         $agreeErrorMessage = Yii::t('app-salmon2', 'You must agree to the above to delete this job.');
         return [
@@ -34,7 +33,8 @@ class Salmon2DeleteForm extends Model
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'agree' => Yii::t('app', 'Agreement'),

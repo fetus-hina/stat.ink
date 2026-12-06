@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\api\info;
 
 use Override;
@@ -21,40 +23,39 @@ use function usort;
 
 use const SORT_ASC;
 
-class WeaponAction extends BaseAction
+final class WeaponAction extends BaseAction
 {
     #[Override]
     public function run(): string
     {
         $types = array_map(
-            fn (array $type): array => [
-                'key' => $type['key'],
-                'name' => Yii::t('app-weapon', $type['name']),
+            static fn (WeaponType $type): array => [
+                'key' => $type->key,
+                'name' => Yii::t('app-weapon', $type->name),
                 'weapons' => array_map(
-                    fn (array $weapon): array => [
-                        'key' => $weapon['key'],
-                        'names' => Translator::translateToAll('app-weapon', $weapon['name']),
+                    static fn (Weapon $weapon): array => [
+                        'key' => $weapon->key,
+                        'names' => Translator::translateToAll('app-weapon', $weapon->name),
                     ],
                     Weapon::find()
-                            ->andWhere(['type_id' => $type['id']])
+                            ->andWhere(['type_id' => $type->id])
                             ->orderBy(['key' => SORT_ASC])
-                            ->asArray()
                             ->all(),
                 ),
             ],
-            WeaponType::find()->orderBy(['id' => SORT_ASC])->asArray()->all(),
+            WeaponType::find()->orderBy(['id' => SORT_ASC])->all(),
         );
 
-        $langs = Language::find()->standard()->asArray()->all();
+        $langs = Language::find()->standard()->all();
         $sysLang = Yii::$app->language;
-        usort($langs, function (array $a, array $b) use ($sysLang): int {
-            if ($a['lang'] === $sysLang) {
+        usort($langs, static function (Language $a, Language $b) use ($sysLang): int {
+            if ($a->lang === $sysLang) {
                 return -1;
             }
-            if ($b['lang'] === $sysLang) {
+            if ($b->lang === $sysLang) {
                 return 1;
             }
-            return strnatcasecmp($a['name'], $b['name']);
+            return strnatcasecmp($a->name, $b->name);
         });
 
         return $this->controller->render('weapon', [

@@ -26,7 +26,7 @@ echo Html::tag(
     ],
     'layout' => '{pager}',
     'pager' => [
-      'maxButtonCount' => 5
+      'maxButtonCount' => 5,
     ],
   ]),
   ['class' => 'text-center'],

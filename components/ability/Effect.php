@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\ability;
 
 use Yii;
@@ -18,7 +20,7 @@ use app\models\Battle;
 
 use function version_compare;
 
-class Effect
+final class Effect
 {
     public static function factory(Battle $battle): ?Base
     {

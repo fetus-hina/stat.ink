@@ -9,11 +9,13 @@ declare(strict_types=1);
 
 namespace app\assets;
 
+use Override;
 use Yii;
 use yii\web\AssetBundle;
 
-class Spl2WeaponAsset extends AssetBundle
+final class Spl2WeaponAsset extends AssetBundle
 {
+    #[Override]
     public $sourcePath = '@app/resources/weapons/spl2';
 
     public function getIconUrl(string $key): string

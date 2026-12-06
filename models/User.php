@@ -5,26 +5,36 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use DateTime;
 use DateTimeZone;
+use LogicException;
 use Override;
 use RuntimeException;
 use SensitiveParameter;
 use Throwable;
+use WeakMap;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Password;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\UserNotifier;
+use app\enums\BlackoutMode;
 use app\models\query\Battle2Query;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\Exception as DbException;
+use yii\db\ExpressionInterface;
 use yii\db\Query;
+use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\IdentityInterface;
 
+use function array_column;
 use function base64_encode;
 use function date;
 use function file_exists;
@@ -34,6 +44,7 @@ use function filter_var;
 use function hash_hmac;
 use function implode;
 use function is_int;
+use function is_string;
 use function preg_last_error_msg;
 use function preg_replace;
 use function random_bytes;
@@ -44,6 +55,7 @@ use function strtotime;
 use function strtr;
 use function substr;
 use function trim;
+use function vsprintf;
 
 use const FILTER_VALIDATE_INT;
 use const SORT_ASC;
@@ -52,27 +64,28 @@ use const SORT_DESC;
 /**
  * This is the model class for table "user".
  *
- * @property integer $id
+ * @property int $id
  * @property string $name
  * @property string $screen_name
  * @property string|null $password
  * @property string $api_key
- * @property string $join_at
+ * @property-read string $join_at
+ * @property-write string|ExpressionInterface $join_at
  * @property string|null $nnid
  * @property string|null $sw_friend_code
  * @property string|null $twitter
- * @property integer|null $ikanakama
- * @property integer|null $ikanakama2
- * @property integer|null $env_id
+ * @property int|null $ikanakama
+ * @property int|null $ikanakama2
+ * @property int|null $env_id
  * @property string $blackout
  * @property string|null $blackout_list
- * @property integer $default_language_id
- * @property integer $region_id
- * @property integer $link_mode_id
+ * @property int $default_language_id
+ * @property int $region_id
+ * @property int $link_mode_id
  * @property string|null $email
- * @property integer|null $email_lang_id
- * @property boolean $apikey_password_reset
- * @property boolean $hide_data_on_toppage
+ * @property int|null $email_lang_id
+ * @property bool $apikey_password_reset
+ * @property bool $hide_data_on_toppage
  *
  * @property Battle[] $battles
  * @property Battle2[] $battle2s
@@ -104,20 +117,33 @@ use const SORT_DESC;
  * @property-read bool $isUserJsonReady
  * @property-read string $jdenticonUrl
  * @property-read Weapon|null $mainWeapon
+ * @property-read BlackoutMode $blackoutMode
+ * @property-read BlackoutMode $blackoutListMode
  */
 class User extends ActiveRecord implements IdentityInterface
 {
     use openapi\Util;
 
-    public const BLACKOUT_NOT_BLACKOUT = 'no';
-    public const BLACKOUT_NOT_PRIVATE = 'not-private';
-    public const BLACKOUT_NOT_FRIEND = 'not-friend';
-    public const BLACKOUT_ALWAYS = 'always';
+    /**
+     * The auth keys issued by getAuthKey(), held outside the instance so that the raw key is not serialized
+     *
+     * @var WeakMap<self, string>|null
+     */
+    private static ?WeakMap $issuedAuthKeys = null;
 
     /**
-     * @inheritdoc
+     * The latest Salmon Run stats of the users, false for a user without them
+     *
+     * They are held for the lifetime of the instance, so that a long-running process neither keeps
+     * them for every user nor returns the stats of the past. A user without them has false, as
+     * WeakMap takes an entry of null as missing.
+     *
+     * @var WeakMap<self, SalmonStats2|false>|null
      */
-    public static function tableName()
+    private static ?WeakMap $latestSalmonStats = null;
+
+    #[Override]
+    public static function tableName(): string
     {
         return 'user';
     }
@@ -145,8 +171,8 @@ class User extends ActiveRecord implements IdentityInterface
     public function init(): void
     {
         parent::init();
-        $this->on(ActiveRecord::EVENT_BEFORE_VALIDATE, function ($event) {
-            if ($this->api_key == '') {
+        $this->on(ActiveRecord::EVENT_BEFORE_VALIDATE, function ($event): void {
+            if (TypeHelper::isBlank($this->api_key)) {
                 $this->api_key = self::generateNewApiKey();
             }
         });
@@ -155,7 +181,8 @@ class User extends ActiveRecord implements IdentityInterface
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['name', 'screen_name', 'api_key', 'join_at'], 'required'],
@@ -170,10 +197,15 @@ class User extends ActiveRecord implements IdentityInterface
             [['nnid'], 'string', 'min' => 6, 'max' => 16],
             [['nnid'], 'match', 'pattern' => '/^[a-zA-Z0-9._-]{6,16}$/'],
             [['sw_friend_code'], 'filter',
-                'filter' => function ($v) {
+                'filter' => static function (mixed $v): mixed {
+                    // The values other than strings and ints (null included) are left to the validators below
+                    if (!is_string($v) && !is_int($v)) {
+                        return $v;
+                    }
+
                     $v = trim(preg_replace('/[^\d]+/', '', (string)$v)
                         ?? throw new RuntimeException(preg_last_error_msg()));
-                    return $v != '' ? $v : null;
+                    return $v !== '' ? $v : null;
                 },
             ],
             [['sw_friend_code'], 'string', 'min' => 12, 'max' => 12],
@@ -183,16 +215,11 @@ class User extends ActiveRecord implements IdentityInterface
             [['api_key'], 'unique'],
             [['screen_name'], 'unique'],
             [['screen_name', 'twitter'], 'match', 'pattern' => '/^[a-zA-Z0-9_]{1,15}$/'],
-            [['blackout'], 'default', 'value' => static::BLACKOUT_NOT_BLACKOUT],
-            [['blackout_list'], 'default', 'value' => static::BLACKOUT_NOT_FRIEND],
+            [['blackout'], 'default', 'value' => BlackoutMode::No->value],
+            [['blackout_list'], 'default', 'value' => BlackoutMode::NotFriend->value],
             [['apikey_password_reset', 'hide_data_on_toppage'], 'boolean'],
             [['blackout', 'blackout_list'], 'in',
-                'range' => [
-                    static::BLACKOUT_NOT_BLACKOUT,
-                    static::BLACKOUT_NOT_PRIVATE,
-                    static::BLACKOUT_NOT_FRIEND,
-                    static::BLACKOUT_ALWAYS,
-                ],
+                'range' => array_column(BlackoutMode::cases(), 'value'),
             ],
             [['email'], 'email',
                 'allowName' => false,
@@ -221,7 +248,8 @@ class User extends ActiveRecord implements IdentityInterface
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => Yii::t('app', 'Internal ID'),
@@ -251,7 +279,7 @@ class User extends ActiveRecord implements IdentityInterface
     /**
      * @return ActiveQuery<Battle>
      */
-    public function getBattles()
+    public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['user_id' => 'id']);
     }
@@ -264,34 +292,22 @@ class User extends ActiveRecord implements IdentityInterface
         );
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLoginWithDiscord()
+    public function getLoginWithDiscord(): ActiveQuery
     {
         return $this->hasOne(LoginWithDiscord::class, ['user_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLoginWithGoogle()
+    public function getLoginWithGoogle(): ActiveQuery
     {
         return $this->hasOne(LoginWithGoogle::class, ['user_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLoginWithTwitter()
+    public function getLoginWithTwitter(): ActiveQuery
     {
         return $this->hasOne(LoginWithTwitter::class, ['user_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSlacks()
+    public function getSlacks(): ActiveQuery
     {
         return $this->hasMany(Slack::class, ['user_id' => 'id']);
     }
@@ -311,50 +327,32 @@ class User extends ActiveRecord implements IdentityInterface
         return false;
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getEnv()
+    public function getEnv(): ActiveQuery
     {
         return $this->hasOne(Environment::class, ['id' => 'env_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getDefaultLanguage()
+    public function getDefaultLanguage(): ActiveQuery
     {
         return $this->hasOne(Language::class, ['id' => 'default_language_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getLinkMode()
+    public function getLinkMode(): ActiveQuery
     {
         return $this->hasOne(LinkMode::class, ['id' => 'link_mode_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRegion()
+    public function getRegion(): ActiveQuery
     {
         return $this->hasOne(Region::class, ['id' => 'region_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUserIcon()
+    public function getUserIcon(): ActiveQuery
     {
         return $this->hasOne(UserIcon::class, ['user_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUserStat()
+    public function getUserStat(): ActiveQuery
     {
         return $this->hasOne(UserStat::class, ['user_id' => 'id']);
     }
@@ -364,10 +362,7 @@ class User extends ActiveRecord implements IdentityInterface
         return $this->hasOne(UserStat2::class, ['user_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getUserWeapons()
+    public function getUserWeapons(): ActiveQuery
     {
         return $this->hasMany(UserWeapon::class, ['user_id' => 'id'])
             ->with(['weapon']);
@@ -378,10 +373,7 @@ class User extends ActiveRecord implements IdentityInterface
         return $this->hasMany(UserWeapon2::class, ['user_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getWeapons()
+    public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(Weapon::class, ['id' => 'weapon_id'])->viaTable('user_weapon', ['user_id' => 'id']);
     }
@@ -389,7 +381,7 @@ class User extends ActiveRecord implements IdentityInterface
     public function getMainWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id'])
-            ->viaTable('user_weapon', ['user_id' => 'id'], function ($query) {
+            ->viaTable('user_weapon', ['user_id' => 'id'], static function (ActiveQuery $query): void {
                 $query->orderBy('{{user_weapon}}.[[count]] DESC')->limit(1);
             });
     }
@@ -414,7 +406,7 @@ class User extends ActiveRecord implements IdentityInterface
     {
         return $this
             ->hasOne(BattleImage::class, ['battle_id' => 'id'])
-            ->viaTable('battle', ['user_id' => 'id'], function ($query) {
+            ->viaTable('battle', ['user_id' => 'id'], static function (ActiveQuery $query): void {
                 $query->innerJoin(
                     'battle_image',
                     'battle.id = battle_image.battle_id AND battle_image.type_id = :type',
@@ -470,38 +462,100 @@ class User extends ActiveRecord implements IdentityInterface
         }
     }
 
-    // IdentityInterface
-    public static function findIdentity($id)
+    /**
+     * For IdentityInterface
+     */
+    #[Override]
+    public static function findIdentity($id): ?static
     {
         return static::findOne(['id' => (int)$id]);
     }
 
-    // IdentityInterface
-    public static function findIdentityByAccessToken(#[SensitiveParameter] $token, $type = null)
+    /**
+     * For IdentityInterface
+     */
+    #[Override]
+    public static function findIdentityByAccessToken(#[SensitiveParameter] $token, $type = null): ?static
     {
-        return static::findOne(['api_key' => trim((string)$token)]);
+        return static::findOne(['api_key' => trim(TypeHelper::stringOrNull($token) ?? '')]);
     }
 
-    // IdentityInterface
-    public function getId()
+    /**
+     * For IdentityInterface
+     *
+     * @throws LogicException if the user has no ID, before it is saved
+     */
+    #[Override]
+    public function getId(): int
     {
-        return $this->id;
+        return TypeHelper::intOrNull($this->getAttribute('id'))
+            ?? throw new LogicException('The user has no ID before it is saved');
     }
 
-    // IdentityInterface
-    public function getAuthKey()
+    /**
+     * For IdentityInterface
+     */
+    #[Override]
+    public function getAuthKey(): ?string
+    {
+        // yii\web\User::switchIdentity() calls this for the session and again for the identity cookie.
+        // Issue (and save) only one key per instance; a failure is not cached so that a later call can retry.
+        self::$issuedAuthKeys ??= new WeakMap();
+        if (!isset(self::$issuedAuthKeys[$this])) {
+            $authKey = $this->issueAuthKey();
+            if ($authKey === null) {
+                return null;
+            }
+
+            self::$issuedAuthKeys[$this] = $authKey;
+        }
+
+        return self::$issuedAuthKeys[$this];
+    }
+
+    private function issueAuthKey(): ?string
     {
         $newKeyModel = Yii::createObject([
             'class' => UserAuthKey::class,
             'user_id' => $this->id,
         ]);
-        return $newKeyModel->save()
-            ? $newKeyModel->auth_key_raw
-            : null;
+
+        try {
+            if (!$newKeyModel->save()) {
+                Yii::error(
+                    vsprintf("Failed to save an auth key for user '%s': %s", [
+                        (string)$this->id,
+                        Json::encode($newKeyModel->getFirstErrors()),
+                    ]),
+                    __METHOD__,
+                );
+                return null;
+            }
+        } catch (DbException $e) {
+            // An error inside a transaction aborts it (PostgreSQL), so let the caller handle it
+            if ($newKeyModel::getDb()->getTransaction() !== null) {
+                throw $e;
+            }
+
+            // Do not log the message; it contains the executed SQL with the auth key hash
+            Yii::error(
+                vsprintf("Failed to save an auth key for user '%s': database error (SQLSTATE %s)", [
+                    (string)$this->id,
+                    TypeHelper::stringOrNull($e->errorInfo[0] ?? null) ?? 'unknown',
+                ]),
+                __METHOD__,
+            );
+            return null;
+        }
+
+        return $newKeyModel->auth_key_raw;
     }
 
-    // IdentityInterface
-    public function validateAuthKey(#[SensitiveParameter] $authKey)
+    /**
+     * For IdentityInterface
+     */
+    #[Override]
+    public function validateAuthKey(#[SensitiveParameter] $authKey): bool
     {
         $authKey = trim((string)$authKey);
 
@@ -557,11 +611,11 @@ class User extends ActiveRecord implements IdentityInterface
         if ($this->password === null) {
             // Spend the same time as a real verification, so as not to reveal
             // that this user has no password
-            Password::verify((string)$password, Password::dummyHash());
+            Password::verify(TypeHelper::stringOrNull($password) ?? '', Password::dummyHash());
             return false;
         }
 
-        return Password::verify((string)$password, $this->password);
+        return Password::verify(TypeHelper::stringOrNull($password) ?? '', $this->password);
     }
 
     public function rehashPasswordIfNeeded(#[SensitiveParameter] string $password): bool
@@ -584,7 +638,7 @@ class User extends ActiveRecord implements IdentityInterface
             [
                 'revoked_at' => date(
                     DateTime::ATOM,
-                    TypeHelper::int($_SERVER['REQUEST_TIME']),
+                    DateTimeHelper::requestTime(),
                 ),
                 'revoked_reason' => UserPasswordRecoveryKeyRevokeReason::REASON_PASSWORD_CHANGED,
             ],
@@ -659,17 +713,15 @@ class User extends ActiveRecord implements IdentityInterface
      */
     public function toSalmonJsonArray(): array
     {
-        static $statsCache = [];
-        $stats = $statsCache[$this->id] ?? null;
-        if ($stats === null) {
-            $tmp = SalmonStats2::find()
+        self::$latestSalmonStats ??= new WeakMap();
+        if (!isset(self::$latestSalmonStats[$this])) {
+            self::$latestSalmonStats[$this] = SalmonStats2::find()
                 ->andWhere(['user_id' => $this->id])
                 ->orderBy(['as_of' => SORT_DESC])
                 ->limit(1)
-                ->one();
-            $stats = $tmp ? $tmp : false;
-            $statsCache[$this->id] = $stats;
+                ->one() ?? false;
         }
+        $stats = self::$latestSalmonStats[$this] ?: null;
 
         return [
             'id' => $this->id,
@@ -698,7 +750,7 @@ class User extends ActiveRecord implements IdentityInterface
                         substr((string)$this->sw_friend_code, 8, 4),
                     ])
                     : null,
-                'twitter' => (string)$this->twitter != '' ? $this->twitter : null,
+                'twitter' => (string)$this->twitter !== '' ? $this->twitter : null,
                 'ikanakama' => null,
                 'ikanakama2' => (string)$this->ikanakama2
                     ? sprintf('https://ikanakama.ink/users/%d', $this->ikanakama2)
@@ -712,6 +764,24 @@ class User extends ActiveRecord implements IdentityInterface
     public function getUserJsonPath(): string
     {
         return Yii::getAlias('@app/runtime/user-json') . '/' . $this->id . '.json.gz';
+    }
+
+    /**
+     * Returns the blackout setting of the result images; an unknown value blacks out everyone else
+     */
+    public function getBlackoutMode(): BlackoutMode
+    {
+        // An unsaved user has no value until the default of the column applies
+        return BlackoutMode::tryFrom($this->blackout ?? '') ?? BlackoutMode::Always;
+    }
+
+    /**
+     * Returns the blackout setting of the details of Splatoon 2 battles; no value or an unknown one blacks
+     * out everyone else
+     */
+    public function getBlackoutListMode(): BlackoutMode
+    {
+        return BlackoutMode::tryFrom($this->blackout_list ?? '') ?? BlackoutMode::Always;
     }
 
     public function getIsUserJsonReady(): bool

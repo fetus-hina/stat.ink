@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use yii\base\View;
 
 /**
@@ -15,7 +17,7 @@ use yii\base\View;
 /**
  * @var View $this
  * @var string $className string the new migration class name without namespace
- * @var string $namespace string the new migration class namespace
+ * @var string|null $namespace string the new migration class namespace
  */
 
 ?>
@@ -32,11 +34,11 @@ use yii\base\View;
         "    'area' => null,",
         "    'splatnet' => null,",
         "    'release_at' => 'YYYY-MM-01T00:00:00+00:00',",
-        "]);",
+        ']);',
     ]),
     'downCode' => implode("\n", [
         "\$this->delete('map2', [",
         "    'key' => '',",
-        "]);",
+        ']);',
     ]),
 ]) ?>

@@ -19,7 +19,6 @@ use app\models\InternalActivityForm;
 use app\models\User;
 use yii\base\Action;
 use yii\db\Query;
-use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 
@@ -35,8 +34,7 @@ use const SORT_STRING;
 
 final class ActivityAction extends Action
 {
-    /** @var Response */
-    public $resp;
+    public Response $resp;
 
     #[Override]
     public function init(): void
@@ -121,7 +119,7 @@ final class ActivityAction extends Action
     private function reformatData(array $inData): array
     {
         return array_map(
-            fn (string $date, int $count): array => [
+            static fn (string $date, int $count): array => [
                 'date' => $date,
                 'count' => $count,
             ],
@@ -139,7 +137,7 @@ final class ActivityAction extends Action
         $result = [];
         foreach ($dataList as $data) {
             foreach ($data as $date => $count) {
-                $result[$date] = ($result[$date] ?? 0) + (int)$count;
+                $result[$date] = ($result[$date] ?? 0) + (TypeHelper::intOrNull($count) ?? 0);
             }
         }
         ksort($result, SORT_STRING);
@@ -306,11 +304,17 @@ final class ActivityAction extends Action
     }
 
     /**
-     * @param array<int, array<string, mixed>> $list
-     * @return array<string, mixed>
+     * @param array<mixed> $list The rows of the date and the count
+     * @return array<string, int> The counts by the date
      */
     private function listToMap(array $list): array
     {
-        return ArrayHelper::map($list, 'date', 'count');
+        $map = [];
+        foreach ($list as $row) {
+            $row = TypeHelper::array($row);
+            $map[TypeHelper::string($row['date'])] = TypeHelper::int($row['count']);
+        }
+
+        return $map;
     }
 }

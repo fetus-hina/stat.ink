@@ -36,8 +36,6 @@ $this->registerMetaTag(['name' => 'twitter:title', 'content' => $this->title]);
 $this->registerMetaTag(['name' => 'twitter:description', 'content' => $this->title]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 
-$am = Yii::$app->assetManager;
-
 TableResponsiveForceAsset::register($this);
 SortableTableAsset::register($this);
 
@@ -54,7 +52,7 @@ SortableTableAsset::register($this);
         <tr>
           <th data-sort="string"><code>key</code></th>
           <th data-sort="string"><?= Html::encode(Yii::t('app-api-info', 'Aliases')) ?></th>
-<?php foreach ($langs as $i => $lang) { ?>
+<?php foreach ($langs as $lang) { ?>
           <?= Html::tag('th', Html::encode($lang->name), [
             'class' => $lang->htmlClasses,
             'data' => [
@@ -75,19 +73,19 @@ SortableTableAsset::register($this);
               'data' => [
                 'sort-value' => $uniform->key,
               ],
-            ]
+            ],
           ) . "\n" ?>
           <?= Html::tag(
             'td',
             implode(', ', array_map(
-              fn (SalmonUniform3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
+              static fn (SalmonUniform3Alias $alias): string => Html::tag('code', Html::encode($alias->key)),
               ArrayHelper::sort(
                 $uniform->salmonUniform3Aliases,
-                fn (SalmonUniform3Alias $a, SalmonUniform3Alias $b): int => strcmp($a->key, $b->key),
+                static fn (SalmonUniform3Alias $a, SalmonUniform3Alias $b): int => strcmp($a->key, $b->key),
               ),
             )),
           ) . "\n" ?>
-<?php foreach ($langs as $j => $lang) { ?>
+<?php foreach ($langs as $lang) { ?>
           <?= Html::tag(
             'td',
             ApiInfoName::widget([
@@ -98,7 +96,7 @@ SortableTableAsset::register($this);
             [
               'class' => $lang->htmlClasses,
               'lang' => $lang->lang,
-            ]
+            ],
           ) . "\n" ?>
 <?php } ?>
 <?php } ?>

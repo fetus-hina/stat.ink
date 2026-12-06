@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -15,31 +18,30 @@ use const SORT_ASC;
 /**
  * This is the model class for table "timezone".
  *
- * @property integer $id
+ * @property int $id
  * @property string $identifier
  * @property string $name
- * @property integer|null $order
- * @property integer $region_id
- * @property integer $group_id
+ * @property int|null $order
+ * @property int $region_id
+ * @property int $group_id
  *
  * @property Region $region
  * @property TimezoneGroup $group
  * @property TimezoneCountry[] $timezoneCountries
  * @property Country[] $countries
  */
-class Timezone extends ActiveRecord
+final class Timezone extends ActiveRecord
 {
-    public static function find()
+    #[Override]
+    public static function find(): ActiveQuery
     {
         return parent::find()->orderBy([
             '{{timezone}}.[[order]]' => SORT_ASC,
         ]);
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'timezone';
     }
@@ -47,7 +49,8 @@ class Timezone extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['identifier', 'name', 'region_id'], 'required'],
@@ -56,7 +59,7 @@ class Timezone extends ActiveRecord
             [['identifier', 'name'], 'string', 'max' => 32],
             [['identifier'], 'unique'],
             [['name'], 'unique'],
-            [['"order"'], 'unique'],
+            [['order'], 'unique'],
             [['region_id'], 'exist', 'skipOnError' => true,
                 'targetClass' => Region::class,
                 'targetAttribute' => ['region_id' => 'id'],
@@ -71,7 +74,8 @@ class Timezone extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -83,34 +87,22 @@ class Timezone extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getRegion()
+    public function getRegion(): ActiveQuery
     {
         return $this->hasOne(Region::class, ['id' => 'region_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGroup()
+    public function getGroup(): ActiveQuery
     {
         return $this->hasOne(TimezoneGroup::class, ['id' => 'group_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getTimezoneCountries()
+    public function getTimezoneCountries(): ActiveQuery
     {
         return $this->hasMany(TimezoneCountry::class, ['timezone_id' => 'id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getCountries()
+    public function getCountries(): ActiveQuery
     {
         return $this->hasMany(Country::class, ['id' => 'country_id'])
             ->viaTable('timezone_country', ['timezone_id' => 'id'])

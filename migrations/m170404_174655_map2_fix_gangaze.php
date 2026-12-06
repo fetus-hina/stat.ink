@@ -5,10 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 
-class m170404_174655_map2_fix_gangaze extends Migration
+final class m170404_174655_map2_fix_gangaze extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->update(
@@ -23,6 +26,7 @@ class m170404_174655_map2_fix_gangaze extends Migration
         );
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->update(

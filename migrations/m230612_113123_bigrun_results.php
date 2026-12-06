@@ -15,6 +15,7 @@ final class m230612_113123_bigrun_results extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $id = filter_var(
@@ -42,6 +43,7 @@ final class m230612_113123_bigrun_results extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $id = filter_var(

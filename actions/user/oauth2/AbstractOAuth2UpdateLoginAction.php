@@ -25,6 +25,9 @@ use yii\web\BadRequestHttpException;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
+use function is_int;
+use function is_string;
+
 abstract class AbstractOAuth2UpdateLoginAction extends Action
 {
     abstract protected function isProviderEnabled(): bool;
@@ -56,7 +59,7 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
      * Build (but do not save) a new LoginWithXxx for $user using $userData (the raw
      * resource owner response) and the resolved $externalId.
      *
-     * @param array<string, mixed> $userData
+     * @param array<mixed> $userData
      */
     abstract protected function createNewLink(
         User $user,
@@ -89,23 +92,24 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
             return $response->redirect(Url::to(['user/profile'], true), 303);
         }
 
-        if ($request->get('code')) {
-            $expectedState = $session->get($sessionKey);
+        $code = TypeHelper::stringOrNull($request->get('code')) ?? '';
+        if ($code) {
+            $expectedState = TypeHelper::stringOrNull($session->get($sessionKey)) ?? '';
             $session->remove($sessionKey);
-            $actualState = (string)$request->get('state');
-            if (!$expectedState || $actualState !== (string)$expectedState) {
+            $actualState = TypeHelper::stringOrNull($request->get('state')) ?? '';
+            if (!$expectedState || $actualState !== $expectedState) {
                 throw new BadRequestHttpException('Invalid state parameter.');
             }
 
             $token = TypeHelper::instanceOf(
                 $provider->getAccessToken('authorization_code', [
-                    'code' => (string)$request->get('code'),
+                    'code' => $code,
                 ]),
                 AccessToken::class,
             );
             $resourceOwner = $provider->getResourceOwner($token);
             $externalId = $resourceOwner->getId();
-            if ($externalId === null || $externalId === '') {
+            if (!is_int($externalId) && (!is_string($externalId) || $externalId === '')) {
                 throw new RuntimeException($this->getFailedToFetchMessage());
             }
             $userData = $resourceOwner->toArray();

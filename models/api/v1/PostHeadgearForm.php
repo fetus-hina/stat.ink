@@ -5,11 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\api\v1;
 
 use Override;
 
-class PostHeadgearForm extends BaseGearForm
+final class PostHeadgearForm extends BaseGearForm
 {
     #[Override]
     public function getType(): string

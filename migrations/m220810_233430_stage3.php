@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\AutoKey;
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
@@ -16,11 +17,12 @@ final class m220810_233430_stage3 extends Migration
 {
     use AutoKey;
 
-    private const S3_LAUNCH = '2022-09-09T00:00:00+09:00';
+    private const string S3_LAUNCH = '2022-09-09T00:00:00+09:00';
 
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeUp()
     {
         $data = $this->getData();
@@ -28,7 +30,7 @@ final class m220810_233430_stage3 extends Migration
             '{{%map3}}',
             ['key', 'name', 'short_name', 'release_at'],
             array_map(
-                fn (string $key, array $names): array => [
+                static fn (string $key, array $names): array => [
                     $key,
                     $names[0],
                     $names[1],
@@ -52,7 +54,7 @@ final class m220810_233430_stage3 extends Migration
             );
             sort($tmp, SORT_REGULAR);
             $aliases = array_merge($aliases, array_map(
-                fn (string $alias): array => [$mapId, $alias],
+                static fn (string $alias): array => [$mapId, $alias],
                 array_values(array_unique($tmp)),
             ));
         }
@@ -64,6 +66,7 @@ final class m220810_233430_stage3 extends Migration
     /**
      * @inheritdoc
      */
+    #[Override]
     public function safeDown()
     {
         $ids = $this->getMapIds();
@@ -77,7 +80,7 @@ final class m220810_233430_stage3 extends Migration
     }
 
     /**
-     * @return array<string, array{string, string, string[]|null}>
+     * @return array<string, array{0: string, 1: string, 2?: string[]}>
      */
     private function getData(): array
     {
@@ -99,8 +102,8 @@ final class m220810_233430_stage3 extends Migration
     {
         return ArrayHelper::map(
             (new Query())->select(['key', 'id'])->from('{{%map3}}')->all(),
-            'key',
-            'id',
+            static fn (array $row): string => TypeHelper::string($row['key']),
+            static fn (array $row): int => TypeHelper::int($row['id']),
         );
     }
 }

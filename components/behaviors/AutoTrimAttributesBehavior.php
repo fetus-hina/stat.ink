@@ -15,7 +15,7 @@ use yii\base\Model;
 
 use function array_keys;
 
-class AutoTrimAttributesBehavior extends TrimAttributesBehavior
+final class AutoTrimAttributesBehavior extends TrimAttributesBehavior
 {
     /**
      * @inheritdoc
@@ -29,6 +29,7 @@ class AutoTrimAttributesBehavior extends TrimAttributesBehavior
         ];
     }
 
+    #[Override]
     public function trim(): void
     {
         $owner = TypeHelper::instanceOf($this->owner, Model::class);

@@ -5,11 +5,13 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
-use app\components\db\Migration;
-use yii\db\Query;
+declare(strict_types=1);
 
-class m180423_184707_rank_x extends Migration
+use app\components\db\Migration;
+
+final class m180423_184707_rank_x extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('rank_group2', [
@@ -17,11 +19,7 @@ class m180423_184707_rank_x extends Migration
             'key' => 'x',
             'name' => 'X zone',
         ]);
-        $groupId = (new Query())
-            ->select('id')
-            ->from('rank_group2')
-            ->where(['key' => 'x'])
-            ->scalar();
+        $groupId = $this->key2id('rank_group2', 'x');
         $this->insert('rank2', [
             'group_id' => $groupId,
             'rank' => 50,
@@ -31,6 +29,7 @@ class m180423_184707_rank_x extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $this->delete('rank2', ['key' => 'x']);

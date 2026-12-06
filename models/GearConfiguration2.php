@@ -5,8 +5,11 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
+use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\helpers\Json;
@@ -19,16 +22,16 @@ use function rtrim;
 /**
  * This is the model class for table "gear_configuration2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $finger_print
- * @property integer|null $gear_id
- * @property integer|null $primary_ability_id
+ * @property int|null $gear_id
+ * @property int|null $primary_ability_id
  *
  * @property Ability2|null $primaryAbility
  * @property Gear2|null $gear
  * @property GearConfigurationSecondary2[] $secondaries
  */
-class GearConfiguration2 extends ActiveRecord
+final class GearConfiguration2 extends ActiveRecord
 {
     /**
      * @param array<int|null> $secondaryAbitilyIdList
@@ -42,7 +45,7 @@ class GearConfiguration2 extends ActiveRecord
             'gear' => $gearId > 0 ? (int)$gearId : null,
             'primary' => $primaryAbilityId > 0 ? (int)$primaryAbilityId : null,
             'secondary' => array_map(
-                fn ($id): ?int => $id > 0 ? (int)$id : null,
+                static fn ($id): ?int => $id > 0 ? (int)$id : null,
                 $secondaryAbitilyIdList,
             ),
         ];
@@ -54,10 +57,8 @@ class GearConfiguration2 extends ActiveRecord
         );
     }
 
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'gear_configuration2';
     }
@@ -65,7 +66,8 @@ class GearConfiguration2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['finger_print'], 'required'],
@@ -87,7 +89,8 @@ class GearConfiguration2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -97,26 +100,17 @@ class GearConfiguration2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getPrimaryAbility()
+    public function getPrimaryAbility(): ActiveQuery
     {
         return $this->hasOne(Ability2::class, ['id' => 'primary_ability_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getGear()
+    public function getGear(): ActiveQuery
     {
         return $this->hasOne(Gear2::class, ['id' => 'gear_id']);
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSecondaries()
+    public function getSecondaries(): ActiveQuery
     {
         return $this->hasMany(GearConfigurationSecondary2::class, ['config_id' => 'id']);
     }
@@ -135,7 +129,7 @@ class GearConfiguration2 extends ActiveRecord
                 : null,
             'secondary_abilities' => $this->secondaries
                 ? array_map(
-                    fn (?GearConfigurationSecondary2 $o) => $o ? $o->toJsonArray() : null,
+                    static fn (?GearConfigurationSecondary2 $o): ?array => $o ? $o->toJsonArray() : null,
                     $this->secondaries,
                 )
                 : null,

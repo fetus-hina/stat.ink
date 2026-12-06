@@ -17,13 +17,13 @@ use yii\helpers\Url;
 use yii\web\UnauthorizedHttpException;
 use yii\web\ViewAction;
 
-use function sprintf;
 use function is_array;
+use function sprintf;
 
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
-class PostStatsAction extends ViewAction
+final class PostStatsAction extends ViewAction
 {
     #[Override]
     public function init(): void
@@ -46,7 +46,7 @@ class PostStatsAction extends ViewAction
 
         $form = Yii::createObject(PostSalmonStatsForm::class);
         $params = Yii::$app->request->post();
-        $form->attributes = is_array($params) ? $params : [];
+        $form->load(is_array($params) ? $params : [], '');
         if (!$form->validate()) {
             return $this->error($form->getErrors(), 400);
         }
@@ -105,7 +105,7 @@ class PostStatsAction extends ViewAction
     {
         Yii::warning(sprintf(
             'API/SalmonStat Error: RemoteAddr=[%s], Data=%s',
-            $_SERVER['REMOTE_ADDR'],
+            Yii::$app->request->getUserIP(),
             Json::encode(
                 ['error' => $errors],
                 JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE,

@@ -15,7 +15,7 @@ return [
   'format' => 'raw',
   'headerOptions' => ['class' => 'cell-result'],
   'label' => Yii::t('app-results', 'Result'),
-  'value' => fn (Battle3 $model): string => Result::widget([
+  'value' => static fn (Battle3 $model): string => Result::widget([
     'isKnockout' => $model->is_knockout,
     'result' => $model->result,
     'rule' => $model->rule,

@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\components\validators;
 
 use Override;
@@ -47,7 +49,7 @@ final class Base64Validator extends Validator
      * @return array{string, array<string, mixed>}|null
      */
     #[Override]
-    protected function validateValue($value)
+    protected function validateValue($value): ?array
     {
         if ($this->validateValueImpl($value)) {
             return null;
@@ -56,10 +58,7 @@ final class Base64Validator extends Validator
         return [TypeHelper::string($this->message), []];
     }
 
-    /**
-     * @param mixed $value
-     */
-    private function validateValueImpl($value): bool
+    private function validateValueImpl(mixed $value): bool
     {
         if ($value === null) {
             return true;
@@ -79,7 +78,7 @@ final class Base64Validator extends Validator
             return false;
         }
 
-        $decoded = @base64_decode($value, strict: true);
+        $decoded = base64_decode($value, strict: true);
         if ($decoded === false) {
             return false;
         }

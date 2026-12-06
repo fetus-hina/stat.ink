@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\commands\bugfix;
 
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\Action;
 use yii\db\Query;
 
@@ -24,7 +25,7 @@ use function time;
 use const DATE_ATOM;
 use const SORT_ASC;
 
-class Btl2SplatnetJsonAction extends Action
+final class Btl2SplatnetJsonAction extends Action
 {
     /**
      * battle2_splatnet.json カラムが不正に文字列になっているのを修正
@@ -38,10 +39,8 @@ class Btl2SplatnetJsonAction extends Action
      * 外側は ActiveRecord か Connection あたりが 2.0.14 から変換するもの。
      * この変な JSON をほどいてやることで、まともな JSONB カラムに変換する。
      * レコード数によるが死ぬほど時間がかかる。
-     *
-     * @return int
      */
-    public function run()
+    public function run(): int
     {
         $db = Yii::$app->db;
         $indexName = 'tmp_ix_battle2_splatnet_' . hash('crc32b', __METHOD__);
@@ -65,16 +64,19 @@ class Btl2SplatnetJsonAction extends Action
             }
             echo date(DATE_ATOM, time()) . " {$count} rows remains ... ";
 
-            $status = $db->transaction(function ($db): int {
-                $idList = new Query()
-                    ->select(['id'])
-                    ->from('battle2_splatnet')
-                    ->andWhere(['JSONB_TYPEOF([[json]])' => 'string'])
-                    ->orderBy(['id' => SORT_ASC])
-                    ->limit(2000)
-                    ->column();
+            $db->transaction(static function ($db): void {
+                $idList = array_map(
+                    TypeHelper::int(...),
+                    new Query()
+                        ->select(['id'])
+                        ->from('battle2_splatnet')
+                        ->andWhere(['JSONB_TYPEOF([[json]])' => 'string'])
+                        ->orderBy(['id' => SORT_ASC])
+                        ->limit(2000)
+                        ->column(),
+                );
                 if (!$idList) {
-                    return 0;
+                    return;
                 }
 
                 echo min($idList) . '-' . max($idList) . ' ';
@@ -82,19 +84,12 @@ class Btl2SplatnetJsonAction extends Action
                     'UPDATE {{battle2_splatnet}} ' .
                     'SET [[json]] = ([[json]]->>0)::JSONB ' .
                     "WHERE (JSONB_TYPEOF([[json]]) = 'string') " .
-                    'AND ([[id]] IN (' . implode(', ', array_map(
-                        fn ($id) => (string)$db->quoteValue($id),
-                        $idList,
-                    )) . '))',
+                    // quoteValue() keeps an integer as it is
+                    'AND ([[id]] IN (' . implode(', ', $idList) . '))',
                 )
                     ->execute();
                 echo "commit ...\n";
-                return 0;
             });
-
-            if ($status != 0) {
-                return $status;
-            }
         }
 
         echo "Dropping index ...\n";

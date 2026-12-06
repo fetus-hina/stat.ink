@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\widgets\Icon;
+use app\enums\BattleResultFilter3;
 use app\models\Rule3;
 use app\models\User;
 use app\models\Weapon3;
@@ -30,11 +31,11 @@ echo Html::tag(
       ['show-v3/user',
         'screen_name' => $user->screen_name,
         'f' => [
-          'result' => '~win_lose',
+          'result' => BattleResultFilter3::WinOrLose->value,
           'rule' => $rule->key,
           'weapon' => $weapon?->key,
         ],
-      ]
+      ],
     ),
     Html::encode(Yii::$app->formatter->asInteger($n)),
   ]),

@@ -10,8 +10,9 @@ declare(strict_types=1);
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m190209_173023_au_lord_howe extends Migration
+final class m190209_173023_au_lord_howe extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('timezone', [
@@ -27,6 +28,7 @@ class m190209_173023_au_lord_howe extends Migration
         ]);
     }
 
+    #[Override]
     public function safeDown()
     {
         $id = $this->queryId('timezone', ['identifier' => 'Australia/Lord_Howe']);
@@ -34,6 +36,9 @@ class m190209_173023_au_lord_howe extends Migration
         $this->delete('timezone', ['id' => $id]);
     }
 
+    /**
+     * @param array<string, string> $where
+     */
     private function queryId(string $table, array $where): int
     {
         $query = (new Query())

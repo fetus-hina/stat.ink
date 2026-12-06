@@ -24,7 +24,7 @@ use const SORT_ASC;
 
 final class UserTimeZone
 {
-    public const COOKIE_KEY = 'timezone';
+    public const string COOKIE_KEY = 'timezone';
 
     public static function guess(bool $getDefault = true): ?Timezone
     {

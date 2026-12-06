@@ -25,10 +25,10 @@ final class Medal3Action extends Action
     {
         $sysLang = Yii::$app->language;
         $data = Yii::$app->db->transaction(
-            fn (Connection $db): array => [
+            static fn (Connection $db): array => [
                 'medals' => ArrayHelper::sort(
                     MedalCanonical3::find()->all(),
-                    fn (MedalCanonical3 $a, MedalCanonical3 $b): int => $a->gold !== $b->gold
+                    static fn (MedalCanonical3 $a, MedalCanonical3 $b): int => $a->gold !== $b->gold
                         ? ($a->gold ? -1 : 1)
                         : (
                           strnatcasecmp(Yii::t('app-medal3', $a->name), Yii::t('app-medal3', $b->name))
@@ -37,7 +37,7 @@ final class Medal3Action extends Action
                 ),
                 'langs' => ArrayHelper::sort(
                     Language::find()->standard()->all(),
-                    fn (Language $a, Language $b): int => match (true) {
+                    static fn (Language $a, Language $b): int => match (true) {
                         $a->lang === $sysLang => - 1,
                         $b->lang === $sysLang => 1,
                         default => strnatcasecmp($a->name, $b->name),

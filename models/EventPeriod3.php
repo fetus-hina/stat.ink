@@ -17,8 +17,8 @@ use yii\db\ExpressionInterface;
 /**
  * This is the model class for table "event_period3".
  *
- * @property integer $id
- * @property integer $schedule_id
+ * @property int $id
+ * @property int $schedule_id
  * @property-read string $start_at
  * @property-write string|ExpressionInterface $start_at
  * @property-read string $end_at
@@ -28,15 +28,16 @@ use yii\db\ExpressionInterface;
  * @property Event3StatsPowerPeriodHistogram[] $event3StatsPowerPeriodHistograms
  * @property EventSchedule3 $schedule
  */
-class EventPeriod3 extends ActiveRecord
+final class EventPeriod3 extends ActiveRecord
 {
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'event_period3';
     }
 
     #[Override]
-    public function rules()
+    public function rules(): array
     {
         return [
             [['schedule_id', 'start_at', 'end_at'], 'required'],
@@ -49,7 +50,7 @@ class EventPeriod3 extends ActiveRecord
     }
 
     #[Override]
-    public function attributeLabels()
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',

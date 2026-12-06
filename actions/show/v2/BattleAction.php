@@ -19,7 +19,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_map;
 
-class BattleAction extends BaseAction
+final class BattleAction extends BaseAction
 {
     #[Override]
     public function run(): string|Response
@@ -36,7 +36,7 @@ class BattleAction extends BaseAction
                 'hisTeamPlayers.rank',
             ])
             ->with(ArrayHelper::toFlatten(array_map(
-                fn (string $base): array => [
+                static fn (string $base): array => [
                     "{$base}",
                     "{$base}.primaryAbility",
                     "{$base}.gear",

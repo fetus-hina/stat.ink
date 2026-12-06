@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Override;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -16,20 +17,18 @@ use yii\db\ActiveRecord;
 /**
  * This is the model class for table "salmon_special2".
  *
- * @property integer $id
+ * @property int $id
  * @property string $key
  * @property string $name
- * @property integer|null $splatnet
- * @property integer $special_id
+ * @property int|null $splatnet
+ * @property int $special_id
  *
  * @property Special2 $special
  */
-class SalmonSpecial2 extends ActiveRecord
+final class SalmonSpecial2 extends ActiveRecord
 {
-    /**
-     * @inheritdoc
-     */
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'salmon_special2';
     }
@@ -37,7 +36,8 @@ class SalmonSpecial2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['key', 'name', 'special_id'], 'required'],
@@ -56,7 +56,8 @@ class SalmonSpecial2 extends ActiveRecord
     /**
      * @inheritdoc
      */
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'id' => 'ID',
@@ -67,10 +68,7 @@ class SalmonSpecial2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @return ActiveQuery
-     */
-    public function getSpecial()
+    public function getSpecial(): ActiveQuery
     {
         return $this->hasOne(Special2::class, ['id' => 'special_id']);
     }

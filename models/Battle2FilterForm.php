@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models;
 
 use DateTimeImmutable;
@@ -14,6 +16,7 @@ use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
@@ -26,6 +29,7 @@ use function date;
 use function explode;
 use function implode;
 use function in_array;
+use function is_array;
 use function is_scalar;
 use function mktime;
 use function preg_match;
@@ -34,73 +38,72 @@ use function strlen;
 use function strpos;
 use function strtotime;
 use function substr;
-use function time;
 use function trim;
 use function vsprintf;
 
-class Battle2FilterForm extends Model
+final class Battle2FilterForm extends Model
 {
     /**
      * @var string|null
      */
-    public $screen_name;
+    public mixed $screen_name = null;
 
     /**
      * @var string|null
      */
-    public $rule;
+    public mixed $rule = null;
     /**
      * @var string|null
      */
-    public $map;
+    public mixed $map = null;
     /**
      * @var string|null
      */
-    public $weapon;
+    public mixed $weapon = null;
     /**
      * @var string|null
      */
-    public $rank;
+    public mixed $rank = null;
     /**
      * @var string|bool|null
      */
-    public $result;
+    public mixed $result = null;
     /**
      * @var string|bool|null
      */
-    public $has_disconnect;
+    public mixed $has_disconnect = null;
     /**
      * @var string|null
      */
-    public $term;
+    public mixed $term = null;
     /**
      * @var string|null
      */
-    public $term_from;
+    public mixed $term_from = null;
     /**
      * @var string|null
      */
-    public $term_to;
+    public mixed $term_to = null;
     /**
      * @var string|null
      */
-    public $timezone;
+    public mixed $timezone = null;
     /**
      * @var string|null old, for compatibility. Use filterIdRange.
      */
-    public $id_from;
+    public mixed $id_from = null;
     /**
      * @var string|null old, for compatibility. Use filterIdRange.
      */
-    public $id_to;
+    public mixed $id_to = null;
     /**
      * @var string|null
      */
-    public $filter;
+    public mixed $filter = null;
     /**
      * @var string|null "good" or "bad", refs $filterWithPrincipalId
      */
-    public $with_team;
+    public mixed $with_team = null;
 
     private ?string $filterTeam = null;
     /**
@@ -113,12 +116,14 @@ class Battle2FilterForm extends Model
     private ?array $filterPeriod = null;
     private ?string $filterWithPrincipalId = null;
 
-    public function formName()
+    #[Override]
+    public function formName(): string
     {
         return 'filter';
     }
 
-    public function rules()
+    #[Override]
+    public function rules(): array
     {
         return [
             [['screen_name'], 'exist',
@@ -202,7 +207,7 @@ class Battle2FilterForm extends Model
                 'when' => fn (): bool => substr($this->rank ?? '', 0, 1) !== '~',
             ],
             [['rank'], 'validateRankGroup',
-                'when' => fn () => substr($this->rank ?? '', 0, 1) === '~',
+                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) === '~',
             ],
             [['result'], 'boolean',
                 'trueValue' => 'win',
@@ -234,16 +239,12 @@ class Battle2FilterForm extends Model
                         'term',
                     ],
                     array_map(
-                        fn (array $a): string => '~v' . $a['tag'],
-                        SplatoonVersionGroup2::find()
-                            ->asArray()
-                            ->all(),
+                        static fn (SplatoonVersionGroup2 $a): string => '~v' . $a->tag,
+                        SplatoonVersionGroup2::find()->all(),
                     ),
                     array_map(
-                        fn (array $a): string => 'v' . $a['tag'],
-                        SplatoonVersion2::find()
-                            ->asArray()
-                            ->all(),
+                        static fn (SplatoonVersion2 $a): string => 'v' . $a->tag,
+                        SplatoonVersion2::find()->all(),
                     ),
                 ),
             ],
@@ -257,7 +258,8 @@ class Battle2FilterForm extends Model
         ];
     }
 
-    public function attributeLabels()
+    #[Override]
+    public function attributeLabels(): array
     {
         return [
             'screen_name' => Yii::t('app', 'Screen Name'),
@@ -281,7 +283,7 @@ class Battle2FilterForm extends Model
      * @param array<mixed> $data
      */
     #[Override]
-    public function load($data, $formName = null)
+    public function load($data, $formName = null): bool
     {
         foreach (['id_from', 'id_to'] as $key) {
             if (isset($data[$key])) {
@@ -295,11 +297,34 @@ class Battle2FilterForm extends Model
     }
 
     /**
+     * Drops the values from the request that are not scalars, such as filter[rule][]=x: the filter
+     * reads every attribute as a string, so an array would fail it, even after a failed validation
+     *
+     * @param mixed $values
+     */
+    #[Override]
+    public function setAttributes($values, $safeOnly = true): void
+    {
+        // load() passes filter=x as it is; the parent ignores a value that is not an array
+        if (!is_array($values)) {
+            return;
+        }
+
+        parent::setAttributes(
+            array_filter(
+                $values,
+                static fn (mixed $value): bool => $value === null || is_scalar($value),
+            ),
+            $safeOnly,
+        );
+    }
+
+    /**
      * @param array{modelClass: class-string<ActiveRecord>} $params
      */
     public function validateWeapon(string $attr, mixed $params): void
     {
-        $value = substr($this->$attr, 1);
+        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
         $isExist = !!$params['modelClass']::findOne(['key' => $value]);
         if (!$isExist) {
             $this->addError(
@@ -313,7 +338,7 @@ class Battle2FilterForm extends Model
 
     public function validateRepresentativeWeapon(string $attr, mixed $params): void
     {
-        $value = substr($this->$attr, 1);
+        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
         $count = Weapon2::find()
             ->andWhere('{{weapon2}}.[[id]] = {{weapon2}}.[[main_group_id]]')
             ->andWhere(['key' => $value])
@@ -330,7 +355,7 @@ class Battle2FilterForm extends Model
 
     public function validateRankGroup(string $attr, mixed $params): void
     {
-        $value = substr($this->$attr, 1);
+        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
         $count = RankGroup2::find()
             ->andWhere(['key' => $value])
             ->count();
@@ -347,7 +372,7 @@ class Battle2FilterForm extends Model
     public function validateTimezone(string $attr, mixed $params): void
     {
         $value = $this->$attr;
-        if (is_scalar($value) && $value != '') {
+        if (is_scalar($value) && !TypeHelper::isBlank($value)) {
             $exist = Timezone::find()->where(['identifier' => $value])->orderBy(null)->exists();
             if ($exist) {
                 return;
@@ -358,7 +383,7 @@ class Battle2FilterForm extends Model
 
     public function validateFilter(string $attr, mixed $params): void
     {
-        $value = trim((string)($this->$attr));
+        $value = trim(TypeHelper::stringOrEmpty($this->$attr));
         if ($value === '' || $this->hasErrors($attr)) {
             return;
         }
@@ -382,7 +407,7 @@ class Battle2FilterForm extends Model
                             throw new Exception();
                         }
                         $this->filterTeam = $v;
-                        return;
+                        break;
 
                     case 'id':
                         if (!preg_match('/^(\d+)-(\d+)$/', substr($v, $pos + 1), $match)) {
@@ -392,7 +417,7 @@ class Battle2FilterForm extends Model
                             (int)$match[1],
                             (int)$match[2],
                         ];
-                        return;
+                        break;
 
                     case 'period':
                         $v = substr($v, $pos + 1);
@@ -406,7 +431,7 @@ class Battle2FilterForm extends Model
                         } else {
                             throw new Exception();
                         }
-                        return;
+                        break;
 
                     case 'with':
                         $v = substr($v, $pos + 1);
@@ -415,7 +440,7 @@ class Battle2FilterForm extends Model
                         } else {
                             throw new Exception();
                         }
-                        return;
+                        break;
 
                     default:
                         throw new Exception();
@@ -443,25 +468,25 @@ class Battle2FilterForm extends Model
         }
 
         $ret = [];
-        $push = function ($key, $value) use ($formName, &$ret): void {
-            if ($formName != '') {
+        $push = static function (string $key, mixed $value) use ($formName, &$ret): void {
+            if ($formName !== '') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
             $ret[$key] = $value;
         };
 
-        $pushFilter = function ($key, $value) use ($formName, &$ret): void {
+        $pushFilter = static function (string $key, int|string $value) use ($formName, &$ret): void {
             $formKey = 'filter';
-            if ($formName != '') {
+            if ($formName !== '') {
                 $formKey = sprintf('%s[filter]', $formName);
             }
 
             $values = array_filter(
-                explode(' ', (string)($ret[$formKey] ?? '')),
+                explode(' ', TypeHelper::stringOrEmpty($ret[$formKey] ?? null)),
             );
             $values = array_filter(
                 $values,
-                fn (string $_): bool => substr($_, 0, strlen($key) + 1) !== $key . ':',
+                static fn (string $_): bool => substr($_, 0, strlen($key) + 1) !== $key . ':',
             );
             $values[] = $key . ':' . $value;
             $ret[$formKey] = implode(' ', $values);
@@ -492,7 +517,7 @@ class Battle2FilterForm extends Model
             $push('with_team', $this->with_team);
         }
 
-        $now = $_SERVER['REQUEST_TIME'] ?? time();
+        $now = DateTimeHelper::requestTime();
         $tz = Yii::$app->timeZone;
         switch ($this->term) {
             case 'this-period':
@@ -581,7 +606,7 @@ class Battle2FilterForm extends Model
                 }
                 $to = strtotime($this->term_to ?? '');
                 if ($to === false) {
-                    $to = $_SERVER['REQUEST_TIME'] ?? time();
+                    $to = DateTimeHelper::requestTime();
                 }
                 $push('term', 'term');
                 $push('term_from', date('Y-m-d H:i:s', $from));
@@ -597,7 +622,7 @@ class Battle2FilterForm extends Model
                     }
                     $pushFilter(
                         'id',
-                        sprintf('%d-%d', (int)$range['min_id'], (int)$range['max_id']),
+                        sprintf('%d-%d', $range['min_id'], $range['max_id']),
                     );
                 } elseif (preg_match('/^last-(\d+)-periods/', $this->term ?? '', $match)) {
                     $currentPeriod = BattleHelper::calcPeriod2($now);
@@ -624,8 +649,8 @@ class Battle2FilterForm extends Model
         }
 
         $ret = [];
-        $push = function ($key, $value) use ($formName, &$ret) {
-            if ($formName != '' && $key !== 'screen_name') {
+        $push = static function (string $key, mixed $value) use ($formName, &$ret): void {
+            if ($formName !== '' && $key !== 'screen_name') {
                 $key = sprintf('%s[%s]', $formName, $key);
             }
             $ret[$key] = $value;
@@ -636,11 +661,11 @@ class Battle2FilterForm extends Model
             if (in_array($key, $termSubParams, true)) {
                 continue;
             }
-            if ((string)$value !== '') {
+            if ((TypeHelper::stringOrNull($value) ?? '') !== '') {
                 $push($key, $value);
                 if ($key === 'term') {
                     foreach ($termSubParams as $key2) {
-                        $value2 = (string)$this->attributes[$key2];
+                        $value2 = TypeHelper::stringOrNull($this->attributes[$key2]) ?? '';
                         if ($value2 !== '') {
                             $push($key2, $value2);
                         }

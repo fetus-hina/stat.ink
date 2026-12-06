@@ -12,6 +12,7 @@ namespace app\components\web;
 use IntlDateFormatter;
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\UserLanguage;
 use app\components\helpers\UserTimeZone;
 use app\models\User;
@@ -37,7 +38,7 @@ use const PHP_INT_MAX;
  * @extends Base<User>
  * @property-read string|null $localeCalendar
  */
-class Application extends Base
+final class Application extends Base
 {
     private ?string $locale = null;
 
@@ -167,9 +168,8 @@ class Application extends Base
             return;
         }
 
-        $debugIPs = require $confPath;
-        foreach ($debugIPs as $debugIP) {
-            if (IpHelper::inRange($ipAddr, $debugIP)) {
+        foreach (TypeHelper::array(require $confPath) as $debugIP) {
+            if (IpHelper::inRange($ipAddr, TypeHelper::string($debugIP))) {
                 // OK
                 return;
             }

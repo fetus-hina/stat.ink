@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\models\query;
 
 use DateInterval;
@@ -16,6 +18,9 @@ use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\BattleSummarizer;
+use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
+use app\components\helpers\battleSummarizer\BattleSummary;
 use app\models\Battle2;
 use app\models\Battle2FilterForm;
 use app\models\Map2;
@@ -26,7 +31,6 @@ use app\models\Timezone;
 use app\models\User;
 use app\models\Weapon2;
 use app\models\WeaponType2;
-use stdClass;
 use yii\db\ActiveQuery;
 use yii\helpers\ArrayHelper;
 
@@ -39,17 +43,16 @@ use function is_bool;
 use function preg_match;
 use function sprintf;
 use function substr;
-use function time;
 
 /**
  * @extends ActiveQuery<Battle2>
- * @property-read stdClass $summary
+ * @property-read BattleSummary $summary
  */
 final class Battle2Query extends ActiveQuery
 {
     public function withFreshness(): self
     {
-        [, $alias] = $this->getTableNameAndAlias();
+        $alias = TypeHelper::string($this->getTableNameAndAlias()[1]);
         if (!$this->select) {
             $this->select = ["{$alias}.*"];
         }
@@ -65,12 +68,11 @@ final class Battle2Query extends ActiveQuery
     public function applyFilter(Battle2FilterForm $form): self
     {
         $and = ['and'];
-        if ($form->screen_name != '') {
+        if (!TypeHelper::isBlank($form->screen_name)) {
             $this->innerJoinWith('user');
             $and[] = ['{{user}}.[[screen_name]]' => $form->screen_name];
         }
-        if ($form->rule != '') {
-            // {{{
+        if (!TypeHelper::isBlank($form->rule)) {
             $parts = explode('-', $form->rule);
             if (count($parts) === 3) {
                 $this->innerJoinWith(['lobby', 'mode', 'rule']);
@@ -100,9 +102,8 @@ final class Battle2Query extends ActiveQuery
                         break;
                 }
             }
-            // }}}
         }
-        if ($form->map != '') {
+        if (!TypeHelper::isBlank($form->map)) {
             if ($form->map !== 'mystery') {
                 $this->innerJoinWith(['map']);
                 $and[] = ['{{map2}}.[[key]]' => (string)$form->map];
@@ -118,8 +119,7 @@ final class Battle2Query extends ActiveQuery
                 ];
             }
         }
-        if ($form->weapon != '') {
-            // {{{
+        if (!TypeHelper::isBlank($form->weapon)) {
             switch (substr($form->weapon, 0, 1)) {
                 default:
                     $weapon = Weapon2::findOne(['key' => $form->weapon]);
@@ -150,9 +150,8 @@ final class Battle2Query extends ActiveQuery
                     $and[] = ['weapon2.special_id' => $sp?->id];
                     break;
             }
-            // }}}
         }
-        if ($form->rank != '') {
+        if (!TypeHelper::isBlank($form->rank)) {
             $this->innerJoinWith(['rank', 'rank.group']);
             if (substr($form->rank, 0, 1) === '~') { // group
                 $and[] = ['rank_group2.key' => substr($form->rank, 1)];
@@ -160,19 +159,19 @@ final class Battle2Query extends ActiveQuery
                 $and[] = ['rank2.key' => $form->rank];
             }
         }
-        if ($form->result != '' || is_bool($form->result)) {
+        if (!TypeHelper::isBlank($form->result) || is_bool($form->result)) {
             $and[] = [
                 'battle2.is_win' => ($form->result === 'win' || $form->result === true),
             ];
         }
-        if ($form->has_disconnect != '' || is_bool($form->has_disconnect)) {
+        if (!TypeHelper::isBlank($form->has_disconnect) || is_bool($form->has_disconnect)) {
             $value = $form->has_disconnect === 'yes' || $form->has_disconnect === true;
             $and[] = ['battle2.has_disconnect' => $value];
         }
-        if ($form->id_from != '' && $form->id_from > 0) {
+        if (!TypeHelper::isBlank($form->id_from) && $form->id_from > 0) {
             $and[] = ['>=', 'battle2.id', (int)$form->id_from];
         }
-        if ($form->id_to != '' && $form->id_to > 0) {
+        if (!TypeHelper::isBlank($form->id_to) && $form->id_to > 0) {
             $and[] = ['<=', 'battle2.id', (int)$form->id_to];
         }
         if ($form->getFilterTeam()) {
@@ -205,7 +204,7 @@ final class Battle2Query extends ActiveQuery
         if (count($and) > 1) {
             $this->andWhere($and);
         }
-        if ($form->term != '') {
+        if (!TypeHelper::isBlank($form->term)) {
             $this->filterTerm($form->term, [
                 'from' => $form->term_from,
                 'to' => $form->term_to,
@@ -218,21 +217,21 @@ final class Battle2Query extends ActiveQuery
     }
 
     /**
-     * @param array<string, mixed> $options
+     * @param array{from?: mixed, to?: mixed, filter?: Battle2FilterForm, timeZone?: mixed} $options
      */
     public function filterTerm(string $term, array $options): self
     {
         // DateTimeZone
-        $tz = (function (?string $tzIdent) {
-            if ($tzIdent && ($model = Timezone::findOne(['identifier' => (string)$tzIdent]))) {
+        $tz = (static function (?string $tzIdent): DateTimeZone {
+            if ($tzIdent && ($model = Timezone::findOne(['identifier' => $tzIdent]))) {
                 return new DateTimeZone($model->identifier);
             }
             return new DateTimeZone(Yii::$app->timeZone);
-        })($options['timeZone'] ?? null);
+        })(TypeHelper::stringOrNull($options['timeZone'] ?? null));
 
         // DateTimeImmutable
         $now = new DateTimeImmutable()
-            ->setTimestamp($_SERVER['REQUEST_TIME'] ?? time())
+            ->setTimestamp(DateTimeHelper::requestTime())
             ->setTimezone($tz);
         $currentPeriod = BattleHelper::calcPeriod2($now->getTimestamp());
         $date = sprintf('(CASE %s END)::timestamp with time zone', implode(' ', [
@@ -321,7 +320,7 @@ final class Battle2Query extends ActiveQuery
 
             case 'this-fest':
                 try {
-                    if (!$form = $options['filter']) {
+                    if (!$form = $options['filter'] ?? null) {
                         throw new Exception();
                     }
 
@@ -341,11 +340,13 @@ final class Battle2Query extends ActiveQuery
 
             case 'term':
                 try {
-                    $from = ($options['from'] ?? '') != ''
-                        ? new DateTimeImmutable($options['from'])->setTimezone($tz)
+                    $fromStr = TypeHelper::stringOrNull($options['from'] ?? null) ?? '';
+                    $toStr = TypeHelper::stringOrNull($options['to'] ?? null) ?? '';
+                    $from = $fromStr !== ''
+                        ? new DateTimeImmutable($fromStr)->setTimezone($tz)
                         : null;
-                    $to = ($options['to'] ?? '') != ''
-                        ? new DateTimeImmutable($options['to'])->setTimezone($tz)
+                    $to = $toStr !== ''
+                        ? new DateTimeImmutable($toStr)->setTimezone($tz)
                         : null;
                     if ($from) {
                         $this->andWhere(
@@ -374,8 +375,8 @@ final class Battle2Query extends ActiveQuery
                         $this->andWhere([
                             'between',
                             'battle2.id',
-                            (int)$range['min_id'],
-                            (int)$range['max_id'],
+                            $range['min_id'],
+                            $range['max_id'],
                         ]);
                     }
                 } elseif (preg_match('/^last-(\d+)-periods$/', $term, $match)) {
@@ -387,8 +388,8 @@ final class Battle2Query extends ActiveQuery
                         $currentPeriod,
                     ]);
                 } elseif (preg_match('/^~?v\d+/', $term)) {
-                    $versions = (function () use ($term) {
-                        $query = SplatoonVersion2::find()->asArray();
+                    $versions = (static function () use ($term): array {
+                        $query = SplatoonVersion2::find();
                         if (substr($term, 0, 1) === '~') {
                             $query->innerJoinWith('group', false)
                                 ->andWhere([
@@ -398,7 +399,7 @@ final class Battle2Query extends ActiveQuery
                             $query->andWhere(['tag' => substr($term, 1)]);
                         }
                         return array_map(
-                            fn (array $version): int => $version['id'],
+                            static fn (SplatoonVersion2 $version): int => $version->id,
                             $query->all(),
                         );
                     })();
@@ -413,7 +414,7 @@ final class Battle2Query extends ActiveQuery
         return $this;
     }
 
-    public function getSummary(): stdClass
+    public function getSummary(): BattleSummary
     {
         return BattleSummarizer::getSummary2($this);
     }

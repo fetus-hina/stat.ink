@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\user;
 
+use Generator;
 use Override;
 use Yii;
 use app\models\Salmon2;
@@ -20,7 +21,7 @@ use function is_scalar;
 
 use const SORT_ASC;
 
-class DownloadSalmon2Action extends ViewAction
+final class DownloadSalmon2Action extends ViewAction
 {
     /**
      * @return array<string, mixed>
@@ -29,19 +30,16 @@ class DownloadSalmon2Action extends ViewAction
     public function run(): array
     {
         $type = Yii::$app->request->get('type');
-        if (is_scalar($type)) {
-            switch ((string)$type) {
-                case 'csv':
-                    return $this->runCsv();
-            }
-        }
-        throw new BadRequestHttpException(
-            Yii::t(
-                'yii',
-                'Invalid data received for parameter "{param}".',
-                ['param' => 'type'],
+        return match (is_scalar($type) ? (string)$type : null) {
+            'csv' => $this->runCsv(),
+            default => throw new BadRequestHttpException(
+                Yii::t(
+                    'yii',
+                    'Invalid data received for parameter "{param}".',
+                    ['param' => 'type'],
+                ),
             ),
-        );
+        };
     }
 
     /**
@@ -54,7 +52,7 @@ class DownloadSalmon2Action extends ViewAction
         }
 
         $resp = Yii::$app->response;
-        $resp->setDownloadHeaders('salmon.csv', 'text/cvs; charset=UTF-8', false, null);
+        $resp->setDownloadHeaders('salmon.csv', 'text/csv; charset=UTF-8', false, null);
         $resp->format = 'csv';
         $query = $user->getSalmonResults()
             ->with([
@@ -74,7 +72,7 @@ class DownloadSalmon2Action extends ViewAction
                 'waves.water',
             ])
             ->orderBy(['id' => SORT_ASC]);
-        $generator = function () use ($query) {
+        $generator = static function () use ($query): Generator {
             $schema = Salmon2::csvArraySchema();
             $schema[0] = '# ' . $schema[0];
             yield $schema;

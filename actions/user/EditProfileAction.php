@@ -5,6 +5,8 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 namespace app\actions\user;
 
 use Exception;
@@ -12,6 +14,7 @@ use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\models\Environment;
 use app\models\Language;
 use app\models\ProfileForm;
@@ -20,7 +23,6 @@ use yii\helpers\ArrayHelper;
 use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
 
-use function array_map;
 use function base64_encode;
 use function hash;
 use function is_array;
@@ -30,7 +32,7 @@ use function rtrim;
 use function sprintf;
 use function trim;
 
-class EditProfileAction extends BaseAction
+final class EditProfileAction extends BaseAction
 {
     #[Override]
     public function run(): ?string
@@ -59,6 +61,10 @@ class EditProfileAction extends BaseAction
             }
         } else {
             $form->attributes = $ident->attributes;
+            // The settings that apply, as the profile shows them; a user may have no setting of the details,
+            // which the form would show as its first option and save
+            $form->blackout = $ident->blackoutMode->value;
+            $form->blackout_list = $ident->blackoutListMode->value;
             if ($ident->env) {
                 $form->env = $ident->env->text;
             }
@@ -68,37 +74,21 @@ class EditProfileAction extends BaseAction
             'user' => $ident,
             'form' => $form,
             'languages' => ArrayHelper::map(
-                array_map(
-                    function ($row) {
-                        $row['_name'] = sprintf(
-                            '%s / %s',
-                            $row['name'],
-                            $row['name_en'],
-                        );
-                        return $row;
-                    },
-                    Language::find()->orderBy('name')->asArray()->all(),
-                ),
+                Language::find()->orderBy('name')->all(),
                 'id',
-                '_name',
+                static fn (Language $row): string => sprintf('%s / %s', $row->name, $row->name_en),
             ),
             'regions' => ArrayHelper::map(
-                array_map(
-                    fn (array $row): array => [
-                        'id' => $row['id'],
-                        'name' => Yii::t('app-region', $row['name']),
-                    ],
-                    Region::find()->orderBy('id')->asArray()->all(),
-                ),
+                Region::find()->orderBy('id')->all(),
                 'id',
-                'name',
+                static fn (Region $row): string => Yii::t('app-region', $row->name),
             ),
         ]);
     }
 
     protected function findOrCreateEnvironmentId(mixed $text): ?int
     {
-        $text = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", (string)$text)
+        $text = preg_replace('/\x0d\x0a|\x0d|\x0a/', "\n", TypeHelper::stringOrNull($text) ?? '')
             ?? throw new RuntimeException(preg_last_error_msg());
         $text = trim($text);
         if ($text === '') {

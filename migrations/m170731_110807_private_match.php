@@ -5,11 +5,14 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+declare(strict_types=1);
+
 use app\components\db\Migration;
 use yii\db\Query;
 
-class m170731_110807_private_match extends Migration
+final class m170731_110807_private_match extends Migration
 {
+    #[Override]
     public function safeUp()
     {
         $this->insert('lobby2', [
@@ -20,14 +23,9 @@ class m170731_110807_private_match extends Migration
             'key' => 'private',
             'name' => 'Private Battle',
         ]);
-        $modeId = (new Query())
-            ->select('id')
-            ->from('mode2')
-            ->where(['key' => 'private'])
-            ->limit(1)
-            ->scalar();
+        $modeId = $this->key2id('mode2', 'private');
         $this->batchInsert('mode_rule2', ['mode_id', 'rule_id'], array_map(
-            fn ($rule) => [$modeId, $rule['id']],
+            static fn ($rule) => [$modeId, $rule['id']],
             (new Query())
                 ->select('*')
                 ->from('rule2')
@@ -36,14 +34,10 @@ class m170731_110807_private_match extends Migration
         ));
     }
 
+    #[Override]
     public function safeDown()
     {
-        $modeId = (new Query())
-            ->select('id')
-            ->from('mode2')
-            ->where(['key' => 'private'])
-            ->limit(1)
-            ->scalar();
+        $modeId = $this->key2id('mode2', 'private');
         $this->delete('mode_rule2', ['mode_id' => $modeId]);
         $this->delete('mode2', ['id' => $modeId]);
         $this->delete('lobby2', ['key' => 'private']);
