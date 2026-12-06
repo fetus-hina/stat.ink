@@ -48,6 +48,7 @@ $launch = new DateTimeImmutable('2022-09-09T00:00:00+00:00');
           'lang' => $lang->lang,
         ]) . "\n" ?>
 <?php if ($i === 0) { ?>
+        <th data-sort="string"><?= Html::encode(Yii::t('app', 'Stage (Short)')) ?></th>
         <th data-sort="string"><code>key</code></th>
         <th data-sort="string"><?= Html::encode(Yii::t('app-api-info', 'Aliases')) ?></th>
         <th data-sort="int"><?= Html::encode(Yii::t('app', 'Area')) ?></th>
@@ -74,6 +75,14 @@ $launch = new DateTimeImmutable('2022-09-09T00:00:00+00:00');
           ],
         ) . "\n" ?>
 <?php if ($i === 0) { ?>
+        <?= Html::tag(
+          'td',
+          Html::encode(Yii::t('app-map3', $stage->short_name, [], $lang->lang)),
+          [
+            'class' => $lang->htmlClasses,
+            'lang' => $lang->lang,
+          ],
+        ) . "\n" ?>
         <td><code><?= Html::encode($stage->key) ?></code></td>
         <td>
           <?= implode(', ', array_map(
