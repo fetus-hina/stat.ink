@@ -140,9 +140,14 @@ final class Battle3EntireStatsHelper
     }
 
     /**
-     * @param array{int, int, int} $teamPlayerCounts
+     * Whether the players make a complete battle of the lobby and the rule: the number of the players of each team
+     * and in all, with the uploader only once and in our team
+     *
+     * @param array{int, int, int} $teamPlayerCounts players of our team, the other team and the third team
+     * @param int $ourTeamMeCount players of our team marked as the uploader
+     * @param int $otherTeamsMeCount players of the other teams marked as the uploader
      */
-    private static function isValidPlayers(
+    public static function isValidPlayers(
         string $lobbyKey,
         string $ruleKey,
         ?string $eventInternalId,

@@ -14,6 +14,7 @@ use Throwable;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\db\Connection;
+use app\components\helpers\Battle3EntireStatsHelper;
 use app\components\helpers\Battle3Helper;
 use app\components\helpers\CriticalSection;
 use app\components\helpers\IPHelper;
@@ -68,11 +69,9 @@ use yii\web\UploadedFile;
 use function array_keys;
 use function asort;
 use function base64_encode;
-use function count;
 use function file_get_contents;
 use function floor;
 use function hash_hmac;
-use function in_array;
 use function is_array;
 use function is_file;
 use function is_int;
@@ -958,92 +957,46 @@ final class PostBattleForm extends Model
             return false;
         }
 
-        if ($lobby->key === 'event') {
-            if (!$event = $model->event) {
-                return false;
-            }
-
-            // デュオ決定戦は全体が4人、各チーム2人
-            if ($event->internal_id === 'TGVhZ3VlTWF0Y2hFdmVudC1QYWlyQ3Vw') {
-                return $this->isValidPlayersCount(4, [2]);
-            }
+        if ($lobby->key === 'event' && !$model->event) {
+            return false;
         }
 
-        return $this->isValidPlayersCount(
-            8,
-            $lobby->key === 'splatfest_open' && $rule->key === 'tricolor'
-                ? [2, 4]
-                : [4],
+        [$teamPlayerCounts, $ourTeamMeCount, $otherTeamsMeCount] = $this->countPlayers();
+        return Battle3EntireStatsHelper::isValidPlayers(
+            $lobby->key,
+            $rule->key,
+            $model->event?->internal_id,
+            $teamPlayerCounts,
+            $ourTeamMeCount,
+            $otherTeamsMeCount,
         );
     }
 
     /**
-     * @param int[] $expectPerTeamCount
+     * @return array{array{int, int, int}, int, int} players of our team, the other team and the third team,
+     *   players of our team marked as the uploader, and those of the other teams
      */
-    private function isValidPlayersCount(
-        int $expectTotalCount = 8,
-        array $expectPerTeamCount = [4],
-    ): bool {
-        $playerCount = 0;
+    private function countPlayers(): array
+    {
+        $teamPlayerCounts = [0, 0, 0];
+        $meCounts = [0, 0, 0];
+        foreach ([$this->our_team_players, $this->their_team_players, $this->third_team_players] as $i => $players) {
+            if (!is_array($players)) {
+                continue;
+            }
 
-        if (is_array($this->our_team_players) && $this->our_team_players) {
-            $isMeCount = 0;
-            foreach ($this->our_team_players as $player) {
+            foreach ($players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
                 $model->attributes = self::attributesVal($player);
 
-                ++$playerCount;
+                ++$teamPlayerCounts[$i];
                 if (self::boolVal($model->me)) {
-                    ++$isMeCount;
+                    ++$meCounts[$i];
                 }
-            }
-
-            if ($isMeCount !== 1) {
-                return false;
-            }
-
-            if (!in_array(count($this->our_team_players), $expectPerTeamCount, true)) {
-                return false;
-            }
-        } else {
-            return false;
-        }
-
-        if (is_array($this->their_team_players) && $this->their_team_players) {
-            foreach ($this->their_team_players as $player) {
-                $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = self::attributesVal($player);
-
-                ++$playerCount;
-                if (self::boolVal($model->me)) {
-                    return false;
-                }
-            }
-
-            if (!in_array(count($this->their_team_players), $expectPerTeamCount, true)) {
-                return false;
-            }
-        } else {
-            return false;
-        }
-
-        if (is_array($this->third_team_players) && $this->third_team_players) {
-            foreach ($this->third_team_players as $player) {
-                $model = Yii::createObject(PlayerForm::class);
-                $model->attributes = self::attributesVal($player);
-
-                ++$playerCount;
-                if (self::boolVal($model->me)) {
-                    return false;
-                }
-            }
-
-            if (!in_array(count($this->third_team_players), $expectPerTeamCount, true)) {
-                return false;
             }
         }
 
-        return $playerCount === $expectTotalCount;
+        return [$teamPlayerCounts, $meCounts[0], $meCounts[1] + $meCounts[2]];
     }
 
     private static function generateRandomFilename(string $ext): string
