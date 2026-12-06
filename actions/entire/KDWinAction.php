@@ -11,6 +11,7 @@ namespace app\actions\entire;
 
 use Override;
 use Yii;
+use app\actions\entire\kdWin\KDWinGrid;
 use app\actions\entire\kdWin\RuleKDWin;
 use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
@@ -22,10 +23,9 @@ use app\models\WeaponType;
 use yii\db\Query;
 use yii\web\ViewAction as BaseAction;
 
-use function array_fill;
+use function array_map;
 use function array_merge;
 use function asort;
-use function min;
 use function strcmp;
 use function substr;
 use function usort;
@@ -73,23 +73,18 @@ final class KDWinAction extends BaseAction
      */
     private function makeData(Rule $rule, BattleFilterForm $filter): array
     {
-        $ret = array_fill(
-            0,
-            static::KD_LIMIT + 1,
-            array_fill(0, static::KD_LIMIT + 1, ['battle' => 0, 'win' => 0]),
+        return KDWinGrid::build(
+            array_map(
+                static fn (array $row): array => [
+                    'kill' => TypeHelper::int($row['kill']),
+                    'death' => TypeHelper::int($row['death']),
+                    'battle' => TypeHelper::int($row['count']),
+                    'win' => TypeHelper::int($row['win']),
+                ],
+                $this->query($rule, $filter),
+            ),
+            static::KD_LIMIT,
         );
-
-        foreach ($this->query($rule, $filter) as $row) {
-            $i = min(static::KD_LIMIT, TypeHelper::int($row['kill']));
-            $j = min(static::KD_LIMIT, TypeHelper::int($row['death']));
-            $cell = $ret[$i][$j];
-            $ret[$i][$j] = [
-                'battle' => $cell['battle'] + TypeHelper::int($row['count']),
-                'win' => $cell['win'] + TypeHelper::int($row['win']),
-            ];
-        }
-
-        return $ret;
     }
 
     /**
