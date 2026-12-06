@@ -13,7 +13,6 @@ use app\actions\entire\weapons\UserWeapon;
 use app\actions\entire\weapons\WeaponEntry;
 use app\assets\InlineListAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\FA;
 use app\components\widgets\SnsWidget;
 use statink\yii2\sortableTable\SortableTableAsset;
@@ -46,7 +45,6 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <aside>

@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\models\User;
 use app\models\UserIcon;
@@ -137,7 +136,6 @@ $this->title = implode(' | ', [
       </div>
     </div>
     <div class="col-xs-12 col-sm-6" style="padding:0 5%">
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

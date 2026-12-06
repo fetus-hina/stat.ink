@@ -12,7 +12,6 @@ use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\WeaponShortener;
 use app\components\widgets\AbilityIcon;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\Language;
@@ -65,7 +64,6 @@ $icon = Spl2WeaponAsset::register($this);
 ?>
 <div class="container">
   <h1><?= Html::encode($this->title) ?></h1>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
   <p>
     <?= Html::a(

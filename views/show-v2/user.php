@@ -13,7 +13,6 @@ use app\components\grid\KillRatioColumn;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Battle2FilterWidget;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\FA;
@@ -966,7 +965,6 @@ if (!TypeHelper::isBlank($user->twitter)) {
         'withTeam' => true,
       ]) . "\n" ?>
       <?= UserMiniInfo2::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
   <div class="row">

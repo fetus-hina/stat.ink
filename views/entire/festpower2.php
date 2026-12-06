@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\actions\entire\festpower2\PowerDiffRow;
 use app\assets\EntireFestpower2Asset;
 use app\assets\TableResponsiveForceAsset;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Alert;
 use app\components\widgets\FA;
 use app\components\widgets\SnsWidget;
@@ -159,7 +158,6 @@ $chartData = [
   <h1>
     <?= Html::encode($title) . "\n" ?>
   </h1>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <?= Alert::widget([

@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use yii\helpers\Html;
@@ -36,7 +35,6 @@ OgpHelper::default($this, title: $this->title);
     <?= Html::encode($title) . "\n" ?>
   </h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <?= Html::tag(

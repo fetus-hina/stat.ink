@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\EntireWeaponsUseAsset;
 use app\assets\GraphIconAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\WeaponCompareForm;
 use yii\bootstrap\ActiveForm;
@@ -51,7 +50,6 @@ EntireWeaponsUseAsset::register($this);
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <h2><?= Html::encode(Yii::t('app-entire', 'Compare Number Of Uses')) ?></h2>

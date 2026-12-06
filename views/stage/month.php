@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\actions\stage\month\RuleMaps;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use yii\helpers\Html;
@@ -74,7 +73,6 @@ $this->registerCss('tr.max>td{font-weight:bold}');
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
 <?php if ($nextPrev) { ?>

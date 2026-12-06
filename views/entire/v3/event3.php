@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\Event3;
@@ -63,7 +62,6 @@ $periods = ArrayHelper::sort(
 <div class="container">
   <?= Html::tag('h1', Html::encode($title)) . "\n" ?>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <nav class="mb-3">

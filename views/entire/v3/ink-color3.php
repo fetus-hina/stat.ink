@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\OgpHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\StatInkColor3;
 use yii\helpers\Html;
@@ -28,7 +27,6 @@ OgpHelper::default($this, title: $this->title);
 <div class="container">
   <?= Html::tag('h1', Html::encode($title)) . "\n" ?>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <?= $this->render('ink-color3/table', compact('models')) . "\n" ?>

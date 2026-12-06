@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\assets\EntireKnockoutAsset;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Knockout2FilterForm;
 use app\models\Map2;
@@ -90,7 +89,6 @@ $this->registerCss(Html::renderCss([
   <h1>
     <?= Html::encode($title) . "\n" ?>
   </h1>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <aside>

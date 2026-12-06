@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\actions\show\userStatReport\ReportRow;
 use app\assets\UserStatReportAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\User;
@@ -63,7 +62,6 @@ UserStatReportAsset::register($this);
     ),
   ]) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
 <?php if ($next || $prev) { ?>

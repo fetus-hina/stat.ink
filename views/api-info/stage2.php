@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\Language;
@@ -43,7 +42,6 @@ $fmt = Yii::$app->formatter;
   <h1>
     <?= Html::encode($this->title) . "\n" ?>
   </h1>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
   <p>
     <?= Html::a(

@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\actions\show\v2\userStatByWeapon\WeaponRow;
 use app\assets\Spl2WeaponAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Battle2FilterWidget;
 use app\components\widgets\BattleSummaryItemWidget;
 use app\components\widgets\SnsWidget;
@@ -276,7 +275,6 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
         'result' => false,
       ]) . "\n" ?>
       <?= UserMiniInfo2::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

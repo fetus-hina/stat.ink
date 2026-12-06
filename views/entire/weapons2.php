@@ -14,7 +14,6 @@ use app\assets\EntireWeaponsAsset;
 use app\assets\InlineListAsset;
 use app\assets\Spl2WeaponAsset;
 use app\assets\TableResponsiveForceAsset;
-use app\components\widgets\AdWidget;
 use app\components\widgets\FA;
 use app\components\widgets\KillRatioBadgeWidget;
 use app\components\widgets\SnsWidget;
@@ -55,7 +54,6 @@ EntireWeaponsAsset::register($this);
     <?= Html::encode($title) . "\n" ?>
   </h1>
 
-  <?= AdWidget::widget() . "\n" ?>  
   <?= SnsWidget::widget() . "\n" ?>
 
   <nav><?= Nav::widget([

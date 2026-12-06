@@ -16,7 +16,6 @@ use app\assets\RatioAsset;
 use app\assets\ShadowAsset;
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\OgpHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Lobby3;
 use app\models\Rule3;
@@ -86,7 +85,6 @@ $this->render('weapons3/charts/includes/chart-runner', []);
 <div class="container">
   <?= Html::tag('h1', Html::encode($title)) . "\n" ?>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <?= $this->render('weapons3/version-tabs') . "\n" ?>

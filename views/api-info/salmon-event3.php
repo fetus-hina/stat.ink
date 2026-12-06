@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\ApiInfoName;
 use app\components\widgets\CcBy;
 use app\components\widgets\SnsWidget;
@@ -42,7 +41,6 @@ SortableTableAsset::register($this);
 ?>
 <div class="container">
   <h1><?= Html::encode($this->title) ?></h1>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <h2><?= Html::encode(Yii::t('app-salmon3', 'Known Occurrence')) ?></h2>

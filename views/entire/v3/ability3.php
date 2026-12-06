@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\ColorSchemeAsset;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Dialog;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
@@ -78,7 +77,6 @@ $typicalGearDialogId = 'typical-gear-dialog';
     ]),
   ) . "\n" ?>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <div class="mb-3">

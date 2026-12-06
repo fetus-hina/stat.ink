@@ -11,7 +11,6 @@ use app\actions\entire\salmon3\randomLoan\LoanCount;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\v3\WeaponName;
@@ -71,7 +70,6 @@ $dataProvider = Yii::createObject([
     ]),
   ) . "\n" ?>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <?= Html::tag(

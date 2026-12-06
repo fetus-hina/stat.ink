@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\AppLinkAsset;
 use app\assets\TableResponsiveForceAsset;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\Gear2;
@@ -47,7 +46,6 @@ $inkipediaIcon = $icon->inkipedia;
     <?= Html::encode($title) . "\n" ?>
   </h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <?= Html::tag(

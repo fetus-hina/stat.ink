@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\BigrunMap3;
 use app\models\SalmonEvent3;
@@ -45,7 +44,6 @@ OgpHelper::default($this, title: $this->title);
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <?= $this->render('tide/tide', compact('bigMaps', 'maps', 'tides', 'mapTides')) . "\n" ?>

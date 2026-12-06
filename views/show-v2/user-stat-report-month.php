@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\Spl2WeaponAsset;
 use app\assets\UserStatReportAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\Battle2;
@@ -54,7 +53,6 @@ $weapons = Spl2WeaponAsset::register($this);
     ),
   ]) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
 <?php if ($next || $prev) { ?>

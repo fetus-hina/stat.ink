@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\OgpHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\kdWin\LegendWidget;
 use app\models\KDWin3FilterForm;
@@ -44,7 +43,6 @@ TableResponsiveForceAsset::register($this);
       'This website has color-blind support. Please check "Color-Blind Support" in the "Username/Guest" menu of the navbar to enable it.',
     )) . "\n" ?>
   </p>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <?= $this->render('kd-win3/version-tabs') . "\n" ?>

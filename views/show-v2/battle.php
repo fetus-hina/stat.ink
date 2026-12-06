@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\BattleDetailAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
@@ -200,7 +199,6 @@ BattleDetailAsset::register($this);
     </div>
     <div class="col-xs-12 col-sm-4 col-lg-3">
       <?= UserMiniInfo2::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\widgets\AdWidget;
 use app\models\LoginForm;
 use yii\web\View;
 
@@ -34,7 +33,6 @@ $this->title = implode(' | ', [
   </div>
   <div class="row">
     <div class="col-xs-12 mb-3">
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

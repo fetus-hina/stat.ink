@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use MathPHP\Probability\Distribution\Continuous\Normal as NormalDistribution;
 use app\components\helpers\OgpHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\SalmonSchedule3;
@@ -46,7 +45,6 @@ $fmt = Yii::$app->formatter;
 ?>
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <aside class="mb-3">
