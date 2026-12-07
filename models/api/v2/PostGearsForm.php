@@ -10,7 +10,9 @@ declare(strict_types=1);
 namespace app\models\api\v2;
 
 use Override;
+use Yii;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function is_array;
 
@@ -63,10 +65,10 @@ final class PostGearsForm extends Model
             return;
         }
         $form = new $klass();
-        $input = $this->$attribute;
+        $input = ArrayHelper::getValue($this, $attribute);
         $form->load(is_array($input) ? $input : [], '');
         if ($form->validate()) {
-            $this->$attribute = $form;
+            Yii::configure($this, [$attribute => $form]);
             return;
         }
         foreach ($form->getErrors() as $key => $values) {

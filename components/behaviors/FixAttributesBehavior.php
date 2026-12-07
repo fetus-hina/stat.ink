@@ -14,6 +14,7 @@ use Yii;
 use app\components\helpers\TypeHelper;
 use yii\base\Behavior;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function trim;
 use function vsprintf;
@@ -45,8 +46,9 @@ final class FixAttributesBehavior extends Behavior
 
     public function doFix(): void
     {
+        $owner = TypeHelper::instanceOf($this->owner, Model::class);
         foreach ($this->attributes as $attrName => $fixData) {
-            $value = TypeHelper::stringOrNull($this->owner->{$attrName});
+            $value = TypeHelper::stringOrNull(ArrayHelper::getValue($owner, $attrName));
             if ($value === null) {
                 // Empty, or not a key; the validation rules report it
                 continue;
@@ -54,7 +56,7 @@ final class FixAttributesBehavior extends Behavior
 
             $key = trim($value);
             if (isset($fixData[$key])) {
-                $this->owner->{$attrName} = $fixData[$key];
+                Yii::configure($owner, [$attrName => $fixData[$key]]);
                 Yii::info(
                     vsprintf('%s fixed %s to %s', [
                         $attrName,

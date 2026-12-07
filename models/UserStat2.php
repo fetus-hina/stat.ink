@@ -618,15 +618,15 @@ final class UserStat2 extends ActiveRecord
                 if ($k === 'user_id' || $k === 'updated_at') {
                     continue;
                 }
-                $this->$k = 0;
+                Yii::configure($this, [$k => 0]);
             }
         } else {
             // The aggregates are null without the battles, which are cast to 0 as they were
             foreach ($row as $k => $v) {
                 if (str_contains($k, 'x_power')) {
-                    $this->$k = (float)TypeHelper::numericOrNull($v);
+                    Yii::configure($this, [$k => (float)TypeHelper::numericOrNull($v)]);
                 } else {
-                    $this->$k = (int)TypeHelper::numericOrNull($v);
+                    Yii::configure($this, [$k => (int)TypeHelper::numericOrNull($v)]);
                 }
             }
             $rules = ['area', 'yagura', 'hoko', 'asari'];

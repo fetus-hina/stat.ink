@@ -15,6 +15,7 @@ use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
 use app\components\validators\IdnToPunycodeFilterValidator;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function array_keys;
 use function array_merge;
@@ -378,7 +379,7 @@ final class Battle2Form extends Model
                     break;
 
                 default:
-                    $model->{$key} = $battle->{$key};
+                    Yii::configure($model, [$key => ArrayHelper::getValue($battle, $key)]);
                     break;
             }
         }

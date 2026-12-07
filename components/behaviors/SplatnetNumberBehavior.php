@@ -11,10 +11,12 @@ namespace app\components\behaviors;
 
 use Closure;
 use Override;
+use Yii;
 use app\components\helpers\TypeHelper;
 use yii\base\Behavior;
 use yii\base\Model;
 use yii\db\Query;
+use yii\helpers\ArrayHelper;
 
 use function call_user_func;
 use function filter_var;
@@ -31,7 +33,7 @@ final class SplatnetNumberBehavior extends Behavior
 {
     public string $trigger = Model::EVENT_BEFORE_VALIDATE;
 
-    public ?string $attribute = null; // e.g. "weapon" $model->$attribute
+    public string $attribute; // e.g. "weapon" for $model->weapon
     public string $prefix = '#';
     public string $tableName; // '{{weapon2}}'
     public string $tableAttribute = '[[splatnet]]';
@@ -56,8 +58,9 @@ final class SplatnetNumberBehavior extends Behavior
 
     public function doExec(): void
     {
+        $owner = TypeHelper::instanceOf($this->owner, Model::class);
         $attrName = $this->attribute;
-        $value = $this->owner->{$attrName};
+        $value = ArrayHelper::getValue($owner, $attrName);
         if (!is_scalar($value)) {
             // Empty, or not a key; the validation rules report it
             return;
@@ -101,6 +104,6 @@ final class SplatnetNumberBehavior extends Behavior
             }
         }
 
-        $this->owner->{$attrName} = $key;
+        Yii::configure($owner, [$attrName => $key]);
     }
 }

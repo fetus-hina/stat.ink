@@ -10,8 +10,12 @@ declare(strict_types=1);
 namespace app\components\behaviors;
 
 use Override;
+use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\Behavior;
+use yii\base\Component;
 use yii\db\ActiveRecord;
+use yii\helpers\ArrayHelper;
 
 use function base64_decode;
 use function base64_encode;
@@ -29,7 +33,7 @@ final class CompressBehavior extends Behavior
     public const string PREFIX_PLAIN = '[{';
     public const string PREFIX_GZIP = 'gz';
 
-    public ?string $attribute = null;
+    public string $attribute;
 
     /**
      * @return array<string, callable|string>
@@ -46,8 +50,9 @@ final class CompressBehavior extends Behavior
 
     public function compress(): void
     {
+        $owner = TypeHelper::instanceOf($this->owner, Component::class);
         $attribute = $this->attribute;
-        $plain = $this->owner->$attribute;
+        $plain = ArrayHelper::getValue($owner, $attribute);
         if (!is_string($plain) || !str_starts_with($plain, static::PREFIX_PLAIN)) {
             return;
         }
@@ -60,20 +65,21 @@ final class CompressBehavior extends Behavior
             // 圧縮率悪い
             return;
         }
-        $this->owner->$attribute = $gz;
+        Yii::configure($owner, [$attribute => $gz]);
     }
 
     public function decompress(): void
     {
+        $owner = TypeHelper::instanceOf($this->owner, Component::class);
         $attribute = $this->attribute;
-        $compressed = $this->owner->$attribute;
+        $compressed = ArrayHelper::getValue($owner, $attribute);
         if (!is_string($compressed) || !str_starts_with($compressed, static::PREFIX_GZIP)) {
             return;
         }
 
         $value = $this->decompressGzip($compressed);
         if ($value !== null) {
-            $this->owner->$attribute = $value;
+            Yii::configure($owner, [$attribute => $value]);
         }
     }
 

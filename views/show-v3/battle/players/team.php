@@ -41,7 +41,7 @@ $f = Yii::$app->formatter;
 $total = static fn (string $attrName): ?int => array_reduce(
   array_map(
     static function (BattlePlayer3|BattleTricolorPlayer3 $model) use ($attrName): ?int {
-      $v = filter_var($model->{$attrName} ?? null, FILTER_VALIDATE_INT);
+      $v = filter_var($model->getAttribute($attrName), FILTER_VALIDATE_INT);
       return is_int($v) ? $v : null;
     },
     $players,

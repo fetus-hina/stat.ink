@@ -36,7 +36,7 @@ final class BattleAgentVariable3Validator extends Validator
     #[Override]
     public function validateAttribute($model, $attribute): void
     {
-        $errors = $this->validateValueImpl($model->$attribute);
+        $errors = $this->validateValueImpl(ArrayHelper::getValue($model, $attribute));
         if ($errors === []) {
             return;
         }

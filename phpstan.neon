@@ -19,7 +19,6 @@ parameters:
     # Registered below to look at the native types only
     uselessCast: false
     disallowedShortTernary: false
-    noVariableVariables: false
 
   paths:
     - actions/

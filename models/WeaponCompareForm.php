@@ -15,6 +15,7 @@ use app\components\helpers\TypeHelper;
 use app\components\validators\WeaponKeyValidator;
 use yii\base\InvalidArgumentException;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function array_map;
 use function preg_match;
@@ -152,12 +153,12 @@ final class WeaponCompareForm extends Model
         return [
             [$weapons, WeaponKeyValidator::class],
             [$rules, 'safe',
-                'when' => static fn (self $model, string $attribute): bool => $model->$attribute === '@gachi',
+                'when' => static fn (self $model, string $attribute): bool => ArrayHelper::getValue($model, $attribute) === '@gachi',
             ],
             [$rules, 'exist',
                 'targetClass' => Rule::class,
                 'targetAttribute' => 'key',
-                'when' => static fn (self $model, string $attribute): bool => $model->$attribute !== '@gachi',
+                'when' => static fn (self $model, string $attribute): bool => ArrayHelper::getValue($model, $attribute) !== '@gachi',
             ],
         ];
     }

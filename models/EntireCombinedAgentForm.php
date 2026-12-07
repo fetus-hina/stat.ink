@@ -13,6 +13,7 @@ use Override;
 use ParagonIE\ConstantTime\Base32;
 use RangeException;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function is_string;
 use function mb_check_encoding;
@@ -32,7 +33,7 @@ final class EntireCombinedAgentForm extends Model
             ['b32name', 'match', 'pattern' => '/^[a-zA-Z2-7]+$/'],
             ['b32name', function (string $attr): void {
                 // The match rule above has passed, as the rule is skipped on its error
-                $value = $this->$attr;
+                $value = ArrayHelper::getValue($this, $attr);
                 if (!is_string($value)) {
                     return;
                 }

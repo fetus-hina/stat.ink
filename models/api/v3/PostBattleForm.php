@@ -828,11 +828,11 @@ final class PostBattleForm extends Model
         string $attribute,
         string $fileName,
     ): bool {
-        if ($this->$attribute === null || $this->$attribute === '') {
+        $value = ArrayHelper::getValue($this, $attribute);
+        if ($value === null || $value === '') {
             return true;
         }
 
-        $value = $this->$attribute;
         $binary = match (true) {
             $value instanceof UploadedFile => is_file($value->tempName) && is_readable($value->tempName)
                 ? file_get_contents($value->tempName)

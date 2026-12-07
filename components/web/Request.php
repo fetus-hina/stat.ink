@@ -18,6 +18,7 @@ use yii\web\Request as Base;
 use yii\web\UnsupportedMediaTypeHttpException;
 
 use function explode;
+use function get_object_vars;
 use function gzdecode;
 use function in_array;
 use function is_object;
@@ -52,7 +53,7 @@ final class Request extends Base
                 }
 
                 $override = is_object($params)
-                    ? ($params->{$this->methodParam} ?? null)
+                    ? (get_object_vars($params)[$this->methodParam] ?? null)
                     : ($params[$this->methodParam] ?? null);
                 // An override other than a string (an array of JSON, for example) is ignored, and so is
                 // one to a read method as the parent does for the _method of a form, which would skip

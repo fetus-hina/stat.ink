@@ -11,9 +11,11 @@ namespace app\models;
 
 use Override;
 use Throwable;
+use Yii;
 use app\models\query\BlogEntryQuery;
 use jp3cki\uuid\Uuid;
 use yii\db\ActiveRecord;
+use yii\helpers\ArrayHelper;
 
 use function is_string;
 
@@ -53,13 +55,13 @@ final class BlogEntry extends ActiveRecord
             [['uuid'], 'string'],
             [['uuid'],
                 function (string $attribute): void {
-                    $value = $this->$attribute;
+                    $value = ArrayHelper::getValue($this, $attribute);
                     if ($this->hasErrors($attribute) || !is_string($value)) {
                         return;
                     }
                     // error check and normalize
                     try {
-                        $this->$attribute = new Uuid($value)->__toString();
+                        Yii::configure($this, [$attribute => new Uuid($value)->__toString()]);
                     } catch (Throwable $e) {
                         $this->addError($attribute, 'invalid uuid given');
                         return;

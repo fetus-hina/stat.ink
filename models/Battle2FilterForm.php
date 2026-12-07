@@ -325,7 +325,7 @@ final class Battle2FilterForm extends Model
      */
     public function validateWeapon(string $attr, mixed $params): void
     {
-        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
+        $value = substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attr)), 1);
         $isExist = $params['modelClass']::findOne(['key' => $value]) !== null;
         if (!$isExist) {
             $this->addError(
@@ -339,7 +339,7 @@ final class Battle2FilterForm extends Model
 
     public function validateRepresentativeWeapon(string $attr, mixed $params): void
     {
-        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
+        $value = substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attr)), 1);
         $count = Weapon2::find()
             ->andWhere('{{weapon2}}.[[id]] = {{weapon2}}.[[main_group_id]]')
             ->andWhere(['key' => $value])
@@ -356,7 +356,7 @@ final class Battle2FilterForm extends Model
 
     public function validateRankGroup(string $attr, mixed $params): void
     {
-        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
+        $value = substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attr)), 1);
         $count = RankGroup2::find()
             ->andWhere(['key' => $value])
             ->count();
@@ -372,19 +372,19 @@ final class Battle2FilterForm extends Model
 
     public function validateTimezone(string $attr, mixed $params): void
     {
-        $value = $this->$attr;
+        $value = ArrayHelper::getValue($this, $attr);
         if (is_scalar($value) && !TypeHelper::isBlank($value)) {
             $exist = Timezone::find()->where(['identifier' => $value])->orderBy(null)->exists();
             if ($exist) {
                 return;
             }
         }
-        $this->$attr = Yii::$app->timeZone;
+        Yii::configure($this, [$attr => Yii::$app->timeZone]);
     }
 
     public function validateFilter(string $attr, mixed $params): void
     {
-        $value = trim(TypeHelper::stringOrEmpty($this->$attr));
+        $value = trim(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attr)));
         if ($value === '' || $this->hasErrors($attr)) {
             return;
         }

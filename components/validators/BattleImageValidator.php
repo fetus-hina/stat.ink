@@ -12,6 +12,7 @@ namespace app\components\validators;
 use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
+use yii\helpers\ArrayHelper;
 use yii\validators\Validator;
 use yii\web\UploadedFile;
 
@@ -43,7 +44,7 @@ final class BattleImageValidator extends Validator
     #[Override]
     public function validateAttribute($model, $attribute): void
     {
-        if ($this->validateValueImpl($model->$attribute)) {
+        if ($this->validateValueImpl(ArrayHelper::getValue($model, $attribute))) {
             return;
         }
 

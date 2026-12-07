@@ -18,6 +18,7 @@ use app\models\Gear2;
 use app\models\GearType;
 use yii\base\Model;
 use yii\db\Query;
+use yii\helpers\ArrayHelper;
 
 use function count;
 use function is_array;
@@ -97,7 +98,7 @@ abstract class BaseGearForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
-        $values = $this->$attribute;
+        $values = ArrayHelper::getValue($this, $attribute);
         if (!is_array($values)) {
             $this->addError($attribute, "{$attribute} must be an array of key-string.");
             return;

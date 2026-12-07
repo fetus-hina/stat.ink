@@ -76,7 +76,7 @@ final class PatchBattleAction extends ViewAction
         $battle = $this->battle;
         foreach ($form->attributes as $key => $value) {
             if ($value !== null) {
-                $battle->$key = $value === '' ? null : $value;
+                Yii::configure($battle, [$key => $value === '' ? null : $value]);
             }
         }
         if (!$battle->save()) {
