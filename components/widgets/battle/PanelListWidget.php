@@ -112,7 +112,12 @@ final class PanelListWidget extends Widget
 
     protected function renderTitleLink(): string
     {
-        if (!$this->titleLink || TypeHelper::isBlank($this->titleLinkText)) {
+        if (
+            $this->titleLink === null ||
+            $this->titleLink === '' ||
+            $this->titleLink === [] ||
+            TypeHelper::isBlank($this->titleLinkText)
+        ) {
             return '';
         }
         return Html::a(
