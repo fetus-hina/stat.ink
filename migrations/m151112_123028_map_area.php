@@ -15,9 +15,7 @@ final class m151112_123028_map_area extends Migration
     public function up()
     {
         $this->execute('ALTER TABLE {{map}} ADD COLUMN [[area]] INTEGER');
-        parent::up();
-
-        return true;
+        return parent::up() !== false;
     }
 
     #[Override]
