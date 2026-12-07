@@ -51,10 +51,10 @@ final class BattleImage extends ActiveRecord
         while (true) {
             $path = RandomFilename::generate('jpg', 1);
             if ($checkDupe) {
-                if (self::findOne(['filename' => $path])) {
+                if (self::findOne(['filename' => $path]) !== null) {
                     continue;
                 }
-                if (BattleImage2::findOne(['filename' => $path])) {
+                if (BattleImage2::findOne(['filename' => $path]) !== null) {
                     continue;
                 }
             }

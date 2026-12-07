@@ -105,7 +105,7 @@ final class SnsWidget extends Widget
     public function __set($key, $value): void
     {
         $this->init();
-        if (preg_match('/^tweet(.+)$/', $key, $match)) {
+        if (preg_match('/^tweet(.+)$/', $key, $match) === 1) {
             $attr = lcfirst($match[1]);
             $this->tweetButton->$attr = $value;
         } else {

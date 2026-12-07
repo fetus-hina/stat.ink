@@ -31,7 +31,7 @@ final class SalmonApiFormatter
         bool $isAuthenticated = false,
         bool $fullTranslate = false,
     ): ?array {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 
@@ -109,7 +109,7 @@ final class SalmonApiFormatter
             }
 
             $schedule = $model->schedule;
-            if (!$schedule) {
+            if ($schedule === null) {
                 return null;
             }
 

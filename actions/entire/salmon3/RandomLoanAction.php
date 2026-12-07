@@ -43,7 +43,7 @@ final class RandomLoanAction extends Action
                 $now = new DateTimeImmutable()->setTimestamp(DateTimeHelper::requestTime());
 
                 $schedules = $this->getRandomSchedules($now);
-                if (!$schedules) {
+                if ($schedules === []) {
                     throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
                 }
 
@@ -62,14 +62,14 @@ final class RandomLoanAction extends Action
                 }
 
                 $schedule = $this->getTargetSchedule($schedules, $id);
-                if (!$schedule) {
+                if ($schedule === null) {
                     throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
                 }
 
                 $counts = $this->getLoanCount($schedule);
                 return $controller->render('salmon3/random-loan', [
                     'counts' => $counts,
-                    'max' => $counts ? ($counts |> array_values(...) |> max(...)) : 0,
+                    'max' => $counts !== [] ? ($counts |> array_values(...) |> max(...)) : 0,
                     'schedule' => $schedule,
                     'schedules' => $schedules,
                     'total' => $counts |> array_values(...) |> array_sum(...),

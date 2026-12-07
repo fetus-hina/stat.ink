@@ -51,7 +51,7 @@ final class HttpClientHint extends ActiveRecord
             $data = static::createDataFromHeaders();
         }
 
-        if (!$data) {
+        if (($data ?? []) === []) {
             return null;
         }
         ksort($data, SORT_STRING);
@@ -64,7 +64,7 @@ final class HttpClientHint extends ActiveRecord
         $hash = rtrim(base64_encode(hash('sha3-256', $jsonStr, true)), '=');
 
         return Yii::$app->db->transactionEx(static function () use ($json, $hash): ?self {
-            if ($model = static::findOne(['hash' => $hash])) {
+            if (($model = static::findOne(['hash' => $hash])) !== null) {
                 return $model;
             }
 
@@ -141,18 +141,18 @@ final class HttpClientHint extends ActiveRecord
     private static function convertHeaderValue(string $value, string $type): SfItem|SfList|null
     {
         if ($type === 'list') {
-            if (!$list = SfList::create($value)) {
+            if (($list = SfList::create($value)) === null) {
                 return null;
             }
 
-            if (!$list->items) {
+            if ($list->items === []) {
                 return null;
             }
 
             foreach ($list->items as $item) {
                 if (
                     !is_string($item->value) ||
-                    !preg_match('/\A[\x20-\x7e]+\z/', $item->value)
+                    preg_match('/\A[\x20-\x7e]+\z/', $item->value) !== 1
                 ) {
                     return null;
                 }
@@ -161,7 +161,7 @@ final class HttpClientHint extends ActiveRecord
             return $list;
         }
 
-        if (!$item = SfItem::create($value)) {
+        if (($item = SfItem::create($value)) === null) {
             return null;
         }
 
@@ -169,7 +169,7 @@ final class HttpClientHint extends ActiveRecord
             case 'string':
                 if (
                     !is_string($item->value) ||
-                    !preg_match('/\A[\x20-\x7e]+\z/', $item->value)
+                    preg_match('/\A[\x20-\x7e]+\z/', $item->value) !== 1
                 ) {
                     return null;
                 }

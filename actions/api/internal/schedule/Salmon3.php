@@ -104,7 +104,7 @@ trait Salmon3
      */
     private function salmonMap3(SalmonMap3|Map3|BigrunMap3|null $info): ?array
     {
-        if (!$info) {
+        if ($info === null) {
             return null;
         }
 
@@ -120,7 +120,7 @@ trait Salmon3
      */
     private function salmonKing3(SalmonKing3|null $king): ?array
     {
-        if (!$king) {
+        if ($king === null) {
             return null;
         }
 

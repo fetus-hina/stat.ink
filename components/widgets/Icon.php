@@ -476,7 +476,7 @@ final class Icon
     {
         return self::assetImage(
             SalmometerIconAsset::class,
-            $king
+            $king !== null
                 ? sprintf('salmometer-%s-%d.png', $king->key, $level ?? 5)
                 : sprintf('salmometer-%d.png', $level ?? 5),
             alt: $level === null ? null : sprintf('(%d/5)', $level),
@@ -496,7 +496,7 @@ final class Icon
                 ->limit(1)
                 ->cache(14 * 86400)
                 ->one();
-            if (!$model) {
+            if ($model === null) {
                 return null;
             }
         }
@@ -522,7 +522,7 @@ final class Icon
                 ->limit(1)
                 ->cache(14 * 86400)
                 ->one();
-            if (!$model) {
+            if ($model === null) {
                 return null;
             }
         }
@@ -799,7 +799,7 @@ final class Icon
                 ->one();
         }
 
-        if (!$category) {
+        if ($category === null) {
             return null;
         }
 

@@ -111,7 +111,7 @@ $datasetWinPctErrors = [
       StatWeapon3Special |
       StatWeapon3SpecialPerVersion $model,
     ) use ($xGet): ?array {
-      if (!$err = StandardError::winpct($model->wins, $model->battles)) {
+      if ((($err = StandardError::winpct($model->wins, $model->battles)) ?? []) === []) {
         return null;
       }
 

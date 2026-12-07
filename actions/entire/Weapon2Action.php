@@ -40,7 +40,7 @@ final class Weapon2Action extends ViewAction
         $request = Yii::$app->request;
         $this->weapon = Weapon2::findOne(['key' => $request->get('weapon')]);
         $this->rule = Rule2::findOne(['key' => $request->get('rule')]);
-        if (!$this->weapon || !$this->rule) {
+        if ($this->weapon === null || $this->rule === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
     }

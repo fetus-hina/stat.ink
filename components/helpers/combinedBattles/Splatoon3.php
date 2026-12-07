@@ -53,7 +53,7 @@ final class Splatoon3
                         '{{%battle3}}.[[id]]' => SORT_DESC,
                     ]),
                 'callback' => static function (ActiveQuery $q, ?DateTimeImmutable $t): void {
-                    if (!$t) {
+                    if ($t === null) {
                         return;
                     }
                     $q->andWhere(['>=', '{{%battle3}}.[[created_at]]', $t->format(DateTime::ATOM)]);
@@ -77,7 +77,7 @@ final class Splatoon3
                         '{{%salmon3}}.[[id]]' => SORT_DESC,
                     ]),
                 'callback' => static function (ActiveQuery $q, ?DateTimeImmutable $t): void {
-                    if (!$t) {
+                    if ($t === null) {
                         return;
                     }
                     $q->andWhere(['>=', '{{%salmon3}}.[[created_at]]', $t->format(DateTime::ATOM)]);

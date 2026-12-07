@@ -71,6 +71,6 @@ final class GearConfigurationSecondary extends ActiveRecord
      */
     public function toJsonArray(): ?array
     {
-        return $this->ability ? $this->ability->toJsonArray() : null;
+        return $this->ability !== null ? $this->ability->toJsonArray() : null;
     }
 }

@@ -56,7 +56,7 @@ final class ActivityAction extends Action
             return;
         }
 
-        if (!$user = User::findOne(['screen_name' => $form->screen_name])) {
+        if (($user = User::findOne(['screen_name' => $form->screen_name])) === null) {
             throw new NotFoundHttpException();
         }
 

@@ -61,7 +61,7 @@ if (count($periods) > 1 && $periodHistogram) {
       $periodHistogram,
       static fn ($v): bool => $v->period_id === $period->id,
     );
-    if ($thisHistogram) {
+    if ($thisHistogram !== []) {
       $items[] = [
         'label' => mb_chr(0x2460 + $i),
         'content' => $this->render('histograms/period', [

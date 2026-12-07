@@ -43,7 +43,7 @@ final class UserStatsAction extends Action
         }
 
         $user = User::findOne(['screen_name' => $form->screen_name]);
-        if (!$user) {
+        if ($user === null) {
             throw new ServerErrorHttpException('input is valid but user does not exists');
         }
 

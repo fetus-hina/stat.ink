@@ -25,11 +25,11 @@ final class UserStatGachiAction extends BaseAction
     {
         $request = Yii::$app->getRequest();
         $this->user = User::findOne(['screen_name' => $request->get('screen_name')]);
-        if (!$this->user) {
+        if ($this->user === null) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
         }
 
-        if (!$rule = Rule2::findOne(['key' => $request->get('rule')])) {
+        if (($rule = Rule2::findOne(['key' => $request->get('rule')])) === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 

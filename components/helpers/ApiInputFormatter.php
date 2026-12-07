@@ -53,7 +53,7 @@ final class ApiInputFormatter extends Component
             return null;
         }
 
-        if ($splatnetIdColumn !== null && substr($value, 0, 1) === '#' && preg_match('/^#\d+$/', $value)) {
+        if ($splatnetIdColumn !== null && substr($value, 0, 1) === '#' && preg_match('/^#\d+$/', $value) === 1) {
             $model = $class::findOne([$splatnetIdColumn => substr($value, 1)]);
         } else {
             $model = $class::findOne([$keyColumn => $value]);

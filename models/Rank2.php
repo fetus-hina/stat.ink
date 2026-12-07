@@ -102,7 +102,7 @@ final class Rank2 extends ActiveRecord
         $numberInRank = $rankNumber % 100;
         $rankNumber = $rankNumber - $numberInRank;
         $model = self::findOne(['int_base' => $rankNumber]);
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

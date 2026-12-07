@@ -29,7 +29,7 @@ return [
       if (
         $model->is_eggstra_work ||
         $model->clear_extra === null ||
-        !$king = $model->kingSalmonid
+        ($king = $model->kingSalmonid) === null
       ) {
         return Label::widget([
           'color' => 'success',

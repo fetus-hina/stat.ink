@@ -42,7 +42,7 @@ final class UserStat3Controller extends Controller
             $user = User::findOne(['screen_name' => $id]);
         }
 
-        if (!$user) {
+        if ($user === null) {
             fwrite(STDERR, "User unknown\n");
             return 1;
         }
@@ -66,7 +66,7 @@ final class UserStat3Controller extends Controller
             $user = User::findOne(['screen_name' => $id]);
         }
 
-        if (!$user) {
+        if ($user === null) {
             fwrite(STDERR, "User unknown\n");
             return 1;
         }
@@ -102,7 +102,7 @@ final class UserStat3Controller extends Controller
             fprintf(STDERR, "[regen-all / battle] user id=%d\n", $userId);
 
             $user = User::find()->andWhere(['id' => $userId])->limit(1)->one();
-            if (!$user) {
+            if ($user === null) {
                 continue;
             }
 
@@ -125,7 +125,7 @@ final class UserStat3Controller extends Controller
             fprintf(STDERR, "[regen-all / salmon] user id=%d\n", $userId);
 
             $user = User::find()->andWhere(['id' => $userId])->limit(1)->one();
-            if (!$user) {
+            if ($user === null) {
                 continue;
             }
 

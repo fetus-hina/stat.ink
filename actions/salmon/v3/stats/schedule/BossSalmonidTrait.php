@@ -45,7 +45,7 @@ trait BossSalmonidTrait
                     '{{%salmon3}}.[[is_private]]' => false,
                     '{{%salmon3}}.[[user_id]]' => $user->id,
                 ],
-                $schedule
+                $schedule !== null
                     ? ['{{%salmon3}}.[[schedule_id]]' => $schedule->id]
                     : ['{{%salmon3}}.[[is_eggstra_work]]' => false],
             ])

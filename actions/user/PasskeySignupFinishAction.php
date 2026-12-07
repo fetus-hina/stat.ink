@@ -52,7 +52,7 @@ final class PasskeySignupFinishAction extends BaseAction
         $challenge = PasskeyChallengeStore::take(PasskeyPurpose::Signup, null);
         $pending = $challenge?->payload;
         if (
-            !$challenge ||
+            $challenge === null ||
             !is_array($pending) ||
             !is_string($pending['user_handle'] ?? null) ||
             !is_string($pending['screen_name'] ?? null) ||

@@ -32,7 +32,7 @@ final class EditScreenNameAction extends Action
             $form->load(is_array($params) ? $params : []) &&
             $form->validate()
         ) {
-            if (!$user = Yii::$app->user->identity) {
+            if (($user = Yii::$app->user->identity) === null) {
                 throw new ServerErrorHttpException();
             }
 

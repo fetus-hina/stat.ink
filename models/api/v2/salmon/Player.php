@@ -168,7 +168,7 @@ final class Player extends Model
             return;
         }
 
-        if (!$this->weapons) {
+        if ($this->weapons === []) {
             $this->weapons = null;
             return;
         }
@@ -190,7 +190,7 @@ final class Player extends Model
             }
 
             $model = SalmonMainWeapon2::findOne(['key' => $value]);
-            if (!$model) {
+            if ($model === null) {
                 $this->addError('weapons', sprintf('unknown key "%s"', $value));
                 continue;
             }
@@ -213,7 +213,7 @@ final class Player extends Model
             return;
         }
 
-        if (!$this->boss_kills) {
+        if ($this->boss_kills === []) {
             $this->boss_kills = null;
             return;
         }
@@ -225,7 +225,7 @@ final class Player extends Model
         ]);
         foreach ($this->boss_kills as $key => $value) {
             $boss = SalmonBoss2::findOne(['key' => (string)$key]);
-            if (!$boss) {
+            if ($boss === null) {
                 $this->addError('boss_kills', sprintf('unknown key "%s"', (string)$key));
                 continue;
             }
@@ -245,7 +245,7 @@ final class Player extends Model
                 return false;
             }
 
-            if (!$player = $this->savePlayer($work)) {
+            if (($player = $this->savePlayer($work)) === null) {
                 return false;
             }
 
@@ -284,7 +284,7 @@ final class Player extends Model
     protected function saveSpecialUses(SalmonPlayer2 $player): bool
     {
         $specialUses = $this->special_uses;
-        if (!is_array($specialUses) || !$specialUses) {
+        if (!is_array($specialUses) || $specialUses === []) {
             return true;
         }
 
@@ -314,7 +314,7 @@ final class Player extends Model
     protected function saveWeapons(SalmonPlayer2 $player): bool
     {
         $weapons = $this->weapons;
-        if (!is_array($weapons) || !$weapons) {
+        if (!is_array($weapons) || $weapons === []) {
             return true;
         }
 
@@ -344,7 +344,7 @@ final class Player extends Model
     protected function saveBossKills(SalmonPlayer2 $player): bool
     {
         $bossKills = $this->boss_kills;
-        if (!is_array($bossKills) || !$bossKills) {
+        if (!is_array($bossKills) || $bossKills === []) {
             return true;
         }
 

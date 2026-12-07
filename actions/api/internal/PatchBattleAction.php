@@ -46,11 +46,11 @@ final class PatchBattleAction extends ViewAction
         }
 
         $id = $req->get('id');
-        if (!is_string($id) || !preg_match('/^\d+$/', $id)) {
+        if (!is_string($id) || preg_match('/^\d+$/', $id) !== 1) {
             throw new BadRequestHttpException();
         }
 
-        if (!$battle = Battle::findOne(['id' => (int)$id])) {
+        if (($battle = Battle::findOne(['id' => (int)$id])) === null) {
             throw new NotFoundHttpException();
         }
 

@@ -148,7 +148,7 @@ final class PostSalmonForm extends Model
             [['clear_waves'], 'integer',
                 'min' => 0,
                 'max' => 3,
-                'when' => static fn (self $model): bool => !self::boolVal($model->eggstra_work),
+                'when' => static fn (self $model): bool => self::boolVal($model->eggstra_work) !== true,
             ],
             [['clear_waves'], 'integer',
                 'min' => 0,
@@ -211,7 +211,7 @@ final class PostSalmonForm extends Model
                 'rule' => [SalmonWave3FormValidator::class, 'skipOnEmpty' => false],
                 'min' => 1,
                 'max' => 4,
-                'when' => static fn (self $model): bool => !self::boolVal($model->eggstra_work),
+                'when' => static fn (self $model): bool => self::boolVal($model->eggstra_work) !== true,
             ],
             [['waves'], ArrayValidator::class,
                 'rule' => [SalmonWave3FormValidator::class, 'skipOnEmpty' => false],
@@ -242,7 +242,7 @@ final class PostSalmonForm extends Model
             return null;
         }
 
-        if (!$user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) === null) {
             return null;
         }
 
@@ -307,7 +307,7 @@ final class PostSalmonForm extends Model
             $connection = Yii::$app->db;
 
             return $connection->transactionEx(function (Connection $connection): ?Salmon3 {
-                if (!$battle = $this->saveNewBattle()) {
+                if (($battle = $this->saveNewBattle()) === null) {
                     return null;
                 }
 
@@ -469,7 +469,7 @@ final class PostSalmonForm extends Model
             foreach ($this->players as $player) {
                 $model = Yii::createObject(PlayerForm::class);
                 $model->attributes = self::attributesVal($player);
-                if (!$model->save($battle)) {
+                if ($model->save($battle) === null) {
                     return false;
                 }
             }
@@ -480,7 +480,7 @@ final class PostSalmonForm extends Model
 
     private function saveWaves(Salmon3 $battle): bool
     {
-        if (is_array($this->waves) && $this->waves) {
+        if (is_array($this->waves) && $this->waves !== []) {
             foreach (array_values($this->waves) as $i => $data) {
                 if (!$data) {
                     return false;
@@ -488,7 +488,7 @@ final class PostSalmonForm extends Model
 
                 $form = Yii::createObject(WaveForm::class);
                 $form->attributes = self::attributesVal($data);
-                if (!$form->save($battle, $i + 1)) {
+                if ($form->save($battle, $i + 1) === null) {
                     return false;
                 }
             }
@@ -508,7 +508,7 @@ final class PostSalmonForm extends Model
                 $form = Yii::createObject(BossForm::class);
                 $form->attributes = self::attributesVal($data);
                 // A numeric key of the JSON, such as "4", is an int key of the PHP array
-                if (!$form->save($battle, (string)$key)) {
+                if ($form->save($battle, (string)$key) === null) {
                     return false;
                 }
             }
@@ -520,7 +520,7 @@ final class PostSalmonForm extends Model
     private function saveAgentVariables(Salmon3 $battle): bool
     {
         $map = $this->agent_variables;
-        if (!is_array($map) || !$map) {
+        if (!is_array($map) || $map === []) {
             return true;
         }
 
@@ -571,7 +571,7 @@ final class PostSalmonForm extends Model
             ])
             ->limit(1)
             ->one();
-        return $model ? (int)$model->id : null;
+        return $model !== null ? (int)$model->id : null;
     }
 
     private static function guessStartAt(

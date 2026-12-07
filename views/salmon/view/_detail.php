@@ -157,7 +157,7 @@ $widget = Yii::createObject([
             ->limit(1)
             ->one();
 
-        if (!$schedule) {
+        if ($schedule === null) {
           // 正規のスケジュールデータが見つからない場合、
           // 持っているデータを元になんとなく表示する
           $period = $model->shift_period;
@@ -212,7 +212,7 @@ $widget = Yii::createObject([
       'attribute' => 'agent_id',
       'format' => 'raw',
       'value' => static function (Salmon2 $model, DetailView $widget): ?string {
-        if (!$model->agent) {
+        if ($model->agent === null) {
           return null;
         }
         return implode(' / ', [

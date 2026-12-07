@@ -44,9 +44,9 @@ final class GearConfiguration3Fingerprint
 
         return [
             'gear' => null,
-            'primary' => $primary ? $primary->key : null,
+            'primary' => $primary !== null ? $primary->key : null,
             'secondary' => array_map(
-                static fn (?Ability3 $secondary): ?string => $secondary ? $secondary->key : null,
+                static fn (?Ability3 $secondary): ?string => $secondary !== null ? $secondary->key : null,
                 $secondaries,
             ),
         ];

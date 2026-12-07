@@ -34,7 +34,7 @@ final class TeamNickname2 extends ActiveRecord
     {
         $name = mb_substr(trim($name), 0, 128, 'UTF-8');
 
-        if ($model = static::findOne(['name' => $name])) {
+        if (($model = static::findOne(['name' => $name])) !== null) {
             return $model;
         }
 
@@ -46,7 +46,7 @@ final class TeamNickname2 extends ActiveRecord
                 'mutex' => Yii::$app->pgMutex,
             ])->enter();
             try {
-                if ($model = static::findOne(['name' => $name])) {
+                if (($model = static::findOne(['name' => $name])) !== null) {
                     return $model;
                 }
 

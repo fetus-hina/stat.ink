@@ -37,7 +37,7 @@ final class BattlePlayer3FormValidator extends Validator
     public function validateAttribute($model, $attribute): void
     {
         $errors = $this->validateValueImpl($model->$attribute);
-        if (!$errors) {
+        if ($errors === []) {
             return;
         }
 
@@ -54,7 +54,7 @@ final class BattlePlayer3FormValidator extends Validator
     protected function validateValue($value): ?array
     {
         $errors = $this->validateValueImpl($value);
-        if (!$errors) {
+        if ($errors === []) {
             return null;
         }
 

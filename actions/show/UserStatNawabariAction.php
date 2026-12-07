@@ -45,7 +45,7 @@ final class UserStatNawabariAction extends BaseAction
         $user = User::findOne([
             'screen_name' => $request->get('screen_name'),
         ]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
         }
         $this->user = $user;
@@ -140,7 +140,7 @@ final class UserStatNawabariAction extends BaseAction
                 area: $map->area,
                 inked: $mapInked,
                 stats: $mapStats,
-                avgInked: $mapInked
+                avgInked: $mapInked !== []
                     ? array_sum($mapInked) / count($mapInked)
                     : ($mapStats['avg'] ?? null),
             );

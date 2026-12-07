@@ -52,7 +52,7 @@ final class ActivityWidget extends CalHeatmapWidget
             ],
         ];
 
-        if (!$user = $this->user) {
+        if (($user = $this->user) === null) {
             throw new InvalidConfigException();
         }
 

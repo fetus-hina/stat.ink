@@ -71,7 +71,7 @@ final class EggstraWorkAction extends Action
             !is_int($scheduleId) ||
             !isset($schedules[$scheduleId])
         ) {
-            if (!$schedules) {
+            if ($schedules === []) {
                 throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
             }
 
@@ -104,7 +104,7 @@ final class EggstraWorkAction extends Action
         $ruleOfThumbDistrib = null;
         $chartMax = null;
         if (
-            $abstract &&
+            $abstract !== null &&
             $histogram &&
             $abstract->average >= 1 &&
             $abstract->p50 !== null &&
@@ -138,7 +138,7 @@ final class EggstraWorkAction extends Action
     private static function estimatedDistrib(?EggstraWorkOfficialResult3 $official): ?NormalDistribution
     {
         if (
-            !$official ||
+            $official === null ||
             $official->gold < 1 ||
             $official->silver >= $official->gold ||
             $official->bronze >= $official->silver

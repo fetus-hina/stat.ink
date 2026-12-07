@@ -204,7 +204,7 @@ trait UpdateSalmonSchedule
             )
             ->limit(1)
             ->one();
-        if (!$schedule) {
+        if ($schedule === null) {
             // データないか何かおかしい
             return false;
         }
@@ -252,7 +252,7 @@ trait UpdateSalmonSchedule
             ])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             return true;
         }
 

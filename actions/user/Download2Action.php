@@ -29,7 +29,7 @@ final class Download2Action extends BaseAction
     #[Override]
     public function run(): array
     {
-        if (!$user = Yii::$app->user->getIdentity()) {
+        if (($user = Yii::$app->user->getIdentity()) === null) {
             throw new ServerErrorHttpException();
         }
         $this->user = $user;

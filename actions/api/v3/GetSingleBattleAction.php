@@ -37,7 +37,7 @@ final class GetSingleBattleAction extends Action
 
     public function run(string $uuid, bool $full = false): Response
     {
-        if (!preg_match(UuidRegexp::get(true), $uuid)) {
+        if (preg_match(UuidRegexp::get(true), $uuid) !== 1) {
             throw new BadRequestHttpException();
         }
 
@@ -75,7 +75,7 @@ final class GetSingleBattleAction extends Action
             ->limit(1)
             ->one();
 
-        if (!$model) {
+        if ($model === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 

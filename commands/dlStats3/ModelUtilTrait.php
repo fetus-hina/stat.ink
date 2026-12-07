@@ -82,7 +82,7 @@ trait ModelUtilTrait
 
     private static function gearAbilities(?BattlePlayer3 $player): string
     {
-        if (!$player) {
+        if ($player === null) {
             return '';
         }
 

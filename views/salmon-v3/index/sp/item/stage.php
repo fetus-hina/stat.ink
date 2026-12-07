@@ -18,9 +18,9 @@ use yii\web\View;
 
 echo Html::tag(
   'div',
-  $model->stage
+  $model->stage !== null
     ? Html::encode(Yii::t('app-map3', $model->stage->name))
-    : ($model->bigStage
+    : ($model->bigStage !== null
       ? Html::encode(Yii::t('app-map3', $model->bigStage->name))
       : '?'
     ),

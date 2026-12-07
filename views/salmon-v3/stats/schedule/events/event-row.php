@@ -45,7 +45,7 @@ foreach ($eventStats as $row1) {
     Html::encode(
       Yii::t('app-salmon-event3', $event->name ?? '(Normal)'),
     ),
-    ['class' => $event ? 'text-left' : 'text-center'],
+    ['class' => $event !== null ? 'text-left' : 'text-center'],
   ) . "\n" ?>
 <?php foreach ($tides as $tide) { ?>
 <?php $row = $tideStats[$tide->id] ?? null; ?>

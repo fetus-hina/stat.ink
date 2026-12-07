@@ -104,7 +104,7 @@ final class RuleTrendAction extends Action
             ->limit(1)
             ->one();
 
-        if (!$this->user) {
+        if ($this->user === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
     }
@@ -118,7 +118,7 @@ final class RuleTrendAction extends Action
         $rules = self::getRules();
         $ruleKey = $request->get('rule');
         $rule = is_string($ruleKey) ? ($rules[$ruleKey] ?? null) : null;
-        if (!$rule) {
+        if ($rule === null) {
             return $controller->redirect([
                 'show-v3/stats-rule-trend',
                 'screen_name' => $user->screen_name,
@@ -132,7 +132,7 @@ final class RuleTrendAction extends Action
         $lobbyGroup = null;
         if ($lobbyGroupKey !== null) {
             $lobbyGroup = is_string($lobbyGroupKey) ? ($lobbyGroups[$lobbyGroupKey] ?? null) : null;
-            if (!$lobbyGroup) {
+            if ($lobbyGroup === null) {
                 return $controller->redirect([
                     'show-v3/stats-rule-trend',
                     'screen_name' => $user->screen_name,
@@ -208,7 +208,7 @@ final class RuleTrendAction extends Action
                 '{{%battle3}}.[[id]]' => SORT_ASC,
             ]);
 
-        if ($lobbyGroup) {
+        if ($lobbyGroup !== null) {
             $query->andWhere(['{{%lobby3}}.[[group_id]]' => (int)$lobbyGroup->id]);
         }
 
@@ -238,7 +238,7 @@ final class RuleTrendAction extends Action
             TypeHelper::int(...),
             Yii::$app->cache->getOrSet([__METHOD__, $command->rawSql], $command->queryColumn(...), self::CACHE_DURATION),
         );
-        if (!$ids) {
+        if ($ids === []) {
             return [];
         }
 

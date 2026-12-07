@@ -25,7 +25,7 @@ final class IkalogVersion
     public static function isOutdated(Battle $battle): bool
     {
         $agent = $battle->agent;
-        if (!$agent || !static::isIkaLog($agent)) {
+        if ($agent === null || !static::isIkaLog($agent)) {
             return false;
         }
 
@@ -37,7 +37,7 @@ final class IkalogVersion
         // とりあえず目の前で必要なこととして、
         // v2.7.0/v2.8.0 のバトルでそのバージョンに非対応のクライアントを使っていれば怒る
         $gameVersion = $battle->splatoonVersion;
-        if (!$gameVersion) {
+        if ($gameVersion === null) {
             return false;
         }
         if (!in_array($gameVersion->tag, ['2.7.0', '2.8.0'], true)) {
@@ -45,7 +45,7 @@ final class IkalogVersion
         }
 
         $agentRevision = ARIkalogVersion::findOneByRevision($gitRevision);
-        if (!$agentRevision) {
+        if ($agentRevision === null) {
             return false;
         }
 
@@ -55,7 +55,7 @@ final class IkalogVersion
                 ? self::V2_7_0_MINIMUM_REVISION
                 : self::V2_8_0_MINIMUM_REVISION,
         );
-        if (!$minimumRevision) {
+        if ($minimumRevision === null) {
             return false;
         }
 
@@ -73,7 +73,7 @@ final class IkalogVersion
             return null;
         }
 
-        if (!preg_match('/^([0-9a-f]{7,})/', $agent->version, $match)) {
+        if (preg_match('/^([0-9a-f]{7,})/', $agent->version, $match) !== 1) {
             return null;
         }
 

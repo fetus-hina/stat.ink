@@ -38,7 +38,7 @@ final class MaintenanceInfo extends Widget
             ->recently()
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             return '';
         }
 

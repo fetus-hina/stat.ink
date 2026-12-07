@@ -78,7 +78,7 @@ final class Salmon2Query extends ActiveQuery
     public function getHumanReadableSummary(User $user): ?string
     {
         $summary = $this->summary();
-        if (!$summary || $summary['count'] < 1 || $summary['has_result'] < 1) {
+        if ($summary === [] || $summary['count'] < 1 || $summary['has_result'] < 1) {
             return null;
         }
 

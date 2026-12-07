@@ -113,21 +113,21 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
                 throw new RuntimeException($this->getFailedToFetchMessage());
             }
             $userData = $resourceOwner->toArray();
-            if (!$user = Yii::$app->user->identity) {
+            if (($user = Yii::$app->user->identity) === null) {
                 throw new ServerErrorHttpException();
             }
 
             $transaction = Yii::$app->db->beginTransaction();
             try {
                 $existing = $this->getCurrentUserLink($user);
-                if ($existing) {
+                if ($existing !== null) {
                     if (!$existing->delete()) {
                         throw new Exception();
                     }
                 }
 
                 $duplicate = $this->findDuplicateLink($externalId);
-                if ($duplicate) {
+                if ($duplicate !== null) {
                     $session->addFlash('danger', $this->getAlreadyIntegratedMessage());
                     $transaction->rollBack();
                     return $response->redirect(Url::to(['user/profile'], true), 303);

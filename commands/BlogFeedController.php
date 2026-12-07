@@ -63,7 +63,7 @@ final class BlogFeedController extends Controller
         echo "done.\n";
         $ret = [];
         foreach ($feed as $entry) {
-            if (!$entry->getDateCreated()) {
+            if ($entry->getDateCreated() === null) {
                 continue;
             }
             $ret[] = $entry;

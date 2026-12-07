@@ -68,7 +68,7 @@ $this->title = implode(
   array_filter(
     [
       Yii::t('app-salmon3', "{name}'s Salmon Stats", ['name' => $user->name]),
-      $map
+      $map !== null
         ? Yii::t('app-map3', $map->name)
         : null,
       Yii::t('app', '{from} - {to}', [

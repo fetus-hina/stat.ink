@@ -62,10 +62,10 @@ final class PasswordController extends Controller
             $password = $randomizer->getBytesFromString($passwordChars, self::PASSWORD_LENGTH);
 
             if (
-                preg_match('/[0-9]/', $password) &&
-                preg_match('/[A-Z]/', $password) &&
-                preg_match('/[a-z]/', $password) &&
-                preg_match('/[^0-9A-Za-z]/', $password)
+                preg_match('/[0-9]/', $password) === 1 &&
+                preg_match('/[A-Z]/', $password) === 1 &&
+                preg_match('/[a-z]/', $password) === 1 &&
+                preg_match('/[^0-9A-Za-z]/', $password) === 1
             ) {
                 return $password;
             }

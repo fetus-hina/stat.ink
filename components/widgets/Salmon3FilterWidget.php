@@ -69,7 +69,7 @@ final class Salmon3FilterWidget extends Widget
             $form = ActiveForm::begin([
                 'id' => $this->id,
                 'action' => [$this->route,
-                    'screen_name' => $this->user ? $this->user->screen_name : null,
+                    'screen_name' => $this->user !== null ? $this->user->screen_name : null,
                 ],
                 'method' => 'get',
             ]);

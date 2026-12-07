@@ -106,7 +106,7 @@ final class Battle3Helper
             return [];
         }
 
-        if (!$version = self::getWeaponMatchingGroupVersion($battle)) {
+        if (($version = self::getWeaponMatchingGroupVersion($battle)) === null) {
             return [];
         }
 
@@ -122,7 +122,7 @@ final class Battle3Helper
 
     public static function getWeaponMatchingGroupVersion(Battle3 $battle): ?XMatchingGroupVersion3
     {
-        if (!$gameVersion = $battle->version) {
+        if (($gameVersion = $battle->version) === null) {
             return null;
         }
 
@@ -158,7 +158,7 @@ final class Battle3Helper
         BattlePlayer3|BattleTricolorPlayer3|null $player,
         bool $disableSecondary = false,
     ): ?array {
-        if (!$player) {
+        if ($player === null) {
             return null;
         }
 
@@ -184,7 +184,7 @@ final class Battle3Helper
      */
     private static function calcGPsPerGear(?GearConfiguration3 $gear, bool $disableSecondary): ?array
     {
-        if (!$gear?->ability) {
+        if ($gear?->ability === null) {
             return null;
         }
 
@@ -198,7 +198,7 @@ final class Battle3Helper
             };
 
             foreach ($gear->gearConfigurationSecondary3s as $secondaryGear) {
-                if (!$ability = $secondaryGear->ability) {
+                if (($ability = $secondaryGear->ability) === null) {
                     continue;
                 }
 

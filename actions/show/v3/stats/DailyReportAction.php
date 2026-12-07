@@ -98,7 +98,7 @@ final class DailyReportAction extends Action
             ->limit(1)
             ->one();
 
-        if (!$this->user) {
+        if ($this->user === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
     }
@@ -133,7 +133,7 @@ final class DailyReportAction extends Action
     private function makeList(Connection $db, User $user, Spl3YearMonthForm $form): array
     {
         $rows = $this->query($db, $user, $form);
-        if (!$rows) {
+        if ($rows === []) {
             return [];
         }
 

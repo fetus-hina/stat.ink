@@ -115,7 +115,7 @@ final class DeathReason2 extends ActiveRecord
         return [
             'key' => $this->key,
             'name' => $this->getTranslatedNameList(),
-            'type' => $this->type
+            'type' => $this->type !== null
                 ? $this->type->toJsonArray()
                 : [
                     'key' => null,

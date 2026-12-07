@@ -26,12 +26,12 @@ $getClassName = static function (array $config): ?string {
     ) {
       $confValue = $config[$k]['class'];
       if (is_string($confValue)) {
-        if (preg_match('/\bcell-[\w-]+\b/', $confValue, $match)) {
+        if (preg_match('/\bcell-[\w-]+\b/', $confValue, $match) === 1) {
           return $match[0];
         }
       } elseif (is_array($confValue)) {
         foreach ($confValue as $v) {
-          if (is_string($v) && preg_match('/\bcell-[\w-]+\b/', $v, $match)) {
+          if (is_string($v) && preg_match('/\bcell-[\w-]+\b/', $v, $match) === 1) {
             return $match[0];
           }
         }

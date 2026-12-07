@@ -12,7 +12,7 @@ use app\models\Salmon3;
 return [
   'label' => Yii::t('app', 'Game Version'),
   'value' => static function (Salmon3 $model): string {
-    if (!$model->version) {
+    if ($model->version === null) {
       return Yii::t('app', 'Unknown');
     }
 

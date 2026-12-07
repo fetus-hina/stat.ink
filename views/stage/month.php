@@ -75,7 +75,7 @@ $this->registerCss('tr.max>td{font-weight:bold}');
 
   <?= SnsWidget::widget() . "\n" ?>
 
-<?php if ($nextPrev) { ?>
+<?php if ($nextPrev !== []) { ?>
   <div class="row" style="margin-bottom:15px">
     <?= implode('', $nextPrev) . "\n" ?>
   </div>

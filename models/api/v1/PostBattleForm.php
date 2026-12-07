@@ -293,7 +293,7 @@ final class PostBattleForm extends Model
         if (trim(TypeHelper::stringOrEmpty($this->uuid)) === '') {
             return null;
         }
-        if (!$user = $this->getUser()) {
+        if (($user = $this->getUser()) === null) {
             return null;
         }
         $t = DateTimeHelper::requestTime();
@@ -470,7 +470,7 @@ final class PostBattleForm extends Model
             return;
         }
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
-        if ($binary === false || !@imagecreatefromstring($binary)) {
+        if ($binary === false || @imagecreatefromstring($binary) === false) {
             $this->addError($attribute, 'Could not decode binary that contained an image data.');
             return;
         }
@@ -549,14 +549,14 @@ final class PostBattleForm extends Model
 
         $value = $this->$attr;
         if (is_string($value)) {
-            if (preg_match('/^v?([0-9.]+)/', trim($value), $match)) {
+            if (preg_match('/^v?([0-9.]+)/', trim($value), $match) === 1) {
                 $version = SplatoonVersion::find()
                     ->andWhere(['or',
                         ['tag' => $match[1]],
                         ['name' => $match[1]],
                     ])
                     ->one();
-                if ($version) {
+                if ($version !== null) {
                     $this->$attr = $version->tag;
                     return;
                 }
@@ -574,7 +574,7 @@ final class PostBattleForm extends Model
         $value = $this->$attr;
         if (is_string($value)) {
             $value = trim($value);
-            if (preg_match('/^\d{4}-\d{2}-\d{2}/', $value)) {
+            if (preg_match('/^\d{4}-\d{2}-\d{2}/', $value) === 1) {
                 return;
             }
         }
@@ -593,7 +593,7 @@ final class PostBattleForm extends Model
 
     public function toBattle(): Battle
     {
-        if (!$user = $this->getUser()) {
+        if (($user = $this->getUser()) === null) {
             throw new RuntimeException('The user is not found');
         }
 
@@ -717,7 +717,7 @@ final class PostBattleForm extends Model
             foreach ((array)$this->death_reasons as $key => $count) {
                 $reason = DeathReason::findOne(['key' => $key]);
                 // The counts are read as validateDeathReasons() checked them (true is 1)
-                if ($key === 'unknown' || !$reason) {
+                if ($key === 'unknown' || $reason === null) {
                     $unknownCount += (int)filter_var($count, FILTER_VALIDATE_INT);
                 } else {
                     $o = new BattleDeathReason();
@@ -729,7 +729,7 @@ final class PostBattleForm extends Model
             }
             if ($unknownCount > 0) {
                 $reason = DeathReason::findOne(['key' => 'unknown']);
-                if ($reason) {
+                if ($reason !== null) {
                     $o = new BattleDeathReason();
                     $o->battle_id = $battle->id;
                     $o->reason_id = $reason->id;
@@ -745,7 +745,7 @@ final class PostBattleForm extends Model
      */
     public function toPlayers(Battle $battle): Generator
     {
-        if (is_array($this->players) && $this->players) {
+        if (is_array($this->players) && $this->players !== []) {
             foreach ($this->players as $form) {
                 if (!$form instanceof PostBattlePlayerForm) {
                     throw new Exception('Logic error: assert: instanceof PostBattlePlayerForm');
@@ -764,8 +764,8 @@ final class PostBattleForm extends Model
                     'battle_id' => $battle->id,
                     'is_my_team' => $form->team === 'my',
                     'is_me' => $form->is_me === 'yes',
-                    'weapon_id' => $weapon ? $weapon->id : null,
-                    'rank_id' => $rank ? $rank->id : null,
+                    'weapon_id' => $weapon !== null ? $weapon->id : null,
+                    'rank_id' => $rank !== null ? $rank->id : null,
                     'level' => InputValueHelper::optionalInt($form->level),
                     'rank_in_team' => InputValueHelper::optionalInt($form->rank_in_team),
                     'kill' => InputValueHelper::optionalInt($form->kill),
@@ -824,7 +824,7 @@ final class PostBattleForm extends Model
         $this->automated = 'no';
         if (!TypeHelper::isBlank($this->agent)) {
             $attr = AgentAttribute::findOne(['name' => TypeHelper::stringOrEmpty($this->agent)]);
-            if ($attr && $attr->is_automated) {
+            if ($attr !== null && $attr->is_automated) {
                 $this->automated = 'yes';
             }
         }
@@ -854,26 +854,26 @@ final class PostBattleForm extends Model
                 if (TypeHelper::isBlank($aKey)) {
                     $secondaryAbilityIdList[] = null;
                 } else {
-                    if ($a = Ability::findOne(['key' => $aKey])) {
+                    if (($a = Ability::findOne(['key' => $aKey])) !== null) {
                         $secondaryAbilityIdList[] = $a->id;
                     }
                 }
             }
         }
         $fingerPrint = GearConfiguration::generateFingerPrint(
-            $gearModel ? $gearModel->id : null,
-            $primaryAbility ? $primaryAbility->id : null,
+            $gearModel !== null ? $gearModel->id : null,
+            $primaryAbility !== null ? $primaryAbility->id : null,
             $secondaryAbilityIdList,
         );
 
         $lock = CriticalSection::lock(__METHOD__, 60);
         try {
             $config = GearConfiguration::findOne(['finger_print' => $fingerPrint]);
-            if (!$config) {
+            if ($config === null) {
                 $config = new GearConfiguration();
                 $config->finger_print = $fingerPrint;
-                $config->gear_id = $gearModel ? $gearModel->id : null;
-                $config->primary_ability_id = $primaryAbility ? $primaryAbility->id : null;
+                $config->gear_id = $gearModel !== null ? $gearModel->id : null;
+                $config->primary_ability_id = $primaryAbility !== null ? $primaryAbility->id : null;
                 if (!$config->save()) {
                     throw new Exception('Could not save gear_counfiguration');
                 }
@@ -911,7 +911,7 @@ final class PostBattleForm extends Model
             ->orderBy('[[from]] DESC')
             ->limit(1)
             ->one();
-        if (!$ikalogReq) {
+        if ($ikalogReq === null) {
             // 最小IkaLogバージョンの定義がなければokと見なす
             return true;
         }

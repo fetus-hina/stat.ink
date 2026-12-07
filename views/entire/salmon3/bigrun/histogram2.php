@@ -83,7 +83,7 @@ $makeDistributionData = static function (NormalDistribution $nd) use ($abstract,
 };
 
 $datasetNormalDistrib = null;
-if ($normalDistrib && $abstract && $chartMax > 0) {
+if ($normalDistrib !== null && $abstract !== null && $chartMax > 0) {
   $datasetNormalDistrib = [
     'backgroundColor' => [ new JsExpression('window.colorScheme.graph1') ],
     'borderColor' => [ new JsExpression('window.colorScheme.graph1') ],
@@ -96,7 +96,7 @@ if ($normalDistrib && $abstract && $chartMax > 0) {
 }
 
 $datasetEstimatedDistrib = null;
-if ($estimatedDistrib && $abstract && $chartMax > 0) {
+if ($estimatedDistrib !== null && $abstract !== null && $chartMax > 0) {
   $datasetEstimatedDistrib = [
     'backgroundColor' => [ new JsExpression('window.colorScheme.moving1') ],
     'borderColor' => [ new JsExpression('window.colorScheme.moving1') ],
@@ -109,7 +109,7 @@ if ($estimatedDistrib && $abstract && $chartMax > 0) {
 }
 
 $datasetRuleOfThumbDistrib = null;
-if (!$datasetEstimatedDistrib && $ruleOfThumbDistrib && $abstract && $chartMax > 0) {
+if (($datasetEstimatedDistrib ?? []) === [] && $ruleOfThumbDistrib !== null && $abstract !== null && $chartMax > 0) {
   $datasetRuleOfThumbDistrib = [
     'backgroundColor' => [ new JsExpression('window.colorScheme.moving1') ],
     'borderColor' => [ new JsExpression('window.colorScheme.moving1') ],

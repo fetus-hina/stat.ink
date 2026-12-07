@@ -72,7 +72,7 @@ final class PostSalmonAction extends Action
             ->andWhere(['uuid' => $uuid])
             ->limit(1)
             ->one();
-        if (!$battle) {
+        if ($battle === null) {
             throw new ServerErrorHttpException('Could not load the saved job');
         }
 

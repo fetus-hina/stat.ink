@@ -97,7 +97,7 @@ final class KDWin2Action extends ViewAction
     public function getLatestVersionGroup(): SplatoonVersionGroup2
     {
         $version = SplatoonVersion2::findCurrentVersion();
-        if (!$version) {
+        if ($version === null) {
             throw new ServerErrorHttpException(
                 'Could not determinate current game version',
             );

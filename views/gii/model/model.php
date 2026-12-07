@@ -50,7 +50,7 @@ $nullable = static fn (ColumnSchema $column, ?string $type): ?string => $type !=
   : $type;
 // A hasOne relation is non-null only when its link is a foreign key of this table whose columns are all NOT NULL
 $relationNullable = static function (string $code, bool $hasMany) use ($tableSchema): bool {
-  if ($hasMany || !preg_match('/->hasOne\(\s*[\w\\\\]+::class(?:Name\(\))?,\s*\[(.*?)\]\s*\)/s', $code, $match)) {
+  if ($hasMany || preg_match('/->hasOne\(\s*[\w\\\\]+::class(?:Name\(\))?,\s*\[(.*?)\]\s*\)/s', $code, $match) !== 1) {
     return !$hasMany;
   }
 
@@ -66,7 +66,7 @@ $relationNullable = static function (string $code, bool $hasMany) use ($tableSch
     $foreignKey = TypeHelper::array($foreignKey);
     unset($foreignKey[0]);
     ksort($foreignKey);
-    if ($link && $foreignKey === $link) {
+    if ($link !== [] && $foreignKey === $link) {
       return array_any(
         array_keys($link),
         static fn (string $column): bool => $tableSchema->getColumn($column)->allowNull ?? true,

@@ -87,12 +87,12 @@ final class Agent extends ActiveRecord
     public function getIsAutomatedByDefault(): bool
     {
         $attr = $this->agentAttribute;
-        return $attr && $attr->is_automated;
+        return $attr !== null && $attr->is_automated;
     }
 
     public function getProductUrl(): ?string
     {
-        if (!$attr = $this->agentAttribute) {
+        if (($attr = $this->agentAttribute) === null) {
             return null;
         }
         if (trim((string)$attr->link_url) === '') {
@@ -103,9 +103,9 @@ final class Agent extends ActiveRecord
 
     public function getVersionUrl(): ?string
     {
-        if ($this->getIsIkalog() && preg_match('/^[0-9a-f]{7,}/', $this->version, $match)) {
+        if ($this->getIsIkalog() && preg_match('/^[0-9a-f]{7,}/', $this->version, $match) === 1) {
             $ikalog = IkalogVersion::findOneByRevision($match[0]);
-            if ($ikalog) {
+            if ($ikalog !== null) {
                 return sprintf(
                     'https://github.com/hasegaw/IkaLog/tree/%s',
                     rawurlencode($ikalog->revision),
@@ -113,7 +113,7 @@ final class Agent extends ActiveRecord
             }
         }
         if ($this->getIsStatinkWeb()) {
-            if (preg_match('/\(([0-9a-f]{7,}\b)/', $this->version, $match)) {
+            if (preg_match('/\(([0-9a-f]{7,}\b)/', $this->version, $match) === 1) {
                 $version = Version::getFullHash($match[1]);
                 if ($version) {
                     return sprintf(

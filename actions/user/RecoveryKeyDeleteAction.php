@@ -28,7 +28,7 @@ final class RecoveryKeyDeleteAction extends BaseAction
     #[Override]
     public function run(): Response
     {
-        if (!$ident = Yii::$app->user->getIdentity()) {
+        if (($ident = Yii::$app->user->getIdentity()) === null) {
             throw new ServerErrorHttpException();
         }
         $req = Yii::$app->request;
@@ -46,7 +46,7 @@ final class RecoveryKeyDeleteAction extends BaseAction
             'used_at' => null,
             'revoked_at' => null,
         ]);
-        if ($model) {
+        if ($model !== null) {
             $model->revoked_at = date(
                 DateTime::ATOM,
                 DateTimeHelper::requestTime(),

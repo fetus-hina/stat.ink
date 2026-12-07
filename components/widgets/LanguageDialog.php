@@ -168,7 +168,7 @@ final class LanguageDialog extends Dialog
 
     private function langText(string $text, string $langCode): string
     {
-        if (!preg_match('/^([a-z]+)-([a-z]+)/i', $langCode, $match)) {
+        if (preg_match('/^([a-z]+)-([a-z]+)/i', $langCode, $match) !== 1) {
             return Html::encode($text);
         }
 

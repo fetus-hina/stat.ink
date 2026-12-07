@@ -32,7 +32,7 @@ final class PasskeyReauthStartAction extends BaseAction
     public function run(): array|stdClass
     {
         $ident = Yii::$app->user->getIdentity();
-        if (!$ident) {
+        if ($ident === null) {
             throw new BadRequestHttpException('Bad Request');
         }
 
@@ -46,7 +46,7 @@ final class PasskeyReauthStartAction extends BaseAction
                 'credential_id',
             ),
         );
-        if (!$credentialIds) {
+        if ($credentialIds === []) {
             return PasskeyResponse::failure('no_passkey');
         }
 

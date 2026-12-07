@@ -42,7 +42,7 @@ return [
     $rankBefore = $model->rankBefore;
     $rankAfter = $model->rankAfter;
     $change = $renderPointChange($model->rank_exp_change);
-    if (!$rankBefore && !$rankAfter) {
+    if ($rankBefore === null && $rankAfter === null) {
       return $change ? Html::encode($change) : null;
     }
 

@@ -37,7 +37,7 @@ final class BattleAgentVariable3Validator extends Validator
     public function validateAttribute($model, $attribute): void
     {
         $errors = $this->validateValueImpl($model->$attribute);
-        if (!$errors) {
+        if ($errors === []) {
             return;
         }
 
@@ -54,7 +54,7 @@ final class BattleAgentVariable3Validator extends Validator
     protected function validateValue($value): ?array
     {
         $errors = $this->validateValueImpl($value);
-        if (!$errors) {
+        if ($errors === []) {
             return null;
         }
 
@@ -68,7 +68,7 @@ final class BattleAgentVariable3Validator extends Validator
     {
         if (
             $value === null ||
-            (is_array($value) && !$value) // empty array
+            (is_array($value) && $value === []) // empty array
         ) {
             return [];
         }

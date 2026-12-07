@@ -55,7 +55,7 @@ trait TypeHelperTrait
             return null;
         }
 
-        if (!preg_match('/^[0-9a-f]{6}(?:[0-9a-f]{2})?$/i', $value)) {
+        if (preg_match('/^[0-9a-f]{6}(?:[0-9a-f]{2})?$/i', $value) !== 1) {
             return null;
         }
 
@@ -157,13 +157,13 @@ trait TypeHelperTrait
         }
 
         $model = $modelClass::find()->andWhere(['key' => $value])->limit(1)->one();
-        if ($model) {
+        if ($model !== null) {
             return TypeHelper::int($model->getAttribute('id'));
         }
 
         if ($aliasClass && $aliasAttr) {
             $model = $aliasClass::find()->andWhere(['key' => $value])->limit(1)->one();
-            if ($model && isset($model->$aliasAttr)) {
+            if ($model !== null && isset($model->$aliasAttr)) {
                 return (int)TypeHelper::numericOrNull($model->$aliasAttr);
             }
         }
@@ -178,7 +178,7 @@ trait TypeHelperTrait
                 ->andWhere(['internal_id' => $idB64Str])
                 ->limit(1)
                 ->one();
-            if ($model) {
+            if ($model !== null) {
                 return (int)$model->id;
             }
         }

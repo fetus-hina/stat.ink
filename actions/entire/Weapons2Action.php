@@ -125,7 +125,7 @@ final class Weapons2Action extends BaseAction
             static fn (mixed $row): int => TypeHelper::int(TypeHelper::array($row)['weapon_id']),
             $qTrend->all(),
         );
-        if (!$trendIds) {
+        if ($trendIds === []) {
             return [];
         }
         $query = new Query()
@@ -298,13 +298,13 @@ final class Weapons2Action extends BaseAction
             // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
             if ($term === '') {
                 // nothing to do
-            } elseif (preg_match('/^(\d{4})-(\d{2})$/', $term, $match)) {
+            } elseif (preg_match('/^(\d{4})-(\d{2})$/', $term, $match) === 1) {
                 $query->andWhere([
                     '{{stat_weapon2_use_count_per_month}}.[[year_month]]' =>
                         intval($match[1], 10) * 100 + intval($match[2], 10),
                 ]);
             } elseif (substr($term, 0, 1) === 'v') {
-                if (!$v1 = SplatoonVersion2::findOne(['tag' => substr($term, 1)])) {
+                if (($v1 = SplatoonVersion2::findOne(['tag' => substr($term, 1)])) === null) {
                     throw new Exception();
                 }
                 $v2 = SplatoonVersion2::find()
@@ -317,7 +317,7 @@ final class Weapons2Action extends BaseAction
                     '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
                     YearMonth::fromDateString($v1->released_at),
                 ]);
-                if ($v2) {
+                if ($v2 !== null) {
                     $query->andWhere([
                         '<',
                         '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
@@ -325,7 +325,7 @@ final class Weapons2Action extends BaseAction
                     ]);
                 }
             } elseif (substr($term, 0, 2) === '~v') {
-                if (!$vg = SplatoonVersionGroup2::findOne(['tag' => substr($term, 2)])) {
+                if (($vg = SplatoonVersionGroup2::findOne(['tag' => substr($term, 2)])) === null) {
                     throw new Exception();
                 }
 
@@ -348,7 +348,7 @@ final class Weapons2Action extends BaseAction
                     '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
                     YearMonth::fromDateString($v1->released_at),
                 ]);
-                if ($v3) {
+                if ($v3 !== null) {
                     $query->andWhere([
                         '<',
                         '{{stat_weapon2_use_count_per_month}}.[[year_month]]',

@@ -130,10 +130,10 @@ SalmonWorkListAsset::register($this);
       'contentOptions' => ['class' => 'cell-special'],
       'label' => Yii::t('app', 'Special'),
       'value' => static function (Salmon2 $model): ?string {
-        if (!$myData = $model->myData) {
+        if (($myData = $model->myData) === null) {
           return null;
         }
-        if (!$special = $myData->special) {
+        if (($special = $myData->special) === null) {
           return null;
         }
         return Yii::t('app-special2', $special->name);
@@ -431,14 +431,14 @@ SalmonWorkListAsset::register($this);
       $from = $model->shift_period
         ? (BattleHelper::periodToRange2DT($model->shift_period)[0])
         : null;
-      $shift = $from
+      $shift = $from !== null
         ? SalmonSchedule2::findOne(['start_at' => $from->format(DateTime::ATOM)])
         : null;
       BattleListGroupHeaderAsset::register($this);
       return Html::tag('tr', Html::tag(
         'td',
         (function () use ($fmt, $from, $shift, $user): string {
-          if ($shift) {
+          if ($shift !== null) {
             $weapons = ArrayHelper::getColumn(
               SalmonWeapon2::find()
                 ->with(['weapon'])
@@ -465,7 +465,7 @@ SalmonWorkListAsset::register($this);
               $fmt->asHtmlDatetimeEx($shift->end_at, 'medium', 'short'),
               implode(' ', array_map(
                 static function (?Weapon2 $weapon) use ($asset): string {
-                  if (!$weapon) {
+                  if ($weapon === null) {
                     return Html::tag('span', (string)FA::fas('question')->fw(), [
                       'class' => 'auto-tooltip',
                       'title' => Yii::t('app-salmon2', 'Random'),
@@ -490,7 +490,7 @@ SalmonWorkListAsset::register($this);
             ]);
           }
 
-          if ($from) {
+          if ($from !== null) {
             return sprintf('%s -', $fmt->asHtmlDatetimeEx($from, 'medium', 'short'));
           }
 

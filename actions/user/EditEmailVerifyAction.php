@@ -49,7 +49,7 @@ final class EditEmailVerifyAction extends ViewAction
         $form->validVerifyCode = $code;
 
         if ($form->validate()) {
-            if (!$user = Yii::$app->user->identity) {
+            if (($user = Yii::$app->user->identity) === null) {
                 throw new ServerErrorHttpException();
             }
             $oldEmail = null;

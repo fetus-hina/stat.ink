@@ -108,7 +108,7 @@ final class SplatoonVersionGroup2 extends ActiveRecord
             ->limit(1)
             ->one();
 
-        return $nextVersion
+        return $nextVersion !== null
             ? new DateTimeImmutable($nextVersion->released_at)
             : null;
     }

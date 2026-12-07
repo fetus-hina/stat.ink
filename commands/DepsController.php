@@ -83,7 +83,7 @@ final class DepsController extends Controller
 
         $auditSection = $this->buildAuditSection();
 
-        if (!$appComposer && !$deployComposer && !$npm) {
+        if ($appComposer === [] && $deployComposer === [] && $npm === []) {
             fwrite(STDERR, "[info] No package version changes detected\n");
             echo $this->assembleBody(null, $auditSection);
             return ExitCode::OK;
@@ -166,21 +166,21 @@ final class DepsController extends Controller
         }
 
         // Fail closed: a lock file that could not be compared must not pass the check
-        if ($errors) {
+        if ($errors !== []) {
             echo "## Downgrade check failed\n\n";
             echo "Could not compare the following lock files with HEAD:\n\n";
             echo implode("\n", $errors) . "\n";
-            if ($lines) {
+            if ($lines !== []) {
                 echo "\n";
             }
         }
 
-        if ($lines) {
+        if ($lines !== []) {
             echo "## Downgrades detected\n\n";
             echo implode("\n", $lines) . "\n";
         }
 
-        if ($errors || $lines) {
+        if ($errors !== [] || $lines !== []) {
             return ExitCode::UNSPECIFIED_ERROR;
         }
 
@@ -667,7 +667,7 @@ final class DepsController extends Controller
             $this->renderChangeList($appComposer),
         ];
 
-        if ($deployComposer) {
+        if ($deployComposer !== []) {
             $sections[] = '## Changed packages (PHP / deploy/composer.lock)';
             $sections[] = $this->renderChangeList($deployComposer);
         }
@@ -705,7 +705,7 @@ final class DepsController extends Controller
      */
     private function renderChangeList(array $changes): string
     {
-        if (!$changes) {
+        if ($changes === []) {
             return "(no changes)\n";
         }
         $lines = [];

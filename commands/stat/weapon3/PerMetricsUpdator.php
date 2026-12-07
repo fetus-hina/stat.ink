@@ -138,7 +138,7 @@ final class PerMetricsUpdator
             ->andWhere(['key' => 'tricolor'])
             ->limit(1)
             ->one($db);
-        if (!$tricolor) {
+        if ($tricolor === null) {
             throw new Exception();
         }
 

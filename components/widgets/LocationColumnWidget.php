@@ -113,7 +113,7 @@ final class LocationColumnWidget extends Widget
 
         try {
             $city = $this->getCityInfo();
-            if (!$city) {
+            if ($city === null) {
                 return null;
             }
 
@@ -129,7 +129,7 @@ final class LocationColumnWidget extends Widget
     protected function renderLocationText(City $city): string
     {
         $get = function (?AbstractNamedRecord $obj): ?string {
-            if (!$obj) {
+            if ($obj === null) {
                 return null;
             }
 

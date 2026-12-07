@@ -53,7 +53,7 @@ $ruleTotal = static function (string $ruleKey) use ($data): ?array {
   $b = 0;
   $k = 0;
   foreach ($data as $map) {
-    if ($tmp = $map->rules[$ruleKey] ?? null) {
+    if (($tmp = $map->rules[$ruleKey] ?? null) !== null) {
       $b += $tmp->battles;
       $k += $tmp->knockouts;
     }
@@ -96,7 +96,7 @@ $ruleTotal = static function (string $ruleKey) use ($data): ?array {
           <th><?= $this->render('knockout/legends') ?></th>
 <?php foreach (array_keys($rules) as $ruleKey) { ?>
           <td><?php
-            if ($json = $ruleTotal($ruleKey)) {
+            if ((($json = $ruleTotal($ruleKey)) ?? []) !== []) {
               echo Html::tag('div', '', [
                 'class' => 'pie-flot-container',
                 'data' => [
@@ -117,7 +117,7 @@ $ruleTotal = static function (string $ruleKey) use ($data): ?array {
 <?php foreach (array_keys($rules) as $ruleKey) { ?>
           <td><?php
             $tmp = $_->rules[$ruleKey] ?? null;
-            if ($tmp && $tmp->battles > 0) {
+            if ($tmp !== null && $tmp->battles > 0) {
               echo Html::tag('div', '', [
                 'class' => 'pie-flot-container',
                 'data' => [

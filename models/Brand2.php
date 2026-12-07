@@ -100,8 +100,8 @@ final class Brand2 extends ActiveRecord
         return [
             'key' => $this->key,
             'name' => Translator::translateToAll('app-brand2', $this->name),
-            'strength' => $this->strength ? $this->strength->toJsonArray() : null,
-            'weakness' => $this->weakness ? $this->weakness->toJsonArray() : null,
+            'strength' => $this->strength !== null ? $this->strength->toJsonArray() : null,
+            'weakness' => $this->weakness !== null ? $this->weakness->toJsonArray() : null,
         ];
     }
 

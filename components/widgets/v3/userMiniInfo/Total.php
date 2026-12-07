@@ -32,7 +32,7 @@ final class Total extends Widget
     public function run(): string
     {
         $user = $this->user;
-        if (!$user) {
+        if ($user === null) {
             return '';
         }
 

@@ -111,23 +111,23 @@ final class CauseOfDeathAction extends Action
             'name' => $model->getTranslatedNameList(),
         ];
 
-        if ($model->type) {
+        if ($model->type !== null) {
             $results['type'] = $model->type->key;
             switch ($model->type->key) {
                 case 'main':
-                    if ($model->weapon) {
+                    if ($model->weapon !== null) {
                         $results['related_to'] = $model->weapon->key;
                     }
                     break;
 
                 case 'sub':
-                    if ($model->subweapon) {
+                    if ($model->subweapon !== null) {
                         $results['related_to'] = $model->subweapon->key;
                     }
                     break;
 
                 case 'special':
-                    if ($model->special) {
+                    if ($model->special !== null) {
                         $results['related_to'] = $model->special->key;
                     }
                     break;

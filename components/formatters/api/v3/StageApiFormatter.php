@@ -18,7 +18,7 @@ final class StageApiFormatter
      */
     public static function toJson(?Map3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

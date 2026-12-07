@@ -75,7 +75,7 @@ final class Btl2SplatnetJsonAction extends Action
                         ->limit(2000)
                         ->column(),
                 );
-                if (!$idList) {
+                if ($idList === []) {
                     return;
                 }
 

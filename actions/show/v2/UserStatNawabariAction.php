@@ -24,7 +24,7 @@ final class UserStatNawabariAction extends BaseAction
     {
         $request = Yii::$app->getRequest();
         $this->user = User::findOne(['screen_name' => $request->get('screen_name')]);
-        if (!$this->user) {
+        if ($this->user === null) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
         }
 

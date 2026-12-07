@@ -42,7 +42,7 @@ final class BattleItem3Widget extends BaseWidget
     #[Override]
     public function getIsWin(): ?bool
     {
-        if ($result = $this->model->result) {
+        if (($result = $this->model->result) !== null) {
             return $result->is_win;
         }
 
@@ -52,7 +52,7 @@ final class BattleItem3Widget extends BaseWidget
     #[Override]
     public function getIsDraw(): ?bool
     {
-        if ($result = $this->model->result) {
+        if (($result = $this->model->result) !== null) {
             return $result->key === 'draw';
         }
 
@@ -87,7 +87,7 @@ final class BattleItem3Widget extends BaseWidget
     #[Override]
     public function getMapName(): string
     {
-        if (!$map = $this->model->map) {
+        if (($map = $this->model->map) === null) {
             return Yii::t('app', 'Unknown');
         }
         return Yii::t('app-map3', $map->name);
@@ -98,20 +98,20 @@ final class BattleItem3Widget extends BaseWidget
     {
         $rule = $this->model->rule;
         $lobby = $this->model->lobby;
-        if (!$rule && !$lobby) {
+        if ($rule === null && $lobby === null) {
             return Yii::t('app', 'Unknown');
         }
 
         return vsprintf('%s - %s', [
-            $rule ? Yii::t('app-rule3', $rule->name) : Yii::t('app', 'Unknown'),
-            $lobby ? Yii::t('app-lobby3', $lobby->name) : Yii::t('app', 'Unknown'),
+            $rule !== null ? Yii::t('app-rule3', $rule->name) : Yii::t('app', 'Unknown'),
+            $lobby !== null ? Yii::t('app-lobby3', $lobby->name) : Yii::t('app', 'Unknown'),
         ]);
     }
 
     #[Override]
     public function getWeaponName(): string
     {
-        if (!$weapon = $this->model->weapon) {
+        if (($weapon = $this->model->weapon) === null) {
             return Yii::t('app', 'Unknown');
         }
         return Yii::t('app-weapon3', $weapon->name);

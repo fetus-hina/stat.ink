@@ -32,7 +32,7 @@ final class SlackAddAction extends BaseAction
             $params = $request->bodyParams;
             $form->load(is_array($params) ? $params : []);
             if ($form->validate()) {
-                if (!$ident = Yii::$app->user->getIdentity()) {
+                if (($ident = Yii::$app->user->getIdentity()) === null) {
                     throw new ServerErrorHttpException();
                 }
 

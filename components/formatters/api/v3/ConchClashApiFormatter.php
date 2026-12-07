@@ -18,7 +18,7 @@ final class ConchClashApiFormatter
      */
     public static function toJson(?ConchClash3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

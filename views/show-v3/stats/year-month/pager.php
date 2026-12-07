@@ -24,7 +24,7 @@ use yii\web\View;
 
 $prev = $form->getPrevMonth();
 $next = $form->getNextMonth();
-if (!$prev && !$next) {
+if ($prev === null && $next === null) {
   return;
 }
 
@@ -38,18 +38,18 @@ $makeUrl = static fn (DateTimeInterface $date): string => Url::to(
   true,
 );
 
-if ($prev && ($registerLinkTags ?? false)) {
+if ($prev !== null && ($registerLinkTags ?? false)) {
   $this->registerLinkTag(['rel' => 'prev', 'href' => $makeUrl($prev)]);
 }
 
-if ($next && ($registerLinkTags ?? false)) {
+if ($next !== null && ($registerLinkTags ?? false)) {
   $this->registerLinkTag(['rel' => 'next', 'href' => $makeUrl($next)]);
 }
 
 ?>
 <div class="row mb-3">
   <div class="col-xs-6">
-<?php if ($prev) { ?>
+<?php if ($prev !== null) { ?>
     <?= Html::a(
       implode(' ', [
         Icon::prevPage(),
@@ -61,7 +61,7 @@ if ($next && ($registerLinkTags ?? false)) {
 <?php } ?>
   </div>
   <div class="col-xs-6 text-right">
-<?php if ($next) { ?>
+<?php if ($next !== null) { ?>
     <?= Html::a(
       implode(' ', [
         Html::encode(Yii::t('app', 'Next Month')),

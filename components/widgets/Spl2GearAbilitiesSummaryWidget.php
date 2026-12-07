@@ -48,7 +48,7 @@ final class Spl2GearAbilitiesSummaryWidget extends Widget
 
     private function renderTable(): ?string
     {
-        if (!$this->summary) {
+        if (($this->summary ?? []) === []) {
             return null;
         }
 
@@ -70,7 +70,7 @@ final class Spl2GearAbilitiesSummaryWidget extends Widget
                         'label' => Yii::t('app-gearstat', 'Gear Abilities'),
                         'format' => 'raw',
                         'value' => function (Ability2Info $model): string {
-                            if (!$ability = $model->ability) {
+                            if (($ability = $model->ability) === null) {
                                 return '';
                             }
 
@@ -100,7 +100,7 @@ final class Spl2GearAbilitiesSummaryWidget extends Widget
                             );
                             if (
                                 $ability->key === 'special_power_up' &&
-                                $model->weapon
+                                $model->weapon !== null
                             ) {
                                 $sp = $model->weapon->special;
                                 $icons = Spl2WeaponAsset::register($this->view);
@@ -200,7 +200,7 @@ final class Spl2GearAbilitiesSummaryWidget extends Widget
                                 ]);
                             }
 
-                            if (!$gp = $model->get57Format()) {
+                            if (($gp = $model->get57Format()) === 0) {
                                 return '';
                             }
 

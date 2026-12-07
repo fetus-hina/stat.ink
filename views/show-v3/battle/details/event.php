@@ -17,7 +17,7 @@ return [
   'label' => Yii::t('app-lobby3', 'Challenge'),
   'format' => 'raw',
   'value' => static function (Battle3 $model): ?string {
-    if (!$event = $model->event) {
+    if (($event = $model->event) === null) {
       return null;
     }
 

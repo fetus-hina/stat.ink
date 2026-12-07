@@ -76,7 +76,7 @@ trait XStatsTrait
     ): Query {
         $null = new Expression('NULL');
 
-        if (!$lobby = Lobby3::find()->andWhere(['key' => 'xmatch'])->limit(1)->one()) {
+        if (($lobby = Lobby3::find()->andWhere(['key' => 'xmatch'])->limit(1)->one()) === null) {
             throw new LogicException();
         }
 

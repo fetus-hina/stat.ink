@@ -49,7 +49,7 @@ if (!$configured) {
   ) . "\n" ?>
   <?= Html::tag(
     'td',
-    $user->loginWithTwitter
+    $user->loginWithTwitter !== null
       ? $this->render('twitter/integrated', compact('user'))
       : $this->render('twitter/disabled', compact('user')),
   ) . "\n" ?>

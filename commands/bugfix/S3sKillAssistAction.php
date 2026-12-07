@@ -56,7 +56,7 @@ final class S3sKillAssistAction extends Action
      */
     public function run(): int
     {
-        if (!$agentIds = $this->getTargetS3sIds()) {
+        if (($agentIds = $this->getTargetS3sIds()) === []) {
             fwrite(STDERR, "No s3s found\n");
             return ExitCode::OK;
         }
@@ -243,7 +243,7 @@ final class S3sKillAssistAction extends Action
             'key' => 's3s issue 30',
             'value' => 'Fixed by stat.ink',
         ]);
-        if ($model) {
+        if ($model !== null) {
             return $model->id;
         }
 

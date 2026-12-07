@@ -305,7 +305,7 @@ final class DepsAuditReport
             $lines[] = '</details>';
         }
 
-        if ($abandoned) {
+        if ($abandoned !== []) {
             $lines[] = '';
             $lines[] = 'Abandoned packages / 放棄されたパッケージ:';
             $lines[] = '';

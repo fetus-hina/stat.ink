@@ -76,7 +76,7 @@ final class CreateAction extends BaseAction
         }
 
         // 重複登録チェックして重複していれば前のレコードを返す
-        if ($battle = $form->getSameBattle()) {
+        if (($battle = $form->getSameBattle()) !== null) {
             return $this->created($battle, true);
         }
 
@@ -135,7 +135,7 @@ final class CreateAction extends BaseAction
                 'system_' => $battle->getErrors(),
             ], 500);
         }
-        if ($events = $form->toEvents($battle)) {
+        if (($events = $form->toEvents($battle)) !== null) {
             if (!$events->save()) {
                 $this->logError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_events']) ],
@@ -147,7 +147,7 @@ final class CreateAction extends BaseAction
                 ], 500);
             }
         }
-        if ($json = $form->toSplatnetJson($battle)) {
+        if (($json = $form->toSplatnetJson($battle)) !== null) {
             if (!$json->save()) {
                 $this->logError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle2_splatnet']) ],
@@ -184,7 +184,7 @@ final class CreateAction extends BaseAction
             }
         }
         $imageOutputDir = Yii::getAlias('@webroot/images');
-        if ($image = $form->toImageJudge($battle)) {
+        if (($image = $form->toImageJudge($battle)) !== null) {
             $binary = is_string($form->image_judge)
                 ? $form->image_judge
                 : file_get_contents(TypeHelper::instanceOf($form->image_judge, UploadedFile::class)->tempName, false);
@@ -220,7 +220,7 @@ final class CreateAction extends BaseAction
                 ], 500);
             }
         }
-        if ($image = $form->toImageResult($battle)) {
+        if (($image = $form->toImageResult($battle)) !== null) {
             $binary = is_string($form->image_result)
                 ? $form->image_result
                 : file_get_contents(TypeHelper::instanceOf($form->image_result, UploadedFile::class)->tempName, false);
@@ -270,7 +270,7 @@ final class CreateAction extends BaseAction
                 ], 500);
             }
         }
-        if ($image = $form->toImageGear($battle)) {
+        if (($image = $form->toImageGear($battle)) !== null) {
             $binary = is_string($form->image_gear)
                 ? $form->image_gear
                 : file_get_contents(TypeHelper::instanceOf($form->image_gear, UploadedFile::class)->tempName, false);

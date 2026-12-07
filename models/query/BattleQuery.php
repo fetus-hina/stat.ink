@@ -146,7 +146,7 @@ final class BattleQuery extends ActiveQuery
                 break;
 
             case '~':
-                if (!$main = Weapon::findOne(['key' => substr($value, 1)])) {
+                if (($main = Weapon::findOne(['key' => substr($value, 1)])) === null) {
                     $this->andWhere('1 = 0');
                 } else {
                     $this->andWhere(['{{weapon}}.[[main_group_id]]' => $main->id]);
@@ -191,10 +191,10 @@ final class BattleQuery extends ActiveQuery
             // 指定されたタイムゾーンで処理する
             // この関数を抜けると元のタイムゾーンに戻る
             $tzIdent = $options['tz'] ?? Yii::$app->timeZone;
-            if (!is_scalar($tzIdent) || !$tzModel = Timezone::findOne(['identifier' => $tzIdent])) {
+            if (!is_scalar($tzIdent) || ($tzModel = Timezone::findOne(['identifier' => $tzIdent])) === null) {
                 $tzModel = Timezone::findOne(['identifier' => Yii::$app->timeZone]);
             }
-            if ($tzModel) {
+            if ($tzModel !== null) {
                 $oldTz = date_default_timezone_get();
                 $raii = new Resource(true, static function () use ($oldTz): void {
                     date_default_timezone_set($oldTz);
@@ -245,16 +245,16 @@ final class BattleQuery extends ActiveQuery
                     break;
 
                 default:
-                    if (isset($options['filter']) && preg_match('/^last-(\d+)-battles$/', $value ?? '', $match)) {
+                    if (isset($options['filter']) && preg_match('/^last-(\d+)-battles$/', $value ?? '', $match) === 1) {
                         $range = BattleHelper::getNBattlesRange($options['filter'], (int)$match[1]);
-                        if (!$range || $range['min_id'] < 1 || $range['max_id'] < 1) {
+                        if (($range ?? []) === [] || $range['min_id'] < 1 || $range['max_id'] < 1) {
                             $this->andWhere('1 <> 1'); // Always false
                         } else {
                             $this->andWhere(['between', '{{battle}}.[[id]]', $range['min_id'], $range['max_id']]);
                         }
-                    } elseif (preg_match('/^v\d+/', $value ?? '')) {
+                    } elseif (preg_match('/^v\d+/', $value ?? '') === 1) {
                         $version = SplatoonVersion::findOne(['tag' => substr($value, 1)]);
-                        if (!$version) {
+                        if ($version === null) {
                             $this->andWhere('1 <> 1'); // Always false
                         } else {
                             $this->andWhere(['{{battle}}.[[version_id]]' => $version->id]);

@@ -18,7 +18,7 @@ final class m171201_164553_gear_v2 extends Migration
     #[Override]
     public function safeUp()
     {
-        if (!$data = $this->getData()) {
+        if ((($data = $this->getData()) ?? []) === []) {
             return false;
         }
         $types = $this->getTypes();
@@ -46,7 +46,7 @@ final class m171201_164553_gear_v2 extends Migration
     #[Override]
     public function safeDown()
     {
-        if (!$data = $this->getData()) {
+        if ((($data = $this->getData()) ?? []) === []) {
             return false;
         }
         $this->delete('gear2', [
@@ -65,7 +65,7 @@ final class m171201_164553_gear_v2 extends Migration
     public function getData(): ?array
     {
         $result = [];
-        if (!$fh = fopen(__FILE__, 'r')) {
+        if (($fh = fopen(__FILE__, 'r')) === false) {
             return null;
         }
         fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);

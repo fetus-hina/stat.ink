@@ -19,9 +19,9 @@ return [
     }
 
     $weapon = $model->weapon;
-    if ($weapon) {
+    if ($weapon !== null) {
       $special = $weapon->special;
-      if ($special) {
+      if ($special !== null) {
         return vsprintf('%s (%s)', [
           Html::encode(Yii::$app->formatter->asInteger($model->special)),
           Html::encode(Yii::t('app-special3', $special->name)),

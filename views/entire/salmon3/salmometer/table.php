@@ -44,7 +44,7 @@ $maxSamples = max(array_map(static fn (StatSalmon3Salmometer $model): int => $mo
       <?= Html::tag(
         'td',
         (static function (int $totalSamples, int $totalCleared) use ($fmt): string {
-            if ($err = StandardError::winpct($totalCleared, $totalSamples)) {
+            if ((($err = StandardError::winpct($totalCleared, $totalSamples)) ?? []) !== []) {
               return Html::tag(
                 'span',
                 Html::encode($fmt->asPercent($err['rate'], 2)),
@@ -79,11 +79,11 @@ $maxSamples = max(array_map(static fn (StatSalmon3Salmometer $model): int => $mo
                 $fmt->format(
                   $row,
                   static function (?StatSalmon3Salmometer $row) use ($fmt): string {
-                    if (!$row || $row->jobs < 1) {
+                    if ($row === null || $row->jobs < 1) {
                       return '-';
                     }
 
-                    if ($err = StandardError::winpct($row->cleared, $row->jobs)) {
+                    if ((($err = StandardError::winpct($row->cleared, $row->jobs)) ?? []) !== []) {
                       return Html::tag(
                         'span',
                         Html::encode($fmt->asPercent($err['rate'], 2)),

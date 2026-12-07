@@ -168,7 +168,7 @@ final class PostForm extends Model
             return;
         }
 
-        if (!$this->boss_appearances) {
+        if ($this->boss_appearances === []) {
             $this->boss_appearances = null;
             return;
         }
@@ -180,7 +180,7 @@ final class PostForm extends Model
         ]);
         foreach ($this->boss_appearances as $key => $value) {
             $boss = SalmonBoss2::findOne(['key' => (string)$key]);
-            if (!$boss) {
+            if ($boss === null) {
                 $this->addError('boss_appearances', sprintf('unknown key "%s"', (string)$key));
                 continue;
             }
@@ -209,7 +209,7 @@ final class PostForm extends Model
             return;
         }
 
-        if (!$this->waves) {
+        if ($this->waves === []) {
             $this->waves = null;
             return;
         }
@@ -300,7 +300,7 @@ final class PostForm extends Model
         bool $isMe,
     ): void {
         $model = $this->playerFormInstantiation($data, $isMe);
-        if (!$model) {
+        if ($model === null) {
             $this->addError(
                 $attribute,
                 "{$attributeLabel} should be an instance of player structure",
@@ -339,12 +339,12 @@ final class PostForm extends Model
 
         return Yii::$app->db->transactionEx(function (): ?Salmon2 {
             $this->is_found = false;
-            if ($main = $this->findByUuid()) {
+            if (($main = $this->findByUuid()) !== null) {
                 $this->is_found = true;
                 return $main;
             }
 
-            if (!$main = $this->saveMain()) {
+            if (($main = $this->saveMain()) === null) {
                 return null;
             }
 
@@ -422,7 +422,7 @@ final class PostForm extends Model
                 'private_note' => $this->private_note,
                 'link_url' => $this->link_url,
                 'is_automated' => TypeHelper::isBlank($this->automated)
-                    ? ($agent ? $agent->getIsAutomatedByDefault() : null)
+                    ? ($agent !== null ? $agent->getIsAutomatedByDefault() : null)
                     : ($this->automated === 'yes'),
                 'agent_id' => $agent->id ?? null,
                 'remote_addr' => Yii::$app->request->getUserIP() ?? '127.0.0.2',
@@ -495,7 +495,7 @@ final class PostForm extends Model
     {
         return Yii::$app->db->transactionEx(function () use ($salmon): bool {
             $transactPlayer = function ($data, bool $isMe) use ($salmon): bool {
-                if (!$form = $this->playerFormInstantiation($data, $isMe)) {
+                if (($form = $this->playerFormInstantiation($data, $isMe)) === null) {
                     return false;
                 }
 
@@ -558,7 +558,7 @@ final class PostForm extends Model
 
         if (TypeHelper::stringOrEmpty($this->splatnet_number) !== '') {
             if ($this->my_data) {
-                if ($myData = $this->playerFormInstantiation($this->my_data, true)) {
+                if (($myData = $this->playerFormInstantiation($this->my_data, true)) !== null) {
                     if ($myData->splatnet_id) {
                         return Uuid::v5(
                             static::UUID_NAMESPACE_BY_PRINCIPAL_ID,
@@ -596,7 +596,7 @@ final class PostForm extends Model
                 'name' => $this->agent,
                 'version' => $this->agent_version,
             ]);
-            if ($model) {
+            if ($model !== null) {
                 return $model;
             }
 

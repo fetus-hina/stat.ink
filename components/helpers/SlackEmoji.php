@@ -46,7 +46,7 @@ final class SlackEmoji
 
     public static function fromShortcode(string $shortcode): ?string
     {
-        if (!preg_match('/^:([a-zA-Z0-9+._-]+):$/', $shortcode, $match)) {
+        if (preg_match('/^:([a-zA-Z0-9+._-]+):$/', $shortcode, $match) !== 1) {
             return null;
         }
 

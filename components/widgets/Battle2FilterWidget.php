@@ -265,7 +265,7 @@ final class Battle2FilterWidget extends Widget
      */
     protected function getUsedWeaponIdList(?User $user = null): ?array
     {
-        if (!$user) {
+        if ($user === null) {
             return null;
         }
 
@@ -305,7 +305,7 @@ final class Battle2FilterWidget extends Widget
                 foreach ($type->weapons as $weapon) { // already filtered (see "with" above)
                     $weapons[$weapon->key] = Yii::t('app-weapon2', $weapon->name);
                 }
-                if ($weapons) {
+                if ($weapons !== []) {
                     uasort($weapons, strnatcasecmp(...));
                     $ret[$groupLabel] = count($weapons) > 1
                         ? array_merge(

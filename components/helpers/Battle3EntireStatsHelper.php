@@ -132,7 +132,7 @@ final class Battle3EntireStatsHelper
             $reasons[] = EntireStatsExclusionReason3::InvalidPlayers;
         }
 
-        if (!$reasons && $isLateForLegacyLimit) {
+        if ($reasons === [] && $isLateForLegacyLimit) {
             $reasons[] = EntireStatsExclusionReason3::UploadedTooLate;
         }
 

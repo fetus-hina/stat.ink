@@ -86,7 +86,7 @@ $periods = ArrayHelper::sort(
     <p class="mb-1 text-muted">
       <?= Html::encode(Yii::t('db/event3/description', $event->desc ?? '')) . "\n" ?>
     </p>
-<?php if ($periods) { ?>
+<?php if ($periods !== []) { ?>
     <ul class="mb-1">
 <?php foreach ($periods as $i => $period) { ?>
       <li>

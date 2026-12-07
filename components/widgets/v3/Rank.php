@@ -28,7 +28,7 @@ final class Rank extends Widget
     public function run(): string
     {
         $model = $this->model;
-        if (!$model) {
+        if ($model === null) {
             return '';
         }
 

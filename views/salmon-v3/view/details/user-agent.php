@@ -14,7 +14,7 @@ return [
   'label' => Yii::t('app', 'User Agent'),
   'format' => 'raw',
   'value' => static function (Salmon3 $model): ?string {
-    if (!$model->agent) {
+    if ($model->agent === null) {
       return null;
     }
 

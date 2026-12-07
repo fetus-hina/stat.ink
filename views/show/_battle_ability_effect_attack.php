@@ -16,11 +16,11 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$attack = $battle->weaponAttack) {
+if (($attack = $battle->weaponAttack) === null) {
   return '';
 }
 
-if (!$effects = $battle->abilityEffects) {
+if (($effects = $battle->abilityEffects) === null) {
   return '';
 }
 

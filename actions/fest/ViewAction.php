@@ -42,7 +42,7 @@ final class ViewAction extends BaseAction
 
     private function doInit(): void
     {
-        if (!$form = $this->createAndValidateRequestForm()) {
+        if (($form = $this->createAndValidateRequestForm()) === false) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
         $this->fest = Splatfest::find()
@@ -53,12 +53,12 @@ final class ViewAction extends BaseAction
             ])
             ->limit(1)
             ->one();
-        if (!$this->fest) {
+        if ($this->fest === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
         $this->alpha = SplatfestTeam::findOne(['fest_id' => $this->fest->id, 'team_id' => 1]);
         $this->bravo = SplatfestTeam::findOne(['fest_id' => $this->fest->id, 'team_id' => 2]);
-        if (!$this->alpha || !$this->bravo) {
+        if ($this->alpha === null || $this->bravo === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
     }

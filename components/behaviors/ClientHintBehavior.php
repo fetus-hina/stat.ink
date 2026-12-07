@@ -31,7 +31,7 @@ final class ClientHintBehavior extends AttributeBehavior
     protected function getValue($event): ?int
     {
         try {
-            if (!$model = HttpClientHint::findOrCreate()) {
+            if (($model = HttpClientHint::findOrCreate()) === null) {
                 return null;
             }
 

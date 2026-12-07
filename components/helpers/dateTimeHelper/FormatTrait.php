@@ -38,7 +38,7 @@ trait FormatTrait
         $app = Yii::$app;
         $locale ??= $app instanceof WebApplication ? $app->getLocale() : $app->language;
 
-        if (!$generator = IntlDatePatternGenerator::create($locale)) {
+        if (($generator = IntlDatePatternGenerator::create($locale)) === null) {
             throw new RuntimeException('Failed to create IntlDatePatternGenerator');
         }
 

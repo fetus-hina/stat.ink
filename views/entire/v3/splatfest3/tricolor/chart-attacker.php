@@ -33,7 +33,7 @@ $rowId = 0;
 // The win % of the attackers and its confidence intervals, or null if it can not be estimated
 $make = static function (int $rowId, int $wins, int $battles): ?array {
   $errInfo = StandardError::winpct($wins, $battles);
-  return $errInfo
+  return ($errInfo ?? []) !== []
     ? [
       'x' => $errInfo['rate'] * 100,
       'xMax' => [$errInfo['max95ci'] * 100, $errInfo['max99ci'] * 100],
@@ -45,11 +45,11 @@ $make = static function (int $rowId, int $wins, int $battles): ?array {
 
 if (
   count($tricolorStats) > 1 &&
-  $dataSet = $make(
+  (($dataSet = $make(
     $rowId,
     (int)array_sum(ArrayHelper::getColumn($tricolorStats, 'attacker_wins')),
     (int)array_sum(ArrayHelper::getColumn($tricolorStats, 'battles')),
-  )
+  )) ?? []) !== []
 ) {
   $labels[] = Yii::t('app', 'Total');
   $dataSets[] = $dataSet;
@@ -57,7 +57,7 @@ if (
 }
 
 foreach ($tricolorStats as $row) {
-  if (!$dataSet = $make($rowId, (int)$row['attacker_wins'], (int)$row['battles'])) {
+  if ((($dataSet = $make($rowId, (int)$row['attacker_wins'], (int)$row['battles'])) ?? []) === []) {
     continue;
   }
 
@@ -69,7 +69,7 @@ foreach ($tricolorStats as $row) {
   ++$rowId;
 }
 
-if (!$labels || !$dataSets) {
+if ($labels === [] || $dataSets === []) {
   return;
 }
 

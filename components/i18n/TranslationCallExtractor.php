@@ -78,10 +78,10 @@ final class TranslationCallExtractor
             }
 
             $category = self::parseLiteralArgument($tokens, $open + 1, [',']);
-            $message = $category
+            $message = ($category ?? []) !== []
                 ? self::parseLiteralArgument($tokens, $category['next'] + 1, [',', ')'])
                 : null;
-            if ($category && $message) {
+            if (($category ?? []) !== [] && ($message ?? []) !== []) {
                 $calls[] = [
                     'category' => $category['value'],
                     'message' => $message['value'],
@@ -263,7 +263,7 @@ final class TranslationCallExtractor
 
         if ($token->is(T_CONSTANT_ENCAPSED_STRING)) {
             $key = self::decodeLiteral($token->text);
-            return preg_match('/\A(?:0|-?[1-9][0-9]*)\z/', $key) ? (int)$key : $key;
+            return preg_match('/\A(?:0|-?[1-9][0-9]*)\z/', $key) === 1 ? (int)$key : $key;
         }
 
         return null;

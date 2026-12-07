@@ -49,7 +49,7 @@ if (!$configured) {
   ) . "\n" ?>
   <?= Html::tag(
     'td',
-    $user->loginWithGoogle
+    $user->loginWithGoogle !== null
       ? $this->render('google/integrated', compact('user'))
       : $this->render('google/disabled', compact('user')),
   ) . "\n" ?>

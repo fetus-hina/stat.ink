@@ -70,10 +70,10 @@ final class Base64Validator extends Validator
 
         $value = (string)$value;
         if (
-            !preg_match(
+            preg_match(
                 '/^[A-Za-z0-9+\/]+=*$/',
                 $value,
-            )
+            ) !== 1
         ) {
             return false;
         }

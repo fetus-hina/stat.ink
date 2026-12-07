@@ -25,7 +25,7 @@ final class LoginHistoryAction extends ViewAction
     #[Override]
     public function run(): string
     {
-        if (!$user = Yii::$app->getUser()->getIdentity()) {
+        if (($user = Yii::$app->getUser()->getIdentity()) === null) {
             throw new ServerErrorHttpException();
         }
 

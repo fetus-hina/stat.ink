@@ -27,7 +27,7 @@ use yii\web\View;
 
 if (
     !$histogram ||
-    !$abstract ||
+    $abstract === null ||
     count($histogram) < 5 ||
     $abstract->stddev === null
 ) {

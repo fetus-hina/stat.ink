@@ -77,13 +77,13 @@ final class MatchingRange3Action extends Action
             fwrite(STDERR, "Updating Matching Range stats\n");
 
             $minReleases = $this->getMinReleases($db);
-            if (!$minReleases) {
+            if ($minReleases === []) {
                 fwrite(STDERR, "No target versions\n");
                 return true;
             }
 
             $seasons = $this->getTargetSeasons($db, min($minReleases));
-            if (!$seasons) {
+            if ($seasons === []) {
                 fwrite(STDERR, "No target seasons\n");
                 return true;
             }

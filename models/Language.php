@@ -103,7 +103,7 @@ final class Language extends ActiveRecord
      */
     private function splitLangId(): array
     {
-        if (!preg_match('/^(\w+)[-_](\w+)/', $this->lang, $match)) {
+        if (preg_match('/^(\w+)[-_](\w+)/', $this->lang, $match) !== 1) {
             throw new Exception('Invalid language format: ' . $this->lang);
         }
 

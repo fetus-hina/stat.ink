@@ -77,13 +77,13 @@ final readonly class Distribution
     public function min(): ?int
     {
         $times = array_column($this->rows, 'times');
-        return $times ? min($times) : null;
+        return $times !== [] ? min($times) : null;
     }
 
     public function max(): ?int
     {
         $times = array_column($this->rows, 'times');
-        return $times ? max($times) : null;
+        return $times !== [] ? max($times) : null;
     }
 
     /**

@@ -369,9 +369,9 @@ final class ApidocController extends Controller
         }
         $versions = array_filter(
             $versions,
-            static fn (mixed $v): bool => is_string($v) && preg_match('/^v\d+/', $v),
+            static fn (mixed $v): bool => is_string($v) && preg_match('/^v\d+/', $v) === 1,
         );
-        if (!$versions) {
+        if ($versions === []) {
             throw new Exception('No flag-icons versions found');
         }
         usort($versions, static fn (string $a, string $b): int => version_compare($b, $a));

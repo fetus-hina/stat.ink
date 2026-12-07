@@ -44,7 +44,7 @@ final class UserStatsJob extends BaseObject implements RetryableJobInterface
             ->andWhere(['id' => (int)$this->user])
             ->limit(1)
             ->one();
-        if (!$user) {
+        if ($user === null) {
             return;
         }
 

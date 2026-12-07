@@ -53,7 +53,7 @@ final class PublishAction extends Action
     {
         $parsedUrl = WhatWgUrl::parse($url);
         if (
-            $parsedUrl &&
+            $parsedUrl !== null &&
             ($parsedUrl->getScheme() === 'http' || $parsedUrl->getScheme() === 'https')
         ) {
             return [

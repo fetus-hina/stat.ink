@@ -34,7 +34,7 @@ final class UserStatSplatfestAction extends Action
         $model = $this->processInput();
         $this->initRegion($model);
 
-        if (!$this->region) {
+        if ($this->region === null) {
             throw new LogicException();
         }
 
@@ -57,7 +57,7 @@ final class UserStatSplatfestAction extends Action
     {
         $request = Yii::$app->request;
         $user = User::findOne(['screen_name' => TypeHelper::stringOrNull($request->get('screen_name')) ?? '']);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
         }
         $this->user = $user;
@@ -78,7 +78,7 @@ final class UserStatSplatfestAction extends Action
             $model->region !== '' &&
             !$model->hasErrors()
         ) {
-            if ($this->region = Region2::findOne(['key' => $model->region])) {
+            if (($this->region = Region2::findOne(['key' => $model->region])) !== null) {
                 return;
             }
         }

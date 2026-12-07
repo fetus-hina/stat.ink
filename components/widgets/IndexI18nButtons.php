@@ -58,12 +58,12 @@ final class IndexI18nButtons extends Widget
         return $this->renderButton(
             '#language-dialog',
             Icon::language(),
-            $lang
+            $lang !== null
                 ? [
                     $this->flagIcon(strtolower($lang->getCountryCode())),
                 ]
                 : [],
-            $lang
+            $lang !== null
                 ? (
                     $lang->getLanguageCode() === 'en'
                         ? Html::encode($lang->name)
@@ -87,13 +87,13 @@ final class IndexI18nButtons extends Widget
         return $this->renderButton(
             '#timezone-dialog',
             Icon::timezone(),
-            $tz
+            $tz !== null
                 ? array_map(
                     static fn (Country $country): string => (string)FlagIcon::fg($country->key),
                     $tz->countries,
                 )
                 : [],
-            $tz
+            $tz !== null
                 ? Html::encode(Yii::t('app-tz', $tz->name))
                 : Html::encode(Yii::t('app', 'Time Zone')),
             Yii::t('app', 'Time Zone'),

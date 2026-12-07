@@ -160,7 +160,7 @@ final class Splatoon2InkI18nController extends Controller
         }
 
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
-        if (!$fh = @fopen($outPath, 'wb')) {
+        if (($fh = @fopen($outPath, 'wb')) === false) {
             fwrite(STDERR, "Couldn't open output file\n");
             return 1;
         }
@@ -212,7 +212,7 @@ final class Splatoon2InkI18nController extends Controller
 
     public function actionUpdateSubweapon(string $locale): int
     {
-        if (!$enData = $this->getEnglishData('weapon_subs')) {
+        if ((($enData = $this->getEnglishData('weapon_subs')) ?? []) === []) {
             return 1;
         }
         $status = $this->update($locale, 'subweapon2', 'weapon_subs', $enData);
@@ -221,7 +221,7 @@ final class Splatoon2InkI18nController extends Controller
 
     public function actionUpdateSpecial(string $locale): int
     {
-        if (!$enData = $this->getEnglishData('weapon_specials')) {
+        if ((($enData = $this->getEnglishData('weapon_specials')) ?? []) === []) {
             return 1;
         }
         $status = $this->update($locale, 'special2', 'weapon_specials', $enData);
@@ -268,7 +268,7 @@ final class Splatoon2InkI18nController extends Controller
     private function updateGear(string $locale, string $type, string $jsonKey): int
     {
         $gearType = GearType::findOne(['key' => $type]);
-        if (!$gearType) {
+        if ($gearType === null) {
             fprintf(STDERR, "Unknown type: %s\n", $type);
             return 1;
         }

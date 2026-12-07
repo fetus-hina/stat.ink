@@ -193,7 +193,7 @@ trait LicenseCheckTrait
             }
         }
 
-        if (!$list) {
+        if ($list === []) {
             return 0;
         }
 
@@ -211,7 +211,7 @@ trait LicenseCheckTrait
 
         // OK if known license (regex match)
         foreach ($this->safeLicenseRegexes as $regex) {
-            if (preg_match($regex, $license)) {
+            if (preg_match($regex, $license) === 1) {
                 return true;
             }
         }

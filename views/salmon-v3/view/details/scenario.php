@@ -20,7 +20,7 @@ return [
     }
 
     $code = (string)preg_replace('/[^A-Z0-9]+/', '', strtoupper($code));
-    if (!preg_match('/^[A-Z0-9]{16}/', $code)) {
+    if (preg_match('/^[A-Z0-9]{16}/', $code) !== 1) {
       return null;
     }
 

@@ -59,13 +59,13 @@ final class RevisionDataController extends Controller
         $success = true;
         $success &= $this->updateVersionConf();
         $success &= $this->updateRevisionConf();
-        return $success ? 0 : 1;
+        return $success === 1 ? 0 : 1;
     }
 
     private function updateVersionConf(): bool
     {
         $version = '';
-        if ($tags = Version::getVersionTags()) {
+        if (($tags = Version::getVersionTags()) !== []) {
             $version = ltrim(array_shift($tags), 'v');
         }
 
@@ -92,8 +92,8 @@ final class RevisionDataController extends Controller
         $commit = Version::getLastCommited();
 
         $data = [
-            'lastCommitted' => $commit ? $commit->format(DateTime::ATOM) : null,
-            'lastCommittedT' => $commit ? (int)$commit->format('U') : null,
+            'lastCommitted' => $commit !== null ? $commit->format(DateTime::ATOM) : null,
+            'lastCommittedT' => $commit !== null ? (int)$commit->format('U') : null,
             'longHash' => Version::getRevision(),
             'shortHash' => Version::getShortRevision(),
             'tags' => Version::getVersionTags(),

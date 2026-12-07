@@ -52,7 +52,7 @@ final class KDWinRate3Action extends Action
     private function makeStats(Connection $db): bool
     {
         $transaction = $db->transaction;
-        if (!$transaction) {
+        if ($transaction === null) {
             throw new LogicException();
         }
 
@@ -80,7 +80,7 @@ final class KDWinRate3Action extends Action
     {
         $private = Lobby3::find()->andWhere(['key' => 'private'])->limit(1)->one($db);
         $tricolor = Rule3::find()->andWhere(['key' => 'tricolor'])->limit(1)->one($db);
-        if (!$private || !$tricolor) {
+        if ($private === null || $tricolor === null) {
             throw new LogicException();
         }
 

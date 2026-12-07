@@ -179,7 +179,7 @@ final class GeoipCipher
 
     private static function decodeSecret(string $secret): string
     {
-        $binary = preg_match('/\A[A-Za-z0-9_-]{43}\z/', $secret)
+        $binary = preg_match('/\A[A-Za-z0-9_-]{43}\z/', $secret) === 1
             ? base64_decode(strtr($secret, '-_', '+/'), true)
             : false;
 

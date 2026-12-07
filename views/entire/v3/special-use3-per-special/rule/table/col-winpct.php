@@ -22,7 +22,7 @@ $battles = $data['battles'] ?? 0;
 $wins = $data['wins'] ?? 0;
 
 $errData = StandardError::winpct($wins, $battles);
-if (!$errData) {
+if (($errData ?? []) === []) {
   echo Html::tag(
     'td',
     Html::encode($battles > 0 ? $fmt->asPercent($wins / $battles, 2) : ''),

@@ -51,7 +51,7 @@ final class UserAction extends Action
         $user = User::findOne([
             'screen_name' => TypeHelper::stringOrNull($request->get('screen_name')) ?? '',
         ]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
         }
 
@@ -223,7 +223,7 @@ final class UserAction extends Action
     {
         $request = Yii::$app->request;
         $mode = null;
-        if ($cookie = $request->cookies->get('battle-list')) {
+        if (($cookie = $request->cookies->get('battle-list')) !== null) {
             $mode = $cookie->value;
         }
         if ($mode === 'simple' || $mode === 'standard') {

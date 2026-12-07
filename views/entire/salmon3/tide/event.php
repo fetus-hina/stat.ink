@@ -37,7 +37,7 @@ foreach ($mapTides as $row) {
     $row['stage_id'] !== null => $maps[$row['stage_id']] ?? null,
     default => null,
   };
-  if ($map) {
+  if ($map !== null) {
     echo Html::tag(
       'div',
       implode('', [

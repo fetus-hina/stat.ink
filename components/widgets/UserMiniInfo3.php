@@ -139,7 +139,7 @@ final class UserMiniInfo3 extends Widget
      */
     private function renderStatsLobbies(array $models): ?string
     {
-        if (!$models) {
+        if ($models === []) {
             return null;
         }
 
@@ -160,7 +160,7 @@ final class UserMiniInfo3 extends Widget
         return Tabs::widget([
             'items' => array_filter(
                 array_map(
-                    fn (array $groupInfo): ?array => $groupInfo['group']
+                    fn (array $groupInfo): ?array => $groupInfo['group'] !== null
                         ? [
                             'active' => $defaultTab === $groupInfo['group']->key,
                             'encode' => false,
@@ -306,8 +306,8 @@ final class UserMiniInfo3 extends Widget
 
         $results = [];
         foreach ($statsList as $stats) {
-            $group = $stats->lobby ? $stats->lobby->group : null;
-            $groupKey = $group ? $group->key : '';
+            $group = $stats->lobby !== null ? $stats->lobby->group : null;
+            $groupKey = $group !== null ? $group->key : '';
             if (!isset($results[$groupKey])) {
                 $results[$groupKey] = [
                     'group' => $group,
@@ -345,7 +345,7 @@ final class UserMiniInfo3 extends Widget
         $importance = -1;
         foreach ($models as $model) {
             $group = $model['group'];
-            if ($group) {
+            if ($group !== null) {
                 if ($this->activeLobby?->group->key === $group->key) {
                     return $group->key;
                 }
@@ -371,7 +371,7 @@ final class UserMiniInfo3 extends Widget
          */
         $list = array_filter(
             array_map(
-                static fn (UserStat3 $model): ?array => $model->peakRank
+                static fn (UserStat3 $model): ?array => $model->peakRank !== null
                     ? [$model->peakRank, $model->peak_s_plus]
                     : null,
                 $models,

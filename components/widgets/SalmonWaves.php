@@ -269,7 +269,7 @@ final class SalmonWaves extends Widget
      */
     protected function renderCellValue(array $rowInfo, ?SalmonWave2 $wave, int $waveNumber): mixed
     {
-        if (!$wave) {
+        if ($wave === null) {
             return null;
         }
 
@@ -313,7 +313,7 @@ final class SalmonWaves extends Widget
             case 'add':
                 $total = 0;
                 foreach ($waves as $i => $wave) {
-                    if (!$wave) {
+                    if ($wave === null) {
                         continue;
                     }
                     $value = $rowInfo['value'] ?? null;

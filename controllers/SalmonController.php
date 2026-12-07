@@ -70,7 +70,7 @@ final class SalmonController extends Controller
                         $model = Salmon2::findOne([
                             'id' => Yii::$app->getRequest()->get('id'),
                         ]);
-                        if (!$model) {
+                        if ($model === null) {
                             static::error404();
                         }
                         return $model->isEditable;
@@ -91,7 +91,7 @@ final class SalmonController extends Controller
     public function actionIndex(string $screen_name): ?string
     {
         $user = User::findOne(['screen_name' => $screen_name]);
-        if (!$user) {
+        if ($user === null) {
             static::error404();
         }
 
@@ -156,7 +156,7 @@ final class SalmonController extends Controller
     public function actionView(string $screen_name, int $id): ?string
     {
         $model = Salmon2::findOne(['id' => $id]);
-        if (!$model) {
+        if ($model === null) {
             static::error404();
         }
 
@@ -177,7 +177,7 @@ final class SalmonController extends Controller
     {
         $request = Yii::$app->getRequest();
         $mode = null;
-        if ($cookie = $request->cookies->get('work-list')) {
+        if (($cookie = $request->cookies->get('work-list')) !== null) {
             $mode = $cookie->value;
         }
 
@@ -206,7 +206,7 @@ final class SalmonController extends Controller
         $model = Salmon2::findOne([
             'id' => $id,
         ]);
-        if (!$model) {
+        if ($model === null) {
             static::error404();
         }
         if ($model->user->screen_name !== $screen_name) {
@@ -233,7 +233,7 @@ final class SalmonController extends Controller
         $model = Salmon2::findOne([
             'id' => $id,
         ]);
-        if (!$model) {
+        if ($model === null) {
             static::error404();
         }
         if ($model->user->screen_name !== $screen_name) {

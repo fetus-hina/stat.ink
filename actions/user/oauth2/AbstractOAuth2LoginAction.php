@@ -89,8 +89,8 @@ abstract class AbstractOAuth2LoginAction extends Action
             $externalId = $resourceOwner->getId();
             if (is_int($externalId) || (is_string($externalId) && $externalId !== '')) {
                 $info = $this->findExistingLink($externalId);
-                if ($info && $info->login()) {
-                    if (!$user = Yii::$app->user->identity) {
+                if ($info !== null && $info->login()) {
+                    if (($user = Yii::$app->user->identity) === null) {
                         throw new ServerErrorHttpException();
                     }
 

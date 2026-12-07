@@ -116,7 +116,7 @@ trait PermalinkTrait
             ->andWhere(['key' => $key])
             ->limit(1)
             ->one();
-        if ($season) {
+        if ($season !== null) {
             $push(
                 $season->start_at |> strtotime(...) |> TypeHelper::int(...),
                 ($season->end_at |> strtotime(...) |> TypeHelper::int(...)) - 1,

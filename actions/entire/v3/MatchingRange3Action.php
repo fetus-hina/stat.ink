@@ -80,7 +80,7 @@ final class MatchingRange3Action extends Action
 
         $seasons = $this->getSeasons($db);
         $season = Season3Helper::getUrlTargetSeason(self::PARAM_SEASON_ID);
-        if (!$season) {
+        if ($season === null) {
             $season = $seasons[0] ?? throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
             return $controller->redirect(['entire/matching-range3',
                 self::PARAM_SEASON_ID => $season->id,
@@ -163,7 +163,7 @@ final class MatchingRange3Action extends Action
         $threshold = Yii::$app->formatter->asPower(MatchingRange3Helper::X_POWER_THRESHOLD, 0);
         $xName = Yii::t('app-lobby3', 'X Battle');
         $list = [];
-        if ($x = $lobbies['xmatch'] ?? null) {
+        if (($x = $lobbies['xmatch'] ?? null) !== null) {
             $list[] = [
                 'key' => self::seriesKey($x->id, 0),
                 'label' => vsprintf('%s (< %s)', [$xName, $threshold]),
@@ -176,7 +176,7 @@ final class MatchingRange3Action extends Action
             ];
         }
 
-        if ($challenge = $lobbies['bankara_challenge'] ?? null) {
+        if (($challenge = $lobbies['bankara_challenge'] ?? null) !== null) {
             $list[] = [
                 'key' => self::seriesKey($challenge->id, 0),
                 'label' => Yii::t('app-lobby3', $challenge->name),
@@ -260,7 +260,7 @@ final class MatchingRange3Action extends Action
     private function findRows(Connection $db, string $modelClass, Season3 $season, ?Rule3 $rule): array
     {
         $query = $modelClass::find()->andWhere(['season_id' => $season->id]);
-        if ($rule) {
+        if ($rule !== null) {
             $query->andWhere(['rule_id' => $rule->id]);
         }
 

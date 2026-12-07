@@ -98,7 +98,7 @@ final class BattleImageValidator extends Validator
         }
 
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
-        if (!$gd = @imagecreatefromstring($value)) {
+        if (($gd = @imagecreatefromstring($value)) === false) {
             return false;
         }
         return imagesx($gd) > 100 &&

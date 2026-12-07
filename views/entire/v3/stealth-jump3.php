@@ -97,7 +97,7 @@ $datasetEquipError = [
   'data' => array_values(array_filter(
     array_map(
       static function (StatStealthJumpEquipment3 $row): ?array {
-        if (!$err = StandardError::winpct($row->equipments, $row->players)) {
+        if ((($err = StandardError::winpct($row->equipments, $row->players)) ?? []) === []) {
           return null;
         }
 

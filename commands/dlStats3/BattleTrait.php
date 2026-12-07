@@ -326,7 +326,7 @@ trait BattleTrait
 
             fwrite(STDERR, "    Copying\n");
             FileHelper::createDirectory(dirname($outPath));
-            if (!$out = fopen($outPath, 'w')) {
+            if (($out = fopen($outPath, 'w')) === false) {
                 fwrite(STDERR, "Could not open outpath for writing\n");
 
                 return false;

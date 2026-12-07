@@ -204,7 +204,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
         'format' => 'raw',
         'value' => static function (StatWeapon2Tier $model): string {
           $rate = $model->getWinRates();
-          if ($rate && $rate[0] !== null) {
+          if (($rate ?? []) !== [] && $rate[0] !== null) {
             if ($rate[0] > 0.5) {
               return (string)FA::far('smile')->size('2x')->fw();
             } elseif ($rate[2] < 0.5) {
@@ -258,7 +258,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
         'headerOptions' => ['style' => ['min-width' => '300px']],
         'format' => 'raw',
         'value' => static function (StatWeapon2Tier $model): ?string {
-          if (!$rate = $model->getWinRates()) {
+          if ((($rate = $model->getWinRates()) ?? []) === []) {
             return null;
           }
 

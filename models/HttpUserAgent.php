@@ -47,7 +47,7 @@ final class HttpUserAgent extends ActiveRecord
         }
 
         return Yii::$app->db->transactionEx(static function () use ($ua): ?self {
-            if ($model = static::findOne(['user_agent' => $ua])) {
+            if (($model = static::findOne(['user_agent' => $ua])) !== null) {
                 return $model;
             }
 

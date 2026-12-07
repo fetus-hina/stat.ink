@@ -53,7 +53,7 @@ final class m160423_105040_jp13th_splatfest extends Migration
                 '{{splatfest}}.[[order]]' => 13,
             ])
             ->one();
-        if (!$fest) {
+        if ($fest === null) {
             return false;
         }
         $this->delete('splatfest_team', ['fest_id' => $fest->id]);

@@ -88,7 +88,7 @@ final class ResetPasswordApikeyForm extends Model
 
         $user = $this->getUser();
         if (
-            !$user ||
+            $user === null ||
             $user->api_key !== $this->api_key
         ) {
             $this->addError(
@@ -150,7 +150,7 @@ final class ResetPasswordApikeyForm extends Model
             return false;
         }
 
-        if (!$user = $this->getUser()) {
+        if (($user = $this->getUser()) === null) {
             return false;
         }
 
@@ -193,7 +193,7 @@ final class ResetPasswordApikeyForm extends Model
     public function sendEmail(): void
     {
         $user = $this->getUser();
-        if ($user) {
+        if ($user !== null) {
             UserNotifier::passwordChanged($user);
         }
     }

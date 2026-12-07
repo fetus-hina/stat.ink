@@ -15,7 +15,7 @@ final class SplashtagTitleApiFormatter
 {
     public static function toJson(?SplashtagTitle3 $model): ?string
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

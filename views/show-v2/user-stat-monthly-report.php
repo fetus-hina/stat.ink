@@ -130,7 +130,7 @@ $modes = [
 <?php $item = $abstract[$modeKey] ?? null ?>
     <div class="col-12 col-md-6 col-lg-3 mb-3">
       <h3 class="mt-0">
-<?php if ($item && $modeKey !== 'private' && $modeKey !== 'nawabari') { ?>
+<?php if ($item !== null && $modeKey !== 'private' && $modeKey !== 'nawabari') { ?>
         <?= Html::tag(
           'a',
           Icon::scrollTo(),
@@ -139,7 +139,7 @@ $modes = [
 <?php } ?>
         <?= Html::encode(Yii::t('app-rule2', $modeInfo['name'])) . "\n" ?>
       </h3>
-<?php if ($item) { ?>
+<?php if ($item !== null) { ?>
       <?= $this->render('//show-v2/user-stat-monthly-report/win-pct', [
         'battles' => $item->battles,
         'wins' => $item->wins,
@@ -156,7 +156,7 @@ $modes = [
 <?php
 foreach ($modes as $modeKey => $modeInfo) {
   if ($modeKey !== 'private' && $modeKey !== 'nawabari' && isset($abstract[$modeKey])) {
-    if ($modeInfo['details']) {
+    if (($modeInfo['details'] ?? []) !== []) {
       echo Html::beginTag('div', ['id' => $modeKey]) . "\n";
       foreach ($modeInfo['details'] as $detailKey => $detailName) {
         if (isset($rulesAndStages[$detailKey])) {

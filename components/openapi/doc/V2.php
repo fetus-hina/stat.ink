@@ -317,7 +317,7 @@ final class V2 extends Base
                                         }
                                         return implode(',', array_map(
                                             static function (string $cell): string {
-                                                if (!preg_match('/["\x0d\x0a,]/', $cell)) {
+                                                if (preg_match('/["\x0d\x0a,]/', $cell) !== 1) {
                                                     return $cell;
                                                 }
 
@@ -697,7 +697,7 @@ final class V2 extends Base
                                         }
                                         return implode(',', array_map(
                                             static function (string $cell): string {
-                                                if (!preg_match('/["\x0d\x0a,]/', $cell)) {
+                                                if (preg_match('/["\x0d\x0a,]/', $cell) !== 1) {
                                                     return $cell;
                                                 }
 

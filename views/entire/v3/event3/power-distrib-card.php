@@ -26,7 +26,7 @@ use yii\web\View;
  * @var array<int, Event3StatsPowerPeriod> $periodAbstracts
  */
 
-if (!$abstract) {
+if ($abstract === null) {
   return;
 }
 

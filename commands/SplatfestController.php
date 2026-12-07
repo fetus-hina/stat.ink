@@ -60,11 +60,11 @@ final class SplatfestController extends Controller
 
     private function updateFest(string $region, int|string $number): int
     {
-        if (!$regionModel = Region::findOne(['key' => $region])) {
+        if (($regionModel = Region::findOne(['key' => $region])) === null) {
             printf("Unknown region: %s\n", $region);
             return 1;
         }
-        if (!$fest = Splatfest::findOne(['region_id' => $regionModel->id, '[[order]]' => $number])) {
+        if (($fest = Splatfest::findOne(['region_id' => $regionModel->id, '[[order]]' => $number])) === null) {
             printf("Unknown number: %s (region = %s)\n", $number, $regionModel->key);
             return 1;
         }
@@ -72,7 +72,7 @@ final class SplatfestController extends Controller
 
         $alpha = SplatfestTeam::findOne(['fest_id' => $fest->id, 'team_id' => 1]);
         $bravo = SplatfestTeam::findOne(['fest_id' => $fest->id, 'team_id' => 2]);
-        if (!$alpha || !$bravo || $alpha->color_hue === null || $bravo->color_hue === null) {
+        if ($alpha === null || $bravo === null || $alpha->color_hue === null || $bravo->color_hue === null) {
             printf("    > Team information is not ready\n");
             return 1;
         }

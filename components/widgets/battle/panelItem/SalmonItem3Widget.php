@@ -104,7 +104,7 @@ final class SalmonItem3Widget extends Widget
 
         $expectWaves = $this->model->is_eggstra_work ? 5 : 3;
         if ($this->model->clear_waves >= $expectWaves) {
-            if ($this->model->is_eggstra_work || !$this->model->kingSalmonid) {
+            if ($this->model->is_eggstra_work || $this->model->kingSalmonid === null) {
                 return Html::tag(
                     'div',
                     Html::encode(Yii::t('app-salmon2', '✓')),
@@ -211,7 +211,7 @@ final class SalmonItem3Widget extends Widget
 
     protected function getTitle(): string
     {
-        if (!$this->model->titleAfter) {
+        if ($this->model->titleAfter === null) {
             return '?';
         }
 
@@ -227,7 +227,7 @@ final class SalmonItem3Widget extends Widget
     {
         $golden = '--';
         $power = '--';
-        if ($this->myData) {
+        if ($this->myData !== null) {
             if ($this->myData->golden_eggs !== null) {
                 $golden = Yii::$app->formatter->asInteger((int)$this->myData->golden_eggs);
             }

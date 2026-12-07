@@ -135,7 +135,7 @@ final class InkColor3Action extends Action
      */
     private static function splitRGB(string $color): array
     {
-        if (!preg_match('/^([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})/', $color, $match)) {
+        if (preg_match('/^([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})/', $color, $match) !== 1) {
             throw new DomainException();
         }
 

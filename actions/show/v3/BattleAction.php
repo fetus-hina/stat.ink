@@ -27,7 +27,7 @@ final class BattleAction extends Action
 {
     public function run(string $screen_name, string $battle): Response|string
     {
-        if (!preg_match(UuidRegexp::get(true), $battle)) {
+        if (preg_match(UuidRegexp::get(true), $battle) !== 1) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 
@@ -38,7 +38,7 @@ final class BattleAction extends Action
             ])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 

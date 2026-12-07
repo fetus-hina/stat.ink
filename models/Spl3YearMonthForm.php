@@ -87,7 +87,7 @@ final class Spl3YearMonthForm extends Model
 
     public function getCurrentTimestamp(): DateTimeImmutable
     {
-        if (!$this->now) {
+        if ($this->now === null) {
             $this->now = new DateTimeImmutable()
                 ->setTimestamp(DateTimeHelper::requestTime())
                 ->setTimezone($this->getTimeZone());
@@ -147,7 +147,7 @@ final class Spl3YearMonthForm extends Model
 
     private function getTimeZone(): DateTimeZone
     {
-        if (!$this->timeZone) {
+        if ($this->timeZone === null) {
             $this->timeZone = new DateTimeZone(Yii::$app->timeZone);
         }
 

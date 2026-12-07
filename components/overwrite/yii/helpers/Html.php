@@ -154,7 +154,7 @@ class Html extends BaseHtml
     public static function rank2(int $rankNumber): ?string
     {
         $rankInfo = Rank2::parseRankNumber($rankNumber);
-        if (!$rankInfo) {
+        if (($rankInfo ?? []) === []) {
             return null;
         }
 

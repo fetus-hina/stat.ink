@@ -42,7 +42,7 @@ final class PostAction extends ViewAction
         $form = Yii::createObject(PostForm::class);
         $params = Yii::$app->request->post();
         $form->load(is_array($params) ? $params : [], '');
-        if (!$model = $form->save()) {
+        if (($model = $form->save()) === null) {
             return $this->error($form->getErrors(), 400);
         }
 

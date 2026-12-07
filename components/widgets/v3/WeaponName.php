@@ -30,7 +30,7 @@ final class WeaponName extends Widget
     public function run(): string
     {
         $model = $this->model;
-        if (!$model) {
+        if ($model === null) {
             return '';
         }
 
@@ -58,7 +58,7 @@ final class WeaponName extends Widget
 
         $sub = $model->subweapon;
         $sp = $model->special;
-        if (!$sub || !$sp) {
+        if ($sub === null || $sp === null) {
             return '';
         }
 

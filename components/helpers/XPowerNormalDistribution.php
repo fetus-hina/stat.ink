@@ -54,7 +54,7 @@ final class XPowerNormalDistribution
         int $calcStep = 10,
     ): ?array {
         if (
-            !$abstract ||
+            $abstract === null ||
             $abstract->users < 10 ||
             $abstract->stddev === null ||
             $abstract->median === null ||

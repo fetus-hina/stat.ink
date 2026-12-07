@@ -112,7 +112,7 @@ final class User3
                     "{$table}.[[id]]" => SORT_DESC,
                 ]),
             'callback' => static function (ActiveQuery $q, ?DateTimeImmutable $t) use ($orderBy): void {
-                if ($t) {
+                if ($t !== null) {
                     $q->andWhere(['>=', $orderBy, $t->format(DateTime::ATOM)]);
                 }
             },

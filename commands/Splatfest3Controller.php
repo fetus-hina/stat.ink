@@ -58,7 +58,7 @@ final class Splatfest3Controller extends Controller
         $status = Yii::$app->db->transaction(
             function (Connection $db) use ($force): int {
                 $fests = $this->getUpdateTargetFests($db, $force);
-                if (!$fests) {
+                if ($fests === []) {
                     $this->stderr("No target fests\n");
                     return ExitCode::OK;
                 }
@@ -133,7 +133,7 @@ final class Splatfest3Controller extends Controller
             ->cache(86400)
             ->one($db);
 
-        if (!$lobby || !$rule) {
+        if ($lobby === null || $rule === null) {
             throw new LogicException('Lobby or Rule not found');
         }
 
@@ -246,7 +246,7 @@ final class Splatfest3Controller extends Controller
             ->cache(86400)
             ->one($db);
 
-        if (!$lobby || !$rule) {
+        if ($lobby === null || $rule === null) {
             throw new LogicException('Lobby or Rule not found');
         }
 

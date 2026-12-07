@@ -158,7 +158,7 @@ final class Weapon3Action extends Action
      */
     private function getMatchingGroups(?XMatchingGroupVersion3 $version): array
     {
-        if (!$version) {
+        if ($version === null) {
             return [];
         }
 
@@ -179,7 +179,7 @@ final class Weapon3Action extends Action
             ->orderBy(['release_at' => SORT_DESC])
             ->limit(1)
             ->one();
-        if (!$currentGameVersion) {
+        if ($currentGameVersion === null) {
             return null;
         }
 

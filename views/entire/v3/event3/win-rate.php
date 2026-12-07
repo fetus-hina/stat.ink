@@ -53,7 +53,7 @@ $valueData = [
   'data' => array_map(
     static function (Event3StatsWeapon|Event3StatsSpecial $model, int $i): array {
       $data = StandardError::winpct($model->wins, $model->battles);
-      return $data
+      return ($data ?? []) !== []
         ? [
           'x' => $data['rate'] * 100,
           'xMax' => [$data['max95ci'] * 100, $data['max99ci'] * 100],

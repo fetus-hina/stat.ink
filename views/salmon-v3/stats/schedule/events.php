@@ -69,7 +69,7 @@ if (!$eventStats) {
 <?= Html::tag(
   'p',
   implode(' ', array_filter([
-    $map
+    $map !== null
       ? Yii::t(
         'app-salmon3',
         'Note that this data is too small data size to speak of occurrence rates.',
@@ -79,7 +79,7 @@ if (!$eventStats) {
       'link' => Html::a(
         Yii::t('app-salmon3', 'Water Level and Events'),
         ['entire/salmon3-tide',
-          '#' => $map
+          '#' => $map !== null
             ? sprintf('event-%s', $map->key)
             : null,
         ],

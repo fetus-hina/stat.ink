@@ -79,7 +79,7 @@ final class User3Action extends Action
 
         $resp->format = 'raw';
 
-        if (!$user = User::findOne(['screen_name' => $model->screen_name])) {
+        if (($user = User::findOne(['screen_name' => $model->screen_name])) === null) {
             $resp->format = 'json';
             $resp->statusCode = 500;
             $resp->statusText = 'Internal Server Error';
@@ -267,10 +267,10 @@ final class User3Action extends Action
         return vsprintf('%s - %s (#%s)', [
             implode(' / ', array_filter(
                 [
-                    $battle->rule
+                    $battle->rule !== null
                         ? Yii::t('app-rule3', $battle->rule->name, [], $lang)
                         : '???',
-                    $battle->map
+                    $battle->map !== null
                         ? Yii::t('app-map3', $battle->map->name, [], $lang)
                         : '???',
                     $this->getResult($battle, $lang),
@@ -291,7 +291,7 @@ final class User3Action extends Action
         $imageUrls = $this->getEntryImageUrls($battle, $lang);
         // The img tags are written by hand: Html::img() omits the slash of the void element, and
         // the Atom renderer of laminas-feed loads the content as XML (unless ext-tidy is loaded)
-        if ($imageUrls) {
+        if ($imageUrls !== []) {
             $html .= Html::tag('p', implode('', array_map(
                 static fn (string $url): string => sprintf('<img src="%s" />', Html::encode($url)),
                 $imageUrls,
@@ -391,7 +391,7 @@ final class User3Action extends Action
         };
         $change = $change === null ? null : Yii::t('app-battle', '{point}p', ['point' => $change], $lang);
 
-        if (!$battle->rankBefore && !$battle->rankAfter) {
+        if ($battle->rankBefore === null && $battle->rankAfter === null) {
             return $change;
         }
 
@@ -409,7 +409,7 @@ final class User3Action extends Action
      */
     private static function formatRank(?Rank3 $rank, ?int $sPlus, ?int $exp, Formatter $fmt, string $lang): string
     {
-        if (!$rank) {
+        if ($rank === null) {
             return '???';
         }
 
@@ -463,7 +463,7 @@ final class User3Action extends Action
      */
     private function getResult(Battle3 $battle, string $lang): ?string
     {
-        if (!$battle->result) {
+        if ($battle->result === null) {
             return null;
         }
 
@@ -482,12 +482,12 @@ final class User3Action extends Action
     {
         $resultImage = $battle->battleImageResult3;
         $judgeImage = $battle->battleImageJudge3;
-        if ($resultImage || $judgeImage) {
+        if ($resultImage !== null || $judgeImage !== null) {
             $urls = [];
-            if ($resultImage) {
+            if ($resultImage !== null) {
                 $urls[] = Url::to('@imageurl/' . $resultImage->filename, true);
             }
-            if ($judgeImage) {
+            if ($judgeImage !== null) {
                 $urls[] = Url::to('@imageurl/' . $judgeImage->filename, true);
             }
             return $urls;

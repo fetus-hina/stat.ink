@@ -30,7 +30,7 @@ final class BattleDeathReasonsTable extends Widget
     #[Override]
     public function run(): string
     {
-        if (!$reasons = $this->reasons) {
+        if (($reasons = $this->reasons) === []) {
             return '';
         }
 

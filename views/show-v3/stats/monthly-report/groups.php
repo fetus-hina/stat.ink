@@ -52,7 +52,7 @@ $clearfix = static fn (int $count): string => implode('', array_filter([
           ])),
           ['class' => 'flex-grow-1 omit'],
         ),
-        $info['firstLobby']
+        $info['firstLobby'] !== null
           ? Html::a(Icon::scrollTo(), '#lobby-' . $info['firstLobby']->key, ['class' => 'flex-shrink-0 ml-1'])
           : null,
       ])),

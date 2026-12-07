@@ -106,7 +106,7 @@ final class PatchBattleForm extends Model
             ->orderBy(null)
             ->limit(1)
             ->one();
-        if (!$battle) {
+        if ($battle === null) {
             throw new ServerErrorHttpException();
         }
 

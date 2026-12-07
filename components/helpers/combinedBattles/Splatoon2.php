@@ -49,7 +49,7 @@ final class Splatoon2
                     ->limit($num)
                     ->orderBy(['battle2.id' => SORT_DESC]),
                 'callback' => static function (ActiveQuery $q, ?DateTimeImmutable $t): void {
-                    if (!$t) {
+                    if ($t === null) {
                         return;
                     }
                     $q->andWhere(['>=', 'battle2.created_at', $t->format(DateTime::ATOM)]);
@@ -68,7 +68,7 @@ final class Splatoon2
                     ->limit($num)
                     ->orderBy(['salmon2.id' => SORT_DESC]),
                 'callback' => static function (ActiveQuery $q, ?DateTimeImmutable $t): void {
-                    if (!$t) {
+                    if ($t === null) {
                         return;
                     }
                     $q->andWhere(['>=', 'salmon2.created_at', $t->format(DateTime::ATOM)]);

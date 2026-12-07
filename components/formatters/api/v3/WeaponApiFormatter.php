@@ -20,7 +20,7 @@ final class WeaponApiFormatter
      */
     public static function toJson(?Weapon3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

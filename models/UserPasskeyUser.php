@@ -44,7 +44,7 @@ final class UserPasskeyUser extends ActiveRecord
     public static function findOrCreate(int $userId): ?self
     {
         $model = self::findOne(['user_id' => $userId]);
-        if ($model) {
+        if ($model !== null) {
             return $model;
         }
 

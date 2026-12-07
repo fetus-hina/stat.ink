@@ -44,10 +44,10 @@ if (!TypeHelper::isBlank($user->twitter)) {
   ]);
 }
 $summary = [];
-if ($battle->rule) {
+if ($battle->rule !== null) {
   $summary[] = Yii::t('app-rule2', $battle->rule->name);
 }
-if ($battle->map) {
+if ($battle->map !== null) {
   $summary[] = Yii::t('app-map2', $battle->map->name);
 }
 if ($battle->is_win !== null) {
@@ -59,7 +59,7 @@ $this->registerMetaTag([
   'name' => 'twitter:description',
   'content' => implode(' | ', $summary),
 ]);
-if ($battle->previousBattle) {
+if ($battle->previousBattle !== null) {
   $this->registerLinkTag([
     'rel' => 'prev',
     'href' => Url::to(
@@ -68,7 +68,7 @@ if ($battle->previousBattle) {
     ),
   ]);
 }
-if ($battle->nextBattle) {
+if ($battle->nextBattle !== null) {
   $this->registerLinkTag([
     'rel' => 'next',
     'href' => Url::to(
@@ -106,9 +106,9 @@ BattleDetailAsset::register($this);
   <div class="row">
     <div class="col-xs-12 col-sm-8 col-lg-9">
 <?php /* 前/次のバトルへのリンク */ ?>
-<?php if ($battle->previousBattle || $battle->nextBattle) : ?>
+<?php if ($battle->previousBattle !== null || $battle->nextBattle !== null) : ?>
       <div class="row" style="margin-bottom:15px">
-<?php if ($battle->previousBattle) : ?>
+<?php if ($battle->previousBattle !== null) : ?>
         <div class="col-xs-6">
           <?= Html::a(
             implode(' ', [
@@ -120,7 +120,7 @@ BattleDetailAsset::register($this);
           ) . "\n" ?>
         </div>
 <?php endif; ?>
-<?php if ($battle->nextBattle) : ?>
+<?php if ($battle->nextBattle !== null) : ?>
         <div class="col-xs-6 pull-right text-right">
           <?= Html::a(
             implode(' ', [
@@ -168,9 +168,9 @@ BattleDetailAsset::register($this);
       </p>
 <?php endif; ?>
 <?php /* 前/次のバトルへのリンク */ ?>
-<?php if ($battle->previousBattle || $battle->nextBattle) : ?>
+<?php if ($battle->previousBattle !== null || $battle->nextBattle !== null) : ?>
       <div class="row" style="margin-bottom:15px">
-<?php if ($battle->previousBattle) : ?>
+<?php if ($battle->previousBattle !== null) : ?>
         <div class="col-xs-6">
           <?= Html::a(
             implode(' ', [
@@ -182,7 +182,7 @@ BattleDetailAsset::register($this);
           ) . "\n" ?>
         </div>
 <?php endif; ?>
-<?php if ($battle->nextBattle) : ?>
+<?php if ($battle->nextBattle !== null) : ?>
         <div class="col-xs-6 pull-right text-right">
           <?= Html::a(
             implode('', [

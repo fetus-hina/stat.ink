@@ -90,7 +90,7 @@ final class ImageConverter
         if ($outPathArchivePng !== null) {
             // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
             $in = @imagecreatefromstring($binary);
-            if ($in) {
+            if ($in !== false) {
                 self::mkdir(dirname($outPathArchivePng));
                 imagepng($in, $outPathArchivePng, 3, PNG_NO_FILTER);
             }
@@ -107,7 +107,7 @@ final class ImageConverter
         try {
             // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
             $in = @imagecreatefromstring($binary);
-            if (!$in) {
+            if ($in === false) {
                 throw new Exception();
             }
             $inW = imagesx($in);
@@ -150,7 +150,7 @@ final class ImageConverter
                 $inH,
             );
             unset($in);
-            if ($blackoutPosList) {
+            if ($blackoutPosList !== []) {
                 for ($i = 0; $i < 8; ++$i) {
                     if (!in_array($i + 1, $blackoutPosList, true)) {
                         continue;

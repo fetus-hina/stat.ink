@@ -37,7 +37,7 @@ final class GearAction extends Action
     public function init(): void
     {
         parent::init();
-        if (!$this->getType()) {
+        if ($this->getType() === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
     }

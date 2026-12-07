@@ -229,7 +229,7 @@ final class BattleAction extends BaseAction
         }
 
         // 重複登録チェックして重複していれば前のレコードを返す
-        if ($battle = $form->getSameBattle()) {
+        if (($battle = $form->getSameBattle()) !== null) {
             return $this->runGetImpl($battle);
         }
 
@@ -256,7 +256,7 @@ final class BattleAction extends BaseAction
 
         // 保存時間の読み込みのために再読込する
         $battle = Battle::findOne(['id' => $battle->id]);
-        if (!$battle) {
+        if ($battle === null) {
             throw new ServerErrorHttpException('Could not load the saved battle');
         }
 
@@ -272,7 +272,7 @@ final class BattleAction extends BaseAction
      */
     private function saveData(PostBattleForm $form): Battle|array
     {
-        if (!$user = $form->getUser()) {
+        if (($user = $form->getUser()) === null) {
             throw new ServerErrorHttpException();
         }
 
@@ -290,7 +290,7 @@ final class BattleAction extends BaseAction
                 'name' => TypeHelper::stringOrNull($form->agent) ?? '',
                 'version' => TypeHelper::stringOrNull($form->agent_version) ?? '',
             ]);
-            if (!$agent) {
+            if ($agent === null) {
                 $agent = new Agent();
                 $agent->name = TypeHelper::stringOrNull($form->agent) ?? '';
                 $agent->version = TypeHelper::stringOrNull($form->agent_version) ?? '';
@@ -317,7 +317,7 @@ final class BattleAction extends BaseAction
                 'system_' => $battle->getErrors(),
             ], 500);
         }
-        if ($events = $form->toEvents($battle)) {
+        if (($events = $form->toEvents($battle)) !== null) {
             if (!$events->save()) {
                 $this->logError([
                     'system' => [ Yii::t('app-api', 'Could not save to database: {0}', ['battle_events']) ],
@@ -354,7 +354,7 @@ final class BattleAction extends BaseAction
             }
         }
         $imageOutputDir = Yii::getAlias('@webroot/images');
-        if ($image = $form->toImageJudge($battle)) {
+        if (($image = $form->toImageJudge($battle)) !== null) {
             $binary = is_string($form->image_judge)
                 ? $form->image_judge
                 : file_get_contents(TypeHelper::instanceOf($form->image_judge, UploadedFile::class)->tempName, false);
@@ -390,7 +390,7 @@ final class BattleAction extends BaseAction
                 ], 500);
             }
         }
-        if ($image = $form->toImageResult($battle)) {
+        if (($image = $form->toImageResult($battle)) !== null) {
             $binary = is_string($form->image_result)
                 ? $form->image_result
                 : file_get_contents(TypeHelper::instanceOf($form->image_result, UploadedFile::class)->tempName, false);
@@ -442,7 +442,7 @@ final class BattleAction extends BaseAction
                 ], 500);
             }
         }
-        if ($image = $form->toImageGear($battle)) {
+        if (($image = $form->toImageGear($battle)) !== null) {
             $binary = is_string($form->image_gear)
                 ? $form->image_gear
                 : file_get_contents(TypeHelper::instanceOf($form->image_gear, UploadedFile::class)->tempName, false);
@@ -578,15 +578,15 @@ final class BattleAction extends BaseAction
             static fn ($model): array => $model->toJsonArray(),
             $deathReasons,
         );
-        $ret['players'] = is_array($players) && $players
+        $ret['players'] = is_array($players) && $players !== []
             ? array_map(
                 static fn ($model): array => $model->toJsonArray(),
                 $players,
             )
             : null;
         $agentJson = is_array($ret['agent'] ?? null) ? $ret['agent'] : [];
-        $agentJson['name'] = $agent ? $agent->name : null;
-        $agentJson['version'] = $agent ? $agent->version : null;
+        $agentJson['name'] = $agent !== null ? $agent->name : null;
+        $agentJson['version'] = $agent !== null ? $agent->version : null;
         $ret['agent'] = $agentJson;
 
         $resp = Yii::$app->getResponse();

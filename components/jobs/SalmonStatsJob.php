@@ -34,7 +34,7 @@ final class SalmonStatsJob extends BaseObject implements JobInterface
             ->andWhere(['id' => (int)$this->user])
             ->limit(1)
             ->one();
-        if (!$user) {
+        if ($user === null) {
             return;
         }
 

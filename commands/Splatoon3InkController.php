@@ -159,7 +159,7 @@ final class Splatoon3InkController extends Controller
             ])
             ->limit(1)
             ->one();
-        if ($model) {
+        if ($model !== null) {
             return $model;
         }
 

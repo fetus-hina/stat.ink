@@ -121,15 +121,15 @@ final class GearConfiguration2 extends ActiveRecord
     public function toJsonArray(): array
     {
         return [
-            'gear' => $this->gear
+            'gear' => $this->gear !== null
                 ? $this->gear->toJsonArray()
                 : null,
-            'primary_ability' => $this->primaryAbility
+            'primary_ability' => $this->primaryAbility !== null
                 ? $this->primaryAbility->toJsonArray()
                 : null,
             'secondary_abilities' => $this->secondaries
                 ? array_map(
-                    static fn (?GearConfigurationSecondary2 $o): ?array => $o ? $o->toJsonArray() : null,
+                    static fn (?GearConfigurationSecondary2 $o): ?array => $o !== null ? $o->toJsonArray() : null,
                     $this->secondaries,
                 )
                 : null,

@@ -42,12 +42,12 @@ final class Battle2Controller extends Controller
         } else {
             $user = User::findOne(['id' => (int)$id]);
         }
-        if (!$user) {
+        if ($user === null) {
             $this->stderr("Could not find user {$id}\n");
             return 1;
         }
 
-        if (!$model = UserStat2::findOne(['user_id' => $user->id])) {
+        if (($model = UserStat2::findOne(['user_id' => $user->id])) === null) {
             $model = Yii::createObject([
                 'class' => UserStat2::class,
                 'user_id' => $user->id,
@@ -64,7 +64,7 @@ final class Battle2Controller extends Controller
     public function actionDelete(string $id): int
     {
         $battle = Battle2::findOne(['id' => (int)$id]);
-        if (!$battle) {
+        if ($battle === null) {
             $this->stderr("Could not find specified battle \"{$id}\"\n", Console::FG_RED);
             return 1;
         }
@@ -138,7 +138,7 @@ final class Battle2Controller extends Controller
                 }
             }
 
-            if ($myPointTargets) {
+            if ($myPointTargets !== []) {
                 echo "Updating battle2...\n";
                 Battle2::updateAll(
                     ['my_point' => new DbExpr('my_point - 1000')],
@@ -146,7 +146,7 @@ final class Battle2Controller extends Controller
                 );
             }
 
-            if ($playersTargets) {
+            if ($playersTargets !== []) {
                 echo "Updating battle_player2...\n";
                 BattlePlayer2::updateAll(
                     ['point' => new DbExpr('point - 1000')],
@@ -161,7 +161,7 @@ final class Battle2Controller extends Controller
     public function actionTestSlack(string $id): ?int
     {
         $battle = Battle2::findOne(['id' => (int)$id]);
-        if (!$battle) {
+        if ($battle === null) {
             $this->stderr("Could not find specified battle \"{$id}\"\n", Console::FG_RED);
             return 1;
         }

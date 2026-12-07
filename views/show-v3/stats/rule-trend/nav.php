@@ -45,7 +45,7 @@ $item = static fn (string $label, array $url, bool $active): string => Html::tag
   ) . "\n" ?>
 <?php } ?>
 </ul>
-<?php if (count($lobbyGroups) > 1 || $lobbyGroup) { ?>
+<?php if (count($lobbyGroups) > 1 || $lobbyGroup !== null) { ?>
 <ul class="nav nav-pills mb-2">
   <?= $item(
     Html::encode(Yii::t('app-lobby3', 'Except Private')),

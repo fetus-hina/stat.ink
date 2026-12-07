@@ -186,7 +186,7 @@ final class Weapon2 extends ActiveRecord
             ),
         );
 
-        return $attacks ? array_shift($attacks) : null;
+        return $attacks !== [] ? array_shift($attacks) : null;
     }
 
     /**

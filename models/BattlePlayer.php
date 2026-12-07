@@ -107,8 +107,8 @@ final class BattlePlayer extends ActiveRecord
         return [
             'team' => $this->is_my_team ? 'my' : 'his',
             'is_me' => !!$this->is_me,
-            'weapon' => $this->weapon ? $this->weapon->toJsonArray() : null,
-            'rank' => $this->rank ? $this->rank->toJsonArray() : null,
+            'weapon' => $this->weapon !== null ? $this->weapon->toJsonArray() : null,
+            'rank' => $this->rank !== null ? $this->rank->toJsonArray() : null,
             'level' => (string)$this->level === '' ? null : (int)$this->level,
             'rank_in_team' => (string)$this->rank_in_team === '' ? null : (int)$this->rank_in_team,
             'kill' => (string)$this->kill === '' ? null : (int)$this->kill,

@@ -50,7 +50,7 @@ final class OgpProfile3Action extends Action
         $screenName = $req->get('screen_name');
         if (
             !is_string($screenName) ||
-            !preg_match('/^[0-9A-Za-z_]+$/', $screenName)
+            preg_match('/^[0-9A-Za-z_]+$/', $screenName) !== 1
         ) {
             throw new BadRequestHttpException();
         }
@@ -59,7 +59,7 @@ final class OgpProfile3Action extends Action
             ->andWhere(['screen_name' => $screenName])
             ->limit(1)
             ->one();
-        if (!$this->user) {
+        if ($this->user === null) {
             throw new NotFoundHttpException();
         }
     }
@@ -109,7 +109,7 @@ final class OgpProfile3Action extends Action
             ->limit(1)
             ->cache(300)
             ->one();
-        return $player
+        return $player !== null
             ? [
                 'name' => $player->name,
                 'number' => $player->number,
@@ -137,7 +137,7 @@ final class OgpProfile3Action extends Action
             ->andWhere(['user_id' => $user->id])
             ->cache(300)
             ->one();
-        if (!is_array($data) || !$data) {
+        if (!is_array($data) || $data === []) {
             return null;
         }
 
@@ -148,7 +148,7 @@ final class OgpProfile3Action extends Action
                 ->limit(1)
                 ->cache(86400)
                 ->one();
-            if ($rank) {
+            if ($rank !== null) {
                 $peakSPlus = TypeHelper::intOrNull($data['peak_s_plus']);
                 if ($rank->key === 's+' && $peakSPlus !== null) {
                     $peakRank = sprintf('%s %d', $rank->name, $peakSPlus);
@@ -179,7 +179,7 @@ final class OgpProfile3Action extends Action
             ->limit(1)
             ->cache(300)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

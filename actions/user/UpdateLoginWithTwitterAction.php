@@ -57,7 +57,7 @@ final class UpdateLoginWithTwitterAction extends Action
             } elseif ($request->get('oauth_token')) {
                 $tempCreds = $this->restoreTemporaryCredentials($session->get(self::SESSION_KEY_TEMP_CREDS));
                 $session->remove(self::SESSION_KEY_TEMP_CREDS);
-                if (!$tempCreds) {
+                if ($tempCreds === null) {
                     throw new BadRequestHttpException('Missing OAuth temporary credentials.');
                 }
 
@@ -71,21 +71,21 @@ final class UpdateLoginWithTwitterAction extends Action
                 if ($twUser === null) {
                     throw new RuntimeException('Failed to fetch your information from Twitter');
                 }
-                if (!$user = Yii::$app->user->identity) {
+                if (($user = Yii::$app->user->identity) === null) {
                     throw new ServerErrorHttpException();
                 }
 
                 $transaction = Yii::$app->db->beginTransaction();
                 try {
                     $info = $user->loginWithTwitter;
-                    if ($info) {
+                    if ($info !== null) {
                         if (!$info->delete()) {
                             throw new Exception();
                         }
                     }
 
                     $dupInfo = LoginWithTwitter::findOne(['twitter_id' => $twUser['id']]);
-                    if ($dupInfo) {
+                    if ($dupInfo !== null) {
                         Yii::$app->session->addFlash(
                             'danger',
                             Yii::t('app-user', 'This twitter account has already been integrated with another user.'),

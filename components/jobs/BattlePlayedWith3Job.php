@@ -31,7 +31,7 @@ final class BattlePlayedWith3Job extends BaseObject implements JobInterface
             ->andWhere(['id' => $this->user])
             ->limit(1)
             ->one();
-        if (!$user) {
+        if ($user === null) {
             return;
         }
 
@@ -48,7 +48,7 @@ final class BattlePlayedWith3Job extends BaseObject implements JobInterface
             ])
             ->limit(1)
             ->one();
-        if (!$battle) {
+        if ($battle === null) {
             return;
         }
 

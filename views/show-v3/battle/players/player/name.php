@@ -24,7 +24,7 @@ use yii\web\View;
 
 $f = Yii::$app->formatter;
 
-if ($player->is_crowned || $player->crown) {
+if ($player->is_crowned || $player->crown !== null) {
   echo Html::tag(
     'div',
     Icon::s3Crown($player->crown ?? 'x') ?? '',
@@ -39,7 +39,7 @@ if ($player->is_crowned || $player->crown) {
 
 // TODO: blackout / anonymize
 $title = $player->splashtagTitle;
-if ($title) {
+if ($title !== null) {
   echo Html::tag(
     'div',
     Html::encode((string)$title->name),

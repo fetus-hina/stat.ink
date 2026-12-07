@@ -113,7 +113,7 @@ use yii\widgets\DetailView;
             return null;
         }
 
-        if (!$freshness = $model->freshnessModel) {
+        if (($freshness = $model->freshnessModel) === null) {
             return null;
         }
 
@@ -206,7 +206,7 @@ use yii\widgets\DetailView;
       'attribute' => 'special_battle_id',
       'format' => 'raw',
       'value' => static function (Battle2 $model): ?string {
-        if (!$model->special_battle_id || !$model->specialBattle) {
+        if (!$model->special_battle_id || $model->specialBattle === null) {
           return null;
         }
         return Label::widget([
@@ -220,13 +220,13 @@ use yii\widgets\DetailView;
       'value' => static function (Battle2 $model): ?string {
         $title1 = $model->festTitle;
         $title2 = $model->festTitleAfter;
-        if (!$title1 && !$title2) {
+        if ($title1 === null && $title2 === null) {
           return null;
         }
         $gender = $model->gender;
         $theme = $model->myTeamFestTheme;
         $format = static function (?FestTitle $title, ?int $exp) use ($gender, $theme): string {
-          if (!$title) {
+          if ($title === null) {
             return '?';
           }
           $themeName = $theme->name ?? '***';
@@ -509,7 +509,7 @@ use yii\widgets\DetailView;
             if ($model->my_team_point !== null && $model->his_team_point !== null) {
               $myPoint = Yii::t('app-battle', '{point}p', ['point' => $model->my_team_point]);
               $hisPoint = Yii::t('app-battle', '{point}p', ['point' => $model->his_team_point]);
-            } elseif ($model->map && $model->map->area !== null) {
+            } elseif ($model->map !== null && $model->map->area !== null) {
               $myPoint = Yii::t('app-battle', '~{point}p', [
                 'point' => Yii::$app->formatter->asInteger(round($model->map->area * $myPct / 100)),
               ]);
@@ -679,7 +679,7 @@ use yii\widgets\DetailView;
         array_filter(
           [
             Html::encode(Yii::t('app-battle', 'Gear')),
-            $battle->battleImageGear
+            $battle->battleImageGear !== null
               ? (function () use ($battle): string {
                 PhotoSwipeAsset::register($this);
                 FontAwesomeAsset::register($this);
@@ -845,7 +845,7 @@ use yii\widgets\DetailView;
       'label' => Yii::t('app', 'User Agent'),
       'format' => 'raw',
       'value' => static function (Battle2 $model): ?string {
-        if (!$model->agent) {
+        if ($model->agent === null) {
           return null;
         }
         return implode(' / ', [
@@ -939,7 +939,7 @@ use yii\widgets\DetailView;
       'value' => static function (Battle2 $model): string {
         $lobby = $model->lobby->key ?? null;
         $mode = $model->mode->key ?? null;
-        if (!$lobby || !$mode || !$model->weapon || !$model->map) {
+        if (!$lobby || !$mode || $model->weapon === null || $model->map === null) {
           return implode('', [
             Html::tag('span', (string)FA::fas('times')->fw(), ['class' => 'text-danger']),
             Html::encode(Yii::t('app-battle', 'Incomplete Data')),

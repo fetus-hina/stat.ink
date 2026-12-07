@@ -49,7 +49,7 @@ if (!$configured) {
   ) . "\n" ?>
   <?= Html::tag(
     'td',
-    $user->loginWithDiscord
+    $user->loginWithDiscord !== null
       ? $this->render('discord/integrated', compact('user'))
       : $this->render('discord/disabled', compact('user')),
   ) . "\n" ?>

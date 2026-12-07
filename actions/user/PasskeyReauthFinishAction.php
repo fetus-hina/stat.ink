@@ -35,7 +35,7 @@ final class PasskeyReauthFinishAction extends BaseAction
     public function run(): array
     {
         $ident = Yii::$app->user->getIdentity();
-        if (!$ident) {
+        if ($ident === null) {
             throw new BadRequestHttpException('Bad Request');
         }
 
@@ -46,7 +46,7 @@ final class PasskeyReauthFinishAction extends BaseAction
 
         // The challenge is single-use; take it before anything can fail
         $challenge = PasskeyChallengeStore::take(PasskeyPurpose::Reauth, (int)$ident->id);
-        if (!$challenge) {
+        if ($challenge === null) {
             return PasskeyResponse::failure('no_challenge');
         }
 
@@ -62,7 +62,7 @@ final class PasskeyReauthFinishAction extends BaseAction
             'credential_id' => $form->credential_id,
             'user_id' => $ident->id,
         ]);
-        if (!$passkey) {
+        if ($passkey === null) {
             return PasskeyResponse::failure('unknown_credential');
         }
 

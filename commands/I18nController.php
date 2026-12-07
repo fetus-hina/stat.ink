@@ -72,14 +72,14 @@ final class I18nController extends Controller
         $status |= $this->kickSupportActions($strongUpdate);
         $status |= $this->actionShortWeapon();
 
-        return $status ? 1 : 0;
+        return $status !== 0 ? 1 : 0;
     }
 
     public function actionMessage(string $locale): int
     {
         Yii::$app->timeZone = 'Asia/Tokyo';
 
-        if (!preg_match('/^[a-z]{2}-[A-Z]{2}$/', $locale)) {
+        if (preg_match('/^[a-z]{2}-[A-Z]{2}$/', $locale) !== 1) {
             // Note: locale may have 3 characters part, but we currently unsupported yet
             // (They used for minor languages/regions)
             $this->stderr("Invalid or unsupported locale: $locale\n");
@@ -119,8 +119,8 @@ final class I18nController extends Controller
                 // skip weapon-*** files because it includes by weapon.php
                 // skip gear-*** files because it includes by gear.php
                 if (
-                    !preg_match('/^weapon-\w+\.php$/', $item->getBasename()) &&
-                    !preg_match('/^gear-\w+\.php$/', $item->getBasename())
+                    preg_match('/^weapon-\w+\.php$/', $item->getBasename()) !== 1 &&
+                    preg_match('/^gear-\w+\.php$/', $item->getBasename()) !== 1
                 ) {
                     yield $item->getBasename();
                 }

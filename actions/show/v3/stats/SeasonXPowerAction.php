@@ -46,7 +46,7 @@ final class SeasonXPowerAction extends Action
             ->limit(1)
             ->one();
 
-        if (!$this->user) {
+        if ($this->user === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
     }
@@ -58,8 +58,8 @@ final class SeasonXPowerAction extends Action
                 $db->createCommand("SET LOCAL timezone TO 'Etc/UTC'")->execute();
 
                 $user = TypeHelper::instanceOf($this->user, User::class);
-                if (!$season = Season3Helper::getUrlTargetSeason('season')) {
-                    if (!$season = Season3Helper::getCurrentSeason()) {
+                if (($season = Season3Helper::getUrlTargetSeason('season')) === null) {
+                    if (($season = Season3Helper::getCurrentSeason()) === null) {
                         throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
                     }
 
@@ -114,7 +114,7 @@ final class SeasonXPowerAction extends Action
      */
     private function makeDailyData(Connection $db, User $user, Season3 $season): array
     {
-        if (!$list = $this->makeDailyDataCore($db, $user, $season)) {
+        if (($list = $this->makeDailyDataCore($db, $user, $season)) === []) {
             return [];
         }
 

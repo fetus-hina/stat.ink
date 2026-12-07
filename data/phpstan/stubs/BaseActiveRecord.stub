@@ -1,0 +1,19 @@
+<?php
+
+namespace yii\db;
+
+// Marks findOne() impure: it queries the database, so a second call after a lock (findOrCreate())
+// may find the row that the first did not. Otherwise PHPStan takes the second result for the first.
+//
+// See Connection.stub for why the class has neither a PHPDoc nor a parent.
+abstract class BaseActiveRecord
+{
+    /**
+     * @param mixed $condition
+     * @return static|null
+     * @phpstan-impure
+     */
+    public static function findOne($condition)
+    {
+    }
+}

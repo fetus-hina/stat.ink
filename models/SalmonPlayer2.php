@@ -197,7 +197,7 @@ final class SalmonPlayer2 extends ActiveRecord
     public function getJdenticonHash(): string
     {
         $id = $this->getAnonymizeSeed();
-        if (preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $id, $match)) {
+        if (preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $id, $match) === 1) {
             $id = TypeHelper::string(hex2bin($match[1]));
         }
         return substr(
@@ -217,7 +217,7 @@ final class SalmonPlayer2 extends ActiveRecord
 
     public function getIconUrl(string $ext = 'svg'): string
     {
-        if ($user = $this->getUser()) {
+        if (($user = $this->getUser()) !== null) {
             return $user->getIconUrl($ext);
         }
         $hash = $this->getJdenticonHash();

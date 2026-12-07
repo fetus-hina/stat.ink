@@ -79,17 +79,17 @@ final class Weapons3Action extends Action
         ?string $xpFilter,
     ): Response|array {
         $version = $this->getVersion($db, TypeHelper::stringOrNull(Yii::$app->request->get('version')) ?? '');
-        $season = $version ? null : Season3Helper::getUrlTargetSeason(self::PARAM_SEASON_ID);
+        $season = $version !== null ? null : Season3Helper::getUrlTargetSeason(self::PARAM_SEASON_ID);
         $lobby = $this->getLobby($db, $lobbyKey);
         $rule = $this->getRule($db, $ruleKey);
         $xRange = $this->getXPowerRange($db, $season, $version, $lobby, $xpFilter);
         if (
-            !($season || $version) ||
-            !$lobby ||
-            !$rule
+            !($season !== null || $version !== null) ||
+            $lobby === null ||
+            $rule === null
         ) {
             $season = $season ?? Season3Helper::getCurrentSeason();
-            if (!$version && !$season) {
+            if ($version === null && $season === null) {
                 throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
             }
 
@@ -230,11 +230,11 @@ final class Weapons3Action extends Action
 
     private function getDefaultLobbyKey(?Season3 $season, ?SplatoonVersion3 $version): string
     {
-        if ($version) {
+        if ($version !== null) {
             return version_compare($version->tag, '2.0.0', '>=') ? 'xmatch' : 'bankara_challenge';
         }
 
-        if ($season) {
+        if ($season !== null) {
             return $season->key === 'season202209' ? 'bankara_challenge' : 'xmatch';
         }
 
@@ -252,8 +252,8 @@ final class Weapons3Action extends Action
         Rule3 $rule,
         ?StatWeapon3XUsageRange $xRange,
     ): array {
-        if ($version) {
-            if ($xRange) {
+        if ($version !== null) {
+            if ($xRange !== null) {
                 return StatWeapon3XUsagePerVersion::find()
                     ->with([
                         'weapon',
@@ -282,7 +282,7 @@ final class Weapons3Action extends Action
                 ->all($db);
         }
 
-        if ($season && $xRange) {
+        if ($season !== null && $xRange !== null) {
             return StatWeapon3XUsage::find()
                 ->with([
                     'weapon',
@@ -297,7 +297,7 @@ final class Weapons3Action extends Action
                 ->all($db);
         }
 
-        if ($season) {
+        if ($season !== null) {
             return StatWeapon3Usage::find()
                 ->with([
                     'weapon',
@@ -371,7 +371,7 @@ final class Weapons3Action extends Action
         ?Lobby3 $lobby,
         ?string $xpFilter,
     ): ?StatWeapon3XUsageRange {
-        if (!$season && !$version) {
+        if ($season === null && $version === null) {
             return null;
         }
 
@@ -417,7 +417,7 @@ final class Weapons3Action extends Action
         ?Season3 $season,
         ?SplatoonVersion3 $version,
     ): array {
-        if (!$season && !$version) {
+        if ($season === null && $version === null) {
             return [];
         }
 

@@ -198,7 +198,7 @@ final class WeaponsUseAction extends Action
         $list = $this->queryData($form);
         $ret = [
             'data' => [],
-            'events' => count($list) ? $this->getEventData(array_first($list), array_last($list)) : [],
+            'events' => count($list) !== 0 ? $this->getEventData(array_first($list), array_last($list)) : [],
         ];
         foreach (range(1, WeaponCompareForm::NUMBER) as $i) {
             $columnKey = "w{$i}";
@@ -377,7 +377,7 @@ final class WeaponsUseAction extends Action
                 }
             }
 
-            if (!$whenRule) {
+            if ($whenRule === []) {
                 $whenRule[] = '1 = 1';
             }
             $query->select['w' . $i] = sprintf(

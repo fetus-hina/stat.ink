@@ -39,7 +39,7 @@ final class CorrectionBadgeAction extends Action
 
     public function run(): Response|string
     {
-        if (!$user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) === null) {
             throw new ForbiddenHttpException();
         }
 
@@ -63,7 +63,7 @@ final class CorrectionBadgeAction extends Action
                     is_int($v) &&
                     $v !== 0 &&
                     is_string($k) &&
-                    preg_match('/^(?:rule|series|special|salmon)-/', $k)
+                    preg_match('/^(?:rule|series|special|salmon)-/', $k) === 1
                 ) {
                     $newData[$k] = $v;
                 }
@@ -71,7 +71,7 @@ final class CorrectionBadgeAction extends Action
 
             Yii::$app->db->transaction(
                 static function (Connection $db) use ($newData, $user): void {
-                    if (!$newData) {
+                    if ($newData === []) {
                         UserBadge3Adjust::deleteAll(['user_id' => $user->id]);
                         return;
                     }

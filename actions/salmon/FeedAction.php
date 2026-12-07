@@ -73,7 +73,7 @@ final class FeedAction extends Action
         $feedType = TypeHelper::string($input->type);
 
         $resp->format = 'raw';
-        if (!$user = User::findOne(['screen_name' => $input->screen_name])) {
+        if (($user = User::findOne(['screen_name' => $input->screen_name])) === null) {
             $resp->format = 'json';
             $resp->statusCode = 500;
             $resp->statusText = 'Internal Server Error';
@@ -228,7 +228,7 @@ final class FeedAction extends Action
                 $result[] = Yii::t('app-salmon2', 'Failed in wave {waveNumber}', [
                     'waveNumber' => $model->clear_waves + 1,
                 ], $lang);
-                if ($model->failReason) {
+                if ($model->failReason !== null) {
                     $result[] = Yii::t('app-salmon2', $model->failReason->name, [], $lang);
                 }
             }

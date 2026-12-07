@@ -87,7 +87,7 @@ final class BattleRerecognizeForm extends Model
             return;
         }
 
-        if (!$this->$attr || count($this->$attr) > 8) {
+        if ($this->$attr === [] || count($this->$attr) > 8) {
             $this->addError($attr, "{$attr} size error");
             return;
         }
@@ -137,7 +137,7 @@ final class BattleRerecognizeForm extends Model
         $weapon = $my->weaponModel;
         $rank = $my->rank ? Rank::findOne(['key' => $my->rank]) : null;
 
-        if (!$battle = $this->getBattle()) {
+        if (($battle = $this->getBattle()) === null) {
             return false;
         }
 

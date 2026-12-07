@@ -136,7 +136,7 @@ echo Html::tag(
               ],
             ],
           ),
-        $teamName
+        $teamName !== null
           ? Label::widget([
             'content' => $teamName->name,
             'color' => 'default',
@@ -203,7 +203,7 @@ foreach ($players as $player) {
       ),
       Html::tag(
         'td',
-        $player->weapon
+        $player->weapon !== null
           ? implode(' ', [
             (static function () use ($player): string {
               // top player

@@ -354,7 +354,7 @@ final class StatController extends Controller
                 ->createCommand()
                 ->queryAll(),
         );
-        if (!$insertList) {
+        if ($insertList === []) {
             $transaction->rollBack();
             return;
         }

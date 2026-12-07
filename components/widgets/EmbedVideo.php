@@ -28,14 +28,14 @@ class EmbedVideo extends Widget
 
     public static function isSupported(string $url): bool
     {
-        return !!static::factory($url);
+        return static::factory($url) !== null;
     }
 
     #[Override]
     public function run(): string
     {
         $instance = static::factory($this->url);
-        return $instance ? $instance->run() : '';
+        return $instance !== null ? $instance->run() : '';
     }
 
     protected static function factory(?string $url): embedVideo\Nicovideo|embedVideo\Twitch|embedVideo\Youtube|null
@@ -47,7 +47,7 @@ class EmbedVideo extends Widget
         try {
             $parsedUrl = WhatWgUrl::parse($url);
             if (
-                !$parsedUrl ||
+                $parsedUrl === null ||
                 ($parsedUrl->getScheme() !== 'http' && $parsedUrl->getScheme() !== 'https')
             ) {
                 return null;
@@ -74,14 +74,14 @@ class EmbedVideo extends Widget
                     'timeCode' => TypeHelper::stringOrNull($query['t'] ?? null),
                 ]);
             } elseif ($host === 'www.twitch.tv' || $host === 'secure.twitch.tv') {
-                if (preg_match('#/videos/(\d+)#', $path, $match)) {
+                if (preg_match('#/videos/(\d+)#', $path, $match) === 1) {
                     return Yii::createObject([
                         'class' => embedVideo\Twitch::class,
                         'videoId' => $match[1],
                     ]);
                 }
             } elseif ($host === 'www.nicovideo.jp') {
-                if (preg_match('#/watch/([a-z]{2}\d+)#', $path, $match)) {
+                if (preg_match('#/watch/([a-z]{2}\d+)#', $path, $match) === 1) {
                     return Yii::createObject([
                         'class' => embedVideo\Nicovideo::class,
                         'videoId' => $match[1],
@@ -95,6 +95,6 @@ class EmbedVideo extends Widget
 
     protected static function isValidYoutubeId(string $id): bool
     {
-        return !!preg_match('/^[A-Za-z0-9_-]+$/', $id);
+        return preg_match('/^[A-Za-z0-9_-]+$/', $id) === 1;
     }
 }

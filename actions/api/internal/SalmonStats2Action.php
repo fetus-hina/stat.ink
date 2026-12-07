@@ -41,7 +41,7 @@ final class SalmonStats2Action extends Action
         }
 
         $user = User::findOne(['screen_name' => TypeHelper::string($input->screen_name)]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException();
         }
 

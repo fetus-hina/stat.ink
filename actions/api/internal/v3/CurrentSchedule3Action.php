@@ -103,7 +103,7 @@ final class CurrentSchedule3Action extends Action
             ->limit(1)
             ->one();
 
-        if (!$schedule) {
+        if ($schedule === null) {
             return [
                 'rule' => null,
                 'stages' => [],
@@ -121,7 +121,7 @@ final class CurrentSchedule3Action extends Action
                     $map = $entry->map;
                     return [
                         'key' => $map?->key,
-                        'name' => $map ? Yii::t('app-map3', $map->name) : null,
+                        'name' => $map !== null ? Yii::t('app-map3', $map->name) : null,
                     ];
                 },
                 $schedule->scheduleMap3s,

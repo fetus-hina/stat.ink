@@ -39,7 +39,7 @@ $data = array_values(
     static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): bool => $model->battles >= WinRateCorrelationFilter::MIN_BATTLES,
   ),
 );
-if (!$data) {
+if ($data === []) {
   return;
 }
 
@@ -56,7 +56,7 @@ foreach ($data as $model) {
     ];
   }
 }
-if (!$xyPoints) {
+if ($xyPoints === []) {
   return;
 }
 
@@ -85,7 +85,7 @@ $datasetPoints = [
       $weaponName = Yii::t('app-weapon3', $model->weapon->name ?? '?');
       $err = StandardError::winpct($model->wins, $model->battles);
       $f = Yii::$app->formatter;
-      return $err
+      return ($err ?? []) !== []
         ? vsprintf('%s (%s: %s %s)', [
           $weaponName,
           $f->asPercent($model->wins / $model->battles, 2),
@@ -106,7 +106,7 @@ $datasetPoints = [
 ];
 
 $datasetLinerRegression = null;
-if ($regression) {
+if ($regression !== null) {
   $tmpXList = array_map(static fn (array $v): float => $v['x'], $xyPoints);
   $tmpMinX = min($tmpXList);
   $tmpMaxX = max($tmpXList);
@@ -211,7 +211,7 @@ echo Html::tag(
           Html::encode(
             vsprintf('%s: %s', [
               Yii::t('app-entire', 'Regression Line'),
-              $regression ? $regression->getEquation() : Yii::t('app', 'N/A'),
+              $regression !== null ? $regression->getEquation() : Yii::t('app', 'N/A'),
             ]),
           ),
           ['class' => 'small text-muted text-right mb-1'],

@@ -81,7 +81,7 @@ echo DetailView::widget([
   ],
   'attributes' => array_filter(
     [
-      $schedule
+      $schedule !== null
         ? [
           'label' => Yii::t('app', 'Lobby'),
           'format' => 'raw',
@@ -135,9 +135,9 @@ echo DetailView::widget([
                   $schedule?->is_eggstra_work => SalmonLobbyFilter3::EggstraWork,
                   default => SalmonLobbyFilter3::Normal,
                 })->value,
-                'term' => $schedule ? 'term' : null,
-                'term_from' => $schedule ? sprintf('@%d', TypeHelper::int(strtotime($schedule->start_at))) : null,
-                'term_to' => $schedule ? sprintf('@%d', TypeHelper::int(strtotime($schedule->end_at))) : null,
+                'term' => $schedule !== null ? 'term' : null,
+                'term_from' => $schedule !== null ? sprintf('@%d', TypeHelper::int(strtotime($schedule->start_at))) : null,
+                'term_to' => $schedule !== null ? sprintf('@%d', TypeHelper::int(strtotime($schedule->end_at))) : null,
               ],
             ],
           ),
@@ -180,7 +180,7 @@ echo DetailView::widget([
         'format' => 'raw',
         'value' => trim(
           implode(' ', [
-            version_compare($version->tag ?? '0.0.0', '6.0.0', '>=') && $schedule?->king
+            version_compare($version->tag ?? '0.0.0', '6.0.0', '>=') && $schedule?->king !== null
               ? Icon::s3BossSalmonid($schedule->king)
               : '',
             Html::encode(

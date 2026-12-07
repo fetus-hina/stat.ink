@@ -25,7 +25,7 @@ final class PasskeyAction extends BaseAction
     #[Override]
     public function run(): string
     {
-        if (!$ident = Yii::$app->user->getIdentity()) {
+        if (($ident = Yii::$app->user->getIdentity()) === null) {
             throw new ServerErrorHttpException();
         }
 

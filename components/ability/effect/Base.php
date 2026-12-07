@@ -139,17 +139,17 @@ abstract class Base extends Component
         $main = 0;
         $sub = 0;
         foreach ($gears as $gear) {
-            if (!$gear) {
+            if ($gear === null) {
                 return null;
             }
-            if ($gear->primaryAbility) {
+            if ($gear->primaryAbility !== null) {
                 if ($gear->primaryAbility->key === $key) {
                     ++$main;
                 }
             }
             if ($gear->secondaries) {
                 foreach ($gear->secondaries as $secondary) {
-                    if ($secondary->ability) {
+                    if ($secondary->ability !== null) {
                         if ($secondary->ability->key === $key) {
                             ++$sub;
                         }

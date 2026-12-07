@@ -116,7 +116,7 @@ final class SalmonPlayers extends Widget
                         ),
                         static fn (?SalmonPlayer3 $player): string => Html::tag(
                             'th',
-                            $player
+                            $player !== null
                                 ? implode(' ', [
                                     $player->is_disconnected
                                         ? Html::tag(
@@ -125,7 +125,7 @@ final class SalmonPlayers extends Widget
                                             ['class' => 'text-danger'],
                                         )
                                         : '',
-                                    $player->species
+                                    $player->species !== null
                                         ? Icon::s3Species($player->species)
                                         : '',
                                     Html::tag(
@@ -198,7 +198,7 @@ final class SalmonPlayers extends Widget
                         'td',
                         (
                             function (?SalmonPlayer3 $player) use ($isEggstraWork): string {
-                                if (!$player) {
+                                if ($player === null) {
                                     return Html::encode('-');
                                 }
 
@@ -260,7 +260,7 @@ final class SalmonPlayers extends Widget
                         'td',
                         (
                             function (?SalmonPlayer3 $player): string {
-                                if (!$player || !$player->special) {
+                                if ($player === null || $player->special === null) {
                                     return Html::encode('-');
                                 }
 
@@ -306,7 +306,7 @@ final class SalmonPlayers extends Widget
                         'td',
                         (
                             function (?SalmonPlayer3 $player): string {
-                                if (!$player || $player->golden_eggs === null) {
+                                if ($player === null || $player->golden_eggs === null) {
                                     return Html::encode('-');
                                 }
 
@@ -358,7 +358,7 @@ final class SalmonPlayers extends Widget
                         'td',
                         (
                             function (?SalmonPlayer3 $player): string {
-                                if (!$player || $player->power_eggs === null) {
+                                if ($player === null || $player->power_eggs === null) {
                                     return Html::encode('-');
                                 }
 
@@ -395,7 +395,7 @@ final class SalmonPlayers extends Widget
                         'td',
                         (
                             function (?SalmonPlayer3 $player): string {
-                                if (!$player || $player->rescue === null) {
+                                if ($player === null || $player->rescue === null) {
                                     return Html::encode('-');
                                 }
 
@@ -432,7 +432,7 @@ final class SalmonPlayers extends Widget
                         'td',
                         (
                             function (?SalmonPlayer3 $player): string {
-                                if (!$player || $player->rescued === null) {
+                                if ($player === null || $player->rescued === null) {
                                     return Html::encode('-');
                                 }
 
@@ -466,7 +466,7 @@ final class SalmonPlayers extends Widget
                         'td',
                         (
                             function (?SalmonPlayer3 $player): string {
-                                if (!$player || $player->defeat_boss === null) {
+                                if ($player === null || $player->defeat_boss === null) {
                                     return Html::encode('-');
                                 }
 
@@ -484,7 +484,7 @@ final class SalmonPlayers extends Widget
 
     private function getSpecialUses(Special3 $special): ?int
     {
-        if (!$this->waves) {
+        if ($this->waves === []) {
             return null;
         }
 

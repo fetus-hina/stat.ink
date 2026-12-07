@@ -18,7 +18,7 @@ final class SalmonKingApiFormatter
      */
     public static function toJson(?SalmonKing3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

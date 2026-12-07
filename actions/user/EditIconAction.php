@@ -31,7 +31,7 @@ final class EditIconAction extends BaseAction
     public function run(): string|Response
     {
         $request = Yii::$app->getRequest();
-        if (!$user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) === null) {
             throw new ServerErrorHttpException('Internal Server Error');
         }
         if ($request->isPost) {
@@ -39,7 +39,7 @@ final class EditIconAction extends BaseAction
             try {
                 switch (TypeHelper::stringOrNull($request->post('action')) ?? '') {
                     case 'delete':
-                        if ($current = $user->userIcon) {
+                        if (($current = $user->userIcon) !== null) {
                             $deleted = Yii::$app->db->transactionEx(
                                 static fn (): bool => (int)$current->delete() > 0,
                             );
@@ -63,7 +63,7 @@ final class EditIconAction extends BaseAction
                         }
                         $transaction = Yii::$app->db->beginTransaction();
                         try {
-                            if ($current = $user->userIcon) {
+                            if (($current = $user->userIcon) !== null) {
                                 if (!$current->delete()) {
                                     throw new Exception();
                                 }

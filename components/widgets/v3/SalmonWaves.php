@@ -287,7 +287,7 @@ final class SalmonWaves extends Widget
                 Html::tag('th', Html::encode(Yii::t('app-salmon-event2', 'Event'))),
                 implode('', array_map(
                     static function (?SalmonEvent3 $event, ?SalmonKing3 $king): string {
-                        if ($king) {
+                        if ($king !== null) {
                             return Html::tag(
                                 'td',
                                 Html::encode(Yii::t('app-salmon-boss3', $king->name)),
@@ -295,7 +295,7 @@ final class SalmonWaves extends Widget
                             );
                         }
 
-                        if ($event) {
+                        if ($event !== null) {
                             return Html::tag(
                                 'td',
                                 Html::encode(Yii::t('app-salmon-event3', $event->name)),
@@ -337,7 +337,7 @@ final class SalmonWaves extends Widget
 
     private function renderTideCell(?SalmonWaterLevel2 $tide): string
     {
-        if (!$tide) {
+        if ($tide === null) {
             return Html::encode('-');
         }
 
@@ -542,7 +542,7 @@ final class SalmonWaves extends Widget
         $isEggstraWork = $this->job->is_eggstra_work;
         $clearWaves = $this->job->clear_waves;
         $result = null;
-        if ($clearWaves !== null && $wave) {
+        if ($clearWaves !== null && $wave !== null) {
             if (!$isEggstraWork && $clearWaves >= 3 && $wave->wave === 4) {
                 // extra wave
                 $result = $this->job->clear_extra;
@@ -562,7 +562,7 @@ final class SalmonWaves extends Widget
             'deliv' => $isEggstraWork || $wave?->wave < 4 ? $wave?->golden_delivered : null,
             'apper' => $wave?->golden_appearances,
             'danger' => $isEggstraWork ? $wave?->danger_rate : null,
-            'specials' => $wave
+            'specials' => $wave !== null
                 ? ArrayHelper::sort(
                     $wave->salmonSpecialUse3s,
                     static fn (SalmonSpecialUse3 $a, SalmonSpecialUse3 $b): int => $a->special_id <=> $b->special_id,

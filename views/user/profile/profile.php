@@ -42,7 +42,7 @@ $f = Yii::$app->formatter;
       'format' => 'raw',
       'value' => static function () use ($user): string {
         $text = null;
-        if ($user->userIcon) {
+        if ($user->userIcon !== null) {
           $icon = Html::img($user->userIcon->url, ['width' => 48, 'height' => 48]);
         } else {
           $icon = Jdenticon::widget([

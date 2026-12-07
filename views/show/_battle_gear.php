@@ -43,7 +43,7 @@ $gears = [$headgear, $clothing, $shoes];
     <tr>
       <th><?= Html::encode(Yii::t('app', 'Primary Ability')) ?></th>
 <?php foreach ($gears as $gear) : ?>
-      <td><?= Html::encode($gear?->primaryAbility ? Yii::t('app-ability', $gear->primaryAbility->name) : '') ?></td>
+      <td><?= Html::encode($gear?->primaryAbility !== null ? Yii::t('app-ability', $gear->primaryAbility->name) : '') ?></td>
 <?php endforeach ?>
     </tr>
 <?php foreach (range(0, 2) as $i) : ?>
@@ -54,7 +54,7 @@ $gears = [$headgear, $clothing, $shoes];
 <?php foreach ($gears as $gear) : ?>
       <td><?= Html::encode(
         count($gear->secondaries ?? []) > $i
-          ? $gear->secondaries[$i]->ability ?? null
+          ? ($gear->secondaries[$i]->ability ?? null) !== null
             ? Yii::t('app-ability', $gear->secondaries[$i]->ability->name ?? '')
             : Yii::t('app-ability', '(Locked)')
           : '',

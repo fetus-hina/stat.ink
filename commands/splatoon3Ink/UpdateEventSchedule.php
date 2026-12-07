@@ -87,7 +87,7 @@ trait UpdateEventSchedule
             ->andWhere(['internal_id' => $internalId])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             $model = Yii::createObject([
                 'class' => Event3::class,
                 'internal_id' => $internalId,
@@ -146,7 +146,7 @@ trait UpdateEventSchedule
             ->andWhere(['id' => $data['rule_id']])
             ->limit(1)
             ->one();
-        if (!$rule) {
+        if ($rule === null) {
             throw new Exception('Invalid rule');
         }
 
@@ -154,7 +154,7 @@ trait UpdateEventSchedule
             ->andWhere(['start_at' => gmdate(DateTimeInterface::ATOM, $startAt)])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             $model = Yii::createObject([
                 'class' => EventSchedule3::class,
             ]);
@@ -205,7 +205,7 @@ trait UpdateEventSchedule
                 ])
                 ->limit(1)
                 ->one();
-            if (!$model) {
+            if ($model === null) {
                 $model = Yii::createObject([
                     'class' => EventMap3::class,
                     'schedule_id' => $schedule->id,

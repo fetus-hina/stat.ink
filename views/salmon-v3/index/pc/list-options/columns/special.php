@@ -21,7 +21,7 @@ return [
 
     $player = array_shift($players);
 
-    if (!$special = $player->special) {
+    if (($special = $player->special) === null) {
       return null;
     }
 

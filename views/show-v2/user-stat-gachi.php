@@ -190,7 +190,7 @@ foreach ($_query->batch(200) as $_i => $_rows) {
     Json::encode(array_map(
       static function ($battle) use ($rankMap): array {
         $rank = null;
-        if ($battle->rank) {
+        if ($battle->rank !== null) {
           $rank = $rankMap[$battle->rank->key] ?? null;
           if ($rank !== null && $battle->rank->key === 's+') {
             $rank += (int)$battle->rank_exp;

@@ -29,7 +29,7 @@ foreach ($splatfest->splatfest3StatsPowerHistograms as $model) {
 }
 ksort($histogram, SORT_NUMERIC);
 
-if (!$abstract || !$histogram) {
+if ($abstract === null || $histogram === []) {
   return;
 }
 

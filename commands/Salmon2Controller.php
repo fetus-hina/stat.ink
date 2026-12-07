@@ -20,7 +20,7 @@ final class Salmon2Controller extends Controller
     {
         $transaction = Yii::$app->db->beginTransaction();
         $salmon = Salmon2::findOne(['id' => $id]);
-        if (!$salmon) {
+        if ($salmon === null) {
             $this->stderr("Could not find specified results \"{$id}\"\n", Console::FG_RED);
             return 1;
         }

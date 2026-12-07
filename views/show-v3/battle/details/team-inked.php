@@ -39,7 +39,7 @@ return [
           $thirdPoint = $model->third_team_inked !== null
             ? Yii::t('app-battle', '{point}p', ['point' => $model->third_team_inked])
             : null;
-        } elseif ($model->map && $model->map->area !== null) {
+        } elseif ($model->map !== null && $model->map->area !== null) {
           $ourPoint = Yii::t('app-battle', '~{point}p', [
             'point' => Yii::$app->formatter->asInteger(round($model->map->area * $ourPct / 100)),
           ]);

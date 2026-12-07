@@ -45,7 +45,7 @@ final class FreshnessHistory extends Widget
     #[Override]
     public function run(): string
     {
-        if (!$history = $this->getHistory()) {
+        if ((($history = $this->getHistory()) ?? []) === []) {
             return '';
         }
 
@@ -87,15 +87,15 @@ final class FreshnessHistory extends Widget
      */
     public function getHistory(): ?array
     {
-        if (!$ruleTW = Rule2::findOne(['key' => 'nawabari'])) {
+        if (($ruleTW = Rule2::findOne(['key' => 'nawabari'])) === null) {
             return null;
         }
 
-        if (!$modeFest = Mode2::findOne(['key' => 'fest'])) {
+        if (($modeFest = Mode2::findOne(['key' => 'fest'])) === null) {
             return null;
         }
 
-        if (!$modePrivate = Mode2::findOne(['key' => 'private'])) {
+        if (($modePrivate = Mode2::findOne(['key' => 'private'])) === null) {
             return null;
         }
 

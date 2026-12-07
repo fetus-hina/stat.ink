@@ -17,7 +17,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$model || $model->battles <= 0) {
+if ($model === null || $model->battles <= 0) {
   return '';
 }
 

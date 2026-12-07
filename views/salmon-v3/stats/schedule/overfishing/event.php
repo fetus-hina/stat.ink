@@ -37,7 +37,7 @@ if (!$stats) {
   <?= Html::tag(
     'td',
     Html::encode(
-      $event
+      $event !== null
         ? Yii::t('app-salmon-event3', $event->name)
         : Yii::t('app-salmon-overfishing', 'Day Waves'),
     ),

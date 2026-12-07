@@ -129,7 +129,7 @@ final class Salmon3FilterForm extends Model
     {
         if (
             !is_string($value) ||
-            !preg_match('/^@(\d+)$/', $value, $match)
+            preg_match('/^@(\d+)$/', $value, $match) !== 1
         ) {
             return $value;
         }

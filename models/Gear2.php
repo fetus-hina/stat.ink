@@ -127,7 +127,7 @@ final class Gear2 extends ActiveRecord
             'type' => $this->type->toJsonArray(),
             'brand' => $this->brand->toJsonArray(),
             'name' => Translator::translateToAll('app-gear2', $this->name),
-            'primary_ability' => $this->ability ? $this->ability->toJsonArray() : null,
+            'primary_ability' => $this->ability !== null ? $this->ability->toJsonArray() : null,
             'splatnet' => $this->splatnet,
         ];
     }

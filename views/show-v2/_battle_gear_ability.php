@@ -18,7 +18,7 @@ use yii\web\View;
 
 $this->registerCss('.ability{width:auto;height:3.5em}.sub-ability .ability{height:1.667em}');
 
-if (!$ability) {
+if ($ability === null) {
   if (isset($lockedIfNull) && $lockedIfNull) {
     echo AbilityIcon::spl2('locked', [
       'title' => Yii::t('app-ability2', '(Locked)'),

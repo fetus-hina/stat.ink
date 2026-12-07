@@ -81,7 +81,7 @@ final class FeedAction extends Action
         $feedType = TypeHelper::string($input->type);
 
         $resp->format = 'raw';
-        if (!$user = User::findOne(['screen_name' => $input->screen_name])) {
+        if (($user = User::findOne(['screen_name' => $input->screen_name])) === null) {
             $resp->format = 'json';
             $resp->statusCode = 500;
             $resp->statusText = 'Internal Server Error';
@@ -308,7 +308,7 @@ final class FeedAction extends Action
             [Yii::t('app-salmon2', 'Team total Power Eggs', [], $lang), $integer($model->power_eggs)],
             [
                 Yii::t('app', 'Special', [], $lang),
-                $me?->special ? Yii::t('app-special3', $me->special->name, [], $lang) : null,
+                $me?->special !== null ? Yii::t('app-special3', $me->special->name, [], $lang) : null,
             ],
             [Yii::t('app-salmon2', 'Golden Eggs', [], $lang), $integer($me?->golden_eggs)],
             [Yii::t('app-salmon2', 'Power Eggs', [], $lang), $integer($me?->power_eggs)],
@@ -323,7 +323,7 @@ final class FeedAction extends Action
     private function getResult(Salmon3 $model, Formatter $fmt, string $lang): ?string
     {
         $parts = $this->getResultParts($model, $fmt, $lang, withKing: true);
-        return $parts ? implode(' / ', $parts) : null;
+        return $parts !== [] ? implode(' / ', $parts) : null;
     }
 
     /**
@@ -343,7 +343,7 @@ final class FeedAction extends Action
                     'waveNumber' => $fmt->asInteger($model->clear_waves + 1),
                 ], $lang),
             ];
-            if ($model->failReason) {
+            if ($model->failReason !== null) {
                 $parts[] = Yii::t('app-salmon2', $model->failReason->name, [], $lang);
             }
 
@@ -351,7 +351,7 @@ final class FeedAction extends Action
         }
 
         $parts = [Yii::t('app-salmon2', 'Cleared', [], $lang)];
-        if ($withKing && !$model->is_eggstra_work && $model->kingSalmonid) {
+        if ($withKing && !$model->is_eggstra_work && $model->kingSalmonid !== null) {
             $parts[] = vsprintf('%s: %s', [
                 $model->clear_extra === null
                     ? '?'
@@ -368,7 +368,7 @@ final class FeedAction extends Action
      */
     private function getTitle(Salmon3 $model, Formatter $fmt, string $lang): ?string
     {
-        if (!$model->titleBefore && !$model->titleAfter) {
+        if ($model->titleBefore === null && $model->titleAfter === null) {
             return null;
         }
 
@@ -400,7 +400,7 @@ final class FeedAction extends Action
     private function getStageName(Salmon3 $model, string $lang): ?string
     {
         $stage = $model->is_big_run ? $model->bigStage : $model->stage;
-        return $stage
+        return $stage !== null
             ? Yii::t('app-map3', $stage->name, [], $lang)
             : null;
     }

@@ -53,7 +53,7 @@ final class XPowerDistrib3Action extends Action
     private function makeStats(Connection $db): bool
     {
         $transaction = $db->transaction;
-        if (!$transaction) {
+        if ($transaction === null) {
             throw new LogicException();
         }
 

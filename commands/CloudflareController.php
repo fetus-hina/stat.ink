@@ -51,7 +51,7 @@ final class CloudflareController extends Controller
 {
     public function actionUpdateIpRanges(): int
     {
-        if (!$addrList = $this->downloadIpRanges()) {
+        if ((($addrList = $this->downloadIpRanges()) ?? []) === []) {
             return 1;
         }
 
@@ -111,7 +111,7 @@ final class CloudflareController extends Controller
                 ?: strcmp($a, $b);
         });
 
-        return $list ? ($list |> array_unique(...) |> array_values(...)) : null;
+        return $list !== [] ? ($list |> array_unique(...) |> array_values(...)) : null;
     }
 
     /**
@@ -163,7 +163,7 @@ final class CloudflareController extends Controller
                     continue;
                 }
 
-                if (!preg_match('#^([0-9a-f.:]+)/#i', $line, $match)) {
+                if (preg_match('#^([0-9a-f.:]+)/#i', $line, $match) !== 1) {
                     continue;
                 }
 

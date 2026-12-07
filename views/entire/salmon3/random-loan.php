@@ -167,7 +167,7 @@ $dataProvider = Yii::createObject([
               ),
             ],
             array_map(
-              static fn (SalmonScheduleWeapon3 $info): string => $info->weapon
+              static fn (SalmonScheduleWeapon3 $info): string => $info->weapon !== null
                 ? WeaponName::widget([
                   'model' => $info->weapon,
                   'showName' => true,

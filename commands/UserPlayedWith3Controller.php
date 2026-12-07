@@ -28,7 +28,7 @@ final class UserPlayedWith3Controller extends Controller
     public function actionRebuildBattle(int $userId): int
     {
         $user = User::findOne(['id' => $userId]);
-        if (!$user) {
+        if ($user === null) {
             fwrite(STDERR, "User unknown\n");
             return 1;
         }
@@ -46,7 +46,7 @@ final class UserPlayedWith3Controller extends Controller
     public function actionRebuildSalmon(int $userId): int
     {
         $user = User::findOne(['id' => $userId]);
-        if (!$user) {
+        if ($user === null) {
             fwrite(STDERR, "User unknown\n");
             return 1;
         }
@@ -64,7 +64,7 @@ final class UserPlayedWith3Controller extends Controller
     public function actionUpdateBattle(int $userId, int|string $battleId): int
     {
         $user = User::findOne(['id' => $userId]);
-        if (!$user) {
+        if ($user === null) {
             fwrite(STDERR, "User unknown\n");
             return 1;
         }
@@ -76,7 +76,7 @@ final class UserPlayedWith3Controller extends Controller
                 'is_deleted' => false,
                 'user_id' => $user->id,
             ]);
-            if (!$battle) {
+            if ($battle === null) {
                 fwrite(STDERR, "Battle not found\n");
                 return 1;
             }
@@ -86,7 +86,7 @@ final class UserPlayedWith3Controller extends Controller
                 'is_deleted' => false,
                 'user_id' => $user->id,
             ]);
-            if (!$battle) {
+            if ($battle === null) {
                 fwrite(STDERR, "Battle not found\n");
                 return 1;
             }
@@ -106,7 +106,7 @@ final class UserPlayedWith3Controller extends Controller
     public function actionUpdateSalmon(int $userId, int|string $salmonId): int
     {
         $user = User::findOne(['id' => $userId]);
-        if (!$user) {
+        if ($user === null) {
             fwrite(STDERR, "User unknown\n");
             return 1;
         }
@@ -118,7 +118,7 @@ final class UserPlayedWith3Controller extends Controller
                 'is_deleted' => false,
                 'user_id' => $user->id,
             ]);
-            if (!$salmon) {
+            if ($salmon === null) {
                 fwrite(STDERR, "Salmon not found\n");
                 return 1;
             }
@@ -128,7 +128,7 @@ final class UserPlayedWith3Controller extends Controller
                 'is_deleted' => false,
                 'user_id' => $user->id,
             ]);
-            if (!$salmon) {
+            if ($salmon === null) {
                 fwrite(STDERR, "Salmon not found\n");
                 return 1;
             }

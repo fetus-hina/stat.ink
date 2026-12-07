@@ -31,7 +31,7 @@ final class RecoveryKeyCreateAction extends BaseAction
     #[Override]
     public function run(): Response
     {
-        if (!$ident = Yii::$app->user->getIdentity()) {
+        if (($ident = Yii::$app->user->getIdentity()) === null) {
             throw new ServerErrorHttpException();
         }
         $req = Yii::$app->request;

@@ -33,7 +33,7 @@ final class BattleApiFormatter
         bool $isAuthenticated = false,
         bool $fullTranslate = false,
     ): ?array {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

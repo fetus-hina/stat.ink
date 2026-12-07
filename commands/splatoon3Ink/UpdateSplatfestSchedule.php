@@ -74,7 +74,7 @@ trait UpdateSplatfestSchedule
             ->andWhere(['key' => $key])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             $model = Yii::createObject([
                 'class' => Splatfest3::class,
                 'key' => $key,
@@ -121,7 +121,7 @@ trait UpdateSplatfestSchedule
             ])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             $model = Yii::createObject([
                 'class' => SplatfestTeam3::class,
                 'fest_id' => $fest->id,

@@ -212,7 +212,7 @@ final class BattleFilterWidget extends Widget
      */
     protected function getUsedWeaponIdList(?User $user = null): ?array
     {
-        if (!$user) {
+        if ($user === null) {
             return null;
         }
 
