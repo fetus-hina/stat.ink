@@ -92,8 +92,8 @@ final class SplatfestController extends Controller
     private function createBattleSummaryTmpTimestamp(Splatfest $fest): void
     {
         $now = DateTimeHelper::requestTime();
-        $start_at = strtotime($fest->start_at);
-        $end_at = min(strtotime($fest->end_at), $now);
+        $start_at = TypeHelper::int(strtotime($fest->start_at));
+        $end_at = min(TypeHelper::int(strtotime($fest->end_at)), $now);
 
         // サマリ間隔に合うように補正
         $start_at = (int)floor($start_at / 120) * 120;

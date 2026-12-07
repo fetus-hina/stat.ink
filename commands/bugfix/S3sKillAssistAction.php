@@ -180,6 +180,11 @@ final class S3sKillAssistAction extends Action
 
     private function updateBattle(Battle3 $battle): bool
     {
+        // The battles are found with both of them, which the class does not tell
+        if ($battle->kill === null || $battle->assist === null) {
+            return true;
+        }
+
         if ($battle->kill < $battle->assist) {
             vfprintf(STDERR, "[Warn] Battle3 id=%d, kill=%d, assist=%d\n", [
                 $battle->id,
@@ -209,6 +214,11 @@ final class S3sKillAssistAction extends Action
 
     private function updatePlayer(BattlePlayer3 $player): bool
     {
+        // Nothing to split when either of them is unknown
+        if ($player->kill === null || $player->assist === null) {
+            return true;
+        }
+
         if ($player->kill < $player->assist) {
             vfprintf(STDERR, "[Warn] BattlePlayer3 battle_id=%d, kill=%d, assist=%d\n", [
                 $player->battle_id,

@@ -36,6 +36,6 @@ return [
       Yii::t('app-results', 'Avg Specials'),
     ]),
     'tooltipText' => '',
-    'total' => $model->battles * $model->avg_special,
+    'total' => $model->battles * ($model->avg_special ?? 0),
   ]),
 ];

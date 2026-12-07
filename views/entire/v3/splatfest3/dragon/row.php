@@ -47,7 +47,7 @@ $drawCell = static function (int|false|null $dragonId) use ($samples, $stats): s
 
   return Html::tag(
     'td',
-    $dragonId !== false && $samples > 0 && $row !== []
+    $samples > 0 && $battles !== null
       ? (
         ($info ?? []) !== []
           ? Html::tag(

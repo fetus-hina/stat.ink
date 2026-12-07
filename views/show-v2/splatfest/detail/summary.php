@@ -90,13 +90,13 @@ $label = static fn (string $text): string => Html::tag(
       } else {
         echo Html::tag(
           'span',
-          $f->asDecimal($summary->kill->total / $summary->death->total, 2),
+          $f->asDecimal(($summary->kill->total ?? 0) / $summary->death->total, 2),
           [
             'class' => 'auto-tooltip',
             'title' => vsprintf('%s: %s', [
               Yii::t('app-results', 'Kill Rate'),
               $f->asPercent(
-                $summary->kill->total / ($summary->kill->total + $summary->death->total),
+                ($summary->kill->total ?? 0) / (($summary->kill->total ?? 0) + $summary->death->total),
                 1,
               ),
             ]),

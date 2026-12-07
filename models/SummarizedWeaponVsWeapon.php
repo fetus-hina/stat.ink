@@ -112,7 +112,7 @@ final class SummarizedWeaponVsWeapon extends Model
     {
         return $this->battle_count < 1
             ? NAN
-            : (100 * $this->win_count / $this->battle_count);
+            : (100 * ($this->win_count ?? 0) / $this->battle_count);
     }
 
     public function getLhsWeapon(): ?Weapon

@@ -1138,7 +1138,7 @@ final class Battle extends ActiveRecord
 
     public function getKillRate(): int|float|null
     {
-        if ($this->kill + $this->death === 0) {
+        if ($this->kill === null || $this->death === null || $this->kill + $this->death === 0) {
             return null;
         }
         return $this->kill / ($this->kill + $this->death);

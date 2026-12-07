@@ -25,6 +25,10 @@ if (($effects = $battle->abilityEffects) === null) {
 }
 
 $attackPct = $effects->attackPct;
+if ($attackPct === null) {
+  return '';
+}
+
 $baseHit2Kill = $attack->getHitToKill();
 $damageCap = $attack->getDamageCap();
 

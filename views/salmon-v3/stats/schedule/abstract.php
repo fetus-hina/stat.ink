@@ -188,7 +188,7 @@ echo DetailView::widget([
                 0, null => Yii::t('app', 'N/A'),
                 default => vsprintf('%s (%s / %s)', [
                   $fmt->asPercent(
-                    TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'king_defeated')) / $v,
+                    (TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'king_defeated')) ?? 0) / $v,
                     1,
                   ),
                   $fmt->asInteger((int)TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'king_defeated'))),

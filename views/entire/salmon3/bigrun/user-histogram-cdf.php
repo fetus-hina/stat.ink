@@ -28,7 +28,9 @@ use yii\web\View;
  * @var int|null $chartMax
  */
 
-if ($histogram === [] || $abstract === null) {
+// The steps of the histogram need its width, or the loop below would not end
+$histogramWidth = $abstract?->histogram_width;
+if ($histogram === [] || $abstract === null || $histogramWidth === null || $histogramWidth < 1) {
   return;
 }
 
@@ -43,7 +45,7 @@ if ($totalUsers < 1) {
 
 $keyMax = $histogram |> array_keys(...) |> max(...);
 $totalHistogram = [];
-for ($x = $abstract->histogram_width / 2; $x <= $keyMax; $x += (int)$abstract->histogram_width) {
+for ($x = $histogramWidth / 2; $x <= $keyMax; $x += $histogramWidth) {
   $totalHistogram[] = [
     'x' => $x,
     'y' => array_sum(

@@ -112,7 +112,9 @@ final class SalmonWaves extends Widget
                     'total' => null,
                     'value' => static function (SalmonWave2 $wave, int $waveNumber, self $widget): string {
                         $clearWaves = $widget->work->clear_waves;
-                        if ($clearWaves >= $waveNumber) {
+                        if ($clearWaves === null) {
+                            return '';
+                        } elseif ($clearWaves >= $waveNumber) {
                             return Label::widget([
                                 'content' => Yii::t('app-salmon2', '✓'),
                                 'color' => 'success',
@@ -322,9 +324,7 @@ final class SalmonWaves extends Widget
                     if (is_callable($value)) {
                         $value = call_user_func($value, $wave, $i + 1, $this);
                     }
-                    if ($value !== null) {
-                        $total += TypeHelper::numericOrNull($value);
-                    }
+                    $total += TypeHelper::numericOrNull($value) ?? 0;
                 }
                 return $this->formatter->format(
                     $total,

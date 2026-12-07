@@ -20,7 +20,6 @@ parameters:
     uselessCast: false
     disallowedShortTernary: false
     noVariableVariables: false
-    numericOperandsInArithmeticOperators: false
 
   paths:
     - actions/

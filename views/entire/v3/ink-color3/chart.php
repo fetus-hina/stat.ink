@@ -122,7 +122,7 @@ $chartData = [
             static fn (StatInkColor3 $model): string => sprintf('#%s', substr($model->color1, 0, 6)),
           ),
         ],
-        $regression !== null
+        $regression !== null && $minX !== null && $maxX !== null
           ? [
             'type' => 'line',
             'label' => $regression->getEquation(),
