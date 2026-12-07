@@ -21,6 +21,8 @@ final class m200107_074759_main_power_up extends Migration
         if ($status !== false) {
             $this->analyze('main_power_up2');
         }
+
+        return $status;
     }
 
     #[Override]
