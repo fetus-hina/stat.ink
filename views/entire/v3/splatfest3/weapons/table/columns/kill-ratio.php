@@ -14,7 +14,7 @@ use yii\helpers\Html;
 return [
   'contentOptions' => static fn (Splatfest3StatsWeapon $model): array => [
     'class' => 'text-right',
-    'data-sort-value' => $model->avg_death > 0 ? $model->avg_kill / $model->avg_death : '',
+    'data-sort-value' => $model->avg_death > 0 ? ($model->avg_kill ?? 0) / $model->avg_death : '',
   ],
   'format' => 'raw',
   'headerOptions' => [
@@ -23,7 +23,7 @@ return [
   ],
   'label' => Yii::t('app-results', 'Kill Ratio'),
   'value' => static function (Splatfest3StatsWeapon $model): string {
-    $kr = $model->avg_death > 0 ? $model->avg_kill / $model->avg_death : null;
+    $kr = $model->avg_death > 0 ? ($model->avg_kill ?? 0) / $model->avg_death : null;
     if ($kr === null) {
       return '';
     }

@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\components\helpers\db\Now;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function implode;
 use function is_string;
@@ -119,7 +120,7 @@ final class SlackAddForm extends Model
     public function validateWebhookUrl(string $attr, mixed $params): void
     {
         // The url validator above has reported a value other than a string
-        $url = $this->$attr;
+        $url = ArrayHelper::getValue($this, $attr);
         if ($this->hasErrors($attr) || !is_string($url)) {
             return;
         }

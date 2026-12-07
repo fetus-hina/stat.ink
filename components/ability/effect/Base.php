@@ -81,10 +81,11 @@ abstract class Base extends Component
     public function getSpecialDurationCount(): ?int
     {
         $interval = $this->getSpecialFrameInterval();
-        if ($interval === null || $interval < 1) {
+        $sec = $this->getSpecialDurationSec();
+        if ($interval === null || $interval < 1 || $sec === null) {
             return null;
         }
-        return (int)ceil($this->getSpecialDurationSec() * 60 / $interval);
+        return (int)ceil($sec * 60 / $interval);
     }
 
     protected function getSpecialFrameInterval(): ?int
@@ -107,7 +108,8 @@ abstract class Base extends Component
         $def = $defMain * 10 + $defSub * 3;
         return $this->calcDamageImpl(
             $baseDamage,
-            $this->calcX('damage_up', 100),
+            // No damage up without the gears known
+            $this->calcX('damage_up', 100) ?? 0.0,
             ((0.99 * $def) - pow(0.09 * $def, 2)) / 100,
         );
     }
@@ -115,7 +117,7 @@ abstract class Base extends Component
     /**
      * @param int|float|numeric-string $baseDamage
      */
-    protected function calcDamageImpl(int|float|string $baseDamage, ?float $a, float $d): float
+    protected function calcDamageImpl(int|float|string $baseDamage, float $a, float $d): float
     {
         $x = $a >= $d ? 1 + $a - $d : (1 + ($a - $d) / 1.8);
         return $baseDamage * $x;

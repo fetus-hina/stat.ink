@@ -92,11 +92,11 @@ final class Salmon3FilterForm extends Model
             ],
             [['term_from', 'term_to'], 'datetime',
                 'format' => 'php:Y-m-d H:i:s',
-                'when' => static fn (self $model, string $attribute): bool => substr(TypeHelper::stringOrEmpty($model->$attribute), 0, 1) !== '@',
+                'when' => static fn (self $model, string $attribute): bool => substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($model, $attribute)), 0, 1) !== '@',
             ],
             [['term_from', 'term_to'], 'match',
                 'pattern' => '/^@\d+$/',
-                'when' => static fn (self $model, string $attribute): bool => substr(TypeHelper::stringOrEmpty($model->$attribute), 0, 1) === '@',
+                'when' => static fn (self $model, string $attribute): bool => substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($model, $attribute)), 0, 1) === '@',
             ],
         ];
     }

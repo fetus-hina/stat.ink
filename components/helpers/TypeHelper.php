@@ -87,6 +87,19 @@ final class TypeHelper
         return $value === [] || self::isBlank($value);
     }
 
+    /**
+     * Returns the string unless it is empty, and null for '', false and null
+     *
+     * It lets ?? give a default to an empty string or a failure: nonEmptyStringOrNull($value) ?? 'default'.
+     * Unlike ?:, '0' is a string to keep.
+     *
+     * @return non-empty-string|null
+     */
+    public static function nonEmptyStringOrNull(string|false|null $value): ?string
+    {
+        return $value === '' || $value === false ? null : $value;
+    }
+
     public static function int(mixed $value): int
     {
         $value = self::intOrNull($value);

@@ -85,7 +85,7 @@ final class Label extends Widget
             );
         } else {
             return Html::tag(
-                TypeHelper::stringOrNull($tag) ?: 'span',
+                TypeHelper::nonEmptyStringOrNull(TypeHelper::stringOrNull($tag)) ?? 'span',
                 $this->formatter->format($this->content, $this->format),
                 $options,
             );

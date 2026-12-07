@@ -11,6 +11,7 @@ namespace app\components\web;
 
 use Override;
 use Symfony\Component\Yaml\Yaml;
+use app\components\helpers\TypeHelper;
 use yii\base\Component;
 use yii\web\ResponseFormatterInterface;
 
@@ -42,7 +43,7 @@ final class YamlResponseFormatter extends Component implements ResponseFormatter
     #[Override]
     public function format($response): void
     {
-        $response->getHeaders()->set('Content-Type', $this->contentType ?: 'text/yaml');
+        $response->getHeaders()->set('Content-Type', TypeHelper::nonEmptyStringOrNull($this->contentType) ?? 'text/yaml');
         $response->content = Yaml::dump(
             $response->data,
             $this->inline,

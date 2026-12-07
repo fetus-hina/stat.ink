@@ -17,6 +17,7 @@ use app\models\Battle;
 use app\models\User;
 use yii\base\Model;
 use yii\db\ActiveQuery;
+use yii\helpers\ArrayHelper;
 use yii\web\ServerErrorHttpException;
 
 use function array_keys;
@@ -66,10 +67,10 @@ final class PatchBattleForm extends Model
             ],
 
             [['link_url'], 'url',
-                'when' => static fn (self $model, string $attr): bool => $model->$attr !== static::DELETE_MARK,
+                'when' => static fn (self $model, string $attr): bool => ArrayHelper::getValue($model, $attr) !== static::DELETE_MARK,
             ],
             [['link_url'], 'safe',
-                'when' => static fn (self $model, string $attr): bool => $model->$attr === static::DELETE_MARK,
+                'when' => static fn (self $model, string $attr): bool => ArrayHelper::getValue($model, $attr) === static::DELETE_MARK,
             ],
             [['note', 'private_note'], 'string'],
             [['note', 'private_note'], 'filter', 'filter' => static function (mixed $value): ?string {

@@ -64,8 +64,8 @@ final class Battle3EntireStatsHelper
 
         return self::detectExclusionReasons(
             isAutomated: (bool)$model->is_automated,
-            startAt: $model->start_at !== null ? (strtotime($model->start_at) ?: null) : null,
-            uploadedAt: strtotime($model->created_at) ?: 0,
+            startAt: $model->start_at !== null ? TypeHelper::intOrNull(strtotime($model->start_at)) : null,
+            uploadedAt: TypeHelper::intOrNull(strtotime($model->created_at)) ?? 0,
             lobbyKey: $model->lobby?->key,
             ruleKey: $rule?->key,
             eventInternalId: $model->event?->internal_id,

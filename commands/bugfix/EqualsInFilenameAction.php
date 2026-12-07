@@ -22,6 +22,7 @@ use yii\base\Action;
 use yii\console\ExitCode;
 use yii\db\ActiveRecord;
 use yii\db\Expression;
+use yii\helpers\ArrayHelper;
 use yii\helpers\FileHelper;
 
 use function array_reverse;
@@ -136,7 +137,7 @@ final class EqualsInFilenameAction extends Action
                     'skip' => ++$skipCount,
                     'fail' => ++$failCount,
                 };
-                $lastPk = $model->$pkColumn;
+                $lastPk = ArrayHelper::getValue($model, $pkColumn);
             }
         }
 

@@ -18,6 +18,7 @@ use app\models\User;
 use app\models\openapi\Apikey;
 use app\models\openapi\Util;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function count;
 use function filter_var;
@@ -78,22 +79,24 @@ final class DeleteBattleForm extends Model
             return;
         }
 
-        if (is_scalar($this->$attribute)) {
-            $this->$attribute = [$this->$attribute];
+        $ids = ArrayHelper::getValue($this, $attribute);
+        if (is_scalar($ids)) {
+            $ids = [$ids];
+            Yii::configure($this, [$attribute => $ids]);
         }
 
-        if (!is_array($this->$attribute)) {
+        if (!is_array($ids)) {
             $this->addError($attribute, "{$attribute} should be an array of or scalar ID.");
             return;
         }
 
-        if (count($this->$attribute) > 100) {
+        if (count($ids) > 100) {
             $this->addError($attribute, 'too many values.');
             return;
         }
 
         $valueErrors = [];
-        foreach ($this->$attribute as $id) {
+        foreach ($ids as $id) {
             if (!is_scalar($id)) {
                 $this->addError($attribute, "{$attribute} should be an array of or scalar ID.");
                 return;

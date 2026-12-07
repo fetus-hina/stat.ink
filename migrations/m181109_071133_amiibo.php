@@ -47,7 +47,11 @@ final class m181109_071133_amiibo extends Migration
      */
     private function getGearsImpl(): Generator
     {
-        $fh = fopen(__FILE__, 'rt') ?: throw new RuntimeException('Could not open ' . __FILE__);
+        $fh = fopen(__FILE__, 'rt');
+        if ($fh === false) {
+            throw new RuntimeException('Could not open ' . __FILE__);
+        }
+
         fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
         while (!feof($fh)) {
             $line = trim((string)fgets($fh));

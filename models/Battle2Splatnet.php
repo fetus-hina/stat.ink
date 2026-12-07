@@ -100,7 +100,7 @@ final class Battle2Splatnet extends ActiveRecord
         }
 
         // Only an object or a JSON string is valid (a number such as 123 is not the data of SplatNet)
-        $value = $this->$attr;
+        $value = ArrayHelper::getValue($this, $attr);
         if (!is_object($value) && !(is_string($value) && json_validate($value))) {
             $this->addError($attr, 'Invalid or malformed JSON');
         }

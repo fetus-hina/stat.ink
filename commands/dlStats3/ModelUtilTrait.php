@@ -92,7 +92,10 @@ trait ModelUtilTrait
             $player->shoes,
         ];
 
-        $results = [];
+        // Points of the abilities, a main one counting 10 and a sub one 3 (6 with Ability Doubler)
+        $points = [];
+        // The abilities that only a main can have, which have no points
+        $primaryOnly = [];
         foreach ($gears as $gear) {
             if ($gear?->ability === null) {
                 return '';
@@ -101,9 +104,11 @@ trait ModelUtilTrait
             // メイン
             $key = $gear->ability->key;
             $double = $key === 'ability_doubler';
-            $results[$key] = $gear->ability->primary_only
-                ? true
-                : ($results[$key] ?? 0) + 10;
+            if ($gear->ability->primary_only) {
+                $primaryOnly[$key] = true;
+            } else {
+                $points[$key] = ($points[$key] ?? 0) + 10;
+            }
 
             // サブ
             $subs = ArrayHelper::sort(
@@ -114,11 +119,12 @@ trait ModelUtilTrait
             foreach (array_slice($subs, 0, 3) as $sub) {
                 $key = $sub->ability?->key;
                 if ($key !== null) {
-                    $results[$key] = ($results[$key] ?? 0) + ($double ? 6 : 3);
+                    $points[$key] = ($points[$key] ?? 0) + ($double ? 6 : 3);
                 }
             }
         }
 
+        $results = $points + $primaryOnly;
         ksort($results, SORT_STRING);
         uasort(
             $results,

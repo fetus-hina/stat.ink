@@ -11,6 +11,8 @@ namespace app\components\helpers\battleSummarizer;
 
 use app\components\helpers\TypeHelper;
 
+use const INF;
+
 /**
  * The summary of a user's battles, as BattleSummarizer computes it
  *
@@ -185,6 +187,63 @@ final readonly class BattleSummary
     public static function fromRow(array $row): self
     {
         return new self($row);
+    }
+
+    /**
+     * Returns the kills per battle of the battles that have the kills and deaths, or null without them
+     */
+    public function averageKills(): ?float
+    {
+        return $this->perBattleWithKillsAndDeaths($this->total_kill);
+    }
+
+    /**
+     * Returns the deaths per battle of the battles that have the kills and deaths, or null without them
+     */
+    public function averageDeaths(): ?float
+    {
+        return $this->perBattleWithKillsAndDeaths($this->total_death);
+    }
+
+    /**
+     * Returns the kills per death, INF for kills without deaths, or null for neither of them
+     */
+    public function killRatio(): ?float
+    {
+        [$kill, $death] = $this->killsAndDeaths();
+        return match (true) {
+            $kill === 0 && $death === 0 => null,
+            $death === 0 => INF,
+            default => $kill / $death,
+        };
+    }
+
+    /**
+     * Returns the share of the kills in the kills and deaths, or null for neither of them
+     */
+    public function killRate(): ?float
+    {
+        [$kill, $death] = $this->killsAndDeaths();
+        return $kill + $death === 0 ? null : $kill / ($kill + $death);
+    }
+
+    private function perBattleWithKillsAndDeaths(?int $total): ?float
+    {
+        return ($this->kd_present ?? 0) > 0
+            ? ($total ?? 0) / $this->kd_present
+            : null;
+    }
+
+    /**
+     * Returns the total kills and deaths, both 0 when no battle has them
+     *
+     * @return array{int, int}
+     */
+    private function killsAndDeaths(): array
+    {
+        return ($this->kd_present ?? 0) > 0
+            ? [$this->total_kill ?? 0, $this->total_death ?? 0]
+            : [0, 0];
     }
 
     /**

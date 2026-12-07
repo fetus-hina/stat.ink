@@ -172,7 +172,9 @@ final class StatWeapon2Tier extends ActiveRecord
     }
 
     /**
-     * @return array{float|int|null, float|int, float|int|null}|null
+     * Returns the lower bound, the win rate and the upper bound, or the win rate alone with no error
+     *
+     * @return array{float|int, float|int, float|int}|array{null, float|int, null}|null
      */
     public function getWinRates(): ?array
     {
@@ -181,10 +183,14 @@ final class StatWeapon2Tier extends ActiveRecord
         }
         $rate = (int)$this->win_count / (int)$this->players_count;
         $errorPctPt = $this->getErrorPoint();
+        if ($errorPctPt === null) {
+            return [null, $rate, null];
+        }
+
         return [
-            $errorPctPt === null ? null : max(0, $rate - $errorPctPt / 100),
+            max(0, $rate - $errorPctPt / 100),
             $rate,
-            $errorPctPt === null ? null : min(1, $rate + $errorPctPt / 100),
+            min(1, $rate + $errorPctPt / 100),
         ];
     }
 

@@ -41,7 +41,7 @@ trait Battle3Formatter
             'stage' => null,
             'summary' => self::summary3a($battle),
             'summary2' => self::summary3b($battle),
-            'time' => strtotime($battle->end_at ?: $battle->created_at),
+            'time' => strtotime($battle->end_at ?? $battle->created_at),
             'rule' => self::rule3($battle),
             'url' => self::url3($battle),
             'user' => self::formatUser($battle->user),

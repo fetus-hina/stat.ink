@@ -47,6 +47,9 @@ final class Ability2Info extends Model
         return $this->ability !== null && $this->ability->primary_only;
     }
 
+    /**
+     * @return int<0, 57>
+     */
     public function get57Format(): int
     {
         return max(0, min(
@@ -369,8 +372,8 @@ final class Ability2Info extends Model
         $vTag = $this->version->tag ?? '9999.999.999';
         $slipIgnoreFrame = match (true) {
             version_compare($vTag, '4.3.0', '<') => null,
-            version_compare($vTag, '4.4.0', '<') => (int)ceil(self::calcCoefficient($gp, 30, 0, 2 / 3) ?? 0.0),
-            default => (int)ceil(self::calcCoefficient($gp, 39, 0, 2 / 3) ?? 0.0),
+            version_compare($vTag, '4.4.0', '<') => (int)ceil(self::calcCoefficient($gp, 30, 0, 2 / 3)),
+            default => (int)ceil(self::calcCoefficient($gp, 39, 0, 2 / 3)),
         };
         $runSpeed = (static function () use ($gp, $vTag): float {
             if (version_compare($vTag, '4.6.0', '<')) {
@@ -448,7 +451,10 @@ final class Ability2Info extends Model
             return null;
         }
 
-        $gp = $this->get57Format();
+        if (($gp = $this->get57Format()) === 0) {
+            return null;
+        }
+
         if (($subKey = $this->weapon->subweapon->key) === '') {
             return null;
         }
@@ -490,6 +496,7 @@ final class Ability2Info extends Model
     }
 
     /**
+     * @param int<0, 57>|null $gp
      * @return array<string, mixed>|null
      */
     private function getMainPowerUpCoefficientIncreaseDamage(
@@ -689,7 +696,7 @@ final class Ability2Info extends Model
         }
 
         $duration = static function (int $baseFrames, int $maxExtends) use ($gp): array {
-            $c = (int)ceil(self::calcCoefficient($gp, $baseFrames + $maxExtends, $baseFrames) ?? 0.0);
+            $c = (int)ceil(self::calcCoefficient($gp, $baseFrames + $maxExtends, $baseFrames));
             return [
                 'durationFrames' => $c,
                 'durationRate' => $c / $baseFrames,
@@ -718,12 +725,12 @@ final class Ability2Info extends Model
                 if ($this->version !== null && version_compare($this->version->tag, '1.4.0', '<')) {
                     return [
                         'armorDurationFrames1' => 120,
-                        'armorDurationFrames2' => (int)ceil(self::calcCoefficient($gp, 540, 360) ?? 0.0),
+                        'armorDurationFrames2' => (int)ceil(self::calcCoefficient($gp, 540, 360)),
                     ];
                 }
                 return [
-                    'armorDurationFrames1' => (int)ceil(self::calcCoefficient($gp, 60, 120) ?? 0.0),
-                    'armorDurationFrames2' => (int)ceil(self::calcCoefficient($gp, 540, 360) ?? 0.0),
+                    'armorDurationFrames1' => (int)ceil(self::calcCoefficient($gp, 60, 120)),
+                    'armorDurationFrames2' => (int)ceil(self::calcCoefficient($gp, 540, 360)),
                 ];
 
             case 'bubble':
@@ -869,17 +876,15 @@ final class Ability2Info extends Model
         };
     }
 
+    /**
+     * @param int<1, 57> $gp
+     */
     private static function calcCoefficient(
         int $gp,
         float $max,
         float $min = 0.0,
         float $mid = 0.5,
-    ): ?float {
-        if ($gp < 1) {
-            return null;
-        }
-
-        $gp = min($gp, 57);
+    ): float {
         $x = min(0.033 * $gp - 0.00027 * $gp * $gp, 1.0);
         return $min + ($max - $min) * pow($x, log($mid) / log(0.5));
     }

@@ -13,6 +13,7 @@ use Override;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\IntegerRange;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 use function array_find;
 use function array_keys;
@@ -82,17 +83,18 @@ final class BattleRerecognizeForm extends Model
 
     public function validateArrayOfPlayers(string $attr, mixed $params): void
     {
-        if (!is_array($this->$attr)) {
+        $value = ArrayHelper::getValue($this, $attr);
+        if (!is_array($value)) {
             $this->addError($attr, "{$attr} should be array");
             return;
         }
 
-        if ($this->$attr === [] || count($this->$attr) > 8) {
+        if ($value === [] || count($value) > 8) {
             $this->addError($attr, "{$attr} size error");
             return;
         }
 
-        foreach ($this->$attr as $i => $row) {
+        foreach ($value as $i => $row) {
             if (!is_array($row)) {
                 $this->addError($attr, "{$attr}.{$i} is not an object");
                 return;
@@ -162,7 +164,11 @@ final class BattleRerecognizeForm extends Model
             array_merge(
                 is_array($uaVariables) ? $uaVariables : [],
                 [
-                    'rerecognized_agent' => sprintf('%s/%s', $this->agent ?: 'unknown', $this->agent_version ?: 'unknown'),
+                    'rerecognized_agent' => sprintf(
+                        '%s/%s',
+                        TypeHelper::nonEmptyStringOrNull($this->agent) ?? 'unknown',
+                        TypeHelper::nonEmptyStringOrNull($this->agent_version) ?? 'unknown',
+                    ),
                     'rerecognized_at' => gmdate('Y-m-d\TH:i:sP', TypeHelper::int($this->recognition_at)),
                 ],
             ),
@@ -186,7 +192,7 @@ final class BattleRerecognizeForm extends Model
                     $this->id,
                     $k,
                     TypeHelper::stringOrNull($battle->getOldAttribute($k)) ?? '',
-                    TypeHelper::stringOrEmpty($battle->$k),
+                    TypeHelper::stringOrEmpty(ArrayHelper::getValue($battle, $k)),
                 );
             }
         }
@@ -253,7 +259,7 @@ final class BattleRerecognizeForm extends Model
                         $i,
                         $k,
                         TypeHelper::stringOrNull($model->getOldAttribute($k)) ?? '',
-                        TypeHelper::stringOrEmpty($model->$k),
+                        TypeHelper::stringOrEmpty(ArrayHelper::getValue($model, $k)),
                     );
                 }
             }

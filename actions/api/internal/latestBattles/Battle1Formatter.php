@@ -115,7 +115,7 @@ trait Battle1Formatter
                 }
                 return null;
             })(),
-            'time' => strtotime($battle->end_at ?: $battle->at),
+            'time' => strtotime($battle->end_at ?? $battle->at),
             'rule' => $battle->rule !== null
                 ? [
                     'icon' => null,

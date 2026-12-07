@@ -20,7 +20,7 @@ $renderRank = static function (?Rank3 $rank, ?int $splusNum, ?int $pts): string 
     'splus' => $splusNum,
     'pts' => $pts,
   ]);
-  return $html ?: Html::encode('?');
+  return TypeHelper::nonEmptyStringOrNull($html) ?? Html::encode('?');
 };
 
 $renderPointChange = static function (?int $pts): ?string {

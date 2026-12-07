@@ -238,7 +238,7 @@ final class FeedAction extends Action
             implode(' / ', array_map(TypeHelper::string(...), ArrayHelper::toFlatten([
                 Yii::t('app-salmon2', 'Salmon Run', [], $lang),
                 Yii::t('app-salmon-map2', $model->stage->name ?? '?', [], $lang),
-                $result ?: '?',
+                $result !== [] ? $result : '?',
             ]))),
             $model->user->name,
             $model->id,

@@ -93,7 +93,7 @@ final class Battle3FilterWidget extends Widget
 
     protected function drawFields(ActiveForm $form): string
     {
-        $filter = $this->filter ?: Yii::createObject(Battle3FilterForm::class);
+        $filter = $this->filter ?? Yii::createObject(Battle3FilterForm::class);
         $filter->updateUnixtimeToString();
 
         return implode('', [

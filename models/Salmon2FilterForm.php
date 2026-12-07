@@ -22,6 +22,7 @@ use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
 use yii\base\Model;
 use yii\db\ActiveQuery;
+use yii\helpers\ArrayHelper;
 
 use function array_keys;
 use function array_map;
@@ -143,7 +144,7 @@ final class Salmon2FilterForm extends Model
 
     public function validateFilter(string $attr, mixed $params): void
     {
-        $value = trim(TypeHelper::stringOrEmpty($this->$attr));
+        $value = trim(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attr)));
         if ($value === '' || $this->hasErrors($attr)) {
             return;
         }

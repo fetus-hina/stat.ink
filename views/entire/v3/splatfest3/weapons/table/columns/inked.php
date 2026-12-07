@@ -36,6 +36,6 @@ return [
       Yii::t('app-results', 'Avg Inked'),
     ]),
     'tooltipText' => '',
-    'total' => $model->battles * $model->avg_inked,
+    'total' => $model->battles * ($model->avg_inked ?? 0),
   ]),
 ];

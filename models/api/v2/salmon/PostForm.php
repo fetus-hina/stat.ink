@@ -248,12 +248,13 @@ final class PostForm extends Model
             return;
         }
 
-        if (TypeHelper::isBlank($this->$attribute)) {
-            $this->$attribute = null;
+        $value = ArrayHelper::getValue($this, $attribute);
+        if (TypeHelper::isBlank($value)) {
+            Yii::configure($this, [$attribute => null]);
             return;
         }
 
-        $this->validatePlayer($this->$attribute, $attribute, $attribute, true);
+        $this->validatePlayer($value, $attribute, $attribute, true);
     }
 
     public function validateTeammates(string $attribute, mixed $params): void
@@ -262,13 +263,13 @@ final class PostForm extends Model
             return;
         }
 
-        if (TypeHelper::isBlankOrEmptyArray($this->$attribute)) {
-            $this->$attribute = null;
+        $players = ArrayHelper::getValue($this, $attribute);
+        if (TypeHelper::isBlankOrEmptyArray($players)) {
+            Yii::configure($this, [$attribute => null]);
             return;
         }
 
         // isIndexed() is false for a value that is not an array
-        $players = $this->$attribute;
         if (!is_array($players) || !ArrayHelper::isIndexed($players)) {
             $this->addError($attribute, "{$attribute} should be an array (not associative array)");
             return;

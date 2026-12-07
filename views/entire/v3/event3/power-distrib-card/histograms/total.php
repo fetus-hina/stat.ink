@@ -56,15 +56,17 @@ if (
   $abstract->maximum > 0 &&
   $abstract->stddev > 0
 ) {
-  $makeDistributionData = static function (NormalDistribution $nd) use ($abstract): array {
+  $average = $abstract->average;
+  $stddev = $abstract->stddev;
+  $makeDistributionData = static function (NormalDistribution $nd) use ($abstract, $average, $stddev): array {
     $results = [];
     $dataStep = (int)$abstract->histogram_width;
     $makeStep = 2;
     $chartMin = max(
       0,
-      (int)(floor($abstract->average - 3 * $abstract->stddev) / $makeStep) * $makeStep,
+      (int)(floor($average - 3 * $stddev) / $makeStep) * $makeStep,
     );
-    $chartMax = (int)(ceil($abstract->average + 3 * $abstract->stddev) / $makeStep) * $makeStep;
+    $chartMax = (int)(ceil($average + 3 * $stddev) / $makeStep) * $makeStep;
     for ($x = $chartMin; $x <= $chartMax; $x += $makeStep) {
       $results[] = [
         'x' => $x,
@@ -79,7 +81,7 @@ if (
     'borderColor' => [ new JsExpression('window.colorScheme.graph1') ],
     'borderWidth' => 2,
     'data' => $makeDistributionData(
-      new NormalDistribution($abstract->average, $abstract->stddev),
+      new NormalDistribution($average, $stddev),
     ),
     'label' => Yii::t('app-statistics', 'Normal Distribution'),
     'pointRadius' => 0,

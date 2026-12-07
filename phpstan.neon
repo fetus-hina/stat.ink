@@ -14,13 +14,14 @@ parameters:
   checkMissingOverrideMethodAttribute: true
   phpVersion: 80500
 
-  # The groups of phpstan-strict-rules that still report errors (#2193)
+  # The groups of phpstan-strict-rules that are off (#2193)
   strictRules:
     # Registered below to look at the native types only
     uselessCast: false
+    # ?: chains the comparisons of the sort callbacks ($a <=> $b ?: strcmp(...)), which reads
+    # better than the alternatives. A default for a blank value uses ?? (with
+    # TypeHelper::nonEmptyStringOrNull() for an empty string) instead.
     disallowedShortTernary: false
-    noVariableVariables: false
-    numericOperandsInArithmeticOperators: false
 
   paths:
     - actions/

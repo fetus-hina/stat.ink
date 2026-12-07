@@ -97,7 +97,8 @@ final class EditIconAction extends BaseAction
             }
             Yii::$app->session->addFlash(
                 'danger',
-                $message ?: Yii::t('app-user', 'Could not update your icon. Please try again.'),
+                TypeHelper::nonEmptyStringOrNull($message)
+                    ?? Yii::t('app-user', 'Could not update your icon. Please try again.'),
             );
         }
         return $this->controller->render('edit-icon', [

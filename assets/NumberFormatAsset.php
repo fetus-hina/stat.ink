@@ -11,6 +11,7 @@ namespace app\assets;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\helpers\Json;
 use yii\web\AssetBundle;
 use yii\web\View;
@@ -41,8 +42,8 @@ final class NumberFormatAsset extends AssetBundle
             ];
         } else {
             $seps = [
-                'decimal' => Yii::$app->formatter->decimalSeparator ?: '.',
-                'thousand' => Yii::$app->formatter->thousandSeparator ?: ',',
+                'decimal' => TypeHelper::nonEmptyStringOrNull(Yii::$app->formatter->decimalSeparator) ?? '.',
+                'thousand' => TypeHelper::nonEmptyStringOrNull(Yii::$app->formatter->thousandSeparator) ?? ',',
             ];
         }
 

@@ -22,6 +22,7 @@ use app\models\Species3;
 use app\models\Weapon3;
 use app\models\Weapon3Alias;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 
 use function array_keys;
@@ -189,7 +190,7 @@ final class PlayerForm extends Model
             return;
         }
 
-        $data = $this->$attribute;
+        $data = ArrayHelper::getValue($this, $attribute);
         if ($data === null || $data === '') {
             return;
         }

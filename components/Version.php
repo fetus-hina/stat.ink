@@ -44,19 +44,19 @@ final class Version
     public static function getRevision(): ?string
     {
         self::fetchRevision();
-        return self::$revision ?: null;
+        return TypeHelper::nonEmptyStringOrNull(self::$revision);
     }
 
     public static function getShortRevision(): ?string
     {
         self::fetchRevision();
-        return self::$shortRevision ?: null;
+        return TypeHelper::nonEmptyStringOrNull(self::$shortRevision);
     }
 
     public static function getLastCommited(): ?DateTimeImmutable
     {
         self::fetchRevision();
-        return self::$lastCommited ?: null;
+        return self::$lastCommited === false ? null : self::$lastCommited;
     }
 
     public static function getFullHash(string $shortHash): ?string

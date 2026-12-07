@@ -10,7 +10,9 @@ declare(strict_types=1);
 namespace app\models\api\v1;
 
 use Override;
+use Yii;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 
 final class PostGearsForm extends Model
 {
@@ -52,9 +54,9 @@ final class PostGearsForm extends Model
             return;
         }
         $form = new $klass();
-        $form->load(InputValueHelper::attributesOf($this->$attribute), '');
+        $form->load(InputValueHelper::attributesOf(ArrayHelper::getValue($this, $attribute)), '');
         if ($form->validate()) {
-            $this->$attribute = $form;
+            Yii::configure($this, [$attribute => $form]);
             return;
         }
         foreach ($form->getErrors() as $key => $values) {

@@ -40,6 +40,6 @@ return [
       Yii::t('app-results', 'Avg Assists'),
     ]),
     'tooltipText' => '',
-    'total' => $model->battles * $model->avg_assist,
+    'total' => $model->battles * ($model->avg_assist ?? 0),
   ]),
 ];

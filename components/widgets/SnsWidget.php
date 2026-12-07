@@ -108,7 +108,7 @@ final class SnsWidget extends Widget
         $this->init();
         if (preg_match('/^tweet(.+)$/', $key, $match) === 1) {
             $attr = lcfirst($match[1]);
-            $this->tweetButton->$attr = $value;
+            Yii::configure($this->tweetButton, [$attr => $value]);
         } else {
             parent::__set($key, $value);
         }

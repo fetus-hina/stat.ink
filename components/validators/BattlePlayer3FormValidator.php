@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\models\api\v3\postBattle\PlayerForm;
+use yii\helpers\ArrayHelper;
 use yii\validators\Validator;
 
 use function array_shift;
@@ -36,7 +37,7 @@ final class BattlePlayer3FormValidator extends Validator
     #[Override]
     public function validateAttribute($model, $attribute): void
     {
-        $errors = $this->validateValueImpl($model->$attribute);
+        $errors = $this->validateValueImpl(ArrayHelper::getValue($model, $attribute));
         if ($errors === []) {
             return;
         }

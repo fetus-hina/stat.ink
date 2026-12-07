@@ -578,7 +578,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'class' => 'text-right',
           'data-sort-value' => $model->wp,
         ],
-        'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent($model->wp / 100, 2),
+        'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent(($model->wp ?? 0) / 100, 2),
       ],
       [
         'label' => Yii::t('app-results', 'Avg Kills'),
@@ -692,7 +692,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'class' => 'text-right',
           'data-sort-value' => $model->wp,
         ],
-        'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent($model->wp / 100, 2),
+        'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent(($model->wp ?? 0) / 100, 2),
       ],
       [
         'label' => Yii::t('app-results', 'Avg Kills'),
@@ -822,7 +822,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'class' => 'text-right',
           'data-sort-value' => $model->wp,
         ],
-        'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent($model->wp / 100, 2),
+        'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent(($model->wp ?? 0) / 100, 2),
       ],
       [
         'label' => Yii::t('app-results', 'Avg Kills'),
@@ -903,7 +903,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'class' => 'text-right',
           'data-sort-value' => $model->encounter_4,
         ],
-        'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent($model->encounter_4 / 100, 2),
+        'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent(($model->encounter_4 ?? 0) / 100, 2),
       ],
     ],
   ]) . "\n" ?>
@@ -963,7 +963,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'class' => 'text-right',
           'data-sort-value' => $model->wp,
         ],
-        'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent($model->wp / 100, 2),
+        'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent(($model->wp ?? 0) / 100, 2),
       ],
       [
         'label' => Yii::t('app-results', 'Avg Kills'),
@@ -1044,7 +1044,7 @@ $jsonId = sprintf('inkperformance-%s-data', $rule->key);
           'class' => 'text-right',
           'data-sort-value' => $model->encounter_4,
         ],
-        'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent($model->encounter_4 / 100, 2),
+        'value' => static fn (GroupStats $model): string => Yii::$app->formatter->asPercent(($model->encounter_4 ?? 0) / 100, 2),
       ],
     ],
   ]) . "\n" ?>

@@ -306,7 +306,7 @@ use yii\widgets\DetailView;
         $html = FestPowerHistory::widget([
           'current' => $model,
         ]);
-        return $html ?: null;
+        return TypeHelper::nonEmptyStringOrNull($html);
       },
     ],
     [
@@ -325,7 +325,7 @@ use yii\widgets\DetailView;
         $html = LeaguePowerHistory::widget([
           'current' => $model,
         ]);
-        return $html ?: null;
+        return TypeHelper::nonEmptyStringOrNull($html);
       },
     ],
     [
@@ -363,7 +363,7 @@ use yii\widgets\DetailView;
         $html = XPowerHistory::widget([
           'current' => $model,
         ]);
-        return $html ?: null;
+        return TypeHelper::nonEmptyStringOrNull($html);
       },
     ],
     [

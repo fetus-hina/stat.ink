@@ -351,7 +351,7 @@ final class PostSalmonForm extends Model
             'class' => Salmon3::class,
             'user_id' => Yii::$app->user->id,
             'uuid' => $uuid,
-            'client_uuid' => $this->uuid ?: $uuid,
+            'client_uuid' => TypeHelper::isBlank($this->uuid) ? $uuid : $this->uuid,
             'is_private' => self::boolVal($this->private),
             'is_big_run' => $isBigRun,
             'is_eggstra_work' => self::boolVal($this->eggstra_work) === true,
@@ -391,7 +391,7 @@ final class PostSalmonForm extends Model
                 ),
             ),
             'agent_id' => self::userAgent($this->agent, $this->agent_version),
-            'is_automated' => self::boolVal($this->automated) ?: false,
+            'is_automated' => self::boolVal($this->automated) ?? false,
             'start_at' => self::tsVal($this->start_at),
             'end_at' => self::tsVal($this->end_at),
             'period' => self::guessPeriod(

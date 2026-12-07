@@ -64,7 +64,7 @@ $widget = Yii::createObject([
           $labels[] = Label::widget([
             'color' => 'danger',
             'content' => Yii::t('app-salmon2', 'Failed in wave {waveNumber}', [
-              'waveNumber' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asInteger($model->clear_waves + 1),
+              'waveNumber' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asInteger(($model->clear_waves ?? 0) + 1),
             ]),
           ]);
           if ($model->fail_reason_id !== null) {

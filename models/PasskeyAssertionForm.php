@@ -66,7 +66,7 @@ final class PasskeyAssertionForm extends Model
         $form = new self(['scenario' => $scenario]);
         foreach ($form->activeAttributes() as $attr) {
             $value = $request->post($attr);
-            $form->$attr = is_string($value) ? $value : '';
+            Yii::configure($form, [$attr => is_string($value) ? $value : '']);
         }
         return $form;
     }

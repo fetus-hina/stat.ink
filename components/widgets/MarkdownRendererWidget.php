@@ -18,11 +18,14 @@ use cebe\markdown\GithubMarkdown;
 use yii\base\Widget;
 use yii\helpers\Html;
 
+use function call_user_func;
 use function file_exists;
 use function file_get_contents;
 use function hash;
 use function implode;
+use function is_callable;
 use function is_readable;
+use function method_exists;
 use function ob_get_clean;
 use function ob_start;
 use function preg_last_error_msg;
@@ -107,7 +110,14 @@ final class MarkdownRendererWidget extends Widget
             $parser->enableNewlines = false; // true means: all new lines to <br>
             return preg_replace_callback(
                 '/\{icon:([\w]+)\}/i',
-                static fn (array $match): string => TypeHelper::string(Icon::{$match[1]}()),
+                static function (array $match): string {
+                    // A public method of Icon, or a name that Icon::__callStatic() looks up (which
+                    // throws for an unknown one), as Icon::name() calls them
+                    $method = [Icon::class, $match[1]];
+                    return method_exists(Icon::class, $match[1]) && is_callable($method)
+                        ? TypeHelper::string(call_user_func($method))
+                        : Icon::__callStatic($match[1], []);
+                },
                 $parser->parse($markdown),
             ) ?? throw new RuntimeException(preg_last_error_msg());
         } finally {

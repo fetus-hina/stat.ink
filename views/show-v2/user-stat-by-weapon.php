@@ -218,7 +218,7 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
                   'aria-valuemin' => '0',
                   'aria-valuemax' => '1',
                   'style' => [
-                    'width' => ($row->win_rate * 100) . '%',
+                    'width' => (($row->win_rate ?? 0) * 100) . '%',
                   ],
                 ],
               ),

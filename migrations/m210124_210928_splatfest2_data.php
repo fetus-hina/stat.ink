@@ -117,7 +117,11 @@ final class m210124_210928_splatfest2_data extends Migration
         $locale = TypeHelper::string(setlocale(LC_CTYPE, '0'));
         setlocale(LC_CTYPE, ['en_US.utf8', 'ja_JP.utf8', 'C']);
         try {
-            $fh = fopen(__FILE__, 'rt') ?: throw new RuntimeException('Could not open ' . __FILE__);
+            $fh = fopen(__FILE__, 'rt');
+            if ($fh === false) {
+                throw new RuntimeException('Could not open ' . __FILE__);
+            }
+
             fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
             try {
                 while (!feof($fh)) {

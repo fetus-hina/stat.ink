@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Rule3;
 use app\models\Season3;
 use app\models\User;
@@ -29,7 +30,9 @@ $tEnd = new DateTimeImmutable($season->end_at)->setTimezone($tz);
 $tInterval = new DateInterval('P1D');
 
 // format-pattern string for "month and day"
-$dateFormat = IntlDatePatternGenerator::create(Yii::$app->getLocale())?->getBestPattern('MMM d') ?: 'd MMM';
+$dateFormat = TypeHelper::nonEmptyStringOrNull(
+  IntlDatePatternGenerator::create(Yii::$app->getLocale())?->getBestPattern('MMM d'),
+) ?? 'd MMM';
 
 $data = ArrayHelper::index($dailyData, 'rule_id', 'date');
 

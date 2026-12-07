@@ -136,41 +136,22 @@ $fmt = Yii::$app->formatter;
     </div>
     <div class="user-number">
 <?php if ($summary->kd_present > 0) { ?>
-<?php if (($summary->total_death ?? 0) === 0) { ?>
-<?php if (($summary->total_kill ?? 0) === 0) { ?>
+<?php if ($summary->killRatio() === null) { ?>
       <?= Html::encode(Yii::t('app', 'N/A')) . "\n" ?>
 <?php } else { ?>
       <?= Html::tag(
         'span',
-        Html::encode('∞'),
-        [
-          'class' => 'auto-tooltip',
-          'title' => sprintf(
-            '%s: %s',
-            Yii::t('app-results', 'Kill Rate'),
-            $fmt->asPercent(1.0, 1),
-          ),
-        ],
-      ) . "\n" ?>
-<?php } ?>
-<?php } else { ?>
-      <?= Html::tag(
-        'span',
         Html::encode(
-          $fmt->asDecimal(
-            $summary->total_kill / $summary->total_death,
-            2,
-          ),
+          is_infinite($summary->killRatio())
+            ? '∞'
+            : $fmt->asDecimal($summary->killRatio(), 2),
         ),
         [
           'class' => 'auto-tooltip',
           'title' => sprintf(
             '%s: %s',
             Yii::t('app-results', 'Kill Rate'),
-            $fmt->asPercent(
-              $summary->total_kill / ($summary->total_kill + $summary->total_death),
-              1,
-            ),
+            $fmt->asPercent($summary->killRate(), 1),
           ),
         ],
       ) . "\n" ?>

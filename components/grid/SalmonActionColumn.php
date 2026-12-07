@@ -39,7 +39,7 @@ final class SalmonActionColumn extends Column
             throw new InvalidArgumentException('The model is not a Salmon2 or a Salmon3');
         }
 
-        $user = $this->user ?: $model->user;
+        $user = $this->user ?? $model->user;
 
         return implode(
             ' ',

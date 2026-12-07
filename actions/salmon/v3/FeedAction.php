@@ -234,7 +234,7 @@ final class FeedAction extends Action
             );
             $entry->setTitle(FeedEntryContent::title($this->makeEntryTitle($model, $fmt, $lang), $feedType));
             $items = $this->makeEntryItems($model, $fmt, $lang);
-            $entry->setDescription(FeedEntryContent::summary($items) ?: 'Salmon Run');
+            $entry->setDescription(TypeHelper::nonEmptyStringOrNull(FeedEntryContent::summary($items)) ?? 'Salmon Run');
             $entry->setContent($this->makeEntryContent($model, $lang, $items));
             $feed->addEntry($entry);
         }
@@ -262,7 +262,7 @@ final class FeedAction extends Action
             implode(' / ', [
                 $jobLabel,
                 $stageName ?? '?',
-                ...($result ?: ['?']),
+                ...($result !== [] ? $result : ['?']),
             ]),
             $model->user->name,
             substr($model->uuid, 0, 8),
@@ -283,7 +283,7 @@ final class FeedAction extends Action
         }
 
         $html .= FeedEntryContent::definitionList($items);
-        return $html ?: '<p>Salmon Run</p>';
+        return TypeHelper::nonEmptyStringOrNull($html) ?? '<p>Salmon Run</p>';
     }
 
     /**

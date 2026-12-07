@@ -110,7 +110,7 @@ final class PatchSalmon3UrlAction extends Action
         $model = $this->model;
         foreach ($form->attributes as $key => $value) {
             if ($value !== null) {
-                $model->$key = $value === '' ? null : $value;
+                Yii::configure($model, [$key => $value === '' ? null : $value]);
             }
         }
         if (!$model->save()) {

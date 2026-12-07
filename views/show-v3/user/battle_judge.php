@@ -49,7 +49,7 @@ $draw = static function (
       ],
       'style' => array_merge(
         [
-          'width' => sprintf('%.f%%', $curValue * 100 / ($curValue + $otherValue1 + $otherValue2)),
+          'width' => sprintf('%.f%%', $curValue * 100 / ($curValue + ($otherValue1 ?? 0.0) + ($otherValue2 ?? 0.0))),
           'font-weight' => $curValue === max($curValue, $otherValue1, $otherValue2)
             ? '700'
             : '400',
@@ -128,7 +128,7 @@ if ($model->our_team_count !== null && $model->their_team_count !== null) {
     ]);
     $thirdTitle = Yii::t('app-battle', '~{point}p', [
       'point' => $fmt->asInteger(round(
-        $model->third_team_percent * $model->map->area / 100,
+        ($model->third_team_percent ?? 0) * $model->map->area / 100,
       )),
     ]);
   }
@@ -138,7 +138,7 @@ if ($model->our_team_count !== null && $model->their_team_count !== null) {
     $isTricolor ? (float)$model->third_team_percent : null,
     $fmt->asPercent($model->our_team_percent / 100, 1),
     $fmt->asPercent($model->their_team_percent / 100, 1),
-    $isTricolor ? $fmt->asPercent($model->third_team_percent / 100, 1) : null,
+    $isTricolor ? $fmt->asPercent(($model->third_team_percent ?? 0) / 100, 1) : null,
     $ourTitle,
     $theirTitle,
     $thirdTitle,

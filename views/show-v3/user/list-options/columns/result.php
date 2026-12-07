@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\v3\Result;
 use app\models\Battle3;
 
@@ -15,10 +16,10 @@ return [
   'format' => 'raw',
   'headerOptions' => ['class' => 'cell-result'],
   'label' => Yii::t('app-results', 'Result'),
-  'value' => static fn (Battle3 $model): string => Result::widget([
+  'value' => static fn (Battle3 $model): string => TypeHelper::nonEmptyStringOrNull(Result::widget([
     'isKnockout' => $model->is_knockout,
     'result' => $model->result,
     'rule' => $model->rule,
     'separator' => mb_chr(0xa0, 'UTF-8'),
-  ]) ?: '?',
+  ])) ?? '?',
 ];

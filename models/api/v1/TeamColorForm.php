@@ -14,6 +14,7 @@ use app\components\helpers\Color;
 use app\components\helpers\TypeHelper;
 use app\components\validators\NotArrayValidator;
 use yii\base\Model;
+use yii\helpers\ArrayHelper;
 use yii\validators\NumberValidator;
 
 use function array_is_list;
@@ -54,7 +55,7 @@ final class TeamColorForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
-        $value = $this->$attribute;
+        $value = ArrayHelper::getValue($this, $attribute);
         if (!is_array($value)) {
             $this->addError($attribute, "{$attribute} must be an array.");
             return;

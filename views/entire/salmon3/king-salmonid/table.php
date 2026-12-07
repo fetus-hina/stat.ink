@@ -47,14 +47,14 @@ $this->registerCss(
 $results = ArrayHelper::index(
   $data,
   'king_id',
-  [static fn (StatSalmon3MapKing $model): int => $model->map_id ?? 0x100 + $model->big_map_id],
+  [static fn (StatSalmon3MapKing $model): int => $model->map_id ?? 0x100 + ($model->big_map_id ?? 0)],
 );
 
 $resultsTide = ArrayHelper::index(
   $dataWithTide,
   'tide_id',
   [
-    static fn (StatSalmon3MapKingTide $model): int => $model->map_id ?? 0x100 + $model->big_map_id,
+    static fn (StatSalmon3MapKingTide $model): int => $model->map_id ?? 0x100 + ($model->big_map_id ?? 0),
     'king_id',
   ],
 );

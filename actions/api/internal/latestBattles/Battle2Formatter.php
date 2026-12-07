@@ -132,7 +132,7 @@ trait Battle2Formatter
 
                 return null;
             })(),
-            'time' => strtotime($battle->end_at ?: $battle->created_at),
+            'time' => strtotime($battle->end_at ?? $battle->created_at),
             'rule' => $battle->rule !== null
                 ? [
                     'icon' => Url::to(

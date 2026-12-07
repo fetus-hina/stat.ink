@@ -40,8 +40,8 @@ final class RevisionDataController extends Controller
         $data = [
             'Version' => Version::getVersion(),
             'Revision' => vsprintf('%s (%s)', [
-                Version::getShortRevision() ?: 'UNKNOWN',
-                Version::getRevision() ?: 'UNKNOWN',
+                Version::getShortRevision() ?? 'UNKNOWN',
+                Version::getRevision() ?? 'UNKNOWN',
             ]),
             'Last Committed' => Version::getLastCommited()?->format(DateTime::ATOM) ?? 'UNKNOWN',
             'Version Tags' => Json::encode(Version::getVersionTags()),

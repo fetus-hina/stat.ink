@@ -45,13 +45,8 @@ foreach ($players as $player) {
   $totalD = ($totalD === null || $player->death === null) ? null : $totalD + $player->death;
   if ($totalP === null || $player->point === null || $battle->is_win === null) {
     $totalP = null;
-  }
-  if ((bool)$battle->is_win === ($teamKey === 'my')) { // ボーナスがついているはず
-    if ($player->point < $bonus) {
-      $totalP = null;
-    } else {
-      $totalP += $player->point - $bonus;
-    }
+  } elseif ($battle->is_win === ($teamKey === 'my')) { // ボーナスがついているはず
+    $totalP = $player->point < $bonus ? null : $totalP + $player->point - $bonus;
   } else {
     $totalP += $player->point;
   }

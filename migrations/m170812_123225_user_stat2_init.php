@@ -14,8 +14,11 @@ final class m170812_123225_user_stat2_init extends Migration
     #[Override]
     public function safeUp()
     {
-        $select = file_get_contents(__FILE__, false, null, __COMPILER_HALT_OFFSET__)
-            ?: throw new RuntimeException('Could not read ' . __FILE__);
+        $select = file_get_contents(__FILE__, false, null, __COMPILER_HALT_OFFSET__);
+        if ($select === false) {
+            throw new RuntimeException('Could not read ' . __FILE__);
+        }
+
         $insert = 'INSERT INTO "user_stat2" ' . trim($select) . ' ON CONFLICT DO NOTHING';
         $this->execute($insert);
 

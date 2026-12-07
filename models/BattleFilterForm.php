@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use RuntimeException;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
@@ -18,6 +17,7 @@ use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
 use yii\db\ActiveRecord;
+use yii\helpers\ArrayHelper;
 
 use function array_filter;
 use function array_map;
@@ -242,7 +242,7 @@ final class BattleFilterForm extends Model
 
     public function validateGameMode(string $attr, mixed $params): void
     {
-        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
+        $value = substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attr)), 1);
         $isExist = GameMode::findOne(['key' => $value]) !== null;
         if (!$isExist) {
             $this->addError(
@@ -259,7 +259,7 @@ final class BattleFilterForm extends Model
      */
     public function validateWeapon(string $attr, mixed $params): void
     {
-        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
+        $value = substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attr)), 1);
         $isExist = $params['modelClass']::findOne(['key' => $value]) !== null;
         if (!$isExist) {
             $this->addError(
@@ -273,7 +273,7 @@ final class BattleFilterForm extends Model
 
     public function validateRepresentativeWeapon(string $attr, mixed $params): void
     {
-        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
+        $value = substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attr)), 1);
         $count = Weapon::find()
             ->andWhere('{{weapon}}.[[id]] = {{weapon}}.[[main_group_id]]')
             ->andWhere(['key' => $value])
@@ -290,7 +290,7 @@ final class BattleFilterForm extends Model
 
     public function validateRankGroup(string $attr, mixed $params): void
     {
-        $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
+        $value = substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($this, $attr)), 1);
         $count = RankGroup::find()
             ->andWhere(['key' => $value])
             ->count();
@@ -306,14 +306,14 @@ final class BattleFilterForm extends Model
 
     public function validateTimezone(string $attr, mixed $params): void
     {
-        $value = $this->$attr;
+        $value = ArrayHelper::getValue($this, $attr);
         if (is_scalar($value) && !TypeHelper::isBlank($value)) {
             $c = Timezone::find()->where(['identifier' => $value])->orderBy(null)->count();
             if ((int)$c === 1) {
                 return;
             }
         }
-        $this->$attr = Yii::$app->timeZone;
+        Yii::configure($this, [$attr => Yii::$app->timeZone]);
     }
 
     /**
@@ -401,8 +401,8 @@ final class BattleFilterForm extends Model
                         break;
                     }
                     $push('term', 'term');
-                    $minAt = strtotime($range['min_at']) ?: throw new RuntimeException('Invalid min_at');
-                    $maxAt = strtotime($range['max_at']) ?: throw new RuntimeException('Invalid max_at');
+                    $minAt = TypeHelper::int(strtotime($range['min_at']));
+                    $maxAt = TypeHelper::int(strtotime($range['max_at']));
                     $push('term_from', date('Y-m-d H:i:s', $minAt));
                     $push('term_to', date('Y-m-d H:i:s', $maxAt));
                     $push('timezone', $tz);

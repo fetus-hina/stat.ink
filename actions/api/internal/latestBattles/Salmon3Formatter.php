@@ -103,7 +103,7 @@ trait Salmon3Formatter
                 $battle->is_eggstra_work === true => Yii::t('app-salmon3', 'Eggstra Work'),
                 default => Yii::t('app-salmon3', 'Salmon Run'),
             },
-            'time' => strtotime($battle->start_at ?: $battle->created_at),
+            'time' => strtotime($battle->start_at ?? $battle->created_at),
             'rule' => null,
             'url' => Url::to(
                 ['salmon-v3/view',

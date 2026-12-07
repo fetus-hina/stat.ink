@@ -55,7 +55,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
       'title' => Yii::t('app-statistics', 'Average'),
       'class' => 'auto-tooltip',
     ]),
-    Yii::$app->formatter->asDecimal($model->{"avg_{$column}"}, 2),
+    Yii::$app->formatter->asDecimal(ArrayHelper::getValue($model, "avg_{$column}"), 2),
     Yii::$app->formatter->asDecimal((TypeHelper::floatOrNull($model->getAttribute("stderr_{$column}")) ?? 0.0) * 2, 2),
   ]),
   vsprintf('%s=%s', [
@@ -63,14 +63,14 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
       'title' => Yii::t('app-statistics', 'Median'),
       'class' => 'auto-tooltip',
     ]),
-    Yii::$app->formatter->asDecimal($model->{"med_{$column}"}, 1),
+    Yii::$app->formatter->asDecimal(ArrayHelper::getValue($model, "med_{$column}"), 1),
   ]),
   vsprintf('%s=%s', [
     Html::tag('span', Html::encode('σ'), [
       'title' => Yii::t('app-statistics', 'Standard Deviation'),
       'class' => 'auto-tooltip',
     ]),
-    Yii::$app->formatter->asDecimal($model->{"stddev_{$column}"}, 3),
+    Yii::$app->formatter->asDecimal(ArrayHelper::getValue($model, "stddev_{$column}"), 3),
   ]),
 ]);
 ?>
@@ -284,7 +284,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
               ),
               vsprintf('%s±??%s??%%', [
                 Yii::$app->formatter->asDecimal($rate[1] * 100, 2),
-                Yii::$app->formatter->decimalSeparator ?: '.',
+                TypeHelper::nonEmptyStringOrNull(Yii::$app->formatter->decimalSeparator) ?? '.',
               ]),
             ]);
           }

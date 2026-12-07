@@ -100,10 +100,10 @@ $filterPlayers = static function (array $players, bool $ourTeam, int $team): arr
 
   usort(
     $filtered,
-    static fn (BattlePlayer3|BattleTricolorPlayer3 $a, BattlePlayer3|BattleTricolorPlayer3 $b): int => ($a->rank_in_team ?: 5) <=> ($b->rank_in_team ?: 5)
-      ?: ($b->kill ?: -1) <=> ($a->kill ?: -1)
-      ?: ($b->kill_or_assist ?: -1) <=> ($a->kill_or_assist ?: -1)
-      ?: ($b->inked ?: -1) <=> ($a->inked ?: -1)
+    static fn (BattlePlayer3|BattleTricolorPlayer3 $a, BattlePlayer3|BattleTricolorPlayer3 $b): int => ($a->rank_in_team ?? 5) <=> ($b->rank_in_team ?? 5)
+      ?: ($b->kill ?? -1) <=> ($a->kill ?? -1)
+      ?: ($b->kill_or_assist ?? -1) <=> ($a->kill_or_assist ?? -1)
+      ?: ($b->inked ?? -1) <=> ($a->inked ?? -1)
       ?: $a->id <=> $b->id,
   );
 

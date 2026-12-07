@@ -437,13 +437,13 @@ final class PostBattleForm extends Model
             [['image_judge', 'image_result', 'image_gear'], 'safe'],
             [['image_judge', 'image_result', 'image_gear'], 'file',
                 'maxSize' => 3 * 1024 * 1024,
-                'when' => static fn (self $model, string $attr): bool => !is_string($model->$attr),
+                'when' => static fn (self $model, string $attr): bool => !is_string(ArrayHelper::getValue($model, $attr)),
             ],
             [['image_judge', 'image_result', 'image_gear'], 'validateImageFile',
-                'when' => static fn (self $model, string $attr): bool => !is_string($model->$attr),
+                'when' => static fn (self $model, string $attr): bool => !is_string(ArrayHelper::getValue($model, $attr)),
             ],
             [['image_judge', 'image_result', 'image_gear'], 'validateImageString',
-                'when' => static fn (self $model, string $attr): bool => is_string($model->$attr),
+                'when' => static fn (self $model, string $attr): bool => is_string(ArrayHelper::getValue($model, $attr)),
             ],
             [['map'], 'safe'],
             [['splatnet_number'], 'integer', 'min' => 1],
@@ -690,7 +690,7 @@ final class PostBattleForm extends Model
             $battle->id = 0;
             foreach ($battle->attributes as $k => $v) {
                 if ($v instanceof Now) {
-                    $battle->$k = gmdate('Y-m-d H:i:sP', $now);
+                    Yii::configure($battle, [$k => gmdate('Y-m-d H:i:sP', $now)]);
                 }
             }
         }
@@ -881,7 +881,7 @@ final class PostBattleForm extends Model
             return null;
         }
 
-        $gearForm = $this->gears->$key;
+        $gearForm = ArrayHelper::getValue($this->gears, $key);
         if (!($gearForm instanceof BaseGearForm)) {
             return null;
         }
@@ -996,21 +996,22 @@ final class PostBattleForm extends Model
             return;
         }
 
-        if (!is_array($this->$attribute)) {
-            if (TypeHelper::isBlank($this->$attribute)) {
-                $this->$attribute = null;
+        $events = ArrayHelper::getValue($this, $attribute);
+        if (!is_array($events)) {
+            if (TypeHelper::isBlank($events)) {
+                Yii::configure($this, [$attribute => null]);
             } else {
                 $this->addError($attribute, "{$attribute} must be an array.");
             }
             return;
         }
 
-        if (count($this->$attribute) === 0) {
+        if (count($events) === 0) {
             return;
         }
 
         $newValues = [];
-        foreach ($this->$attribute as $value) {
+        foreach ($events as $value) {
             if (is_array($value)) {
                 $value = (object)$value;
             }
@@ -1024,7 +1025,7 @@ final class PostBattleForm extends Model
             $newValues[] = $value;
         }
         usort($newValues, static fn ($a, $b): int => $a->at <=> $b->at);
-        $this->$attribute = $newValues;
+        Yii::configure($this, [$attribute => $newValues]);
     }
 
     public function validateAgentVariables(string $attribute, mixed $params): void
@@ -1032,14 +1033,14 @@ final class PostBattleForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
-        $value = $this->$attribute;
+        $value = ArrayHelper::getValue($this, $attribute);
         if (TypeHelper::isBlank($value)) {
-            $this->$attribute = null;
+            Yii::configure($this, [$attribute => null]);
             return;
         }
         if (is_array($value)) {
             if (count($value) === 0) {
-                $this->$attribute = null;
+                Yii::configure($this, [$attribute => null]);
                 return;
             }
             $value = (object)$value;
@@ -1074,7 +1075,7 @@ final class PostBattleForm extends Model
                 }
                 $newValue->$k = $v;
             }
-            $this->$attribute = $newValue;
+            Yii::configure($this, [$attribute => $newValue]);
         } else {
             $this->addError($attribute, 'Invalid format: ' . $attribute);
         }
@@ -1087,7 +1088,7 @@ final class PostBattleForm extends Model
         }
 
         $form = new PostGearsForm();
-        $input = $this->$attribute;
+        $input = ArrayHelper::getValue($this, $attribute);
         $form->load(is_array($input) ? $input : [], '');
         if (!$form->validate()) {
             foreach ($form->getErrors() as $key => $values) {
@@ -1097,7 +1098,7 @@ final class PostBattleForm extends Model
             }
             return;
         }
-        $this->$attribute = $form;
+        Yii::configure($this, [$attribute => $form]);
     }
 
     public function validatePlayers(string $attribute, mixed $params): void
@@ -1106,22 +1107,23 @@ final class PostBattleForm extends Model
             return;
         }
 
-        if (!is_array($this->$attribute)) {
+        $value = ArrayHelper::getValue($this, $attribute);
+        if (!is_array($value)) {
             $this->addError($attribute, "{$attribute} must be an array.");
             return;
         }
 
-        if (count($this->$attribute) === 0) {
+        if (count($value) === 0) {
             return;
         }
 
-        if (count($this->$attribute) < 2 || count($this->$attribute) > 8) {
+        if (count($value) < 2 || count($value) > 8) {
             $this->addError($attribute, "{$attribute} must be contain 2-8 elements.");
             return;
         }
 
         $newValues = [];
-        foreach ($this->$attribute as $i => $oldValue) {
+        foreach ($value as $i => $oldValue) {
             $newValue = Yii::createObject(['class' => PostBattlePlayerForm::class]);
             // setAttributes() ignores a non-array value and keys that are not attribute names
             $newValue->attributes = is_array($oldValue)
@@ -1132,7 +1134,7 @@ final class PostBattleForm extends Model
             }
             $newValues[] = $newValue;
         }
-        $this->$attribute = $newValues;
+        Yii::configure($this, [$attribute => $newValues]);
     }
 
     public function validateDeathReasons(string $attribute, mixed $params): void
@@ -1140,9 +1142,9 @@ final class PostBattleForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
-        $value = $this->$attribute;
+        $value = ArrayHelper::getValue($this, $attribute);
         if (TypeHelper::isBlank($value)) {
-            $this->$attribute = [];
+            Yii::configure($this, [$attribute => []]);
             return;
         }
         if (!is_array($value) && !$value instanceof stdClass) {
@@ -1167,20 +1169,21 @@ final class PostBattleForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
-        if (!($this->$attribute instanceof UploadedFile)) {
+        $value = ArrayHelper::getValue($this, $attribute);
+        if (!($value instanceof UploadedFile)) {
             // 先に file バリデータを通すのでここは絶対通らないはず
             $this->addError($attribute, '[BUG?] $attributes is not an instance of UploadedFile');
             return;
         }
         $this->validateImageStringImpl(
-            file_get_contents($this->$attribute->tempName, false, null),
+            file_get_contents($value->tempName, false, null),
             $attribute,
         );
     }
 
     public function validateImageString(string $attribute, mixed $params): void
     {
-        $value = $this->$attribute;
+        $value = ArrayHelper::getValue($this, $attribute);
         $this->validateImageStringImpl(is_string($value) ? $value : false, $attribute);
     }
 
@@ -1202,10 +1205,11 @@ final class PostBattleForm extends Model
             return;
         }
 
-        if (is_string($this->$attr)) {
+        $input = ArrayHelper::getValue($this, $attr);
+        if (is_string($input)) {
             try {
-                $value = Json::decode($this->$attr);
-                $this->$attr = $value;
+                $value = Json::decode($input);
+                Yii::configure($this, [$attr => $value]);
             } catch (InvalidArgumentException $e) {
                 $this->addError($attr, TypeHelper::string(Json::$jsonErrorMessages['JSON_ERROR_STATE_MISMATCH']));
             }

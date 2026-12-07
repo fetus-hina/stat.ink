@@ -52,7 +52,7 @@ final class Youtube extends Widget
                     if (!isset($match[$index])) {
                         return 0;
                     }
-                    return (int)($match[$index] ?: 0);
+                    return (int)$match[$index];
                 };
                 $params['start'] = (string)($fConv(1) * 3600 + $fConv(2) * 60 + $fConv(3));
             }
