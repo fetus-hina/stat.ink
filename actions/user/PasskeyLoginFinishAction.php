@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyResponse;
+use app\components\helpers\WebAuthnHelper;
 use app\enums\PasskeyPurpose;
 use app\models\LoginMethod;
 use app\models\PasskeyAssertionForm;
@@ -79,7 +80,11 @@ final class PasskeyLoginFinishAction extends BaseAction
             return PasskeyResponse::failure('user_not_found');
         }
 
-        if (!$form->verify($passkey, $challenge->challenge)) {
+        $options = WebAuthnHelper::loginRequestOptions(
+            WebAuthnHelper::getRpId(),
+            WebAuthnHelper::base64UrlDecode($challenge->challenge),
+        );
+        if (!$form->verify($passkey, $passkeyUser->user_handle, $options)) {
             return PasskeyResponse::failure((string)$form->errorCode);
         }
 

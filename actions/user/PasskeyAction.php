@@ -30,8 +30,12 @@ final class PasskeyAction extends BaseAction
         }
 
         $passkeys = UserPasskey::find()
+            ->with(['algorithm'])
             ->andWhere(['user_id' => $ident->id])
-            ->orderBy(['created_at' => SORT_ASC, 'id' => SORT_ASC])
+            ->orderBy([
+                'created_at' => SORT_ASC,
+                'id' => SORT_ASC,
+            ])
             ->all();
 
         return $this->controller->render('passkey', [

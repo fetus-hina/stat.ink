@@ -95,6 +95,7 @@ $transportsOf = static function (UserPasskey $p): array {
             <th></th>
             <th><?= Html::encode(Yii::t('app-passkey', 'Nickname')) ?></th>
             <th><?= Html::encode(Yii::t('app-passkey', 'Transports')) ?></th>
+            <th><?= Html::encode(Yii::t('app-passkey', 'Strength')) ?></th>
             <th><?= Html::encode(Yii::t('app-passkey', 'Created At')) ?></th>
             <th><?= Html::encode(Yii::t('app-passkey', 'Last Used At')) ?></th>
             <th></th>
@@ -122,6 +123,16 @@ $transportsOf = static function (UserPasskey $p): array {
               </td>
               <td><?= Html::encode($passkey->nickname) ?></td>
               <td><?= Html::encode(implode(', ', $transportsOf($passkey))) ?></td>
+              <td>
+                <?= Html::tag(
+                  'span',
+                  Html::encode($passkey->strength->label()),
+                  [
+                    'class' => ['label', $passkey->strength->labelClass(), 'auto-tooltip'],
+                    'title' => $passkey->algorithm->name,
+                  ],
+                ) . "\n" ?>
+              </td>
               <td><?= Html::encode($fmt->asDatetime($passkey->created_at, 'medium')) ?></td>
               <td>
                 <?= Html::encode(

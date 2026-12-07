@@ -54,19 +54,18 @@ final class PasskeySignupStartAction extends BaseAction
         $name = (string)$form->name;
         $userHandle = WebAuthnHelper::generateUserHandleBase64();
 
-        $webAuthn = WebAuthnHelper::create();
-        $createArgs = $webAuthn->getCreateArgs(
-            userId: WebAuthnHelper::base64UrlDecode($userHandle),
+        $challenge = WebAuthnHelper::generateChallenge();
+        $options = WebAuthnHelper::creationOptions(
+            rpId: WebAuthnHelper::getRpId(),
+            challenge: $challenge,
+            userHandle: WebAuthnHelper::base64UrlDecode($userHandle),
             userName: $screenName,
-            userDisplayName: $name !== '' ? $name : $screenName,
-            timeout: 60,
-            requireResidentKey: 'required',
-            requireUserVerification: 'required',
+            userDisplayName: WebAuthnHelper::userDisplayName($screenName, $name),
         );
 
         PasskeyChallengeStore::issue(
             PasskeyPurpose::Signup,
-            $webAuthn->getChallenge()->getBinaryString(),
+            $challenge,
             null,
             [
                 'user_handle' => $userHandle,
@@ -77,7 +76,7 @@ final class PasskeySignupStartAction extends BaseAction
 
         return [
             'result' => true,
-            'options' => $createArgs,
+            'options' => WebAuthnHelper::toJson($options),
         ];
     }
 }

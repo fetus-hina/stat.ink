@@ -9,16 +9,24 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use InvalidArgumentException;
 use Override;
+use Symfony\Component\Uid\Uuid;
 use Throwable;
+use Webauthn\CredentialRecord;
+use Webauthn\Exception\WebauthnException;
+use Webauthn\PublicKeyCredentialDescriptor;
+use Webauthn\PublicKeyCredentialRequestOptions;
+use Webauthn\TrustPath\EmptyTrustPath;
 use Yii;
 use app\components\helpers\WebAuthnHelper;
 use app\components\helpers\db\Now;
-use lbuchs\WebAuthn\WebAuthnException;
+use app\enums\CoseAlgorithm;
 use yii\base\Model;
 use yii\web\Request;
 
 use function is_string;
+use function sprintf;
 
 /**
  * Validates and verifies a WebAuthn assertion (navigator.credentials.get())
@@ -33,12 +41,12 @@ final class PasskeyAssertionForm extends Model
     //   - user handle: we generate 64 raw bytes
     //   - client data: tiny JSON object
     //   - authenticator data: at most a few hundred bytes
-    //   - signature: ECDSA/RSA/EdDSA, at most ~1 KB
+    //   - signature: at most 4,627 bytes (ML-DSA-87)
     private const int MAX_CREDENTIAL_ID_LEN = 1400;
     private const int MAX_USER_HANDLE_LEN = 128;
     private const int MAX_CLIENT_DATA_LEN = 4096;
     private const int MAX_AUTHENTICATOR_DATA_LEN = 2048;
-    private const int MAX_SIGNATURE_LEN = 2048;
+    private const int MAX_SIGNATURE_LEN = 8192;
 
     private const string BASE64URL_PATTERN = '/\A[A-Za-z0-9_-]+\z/';
 
@@ -91,32 +99,63 @@ final class PasskeyAssertionForm extends Model
     /**
      * Verifies the assertion against the passkey, and records its use
      *
+     * The options must be built the same way as those sent to the browser.
      * On failure, $errorCode is set. The details are logged, not exposed to the client.
+     *
+     * @param string $userHandle the base64url user handle of the owner of the passkey
      */
-    public function verify(UserPasskey $passkey, string $challengeB64): bool
-    {
+    public function verify(
+        UserPasskey $passkey,
+        string $userHandle,
+        PublicKeyCredentialRequestOptions $options,
+    ): bool {
         $this->errorCode = null;
 
-        try {
-            $webAuthn = WebAuthnHelper::create();
-            $webAuthn->processGet(
-                clientDataJSON: WebAuthnHelper::base64UrlDecode($this->client_data_json),
-                authenticatorData: WebAuthnHelper::base64UrlDecode($this->authenticator_data),
-                signature: WebAuthnHelper::base64UrlDecode($this->signature),
-                credentialPublicKey: $passkey->public_key,
-                challenge: WebAuthnHelper::base64UrlDecode($challengeB64),
-                prevSignatureCnt: (int)$passkey->sign_count,
-                requireUserVerification: true,
-                requireUserPresent: true,
+        // e.g., an ML-DSA passkey after the server lost its OpenSSL 3.5, or an RSA
+        // key too short to be trusted, registered with lbuchs/webauthn
+        $algorithm = CoseAlgorithm::tryFrom($passkey->algorithm_id);
+        if ($algorithm === null || !$algorithm->canVerify($passkey->key_bits)) {
+            Yii::error(
+                sprintf(
+                    'Passkey #%d uses the algorithm %d (%s bits), which this server cannot verify',
+                    $passkey->id,
+                    $passkey->algorithm_id,
+                    $passkey->key_bits ?? '-',
+                ),
+                __METHOD__,
             );
-        } catch (WebAuthnException $e) {
+            return $this->fail('unsupported_algorithm');
+        }
+
+        try {
+            $response = WebAuthnHelper::loadAssertionResponse(
+                $this->client_data_json,
+                $this->authenticator_data,
+                $this->signature,
+                $this->user_handle !== '' ? $this->user_handle : null,
+            );
+            // The owner is known by now: for the login, from the user handle the
+            // response carries (checked again here); for the reauth, from the session
+            $rawUserHandle = WebAuthnHelper::base64UrlDecode($userHandle);
+            $credential = WebAuthnHelper::assertionValidator((string)$options->rpId)->check(
+                self::toCredentialRecord($passkey, $rawUserHandle),
+                $response,
+                $options,
+                (string)$options->rpId,
+                $rawUserHandle,
+            );
+        } catch (WebauthnException | InvalidArgumentException $e) {
             Yii::warning($e->getMessage(), __METHOD__);
             return $this->fail('verification_failed');
+        } catch (Throwable $e) {
+            Yii::error($e, __METHOD__);
+            return $this->fail('exception');
         }
 
         $transaction = Yii::$app->db->beginTransaction();
         try {
-            $passkey->sign_count = (int)$webAuthn->getSignatureCounter();
+            $passkey->sign_count = $credential->counter;
+            $passkey->backup_state = (bool)$credential->backupStatus;
             $passkey->last_used_at = new Now();
             if (!$passkey->save()) {
                 $transaction->rollBack();
@@ -130,6 +169,28 @@ final class PasskeyAssertionForm extends Model
         }
 
         return true;
+    }
+
+    /**
+     * @param string $userHandle the raw (binary) user handle
+     */
+    private static function toCredentialRecord(UserPasskey $passkey, string $userHandle): CredentialRecord
+    {
+        return CredentialRecord::create(
+            publicKeyCredentialId: WebAuthnHelper::base64UrlDecode($passkey->credential_id),
+            type: PublicKeyCredentialDescriptor::CREDENTIAL_TYPE_PUBLIC_KEY,
+            transports: [],
+            attestationType: 'none',
+            trustPath: EmptyTrustPath::create(),
+            aaguid: Uuid::fromString($passkey->aaguid),
+            credentialPublicKey: WebAuthnHelper::base64UrlDecode($passkey->cose_key),
+            userHandle: $userHandle,
+            counter: (int)$passkey->sign_count,
+            // Not compared with the assertion: the flag decides nothing here, and a
+            // passkey must not be locked out by an authenticator that changes it
+            backupEligible: null,
+            backupStatus: (bool)$passkey->backup_state,
+        );
     }
 
     private function fail(string $code): bool

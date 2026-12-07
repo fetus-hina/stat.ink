@@ -16,20 +16,16 @@ use app\components\helpers\PasskeyResponse;
 use app\components\helpers\WebAuthnHelper;
 use app\enums\PasskeyPurpose;
 use app\models\UserPasskey;
-use stdClass;
-use yii\helpers\ArrayHelper;
 use yii\web\BadRequestHttpException;
 use yii\web\ViewAction as BaseAction;
-
-use function array_map;
 
 final class PasskeyReauthStartAction extends BaseAction
 {
     /**
-     * @return array<string, mixed>|stdClass
+     * @return array<string, mixed>
      */
     #[Override]
-    public function run(): array|stdClass
+    public function run(): array
     {
         $ident = Yii::$app->user->getIdentity();
         if ($ident === null) {
@@ -39,30 +35,20 @@ final class PasskeyReauthStartAction extends BaseAction
         $resp = Yii::$app->response;
         $resp->format = 'json';
 
-        $credentialIds = array_map(
-            static fn (string $id): string => WebAuthnHelper::base64UrlDecode($id),
-            ArrayHelper::getColumn(
-                UserPasskey::find()->andWhere(['user_id' => $ident->id])->all(),
-                'credential_id',
-            ),
-        );
+        $credentialIds = UserPasskey::findRawCredentialIds((int)$ident->id);
         if ($credentialIds === []) {
             return PasskeyResponse::failure('no_passkey');
         }
 
-        $webAuthn = WebAuthnHelper::create();
-        $args = $webAuthn->getGetArgs(
-            credentialIds: $credentialIds,
-            timeout: 60,
-            requireUserVerification: 'required',
+        $challenge = WebAuthnHelper::generateChallenge();
+        $options = WebAuthnHelper::reauthRequestOptions(
+            rpId: WebAuthnHelper::getRpId(),
+            challenge: $challenge,
+            allowCredentialIds: $credentialIds,
         );
 
-        PasskeyChallengeStore::issue(
-            PasskeyPurpose::Reauth,
-            $webAuthn->getChallenge()->getBinaryString(),
-            (int)$ident->id,
-        );
+        PasskeyChallengeStore::issue(PasskeyPurpose::Reauth, $challenge, (int)$ident->id);
 
-        return $args;
+        return WebAuthnHelper::toJson($options);
     }
 }

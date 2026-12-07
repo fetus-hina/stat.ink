@@ -15,6 +15,7 @@ use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyResponse;
 use app\components\helpers\UserNotifier;
+use app\components\helpers\WebAuthnHelper;
 use app\enums\PasskeyPurpose;
 use app\models\PasskeyAttestationForm;
 use app\models\UserPasskeyUser;
@@ -53,7 +54,14 @@ final class PasskeyRegisterFinishAction extends BaseAction
             return PasskeyResponse::failure('passkey_user_not_found');
         }
 
-        if (!$form->verify($challenge->challenge)) {
+        $options = WebAuthnHelper::creationOptions(
+            rpId: WebAuthnHelper::getRpId(),
+            challenge: WebAuthnHelper::base64UrlDecode($challenge->challenge),
+            userHandle: WebAuthnHelper::base64UrlDecode($passkeyUser->user_handle),
+            userName: $ident->screen_name,
+            userDisplayName: WebAuthnHelper::userDisplayName($ident->screen_name, $ident->name),
+        );
+        if (!$form->verify($options)) {
             return PasskeyResponse::failure((string)$form->errorCode);
         }
 
