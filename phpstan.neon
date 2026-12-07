@@ -15,9 +15,6 @@ parameters:
   phpVersion: 80500
 
   # The groups of phpstan-strict-rules that still report errors (#2193)
-  checkExplicitMixedMissingReturn: false
-  reportMaybesInMethodSignatures: false
-  reportStaticMethodSignatures: false
   strictRules:
     # Not truthy: array_filter() without a callback drops what is falsy, like the conditions
     strictArrayFilter: false
