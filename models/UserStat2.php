@@ -110,7 +110,7 @@ final class UserStat2 extends ActiveRecord
     /**
      * @return bool|Resource<string>
      */
-    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
+    #[NoDiscard('the result tells whether the lock was taken, and a Resource releases it when dropped')]
     public static function getLock(int $userId, float $timeout = 10.0, bool $autoRelease = true): bool|Resource
     {
         $mutex = Yii::$app->pgMutex;
