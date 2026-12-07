@@ -126,21 +126,13 @@ if (
           $summary->wp === null
             ? '-'
             : $f->asPercent($summary->wp / 100, 1),
-          $summary->kd_present > 0
-            ? $f->asDecimal($summary->total_kill / $summary->kd_present, 2)
-            : '-',
-          $summary->kd_present > 0
-            ? $f->asDecimal($summary->total_death / $summary->kd_present, 2)
-            : '-',
-          $summary->kd_present > 0
-            ? ($summary->total_death > 0
-              ? $f->asDecimal($summary->total_kill / $summary->total_death, 2)
-              : ($summary->total_kill > 0
-                ? '∞'
-                : '-'
-              )
-            )
-            : '-',
+          $summary->averageKills() === null ? '-' : $f->asDecimal($summary->averageKills(), 2),
+          $summary->averageDeaths() === null ? '-' : $f->asDecimal($summary->averageDeaths(), 2),
+          match (true) {
+            $summary->killRatio() === null => '-',
+            is_infinite($summary->killRatio()) => '∞',
+            default => $f->asDecimal($summary->killRatio(), 2),
+          },
         ],
       ),
     ),
