@@ -277,7 +277,7 @@ $widget = Yii::createObject([
       TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
     );
     return strtr('<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>', [
-      '{label}' => $attribute['label'],
+      '{label}' => TypeHelper::string($attribute['label']),
       '{value}' => $value,
       '{captionOptions}' => $captionOptions,
       '{contentOptions}' => $contentOptions,

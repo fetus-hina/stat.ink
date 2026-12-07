@@ -43,7 +43,7 @@ echo DetailView::widget([
     return strtr(
       '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>',
       [
-        '{label}' => $attribute['label'],
+        '{label}' => TypeHelper::string($attribute['label']),
         '{value}' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $format),
         '{captionOptions}' => $captionOptions,
         '{contentOptions}' => $contentOptions,

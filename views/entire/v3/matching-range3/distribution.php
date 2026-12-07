@@ -52,41 +52,25 @@ $width = DiscreteHistogram::scottWidth($pooled['n'] ?? 0, $pooled['stddev'] ?? n
 
 /** @var array<string, array{n: int, bins: array<string, int>}> $histograms */
 $histograms = [];
-$minBin = null;
-$maxBin = null;
 foreach ($series as $key => $info) {
   $values = $rows[$key] ?? [];
   $n = array_sum($values);
-  $bins = [];
-  if ($n >= $minSamples) {
-    foreach ($values as $value => $count) {
-      $start = DiscreteHistogram::binStart((float)$value, $width, $unit);
-      $binKey = sprintf('%.6f', $start);
-      $bins[$binKey] = ($bins[$binKey] ?? 0) + $count;
-      $minBin = $minBin === null ? $start : min($minBin, $start);
-      $maxBin = $maxBin === null ? $start : max($maxBin, $start);
-    }
-  }
-
-  $histograms[$key] = ['n' => $n, 'bins' => $bins];
+  $histograms[$key] = [
+    'n' => $n,
+    'bins' => $n >= $minSamples ? DiscreteHistogram::countBins($values, $width, $unit) : [],
+  ];
 }
+
+// The series share the range of the bins, so that their polygons line up
+$binRange = DiscreteHistogram::binRange(array_column($histograms, 'bins'));
 
 $datasets = [];
 foreach ($series as $key => $info) {
   $n = $histograms[$key]['n'];
   $bins = $histograms[$key]['bins'];
-  $data = [];
-  if ($bins !== [] && $minBin !== null && $maxBin !== null) {
-    // fill empty bins with zero to draw the polygon continuously
-    $steps = (int)round(($maxBin - $minBin) / $width);
-    for ($i = 0; $i <= $steps; ++$i) {
-      $start = round($minBin + $i * $width, 6);
-      $data[] = [
-        'x' => round($start + $width / 2, 6),
-        'y' => 100.0 * ($bins[sprintf('%.6f', $start)] ?? 0) / $n,
-      ];
-    }
-  }
+  $data = $bins !== [] && $binRange !== null
+    ? DiscreteHistogram::polygon($bins, $n, $binRange, $width)
+    : [];
 
   $datasets[] = [
     'backgroundColor' => new JsExpression($info['color']),
