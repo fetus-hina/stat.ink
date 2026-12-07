@@ -27,7 +27,7 @@ final class SplatoonVersionGroupApiFormatter
         bool $fullTranslate = false,
         bool $expandVersions = false,
     ): ?array {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

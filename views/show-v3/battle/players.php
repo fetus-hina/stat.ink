@@ -162,7 +162,7 @@ $result = $model->result;
 echo $this->render('//show-v3/battle/players/players', [
   'abilities' => $abilities,
   'battle' => $model,
-  'ourTeamFirst' => !$result || $result->is_win !== false,
+  'ourTeamFirst' => $result === null || $result->is_win !== false,
   'ourTeamPlayers' => $filterPlayers($allPlayers, true, 1),
   'playedWith' => $playedWith,
   'theirTeamPlayers' => $filterPlayers($allPlayers, false, 2),

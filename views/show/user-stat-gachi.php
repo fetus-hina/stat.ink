@@ -56,7 +56,7 @@ UserStatGachiAsset::register($this);
         <div class="row">
           <div class="col-xs-4 col-sm-4 col-md-2 col-lg-2">
             <div class="user-label"><?= Html::encode(Yii::t('app-show', 'Current')) ?></div>
-            <div class="user-number"><?= $userRankStat
+            <div class="user-number"><?= $userRankStat !== null
               ? Html::encode(sprintf('%s %s', $userRankStat->rank, $userRankStat->rankExp))
               : Html::encode(Yii::t('app', 'N/A'))
             ?></div>

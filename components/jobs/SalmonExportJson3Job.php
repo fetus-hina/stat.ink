@@ -32,7 +32,7 @@ final class SalmonExportJson3Job extends BaseObject implements RetryableJobInter
             ->andWhere(['id' => $this->user])
             ->limit(1)
             ->one();
-        if (!$userModel) {
+        if ($userModel === null) {
             return;
         }
 

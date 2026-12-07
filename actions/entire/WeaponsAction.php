@@ -70,7 +70,7 @@ final class WeaponsAction extends ViewAction
                 );
             }
             usort($tmp, static fn (RuleStats $a, RuleStats $b): int => strnatcasecmp($a->name, $b->name));
-            while ($tmp) {
+            while ($tmp !== []) {
                 $rules[] = array_shift($tmp);
             }
         }
@@ -137,7 +137,7 @@ final class WeaponsAction extends ViewAction
         $battleCount = StatWeaponBattleCount::findOne(['rule_id' => $rule->id]);
 
         return new RuleWeapons(
-            battle_count: $battleCount ? $battleCount->count : 0,
+            battle_count: $battleCount !== null ? $battleCount->count : 0,
             player_count: $totalPlayers,
             weapons: $list,
         );

@@ -243,7 +243,7 @@ final class BattleFilterForm extends Model
     public function validateGameMode(string $attr, mixed $params): void
     {
         $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
-        $isExist = !!GameMode::findOne(['key' => $value]);
+        $isExist = GameMode::findOne(['key' => $value]) !== null;
         if (!$isExist) {
             $this->addError(
                 $attr,
@@ -260,7 +260,7 @@ final class BattleFilterForm extends Model
     public function validateWeapon(string $attr, mixed $params): void
     {
         $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
-        $isExist = !!$params['modelClass']::findOne(['key' => $value]);
+        $isExist = $params['modelClass']::findOne(['key' => $value]) !== null;
         if (!$isExist) {
             $this->addError(
                 $attr,
@@ -395,9 +395,9 @@ final class BattleFilterForm extends Model
                 break;
 
             default:
-                if (preg_match('/^last-(\d+)-battles/', $this->term ?? '', $match)) {
+                if (preg_match('/^last-(\d+)-battles/', $this->term ?? '', $match) === 1) {
                     $range = BattleHelper::getNBattlesRange($this, (int)$match[1]);
-                    if (!$range || $range['min_id'] < 1 || $range['max_id'] < 1) {
+                    if (($range ?? []) === [] || $range['min_id'] < 1 || $range['max_id'] < 1) {
                         break;
                     }
                     $push('term', 'term');
@@ -406,7 +406,7 @@ final class BattleFilterForm extends Model
                     $push('term_from', date('Y-m-d H:i:s', $minAt));
                     $push('term_to', date('Y-m-d H:i:s', $maxAt));
                     $push('timezone', $tz);
-                } elseif (preg_match('/^v\d+/', $this->term ?? '')) {
+                } elseif (preg_match('/^v\d+/', $this->term ?? '') === 1) {
                     $push('term', $this->term);
                 }
                 break;

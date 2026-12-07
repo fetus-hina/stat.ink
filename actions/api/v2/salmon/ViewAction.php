@@ -43,7 +43,7 @@ final class ViewAction extends \yii\web\ViewAction
             throw new NotFoundHttpException('Not found');
         }
 
-        if (!$model = Salmon2::findOne(['id' => $id])) {
+        if (($model = Salmon2::findOne(['id' => $id])) === null) {
             throw new NotFoundHttpException('Not found');
         }
 

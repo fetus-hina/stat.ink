@@ -103,7 +103,7 @@ final class Rank extends ActiveRecord
             ->limit(1)
             ->one();
 
-        if (!$rank) {
+        if ($rank === null) {
             return null;
         }
 

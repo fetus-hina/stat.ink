@@ -46,7 +46,7 @@ final class SalmonSpecialUse3Validator extends Validator
     public function validateAttribute($model, $attribute): void
     {
         $errors = $this->validateValueImpl($model->$attribute);
-        if (!$errors) {
+        if ($errors === []) {
             return;
         }
 
@@ -63,7 +63,7 @@ final class SalmonSpecialUse3Validator extends Validator
     protected function validateValue($value): ?array
     {
         $errors = $this->validateValueImpl($value);
-        if (!$errors) {
+        if ($errors === []) {
             return null;
         }
 
@@ -77,7 +77,7 @@ final class SalmonSpecialUse3Validator extends Validator
     {
         if (
             $value === null ||
-            (is_array($value) && !$value) // empty array
+            (is_array($value) && $value === []) // empty array
         ) {
             return [];
         }
@@ -108,7 +108,7 @@ final class SalmonSpecialUse3Validator extends Validator
             }
 
             $special = self::getSpecialByKey($k);
-            if (!$special) {
+            if ($special === null) {
                 return ["{attribute} is invalid. unknown special \"{$k}\""];
             }
 
@@ -135,7 +135,7 @@ final class SalmonSpecialUse3Validator extends Validator
             ->andWhere(['key' => $key])
             ->limit(1)
             ->one();
-        if ($model) {
+        if ($model !== null) {
             return $model;
         }
 
@@ -143,7 +143,7 @@ final class SalmonSpecialUse3Validator extends Validator
             ->andWhere(['key' => $key])
             ->limit(1)
             ->one();
-        if ($model) {
+        if ($model !== null) {
             return $model->special;
         }
 

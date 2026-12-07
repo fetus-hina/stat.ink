@@ -97,7 +97,7 @@ final class Application extends Base
     public function getLocaleCalendar(): ?string
     {
         if (strpos($this->locale ?? '', 'calendar=') !== false) {
-            if (preg_match('/^.*?calendar=(\w+).*$/', $this->locale ?? '', $match)) {
+            if (preg_match('/^.*?calendar=(\w+).*$/', $this->locale ?? '', $match) === 1) {
                 return $match[1];
             }
         }
@@ -108,7 +108,7 @@ final class Application extends Base
     protected function initLanguage(): void
     {
         $lang = UserLanguage::guess();
-        if ($lang) {
+        if ($lang !== null) {
             Yii::$app->language = $lang->getLanguageId();
             Yii::$app->setLocale($lang->lang);
             Yii::$app->response->cookies->add(new Cookie([
@@ -124,7 +124,7 @@ final class Application extends Base
     protected function initTimezone(): void
     {
         $tz = UserTimeZone::guess();
-        if ($tz) {
+        if ($tz !== null) {
             Yii::$app->setTimeZone($tz->identifier);
             Yii::$app->formatter->timeZone = $tz->identifier;
             Yii::$app->response->cookies->add(new Cookie([
@@ -142,7 +142,7 @@ final class Application extends Base
     {
         if (extension_loaded('intl')) {
             $v = Yii::$app->formatter->asDecimal(1234.5, 1);
-            if (preg_match('/^1(.)?234(.)5$/', $v, $match)) {
+            if (preg_match('/^1(.)?234(.)5$/', $v, $match) === 1) {
                 return [
                     'decimal' => $match[2],
                     'thousand' => $match[1],

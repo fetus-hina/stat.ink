@@ -73,7 +73,7 @@ final class PostSalmonStatsForm extends Model
             return null;
         }
 
-        if (!$user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) === null) {
             return null;
         }
 
@@ -82,7 +82,7 @@ final class PostSalmonStatsForm extends Model
             ->orderBy(['id' => SORT_DESC])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 
@@ -127,7 +127,7 @@ final class PostSalmonStatsForm extends Model
                 return false;
             }
 
-            if (!$user = Yii::$app->user->identity) {
+            if (($user = Yii::$app->user->identity) === null) {
                 return false;
             }
 

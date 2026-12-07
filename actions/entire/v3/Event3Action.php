@@ -105,7 +105,7 @@ final class Event3Action extends Action
                 ->limit(1)
                 ->one($db);
             $event = $model?->schedule?->event;
-            return $event
+            return $event !== null
                 ? [true, $event]
                 : throw new ServerErrorHttpException('No schedule found');
         }
@@ -117,7 +117,7 @@ final class Event3Action extends Action
                 ->limit(1)
                 ->one($db);
 
-            if ($event) {
+            if ($event !== null) {
                 return [false, $event];
             }
         }
@@ -140,7 +140,7 @@ final class Event3Action extends Action
                 ->limit(1)
                 ->one($db);
 
-            if (!$model) {
+            if ($model === null) {
                 throw new ServerErrorHttpException('No schedule found');
             }
 
@@ -157,7 +157,7 @@ final class Event3Action extends Action
                 ->limit(1)
                 ->one($db);
 
-            if ($model) {
+            if ($model !== null) {
                 return [false, $model];
             }
         }

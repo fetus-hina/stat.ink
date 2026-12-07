@@ -31,7 +31,7 @@ final class LoginAction extends BaseAction
                 $form->setAttributes($values);
             }
             if ($form->login()) {
-                if (!$user = Yii::$app->user->identity) {
+                if (($user = Yii::$app->user->identity) === null) {
                     throw new ServerErrorHttpException();
                 }
 

@@ -32,7 +32,7 @@ $this->title = implode(' | ', [
   <p>
     <?= Html::encode(Yii::t('app-user', 'Your current icon:')) . "\n" ?>
     <span class="profile-icon">
-<?php if ($user->userIcon) { ?>
+<?php if ($user->userIcon !== null) { ?>
       <?= Html::img($user->userIcon->url, [
         'width' => 48,
         'height' => 48,
@@ -90,7 +90,7 @@ $this->title = implode(' | ', [
           <?= Html::endForm() . "\n" ?>
         </div>
       </div>
-<?php if ($current) { ?>
+<?php if ($current !== null) { ?>
       <div class="panel panel-default">
         <div class="panel-heading">
           <?= Html::encode(Yii::t('app-user', 'Reset to default icon')) . "\n" ?>

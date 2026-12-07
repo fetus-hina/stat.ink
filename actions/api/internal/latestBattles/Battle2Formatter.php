@@ -35,7 +35,7 @@ trait Battle2Formatter
 
         return [
             'id' => $battle->id,
-            'image' => $battle->battleImageResult
+            'image' => $battle->battleImageResult !== null
                 ? Url::to(
                     Yii::getAlias('@imageurl') . '/' . $battle->battleImageResult->filename,
                     true,
@@ -43,7 +43,7 @@ trait Battle2Formatter
                 : null,
             'thumbnail' => null,
             'isWin' => $battle->is_win,
-            'mode' => $battle->mode
+            'mode' => $battle->mode !== null
                 ? [
                     'icon' => $battle->mode->key === 'regular'
                         ? null
@@ -57,7 +57,7 @@ trait Battle2Formatter
                     'name' => Yii::t('app-rule2', $battle->mode->name),
                 ]
                 : null,
-            'stage' => $battle->map
+            'stage' => $battle->map !== null
                 ? [
                     'name' => Yii::t('app-map2', $battle->map->name),
                     'key' => $battle->map->key,
@@ -78,13 +78,13 @@ trait Battle2Formatter
                 ]
                 : null,
             'summary' => (static function () use ($battle): ?string {
-                if (!$battle->map && $battle->is_win === null) {
+                if ($battle->map === null && $battle->is_win === null) {
                     return null;
                 }
 
                 $map = '?';
                 $result = '?';
-                if ($battle->map) {
+                if ($battle->map !== null) {
                     $map = Yii::t('app-map2', $battle->map->name);
                 }
                 if ($battle->is_win !== null) {
@@ -96,7 +96,7 @@ trait Battle2Formatter
                 $lobby = $battle->lobby;
                 $mode = $battle->mode;
                 $rule = $battle->rule;
-                if (!$lobby || !$mode || !$rule) {
+                if ($lobby === null || $mode === null || $rule === null) {
                     return null;
                 }
 
@@ -133,7 +133,7 @@ trait Battle2Formatter
                 return null;
             })(),
             'time' => strtotime($battle->end_at ?: $battle->created_at),
-            'rule' => $battle->rule
+            'rule' => $battle->rule !== null
                 ? [
                     'icon' => Url::to(
                         $am->getAssetUrl($modeAsset, sprintf('spl2/%s.png', $battle->rule->key)),

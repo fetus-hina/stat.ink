@@ -120,7 +120,7 @@ final class SalmonIndexRowHeader extends Widget
     private function renderStats(SalmonSchedule3 $schedule): string
     {
         $user = $this->model?->user;
-        if (!$user) {
+        if ($user === null) {
             return '';
         }
 

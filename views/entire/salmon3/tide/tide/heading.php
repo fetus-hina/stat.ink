@@ -19,7 +19,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if ($map) {
+if ($map !== null) {
   echo Html::tag(
     'h3',
     implode(' ', [
@@ -37,7 +37,7 @@ if ($map) {
       ],
     ],
   );
-} elseif ($bigMap) {
+} elseif ($bigMap !== null) {
   echo Html::tag(
     'h3',
     implode(' ', [

@@ -38,21 +38,21 @@ final class BattleSummaryFormatter
 
     private static function formatRule(?Rule3 $rule): ?string
     {
-        return $rule
+        return $rule !== null
             ? Yii::t('app-rule3', $rule->name)
             : null;
     }
 
     private static function formatMap(?Map3 $map): ?string
     {
-        return $map
+        return $map !== null
             ? Yii::t('app-map3', $map->name)
             : null;
     }
 
     private static function formatResult(?Result3 $result, ?bool $isKO, ?Rule3 $rule): ?string
     {
-        if (!$result) {
+        if ($result === null) {
             return null;
         }
 

@@ -50,7 +50,7 @@ final class Battle3SeriesWin
     public static function condition(
         array $lobbies = [SeriesWinLobby3::BankaraChallenge, SeriesWinLobby3::Xmatch],
     ): array {
-        if (!$lobbies) {
+        if ($lobbies === []) {
             // An empty "or" condition is ignored by Yii and matches everything
             return ['and', '1 <> 1'];
         }

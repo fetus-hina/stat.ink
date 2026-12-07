@@ -115,7 +115,7 @@ trait AbstractTrait
                 ['not', ['{{%salmon3}}.[[clear_waves]]' => null]],
             ])
             ->andWhere(
-                $schedule
+                $schedule !== null
                     ? ['{{%salmon3}}.[[schedule_id]]' => $schedule->id]
                     : ['{{%salmon3}}.[[is_eggstra_work]]' => false],
             )

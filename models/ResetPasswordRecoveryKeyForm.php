@@ -96,7 +96,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
             return;
         }
 
-        if (!preg_match(self::RECOVERY_KEY_PATTERN, TypeHelper::stringOrEmpty($this->recovery_key), $m)) {
+        if (preg_match(self::RECOVERY_KEY_PATTERN, TypeHelper::stringOrEmpty($this->recovery_key), $m) !== 1) {
             $this->addInvalidError($attribute);
             return;
         }
@@ -114,7 +114,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
             ->one();
 
         $isValid = false;
-        if ($key && $key->user->screen_name === TypeHelper::stringOrEmpty($this->screen_name)) {
+        if ($key !== null && $key->user->screen_name === TypeHelper::stringOrEmpty($this->screen_name)) {
             $isValid = Password::verify($secret, $key->secret_hash);
         } else {
             // Mitigate timing attacks by always running the slow verify
@@ -174,7 +174,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
 
     public function updatePassword(): bool
     {
-        if ($this->hasErrors() || !$this->foundKey) {
+        if ($this->hasErrors() || $this->foundKey === null) {
             return false;
         }
 

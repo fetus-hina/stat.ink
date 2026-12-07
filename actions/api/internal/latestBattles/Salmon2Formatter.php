@@ -41,7 +41,7 @@ trait Salmon2Formatter
                 'key' => 'salmon',
                 'name' => Yii::t('app-salmon2', 'Salmon Run'),
             ],
-            'stage' => $battle->stage
+            'stage' => $battle->stage !== null
                 ? [
                     'name' => Yii::t('app-salmon-map2', $battle->stage->name),
                     'key' => $battle->stage->key,
@@ -62,13 +62,13 @@ trait Salmon2Formatter
                 ]
                 : null,
             'summary' => (static function () use ($battle): ?string {
-                if (!$battle->stage && $battle->clear_waves === null) {
+                if ($battle->stage === null && $battle->clear_waves === null) {
                     return null;
                 }
 
                 $map = '?';
                 $result = '?';
-                if ($battle->stage) {
+                if ($battle->stage !== null) {
                     $map = Yii::t('app-salmon-map2', $battle->stage->name);
                 }
 

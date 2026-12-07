@@ -54,7 +54,7 @@ $f = Yii::$app->formatter;
         ['show-user/profile', 'screen_name' => $user->screen_name],
       ) . "\n" ?>
     </h2>
-<?php if ($stat) : ?>
+<?php if ($stat !== null) : ?>
 <?php $boxEx = static fn (string $label, string $value): string => Html::tag('div', implode('', [
   Html::tag('div', $label, ['class' => 'user-label']),
   Html::tag('div', $value, ['class' => 'user-number']),
@@ -342,7 +342,7 @@ $f = Yii::$app->formatter;
 <?php endforeach ?>
     </p>
 <?php endif // have $stat ?>
-<?php if ($user->mainWeapon) : ?>
+<?php if ($user->mainWeapon !== null) : ?>
     <div class="miniinfo-databox">
       <?= Html::encode(Yii::t('app-user-mini-info', 'Favorite Weapon')) . ":\n" ?>
       <?= Html::encode(Yii::t('app-weapon', $user->mainWeapon->name)) ?><br>

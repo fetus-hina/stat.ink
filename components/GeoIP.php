@@ -34,7 +34,7 @@ final class GeoIP extends Component
     ): ?City {
         Yii::beginProfile(__METHOD__, __METHOD__);
         try {
-            if (!$reader = $this->getReader($this->dbCity, $locales)) {
+            if (($reader = $this->getReader($this->dbCity, $locales)) === null) {
                 return null;
             }
 

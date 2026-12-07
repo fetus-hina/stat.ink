@@ -27,7 +27,7 @@ final class UserAgentBehavior extends AttributeBehavior
     #[Override]
     protected function getValue($event): ?int
     {
-        if (!$model = HttpUserAgent::findOrCreate()) {
+        if (($model = HttpUserAgent::findOrCreate()) === null) {
             return null;
         }
 

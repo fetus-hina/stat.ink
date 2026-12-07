@@ -70,7 +70,7 @@ final class BattleItem1Widget extends BaseWidget
     #[Override]
     public function getMapName(): string
     {
-        if (!$map = $this->model->map) {
+        if (($map = $this->model->map) === null) {
             return Yii::t('app', 'Unknown');
         }
         return Yii::t('app-map', $map->name);
@@ -79,7 +79,7 @@ final class BattleItem1Widget extends BaseWidget
     #[Override]
     public function getRuleName(): string
     {
-        if (!$rule = $this->model->rule) {
+        if (($rule = $this->model->rule) === null) {
             return Yii::t('app', 'Unknown');
         }
         return Yii::t('app-rule', $rule->name);
@@ -88,7 +88,7 @@ final class BattleItem1Widget extends BaseWidget
     #[Override]
     public function getWeaponName(): string
     {
-        if (!$weapon = $this->model->weapon) {
+        if (($weapon = $this->model->weapon) === null) {
             return Yii::t('app', 'Unknown');
         }
         return Yii::t('app-weapon', $weapon->name);

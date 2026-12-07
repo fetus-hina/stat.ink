@@ -36,7 +36,7 @@ final class MapDetailAction extends BaseAction
         $req = Yii::$app->request;
         $map = Map::findOne(['key' => $req->get('map')]);
         $rule = Rule::findOne(['key' => $req->get('rule')]);
-        if (!$map || !$rule) {
+        if ($map === null || $rule === null) {
             self::http404();
         }
 

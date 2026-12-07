@@ -72,7 +72,7 @@ final class SalmonTitle2 extends ActiveRecord
     public function getTranslatedName(?Gender $gender = null): string
     {
         $text = $this->name;
-        if ($gender) {
+        if ($gender !== null) {
             if ($gender->id === 1) {
                 $text = "{boy}{$text}";
             } else {
@@ -92,7 +92,7 @@ final class SalmonTitle2 extends ActiveRecord
     public function toJsonArray(?Gender $gender = null): array
     {
         $text = $this->name;
-        if ($gender) {
+        if ($gender !== null) {
             if ($gender->id === 1) {
                 $text = "{boy}{$text}";
             } else {

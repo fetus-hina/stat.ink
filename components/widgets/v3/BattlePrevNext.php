@@ -32,8 +32,8 @@ final class BattlePrevNext extends Widget
     public function run(): string
     {
         if (
-            !$this->user ||
-            (!$this->prevBattle && !$this->nextBattle)
+            $this->user === null ||
+            ($this->prevBattle === null && $this->nextBattle === null)
         ) {
             return '';
         }
@@ -56,7 +56,7 @@ final class BattlePrevNext extends Widget
     private function renderPrev(): string
     {
         $user = $this->user;
-        if (!$this->prevBattle || !$user) {
+        if ($this->prevBattle === null || $user === null) {
             return '';
         }
 
@@ -77,7 +77,7 @@ final class BattlePrevNext extends Widget
     private function renderNext(): string
     {
         $user = $this->user;
-        if (!$this->nextBattle || !$user) {
+        if ($this->nextBattle === null || $user === null) {
             return '';
         }
 

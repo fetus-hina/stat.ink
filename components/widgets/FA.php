@@ -157,7 +157,7 @@ final class FA extends Widget implements Stringable
                         $this->isFW ? null : 'fa-width-auto',
                         $this->icon ? 'fa-' . $this->icon : null,
                         $this->size ? 'fa-' . $this->size : null,
-                        $this->rotate ? sprintf('fa-rotate-%d', $this->rotate) : null,
+                        $this->rotate !== 0 ? sprintf('fa-rotate-%d', $this->rotate) : null,
                     ]),
                 ],
                 $this->contentOptions,

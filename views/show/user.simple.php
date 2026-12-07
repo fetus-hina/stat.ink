@@ -89,8 +89,8 @@ $f = Yii::$app->formatter;
   
 <?php
 if (
-  $battle &&
-  $battle->agent &&
+  $battle !== null &&
+  $battle->agent !== null &&
   $battle->agent->isIkaLog &&
   $battle->agent->getIsOldIkalogAsAtTheTime($battle->at)
 ) {

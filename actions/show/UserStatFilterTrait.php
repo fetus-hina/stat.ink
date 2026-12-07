@@ -103,7 +103,7 @@ trait UserStatFilterTrait
                 break;
 
             case '~':
-                if (!$main = Weapon::findOne(['key' => substr($value, 1)])) {
+                if (($main = Weapon::findOne(['key' => substr($value, 1)])) === null) {
                     $query->andWhere('1 = 0');
                 } else {
                     $query->andWhere(['{{weapon}}.[[main_group_id]]' => $main->id]);
@@ -186,17 +186,17 @@ trait UserStatFilterTrait
                 break;
 
             default:
-                if (preg_match('/^last-(\d+)-battles$/', $value, $match)) {
+                if (preg_match('/^last-(\d+)-battles$/', $value, $match) === 1) {
                     $form = $options['form'] ?? throw new LogicException('The filter form is required');
                     $range = BattleHelper::getNBattlesRange($form, (int)$match[1]);
-                    if (!$range || $range['min_id'] < 1 || $range['max_id'] < 1) {
+                    if (($range ?? []) === [] || $range['min_id'] < 1 || $range['max_id'] < 1) {
                         $query->andWhere('0 = 1');
                         break;
                     }
                     $query->andWhere(['between', '{{battle}}.[[id]]', $range['min_id'], $range['max_id']]);
-                } elseif (preg_match('/^v\d+/', $value)) {
+                } elseif (preg_match('/^v\d+/', $value) === 1) {
                     $version = SplatoonVersion::findOne(['tag' => substr($value, 1)]);
-                    if (!$version) {
+                    if ($version === null) {
                         $query->andWhere('0 = 1');
                         break;
                     }

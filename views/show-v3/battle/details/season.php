@@ -32,7 +32,7 @@ return [
       ->andWhere(['@>', '{{%season3}}.[[term]]', $at])
       ->limit(1)
       ->one();
-    if (!$season) {
+    if ($season === null) {
         return null;
     }
 

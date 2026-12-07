@@ -27,7 +27,7 @@ return [
         'content' => Yii::t('app-salmon2', 'Cleared'),
       ]);
 
-      if (!$model->is_eggstra_work && $model->kingSalmonid) {
+      if (!$model->is_eggstra_work && $model->kingSalmonid !== null) {
         if (is_bool($model->clear_extra)) {
           $labels[] = Label::widget([
             'color' => $model->clear_extra ? 'success' : 'danger',
@@ -53,7 +53,7 @@ return [
         ]),
       ]);
 
-      if ($model->failReason) {
+      if ($model->failReason !== null) {
         $labels[] = Label::widget([
           'color' => 'warning',
           'content' => Yii::t('app-salmon2', $model->failReason->name),

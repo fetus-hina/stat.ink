@@ -40,7 +40,7 @@ final class SalmonBoss3Validator extends Validator
     public function validateAttribute($model, $attribute): void
     {
         $errors = $this->validateValueImpl($model->$attribute);
-        if (!$errors) {
+        if ($errors === []) {
             return;
         }
 
@@ -57,7 +57,7 @@ final class SalmonBoss3Validator extends Validator
     protected function validateValue($value): ?array
     {
         $errors = $this->validateValueImpl($value);
-        if (!$errors) {
+        if ($errors === []) {
             return null;
         }
 
@@ -71,7 +71,7 @@ final class SalmonBoss3Validator extends Validator
     {
         if (
             $value === null ||
-            (is_array($value) && !$value) // empty array
+            (is_array($value) && $value === []) // empty array
         ) {
             return [];
         }
@@ -93,7 +93,7 @@ final class SalmonBoss3Validator extends Validator
             }
 
             $boss = self::getBossByKey((string)$k);
-            if (!$boss) {
+            if ($boss === null) {
                 return ["{attribute} is invalid. unknown boss \"{$k}\""];
             }
 
@@ -130,7 +130,7 @@ final class SalmonBoss3Validator extends Validator
             ->andWhere(['key' => $key])
             ->limit(1)
             ->one();
-        if ($model) {
+        if ($model !== null) {
             return $model;
         }
 
@@ -138,7 +138,7 @@ final class SalmonBoss3Validator extends Validator
             ->andWhere(['key' => $key])
             ->limit(1)
             ->one();
-        if ($model) {
+        if ($model !== null) {
             return $model->salmonid;
         }
 

@@ -43,7 +43,7 @@ trait Updater
     {
         $updated = 0;
         while (true) {
-            if ($c = self::updateJsonImpl($user, $jsonPath)) {
+            if (($c = self::updateJsonImpl($user, $jsonPath)) !== 0) {
                 $updated += $c;
             } else {
                 break;
@@ -71,11 +71,11 @@ trait Updater
             $lastId = $battle->id;
         }
 
-        if ($updated) {
+        if ($updated !== 0) {
             FileHelper::createDirectory(dirname($jsonPath));
 
             // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
-            if (!$fh = @fopen($jsonPath, 'cb')) {
+            if (($fh = @fopen($jsonPath, 'cb')) === false) {
                 throw new RuntimeException('Failed to open json file');
             }
             try {

@@ -45,7 +45,7 @@ final class Youtube extends Widget
         if ($this->timeCode) {
             if (filter_var($this->timeCode, FILTER_VALIDATE_INT)) {
                 $params['start'] = (string)(int)$this->timeCode;
-            } elseif (preg_match('/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/', $this->timeCode, $match)) {
+            } elseif (preg_match('/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/', $this->timeCode, $match) === 1) {
                 $fConv = static function (int $index) use ($match): int {
                     if (!isset($match[$index])) {
                         return 0;

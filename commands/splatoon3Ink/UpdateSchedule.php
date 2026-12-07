@@ -58,7 +58,7 @@ trait UpdateSchedule
                         ->andWhere(['key' => $lobbyKey])
                         ->limit(1)
                         ->one();
-                    if ($lobby) {
+                    if ($lobby !== null) {
                         if (!$this->registerSchedules($lobby, $scheduleData)) {
                             ($db->transaction ?? throw new LogicException('No active transaction'))
                                 ->rollBack();
@@ -140,7 +140,7 @@ trait UpdateSchedule
             ])
             ->limit(1)
             ->one();
-        if (!$schedule) {
+        if ($schedule === null) {
             // 完全にデータなし
             return false;
         }
@@ -181,7 +181,7 @@ trait UpdateSchedule
             ])
             ->limit(1)
             ->one();
-        if (!$schedule) {
+        if ($schedule === null) {
             return true;
         }
 

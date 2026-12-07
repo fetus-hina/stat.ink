@@ -18,7 +18,7 @@ final class SalmonTideApiFormatter
      */
     public static function toJson(?SalmonWaterLevel2 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

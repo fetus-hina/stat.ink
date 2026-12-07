@@ -44,7 +44,7 @@ final class Ability2Info extends Model
 
     public function getIsPrimaryOnly(): bool
     {
-        return $this->ability && $this->ability->primary_only;
+        return $this->ability !== null && $this->ability->primary_only;
     }
 
     public function get57Format(): int
@@ -66,7 +66,7 @@ final class Ability2Info extends Model
     {
         switch ($this->ability->key ?? null) {
             case 'ink_resistance_up':
-                if (!$values = $this->getInkResistanceUpCoefficient()) {
+                if ((($values = $this->getInkResistanceUpCoefficient()) ?? []) === []) {
                     return null;
                 }
 
@@ -145,7 +145,7 @@ final class Ability2Info extends Model
                     ]);
 
             case 'main_power_up':
-                if (!$values = $this->getMainPowerUpCoefficient()) {
+                if ((($values = $this->getMainPowerUpCoefficient()) ?? []) === []) {
                     return null;
                 }
 
@@ -206,7 +206,7 @@ final class Ability2Info extends Model
                 return implode("\n", $rows);
 
             case 'run_speed_up':
-                if (!$values = $this->getRunSpeedUpCoefficient()) {
+                if ((($values = $this->getRunSpeedUpCoefficient()) ?? []) === []) {
                     return null;
                 }
 
@@ -243,7 +243,7 @@ final class Ability2Info extends Model
                     ]);
 
             case 'special_power_up':
-                if (!$values = $this->getSpecialPowerUpCoefficient()) {
+                if ((($values = $this->getSpecialPowerUpCoefficient()) ?? []) === []) {
                     return null;
                 }
 
@@ -315,7 +315,7 @@ final class Ability2Info extends Model
                 return implode("\n", $rows);
 
             case 'swim_speed_up':
-                if (!$values = $this->getSwimSpeedUpCoefficient()) {
+                if ((($values = $this->getSwimSpeedUpCoefficient()) ?? []) === []) {
                     return null;
                 }
 
@@ -357,7 +357,7 @@ final class Ability2Info extends Model
      */
     private function getInkResistanceUpCoefficient(): ?array
     {
-        if (!$gp = $this->get57Format()) {
+        if (($gp = $this->get57Format()) === 0) {
             return null;
         }
 
@@ -387,7 +387,7 @@ final class Ability2Info extends Model
             return self::calcCoefficient($gp, 0.42, 0.12, 0.7) / 0.12;
         })();
         $runSpeedCharge = (function () use ($gp): ?float {
-            if (!$this->weapon) {
+            if ($this->weapon === null) {
                 return null;
             }
 
@@ -412,11 +412,11 @@ final class Ability2Info extends Model
 
     private function getInkSaverMainCoefficient(): ?float
     {
-        if (!$this->weapon) {
+        if ($this->weapon === null) {
             return null;
         }
 
-        if (!$gp = $this->get57Format()) {
+        if (($gp = $this->get57Format()) === 0) {
             return null;
         }
 
@@ -429,7 +429,7 @@ final class Ability2Info extends Model
             case 'nova':
             case 'prime':
                 if (
-                    $this->version &&
+                    $this->version !== null &&
                     version_compare($this->version->tag, '1.4.0', '<')
                 ) {
                     return self::calcCoefficient($gp, 0.5, 1, 0.5);
@@ -444,7 +444,7 @@ final class Ability2Info extends Model
 
     private function getInkSaverSubCoefficient(): ?float
     {
-        if (!$this->weapon) {
+        if ($this->weapon === null) {
             return null;
         }
 
@@ -453,7 +453,7 @@ final class Ability2Info extends Model
             return null;
         }
 
-        if ($this->version) {
+        if ($this->version !== null) {
             $vTag = $this->version->tag;
             if (version_compare($vTag, '4.3.0', '<')) {
                 // よくわからない
@@ -474,7 +474,7 @@ final class Ability2Info extends Model
      */
     private function getMainPowerUpCoefficient(): ?array
     {
-        if (!$this->weapon || !$this->version) {
+        if ($this->weapon === null || $this->version === null) {
             return null;
         }
 
@@ -498,7 +498,7 @@ final class Ability2Info extends Model
         ?SplatoonVersion2 $version,
         ?int $gp,
     ): ?array {
-        if (!$weapon || !$attack || !$version || !$gp) {
+        if ($weapon === null || $attack === null || $version === null || !$gp) {
             return null;
         }
 
@@ -637,11 +637,11 @@ final class Ability2Info extends Model
      */
     private function getRunSpeedUpCoefficient(): ?array
     {
-        if (!$this->weapon) {
+        if ($this->weapon === null) {
             return null;
         }
 
-        if (!$gp = $this->get57Format()) {
+        if (($gp = $this->get57Format()) === 0) {
             return null;
         }
 
@@ -668,7 +668,7 @@ final class Ability2Info extends Model
 
     private function getSpecialChargeUpCoefficient(): ?float
     {
-        if (!$gp = $this->get57Format()) {
+        if (($gp = $this->get57Format()) === 0) {
             return null;
         }
 
@@ -680,11 +680,11 @@ final class Ability2Info extends Model
      */
     private function getSpecialPowerUpCoefficient(): ?array
     {
-        if (!$this->weapon) {
+        if ($this->weapon === null) {
             return null;
         }
 
-        if (!$gp = $this->get57Format()) {
+        if (($gp = $this->get57Format()) === 0) {
             return null;
         }
 
@@ -715,7 +715,7 @@ final class Ability2Info extends Model
                 return $duration(480, 120);
 
             case 'armor':
-                if ($this->version && version_compare($this->version->tag, '1.4.0', '<')) {
+                if ($this->version !== null && version_compare($this->version->tag, '1.4.0', '<')) {
                     return [
                         'armorDurationFrames1' => 120,
                         'armorDurationFrames2' => (int)ceil(self::calcCoefficient($gp, 540, 360) ?? 0.0),
@@ -812,11 +812,11 @@ final class Ability2Info extends Model
      */
     private function getSwimSpeedUpCoefficient(): ?array
     {
-        if (!$this->weapon) {
+        if ($this->weapon === null) {
             return null;
         }
 
-        if (!$gp = $this->get57Format()) {
+        if (($gp = $this->get57Format()) === 0) {
             return null;
         }
 
@@ -834,7 +834,7 @@ final class Ability2Info extends Model
         };
 
         $weight = self::weaponWeight($this->weapon->mainReference->key);
-        if ($this->version) {
+        if ($this->version !== null) {
             // イカニンジャをつけていれば 2.3.x までの計算式が特殊になる
             // そうでなければ以降の式と共通
             if ($this->haveNinja && version_compare($this->version->tag, '2.4.0', '<')) {

@@ -27,7 +27,7 @@ final class Download3Action extends Action
     public function run(): Response
     {
         $user = Yii::$app->user->getIdentity();
-        if (!$user) {
+        if ($user === null) {
             throw new UnauthorizedHttpException();
         }
 

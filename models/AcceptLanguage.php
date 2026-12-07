@@ -71,7 +71,7 @@ final class AcceptLanguage extends ActiveRecord
     {
         $test = strtolower($test);
 
-        if (preg_match('/^([a-z]+)\*$/', $this->rule, $match)) { // "ja*" form
+        if (preg_match('/^([a-z]+)\*$/', $this->rule, $match) === 1) { // "ja*" form
             // test it as "ja or ja-*"
             return ($test === $match[1]) || StringHelper::matchWildcard($match[1] . '-*', $test);
         }

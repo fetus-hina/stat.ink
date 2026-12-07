@@ -18,7 +18,7 @@ final class SubweaponApiFormatter
      */
     public static function toJson(?Subweapon3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

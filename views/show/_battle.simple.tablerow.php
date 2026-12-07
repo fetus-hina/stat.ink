@@ -59,13 +59,13 @@ $f = Yii::$app->formatter;
 <?php } ?>
         <div class="simple-battle-data">
           <div class="simple-battle-map omit"><?=
-            Html::encode($model->map ? Yii::t('app-map', $model->map->name) : '?')
+            Html::encode($model->map !== null ? Yii::t('app-map', $model->map->name) : '?')
           ?></div>
           <div class="simple-battle-rule omit"><?=
-            Html::encode($model->rule ? Yii::t('app-rule', $model->rule->name) : '?')
+            Html::encode($model->rule !== null ? Yii::t('app-rule', $model->rule->name) : '?')
           ?></div>
           <div class="simple-battle-weapon omit"><?=
-            Html::encode($model->weapon ? Yii::t('app-weapon', $model->weapon->name) : '?')
+            Html::encode($model->weapon !== null ? Yii::t('app-weapon', $model->weapon->name) : '?')
           ?></div>
           <div class="simple-battle-kill-death omit"><?=
             implode(' ', array_filter([

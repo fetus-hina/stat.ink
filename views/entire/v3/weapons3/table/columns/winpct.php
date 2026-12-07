@@ -35,12 +35,12 @@ return [
     return Progress::widget([
       'label' => implode(' ', [
         $fmt->asPercent($model->wins / $model->battles, 2),
-        $stderr ? $stderr['significant'] : '',
+        ($stderr ?? []) !== [] ? $stderr['significant'] : '',
       ]),
       'options' => [
         'class' => 'auto-tooltip',
         'style' => 'min-width:100px',
-        'title' => $stderr
+        'title' => ($stderr ?? []) !== []
           ? Yii::t('app', '{from} - {to}', [
             'from' => $fmt->asPercent($stderr['min99ci'], 2),
             'to' => $fmt->asPercent($stderr['max99ci'], 2),

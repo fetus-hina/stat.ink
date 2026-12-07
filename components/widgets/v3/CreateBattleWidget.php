@@ -305,7 +305,7 @@ final class CreateBattleWidget extends Dialog
     private function makeFavoriteWeapons(): array
     {
         $user = Yii::$app->user->identity;
-        if (!$user) {
+        if ($user === null) {
             return [];
         }
 

@@ -65,7 +65,7 @@ final class PostBattleAction extends Action
 
             $attrs = ['our_team_players', 'their_team_players', 'third_team_players'];
             foreach ($attrs as $attr) {
-                if (is_array($form->$attr) && $form->$attr) {
+                if (is_array($form->$attr) && $form->$attr !== []) {
                     foreach ($form->$attr as $player) {
                         $playerModel = Yii::createObject(PlayerForm::class);
                         if (is_array($player)) {
@@ -120,7 +120,7 @@ final class PostBattleAction extends Action
             ->andWhere(['uuid' => $uuid])
             ->limit(1)
             ->one();
-        if (!$battle) {
+        if ($battle === null) {
             throw new ServerErrorHttpException('Could not load the saved battle');
         }
 

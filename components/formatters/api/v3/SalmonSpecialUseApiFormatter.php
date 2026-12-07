@@ -32,7 +32,7 @@ final class SalmonSpecialUseApiFormatter
      */
     public static function toJson(?SalmonSpecialUse3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

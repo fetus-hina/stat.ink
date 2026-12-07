@@ -90,9 +90,7 @@ final class SpecialUse3PerSpecialAction extends Action
     private function getTargetSpecial(Connection $db, string $key): Special3
     {
         $model = Special3::find()->andWhere(['key' => $key])->limit(1)->one($db);
-        return $model
-            ? $model
-            : throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
+        return $model ?? throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
     }
 
     private function getTargetSeason(
@@ -100,12 +98,12 @@ final class SpecialUse3PerSpecialAction extends Action
         Controller $controller,
     ): Response|Season3 {
         $season = Season3Helper::getUrlTargetSeason(self::PARAM_SEASON_ID);
-        if ($season) {
+        if ($season !== null) {
             return $season;
         }
 
         $season = Season3Helper::getCurrentSeason();
-        return $season
+        return $season !== null
             ? $controller->redirect(['entire/special-use3-per-special',
                 'special' => $specialKey,
                 self::PARAM_SEASON_ID => $season->id,

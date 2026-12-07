@@ -91,7 +91,7 @@ final class AuditController extends Controller
         $ourPackages = $this->getInstalledPackages();
 
         $fh = fopen($path, 'r');
-        if (!$fh) {
+        if ($fh === false) {
             $this->stderr('Failed to open audit file: ' . basename($path) . "\n");
             return false;
         }

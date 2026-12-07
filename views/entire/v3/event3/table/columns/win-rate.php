@@ -30,13 +30,13 @@ return [
     $fmt = Yii::$app->formatter;
 
     $info = StandardError::winpct($wins, $battles);
-    $rate = $info ? $info['rate'] : $wins / $battles;
+    $rate = ($info ?? []) !== [] ? $info['rate'] : $wins / $battles;
     return Progress::widget([
       'percent' => min(1.0, $rate / $maxWinRate) * 100,
       'label' => trim(
         vsprintf('%s %s', [
           $fmt->asPercent($rate, 2),
-          $info ? $info['significant'] : '',
+          ($info ?? []) !== [] ? $info['significant'] : '',
         ]),
       ),
       'options' => [
@@ -44,7 +44,7 @@ return [
         'style' => [
           'min-width' => '100px',
         ],
-        'title' => $info
+        'title' => ($info ?? []) !== []
           ? Yii::t('app', '{from} - {to}', [
             'from' => $fmt->asPercent($info['min99ci'], 2),
             'to' => $fmt->asPercent($info['max99ci'], 2),

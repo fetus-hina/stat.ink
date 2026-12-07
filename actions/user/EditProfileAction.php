@@ -37,7 +37,7 @@ final class EditProfileAction extends BaseAction
     public function run(): ?string
     {
         $request = Yii::$app->request;
-        if (!$ident = Yii::$app->user->getIdentity()) {
+        if (($ident = Yii::$app->user->getIdentity()) === null) {
             throw new ServerErrorHttpException();
         }
         $form = new ProfileForm();
@@ -61,7 +61,7 @@ final class EditProfileAction extends BaseAction
             // which the form would show as its first option and save
             $form->blackout = $ident->blackoutMode->value;
             $form->blackout_list = $ident->blackoutListMode->value;
-            if ($ident->env) {
+            if ($ident->env !== null) {
                 $form->env = $ident->env->text;
             }
         }
@@ -93,7 +93,7 @@ final class EditProfileAction extends BaseAction
 
         $hash = rtrim(base64_encode(hash('sha256', $text, true)), '=');
         $model = Environment::findOne(['sha256sum' => $hash]);
-        if ($model) {
+        if ($model !== null) {
             return $model->id;
         }
 

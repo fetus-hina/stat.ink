@@ -276,13 +276,13 @@ final class Battle2Form extends Model
         $rule = $this->getRule();
         $mode = $this->getMode();
         $lobby = $this->getLobby();
-        if ($lobby && $lobby->key === 'private') {
+        if ($lobby !== null && $lobby->key === 'private') {
             return $rule === null
                 ? null
                 : sprintf('private-private-%s', $rule->key);
         }
 
-        if ($mode && $mode->key === 'fest') {
+        if ($mode !== null && $mode->key === 'fest') {
             return match ($lobby?->key) {
                 'squad_4' => 'squad_4-fest-nawabari',
                 'fest_normal' => 'fest_normal-fest-nawabari',
@@ -290,10 +290,10 @@ final class Battle2Form extends Model
             };
         }
 
-        if ($rule) {
+        if ($rule !== null) {
             return match ($rule->key) {
                 'nawabari' => 'standard-regular-nawabari',
-                'area', 'yagura', 'hoko', 'asari' => $lobby && ($lobby->key === 'squad_2' || $lobby->key === 'squad_4')
+                'area', 'yagura', 'hoko', 'asari' => $lobby !== null && ($lobby->key === 'squad_2' || $lobby->key === 'squad_4')
                     ? sprintf('%s-gachi-%s', $lobby->key, $rule->key)
                     : sprintf('standard-gachi-%s', $rule->key),
                 default => null,
@@ -325,16 +325,16 @@ final class Battle2Form extends Model
         $modes = '(regular|gachi|fest|private)';
         $rules = '(nawabari|area|yagura|hoko|asari)';
 
-        if (preg_match("/^{$lobbies}-{$modes}-{$rules}\$/", $str, $match)) {
-            if ($_ = Lobby2::findOne(['key' => $match[1]])) {
+        if (preg_match("/^{$lobbies}-{$modes}-{$rules}\$/", $str, $match) === 1) {
+            if (($_ = Lobby2::findOne(['key' => $match[1]])) !== null) {
                 $this->lobby_id = (int)$_->id;
             }
 
-            if ($_ = Mode2::findOne(['key' => $match[2]])) {
+            if (($_ = Mode2::findOne(['key' => $match[2]])) !== null) {
                 $this->mode_id = (int)$_->id;
             }
 
-            if ($_ = Rule2::findOne(['key' => $match[3]])) {
+            if (($_ = Rule2::findOne(['key' => $match[3]])) !== null) {
                 $this->rule_id = (int)$_->id;
             }
         } else {

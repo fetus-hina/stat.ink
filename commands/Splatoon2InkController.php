@@ -76,7 +76,7 @@ final class Splatoon2InkController extends Controller
         $transaction = Yii::$app->db->beginTransaction();
         try {
             foreach ((array)TypeHelper::instanceOf($json, stdClass::class) as $modeKey => $json_) {
-                if (!$mode = ScheduleMode2::findOne(['key' => $modeKey])) {
+                if (($mode = ScheduleMode2::findOne(['key' => $modeKey])) === null) {
                     $this->stderr("Unknown mode \"$modeKey\", skip...\n");
                     continue;
                 }
@@ -127,7 +127,7 @@ final class Splatoon2InkController extends Controller
         );
 
         $period = BattleHelper::calcPeriod2(TypeHelper::int($info->start_time));
-        if (!$schedule = Schedule2::findOne(['period' => $period, 'mode_id' => $mode->id])) {
+        if (($schedule = Schedule2::findOne(['period' => $period, 'mode_id' => $mode->id])) === null) {
             $schedule = Yii::createObject([
                 'class' => Schedule2::class,
                 'period' => $period,
@@ -262,7 +262,7 @@ final class Splatoon2InkController extends Controller
             }
         }
 
-        if (!$schedule) {
+        if ($schedule === null) {
             $schedule = Yii::createObject([
                 'class' => SalmonSchedule2::class,
                 'start_at' => $startTime->format(DateTime::ATOM),
@@ -273,7 +273,7 @@ final class Splatoon2InkController extends Controller
         $stage = $json->stage ?? null;
         $stageName = $stage instanceof stdClass ? TypeHelper::stringOrNull($stage->name ?? null) : null;
         $map = SalmonMap2::findOne(['name' => $stageName ?? '?']);
-        if (!$map) {
+        if ($map === null) {
             echo 'Unknown stage: ' . ($stageName ?? '??') . "\n";
             return false;
         }
@@ -293,7 +293,7 @@ final class Splatoon2InkController extends Controller
                     $id = $weapon instanceof stdClass
                         ? TypeHelper::stringOrNull($weapon->id ?? null)
                         : null;
-                    return $id !== null && preg_match('/^\d+$/', $id)
+                    return $id !== null && preg_match('/^\d+$/', $id) === 1
                         ? (int)$id
                         : null;
                 },
@@ -321,7 +321,7 @@ final class Splatoon2InkController extends Controller
 
         foreach ($jsonWeapons as $weaponId) {
             $weapon = Weapon2::findOne(['splatnet' => $weaponId]);
-            if (!$weapon) {
+            if ($weapon === null) {
                 echo "Weapon not found (splatnet id = {$weaponId})\n";
                 return false;
             }

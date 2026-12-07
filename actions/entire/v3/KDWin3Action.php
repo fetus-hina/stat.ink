@@ -88,7 +88,7 @@ final class KDWin3Action extends Action
             ->andWhere(['key' => $filter->season])
             ->limit(1)
             ->one($db);
-        if (!$season) {
+        if ($season === null) {
             return [];
         }
 
@@ -107,7 +107,7 @@ final class KDWin3Action extends Action
             ->from('{{%stat_kd_win_rate3}}')
             ->andWhere(['{{%stat_kd_win_rate3}}.[[season_id]]' => $season->id])
             ->andWhere(
-                $lobby
+                $lobby !== null
                     ? ['{{%stat_kd_win_rate3}}.[[lobby_id]]' => $lobby->id]
                     : '1 = 1',
             )

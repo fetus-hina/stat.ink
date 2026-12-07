@@ -47,7 +47,7 @@ trait Festivals
         // 他の地域を先に処理することで日本語が格納されるのを最小限にする
         foreach (['US', 'EU', 'AP', 'JP'] as $regionCode) {
             $festNodes = ArrayHelper::getValue($nodes, [$regionCode, 'data', 'festRecords', 'nodes']);
-            if (is_array($festNodes) && $festNodes) {
+            if (is_array($festNodes) && $festNodes !== []) {
                 foreach ($festNodes as $festNode) {
                     $id = is_array($festNode) ? ArrayHelper::getValue($festNode, '__splatoon3ink_id') : null;
                     if (!is_array($festNode) || !$id || !is_string($id)) {

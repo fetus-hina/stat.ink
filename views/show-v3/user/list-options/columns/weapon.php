@@ -15,7 +15,7 @@ return [
   'format' => 'raw',
   'headerOptions' => ['class' => 'cell-main-weapon'],
   'label' => Yii::t('app', 'Weapon'),
-  'value' => static fn (Battle3 $model): string => $model->weapon
+  'value' => static fn (Battle3 $model): string => $model->weapon !== null
     ? Html::tag(
       'span',
       Html::encode(Yii::t('app-weapon3', $model->weapon->name ?? '?')),
@@ -24,8 +24,8 @@ return [
         'title' => vsprintf('%1$s %3$s / %2$s %4$s', [
           Yii::t('app', 'Sub:'),
           Yii::t('app', 'Special:'),
-          $model->weapon->subweapon ? Yii::t('app-subweapon3', $model->weapon->subweapon->name) : '?',
-          $model->weapon->special ? Yii::t('app-special3', $model->weapon->special->name) : '?',
+          $model->weapon->subweapon !== null ? Yii::t('app-subweapon3', $model->weapon->subweapon->name) : '?',
+          $model->weapon->special !== null ? Yii::t('app-special3', $model->weapon->special->name) : '?',
         ]),
       ],
     )

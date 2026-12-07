@@ -160,7 +160,7 @@ final class User extends \yii\web\User
         }
 
         $data = $this->decodeIdentityCookieValue($value);
-        if ($data) {
+        if (($data ?? []) !== []) {
             $class = $this->identityClass;
             $identity = $class::findIdentity($data['id']);
             if ($identity !== null) {

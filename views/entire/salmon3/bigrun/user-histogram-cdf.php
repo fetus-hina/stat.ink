@@ -27,7 +27,7 @@ use yii\web\View;
  * @var int|null $chartMax
  */
 
-if (!$histogram || !$abstract) {
+if (!$histogram || $abstract === null) {
   return;
 }
 
@@ -82,7 +82,7 @@ $makeDistributionData = static function (NormalDistribution $nd) use ($chartMax)
 };
 
 $datasetNormalDistrib = null;
-if ($normalDistrib && $chartMax > 0) {
+if ($normalDistrib !== null && $chartMax > 0) {
   $datasetNormalDistrib = [
     'backgroundColor' => [ new JsExpression('window.colorScheme.graph1') ],
     'borderColor' => [ new JsExpression('window.colorScheme.graph1') ],
@@ -95,7 +95,7 @@ if ($normalDistrib && $chartMax > 0) {
 }
 
 $datasetEstimatedDistrib = null;
-if ($estimatedDistrib && $chartMax > 0) {
+if ($estimatedDistrib !== null && $chartMax > 0) {
   $datasetEstimatedDistrib = [
     'backgroundColor' => [ new JsExpression('window.colorScheme.moving1') ],
     'borderColor' => [ new JsExpression('window.colorScheme.moving1') ],
@@ -108,7 +108,7 @@ if ($estimatedDistrib && $chartMax > 0) {
 }
 
 $datasetRuleOfThumbDistrib = null;
-if (!$datasetEstimatedDistrib && $ruleOfThumbDistrib && $chartMax > 0) {
+if (($datasetEstimatedDistrib ?? []) === [] && $ruleOfThumbDistrib !== null && $chartMax > 0) {
   $datasetRuleOfThumbDistrib = [
     'backgroundColor' => [ new JsExpression('window.colorScheme.moving1') ],
     'borderColor' => [ new JsExpression('window.colorScheme.moving1') ],

@@ -48,7 +48,7 @@ final class Splapi2Controller extends Controller
         $json = $this->queryJson('https://splapi2.stat.ink/schedule');
         Yii::$app->db->transaction(function () use ($json): void {
             foreach ((array)TypeHelper::instanceOf($json, stdClass::class) as $modeKey => $json_) {
-                if (!$mode = ScheduleMode2::findOne(['key' => $modeKey])) {
+                if (($mode = ScheduleMode2::findOne(['key' => $modeKey])) === null) {
                     $this->stderr("Unknown mode \"$modeKey\", skip...\n");
                     continue;
                 }
@@ -75,7 +75,7 @@ final class Splapi2Controller extends Controller
         $rules = $this->ruleIds ??= ArrayHelper::map(Rule2::find()->all(), 'key', 'id');
         $maps = $this->mapIds ??= ArrayHelper::map(Map2::find()->all(), 'key', 'id');
         $period = BattleHelper::calcPeriod2(self::startTime($info));
-        if (!$schedule = Schedule2::findOne(['period' => $period, 'mode_id' => $mode->id])) {
+        if (($schedule = Schedule2::findOne(['period' => $period, 'mode_id' => $mode->id])) === null) {
             $schedule = Yii::createObject([
                 'class' => Schedule2::class,
                 'period' => $period,

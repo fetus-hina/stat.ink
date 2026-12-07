@@ -21,7 +21,7 @@ final class GuessTimezoneAction extends Action
         $resp = Yii::$app->response;
         $resp->format = Response::FORMAT_JSON;
         $resp->charset = 'UTF-8';
-        if ($data = $this->makeData()) {
+        if ((($data = $this->makeData()) ?? []) !== []) {
             $resp->data = $data;
         } else {
             $resp->statusCode = 500;
@@ -36,7 +36,7 @@ final class GuessTimezoneAction extends Action
      */
     public function makeData(): ?array
     {
-        if (!$geoip = UserTimeZone::guessByGeoIPEx()) {
+        if ((($geoip = UserTimeZone::guessByGeoIPEx()) ?? []) === []) {
             return null;
         }
 

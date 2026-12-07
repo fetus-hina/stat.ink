@@ -51,7 +51,7 @@ trait Battle3Formatter
 
     private static function image3(Battle3 $model): ?string
     {
-        if ($model->battleImageResult3) {
+        if ($model->battleImageResult3 !== null) {
             return Url::to(
                 Yii::getAlias('@imageurl') . '/' . $model->battleImageResult3->filename,
                 true,
@@ -66,7 +66,7 @@ trait Battle3Formatter
         }
 
         $lobby = $model->lobby;
-        if ($lobby) {
+        if ($lobby !== null) {
             $am = TypeHelper::instanceOf(Yii::$app->assetManager, AssetManager::class);
             return $am->getAssetUrl(
                 $am->getBundle(ModeBackgroundAsset::class),
@@ -79,7 +79,7 @@ trait Battle3Formatter
 
     private static function thumb3(Battle3 $model): ?string
     {
-        if ($model->battleImageResult3) {
+        if ($model->battleImageResult3 !== null) {
             return null;
         }
 
@@ -95,7 +95,7 @@ trait Battle3Formatter
 
     private static function isWin3(Battle3 $model): ?bool
     {
-        return ($r = $model->result)
+        return (($r = $model->result) !== null)
             ? $r->is_win
             : null;
     }
@@ -105,7 +105,7 @@ trait Battle3Formatter
      */
     private static function mode3(Battle3 $model): ?array
     {
-        if (!$lobby = $model->lobby) {
+        if (($lobby = $model->lobby) === null) {
             return null;
         }
 
@@ -129,12 +129,12 @@ trait Battle3Formatter
     {
         $map = $model->map;
         $result = $model->result;
-        if (!$map && !$result) {
+        if ($map === null && $result === null) {
             return null;
         }
 
-        $mapText = $map ? Yii::t('app-map3', $map->name) : '?';
-        $resultText = $result ? Yii::t('app-results', $result->name) : '?';
+        $mapText = $map !== null ? Yii::t('app-map3', $map->name) : '?';
+        $resultText = $result !== null ? Yii::t('app-results', $result->name) : '?';
         return vsprintf('%s @%s', [
             $resultText,
             $mapText,
@@ -145,7 +145,7 @@ trait Battle3Formatter
     {
         $lobby = $model->lobby;
         $rule = $model->rule;
-        if (!$lobby || !$rule) {
+        if ($lobby === null || $rule === null) {
             return null;
         }
 
@@ -161,7 +161,7 @@ trait Battle3Formatter
      */
     private static function rule3(Battle3 $model): ?array
     {
-        if (!$rule = $model->rule) {
+        if (($rule = $model->rule) === null) {
             return null;
         }
 

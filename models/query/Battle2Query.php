@@ -177,14 +177,14 @@ final class Battle2Query extends ActiveQuery
         if ($form->getFilterTeam()) {
             $and[] = ['battle2.my_team_id' => $form->getFilterTeam()];
         }
-        if ($form->getFilterIdRange()) {
+        if (($form->getFilterIdRange() ?? []) !== []) {
             $and[] = ['between',
                 'battle2.id',
                 (int)$form->getFilterIdRange()[0],
                 (int)$form->getFilterIdRange()[1],
             ];
         }
-        if ($form->getFilterPeriod()) {
+        if (($form->getFilterPeriod() ?? []) !== []) {
             $and[] = ['between',
                 'battle2.period',
                 (int)$form->getFilterPeriod()[0],
@@ -223,7 +223,7 @@ final class Battle2Query extends ActiveQuery
     {
         // DateTimeZone
         $tz = (static function (?string $tzIdent): DateTimeZone {
-            if ($tzIdent && ($model = Timezone::findOne(['identifier' => $tzIdent]))) {
+            if ($tzIdent && (($model = Timezone::findOne(['identifier' => $tzIdent])) !== null)) {
                 return new DateTimeZone($model->identifier);
             }
             return new DateTimeZone(Yii::$app->timeZone);
@@ -320,15 +320,15 @@ final class Battle2Query extends ActiveQuery
 
             case 'this-fest':
                 try {
-                    if (!$form = $options['filter'] ?? null) {
+                    if (($form = $options['filter'] ?? null) === null) {
                         throw new Exception();
                     }
 
-                    if (!$user = User::findOne(['screen_name' => $form->screen_name])) {
+                    if (($user = User::findOne(['screen_name' => $form->screen_name])) === null) {
                         throw new Exception();
                     }
 
-                    if (!$range = BattleHelper::getLastPlayedSplatfestPeriodRange2($user)) {
+                    if ((($range = BattleHelper::getLastPlayedSplatfestPeriodRange2($user)) ?? []) === []) {
                         throw new Exception();
                     }
 
@@ -348,12 +348,12 @@ final class Battle2Query extends ActiveQuery
                     $to = $toStr !== ''
                         ? new DateTimeImmutable($toStr)->setTimezone($tz)
                         : null;
-                    if ($from) {
+                    if ($from !== null) {
                         $this->andWhere(
                             ['>=', $date, $from->format(DateTime::ATOM)],
                         );
                     }
-                    if ($to) {
+                    if ($to !== null) {
                         $this->andWhere(
                             ['<', $date, $to->format(DateTime::ATOM)],
                         );
@@ -365,13 +365,13 @@ final class Battle2Query extends ActiveQuery
             default:
                 if (
                     isset($options['filter']) &&
-                    preg_match('/^last-(\d+)-battles$/', $term, $match)
+                    preg_match('/^last-(\d+)-battles$/', $term, $match) === 1
                 ) {
                     $range = BattleHelper::getNBattlesRange2(
                         $options['filter'],
                         (int)$match[1],
                     );
-                    if ($range && $range['min_id'] && $range['max_id']) {
+                    if (($range ?? []) !== [] && $range['min_id'] && $range['max_id']) {
                         $this->andWhere([
                             'between',
                             'battle2.id',
@@ -379,7 +379,7 @@ final class Battle2Query extends ActiveQuery
                             $range['max_id'],
                         ]);
                     }
-                } elseif (preg_match('/^last-(\d+)-periods$/', $term, $match)) {
+                } elseif (preg_match('/^last-(\d+)-periods$/', $term, $match) === 1) {
                     $currentPeriod = BattleHelper::calcPeriod2($now->getTimestamp());
                     $this->andWhere([
                         'between',
@@ -387,7 +387,7 @@ final class Battle2Query extends ActiveQuery
                         $currentPeriod - $match[1] + 1,
                         $currentPeriod,
                     ]);
-                } elseif (preg_match('/^~?v\d+/', $term)) {
+                } elseif (preg_match('/^~?v\d+/', $term) === 1) {
                     $versions = (static function () use ($term): array {
                         $query = SplatoonVersion2::find();
                         if (substr($term, 0, 1) === '~') {
@@ -403,7 +403,7 @@ final class Battle2Query extends ActiveQuery
                             $query->all(),
                         );
                     })();
-                    if (!$versions) {
+                    if ($versions === []) {
                         $this->andWhere('1 <> 1'); // Always false
                     } else {
                         $this->andWhere(['battle2.version_id' => $versions]);

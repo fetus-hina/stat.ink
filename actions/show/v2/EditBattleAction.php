@@ -42,7 +42,7 @@ final class EditBattleAction extends Action
     {
         parent::init();
         $this->battle = null;
-        if ($user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) !== null) {
             $this->battle = Battle2::findOne([
                 'id' => Yii::$app->request->get('battle'),
                 'user_id' => $user->id,
@@ -52,12 +52,12 @@ final class EditBattleAction extends Action
 
     public function getIsEditable(): bool
     {
-        return !!$this->battle;
+        return $this->battle !== null;
     }
 
     public function run(): string|Response|null
     {
-        if (!$battle = $this->battle) {
+        if (($battle = $this->battle) === null) {
             throw new ServerErrorHttpException();
         }
 

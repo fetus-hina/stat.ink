@@ -33,7 +33,7 @@ final class EditEmailAction extends ViewAction
             $params = $request->bodyParams;
             $form->load(is_array($params) ? $params : []);
             if ($form->validate()) {
-                if (!$user = Yii::$app->user->identity) {
+                if (($user = Yii::$app->user->identity) === null) {
                     throw new ServerErrorHttpException();
                 }
                 if (!$form->email) {

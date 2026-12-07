@@ -64,7 +64,7 @@ if ($s3ImgGenUrl !== null) {
   $this->registerMetaTag(['name' => 'twitter:card', 'content' => 'summary']);
 }
 
-if ($prevBattle) {
+if ($prevBattle !== null) {
   $this->registerLinkTag([
     'rel' => 'prev',
     'href' => Url::to(
@@ -74,7 +74,7 @@ if ($prevBattle) {
   ]);
 }
 
-if ($nextBattle) {
+if ($nextBattle !== null) {
   $this->registerLinkTag([
     'rel' => 'next',
     'href' => Url::to(

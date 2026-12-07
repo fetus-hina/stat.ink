@@ -165,9 +165,9 @@ final class Salmon2FilterForm extends Model
                 }
 
                 $v = substr($v, $pos + 1);
-                if (preg_match('/^\d+$/', $v)) {
+                if (preg_match('/^\d+$/', $v) === 1) {
                     $this->filterRotation = [(int)$v, (int)$v];
-                } elseif (preg_match('/^(\d+)-(\d+)$/', $v, $match)) {
+                } elseif (preg_match('/^(\d+)-(\d+)$/', $v, $match) === 1) {
                     $this->filterRotation = [
                         (int)$match[1],
                         (int)$match[2],
@@ -241,7 +241,7 @@ final class Salmon2FilterForm extends Model
 
         if ($this->term) {
             if ($this->term === 'this-rotation' || $this->term === 'prev-rotation') {
-                if ($schedule = $this->getSchedule()) {
+                if (($schedule = $this->getSchedule()) !== null) {
                     $query->andWhere(['{{salmon2}}.[[shift_period]]' => $schedule->period]);
                 } else {
                     $query->andWhere('0 = 1');
@@ -257,7 +257,7 @@ final class Salmon2FilterForm extends Model
                         BattleHelper::calcPeriod2($date1->getTimestamp()),
                     ]);
 
-                    if ($date2) {
+                    if ($date2 !== null) {
                         $query->andWhere([
                             '<',
                             '{{salmon2}}.[[shift_period]]',
@@ -267,7 +267,7 @@ final class Salmon2FilterForm extends Model
                 } else {
                     $query->andWhere('0 = 1');
                 }
-            } elseif (preg_match('/^(\d{4})-(\d{2})$/', $this->term, $match)) {
+            } elseif (preg_match('/^(\d{4})-(\d{2})$/', $this->term, $match) === 1) {
                 $now = new DateTimeImmutable()
                     ->setTimezone(new DateTimeZone('Etc/UTC'))
                     ->setTimestamp(DateTimeHelper::requestTime());
@@ -302,7 +302,7 @@ final class Salmon2FilterForm extends Model
             }
         }
 
-        if ($this->filterRotation) {
+        if (($this->filterRotation ?? []) !== []) {
             $query->andWhere(['BETWEEN', '{{salmon2}}.[[shift_period]]',
                 $this->filterRotation[0],
                 $this->filterRotation[1],
@@ -340,7 +340,7 @@ final class Salmon2FilterForm extends Model
 
         if ($this->term) {
             if ($this->term === 'this-rotation' || $this->term === 'prev-rotation') {
-                if ($schedule = $this->getSchedule()) {
+                if (($schedule = $this->getSchedule()) !== null) {
                     $results['filter'] = sprintf('rotation:%d', $schedule->period);
                 }
             }

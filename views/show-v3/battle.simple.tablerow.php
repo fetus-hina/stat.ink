@@ -30,7 +30,7 @@ use yii\web\View;
             // 勝敗表示
             (static function () use ($model): string {
               $result = $model->result;
-              if (!$result) {
+              if ($result === null) {
                 return Html::tag(
                   'div',
                   Html::encode(Yii::t('app-results', '?')),
@@ -77,7 +77,7 @@ use yii\web\View;
                 ),
                 Html::tag(
                   'div',
-                  $model->weapon
+                  $model->weapon !== null
                     ? implode(' ', [
                       Icon::s3Weapon($model->weapon),
                       Html::encode(Yii::t('app-weapon3', $model->weapon->name)),

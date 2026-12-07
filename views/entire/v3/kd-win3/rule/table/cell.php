@@ -38,7 +38,7 @@ echo Html::tag(
       'title' => $battles > 0
         ? vsprintf('%s (%s): %s / %s', [
           $fmt->asPercent((int)$wins / (int)$battles, 2),
-          $stderr
+          ($stderr ?? []) !== []
             ? Yii::t('app', '{from} - {to}', [
               'from' => $fmt->asPercent($stderr['min99ci'], 2),
               'to' => $fmt->asPercent($stderr['max99ci'], 2),

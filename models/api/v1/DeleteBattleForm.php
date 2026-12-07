@@ -102,7 +102,7 @@ final class DeleteBattleForm extends Model
             }
         }
 
-        if ($valueErrors) {
+        if ($valueErrors !== []) {
             $this->addError($attribute, vsprintf('%s has non-integer value(s): %s', [
                 $attribute,
                 implode(', ', $valueErrors),
@@ -120,14 +120,14 @@ final class DeleteBattleForm extends Model
             return false;
         }
 
-        if (!$user = User::findOne(['api_key' => $this->apikey])) {
+        if (($user = User::findOne(['api_key' => $this->apikey])) === null) {
             $this->addError('apikey', 'User does not exist.');
             return false;
         }
 
         foreach (is_array($this->id) ? $this->id : [] as $id) {
             $battle = Battle::findOne(['id' => (int)TypeHelper::stringOrEmpty($id)]);
-            if (!$battle) {
+            if ($battle === null) {
                 $this->errorIdList[] = [
                     'id' => $id,
                     'error' => 'not found',

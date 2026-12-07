@@ -41,7 +41,7 @@ $canonicalUrl = Url::to(
 );
 
 $isS3ImgGenAvailable = ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') &&
-  $model->rule;
+  $model->rule !== null;
 $s3ImgGenUrl = $isS3ImgGenAvailable
   ? vsprintf('https://s3-img-gen.stats.ink/results/%s/%s.jpg', [
     rawurlencode(Yii::$app->language),
@@ -70,7 +70,7 @@ $twitterCardImageCandidates = [
 ]
   |> array_filter(...)
   |> array_values(...);
-if ($twitterCardImageCandidates) {
+if ($twitterCardImageCandidates !== []) {
   $twitterCardImage = array_shift($twitterCardImageCandidates);
   $this->registerMetaTag(['name' => 'twitter:card', 'content' => 'summary_large_image']);
   $this->registerMetaTag([
@@ -97,7 +97,7 @@ $this->registerMetaTag([
   'content' => BattleSummaryFormatter::format($model),
 ]);
 
-if ($prevBattle) {
+if ($prevBattle !== null) {
   $this->registerLinkTag([
     'rel' => 'prev',
     'href' => Url::to(
@@ -107,7 +107,7 @@ if ($prevBattle) {
   ]);
 }
 
-if ($nextBattle) {
+if ($nextBattle !== null) {
   $this->registerLinkTag([
     'rel' => 'next',
     'href' => Url::to(

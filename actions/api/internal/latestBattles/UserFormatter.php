@@ -24,7 +24,7 @@ trait UserFormatter
     {
         return [
             'icon' => [
-                $model->userIcon
+                $model->userIcon !== null
                     ? Url::to($model->userIcon->url, true)
                     : null,
                 Url::to($model->jdenticonUrl, true),

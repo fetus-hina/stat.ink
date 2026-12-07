@@ -72,7 +72,7 @@ if ($model->clear_waves < $expectWaves) {
 }
 
 // Cleared, King Salmonid appearances
-if (!$model->is_eggstra_work && $model->kingSalmonid) {
+if (!$model->is_eggstra_work && $model->kingSalmonid !== null) {
   echo Html::tag(
     'div',
     implode('<br>', [

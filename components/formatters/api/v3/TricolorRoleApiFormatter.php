@@ -18,7 +18,7 @@ final class TricolorRoleApiFormatter
      */
     public static function toJson(?TricolorRole3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

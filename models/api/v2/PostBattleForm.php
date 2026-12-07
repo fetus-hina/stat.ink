@@ -313,7 +313,7 @@ final class PostBattleForm extends Model
                     if (!$model->rule) {
                         return null;
                     }
-                    if (!$rule = Rule2::findOne(['key' => $model->rule])) {
+                    if (($rule = Rule2::findOne(['key' => $model->rule])) === null) {
                         return null;
                     }
                     if (count($rule->modes) !== 1) {
@@ -479,7 +479,7 @@ final class PostBattleForm extends Model
         if (trim(TypeHelper::stringOrEmpty($this->uuid)) === '') {
             return null;
         }
-        if (!$user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) === null) {
             return null;
         }
         $t = DateTimeHelper::requestTime();
@@ -518,7 +518,7 @@ final class PostBattleForm extends Model
             return null;
         }
 
-        if (!$map = Map2::findOne(['key' => TypeHelper::stringOrEmpty($this->stage)])) {
+        if (($map = Map2::findOne(['key' => TypeHelper::stringOrEmpty($this->stage)])) === null) {
             return null;
         }
 
@@ -540,7 +540,7 @@ final class PostBattleForm extends Model
             ]))
             ->limit(1)
             ->one();
-        if ($mapping) {
+        if ($mapping !== null) {
             return $mapping->map;
         }
 
@@ -577,7 +577,7 @@ final class PostBattleForm extends Model
                 return null;
             }
             $theme = Splatfest2Theme::findOrCreate($name);
-            return $theme ? $theme->id : null;
+            return $theme !== null ? $theme->id : null;
         };
         $nickname = static function (mixed $name): ?int {
             $name = trim(TypeHelper::stringOrEmpty($name));
@@ -585,10 +585,10 @@ final class PostBattleForm extends Model
                 return null;
             }
             $model = TeamNickname2::findOrCreate($name);
-            return $model ? $model->id : null;
+            return $model !== null ? $model->id : null;
         };
         $map = $this->resolveStage();
-        if (!$user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) === null) {
             throw new RuntimeException('The user is not logged in');
         }
 
@@ -600,7 +600,7 @@ final class PostBattleForm extends Model
         $battle->lobby_id = $key2id($this->lobby, Lobby2::class);
         $battle->mode_id = $key2id($this->mode, Mode2::class);
         $battle->rule_id = $key2id($this->rule, Rule2::class);
-        $battle->map_id = $map ? $map->id : null;
+        $battle->map_id = $map !== null ? $map->id : null;
         $battle->weapon_id = $key2id($this->weapon, Weapon2::class);
         $battle->is_win = match (TypeHelper::stringOrEmpty($this->result)) {
             'win' => true,
@@ -722,7 +722,7 @@ final class PostBattleForm extends Model
             foreach ((array)$this->death_reasons as $key => $count) {
                 $reason = DeathReason2::findOne(['key' => $key]);
                 // The counts are read as validateDeathReasons() checked them (true is 1)
-                if ($key === 'unknown' || !$reason) {
+                if ($key === 'unknown' || $reason === null) {
                     $unknownCount += (int)filter_var($count, FILTER_VALIDATE_INT);
                 } else {
                     yield Yii::createObject([
@@ -735,7 +735,7 @@ final class PostBattleForm extends Model
             }
             if ($unknownCount > 0) {
                 $reason = DeathReason2::findOne(['key' => 'unknown']);
-                if ($reason) {
+                if ($reason !== null) {
                     yield Yii::createObject([
                         'class' => BattleDeathReason2::class,
                         'battle_id' => $battle->id,
@@ -764,7 +764,7 @@ final class PostBattleForm extends Model
      */
     public function toPlayers(Battle2 $battle): Generator
     {
-        if (is_array($this->players) && $this->players) {
+        if (is_array($this->players) && $this->players !== []) {
             foreach ($this->players as $form) {
                 if (!$form instanceof PostBattlePlayerForm) {
                     throw new Exception('Logic error: assert: instanceof PostBattlePlayerForm');
@@ -872,7 +872,7 @@ final class PostBattleForm extends Model
         $this->automated = 'no';
         if (!TypeHelper::isBlank($this->agent)) {
             $attr = AgentAttribute::findOne(['name' => TypeHelper::stringOrEmpty($this->agent)]);
-            if ($attr && $attr->is_automated) {
+            if ($attr !== null && $attr->is_automated) {
                 $this->automated = 'yes';
             }
         }
@@ -899,27 +899,27 @@ final class PostBattleForm extends Model
                 if (TypeHelper::isBlank($aKey)) {
                     $secondaryAbilityIdList[] = null;
                 } else {
-                    if ($a = Ability2::findOne(['key' => $aKey])) {
+                    if (($a = Ability2::findOne(['key' => $aKey])) !== null) {
                         $secondaryAbilityIdList[] = (int)$a->id;
                     }
                 }
             }
         }
         $fingerPrint = GearConfiguration2::generateFingerPrint(
-            $gearModel ? $gearModel->id : null,
-            $primaryAbility ? $primaryAbility->id : null,
+            $gearModel !== null ? $gearModel->id : null,
+            $primaryAbility !== null ? $primaryAbility->id : null,
             $secondaryAbilityIdList,
         );
 
         $lock = CriticalSection::lock(__METHOD__, 60);
         try {
             $config = GearConfiguration2::findOne(['finger_print' => $fingerPrint]);
-            if (!$config) {
+            if ($config === null) {
                 $config = Yii::createObject([
                     'class' => GearConfiguration2::class,
                     'finger_print' => $fingerPrint,
-                    'gear_id' => $gearModel ? $gearModel->id : null,
-                    'primary_ability_id' => $primaryAbility ? $primaryAbility->id : null,
+                    'gear_id' => $gearModel !== null ? $gearModel->id : null,
+                    'primary_ability_id' => $primaryAbility !== null ? $primaryAbility->id : null,
                 ]);
                 if (!$config->save()) {
                     throw new Exception('Could not save gear_counfiguration2');
@@ -958,7 +958,7 @@ final class PostBattleForm extends Model
 
     public function getCriticalSectionName(): string
     {
-        if (!$user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) === null) {
             throw new RuntimeException('The user is not logged in');
         }
 
@@ -1193,7 +1193,7 @@ final class PostBattleForm extends Model
             return;
         }
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
-        if ($binary === false || !@imagecreatefromstring($binary)) {
+        if ($binary === false || @imagecreatefromstring($binary) === false) {
             $this->addError($attribute, 'Could not decode binary that contained an image data.');
             return;
         }
@@ -1226,7 +1226,7 @@ final class PostBattleForm extends Model
             'name' => $name,
             'version' => $version,
         ]);
-        if ($model) {
+        if ($model !== null) {
             return (int)$model->id;
         }
         $model = Yii::createObject([
@@ -1242,7 +1242,7 @@ final class PostBattleForm extends Model
 
     private function getHasDisconnect(): bool
     {
-        if (is_array($this->players) && $this->players) {
+        if (is_array($this->players) && $this->players !== []) {
             foreach ($this->players as $form) {
                 if (
                     $form instanceof PostBattlePlayerForm &&

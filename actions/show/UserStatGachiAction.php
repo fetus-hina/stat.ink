@@ -50,7 +50,7 @@ final class UserStatGachiAction extends BaseAction
         $user = User::findOne([
             'screen_name' => $request->get('screen_name'),
         ]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
         }
         $this->user = $user;
@@ -177,7 +177,7 @@ final class UserStatGachiAction extends BaseAction
                 'movingWP50' => null,
             ];
         }
-        if (!$battles) {
+        if ($battles === []) {
             return [];
         }
 
@@ -217,7 +217,7 @@ final class UserStatGachiAction extends BaseAction
                 ['{{battle}}.[[user_id]]' => $this->user->id],
             ]);
 
-        if (!$battle = Battle::findOne(['id' => $subQuery])) {
+        if (($battle = Battle::findOne(['id' => $subQuery])) === null) {
             return null;
         }
 

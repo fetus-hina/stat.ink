@@ -18,7 +18,7 @@ final class SpecialApiFormatter
      */
     public static function toJson(?Special3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

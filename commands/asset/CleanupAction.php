@@ -53,7 +53,7 @@ final class CleanupAction extends Action
         $directories = $this->getCleanupTargets(
             $this->findDirectories($baseDir),
         );
-        if (!$directories) {
+        if ($directories === []) {
             fwrite(STDERR, "No cleanup targets.\n");
             return ExitCode::OK;
         }

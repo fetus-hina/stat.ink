@@ -137,7 +137,7 @@ final class MarkdownRendererWidget extends Widget
 
             $match = null;
             $langs = [];
-            if (preg_match('/^([a-z]+)-([a-z]+)\b/i', Yii::$app->language, $match)) {
+            if (preg_match('/^([a-z]+)-([a-z]+)\b/i', Yii::$app->language, $match) === 1) {
                 $langs[] = sprintf('%s-%s', strtolower($match[1]), strtolower($match[2])); // ja-jp
                 $langs[] = strtolower($match[1]); // ja
             }
@@ -155,7 +155,7 @@ final class MarkdownRendererWidget extends Widget
                     is_readable($path)
                 ) {
                     if (
-                        $match &&
+                        $match !== [] &&
                         strtolower($match[1]) === substr($lang, 0, strlen($match[1]))
                     ) {
                         $this->translated = true;

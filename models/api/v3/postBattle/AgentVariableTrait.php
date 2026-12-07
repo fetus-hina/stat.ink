@@ -25,7 +25,7 @@ trait AgentVariableTrait
             'key' => $key,
             'value' => $value,
         ]);
-        if (!$model) {
+        if ($model === null) {
             // 2. lock if not found
             $lock = CriticalSection::lock(AgentVariable3::class, 60);
             try {
@@ -34,7 +34,7 @@ trait AgentVariableTrait
                     'key' => $key,
                     'value' => $value,
                 ]);
-                if (!$model) {
+                if ($model === null) {
                     // 4. create new data with lock (it's new!)
                     $model = Yii::createObject([
                         'class' => AgentVariable3::class,

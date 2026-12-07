@@ -20,7 +20,7 @@ use yii\web\View;
  * @var array{lobby_id: int, lobby_group_id: int, rule_id: int, win_unknown: int, win_knockout: int, win_time: int, lose_unknown: int, lose_knockout: int, lose_time: int, total_seconds: int} $stats
  */
 
-if (!$rule) {
+if ($rule === null) {
   echo $this->render('heading-rule', ['rule' => $rule]);
   return;
 }
@@ -42,7 +42,7 @@ if ($canKnockout) {
   echo $this->render('battle-time', [
     'battles' => array_reduce(
       array_map(
-        static fn (string $key, int $value): int => preg_match('/^(?:win|lose)_/', $key) ? $value : 0,
+        static fn (string $key, int $value): int => preg_match('/^(?:win|lose)_/', $key) === 1 ? $value : 0,
         array_keys($stats),
         array_values($stats),
       ),

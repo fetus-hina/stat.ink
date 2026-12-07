@@ -65,7 +65,7 @@ $powers = Ability3Power::summarize(
   ),
 );
 
-if ($powers) {
+if ($powers !== []) {
   BootstrapAsset::register($this);
   BootstrapPluginAsset::register($this);
 
@@ -106,7 +106,7 @@ $sendouInkUrl = SendouInk::getBuildUrl3($player->weapon, ...$gears);
 
 ?>
 <?= Html::beginTag('div', ['class' => ['mt-1', $className]]) . "\n" ?>
-  <?= Html::beginTag($powers ? 'span' : null, [
+  <?= Html::beginTag($powers !== [] ? 'span' : null, [
     'data' => [
       'toggle' => 'modal',
       'target' => sprintf('#%s', $modalId),
@@ -142,8 +142,8 @@ $sendouInkUrl = SendouInk::getBuildUrl3($player->weapon, ...$gears);
       ),
     ]) ?></span>
 <?php } ?>
-  <?= Html::endTag($powers ? 'span' : null) . "\n" ?>
-<?php if ($powers) { ?>
+  <?= Html::endTag($powers !== [] ? 'span' : null) . "\n" ?>
+<?php if ($powers !== []) { ?>
   <?= Html::beginTag('div', [
     'class' => 'fade modal',
     'id' => $modalId,

@@ -23,13 +23,13 @@ final class UserAgentApiFormatter
         ?array $variables,
         bool $fullTranslate = false,
     ): ?array {
-        if (!$model && !$variables) {
+        if ($model === null && ($variables ?? []) === []) {
             return null;
         }
 
         return [
-            'name' => $model ? $model->name : null,
-            'version' => $model ? $model->version : null,
+            'name' => $model !== null ? $model->name : null,
+            'version' => $model !== null ? $model->version : null,
             'variables' => UserAgentVariableApiFormatter::toJson($variables),
         ];
     }

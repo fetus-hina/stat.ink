@@ -88,7 +88,7 @@ trait QueryDecoratorTrait
                 return;
 
             case self::LOBBY_NOT_PRIVATE:
-                if (!$private = Lobby3::find()->andWhere(['key' => 'private'])->limit(1)->one()) {
+                if (($private = Lobby3::find()->andWhere(['key' => 'private'])->limit(1)->one()) === null) {
                     throw new LogicException();
                 }
 
@@ -314,7 +314,7 @@ trait QueryDecoratorTrait
     {
         $from = self::normalizeTermDatetime($this->term_from);
         $to = self::normalizeTermDatetime($this->term_to);
-        if (!$from || !$to) {
+        if ($from === null || $to === null) {
             $query->andWhere('1 <> 1');
             return;
         }
@@ -348,7 +348,7 @@ trait QueryDecoratorTrait
         ?string $side,
         ?User $user,
     ): void {
-        if (!is_string($value) || $value === '' || !$user) {
+        if (!is_string($value) || $value === '' || $user === null) {
             return;
         }
 
@@ -360,7 +360,7 @@ trait QueryDecoratorTrait
             ->limit(1)
             ->one();
 
-        if (!$model) {
+        if ($model === null) {
             $query->andWhere('1 <> 1');
             return;
         }
@@ -488,7 +488,7 @@ trait QueryDecoratorTrait
             ->andWhere([$column => $key])
             ->limit(1)
             ->one();
-        return $model ? TypeHelper::intOrNull($model->getAttribute('id')) : null;
+        return $model !== null ? TypeHelper::intOrNull($model->getAttribute('id')) : null;
     }
 
     /**

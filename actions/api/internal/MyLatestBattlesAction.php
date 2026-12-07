@@ -39,7 +39,7 @@ final class MyLatestBattlesAction extends BaseLatestBattlesAction
     #[Override]
     protected function fetchBattles(): array
     {
-        if (!$user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) === null) {
             throw new ServerErrorHttpException();
         }
 
@@ -60,7 +60,7 @@ final class MyLatestBattlesAction extends BaseLatestBattlesAction
     {
         $json = parent::run();
         if ($json['battles']) {
-            if (!$user = Yii::$app->user->identity) {
+            if (($user = Yii::$app->user->identity) === null) {
                 throw new ServerErrorHttpException();
             }
 

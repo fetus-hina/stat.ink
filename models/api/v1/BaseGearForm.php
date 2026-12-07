@@ -56,7 +56,7 @@ abstract class BaseGearForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
-        if (!$loaded = $this->getGearModel()) {
+        if (($loaded = $this->getGearModel()) === null) {
             return;
         }
         if ($loaded->type->key !== $this->getType()) {
@@ -74,7 +74,7 @@ abstract class BaseGearForm extends Model
         if ($this->hasErrors($attribute)) {
             return;
         }
-        if (!$loaded = $this->getGearModel()) {
+        if (($loaded = $this->getGearModel()) === null) {
             return;
         }
         $this->primary_ability = $loaded->ability->key;
@@ -108,7 +108,7 @@ abstract class BaseGearForm extends Model
                 continue;
             }
             $ability = Ability::findOne(['key' => $value]);
-            if (!$ability) {
+            if ($ability === null) {
                 $this->addError($attribute, "[{$i}] {$value} is invalid key-string.");
             }
         }

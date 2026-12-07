@@ -59,7 +59,7 @@ final class Battle2DeleteForm extends Model
         if (!$this->validate()) {
             return false;
         }
-        if (!$model = Battle2::findOne(['id' => $this->battle])) {
+        if (($model = Battle2::findOne(['id' => $this->battle])) === null) {
             return false;
         }
         if ($model->user_id !== Yii::$app->user->id) {

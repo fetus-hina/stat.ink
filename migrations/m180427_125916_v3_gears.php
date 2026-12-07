@@ -56,7 +56,7 @@ final class m180427_125916_v3_gears extends Migration
         );
 
         $type = null;
-        if (!$fh = fopen(__FILE__, 'rt')) {
+        if (($fh = fopen(__FILE__, 'rt')) === false) {
             throw new Exception('Could not open ' . __FILE__);
         }
 
@@ -76,7 +76,7 @@ final class m180427_125916_v3_gears extends Migration
                     continue;
                 }
 
-                if (!preg_match('/^\d+/', $line)) {
+                if (preg_match('/^\d+/', $line) !== 1) {
                     throw new Exception('Invalid format ' . $line);
                 }
 

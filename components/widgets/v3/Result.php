@@ -56,7 +56,7 @@ final class Result extends Widget
     {
         if (
             $isKnockout === null ||
-            ($rule && $rule->key === 'nawabari')
+            ($rule !== null && $rule->key === 'nawabari')
         ) {
             return null;
         }

@@ -48,7 +48,7 @@ final class WeaponAttack extends ActiveRecord
         usort($list, static fn ($a, $b): int => version_compare($b->version->tag, $a->version->tag));
 
         // 最初の要素が目的の代物
-        return $list ? array_shift($list) : null;
+        return $list !== [] ? array_shift($list) : null;
     }
 
     #[Override]

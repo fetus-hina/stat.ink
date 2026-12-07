@@ -190,7 +190,7 @@ final class Formatter extends \yii\i18n\Formatter
 
         $value = preg_replace('/[^0-9A-Z]+/', '', strtoupper($value))
             ?? throw new RuntimeException(preg_last_error_msg());
-        if (!preg_match('/^[0-9A-Z]{16}$/', $value)) {
+        if (preg_match('/^[0-9A-Z]{16}$/', $value) !== 1) {
             return $this->nullDisplay ?? '';
         }
 

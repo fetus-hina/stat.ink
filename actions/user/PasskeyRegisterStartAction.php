@@ -27,7 +27,7 @@ final class PasskeyRegisterStartAction extends BaseAction
     public function run(): stdClass
     {
         $ident = Yii::$app->user->getIdentity();
-        if (!$ident) {
+        if ($ident === null) {
             throw new BadRequestHttpException('Bad Request');
         }
 
@@ -35,7 +35,7 @@ final class PasskeyRegisterStartAction extends BaseAction
         $resp->format = 'json';
 
         $passkeyUser = UserPasskeyUser::findOrCreate((int)$ident->id);
-        if (!$passkeyUser) {
+        if ($passkeyUser === null) {
             throw new ServerErrorHttpException('Failed to prepare passkey user');
         }
 

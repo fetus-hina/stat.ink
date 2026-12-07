@@ -82,7 +82,7 @@ $namePartInner = trim(implode(' ', [
             'anonymize' => (static fn (string $raw): string => substr(
               hash(
                 'sha256',
-                preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $raw, $match)
+                preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $raw, $match) === 1
                   ? TypeHelper::string(hex2bin($match[1]))
                   : $raw,
               ),
@@ -97,12 +97,12 @@ $namePartInner = trim(implode(' ', [
 ]));
 
 $user = $player->getUser();
-$namePart = $user
+$namePart = $user !== null
   ? Html::a($namePartInner, ['show-user/profile', 'screen_name' => $user->screen_name])
   : Html::tag('span', $namePartInner);
 
 $speciesIconInner = '';
-if ($player->species) {
+if ($player->species !== null) {
   $asset = IrasutoyaAsset::register($this);
   $img = $asset->img($player->species->key . '.png', [
     'alt' => Yii::t('app', $player->species->name),
@@ -128,7 +128,7 @@ if (
   $historyCount > 1 &&
   !$player->is_me &&
   $player->splatnet_id !== null &&
-  preg_match('/^[0-9a-f]{16}$/', (string)$player->splatnet_id)
+  preg_match('/^[0-9a-f]{16}$/', (string)$player->splatnet_id) === 1
 ) {
   $playerBattleLink[] = Html::a(
     (string)FA::fas('history'),

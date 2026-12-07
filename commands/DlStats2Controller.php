@@ -112,7 +112,7 @@ final class DlStats2Controller extends Controller
                 $prefix . '-level',
             ];
             $playerCsv = static function (Battle2 $b, ?BattlePlayer2 $p): array {
-                if (!$p) {
+                if ($p === null) {
                     return ['', '', '', '', '', '', '', '', ''];
                 }
 
@@ -131,7 +131,7 @@ final class DlStats2Controller extends Controller
                 };
 
                 return [
-                    $p->weapon ? $p->weapon->key : '',
+                    $p->weapon !== null ? $p->weapon->key : '',
                     (string)$p->kill_or_assist,
                     (string)$p->kill,
                     $p->kill_or_assist !== null && $p->kill !== null
@@ -140,7 +140,7 @@ final class DlStats2Controller extends Controller
                     (string)$p->death,
                     (string)$p->special,
                     (string)$inked($p->point),
-                    $p->rank ? $p->rank->key : '',
+                    $p->rank !== null ? $p->rank->key : '',
                     $p->level === null ? '' : (string)(((int)$p->star_rank * 99) + $p->level),
                 ];
             };
@@ -168,7 +168,7 @@ final class DlStats2Controller extends Controller
                 ])
                 ->orderBy(['battle2.start_at' => SORT_ASC]);
             foreach ($query->each(500) as $battle) {
-                if (count($battle->myTeamPlayers) && count($battle->hisTeamPlayers)) {
+                if (count($battle->myTeamPlayers) !== 0 && count($battle->hisTeamPlayers) !== 0) {
                     if (!$header) {
                         fwrite($fh, self::csvRow(array_merge(
                             [
@@ -231,7 +231,7 @@ final class DlStats2Controller extends Controller
 
             echo "    Copying\n";
             FileHelper::createDirectory(dirname($outPath));
-            if (!$out = fopen($outPath, 'w')) {
+            if (($out = fopen($outPath, 'w')) === false) {
                 echo "Could not open outpath for writing\n";
                 return false;
             }

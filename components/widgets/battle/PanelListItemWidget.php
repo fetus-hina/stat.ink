@@ -38,7 +38,7 @@ final class PanelListItemWidget extends Widget
     {
         parent::init();
 
-        if (!$this->itemClasses) {
+        if ($this->itemClasses === []) {
             $this->itemClasses = [
                 Battle::class => BattleItem1Widget::class,
                 Battle2::class => BattleItem2Widget::class,

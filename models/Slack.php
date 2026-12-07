@@ -203,7 +203,7 @@ final class Slack extends ActiveRecord
                 ? '#cccccc'
                 : ($battle->is_win ? '#3969b3' : '#ec6110'),
         ];
-        if ($battle->battleImageResult) {
+        if ($battle->battleImageResult !== null) {
             $attachment['image_url'] = $battle->battleImageResult->url;
         }
         return $this->doSend([
@@ -301,7 +301,7 @@ final class Slack extends ActiveRecord
                 ? '#cccccc'
                 : ($battle->is_win ? '#3969b3' : '#ec6110'),
         ];
-        if ($battle->battleImageResult) {
+        if ($battle->battleImageResult !== null) {
             $attachment['image_url'] = $battle->battleImageResult->url;
         }
         return $this->doSend([
@@ -320,10 +320,10 @@ final class Slack extends ActiveRecord
         $formatter->timeZone = 'Etc/UTC';
 
         $winlose = $i18n->translate('app-results', $battle->result->name ?? '???', [], $lang);
-        $rule = $battle->rule
+        $rule = $battle->rule !== null
             ? $i18n->translate('app-rule3', $battle->rule->name, [], $lang)
             : $i18n->translate('app-slack', 'unknown mode', [], $lang);
-        $stage = $battle->map
+        $stage = $battle->map !== null
             ? $i18n->translate('app-map3', $battle->map->name, [], $lang)
             : $i18n->translate('app-slack', 'unknown stage', [], $lang);
         $url = Url::to(
@@ -404,14 +404,14 @@ final class Slack extends ActiveRecord
                 default => '#cccccc', // draw or unknown
             },
         ];
-        if ($battle->battleImageResult3) {
+        if ($battle->battleImageResult3 !== null) {
             $attachment['image_url'] = vsprintf('%s/%s', [
                 Yii::getAlias('@imageurl'),
                 $battle->battleImageResult3->filename,
             ]);
         } elseif (
             ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') &&
-            $battle->rule
+            $battle->rule !== null
         ) {
             $attachment['image_url'] = vsprintf('https://s3-img-gen.stats.ink/results/%s/%s.jpg', [
                 rawurlencode(

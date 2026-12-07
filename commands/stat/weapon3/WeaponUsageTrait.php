@@ -192,7 +192,7 @@ trait WeaponUsageTrait
             )
             ->limit(1)
             ->one($db);
-        if (!$minModel) {
+        if ($minModel === null) {
             throw new Exception();
         }
 
@@ -280,17 +280,17 @@ trait WeaponUsageTrait
             ->andWhere(['key' => 'tricolor'])
             ->limit(1)
             ->one();
-        if (!$tricolor) {
+        if ($tricolor === null) {
             throw new Exception();
         }
 
         $selectPkey = array_filter(
             [
                 'season_id' => $seasons !== null ? '{{%season3}}.[[id]]' : null,
-                'version_id' => $versions && $versions[0] instanceof SplatoonVersion3
+                'version_id' => ($versions ?? []) !== [] && $versions[0] instanceof SplatoonVersion3
                     ? '{{%battle3}}.[[version_id]]'
                     : null,
-                'version_group_id' => $versions && $versions[0] instanceof SplatoonVersionGroup3
+                'version_group_id' => ($versions ?? []) !== [] && $versions[0] instanceof SplatoonVersionGroup3
                     ? '{{%splatoon_version3}}.[[group_id]]'
                     : null,
                 'lobby_id' => $xUsage
@@ -379,7 +379,7 @@ trait WeaponUsageTrait
         }
 
         if ($versions !== null) {
-            if (!$versions) {
+            if ($versions === []) {
                 $select->andWhere('1 = 0');
             } elseif ($versions[0] instanceof SplatoonVersionGroup3) {
                 $select->innerJoin(

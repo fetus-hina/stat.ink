@@ -71,7 +71,7 @@ final class BackupController extends Controller
             TypeHelper::string(getcwd()),
             $execinfo['env'],
         );
-        if (!$proc) {
+        if ($proc === false) {
             $this->stdout("ERROR\n", Console::FG_RED);
             return 1;
         }
@@ -108,7 +108,7 @@ final class BackupController extends Controller
                     '/^statink-\d+\.dump\.xz\.(?:aes|gpg)$/',
                     $entry->getBasename(),
                     $match,
-                )
+                ) === 1
             ) {
                 $files[] = $entry->getPathname();
             }

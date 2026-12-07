@@ -23,7 +23,7 @@ final class BattlePlayerApiFormatter
      */
     public static function toJson(?array $models, bool $fullTranslate = false): ?array
     {
-        if (!$models) {
+        if (($models ?? []) === []) {
             return null;
         }
 

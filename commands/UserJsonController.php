@@ -143,7 +143,7 @@ final class UserJsonController extends Controller
         if (!file_exists(dirname($lockPath))) {
             FileHelper::createDirectory(dirname($lockPath));
         }
-        if (!$lock = fopen($lockPath, 'c+')) {
+        if (($lock = fopen($lockPath, 'c+')) === false) {
             echo "Could not open lock file: $lockPath\n";
             return 1;
         }
@@ -194,7 +194,7 @@ final class UserJsonController extends Controller
 
     public function actionUpdate(): ?int
     {
-        if (!$this->findUser()) {
+        if ($this->findUser() === null) {
             $this->stderr("ユーザが見つかりません (userId か screenName のどちらかは必須です)\n");
             return 1;
         }
@@ -203,7 +203,7 @@ final class UserJsonController extends Controller
         $count = 0;
         while (true) {
             printf("<Memory: %s>\n", number_format(memory_get_usage(true)));
-            if (!$list = $this->getNextBattles($lastId)) {
+            if (($list = $this->getNextBattles($lastId)) === []) {
                 break;
             }
             echo "Converting...\n";
@@ -216,7 +216,7 @@ final class UserJsonController extends Controller
                 ++$count;
             }
         }
-        if ($count && random_int(0, 29) === 0) {
+        if ($count !== 0 && random_int(0, 29) === 0) {
             $this->recompress();
         }
 
@@ -340,7 +340,7 @@ final class UserJsonController extends Controller
         }
 
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
-        if (!$fh = @fopen($path, 'cb')) {
+        if (($fh = @fopen($path, 'cb')) === false) {
             throw new Exception('Could not open file in "c" mode: ' . $path);
         }
         flock($fh, LOCK_EX);
@@ -364,7 +364,7 @@ final class UserJsonController extends Controller
 
         // 書き換えを防ぐためにロックする
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
-        if (!$fh = @fopen($mainPath, 'r+')) {
+        if (($fh = @fopen($mainPath, 'r+')) === false) {
             throw new Exception('Could not open file in "r+" mode: ' . $mainPath);
         }
         flock($fh, LOCK_EX);

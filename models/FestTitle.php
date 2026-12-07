@@ -103,7 +103,7 @@ final class FestTitle extends ActiveRecord
         if ($gender === null) {
             return $this->name;
         }
-        if (!$festTitleGender = $this->getFestTitleGender($gender)) {
+        if (($festTitleGender = $this->getFestTitleGender($gender)) === null) {
             return $this->name;
         }
         return $festTitleGender->name;

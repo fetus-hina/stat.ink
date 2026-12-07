@@ -20,7 +20,7 @@ use yii\web\View;
 
 $fmt = Yii::$app->formatter;
 
-if (!$model) {
+if ($model === null) {
   return;
 }
 

@@ -59,7 +59,7 @@ final class ViewStatsAction extends ViewAction
             $query->andWhere(['id' => $intId]);
         }
 
-        if (!$model = $query->one()) {
+        if (($model = $query->one()) === null) {
             throw new NotFoundHttpException('Not Found');
         }
 

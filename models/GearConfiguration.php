@@ -46,7 +46,7 @@ final class GearConfiguration extends ActiveRecord
         if ($primaryAbilityId > 0) {
             $data['primary'] = $primaryAbilityId;
         }
-        if (count($secondaryAbitilyIdList)) {
+        if (count($secondaryAbitilyIdList) !== 0) {
             $data['secondary'] = [];
             foreach ($secondaryAbitilyIdList as $id) {
                 if ($id > 0) {
@@ -123,8 +123,8 @@ final class GearConfiguration extends ActiveRecord
     public function toJsonArray(): array
     {
         return [
-            'gear' => $this->gear ? $this->gear->toJsonArray() : null,
-            'primary_ability' => $this->primaryAbility ? $this->primaryAbility->toJsonArray() : null,
+            'gear' => $this->gear !== null ? $this->gear->toJsonArray() : null,
+            'primary_ability' => $this->primaryAbility !== null ? $this->primaryAbility->toJsonArray() : null,
             'secondary_abilities' => $this->secondaries
                 ? array_map(
                     static fn ($o): ?array => $o->toJsonArray(),

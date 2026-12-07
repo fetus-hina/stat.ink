@@ -51,7 +51,7 @@ final class EntireAgentForm extends Model
                     return;
                 }
 
-                if (!StatAgentUser::findOne(['agent' => $decoded])) {
+                if (StatAgentUser::findOne(['agent' => $decoded]) === null) {
                     $this->addError($attr, 'not found');
                     return;
                 }

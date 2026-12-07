@@ -39,7 +39,7 @@ foreach ($xRanges as $model) {
         implode(' ', [
           Icon::s3LobbyX(),
           Html::encode(Yii::t('app-entire', 'XP')),
-          $range
+          ($range ?? []) !== []
             ? Yii::t('app', '{from} - {to}', [
               'from' => $range[0] ? Yii::$app->formatter->asPower($range[0], 0) : '',
               'to' => $range[1] ? Yii::$app->formatter->asPower($range[1], 0) : '',

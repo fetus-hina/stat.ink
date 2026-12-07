@@ -35,7 +35,7 @@ final class UserAgentHelper
         ?string $defaultValue = null,
         ?string $language = null,
     ): ?string {
-        if (!$bowser = static::bowser($userAgent)) {
+        if ((($bowser = static::bowser($userAgent)) ?? []) === []) {
             return $defaultValue;
         }
 
@@ -45,7 +45,7 @@ final class UserAgentHelper
             static::platformSummary($bowser, $language),
         ]);
 
-        return $result ? implode(' / ', $result) : $defaultValue;
+        return $result !== [] ? implode(' / ', $result) : $defaultValue;
     }
 
     /**
@@ -73,7 +73,7 @@ final class UserAgentHelper
         $pipes = null;
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- proc_open() warns when it cannot start the process; the result tells it
         $handle = @proc_open($cmdline, $descSpec, $pipes);
-        if (!$handle) {
+        if ($handle === false) {
             return null;
         }
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- a process that ends early breaks the pipe; its status tells it

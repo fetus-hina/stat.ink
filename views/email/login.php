@@ -20,7 +20,7 @@ use yii\web\View;
  */
 
 $req = Yii::$app->request;
-$lang = ($user->emailLang ? $user->emailLang->lang : null) ?? 'en-US';
+$lang = ($user->emailLang !== null ? $user->emailLang->lang : null) ?? 'en-US';
 $t = static fn (
   string $message,
   array $params = [],
@@ -36,7 +36,7 @@ echo implode("\n", [
     $t('Estimated location:'),
     IPHelper::getLocationByIP($req->userIP, $lang) ?: $t('(Unknown)'),
   ]),
-  sprintf('%s %s', $t('Login method:'), $method ? $t($method->name) : $t('(Unknown)')),
+  sprintf('%s %s', $t('Login method:'), $method !== null ? $t($method->name) : $t('(Unknown)')),
   vsprintf('%s %s', [
     $t('Terminal:'),
     UserAgentHelper::summary($req->userAgent, null, $lang) ?: $t('(Unknown)'),

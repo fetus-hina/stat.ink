@@ -99,7 +99,7 @@ $this->render('weapons3/charts/includes/chart-runner', []);
     <?= $this->render('weapons3/rule-tabs', compact('rule', 'rules', 'ruleUrl')) . "\n" ?>
     <?= $this->render('weapons3/x-range-tabs', compact('xRange', 'xRanges', 'xRangeUrl')) . "\n" ?>
   </div>
-<?php if ($xRange && $version) { ?>
+<?php if ($xRange !== null && $version !== null) { ?>
   <div class="mb-3">
     <div class="alert alert-warning">
       <?= Yii::t(

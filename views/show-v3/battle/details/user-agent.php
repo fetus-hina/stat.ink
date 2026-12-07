@@ -14,7 +14,7 @@ return [
   'label' => Yii::t('app', 'User Agent'),
   'format' => 'raw',
   'value' => static function (Battle3 $model): ?string {
-    if (!$model->agent) {
+    if ($model->agent === null) {
       return null;
     }
 

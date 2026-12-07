@@ -30,7 +30,7 @@ final class BattleEditableUrlWidget extends Widget
     #[Override]
     public function run(): string
     {
-        if (!$model = $this->model) {
+        if (($model = $this->model) === null) {
             return '';
         }
 
@@ -148,7 +148,7 @@ final class BattleEditableUrlWidget extends Widget
     private function isEditable(Battle3|Salmon3 $model): bool
     {
         $loggedInUser = Yii::$app->user->identity;
-        if (!$loggedInUser) {
+        if ($loggedInUser === null) {
             return false;
         }
 

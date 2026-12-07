@@ -234,7 +234,7 @@ final class SalmonStatsHistoryWidget extends Widget
 
     protected function loadDefaultTemplate(): string
     {
-        if (!$fh = fopen(__FILE__, 'rt')) {
+        if (($fh = fopen(__FILE__, 'rt')) === false) {
             throw new ServerErrorHttpException();
         }
         try {

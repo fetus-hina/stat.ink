@@ -613,7 +613,7 @@ final class UserStat2 extends ActiveRecord
         // echo $query->createCommand()->rawSql . "\n";
 
         $row = $query->one();
-        if (!is_array($row) || !$row) {
+        if (!is_array($row) || $row === []) {
             foreach (array_keys($this->attributes) as $k) {
                 if ($k === 'user_id' || $k === 'updated_at') {
                     continue;

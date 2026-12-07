@@ -37,7 +37,7 @@ $drawCell = static function (int|false|null $dragonId) use ($samples, $stats): s
     )
     : null;
 
-  $battles = $row
+  $battles = ($row ?? []) !== []
     ? array_sum(ArrayHelper::getColumn($row, 'battles'))
     : null;
 
@@ -47,9 +47,9 @@ $drawCell = static function (int|false|null $dragonId) use ($samples, $stats): s
 
   return Html::tag(
     'td',
-    $dragonId !== false && $samples > 0 && $row
+    $dragonId !== false && $samples > 0 && $row !== []
       ? (
-        $info
+        ($info ?? []) !== []
           ? Html::tag(
             'span',
             Html::encode(Yii::$app->formatter->asPercent($info['rate'], 2)),

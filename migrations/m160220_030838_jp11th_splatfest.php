@@ -58,7 +58,7 @@ final class m160220_030838_jp11th_splatfest extends Migration
             'region_id' => TypeHelper::instanceOf(Region::findOne(['key' => 'jp']), Region::class)->id,
             'order' => 11,
         ]);
-        if (!$fest) {
+        if ($fest === null) {
             return false;
         }
         SplatfestTeam::deleteAll(['fest_id' => $fest->id]);

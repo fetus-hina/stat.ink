@@ -20,7 +20,7 @@ use yii\web\View;
 $parts = array_filter(
   array_map(
     static function ($image): ?string {
-      if (!$image || !$image->url) {
+      if ($image === null || !$image->url) {
         return null;
       }
       return Html::tag(
@@ -43,7 +43,7 @@ $parts = array_filter(
   static fn (?string $html): bool => $html !== null,
 );
 
-if ($parts) {
+if ($parts !== []) {
   PhotoSwipeAsset::register($this);
   echo Html::tag(
     'div',

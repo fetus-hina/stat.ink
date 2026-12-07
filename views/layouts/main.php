@@ -128,7 +128,7 @@ $isApple = str_contains($ua, 'iPad') || str_contains($ua, 'iPhone') || str_conta
         'id' => 'timezone-dialog',
       ]) . "\n" ?>
       <?= CookieAlert::widget() . "\n" ?>
-<?php if (Yii::$app->user->identity) { ?>
+<?php if (Yii::$app->user->identity !== null) { ?>
       <?= CreateBattleWidget::widget([
         'id' => 'create-battle3-modal',
       ]) . "\n" ?>

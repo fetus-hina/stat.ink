@@ -136,7 +136,7 @@ trait LicenseExtractTrait
             $filename = pathinfo($basename, PATHINFO_FILENAME);
 
             foreach ($precedence as $i => $regexp) {
-                if (preg_match($regexp, $filename)) {
+                if (preg_match($regexp, $filename) === 1) {
                     $files[] = (object)[
                         'precedence' => $i,
                         'basename' => $basename,
@@ -146,7 +146,7 @@ trait LicenseExtractTrait
             }
         }
 
-        if (!$files) {
+        if ($files === []) {
             fwrite(STDERR, "license/extract: no license file detected on {$name}\n");
             return null;
         }
@@ -156,7 +156,7 @@ trait LicenseExtractTrait
                 ?: strcasecmp($a->basename, $b->basename)
                 ?: strcmp($a->basename, $b->basename));
 
-        while ($files) {
+        while ($files !== []) {
             $info = array_shift($files);
             if ($this->hasLicense($info->path)) {
                 return $info->path;
@@ -168,7 +168,7 @@ trait LicenseExtractTrait
     private function hasLicense(string $path): bool
     {
         $text = file_get_contents($path, false);
-        return $text !== false && preg_match('/license|copyright/i', $text);
+        return $text !== false && preg_match('/license|copyright/i', $text) === 1;
     }
 
     private function sanitize(string $packageName): string

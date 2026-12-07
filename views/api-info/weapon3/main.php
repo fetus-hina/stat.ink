@@ -147,7 +147,7 @@ $this->registerJs('$(".mr-value").matchingRange();');
           Icon::s3Weapon($weapon) ?? '',
           [
             'data' => [
-              'sort-value' => $numericAliases ? (string)min($numericAliases) : '',
+              'sort-value' => $numericAliases !== [] ? (string)min($numericAliases) : '',
             ],
           ],
         ) . "\n" ?>
@@ -187,10 +187,10 @@ $this->registerJs('$(".mr-value").matchingRange();');
         ) . "\n" ?>
         <?= Html::tag(
           'td',
-          $weapon->salmonWeapon3 ? $salmonIcon : '',
+          $weapon->salmonWeapon3 !== null ? $salmonIcon : '',
           [
             'data' => [
-              'sort-value' => $weapon->salmonWeapon3 ? 1 : 0,
+              'sort-value' => $weapon->salmonWeapon3 !== null ? 1 : 0,
             ],
           ],
         ) . "\n" ?>

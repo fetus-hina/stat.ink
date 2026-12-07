@@ -39,7 +39,7 @@ final class UserAction extends BaseAction
         if (!TypeHelper::isBlank($screenName)) {
             if (
                 !is_scalar($screenName) ||
-                !($user = User::findOne(['screen_name' => $screenName]))
+                ($user = User::findOne(['screen_name' => $screenName])) === null
             ) {
                 return [
                     'error' => [
@@ -55,7 +55,7 @@ final class UserAction extends BaseAction
             ->from('battle')
             ->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d H:i:sO', $now - 60 * 86400)])
             ->groupBy('{{battle}}.[[user_id]]');
-        if ($user) {
+        if ($user !== null) {
             $subQuery->andWhere(['{{battle}}.[[user_id]]' => $user->id]);
         }
 
@@ -75,7 +75,7 @@ final class UserAction extends BaseAction
             $ret[] = $json;
         }
 
-        if ($user) {
+        if ($user !== null) {
             return count($ret) >= 1 ? array_shift($ret) : null;
         }
         return $ret;

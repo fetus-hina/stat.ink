@@ -103,7 +103,7 @@ final class CsvResponseFormatter extends Component implements ResponseFormatterI
             function (mixed $cell) use ($quoteRegex, $outputCharset): string {
                 $text = TypeHelper::stringOrNull($cell) ?? '';
                 $utf8 = TypeHelper::string(mb_convert_encoding($text, 'UTF-8', $this->inputCharset));
-                if (preg_match($quoteRegex, $text)) {
+                if (preg_match($quoteRegex, $text) === 1) {
                     $utf8 = sprintf('"%s"', str_replace('"', '""', $utf8));
                 }
                 return mb_convert_encoding($utf8, $outputCharset, 'UTF-8');

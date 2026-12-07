@@ -101,7 +101,7 @@ trait Weapon3Migration
                                 return $carry;
                             }
 
-                            if (preg_match('/^\d+$/', $alias)) {
+                            if (preg_match('/^\d+$/', $alias) === 1) {
                                 return intval($alias, 10);
                             }
 

@@ -146,7 +146,7 @@ trait EventMessages
             ])
             ->limit(1)
             ->one();
-        if ($model && $model->translation === $dstText) {
+        if ($model !== null && $model->translation === $dstText) {
             return false;
         }
 

@@ -53,7 +53,7 @@ final class EntireCombinedAgentForm extends Model
                 }
 
                 $group = AgentGroup::findOne(['name' => $decoded]);
-                if (!$group) {
+                if ($group === null) {
                     $this->addError($attr, 'not found');
                     return;
                 }

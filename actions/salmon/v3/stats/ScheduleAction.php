@@ -77,7 +77,7 @@ final class ScheduleAction extends Action
                 ->one()
             : null;
 
-        if (!$this->user || !$this->schedule) {
+        if ($this->user === null || $this->schedule === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
     }
@@ -85,8 +85,8 @@ final class ScheduleAction extends Action
     public function run(): string
     {
         if (
-            !($user = $this->user) ||
-            !($schedule = $this->schedule)
+            ($user = $this->user) === null ||
+            ($schedule = $this->schedule) === null
         ) {
             throw new LogicException();
         }

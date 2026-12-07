@@ -49,7 +49,7 @@ trait WeaponDropdownListTrait
      */
     private function getFrequentlyUsedWeaponDropdown(?User $user): array
     {
-        if (!$user) {
+        if ($user === null) {
             return [];
         }
 

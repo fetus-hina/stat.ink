@@ -50,7 +50,7 @@ final class BattleAction extends BaseAction
             )))
             ->limit(1)
             ->one();
-        if (!$battle) {
+        if ($battle === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 

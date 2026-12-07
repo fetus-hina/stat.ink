@@ -37,7 +37,7 @@ final class BadgeAction extends Action
             )
             ->limit(1)
             ->one();
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 

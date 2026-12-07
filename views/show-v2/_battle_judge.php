@@ -69,7 +69,7 @@ if ($model->my_team_percent !== null && $model->his_team_percent !== null) {
         $hisTitle = Yii::t('app-battle', '{point}p', [
             'point' => Yii::$app->formatter->asInteger((int)$model->his_team_point),
         ]);
-    } elseif ($model->map && $model->map->area !== null) {
+    } elseif ($model->map !== null && $model->map->area !== null) {
         $myTitle = Yii::t('app-battle', '~{point}p', [
             'point' => Yii::$app->formatter->asInteger(round(
                 $model->my_team_percent * $model->map->area / 100,

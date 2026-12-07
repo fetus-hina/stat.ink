@@ -72,7 +72,7 @@ final class StealthJump3Action extends Action
         Season3 $season,
         ?Rule3 $rule,
     ): Response|array {
-        if (!$rule) {
+        if ($rule === null) {
             return $controller->redirect([
                 'entire/stealth-jump3',
                 self::PARAM_SEASON_ID => $season->id,
@@ -94,10 +94,10 @@ final class StealthJump3Action extends Action
             'rules' => $this->getRules($db),
             'season' => $season,
             'seasons' => Season3Helper::getSeasons(),
-            'xpAvg' => $xpDistrib && $xpDistrib->users >= 50 && $xpDistrib->stddev
+            'xpAvg' => $xpDistrib !== null && $xpDistrib->users >= 50 && $xpDistrib->stddev
                 ? (float)$xpDistrib->average
                 : self::FALLBACK_XP_AVG ,
-            'xpStdDev' => $xpDistrib && $xpDistrib->users >= 50 && $xpDistrib->stddev
+            'xpStdDev' => $xpDistrib !== null && $xpDistrib->users >= 50 && $xpDistrib->stddev
                 ? (float)$xpDistrib->stddev
                 : self::FALLBACK_XP_STDDEV,
             'ruleUrl' => static fn (Rule3 $rule): string => Url::to(

@@ -34,11 +34,11 @@ return [
       $items[] = Html::tag(
         'div',
         implode(' ', [
-          $canonical
+          $canonical !== null
             ? ($canonical->gold ? Icon::s3GoldMedal() : Icon::s3SilverMedal())
             : '',
           Html::encode(
-            $canonical
+            $canonical !== null
               ? Yii::t('app-medal3', $canonical->name)
               : $medal->name,
           ),

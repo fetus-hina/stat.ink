@@ -47,14 +47,14 @@ final class MapRuleAction extends Action
             ->andWhere(['screen_name' => $request->get('screen_name')])
             ->limit(1)
             ->one();
-        if (!$this->user) {
+        if ($this->user === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
     }
 
     public function run(): string
     {
-        if (!($user = $this->user)) {
+        if (($user = $this->user) === null) {
             throw new LogicException();
         }
 

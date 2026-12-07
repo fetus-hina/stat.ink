@@ -65,8 +65,8 @@ final class MonthAction extends BaseAction
         if (
             !is_string($year) ||
                 !is_string($month) ||
-                !preg_match('/^\d+$/', $year) ||
-                !preg_match('/^\d+$/', $month) ||
+                preg_match('/^\d+$/', $year) !== 1 ||
+                preg_match('/^\d+$/', $month) !== 1 ||
                 !self::isValidMonth((int)$year, (int)$month)
         ) {
             self::http404();

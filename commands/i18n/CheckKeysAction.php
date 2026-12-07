@@ -142,7 +142,7 @@ final class CheckKeysAction extends Action
 
         $icuIssueCount = $this->checkIcuMessages($root, $this->collectArguments($calls, $dynamicCalls));
 
-        return $missing || $icuIssueCount > 0 ? ExitCode::DATAERR : ExitCode::OK;
+        return $missing !== [] || $icuIssueCount > 0 ? ExitCode::DATAERR : ExitCode::OK;
     }
 
     /**

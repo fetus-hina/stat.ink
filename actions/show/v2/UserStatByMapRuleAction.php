@@ -35,7 +35,7 @@ final class UserStatByMapRuleAction extends BaseAction
         $user = User::findOne([
             'screen_name' => $request->get('screen_name'),
         ]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('app-show', 'Could not find user'));
         }
 

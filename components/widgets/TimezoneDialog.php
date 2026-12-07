@@ -93,7 +93,7 @@ final class TimezoneDialog extends Dialog
             ->cache(86400)
             ->limit(1)
             ->one();
-        if (!$tz) {
+        if ($tz === null) {
             return '';
         }
 
@@ -139,7 +139,7 @@ final class TimezoneDialog extends Dialog
     {
         $flags = implode(' ', array_map(
             static function (?Country $country): string {
-                if (!$country) {
+                if ($country === null) {
                     return (string)FlagIcon::fg('none');
                 }
 
@@ -254,7 +254,7 @@ final class TimezoneDialog extends Dialog
         // "JST" "PST" のような文字列
         // "+09" のような形で出てくる時があるので、その時はなかったことにする
         $textOffset = $time->format('T');
-        if (preg_match('/^[+-][0-9]/', $textOffset)) {
+        if (preg_match('/^[+-][0-9]/', $textOffset) === 1) {
             $textOffset = null;
         } else {
             $textOffset = "({$textOffset})";

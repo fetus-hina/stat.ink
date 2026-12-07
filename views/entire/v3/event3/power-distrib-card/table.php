@@ -87,7 +87,7 @@ $fmt = Yii::$app->formatter;
 <?php foreach ($periods as $i => $period) { ?>
       <tr class="text-muted">
         <th class="text-center" scope="row"><?= Html::encode(mb_chr(0x2460 + $i, 'UTF-8')) ?></th>
-<?php if ($row = $periodAbstracts[$period->id] ?? null) { ?>
+<?php if (($row = $periodAbstracts[$period->id] ?? null) !== null) { ?>
         <td class="text-center"><?= Html::encode($fmt->asInteger($row->users)) ?></td>
         <td class="text-center">
           <?= Html::encode($fmt->asInteger($row->agg_battles)) . "\n" ?>

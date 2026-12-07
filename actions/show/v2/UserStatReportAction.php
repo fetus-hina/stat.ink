@@ -46,7 +46,7 @@ final class UserStatReportAction extends BaseAction
         )->execute();
 
         $user = User::findOne(['screen_name' => Yii::$app->request->get('screen_name')]);
-        if (!$user) {
+        if ($user === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
         $this->user = $user;

@@ -47,7 +47,7 @@ final class Salmon2DeleteForm extends Model
             return false;
         }
 
-        if (!$model = $this->model) {
+        if (($model = $this->model) === null) {
             throw new ServerErrorHttpException('The job is not set');
         }
 

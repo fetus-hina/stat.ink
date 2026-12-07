@@ -92,7 +92,7 @@ final class PatchBattle3UrlAction extends Action
             ])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             throw new NotFoundHttpException();
         }
 

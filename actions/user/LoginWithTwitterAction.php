@@ -56,7 +56,7 @@ final class LoginWithTwitterAction extends Action
             } elseif ($request->get('oauth_token')) {
                 $tempCreds = $this->restoreTemporaryCredentials($session->get(self::SESSION_KEY_TEMP_CREDS));
                 $session->remove(self::SESSION_KEY_TEMP_CREDS);
-                if (!$tempCreds) {
+                if ($tempCreds === null) {
                     throw new BadRequestHttpException('Missing OAuth temporary credentials.');
                 }
 
@@ -69,8 +69,8 @@ final class LoginWithTwitterAction extends Action
                 $user = $this->fetchTwitterV2User($twitter, $tokenCredentials);
                 if ($user !== null) {
                     $info = LoginWithTwitter::findOne(['twitter_id' => $user['id']]);
-                    if ($info && $info->login()) {
-                        if (!$identity = Yii::$app->user->identity) {
+                    if ($info !== null && $info->login()) {
+                        if (($identity = Yii::$app->user->identity) === null) {
                             throw new ServerErrorHttpException();
                         }
 

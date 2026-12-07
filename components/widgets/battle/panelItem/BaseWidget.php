@@ -124,7 +124,7 @@ abstract class BaseWidget extends Widget
             );
         }
 
-        if ($isDraw) {
+        if ($isDraw === true) {
             return Html::tag(
                 'div',
                 Html::encode(Yii::t('app-results', 'Draw')),
@@ -205,7 +205,7 @@ abstract class BaseWidget extends Widget
 
     protected function renderDatetimeHtml(): string
     {
-        if (!$datetime = $this->getBattleEndAt()) {
+        if (($datetime = $this->getBattleEndAt()) === null) {
             return '';
         }
         return Html::tag(

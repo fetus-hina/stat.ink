@@ -99,7 +99,7 @@ final class SplapiController extends Controller
             $latestPeriod,
         );
 
-        if (!$json) {
+        if ($json === []) {
             echo "no data updated.\n";
             return;
         }
@@ -149,7 +149,7 @@ final class SplapiController extends Controller
             $latestPeriod,
         );
 
-        if (!$json) {
+        if ($json === []) {
             echo "no data updated.\n";
             return;
         }
@@ -239,7 +239,7 @@ final class SplapiController extends Controller
             ->orderBy('{{period_map}}.[[period]] DESC')
             ->limit(1)
             ->one();
-        return $o ? $o->period : 0;
+        return $o !== null ? $o->period : 0;
     }
 
     private function mapUpdateSplatfest(): void
@@ -263,7 +263,7 @@ final class SplapiController extends Controller
                     ['>', '{{splatfest}}.[[end_at]]', $t],
                 ])
                 ->one();
-            if (!$fest) {
+            if ($fest === null) {
                 continue;
             }
             if ($fest->getSplatfestMaps()->count() > 0) {
@@ -311,7 +311,7 @@ final class SplapiController extends Controller
                 ['>', '{{splatfest}}.[[end_at]]', $now],
             ])
             ->one();
-        if (!$fest) {
+        if ($fest === null) {
             return false;
         }
 

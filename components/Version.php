@@ -71,7 +71,7 @@ final class Version
     {
         $revision = $hash ?? static::getRevision();
 
-        if (!preg_match('/^[0-9a-f]+$/', $revision ?? '')) {
+        if (preg_match('/^[0-9a-f]+$/', $revision ?? '') !== 1) {
             return [];
         }
 
@@ -79,7 +79,7 @@ final class Version
             return [];
         }
 
-        $lines = array_filter($lines, static fn (string $line): bool => !!preg_match('/^v?\d+\.\d+\.\d+/', $line));
+        $lines = array_filter($lines, static fn (string $line): bool => preg_match('/^v?\d+\.\d+\.\d+/', $line) === 1);
 
         usort($lines, static fn (string $a, string $b): int => version_compare($b, $a));
 

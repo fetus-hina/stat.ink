@@ -372,7 +372,7 @@ final class Battle2 extends ActiveRecord
                         $time = DateTimeHelper::requestTime();
                     }
                     $version = SplatoonVersion2::findCurrentVersion($time);
-                    return $version ? $version->id : null;
+                    return $version !== null ? $version->id : null;
                 },
             ],
             [
@@ -449,7 +449,7 @@ final class Battle2 extends ActiveRecord
             preg_match(
                 '/^\{?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\}?$/i',
                 $value,
-            )
+            ) === 1
         ) {
             return strtolower(trim($value, '{}'));
         }
@@ -925,7 +925,7 @@ final class Battle2 extends ActiveRecord
         try {
             return (static function () use ($json): array {
                 $decoded = is_array($json) ? $json : Json::decode($json);
-                if (!is_array($decoded) || !$decoded) {
+                if (!is_array($decoded) || $decoded === []) {
                     return [];
                 }
                 $ret = [];
@@ -958,7 +958,7 @@ final class Battle2 extends ActiveRecord
 
     public function getElapsedTime(): ?int
     {
-        if ($this->rule && $this->rule->key === 'nawabari') {
+        if ($this->rule !== null && $this->rule->key === 'nawabari') {
             return 180;
         }
         if ($this->start_at === null || $this->end_at === null) {
@@ -1039,7 +1039,7 @@ final class Battle2 extends ActiveRecord
     public function toJsonArray(array $skips = []): array
     {
         $events = null;
-        if ($this->events && !in_array('events', $skips, true)) {
+        if ($this->events !== null && !in_array('events', $skips, true)) {
             if ($tmp = $this->events->events ?? null) {
                 $events = Json::decode($tmp);
             }
@@ -1056,7 +1056,7 @@ final class Battle2 extends ActiveRecord
         }
 
         $splatnetJson = null;
-        if ($this->splatnetJson && !in_array('splatnet_json', $skips, true)) {
+        if ($this->splatnetJson !== null && !in_array('splatnet_json', $skips, true)) {
             if ($tmp = $this->splatnetJson->json ?? null) {
                 if (is_object($tmp)) {
                     $splatnetJson = $tmp;
@@ -1079,22 +1079,22 @@ final class Battle2 extends ActiveRecord
             'user' => !in_array('user', $skips, true)
                 ? $this->user->toJsonArray()
                 : null,
-            'lobby' => $this->lobby ? $this->lobby->toJsonArray() : null,
-            'mode' => $this->mode ? $this->mode->toJsonArray(false) : null,
-            'rule' => $this->rule ? $this->rule->toJsonArray() : null,
-            'map' => $this->map ? $this->map->toJsonArray() : null,
-            'weapon' => $this->weapon ? $this->weapon->toJsonArray() : null,
+            'lobby' => $this->lobby !== null ? $this->lobby->toJsonArray() : null,
+            'mode' => $this->mode !== null ? $this->mode->toJsonArray(false) : null,
+            'rule' => $this->rule !== null ? $this->rule->toJsonArray() : null,
+            'map' => $this->map !== null ? $this->map->toJsonArray() : null,
+            'weapon' => $this->weapon !== null ? $this->weapon->toJsonArray() : null,
             'freshness' => $this->freshness
                 ? [
                     'freshness' => floatval($this->freshness),
-                    'title' => $this->freshnessModel
+                    'title' => $this->freshnessModel !== null
                         ? $this->freshnessModel->toJsonArray()
                         : null,
                 ]
                 : null,
-            'rank' => $this->rank ? $this->rank->toJsonArray() : null,
+            'rank' => $this->rank !== null ? $this->rank->toJsonArray() : null,
             'rank_exp' => $this->rank_exp,
-            'rank_after' => $this->rankAfter ? $this->rankAfter->toJsonArray() : null,
+            'rank_after' => $this->rankAfter !== null ? $this->rankAfter->toJsonArray() : null,
             'rank_exp_after' => $this->rank_after_exp,
             'x_power' => $this->x_power,
             'x_power_after' => $this->x_power_after,
@@ -1142,16 +1142,16 @@ final class Battle2 extends ActiveRecord
             // ],
             'my_team_id' => $this->my_team_id,
             'his_team_id' => $this->his_team_id,
-            'species' => $this->species ? $this->species->toJsonArray() : null,
-            'gender' => $this->gender ? $this->gender->toJsonArray() : null,
-            'fest_title' => $this->festTitle
+            'species' => $this->species !== null ? $this->species->toJsonArray() : null,
+            'gender' => $this->gender !== null ? $this->gender->toJsonArray() : null,
+            'fest_title' => $this->festTitle !== null
                 ? $this->festTitle->toJsonArray(
                     $this->gender,
                     $this->my_team_fest_theme_id ? $this->myTeamFestTheme?->name : null,
                 )
                 : null,
             'fest_exp' => $this->fest_exp,
-            'fest_title_after' => $this->festTitleAfter
+            'fest_title_after' => $this->festTitleAfter !== null
                 ? $this->festTitleAfter->toJsonArray(
                     $this->gender,
                     $this->my_team_fest_theme_id ? $this->myTeamFestTheme?->name : null,
@@ -1184,19 +1184,19 @@ final class Battle2 extends ActiveRecord
             'special_battle' => $this->special_battle_id
                 ? $this->specialBattle?->toJsonArray()
                 : null,
-            'image_judge' => $this->battleImageJudge
+            'image_judge' => $this->battleImageJudge !== null
                 ? Url::to(
                     Yii::getAlias('@imageurl') . '/' . $this->battleImageJudge->filename,
                     true,
                 )
                 : null,
-            'image_result' => $this->battleImageResult
+            'image_result' => $this->battleImageResult !== null
                 ? Url::to(
                     Yii::getAlias('@imageurl') . '/' . $this->battleImageResult->filename,
                     true,
                 )
                 : null,
-            'image_gear' => $this->battleImageGear
+            'image_gear' => $this->battleImageGear !== null
                 ? Url::to(
                     Yii::getAlias('@imageurl') . '/' . $this->battleImageGear->filename,
                     true,
@@ -1230,8 +1230,8 @@ final class Battle2 extends ActiveRecord
             'events' => $events,
             'splatnet_json' => $splatnetJson,
             'agent' => [
-                'name' => $this->agent ? $this->agent->name : null,
-                'version' => $this->agent ? $this->agent->version : null,
+                'name' => $this->agent !== null ? $this->agent->name : null,
+                'version' => $this->agent !== null ? $this->agent->version : null,
                 'game_version' => $this->agentGameVersion->name ?? null,
                 'game_version_date' => $this->agent_game_version_date,
                 'custom' => $this->ua_custom,
@@ -1243,10 +1243,10 @@ final class Battle2 extends ActiveRecord
                     : null,
             ],
             'automated' => !!$this->is_automated,
-            'environment' => $this->env ? $this->env->text : null,
+            'environment' => $this->env !== null ? $this->env->text : null,
             'link_url' => (string)$this->link_url !== '' ? $this->link_url : null,
             'note' => (string)$this->note !== '' ? $this->note : null,
-            'game_version' => $this->version ? $this->version->name : null,
+            'game_version' => $this->version !== null ? $this->version->name : null,
             'nawabari_bonus' => ($this->rule->key ?? null) === 'nawabari'
                 ? 1000
                 : null,
@@ -1278,8 +1278,8 @@ final class Battle2 extends ActiveRecord
             date('d', $t),
             date('H', $t),
             date('i', $t),
-            $this->map ? Yii::t('app-map2', $this->map->name) : '?',
-            $this->rule ? Yii::t('app-rule2', $this->rule->name) : '?',
+            $this->map !== null ? Yii::t('app-map2', $this->map->name) : '?',
+            $this->rule !== null ? Yii::t('app-rule2', $this->rule->name) : '?',
             $this->is_win === true
                 ? Yii::t('app-results', 'Win')
                 : ($this->is_win === false
@@ -1296,10 +1296,10 @@ final class Battle2 extends ActiveRecord
     {
         $t = ($this->end_at ?: $this->created_at) |> strtotime(...) |> TypeHelper::int(...);
         $mode = (function (): string {
-            if ($this->lobby && $this->lobby->key === 'private') {
+            if ($this->lobby !== null && $this->lobby->key === 'private') {
                 return 'Private Battle';
             }
-            if (!$this->mode) {
+            if ($this->mode === null) {
                 return '';
             }
             switch ($this->mode->key) {
@@ -1307,7 +1307,7 @@ final class Battle2 extends ActiveRecord
                     return 'Private Battle';
 
                 case 'gachi':
-                    if (!$this->lobby) {
+                    if ($this->lobby === null) {
                         return 'Ranked Battle';
                     }
                     return match ($this->lobby->key) {
@@ -1317,7 +1317,7 @@ final class Battle2 extends ActiveRecord
                     };
 
                 case 'fest':
-                    if ($this->lobby && $this->lobby->key === 'squad_4') {
+                    if ($this->lobby !== null && $this->lobby->key === 'squad_4') {
                         return 'Splatfest (Team)';
                     }
                     return 'Splatfest';
@@ -1331,22 +1331,22 @@ final class Battle2 extends ActiveRecord
             $t,
             date('Y/m/d H:i:s', $t),
             Yii::t('app-rule2', $mode),
-            $this->rule ? Yii::t('app-rule2', $this->rule->name) : '',
-            $this->map ? Yii::t('app-map2', $this->map->name) : '',
-            $this->weapon ? Yii::t('app-weapon2', $this->weapon->name) : '',
+            $this->rule !== null ? Yii::t('app-rule2', $this->rule->name) : '',
+            $this->map !== null ? Yii::t('app-map2', $this->map->name) : '',
+            $this->weapon !== null ? Yii::t('app-weapon2', $this->weapon->name) : '',
             $this->is_win === null ? '' : Yii::t('app-results', $this->is_win ? 'Win' : 'Lose'),
             $this->is_knockout === null
                 ? ''
                 : Yii::t('app-results', $this->is_knockout ? 'Knockout' : 'Time is up'),
             $this->my_team_id,
-            $this->rank
+            $this->rank !== null
                 ? trim(sprintf(
                     '%s %s',
                     Yii::t('app-rank2', $this->rank->name),
                     $this->rank_exp ?? '',
                 ))
                 : '',
-            $this->rankAfter
+            $this->rankAfter !== null
                 ? trim(sprintf(
                     '%s %s',
                     Yii::t('app-rank2', $this->rankAfter->name),
@@ -1435,14 +1435,14 @@ final class Battle2 extends ActiveRecord
      */
     private function getPrivateTeamId(array $players): ?string
     {
-        if (!$this->lobby || $this->lobby->key !== 'private') {
+        if ($this->lobby === null || $this->lobby->key !== 'private') {
             return null;
         }
 
         $playerIds = array_map(
             static function ($player): ?string {
                 $id = trim($player->splatnet_id ?? '');
-                return preg_match('/^[0-9a-f]{16}$/u', $id)
+                return preg_match('/^[0-9a-f]{16}$/u', $id) === 1
                     ? $id
                     : null;
             },
@@ -1525,14 +1525,14 @@ final class Battle2 extends ActiveRecord
         };
 
         foreach ([$this->headgear, $this->clothing, $this->shoes] as $gearConf) {
-            if (!$gearConf || !$gearConf->primaryAbility) {
+            if ($gearConf === null || $gearConf->primaryAbility === null) {
                 return null;
             }
 
             $haveDoubler = ($gearConf->primaryAbility->key === 'ability_doubler');
             $addAbility($gearConf->primaryAbility, true, $haveDoubler);
             foreach ($gearConf->secondaries as $secondary) {
-                if ($secondary->ability) {
+                if ($secondary->ability !== null) {
                     $addAbility($secondary->ability, false, $haveDoubler);
                 }
             }
@@ -1566,7 +1566,7 @@ final class Battle2 extends ActiveRecord
     public function adjustUserWeapon(int|string|array|null $weaponIds, ?int $excludeBattle = null): void
     {
         $weaponIds = array_unique(array_filter((array)$weaponIds, static fn ($value): bool => $value > 0));
-        if (!$weaponIds) {
+        if ($weaponIds === []) {
             return;
         }
         // $list: [weapon_id => attrs, ...]
@@ -1595,7 +1595,7 @@ final class Battle2 extends ActiveRecord
         }
         foreach ($weaponIds as $weapon_id) {
             if (isset($list[$weapon_id])) {
-                if (!$model = UserWeapon2::findOne(['user_id' => $this->user_id, 'weapon_id' => $weapon_id])) {
+                if (($model = UserWeapon2::findOne(['user_id' => $this->user_id, 'weapon_id' => $weapon_id])) === null) {
                     $model = Yii::createObject([
                         'class' => UserWeapon2::class,
                         'user_id' => $this->user_id,
@@ -1606,7 +1606,7 @@ final class Battle2 extends ActiveRecord
                 $model->last_used_at = $list[$weapon_id]['last_used_at'];
                 $model->save();
             } else {
-                if ($model = UserWeapon2::findOne(['user_id' => $this->user_id, 'weapon_id' => $weapon_id])) {
+                if (($model = UserWeapon2::findOne(['user_id' => $this->user_id, 'weapon_id' => $weapon_id])) !== null) {
                     $model->delete();
                 }
             }

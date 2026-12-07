@@ -49,7 +49,7 @@ $pointData = array_filter(
       $y2 = Color::getYUVFromRGB(intval(substr($c2, 0, 2), 16), intval(substr($c2, 2, 2), 16), intval(substr($c2, 4, 2), 16))[0];
 
       $err = StandardError::winpct($model->wins, $battles);
-      if (!$err) {
+      if (($err ?? []) === []) {
         return [
           'x' => $y2 - $y1,
           'y' => 100 * $model->wins / $battles,
@@ -90,8 +90,8 @@ $regression = $correlationCoefficient !== null && abs($correlationCoefficient) >
   : null;
 
 $xList = array_map(static fn (array $v): float => TypeHelper::float($v['x']), $pointData);
-$minX = $regression && $xList ? min($xList) : null;
-$maxX = $regression && $xList ? max($xList) : null;
+$minX = $regression !== null && $xList !== [] ? min($xList) : null;
+$maxX = $regression !== null && $xList !== [] ? max($xList) : null;
 
 $chartData = [
   'data' => [
@@ -122,7 +122,7 @@ $chartData = [
             static fn (StatInkColor3 $model): string => sprintf('#%s', substr($model->color1, 0, 6)),
           ),
         ],
-        $regression
+        $regression !== null
           ? [
             'type' => 'line',
             'label' => $regression->getEquation(),
@@ -238,7 +238,7 @@ $this->registerJs('
     ) . "\n"
     : ''
   ?>
-  <?= $regression
+  <?= $regression !== null
     ? Html::tag(
       'p',
       vsprintf('%s: %s', [

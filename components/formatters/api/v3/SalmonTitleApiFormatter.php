@@ -18,7 +18,7 @@ final class SalmonTitleApiFormatter
      */
     public static function toJson(?SalmonTitle3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

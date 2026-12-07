@@ -698,12 +698,12 @@ class User extends ActiveRecord implements IdentityInterface
                 'ikanakama2' => (string)$this->ikanakama2
                     ? sprintf('https://ikanakama.ink/users/%d', $this->ikanakama2)
                     : null,
-                'environment' => $this->env ? $this->env->text : null,
+                'environment' => $this->env !== null ? $this->env->text : null,
             ],
-            'stat' => $this->userStat ? $this->userStat->toJsonArray() : null,
+            'stat' => $this->userStat !== null ? $this->userStat->toJsonArray() : null,
             'stats' => [
-                'v1' => $this->userStat ? $this->userStat->toJsonArray() : null,
-                'v2' => $this->userStat2 ? $this->userStat2->toJsonArray() : null,
+                'v1' => $this->userStat !== null ? $this->userStat->toJsonArray() : null,
+                'v2' => $this->userStat2 !== null ? $this->userStat2->toJsonArray() : null,
             ],
         ];
     }
@@ -755,9 +755,9 @@ class User extends ActiveRecord implements IdentityInterface
                 'ikanakama2' => (string)$this->ikanakama2
                     ? sprintf('https://ikanakama.ink/users/%d', $this->ikanakama2)
                     : null,
-                'environment' => $this->env ? $this->env->text : null,
+                'environment' => $this->env !== null ? $this->env->text : null,
             ],
-            'stats' => $stats ? $stats->toJsonArray() : null,
+            'stats' => $stats !== null ? $stats->toJsonArray() : null,
         ];
     }
 
@@ -822,7 +822,7 @@ class User extends ActiveRecord implements IdentityInterface
 
     public function getIconUrl(string $ext = 'svg'): string
     {
-        return $this->userIcon
+        return $this->userIcon !== null
             ? $this->userIcon->url
             : $this->getJdenticonUrl($ext);
     }

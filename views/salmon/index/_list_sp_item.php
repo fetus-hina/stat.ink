@@ -81,7 +81,7 @@ $myData = $model->myData;
           <?= Html::encode(
             Yii::t(
               'app-special2',
-              ($myData && $myData->special_id
+              ($myData !== null && $myData->special_id
                 ? $myData->special?->name
                 : '?') ?? '',
             ),

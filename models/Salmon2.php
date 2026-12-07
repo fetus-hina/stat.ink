@@ -434,7 +434,7 @@ final class Salmon2 extends ActiveRecord
     {
         $myData = $this->getMyData();
         $waves = $this->getPlayWaves();
-        if (!$myData || !$waves) {
+        if ($myData === null || !$waves) {
             return null;
         }
 
@@ -445,7 +445,7 @@ final class Salmon2 extends ActiveRecord
     {
         $myData = $this->getMyData();
         $waves = $this->getPlayWaves();
-        if (!$myData || !$waves) {
+        if ($myData === null || !$waves) {
             return null;
         }
 
@@ -586,7 +586,7 @@ final class Salmon2 extends ActiveRecord
     {
         $isCleared = $this->clear_waves === null ? null : ($this->clear_waves >= 3);
         $gender = null;
-        if ($myData = $this->getMyData()) {
+        if (($myData = $this->getMyData()) !== null) {
             $gender = $myData->gender;
         }
 
@@ -616,11 +616,11 @@ final class Salmon2 extends ActiveRecord
             'title_exp_after' => $this->title_after_exp,
             'boss_appearances' => $this->getBossAppearancesMap(),
             'waves' => $this->getWavesMap(),
-            'my_data' => $myData ? $myData->toJsonArray() : null,
+            'my_data' => $myData !== null ? $myData->toJsonArray() : null,
             'teammates' => $this->getTeammatesMap(),
             'agent' => [
-                'name' => $this->agent ? $this->agent->name : null,
-                'version' => $this->agent ? $this->agent->version : null,
+                'name' => $this->agent !== null ? $this->agent->name : null,
+                'version' => $this->agent !== null ? $this->agent->version : null,
             ],
             'automated' => !!$this->is_automated,
             'note' => (string)$this->note !== '' ? $this->note : null,
@@ -716,7 +716,7 @@ final class Salmon2 extends ActiveRecord
     public function toCSVArray(): array
     {
         $gender = null;
-        if ($myData = $this->getMyData()) {
+        if (($myData = $this->getMyData()) !== null) {
             $gender = $myData->gender;
         }
 
@@ -757,14 +757,14 @@ final class Salmon2 extends ActiveRecord
                 $this->title_after_exp,
             ],
             array_map(function (int $w): array {
-                if (!$wave = $this->waves[$w - 1] ?? null) {
+                if (($wave = $this->waves[$w - 1] ?? null) === null) {
                     $quotas = $this->getQuota();
                     return [
                         '', // event
                         '', // event
                         '', // water
                         '', // water
-                        $quotas ? $quotas[$w - 1] : '',
+                        ($quotas ?? []) !== [] ? $quotas[$w - 1] : '',
                         '', // delivers
                         '', // appearances
                         '', // power eggs
@@ -784,8 +784,8 @@ final class Salmon2 extends ActiveRecord
             }, range(1, 3)),
             array_map(static function (int $i) use ($players): array {
                 $p = $players[$i] ?? null;
-                $weapons = $p ? $p->weapons : [];
-                $spUses = $p ? $p->specialUses : [];
+                $weapons = $p !== null ? $p->weapons : [];
+                $spUses = $p !== null ? $p->specialUses : [];
 
                 return [
                     $p->splatnet_id ?? '',
@@ -868,7 +868,7 @@ final class Salmon2 extends ActiveRecord
      */
     public function getTeammatesMap(): ?array
     {
-        if (!$list = $this->getTeamMates()) {
+        if ((($list = $this->getTeamMates()) ?? []) === []) {
             return null;
         }
 
@@ -880,7 +880,7 @@ final class Salmon2 extends ActiveRecord
 
     public function getIsEditable(): bool
     {
-        if (!$loggedIn = Yii::$app->user->identity) {
+        if (($loggedIn = Yii::$app->user->identity) === null) {
             return false;
         }
 

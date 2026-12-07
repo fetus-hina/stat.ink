@@ -77,7 +77,7 @@ trait Util
                     (string)$additionalDescription,
                 ])),
         ];
-        if ($enumValues) {
+        if (($enumValues ?? []) !== []) {
             $result['enum'] = $enumValues;
         }
         return $result;
@@ -96,7 +96,7 @@ trait Util
         ?string $keyLabelHtml = null,
         string|array|null $splatnetKeys = null,
     ): ?string {
-        if (!$items) {
+        if ($items === []) {
             return null;
         }
 
@@ -157,7 +157,7 @@ trait Util
         return Html::tag('thead', Html::tag('tr', implode('', [
             Html::tag('th', $keyLabelHtml),
             Html::tag('th', Html::encode($valueLabel)),
-            $splatnetKeys
+            $splatnetKeys !== []
                 ? Html::tag(
                     'th',
                     Html::encode(Yii::t('app-apidoc2', 'SplatNet specified ID')),

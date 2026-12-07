@@ -21,7 +21,7 @@ use yii\widgets\DetailView;
  * @var View $this
  */
 
-if (!$effects = $battle->abilityEffects) {
+if (($effects = $battle->abilityEffects) === null) {
   return '';
 }
 
@@ -99,7 +99,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
           return '';
         }
 
-        if (!$weapon = $battle->weapon) {
+        if (($weapon = $battle->weapon) === null) {
           return $f->asPercent($pct, 1);
         }
 
@@ -114,7 +114,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
           return '';
         }
 
-        if (!$weapon = $battle->weapon) {
+        if (($weapon = $battle->weapon) === null) {
           return $f->asInteger($value);
         }
 
@@ -140,7 +140,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
               'sec' => $f->asDecimal($value, 2),
               'cnt' => $f->asInteger($value2),
             ]),
-          $weapon
+          $weapon !== null
             ? '(' . Yii::t('app-special', $weapon->special->name) . ')'
             : null,
         ]));
@@ -159,7 +159,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
           Yii::t('app-show', '{pct} % loss', [
             'pct' => $f->asDecimal($value * 100, 1),
           ]),
-          $weapon
+          $weapon !== null
             ? '(' . Yii::t('app-weapon', $weapon->name) . ')'
             : null,
         ]));

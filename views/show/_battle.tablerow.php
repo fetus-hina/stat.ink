@@ -45,25 +45,25 @@ $f = Yii::$app->formatter;
     ) . "\n" ?>
 <?php endif ?>
   </td>
-  <td class="cell-lobby"><?= Html::encode($model->lobby ? Yii::t('app-rule', $model->lobby->name) : '?') ?></td>
-  <td class="cell-rule"><?= Html::encode($model->rule ? Yii::t('app-rule', $model->rule->name) : '?') ?></td>
+  <td class="cell-lobby"><?= Html::encode($model->lobby !== null ? Yii::t('app-rule', $model->lobby->name) : '?') ?></td>
+  <td class="cell-rule"><?= Html::encode($model->rule !== null ? Yii::t('app-rule', $model->rule->name) : '?') ?></td>
   <td class="cell-rule-short"><?=
     Html::tag(
       'span',
-      Html::encode($model->rule ? Yii::t('app-rule', $model->rule->short_name) : '?'),
-      ['class' => 'auto-tooltip', 'title' => $model->rule ? Yii::t('app-rule', $model->rule->name) : '?'],
+      Html::encode($model->rule !== null ? Yii::t('app-rule', $model->rule->short_name) : '?'),
+      ['class' => 'auto-tooltip', 'title' => $model->rule !== null ? Yii::t('app-rule', $model->rule->name) : '?'],
     )
   ?></td>
-  <td class="cell-map"><?= Html::encode($model->map ? Yii::t('app-map', $model->map->name) : '?') ?></td>
+  <td class="cell-map"><?= Html::encode($model->map !== null ? Yii::t('app-map', $model->map->name) : '?') ?></td>
   <td class="cell-map-short"><?=
     Html::tag(
       'span',
-      Html::encode($model->map ? Yii::t('app-map', $model->map->short_name) : '?'),
-      ['class' => 'auto-tooltip', 'title' => $model->map ? Yii::t('app-map', $model->map->name) : '?'],
+      Html::encode($model->map !== null ? Yii::t('app-map', $model->map->short_name) : '?'),
+      ['class' => 'auto-tooltip', 'title' => $model->map !== null ? Yii::t('app-map', $model->map->name) : '?'],
     )
   ?></td>
   <td class="cell-main-weapon"><?=
-    $model->weapon
+    $model->weapon !== null
       ? Html::tag(
         'span',
         Html::encode(Yii::t('app-weapon', $model->weapon->name)),
@@ -84,7 +84,7 @@ $f = Yii::$app->formatter;
       : Html::encode('?')
   ?></td>
   <td class="cell-main-weapon-short"><?=
-    $model->weapon
+    $model->weapon !== null
       ? Html::tag(
         'span',
         Yii::t('app-weapon', $model->weapon->name) |> WeaponShortener::makeShorter(...) |> Html::encode(...),
@@ -104,10 +104,10 @@ $f = Yii::$app->formatter;
       )
       : Html::encode('?')
   ?></td>
-  <td class="cell-sub-weapon"><?= Html::encode($model->weapon ? Yii::t('app-subweapon', $model->weapon->subweapon->name) : '?') ?></td>
-  <td class="cell-special"><?= Html::encode($model->weapon ? Yii::t('app-special', $model->weapon->special->name) : '?') ?></td>
+  <td class="cell-sub-weapon"><?= Html::encode($model->weapon !== null ? Yii::t('app-subweapon', $model->weapon->subweapon->name) : '?') ?></td>
+  <td class="cell-special"><?= Html::encode($model->weapon !== null ? Yii::t('app-special', $model->weapon->special->name) : '?') ?></td>
   <td class="cell-rank"><?= Html::encode(
-    $model->rank
+    $model->rank !== null
       ? implode(' ', [
         Yii::t('app-rank', $model->rank->name),
         $model->rank_exp,
@@ -115,7 +115,7 @@ $f = Yii::$app->formatter;
       : '',
   ) ?></td>
   <td class="cell-rank-after"><?= Html::encode(
-    $model->rankAfter
+    $model->rankAfter !== null
       ? implode(' ', [
         Yii::t('app-rank', $model->rankAfter->name),
         $model->rank_exp_after,

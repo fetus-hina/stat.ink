@@ -17,7 +17,7 @@ return [
   'format' => 'raw',
   'value' => static function (Salmon3 $model): ?string {
     $stage = $model->is_big_run ? $model->bigStage : $model->stage;
-    if (!$stage) {
+    if ($stage === null) {
       return null;
     }
 

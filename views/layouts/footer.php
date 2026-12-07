@@ -58,7 +58,7 @@ if (!is_string($discordInviteCode)) {
             ),
           )
           : null,
-        $committed
+        $committed !== null
           ? Html::tag(
             'time',
             Html::encode(
@@ -78,7 +78,7 @@ if (!is_string($discordInviteCode)) {
       <?= implode(' ', [
         Html::encode(sprintf(
           'Copyright © 2015-%s AIZAWA Hina.',
-          $committed ? $committed->format('Y') : 2017,
+          $committed !== null ? $committed->format('Y') : 2017,
         )),
         Html::a(
           Icon::github(),

@@ -26,7 +26,7 @@ return [
     }
 
     $schedule = $model->schedule;
-    if (!$schedule) {
+    if ($schedule === null) {
       return null;
     }
 
@@ -73,7 +73,7 @@ return [
         ])
         ->limit(1)
         ->one();
-      if ($eggstraStats && $eggstraStats->golden_eggs > 0) {
+      if ($eggstraStats !== null && $eggstraStats->golden_eggs > 0) {
         $parts[] = vsprintf('%s %s', [
           Icon::goldenEgg(),
           Yii::$app->formatter->asInteger($eggstraStats->golden_eggs),
@@ -93,7 +93,7 @@ return [
         ])
         ->limit(1)
         ->one();
-      if ($bigrunStats && $bigrunStats->golden_eggs > 0) {
+      if ($bigrunStats !== null && $bigrunStats->golden_eggs > 0) {
         $parts[] = implode(' ', [
           Icon::goldenEgg(),
           Yii::$app->formatter->asInteger($bigrunStats->golden_eggs),

@@ -93,7 +93,7 @@ foreach ($series as $key => $info) {
     'borderColor' => new JsExpression($info['color']),
     'borderWidth' => 2,
     'data' => $data,
-    'label' => $data
+    'label' => $data !== []
       ? vsprintf('%s (n=%s)', [$info['label'], $fmt->asInteger($n)])
       : vsprintf('%s (%s)', [$info['label'], Yii::t('app', 'Not enough data is available.')]),
     'pointRadius' => 0,

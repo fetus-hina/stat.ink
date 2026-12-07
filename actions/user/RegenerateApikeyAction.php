@@ -23,7 +23,7 @@ final class RegenerateApikeyAction extends BaseAction
     public function run(): Response
     {
         $response = Yii::$app->response;
-        if (!$user = Yii::$app->user->identity) {
+        if (($user = Yii::$app->user->identity) === null) {
             throw new ServerErrorHttpException();
         }
         $user->api_key = User::generateNewApiKey();

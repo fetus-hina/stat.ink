@@ -43,7 +43,7 @@ final class PerLobby extends Widget
     {
         $user = $this->user;
         $model = $this->model;
-        if (!$user || !$model) {
+        if ($user === null || $model === null) {
             return '';
         }
 
@@ -175,7 +175,7 @@ final class PerLobby extends Widget
     private function attrPeakRank(): array
     {
         $peakRank = $this->peakRank;
-        if (!$peakRank) {
+        if (($peakRank ?? []) === []) {
             return self::attribute(require __DIR__ . '/items/empty.php');
         }
 

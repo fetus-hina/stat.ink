@@ -123,7 +123,7 @@ final class UuidListAction extends Action
             ->andWhere(['key' => $lobby])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             throw new BadRequestHttpException("Unknown lobby key {$lobby}");
         }
 

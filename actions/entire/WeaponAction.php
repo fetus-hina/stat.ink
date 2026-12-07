@@ -60,7 +60,7 @@ final class WeaponAction extends Action
         if (is_scalar($key)) {
             $this->weapon = Weapon::findOne(['key' => $key]);
         }
-        if (!$this->weapon) {
+        if ($this->weapon === null) {
             throw new NotFoundHttpException(
                 Yii::t('yii', 'Page not found.'),
             );
@@ -69,7 +69,7 @@ final class WeaponAction extends Action
         $key = Yii::$app->request->get('rule');
         if ($key !== '' && $key !== null && is_scalar($key)) {
             $this->rule = Rule::findOne(['key' => $key]);
-            if (!$this->rule) {
+            if ($this->rule === null) {
                 throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
             }
         }
@@ -77,7 +77,7 @@ final class WeaponAction extends Action
 
     public function run(): Response|string
     {
-        if (!$this->rule) {
+        if ($this->rule === null) {
             return TypeHelper::instanceOf($this->controller, Controller::class)->redirect(['entire/weapon',
                 'weapon' => $this->weapon?->key,
                 'rule' => 'nawabari',

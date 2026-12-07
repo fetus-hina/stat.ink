@@ -61,7 +61,7 @@ final class Splatfest3Action extends Action
                 ->orderBy(['start_at' => SORT_DESC])
                 ->limit(1)
                 ->one();
-            if (!$model) {
+            if ($model === null) {
                 self::error404();
             }
             return $controller->redirect(['entire/splatfest3', 'id' => $model->id]);
@@ -79,7 +79,7 @@ final class Splatfest3Action extends Action
             ->orderBy(['start_at' => SORT_DESC])
             ->limit(1)
             ->one();
-        if (!$model) {
+        if ($model === null) {
             self::error404();
         }
 
@@ -278,7 +278,7 @@ final class Splatfest3Action extends Action
             }
         }
 
-        return $cases
+        return $cases !== []
             ? sprintf('(CASE %s END)', implode(' ', $cases))
             : null;
     }
@@ -354,7 +354,7 @@ final class Splatfest3Action extends Action
             ->cache(86400)
             ->one($db);
 
-        if (!$attackers || !$lobby || !$tricolor) {
+        if ($attackers === null || $lobby === null || $tricolor === null) {
             throw new ServerErrorHttpException();
         }
 
@@ -472,7 +472,7 @@ final class Splatfest3Action extends Action
             ->cache(86400)
             ->one($db);
 
-        if (count($lobbyIds) !== 2 || !$nawabari) {
+        if (count($lobbyIds) !== 2 || $nawabari === null) {
             throw new ServerErrorHttpException();
         }
 

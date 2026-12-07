@@ -30,7 +30,7 @@ final class Splatfest2Theme extends ActiveRecord
 {
     public static function findOrCreate(string $name): ?self
     {
-        if ($model = static::findOne(['name' => $name])) {
+        if (($model = static::findOne(['name' => $name])) !== null) {
             return $model;
         }
         if (!self::lockForFindOrCreate()) {
@@ -38,7 +38,7 @@ final class Splatfest2Theme extends ActiveRecord
         }
         try {
             // maybe created in another process while getting a lock
-            if ($model = static::findOne(['name' => $name])) {
+            if (($model = static::findOne(['name' => $name])) !== null) {
                 return $model;
             }
 

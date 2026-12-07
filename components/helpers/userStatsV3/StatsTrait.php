@@ -155,7 +155,7 @@ trait StatsTrait
                 ->andWhere(['rank' => TypeHelper::intOrNull($row['_peak_rank_rank']) ?? 0])
                 ->limit(1)
                 ->one($db);
-            if ($rankModel) {
+            if ($rankModel !== null) {
                 $model->peak_rank_id = $rankModel->id;
                 $model->peak_s_plus = $rankModel->key === 's+' ? (int)$model->peak_s_plus : null;
                 $model->peak_season = self::getPeakSeasonByRank(

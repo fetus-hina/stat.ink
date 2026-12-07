@@ -122,7 +122,7 @@ final class PlayerName2Widget extends Widget
             $anonId = substr(
                 hash(
                     'sha256',
-                    preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $this->player->anonymizeSeed ?? '', $match)
+                    preg_match('/^([0-9a-f]{2}+)[0-9a-f]?$/', $this->player->anonymizeSeed ?? '', $match) === 1
                         ? TypeHelper::string(hex2bin($match[1]))
                         : $this->player->anonymizeSeed ?? '',
                 ),

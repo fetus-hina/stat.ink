@@ -52,7 +52,7 @@ return [
       ->cache(86400)
       ->limit(1)
       ->one();
-    if (!$season) {
+    if ($season === null) {
       return null;
     }
 

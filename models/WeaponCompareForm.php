@@ -75,7 +75,7 @@ final class WeaponCompareForm extends Model
 
     public function hasAttribute(string $name): bool
     {
-        if (!preg_match('/^(?:weapon|rule)(\d+)$/', $name, $match)) {
+        if (preg_match('/^(?:weapon|rule)(\d+)$/', $name, $match) !== 1) {
             return false;
         }
         return $match[1] >= 1 && $match[1] <= static::NUMBER;

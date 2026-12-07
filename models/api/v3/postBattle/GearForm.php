@@ -111,14 +111,14 @@ final class GearForm extends Model
     private function findOrCreateConfiguration(string $fingerprint): ?GearConfiguration3
     {
         $model = $this->findByFingerprint($fingerprint);
-        if ($model) {
+        if ($model !== null) {
             return $model;
         }
 
         $lock = CriticalSection::lock(__METHOD__, 60);
         try {
             $model = $this->findByFingerprint($fingerprint);
-            if ($model) {
+            if ($model !== null) {
                 return $model;
             }
 
@@ -127,7 +127,7 @@ final class GearForm extends Model
                     $model = Yii::createObject([
                         'class' => GearConfiguration3::class,
                         'fingerprint' => $fingerprint,
-                        'ability_id' => ($ability = $this->findAbility($this->primary_ability))
+                        'ability_id' => (($ability = $this->findAbility($this->primary_ability)) !== null)
                             ? $ability->id
                             : null,
                     ]);
@@ -142,7 +142,7 @@ final class GearForm extends Model
                         $model2 = Yii::createObject([
                             'class' => GearConfigurationSecondary3::class,
                             'config_id' => $model->id,
-                            'ability_id' => ($ability = $this->findAbility($key))
+                            'ability_id' => (($ability = $this->findAbility($key)) !== null)
                                 ? $ability->id
                                 : null,
                         ]);

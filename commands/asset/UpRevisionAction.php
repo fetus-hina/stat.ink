@@ -78,7 +78,7 @@ final class UpRevisionAction extends Action
         $path = (string)Yii::getAlias('@app/REVISION');
         if (file_exists($path) && is_readable($path)) {
             $revision = trim((string)file_get_contents($path));
-            if (preg_match('/^[0-9a-f]{40,}$/i', $revision)) {
+            if (preg_match('/^[0-9a-f]{40,}$/i', $revision) === 1) {
                 return $this->makeGitShortRevision($revision);
             }
         }
@@ -99,7 +99,7 @@ final class UpRevisionAction extends Action
         $line = $result->getLastLine();
         if ($result->isSuccessful() && $line !== null) {
             $revision = trim($line);
-            if (preg_match('/^[0-9a-f]{40,}$/i', $revision)) {
+            if (preg_match('/^[0-9a-f]{40,}$/i', $revision) === 1) {
                 return $this->makeGitShortRevision($revision);
             }
         }

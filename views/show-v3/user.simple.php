@@ -73,7 +73,7 @@ OgpHelper::profileV3($this, $user, $permLink);
     'jsonUrl' => array_merge(
       $filter->toPermLink(),
       ['show-v3/user-json',
-        'full' => preg_match('/^(?:en|ja)-/', (string)Yii::$app->language) ? null : '1',
+        'full' => preg_match('/^(?:en|ja)-/', (string)Yii::$app->language) === 1 ? null : '1',
         'page' => ArrayHelper::getValue(Yii::$app->request->get(), 'page'),
         'per-page' => ArrayHelper::getValue(Yii::$app->request->get(), 'per-page'),
         'screen_name' => $user->screen_name,

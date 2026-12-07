@@ -63,13 +63,13 @@ trait Salmon3Formatter
             'stage' => null,
             'summary' => (static function () use ($battle): ?string {
                 $stage = $battle->stage ?? $battle->bigStage;
-                if (!$stage && $battle->clear_waves === null) {
+                if ($stage === null && $battle->clear_waves === null) {
                     return null;
                 }
 
                 $stageName = '?';
                 $result = '?';
-                if ($stage) {
+                if ($stage !== null) {
                     $stageName = Yii::t('app-map3', $stage->name);
                 }
 
@@ -78,7 +78,7 @@ trait Salmon3Formatter
                     if ($battle->clear_waves >= $expectWaves) {
                         if (
                             !$battle->is_eggstra_work &&
-                            $battle->kingSalmonid &&
+                            $battle->kingSalmonid !== null &&
                             $battle->clear_extra !== null
                         ) {
                             $result = vsprintf('%s:%s', [

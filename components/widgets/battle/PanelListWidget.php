@@ -99,7 +99,7 @@ final class PanelListWidget extends Widget
                 $ret[] = $tmp;
             }
         }
-        if ($ret) {
+        if ($ret !== []) {
             return Html::tag(
                 'table',
                 implode('', $ret),

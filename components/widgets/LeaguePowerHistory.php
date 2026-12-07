@@ -51,7 +51,7 @@ final class LeaguePowerHistory extends Widget
     #[Override]
     public function run(): string
     {
-        if (!$history = $this->getHistory()) {
+        if ((($history = $this->getHistory()) ?? []) === []) {
             return '';
         }
 
@@ -93,7 +93,7 @@ final class LeaguePowerHistory extends Widget
                         ])),
                         $max[1],
                     ),
-                    'highestEver' => $maxEver
+                    'highestEver' => ($maxEver ?? []) !== []
                         ? Html::a(
                             Html::encode(vsprintf('%s: %s', [
                                 Yii::t('app', 'Highest (this teammates)'),
@@ -245,7 +245,7 @@ final class LeaguePowerHistory extends Widget
             ->orderBy(['id' => SORT_DESC])
             ->limit(1)
             ->one();
-        if (!$maxData) {
+        if ($maxData === null) {
             return null;
         }
 

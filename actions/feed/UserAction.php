@@ -68,7 +68,7 @@ final class UserAction extends Action
 
         $resp->format = 'raw';
 
-        if (!$user = User::findOne(['screen_name' => $model->screen_name])) {
+        if (($user = User::findOne(['screen_name' => $model->screen_name])) === null) {
             $resp->format = 'json';
             $resp->statusCode = 500;
             $resp->statusText = 'Internal Server Error';
@@ -206,8 +206,8 @@ final class UserAction extends Action
                 FeedEntryContent::title(
                     sprintf(
                         '%s / %s / %s - %s (#%d)',
-                        $battle->rule ? Yii::t('app-rule', $battle->rule->name, [], $lang) : '???',
-                        $battle->map ? Yii::t('app-map', $battle->map->name, [], $lang) : '???',
+                        $battle->rule !== null ? Yii::t('app-rule', $battle->rule->name, [], $lang) : '???',
+                        $battle->map !== null ? Yii::t('app-map', $battle->map->name, [], $lang) : '???',
                         $battle->is_win !== null
                             ? Yii::t('app-results', $battle->is_win ? 'Won' : 'Lost', [], $lang)
                             : '???',
@@ -235,12 +235,12 @@ final class UserAction extends Action
         $html = '';
         // The img tags are written by hand: Html::img() omits the slash of the void element, and
         // the Atom renderer of laminas-feed loads the content as XML (unless ext-tidy is loaded)
-        if ($battle->battleImageResult || $battle->battleImageJudge) {
+        if ($battle->battleImageResult !== null || $battle->battleImageJudge !== null) {
             $html .= '<p>';
-            if ($battle->battleImageResult) {
+            if ($battle->battleImageResult !== null) {
                 $html .= sprintf('<img src="%s" />', Html::encode($battle->battleImageResult->url));
             }
-            if ($battle->battleImageJudge) {
+            if ($battle->battleImageJudge !== null) {
                 $html .= sprintf('<img src="%s" />', Html::encode($battle->battleImageJudge->url));
             }
             $html .= '</p>';
@@ -256,31 +256,31 @@ final class UserAction extends Action
                 Yii::t($category, $value, [], $lang),
             );
         };
-        if ($battle->lobby) {
+        if ($battle->lobby !== null) {
             $addTranslatedItem('Lobby', $battle->lobby->name, 'app-rule');
         }
-        if ($battle->rule) {
+        if ($battle->rule !== null) {
             $addTranslatedItem('Mode', $battle->rule->name, 'app-rule');
         }
-        if ($battle->map) {
+        if ($battle->map !== null) {
             $addTranslatedItem('Stage', $battle->map->name, 'app-map');
         }
-        if ($battle->weapon) {
+        if ($battle->weapon !== null) {
             $addTranslatedItem('Weapon', $battle->weapon->name, 'app-weapon');
         }
-        if ($battle->rank || $battle->rankAfter) {
+        if ($battle->rank !== null || $battle->rankAfter !== null) {
             $addItem(
                 Yii::t('app', 'Rank', [], $lang),
                 sprintf(
                     '%s → %s',
-                    $battle->rank
+                    $battle->rank !== null
                         ? sprintf(
                             '%s %s',
                             Yii::t('app-rank', $battle->rank->name, [], $lang),
                             $battle->rank_exp ?? '',
                         )
                         : '???',
-                    $battle->rankAfter
+                    $battle->rankAfter !== null
                         ? sprintf(
                             '%s %s',
                             Yii::t('app-rank', $battle->rankAfter->name, [], $lang),
@@ -316,7 +316,7 @@ final class UserAction extends Action
                     : sprintf('%.2f', $battle->kill_ratio),
             );
         }
-        if ($dl) {
+        if ($dl !== []) {
             $html .= '<dl>' . implode('', $dl) . '</dl>';
         }
         return $html ? $html : '<p>Splatlog</p>';

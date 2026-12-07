@@ -48,7 +48,7 @@ $errInfo = StandardError::winpct($wins, $battles);
   </td>
   <td class="text-center">
     <?= (
-      $errInfo
+      ($errInfo ?? []) !== []
         ? vsprintf('%s±%s %%', [
           $fmt->asDecimal($errInfo['rate'] * 100.0, 1),
           $fmt->asDecimal($errInfo['err95ci'] * 100.0, 1),

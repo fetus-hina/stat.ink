@@ -90,7 +90,7 @@ class Migration extends BaseMigration
 
     protected function doVacuumTables(): void
     {
-        if (!$tables = $this->vacuumTables()) {
+        if (($tables = $this->vacuumTables()) === []) {
             return;
         }
 
@@ -218,7 +218,7 @@ class Migration extends BaseMigration
             }
         }
 
-        if ($alter) {
+        if ($alter !== []) {
             $sql = 'ALTER TABLE ' . $db->quoteTableName($table) . ' ' . implode(', ', $alter);
             $db->createCommand($sql)->execute();
         }
@@ -227,7 +227,7 @@ class Migration extends BaseMigration
             $db->createCommand($comment)->execute();
         }
 
-        if ($alter || $comments) {
+        if ($alter !== [] || $comments !== []) {
             $db->getSchema()->refreshTableSchema($table);
         }
 

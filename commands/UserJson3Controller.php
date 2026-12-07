@@ -51,7 +51,7 @@ final class UserJson3Controller extends Controller
             ->andWhere(['id' => TypeHelper::int(TypeHelper::array($row)['user_id'] ?? null)])
             ->limit(1)
             ->one();
-            if ($user) {
+            if ($user !== null) {
                 UserExportJson3Job::pushQueue($user);
                 vfprintf(STDERR, "%s(): push queue %d\n", [
                     __METHOD__,
@@ -69,7 +69,7 @@ final class UserJson3Controller extends Controller
             ->andWhere(['id' => $id])
             ->limit(1)
             ->one();
-        if (!$user) {
+        if ($user === null) {
             fwrite(STDERR, "Failed to find user {$id}\n");
             return 1;
         }

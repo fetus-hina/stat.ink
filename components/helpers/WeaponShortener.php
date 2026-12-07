@@ -54,7 +54,7 @@ final class WeaponShortener extends Component
      */
     protected function setupDictionary(): array
     {
-        if (!preg_match('/^([[:alnum:]]+)/', (string)Yii::$app->language, $match)) {
+        if (preg_match('/^([[:alnum:]]+)/', (string)Yii::$app->language, $match) !== 1) {
             return [];
         }
 

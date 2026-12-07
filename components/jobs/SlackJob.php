@@ -64,7 +64,7 @@ final class SlackJob extends BaseObject implements JobInterface
     {
         // make this method public for testing
 
-        if (!$battle) {
+        if ($battle === null) {
             return;
         }
 

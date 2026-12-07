@@ -88,7 +88,7 @@ final class m171015_172713_timezone_group_data extends Migration
         ];
         $groups = $this->getGroups();
         foreach ($list as $groupName => $timeZones) {
-            if (!$timeZones) {
+            if ($timeZones === []) {
                 continue;
             }
             $this->update(

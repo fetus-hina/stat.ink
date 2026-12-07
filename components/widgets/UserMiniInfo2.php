@@ -138,7 +138,7 @@ final class UserMiniInfo2 extends Widget
 
     private function renderStatsTotal(?UserStat2 $model): ?string
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 
@@ -256,7 +256,7 @@ final class UserMiniInfo2 extends Widget
 
     private function renderStatsRegular(?UserStat2 $model): ?string
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 
@@ -388,7 +388,7 @@ final class UserMiniInfo2 extends Widget
 
     private function renderStatsRanked(?UserStat2 $model): ?string
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

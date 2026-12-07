@@ -90,7 +90,7 @@ abstract class AssetBundle extends BaseAssetBundle
     {
         Yii::beginProfile("makeDummyFiles({$from}, {$to})", __METHOD__);
         try {
-            if (!$this->dummyFiles) {
+            if ($this->dummyFiles === []) {
                 return;
             }
 

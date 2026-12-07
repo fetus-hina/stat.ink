@@ -111,7 +111,7 @@ final class PhpController extends Controller
 
     private function getLatestVersion(string $html, string $series): ?string
     {
-        if (!$versions = $this->detectReleasedVersionsFromChangeLog($html)) {
+        if (($versions = $this->detectReleasedVersionsFromChangeLog($html)) === []) {
             return null;
         }
 
@@ -121,7 +121,7 @@ final class PhpController extends Controller
                 $version,
             )),
         );
-        if (!$versions) {
+        if ($versions === []) {
             return null;
         }
 
@@ -140,7 +140,7 @@ final class PhpController extends Controller
         $document = HTMLDocument::createFromString($html, LIBXML_NOERROR);
         $versions = [];
         foreach ($document->querySelectorAll('section.version[id] > h3') as $element) {
-            if (preg_match('/^Version\s+([0-9.]+)$/', trim($element->textContent ?? ''), $match)) {
+            if (preg_match('/^Version\s+([0-9.]+)$/', trim($element->textContent ?? ''), $match) === 1) {
                 $versions[] = $match[1];
             }
         }
@@ -162,7 +162,7 @@ final class PhpController extends Controller
             return null;
         }
 
-        if (!preg_match('/\b(\d\.\d+)\b/', $php, $match)) {
+        if (preg_match('/\b(\d\.\d+)\b/', $php, $match) !== 1) {
             return null;
         }
 

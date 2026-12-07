@@ -51,7 +51,7 @@ final class PostStatsAction extends ViewAction
             return $this->error($form->getErrors(), 400);
         }
 
-        if ($prev = $form->findPreviousStats()) {
+        if (($prev = $form->findPreviousStats()) !== null) {
             $resp = Yii::$app->response;
             $resp->statusCode = 302;
             $resp->statusText = 'Found';

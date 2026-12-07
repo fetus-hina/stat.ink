@@ -35,7 +35,7 @@ final class IndexAction extends Action
 {
     public function run(string $screen_name): string|Response
     {
-        if (!$user = User::findOne(['screen_name' => $screen_name])) {
+        if (($user = User::findOne(['screen_name' => $screen_name])) === null) {
             throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
         }
 
@@ -124,7 +124,7 @@ final class IndexAction extends Action
     {
         $request = Yii::$app->request;
         $mode = null;
-        if ($cookie = $request->cookies->get('work-list')) {
+        if (($cookie = $request->cookies->get('work-list')) !== null) {
             $mode = $cookie->value;
         }
 
@@ -133,7 +133,7 @@ final class IndexAction extends Action
         }
 
         $ua = (string)$request->userAgent;
-        return preg_match('/iP[ao]d|iPhone|Android/', $ua)
+        return preg_match('/iP[ao]d|iPhone|Android/', $ua) === 1
             ? 'simple'
             : 'standard';
     }

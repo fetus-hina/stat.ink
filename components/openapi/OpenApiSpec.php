@@ -61,7 +61,7 @@ final class OpenApiSpec extends Component
     {
         parent::init();
 
-        if (!$this->info) {
+        if (($this->info ?? []) === []) {
             $this->info = [
                 'title' => (string)$this->title,
                 'version' => '1.0.0',
@@ -78,7 +78,7 @@ final class OpenApiSpec extends Component
             ];
         }
 
-        if (!$this->servers) {
+        if (($this->servers ?? []) === []) {
             $this->servers = [
                 [
                     'url' => rtrim(Url::to('/', true), '/'),

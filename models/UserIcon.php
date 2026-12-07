@@ -88,7 +88,7 @@ final class UserIcon extends ActiveRecord
     protected static function resizeImage(string $binary): GdImage
     {
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
-        if (!$in = @imagecreatefromstring($binary)) {
+        if (($in = @imagecreatefromstring($binary)) === false) {
             throw new Exception();
         }
         $out = imagecreatetruecolor(self::ICON_WIDTH, self::ICON_HEIGHT);
@@ -182,7 +182,7 @@ final class UserIcon extends ActiveRecord
         // create/delete file on commit event
         switch ($this->mode) {
             case 'new':
-                if ($this->imageResource) {
+                if ($this->imageResource !== null) {
                     $realPath = Yii::getAlias('@app/web/profile-images') . '/' . $this->filename;
                     FileHelper::createDirectory(dirname($realPath));
                     imagepng($this->imageResource, $realPath, 9, PNG_ALL_FILTERS);

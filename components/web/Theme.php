@@ -95,7 +95,7 @@ final class Theme extends Component
             return true;
         }
 
-        if (preg_match('/^bootswatch-([a-z]+)$/', $themeId, $match)) {
+        if (preg_match('/^bootswatch-([a-z]+)$/', $themeId, $match) === 1) {
             $value = BootswatchAsset::isValidTheme($match[1]);
             Yii::debug(
                 vsprintf('isValidTheme() returns %s via BootswatchAsset::isValidTheme', [
@@ -121,7 +121,7 @@ final class Theme extends Component
             View::POS_HEAD,
         );
 
-        if (preg_match('/^bootswatch-([a-z]+)$/', $themeId, $match)) {
+        if (preg_match('/^bootswatch-([a-z]+)$/', $themeId, $match) === 1) {
             BootswatchAsset::register($view)->setTheme($match[1]);
             return;
         }

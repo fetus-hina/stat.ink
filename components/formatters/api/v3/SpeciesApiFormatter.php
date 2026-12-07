@@ -18,7 +18,7 @@ final class SpeciesApiFormatter
      */
     public static function toJson(?Species3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

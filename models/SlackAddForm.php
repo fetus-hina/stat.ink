@@ -148,7 +148,7 @@ final class SlackAddForm extends Model
         ];
 
         foreach ($okUrls as $regex) {
-            if (preg_match($regex, $url)) {
+            if (preg_match($regex, $url) === 1) {
                 return;
             }
         }

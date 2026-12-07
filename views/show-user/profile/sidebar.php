@@ -93,12 +93,12 @@ $this->registerCss(implode('', array_map(
   <h1 itemprop="name">
     <?= Html::encode($user->name) . "\n" ?>
   </h1>
-<?php if ($latestPlayer3) { ?>
+<?php if ($latestPlayer3 !== null) { ?>
   <?= Html::tag(
     'div',
     implode('', array_filter(
       [
-        $latestPlayer3->splashtagTitle
+        $latestPlayer3->splashtagTitle !== null
           ? Html::tag(
             'div',
             Html::encode($latestPlayer3->splashtagTitle->name),

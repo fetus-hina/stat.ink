@@ -76,7 +76,7 @@ foreach ($series as $key => $info) {
           'x' => round($bin['start'] + $width / 2, 6),
           'y' => $rate,
         ],
-        $err
+        ($err ?? []) !== []
           ? [
             'yMax' => [100.0 * $err['max95ci']],
             'yMin' => [100.0 * $err['min95ci']],
@@ -95,7 +95,7 @@ foreach ($series as $key => $info) {
     'errorBarLineWidth' => 1,
     'errorBarWhiskerColor' => new JsExpression($info['color']),
     'errorBarWhiskerLineWidth' => 1,
-    'label' => $data
+    'label' => $data !== []
       ? vsprintf('%s (n=%s)', [$info['label'], $fmt->asInteger($total)])
       : vsprintf('%s (%s)', [$info['label'], Yii::t('app', 'Not enough data is available.')]),
     'pointRadius' => 3,

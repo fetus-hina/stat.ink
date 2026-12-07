@@ -18,7 +18,7 @@ final class CrownApiFormatter
      */
     public static function toJson(?Crown3 $model, bool $fullTranslate = false): ?array
     {
-        if (!$model) {
+        if ($model === null) {
             return null;
         }
 

@@ -26,7 +26,7 @@ echo implode(
     static fn (SplatoonVersion3 $model): string => Html::tag(
       'option',
       Html::encode(
-        preg_match('/^v\d+/', $model->name)
+        preg_match('/^v\d+/', $model->name) === 1
           ? Yii::t('app', 'Version {0}', [ltrim($model->name, 'v')])
           : Yii::t('app-version3', $model->name),
       ),

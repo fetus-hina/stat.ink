@@ -34,7 +34,7 @@ final class NumberFormatAsset extends AssetBundle
         parent::publish($am);
 
         $formatted = Yii::$app->formatter->asDecimal(1000.5, 1);
-        if (preg_match('/^1(.)000(.)5$/', $formatted, $match)) {
+        if (preg_match('/^1(.)000(.)5$/', $formatted, $match) === 1) {
             $seps = [
                 'decimal' => $match[2],
                 'thousand' => $match[1],

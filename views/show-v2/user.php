@@ -255,7 +255,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
                 case 'fest':
                   switch ($model->lobby->key ?? '') {
                     case 'standard':
-                      if ($model->version) {
+                      if ($model->version !== null) {
                         if (version_compare($model->version->tag, '4.0.0', '<')) {
                           return Yii::t('app-rule2', 'Splatfest (Solo)');
                         } else {
@@ -294,7 +294,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
             'contentOptions' => ['class' => 'cell-room cell-room-id text-center'],
             'format' => 'raw',
             'value' => static function (Battle2 $model): ?string {
-              if (!$model->lobby || $model->lobby->key !== 'private') {
+              if ($model->lobby === null || $model->lobby->key !== 'private') {
                 return null;
               }
 
@@ -322,7 +322,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
             'contentOptions' => ['class' => 'cell-room cell-room-team text-center'],
             'format' => 'raw',
             'value' => static function (Battle2 $model): ?string {
-              if (!$model->lobby || $model->lobby->key !== 'private') {
+              if ($model->lobby === null || $model->lobby->key !== 'private') {
                 return null;
               }
 
@@ -381,7 +381,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
             'contentOptions' => ['class' => 'cell-special-battle'],
             'format' => 'raw',
             'value' => static function (Battle2 $model): ?string {
-              if (!$model->special_battle_id || !$model->specialBattle) {
+              if (!$model->special_battle_id || $model->specialBattle === null) {
                 return null;
               }
               return Label::widget([
@@ -479,7 +479,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
               }
 
               $flag = null;
-              if ($model->freshnessModel) {
+              if ($model->freshnessModel !== null) {
                 $flag = Html::tag(
                   'span',
                   (string)FA::fas('flag')->fw(),
@@ -571,7 +571,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
             'headerOptions' => ['class' => 'cell-rank'],
             'contentOptions' => ['class' => 'cell-rank'],
             'value' => static function (Battle2 $model): ?string {
-              if (!$rank = $model->rank) {
+              if (($rank = $model->rank) === null) {
                 return null;
               }
               if ($rank->key === 's+' && $model->rank_exp !== null) {
@@ -591,7 +591,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
             'contentOptions' => ['class' => 'cell-x-power'],
             'value' => static function (Battle2 $model): ?string {
               $rank = $model->rank;
-              if ($rank && $rank->key === 'x' && $model->x_power !== null) {
+              if ($rank !== null && $rank->key === 'x' && $model->x_power !== null) {
                 return Yii::$app->formatter->asPower($model->x_power);
               }
 
@@ -604,7 +604,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
             'headerOptions' => ['class' => 'cell-rank-after'],
             'contentOptions' => ['class' => 'cell-rank-after'],
             'value' => static function (Battle2 $model): ?string {
-              if (!$rank = $model->rankAfter) {
+              if (($rank = $model->rankAfter) === null) {
                 return null;
               }
               if ($rank->key === 's+' && $model->rank_after_exp !== null) {
@@ -624,7 +624,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
             'contentOptions' => ['class' => 'cell-x-power'],
             'value' => static function (Battle2 $model): ?string {
               $rank = $model->rankAfter;
-              if ($rank && $rank->key === 'x' && $model->x_power_after !== null) {
+              if ($rank !== null && $rank->key === 'x' && $model->x_power_after !== null) {
                 return Yii::$app->formatter->asPower($model->x_power_after);
               }
 
@@ -662,7 +662,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
             'headerOptions' => ['class' => 'cell-fest-title'],
             'contentOptions' => ['class' => 'cell-fest-title'],
             'value' => static function (Battle2 $model): ?string {
-              if (!$model->festTitle) {
+              if ($model->festTitle === null) {
                 return null;
               }
               $gender = $model->gender;
@@ -680,7 +680,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
             'headerOptions' => ['class' => 'cell-fest-title-after'],
             'contentOptions' => ['class' => 'cell-fest-title-after'],
             'value' => static function (Battle2 $model): ?string {
-              if (!$model->festTitleAfter) {
+              if ($model->festTitleAfter === null) {
                 return null;
               }
               $gender = $model->gender;

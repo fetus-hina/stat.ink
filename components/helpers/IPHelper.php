@@ -45,7 +45,7 @@ final class IPHelper
         ) ?? $obj->name;
 
         $city = $geoIP->city($ipAddr);
-        if (!$city) {
+        if ($city === null) {
             return null;
         }
 
@@ -54,7 +54,7 @@ final class IPHelper
             $get($city->mostSpecificSubdivision),
             $get($city->country),
         ]);
-        if (!$info) {
+        if ($info === []) {
             return null;
         }
 

@@ -105,7 +105,7 @@ final class AssetPublishAction extends Action
 
             if ($entry->getExtension() === 'php') {
                 // クラス名は本当はマルチバイトを利用可能だが規約違反なので無視する
-                if (!preg_match('!^([a-zA-Z_][a-zA-Z0-9_]*)\.php$!', $fileName, $match)) {
+                if (preg_match('!^([a-zA-Z_][a-zA-Z0-9_]*)\.php$!', $fileName, $match) !== 1) {
                     continue;
                 }
 

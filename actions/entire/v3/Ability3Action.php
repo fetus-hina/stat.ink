@@ -78,7 +78,7 @@ final class Ability3Action extends Action
     ): Response|array {
         $season = Season3Helper::getUrlTargetSeason(self::PARAM_SEASON_ID);
         $rule = $this->getRule($db, $ruleKey);
-        if (!$season || !$rule) {
+        if ($season === null || $rule === null) {
             $season = $season
                 ?? Season3Helper::getCurrentSeason()
                 ?? throw new NotFoundHttpException(Yii::t('yii', 'Page not found.'));
@@ -90,7 +90,7 @@ final class Ability3Action extends Action
             ]);
         }
 
-        if (!$xRange = $this->getXPowerRange($db, $season, $xpFilter)) {
+        if (($xRange = $this->getXPowerRange($db, $season, $xpFilter)) === null) {
             $ranges = $this->getXPowerRanges($db, $season);
             $range = array_pop($ranges) ?? throw new ServerErrorHttpException('No X Power range found');
             return $controller->redirect(['entire/ability3',

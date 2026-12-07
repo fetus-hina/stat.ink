@@ -325,7 +325,7 @@ final class Battle2FilterForm extends Model
     public function validateWeapon(string $attr, mixed $params): void
     {
         $value = substr(TypeHelper::stringOrEmpty($this->$attr), 1);
-        $isExist = !!$params['modelClass']::findOne(['key' => $value]);
+        $isExist = $params['modelClass']::findOne(['key' => $value]) !== null;
         if (!$isExist) {
             $this->addError(
                 $attr,
@@ -410,7 +410,7 @@ final class Battle2FilterForm extends Model
                         break;
 
                     case 'id':
-                        if (!preg_match('/^(\d+)-(\d+)$/', substr($v, $pos + 1), $match)) {
+                        if (preg_match('/^(\d+)-(\d+)$/', substr($v, $pos + 1), $match) !== 1) {
                             throw new Exception();
                         }
                         $this->filterIdRange = [
@@ -421,9 +421,9 @@ final class Battle2FilterForm extends Model
 
                     case 'period':
                         $v = substr($v, $pos + 1);
-                        if (preg_match('/^\d+$/', $v)) {
+                        if (preg_match('/^\d+$/', $v) === 1) {
                             $this->filterPeriod = [(int)$v, (int)$v];
-                        } elseif (preg_match('/^(\d+)-(\d+)$/', $v, $match)) {
+                        } elseif (preg_match('/^(\d+)-(\d+)$/', $v, $match) === 1) {
                             $this->filterPeriod = [
                                 (int)$match[1],
                                 (int)$match[2],
@@ -435,7 +435,7 @@ final class Battle2FilterForm extends Model
 
                     case 'with':
                         $v = substr($v, $pos + 1);
-                        if (preg_match('/^[0-9a-f]{16}$/', $v)) {
+                        if (preg_match('/^[0-9a-f]{16}$/', $v) === 1) {
                             $this->filterWithPrincipalId = $v;
                         } else {
                             throw new Exception();
@@ -455,7 +455,7 @@ final class Battle2FilterForm extends Model
 
     protected function isValidTeamFilter(string $value): bool
     {
-        return !!preg_match('/^[0-9a-zA-Z]+$/', $value);
+        return preg_match('/^[0-9a-zA-Z]+$/', $value) === 1;
     }
 
     /**
@@ -511,7 +511,7 @@ final class Battle2FilterForm extends Model
         }
 
         if (
-            preg_match('/^[0-9a-f]{16}$/', (string)$this->filterWithPrincipalId) &&
+            preg_match('/^[0-9a-f]{16}$/', (string)$this->filterWithPrincipalId) === 1 &&
             in_array((string)$this->with_team, ['good', 'bad'], true)
         ) {
             $push('with_team', $this->with_team);
@@ -592,7 +592,7 @@ final class Battle2FilterForm extends Model
 
             case 'this-fest':
                 $user = User::findOne(['screen_name' => $this->screen_name]);
-                if ($user && ($_ = BattleHelper::getLastPlayedSplatfestPeriodRange2($user))) {
+                if ($user !== null && ((($_ = BattleHelper::getLastPlayedSplatfestPeriodRange2($user)) ?? []) !== [])) {
                     $pushFilter('period', vsprintf('%d-%d', $_));
                 } else {
                     $pushFilter('period', '0');
@@ -615,22 +615,22 @@ final class Battle2FilterForm extends Model
                 break;
 
             default:
-                if (preg_match('/^last-(\d+)-battles/', $this->term ?? '', $match)) {
+                if (preg_match('/^last-(\d+)-battles/', $this->term ?? '', $match) === 1) {
                     $range = BattleHelper::getNBattlesRange2($this, (int)$match[1]);
-                    if (!$range || $range['min_id'] < 1 || $range['max_id'] < 1) {
+                    if (($range ?? []) === [] || $range['min_id'] < 1 || $range['max_id'] < 1) {
                         break;
                     }
                     $pushFilter(
                         'id',
                         sprintf('%d-%d', $range['min_id'], $range['max_id']),
                     );
-                } elseif (preg_match('/^last-(\d+)-periods/', $this->term ?? '', $match)) {
+                } elseif (preg_match('/^last-(\d+)-periods/', $this->term ?? '', $match) === 1) {
                     $currentPeriod = BattleHelper::calcPeriod2($now);
                     $pushFilter(
                         'period',
                         sprintf('%d-%d', $currentPeriod - (int)$match[1] + 1, $currentPeriod),
                     );
-                } elseif (preg_match('/^~?v\d+/', $this->term ?? '')) {
+                } elseif (preg_match('/^~?v\d+/', $this->term ?? '') === 1) {
                     $push('term', $this->term);
                 }
                 break;

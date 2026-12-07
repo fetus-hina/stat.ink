@@ -54,7 +54,7 @@ final class Battle3Controller extends Controller
             ])
             ->limit(1)
             ->one();
-        if (!$battle) {
+        if ($battle === null) {
             fwrite(STDERR, "Battle not found\n");
 
             return ExitCode::UNSPECIFIED_ERROR;
@@ -185,7 +185,7 @@ final class Battle3Controller extends Controller
                         echo "Player #{$player->id}\n";
                         $minimumId = (int)$player->id;
 
-                        if (!$gpData = Battle3Helper::calcGPs($player)) {
+                        if ((($gpData = Battle3Helper::calcGPs($player)) ?? []) === []) {
                             continue;
                         }
 

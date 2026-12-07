@@ -71,7 +71,7 @@ trait DataCreator
             ->andWhere(['user_id' => $user->id])
             ->limit(1)
             ->one($db);
-        if (!$model) {
+        if ($model === null) {
             return [];
         }
 

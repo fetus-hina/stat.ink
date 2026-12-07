@@ -35,7 +35,7 @@ final class UserExportJson3Job extends BaseObject implements RetryableJobInterfa
             ->andWhere(['id' => $this->user])
             ->limit(1)
             ->one();
-        if (!$userModel) {
+        if ($userModel === null) {
             return;
         }
 

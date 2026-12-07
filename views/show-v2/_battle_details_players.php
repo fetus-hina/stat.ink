@@ -41,12 +41,12 @@ $hideRank = true;
 $hidePoint = true;
 $hasKD = false;
 $hasRankedInked = false;
-if (!$battle->rule || $battle->rule->key !== 'nawabari') {
+if ($battle->rule === null || $battle->rule->key !== 'nawabari') {
   $hideRank = false;
 }
 if (
-  !$battle->rule ||
-  ($battle->rule->key === 'nawabari' && (!$battle->lobby || $battle->lobby->key !== 'fest'))
+  $battle->rule === null ||
+  ($battle->rule->key === 'nawabari' && ($battle->lobby === null || $battle->lobby->key !== 'fest'))
 ) {
   $hidePoint = false;
 }
@@ -60,7 +60,7 @@ $playerIds = ArrayHelper::getColumn(
     array_merge($battle->myTeamPlayers, $battle->hisTeamPlayers),
     static fn (BattlePlayer2 $player): bool => !$player->is_me &&
       is_string($player->splatnet_id) &&
-      preg_match('/^[0-9a-f]{16}$/', $player->splatnet_id),
+      preg_match('/^[0-9a-f]{16}$/', $player->splatnet_id) === 1,
   ),
   'splatnet_id',
 );

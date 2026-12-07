@@ -64,7 +64,7 @@ use yii\web\View;
                   implode(' ', array_filter(
                     [
                       Html::encode(Yii::t('app-rule2', $model->rule->name ?? '?')),
-                      $model->specialBattle
+                      $model->specialBattle !== null
                         ? Label::widget([
                           'content' => Yii::t('app', $model->specialBattle->name),
                           'color' => 'primary',

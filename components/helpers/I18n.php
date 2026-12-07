@@ -36,7 +36,7 @@ final class I18n
     {
         $controller = Yii::$app->controller;
         $request = Yii::$app->request;
-        if (!$controller || !$request || !$request->isGet) {
+        if ($controller === null || !$request || !$request->isGet) {
             return '';
         }
         $params = $request->get();
