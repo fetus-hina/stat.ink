@@ -252,11 +252,8 @@ final class PostBattleForm extends Model
                     Model::EVENT_BEFORE_VALIDATE => 'freshness',
                 ],
                 'value' => function ($event): mixed {
+                    // preserveNonEmptyValues calls it only when empty($this->freshness), 0 included
                     try {
-                        if (!TypeHelper::isBlank($this->freshness)) {
-                            return $this->freshness;
-                        }
-
                         if (TypeHelper::isBlank($this->splatnet_json)) {
                             return null;
                         }

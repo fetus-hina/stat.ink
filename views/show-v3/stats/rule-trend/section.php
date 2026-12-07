@@ -29,7 +29,7 @@ echo $this->render('chart', [
   'series' => $data['all'],
 ]) . "\n";
 
-if ($data['recent'] === true) {
+if ($data['recent'] !== null) {
   echo Html::tag(
     'h3',
     Html::encode(Yii::t('app', 'Last {n} Battles', ['n' => RuleTrendAction::RECENT_BATTLES])),

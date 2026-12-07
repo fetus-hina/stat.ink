@@ -13,11 +13,11 @@ use Override;
 use Yii;
 use app\assets\FallbackableImageAsset;
 use yii\base\Widget;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\helpers\Url;
 
-use function array_filter;
 use function array_first;
 use function array_map;
 use function array_merge;
@@ -40,13 +40,10 @@ final class FallbackableImage extends Widget
     {
         $srcs = array_map(
             static fn (string $url): string => Url::to($url, true),
-            array_filter(
-                (array)$this->srcs,
-                static fn (?string $url): bool => $url !== null,
-            ),
+            ArrayHelper::withoutBlanks((array)$this->srcs),
         );
 
-        if ($this->srcs === [] || $this->srcs === '') {
+        if ($srcs === []) {
             return '';
         }
 
