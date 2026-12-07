@@ -152,7 +152,7 @@ final class ImageConverter
             unset($in);
             if ($blackoutPosList) {
                 for ($i = 0; $i < 8; ++$i) {
-                    if (!in_array($i + 1, $blackoutPosList)) {
+                    if (!in_array($i + 1, $blackoutPosList, true)) {
                         continue;
                     }
 

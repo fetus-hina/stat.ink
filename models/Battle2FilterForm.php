@@ -512,7 +512,7 @@ final class Battle2FilterForm extends Model
 
         if (
             preg_match('/^[0-9a-f]{16}$/', (string)$this->filterWithPrincipalId) &&
-            in_array((string)$this->with_team, ['good', 'bad'])
+            in_array((string)$this->with_team, ['good', 'bad'], true)
         ) {
             $push('with_team', $this->with_team);
         }
@@ -628,7 +628,7 @@ final class Battle2FilterForm extends Model
                     $currentPeriod = BattleHelper::calcPeriod2($now);
                     $pushFilter(
                         'period',
-                        sprintf('%d-%d', $currentPeriod - $match[1] + 1, $currentPeriod),
+                        sprintf('%d-%d', $currentPeriod - (int)$match[1] + 1, $currentPeriod),
                     );
                 } elseif (preg_match('/^~?v\d+/', $this->term ?? '')) {
                     $push('term', $this->term);

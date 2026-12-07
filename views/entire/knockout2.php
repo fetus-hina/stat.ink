@@ -207,7 +207,7 @@ $this->registerCss(Html::renderCss([
                 'app',
                 'Avg. game in {time}',
                 [
-                  'time' => sprintf('%d:%02d', floor($_t / 60), $_t % 60),
+                  'time' => sprintf('%d:%02d', intdiv($_t, 60), $_t % 60),
                 ],
               )),
               [
@@ -223,7 +223,7 @@ $this->registerCss(Html::renderCss([
                 'app-entire',
                 'Avg. K.O. in {time}',
                 [
-                  'time' => sprintf('%d:%02d', floor($_t / 60), $_t % 60),
+                  'time' => sprintf('%d:%02d', intdiv($_t, 60), $_t % 60),
                 ],
               )),
               [

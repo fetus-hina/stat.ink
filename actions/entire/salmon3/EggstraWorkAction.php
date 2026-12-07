@@ -66,7 +66,7 @@ final class EggstraWorkAction extends Action
     {
         $scheduleId = filter_var(Yii::$app->request->get('shift'), FILTER_VALIDATE_INT);
 
-        $schedules = $this->getSchedules($db);
+        $schedules = self::getSchedules($db);
         if (
             !is_int($scheduleId) ||
             !isset($schedules[$scheduleId])

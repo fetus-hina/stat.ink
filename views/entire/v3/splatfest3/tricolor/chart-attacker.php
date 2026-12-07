@@ -94,7 +94,7 @@ $chartRangeOneSide = (int)ceil($chartRangeOneSide / 10) * 10;
 <?= Html::tag('div', '', [
   'class' => 'splatfest3-chart-attacker mb-1',
   'style' => [
-    'height' => sprintf('%dem', count($labels) * 2.25 + 5),
+    'height' => sprintf('%dem', (int)(count($labels) * 2.25 + 5)),
   ],
   'data' => [
     'chart' => [

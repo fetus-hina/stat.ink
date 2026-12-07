@@ -199,6 +199,7 @@ final class SfItem extends Model implements Stringable
             } elseif (preg_match("/\\A{$sfBinary}\\z/", $encoded, $match)) {
                 return base64_decode(
                     substr($match[0], 1, strlen($match[0]) - 2),
+                    true,
                 );
             } elseif (preg_match("/\\A{$sfBoolean}\\z/", $encoded, $match)) {
                 return $encoded === '?1';

@@ -72,7 +72,7 @@ $valueData = [
 <?= Html::tag('div', '', [
   'class' => 'chart mb-1',
   'style' => [
-    'height' => sprintf('%dem', count($data) * 2.25 + 5),
+    'height' => sprintf('%dem', (int)(count($data) * 2.25 + 5)),
   ],
   'data' => [
     'chart' => [

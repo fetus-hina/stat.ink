@@ -78,7 +78,7 @@ $this->registerJs('$(".chart").easyChartJs();');
 echo Html::tag('div', '', [
   'class' => 'chart mb-1',
   'style' => [
-    'height' => sprintf('%dem', count($dataList) * 2.25 + 5),
+    'height' => sprintf('%dem', (int)(count($dataList) * 2.25 + 5)),
   ],
   'data' => [
     'chart' => [

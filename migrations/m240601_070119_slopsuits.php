@@ -21,7 +21,7 @@ final class m240601_070119_slopsuits extends Migration
     public function safeUp()
     {
         foreach ($this->getData() as [$name, $splatnet, $rank]) {
-            $key = $this->name2key3($name);
+            $key = self::name2key3($name);
 
             $this->insert('{{%salmon_uniform3}}', [
                 'key' => $key,
@@ -45,7 +45,7 @@ final class m240601_070119_slopsuits extends Migration
     public function safeDown()
     {
         foreach ($this->getData() as [$name]) {
-            $id = $this->key2id('{{%salmon_uniform3}}', $this->name2key3($name));
+            $id = $this->key2id('{{%salmon_uniform3}}', self::name2key3($name));
 
             $this->delete('{{%salmon_uniform3_alias}}', ['uniform_id' => $id]);
             $this->delete('{{%salmon_uniform3}}', ['id' => $id]);

@@ -70,13 +70,12 @@ final class User extends \yii\web\User
             return;
         }
 
-        /** @var array{class: class-string<Cookie>} $config */
-        $config = array_merge($this->identityCookie, [
-            'class' => Cookie::class,
-            'value' => $this->createIdentityCookieValue($id, $authKey, $duration),
-            'expire' => time() + $duration,
+        $cookie = Yii::createObject(Cookie::class, [
+            array_merge($this->identityCookie, [
+                'value' => $this->createIdentityCookieValue($id, $authKey, $duration),
+                'expire' => time() + $duration,
+            ]),
         ]);
-        $cookie = Yii::createObject($config);
         Yii::$app->getResponse()->getCookies()->add($cookie);
     }
 

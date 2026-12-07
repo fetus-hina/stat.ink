@@ -135,7 +135,7 @@ final class m210124_210928_splatfest2_data extends Migration
                                 ]),
                                 'region' => $data[0],
                                 'start' => $start,
-                                'end' => $start->add(new DateInterval(sprintf('P%dD', $data[2]))),
+                                'end' => $start->add(new DateInterval(sprintf('P%dD', (int)$data[2]))),
                                 'alpha' => $data[3],
                                 'bravo' => $data[4],
                             ];

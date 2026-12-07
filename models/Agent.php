@@ -132,7 +132,7 @@ final class Agent extends ActiveRecord
             'IkaRec',
             'IkaRecord',
             'IkaRec-en',
-        ]);
+        ], true);
     }
 
     public function getIsIkalog(): bool

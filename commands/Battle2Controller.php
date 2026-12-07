@@ -115,7 +115,7 @@ final class Battle2Controller extends Controller
             ])
             ->orderBy(['id' => SORT_ASC]);
 
-        $count = $query->count();
+        $count = (int)$query->count();
         $this->stderr('Target battles = ' . $count . "\n");
 
         $i = -1;

@@ -64,7 +64,7 @@ final class BigrunAction extends Action
     {
         $scheduleId = filter_var(Yii::$app->request->get('shift'), FILTER_VALIDATE_INT);
 
-        $schedules = $this->getBigrunSchedules($db);
+        $schedules = self::getBigrunSchedules($db);
         if (
             !is_int($scheduleId) ||
             !isset($schedules[$scheduleId])

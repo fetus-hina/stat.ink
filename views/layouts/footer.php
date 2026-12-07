@@ -77,7 +77,7 @@ if (!is_string($discordInviteCode)) {
     <div class="footer-author">
       <?= implode(' ', [
         Html::encode(sprintf(
-          'Copyright © 2015-%d AIZAWA Hina.',
+          'Copyright © 2015-%s AIZAWA Hina.',
           $committed ? $committed->format('Y') : 2017,
         )),
         Html::a(
