@@ -127,7 +127,7 @@ final class Battle2Controller extends Controller
 
                 printf("Working %d of %d, #%d\r", $i + 1, $count, $battle->id);
 
-                if ($battle->is_win && $battle->my_point >= 1000) {
+                if ($battle->is_win === true && $battle->my_point >= 1000) {
                     $myPointTargets[] = $battle->id;
                 }
 

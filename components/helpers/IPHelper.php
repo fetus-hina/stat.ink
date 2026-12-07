@@ -100,7 +100,7 @@ final class IPHelper
         $results = [];
         foreach ($tasks as $task) {
             // phpcs:ignore Generic.PHP.NoSilencedErrors -- a failed DNS query warns; the result tells it
-            if ($records = @dns_get_record($hostName, $task[0])) {
+            if (($records = @dns_get_record($hostName, $task[0])) !== false) {
                 $results = array_merge(
                     $results,
                     array_map(TypeHelper::string(...), array_column($records, $task[1])),

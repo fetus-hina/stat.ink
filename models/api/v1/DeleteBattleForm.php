@@ -152,7 +152,7 @@ final class DeleteBattleForm extends Model
                 continue;
             }
 
-            if (!$this->test) {
+            if (TypeHelper::isBlank($this->test)) {
                 $battle->delete();
             }
 

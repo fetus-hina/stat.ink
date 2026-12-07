@@ -15,6 +15,7 @@ use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\helpers\CriticalSection;
 use app\components\helpers\GearConfiguration3Fingerprint;
+use app\components\helpers\TypeHelper;
 use app\components\validators\KeyValidator;
 use app\models\Ability3;
 use app\models\GearConfiguration3;
@@ -81,7 +82,7 @@ final class GearForm extends Model
     {
         return GearConfiguration3Fingerprint::calc(
             null,
-            $this->primary_ability ? $this->findAbility($this->primary_ability) : null,
+            !TypeHelper::isBlank($this->primary_ability) ? $this->findAbility($this->primary_ability) : null,
             array_map(
                 fn (mixed $key): ?Ability3 => $this->findAbility($key),
                 array_values($this->getSecondaryAbilities()),

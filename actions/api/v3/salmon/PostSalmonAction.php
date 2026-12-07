@@ -46,7 +46,7 @@ final class PostSalmonAction extends Action
         $form->load(is_array($params) ? $params : [], '');
 
         $battle = $form->save();
-        if (!$battle) {
+        if ($battle === null) {
             return $this->formatError($form->getFirstErrors(), 400);
         } elseif ($battle === true) {
             return $this->formatError(null, 200); // validation OK
@@ -140,7 +140,7 @@ final class PostSalmonAction extends Action
         // Prefetch s3-img-gen
         if (
             !$user->hide_data_on_toppage &&
-            ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') &&
+            ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true &&
             false // disable for now
         ) {
             Yii::$app->queue

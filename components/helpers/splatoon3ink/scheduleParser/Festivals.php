@@ -50,7 +50,7 @@ trait Festivals
             if (is_array($festNodes) && $festNodes !== []) {
                 foreach ($festNodes as $festNode) {
                     $id = is_array($festNode) ? ArrayHelper::getValue($festNode, '__splatoon3ink_id') : null;
-                    if (!is_array($festNode) || !$id || !is_string($id)) {
+                    if (!is_string($id) || $id === '') {
                         fwrite(STDERR, "Festival ID is not string\n");
                         continue;
                     }

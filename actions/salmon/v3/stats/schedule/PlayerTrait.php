@@ -28,7 +28,7 @@ trait PlayerTrait
      */
     private function getPlayerStats(Connection $db, User $user, ?SalmonSchedule3 $schedule): array
     {
-        $waves = $schedule?->is_eggstra_work ? 5 : 3;
+        $waves = $schedule?->is_eggstra_work === true ? 5 : 3;
         $rows = new Query()
             ->select([
                 'name' => '{{%salmon_player3}}.[[name]]',

@@ -540,7 +540,7 @@ $this->registerCss(implode('', [
               $battle->inked === null
                 ? Yii::$app->formatter->asInteger((int)$battle->my_point)
                 : (
-                  ($battle->is_win && $battle->bonus !== null)
+                  ($battle->is_win === true && $battle->bonus !== null)
                     ? vsprintf('%s + %s', [
                       Yii::$app->formatter->asInteger((int)$battle->inked),
                       Yii::$app->formatter->asInteger((int)$battle->bonus->bonus),
@@ -739,7 +739,7 @@ $this->registerCss(implode('', [
             ]) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->ua_variables) { ?>
+<?php if (!TypeHelper::isBlankOrEmptyArray($battle->ua_variables)) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Extra Data')) ?></th>
             <td>
@@ -1022,7 +1022,7 @@ foreach ($battle->$attr as $player) {
 <?php } ?>
 <?php if (!TypeHelper::isBlank($battle->events)) { ?>
 <?php $events = json_decode($battle->events, false) ?>
-<?php if ($events) { ?>
+<?php if (!TypeHelper::isBlankOrEmptyArray($events)) { ?>
 <?php
 BattleTimelineAsset::register($this);
 $hasExtendedData = true;

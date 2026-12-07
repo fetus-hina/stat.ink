@@ -226,7 +226,7 @@ final class PostForm extends Model
 
         for ($i = 0; $i < 3; ++$i) {
             $wave = $this->waves[$i] ?? null;
-            if (!$wave) {
+            if (TypeHelper::isBlankOrEmptyArray($wave)) {
                 break;
             }
 
@@ -262,12 +262,7 @@ final class PostForm extends Model
             return;
         }
 
-        if (TypeHelper::isBlank($this->$attribute)) {
-            $this->$attribute = null;
-            return;
-        }
-
-        if (!$this->$attribute) {
+        if (TypeHelper::isBlankOrEmptyArray($this->$attribute)) {
             $this->$attribute = null;
             return;
         }
@@ -285,7 +280,8 @@ final class PostForm extends Model
         }
 
         for ($i = 0; $i < 3; ++$i) {
-            if (!$data = $players[$i] ?? null) {
+            $data = $players[$i] ?? null;
+            if (TypeHelper::isBlankOrEmptyArray($data)) {
                 return;
             }
 
@@ -475,7 +471,7 @@ final class PostForm extends Model
 
             for ($i = 0; $i < 3; ++$i) {
                 $wave = $this->waves[$i] ?? null;
-                if (!$wave) {
+                if (TypeHelper::isBlankOrEmptyArray($wave)) {
                     return true;
                 }
 
@@ -502,7 +498,7 @@ final class PostForm extends Model
                 return !!$form->save($salmon);
             };
 
-            if ($this->my_data) {
+            if (!TypeHelper::isBlankOrEmptyArray($this->my_data)) {
                 if (!$transactPlayer($this->my_data, true)) {
                     return false;
                 }
@@ -511,7 +507,8 @@ final class PostForm extends Model
             $teammates = $this->teammates;
             if (is_array($teammates)) {
                 for ($i = 0; $i < 3; ++$i) {
-                    if (!$data = $teammates[$i] ?? null) {
+                    $data = $teammates[$i] ?? null;
+                    if (TypeHelper::isBlankOrEmptyArray($data)) {
                         break;
                     }
 
@@ -557,9 +554,9 @@ final class PostForm extends Model
         }
 
         if (TypeHelper::stringOrEmpty($this->splatnet_number) !== '') {
-            if ($this->my_data) {
+            if (!TypeHelper::isBlankOrEmptyArray($this->my_data)) {
                 if (($myData = $this->playerFormInstantiation($this->my_data, true)) !== null) {
-                    if ($myData->splatnet_id) {
+                    if (!TypeHelper::isBlank($myData->splatnet_id)) {
                         return Uuid::v5(
                             static::UUID_NAMESPACE_BY_PRINCIPAL_ID,
                             sprintf(

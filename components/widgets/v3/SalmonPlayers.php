@@ -221,7 +221,7 @@ final class SalmonPlayers extends Widget
 
                                 return implode('', array_map(
                                     static function (?SalmonWeapon3 $weapon) use ($am): string {
-                                        if (!$am) {
+                                        if ($am === null) {
                                             return '';
                                         }
 

@@ -164,7 +164,7 @@ final class PlayerForm extends Model
         );
 
         // If only having a crown is specified, it is considered to be the crown of X
-        if ($model->is_crowned && $model->crown_id === null) {
+        if ($model->is_crowned === true && $model->crown_id === null) {
             $model->crown_id = self::key2id('x', Crown3::class);
         }
 

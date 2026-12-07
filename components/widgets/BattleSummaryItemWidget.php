@@ -85,7 +85,7 @@ final class BattleSummaryItemWidget extends Widget
                         $this->getAverage(),
                         $this->decimalValue + 1,
                     ),
-                    'stddev' => $this->stddev
+                    'stddev' => $this->stddev !== null
                         ? Yii::$app->formatter->asDecimal($this->stddev, $this->decimalValue + 1)
                         : null,
                     'iqr' => Yii::$app->formatter->asDecimal((float)$this->q3 - (float)$this->q1, $this->decimalValue),

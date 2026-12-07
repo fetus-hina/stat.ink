@@ -140,7 +140,7 @@ final class PlayerForm extends Model
             return null;
         }
 
-        if ($this->weapons && is_array($this->weapons)) {
+        if (is_array($this->weapons)) {
             foreach (array_values($this->weapons) as $i => $weapon) {
                 $model2 = Yii::createObject([
                     'class' => SalmonPlayerWeapon3::class,

@@ -88,7 +88,7 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
         $provider = $this->createProvider();
         $sessionKey = $this->getSessionKeyState();
 
-        if ($request->get('error')) {
+        if (!TypeHelper::isBlank($request->get('error'))) {
             $session->remove($sessionKey);
             return $response->redirect(Url::to(['user/profile'], true), 303);
         }

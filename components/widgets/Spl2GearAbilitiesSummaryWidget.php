@@ -187,14 +187,14 @@ final class Spl2GearAbilitiesSummaryWidget extends Widget
                         'encodeLabel' => false,
                         'format' => 'raw',
                         'contentOptions' => static function (Ability2Info $model): array {
-                            if ($model->ability?->primary_only) {
+                            if ($model->ability?->primary_only === true) {
                                 return ['class' => 'text-center'];
                             }
 
                             return ['class' => 'text-right'];
                         },
                         'value' => function (Ability2Info $model): string {
-                            if ($model->ability?->primary_only) {
+                            if ($model->ability?->primary_only === true) {
                                 return Html::tag('span', (string)FA::fas('check'), [
                                     'class' => 'text-success',
                                 ]);

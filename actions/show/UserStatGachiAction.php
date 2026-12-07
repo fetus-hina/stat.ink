@@ -195,7 +195,7 @@ final class UserStatGachiAction extends BaseAction
         $totalCount = 0;
         foreach ($battles as $i => $battle) {
             ++$totalCount;
-            if ($battle->is_win) {
+            if ($battle->is_win === true) {
                 ++$totalWin;
             }
             $battle->totalWP = $totalWin * 100 / $totalCount;

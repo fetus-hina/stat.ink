@@ -37,7 +37,7 @@ final class Resource
 
     public function __destruct()
     {
-        if ($this->resource) {
+        if (!TypeHelper::isBlank($this->resource)) {
             ($this->free)();
         }
     }

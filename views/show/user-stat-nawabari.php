@@ -87,10 +87,10 @@ UserStatNawabariAsset::register($this);
         <p><?= vsprintf('%s %s', [
           Html::encode(Yii::t('app-statistics', 'Average:')),
           implode(', ', array_filter([
-            $map->avgInked
+            $map->avgInked !== null
               ? Html::encode(sprintf('%sp', Yii::$app->formatter->asDecimal($map->avgInked, 1)))
               : Html::encode(Yii::t('app', 'N/A')),
-            ($map->avgInked && ($map->area ?? 0) !== 0)
+            ($map->avgInked !== null && ($map->area ?? 0) !== 0)
               ? Html::encode(Yii::$app->formatter->asPercent($map->avgInked / $map->area, 1))
               : null,
           ])),

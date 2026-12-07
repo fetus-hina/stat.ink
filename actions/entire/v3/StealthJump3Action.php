@@ -94,10 +94,10 @@ final class StealthJump3Action extends Action
             'rules' => $this->getRules($db),
             'season' => $season,
             'seasons' => Season3Helper::getSeasons(),
-            'xpAvg' => $xpDistrib !== null && $xpDistrib->users >= 50 && $xpDistrib->stddev
+            'xpAvg' => $xpDistrib !== null && $xpDistrib->users >= 50 && $xpDistrib->stddev > 0
                 ? (float)$xpDistrib->average
                 : self::FALLBACK_XP_AVG ,
-            'xpStdDev' => $xpDistrib !== null && $xpDistrib->users >= 50 && $xpDistrib->stddev
+            'xpStdDev' => $xpDistrib !== null && $xpDistrib->users >= 50 && $xpDistrib->stddev > 0
                 ? (float)$xpDistrib->stddev
                 : self::FALLBACK_XP_STDDEV,
             'ruleUrl' => static fn (Rule3 $rule): string => Url::to(

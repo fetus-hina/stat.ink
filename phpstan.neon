@@ -61,6 +61,7 @@ parameters:
       paths:
         - views/entire/v3/includes/rule-header.php
         - views/entire/v3/splatfest3/tricolor/table-attacker/row.php
+        - views/includes/battles-summary.php
         - views/migration/migration.php
         - views/show-v3/battle/images.php
         - views/show-v3/stats/badge/table/includes/row.php
@@ -77,19 +78,12 @@ parameters:
       identifier: instanceof.alwaysTrue
       message: '#^Instanceof between (yii\\web\\View|app\\components\\web\\(AssetManager|Request)) and yii\\web\\(View|AssetManager|Request) will always evaluate to true\.$#'
     -
-      # Follows from the web-only View type above (fallback for the console)
-      identifier: booleanAnd.leftAlwaysTrue
-      path: components/widgets/Icon.php
-    -
       identifier: deadCode.unreachable
       path: components/widgets/Icon.php
     -
-      identifier: booleanNot.alwaysFalse
+      # Follows from the web-only View type above: no AssetManager on the console
+      identifier: identical.alwaysFalse
       path: components/widgets/v3/SalmonPlayers.php
-    -
-      # Yii::$app->controller is null on the console
-      identifier: booleanNot.alwaysFalse
-      path: components/helpers/I18n.php
     -
       # Public or protected API; narrowing it is a signature change for callers and subclasses
       identifier: return.unusedType

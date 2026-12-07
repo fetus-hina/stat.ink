@@ -207,7 +207,7 @@ foreach ($players as $player) {
           ? implode(' ', [
             (static function () use ($player): string {
               // top player
-              if (!$player->top_500) {
+              if ($player->top_500 !== true) {
                 return '';
               }
 

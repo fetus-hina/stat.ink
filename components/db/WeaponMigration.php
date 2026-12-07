@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\db;
 
 use Exception;
+use app\components\helpers\TypeHelper;
 use yii\db\Expression;
 use yii\db\Query;
 
@@ -113,7 +114,7 @@ trait WeaponMigration
             ->where(['key' => $key])
             ->limit(1)
             ->scalar();
-        if (!$id) {
+        if (TypeHelper::isBlank($id)) {
             throw new Exception("Could not found {$key} in {$table}");
         }
 

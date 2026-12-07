@@ -23,7 +23,7 @@ use yii\helpers\StringHelper;
  * @var string|null $extraCode
  */
 
-$inTransaction = (isset($inTransaction) && $inTransaction);
+$inTransaction = ($inTransaction ?? false) === true;
 $upFuncName = $inTransaction ? 'safeUp' : 'up';
 $downFuncName = $inTransaction ? 'safeDown' : 'down';
 

@@ -688,7 +688,7 @@ final class Battle extends ActiveRecord
             return true;
         }
         if (!$this->getIsNewRecord()) {
-            if ($oldWeaponId = $this->oldAttributes['weapon_id']) {
+            if (($oldWeaponId = $this->oldAttributes['weapon_id']) !== null) {
                 $old = UserWeapon::findOne([
                     'user_id' => $this->user_id,
                     'weapon_id' => $oldWeaponId,
@@ -866,7 +866,7 @@ final class Battle extends ActiveRecord
                 'game_version' => $this->agentGameVersion->name ?? null,
                 'game_version_date' => $this->agent_game_version_date,
                 'custom' => $this->ua_custom,
-                'variables' => $this->ua_variables
+                'variables' => !TypeHelper::isBlankOrEmptyArray($this->ua_variables)
                     ? (is_string($this->ua_variables)
                         ? json_decode($this->ua_variables, false)
                         : $this->ua_variables
@@ -1120,7 +1120,7 @@ final class Battle extends ActiveRecord
 
         return (static function () use ($json): array {
             $decoded = is_array($json) ? $json : json_decode($json, true);
-            if (!$decoded || !is_array($decoded)) {
+            if (!is_array($decoded)) {
                 return [];
             }
 

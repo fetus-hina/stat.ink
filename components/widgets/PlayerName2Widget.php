@@ -105,7 +105,7 @@ final class PlayerName2Widget extends Widget
 
     private function renderTopPlayer(): string
     {
-        if (!($this->player->top_500 ?? null)) {
+        if (($this->player->top_500 ?? null) !== true) {
             return '';
         }
 

@@ -38,7 +38,7 @@ $f = Yii::$app->formatter;
 $bgClass = null;
 if ($player->is_me) {
   $bgClass = 'bg-success';
-} elseif ($player->is_disconnected) {
+} elseif ($player->is_disconnected === true) {
   $bgClass = 'bg-danger';
 }
 

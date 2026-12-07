@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models\api\v1;
 
 use Override;
+use app\components\helpers\TypeHelper;
 use app\models\Special;
 use app\models\Subweapon;
 use app\models\Weapon;
@@ -59,18 +60,18 @@ final class WeaponGetForm extends Model
 
     public function filterQuery(ActiveQuery $query): ActiveQuery
     {
-        if ($this->weapon) {
+        if (!TypeHelper::isBlank($this->weapon)) {
             $query->andWhere(['{{weapon}}.[[key]]' => $this->weapon]);
         }
-        if ($this->type) {
+        if (!TypeHelper::isBlank($this->type)) {
             $query->innerJoinWith('type');
             $query->andWhere(['{{weapon_type}}.[[key]]' => $this->type]);
         }
-        if ($this->sub) {
+        if (!TypeHelper::isBlank($this->sub)) {
             $query->innerJoinWith('subweapon');
             $query->andWhere(['{{subweapon}}.[[key]]' => $this->sub]);
         }
-        if ($this->special) {
+        if (!TypeHelper::isBlank($this->special)) {
             $query->innerJoinWith('special');
             $query->andWhere(['{{special}}.[[key]]' => $this->special]);
         }

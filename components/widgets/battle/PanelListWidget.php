@@ -137,7 +137,7 @@ final class PanelListWidget extends Widget
 
     protected function renderFeedLink(): string
     {
-        if (!$this->feedLink) {
+        if (TypeHelper::isBlankOrEmptyArray($this->feedLink)) {
             return '';
         }
         return Html::a(

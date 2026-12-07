@@ -970,7 +970,7 @@ final class Icon
     private static function fas(string $name, ?callable $modifier = null): string
     {
         $o = FA::fas($name);
-        return (string)($modifier ? $modifier($o) : $o);
+        return (string)($modifier !== null ? $modifier($o) : $o);
     }
 
     /**
@@ -1040,7 +1040,7 @@ final class Icon
         ?string $js = null,
     ): void {
         $view = Yii::$app->view;
-        if ($view && $view instanceof View) {
+        if ($view instanceof View) {
             $view->registerAssetBundle($fqcn);
 
             if ($css !== null) {

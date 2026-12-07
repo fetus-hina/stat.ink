@@ -66,7 +66,7 @@ final class Map2 extends ActiveRecord
         Yii::beginProfile(__METHOD__, self::class);
         try {
             $query = self::find();
-            if ($callback && is_callable($callback)) {
+            if (is_callable($callback)) {
                 call_user_func($callback, $query);
             }
 

@@ -600,22 +600,22 @@ final class PostBattleForm extends Model
         $o = new Battle();
         $o->user_id = $user->id;
         $o->env_id = $user->env_id;
-        $o->lobby_id = $this->lobby
+        $o->lobby_id = !TypeHelper::isBlank($this->lobby)
             ? TypeHelper::instanceOf(Lobby::findOne(['key' => $this->lobby]), Lobby::class)->id
             : null;
-        $o->rule_id = $this->rule
+        $o->rule_id = !TypeHelper::isBlank($this->rule)
             ? TypeHelper::instanceOf(Rule::findOne(['key' => $this->rule]), Rule::class)->id
             : null;
-        $o->map_id = $this->map ? TypeHelper::instanceOf(Map::findOne(['key' => $this->map]), Map::class)->id : null;
-        $o->weapon_id = $this->weapon
+        $o->map_id = !TypeHelper::isBlank($this->map) ? TypeHelper::instanceOf(Map::findOne(['key' => $this->map]), Map::class)->id : null;
+        $o->weapon_id = !TypeHelper::isBlank($this->weapon)
             ? TypeHelper::instanceOf(Weapon::findOne(['key' => $this->weapon]), Weapon::class)->id
             : null;
-        $o->level = $this->level ? (int)TypeHelper::stringOrEmpty($this->level) : null;
-        $o->level_after = $this->level_after ? (int)TypeHelper::stringOrEmpty($this->level_after) : null;
-        $o->rank_id = $this->rank
+        $o->level = !TypeHelper::isBlank($this->level) ? (int)TypeHelper::stringOrEmpty($this->level) : null;
+        $o->level_after = !TypeHelper::isBlank($this->level_after) ? (int)TypeHelper::stringOrEmpty($this->level_after) : null;
+        $o->rank_id = !TypeHelper::isBlank($this->rank)
             ? TypeHelper::instanceOf(Rank::findOne(['key' => $this->rank]), Rank::class)->id
             : null;
-        $o->rank_after_id = $this->rank_after
+        $o->rank_after_id = !TypeHelper::isBlank($this->rank_after)
             ? TypeHelper::instanceOf(Rank::findOne(['key' => $this->rank_after]), Rank::class)->id
             : null;
         $o->rank_exp = InputValueHelper::optionalInt($this->rank_exp);
@@ -623,14 +623,14 @@ final class PostBattleForm extends Model
         $o->cash = InputValueHelper::optionalInt($this->cash);
         $o->cash_after = InputValueHelper::optionalInt($this->cash_after);
         $o->is_win = $this->result === 'win' ? true : ($this->result === 'lose' ? false : null);
-        $o->rank_in_team = $this->rank_in_team ? (int)TypeHelper::stringOrEmpty($this->rank_in_team) : null;
+        $o->rank_in_team = !TypeHelper::isBlank($this->rank_in_team) ? (int)TypeHelper::stringOrEmpty($this->rank_in_team) : null;
         $o->kill = InputValueHelper::optionalInt($this->kill);
         $o->death = InputValueHelper::optionalInt($this->death);
         $o->gender_id = $this->gender === 'boy' ? 1 : ($this->gender === 'girl' ? 2 : null);
-        $o->fest_title_id = $this->fest_title
+        $o->fest_title_id = !TypeHelper::isBlank($this->fest_title)
             ? TypeHelper::instanceOf(FestTitle::findOne(['key' => $this->fest_title]), FestTitle::class)->id
             : null;
-        $o->fest_title_after_id = $this->fest_title_after
+        $o->fest_title_after_id = !TypeHelper::isBlank($this->fest_title_after)
             ? TypeHelper::instanceOf(FestTitle::findOne(['key' => $this->fest_title_after]), FestTitle::class)->id
             : null;
         $o->fest_exp = InputValueHelper::optionalInt($this->fest_exp);
@@ -650,7 +650,7 @@ final class PostBattleForm extends Model
             : new Now();
         $o->agent_id = null;
         $o->ua_custom = InputValueHelper::optionalString($this->agent_custom);
-        $o->ua_variables = $this->agent_variables ? json_encode($this->agent_variables, JSON_FORCE_OBJECT | JSON_THROW_ON_ERROR) : null;
+        $o->ua_variables = !TypeHelper::isBlankOrEmptyArray($this->agent_variables) ? json_encode($this->agent_variables, JSON_FORCE_OBJECT | JSON_THROW_ON_ERROR) : null;
         $o->agent_game_version_id = !TypeHelper::isBlank($this->agent_game_version)
             ? (SplatoonVersion::findOne(['tag' => $this->agent_game_version])->id ?? null)
             : null;
@@ -677,7 +677,7 @@ final class PostBattleForm extends Model
 
         $o->use_for_entire = $this->getIsUsableForEntireStats();
 
-        if ($this->gears) {
+        if (!TypeHelper::isBlankOrEmptyArray($this->gears)) {
             $o->headgear_id = $this->processGear('headgear');
             $o->clothing_id = $this->processGear('clothing');
             $o->shoes_id = $this->processGear('shoes');
@@ -698,7 +698,7 @@ final class PostBattleForm extends Model
 
     public function toEvents(Battle $battle): ?BattleEvents
     {
-        if (!$this->events) {
+        if (TypeHelper::isBlankOrEmptyArray($this->events)) {
             return null;
         }
         $o = new BattleEvents();
@@ -845,7 +845,7 @@ final class PostBattleForm extends Model
         }
 
         $gearModel = $gearForm->getGearModel(); // may null
-        $primaryAbility = $gearForm->primary_ability
+        $primaryAbility = !TypeHelper::isBlank($gearForm->primary_ability)
             ? Ability::findOne(['key' => $gearForm->primary_ability])
             : null;
         $secondaryAbilityIdList = [];

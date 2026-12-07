@@ -493,7 +493,7 @@ final class User3Action extends Action
             return $urls;
         }
 
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')) {
+        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true) {
             return [
                 vsprintf('https://s3-img-gen.stats.ink/results/%s/%s.jpg', [
                     rawurlencode($lang),

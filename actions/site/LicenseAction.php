@@ -233,7 +233,7 @@ final class LicenseAction extends SimpleAction
             return null;
         }
 
-        if ($checker && !call_user_func($checker, $text)) {
+        if ($checker !== null && call_user_func($checker, $text) !== true) {
             return null;
         }
         return $text;

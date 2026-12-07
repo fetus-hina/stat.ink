@@ -11,6 +11,7 @@ namespace app\components\behaviors;
 
 use Closure;
 use Override;
+use app\components\helpers\TypeHelper;
 use yii\base\Behavior;
 use yii\base\Model;
 use yii\db\Query;
@@ -87,12 +88,12 @@ final class SplatnetNumberBehavior extends Behavior
                 "{$this->tableName}.{$this->tableAttribute}" => $value,
             ])
             ->limit(1);
-        if ($this->modifier) {
+        if ($this->modifier !== null) {
             call_user_func($this->modifier, $query);
         }
 
         $key = $query->scalar();
-        if (!$key) {
+        if (TypeHelper::isBlank($key)) {
             if (is_callable($this->notFound)) {
                 $key = call_user_func($this->notFound, $value);
             } else {

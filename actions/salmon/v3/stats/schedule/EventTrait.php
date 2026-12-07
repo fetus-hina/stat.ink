@@ -30,7 +30,7 @@ trait EventTrait
      */
     private function getEventStats(Connection $db, User $user, ?SalmonSchedule3 $schedule): array
     {
-        $waves = $schedule?->is_eggstra_work ? 5 : 3;
+        $waves = $schedule?->is_eggstra_work === true ? 5 : 3;
 
         $data = new Query()
             ->select([

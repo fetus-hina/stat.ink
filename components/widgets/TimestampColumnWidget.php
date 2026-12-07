@@ -41,7 +41,7 @@ final class TimestampColumnWidget extends Widget
     {
         parent::init();
 
-        if (!$this->formatter) {
+        if ($this->formatter === null) {
             $this->formatter = clone Yii::$app->formatter;
             $this->formatter->nullDisplay = '';
         } elseif (is_array($this->formatter)) {

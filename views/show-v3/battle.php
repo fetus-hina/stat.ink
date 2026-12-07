@@ -40,7 +40,7 @@ $canonicalUrl = Url::to(
   true,
 );
 
-$isS3ImgGenAvailable = ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') &&
+$isS3ImgGenAvailable = ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true &&
   $model->rule !== null;
 $s3ImgGenUrl = $isS3ImgGenAvailable
   ? vsprintf('https://s3-img-gen.stats.ink/results/%s/%s.jpg', [

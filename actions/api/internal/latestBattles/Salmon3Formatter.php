@@ -119,7 +119,7 @@ trait Salmon3Formatter
 
     private static function salmonImage3(Salmon3 $model): ?string
     {
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')) {
+        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true) {
             return vsprintf('https://s3-img-gen.stats.ink/salmon/%s/%s.jpg', [
                 rawurlencode(Yii::$app->language),
                 rawurlencode($model->uuid),
@@ -131,7 +131,7 @@ trait Salmon3Formatter
 
     private static function salmonThumb3(Salmon3 $model): ?string
     {
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')) {
+        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true) {
             return vsprintf('https://s3-img-gen.stats.ink/salmon/thumb-<w>x<h>/%s/%s.jpg', [
                 rawurlencode(Yii::$app->language),
                 rawurlencode($model->uuid),

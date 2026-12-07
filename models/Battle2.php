@@ -1058,7 +1058,7 @@ final class Battle2 extends ActiveRecord
 
         $splatnetJson = null;
         if ($this->splatnetJson !== null && !in_array('splatnet_json', $skips, true)) {
-            if ($tmp = $this->splatnetJson->json ?? null) {
+            if (($tmp = $this->splatnetJson->json ?? null) !== null) {
                 if (is_object($tmp)) {
                     $splatnetJson = $tmp;
                 } elseif (ArrayHelper::isAssociative($tmp)) {
@@ -1236,7 +1236,7 @@ final class Battle2 extends ActiveRecord
                 'game_version' => $this->agentGameVersion->name ?? null,
                 'game_version_date' => $this->agent_game_version_date,
                 'custom' => $this->ua_custom,
-                'variables' => $this->ua_variables
+                'variables' => !TypeHelper::isBlankOrEmptyArray($this->ua_variables)
                     ? (is_string($this->ua_variables)
                         ? Json::decode($this->ua_variables, false)
                         : $this->ua_variables

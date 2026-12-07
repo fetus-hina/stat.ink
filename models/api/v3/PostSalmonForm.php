@@ -16,6 +16,7 @@ use app\components\behaviors\TrimAttributesBehavior;
 use app\components\db\Connection;
 use app\components\helpers\CriticalSection;
 use app\components\helpers\IPHelper;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\UuidRegexp;
 use app\components\helpers\db\Now;
 use app\components\validators\AgentVersionValidator;
@@ -482,7 +483,7 @@ final class PostSalmonForm extends Model
     {
         if (is_array($this->waves) && $this->waves !== []) {
             foreach (array_values($this->waves) as $i => $data) {
-                if (!$data) {
+                if (TypeHelper::isBlankOrEmptyArray($data)) {
                     return false;
                 }
 

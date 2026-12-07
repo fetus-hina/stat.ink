@@ -33,7 +33,7 @@ echo Html::tag(
       'div',
       implode('', [
         $this->render('//show-v2/splatfest/detail/summary', ['summary' => $summary]),
-        $summary->fest_power_v4_normal
+        $summary->fest_power_v4_normal !== null
           ? $this->render('//show-v2/splatfest/detail/festpower', [
             'fest' => $fest,
             'label' => Yii::t('app-show-v2', 'Splatfest Power (Normal)'),
@@ -41,7 +41,7 @@ echo Html::tag(
             'user' => $user,
           ])
           : '',
-        $summary->fest_power_v4_pro
+        $summary->fest_power_v4_pro !== null
           ? $this->render('//show-v2/splatfest/detail/festpower', [
             'fest' => $fest,
             'label' => Yii::t('app-show-v2', 'Splatfest Power (Pro)'),
@@ -49,7 +49,7 @@ echo Html::tag(
             'user' => $user,
           ])
           : '',
-        $summary->fest_power_v1
+        $summary->fest_power_v1 !== null
           ? $this->render('//show-v2/splatfest/detail/festpower', [
             'fest' => $fest,
             'label' => Yii::t('app', 'Splatfest Power'),

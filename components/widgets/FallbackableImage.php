@@ -46,7 +46,7 @@ final class FallbackableImage extends Widget
             ),
         );
 
-        if (!$this->srcs) {
+        if ($this->srcs === [] || $this->srcs === '') {
             return '';
         }
 

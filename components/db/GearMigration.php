@@ -62,6 +62,6 @@ trait GearMigration
             ->where(['key' => $tag])
             ->limit(1)
             ->scalar();
-        return $id ? (int)$id : null;
+        return !TypeHelper::isBlank($id) ? (int)$id : null;
     }
 }

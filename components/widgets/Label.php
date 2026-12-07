@@ -77,7 +77,7 @@ final class Label extends Widget
         }
         $options['class'] = $class;
 
-        if ($this->link) {
+        if (!TypeHelper::isBlankOrEmptyArray($this->link)) {
             return Html::a(
                 $this->formatter->format($this->content, $this->format),
                 $this->link,

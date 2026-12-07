@@ -142,7 +142,7 @@ final class OgpProfile3Action extends Action
         }
 
         $peakRank = null;
-        if ($data['peak_rank_id']) {
+        if ($data['peak_rank_id'] !== null) {
             $rank = Rank3::find()
                 ->andWhere(['id' => $data['peak_rank_id']])
                 ->limit(1)

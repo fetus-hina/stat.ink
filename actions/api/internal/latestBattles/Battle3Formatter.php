@@ -58,7 +58,7 @@ trait Battle3Formatter
             );
         }
 
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')) {
+        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true) {
             return vsprintf('https://s3-img-gen.stats.ink/results/%s/%s.jpg', [
                 rawurlencode(Yii::$app->language),
                 rawurlencode($model->uuid),
@@ -83,7 +83,7 @@ trait Battle3Formatter
             return null;
         }
 
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')) {
+        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true) {
             return vsprintf('https://s3-img-gen.stats.ink/results/thumb-<w>x<h>/%s/%s.jpg', [
                 rawurlencode(Yii::$app->language),
                 rawurlencode($model->uuid),

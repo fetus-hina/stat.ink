@@ -158,7 +158,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
                 ->send();
             if ($response->isOk) {
                 $isSuccess = ArrayHelper::getValue(TypeHelper::array($response->data), 'success');
-                if ($isSuccess) {
+                if ($isSuccess === true) {
                     return;
                 }
             }

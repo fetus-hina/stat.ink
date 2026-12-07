@@ -410,7 +410,7 @@ final class Slack extends ActiveRecord
                 $battle->battleImageResult3->filename,
             ]);
         } elseif (
-            ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') &&
+            ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true &&
             $battle->rule !== null
         ) {
             $attachment['image_url'] = vsprintf('https://s3-img-gen.stats.ink/results/%s/%s.jpg', [

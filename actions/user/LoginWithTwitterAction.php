@@ -50,10 +50,10 @@ final class LoginWithTwitterAction extends Action
         $twitter = $this->createServer();
 
         try {
-            if ($request->get('denied')) {
+            if (!TypeHelper::isBlank($request->get('denied'))) {
                 $session->remove(self::SESSION_KEY_TEMP_CREDS);
                 return $response->redirect(Url::to(['user/login'], true), 303);
-            } elseif ($request->get('oauth_token')) {
+            } elseif (!TypeHelper::isBlank($request->get('oauth_token'))) {
                 $tempCreds = $this->restoreTemporaryCredentials($session->get(self::SESSION_KEY_TEMP_CREDS));
                 $session->remove(self::SESSION_KEY_TEMP_CREDS);
                 if ($tempCreds === null) {

@@ -623,7 +623,7 @@ final class Salmon2 extends ActiveRecord
                 'name' => $this->agent !== null ? $this->agent->name : null,
                 'version' => $this->agent !== null ? $this->agent->version : null,
             ],
-            'automated' => !!$this->is_automated,
+            'automated' => $this->is_automated === true,
             'note' => (string)$this->note !== '' ? $this->note : null,
             'link_url' => (string)$this->link_url !== '' ? $this->link_url : null,
             'shift_start_at' => $this->shift_period !== null
