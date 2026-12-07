@@ -33,7 +33,7 @@ final class IPHelper
         ?string $ipAddr = null,
         ?string $language = null,
     ): ?string {
-        $ipAddr = $ipAddr ?: static::getCurrentIP();
+        $ipAddr = TypeHelper::nonEmptyStringOrNull($ipAddr) ?? static::getCurrentIP();
         if ($ipAddr === null) {
             return null;
         }
@@ -63,7 +63,7 @@ final class IPHelper
 
     public static function reverseLookup(?string $ipAddr): ?string
     {
-        $ipAddr = $ipAddr ?: static::getCurrentIP();
+        $ipAddr = TypeHelper::nonEmptyStringOrNull($ipAddr) ?? static::getCurrentIP();
         if ($ipAddr === null) {
             return null;
         }
@@ -129,6 +129,6 @@ final class IPHelper
         }
 
         $ipAddr = $request->getUserIP();
-        return $ipAddr ?: null;
+        return TypeHelper::nonEmptyStringOrNull($ipAddr);
     }
 }

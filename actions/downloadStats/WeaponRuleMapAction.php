@@ -35,7 +35,10 @@ final class WeaponRuleMapAction extends BaseAction
             Yii::$app->language = $lang;
         }
 
-        $charset = Charset::findOne(['php_name' => $this->config?->charset ?: 'UTF-8']);
+        $charsetName = $this->config?->charset;
+        $charset = Charset::findOne([
+            'php_name' => is_string($charsetName) && $charsetName !== '' ? $charsetName : 'UTF-8',
+        ]);
 
         // tsv and bom passed the boolean validator, which compares them loosely with '1' and '0'
         $isTsv = (int)($this->config->tsv ?? '0') === 1;

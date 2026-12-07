@@ -95,7 +95,11 @@ final class m190622_180334_shifty_map2 extends Migration
             if ($line === '' || $line[0] === '#') {
                 continue;
             }
-            $items = preg_split('/\s+/', $line, 3) ?: throw new RuntimeException(preg_last_error_msg());
+            $items = preg_split('/\s+/', $line, 3);
+            if ($items === false) {
+                throw new RuntimeException(preg_last_error_msg());
+            }
+
             yield [
                 new DateTimeImmutable($items[0]),
                 new DateTimeImmutable($items[1]),

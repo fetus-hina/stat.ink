@@ -31,14 +31,14 @@ echo implode("\n", [
   $t('There was a new login on {site}.', ['site' => Yii::$app->name]),
   '',
   sprintf('%s %s', $t('IP Address:'), $req->userIP),
-  sprintf('%s %s', $t('Rev. lookup:'), IPHelper::reverseLookup($req->userIP) ?: $t('(Failed)')),
+  sprintf('%s %s', $t('Rev. lookup:'), IPHelper::reverseLookup($req->userIP) ?? $t('(Failed)')),
   vsprintf('%s %s', [
     $t('Estimated location:'),
-    IPHelper::getLocationByIP($req->userIP, $lang) ?: $t('(Unknown)'),
+    IPHelper::getLocationByIP($req->userIP, $lang) ?? $t('(Unknown)'),
   ]),
   sprintf('%s %s', $t('Login method:'), $method !== null ? $t($method->name) : $t('(Unknown)')),
   vsprintf('%s %s', [
     $t('Terminal:'),
-    UserAgentHelper::summary($req->userAgent, null, $lang) ?: $t('(Unknown)'),
+    UserAgentHelper::summary($req->userAgent, null, $lang) ?? $t('(Unknown)'),
   ]),
 ]) . "\n";

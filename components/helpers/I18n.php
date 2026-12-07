@@ -144,8 +144,11 @@ final class I18n
      */
     private static function switchSystemLocale(int $category, string $locale): Resource
     {
-        $oldLocale = setlocale($category, '0') // get current locale
-            ?: throw new RuntimeException('Could not get the current locale');
+        $oldLocale = setlocale($category, '0'); // get current locale
+        if ($oldLocale === false) {
+            throw new RuntimeException('Could not get the current locale');
+        }
+
         setlocale($category, $locale);
         return new Resource(
             [$category, $oldLocale],

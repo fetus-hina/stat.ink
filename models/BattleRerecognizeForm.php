@@ -164,7 +164,11 @@ final class BattleRerecognizeForm extends Model
             array_merge(
                 is_array($uaVariables) ? $uaVariables : [],
                 [
-                    'rerecognized_agent' => sprintf('%s/%s', $this->agent ?: 'unknown', $this->agent_version ?: 'unknown'),
+                    'rerecognized_agent' => sprintf(
+                        '%s/%s',
+                        TypeHelper::nonEmptyStringOrNull($this->agent) ?? 'unknown',
+                        TypeHelper::nonEmptyStringOrNull($this->agent_version) ?? 'unknown',
+                    ),
                     'rerecognized_at' => gmdate('Y-m-d\TH:i:sP', TypeHelper::int($this->recognition_at)),
                 ],
             ),

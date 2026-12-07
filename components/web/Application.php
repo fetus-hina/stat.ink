@@ -91,7 +91,7 @@ final class Application extends Base
 
     public function getLocale(): string
     {
-        return $this->locale ?: Yii::$app->language;
+        return TypeHelper::nonEmptyStringOrNull($this->locale) ?? Yii::$app->language;
     }
 
     public function getLocaleCalendar(): ?string

@@ -12,6 +12,7 @@ use app\assets\ChartJsErrorBarsAsset;
 use app\assets\ColorSchemeAsset;
 use app\assets\JqueryEasyChartjsAsset;
 use app\components\helpers\StandardError;
+use app\components\helpers\TypeHelper;
 use app\models\Map3;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -62,7 +63,7 @@ foreach ($tricolorStats as $row) {
   }
 
   $labels[] = vsprintf('%s (%s)', [
-    Yii::t('app-map3', $stages[$row['map_id']]->short_name ?? '') ?: sprintf('#%d', $row['map_id']),
+    TypeHelper::nonEmptyStringOrNull(Yii::t('app-map3', $stages[$row['map_id']]->short_name ?? '')) ?? sprintf('#%d', $row['map_id']),
     $fmt->asInteger($row['battles']),
   ]);
   $dataSets[] = $dataSet;

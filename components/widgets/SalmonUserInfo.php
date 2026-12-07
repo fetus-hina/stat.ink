@@ -304,6 +304,6 @@ class SalmonUserInfo extends Widget
             ->one();
 
         // なければダミーデータを返す
-        return $model ?: new SalmonStats2();
+        return $model ?? new SalmonStats2();
     }
 }

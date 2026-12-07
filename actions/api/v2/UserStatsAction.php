@@ -47,7 +47,7 @@ final class UserStatsAction extends Action
             throw new ServerErrorHttpException('input is valid but user does not exists');
         }
 
-        $stats = $user->userStat2 ?: Yii::createObject(UserStat2::class);
+        $stats = $user->userStat2 ?? Yii::createObject(UserStat2::class);
         return $stats->toJsonArray();
     }
 

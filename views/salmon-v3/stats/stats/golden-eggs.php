@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Salmon3UserStatsGoldenEgg;
 use app\models\Salmon3UserStatsGoldenEggIndividualHistogram;
@@ -47,7 +48,7 @@ if ($maps === [] || $goldenEggHistogramAbstracts === []) {
         Icon::s3SalmonStage($abstract->map ?? null),
         Html::tag(
           'span',
-          Html::encode(Yii::t('app-map3', $maps[$abstract->map_id]->short_name ?? '')) ?: Icon::unknown(),
+          TypeHelper::nonEmptyStringOrNull(Html::encode(Yii::t('app-map3', $maps[$abstract->map_id]->short_name ?? ''))) ?? Icon::unknown(),
           ['class' => 'd-none d-sm-inline'],
         ),
       ]),

@@ -85,7 +85,7 @@ trait Salmon2Formatter
                 return sprintf('%s @%s', $result, $map);
             })(),
             'summary2' => Yii::t('app-salmon2', 'Salmon Run'),
-            'time' => strtotime($battle->end_at ?: $battle->created_at),
+            'time' => strtotime($battle->end_at ?? $battle->created_at),
             'rule' => null,
             'url' => Url::to(
                 ['salmon/view',

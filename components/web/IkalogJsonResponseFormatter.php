@@ -35,7 +35,12 @@ final class IkalogJsonResponseFormatter extends Component implements ResponseFor
             throw new RuntimeException('The response data has no rows');
         }
 
-        $tmpfile = tmpfile() ?: throw new RuntimeException('Could not create a temporary file');
+        $tmpfile = tmpfile();
+
+        if ($tmpfile === false) {
+            throw new RuntimeException('Could not create a temporary file');
+        }
+
         foreach ($rows as $row) {
             fwrite($tmpfile, $this->formatRow(TypeHelper::array($row)) . "\x0d\x0a");
         }

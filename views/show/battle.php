@@ -353,9 +353,9 @@ $this->registerCss(implode('', [
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Level')) ?></th>
             <td><?= implode(' ', [
-              Html::encode((string)($battle->level ?: '?')),
+              Html::encode((string)($battle->level ?? '?')),
               (string)FA::fas('arrow-right')->fw(),
-              Html::encode((string)($battle->level_after ?: '?')),
+              Html::encode((string)($battle->level_after ?? '?')),
             ]) ?></td>
           </tr>
 <?php } ?>
@@ -411,11 +411,11 @@ $this->registerCss(implode('', [
 <?php if (($battle->my_team_power ?? 0) !== 0 || ($battle->his_team_power ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-show', 'My Team Splatfest Power')) ?></th>
-            <td><?= Html::encode((string)($battle->my_team_power ?: '?')) ?></td>
+            <td><?= Html::encode((string)($battle->my_team_power ?? '?')) ?></td>
           </tr>
           <tr>
             <th><?= Html::encode(Yii::t('app-show', 'Their Team Splatfest Power')) ?></th>
-            <td><?= Html::encode((string)($battle->his_team_power ?: '?')) ?></td>
+            <td><?= Html::encode((string)($battle->his_team_power ?? '?')) ?></td>
           </tr>
 <?php } ?>
 <?php if ($battle->is_win !== null) { ?>

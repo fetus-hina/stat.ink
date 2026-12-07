@@ -460,7 +460,7 @@ final class PostBattleForm extends Model
         $model = Yii::createObject([
             'class' => Battle3::class,
             'uuid' => $uuid,
-            'client_uuid' => $this->uuid ?: $uuid,
+            'client_uuid' => TypeHelper::isBlank($this->uuid) ? $uuid : $this->uuid,
             'user_id' => Yii::$app->user->id,
             'lobby_id' => self::key2id($this->lobby, Lobby3::class),
             'rule_id' => self::key2id($this->rule, Rule3::class, Rule3Alias::class, 'rule_id'),
@@ -505,7 +505,7 @@ final class PostBattleForm extends Model
                 ),
             ),
             'agent_id' => self::userAgent($this->agent, $this->agent_version),
-            'is_automated' => self::boolVal($this->automated) ?: false,
+            'is_automated' => self::boolVal($this->automated) ?? false,
             'use_for_entire' => false, // あとで上書き
             'start_at' => self::tsVal(self::intVal($this->start_at)),
             'end_at' => self::tsVal(self::intVal($this->end_at) ?? time()),

@@ -128,7 +128,11 @@ final class m190621_194311_update_old_splatfest_shifty extends Migration
             if ($line === '' || $line[0] === '#') {
                 continue;
             }
-            $items = preg_split('/\s+/', $line, 3) ?: throw new RuntimeException(preg_last_error_msg());
+            $items = preg_split('/\s+/', $line, 3);
+            if ($items === false) {
+                throw new RuntimeException(preg_last_error_msg());
+            }
+
             yield [
                 new DateTimeImmutable($items[0]),
                 new DateTimeImmutable($items[1]),

@@ -46,7 +46,7 @@ $totalAndAvg = static fn (string $attrTotal, string $attrAvg, string $attrSD): s
     $fmt->asDecimal(
       TypeHelper::floatOrNull(ArrayHelper::getValue($stats, $attrAvg)),
       2,
-    ) ?: '-',
+    ),
     [
       'class' => 'auto-tooltip',
       'title' => Yii::t('app-statistics', 'Average'),
@@ -57,14 +57,14 @@ $totalAndAvg = static fn (string $attrTotal, string $attrAvg, string $attrSD): s
     $fmt->asDecimal(
       TypeHelper::floatOrNull(ArrayHelper::getValue($stats, $attrSD)),
       2,
-    ) ?: '-',
+    ),
     [
       'class' => 'auto-tooltip',
       'title' => Yii::t('app-statistics', 'Standard Deviation'),
     ],
   ),
   Yii::t('app', 'Total'),
-  $fmt->asInteger(TypeHelper::intOrNull(ArrayHelper::getValue($stats, $attrTotal))) ?: '-',
+  $fmt->asInteger(TypeHelper::intOrNull(ArrayHelper::getValue($stats, $attrTotal))),
 );
 
 echo DetailView::widget([

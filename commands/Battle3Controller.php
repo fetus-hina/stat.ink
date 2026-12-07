@@ -60,7 +60,7 @@ final class Battle3Controller extends Controller
             return ExitCode::UNSPECIFIED_ERROR;
         }
 
-        $players = $battle->battlePlayer3s ?: $battle->battleTricolorPlayer3s;
+        $players = $battle->battlePlayer3s !== [] ? $battle->battlePlayer3s : $battle->battleTricolorPlayer3s;
         if ($players === []) {
             fwrite(STDERR, "No players\n");
 

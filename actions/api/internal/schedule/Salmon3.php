@@ -84,7 +84,7 @@ trait Salmon3
                                 static fn (SalmonScheduleWeapon3 $a, SalmonScheduleWeapon3 $b): int => $a->id <=> $b->id,
                             ),
                             static function (SalmonScheduleWeapon3 $info): array {
-                                $w = $info->weapon ?: $info->random;
+                                $w = $info->weapon ?? $info->random;
                                 return [
                                     'key' => $w?->key,
                                     'name' => Yii::t('app-weapon3', $w->name ?? ''),

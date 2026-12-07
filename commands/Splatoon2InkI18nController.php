@@ -356,7 +356,7 @@ final class Splatoon2InkI18nController extends Controller
             $splatNetName = self::normalize(TypeHelper::string($splatNetName));
             $oldName = $currentData[$englishName] ?? null;
             if ($oldName !== $splatNetName) {
-                fprintf(STDERR, "    %s => %s\n", $oldName ?: $englishName, $splatNetName);
+                fprintf(STDERR, "    %s => %s\n", TypeHelper::nonEmptyStringOrNull($oldName) ?? $englishName, $splatNetName);
                 $updated = true;
                 $currentData[$englishName] = $splatNetName;
             }

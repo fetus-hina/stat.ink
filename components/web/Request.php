@@ -30,7 +30,7 @@ final class Request extends Base
     #[Override]
     public function getMethod(): string
     {
-        $method = TypeHelper::stringOrNull($_SERVER['REQUEST_METHOD'] ?? null) ?: '?';
+        $method = TypeHelper::nonEmptyStringOrNull(TypeHelper::stringOrNull($_SERVER['REQUEST_METHOD'] ?? null)) ?? '?';
         if (strtoupper($method) === 'POST') {
             // The media type as getBodyParams() looks up the parser with it. Reading the body without
             // the parser would call this method again from getBodyParams() without end.

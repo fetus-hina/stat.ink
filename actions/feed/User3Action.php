@@ -245,7 +245,7 @@ final class User3Action extends Action
             );
             $entry->setTitle(FeedEntryContent::title($this->makeEntryTitle($battle, $user, $lang), $feedType));
             $items = $this->makeEntryItems($battle, $lang);
-            $entry->setDescription(FeedEntryContent::summary($items) ?: 'Splatlog');
+            $entry->setDescription(TypeHelper::nonEmptyStringOrNull(FeedEntryContent::summary($items)) ?? 'Splatlog');
             $entry->setContent($this->makeEntryContent($battle, $lang, $items));
             $feed->addEntry($entry);
         }
@@ -299,7 +299,7 @@ final class User3Action extends Action
         }
 
         $html .= FeedEntryContent::definitionList($items);
-        return $html ?: '<p>Splatlog</p>';
+        return TypeHelper::nonEmptyStringOrNull($html) ?? '<p>Splatlog</p>';
     }
 
     /**

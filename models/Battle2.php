@@ -297,7 +297,9 @@ final class Battle2 extends ActiveRecord
                 'attributes' => [
                     ActiveRecord::EVENT_BEFORE_INSERT => 'end_at',
                 ],
-                'value' => static fn (Event $event): string|Now => self::senderOf($event)->end_at ?: new Now(),
+                'value' => static fn (Event $event): string|Now => TypeHelper::nonEmptyStringOrNull(
+                    self::senderOf($event)->end_at,
+                ) ?? new Now(),
             ],
             [
                 // client_uuid の格納形式を作成する
@@ -1004,7 +1006,7 @@ final class Battle2 extends ActiveRecord
         }
         // A new record has no created_at yet unless one is given: TimestampBehavior sets it when the
         // record is inserted
-        return new DateTimeImmutable($this->created_at ?: 'now')
+        return new DateTimeImmutable(TypeHelper::nonEmptyStringOrNull($this->created_at) ?? 'now')
             ->sub(new DateInterval('PT3M15S'));
     }
 
@@ -1271,7 +1273,7 @@ final class Battle2 extends ActiveRecord
 
         // t_str = t.strftime("%Y,%m,%d,%H,%M")
         // t_str を埋め込むときはそれぞれ別フィールドになるようにする（"" でくくって一つにしたりしない）
-        $t = ($this->end_at ?: $this->created_at) |> strtotime(...) |> TypeHelper::int(...);
+        $t = ($this->end_at ?? $this->created_at) |> strtotime(...) |> TypeHelper::int(...);
         return [
             (string)$t,
             date('Y', $t),
@@ -1295,7 +1297,7 @@ final class Battle2 extends ActiveRecord
      */
     public function toCsvArray(): array
     {
-        $t = ($this->end_at ?: $this->created_at) |> strtotime(...) |> TypeHelper::int(...);
+        $t = ($this->end_at ?? $this->created_at) |> strtotime(...) |> TypeHelper::int(...);
         $mode = (function (): string {
             if ($this->lobby !== null && $this->lobby->key === 'private') {
                 return 'Private Battle';

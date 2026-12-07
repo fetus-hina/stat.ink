@@ -81,8 +81,8 @@ final class CloudflareController extends Controller
     private function downloadIpRanges(): ?array
     {
         $list = array_merge(
-            $this->downloadIpRangesFile('https://www.cloudflare.com/ips-v4', FILTER_FLAG_IPV4) ?: [],
-            $this->downloadIpRangesFile('https://www.cloudflare.com/ips-v6', FILTER_FLAG_IPV6) ?: [],
+            $this->downloadIpRangesFile('https://www.cloudflare.com/ips-v4', FILTER_FLAG_IPV4) ?? [],
+            $this->downloadIpRangesFile('https://www.cloudflare.com/ips-v6', FILTER_FLAG_IPV6) ?? [],
         );
 
         $removeNetmask = static fn (string $cidr): string => (($pos = strpos($cidr, '/')) === false)
@@ -147,7 +147,7 @@ final class CloudflareController extends Controller
             $text = $response->content;
             // With redirects, the headers of all the responses are collected; use the last one
             $contentTypes = (array)$response->headers->get('Content-Type', [], false);
-            $contentType = (string)(end($contentTypes) ?: '');
+            $contentType = TypeHelper::stringOrEmpty(end($contentTypes));
             $contentType = strtolower($contentType);
             if (substr($contentType, 0, 10) !== 'text/plain') {
                 fwrite(STDERR, "Downloaded data looks not a plain text\n");

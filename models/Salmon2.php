@@ -730,7 +730,7 @@ final class Salmon2 extends ActiveRecord
             $bossAppearances = ArrayHelper::map($this->bossAppearances, 'boss_id', 'count');
         }
 
-        $players = $this->getSortedPlayers() ?: [];
+        $players = $this->getSortedPlayers() ?? [];
         $bossKillMap = $this->getBossKillMap();
 
         return ArrayHelper::toFlatten(array_merge(
@@ -845,7 +845,7 @@ final class Salmon2 extends ActiveRecord
                 'boss_id',
                 'count',
             ),
-            $this->getSortedPlayers() ?: [],
+            $this->getSortedPlayers() ?? [],
         );
     }
 

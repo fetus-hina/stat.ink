@@ -902,7 +902,7 @@ final class Battle extends ActiveRecord
 
         // t_str = t.strftime("%Y,%m,%d,%H,%M")
         // t_str を埋め込むときはそれぞれ別フィールドになるようにする（"" でくくって一つにしたりしない）
-        $t = ($this->end_at ?: $this->at) |> strtotime(...) |> TypeHelper::int(...);
+        $t = ($this->end_at ?? $this->at) |> strtotime(...) |> TypeHelper::int(...);
         return [
             (string)$t,
             date('Y', $t),
@@ -924,7 +924,7 @@ final class Battle extends ActiveRecord
     public function toIkaLogJson(): array
     {
         $ret = [
-            'time' => strtotime($this->end_at ?: $this->at),
+            'time' => strtotime($this->end_at ?? $this->at),
             'event' => 'GameResult',
             'map' => $this->map !== null ? Yii::t('app-map', $this->map->name) : '?',
             'rule' => $this->rule !== null ? Yii::t('app-rule', $this->rule->name) : '?',

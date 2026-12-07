@@ -284,7 +284,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
               ),
               vsprintf('%s±??%s??%%', [
                 Yii::$app->formatter->asDecimal($rate[1] * 100, 2),
-                Yii::$app->formatter->decimalSeparator ?: '.',
+                TypeHelper::nonEmptyStringOrNull(Yii::$app->formatter->decimalSeparator) ?? '.',
               ]),
             ]);
           }

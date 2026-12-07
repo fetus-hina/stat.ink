@@ -135,7 +135,7 @@ final class HttpClientHint extends ActiveRecord
             }
         }
 
-        return $results ?: null;
+        return $results !== [] ? $results : null;
     }
 
     private static function convertHeaderValue(string $value, string $type): SfItem|SfList|null

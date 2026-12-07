@@ -131,7 +131,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
               $itemOrder->label(),
               ['show-v3/stats-badge',
                 'screen_name' => $user->screen_name,
-                'order' => $itemOrder->value ?: null,
+                'order' => TypeHelper::nonEmptyStringOrNull($itemOrder->value),
               ],
             ),
             [

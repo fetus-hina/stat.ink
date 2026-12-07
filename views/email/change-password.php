@@ -29,13 +29,13 @@ echo implode("\n", [
   $t('Your password has been changed.'),
   '',
   sprintf('%s %s', $t('IP Address:'), $req->userIP),
-  sprintf('%s %s', $t('Rev. lookup:'), IPHelper::reverseLookup($req->userIP) ?: $t('(Failed)')),
+  sprintf('%s %s', $t('Rev. lookup:'), IPHelper::reverseLookup($req->userIP) ?? $t('(Failed)')),
   vsprintf('%s %s', [
     $t('Estimated location:'),
-    IPHelper::getLocationByIP($req->userIP, $lang) ?: $t('(Unknown)'),
+    IPHelper::getLocationByIP($req->userIP, $lang) ?? $t('(Unknown)'),
   ]),
   vsprintf('%s %s', [
     $t('Terminal:'),
-    UserAgentHelper::summary($req->userAgent, null, $lang) ?: $t('(Unknown)'),
+    UserAgentHelper::summary($req->userAgent, null, $lang) ?? $t('(Unknown)'),
   ]),
 ]) . "\n";

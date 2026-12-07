@@ -69,7 +69,11 @@ final class m150929_064010_special extends Migration
     public function makeUpdate(): Generator
     {
         $currentSpecialId = null;
-        $fh = fopen(__FILE__, 'rt') ?: throw new RuntimeException('Could not open ' . __FILE__);
+        $fh = fopen(__FILE__, 'rt');
+        if ($fh === false) {
+            throw new RuntimeException('Could not open ' . __FILE__);
+        }
+
         fseek($fh, __COMPILER_HALT_OFFSET__, SEEK_SET);
         while (!feof($fh)) {
             $line = rtrim((string)fgets($fh));

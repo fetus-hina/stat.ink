@@ -721,7 +721,10 @@ class User extends ActiveRecord implements IdentityInterface
                 ->limit(1)
                 ->one() ?? false;
         }
-        $stats = self::$latestSalmonStats[$this] ?: null;
+        $stats = self::$latestSalmonStats[$this];
+        if ($stats === false) {
+            $stats = null;
+        }
 
         return [
             'id' => $this->id,
@@ -857,7 +860,7 @@ class User extends ActiveRecord implements IdentityInterface
             ->scalar();
         return TypeHelper::instanceOf(
             (!TypeHelper::isBlank($regionID) ? Region2::findOne(['id' => (int)$regionID]) : null)
-                ?: Region2::findOne(['key' => 'jp']), // default
+                ?? Region2::findOne(['key' => 'jp']), // default
             Region2::class,
         );
     }
