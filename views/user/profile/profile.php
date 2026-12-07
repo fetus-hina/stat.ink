@@ -7,11 +7,11 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\User;
 use statink\yii2\jdenticon\Jdenticon;
 use statink\yii2\twitter\webintents\TwitterWebIntentsAsset;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 use yii\widgets\DetailView;
@@ -108,7 +108,7 @@ $f = Yii::$app->formatter;
           ]);
         }
 
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
           Html::tag('code', Html::encode(str_repeat('*', 10))),
           Html::a(
             implode('', [
@@ -125,7 +125,7 @@ $f = Yii::$app->formatter;
               ['class' => 'btn btn-default'],
             )
             : null,
-        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
+        ]));
       },
     ],
     [

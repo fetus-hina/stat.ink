@@ -15,6 +15,7 @@ use app\models\SalmonPlayer2;
 use statink\yii2\sortableTable\SortableTableAsset;
 use yii\data\ActiveDataProvider;
 use yii\grid\GridView;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -75,7 +76,7 @@ $widget = Yii::createObject([
   'tableOptions' => [
     'class' => 'table table-striped table-bordered table-sortable',
   ],
-  'columns' => array_filter([
+  'columns' => ArrayHelper::withoutNulls([
     [
       'label' => Yii::t('app-salmon2', 'Boss Salmonid'),
       'headerOptions' => [
@@ -166,7 +167,7 @@ $widget = Yii::createObject([
         ],
       ]
       : null,
-  ], static fn (mixed $v): bool => $v !== null),
+  ]),
 ]);
 
 $this->registerCss(implode('', [

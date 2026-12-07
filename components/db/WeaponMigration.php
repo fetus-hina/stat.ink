@@ -13,8 +13,7 @@ use Exception;
 use app\components\helpers\TypeHelper;
 use yii\db\Expression;
 use yii\db\Query;
-
-use function array_filter;
+use yii\helpers\ArrayHelper;
 
 trait WeaponMigration
 {
@@ -38,7 +37,7 @@ trait WeaponMigration
             $canonical,
             $splatnet
         ): void {
-            $this->insert('weapon2', array_filter([
+            $this->insert('weapon2', ArrayHelper::withoutNulls([
                 'key' => $key,
                 'name' => $name,
                 'type_id' => $this->findId('weapon_type2', $type),
@@ -51,7 +50,7 @@ trait WeaponMigration
                     ? $this->findId('weapon2', $canonical)
                     : new Expression("currval('weapon2_id_seq'::regclass)"),
                 'splatnet' => $this->splatnetId($splatnet, $main),
-            ], static fn (mixed $v): bool => $v !== null));
+            ]));
 
             $this->insert('death_reason2', [
                 'key' => $key,

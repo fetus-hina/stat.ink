@@ -13,11 +13,11 @@ use Override;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\DeleteResult;
 use app\models\query\SalmonSchedule2Query;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
-use function in_array;
 use function strtotime;
 
 use const SORT_ASC;
@@ -101,7 +101,7 @@ final class SalmonSchedule2 extends ActiveRecord
     {
         return Yii::$app->db->transactionEx(function (): int|false {
             foreach ($this->weapons as $weapon) {
-                if (in_array($weapon->delete(), [0, false], true)) {
+                if (!DeleteResult::isDeleted($weapon->delete())) {
                     return false;
                 }
             }

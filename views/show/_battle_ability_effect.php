@@ -131,7 +131,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
 
         $value2 = $effects->specialDurationCount;
         $weapon = $battle->weapon;
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
           $value2 === null
             ? Yii::t('app-show', '{sec} seconds', [
               'sec' => $f->asDecimal($value, 2),
@@ -143,7 +143,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
           $weapon !== null
             ? '(' . Yii::t('app-special', $weapon->special->name) . ')'
             : null,
-        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
+        ]));
       },
     ],
     [
@@ -155,14 +155,14 @@ $percent = static function ($value, $number = 1) use ($f): string {
         }
 
         $weapon = $battle->weapon;
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
           Yii::t('app-show', '{pct} % loss', [
             'pct' => $f->asDecimal($value * 100, 1),
           ]),
           $weapon !== null
             ? '(' . Yii::t('app-weapon', $weapon->name) . ')'
             : null,
-        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
+        ]));
       },
     ],
     [

@@ -19,7 +19,6 @@ use app\models\Rule3Alias;
 use app\models\api\v3\postBattle\TypeHelperTrait;
 use yii\helpers\ArrayHelper;
 
-use function array_filter;
 use function array_map;
 use function array_values;
 use function fwrite;
@@ -41,10 +40,10 @@ trait Event
      */
     protected static function event(array $nodes): array
     {
-        return array_values(array_filter(array_map(
+        return array_values(ArrayHelper::withoutNulls(array_map(
             static fn (mixed $schedule): ?array => self::processEventSchedule(TypeHelper::array($schedule)),
             $nodes,
-        ), static fn (mixed $v): bool => $v !== null));
+        )));
     }
 
     /**

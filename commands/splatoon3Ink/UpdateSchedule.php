@@ -13,6 +13,7 @@ use LogicException;
 use Throwable;
 use UnexpectedValueException;
 use Yii;
+use app\components\helpers\db\DeleteResult;
 use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\Lobby3;
 use app\models\Schedule3;
@@ -25,7 +26,6 @@ use function array_filter;
 use function array_map;
 use function array_values;
 use function fwrite;
-use function in_array;
 use function sort;
 use function vfprintf;
 
@@ -193,12 +193,12 @@ trait UpdateSchedule
 
         try {
             foreach ($schedule->scheduleMap3s as $map) {
-                if (in_array($map->delete(), [0, false], true)) {
+                if (!DeleteResult::isDeleted($map->delete())) {
                     return false;
                 }
             }
 
-            if (in_array($schedule->delete(), [0, false], true)) {
+            if (!DeleteResult::isDeleted($schedule->delete())) {
                 return false;
             }
         } catch (Throwable $e) {

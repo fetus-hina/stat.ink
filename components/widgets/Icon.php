@@ -49,12 +49,12 @@ use app\models\Subweapon3;
 use app\models\Weapon3;
 use app\models\WeaponType3;
 use yii\base\UnknownMethodException;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\AssetBundle;
 use yii\web\AssetManager;
 use yii\web\View;
 
-use function array_filter;
 use function in_array;
 use function is_array;
 use function is_string;
@@ -1012,13 +1012,13 @@ final class Icon
 
         $options = [
             'alt' => $alt ?? false,
-            'class' => array_filter([
+            'class' => ArrayHelper::withoutNulls([
                 'basic-icon',
                 match (true) {
                     is_string($title) => 'auto-tooltip',
                     default => null,
                 },
-            ], static fn (mixed $v): bool => $v !== null),
+            ]),
             'draggable' => 'false',
             'style' => [
                 '--icon-height' => $size ?? '1em',

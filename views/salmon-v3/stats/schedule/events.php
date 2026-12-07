@@ -7,13 +7,13 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Map3;
 use app\models\SalmonEvent3;
 use app\models\SalmonMap3;
 use app\models\SalmonWaterLevel2;
 use app\models\User;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -69,7 +69,7 @@ if ($eventStats === []) {
 </div>
 <?= Html::tag(
   'p',
-  implode(' ', array_filter([
+  implode(' ', ArrayHelper::withoutBlanks([
     $map !== null
       ? Yii::t(
         'app-salmon3',
@@ -86,7 +86,7 @@ if ($eventStats === []) {
         ],
       ),
     ]),
-  ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
+  ])),
   [
     'class' => [
       'mb-3',

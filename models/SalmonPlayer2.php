@@ -12,6 +12,7 @@ namespace app\models;
 use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\DeleteResult;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -20,7 +21,6 @@ use function array_merge;
 use function hash;
 use function hash_hmac;
 use function hex2bin;
-use function in_array;
 use function preg_match;
 use function str_repeat;
 use function substr;
@@ -312,19 +312,19 @@ final class SalmonPlayer2 extends ActiveRecord
             Yii::beginProfile($profile, __METHOD__);
 
             foreach ($this->bossKills as $_) {
-                if (in_array($_->delete(), [0, false], true)) {
+                if (!DeleteResult::isDeleted($_->delete())) {
                     return false;
                 }
             }
 
             foreach ($this->specialUses as $_) {
-                if (in_array($_->delete(), [0, false], true)) {
+                if (!DeleteResult::isDeleted($_->delete())) {
                     return false;
                 }
             }
 
             foreach ($this->weapons as $_) {
-                if (in_array($_->delete(), [0, false], true)) {
+                if (!DeleteResult::isDeleted($_->delete())) {
                     return false;
                 }
             }
@@ -332,7 +332,7 @@ final class SalmonPlayer2 extends ActiveRecord
             $result = parent::delete();
             Yii::endProfile($profile, __METHOD__);
             return $result;
-        }, static fn (int|false $result): bool => in_array($result, [0, false], true));
+        }, static fn (int|false $result): bool => !DeleteResult::isDeleted($result));
     }
 
     /**

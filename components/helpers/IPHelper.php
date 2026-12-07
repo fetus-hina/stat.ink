@@ -11,10 +11,10 @@ namespace app\components\helpers;
 
 use GeoIp2\Record\AbstractNamedRecord;
 use Yii;
+use yii\helpers\ArrayHelper;
 use yii\web\Request as WebRequest;
 
 use function array_column;
-use function array_filter;
 use function array_map;
 use function array_merge;
 use function dns_get_record;
@@ -49,11 +49,11 @@ final class IPHelper
             return null;
         }
 
-        $info = array_filter([
+        $info = ArrayHelper::withoutBlanks([
             $get($city->city),
             $get($city->mostSpecificSubdivision),
             $get($city->country),
-        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v));
+        ]);
         if ($info === []) {
             return null;
         }

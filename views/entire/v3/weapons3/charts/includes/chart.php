@@ -133,12 +133,11 @@ if ($regression !== null) {
 
 $chart = [
   'data' => [
-    'datasets' => array_filter(
+    'datasets' => ArrayHelper::withoutNulls(
       [
         $datasetPoints,
         $datasetLinerRegression,
       ],
-      static fn (mixed $v): bool => $v !== null,
     ),
   ],
   'options' => [

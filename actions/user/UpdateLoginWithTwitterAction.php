@@ -19,6 +19,7 @@ use RuntimeException;
 use Throwable;
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\DeleteResult;
 use app\models\LoginWithTwitter;
 use yii\base\Action;
 use yii\helpers\Json;
@@ -27,7 +28,6 @@ use yii\web\BadRequestHttpException;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
-use function in_array;
 use function is_array;
 use function is_string;
 
@@ -80,7 +80,7 @@ final class UpdateLoginWithTwitterAction extends Action
                 try {
                     $info = $user->loginWithTwitter;
                     if ($info !== null) {
-                        if (in_array($info->delete(), [0, false], true)) {
+                        if (!DeleteResult::isDeleted($info->delete())) {
                             throw new Exception();
                         }
                     }

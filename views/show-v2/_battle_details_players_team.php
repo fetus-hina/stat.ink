@@ -13,6 +13,7 @@ use app\components\widgets\Label;
 use app\models\Battle2;
 use app\models\BattlePlayer2;
 use yii\bootstrap\Html;
+use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 /**
@@ -217,13 +218,13 @@ foreach ($players as $player) {
             })(),
             Html::tag(
               'span',
-              implode(' ', array_filter([
+              implode(' ', ArrayHelper::withoutBlanks([
                 Html::img($icons->getIconUrl($player->weapon->key), ['class' => [
                   'w-auto',
                   'h-em',
                 ]]),
                 Html::encode(Yii::t('app-weapon2', $player->weapon->name)),
-              ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
+              ])),
               [
                 'class' => 'auto-tooltip',
                 'title' => Html::encode(sprintf(

@@ -9,9 +9,9 @@ declare(strict_types=1);
 
 use app\assets\BattleListGroupHeaderAsset;
 use app\components\helpers\Battle as BattleHelper;
-use app\components\helpers\TypeHelper;
 use app\models\Battle3;
 use yii\grid\GridView;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -38,10 +38,10 @@ return static function (Battle3 $model, int $key, int $index, GridView $widget):
         Html::tag(
           'time',
           Html::encode(
-            implode(' ', array_filter([
+            implode(' ', ArrayHelper::withoutBlanks([
               $fmt->asDate($from, 'medium'),
               $fmt->asTime($from, 'short'),
-            ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
+            ])),
           ),
           [
             'datetime' => $from->setTimezone(new DateTimeZone('Etc/UTC'))
@@ -51,12 +51,12 @@ return static function (Battle3 $model, int $key, int $index, GridView $widget):
         Html::tag(
           'time',
           Html::encode(
-            implode(' ', array_filter([
+            implode(' ', ArrayHelper::withoutBlanks([
               $fmt->asDate($from, 'medium') !== $fmt->asDate($to, 'medium')
                 ? $fmt->asDate($to, 'medium')
                 : null,
               $fmt->asTime($to, 'short'),
-            ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
+            ])),
           ),
           [
             'datetime' => $to->setTimezone(new DateTimeZone('Etc/UTC'))

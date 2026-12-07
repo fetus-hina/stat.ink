@@ -146,11 +146,11 @@ final class Splatoon2InkController extends Controller
 
         $exists = $schedule->getScheduleMaps()->count();
         $stages = TypeHelper::arrayOf(
-            array_filter([
+            ArrayHelper::withoutBlanks([
                 $info->stage_a ?? null,
                 $info->stage_b ?? null,
                 $info->stage_c ?? null,
-            ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)),
+            ]),
             stdClass::class,
         );
 

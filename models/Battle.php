@@ -18,6 +18,7 @@ use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Differ;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\DeleteResult;
 use app\components\helpers\db\Now;
 use app\models\query\BattleQuery;
 use stdClass;
@@ -695,7 +696,7 @@ final class Battle extends ActiveRecord
                 ]);
                 if ($old !== null) {
                     if ($old->count <= 1) {
-                        if (in_array($old->delete(), [0, false], true)) {
+                        if (!DeleteResult::isDeleted($old->delete())) {
                             return false;
                         }
                     } else {
@@ -737,7 +738,7 @@ final class Battle extends ActiveRecord
             return false;
         }
         foreach ($this->battleImages as $img) {
-            if (in_array($img->delete(), [0, false], true)) {
+            if (!DeleteResult::isDeleted($img->delete())) {
                 return false;
             }
         }
@@ -754,7 +755,7 @@ final class Battle extends ActiveRecord
             ]);
             if ($userWeapon !== null) {
                 if ($userWeapon->count <= 1) {
-                    if (in_array($userWeapon->delete(), [0, false], true)) {
+                    if (!DeleteResult::isDeleted($userWeapon->delete())) {
                         return false;
                     }
                 } else {

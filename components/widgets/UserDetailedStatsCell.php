@@ -17,9 +17,9 @@ use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\components\widgets\userDetailedStatsCell\CellData;
 use yii\base\Widget;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
-use function array_filter;
 use function array_keys;
 use function array_map;
 use function array_values;
@@ -58,7 +58,7 @@ final class UserDetailedStatsCell extends Widget
             'Deaths/min' => $this->renderDeathPerMin(),
         ];
 
-        return implode('<br>', array_filter(array_map(
+        return implode('<br>', ArrayHelper::withoutNulls(array_map(
             static function (string $enLabel, ?string $content): ?string {
                 if (TypeHelper::isBlank($content)) {
                     return null;
@@ -70,12 +70,12 @@ final class UserDetailedStatsCell extends Widget
             },
             array_keys($map),
             array_values($map),
-        ), static fn (mixed $v): bool => $v !== null));
+        )));
     }
 
     public function renderWin(): string
     {
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
             Html::tag('span', Html::encode($this->f->asInteger($this->data->win)), [
                 'class' => 'positive',
             ]),
@@ -88,12 +88,12 @@ final class UserDetailedStatsCell extends Widget
                     )),
                 ])
                 : null,
-        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
+        ]));
     }
 
     public function renderLose(): string
     {
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
             Html::tag('span', Html::encode($this->f->asInteger($this->data->lose)), [
                 'class' => 'negative',
             ]),
@@ -106,7 +106,7 @@ final class UserDetailedStatsCell extends Widget
                     )),
                 ])
                 : null,
-        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
+        ]));
     }
 
     public function renderWinPct(): string
@@ -122,7 +122,7 @@ final class UserDetailedStatsCell extends Widget
 
     public function renderKill(): string
     {
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
             Html::tag('span', Html::encode($this->f->asInteger($this->data->kill_sum)), [
                 'class' => 'positive',
             ]),
@@ -139,12 +139,12 @@ final class UserDetailedStatsCell extends Widget
                     ),
                 ])
                 : null,
-        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
+        ]));
     }
 
     public function renderDeath(): string
     {
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
             Html::tag('span', Html::encode($this->f->asInteger($this->data->death_sum)), [
                 'class' => 'negative',
             ]),
@@ -161,7 +161,7 @@ final class UserDetailedStatsCell extends Widget
                     ),
                 ])
                 : null,
-        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
+        ]));
     }
 
     public function renderKD(): string

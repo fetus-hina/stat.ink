@@ -132,10 +132,10 @@ use yii\widgets\DetailView;
 
         $history = FreshnessHistory::widget(['current' => $model]);
 
-        return implode('<br>', array_filter([
+        return implode('<br>', ArrayHelper::withoutBlanks([
           $statusLine,
           $history,
-        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
+        ]));
       },
     ],
     [
@@ -784,7 +784,7 @@ use yii\widgets\DetailView;
           );
         }
 
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
           TimestampColumnWidget::widget([
             'value' => $model->start_at,
             'showRelative' => true,
@@ -809,7 +809,7 @@ use yii\widgets\DetailView;
               ]),
             ],
           ),
-        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
+        ]));
       },
     ],
     [

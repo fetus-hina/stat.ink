@@ -95,7 +95,7 @@ $datasetWinPct = [
 ];
 
 $datasetWinPctErrors = [
-  'data' => array_values(array_filter(ArrayHelper::getColumn(
+  'data' => array_values(ArrayHelper::withoutNulls(ArrayHelper::getColumn(
     $data,
     static function (
       StatWeapon3Assist |
@@ -121,7 +121,7 @@ $datasetWinPctErrors = [
         'yMax' => [100 * $err['max95ci'], 100 * $err['max99ci']],
       ];
     },
-  ), static fn (mixed $v): bool => $v !== null)),
+  ))),
   'errorBarColor' => 'rgba(50, 50, 50, 0.75)',
   'errorBarLineWidth' => 1,
   'errorBarWhiskerColor' => 'rgba(50, 50, 50, 0.75)',

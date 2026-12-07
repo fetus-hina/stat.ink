@@ -328,7 +328,7 @@ $this->registerCss(implode('', [
 <?php if ($battle->rank !== null || $battle->rankAfter !== null) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Rank')) ?></th>
-            <td><?= implode(' ', array_map(TypeHelper::string(...), array_filter(ArrayHelper::toFlatten([
+            <td><?= implode(' ', array_map(TypeHelper::string(...), ArrayHelper::withoutBlanks(ArrayHelper::toFlatten([
               $battle->rank !== null
                 ? [
                   Html::encode(Yii::t('app-rank', $battle->rank->name)),
@@ -346,7 +346,7 @@ $this->registerCss(implode('', [
                     : '',
                 ]
                 : '?',
-            ]), static fn (mixed $v): bool => !TypeHelper::isBlank($v)))) ?></td>
+            ])))) ?></td>
           </tr>
 <?php } ?>
 <?php if ($battle->level !== null || $battle->level_after !== null) { ?>
@@ -372,7 +372,7 @@ $this->registerCss(implode('', [
                 ]],
               ) . "\n" ?>
 <?php } ?>
-              <?= implode(' ', array_map(TypeHelper::string(...), array_filter(ArrayHelper::toFlatten([
+              <?= implode(' ', array_map(TypeHelper::string(...), ArrayHelper::withoutBlanks(ArrayHelper::toFlatten([
                 $battle->festTitle !== null
                   ? [
                     Html::encode(Yii::t('app-fest', $battle->festTitle->getName($battle->gender), [
@@ -398,7 +398,7 @@ $this->registerCss(implode('', [
                       : '',
                   ]
                   : '?',
-              ]), static fn (mixed $v): bool => !TypeHelper::isBlank($v)))) . "\n" ?>
+              ])))) . "\n" ?>
             </td>
           </tr>
 <?php } ?>

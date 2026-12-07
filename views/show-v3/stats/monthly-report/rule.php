@@ -7,13 +7,13 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Lobby3;
 use app\models\Map3;
 use app\models\Rule3;
 use app\models\Spl3YearMonthForm;
 use app\models\User;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -30,13 +30,13 @@ use yii\web\View;
 ?>
 <?= Html::tag(
   'h4',
-  implode(' ', array_filter([
+  implode(' ', ArrayHelper::withoutBlanks([
     Icon::s3Rule($rule),
     Html::tag('span', Html::encode(Yii::t('app-rule3', $rule->short_name)), [
       'class' => 'auto-tooltip',
       'title' => Yii::t('app-rule3', $rule->name),
     ]),
-  ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
+  ])),
   ['class' => 'mt-0 mb-2 omit'],
 ) . "\n" ?>
 <?= $this->render('win-pie', [

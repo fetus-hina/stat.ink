@@ -357,11 +357,11 @@ SalmonWorkListAsset::register($this);
       'label' => Yii::t('app-salmon2', 'Hazard Level'),
       'headerOptions' => ['class' => 'cell-danger-rate'],
       'contentOptions' => static fn (Salmon2 $model, $key, $index, Column $column): array => [
-        'class' => array_filter([
+        'class' => ArrayHelper::withoutNulls([
           'cell-danger-rate',
           ($model->danger_rate === null ? null : 'danger-rate-bg'),
           'text-center',
-        ], static fn (mixed $v): bool => $v !== null),
+        ]),
         'data' => [
           'danger-rate' => $model->danger_rate,
         ],

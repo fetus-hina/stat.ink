@@ -14,6 +14,7 @@ use app\components\widgets\Icon;
 use app\enums\EntireStatsExclusionReason3;
 use app\models\Battle3;
 use yii\bootstrap\Html;
+use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 return [
@@ -39,12 +40,12 @@ return [
         $tooltip(
           Html::encode(Yii::t('app-battle', 'Incomplete Data')),
           Yii::t('app-battle', 'The following data is missing:'),
-          ...array_filter([
+          ...ArrayHelper::withoutBlanks([
             $lobby !== null ? null : Yii::t('app', 'Lobby'),
             $weapon !== null ? null : Yii::t('app', 'Weapon'),
             $map !== null ? null : Yii::t('app', 'Stage'),
             $result !== null ? null : Yii::t('app-results', 'Result'),
-          ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)),
+          ]),
         ),
       ]);
     }

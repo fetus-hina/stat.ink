@@ -7,9 +7,9 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Battle3;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -40,12 +40,12 @@ use yii\web\View;
               }
               return Html::tag(
                 'div',
-                implode('<br>', array_filter([
+                implode('<br>', ArrayHelper::withoutBlanks([
                   Html::encode(Yii::t('app-results', $result->name)),
                   $result->key !== 'draw' && $model->is_knockout !== null
                     ? Html::encode($model->is_knockout ? Yii::t('app-results', 'K.O.') : Yii::t('app-results', 'Time'))
                     : '',
-                ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
+                ])),
                 [
                   'class' => [
                     'simple-battle-result',

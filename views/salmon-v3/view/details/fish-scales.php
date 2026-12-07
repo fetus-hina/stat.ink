@@ -7,9 +7,9 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Salmon3;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
 return [
@@ -40,7 +40,7 @@ return [
 
     return implode(
       '', // mb_chr(0x2003, 'UTF-8'), // em-space
-      array_filter(
+      ArrayHelper::withoutBlanks(
         array_map(
           static fn (string $key, int $count): string => Html::tag(
             'span',
@@ -53,7 +53,6 @@ return [
           array_keys($counts),
           array_values($counts),
         ),
-        static fn (mixed $v): bool => !TypeHelper::isBlank($v),
       ),
     );
   },

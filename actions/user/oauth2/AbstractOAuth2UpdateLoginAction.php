@@ -17,6 +17,7 @@ use RuntimeException;
 use Throwable;
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\DeleteResult;
 use app\models\User;
 use yii\base\Action;
 use yii\db\ActiveRecord;
@@ -25,7 +26,6 @@ use yii\web\BadRequestHttpException;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
-use function in_array;
 use function is_int;
 use function is_string;
 
@@ -122,7 +122,7 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
             try {
                 $existing = $this->getCurrentUserLink($user);
                 if ($existing !== null) {
-                    if (in_array($existing->delete(), [0, false], true)) {
+                    if (!DeleteResult::isDeleted($existing->delete())) {
                         throw new Exception();
                     }
                 }

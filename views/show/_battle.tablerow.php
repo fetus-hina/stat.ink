@@ -14,6 +14,7 @@ use app\components\helpers\WeaponShortener;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\KillRatioBadgeWidget;
 use app\models\Battle;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -124,7 +125,7 @@ $f = Yii::$app->formatter;
       : '',
   ) ?></td>
   <td class="cell-level"><?= Html::encode((string)$model->level) ?></td>
-  <td class="cell-result"><?= implode('&nbsp;', array_filter([
+  <td class="cell-result"><?= implode('&nbsp;', ArrayHelper::withoutBlanks([
     $model->is_win === null
       ? Html::encode('?')
       : ($model->is_win
@@ -137,7 +138,7 @@ $f = Yii::$app->formatter;
         ? Html::tag('span', Html::encode(Yii::t('app-results', 'K.O.')), ['class' => 'label label-info auto-tooltip', 'title' => Yii::t('app-results', 'Knockout')])
         : Html::tag('span', Html::encode(Yii::t('app-results', 'Time')), ['class' => 'label label-warning auto-tooltip', 'title' => Yii::t('app-results', 'Time is up')])
       ),
-  ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))) ?></td>
+  ])) ?></td>
   <td class="cell-kd nobr">
 <?php $kd = static function ($value, $otherValue) use ($f): string {
   if ($value === null) {

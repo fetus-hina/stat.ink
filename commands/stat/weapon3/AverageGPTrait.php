@@ -23,7 +23,6 @@ use yii\db\Query;
 use yii\db\Transaction;
 use yii\helpers\ArrayHelper;
 
-use function array_filter;
 use function array_keys;
 use function array_map;
 use function fwrite;
@@ -170,7 +169,7 @@ trait AverageGPTrait
             implode(', ', array_map($db->quoteColumnName(...), $primaryKey)),
             implode(
                 ', ',
-                array_filter(
+                ArrayHelper::withoutNulls(
                     array_map(
                         static fn (string $name): ?string => in_array($name, $primaryKey, true)
                             ? null
@@ -179,7 +178,6 @@ trait AverageGPTrait
                             ]),
                         array_keys($columns),
                     ),
-                    static fn (mixed $v): bool => $v !== null,
                 ),
             ),
         ]);

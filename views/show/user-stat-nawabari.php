@@ -14,6 +14,7 @@ use app\assets\UserStatNawabariAsset;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\SnsWidget;
 use app\models\User;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\Controller;
@@ -67,7 +68,7 @@ UserStatNawabariAsset::register($this);
 <?php foreach ($inked as $map) { ?>
         <?= Html::tag(
           'h3',
-          implode(' ', array_filter([
+          implode(' ', ArrayHelper::withoutBlanks([
             Html::a(
               Html::encode($map->name),
               ['show/user',
@@ -81,19 +82,19 @@ UserStatNawabariAsset::register($this);
             ($map->area ?? 0) !== 0
               ? Html::encode(sprintf('(%sp)', Yii::$app->formatter->asInteger($map->area)))
               : null,
-          ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
+          ])),
           ['id' => sprintf('inked-%s', $map->key)],
         ) . "\n" ?>
         <p><?= vsprintf('%s %s', [
           Html::encode(Yii::t('app-statistics', 'Average:')),
-          implode(', ', array_filter([
+          implode(', ', ArrayHelper::withoutBlanks([
             $map->avgInked !== null
               ? Html::encode(sprintf('%sp', Yii::$app->formatter->asDecimal($map->avgInked, 1)))
               : Html::encode(Yii::t('app', 'N/A')),
             ($map->avgInked !== null && ($map->area ?? 0) !== 0)
               ? Html::encode(Yii::$app->formatter->asPercent($map->avgInked / $map->area, 1))
               : null,
-          ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
+          ])),
         ]) ?></p>
         <?= Html::tag('div', '', [
           'class' => 'graph stat-inked',

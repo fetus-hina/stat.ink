@@ -17,6 +17,7 @@ use app\components\behaviors\TimestampBehavior;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\DeleteResult;
 use stdClass;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -34,7 +35,6 @@ use function array_values;
 use function date;
 use function filter_var;
 use function implode;
-use function in_array;
 use function is_int;
 use function min;
 use function preg_replace;
@@ -902,19 +902,19 @@ final class Salmon2 extends ActiveRecord
 
             // delete related tables
             foreach ($this->bossAppearances as $_) {
-                if (in_array($_->delete(), [0, false], true)) {
+                if (!DeleteResult::isDeleted($_->delete())) {
                     return false;
                 }
             }
 
             foreach ($this->players as $_) {
-                if (in_array($_->delete(), [0, false], true)) {
+                if (!DeleteResult::isDeleted($_->delete())) {
                     return false;
                 }
             }
 
             foreach ($this->waves as $_) {
-                if (in_array($_->delete(), [0, false], true)) {
+                if (!DeleteResult::isDeleted($_->delete())) {
                     return false;
                 }
             }
@@ -923,7 +923,7 @@ final class Salmon2 extends ActiveRecord
             $result = parent::delete();
             Yii::endProfile($profile, __METHOD__);
             return $result;
-        }, static fn (int|false $result): bool => in_array($result, [0, false], true));
+        }, static fn (int|false $result): bool => !DeleteResult::isDeleted($result));
     }
 
     /**

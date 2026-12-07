@@ -384,7 +384,7 @@ $normalizedSeconds = ($rule->key === 'nawabari' ? 3 : 5) * 60;
           'json' => Json::encode($dist->rows),
         ],
       ]),
-      Html::tag('div', implode('<br>', array_filter(array_map(
+      Html::tag('div', implode('<br>', ArrayHelper::withoutBlanks(array_map(
         static function (string $key, int|float|null $value): ?string {
           if ($value === null || is_nan($value)) {
             return null;
@@ -398,7 +398,7 @@ $normalizedSeconds = ($rule->key === 'nawabari' ? 3 : 5) * 60;
         },
         array_keys($additional),
         array_values($additional),
-      ), static fn (mixed $v): bool => !TypeHelper::isBlank($v)))),
+      )))),
     ]);
   },
   'headerOptions' => ['data' => ['sort' => 'float']],

@@ -17,6 +17,7 @@ use app\models\StatWeapon2Tier;
 use yii\bootstrap\Nav;
 use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\helpers\Url;
@@ -144,9 +145,9 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
         ],
         'active' => $key === $rule->key,
         'options' => [
-          'class' => array_filter([
+          'class' => ArrayHelper::withoutNulls([
             $data['enabled'] ? null : 'disabled',
-          ], static fn (mixed $v): bool => $v !== null),
+          ]),
         ],
       ],
       array_keys($rules),

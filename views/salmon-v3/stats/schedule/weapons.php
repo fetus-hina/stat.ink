@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\SalmonSchedule3;
 use app\models\SalmonScheduleWeapon3;
@@ -202,7 +201,7 @@ $fmt = Yii::$app->formatter;
 </div>
 <?= Html::tag(
   'p',
-  implode(' ', array_filter([
+  implode(' ', ArrayHelper::withoutBlanks([
     Yii::t(
       'app-salmon3',
       'Note that this data is too small data size to speak of weapon loan rates.',
@@ -217,7 +216,7 @@ $fmt = Yii::$app->formatter;
         ),
       ])
       : null,
-  ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
+  ])),
   [
     'class' => [
       'mb-3',

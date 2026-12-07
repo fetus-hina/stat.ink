@@ -14,6 +14,7 @@ use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\DeleteResult;
 use app\models\EditIconForm;
 use app\models\UserIcon;
 use yii\web\Response;
@@ -22,7 +23,6 @@ use yii\web\UploadedFile;
 use yii\web\ViewAction as BaseAction;
 
 use function file_get_contents;
-use function in_array;
 use function is_file;
 use function is_readable;
 
@@ -65,7 +65,7 @@ final class EditIconAction extends BaseAction
                         $transaction = Yii::$app->db->beginTransaction();
                         try {
                             if (($current = $user->userIcon) !== null) {
-                                if (in_array($current->delete(), [0, false], true)) {
+                                if (!DeleteResult::isDeleted($current->delete())) {
                                     throw new Exception();
                                 }
                             }

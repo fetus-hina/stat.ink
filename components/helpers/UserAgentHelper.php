@@ -14,7 +14,6 @@ use Yii;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 
-use function array_filter;
 use function escapeshellarg;
 use function fclose;
 use function fwrite;
@@ -39,11 +38,11 @@ final class UserAgentHelper
             return $defaultValue;
         }
 
-        $result = array_filter([
+        $result = ArrayHelper::withoutBlanks([
             static::browserSummary($bowser),
             static::osSummary($bowser),
             static::platformSummary($bowser, $language),
-        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v));
+        ]);
 
         return $result !== [] ? implode(' / ', $result) : $defaultValue;
     }

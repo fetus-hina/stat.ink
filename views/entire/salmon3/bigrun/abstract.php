@@ -16,6 +16,7 @@ use app\models\StatBigrunDistribUserAbstract3;
 use app\models\StatEggstraWorkDistribUserAbstract3;
 use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -53,12 +54,12 @@ $fmtEggs = static fn (int|float|null $value, bool $estimated = false): string =>
     <?= GridView::widget([
       'dataProvider' => Yii::createObject([
         'class' => ArrayDataProvider::class,
-        'allModels' => array_values(array_filter([
+        'allModels' => array_values(ArrayHelper::withoutNulls([
           $border,
           $model,
           $official,
           $ruleOfThumbDistrib,
-        ], static fn (mixed $v): bool => $v !== null)),
+        ])),
         'pagination' => false,
         'sort' => false,
       ]),

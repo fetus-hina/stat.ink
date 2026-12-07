@@ -13,6 +13,7 @@ use app\assets\ColorSchemeAsset;
 use app\assets\RatioAsset;
 use app\models\StatBigrunDistribUserAbstract3;
 use app\models\StatEggstraWorkDistribUserAbstract3;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\JsExpression;
 use yii\web\View;
@@ -172,7 +173,7 @@ if ($chartMax > 0) {
   'data' => [
     'chart' => [
       'data' => [
-        'datasets' => array_values(array_filter([
+        'datasets' => array_values(ArrayHelper::withoutNulls([
           $dataset50pct,
           $dataset80pct,
           $dataset95pct,
@@ -180,7 +181,7 @@ if ($chartMax > 0) {
           $datasetEstimatedDistrib,
           $datasetNormalDistrib,
           $datasetHistogram,
-        ], static fn (mixed $v): bool => $v !== null)),
+        ])),
       ],
       'options' => [
         'animation' => ['duration' => 0],

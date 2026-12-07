@@ -18,9 +18,9 @@ use app\components\GeoIP;
 use app\components\helpers\TypeHelper;
 use statink\yii2\jdenticon\Jdenticon;
 use yii\base\Widget;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
-use function array_filter;
 use function array_map;
 use function hash;
 use function implode;
@@ -93,10 +93,10 @@ final class LocationColumnWidget extends Widget
             'div',
             implode('', array_map(
                 static fn (string $html): string => Html::tag('div', $html),
-                array_filter([
+                ArrayHelper::withoutBlanks([
                     $this->renderLocation(),
                     $this->renderIpAddress(),
-                ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)),
+                ]),
             )),
             [
                 'style' => [
@@ -118,10 +118,10 @@ final class LocationColumnWidget extends Widget
                 return null;
             }
 
-            return implode(' ', array_filter([
+            return implode(' ', ArrayHelper::withoutBlanks([
                 $this->renderLocationText($city),
                 $this->renderLocationIcon($city),
-            ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
+            ]));
         } catch (Throwable $e) {
             return null;
         }
@@ -138,11 +138,11 @@ final class LocationColumnWidget extends Widget
             return $obj->names[$lang] ?? $obj->name;
         };
 
-        return Html::encode(implode(', ', array_filter([
+        return Html::encode(implode(', ', ArrayHelper::withoutBlanks([
             $get($city->city),
             $get($city->mostSpecificSubdivision),
             $get($city->country),
-        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))));
+        ])));
     }
 
     protected function renderLocationIcon(City $city): ?string

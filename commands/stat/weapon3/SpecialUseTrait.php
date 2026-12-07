@@ -14,8 +14,8 @@ use Yii;
 use yii\db\Connection;
 use yii\db\Query;
 use yii\db\Transaction;
+use yii\helpers\ArrayHelper;
 
-use function array_filter;
 use function array_keys;
 use function array_map;
 use function fwrite;
@@ -122,11 +122,11 @@ trait SpecialUseTrait
                 ['not', ['{{bp}}.[[special]]' => null]],
             ])
             ->groupBy(
-                array_filter([
+                ArrayHelper::withoutNulls([
                     '{{%season3}}.[[id]]',
                     $aggRule ? '{{%battle3}}.[[rule_id]]' : null,
                     '{{%weapon3}}.[[special_id]]',
-                ], static fn (mixed $v): bool => $v !== null),
+                ]),
             );
     }
 }

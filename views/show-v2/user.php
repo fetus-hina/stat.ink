@@ -25,6 +25,7 @@ use app\models\Battle2FilterForm;
 use app\models\User;
 use yii\data\ActiveDataProvider;
 use yii\grid\GridView;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\View;
@@ -180,10 +181,10 @@ if (!TypeHelper::isBlank($user->twitter)) {
               implode(' - ', [
                 Html::tag(
                   'time',
-                  Html::encode(implode(' ', array_filter([
+                  Html::encode(implode(' ', ArrayHelper::withoutBlanks([
                     $fmt->asDate($from, 'medium'),
                     $fmt->asTime($from, 'short'),
-                  ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)))),
+                  ]))),
                   [
                     'datetime' => $from->setTimezone(new DateTimeZone('Etc/UTC'))
                       ->format(DateTime::ATOM),
@@ -191,12 +192,12 @@ if (!TypeHelper::isBlank($user->twitter)) {
                 ),
                 Html::tag(
                   'time',
-                  Html::encode(implode(' ', array_filter([
+                  Html::encode(implode(' ', ArrayHelper::withoutBlanks([
                     $fmt->asDate($from, 'medium') !== $fmt->asDate($to, 'medium')
                       ? $fmt->asDate($to, 'medium')
                       : null,
                     $fmt->asTime($to, 'short'),
-                  ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)))),
+                  ]))),
                   [
                     'datetime' => $to->setTimezone(new DateTimeZone('Etc/UTC'))
                       ->format(DateTime::ATOM),

@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
 use yii\base\Component;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 use yii\helpers\Url;
 
@@ -165,10 +166,10 @@ final class OpenApiSpec extends Component
 
         $result = [];
         foreach ($tags as $key => $description) {
-            $result[] = array_filter([
+            $result[] = ArrayHelper::withoutBlanks([
                 'name' => $key,
                 'description' => $description,
-            ], static fn (mixed $v): bool => !TypeHelper::isBlank($v));
+            ]);
         }
         return $result;
     }

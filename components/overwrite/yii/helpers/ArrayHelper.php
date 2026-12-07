@@ -12,8 +12,10 @@ namespace yii\helpers;
 use Collator;
 use RuntimeException;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\base\InvalidArgumentException;
 
+use function array_filter;
 use function asort;
 use function in_array;
 use function intl_get_error_message;
@@ -35,6 +37,34 @@ class ArrayHelper extends BaseArrayHelper
      * @var array<string, Collator>
      */
     private static array $collators = [];
+
+    /**
+     * Returns the array without its null values, keeping the keys
+     *
+     * @template TKey of array-key
+     * @template TValue
+     * @param array<TKey, TValue|null> $array
+     * @return array<TKey, TValue>
+     */
+    public static function withoutNulls(array $array): array
+    {
+        return array_filter($array, static fn (mixed $value): bool => $value !== null);
+    }
+
+    /**
+     * Returns the array without the values that TypeHelper::isBlank() tells blank, keeping the keys
+     *
+     * Unlike array_filter() without a callback, 0, '0' and [] are kept.
+     *
+     * @template TKey of array-key
+     * @template TValue
+     * @param array<TKey, TValue|false|''|null> $array
+     * @return array<TKey, TValue>
+     */
+    public static function withoutBlanks(array $array): array
+    {
+        return array_filter($array, static fn (mixed $value): bool => !TypeHelper::isBlank($value));
+    }
 
     /**
      * @param array<mixed> $array

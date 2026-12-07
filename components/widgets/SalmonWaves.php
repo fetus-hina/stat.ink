@@ -22,7 +22,6 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
-use function array_filter;
 use function array_map;
 use function call_user_func;
 use function implode;
@@ -105,7 +104,7 @@ final class SalmonWaves extends Widget
 
     protected function renderBody(): string
     {
-        $data = array_filter([
+        $data = ArrayHelper::withoutNulls([
             $this->work->clear_waves !== null
                 ? [
                     'label' => '',
@@ -217,7 +216,7 @@ final class SalmonWaves extends Widget
                 'format' => 'integer',
                 'total' => '+',
             ],
-        ], static fn (mixed $v): bool => $v !== null);
+        ]);
         return Html::tag('tbody', implode('', array_map(
             $this->renderRow(...),
             $data,

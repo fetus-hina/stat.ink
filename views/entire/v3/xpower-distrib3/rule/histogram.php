@@ -10,6 +10,7 @@ declare(strict_types=1);
 use app\components\helpers\XPowerNormalDistribution;
 use app\models\StatXPowerDistribAbstract3;
 use app\models\StatXPowerDistribHistogram3;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\JsExpression;
 use yii\web\View;
@@ -69,10 +70,10 @@ $datasetNormalDistrib = ($normalDistribData ?? []) !== []
         'chart' => [
           'type' => 'bar',
           'data' => [
-            'datasets' => array_values(array_filter([
+            'datasets' => array_values(ArrayHelper::withoutNulls([
               $datasetNormalDistrib,
               $datasetHistogram,
-            ], static fn (mixed $v): bool => $v !== null)),
+            ])),
           ],
           'options' => [
             'aspectRatio' => new JsExpression('16/9'),

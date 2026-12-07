@@ -19,6 +19,7 @@ use statink\yii2\sortableTable\SortableTableAsset;
 use yii\bootstrap\Progress;
 use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\Controller;
 use yii\web\View;
@@ -123,7 +124,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
     'tableOptions' => [
       'class' => 'table table-striped table-condensed table-sortable',
     ],
-    'columns' => array_filter([
+    'columns' => ArrayHelper::withoutNulls([
       [
         'label' => Yii::t('app', 'Weapon'),
         'headerOptions' => ['data-sort' => 'string'],
@@ -223,7 +224,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         'format' => ['percent', 2],
         'attribute' => 'wp',
       ],
-    ], static fn (mixed $v): bool => $v !== null),
+    ]),
   ]) . "\n" ?>
   <?= GridView::widget([
     'dataProvider' => Yii::createObject([

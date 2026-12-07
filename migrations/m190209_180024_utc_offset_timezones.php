@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 use yii\db\Query;
+use yii\helpers\ArrayHelper;
 
 final class m190209_180024_utc_offset_timezones extends Migration
 {
@@ -18,7 +19,7 @@ final class m190209_180024_utc_offset_timezones extends Migration
         $dummyRegionId = $this->queryId('region', ['key' => 'eu']);
         $groupEtc = $this->queryId('timezone_group', ['name' => 'Others']);
         $order = 100;
-        $data = array_filter(array_map(
+        $data = ArrayHelper::withoutNulls(array_map(
             static function (int $offset) use (&$order, $dummyRegionId, $groupEtc): ?array {
                 if ($offset === 0) {
                     return null;
@@ -33,7 +34,7 @@ final class m190209_180024_utc_offset_timezones extends Migration
                 ];
             },
             range(+14, -12, -1),
-        ), static fn (mixed $v): bool => $v !== null);
+        ));
         $this->batchInsert(
             'timezone',
             ['identifier', 'name', 'order', 'region_id', 'group_id'],
