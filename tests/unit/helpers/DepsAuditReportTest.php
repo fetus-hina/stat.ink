@@ -139,6 +139,34 @@ final class DepsAuditReportTest extends Unit
         );
     }
 
+    public function testParseNpmAuditTakesTheIdFromTheLink(): void
+    {
+        $via = static fn (?string $url, int $source): array => [
+            'source' => $source,
+            'title' => 'Advisory',
+            'url' => $url,
+            'severity' => 'low',
+        ];
+        $data = [
+            'vulnerabilities' => [
+                'pkg' => [
+                    'name' => 'pkg',
+                    'via' => [
+                        $via('https://github.com/advisories/GHSA-aaaa-aaaa-aaaa', 1),
+                        // A link that is not a URL is the ID itself
+                        $via('GHSA-bbbb-bbbb-bbbb', 2),
+                        $via(null, 3),
+                    ],
+                ],
+            ],
+        ];
+
+        $this->assertSame(
+            ['GHSA-aaaa-aaaa-aaaa', 'GHSA-bbbb-bbbb-bbbb', 'npm-3'],
+            array_column(DepsAuditReport::parseNpmAudit($data), 'id'),
+        );
+    }
+
     public function testCompareClassifiesAdvisories(): void
     {
         $fixed = $this->advisory('a/a', 'ID-1', 'low');
