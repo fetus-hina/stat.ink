@@ -12,6 +12,7 @@ namespace app\commands\bugfix;
 use LogicException;
 use RuntimeException;
 use Yii;
+use app\commands\BugFixController;
 use app\components\helpers\RandomFilename;
 use app\components\helpers\TypeHelper;
 use app\models\BattleImage;
@@ -76,7 +77,7 @@ final class EqualsInFilenameAction extends Action
      */
     public function run(): int
     {
-        $dryRun = (bool)($this->controller->dryRun ?? false);
+        $dryRun = $this->controller instanceof BugFixController && $this->controller->dryRun;
         if ($dryRun) {
             fprintf(STDERR, "[Info] Running in dry-run mode (no changes will be made)\n");
         }

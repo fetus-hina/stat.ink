@@ -10,22 +10,23 @@ declare(strict_types=1);
 namespace app\components\formatters\api\v3;
 
 use app\components\helpers\TypeHelper;
-use yii\base\Model;
+use yii\db\ActiveRecord;
 use yii\helpers\Url;
 
 use function vsprintf;
 
 final class ImageApiFormatter
 {
-    public static function toJson(?Model $model): ?string
+    public static function toJson(?ActiveRecord $model): ?string
     {
-        return $model && isset($model->filename)
-            ? Url::to(
+        $filename = $model?->getAttribute('filename');
+        return $filename === null
+            ? null
+            : Url::to(
                 vsprintf('@imageurl/%s', [
-                    TypeHelper::string($model->filename),
+                    TypeHelper::string($filename),
                 ]),
                 true,
-            )
-            : null;
+            );
     }
 }
