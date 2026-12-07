@@ -106,6 +106,51 @@ enum CoseAlgorithm: int
         };
     }
 
+    /**
+     * Returns the name of the algorithm to show to the user
+     */
+    public function displayName(): string
+    {
+        return match ($this) {
+            self::MLDSA87 => 'ML-DSA-87',
+            self::MLDSA65 => 'ML-DSA-65',
+            self::MLDSA44 => 'ML-DSA-44',
+            self::ES512 => 'ES512',
+            self::ES384 => 'ES384',
+            // Ed448 is not accepted (see PasskeyPublicKey::inspect())
+            self::EdDSA => 'Ed25519',
+            self::ES256 => 'ES256',
+            self::RS256 => 'RS256',
+        };
+    }
+
+    /**
+     * Returns how strong a key of the algorithm is shown to be
+     *
+     * Every key this server accepts is secure for now. The 256-bit elliptic curves
+     * (EdDSA, ES256) and the short RSA keys are the candidates to be marked for
+     * replacement as the post-quantum migration goes on: see the NSA advisory cited
+     * in preferenceOrder(), which names "RSA 3K" and allows 2K for legacy support.
+     *
+     * @param int|null $keyBits the size of the key (user_passkey.key_bits)
+     */
+    public function strength(?int $keyBits): PasskeyStrength
+    {
+        return match ($this) {
+            self::MLDSA87,
+            self::MLDSA65,
+            self::MLDSA44,
+            self::ES512,
+            self::ES384,
+            self::EdDSA,
+            self::ES256 => PasskeyStrength::Secure,
+            // Shorter than RFC 8230 allows: only the passkeys registered with lbuchs/webauthn
+            self::RS256 => $keyBits !== null && $keyBits >= self::RSA_MIN_MODULUS_BITS
+                ? PasskeyStrength::Secure
+                : PasskeyStrength::ReplacementRequired,
+        };
+    }
+
     public function createImplementation(): Signature
     {
         return match ($this) {

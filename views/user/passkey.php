@@ -10,6 +10,7 @@ declare(strict_types=1);
 use app\assets\PasskeyAsset;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
+use app\enums\CoseAlgorithm;
 use app\models\User;
 use app\models\UserPasskey;
 use yii\helpers\Html;
@@ -95,6 +96,7 @@ $transportsOf = static function (UserPasskey $p): array {
             <th></th>
             <th><?= Html::encode(Yii::t('app-passkey', 'Nickname')) ?></th>
             <th><?= Html::encode(Yii::t('app-passkey', 'Transports')) ?></th>
+            <th><?= Html::encode(Yii::t('app-passkey', 'Strength')) ?></th>
             <th><?= Html::encode(Yii::t('app-passkey', 'Created At')) ?></th>
             <th><?= Html::encode(Yii::t('app-passkey', 'Last Used At')) ?></th>
             <th></th>
@@ -122,6 +124,17 @@ $transportsOf = static function (UserPasskey $p): array {
               </td>
               <td><?= Html::encode($passkey->nickname) ?></td>
               <td><?= Html::encode(implode(', ', $transportsOf($passkey))) ?></td>
+              <td>
+                <?= Html::tag(
+                  'span',
+                  Html::encode($passkey->strength->label()),
+                  [
+                    'class' => ['label', $passkey->strength->labelClass(), 'auto-tooltip'],
+                    'title' => CoseAlgorithm::tryFrom($passkey->algorithm)?->displayName()
+                      ?? Yii::t('app-passkey', 'Unknown algorithm'),
+                  ],
+                ) . "\n" ?>
+              </td>
               <td><?= Html::encode($fmt->asDatetime($passkey->created_at, 'medium')) ?></td>
               <td>
                 <?= Html::encode(

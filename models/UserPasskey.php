@@ -12,6 +12,7 @@ namespace app\models;
 use Override;
 use app\components\behaviors\TimestampBehavior;
 use app\components\helpers\WebAuthnHelper;
+use app\enums\PasskeyStrength;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\ArrayExpression;
@@ -44,6 +45,7 @@ use const SORT_ASC;
  * @property int $algorithm
  * @property int|null $key_bits
  *
+ * @property-read PasskeyStrength $strength
  * @property UserPasskeyUser $user
  */
 final class UserPasskey extends ActiveRecord
@@ -118,6 +120,11 @@ final class UserPasskey extends ActiveRecord
             static fn (self $passkey): string => WebAuthnHelper::base64UrlDecode($passkey->credential_id),
             self::find()->andWhere(['user_id' => $userId])->orderBy(['id' => SORT_ASC])->all(),
         ));
+    }
+
+    public function getStrength(): PasskeyStrength
+    {
+        return PasskeyStrength::ofKey($this->algorithm, $this->key_bits);
     }
 
     public function getUser(): ActiveQuery

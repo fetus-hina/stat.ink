@@ -9,6 +9,8 @@ use Cose\Key\RsaKey;
 use app\enums\CoseAlgorithm;
 
 use function array_filter;
+use function array_map;
+use function array_unique;
 use function array_values;
 use function count;
 use function openssl_pkey_get_details;
@@ -76,6 +78,14 @@ final class CoseAlgorithmTest extends Unit
         foreach (CoseAlgorithm::supported() as $alg) {
             $this->assertSame($alg->value, $alg->createImplementation()::identifier(), $alg->name);
         }
+    }
+
+    public function testEachAlgorithmHasItsOwnName(): void
+    {
+        $names = array_map(static fn (CoseAlgorithm $alg): string => $alg->displayName(), CoseAlgorithm::cases());
+        $this->assertCount(count(CoseAlgorithm::cases()), array_unique($names));
+        $this->assertSame('ML-DSA-65', CoseAlgorithm::MLDSA65->displayName());
+        $this->assertSame('ES256', CoseAlgorithm::ES256->displayName());
     }
 
     /**
