@@ -94,7 +94,7 @@ trait LicenseExtractTrait
             return false;
         }
 
-        if (!$path = $this->findLicense($packageName, $baseDir)) {
+        if (($path = $this->findLicense($packageName, $baseDir)) === null) {
             fwrite(STDERR, "license/extract: license file does not exists: $baseDir\n");
             return false;
         }

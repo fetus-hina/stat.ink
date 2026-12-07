@@ -55,9 +55,9 @@ $getLabel = static function (array $config): ?string {
 foreach ($columns as $column) {
   $column = TypeHelper::array($column);
   $class = $getClassName($column);
-  if ($class) {
+  if ($class !== null) {
     $label = $getLabel($column);
-    if ($label) {
+    if (!TypeHelper::isBlank($label)) {
       echo Html::tag(
         'div',
         Html::tag(

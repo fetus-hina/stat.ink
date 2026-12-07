@@ -106,7 +106,7 @@ final class Map extends ActiveRecord
      */
     public function toJsonArray(): array
     {
-        $t = $this->release_at ? strtotime($this->release_at) : null;
+        $t = $this->release_at !== null ? strtotime($this->release_at) : null;
         return [
             'key' => $this->key,
             'name' => Translator::translateToAll('app-map', $this->name),

@@ -128,7 +128,7 @@ final class Map2 extends ActiveRecord
      */
     public function toJsonArray(): array
     {
-        $t = $this->release_at ? strtotime($this->release_at) : null;
+        $t = $this->release_at !== null ? strtotime($this->release_at) : null;
         return [
             'key' => $this->key,
             'splatnet' => $this->splatnet,

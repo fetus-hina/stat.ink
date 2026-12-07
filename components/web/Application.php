@@ -164,7 +164,7 @@ final class Application extends Base
 
         $ipAddr = Yii::$app->request->userIP;
         $confPath = Yii::getAlias('@app/config/debug-ips.php');
-        if (!$ipAddr || !$confPath || !file_exists($confPath)) {
+        if (TypeHelper::isBlank($ipAddr) || $confPath === '' || !file_exists($confPath)) {
             return;
         }
 

@@ -15,6 +15,7 @@ use Exception;
 use Throwable;
 use Yii;
 use app\components\helpers\ShellCommand;
+use app\components\helpers\TypeHelper;
 
 use function array_filter;
 use function array_shift;
@@ -97,7 +98,8 @@ final class Version
         }
 
         try {
-            if (!$line = self::getGitLog('%H:%h:%cd')) {
+            $line = self::getGitLog('%H:%h:%cd');
+            if (TypeHelper::isBlank($line)) {
                 throw new Exception();
             }
             $revisions = explode(':', $line);

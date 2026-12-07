@@ -74,7 +74,7 @@ final class IPHelper
         }
 
         $hostName = gethostbyaddr($ipAddr);
-        if (!$hostName) {
+        if (TypeHelper::isBlank($hostName)) {
             return null;
         }
 

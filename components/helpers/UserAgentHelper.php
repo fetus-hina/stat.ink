@@ -112,7 +112,7 @@ final class UserAgentHelper
         }
 
         $name = TypeHelper::stringOrNull(ArrayHelper::getValue($data, 'platform.model'));
-        return $name
+        return !TypeHelper::isBlank($name)
             ? sprintf('%s (%s)', $name, $type)
             : $type;
     }
@@ -123,7 +123,7 @@ final class UserAgentHelper
     protected static function osSummary(array $data): ?string
     {
         $name = TypeHelper::stringOrNull(ArrayHelper::getValue($data, 'os.name'));
-        if (!$name) {
+        if (TypeHelper::isBlank($name)) {
             return null;
         }
 
@@ -134,7 +134,7 @@ final class UserAgentHelper
                 ArrayHelper::getValue($data, 'os.version'),
             ),
         );
-        return $version
+        return !TypeHelper::isBlank($version)
             ? ($name . ' ' . $version)
             : $name;
     }

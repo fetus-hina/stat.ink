@@ -15,6 +15,7 @@ use Yii;
 use app\assets\s3PixelIcons\LobbyIconAsset;
 use app\assets\s3PixelIcons\SalmonModeIconAsset;
 use app\assets\s3PixelIcons\UiIconAsset;
+use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use app\models\Battle2;
 use app\models\Salmon2;
@@ -143,7 +144,7 @@ final class CounterAction extends Action
         }
 
         $iconUrl = null;
-        if ($iconAsset && $iconFile) {
+        if ($iconAsset !== null && !TypeHelper::isBlank($iconFile)) {
             $am = Yii::$app->assetManager;
             $iconUrl = Url::to(
                 $am->getAssetUrl(

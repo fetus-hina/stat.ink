@@ -324,7 +324,8 @@ final class Splatoon2InkI18nController extends Controller
         string $jsonKey, // "weapons"
         array $englishData, // [0 => "Sploosh-o-matic"]
     ): bool {
-        if (!$shortLocale = $this->localeMap[$locale] ?? null) {
+        $shortLocale = $this->localeMap[$locale] ?? null;
+        if (TypeHelper::isBlank($shortLocale)) {
             fprintf(STDERR, "Unknown locale %s\n", $locale);
             return false;
         }

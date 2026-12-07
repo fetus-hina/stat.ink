@@ -26,7 +26,7 @@ final class BattleItem3Widget extends BaseWidget
     #[Override]
     public function getBattleEndAt(): ?DateTimeImmutable
     {
-        if (!$endAt = $this->model->end_at) {
+        if (($endAt = $this->model->end_at) === null) {
             return null;
         }
         return new DateTimeImmutable($endAt)

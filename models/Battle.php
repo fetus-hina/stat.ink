@@ -775,7 +775,7 @@ final class Battle extends ActiveRecord
     public function toJsonArray(array $skips = []): array
     {
         $events = null;
-        if ($this->events && !in_array('events', $skips, true)) {
+        if (!TypeHelper::isBlank($this->events) && !in_array('events', $skips, true)) {
             $events = TypeHelper::arrayOf(Json::decode($this->events, false), stdClass::class);
             usort($events, static fn (stdClass $a, stdClass $b): int => $a->at <=> $b->at);
         }
@@ -1071,7 +1071,7 @@ final class Battle extends ActiveRecord
                 continue;
             }
             if ($gear->primaryAbility !== null) {
-                if ($key = $gear->primaryAbility->key) {
+                if (($key = $gear->primaryAbility->key) !== '') {
                     if (!isset($ret[$key])) {
                         $ret[$key] = $init($gear->primaryAbility);
                     }
@@ -1081,7 +1081,7 @@ final class Battle extends ActiveRecord
             if ($gear->secondaries) {
                 foreach ($gear->secondaries as $secondary) {
                     if ($secondary->ability !== null) {
-                        if ($key = $secondary->ability->key) {
+                        if (($key = $secondary->ability->key) !== '') {
                             if (!isset($ret[$key])) {
                                 $ret[$key] = $init($secondary->ability);
                             }

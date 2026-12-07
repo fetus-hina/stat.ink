@@ -41,7 +41,7 @@ final class Theme extends Component
     {
         parent::init();
 
-        if (!$this->theme) {
+        if (TypeHelper::isBlank($this->theme)) {
             $this->loadFromCookie();
         }
     }
@@ -131,14 +131,14 @@ final class Theme extends Component
 
     protected function loadFromCookie(): self
     {
-        if (!$this->cookieName) {
+        if ($this->cookieName === '') {
             Yii::debug('No cookie name set', __METHOD__);
             return $this;
         }
 
         $theme = TypeHelper::stringOrNull(Yii::$app->request->cookies->getValue($this->cookieName));
         Yii::debug(sprintf('Theme %s loaded from cookie', Json::encode($theme)), __METHOD__);
-        if (!$theme || !$this->isValidTheme($theme)) {
+        if (TypeHelper::isBlank($theme) || !$this->isValidTheme($theme)) {
             $theme = 'default';
             Yii::debug('Fallback to default theme', __METHOD__);
         }
@@ -148,7 +148,7 @@ final class Theme extends Component
 
     protected function sendCookie(): self
     {
-        if (!$this->cookieName) {
+        if ($this->cookieName === '') {
             return $this;
         }
 

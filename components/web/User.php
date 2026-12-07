@@ -232,7 +232,7 @@ final class User extends \yii\web\User
         Yii::beginProfile('decodeIdentityCookieValue', __METHOD__);
         try {
             $value = StringHelper::base64UrlDecode($value);
-            if (!$value) {
+            if ($value === '') {
                 return null;
             }
 
@@ -267,7 +267,7 @@ final class User extends \yii\web\User
                 $ivBinary,
                 $tagBinary,
             );
-            if (!$decoded) {
+            if (TypeHelper::isBlank($decoded)) {
                 return null;
             }
 

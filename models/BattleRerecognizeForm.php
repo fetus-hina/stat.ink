@@ -135,7 +135,7 @@ final class BattleRerecognizeForm extends Model
         $my = new BattleRerecognizePlayerForm();
         $my->attributes = $this->getMyData() ?? [];
         $weapon = $my->weaponModel;
-        $rank = $my->rank ? Rank::findOne(['key' => $my->rank]) : null;
+        $rank = !TypeHelper::isBlank($my->rank) ? Rank::findOne(['key' => $my->rank]) : null;
 
         if (($battle = $this->getBattle()) === null) {
             return false;
@@ -210,8 +210,8 @@ final class BattleRerecognizeForm extends Model
             $form = new BattleRerecognizePlayerForm();
             $form->attributes = $player;
 
-            $weapon = $form->weapon ? Weapon::findOne(['key' => $form->weapon]) : null;
-            $rank = $form->rank ? Rank::findOne(['key' => $form->rank]) : null;
+            $weapon = !TypeHelper::isBlank($form->weapon) ? Weapon::findOne(['key' => $form->weapon]) : null;
+            $rank = !TypeHelper::isBlank($form->rank) ? Rank::findOne(['key' => $form->rank]) : null;
             $model = BattlePlayer::findOne([
                 'battle_id' => $this->id,
                 'is_my_team' => $form->team === 'my',

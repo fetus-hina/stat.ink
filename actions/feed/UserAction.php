@@ -319,6 +319,6 @@ final class UserAction extends Action
         if ($dl !== []) {
             $html .= '<dl>' . implode('', $dl) . '</dl>';
         }
-        return $html ? $html : '<p>Splatlog</p>';
+        return $html !== '' ? $html : '<p>Splatlog</p>';
     }
 }

@@ -106,7 +106,7 @@ OgpHelper::default($this, Url::to(['site/index'], true));
           ]),
         Html::a(Html::encode(Yii::t('app-site', 'Getting Started')), ['site/start']),
         Html::a(Html::encode(Yii::t('app-site', 'FAQ')), ['site/faq']),
-        is_string($discordInviteCode) && $discordInviteCode
+        is_string($discordInviteCode) && $discordInviteCode !== ''
           ? Html::a(
             implode(' ', [
               Icon::discord(),

@@ -93,11 +93,11 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
         }
 
         $code = TypeHelper::stringOrNull($request->get('code')) ?? '';
-        if ($code) {
+        if ($code !== '') {
             $expectedState = TypeHelper::stringOrNull($session->get($sessionKey)) ?? '';
             $session->remove($sessionKey);
             $actualState = TypeHelper::stringOrNull($request->get('state')) ?? '';
-            if (!$expectedState || $actualState !== $expectedState) {
+            if ($expectedState === '' || $actualState !== $expectedState) {
                 throw new BadRequestHttpException('Invalid state parameter.');
             }
 

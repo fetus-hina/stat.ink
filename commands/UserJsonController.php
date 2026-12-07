@@ -239,7 +239,7 @@ final class UserJsonController extends Controller
             if (!is_bool($this->userId) && $this->userId) {
                 $where[] = ['{{user}}.[[id]]' => $this->userId];
             }
-            if (!is_bool($this->screenName) && $this->screenName) {
+            if (!is_bool($this->screenName) && !TypeHelper::isBlank($this->screenName)) {
                 $where[] = ['{{user}}.[[screen_name]]' => $this->screenName];
             }
             if (count($where) === 1) {

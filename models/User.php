@@ -695,7 +695,7 @@ class User extends ActiveRecord implements IdentityInterface
                     : null,
                 'twitter' => (string)$this->twitter !== '' ? $this->twitter : null,
                 'ikanakama' => null,
-                'ikanakama2' => (string)$this->ikanakama2
+                'ikanakama2' => $this->ikanakama2 !== null && $this->ikanakama2 !== 0
                     ? sprintf('https://ikanakama.ink/users/%d', $this->ikanakama2)
                     : null,
                 'environment' => $this->env !== null ? $this->env->text : null,
@@ -752,7 +752,7 @@ class User extends ActiveRecord implements IdentityInterface
                     : null,
                 'twitter' => (string)$this->twitter !== '' ? $this->twitter : null,
                 'ikanakama' => null,
-                'ikanakama2' => (string)$this->ikanakama2
+                'ikanakama2' => $this->ikanakama2 !== null && $this->ikanakama2 !== 0
                     ? sprintf('https://ikanakama.ink/users/%d', $this->ikanakama2)
                     : null,
                 'environment' => $this->env !== null ? $this->env->text : null,

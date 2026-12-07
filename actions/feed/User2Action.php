@@ -386,6 +386,6 @@ final class User2Action extends BaseAction
         if ($dl !== []) {
             $html .= Html::tag('dl', implode('', $dl));
         }
-        return $html ? $html : '<p>Splatlog</p>';
+        return $html !== '' ? $html : '<p>Splatlog</p>';
     }
 }

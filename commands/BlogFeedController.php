@@ -82,7 +82,7 @@ final class BlogFeedController extends Controller
     {
         // The interface declares string, but the readers return null when the value is missing
         $id = TypeHelper::stringOrNull($entry->getId()) ?? TypeHelper::stringOrNull($entry->getLink());
-        if (!$id) {
+        if (TypeHelper::isBlank($id)) {
             return;
         }
         $uuid = TypeHelper::string(

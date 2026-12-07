@@ -238,7 +238,7 @@ $this->registerCss(implode('', [
       </div>
 <?php } ?>
 
-<?php if ($battle->link_url && EmbedVideo::isSupported($battle->link_url)) { ?>
+<?php if (!TypeHelper::isBlank($battle->link_url) && EmbedVideo::isSupported($battle->link_url)) { ?>
       <div class="mb-3">
         <?= EmbedVideo::widget([
           'url' => $battle->link_url,
@@ -363,7 +363,7 @@ $this->registerCss(implode('', [
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Splatfest Title')) ?></th>
             <td>
-<?php if ($battle->my_team_color_rgb) { ?>
+<?php if (!TypeHelper::isBlank($battle->my_team_color_rgb)) { ?>
               <?= Html::tag(
                 'span',
                 (string)FA::fas('square')->fw(),
@@ -515,7 +515,7 @@ $this->registerCss(implode('', [
 <?php foreach ($deathReasons as $deathReason) { ?>
                   <tr>
                     <td><?= Html::encode(
-                      $deathReason->reason->translatedName
+                      $deathReason->reason->translatedName !== ''
                         ? $deathReason->reason->translatedName
                         : '?',
                     ) ?></td>
@@ -677,7 +677,7 @@ $this->registerCss(implode('', [
 <?php } ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Battle Start')) ?></th>
-            <td><?= $battle->start_at
+            <td><?= $battle->start_at !== null
               ? TimestampColumnWidget::widget([
                 'value' => $battle->start_at,
                 'showRelative' => true,
@@ -687,7 +687,7 @@ $this->registerCss(implode('', [
           </tr>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Battle End')) ?></th>
-            <td><?= $battle->end_at
+            <td><?= $battle->end_at !== null
               ? TimestampColumnWidget::widget([
                 'value' => $battle->end_at,
                 'showRelative' => true,
@@ -698,7 +698,7 @@ $this->registerCss(implode('', [
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Data Sent')) ?></th>
             <td>
-<?php if ($battle->at && ($_t = strtotime($battle->at))) { ?>
+<?php if ($battle->at !== '' && ($_t = strtotime($battle->at))) { ?>
               <?= TimestampColumnWidget::widget([
                 'value' => $battle->at,
                 'showRelative' => true,
@@ -716,7 +716,7 @@ $this->registerCss(implode('', [
           <tr>
             <th><?= Html::encode(Yii::t('app', 'User Agent')) ?></th>
             <td><?= vsprintf('%s / %s', [
-              $battle->agent->productUrl
+              !TypeHelper::isBlank($battle->agent->productUrl)
                 ? Html::a(
                   Html::encode($battle->agent->name),
                   $battle->agent->productUrl,
@@ -726,7 +726,7 @@ $this->registerCss(implode('', [
                   ],
                 )
                 : Html::encode($battle->agent->name),
-              $battle->agent->versionUrl
+              !TypeHelper::isBlank($battle->agent->versionUrl)
                 ? Html::a(
                   Html::encode($battle->agent->version),
                   $battle->agent->versionUrl,
@@ -801,7 +801,7 @@ $this->registerCss(implode('', [
 <?php } ?>
 <?php $hasExtendedData = false ?>
 <?php if ($battle->myTeamPlayers && $battle->hisTeamPlayers) { ?>
-<?php if ($battle->my_team_color_rgb && $battle->his_team_color_rgb) { ?>
+<?php if (!TypeHelper::isBlank($battle->my_team_color_rgb) && !TypeHelper::isBlank($battle->his_team_color_rgb)) { ?>
 <?php $this->registerCss(Html::renderCss([
   '#players .bg-my' => [
     'background' => '#' . $battle->my_team_color_rgb,
@@ -1020,7 +1020,7 @@ foreach ($battle->$attr as $player) {
         </tbody>
       </table>
 <?php } ?>
-<?php if ($battle->events) { ?>
+<?php if (!TypeHelper::isBlank($battle->events)) { ?>
 <?php $events = json_decode($battle->events, false) ?>
 <?php if ($events) { ?>
 <?php
@@ -1124,7 +1124,7 @@ $this->registerJsVar('timelineTranslates', [
 
 <?php
 $effects = trim($this->render('_battle_ability_effect', ['battle' => $battle]));
-if ($effects) {
+if ($effects !== '') {
   $hasExtendedData = true;
   echo $effects . "\n";
 }

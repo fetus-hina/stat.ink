@@ -60,7 +60,7 @@ trait BigrunHistogramTrait
                 ->rollBack();
             return false;
         } finally {
-            if ($lock) {
+            if ($lock !== null) {
                 unset($lock);
             }
         }

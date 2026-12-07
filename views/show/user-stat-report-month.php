@@ -44,11 +44,11 @@ if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => '@' . $user->twitter]);
 }
 
-if ($next) {
+if (!TypeHelper::isBlank($next)) {
   $this->registerLinkTag(['rel' => 'next', 'href' => $next]);
 }
 
-if ($prev) {
+if (!TypeHelper::isBlank($prev)) {
   $this->registerLinkTag(['rel' => 'prev', 'href' => $prev]);
 }
 
@@ -64,9 +64,9 @@ UserStatReportAsset::register($this);
 
   <?= SnsWidget::widget() . "\n" ?>
 
-<?php if ($next || $prev) { ?>
+<?php if (!TypeHelper::isBlank($next) || !TypeHelper::isBlank($prev)) { ?>
   <div class="row">
-<?php if ($prev) { ?>
+<?php if (!TypeHelper::isBlank($prev)) { ?>
     <div class="col-xs-6"><?= Html::a(
       implode(' ', [
         Icon::prevPage(),
@@ -76,7 +76,7 @@ UserStatReportAsset::register($this);
       ['class' => 'btn btn-default'],
     ) ?></div>
 <?php } ?>
-<?php if ($next) { ?>
+<?php if (!TypeHelper::isBlank($next)) { ?>
     <div class="col-xs-6 pull-right text-right"><?= Html::a(
       implode(' ', [
         Html::encode(Yii::t('app', 'Next Month')),

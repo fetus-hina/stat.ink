@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\assets\AppLinkAsset;
 use app\assets\UserMiniinfoAsset;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\ActivityWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\UserIcon;
@@ -318,7 +319,7 @@ $f = Yii::$app->formatter;
   ],
 ] ?>
 <?php foreach ($list as $item) : ?>
-<?php if ($item['prefix'] ?? null) : ?>
+<?php if (($item['prefix'] ?? null) !== null) : ?>
       <?= Html::tag(
         'span',
         implode(' ', [
@@ -350,7 +351,7 @@ $f = Yii::$app->formatter;
     </div>
 <?php endif ?>
     <div class="miniinfo-databox">
-<?php if ($user->twitter) : ?>
+<?php if (!TypeHelper::isBlank($user->twitter)) : ?>
 <?php TwitterWebIntentsAsset::register($this) ?>
       <div>
         <?= Icon::twitter() . "\n" ?>
@@ -361,7 +362,7 @@ $f = Yii::$app->formatter;
         ) . "\n" ?>
       </div>
 <?php endif ?>
-<?php if ($user->sw_friend_code) : ?>
+<?php if (!TypeHelper::isBlank($user->sw_friend_code)) : ?>
       <div>
         <span class="fa"></span>
         <span style="white-space:nowrap"><?= implode('-', [

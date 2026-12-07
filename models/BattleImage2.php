@@ -13,6 +13,7 @@ use Override;
 use RuntimeException;
 use Yii;
 use app\components\helpers\RandomFilename;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\helpers\Url;
@@ -147,7 +148,7 @@ final class BattleImage2 extends ActiveRecord
     #[Override]
     public function afterDelete(): void
     {
-        if ($this->deleteFilename) {
+        if (!TypeHelper::isBlank($this->deleteFilename)) {
             $path = Yii::getAlias('@app/web/images') . '/' . $this->deleteFilename;
             foreach (['.jpg', '.lep'] as $ext) {
                 $path2 = preg_replace('/\.jpg$/', $ext, $path) ?? throw new RuntimeException(preg_last_error_msg());

@@ -135,7 +135,7 @@ trait Weapon3Migration
             }
         }
 
-        if ($xGroup) {
+        if ($xGroup !== null) {
             $this->insert('{{%x_matching_group_weapon3}}', [
                 'version_id' => $this->key2id(
                     '{{%x_matching_group_version3}}',
@@ -151,7 +151,7 @@ trait Weapon3Migration
             ]);
         }
 
-        if ($xGroup2) {
+        if ($xGroup2 !== null) {
             $this->insert('{{%x_matching_group_weapon3}}', [
                 'version_id' => $this->key2id(
                     '{{%x_matching_group_version3}}',

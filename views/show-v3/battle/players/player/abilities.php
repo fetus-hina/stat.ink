@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\helpers\SendouInk;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Ability3;
 use app\models\Ability3Power;
@@ -234,7 +235,7 @@ $sendouInkUrl = SendouInk::getBuildUrl3($player->weapon, ...$gears);
           </table>
         </div>
         <div class="modal-footer">
-          <?= ($sendouInkUrl
+          <?= (!TypeHelper::isBlank($sendouInkUrl)
             ? Html::a(
               implode(' ', [
                 Icon::popup(),

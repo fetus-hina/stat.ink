@@ -72,7 +72,8 @@ final class EditIconAction extends BaseAction
                             if (!is_file($image->tempName) || !is_readable($image->tempName)) {
                                 throw new Exception();
                             }
-                            if (!$binary = file_get_contents($image->tempName)) {
+                            $binary = file_get_contents($image->tempName);
+                            if (TypeHelper::isBlank($binary)) {
                                 throw new Exception();
                             }
                             $icon = UserIcon::createNew($user->id, $binary);

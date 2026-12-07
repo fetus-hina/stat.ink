@@ -205,7 +205,7 @@ final class Weapon3Action extends Action
 
     private function getLobby(Connection $db, ?string $key): ?Lobby3
     {
-        if (!$key) {
+        if (TypeHelper::isBlank($key)) {
             return null;
         }
 
@@ -217,7 +217,7 @@ final class Weapon3Action extends Action
 
     private function getRule(Connection $db, ?string $key): ?Rule3
     {
-        if (!$key) {
+        if (TypeHelper::isBlank($key)) {
             return null;
         }
 
@@ -229,7 +229,7 @@ final class Weapon3Action extends Action
 
     private function getVersion(Connection $db, ?string $key): ?SplatoonVersion3
     {
-        if (!$key) {
+        if (TypeHelper::isBlank($key)) {
             return null;
         }
 
@@ -241,7 +241,7 @@ final class Weapon3Action extends Action
 
     private function getWeapon(Connection $db, ?string $key): ?Weapon3
     {
-        if (!$key) {
+        if (TypeHelper::isBlank($key)) {
             return null;
         }
 

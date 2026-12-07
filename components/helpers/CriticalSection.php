@@ -58,7 +58,7 @@ final class CriticalSection extends Component
      */
     public function enter(): Resource
     {
-        if (!$this->name) {
+        if (TypeHelper::isBlank($this->name)) {
             throw new InvalidConfigException('$mutex->name does not specified.');
         }
 

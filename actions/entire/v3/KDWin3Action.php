@@ -43,9 +43,9 @@ final class KDWin3Action extends Action
         $filter = Yii::createObject(KDWin3FilterForm::class);
         $filter->load($_GET);
         if ($filter->validate()) {
-            if (!$filter->season) {
+            if (TypeHelper::isBlank($filter->season)) {
                 $filter->season = Season3Helper::getCurrentSeason()?->key;
-                if (!$filter->season) {
+                if (TypeHelper::isBlank($filter->season)) {
                     throw new ServerErrorHttpException();
                 }
 
@@ -92,7 +92,7 @@ final class KDWin3Action extends Action
             return [];
         }
 
-        $lobby = $filter->lobby
+        $lobby = !TypeHelper::isBlank($filter->lobby)
             ? Lobby3::find()->andWhere(['key' => $filter->lobby])->limit(1)->one($db)
             : null;
 

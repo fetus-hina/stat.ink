@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\assets\AutoTooltipAsset;
 use app\assets\UserDetailedStatsCellAsset;
+use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\components\widgets\userDetailedStatsCell\CellData;
 use yii\base\Widget;
@@ -59,7 +60,7 @@ final class UserDetailedStatsCell extends Widget
 
         return implode('<br>', array_filter(array_map(
             static function (string $enLabel, ?string $content): ?string {
-                if (!$content) {
+                if (TypeHelper::isBlank($content)) {
                     return null;
                 }
                 return vsprintf('%s: %s', [

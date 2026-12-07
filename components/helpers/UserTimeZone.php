@@ -155,11 +155,11 @@ final class UserTimeZone
         try {
             Yii::beginProfile(__FUNCTION__, __METHOD__);
             $ipAddr = Yii::$app->request->getUserIP();
-            if (!$ipAddr) {
+            if (TypeHelper::isBlank($ipAddr)) {
                 return null;
             }
 
-            if (!$identifier = self::consultGeoIPDB($ipAddr)) {
+            if (($identifier = self::consultGeoIPDB($ipAddr)) === null) {
                 return null;
             }
 

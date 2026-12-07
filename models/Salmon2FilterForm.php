@@ -190,12 +190,12 @@ final class Salmon2FilterForm extends Model
             return $query;
         }
 
-        if ($this->stage) {
+        if (!TypeHelper::isBlank($this->stage)) {
             $stage = SalmonMap2::findOne(['key' => $this->stage]);
             $query->andWhere(['{{salmon2}}.[[stage_id]]' => $stage?->id]);
         }
 
-        if ($this->special) {
+        if (!TypeHelper::isBlank($this->special)) {
             $special = SalmonSpecial2::findOne(['key' => $this->special]);
             $query
                 ->innerJoin(
@@ -210,7 +210,7 @@ final class Salmon2FilterForm extends Model
                 ]);
         }
 
-        if ($this->result) {
+        if (!TypeHelper::isBlank($this->result)) {
             switch ($this->result) {
                 case 'cleared':
                     $query->andWhere(['{{salmon2}}.[[clear_waves]]' => 3]);
@@ -234,12 +234,12 @@ final class Salmon2FilterForm extends Model
             }
         }
 
-        if ($this->reason) {
+        if (!TypeHelper::isBlank($this->reason)) {
             $reason = SalmonFailReason2::findOne(['key' => $this->reason]);
             $query->andWhere(['{{salmon2}}.[[fail_reason_id]]' => $reason?->id]);
         }
 
-        if ($this->term) {
+        if (!TypeHelper::isBlank($this->term)) {
             if ($this->term === 'this-rotation' || $this->term === 'prev-rotation') {
                 if (($schedule = $this->getSchedule()) !== null) {
                     $query->andWhere(['{{salmon2}}.[[shift_period]]' => $schedule->period]);
@@ -338,7 +338,7 @@ final class Salmon2FilterForm extends Model
             }
         }
 
-        if ($this->term) {
+        if (!TypeHelper::isBlank($this->term)) {
             if ($this->term === 'this-rotation' || $this->term === 'prev-rotation') {
                 if (($schedule = $this->getSchedule()) !== null) {
                     $results['filter'] = sprintf('rotation:%d', $schedule->period);

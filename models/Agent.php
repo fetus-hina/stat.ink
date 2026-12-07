@@ -12,6 +12,7 @@ namespace app\models;
 use Override;
 use Yii;
 use app\components\Version;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -115,7 +116,7 @@ final class Agent extends ActiveRecord
         if ($this->getIsStatinkWeb()) {
             if (preg_match('/\(([0-9a-f]{7,}\b)/', $this->version, $match) === 1) {
                 $version = Version::getFullHash($match[1]);
-                if ($version) {
+                if (!TypeHelper::isBlank($version)) {
                     return sprintf(
                         'https://github.com/fetus-hina/stat.ink/tree/%s',
                         rawurlencode($version),

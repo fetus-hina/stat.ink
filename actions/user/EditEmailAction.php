@@ -38,7 +38,7 @@ final class EditEmailAction extends ViewAction
                 }
                 if (!$form->email) {
                     // Cleared
-                    if ($user->email) {
+                    if (!TypeHelper::isBlank($user->email)) {
                         $oldEmail = $user->email;
                         $oldEmailLang = $user->emailLang;
 

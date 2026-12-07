@@ -164,7 +164,7 @@ final class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$
         <?= preg_replace('/::className\(\)/', '::class', $relation[0]) . "\n" ?>
     }
 <?php endforeach; ?>
-<?php if ($queryClassName): ?>
+<?php if (!TypeHelper::isBlank($queryClassName)): ?>
 <?php
     $queryClassFullName = $generator->ns === $generator->queryNs ? $queryClassName : '\\' . TypeHelper::string($generator->queryNs) . '\\' . $queryClassName;
     echo "\n";

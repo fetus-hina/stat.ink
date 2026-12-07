@@ -85,7 +85,7 @@ final class PlayerName2Widget extends Widget
 
     private function renderIdenticon(): string
     {
-        if (!$url = $this->player?->iconUrl) {
+        if (($url = $this->player?->iconUrl) === null) {
             return '';
         }
 

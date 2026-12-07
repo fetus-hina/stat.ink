@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\assets\KillRatioColumnAsset;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\WeaponShortener;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\KillRatioBadgeWidget;
@@ -33,7 +34,7 @@ $f = Yii::$app->formatter;
       ['/show/battle', 'screen_name' => $model->user->screen_name, 'battle' => $model->id],
       ['class' => 'btn btn-primary btn-xs'],
     ) . "\n" ?>
-<?php if ($model->link_url) : ?>
+<?php if (!TypeHelper::isBlank($model->link_url)) : ?>
     <?= Html::a(
       Html::tag('span', '', ['class' => [
         'fas',

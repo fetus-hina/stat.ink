@@ -203,7 +203,7 @@ final class Splatfest3Action extends Action
         return Yii::$app->cache->getOrSet(
             [__METHOD__, $themes],
             function () use ($db, $fest, $themes): array {
-                if (!$themeSql = $this->buildThemeAggregator($db, $themes)) {
+                if (($themeSql = $this->buildThemeAggregator($db, $themes)) === null) {
                     return [];
                 }
                 $query = new Query()

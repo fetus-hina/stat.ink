@@ -71,7 +71,7 @@ final class CreateAction extends BaseAction
             ];
         }
 
-        if (!$userLock = $form->acquireLock()) {
+        if (($userLock = $form->acquireLock()) === false) {
             throw new ServiceUnavailableHttpException();
         }
 

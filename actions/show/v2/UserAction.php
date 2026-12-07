@@ -105,7 +105,7 @@ final class UserAction extends BaseAction
         if ($filter->validate()) {
             // id_from, id_to が指定されているときは filter に id:<from>-<to> をセットして
             // リダイレクトする
-            if ($filter->id_from && $filter->id_to) {
+            if (!TypeHelper::isBlank($filter->id_from) && !TypeHelper::isBlank($filter->id_to)) {
                 $tmp = explode(' ', (string)$filter->filter);
                 $tmp = array_filter($tmp);
                 $tmp = array_filter($tmp, static fn (string $value): bool => substr($value, 0, 3) !== 'id:');

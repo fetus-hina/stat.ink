@@ -326,7 +326,7 @@ trait SalmonTrait
                 $bosses = [];
                 foreach ($battle->salmonBossAppearance3s as $tmp) {
                     $k = $tmp->boss->key;
-                    if ($k) {
+                    if ($k !== '') {
                         $bosses[$k] = [
                             'appearances' => $tmp->appearances,
                             'defeated' => $tmp->defeated,
@@ -419,7 +419,7 @@ trait SalmonTrait
             $data = [];
             foreach ($wave->salmonSpecialUse3s as $tmp) {
                 $k = $tmp->special->key;
-                if ($k) {
+                if ($k !== '') {
                     $data[$k] = (int)$tmp->count;
                 }
             }

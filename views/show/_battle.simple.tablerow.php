@@ -85,7 +85,7 @@ $f = Yii::$app->formatter;
         </div>
       </div>
       <div class="simple-battle-at"><?=
-        $model->end_at ? $f->asHtmlDatetime($model->end_at, 'short') : ''
+        $model->end_at !== null ? $f->asHtmlDatetime($model->end_at, 'short') : ''
       ?></div>
     </div>
   </a>

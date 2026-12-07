@@ -38,7 +38,7 @@ final class Spl2GearAbilitiesSummaryWidget extends Widget
     public function run(): string
     {
         $table = $this->renderTable();
-        if (!$table) {
+        if ($table === null) {
             return '';
         }
         return Html::tag('div', $table, [

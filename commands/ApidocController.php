@@ -322,7 +322,7 @@ final class ApidocController extends Controller
     private function getFlagIconUrl(string $cc): string
     {
         if ($this->flagIconCssVersion === null) {
-            if (!$version = $this->getFlagIconCssVersion()) {
+            if (($version = $this->getFlagIconCssVersion()) === '') {
                 throw new Exception('Could not detect the version of flag-icons');
             }
             $this->flagIconCssVersion = $version;

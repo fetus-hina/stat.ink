@@ -28,7 +28,7 @@ use yii\web\View;
 $namePartInner = trim(implode(' ', [
   // identicon
   (static function () use ($player): string {
-    if (!$url = $player->iconUrl) {
+    if (($url = $player->iconUrl) === '') {
       return '';
     }
     return Html::img(

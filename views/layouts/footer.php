@@ -28,7 +28,8 @@ $ver = Yii::$app->version;
 // whether PHPStan knows the file or not
 $revL = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.longHash'));
 $revS = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.shortHash'));
-if ($tmp = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.lastCommitted'))) {
+$tmp = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.lastCommitted'));
+if (!TypeHelper::isBlank($tmp)) {
   $committed = new DateTimeImmutable($tmp)->setTimezone(new DateTimeZone(Yii::$app->timeZone));
 } else {
   $committed = null;
@@ -49,7 +50,7 @@ if (!is_string($discordInviteCode)) {
           'Version %s',
           Html::encode($ver),
         ),
-        ($revL && $revS)
+        (!TypeHelper::isBlank($revL) && !TypeHelper::isBlank($revS))
           ? sprintf(
             'Revision %s',
             Html::a(
@@ -146,7 +147,7 @@ if (!is_string($discordInviteCode)) {
                   Html::encode(Yii::t('app-site', 'Open Source Licenses')),
                   ['/site/license'],
                 ),
-                $discordInviteCode
+                !TypeHelper::isBlank($discordInviteCode)
                   ? Html::a(
                     Html::img(
                       'https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white',

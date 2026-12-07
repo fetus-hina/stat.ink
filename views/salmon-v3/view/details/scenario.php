@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
 
 return [
@@ -15,7 +16,7 @@ return [
   'label' => Yii::t('app-salmon3', 'Job Scenario'),
   'value' => static function (Salmon3 $model): ?string {
     $code = $model->scenario_code;
-    if (!$code) {
+    if (TypeHelper::isBlank($code)) {
       return null;
     }
 
