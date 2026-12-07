@@ -25,6 +25,8 @@ final class m160802_182240_ua_combine extends Migration
         ]);
         $this->addPrimaryKey('pk_agent_group_map', 'agent_group_map', ['group_id', 'agent_name']);
         $this->addForeignKey('fk_agent_group_map_1', 'agent_group_map', 'group_id', 'agent_group', 'id');
+
+        return true;
     }
 
     #[Override]
@@ -32,5 +34,7 @@ final class m160802_182240_ua_combine extends Migration
     {
         $this->dropTable('agent_group_map');
         $this->dropTable('agent_group');
+
+        return true;
     }
 }

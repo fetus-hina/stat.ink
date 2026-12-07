@@ -24,11 +24,15 @@ final class m171020_085849_longblaster extends Migration
             'kyubanbomb',
             'amefurashi',
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('longblaster');
+
+        return true;
     }
 }

@@ -22,11 +22,15 @@ final class m170707_123117_special2_death extends Migration
             'type_id' => $typeId,
             'special_id' => $specialId,
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2', ['key' => 'sphere']);
+
+        return true;
     }
 }

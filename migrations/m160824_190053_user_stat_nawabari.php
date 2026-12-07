@@ -19,6 +19,8 @@ final class m160824_190053_user_stat_nawabari extends Migration
             'ADD COLUMN [[nawabari_inked_max]] BIGINT NOT NULL DEFAULT 0',
             'ADD COLUMN [[nawabari_inked_battle]] BIGINT NOT NULL DEFAULT 0',
         ]));
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m160824_190053_user_stat_nawabari extends Migration
             'DROP COLUMN [[nawabari_inked_max]]',
             'DROP COLUMN [[nawabari_inked_battle]]',
         ]));
+
+        return true;
     }
 }

@@ -15,12 +15,16 @@ final class m191225_114755_current_rank extends Migration
     public function safeUp()
     {
         $this->addColumns('user_stat2', $this->getColumns());
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->dropColumns('user_stat2', array_keys($this->getColumns()));
+
+        return true;
     }
 
     /**

@@ -28,11 +28,15 @@ final class m151021_110129_user_weapon_init extends Migration
             ->rawSql;
         $insert = 'INSERT INTO {{user_weapon}} ( [[user_id]], [[weapon_id]], [[count]] ) ' . $select;
         $this->execute($insert);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('user_stat');
+
+        return true;
     }
 }

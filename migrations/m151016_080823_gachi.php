@@ -34,6 +34,8 @@ final class m151016_080823_gachi extends Migration
         );
         $this->execute($update);
         $this->dropTable('battle_gachi');
+
+        return true;
     }
 
     #[Override]

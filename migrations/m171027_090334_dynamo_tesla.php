@@ -27,11 +27,15 @@ final class m171027_090334_dynamo_tesla extends Migration
             null,
             1021,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('dynamo_tesla');
+
+        return true;
     }
 }

@@ -26,11 +26,15 @@ final class m160108_141929_country extends Migration
             [ 'jp', 'Japan' ],
             [ 'us', 'United States' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('country');
+
+        return true;
     }
 }

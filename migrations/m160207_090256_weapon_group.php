@@ -25,11 +25,15 @@ final class m160207_090256_weapon_group extends Migration
         ]));
         $this->addForeignKey('fk_weapon_3', 'weapon', 'canonical_id', 'weapon', 'id');
         $this->addForeignKey('fk_weapon_4', 'weapon', 'main_group_id', 'weapon', 'id');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{weapon}} DROP COLUMN [[canonical_id]], DROP COLUMN [[main_group_id]]');
+
+        return true;
     }
 }

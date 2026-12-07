@@ -40,11 +40,15 @@ final class m151223_113054_splatfest_order extends Migration
         $transaction->commit();
         $this->execute('ALTER TABLE {{splatfest}} ALTER COLUMN [[order]] SET NOT NULL');
         $this->createIndex('ix_splatfest_1', 'splatfest', ['region_id', 'order'], true);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{splatfest}} DROP COLUMN [[order]]');
+
+        return true;
     }
 }

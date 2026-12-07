@@ -17,6 +17,8 @@ final class m170822_090200_splatoon2_120 extends Migration
         $this->batchInsert('splatoon_version2', ['tag', 'name', 'released_at'], [
             ['1.2.0', '1.2.0', '2017-08-23T11:00:00+09:00'],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -28,6 +30,8 @@ final class m170822_090200_splatoon2_120 extends Migration
             ['version_id' => $this->getId('1.2.0')],
         );
         $this->delete('splatoon_version2', ['tag' => '1.2.0']);
+
+        return true;
     }
 
     private function getId(string $tag): int

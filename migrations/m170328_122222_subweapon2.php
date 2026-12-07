@@ -25,11 +25,15 @@ final class m170328_122222_subweapon2 extends Migration
             [ 'quickbomb', 'Burst Bomb' ],
             [ 'splashbomb', 'Splat Bomb' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('subweapon2');
+
+        return true;
     }
 }

@@ -18,6 +18,8 @@ final class m170828_102311_blackout2 extends Migration
             'ALTER TABLE {{user}} ' .
             "ADD COLUMN [[blackout_list]] blackout_type DEFAULT 'not-friend'::blackout_type ",
         );
+
+        return true;
     }
 
     #[Override]
@@ -26,5 +28,7 @@ final class m170828_102311_blackout2 extends Migration
         $this->execute(
             'ALTER TABLE {{user}} DROP COLUMN [[blackout_list]]',
         );
+
+        return true;
     }
 }

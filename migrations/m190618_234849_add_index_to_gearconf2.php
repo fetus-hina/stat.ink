@@ -20,6 +20,8 @@ final class m190618_234849_add_index_to_gearconf2 extends Migration
             ['config_id', 'id'],
             true, // id を含めているので unique になる
         );
+
+        return true;
     }
 
     #[Override]
@@ -35,5 +37,7 @@ final class m190618_234849_add_index_to_gearconf2 extends Migration
             'gear_configuration_secondary2_config_id',
             'gear_configuration_secondary2',
         );
+
+        return true;
     }
 }

@@ -19,11 +19,15 @@ final class m191216_105410_add_disconnect_to_battle2 extends Migration
             'has_disconnect',
             $this->boolean()->notNull()->defaultValue(false),
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->dropColumn('battle2', 'has_disconnect');
+
+        return true;
     }
 }

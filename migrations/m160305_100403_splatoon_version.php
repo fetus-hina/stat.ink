@@ -25,6 +25,8 @@ final class m160305_100403_splatoon_version extends Migration
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [
             'ADD COLUMN [[version_id]] INTEGER REFERENCES {{splatoon_version}} ( [[id]] )',
         ]));
+
+        return true;
     }
 
     #[Override]
@@ -32,5 +34,7 @@ final class m160305_100403_splatoon_version extends Migration
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[version_id]]');
         $this->dropTable('splatoon_version');
+
+        return true;
     }
 }

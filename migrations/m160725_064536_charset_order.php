@@ -43,11 +43,15 @@ final class m160725_064536_charset_order extends Migration
 
         $this->execute('ALTER TABLE {{charset}} ALTER COLUMN [[order]] SET NOT NULL');
         $this->createIndex('ix_charset_order', 'charset', 'order', true);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{charset}} DROP COLUMN [[is_unicode]], DROP COLUMN [[order]]');
+
+        return true;
     }
 }

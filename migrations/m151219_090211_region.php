@@ -24,11 +24,15 @@ final class m151219_090211_region extends Migration
             [ 'eu', 'Europe/Oceania' ],
             [ 'na', 'North America' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('region');
+
+        return true;
     }
 }

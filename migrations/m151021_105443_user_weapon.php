@@ -22,11 +22,15 @@ final class m151021_105443_user_weapon extends Migration
         $this->addForeignKey('fk_user_weapon_1', 'user_weapon', 'user_id', 'user', 'id', 'CASCADE');
         $this->addForeignKey('fk_user_weapon_2', 'user_weapon', 'weapon_id', 'weapon', 'id', 'CASCADE');
         $this->addPrimaryKey('pk_user_weapon', 'user_weapon', ['user_id', 'weapon_id']);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('user_weapon');
+
+        return true;
     }
 }

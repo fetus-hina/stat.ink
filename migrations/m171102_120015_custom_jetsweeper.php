@@ -27,11 +27,15 @@ final class m171102_120015_custom_jetsweeper extends Migration
             null,
             91,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('jetsweeper_custom');
+
+        return true;
     }
 }

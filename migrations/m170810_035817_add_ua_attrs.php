@@ -22,6 +22,8 @@ final class m170810_035817_add_ua_attrs extends Migration
             ['SquidTracks', true, 'https://github.com/hymm/squid-tracks/'],
             ['SplatTrack', true, 'https://github.com/hymm/squid-tracks/'],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -37,5 +39,7 @@ final class m170810_035817_add_ua_attrs extends Migration
                 'SplatTrack',
             ],
         ]);
+
+        return true;
     }
 }

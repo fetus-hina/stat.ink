@@ -31,11 +31,15 @@ final class m170803_145725_fix_period extends Migration
             'UPDATE {{battle2}} SET [[period]] = %s WHERE [[period]] IS NULL',
             $calcBattlePeriod,
         ));
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('{{battle2}}', ['period' => null]);
+
+        return true;
     }
 }

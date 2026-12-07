@@ -24,11 +24,15 @@ final class m191216_111834_update_disconnect extends Migration
             ->groupBy(['{{battle_player2}}.[[battle_id]]'])
             ->having(['>', 'COUNT({{battle_player2}}.*)', 0]);
         $this->update('battle2', ['has_disconnect' => true], ['id' => $select]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('battle2', ['has_disconnect' => false]);
+
+        return true;
     }
 }

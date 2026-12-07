@@ -30,6 +30,8 @@ final class m261030_050716_toast_compression_lz4 extends Migration
         foreach (self::TARGETS as $table => $column) {
             $this->alterColumn($table, $column, 'SET COMPRESSION lz4');
         }
+
+        return true;
     }
 
     /**
@@ -41,5 +43,7 @@ final class m261030_050716_toast_compression_lz4 extends Migration
         foreach (self::TARGETS as $table => $column) {
             $this->alterColumn($table, $column, 'SET COMPRESSION default');
         }
+
+        return true;
     }
 }

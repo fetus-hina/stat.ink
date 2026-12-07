@@ -20,11 +20,15 @@ final class m161114_123753_login_with_twitter extends Migration
             'screen_name' => 'VARCHAR(15) NOT NULL', // just a hint. may duplicate.
             'name' => 'VARCHAR(32) NOT NULL', // just a hint.
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('login_with_twitter');
+
+        return true;
     }
 }

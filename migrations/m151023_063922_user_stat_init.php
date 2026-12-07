@@ -24,11 +24,15 @@ final class m151023_063922_user_stat_init extends Migration
                 return false;
             }
         }
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('user_stat');
+
+        return true;
     }
 }

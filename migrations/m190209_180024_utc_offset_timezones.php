@@ -39,12 +39,16 @@ final class m190209_180024_utc_offset_timezones extends Migration
             ['identifier', 'name', 'order', 'region_id', 'group_id'],
             $data,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('timezone', "identifier LIKE 'Etc/GMT%'");
+
+        return true;
     }
 
     /**

@@ -38,6 +38,8 @@ final class m210124_210928_splatfest2_data extends Migration
                 $row['regions'],
             ));
         }
+
+        return true;
     }
 
     #[Override]
@@ -46,6 +48,8 @@ final class m210124_210928_splatfest2_data extends Migration
         foreach (['splatfest2_region', 'splatfest2'] as $tableName) {
             $this->delete($tableName);
         }
+
+        return true;
     }
 
     #[Override]

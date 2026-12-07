@@ -18,11 +18,15 @@ final class m180919_070333_tansanbomb extends Migration
             'key' => 'tansanbomb',
             'name' => 'Fizzy Bomb',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('subweapon2', ['key' => 'tansanbomb']);
+
+        return true;
     }
 }

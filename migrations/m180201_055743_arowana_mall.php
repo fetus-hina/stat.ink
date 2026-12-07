@@ -15,11 +15,15 @@ final class m180201_055743_arowana_mall extends Migration
     public function safeUp()
     {
         $this->update('map2', ['splatnet' => 15], ['key' => 'arowana']);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('map2', ['splatnet' => null], ['key' => 'arowana']);
+
+        return true;
     }
 }

@@ -24,11 +24,15 @@ final class m170922_092151_rapid_elite extends Migration
             'poisonmist',
             'amefurashi',
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('rapid_elite');
+
+        return true;
     }
 }

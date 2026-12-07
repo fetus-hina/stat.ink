@@ -27,11 +27,15 @@ final class m171214_134752_bucketslosher_deco extends Migration
             null,
             3001,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('bucketslosher_deco');
+
+        return true;
     }
 }

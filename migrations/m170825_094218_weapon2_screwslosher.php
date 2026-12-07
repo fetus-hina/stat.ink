@@ -18,11 +18,15 @@ final class m170825_094218_weapon2_screwslosher extends Migration
     public function safeUp()
     {
         $this->upWeapon('screwslosher', 'Sloshing Machine', 'slosher', 'robotbomb', 'presser');
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('screwslosher');
+
+        return true;
     }
 }

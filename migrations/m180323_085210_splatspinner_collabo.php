@@ -27,11 +27,15 @@ final class m180323_085210_splatspinner_collabo extends Migration
             null,
             4001,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('splatspinner_collabo');
+
+        return true;
     }
 }

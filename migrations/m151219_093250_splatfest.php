@@ -37,11 +37,15 @@ final class m151219_093250_splatfest extends Migration
             [ $jp, '山の幸 vs 海の幸', '2015-11-21 12:00:00+09', '2015-11-22 12:00:00+09' ],
             [ $jp, '赤いきつね vs 緑のたぬき', '2015-12-26 09:00:00+09', '2015-12-27 09:00:00+09' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('splatfest');
+
+        return true;
     }
 }

@@ -20,11 +20,15 @@ final class m160912_123842_events extends Migration
             'name' => $this->string(64)->notNull(),
             'icon' => $this->string(32)->notNull(),
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('event');
+
+        return true;
     }
 }

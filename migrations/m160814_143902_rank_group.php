@@ -25,11 +25,15 @@ final class m160814_143902_rank_group extends Migration
             [ 'a', 'A zone' ],
             [ 's', 'S zone' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('rank_group');
+
+        return true;
     }
 }

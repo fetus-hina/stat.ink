@@ -27,11 +27,15 @@ final class m180406_083523_clashblaster_neo extends Migration
             null,
             231,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('clashblaster_neo');
+
+        return true;
     }
 }

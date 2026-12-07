@@ -44,11 +44,15 @@ final class m171020_105729_stat_weapon2 extends Migration
                 'points',
             ])),
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon2_result');
+
+        return true;
     }
 }

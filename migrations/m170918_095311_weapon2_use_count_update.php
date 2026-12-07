@@ -40,6 +40,8 @@ final class m170918_095311_weapon2_use_count_update extends Migration
                 'ADD COLUMN [[timeup_loses]] BIGINT NULL',
             ]));
         }
+
+        return true;
     }
 
     #[Override]
@@ -73,5 +75,7 @@ final class m170918_095311_weapon2_use_count_update extends Migration
                 ],
             )));
         }
+
+        return true;
     }
 }

@@ -32,11 +32,15 @@ final class m160814_145853_rank_group_map extends Migration
         }
         $this->execute('ALTER TABLE {{rank}} ALTER COLUMN [[group_id]] SET NOT NULL');
         $this->addForeignKey('fk_rank_1', 'rank', 'group_id', 'rank_group', 'id');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{rank}} DROP COLUMN [[group_id]]');
+
+        return true;
     }
 }

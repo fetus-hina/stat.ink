@@ -22,11 +22,15 @@ final class m160606_142124_ikalog_requirements extends Migration
         $this->batchInsert('ikalog_requirement', ['from', 'version_date'], [
             [ '2016-06-08 10:00:00+09:00', '2016-06-08_00' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('ikalog_requirement');
+
+        return true;
     }
 }

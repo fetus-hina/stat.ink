@@ -16,6 +16,8 @@ final class m170722_160636_weapon2_pablo extends Migration
     public function safeUp()
     {
         $this->upWeapon('pablo', 'Inkbrush', 'brush', 'splashbomb', 'chakuchi');
+
+        return true;
     }
 
     #[Override]
@@ -23,6 +25,8 @@ final class m170722_160636_weapon2_pablo extends Migration
     {
         $this->delete('death_reason2', ['key' => 'pablo']);
         $this->delete('weapon2', ['key' => 'pablo']);
+
+        return true;
     }
 
     private function upWeapon(

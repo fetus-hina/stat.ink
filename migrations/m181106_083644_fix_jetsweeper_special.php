@@ -20,6 +20,8 @@ final class m181106_083644_fix_jetsweeper_special extends Migration
             ['special_id' => $this->getSpecialId('missile')],
             ['key' => 'jetsweeper'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -30,6 +32,8 @@ final class m181106_083644_fix_jetsweeper_special extends Migration
             ['special_id' => $this->getSpecialId('jetpack')],
             ['key' => 'jetsweeper'],
         );
+
+        return true;
     }
 
     private function getSpecialId(string $key): int

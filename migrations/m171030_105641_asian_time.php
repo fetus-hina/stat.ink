@@ -17,6 +17,8 @@ final class m171030_105641_asian_time extends Migration
     {
         $this->upKorea();
         $this->upChina();
+
+        return true;
     }
 
     #[Override]
@@ -24,6 +26,8 @@ final class m171030_105641_asian_time extends Migration
     {
         $this->downChina();
         $this->downKorea();
+
+        return true;
     }
 
     // korea

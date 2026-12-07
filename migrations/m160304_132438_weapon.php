@@ -68,6 +68,8 @@ final class m160304_132438_weapon extends Migration
                 [ $type, 'squiclean_g', 'Fresh Squiffer', TypeHelper::instanceOf(Weapon::findOne(['key' => 'squiclean_g']), Weapon::class)->id ],
             ],
         );
+
+        return true;
     }
 
     #[Override]
@@ -75,5 +77,7 @@ final class m160304_132438_weapon extends Migration
     {
         $this->delete('death_reason', ['key' => ['sshooter_wasabi', 'prime_berry', 'squiclean_g']]);
         $this->delete('weapon', ['key' => ['sshooter_wasabi', 'prime_berry', 'squiclean_g']]);
+
+        return true;
     }
 }

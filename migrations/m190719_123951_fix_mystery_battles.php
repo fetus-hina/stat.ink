@@ -44,10 +44,13 @@ final class m190719_123951_fix_mystery_battles extends Migration
         );
 
         $this->execute("DROP INDEX {$index}");
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
+        return true;
     }
 }

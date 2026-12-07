@@ -21,6 +21,8 @@ final class m151123_181256_fix30 extends Migration
             ['name' => 'Bamboozler 14 Mk II'],
             ['key' => 'bamboo14mk2'],
         );
+
+        return true;
     }
 
     /**
@@ -34,5 +36,7 @@ final class m151123_181256_fix30 extends Migration
             ['name' => 'mboozler 14 Mk II'],
             ['key' => 'bamboo14mk2'],
         );
+
+        return true;
     }
 }

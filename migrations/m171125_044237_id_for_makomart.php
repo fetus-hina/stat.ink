@@ -19,6 +19,8 @@ final class m171125_044237_id_for_makomart extends Migration
             ['splatnet' => 13],
             ['key' => 'zatou'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m171125_044237_id_for_makomart extends Migration
             ['splatnet' => null],
             ['key' => 'zatou'],
         );
+
+        return true;
     }
 }

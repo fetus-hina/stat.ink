@@ -56,11 +56,15 @@ final class m151219_091018_timezone_region extends Migration
         );
 
         $this->execute('ALTER TABLE {{timezone}} ALTER COLUMN [[region_id]] SET NOT NULL');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{timezone}} DROP COLUMN [[region_id]]');
+
+        return true;
     }
 }

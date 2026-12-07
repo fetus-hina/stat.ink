@@ -22,11 +22,15 @@ final class m160724_122248_lang_charset extends Migration
         $this->addPrimaryKey('pk_language_charset', 'language_charset', ['language_id', 'charset_id']);
         $this->addForeignKey('fk_language_charset_1', 'language_charset', 'language_id', 'language', 'id');
         $this->addForeignKey('fk_language_charset_2', 'language_charset', 'charset_id', 'charset', 'id');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('language_charset');
+
+        return true;
     }
 }

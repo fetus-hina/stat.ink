@@ -27,6 +27,8 @@ final class m230213_124516_s2_v5_5_1 extends Migration
             '5.5.1',
             new DateTimeImmutable('2022-11-15T11:00:00+09:00'),
         );
+
+        return true;
     }
 
     /**
@@ -36,5 +38,7 @@ final class m230213_124516_s2_v5_5_1 extends Migration
     public function safeDown()
     {
         $this->downVersion2('5.5.1', '5.5.0');
+
+        return true;
     }
 }

@@ -19,6 +19,8 @@ final class m170806_090715_fix_hero_dualie_replicas extends Migration
             ['name' => 'Hero Dualie Replicas'],
             ['key' => 'heromaneuver_replica'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m170806_090715_fix_hero_dualie_replicas extends Migration
             ['name' => 'Hero Dualies Replica'],
             ['key' => 'heromaneuver_replica'],
         );
+
+        return true;
     }
 }

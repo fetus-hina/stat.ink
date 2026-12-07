@@ -16,6 +16,8 @@ final class m171201_122753_star_rank extends Migration
     {
         $this->addColumn('battle2', 'star_rank', 'INTEGER');
         $this->addColumn('battle_player2', 'star_rank', 'INTEGER');
+
+        return true;
     }
 
     #[Override]
@@ -23,5 +25,7 @@ final class m171201_122753_star_rank extends Migration
     {
         $this->dropColumn('battle_player2', 'star_rank');
         $this->dropColumn('battle2', 'star_rank');
+
+        return true;
     }
 }

@@ -32,6 +32,8 @@ final class m150923_174015_battle_image extends Migration
         ]);
         $this->addForeignKey('fk_battle_image_1', 'battle_image', 'battle_id', 'battle', 'id', 'RESTRICT');
         $this->addForeignKey('fk_battle_image_2', 'battle_image', 'type_id', 'battle_image_type', 'id', 'RESTRICT');
+
+        return true;
     }
 
     #[Override]
@@ -39,5 +41,7 @@ final class m150923_174015_battle_image extends Migration
     {
         $this->dropTable('battle_image');
         $this->dropTable('battle_image_type');
+
+        return true;
     }
 }

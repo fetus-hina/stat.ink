@@ -32,6 +32,8 @@ final class m200918_063506_client_hints extends Migration
             'client_hint_id',
             $this->pkRef('http_client_hint')->null(),
         );
+
+        return true;
     }
 
     #[Override]
@@ -39,5 +41,7 @@ final class m200918_063506_client_hints extends Migration
     {
         $this->dropColumn('user_login_history', 'client_hint_id');
         $this->dropTable('http_client_hint');
+
+        return true;
     }
 }

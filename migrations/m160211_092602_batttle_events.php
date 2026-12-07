@@ -27,6 +27,8 @@ final class m160211_092602_batttle_events extends Migration
         $this->execute(
             'ALTER TABLE {{battle}} DROP COLUMN [[events]]',
         );
+
+        return true;
     }
 
     #[Override]
@@ -46,5 +48,7 @@ final class m160211_092602_batttle_events extends Migration
         $this->execute(
             'DROP TABLE {{battle_events}}',
         );
+
+        return true;
     }
 }

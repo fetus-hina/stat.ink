@@ -16,12 +16,16 @@ final class m200909_082721_shifty_names extends Migration
     public function safeUp()
     {
         $this->updateName('');
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->updateName('Shifty: ');
+
+        return true;
     }
 
     public function updateName(string $prefix): void

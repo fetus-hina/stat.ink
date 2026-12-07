@@ -35,11 +35,15 @@ final class m150930_123505_timezone extends Migration
             [ 'Pacific/Honolulu', 'Hawaii', 28 ],
             [ 'Etc/UTC', 'UTC', 99 ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('timezone');
+
+        return true;
     }
 }

@@ -23,11 +23,15 @@ final class m160910_100757_stat_weapon_use_count_per_week extends Migration
             '[[wins]] BIGINT NOT NULL',
             'PRIMARY KEY ( [[isoyear]], [[isoweek]], [[rule_id]], [[weapon_id]] )',
         ]) . ')');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon_use_count_per_week');
+
+        return true;
     }
 }

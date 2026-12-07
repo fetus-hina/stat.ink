@@ -25,6 +25,8 @@ final class m180201_053837_add_welding_mask extends Migration
             null,
             21002,
         );
+
+        return true;
     }
 
     #[Override]
@@ -33,5 +35,7 @@ final class m180201_053837_add_welding_mask extends Migration
         $this->downGear2(
             static::name2key('Welding Mask'),
         );
+
+        return true;
     }
 }

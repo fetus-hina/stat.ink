@@ -73,11 +73,15 @@ final class m170813_102810_weapon2_splatnet extends Migration
             $this->update('weapon2', ['splatnet' => $id], ['key' => $key]);
         }
         $transaction->commit();
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropColumn('weapon2', 'splatnet');
+
+        return true;
     }
 }

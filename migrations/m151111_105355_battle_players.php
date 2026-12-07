@@ -30,11 +30,15 @@ final class m151111_105355_battle_players extends Migration
         $this->addForeignKey('fk_battle_players_1', 'battle_player', 'battle_id', 'battle', 'id', 'CASCADE');
         $this->addForeignKey('fk_battle_players_2', 'battle_player', 'weapon_id', 'weapon', 'id');
         $this->addForeignKey('fk_battle_players_3', 'battle_player', 'rank_id', 'rank', 'id');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('battle_player');
+
+        return true;
     }
 }

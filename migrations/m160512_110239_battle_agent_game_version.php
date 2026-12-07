@@ -19,6 +19,8 @@ final class m160512_110239_battle_agent_game_version extends Migration
             'ADD COLUMN [[agent_game_version_date]] VARCHAR(64)',
         ]));
         $this->addForeignKey('fk_battle_16', 'battle', 'agent_game_version_id', 'splatoon_version', 'id');
+
+        return true;
     }
 
     #[Override]
@@ -28,5 +30,7 @@ final class m160512_110239_battle_agent_game_version extends Migration
             'DROP COLUMN [[agent_game_version_id]]',
             'DROP COLUMN [[agent_game_version_date]]',
         ]));
+
+        return true;
     }
 }

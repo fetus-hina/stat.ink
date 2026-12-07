@@ -32,6 +32,8 @@ final class m151117_093823_weapon extends Migration
             'key' => 'bamboo14mk2',
             'name' => 'mboozler 14 Mk II',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -39,5 +41,7 @@ final class m151117_093823_weapon extends Migration
     {
         $this->delete('death_reason', ['key' => 'bamboo14mk2']);
         $this->delete('weapon', ['key' => 'bamboo14mk2']);
+
+        return true;
     }
 }

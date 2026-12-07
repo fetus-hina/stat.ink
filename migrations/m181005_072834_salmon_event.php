@@ -28,11 +28,15 @@ final class m181005_072834_salmon_event extends Migration
             ['mothership', 'The Mothership', 'the-mothership'],
             ['rush', 'Rush', 'rush'],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('salmon_event2');
+
+        return true;
     }
 }

@@ -15,11 +15,15 @@ final class m180111_155313_devon extends Migration
     public function safeUp()
     {
         $this->update('map2', ['splatnet' => 12], ['key' => 'devon']);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('map2', ['splatnet' => null], ['key' => 'devon']);
+
+        return true;
     }
 }

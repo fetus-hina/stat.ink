@@ -18,6 +18,8 @@ final class m160308_140321_uuid extends Migration
             'ADD COLUMN [[client_uuid]] VARCHAR(64) NULL',
         ]));
         $this->createIndex('ix_battle_client_uuid', 'battle', ['user_id', 'client_uuid']);
+
+        return true;
     }
 
     #[Override]
@@ -27,5 +29,7 @@ final class m160308_140321_uuid extends Migration
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [
             'DROP COLUMN [[client_uuid]]',
         ]));
+
+        return true;
     }
 }

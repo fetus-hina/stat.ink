@@ -48,11 +48,15 @@ final class m171103_103422_ability2 extends Migration
             ['thermal_ink', 'Thermal Ink'],
         ]);
         $this->analyze('ability2');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('ability2');
+
+        return true;
     }
 }

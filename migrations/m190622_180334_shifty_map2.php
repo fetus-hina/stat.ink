@@ -51,12 +51,16 @@ final class m190622_180334_shifty_map2 extends Migration
                 iterator_to_array($this->getLayouts()),
             ),
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->dropTable('shifty_map2');
+
+        return true;
     }
 
     /**

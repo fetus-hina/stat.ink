@@ -49,6 +49,8 @@ final class m200501_084522_north_korea extends Migration
         foreach ($list as $tz => $order) {
             $this->update('timezone', ['order' => $order], ['identifier' => $tz]);
         }
+
+        return true;
     }
 
     #[Override]
@@ -63,5 +65,7 @@ final class m200501_084522_north_korea extends Migration
 
         $this->update('timezone', ['name' => 'Korea'], ['identifier' => 'Asia/Seoul']);
         $this->update('country', ['name' => 'Korea'], ['id' => $krID]);
+
+        return true;
     }
 }

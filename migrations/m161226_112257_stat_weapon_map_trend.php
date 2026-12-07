@@ -22,11 +22,15 @@ final class m161226_112257_stat_weapon_map_trend extends Migration
         ]);
         $this->addPrimaryKey('pk_stat_weapon_map_trend', 'stat_weapon_map_trend', ['rule_id', 'map_id', 'weapon_id']);
         $this->createIndex('ix_stat_weapon_map_trend_1', 'stat_weapon_map_trend', ['rule_id', 'map_id', 'battles']);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon_map_trend');
+
+        return true;
     }
 }

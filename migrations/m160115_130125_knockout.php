@@ -23,11 +23,15 @@ final class m160115_130125_knockout extends Migration
         $this->addPrimaryKey('pk_knockout', 'knockout', ['map_id', 'rule_id']);
         $this->addForeignKey('fk_knockout_1', 'knockout', 'map_id', 'map', 'id');
         $this->addForeignKey('fk_knockout_2', 'knockout', 'rule_id', 'rule', 'id');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('knockout');
+
+        return true;
     }
 }

@@ -26,11 +26,15 @@ final class m150923_123420_weapon_type extends Migration
             [ 'slosher', 'Sloshers' ],
             [ 'splatling', 'Splatlings' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('weapon_type');
+
+        return true;
     }
 }

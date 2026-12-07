@@ -24,6 +24,8 @@ final class m170810_040928_ua_attr_groups extends Migration
             [$squidTracks, 'SquidTracks'],
             [$squidTracks, 'SplatTrack'],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -37,6 +39,8 @@ final class m170810_040928_ua_attr_groups extends Migration
             ],
         ]);
         $this->delete('agent_group', ['name' => 'SquidTracks']);
+
+        return true;
     }
 
     private function getGroupId(string $name): int

@@ -22,11 +22,15 @@ final class m170820_150630_stat_agent_user2 extends Migration
             'user_count' => 'BIGINT NOT NULL',
             'UNIQUE ([[agent]], [[date]])',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('stat_agent_user2');
+
+        return true;
     }
 }

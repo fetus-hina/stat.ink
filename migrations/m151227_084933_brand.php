@@ -45,12 +45,16 @@ final class m151227_084933_brand extends Migration
             [ 'kog', 'KOG', null, null ],
             [ 'squid_girl', 'SQUID GIRL', null, null ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('brand');
+
+        return true;
     }
 
     /**

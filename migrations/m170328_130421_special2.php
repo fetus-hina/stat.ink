@@ -25,11 +25,15 @@ final class m170328_130421_special2 extends Migration
             [ 'missile', 'Tenta Missiles' ],
             [ 'presser', 'Sting Ray' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('special2');
+
+        return true;
     }
 }

@@ -27,6 +27,8 @@ final class m181107_191150_salmon2_index extends Migration
             false,
         );
         $this->execute('VACUUM ANALYZE {{salmon2}}');
+
+        return true;
     }
 
     #[Override]
@@ -34,5 +36,7 @@ final class m181107_191150_salmon2_index extends Migration
     {
         $this->dropIndex('ix_salmon2_splatnet_number', 'salmon2');
         $this->dropIndex('ix_salmon2_user_id', 'salmon2');
+
+        return true;
     }
 }

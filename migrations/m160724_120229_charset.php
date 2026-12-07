@@ -25,11 +25,15 @@ final class m160724_120229_charset extends Migration
             [ 'Shift-JIS', 'CP932', 0x3013 ],
             [ 'Windows-1252', 'CP1252', ord('?') ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('charset');
+
+        return true;
     }
 }

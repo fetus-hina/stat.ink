@@ -17,6 +17,8 @@ final class m170321_195247_user_switch_friend extends Migration
         $this->execute('ALTER TABLE {{user}} ' . implode(', ', [
             'ADD COLUMN [[sw_friend_code]] CHAR(12) NULL',
         ]));
+
+        return true;
     }
 
     #[Override]
@@ -25,5 +27,7 @@ final class m170321_195247_user_switch_friend extends Migration
         $this->execute('ALTER TABLE {{user}} ' . implode(', ', [
             'DROP COLUMN [[sw_friend_code]]',
         ]));
+
+        return true;
     }
 }

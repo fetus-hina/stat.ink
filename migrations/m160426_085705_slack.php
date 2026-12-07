@@ -28,11 +28,15 @@ final class m160426_085705_slack extends Migration
         ]);
         $this->addForeignKey('fk_slack_1', 'slack', 'user_id', 'user', 'id', 'CASCADE');
         $this->addForeignKey('fk_slack_2', 'slack', 'language_id', 'language', 'id');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('slack');
+
+        return true;
     }
 }

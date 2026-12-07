@@ -22,6 +22,8 @@ final class m170914_062301_fix_momiji extends Migration
         ], [
             'key' => 'momiji',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -32,5 +34,7 @@ final class m170914_062301_fix_momiji extends Migration
         ], [
             'key' => 'momiji',
         ]);
+
+        return true;
     }
 }

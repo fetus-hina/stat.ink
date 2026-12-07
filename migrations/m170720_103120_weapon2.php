@@ -19,6 +19,8 @@ final class m170720_103120_weapon2 extends Migration
         $this->upWeapon('sputtery', 'Dapple Dualies', 'shooter', 'jumpbeacon', 'pitcher');
         $this->upWeapon('clashblaster', 'Clash Blaster', 'blaster', 'splashbomb', 'presser');
         $this->upWeapon('soytuber', 'Goo Tuber', 'charger', 'kyubanbomb', 'chakuchi');
+
+        return true;
     }
 
     #[Override]
@@ -32,6 +34,8 @@ final class m170720_103120_weapon2 extends Migration
         ];
         $this->delete('death_reason2', ['key' => $keys]);
         $this->delete('weapon2', ['key' => $keys]);
+
+        return true;
     }
 
     private function upWeapon(

@@ -33,6 +33,8 @@ final class m190417_164517_update_lang_for_japanese_era extends Migration
                 ],
             ]),
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -43,5 +45,7 @@ final class m190417_164517_update_lang_for_japanese_era extends Migration
             'ALTER COLUMN [[lang]] ' . $this->string(5)->notNull()->unique(),
             'DROP COLUMN [[di]]',
         ]));
+
+        return true;
     }
 }

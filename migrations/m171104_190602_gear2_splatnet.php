@@ -41,12 +41,16 @@ final class m171104_190602_gear2_splatnet extends Migration
                 );
             }
         }
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('gear2', ['splatnet' => null]);
+
+        return true;
     }
 }
 

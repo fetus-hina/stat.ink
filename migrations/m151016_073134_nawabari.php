@@ -38,6 +38,8 @@ final class m151016_073134_nawabari extends Migration
         );
         $this->execute($update);
         $this->dropTable('battle_nawabari');
+
+        return true;
     }
 
     #[Override]

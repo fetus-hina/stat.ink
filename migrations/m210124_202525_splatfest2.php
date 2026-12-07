@@ -27,11 +27,15 @@ final class m210124_202525_splatfest2 extends Migration
             $this->tablePrimaryKey(['fest_id', 'region_id']),
             'UNIQUE ([[region_id]], [[fest_id]])',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->dropTables(['splatfest2_region', 'splatfest2']);
+
+        return true;
     }
 }

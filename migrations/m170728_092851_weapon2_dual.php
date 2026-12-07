@@ -16,6 +16,8 @@ final class m170728_092851_weapon2_dual extends Migration
     public function safeUp()
     {
         $this->upWeapon('dualsweeper', 'Dual Squelcher', 'maneuver', 'pointsensor', 'missile');
+
+        return true;
     }
 
     #[Override]
@@ -23,6 +25,8 @@ final class m170728_092851_weapon2_dual extends Migration
     {
         $this->delete('death_reason2', ['key' => 'dualsweeper']);
         $this->delete('weapon2', ['key' => 'dualsweeper']);
+
+        return true;
     }
 
     private function upWeapon(

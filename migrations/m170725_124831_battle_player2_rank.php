@@ -18,11 +18,15 @@ final class m170725_124831_battle_player2_rank extends Migration
             'ALTER TABLE {{battle_player2}} ' .
             'ADD COLUMN [[rank_id]] INTEGER REFERENCES {{rank2}}([[id]])',
         );
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle_player2}} DROP COLUMN [[rank_id]]');
+
+        return true;
     }
 }

@@ -44,11 +44,15 @@ final class m170329_125456_rank2 extends Migration
             [ $group['s'], 40, 's', 'S', 900 ],
             [ $group['s'], 41, 's+', 'S+', 1000 ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('rank2');
+
+        return true;
     }
 }

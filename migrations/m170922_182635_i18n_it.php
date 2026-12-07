@@ -31,6 +31,8 @@ final class m170922_182635_i18n_it extends Migration
             [ $itIt, $utf16, false ],
             [ $itIt, $ansi, true ],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -39,5 +41,7 @@ final class m170922_182635_i18n_it extends Migration
         $itIt = TypeHelper::instanceOf(Language::findOne(['lang' => 'it-IT']), Language::class)->id;
         $this->delete('language_charset', ['language_id' => $itIt]);
         $this->delete('language', ['id' => $itIt]);
+
+        return true;
     }
 }

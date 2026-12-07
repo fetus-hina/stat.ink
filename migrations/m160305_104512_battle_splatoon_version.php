@@ -46,11 +46,15 @@ final class m160305_104512_battle_splatoon_version extends Migration
                 ['version_id' => null],
             ],
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('battle', ['version_id' => null]);
+
+        return true;
     }
 }

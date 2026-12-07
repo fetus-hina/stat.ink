@@ -27,11 +27,15 @@ final class m160411_135803_weapon_attack extends Migration
         $this->createIndex('ix_weapon_attack_1', 'weapon_attack', ['main_weapon_id', 'version_id'], true);
         $this->addForeignKey('fk_weapon_attack_1', 'weapon_attack', 'main_weapon_id', 'weapon', 'id');
         $this->addForeignKey('fk_weapon_attack_2', 'weapon_attack', 'version_id', 'splatoon_version', 'id');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('weapon_attack');
+
+        return true;
     }
 }

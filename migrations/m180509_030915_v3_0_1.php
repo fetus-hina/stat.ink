@@ -24,11 +24,15 @@ final class m180509_030915_v3_0_1 extends Migration
             '3.0.1',
             new DateTimeImmutable('2018-05-09T11:00:00+09:00'),
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downVersion2('3.0.1', '3.0.0');
+
+        return true;
     }
 }

@@ -26,11 +26,15 @@ final class m181004_102104_salmon_stats2 extends Migration
             'created_at' => $this->timestampTZ()->notNull(),
         ]);
         $this->createIndex('ix_salmon_stats2_1', 'salmon_stats2', ['user_id', 'as_of']);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('salmon_stats2');
+
+        return true;
     }
 }

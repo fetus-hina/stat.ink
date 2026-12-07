@@ -38,11 +38,15 @@ final class m160820_194039_map_short extends Migration
             $this->update('map', ['short_name' => $name], ['key' => $key]);
         }
         $this->execute('ALTER TABLE {{map}} ALTER COLUMN [[short_name]] SET NOT NULL');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{map}} DROP COLUMN [[short_name]]');
+
+        return true;
     }
 }

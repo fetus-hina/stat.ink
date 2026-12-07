@@ -38,11 +38,15 @@ final class m151203_101156_splapi_rule extends Migration
                 [ $rule['hoko'], 'ガチホコ' ],
             ],
         );
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('splapi_rule');
+
+        return true;
     }
 }

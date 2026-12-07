@@ -32,11 +32,15 @@ final class m150923_125000_rank extends Migration
             [ 's', 'S' ],
             [ 's+', 'S+' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('rank');
+
+        return true;
     }
 }

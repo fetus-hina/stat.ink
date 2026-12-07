@@ -28,6 +28,8 @@ final class m180207_113118_weapon2_use_count_update extends Migration
             'ADD CONSTRAINT stat_weapon2_use_count_per_week_pkey ' .
                 'PRIMARY KEY ([[isoyear]], [[isoweek]], [[rule_id]], [[weapon_id]], [[map_id]])',
         ]));
+
+        return true;
     }
 
     #[Override]
@@ -46,5 +48,7 @@ final class m180207_113118_weapon2_use_count_update extends Migration
                 'PRIMARY KEY ([[isoyear]], [[isoweek]], [[rule_id]], [[weapon_id]])',
             'DROP COLUMN [[map_id]]',
         ]));
+
+        return true;
     }
 }

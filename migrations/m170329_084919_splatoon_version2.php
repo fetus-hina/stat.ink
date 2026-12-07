@@ -25,11 +25,15 @@ final class m170329_084919_splatoon_version2 extends Migration
             'name' => 'Testfire',
             'released_at' => '2017-03-25 04:00:00+09',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('splatoon_version2');
+
+        return true;
     }
 }

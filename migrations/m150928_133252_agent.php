@@ -42,6 +42,8 @@ final class m150928_133252_agent extends Migration
 
         $this->dropColumn('battle', 'agent');
         $this->dropColumn('battle', 'agent_version');
+
+        return true;
     }
 
     #[Override]

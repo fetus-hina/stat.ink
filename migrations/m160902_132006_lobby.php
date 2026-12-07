@@ -17,6 +17,8 @@ final class m160902_132006_lobby extends Migration
         foreach ($this->getData() as $key => $names) {
             $this->update('lobby', ['name' => $names[1]], ['key' => $key]);
         }
+
+        return true;
     }
 
     #[Override]
@@ -25,6 +27,8 @@ final class m160902_132006_lobby extends Migration
         foreach ($this->getData() as $key => $names) {
             $this->update('lobby', ['name' => $names[0]], ['key' => $key]);
         }
+
+        return true;
     }
 
     /**

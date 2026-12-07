@@ -16,6 +16,8 @@ final class m171104_184800_gear2_splatnet extends Migration
     {
         $this->execute('ALTER TABLE {{gear2}} DROP CONSTRAINT gear2_splatnet_key');
         $this->createIndex('gear2_splatnet_key', 'gear2', ['type_id', 'splatnet'], true);
+
+        return true;
     }
 
     #[Override]
@@ -23,5 +25,7 @@ final class m171104_184800_gear2_splatnet extends Migration
     {
         $this->dropIndex('gear2_splatnet_key', 'gear2');
         $this->execute('ALTER TABLE {{gear2}} ADD CONSTRAINT gear2_splatnet_key UNIQUE (splatnet)');
+
+        return true;
     }
 }

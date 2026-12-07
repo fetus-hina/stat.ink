@@ -52,6 +52,8 @@ final class m151223_123831_splatfest_team extends Migration
                 [$this->fest($jp, 9), 2, '緑のたぬき', 155],
             ],
         );
+
+        return true;
     }
 
     #[Override]
@@ -59,6 +61,8 @@ final class m151223_123831_splatfest_team extends Migration
     {
         $this->dropTable('splatfest_team');
         $this->dropTable('team');
+
+        return true;
     }
 
     private function fest(int $regionId, int $festOrder): int

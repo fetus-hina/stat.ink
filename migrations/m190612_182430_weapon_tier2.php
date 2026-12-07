@@ -34,11 +34,15 @@ final class m190612_182430_weapon_tier2 extends Migration
             'updated_at' => $this->timestampTZ(0)->notNull(),
             'UNIQUE ([[rule_id]], [[month]], [[version_group_id]], [[weapon_id]])',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->dropTable('stat_weapon2_tier');
+
+        return true;
     }
 }

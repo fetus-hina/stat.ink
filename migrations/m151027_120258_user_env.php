@@ -25,6 +25,8 @@ final class m151027_120258_user_env extends Migration
 
         $this->execute('ALTER TABLE {{battle}} ADD COLUMN [[env_id]] INTEGER');
         $this->addForeignKey('fk_battle_11', 'battle', 'env_id', 'environment', 'id');
+
+        return true;
     }
 
     #[Override]
@@ -33,5 +35,7 @@ final class m151027_120258_user_env extends Migration
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[env_id]]');
         $this->execute('ALTER TABLE {{user}} DROP COLUMN [[env_id]]');
         $this->dropTable('environment');
+
+        return true;
     }
 }

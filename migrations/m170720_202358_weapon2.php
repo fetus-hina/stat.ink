@@ -53,6 +53,8 @@ final class m170720_202358_weapon2 extends Migration
         $this->upWeapon('liter4k_scope', 'E-liter 4K Scope', 'charger', 'trap', 'amefurashi', 'liter4k');
         $this->upWeapon('splatspinner', 'Mini Splatling', 'splatling', 'quickbomb', 'missile');
         $this->upWeapon('hissen', 'Tri-Slosher', 'slosher', 'quickbomb', 'armor');
+
+        return true;
     }
 
     #[Override]
@@ -85,6 +87,8 @@ final class m170720_202358_weapon2 extends Migration
         $this->delete('weapon2', ['key' => $keys]);
         $this->update('subweapon2', ['key' => 'rocketbomb'], ['key' => 'robotbomb']);
         $this->update('death_reason2', ['key' => 'rocketbomb'], ['key' => 'robotbomb']);
+
+        return true;
     }
 
     private function upWeapon(

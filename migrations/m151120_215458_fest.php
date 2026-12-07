@@ -22,6 +22,8 @@ final class m151120_215458_fest extends Migration
             ]),
         );
         $this->addForeignKey('fk_battle_12', 'battle', 'fest_title_after_id', 'fest_title', 'id');
+
+        return true;
     }
 
     #[Override]
@@ -34,5 +36,7 @@ final class m151120_215458_fest extends Migration
                 'DROP COLUMN [[fest_exp_after]]',
             ]),
         );
+
+        return true;
     }
 }

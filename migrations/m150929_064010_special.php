@@ -44,6 +44,8 @@ final class m150929_064010_special extends Migration
         }
         $this->addForeignKey('fk_weapon_2', 'weapon', 'special_id', 'special', 'id', 'RESTRICT');
         $this->execute('ALTER TABLE {{weapon}} ALTER COLUMN [[special_id]] SET NOT NULL');
+
+        return true;
     }
 
     #[Override]
@@ -51,6 +53,8 @@ final class m150929_064010_special extends Migration
     {
         $this->execute('ALTER TABLE {{weapon}} DROP COLUMN [[special_id]]');
         $this->dropTable('special');
+
+        return true;
     }
 
     /**

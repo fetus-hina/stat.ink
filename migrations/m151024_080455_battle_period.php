@@ -31,11 +31,15 @@ final class m151024_080455_battle_period extends Migration
             sprintf('UPDATE {{battle}} SET period = %s', $calcBattlePeriod),
         );
         $this->execute('ALTER TABLE {{battle}} ALTER COLUMN [[period]] SET NOT NULL');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[period]]');
+
+        return true;
     }
 }

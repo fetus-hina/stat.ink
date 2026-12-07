@@ -34,6 +34,8 @@ final class m161030_130822_blackout extends Migration
             ['is_black_out_others' => true],
         );
         $this->execute('ALTER TABLE {{user}} DROP COLUMN [[is_black_out_others]]');
+
+        return true;
     }
 
     #[Override]
@@ -47,5 +49,7 @@ final class m161030_130822_blackout extends Migration
         );
         $this->execute('ALTER TABLE {{user}} DROP COLUMN [[blackout]]');
         $this->execute('DROP TYPE blackout_type');
+
+        return true;
     }
 }

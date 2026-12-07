@@ -18,11 +18,15 @@ final class m160507_052718_image_gear extends Migration
             'id' => 3,
             'name' => 'ギア',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('battle_image_type', ['id' => 3]);
+
+        return true;
     }
 }

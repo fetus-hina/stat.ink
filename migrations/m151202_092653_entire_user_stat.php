@@ -19,11 +19,15 @@ final class m151202_092653_entire_user_stat extends Migration
             'battle_count' => 'BIGINT NOT NULL',
             'user_count' => 'BIGINT NOT NULL',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('stat_entire_user');
+
+        return true;
     }
 }

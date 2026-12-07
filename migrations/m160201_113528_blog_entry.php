@@ -21,11 +21,15 @@ final class m160201_113528_blog_entry extends Migration
             'title' => 'VARCHAR(256) NOT NULL',
             'at' => 'TIMESTAMP(0) WITH TIME ZONE NOT NULL',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('blog_entry');
+
+        return true;
     }
 }

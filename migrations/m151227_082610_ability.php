@@ -45,11 +45,15 @@ final class m151227_082610_ability extends Migration
             [ 'swim_speed_up', 'Swim Speed Up' ],
             [ 'tenacity', 'Tenacity' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('ability');
+
+        return true;
     }
 }

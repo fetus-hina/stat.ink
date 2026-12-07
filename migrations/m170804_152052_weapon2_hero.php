@@ -89,6 +89,8 @@ final class m170804_152052_weapon2_hero extends Migration
             'barrelspinner',
             'barrelspinner',
         );
+
+        return true;
     }
 
     #[Override]
@@ -102,5 +104,7 @@ final class m170804_152052_weapon2_hero extends Migration
         $this->downWeapon('herobrush_replica');
         $this->downWeapon('heroslosher_replica');
         $this->downWeapon('herospinner_replica');
+
+        return true;
     }
 }

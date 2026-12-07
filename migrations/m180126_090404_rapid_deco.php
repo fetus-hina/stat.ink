@@ -27,11 +27,15 @@ final class m180126_090404_rapid_deco extends Migration
             null,
             241,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('rapid_deco');
+
+        return true;
     }
 }

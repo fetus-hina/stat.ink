@@ -27,11 +27,15 @@ final class m180112_091011_sputtery_hue extends Migration
             null,
             5001,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('sputtery_hue');
+
+        return true;
     }
 }

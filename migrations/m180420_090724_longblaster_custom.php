@@ -27,11 +27,15 @@ final class m180420_090724_longblaster_custom extends Migration
             null,
             221,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('longblaster_custom');
+
+        return true;
     }
 }

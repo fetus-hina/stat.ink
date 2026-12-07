@@ -44,6 +44,8 @@ final class m151227_094526_gear extends Migration
         $this->upHeadgear();
         $this->upClothing();
         $this->upShoes();
+
+        return true;
     }
 
     #[Override]
@@ -51,6 +53,8 @@ final class m151227_094526_gear extends Migration
     {
         $this->dropTable('gear');
         $this->dropTable('gear_type');
+
+        return true;
     }
 
     /**

@@ -18,11 +18,15 @@ final class m170804_103326_weapon2_bold extends Migration
     public function safeUp()
     {
         $this->upWeapon('bold', 'Sploosh-o-matic', 'shooter', 'curlingbomb', 'chakuchi');
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('bold');
+
+        return true;
     }
 }

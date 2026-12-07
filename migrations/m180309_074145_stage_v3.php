@@ -19,11 +19,15 @@ final class m180309_074145_stage_v3 extends Migration
             ['mongara', 'Camp Triggerfish', 'Camp'],
             ['sumeshi', 'Wahoo World', 'World'],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => ['shottsuru', 'mongara', 'sumeshi']]);
+
+        return true;
     }
 }

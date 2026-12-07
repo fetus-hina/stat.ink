@@ -18,6 +18,8 @@ final class m170914_063339_map2 extends Migration
             ['mozuku', 'Kelp Dome', 'Dome', '2017-09-16T11:00:00+09:00'],
             ['engawa', 'Snapper Canal', 'Canal', null],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m170914_063339_map2 extends Migration
                 'engawa',
             ],
         ]);
+
+        return true;
     }
 }

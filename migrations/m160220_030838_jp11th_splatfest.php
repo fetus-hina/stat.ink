@@ -48,9 +48,7 @@ final class m160220_030838_jp11th_splatfest extends Migration
             'name' => 'ポケットモンスター緑',
             'color_hue' => 156,
         ];
-        if (!$team->save()) {
-            return false;
-        }
+        return $team->save();
     }
 
     #[Override]
@@ -64,8 +62,6 @@ final class m160220_030838_jp11th_splatfest extends Migration
             return false;
         }
         SplatfestTeam::deleteAll(['fest_id' => $fest->id]);
-        if (!$fest->delete()) {
-            return false;
-        }
+        return (int)$fest->delete() > 0;
     }
 }

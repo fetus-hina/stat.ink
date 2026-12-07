@@ -32,6 +32,8 @@ final class m160101_025710_weapon extends Migration
             'key' => 'hokusai_hue',
             'name' => 'Octobrush Nouveau',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -42,5 +44,7 @@ final class m160101_025710_weapon extends Migration
         ];
         $this->delete('death_reason', ['key' => $keys]);
         $this->delete('weapon', ['key' => $keys]);
+
+        return true;
     }
 }

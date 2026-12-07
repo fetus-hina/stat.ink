@@ -42,6 +42,8 @@ final class m150923_120331_rule extends Migration
             [ 'yagura', $modeGachi, 'Tower Control' ],
             [ 'hoko', $modeGachi, 'Rainmaker'],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -49,5 +51,7 @@ final class m150923_120331_rule extends Migration
     {
         $this->dropTable('rule');
         $this->dropTable('game_mode');
+
+        return true;
     }
 }

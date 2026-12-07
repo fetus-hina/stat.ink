@@ -20,11 +20,15 @@ final class m160825_124015_rank2int extends Migration
             $this->update('rank', ['int_base' => $i * 100], ['key' => $key]);
         }
         $this->execute('ALTER TABLE {{rank}} ALTER COLUMN [[int_base]] SET NOT NULL');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{rank}} DROP COLUMN [[int_base]]');
+
+        return true;
     }
 }

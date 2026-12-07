@@ -21,6 +21,8 @@ final class m170801_111420_fix_maneuver_collabo extends Migration
                 ['key' => 'manueuver_collabo'],
             );
         }
+
+        return true;
     }
 
     #[Override]
@@ -33,5 +35,7 @@ final class m170801_111420_fix_maneuver_collabo extends Migration
                 ['key' => 'manueuver_collabo'],
             );
         }
+
+        return true;
     }
 }

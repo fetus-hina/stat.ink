@@ -28,6 +28,8 @@ final class m221025_020033_s3_v1_2_0 extends Migration
             'v1.2.0',
             new DateTimeImmutable('2022-10-26T10:00:00+09:00'),
         );
+
+        return true;
     }
 
     /**
@@ -37,5 +39,7 @@ final class m221025_020033_s3_v1_2_0 extends Migration
     public function safeDown()
     {
         $this->downVersion3('1.2.0', '1.1.2');
+
+        return true;
     }
 }

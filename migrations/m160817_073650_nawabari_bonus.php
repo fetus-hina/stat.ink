@@ -23,11 +23,15 @@ final class m160817_073650_nawabari_bonus extends Migration
             [ 300, '2015-05-28 00:00:00+09' ],
             [ 1000, '2016-07-24 19:03:00+09' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('turfwar_win_bonus');
+
+        return true;
     }
 }

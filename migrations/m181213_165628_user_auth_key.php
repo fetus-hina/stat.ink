@@ -25,11 +25,15 @@ final class m181213_165628_user_auth_key extends Migration
         ]);
         $this->createIndex('ix_userAuthKey_userId', 'user_auth_key', 'user_id');
         $this->createIndex('ix_userAuthKey_authKeyHint', 'user_auth_key', 'auth_key_hint');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('user_auth_key');
+
+        return true;
     }
 }

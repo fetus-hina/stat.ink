@@ -22,11 +22,15 @@ final class m160910_083818_stat_weapon_use_count extends Migration
             '[[wins]] BIGINT NOT NULL',
             'PRIMARY KEY ( [[period]], [[rule_id]], [[weapon_id]] )',
         ]) . ')');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon_use_count');
+
+        return true;
     }
 }

@@ -20,11 +20,15 @@ final class m170507_112359_battle_death_reason2 extends Migration
             'count' => $this->integer()->notNull(),
             'PRIMARY KEY([[battle_id]], [[reason_id]])',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('battle_death_reason2');
+
+        return true;
     }
 }

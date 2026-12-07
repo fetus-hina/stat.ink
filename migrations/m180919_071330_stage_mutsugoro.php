@@ -22,6 +22,8 @@ final class m180919_071330_stage_mutsugoro extends Migration
             'splatnet' => null,
             'release_at' => null,
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -30,5 +32,7 @@ final class m180919_071330_stage_mutsugoro extends Migration
         $this->delete('map2', [
             'key' => 'mutsugoro',
         ]);
+
+        return true;
     }
 }

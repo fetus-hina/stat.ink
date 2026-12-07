@@ -33,6 +33,8 @@ final class m151127_110222_weapon_stat extends Migration
             'count' => $this->bigInteger()->notNull(),
         ]);
         $this->addForeignKey('fk_stat_weapon_battle_count_1', 'stat_weapon_battle_count', 'rule_id', 'rule', 'id');
+
+        return true;
     }
 
     #[Override]
@@ -40,5 +42,7 @@ final class m151127_110222_weapon_stat extends Migration
     {
         $this->dropTable('stat_weapon_battle_count');
         $this->dropTable('stat_weapon');
+
+        return true;
     }
 }

@@ -19,11 +19,15 @@ final class m170714_185817_version2 extends Migration
             'name' => 'Splatfest World Premiere',
             'released_at' => '2017-07-15 00:00:00+09',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('splatoon_version2', ['tag' => '0.1.0']);
+
+        return true;
     }
 }

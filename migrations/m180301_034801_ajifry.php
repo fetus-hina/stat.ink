@@ -21,11 +21,15 @@ final class m180301_034801_ajifry extends Migration
             'release_at' => '2018-03-02T11:00:00+09:00',
             'splatnet' => 16,
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => 'ajifry']);
+
+        return true;
     }
 }

@@ -32,6 +32,8 @@ final class m151120_085756_weapon extends Migration
             'key' => 'hydra',
             'name' => 'Hydra Splatling',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -39,5 +41,7 @@ final class m151120_085756_weapon extends Migration
     {
         $this->delete('death_reason', ['key' => 'hydra']);
         $this->delete('weapon', ['key' => 'hydra']);
+
+        return true;
     }
 }

@@ -16,12 +16,16 @@ final class m151112_123028_map_area extends Migration
     {
         $this->execute('ALTER TABLE {{map}} ADD COLUMN [[area]] INTEGER');
         parent::up();
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{map}} DROP COLUMN [[area]]');
+
+        return true;
     }
 
     #[Override]
@@ -44,5 +48,7 @@ final class m151112_123028_map_area extends Migration
         foreach ($list as $key => $area) {
             $this->update('map', ['area' => $area], ['key' => $key]);
         }
+
+        return true;
     }
 }

@@ -25,6 +25,8 @@ final class m180401_054003_salmon_gear extends Migration
             null,
             21006,
         );
+
+        return true;
     }
 
     #[Override]
@@ -33,5 +35,7 @@ final class m180401_054003_salmon_gear extends Migration
         $this->downGear2(
             static::name2key('Oceanic Hard Hat'),
         );
+
+        return true;
     }
 }

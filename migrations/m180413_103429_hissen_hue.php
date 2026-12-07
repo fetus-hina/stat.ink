@@ -27,11 +27,15 @@ final class m180413_103429_hissen_hue extends Migration
             null,
             3011,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('hissen_hue');
+
+        return true;
     }
 }

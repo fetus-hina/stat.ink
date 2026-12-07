@@ -23,11 +23,15 @@ final class m150922_085354_user extends Migration
             'api_key' => $this->string($sha256HashLength)->notNull()->unique(),
             'join_at' => 'TIMESTAMP(0) WITH TIME ZONE NOT NULL',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('user');
+
+        return true;
     }
 }

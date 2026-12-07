@@ -41,6 +41,8 @@ final class m200504_045854_africa extends Migration
                 }
             }
         }
+
+        return true;
     }
 
     #[Override]
@@ -79,6 +81,8 @@ final class m200504_045854_africa extends Migration
         foreach (array_keys($this->getData()) as $groupName) {
             $this->delete('timezone_group', ['id' => $this->getTzGroupId($groupName)]);
         }
+
+        return true;
     }
 
     private function upTzGroup(string $name): int

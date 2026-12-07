@@ -21,11 +21,15 @@ final class m151219_094823_splatfest_map extends Migration
         ]);
         $this->addForeignKey('fk_splatfest_map_1', 'splatfest_map', 'splatfest_id', 'splatfest', 'id');
         $this->addForeignKey('fk_splatfest_map_2', 'splatfest_map', 'map_id', 'map', 'id');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('splatfest_map');
+
+        return true;
     }
 }

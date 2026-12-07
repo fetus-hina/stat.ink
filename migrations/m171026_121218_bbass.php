@@ -21,11 +21,15 @@ final class m171026_121218_bbass extends Migration
             'splatnet' => null,
             'release_at' => '2017-10-28T11:00:00+09:00',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => 'bbass']);
+
+        return true;
     }
 }

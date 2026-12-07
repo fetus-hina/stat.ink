@@ -18,11 +18,15 @@ final class m161110_120346_user_icon extends Migration
             'user_id' => 'INTEGER NOT NULL PRIMARY KEY REFERENCES {{user}}([[id]]) ON DELETE CASCADE',
             'filename' => $this->string(64)->notNull()->unique(),
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('user_icon');
+
+        return true;
     }
 }

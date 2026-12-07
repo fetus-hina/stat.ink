@@ -39,12 +39,16 @@ final class m160819_094109_nawabari_bonus_update extends Migration
                 ['>=', 'at', '2016-07-24T19:03:00+09:00'],
             ],
         );
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[bonus_id]]');
+
+        return true;
     }
 
     private function getBonusId(string $at): int

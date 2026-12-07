@@ -28,6 +28,8 @@ final class m170507_103030_death_reason2 extends Migration
             'special_id' => $this->pkRef('special2')->null(),
             'name' => $this->string(32)->notNull(),
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -35,5 +37,7 @@ final class m170507_103030_death_reason2 extends Migration
     {
         $this->dropTable('death_reason2');
         $this->dropTable('death_reason_type2');
+
+        return true;
     }
 }

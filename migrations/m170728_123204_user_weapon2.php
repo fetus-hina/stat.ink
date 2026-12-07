@@ -45,11 +45,15 @@ final class m170728_123204_user_weapon2 extends Migration
             '[[battles]] = EXCLUDED.[[battles]], ' .
             '[[last_used_at]] = EXCLUDED.[[last_used_at]] ',
         );
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('user_weapon2');
+
+        return true;
     }
 }

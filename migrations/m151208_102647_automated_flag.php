@@ -46,6 +46,8 @@ final class m151208_102647_automated_flag extends Migration
             ),
         );
         $this->execute('VACUUM {{battle}}');
+
+        return true;
     }
 
     #[Override]
@@ -53,5 +55,7 @@ final class m151208_102647_automated_flag extends Migration
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[is_automated]]');
         $this->dropTable('agent_attribute');
+
+        return true;
     }
 }

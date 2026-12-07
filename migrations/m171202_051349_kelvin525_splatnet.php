@@ -15,11 +15,15 @@ final class m171202_051349_kelvin525_splatnet extends Migration
     public function safeUp()
     {
         $this->update('weapon2', ['splatnet' => 5020], ['key' => 'kelvin525']);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('weapon2', ['splatnet' => null], ['key' => 'kelvin525']);
+
+        return true;
     }
 }

@@ -48,11 +48,15 @@ final class m151203_080433_splapi_map extends Migration
                 [ $map['tachiuo'], 'タチウオパーキング' ],
             ],
         );
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('splapi_map');
+
+        return true;
     }
 }

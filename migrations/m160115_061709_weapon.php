@@ -32,6 +32,8 @@ final class m160115_061709_weapon extends Migration
             'key' => 'hydra_custom',
             'name' => 'Custom Hydra Splatling',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -42,5 +44,7 @@ final class m160115_061709_weapon extends Migration
         ];
         $this->delete('death_reason', ['key' => $keys]);
         $this->delete('weapon', ['key' => $keys]);
+
+        return true;
     }
 }

@@ -37,10 +37,13 @@ final class m191112_153426_remove_duplicated_salmon_stats extends Migration
         });
 
         $this->execute('VACUUM FULL {{salmon_stats2}}');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
+        return true;
     }
 }

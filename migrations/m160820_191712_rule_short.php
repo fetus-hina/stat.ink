@@ -26,11 +26,15 @@ final class m160820_191712_rule_short extends Migration
             $this->update('rule', ['short_name' => $name], ['key' => $key]);
         }
         $this->execute('ALTER TABLE {{rule}} ALTER COLUMN [[short_name]] SET NOT NULL');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{rule}} DROP COLUMN [[short_name]]');
+
+        return true;
     }
 }

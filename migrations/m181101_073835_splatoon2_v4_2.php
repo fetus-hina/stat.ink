@@ -26,6 +26,8 @@ final class m181101_073835_splatoon2_v4_2 extends Migration
             'key' => 'torpedo',
             'name' => 'Torpedo',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -34,5 +36,7 @@ final class m181101_073835_splatoon2_v4_2 extends Migration
         $this->delete('subweapon2', ['key' => 'torpedo']);
         $this->delete('special2', ['key' => 'ultrahanko']);
         $this->downVersion2('4.2.0', '4.1.0');
+
+        return true;
     }
 }

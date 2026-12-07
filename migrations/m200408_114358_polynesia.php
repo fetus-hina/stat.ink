@@ -40,6 +40,8 @@ final class m200408_114358_polynesia extends Migration
                 ]);
             }
         }
+
+        return true;
     }
 
     #[Override]
@@ -74,6 +76,8 @@ final class m200408_114358_polynesia extends Migration
         $this->delete('timezone_group', ['id' => $this->getTzGroupId()]);
 
         $this->alterColumn('timezone', 'name', $this->string(32)->notNull());
+
+        return true;
     }
 
     private function upTzGroup(): int

@@ -30,11 +30,15 @@ final class m151009_100616_kill_ratio extends Migration
             "FROM ( {$select} ) AS [[tmp]] " .
             'WHERE {{battle}}.[[id]] = [[tmp]].[[id]]';
         $this->execute($update);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[kill_ratio]]');
+
+        return true;
     }
 }

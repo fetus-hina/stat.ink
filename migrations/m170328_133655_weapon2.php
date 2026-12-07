@@ -31,6 +31,8 @@ final class m170328_133655_weapon2 extends Migration
         $transaction = Yii::$app->db->beginTransaction();
         $this->safeUp();
         $transaction->commit();
+
+        return true;
     }
 
     #[Override]
@@ -75,12 +77,16 @@ final class m170328_133655_weapon2 extends Migration
             'canonical_id' => new Expression("currval('weapon2_id_seq'::regclass)"),
             'main_group_id' => new Expression("currval('weapon2_id_seq'::regclass)"),
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('weapon2');
+
+        return true;
     }
 
     /**

@@ -36,10 +36,13 @@ final class m171223_203717_update_automated_flag extends Migration
             ),
         ]);
         $this->execute($sql);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
+        return true;
     }
 }

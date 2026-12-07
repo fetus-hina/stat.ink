@@ -21,6 +21,8 @@ final class m181102_110631_update_salmon_fail_reason extends Migration
                 ['key' => $old],
             );
         }
+
+        return true;
     }
 
     #[Override]
@@ -33,6 +35,8 @@ final class m181102_110631_update_salmon_fail_reason extends Migration
                 ['key' => $new],
             );
         }
+
+        return true;
     }
 
     /**

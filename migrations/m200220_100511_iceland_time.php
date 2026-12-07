@@ -35,6 +35,8 @@ final class m200220_100511_iceland_time extends Migration
             'timezone_id' => $this->getIcelandicTZID(),
             'country_id' => $this->getIcelandID(),
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -49,6 +51,8 @@ final class m200220_100511_iceland_time extends Migration
         ]);
         $this->delete('timezone', ['id' => $timezone]);
         $this->delete('country', ['id' => $country]);
+
+        return true;
     }
 
     private function getIcelandicTZID(): int

@@ -15,11 +15,15 @@ final class m160131_094734_url extends Migration
     public function up()
     {
         $this->execute('ALTER TABLE {{battle}} ADD COLUMN [[link_url]] TEXT NULL');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[link_url]]');
+
+        return true;
     }
 }

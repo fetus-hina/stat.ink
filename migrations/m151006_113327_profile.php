@@ -23,6 +23,8 @@ final class m151006_113327_profile extends Migration
             ]),
         );
         $this->execute($sql);
+
+        return true;
     }
 
     #[Override]
@@ -37,5 +39,7 @@ final class m151006_113327_profile extends Migration
             ]),
         );
         $this->execute($sql);
+
+        return true;
     }
 }

@@ -24,11 +24,15 @@ final class m160910_082126_function_period_to_timestamp extends Migration
             'SECURITY INVOKER ' .
             'AS ' . $this->db->quoteValue('SELECT TO_TIMESTAMP($1 * 14400 + 7200)'),
         );
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->execute('DROP FUNCTION {{period_to_timestamp}} ( IN INTEGER )');
+
+        return true;
     }
 }
