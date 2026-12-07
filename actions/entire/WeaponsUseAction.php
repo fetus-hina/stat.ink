@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\entire;
 
 use Yii;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\components\validators\WeaponKeyValidator;
 use app\models\Event;
@@ -34,10 +35,8 @@ use function date;
 use function implode;
 use function range;
 use function sprintf;
-use function str_starts_with;
 use function strnatcasecmp;
 use function strtotime;
-use function substr;
 use function uasort;
 
 use const SORT_ASC;
@@ -262,44 +261,53 @@ final class WeaponsUseAction extends Action
 
     protected function makeLegend(?string $weapon, ?string $rule): string
     {
-        $weaponName = (static function ($key): string {
-            switch (substr($key ?? '', 0, 1)) {
+        $weaponName = (static function (string $value): string {
+            [$prefix, $key] = PrefixedKey::split(
+                $value,
+                WeaponKeyValidator::PREFIX_WEAPON_GROUP,
+                WeaponKeyValidator::PREFIX_MAIN_WEAPON,
+                WeaponKeyValidator::PREFIX_SUB_WEAPON,
+                WeaponKeyValidator::PREFIX_SPECIAL_WEAPON,
+            );
+            switch ($prefix) {
                 case WeaponKeyValidator::PREFIX_WEAPON_GROUP:
-                    $type = WeaponType::findOne(['key' => substr($key, 1)]);
+                    $type = WeaponType::findOne(['key' => $key]);
                     return Yii::t('app-weapon', 'All of {0}', [
-                        Yii::t('app-weapon', $type->name ?? $key),
+                        Yii::t('app-weapon', $type->name ?? $value),
                     ]);
 
                 case WeaponKeyValidator::PREFIX_MAIN_WEAPON:
-                    $weapon = Weapon::findOne(['key' => substr($key, 1)]);
-                    return Yii::t('app', '{0} etc.', [Yii::t('app-weapon', $weapon->name ?? $key)]);
+                    $weapon = Weapon::findOne(['key' => $key]);
+                    return Yii::t('app', '{0} etc.', [Yii::t('app-weapon', $weapon->name ?? $value)]);
 
                 case WeaponKeyValidator::PREFIX_SUB_WEAPON:
-                    $sub = Subweapon::findOne(['key' => substr($key, 1)]);
-                    return Yii::t('app-subweapon', $sub->name ?? $key);
+                    $sub = Subweapon::findOne(['key' => $key]);
+                    return Yii::t('app-subweapon', $sub->name ?? $value);
 
                 case WeaponKeyValidator::PREFIX_SPECIAL_WEAPON:
-                    $special = Special::findOne(['key' => substr($key, 1)]);
-                    return Yii::t('app-special', $special->name ?? $key);
+                    $special = Special::findOne(['key' => $key]);
+                    return Yii::t('app-special', $special->name ?? $value);
 
                 default:
                     $weapon = Weapon::findOne(['key' => $key]);
-                    return Yii::t('app-weapon', $weapon->name ?? $key ?? '');
+                    return Yii::t('app-weapon', $weapon->name ?? $value);
             }
-        })($weapon);
+        })($weapon ?? '');
 
-        $ruleName = (static function ($key): string {
-            if (($key ?? '') === '') {
+        $ruleName = (static function (string $value): string {
+            if ($value === '') {
                 return '';
             }
-            if (str_starts_with($key, '@')) {
-                $mode = GameMode::findOne(['key' => substr($key, 1)]);
-                return Yii::t('app-rule', $mode->name ?? $key);
+
+            [$prefix, $key] = PrefixedKey::split($value, '@');
+            if ($prefix === '@') {
+                $mode = GameMode::findOne(['key' => $key]);
+                return Yii::t('app-rule', $mode->name ?? $value);
             }
 
             $rule = Rule::findOne(['key' => $key]);
-            return Yii::t('app-rule', $rule->name ?? $key);
-        })($rule);
+            return Yii::t('app-rule', $rule->name ?? $value);
+        })($rule ?? '');
 
         if ($ruleName !== '') {
             return sprintf('%s (%s)', $weaponName, $ruleName);
@@ -344,37 +352,41 @@ final class WeaponsUseAction extends Action
             if (TypeHelper::isBlank($weapon)) {
                 continue;
             }
-            switch (substr($weapon, 0, 1)) {
+            [$prefix, $key] = PrefixedKey::split(
+                $weapon,
+                WeaponKeyValidator::PREFIX_WEAPON_GROUP,
+                WeaponKeyValidator::PREFIX_MAIN_WEAPON,
+                WeaponKeyValidator::PREFIX_SUB_WEAPON,
+                WeaponKeyValidator::PREFIX_SPECIAL_WEAPON,
+            );
+            switch ($prefix) {
                 case WeaponKeyValidator::PREFIX_WEAPON_GROUP:
-                    $when[] = '{{weapon_type}}.[[key]] = ' . $db->quoteValue(substr($weapon, 1));
+                    $when[] = '{{weapon_type}}.[[key]] = ' . $db->quoteValue($key);
                     break;
 
                 case WeaponKeyValidator::PREFIX_MAIN_WEAPON:
-                    $when[] = '{{w_group}}.[[key]] = ' . $db->quoteValue(substr($weapon, 1));
+                    $when[] = '{{w_group}}.[[key]] = ' . $db->quoteValue($key);
                     break;
 
                 case WeaponKeyValidator::PREFIX_SUB_WEAPON:
-                    $when[] = '{{subweapon}}.[[key]] = ' . $db->quoteValue(substr($weapon, 1));
+                    $when[] = '{{subweapon}}.[[key]] = ' . $db->quoteValue($key);
                     break;
 
                 case WeaponKeyValidator::PREFIX_SPECIAL_WEAPON:
-                    $when[] = '{{special}}.[[key]] = ' . $db->quoteValue(substr($weapon, 1));
+                    $when[] = '{{special}}.[[key]] = ' . $db->quoteValue($key);
                     break;
 
                 default:
-                    $when[] = '{{weapon}}.[[key]] = ' . $db->quoteValue($weapon);
+                    $when[] = '{{weapon}}.[[key]] = ' . $db->quoteValue($key);
                     break;
             }
 
             $rule = $form->{"rule{$i}"};
             if (!TypeHelper::isBlank($rule)) {
-                if (str_starts_with($rule, '@')) {
-                    $when[] = '{{game_mode}}.[[key]] = ' . $db->quoteValue(substr($rule, 1));
-                    $whenRule[] = '{{game_mode}}.[[key]] = ' . $db->quoteValue(substr($rule, 1));
-                } else {
-                    $when[] = '{{rule}}.[[key]] = ' . $db->quoteValue($rule);
-                    $whenRule[] = '{{rule}}.[[key]] = ' . $db->quoteValue($rule);
-                }
+                [$prefix, $key] = PrefixedKey::split($rule, '@');
+                $condition = ($prefix === '@' ? '{{game_mode}}' : '{{rule}}') . '.[[key]] = ' . $db->quoteValue($key);
+                $when[] = $condition;
+                $whenRule[] = $condition;
             }
 
             if ($whenRule === []) {

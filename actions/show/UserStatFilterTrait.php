@@ -12,6 +12,7 @@ namespace app\actions\show;
 use LogicException;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\SplatoonVersion;
@@ -22,7 +23,6 @@ use function date;
 use function gmdate;
 use function mktime;
 use function preg_match;
-use function str_starts_with;
 use function strtotime;
 use function substr;
 use function trim;
@@ -62,10 +62,11 @@ trait UserStatFilterTrait
         if ($value === '') {
             return $this;
         }
-        if (str_starts_with($value, '@')) {
-            $query->andWhere(['{{game_mode}}.[[key]]' => substr($value, 1)]);
+        [$prefix, $key] = PrefixedKey::split($value, '@');
+        if ($prefix === '@') {
+            $query->andWhere(['{{game_mode}}.[[key]]' => $key]);
         } else {
-            $query->andWhere(['{{rule}}.[[key]]' => $value]);
+            $query->andWhere(['{{rule}}.[[key]]' => $key]);
         }
         return $this;
     }
@@ -86,25 +87,26 @@ trait UserStatFilterTrait
         if ($value === '') {
             return $this;
         }
-        switch (substr($value, 0, 1)) {
+        [$prefix, $key] = PrefixedKey::split($value, '@', '+', '*', '~');
+        switch ($prefix) {
             default:
-                $query->andWhere(['{{weapon}}.[[key]]' => $value]);
+                $query->andWhere(['{{weapon}}.[[key]]' => $key]);
                 break;
 
             case '@':
-                $query->andWhere(['{{weapon_type}}.[[key]]' => substr($value, 1)]);
+                $query->andWhere(['{{weapon_type}}.[[key]]' => $key]);
                 break;
 
             case '+':
-                $query->andWhere(['{{subweapon}}.[[key]]' => substr($value, 1)]);
+                $query->andWhere(['{{subweapon}}.[[key]]' => $key]);
                 break;
 
             case '*':
-                $query->andWhere(['{{special}}.[[key]]' => substr($value, 1)]);
+                $query->andWhere(['{{special}}.[[key]]' => $key]);
                 break;
 
             case '~':
-                if (($main = Weapon::findOne(['key' => substr($value, 1)])) === null) {
+                if (($main = Weapon::findOne(['key' => $key])) === null) {
                     $query->andWhere('1 = 0');
                 } else {
                     $query->andWhere(['{{weapon}}.[[main_group_id]]' => $main->id]);
@@ -116,11 +118,11 @@ trait UserStatFilterTrait
 
     public function filterByRank(Query $query, mixed $value): static
     {
-        $value = TypeHelper::stringOrNull($value) ?? '';
-        if (str_starts_with($value, '~')) {
-            $query->andWhere(['{{rank_group}}.[[key]]' => substr($value, 1)]);
-        } elseif ($value !== '') {
-            $query->andWhere(['{{rank}}.[[key]]' => $value]);
+        [$prefix, $key] = PrefixedKey::split(TypeHelper::stringOrNull($value) ?? '', '~');
+        if ($prefix === '~') {
+            $query->andWhere(['{{rank_group}}.[[key]]' => $key]);
+        } elseif ($key !== '') {
+            $query->andWhere(['{{rank}}.[[key]]' => $key]);
         }
         return $this;
     }

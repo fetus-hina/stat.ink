@@ -13,6 +13,7 @@ use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\BattleSummarizer;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
@@ -31,7 +32,6 @@ use function gmdate;
 use function is_scalar;
 use function mktime;
 use function preg_match;
-use function str_starts_with;
 use function strtotime;
 use function substr;
 use function trim;
@@ -101,11 +101,12 @@ final class BattleQuery extends ActiveQuery
             return $this;
         }
         $this->innerJoinWith('rule');
-        if (str_starts_with($value, '@')) {
+        [$prefix, $key] = PrefixedKey::split($value, '@');
+        if ($prefix === '@') {
             $this->innerJoinWith('rule.mode');
-            $this->andWhere(['{{game_mode}}.[[key]]' => substr($value, 1)]);
+            $this->andWhere(['{{game_mode}}.[[key]]' => $key]);
         } else {
-            $this->andWhere(['{{rule}}.[[key]]' => $value]);
+            $this->andWhere(['{{rule}}.[[key]]' => $key]);
         }
         return $this;
     }
@@ -126,28 +127,29 @@ final class BattleQuery extends ActiveQuery
             return $this;
         }
         $this->innerJoinWith('weapon');
-        switch (substr($value, 0, 1)) {
+        [$prefix, $key] = PrefixedKey::split($value, '@', '+', '*', '~');
+        switch ($prefix) {
             default:
-                $this->andWhere(['{{weapon}}.[[key]]' => $value]);
+                $this->andWhere(['{{weapon}}.[[key]]' => $key]);
                 break;
 
             case '@':
                 $this->innerJoinWith('weapon.type');
-                $this->andWhere(['{{weapon_type}}.[[key]]' => substr($value, 1)]);
+                $this->andWhere(['{{weapon_type}}.[[key]]' => $key]);
                 break;
 
             case '+':
                 $this->innerJoinWith('weapon.subweapon');
-                $this->andWhere(['{{subweapon}}.[[key]]' => substr($value, 1)]);
+                $this->andWhere(['{{subweapon}}.[[key]]' => $key]);
                 break;
 
             case '*':
                 $this->innerJoinWith('weapon.special');
-                $this->andWhere(['{{special}}.[[key]]' => substr($value, 1)]);
+                $this->andWhere(['{{special}}.[[key]]' => $key]);
                 break;
 
             case '~':
-                if (($main = Weapon::findOne(['key' => substr($value, 1)])) === null) {
+                if (($main = Weapon::findOne(['key' => $key])) === null) {
                     $this->andWhere('1 = 0');
                 } else {
                     $this->andWhere(['{{weapon}}.[[main_group_id]]' => $main->id]);
@@ -159,12 +161,13 @@ final class BattleQuery extends ActiveQuery
 
     public function filterByRank(?string $rank): self
     {
-        if (str_starts_with($rank ?? '', '~')) {
+        [$prefix, $key] = PrefixedKey::split($rank ?? '', '~');
+        if ($prefix === '~') {
             $this->innerJoinWith(['rank', 'rank.group']);
-            $this->andWhere(['{{rank_group}}.[[key]]' => substr($rank, 1)]);
-        } elseif (($rank ?? '') !== '') {
+            $this->andWhere(['{{rank_group}}.[[key]]' => $key]);
+        } elseif ($key !== '') {
             $this->innerJoinWith('rank');
-            $this->andWhere(['{{rank}}.[[key]]' => $rank]);
+            $this->andWhere(['{{rank}}.[[key]]' => $key]);
         }
         return $this;
     }

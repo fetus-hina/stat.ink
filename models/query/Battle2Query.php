@@ -19,6 +19,7 @@ use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\BattleSummarizer;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
 use app\models\Battle2;
@@ -121,43 +122,45 @@ final class Battle2Query extends ActiveQuery
             }
         }
         if (!TypeHelper::isBlank($form->weapon)) {
-            switch (substr($form->weapon, 0, 1)) {
+            [$prefix, $key] = PrefixedKey::split($form->weapon, '@', '~', '+', '*');
+            switch ($prefix) {
                 default:
-                    $weapon = Weapon2::findOne(['key' => $form->weapon]);
+                    $weapon = Weapon2::findOne(['key' => $key]);
                     $and[] = ['battle2.weapon_id' => $weapon?->id];
                     break;
 
                 case '@': // type
                     $this->innerJoinWith('weapon');
-                    $type = WeaponType2::findOne(['key' => substr($form->weapon, 1)]);
+                    $type = WeaponType2::findOne(['key' => $key]);
                     $and[] = ['weapon2.type_id' => $type?->id];
                     break;
 
                 case '~': // main weapon
                     $this->innerJoinWith('weapon');
-                    $main = Weapon2::findOne(['key' => substr($form->weapon, 1)]);
+                    $main = Weapon2::findOne(['key' => $key]);
                     $and[] = ['weapon2.main_group_id' => $main?->id];
                     break;
 
                 case '+': // sub weapon
                     $this->innerJoinWith('weapon');
-                    $sub = Subweapon2::findOne(['key' => substr($form->weapon, 1)]);
+                    $sub = Subweapon2::findOne(['key' => $key]);
                     $and[] = ['weapon2.subweapon_id' => $sub?->id];
                     break;
 
                 case '*': // special
                     $this->innerJoinWith('weapon');
-                    $sp = Special2::findOne(['key' => substr($form->weapon, 1)]);
+                    $sp = Special2::findOne(['key' => $key]);
                     $and[] = ['weapon2.special_id' => $sp?->id];
                     break;
             }
         }
         if (!TypeHelper::isBlank($form->rank)) {
             $this->innerJoinWith(['rank', 'rank.group']);
-            if (str_starts_with($form->rank, '~')) { // group
-                $and[] = ['rank_group2.key' => substr($form->rank, 1)];
+            [$prefix, $key] = PrefixedKey::split($form->rank, '~');
+            if ($prefix === '~') { // group
+                $and[] = ['rank_group2.key' => $key];
             } else {
-                $and[] = ['rank2.key' => $form->rank];
+                $and[] = ['rank2.key' => $key];
             }
         }
         if (!TypeHelper::isBlank($form->result) || is_bool($form->result)) {
