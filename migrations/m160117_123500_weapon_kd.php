@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160117_123500_weapon_kd extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -34,6 +37,9 @@ final class m160117_123500_weapon_kd extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151112_123028_map_area extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -18,6 +21,9 @@ final class m151112_123028_map_area extends Migration
         return parent::up() !== false;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

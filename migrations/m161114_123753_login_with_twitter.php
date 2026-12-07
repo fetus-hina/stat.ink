@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m161114_123753_login_with_twitter extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -24,6 +27,9 @@ final class m161114_123753_login_with_twitter extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160910_082126_function_period_to_timestamp extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -28,6 +31,9 @@ final class m160910_082126_function_period_to_timestamp extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

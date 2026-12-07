@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160824_190053_user_stat_nawabari extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -23,6 +26,9 @@ final class m160824_190053_user_stat_nawabari extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

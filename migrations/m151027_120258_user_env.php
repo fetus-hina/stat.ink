@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151027_120258_user_env extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -29,6 +32,9 @@ final class m151027_120258_user_env extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

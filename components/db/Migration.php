@@ -35,12 +35,12 @@ class Migration extends BaseMigration
 {
     /**
      * @inheritdoc
+     * @return bool
      */
     #[Override]
     public function up()
     {
         $this->beforeUp();
-        // Yii returns null for a success
         $result = parent::up() !== false;
         if ($result) {
             $this->doVacuumTables();
@@ -51,12 +51,12 @@ class Migration extends BaseMigration
 
     /**
      * @inheritdoc
+     * @return bool
      */
     #[Override]
     public function down()
     {
         $this->beforeDown();
-        // Yii returns null for a success
         $result = parent::down() !== false;
         if ($result) {
             $this->afterDown();

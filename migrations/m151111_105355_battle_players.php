@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151111_105355_battle_players extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -34,6 +37,9 @@ final class m151111_105355_battle_players extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

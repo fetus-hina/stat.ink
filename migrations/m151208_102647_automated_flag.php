@@ -12,6 +12,9 @@ use yii\db\Query;
 
 final class m151208_102647_automated_flag extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -50,6 +53,9 @@ final class m151208_102647_automated_flag extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

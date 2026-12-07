@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160115_130125_knockout extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -27,6 +30,9 @@ final class m160115_130125_knockout extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

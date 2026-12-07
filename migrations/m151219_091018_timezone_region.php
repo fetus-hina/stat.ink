@@ -13,6 +13,9 @@ use yii\db\Migration;
 
 final class m151219_091018_timezone_region extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -60,6 +63,9 @@ final class m151219_091018_timezone_region extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

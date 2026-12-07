@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m161030_130822_blackout extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -38,6 +41,9 @@ final class m161030_130822_blackout extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

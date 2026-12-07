@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160211_092602_batttle_events extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -31,6 +34,9 @@ final class m160211_092602_batttle_events extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

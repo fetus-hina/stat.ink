@@ -13,6 +13,9 @@ use yii\db\Migration;
 
 final class m150923_120331_rule extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -46,6 +49,9 @@ final class m150923_120331_rule extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

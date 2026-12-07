@@ -12,6 +12,9 @@ use yii\db\Migration;
 
 final class m151227_084933_brand extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -49,6 +52,9 @@ final class m151227_084933_brand extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

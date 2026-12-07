@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m161110_120346_user_icon extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -22,6 +25,9 @@ final class m161110_120346_user_icon extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

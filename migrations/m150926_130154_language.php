@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m150926_130154_language extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -28,6 +31,9 @@ final class m150926_130154_language extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160623_132227_my_kill extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -19,6 +22,9 @@ final class m160623_132227_my_kill extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

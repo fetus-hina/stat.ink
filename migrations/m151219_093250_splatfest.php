@@ -13,6 +13,9 @@ use yii\db\Migration;
 
 final class m151219_093250_splatfest extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -41,6 +44,9 @@ final class m151219_093250_splatfest extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

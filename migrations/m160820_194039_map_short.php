@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160820_194039_map_short extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -42,6 +45,9 @@ final class m160820_194039_map_short extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

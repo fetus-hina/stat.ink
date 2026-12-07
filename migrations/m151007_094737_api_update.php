@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151007_094737_api_update extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -31,6 +34,9 @@ final class m151007_094737_api_update extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

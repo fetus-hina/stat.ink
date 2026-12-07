@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160825_115642_user_stat_gachi_per_min extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -24,6 +27,9 @@ final class m160825_115642_user_stat_gachi_per_min extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

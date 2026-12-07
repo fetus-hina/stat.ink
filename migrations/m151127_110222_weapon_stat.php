@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151127_110222_weapon_stat extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -37,6 +40,9 @@ final class m151127_110222_weapon_stat extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

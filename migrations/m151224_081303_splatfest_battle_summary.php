@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151224_081303_splatfest_battle_summary extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -29,6 +32,9 @@ final class m151224_081303_splatfest_battle_summary extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

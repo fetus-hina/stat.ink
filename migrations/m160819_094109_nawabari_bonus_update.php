@@ -43,6 +43,9 @@ final class m160819_094109_nawabari_bonus_update extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

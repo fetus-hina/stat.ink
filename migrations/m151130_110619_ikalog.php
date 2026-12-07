@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151130_110619_ikalog extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -31,6 +34,9 @@ final class m151130_110619_ikalog extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

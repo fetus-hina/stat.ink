@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151008_071213_lobby extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -34,6 +37,9 @@ final class m151008_071213_lobby extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

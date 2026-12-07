@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160426_085705_slack extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -32,6 +35,9 @@ final class m160426_085705_slack extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

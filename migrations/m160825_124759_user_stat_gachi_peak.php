@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160825_124759_user_stat_gachi_peak extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -19,6 +22,9 @@ final class m160825_124759_user_stat_gachi_peak extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

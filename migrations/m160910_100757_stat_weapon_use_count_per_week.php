@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160910_100757_stat_weapon_use_count_per_week extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -27,6 +30,9 @@ final class m160910_100757_stat_weapon_use_count_per_week extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

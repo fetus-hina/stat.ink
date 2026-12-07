@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160212_134521_agent_stats extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -26,6 +29,9 @@ final class m160212_134521_agent_stats extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

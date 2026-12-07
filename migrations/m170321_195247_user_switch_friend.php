@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m170321_195247_user_switch_friend extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -21,6 +24,9 @@ final class m170321_195247_user_switch_friend extends Migration
         return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
