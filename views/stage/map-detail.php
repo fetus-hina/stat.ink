@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\actions\stage\map\History;
 use app\components\helpers\DateTimeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Map;
 use app\models\Rule;
@@ -55,7 +54,6 @@ $this->registerCss(
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <p class="form-inline">

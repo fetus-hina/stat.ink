@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\MarkdownRendererWidget;
 use app\components\widgets\SnsWidget;
@@ -34,7 +33,6 @@ TypeHelper::instanceOf($this->context, Controller::class)->layout = 'main'
     <?= Html::encode(Yii::t('app-site', 'FAQ')) . "\n" ?>
   </h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <div class="alert alert-warning mb-3">

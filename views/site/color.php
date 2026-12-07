@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use yii\helpers\Html;
 use yii\web\Controller;
@@ -32,7 +31,6 @@ $this->title = $title;
     <?= Html::encode(Yii::t('app', 'Color-Blind Support')) . "\n" ?>
   </h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <p>

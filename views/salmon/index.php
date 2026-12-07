@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SalmonFilterWidget;
 use app\components\widgets\SalmonUserInfo;
 use app\components\widgets\SnsWidget;
@@ -96,7 +95,6 @@ if (!TypeHelper::isBlank($user->twitter)) {
         'filter' => $filter,
       ]) . "\n" ?>
       <?= SalmonUserInfo::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 <?php if (!$spMode) { ?>

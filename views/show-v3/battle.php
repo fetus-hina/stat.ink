@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\BattleDetailAsset;
 use app\components\formatters\v3\BattleSummaryFormatter;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo3;
 use app\components\widgets\v3\BattlePrevNext;
@@ -178,7 +177,6 @@ BattleDetailAsset::register($this);
         'activeLobby' => $model->lobby,
         'user' => $user,
       ]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

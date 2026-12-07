@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\actions\salmon\v3\stats\bosses\BossStats;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Salmon3FilterWidget;
 use app\components\widgets\SalmonUserInfo3;
 use app\components\widgets\SnsWidget;
@@ -100,7 +99,6 @@ SortableTableAsset::register($this);
     <div class="col-xs-12 col-sm-4 col-lg-3">
       <?= Salmon3FilterWidget::widget(['filter' => $filter, 'user' => $user]) . "\n" ?>
       <?= SalmonUserInfo3::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

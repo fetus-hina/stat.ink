@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\SimpleBattleListAsset;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Battle3FilterWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
@@ -151,7 +150,6 @@ OgpHelper::profileV3($this, $user, $permLink);
         'user' => $user,
       ]) . "\n" ?>
       <?= UserMiniInfo3::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Battle3FilterWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
@@ -112,7 +111,6 @@ if (!TypeHelper::isBlank($user->twitter)) {
         'weapon' => true,
       ]) . "\n" ?>
       <?= UserMiniInfo3::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

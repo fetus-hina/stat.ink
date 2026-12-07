@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\PasswordStrength;
 use app\models\ResetPasswordApikeyForm;
@@ -112,7 +111,6 @@ $this->registerJsFile(
       </div>
     </div>
     <div class="col-xs-12 col-sm-6 mb-3" style="padding:0 5%">
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

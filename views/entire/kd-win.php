@@ -11,7 +11,6 @@ use app\actions\entire\KDWinAction;
 use app\actions\entire\kdWin\RuleKDWin;
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\kdWin\KDWinTable;
 use app\components\widgets\kdWin\LegendWidget;
@@ -51,7 +50,6 @@ TableResponsiveForceAsset::register($this);
     'This website has color-blind support. Please check "Color-Blind Support" in the "Username/Guest" menu of the navbar to enable it.',
   )) ?></p>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <nav>

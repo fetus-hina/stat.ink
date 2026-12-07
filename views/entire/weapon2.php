@@ -11,7 +11,6 @@ use app\actions\entire\KeyName;
 use app\actions\entire\weapons2\Distribution;
 use app\assets\EntireWeapon2Asset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\FA;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\WinLoseLegend;
@@ -93,7 +92,6 @@ $this->registerCss(implode('', [
     ]) . "\n" ?>
   </h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <p class="form-inline">

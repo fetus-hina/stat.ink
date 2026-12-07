@@ -16,7 +16,6 @@ use app\assets\GraphIconAsset;
 use app\assets\PhotoSwipeAsset;
 use app\components\helpers\IkalogVersion;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\FA;
 use app\components\widgets\Icon;
@@ -1143,7 +1142,6 @@ if ($effects) {
     </div>
     <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
       <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
   <span itemscope itemprop="publisher" itemtype="http://schema.org/Organization">

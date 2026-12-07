@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\assets\TableResponsiveForceAsset;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Language;
 use statink\yii2\sortableTable\SortableTableAsset;
@@ -43,7 +42,6 @@ SortableTableAsset::register($this);
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <div class="table-responsive table-responsive-force">

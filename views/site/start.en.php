@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\AboutAsset;
 use app\assets\AppLinkAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use yii\helpers\Html;
@@ -39,7 +38,6 @@ $iconAsset = AppLinkAsset::register($this);
     This site collects, stores, and analyzes results data from the Splatoon series.
   </p>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <h2>

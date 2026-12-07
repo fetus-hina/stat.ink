@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\assets\Spl2WeaponAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\FA;
 use app\components\widgets\SnsWidget;
 use app\models\Rule2;
@@ -84,7 +83,6 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
     Yii::t('app-entire', 'Weapon Tier'),
   ])) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <ul class="mb-3">

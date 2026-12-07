@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\Splatfest;
 use app\models\SplatfestTeam;
@@ -37,7 +36,6 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <p>

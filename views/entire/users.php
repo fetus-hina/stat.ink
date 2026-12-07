@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\actions\entire\users\AgentStatsRow;
 use app\components\helpers\OgpHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use jp3cki\yii2\flot\FlotAsset;
@@ -63,7 +62,6 @@ FlotTimeAsset::register($this);
   <h1>
     <?= Html::encode($title) . "\n"?>
   </h1>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
   <?= Html::tag(
     'script',

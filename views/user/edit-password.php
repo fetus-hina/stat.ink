@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\widgets\AdWidget;
 use app\components\widgets\PasswordStrength;
 use app\models\PasswordForm;
 use yii\bootstrap\ActiveForm;
@@ -94,7 +93,6 @@ $this->title = implode(' | ', [
       </div>
     </div>
     <div class="col-xs-12 col-sm-6 col-md-6 col-lg-6" style="padding:0 5%">
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

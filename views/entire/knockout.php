@@ -11,7 +11,6 @@ use app\actions\entire\knockout\MapKnockouts;
 use app\assets\EntireKnockoutAsset;
 use app\assets\TableResponsiveForceAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use statink\yii2\stages\spl1\Spl1Stage;
 use yii\helpers\Html;
@@ -72,7 +71,6 @@ $ruleTotal = static function (string $ruleKey) use ($data): ?array {
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <aside>

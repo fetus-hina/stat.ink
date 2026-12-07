@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\actions\show\userStatCauseOfDeath\DeathCount;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\BattleFilterWidget;
 use app\components\widgets\SnsWidget;
 use app\enums\FilterWidgetAction;
@@ -136,7 +135,6 @@ $total = array_sum(array_map(static fn (DeathCount $row): int => $row->count, $l
         'action' => FilterWidgetAction::Summarize,
       ]) . "\n" ?>
       <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

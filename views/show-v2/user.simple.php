@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\SimpleBattleListAsset;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Battle2FilterWidget;
 use app\components\widgets\FA;
 use app\components\widgets\Icon;
@@ -168,7 +167,6 @@ SimpleBattleListAsset::register($this);
         'withTeam' => true,
       ]) . "\n" ?>
       <?= UserMiniInfo2::widget(['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

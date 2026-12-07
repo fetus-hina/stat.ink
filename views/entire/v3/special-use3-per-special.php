@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\OgpHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\Lobby3;
@@ -42,7 +41,6 @@ OgpHelper::default($this, title: $title);
 ?>
 <div class="container">
   <h1><?= Html::encode($title) ?></h1>
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <div class="mb-1">

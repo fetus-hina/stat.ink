@@ -12,7 +12,6 @@ use app\actions\show\userStatNawabari\WinPctPoint;
 use app\assets\InlineListAsset;
 use app\assets\UserStatNawabariAsset;
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\User;
 use yii\helpers\Html;
@@ -134,7 +133,6 @@ UserStatNawabariAsset::register($this);
     </div>
     <div class="col-xs-12 col-sm-4 col-md-4 col-lg-3">
       <?= $this->render('//includes/user-miniinfo', ['user' => $user]) . "\n" ?>
-      <?= AdWidget::widget() . "\n" ?>
     </div>
   </div>
 </div>

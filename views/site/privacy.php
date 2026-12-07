@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\SnsWidget;
 use app\models\UserAuthKey;
 use yii\helpers\Html;
@@ -34,7 +33,6 @@ $this->title = $title;
     <?= Html::encode(Yii::t('app-privacy', 'Privacy Policy')) . "\n" ?>
   </h1>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <p>

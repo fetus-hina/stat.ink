@@ -13,7 +13,6 @@ use app\assets\ColorSchemeAsset;
 use app\assets\RatioAsset;
 use app\assets\ShadowAsset;
 use app\components\helpers\OgpHelper;
-use app\components\widgets\AdWidget;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use app\models\Lobby3;
@@ -88,7 +87,6 @@ echo $this->render('weapon3/chart-runner');
     ]),
   ) . "\n" ?>
 
-  <?= AdWidget::widget() . "\n" ?>
   <?= SnsWidget::widget() . "\n" ?>
 
   <div class="mb-3">
