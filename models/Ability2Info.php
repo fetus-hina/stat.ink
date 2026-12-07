@@ -449,7 +449,7 @@ final class Ability2Info extends Model
         }
 
         $gp = $this->get57Format();
-        if (!$subKey = $this->weapon->subweapon->key) {
+        if (($subKey = $this->weapon->subweapon->key) === '') {
             return null;
         }
 

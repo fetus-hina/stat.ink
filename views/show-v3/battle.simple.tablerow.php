@@ -136,7 +136,7 @@ use yii\web\View;
         Html::tag(
           'div',
           Html::encode(
-            $model->end_at
+            $model->end_at !== null
               ? Yii::$app->formatter->asDatetime($model->end_at, 'short')
               : '',
           ),

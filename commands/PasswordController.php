@@ -36,7 +36,7 @@ final class PasswordController extends Controller
             }
             printf("New password (%d/%d):\n", $i + 1, $num);
 
-            if (!$password = $this->generate()) {
+            if (($password = $this->generate()) === '') {
                 fprintf(STDERR, "Failed to generate.\n");
                 return 1;
             }

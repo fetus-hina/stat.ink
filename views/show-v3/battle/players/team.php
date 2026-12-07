@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Ability3;
 use app\models\Battle3;
 use app\models\Battle3PlayedWith;
@@ -75,8 +76,8 @@ if ($useXMatchingRange && count($players) > 0) {
   }
 }
 
-$colorClass = $color ? "bg-{$color}" : null;
-if ($colorClass) {
+$colorClass = !TypeHelper::isBlank($color) ? "bg-{$color}" : null;
+if ($colorClass !== null) {
   $this->registerCss(vsprintf('.%s{%s}', [
     $colorClass,
     Html::cssStyleFromArray([

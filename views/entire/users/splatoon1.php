@@ -88,10 +88,10 @@ use yii\web\View;
       'format' => 'raw',
       'value' => static fn (AgentStatsRow $model): string => sprintf(
         '%s / %s',
-        $model->agent_prod_url
+        $model->agent_prod_url !== ''
           ? Html::a(Html::encode($model->agent_name), $model->agent_prod_url)
           : Html::encode($model->agent_name),
-        $model->agent_rev_url
+        $model->agent_rev_url !== ''
           ? Html::a(Html::encode($model->agent_version), $model->agent_rev_url)
           : Html::encode($model->agent_version),
       ),

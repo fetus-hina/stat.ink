@@ -162,7 +162,7 @@ final class LeaguePowerHistory extends Widget
         $model = $this->current;
 
         if (
-            !$model->my_team_id ||
+            TypeHelper::isBlank($model->my_team_id) ||
             !$model->lobby_id ||
             !$model->mode_id ||
             !$model->rule_id ||
@@ -203,7 +203,7 @@ final class LeaguePowerHistory extends Widget
         $model = $this->current;
 
         if (
-            !$model->my_team_id ||
+            TypeHelper::isBlank($model->my_team_id) ||
             !$model->lobby_id ||
             !$model->mode_id ||
             !$model->rule_id ||

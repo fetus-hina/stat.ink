@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Battle3;
 use yii\bootstrap\Html;
 
@@ -60,7 +61,7 @@ return [
                 'class' => ['progress-bar', 'progress-bar-info'],
                 'style' => array_merge(
                   ['width' => sprintf('%.2f%%', $ourDrawPct)],
-                  $model->our_team_color
+                  !TypeHelper::isBlank($model->our_team_color)
                     ? ['background-color' => "#{$model->our_team_color}"]
                     : [],
                 ),
@@ -74,7 +75,7 @@ return [
                 'class' => ['progress-bar', 'progress-bar-danger'],
                 'style' => array_merge(
                   ['width' => sprintf('%.2f%%', $theirDrawPct)],
-                  $model->their_team_color
+                  !TypeHelper::isBlank($model->their_team_color)
                     ? ['background-color' => "#{$model->their_team_color}"]
                     : [],
                 ),
@@ -89,7 +90,7 @@ return [
                   'class' => ['progress-bar', 'progress-bar-warning'],
                   'style' => array_merge(
                     ['width' => sprintf('%.2f%%', $thirdDrawPct)],
-                    $model->third_team_color
+                    !TypeHelper::isBlank($model->third_team_color)
                       ? ['background-color' => "#{$model->third_team_color}"]
                       : [],
                   ),
@@ -128,7 +129,7 @@ return [
                 'class' => ['progress-bar', 'progress-bar-info'],
                 'style' => array_merge(
                   ['width' => sprintf('%.2f%%', $ourDrawPct)],
-                  $model->our_team_color
+                  !TypeHelper::isBlank($model->our_team_color)
                     ? ['background-color' => "#{$model->our_team_color}"]
                     : [],
                 ),
@@ -141,7 +142,7 @@ return [
                 'class' => ['progress-bar', 'progress-bar-danger', 'text-right'],
                 'style' => array_merge(
                   ['width' => sprintf('%.2f%%', $theirDrawPct)],
-                  $model->their_team_color
+                  !TypeHelper::isBlank($model->their_team_color)
                     ? ['background-color' => "#{$model->their_team_color}"]
                     : [],
                 ),
@@ -156,7 +157,7 @@ return [
                   'class' => ['progress-bar', 'progress-bar-danger', 'text-right'],
                   'style' => array_merge(
                     ['width' => sprintf('%.2f%%', $thirdDrawPct)],
-                    $model->third_team_color
+                    !TypeHelper::isBlank($model->third_team_color)
                       ? ['background-color' => "#{$model->third_team_color}"]
                       : [],
                   ),

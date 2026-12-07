@@ -135,7 +135,7 @@ BattleDetailAsset::register($this);
       </div>
 <?php endif; ?>
 <?php /* 埋め込み動画 */ ?>
-<?php if ($battle->link_url && EmbedVideo::isSupported($battle->link_url)) : ?>
+<?php if (!TypeHelper::isBlank($battle->link_url) && EmbedVideo::isSupported($battle->link_url)) : ?>
       <?= EmbedVideo::widget(['url' => $battle->link_url]) . "\n" ?>
 <?php $this->registerCss('.video{margin-bottom:15px}'); ?>
 <?php endif; ?>

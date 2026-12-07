@@ -685,7 +685,7 @@ final class Api2MarkdownController extends Controller
                     Yii::t('app-salmon-map2', $stage->name, [], 'ja-JP'),
                     $stage->name,
                 ]),
-                $stage->splatnet_hint ? sprintf('`%s`', $stage->splatnet_hint) : ' ',
+                !TypeHelper::isBlank($stage->splatnet_hint) ? sprintf('`%s`', $stage->splatnet_hint) : ' ',
             ];
         }
         echo self::createTable($data);

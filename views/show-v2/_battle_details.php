@@ -80,7 +80,8 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app', 'Mode'),
       'value' => static function (Battle2 $model): string {
-        if ($text = $model->getPrettyMode()) {
+        $text = $model->getPrettyMode();
+        if (!TypeHelper::isBlank($text)) {
           return $text;
         }
         return sprintf(
@@ -849,14 +850,14 @@ use yii\widgets\DetailView;
           return null;
         }
         return implode(' / ', [
-          $model->agent->productUrl
+          !TypeHelper::isBlank($model->agent->productUrl)
             ? Html::a(
               Html::encode($model->agent->name),
               $model->agent->productUrl,
               ['target' => '_blank', 'rel' => 'nofollow'],
             )
             : Html::encode($model->agent->name),
-          $model->agent->versionUrl
+          !TypeHelper::isBlank($model->agent->versionUrl)
             ? Html::a(
               Html::encode($model->agent->version),
               $model->agent->versionUrl,
@@ -939,7 +940,7 @@ use yii\widgets\DetailView;
       'value' => static function (Battle2 $model): string {
         $lobby = $model->lobby->key ?? null;
         $mode = $model->mode->key ?? null;
-        if (!$lobby || !$mode || $model->weapon === null || $model->map === null) {
+        if ($lobby === null || $mode === null || $model->weapon === null || $model->map === null) {
           return implode('', [
             Html::tag('span', (string)FA::fas('times')->fw(), ['class' => 'text-danger']),
             Html::encode(Yii::t('app-battle', 'Incomplete Data')),

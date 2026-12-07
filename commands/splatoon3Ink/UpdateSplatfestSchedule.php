@@ -13,6 +13,7 @@ use DateTimeInterface;
 use Exception;
 use LogicException;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\Splatfest3;
 use app\models\SplatfestTeam3;
@@ -85,11 +86,11 @@ trait UpdateSplatfestSchedule
             $model->name = $festData['title'];
         }
 
-        if (!$model->start_at || strtotime($model->start_at) !== $festData['startAt']) {
+        if (TypeHelper::isBlank($model->start_at) || strtotime($model->start_at) !== $festData['startAt']) {
             $model->start_at = gmdate(DateTimeInterface::ATOM, $festData['startAt']);
         }
 
-        if (!$model->end_at || strtotime($model->end_at) !== $festData['endAt']) {
+        if (TypeHelper::isBlank($model->end_at) || strtotime($model->end_at) !== $festData['endAt']) {
             $model->end_at = gmdate(DateTimeInterface::ATOM, $festData['endAt']);
         }
 

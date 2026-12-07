@@ -247,7 +247,7 @@ final class SalmonItem3Widget extends Widget
 
     protected function renderDatetimeHtml(): string
     {
-        if (!$this->model->start_at) {
+        if ($this->model->start_at === null) {
             return '';
         }
 

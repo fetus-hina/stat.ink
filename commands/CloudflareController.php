@@ -159,7 +159,7 @@ final class CloudflareController extends Controller
                 ?? throw new RuntimeException(preg_last_error_msg());
             foreach (explode("\n", $text) as $line) {
                 $line = trim($line);
-                if (!$line) {
+                if ($line === '') {
                     continue;
                 }
 

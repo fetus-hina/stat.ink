@@ -12,6 +12,7 @@ namespace app\components\grid;
 use InvalidArgumentException;
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\Icon;
 use app\models\Salmon2;
@@ -55,7 +56,7 @@ final class SalmonActionColumn extends Column
                             ],
                         ],
                     ),
-                    $model->link_url
+                    !TypeHelper::isBlank($model->link_url)
                         ? Html::a(
                             EmbedVideo::isSupported($model->link_url)
                                 ? Icon::videoLink()

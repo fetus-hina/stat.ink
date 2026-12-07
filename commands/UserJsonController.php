@@ -236,10 +236,10 @@ final class UserJsonController extends Controller
         if ($this->user === false) {
             $where = ['and'];
             // An option without a value is true, which names no user
-            if (!is_bool($this->userId) && $this->userId) {
+            if (!is_bool($this->userId) && !TypeHelper::isBlank($this->userId)) {
                 $where[] = ['{{user}}.[[id]]' => $this->userId];
             }
-            if (!is_bool($this->screenName) && $this->screenName) {
+            if (!is_bool($this->screenName) && !TypeHelper::isBlank($this->screenName)) {
                 $where[] = ['{{user}}.[[screen_name]]' => $this->screenName];
             }
             if (count($where) === 1) {

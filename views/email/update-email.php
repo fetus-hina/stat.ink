@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\helpers\IPHelper;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\UserAgentHelper;
 use app\models\User;
 use yii\web\View;
@@ -30,8 +31,8 @@ $t = static fn (
 echo implode("\n", [
   $t('Your email address has been changed.'),
   '',
-  sprintf('%s %s', $t('Old:'), $old ? $old : $t('(Empty)')),
-  sprintf('%s %s', $t('New:'), $new ? $new : $t('(Empty)')),
+  sprintf('%s %s', $t('Old:'), !TypeHelper::isBlank($old) ? $old : $t('(Empty)')),
+  sprintf('%s %s', $t('New:'), !TypeHelper::isBlank($new) ? $new : $t('(Empty)')),
   '',
   sprintf('%s %s', $t('IP Address:'), $req->userIP),
   sprintf('%s %s', $t('Rev. lookup:'), IPHelper::reverseLookup($req->userIP) ?: $t('(Failed)')),

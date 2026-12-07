@@ -36,9 +36,9 @@ final class EditEmailAction extends ViewAction
                 if (($user = Yii::$app->user->identity) === null) {
                     throw new ServerErrorHttpException();
                 }
-                if (!$form->email) {
+                if (TypeHelper::isBlank($form->email)) {
                     // Cleared
-                    if ($user->email) {
+                    if (!TypeHelper::isBlank($user->email)) {
                         $oldEmail = $user->email;
                         $oldEmailLang = $user->emailLang;
 

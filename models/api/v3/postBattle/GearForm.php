@@ -70,7 +70,7 @@ final class GearForm extends Model
         }
 
         $fingerprint = $this->calcFingerprint();
-        if (!$fingerprint) {
+        if ($fingerprint === '') {
             return null;
         }
 

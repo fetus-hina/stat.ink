@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\models\Battle3;
 use yii\bootstrap\Html;
 
@@ -19,7 +20,7 @@ return [
     }
 
     return implode(' / ', [
-      $model->agent->productUrl
+      !TypeHelper::isBlank($model->agent->productUrl)
         ? Html::a(
           Html::encode($model->agent->name),
           $model->agent->productUrl,
@@ -29,7 +30,7 @@ return [
           ],
         )
         : Html::encode($model->agent->name),
-      $model->agent->versionUrl
+      !TypeHelper::isBlank($model->agent->versionUrl)
         ? Html::a(
           Html::encode($model->agent->version),
           $model->agent->versionUrl,

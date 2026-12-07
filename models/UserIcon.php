@@ -14,6 +14,7 @@ use GdImage;
 use Override;
 use ParagonIE\ConstantTime\Base32;
 use Yii;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\Connection;
@@ -191,7 +192,7 @@ final class UserIcon extends ActiveRecord
                 break;
 
             case 'delete':
-                if ($this->filename) {
+                if (!TypeHelper::isBlank($this->filename)) {
                     $realPath = Yii::getAlias('@app/web/profile-images') . '/' . $this->filename;
                     // phpcs:ignore Generic.PHP.NoSilencedErrors -- another request may remove the file first, which is fine
                     @unlink($realPath);

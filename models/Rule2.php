@@ -13,6 +13,7 @@ use Closure;
 use Override;
 use Yii;
 use app\components\helpers\Translator;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
@@ -107,7 +108,7 @@ final class Rule2 extends ActiveRecord
         Closure|string|null $valueCallback = null,
     ): array {
         $query = static::find()->orderBy(['rule2.id' => SORT_ASC]);
-        if ($mode) {
+        if (!TypeHelper::isBlank($mode)) {
             $query->innerJoinWith('modes')
                 ->andWhere(['mode2.key' => $mode]);
         }

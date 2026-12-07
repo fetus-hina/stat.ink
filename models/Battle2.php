@@ -995,10 +995,10 @@ final class Battle2 extends ActiveRecord
 
     public function getVirtualStartTime(): DateTimeImmutable
     {
-        if ($this->start_at) {
+        if (!TypeHelper::isBlank($this->start_at)) {
             return new DateTimeImmutable($this->start_at);
         }
-        if ($this->end_at) {
+        if (!TypeHelper::isBlank($this->end_at)) {
             return new DateTimeImmutable($this->end_at)
                 ->sub(new DateInterval('PT3M'));
         }
@@ -1040,7 +1040,8 @@ final class Battle2 extends ActiveRecord
     {
         $events = null;
         if ($this->events !== null && !in_array('events', $skips, true)) {
-            if ($tmp = $this->events->events ?? null) {
+            $tmp = $this->events->events ?? null;
+            if (!TypeHelper::isBlank($tmp)) {
                 $events = Json::decode($tmp);
             }
 
@@ -1084,7 +1085,7 @@ final class Battle2 extends ActiveRecord
             'rule' => $this->rule !== null ? $this->rule->toJsonArray() : null,
             'map' => $this->map !== null ? $this->map->toJsonArray() : null,
             'weapon' => $this->weapon !== null ? $this->weapon->toJsonArray() : null,
-            'freshness' => $this->freshness
+            'freshness' => $this->freshness !== null
                 ? [
                     'freshness' => floatval($this->freshness),
                     'title' => $this->freshnessModel !== null

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\AppLinkAsset;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\User;
 use yii\bootstrap\Html;
@@ -34,7 +35,7 @@ $css = [
 
 /** @var string[] */
 $links = [];
-if ($user->twitter) {
+if (!TypeHelper::isBlank($user->twitter)) {
   $links[] = implode('', [
     Icon::twitter(),
     Html::a(
@@ -48,7 +49,7 @@ if ($user->twitter) {
   ]);
 }
 
-if ($user->sw_friend_code) {
+if (!TypeHelper::isBlank($user->sw_friend_code)) {
   $links[] = implode('', [
     Html::encode(implode('-', [
       'SW',

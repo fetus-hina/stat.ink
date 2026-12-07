@@ -12,6 +12,7 @@ namespace app\actions\api\v3\s3s;
 use Override;
 use Yii;
 use app\actions\api\v3\traits\ApiInitializerTrait;
+use app\components\helpers\TypeHelper;
 use app\models\Battle3;
 use app\models\Lobby3;
 use app\models\User;
@@ -90,7 +91,7 @@ final class UuidListAction extends Action
             ->orderBy(['id' => SORT_DESC])
             ->limit($limit);
 
-        if ($lobby) {
+        if (!TypeHelper::isBlank($lobby)) {
             $query->andWhere(['lobby_id' => self::getLobbyIdByKey($lobby)]);
         }
 

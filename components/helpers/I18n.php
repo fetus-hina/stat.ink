@@ -42,7 +42,7 @@ final class I18n
         $params = $request->get();
         unset($params['_lang_']);
 
-        if (!$route = $controller->route) {
+        if (($route = $controller->route) === '') {
             return '';
         }
 

@@ -54,7 +54,7 @@ trait Salmon3
                     ->groupBy('{{%salmon3}}.[[created_at]]::date')
                     ->orderBy(['date' => SORT_ASC]);
 
-                if ($lastSummariedDate) {
+                if ($lastSummariedDate !== null) {
                     // The summary has every day up to $lastSummariedDate, so start on the next day
                     $query->andWhere([
                         '>=',

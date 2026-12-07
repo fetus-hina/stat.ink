@@ -50,10 +50,10 @@ final class Weapons2TierAction extends ViewAction
     public function run(): ?string
     {
         // redirect to default page if input is empty
-        if (!$this->input['version'] || !$this->input['month'] || !$this->input['rule']) {
+        if ($this->input['version'] === '' || $this->input['month'] === '' || $this->input['rule'] === '') {
             $rule = null;
             foreach ([$this->input['rule'], 'area'] as $ruleKey) {
-                if ($ruleKey) {
+                if ($ruleKey !== '') {
                     if (($rule = Rule2::findOne(['key' => (string)$ruleKey])) !== null) {
                         break;
                     }

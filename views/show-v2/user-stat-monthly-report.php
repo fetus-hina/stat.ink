@@ -44,10 +44,10 @@ $this->registerMetaTag(['name' => 'twitter:image', 'content' => $user->getIconUr
 if (!TypeHelper::isBlank($user->twitter)) {
   $this->registerMetaTag(['name' => 'twitter:creator', 'content' => '@' . $user->twitter]);
 }
-if ($next) {
+if (!TypeHelper::isBlank($next)) {
   $this->registerLinkTag(['rel' => 'next', 'href' => $next]);
 }
-if ($prev) {
+if (!TypeHelper::isBlank($prev)) {
   $this->registerLinkTag(['rel' => 'prev', 'href' => $prev]);
 }
 
@@ -95,10 +95,10 @@ $modes = [
 
   <?= SnsWidget::widget() . "\n" ?>
 
-<?php if ($next || $prev) { ?>
+<?php if (!TypeHelper::isBlank($next) || !TypeHelper::isBlank($prev)) { ?>
   <div class="row mb-3">
     <div class="col-xs-6">
-<?php if ($prev) { ?>
+<?php if (!TypeHelper::isBlank($prev)) { ?>
       <?= Html::a(
         implode(' ', [
           Icon::prevPage(),
@@ -110,7 +110,7 @@ $modes = [
 <?php } ?>
     </div>
     <div class="col-xs-6 pull-right text-right">
-<?php if ($next) { ?>
+<?php if (!TypeHelper::isBlank($next)) { ?>
       <?= Html::a(
         implode(' ', [
           Html::encode(Yii::t('app', 'Next Month')),

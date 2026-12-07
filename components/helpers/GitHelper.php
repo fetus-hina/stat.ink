@@ -52,7 +52,7 @@ final class GitHelper
 
         $earliest = time();
         foreach ($result->lines as $line) {
-            if (!$line = trim($line)) {
+            if (($line = trim($line)) === '') {
                 continue;
             }
             $earliest = min($earliest, (int)$line);

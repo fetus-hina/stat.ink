@@ -611,7 +611,7 @@ final class UserMiniInfo2 extends Widget
                             }
 
                             $html = Html::rank2($value);
-                            if (!$html) {
+                            if ($html === null) {
                                 return Html::encode(Yii::t('app', 'N/A'));
                             }
 
@@ -717,7 +717,7 @@ final class UserMiniInfo2 extends Widget
                             }
 
                             $html = Html::rank2($value);
-                            if (!$html) {
+                            if ($html === null) {
                                 return Html::encode(Yii::t('app', 'N/A'));
                             }
 

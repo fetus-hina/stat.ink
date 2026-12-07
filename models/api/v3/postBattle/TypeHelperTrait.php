@@ -161,7 +161,7 @@ trait TypeHelperTrait
             return TypeHelper::int($model->getAttribute('id'));
         }
 
-        if ($aliasClass && $aliasAttr) {
+        if ($aliasClass !== null && !TypeHelper::isBlank($aliasAttr)) {
             $model = $aliasClass::find()->andWhere(['key' => $value])->limit(1)->one();
             if ($model !== null && isset($model->$aliasAttr)) {
                 return (int)TypeHelper::numericOrNull($model->$aliasAttr);

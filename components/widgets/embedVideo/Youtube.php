@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\widgets\embedVideo;
 
 use Override;
+use app\components\helpers\TypeHelper;
 use yii\base\Widget;
 use yii\helpers\Html;
 
@@ -42,7 +43,7 @@ final class Youtube extends Widget
         if (!$this->rel) {
             $params['rel'] = '0';
         }
-        if ($this->timeCode) {
+        if (!TypeHelper::isBlank($this->timeCode)) {
             if (filter_var($this->timeCode, FILTER_VALIDATE_INT)) {
                 $params['start'] = (string)(int)$this->timeCode;
             } elseif (preg_match('/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/', $this->timeCode, $match) === 1) {

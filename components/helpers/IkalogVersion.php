@@ -30,7 +30,7 @@ final class IkalogVersion
         }
 
         $gitRevision = static::extractGitRevision($agent);
-        if (!$gitRevision) {
+        if ($gitRevision === null) {
             return false;
         }
 

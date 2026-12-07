@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\db;
 
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
 trait GearMigration
@@ -28,7 +29,7 @@ trait GearMigration
             'name' => $name,
             'type_id' => $this->findId('gear_type', $type),
             'brand_id' => $this->findId('brand2', $brand),
-            'ability_id' => $ability ? $this->findId('ability2', $ability) : null,
+            'ability_id' => !TypeHelper::isBlank($ability) ? $this->findId('ability2', $ability) : null,
             'splatnet' => $splatnet,
         ]);
     }

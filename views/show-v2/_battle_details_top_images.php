@@ -20,7 +20,7 @@ use yii\web\View;
 $parts = array_filter(
   array_map(
     static function ($image): ?string {
-      if ($image === null || !$image->url) {
+      if ($image === null || $image->url === '') {
         return null;
       }
       return Html::tag(

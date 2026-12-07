@@ -106,13 +106,13 @@ final class UserNotifier
      */
     private static function send(User $user, string $view, Closure $subject, ?Closure $params = null): bool
     {
-        if (!$user->email) {
+        if (TypeHelper::isBlank($user->email)) {
             return false;
         }
 
         try {
             $sent = Yii::$app->mailer
-                ->compose(['text' => $view], ['user' => $user, ...($params ? $params() : [])])
+                ->compose(['text' => $view], ['user' => $user, ...($params !== null ? $params() : [])])
                 ->setFrom(Yii::$app->params['notifyEmail'])
                 ->setTo([$user->email => $user->name])
                 ->setSubject($subject(self::subjectParams($user), self::language($user)))

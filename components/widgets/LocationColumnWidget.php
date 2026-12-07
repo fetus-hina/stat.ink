@@ -15,6 +15,7 @@ use Override;
 use Throwable;
 use Yii;
 use app\components\GeoIP;
+use app\components\helpers\TypeHelper;
 use statink\yii2\jdenticon\Jdenticon;
 use yii\base\Widget;
 use yii\helpers\Html;
@@ -80,7 +81,7 @@ final class LocationColumnWidget extends Widget
     {
         return hash(
             'sha256',
-            $this->remoteAddrMasked
+            !TypeHelper::isBlank($this->remoteAddrMasked)
                 ? $this->remoteAddrMasked
                 : $this->remoteAddr ?? '',
         );
@@ -107,7 +108,7 @@ final class LocationColumnWidget extends Widget
 
     protected function renderLocation(): ?string
     {
-        if (!$this->remoteAddr) {
+        if (TypeHelper::isBlank($this->remoteAddr)) {
             return null;
         }
 
@@ -156,11 +157,11 @@ final class LocationColumnWidget extends Widget
 
     protected function renderIpAddress(): ?string
     {
-        if (!$this->remoteAddr) {
+        if (TypeHelper::isBlank($this->remoteAddr)) {
             return null;
         }
 
-        if ($this->remoteHost) {
+        if (!TypeHelper::isBlank($this->remoteHost)) {
             return Html::tag(
                 'span',
                 $this->remoteHost |> strtolower(...) |> Html::encode(...),
@@ -168,7 +169,7 @@ final class LocationColumnWidget extends Widget
             );
         }
 
-        if (str_contains($this->remoteAddr, ':') && $this->remoteAddrMasked) {
+        if (str_contains($this->remoteAddr, ':') && !TypeHelper::isBlank($this->remoteAddrMasked)) {
             return Html::tag(
                 'span',
                 $this->remoteAddrMasked |> strtolower(...) |> Html::encode(...),

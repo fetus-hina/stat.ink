@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\actions\stage\month\RuleMaps;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
 use yii\helpers\Html;
@@ -39,7 +40,7 @@ $this->registerMetaTag(['name' => 'twitter:description', 'content' => $title]);
 $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
 
 $nextPrev = [];
-if ($prevUrl) {
+if (!TypeHelper::isBlank($prevUrl)) {
   $nextPrev[] = Html::tag(
     'div',
     Html::a(
@@ -53,7 +54,7 @@ if ($prevUrl) {
     ['class' => 'col-xs-6'],
   );
 }
-if ($nextUrl) {
+if (!TypeHelper::isBlank($nextUrl)) {
   $nextPrev[] = Html::tag(
     'div',
     Html::a(

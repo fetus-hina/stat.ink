@@ -48,17 +48,17 @@ final class PhpController extends Controller
 {
     public function actionLatestVersion(): int
     {
-        if (!$series = $this->detectRequiredPhpSeries()) {
+        if (($series = $this->detectRequiredPhpSeries()) === null) {
             fwrite(STDERR, "Could not determinate requirement.\n");
             return ExitCode::DATAERR;
         }
         fwrite(STDERR, "[info] Required PHP {$series} (from composer.json)\n");
 
-        if (!$changelogHtml = $this->fetchChangelog($series)) {
+        if (($changelogHtml = $this->fetchChangelog($series)) === null) {
             return ExitCode::UNAVAILABLE;
         }
 
-        if (!$version = $this->getLatestVersion($changelogHtml, $series)) {
+        if (($version = $this->getLatestVersion($changelogHtml, $series)) === null) {
             vfprintf(STDERR, "Could not determinate latest version of series PHP %s\n", [
                 $series,
             ]);

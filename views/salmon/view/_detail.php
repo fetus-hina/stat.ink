@@ -134,7 +134,7 @@ $widget = Yii::createObject([
             'user' => $user,
             'current' => $model,
         ]);
-        if ($graph) {
+        if ($graph !== '') {
             $parts[] = $graph;
         }
 
@@ -216,14 +216,14 @@ $widget = Yii::createObject([
           return null;
         }
         return implode(' / ', [
-          $model->agent->productUrl
+          !TypeHelper::isBlank($model->agent->productUrl)
             ? Html::a(
               Html::encode($model->agent->name),
               $model->agent->productUrl,
               ['target' => '_blank', 'rel' => 'nofollow'],
             )
             : Html::encode($model->agent->name),
-          $model->agent->versionUrl
+          !TypeHelper::isBlank($model->agent->versionUrl)
             ? Html::a(
               Html::encode($model->agent->version),
               $model->agent->versionUrl,

@@ -736,8 +736,8 @@ final class Salmon2 extends ActiveRecord
             [
                 (string)$this->id,
                 (string)$this->shift_period,
-                $this->start_at ? (string)strtotime($this->start_at) : '',
-                $this->start_at ? date(DATE_ATOM, $this->start_at |> strtotime(...) |> TypeHelper::int(...)) : '',
+                $this->start_at !== null ? (string)strtotime($this->start_at) : '',
+                $this->start_at !== null ? date(DATE_ATOM, $this->start_at |> strtotime(...) |> TypeHelper::int(...)) : '',
                 (string)$this->splatnet_number,
                 $this->stage_id ? $this->stage?->key : '',
                 $this->stage_id ? Yii::t('app-salmon-map2', $this->stage->name ?? '') : '',
@@ -748,7 +748,7 @@ final class Salmon2 extends ActiveRecord
                 $this->clear_waves === null || $this->clear_waves >= 3 || !$this->fail_reason_id
                     ? ''
                     : Yii::t('app-salmon2', $this->failReason->name ?? ''),
-                $this->danger_rate ? sprintf('%.1f', $this->danger_rate) : '',
+                $this->danger_rate !== null ? sprintf('%.1f', $this->danger_rate) : '',
                 $this->title_before_id ? $this->titleBefore?->key : '',
                 $this->title_before_id ? $this->titleBefore?->getTranslatedName($gender) : '',
                 $this->title_before_exp,

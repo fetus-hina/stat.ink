@@ -221,7 +221,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
                 ['show-v2/battle', 'screen_name' => $model->user->screen_name, 'battle' => $model->id],
                 ['class' => 'btn btn-primary btn-xs'],
               ),
-              !$model->link_url
+              TypeHelper::isBlank($model->link_url)
                 ? ''
                 : Html::a(
                   (string)FA::fas(EmbedVideo::isSupported($model->link_url) ? 'video' : 'link')->fw(),
@@ -298,7 +298,8 @@ if (!TypeHelper::isBlank($user->twitter)) {
                 return null;
               }
 
-              if (!$roomId = $model->privateRoomId) {
+              $roomId = $model->privateRoomId;
+              if (TypeHelper::isBlank($roomId)) {
                 return null;
               }
 
@@ -328,7 +329,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
 
               $id1 = $model->getPrivateMyTeamId();
               $id2 = $model->getPrivateHisTeamId();
-              if (!$id1 || !$id2) {
+              if (TypeHelper::isBlank($id1) || TypeHelper::isBlank($id2)) {
                 return null;
               }
 

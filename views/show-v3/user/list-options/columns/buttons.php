@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\Icon;
 use app\models\Battle3;
@@ -24,7 +25,7 @@ return [
         ],
         ['class' => 'btn btn-primary btn-xs'],
       ),
-      !$model->link_url
+      TypeHelper::isBlank($model->link_url)
         ? ''
         : Html::a(
           EmbedVideo::isSupported($model->link_url)

@@ -49,7 +49,7 @@ final class MarkdownRendererWidget extends Widget
     {
         Yii::beginProfile(__METHOD__, __METHOD__);
         try {
-            if (!$markdownPath = $this->findMarkdownPath()) {
+            if (($markdownPath = $this->findMarkdownPath()) === null) {
                 throw new LogicException('Markdown file not found');
             }
 

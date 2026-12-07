@@ -174,7 +174,7 @@ final class Battle2Query extends ActiveQuery
         if (!TypeHelper::isBlank($form->id_to) && $form->id_to > 0) {
             $and[] = ['<=', 'battle2.id', (int)$form->id_to];
         }
-        if ($form->getFilterTeam()) {
+        if (!TypeHelper::isBlank($form->getFilterTeam())) {
             $and[] = ['battle2.my_team_id' => $form->getFilterTeam()];
         }
         if (($form->getFilterIdRange() ?? []) !== []) {
@@ -191,7 +191,7 @@ final class Battle2Query extends ActiveQuery
                 (int)$form->getFilterPeriod()[1],
             ];
         }
-        if ($form->getFilterWithPrincipalId()) {
+        if (!TypeHelper::isBlank($form->getFilterWithPrincipalId())) {
             $this->innerJoinWith('battlePlayersPure');
             $and[] = ['{{battle_player2}}.[[splatnet_id]]' => $form->getFilterWithPrincipalId()];
 
@@ -223,7 +223,7 @@ final class Battle2Query extends ActiveQuery
     {
         // DateTimeZone
         $tz = (static function (?string $tzIdent): DateTimeZone {
-            if ($tzIdent && (($model = Timezone::findOne(['identifier' => $tzIdent])) !== null)) {
+            if (!TypeHelper::isBlank($tzIdent) && (($model = Timezone::findOne(['identifier' => $tzIdent])) !== null)) {
                 return new DateTimeZone($model->identifier);
             }
             return new DateTimeZone(Yii::$app->timeZone);

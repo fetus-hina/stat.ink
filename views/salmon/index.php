@@ -38,7 +38,7 @@ $this->registerMetaTag(['name' => 'twitter:card', 'content' => 'summary']);
 $this->registerMetaTag(['name' => 'twitter:title', 'content' => $title]);
 $this->registerMetaTag([
   'name' => 'twitter:description',
-  'content' => $humanReadableSummary
+  'content' => !TypeHelper::isBlank($humanReadableSummary)
     ? $humanReadableSummary
     : $title,
 ]);

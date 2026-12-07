@@ -148,7 +148,7 @@ final class Ability3Action extends Action
 
     private function getRule(Connection $db, ?string $key): ?Rule3
     {
-        if (!$key) {
+        if (TypeHelper::isBlank($key)) {
             return null;
         }
 

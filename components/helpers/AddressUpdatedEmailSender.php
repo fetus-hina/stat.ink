@@ -54,12 +54,12 @@ final class AddressUpdatedEmailSender
                 ],
                 $languageId,
             ));
-        if ($newEmail) {
+        if (!TypeHelper::isBlank($newEmail)) {
             $mail->setTo($newEmail);
-            if ($oldEmail) {
+            if (!TypeHelper::isBlank($oldEmail)) {
                 $mail->setCc($oldEmail);
             }
-        } elseif ($oldEmail) {
+        } elseif (!TypeHelper::isBlank($oldEmail)) {
             $mail->setTo($oldEmail);
         } else {
             return;
