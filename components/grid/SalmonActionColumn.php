@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\grid;
 
+use InvalidArgumentException;
 use Override;
 use Yii;
 use app\components\widgets\EmbedVideo;
@@ -29,11 +30,14 @@ final class SalmonActionColumn extends Column
 
     /**
      * @inheritdoc
-     * @param Salmon2|Salmon3 $model
      */
     #[Override]
     protected function renderDataCellContent($model, $key, $index): string
     {
+        if (!$model instanceof Salmon2 && !$model instanceof Salmon3) {
+            throw new InvalidArgumentException('The model is not a Salmon2 or a Salmon3');
+        }
+
         $user = $this->user ?: $model->user;
 
         return implode(
