@@ -36,7 +36,6 @@ use function mktime;
 use function preg_match;
 use function sprintf;
 use function str_starts_with;
-use function strlen;
 use function strpos;
 use function strtotime;
 use function substr;
@@ -488,7 +487,7 @@ final class Battle2FilterForm extends Model
             );
             $values = array_filter(
                 $values,
-                static fn (string $_): bool => substr($_, 0, strlen($key) + 1) !== $key . ':',
+                static fn (string $_): bool => !str_starts_with($_, $key . ':'),
             );
             $values[] = $key . ':' . $value;
             $ret[$formKey] = implode(' ', $values);
