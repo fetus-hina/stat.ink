@@ -12,7 +12,6 @@ namespace app\actions\user;
 use Exception;
 use Override;
 use RuntimeException;
-use Throwable;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\models\Environment;
@@ -46,18 +45,15 @@ final class EditProfileAction extends BaseAction
             $params = $request->bodyParams;
             $form->load(is_array($params) ? $params : []);
             if ($form->validate()) {
-                $transaction = Yii::$app->db->beginTransaction();
-                try {
+                $saved = Yii::$app->db->transactionEx(function () use ($ident, $form): bool {
                     $ident->attributes = $form->attributes;
                     $ident->env_id = $this->findOrCreateEnvironmentId($form->env);
-                    if ($ident->save()) {
-                        $transaction->commit();
-                        $this->controller->redirect(['user/profile']);
-                        return null;
-                    }
-                } catch (Throwable $e) {
+                    return $ident->save();
+                });
+                if ($saved) {
+                    $this->controller->redirect(['user/profile']);
+                    return null;
                 }
-                $transaction->rollBack();
             }
         } else {
             $form->attributes = $ident->attributes;

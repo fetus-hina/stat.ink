@@ -40,11 +40,12 @@ final class EditIconAction extends BaseAction
                 switch (TypeHelper::stringOrNull($request->post('action')) ?? '') {
                     case 'delete':
                         if ($current = $user->userIcon) {
-                            $transaction = Yii::$app->db->beginTransaction();
-                            if (!$current->delete()) {
+                            $deleted = Yii::$app->db->transactionEx(
+                                static fn (): bool => (int)$current->delete() > 0,
+                            );
+                            if (!$deleted) {
                                 throw new Exception();
                             }
-                            $transaction->commit();
                         }
                         Yii::$app->session->addFlash(
                             'success',
@@ -90,6 +91,7 @@ final class EditIconAction extends BaseAction
                         }
                 }
             } catch (Throwable $e) {
+                Yii::error($e, __METHOD__);
             }
             Yii::$app->session->addFlash(
                 'danger',

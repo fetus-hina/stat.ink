@@ -62,16 +62,16 @@ final class EditBattleAction extends BaseAction
 
             if (Yii::$app->request->post('_action') === 'delete') {
                 if ($del->validate()) {
-                    $transaction = Yii::$app->db->beginTransaction();
-                    if ($battle->delete()) {
-                        $transaction->commit();
+                    $deleted = Yii::$app->db->transactionEx(
+                        static fn (): bool => (int)$battle->delete() > 0,
+                    );
+                    if ($deleted) {
                         $this->controller->redirect([
                             'show/user',
                             'screen_name' => $battle->user->screen_name,
                         ]);
                         return null;
                     }
-                    $transaction->rollBack();
                 }
             } else {
                 if ($form->validate()) {
