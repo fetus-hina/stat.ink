@@ -12,6 +12,7 @@ use RecursiveIteratorIterator;
 use SplFileInfo;
 use Yii;
 use app\assets\BowserAsset;
+use app\components\helpers\RandomId;
 use yii\helpers\FileHelper;
 
 use function dirname;
@@ -20,7 +21,6 @@ use function sort;
 use function strlen;
 use function substr;
 use function sys_get_temp_dir;
-use function uniqid;
 
 /**
  * Tests the files of Bowser that BowserAsset publishes: the top-level JavaScript files and the license
@@ -33,7 +33,7 @@ final class BowserAssetTest extends Unit
     #[Override]
     protected function _before(): void
     {
-        $this->tempDir = sys_get_temp_dir() . '/statink-test-' . uniqid();
+        $this->tempDir = sys_get_temp_dir() . '/statink-test-' . RandomId::hex(16);
 
         // @node is defined only by the web config
         $this->savedNodeAlias = Yii::getAlias('@node', false);

@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\RandomId;
 use app\components\jobs\SalmonExportJson3Job;
 use app\components\jobs\SalmonStatsJob;
 use app\components\jobs\UserExportJson3Job;
@@ -25,11 +26,7 @@ use yii\widgets\Pjax;
 Yii::$classMap[ArrayHelper::class] = __DIR__ . '/../components/overwrite/yii/helpers/ArrayHelper.php';
 Yii::$classMap[Html::class] = __DIR__ . '/../components/overwrite/yii/helpers/Html.php';
 
-Widget::$autoIdPrefix = sprintf('w-%s-', substr(
-    hash('sha256', uniqid(microtime(), true)),
-    0,
-    8,
-));
+Widget::$autoIdPrefix = sprintf('w-%s-', RandomId::hex());
 
 Yii::$container->set(Battle3::class, [
     'on afterInsert' => static function (Event $ev): void {
