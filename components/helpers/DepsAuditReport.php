@@ -11,7 +11,6 @@ namespace app\components\helpers;
 
 use function array_filter;
 use function array_values;
-use function basename;
 use function count;
 use function implode;
 use function in_array;
@@ -19,7 +18,6 @@ use function is_array;
 use function is_int;
 use function is_string;
 use function ksort;
-use function parse_url;
 use function sprintf;
 use function str_replace;
 use function strcmp;
@@ -27,8 +25,6 @@ use function strtolower;
 use function strtoupper;
 use function trim;
 use function usort;
-
-use const PHP_URL_PATH;
 
 /**
  * Builds the "security audit" part of the dependency-update PR body
@@ -378,13 +374,8 @@ final class DepsAuditReport
 
     private static function extractLinkedId(?string $url): ?string
     {
-        if ($url === null) {
-            return null;
-        }
-        $path = parse_url($url, PHP_URL_PATH);
-        return is_string($path) && $path !== '' && $path !== '/'
-            ? strtoupper(basename($path))
-            : null;
+        $id = $url !== null ? UrlHelper::lastPathSegment($url) : null;
+        return $id !== null ? strtoupper($id) : null;
     }
 
     private static function escapeCell(string $text): string
@@ -420,11 +411,7 @@ final class DepsAuditReport
     private static function extractNpmAdvisoryId(?string $url, mixed $source): ?string
     {
         if ($url !== null) {
-            $path = parse_url($url, PHP_URL_PATH);
-            if (is_string($path) && $path !== '' && $path !== '/') {
-                return basename($path);
-            }
-            return $url;
+            return UrlHelper::lastPathSegment($url) ?? $url;
         }
         return is_int($source) ? sprintf('npm-%d', $source) : null;
     }
