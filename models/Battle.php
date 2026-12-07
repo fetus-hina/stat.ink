@@ -18,6 +18,7 @@ use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Differ;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\DeleteResult;
 use app\components\helpers\db\Now;
 use app\models\query\BattleQuery;
 use stdClass;
@@ -622,7 +623,7 @@ final class Battle extends ActiveRecord
     public function setBonus(): void
     {
         $this->bonus_id = null;
-        if (!$this->rule_id) {
+        if ($this->rule_id === null) {
             return;
         }
         if (($rule = Rule::findOne(['id' => $this->rule_id])) === null) {
@@ -652,7 +653,7 @@ final class Battle extends ActiveRecord
 
     public function setSplatoonVersion(): void
     {
-        if ($this->version_id) {
+        if ($this->version_id !== null) {
             return;
         }
         $time = (function (): int|false {
@@ -688,14 +689,14 @@ final class Battle extends ActiveRecord
             return true;
         }
         if (!$this->getIsNewRecord()) {
-            if ($oldWeaponId = $this->oldAttributes['weapon_id']) {
+            if (($oldWeaponId = $this->oldAttributes['weapon_id']) !== null) {
                 $old = UserWeapon::findOne([
                     'user_id' => $this->user_id,
                     'weapon_id' => $oldWeaponId,
                 ]);
                 if ($old !== null) {
                     if ($old->count <= 1) {
-                        if (!$old->delete()) {
+                        if (!DeleteResult::isDeleted($old->delete())) {
                             return false;
                         }
                     } else {
@@ -707,7 +708,7 @@ final class Battle extends ActiveRecord
                 }
             }
         }
-        if ($this->weapon_id) {
+        if ($this->weapon_id !== null) {
             $new = UserWeapon::findOne([
                 'user_id' => $this->user_id,
                 'weapon_id' => $this->weapon_id,
@@ -737,7 +738,7 @@ final class Battle extends ActiveRecord
             return false;
         }
         foreach ($this->battleImages as $img) {
-            if (!$img->delete()) {
+            if (!DeleteResult::isDeleted($img->delete())) {
                 return false;
             }
         }
@@ -747,14 +748,14 @@ final class Battle extends ActiveRecord
         BattlePlayer::deleteAll([
             'battle_id' => $this->id,
         ]);
-        if ($this->weapon_id) {
+        if ($this->weapon_id !== null) {
             $userWeapon = UserWeapon::findOne([
                 'user_id' => $this->user_id,
                 'weapon_id' => $this->weapon_id,
             ]);
             if ($userWeapon !== null) {
                 if ($userWeapon->count <= 1) {
-                    if (!$userWeapon->delete()) {
+                    if (!DeleteResult::isDeleted($userWeapon->delete())) {
                         return false;
                     }
                 } else {
@@ -866,7 +867,7 @@ final class Battle extends ActiveRecord
                 'game_version' => $this->agentGameVersion->name ?? null,
                 'game_version_date' => $this->agent_game_version_date,
                 'custom' => $this->ua_custom,
-                'variables' => $this->ua_variables
+                'variables' => !TypeHelper::isBlankOrEmptyArray($this->ua_variables)
                     ? (is_string($this->ua_variables)
                         ? json_decode($this->ua_variables, false)
                         : $this->ua_variables
@@ -965,7 +966,7 @@ final class Battle extends ActiveRecord
             $ret['rank_in_team'] = (int)$this->rank_in_team;
         }
 
-        if ($this->battlePlayers) {
+        if ($this->battlePlayers !== []) {
             $ret['players'] = array_map(
                 function ($p): array|stdClass {
                     $ret = [];
@@ -1078,7 +1079,7 @@ final class Battle extends ActiveRecord
                     ++$ret[$key]->count->main;
                 }
             }
-            if ($gear->secondaries) {
+            if ($gear->secondaries !== []) {
                 foreach ($gear->secondaries as $secondary) {
                     if ($secondary->ability !== null) {
                         if (($key = $secondary->ability->key) !== '') {
@@ -1120,7 +1121,7 @@ final class Battle extends ActiveRecord
 
         return (static function () use ($json): array {
             $decoded = is_array($json) ? $json : json_decode($json, true);
-            if (!$decoded || !is_array($decoded)) {
+            if (!is_array($decoded)) {
                 return [];
             }
 
@@ -1149,7 +1150,7 @@ final class Battle extends ActiveRecord
             return true;
         }
 
-        if (!$this->dirtyAttributes) {
+        if ($this->dirtyAttributes === []) {
             return true;
         }
 

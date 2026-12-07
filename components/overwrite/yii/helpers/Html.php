@@ -13,7 +13,6 @@ use Override;
 use Yii;
 use app\models\Rank2;
 
-use function array_filter;
 use function array_keys;
 use function array_map;
 use function array_values;
@@ -124,7 +123,7 @@ class Html extends BaseHtml
     #[Override]
     public static function cssStyleFromArray(array $style): ?string
     {
-        $result = implode(';', array_filter(array_map(
+        $result = implode(';', ArrayHelper::withoutNulls(array_map(
             static function (string $name, string $value): ?string {
                 $name = trim($name);
                 $value = trim($value);

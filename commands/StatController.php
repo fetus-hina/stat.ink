@@ -702,7 +702,7 @@ final class StatController extends Controller
             ->limit(1)
             ->asArray()
             ->one();
-        if (!$maxWeek) {
+        if ($maxWeek === null) {
             $maxWeek = [
                 'isoyear' => 2015,
                 'isoweek' => 1,
@@ -1058,7 +1058,7 @@ final class StatController extends Controller
             ->limit(1)
             ->asArray()
             ->one();
-        if (!$maxWeek) {
+        if ($maxWeek === null) {
             $maxWeek = [
                 'isoyear' => 2017,
                 'isoweek' => 1,

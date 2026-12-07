@@ -14,6 +14,7 @@ use Override;
 use RuntimeException;
 use Yii;
 use app\assets\PermalinkDialogAsset;
+use app\components\helpers\TypeHelper;
 use jp3cki\yii2\twitter\widget\TweetButton;
 use yii\base\Widget;
 use yii\helpers\Html;
@@ -174,7 +175,7 @@ final class SnsWidget extends Widget
     protected function procFeed(): ?string
     {
         $id = $this->id . '-feed';
-        if (!$this->feedUrl) {
+        if (TypeHelper::isBlankOrEmptyArray($this->feedUrl)) {
             return null;
         }
         $this->view->registerCss(
@@ -206,7 +207,7 @@ final class SnsWidget extends Widget
     protected function procJson(): ?string
     {
         $id = $this->id . '-json';
-        if (!$this->jsonUrl) {
+        if (TypeHelper::isBlankOrEmptyArray($this->jsonUrl)) {
             return null;
         }
         return Html::tag(
@@ -226,7 +227,7 @@ final class SnsWidget extends Widget
     protected function procImage(): ?string
     {
         $id = $this->id . '-image';
-        if (!$this->imageUrl) {
+        if (TypeHelper::isBlankOrEmptyArray($this->imageUrl)) {
             return null;
         }
 

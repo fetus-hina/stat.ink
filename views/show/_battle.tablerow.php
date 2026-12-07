@@ -14,6 +14,7 @@ use app\components\helpers\WeaponShortener;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\KillRatioBadgeWidget;
 use app\models\Battle;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -124,7 +125,7 @@ $f = Yii::$app->formatter;
       : '',
   ) ?></td>
   <td class="cell-level"><?= Html::encode((string)$model->level) ?></td>
-  <td class="cell-result"><?= implode('&nbsp;', array_filter([
+  <td class="cell-result"><?= implode('&nbsp;', ArrayHelper::withoutBlanks([
     $model->is_win === null
       ? Html::encode('?')
       : ($model->is_win
@@ -178,7 +179,7 @@ $f = Yii::$app->formatter;
       ],
     )) . "\n"
   ?>
-  <td class="cell-point"><?= Html::encode((string)($model->my_point ? ($model->inked ?? '?') : '')) ?></td> 
+  <td class="cell-point"><?= Html::encode((string)(($model->my_point ?? 0) !== 0 ? ($model->inked ?? '?') : '')) ?></td> 
   <td class="cell-rank-in-team"><?= Html::encode((string)$model->rank_in_team) ?></td>
   <td class="cell-datetime">
 <?php if ($model->end_at === null) : ?>

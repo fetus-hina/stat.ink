@@ -16,7 +16,7 @@ return [
   'label' => Yii::t('app', 'Period'),
   'format' => 'raw',
   'value' => static function (Battle3 $model): ?string {
-    if (!$model->period) {
+    if ($model->period === null) {
       return null;
     }
 

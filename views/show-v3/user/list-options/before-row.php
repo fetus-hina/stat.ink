@@ -11,6 +11,7 @@ use app\assets\BattleListGroupHeaderAsset;
 use app\components\helpers\Battle as BattleHelper;
 use app\models\Battle3;
 use yii\grid\GridView;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -37,7 +38,7 @@ return static function (Battle3 $model, int $key, int $index, GridView $widget):
         Html::tag(
           'time',
           Html::encode(
-            implode(' ', array_filter([
+            implode(' ', ArrayHelper::withoutBlanks([
               $fmt->asDate($from, 'medium'),
               $fmt->asTime($from, 'short'),
             ])),
@@ -50,7 +51,7 @@ return static function (Battle3 $model, int $key, int $index, GridView $widget):
         Html::tag(
           'time',
           Html::encode(
-            implode(' ', array_filter([
+            implode(' ', ArrayHelper::withoutBlanks([
               $fmt->asDate($from, 'medium') !== $fmt->asDate($to, 'medium')
                 ? $fmt->asDate($to, 'medium')
                 : null,

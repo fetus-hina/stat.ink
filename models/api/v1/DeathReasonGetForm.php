@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models\api\v1;
 
 use Override;
+use app\components\helpers\TypeHelper;
 use app\models\DeathReasonType;
 use yii\base\Model;
 use yii\db\ActiveQuery;
@@ -41,7 +42,7 @@ final class DeathReasonGetForm extends Model
 
     public function filterQuery(ActiveQuery $query): ActiveQuery
     {
-        if ($this->type) {
+        if (!TypeHelper::isBlank($this->type)) {
             $query->innerJoinWith('type');
             $query->andWhere(['{{death_reason_type}}.[[key]]' => $this->type]);
         }

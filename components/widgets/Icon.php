@@ -49,12 +49,12 @@ use app\models\Subweapon3;
 use app\models\Weapon3;
 use app\models\WeaponType3;
 use yii\base\UnknownMethodException;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\AssetBundle;
 use yii\web\AssetManager;
 use yii\web\View;
 
-use function array_filter;
 use function in_array;
 use function is_array;
 use function is_string;
@@ -970,7 +970,7 @@ final class Icon
     private static function fas(string $name, ?callable $modifier = null): string
     {
         $o = FA::fas($name);
-        return (string)($modifier ? $modifier($o) : $o);
+        return (string)($modifier !== null ? $modifier($o) : $o);
     }
 
     /**
@@ -1012,14 +1012,13 @@ final class Icon
 
         $options = [
             'alt' => $alt ?? false,
-            'class' => [
+            'class' => ArrayHelper::withoutNulls([
                 'basic-icon',
                 match (true) {
                     is_string($title) => 'auto-tooltip',
                     default => null,
                 },
-            ]
-                |> array_filter(...),
+            ]),
             'draggable' => 'false',
             'style' => [
                 '--icon-height' => $size ?? '1em',
@@ -1040,7 +1039,7 @@ final class Icon
         ?string $js = null,
     ): void {
         $view = Yii::$app->view;
-        if ($view && $view instanceof View) {
+        if ($view instanceof View) {
             $view->registerAssetBundle($fqcn);
 
             if ($css !== null) {

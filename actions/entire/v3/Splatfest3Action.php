@@ -262,7 +262,7 @@ final class Splatfest3Action extends Action
     {
         $cases = [];
         foreach ($themes as $name => $ids) {
-            if ($ids) {
+            if ($ids !== []) {
                 $cases[] = vsprintf('WHEN %s.%s IN (%s) THEN %s', [
                     $db->quoteTableName('{{%battle3}}'),
                     $db->quoteColumnName('their_team_theme_id'),

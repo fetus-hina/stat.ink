@@ -16,6 +16,7 @@ use Yii;
 use yii\base\Component;
 
 use function filter_var;
+use function in_array;
 use function is_int;
 
 use const FILTER_VALIDATE_INT;
@@ -64,7 +65,7 @@ final class DateTime extends Component
     public static function example(DateTimeInterface|int|string $value): array
     {
         if (!$value instanceof DateTimeInterface) {
-            if (is_int($value) || filter_var($value, FILTER_VALIDATE_INT)) {
+            if (is_int($value) || !in_array(filter_var($value, FILTER_VALIDATE_INT), [0, false], true)) {
                 $value = new DateTimeImmutable()
                     ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
                     ->setTimestamp((int)$value);

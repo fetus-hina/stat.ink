@@ -385,7 +385,7 @@ final class User3Action extends Action
     private function getRank(Battle3 $battle, Formatter $fmt, string $lang): ?string
     {
         $change = match (true) {
-            !$battle->rank_exp_change => null,
+            ($battle->rank_exp_change ?? 0) === 0 => null,
             $battle->rank_exp_change > 0 => '+' . $fmt->asInteger($battle->rank_exp_change),
             default => '-' . $fmt->asInteger(-$battle->rank_exp_change),
         };
@@ -493,7 +493,7 @@ final class User3Action extends Action
             return $urls;
         }
 
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')) {
+        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true) {
             return [
                 vsprintf('https://s3-img-gen.stats.ink/results/%s/%s.jpg', [
                     rawurlencode($lang),

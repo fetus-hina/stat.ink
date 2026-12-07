@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
 final class m231203_145309_bigrun_official_border extends Migration
@@ -35,7 +36,7 @@ final class m231203_145309_bigrun_official_border extends Migration
             ->limit(1)
             ->scalar();
 
-        if ($id) {
+        if (!TypeHelper::isBlank($id)) {
             $this->insert('{{%bigrun_official_border3}}', [
                 'schedule_id' => $id,
                 'gold' => 135,

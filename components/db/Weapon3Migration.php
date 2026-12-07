@@ -127,7 +127,7 @@ trait Weapon3Migration
                 'key' => $alias,
             ]);
 
-            if ($salmon && $salmonWeaponId) {
+            if ($salmon && $salmonWeaponId !== 0) {
                 $this->insert('{{%salmon_weapon3_alias}}', [
                     'weapon_id' => $salmonWeaponId,
                     'key' => $alias,

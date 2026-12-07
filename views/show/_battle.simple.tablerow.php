@@ -10,6 +10,7 @@ declare(strict_types=1);
 use app\assets\SimpleBattleListAsset;
 use app\components\widgets\KillRatioBadgeWidget;
 use app\models\Battle;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\View;
@@ -43,7 +44,7 @@ $f = Yii::$app->formatter;
 <?php } else { ?>
         <?= Html::tag(
           'div',
-          implode('<br>', array_filter([
+          implode('<br>', ArrayHelper::withoutBlanks([
             Html::encode($model->is_win ? Yii::t('app-results', 'Won') : Yii::t('app-results', 'Lost')),
             ($model->isGachi && $model->is_knock_out !== null)
               ? Html::encode($model->is_knock_out ? Yii::t('app-results', 'K.O.') : Yii::t('app-results', 'Time'))
@@ -68,7 +69,7 @@ $f = Yii::$app->formatter;
             Html::encode($model->weapon !== null ? Yii::t('app-weapon', $model->weapon->name) : '?')
           ?></div>
           <div class="simple-battle-kill-death omit"><?=
-            implode(' ', array_filter([
+            implode(' ', ArrayHelper::withoutBlanks([
               Html::encode(sprintf(
                 '%sK / %sD',
                 $model->kill === null ? '?' : $f->asInteger($model->kill),

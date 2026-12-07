@@ -102,7 +102,7 @@ echo DetailView::widget([
           },
         ]
         : null,
-      $schedule?->salmonScheduleWeapon3s
+      $schedule !== null && $schedule->salmonScheduleWeapon3s !== []
         ? [
           'label' => Yii::t('app-salmon3', 'Supplied Weapons'),
           'format' => 'raw',
@@ -332,7 +332,7 @@ echo DetailView::widget([
           ),
         ]),
       ],
-      $overfishing
+      $overfishing !== null
         ? [
           'label' => Yii::t('app-salmon-overfishing', 'Overfishing'),
           'format' => 'raw',

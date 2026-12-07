@@ -13,6 +13,7 @@ use app\assets\UserStatGachiAsset;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\SnsWidget;
 use app\models\User;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\Controller;
@@ -140,7 +141,7 @@ UserStatGachiAsset::register($this);
 <?php foreach ([null, 200] as $limit) { ?>
       <?= Html::tag('div', '', [
         'class' => 'graph stat-wp',
-        'data' => array_filter([
+        'data' => ArrayHelper::withoutBlanks([
           'map' => $mapKey,
           'limit' => $limit,
         ]),

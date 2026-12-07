@@ -7,9 +7,10 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use yii\helpers\Html;
 
-if (!Yii::$app->request->get('recovery_keys_revoked')) {
+if (TypeHelper::isBlank(Yii::$app->request->get('recovery_keys_revoked'))) {
   return;
 }
 ?>

@@ -19,12 +19,12 @@ use app\models\User;
 use statink\yii2\calHeatmap\CalHeatmapTooltipAsset;
 use statink\yii2\calHeatmap\CalHeatmapWidget;
 use yii\base\InvalidConfigException;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\JsExpression;
 use yii\web\View;
 
-use function array_filter;
 use function array_keys;
 use function array_values;
 use function implode;
@@ -57,7 +57,7 @@ final class ActivityWidget extends CalHeatmapWidget
         }
 
         $apiUrl = Url::to(
-            array_filter(
+            ArrayHelper::withoutBlanks(
                 ['api-internal/activity',
                     'screen_name' => $user->screen_name,
                     'only' => $this->only,

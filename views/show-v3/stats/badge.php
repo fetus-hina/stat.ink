@@ -85,7 +85,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
         <?= Html::encode(
           Yii::t('app-show-v3', 'Series wins are counted only from battles that include the series progress.'),
         ) . "\n" ?>
-<?php if ($badgeAdjust) { ?>
+<?php if ($badgeAdjust !== []) { ?>
         <br>
         <?= Html::encode(
           Yii::t('app-show-v3', 'The correction value specified by the user is applied.'),

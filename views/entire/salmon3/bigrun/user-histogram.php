@@ -14,6 +14,7 @@ use app\assets\JqueryEasyChartjsAsset;
 use app\assets\RatioAsset;
 use app\models\StatBigrunDistribUserAbstract3;
 use app\models\StatEggstraWorkDistribUserAbstract3;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\JsExpression;
 use yii\web\View;
@@ -28,7 +29,7 @@ use yii\web\View;
  * @var int|null $chartMax
  */
 
-if (!$histogram) {
+if ($histogram === []) {
   return;
 }
 
@@ -121,14 +122,12 @@ if (($datasetEstimatedDistrib ?? []) === [] && $ruleOfThumbDistrib !== null && $
   'data' => [
     'chart' => [
       'data' => [
-        'datasets' => [
+        'datasets' => array_values(ArrayHelper::withoutNulls([
           $datasetRuleOfThumbDistrib,
           $datasetEstimatedDistrib,
           $datasetNormalDistrib,
           $datasetHistogram,
-        ]
-          |> array_filter(...)
-          |> array_values(...),
+        ])),
       ],
       'options' => [
         'animation' => ['duration' => 0],

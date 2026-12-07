@@ -11,6 +11,7 @@ use app\components\widgets\Icon;
 use app\models\LobbyGroup3;
 use app\models\Rule3;
 use app\models\User;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -36,7 +37,7 @@ $item = static fn (string $label, array $url, bool $active): string => Html::tag
 <ul class="nav nav-tabs mb-2">
 <?php foreach ($rules as $r) { ?>
   <?= $item(
-    implode(' ', array_filter([
+    implode(' ', ArrayHelper::withoutBlanks([
       Icon::s3Rule($r),
       Html::encode(Yii::t('app-rule3', $r->short_name)),
     ])),
@@ -54,7 +55,7 @@ $item = static fn (string $label, array $url, bool $active): string => Html::tag
   ) . "\n" ?>
 <?php foreach ($lobbyGroups as $g) { ?>
   <?= $item(
-    implode(' ', array_filter([
+    implode(' ', ArrayHelper::withoutBlanks([
       Icon::s3Lobby($g),
       Html::encode(Yii::t('app-lobby3', $g->name)),
     ])),

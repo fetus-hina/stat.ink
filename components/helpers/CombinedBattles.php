@@ -98,7 +98,7 @@ final class CombinedBattles
                 if (isset($_['callback'])) {
                     call_user_func($_['callback'], $query, $threshold);
                 }
-                if ($list = $query->all()) {
+                if (($list = $query->all()) !== []) {
                     $merged = array_merge($merged, $list);
                     usort($merged, static fn ($a, $b): int => $timeOf($b) <=> $timeOf($a));
                     if (count($merged) >= $num) {

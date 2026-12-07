@@ -28,7 +28,7 @@ trait ZipUtilTrait
 
         try {
             $zip = new ZipArchive();
-            if (!$zip->open($tmpFile, ZipArchive::CREATE)) {
+            if ($zip->open($tmpFile, ZipArchive::CREATE) !== true) {
                 return false;
             }
 

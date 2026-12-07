@@ -98,7 +98,7 @@ OgpHelper::default($this, Url::to(['site/index'], true));
       ['class' => 'inline-list mb-1'],
     ),
     [
-      array_filter([
+      ArrayHelper::withoutBlanks([
         $identity === null
           ? Html::a(Html::encode(Yii::t('app-site', 'Join us')), ['user/register'])
           : Html::a(Html::encode(Yii::t('app-site', 'Your Battles')), ['show-user/profile',

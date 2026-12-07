@@ -25,7 +25,7 @@ use yii\web\View;
  */
 
 $tideStats = $eventStats[$event->id ?? 0] ?? null;
-if (!$tideStats) {
+if (($tideStats ?? []) === []) {
   return;
 }
 

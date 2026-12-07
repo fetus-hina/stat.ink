@@ -96,7 +96,7 @@ final class BlogFeedController extends Controller
             return;
         }
 
-        if (BlogEntry::find()->andWhere(['uuid' => $uuid])->count()) {
+        if (BlogEntry::find()->andWhere(['uuid' => $uuid])->exists()) {
             return;
         }
 

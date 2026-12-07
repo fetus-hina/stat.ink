@@ -13,6 +13,7 @@ use DateTime;
 use DateTimeInterface;
 use Exception;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
 trait VersionMigration
@@ -118,7 +119,7 @@ trait VersionMigration
             ->where(['tag' => $versionTag])
             ->limit(1)
             ->scalar($this->db);
-        if (!$groupId) {
+        if (TypeHelper::isBlank($groupId)) {
             throw new Exception('Could not find version ' . $versionTag);
         }
 
@@ -183,6 +184,6 @@ trait VersionMigration
             ->where(['tag' => $tag])
             ->limit(1)
             ->scalar($this->db);
-        return $id ? (int)$id : null;
+        return !TypeHelper::isBlank($id) ? (int)$id : null;
     }
 }

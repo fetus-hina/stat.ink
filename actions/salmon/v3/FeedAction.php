@@ -387,7 +387,7 @@ final class FeedAction extends Action
 
     private function getEntryImageUrl(Salmon3 $model, string $lang): ?string
     {
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')) {
+        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true) {
             return vsprintf('https://s3-img-gen.stats.ink/salmon/%s/%s.jpg', [
                 rawurlencode($lang),
                 rawurlencode($model->uuid),

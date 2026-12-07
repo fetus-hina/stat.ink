@@ -173,13 +173,13 @@ trait UserStatFilterTrait
             case 'term':
                 $from = TypeHelper::stringOrNull($options['from'] ?? null) ?? '';
                 if ($from !== '') {
-                    if ($t = strtotime($from)) {
+                    if (($t = strtotime($from)) !== false) {
                         $query->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
                     }
                 }
                 $to = TypeHelper::stringOrNull($options['to'] ?? null) ?? '';
                 if ($to !== '') {
-                    if ($t = strtotime($to)) {
+                    if (($t = strtotime($to)) !== false) {
                         $query->andWhere(['<=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
                     }
                 }

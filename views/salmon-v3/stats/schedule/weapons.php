@@ -23,7 +23,7 @@ use yii\web\View;
  * @var array<int, WeaponStats> $weaponStats
  */
 
-if (!$weaponStats) {
+if ($weaponStats === []) {
   return;
 }
 
@@ -201,7 +201,7 @@ $fmt = Yii::$app->formatter;
 </div>
 <?= Html::tag(
   'p',
-  implode(' ', array_filter([
+  implode(' ', ArrayHelper::withoutBlanks([
     Yii::t(
       'app-salmon3',
       'Note that this data is too small data size to speak of weapon loan rates.',

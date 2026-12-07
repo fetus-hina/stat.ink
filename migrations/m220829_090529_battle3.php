@@ -23,7 +23,7 @@ final class m220829_090529_battle3 extends Migration
             $this->createTable($tableName, $data['schema']);
 
             $insertData = $data['insert'];
-            if ($insertData) {
+            if (($insertData ?? []) !== []) {
                 $this->batchInsert(
                     $tableName,
                     $insertData[0],

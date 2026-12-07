@@ -47,7 +47,7 @@ $namePartInner = trim(implode(' ', [
   })(),
   // top player
   (static function () use ($player): string {
-    if (!$player->top_500) {
+    if ($player->top_500 !== true) {
       return '';
     }
 

@@ -275,7 +275,8 @@ EOF); ?>
           'label' => Yii::t('app', 'Weapon'),
           'format' => 'raw',
           'value' => static function (SummarizedWeaponVsWeapon $model): string {
-            if (!$weapon = $model->rhsWeapon) {
+            $weapon = $model->rhsWeapon;
+            if (!$weapon instanceof Weapon) {
               return Html::encode('?');
             }
 

@@ -269,7 +269,8 @@ final class Ability3Action extends Action
         Season3 $season,
         ?string $xpFilter,
     ): ?StatWeapon3XUsageRange {
-        if (!$xpFilter = TypeHelper::intOrNull($xpFilter)) {
+        $xpFilter = TypeHelper::intOrNull($xpFilter);
+        if (($xpFilter ?? 0) === 0) {
             return null;
         }
 

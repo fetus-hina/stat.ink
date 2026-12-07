@@ -24,12 +24,12 @@ echo Html::tag('h2', Html::a(Html::encode($title), '#' . $id), ['id' => $id]) . 
 
 echo $this->render('chart', [
   'isRanked' => $isRanked,
-  'showPerBattle' => !$data['thinned'],
+  'showPerBattle' => $data['thinned'] !== true,
   'kind' => $charts,
   'series' => $data['all'],
 ]) . "\n";
 
-if ($data['recent']) {
+if ($data['recent'] !== null) {
   echo Html::tag(
     'h3',
     Html::encode(Yii::t('app', 'Last {n} Battles', ['n' => RuleTrendAction::RECENT_BATTLES])),

@@ -30,8 +30,8 @@ EntireSalmon3TideAsset::register($this);
 <?php foreach ($mapTides as $row) { ?>
 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 mb-3">
 <?= $this->render('tide/heading', [
-  'bigMap' => $row['big_stage_id'] ? ($bigMaps[$row['big_stage_id']] ?? null) : null,
-  'map' => $row['stage_id'] ? ($maps[$row['stage_id']] ?? null) : null,
+  'bigMap' => $row['big_stage_id'] !== null ? ($bigMaps[$row['big_stage_id']] ?? null) : null,
+  'map' => $row['stage_id'] !== null ? ($maps[$row['stage_id']] ?? null) : null,
 ]) . "\n" ?>
 <?= $this->render('tide/pie', [
   'tides' => $tides,

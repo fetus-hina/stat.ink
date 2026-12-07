@@ -114,7 +114,7 @@ EntireWeaponsAsset::register($this);
     ) . "\n" ?>
   </nav>
 
-<?php if ($uses) { ?>
+<?php if ($uses !== []) { ?>
   <h3 id="trends">
     <?= Html::encode(Yii::t('app', 'Trends')) . "\n" ?>
   </h3>

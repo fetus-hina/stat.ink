@@ -350,7 +350,7 @@ final class Splatoon2InkI18nController extends Controller
         foreach ($englishData as $splatNetId => $englishName) {
             $item = $splatNetData[$splatNetId] ?? null;
             $splatNetName = is_array($item) ? ($item['name'] ?? null) : null;
-            if (!$splatNetName) {
+            if (TypeHelper::isBlank($splatNetName)) {
                 continue;
             }
             $splatNetName = self::normalize(TypeHelper::string($splatNetName));

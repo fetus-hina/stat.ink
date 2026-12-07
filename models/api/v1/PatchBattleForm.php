@@ -125,7 +125,7 @@ final class PatchBattleForm extends Model
             }
         }
 
-        if ($battle->dirtyAttributes && $this->test !== 'dry_run') {
+        if ($battle->dirtyAttributes !== [] && $this->test !== 'dry_run') {
             if (!$battle->save()) {
                 throw new ServerErrorHttpException();
             }

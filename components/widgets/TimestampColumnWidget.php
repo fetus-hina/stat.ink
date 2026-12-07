@@ -16,9 +16,9 @@ use Yii;
 use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use yii\base\Widget;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
-use function array_filter;
 use function implode;
 use function is_array;
 
@@ -41,7 +41,7 @@ final class TimestampColumnWidget extends Widget
     {
         parent::init();
 
-        if (!$this->formatter) {
+        if ($this->formatter === null) {
             $this->formatter = clone Yii::$app->formatter;
             $this->formatter->nullDisplay = '';
         } elseif (is_array($this->formatter)) {
@@ -58,7 +58,7 @@ final class TimestampColumnWidget extends Widget
             return $f->asText(null);
         }
 
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
             $f->asHtmlDatetime($this->value),
             $this->showTZ
                 ? Html::a(

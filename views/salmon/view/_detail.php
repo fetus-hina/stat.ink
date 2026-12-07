@@ -67,7 +67,7 @@ $widget = Yii::createObject([
               'waveNumber' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asInteger($model->clear_waves + 1),
             ]),
           ]);
-          if ($model->fail_reason_id) {
+          if ($model->fail_reason_id !== null) {
             $labels[] = Label::widget([
               'color' => 'warning',
               'content' => Yii::t('app-salmon2', $model->failReason->name ?? ''),
@@ -81,7 +81,7 @@ $widget = Yii::createObject([
       'label' => Yii::t('app', 'Title'),
       'format' => 'raw',
       'value' => static function (Salmon2 $model, DetailView $widget): ?string {
-        if (!$model->title_before_id && !$model->title_after_id) {
+        if ($model->title_before_id === null && $model->title_after_id === null) {
           return null;
         }
 
@@ -119,7 +119,8 @@ $widget = Yii::createObject([
         ]);
         $this->registerCss("#{$widget->id} .progress{margin-bottom:0}");
 
-        if ($quota = $model->quota) {
+        $quota = $model->quota;
+        if (($quota ?? []) !== []) {
           $parts[] = Html::encode(sprintf(
             '(%s)',
             Yii::t('app-salmon2', 'Quota: {wave1} - {wave2} - {wave3}', [

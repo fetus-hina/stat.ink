@@ -18,7 +18,6 @@ use yii\base\Widget;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
-use function array_filter;
 use function sprintf;
 
 final class FA extends Widget implements Stringable
@@ -153,7 +152,7 @@ final class FA extends Widget implements Stringable
             ArrayHelper::merge(
                 [
                     'id' => $this->id,
-                    'class' => array_filter([
+                    'class' => ArrayHelper::withoutBlanks([
                         $this->type,
                         $this->isFW ? null : 'fa-width-auto',
                         !TypeHelper::isBlank($this->icon) ? 'fa-' . $this->icon : null,

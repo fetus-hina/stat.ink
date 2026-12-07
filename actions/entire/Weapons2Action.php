@@ -153,7 +153,7 @@ final class Weapons2Action extends BaseAction
             ])
             ->groupBy('isoyear, isoweek')
             ->orderBy('isoyear, isoweek');
-        if (!$baselist = $query->all()) {
+        if (($baselist = $query->all()) === []) {
             return [];
         }
 
@@ -333,7 +333,7 @@ final class Weapons2Action extends BaseAction
                     ->andWhere(['group_id' => $vg->id])
                     ->orderBy(['released_at' => SORT_ASC])
                     ->all();
-                if (!$versions) {
+                if ($versions === []) {
                     throw new Exception();
                 }
                 $v1 = array_first($versions);

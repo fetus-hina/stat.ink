@@ -111,7 +111,7 @@ final class Map extends ActiveRecord
             'key' => $this->key,
             'name' => Translator::translateToAll('app-map', $this->name),
             'area' => $this->area,
-            'release_at' => $t
+            'release_at' => $t !== null && $t !== false
                 ? DateTimeFormatter::unixTimeToJsonArray(
                     $t,
                     new DateTimeZone('Etc/UTC'),

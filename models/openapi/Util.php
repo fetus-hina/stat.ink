@@ -112,7 +112,7 @@ trait Util
             $keyLabelHtml = Html::tag('code', Html::encode('key'));
         }
 
-        $splatnetKeys = $splatnetKeys ? (array)$splatnetKeys : [];
+        $splatnetKeys = !TypeHelper::isBlankOrEmptyArray($splatnetKeys) ? (array)$splatnetKeys : [];
 
         $keys = [];
         $values = [];

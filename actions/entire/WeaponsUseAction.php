@@ -56,7 +56,7 @@ final class WeaponsUseAction extends Action
             $form = Yii::createObject(WeaponCompareForm::class);
         }
         // 意味のある情報がセットされていないとき、デモ用表示にする
-        if (!$form->toQueryParams()) {
+        if ($form->toQueryParams() === []) {
             $form->weapon1 = '@shooter';
             $form->weapon2 = '@roller';
             $form->weapon3 = '@charger';

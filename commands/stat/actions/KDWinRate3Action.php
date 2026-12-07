@@ -59,7 +59,7 @@ final class KDWinRate3Action extends Action
         fwrite(STDERR, "Updating stat_kd_win_rate3\n");
         $t1 = microtime(true);
         try {
-            if (!$db->createCommand($this->makeSQL($db))->execute()) {
+            if ($db->createCommand($this->makeSQL($db))->execute() === 0) {
                 $transaction->rollBack();
                 return false;
             }

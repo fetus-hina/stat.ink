@@ -132,7 +132,7 @@ use yii\widgets\DetailView;
 
         $history = FreshnessHistory::widget(['current' => $model]);
 
-        return implode('<br>', array_filter([
+        return implode('<br>', ArrayHelper::withoutBlanks([
           $statusLine,
           $history,
         ]));
@@ -207,7 +207,7 @@ use yii\widgets\DetailView;
       'attribute' => 'special_battle_id',
       'format' => 'raw',
       'value' => static function (Battle2 $model): ?string {
-        if (!$model->special_battle_id || $model->specialBattle === null) {
+        if ($model->special_battle_id === null || $model->specialBattle === null) {
           return null;
         }
         return Label::widget([
@@ -630,7 +630,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-battle', 'Cause of Death'),
       'format' => 'raw',
-      'value' => static fn (Battle2 $model): ?string => ($reasons = $model->battleDeathReasons)
+      'value' => static fn (Battle2 $model): ?string => (($reasons = $model->battleDeathReasons) !== [])
         ? BattleDeathReasonsTable::widget(['reasons' => $reasons])
         : null,
     ],
@@ -784,7 +784,7 @@ use yii\widgets\DetailView;
           );
         }
 
-        return implode(' ', array_filter([
+        return implode(' ', ArrayHelper::withoutBlanks([
           TimestampColumnWidget::widget([
             'value' => $model->start_at,
             'showRelative' => true,
@@ -823,7 +823,8 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-battle', 'Elapsed Time'),
       'value' => static function (Battle2 $model): ?string {
-        if (!$value = $model->elapsedTime) {
+        $value = $model->elapsedTime;
+        if (($value ?? 0) === 0) {
           return null;
         }
 

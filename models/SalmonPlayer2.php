@@ -12,6 +12,7 @@ namespace app\models;
 use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\DeleteResult;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -269,32 +270,32 @@ final class SalmonPlayer2 extends ActiveRecord
         return [
             'splatnet_id' => $this->splatnet_id,
             'name' => $anonymize ? str_repeat('*', 10) : $this->name,
-            'special' => $this->special_id
+            'special' => $this->special_id !== null
                 ? $this->special?->toJsonArray()
                 : null,
             'rescue' => $this->rescue,
             'death' => $this->death,
             'golden_egg_delivered' => $this->golden_egg_delivered,
             'power_egg_collected' => $this->power_egg_collected,
-            'species' => $this->species_id
+            'species' => $this->species_id !== null
                 ? $this->species?->toJsonArray()
                 : null,
-            'gender' => $this->gender_id
+            'gender' => $this->gender_id !== null
                 ? $this->gender?->toJsonArray()
                 : null,
-            'special_uses' => $this->specialUses
+            'special_uses' => $this->specialUses !== []
                 ? array_map(
                     static fn ($model): int => (int)$model->count,
                     $this->specialUses,
                 )
                 : null,
-            'weapons' => $this->weapons
+            'weapons' => $this->weapons !== []
                 ? array_map(
                     static fn ($model): array => $model->weapon->toJsonArray(),
                     $this->weapons,
                 )
                 : null,
-            'boss_kills' => $this->bossKills
+            'boss_kills' => $this->bossKills !== []
                 ? array_map(
                     static fn ($model): array => $model->toJsonArray(),
                     $this->bossKills,
@@ -311,19 +312,19 @@ final class SalmonPlayer2 extends ActiveRecord
             Yii::beginProfile($profile, __METHOD__);
 
             foreach ($this->bossKills as $_) {
-                if (!$_->delete()) {
+                if (!DeleteResult::isDeleted($_->delete())) {
                     return false;
                 }
             }
 
             foreach ($this->specialUses as $_) {
-                if (!$_->delete()) {
+                if (!DeleteResult::isDeleted($_->delete())) {
                     return false;
                 }
             }
 
             foreach ($this->weapons as $_) {
-                if (!$_->delete()) {
+                if (!DeleteResult::isDeleted($_->delete())) {
                     return false;
                 }
             }
@@ -331,7 +332,7 @@ final class SalmonPlayer2 extends ActiveRecord
             $result = parent::delete();
             Yii::endProfile($profile, __METHOD__);
             return $result;
-        }, static fn (int|false $result): bool => !$result);
+        }, static fn (int|false $result): bool => !DeleteResult::isDeleted($result));
     }
 
     /**

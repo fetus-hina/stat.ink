@@ -53,7 +53,7 @@ final class Battle2Query extends ActiveQuery
     public function withFreshness(): self
     {
         $alias = TypeHelper::string($this->getTableNameAndAlias()[1]);
-        if (!$this->select) {
+        if (($this->select ?? []) === []) {
             $this->select = ["{$alias}.*"];
         }
         $this->select['freshness_id'] = 'freshness2.id';
@@ -371,7 +371,7 @@ final class Battle2Query extends ActiveQuery
                         $options['filter'],
                         (int)$match[1],
                     );
-                    if (($range ?? []) !== [] && $range['min_id'] && $range['max_id']) {
+                    if (($range ?? []) !== [] && $range['min_id'] !== 0 && $range['max_id'] !== 0) {
                         $this->andWhere([
                             'between',
                             'battle2.id',

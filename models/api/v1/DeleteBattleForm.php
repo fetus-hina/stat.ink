@@ -22,6 +22,7 @@ use yii\base\Model;
 use function count;
 use function filter_var;
 use function implode;
+use function in_array;
 use function is_array;
 use function is_scalar;
 use function vsprintf;
@@ -97,7 +98,7 @@ final class DeleteBattleForm extends Model
                 $this->addError($attribute, "{$attribute} should be an array of or scalar ID.");
                 return;
             }
-            if (!filter_var($id, FILTER_VALIDATE_INT)) {
+            if (in_array(filter_var($id, FILTER_VALIDATE_INT), [0, false], true)) {
                 $valueErrors[] = (string)$id;
             }
         }
@@ -151,7 +152,7 @@ final class DeleteBattleForm extends Model
                 continue;
             }
 
-            if (!$this->test) {
+            if (TypeHelper::isBlank($this->test)) {
                 $battle->delete();
             }
 

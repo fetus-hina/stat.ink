@@ -66,7 +66,7 @@ final class Map2 extends ActiveRecord
         Yii::beginProfile(__METHOD__, self::class);
         try {
             $query = self::find();
-            if ($callback && is_callable($callback)) {
+            if (is_callable($callback)) {
                 call_user_func($callback, $query);
             }
 
@@ -135,7 +135,7 @@ final class Map2 extends ActiveRecord
             'name' => Translator::translateToAll('app-map2', $this->name),
             'short_name' => Translator::translateToAll('app-map2', $this->short_name),
             'area' => $this->area,
-            'release_at' => $t
+            'release_at' => $t !== null && $t !== false
                 ? DateTimeFormatter::unixTimeToJsonArray(
                     $t,
                     new DateTimeZone('Etc/UTC'),

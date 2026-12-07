@@ -270,7 +270,7 @@ final class SplapiController extends Controller
                 continue;
             }
             echo 'new data for [' . $fest->name . "]\n";
-            if (!$maps = SplapiMap::findAll(['name' => $data->maps])) {
+            if (($maps = SplapiMap::findAll(['name' => $data->maps])) === []) {
                 echo "  no map data available...\n";
                 continue;
             }

@@ -13,6 +13,7 @@ use app\models\Lobby3;
 use app\models\LobbyGroup3;
 use app\models\Spl3YearMonthForm;
 use app\models\User;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -30,7 +31,7 @@ use yii\web\View;
 FlexboxAsset::register($this);
 
 // Columns: 2 (xs, sm), 3 (md), 6 (lg)
-$clearfix = static fn (int $count): string => implode('', array_filter([
+$clearfix = static fn (int $count): string => implode('', ArrayHelper::withoutBlanks([
   $count % 2 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-xs-block visible-sm-block']) : null,
   $count % 3 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-md-block']) : null,
   $count % 6 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-lg-block']) : null,
@@ -42,11 +43,11 @@ $clearfix = static fn (int $count): string => implode('', array_filter([
   <div class="col-xs-6 col-md-4 col-lg-2 mb-3">
     <?= Html::tag(
       'h3',
-      implode('', array_filter([
+      implode('', ArrayHelper::withoutBlanks([
         // Only the name is truncated, so that the scroll link is always visible
         Html::tag(
           'span',
-          implode(' ', array_filter([
+          implode(' ', ArrayHelper::withoutBlanks([
             Icon::s3Lobby($info['group']),
             Html::encode(Yii::t('app-lobby3', $info['group']->name)),
           ])),
@@ -58,7 +59,7 @@ $clearfix = static fn (int $count): string => implode('', array_filter([
       ])),
       ['class' => 'd-flex align-items-center mt-0 mb-2'],
     ) . "\n" ?>
-<?php if ($info['stats']) { ?>
+<?php if (($info['stats'] ?? []) !== []) { ?>
     <?= $this->render('win-pie', [
       'filter' => ['lobby' => '@' . $info['group']->key],
       'form' => $form,

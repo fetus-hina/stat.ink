@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\AutoKey;
 use app\components\db\Migration;
+use yii\helpers\ArrayHelper;
 
 final class m220812_003551_subweapon3 extends Migration
 {
@@ -66,7 +67,7 @@ final class m220812_003551_subweapon3 extends Migration
         ));
 
         $this->batchInsert('{{%subweapon3_alias}}', ['subweapon_id', 'key'], array_values(
-            array_filter(
+            ArrayHelper::withoutNulls(
                 array_map(
                     function (string $key, string $name): ?array {
                         $alias = self::name2key3($name);

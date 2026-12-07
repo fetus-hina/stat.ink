@@ -14,6 +14,7 @@ use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\DeleteResult;
 use app\models\EditIconForm;
 use app\models\UserIcon;
 use yii\web\Response;
@@ -64,7 +65,7 @@ final class EditIconAction extends BaseAction
                         $transaction = Yii::$app->db->beginTransaction();
                         try {
                             if (($current = $user->userIcon) !== null) {
-                                if (!$current->delete()) {
+                                if (!DeleteResult::isDeleted($current->delete())) {
                                     throw new Exception();
                                 }
                             }

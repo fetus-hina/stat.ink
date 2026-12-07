@@ -26,7 +26,7 @@ return [
   'label' => Yii::t('app-battle', 'Elapsed'),
   'value' => static function (Battle3 $model) use ($t): ?string {
     $value = $t($model->start_at, $model->end_at);
-    return $value
+    return ($value ?? 0) !== 0
       ? sprintf('%d:%02d', (int)floor($value / 60), $value % 60)
       : null;
   },

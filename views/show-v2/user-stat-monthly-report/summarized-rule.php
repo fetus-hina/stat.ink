@@ -22,7 +22,7 @@ $this->registerCss('.text-truncate{overflow:hidden;text-overflow:ellipsis;white-
 
 echo Html::tag('h3', Html::encode(Yii::t('app-rule2', TypeHelper::string($rule['name']))), ['class' => 'mt-0']) . "\n";
 
-if (!$maps) {
+if (($maps ?? []) === []) {
   echo Html::tag(
     'div',
     Html::encode(Yii::t('app', 'No Data')),

@@ -124,14 +124,14 @@ final class TranslationCallExtractor
         // ->translate( / ?->translate(
         if (
             $t0->is([T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR]) &&
-            $t1?->is(T_STRING) &&
+            $t1?->is(T_STRING) === true &&
             strcasecmp($t1->text, 'translate') === 0 &&
             $t2?->text === '('
         ) {
             return $i + 2;
         }
 
-        if (!$t1?->is(T_DOUBLE_COLON) || !$t2?->is(T_STRING) || $t3?->text !== '(') {
+        if ($t1?->is(T_DOUBLE_COLON) !== true || $t2?->is(T_STRING) !== true || $t3?->text !== '(') {
             return null;
         }
 
@@ -175,7 +175,7 @@ final class TranslationCallExtractor
         $value = '';
         while (true) {
             $token = $tokens[$i] ?? null;
-            if (!$token?->is(T_CONSTANT_ENCAPSED_STRING)) {
+            if ($token?->is(T_CONSTANT_ENCAPSED_STRING) !== true) {
                 return null;
             }
             $value .= self::decodeLiteral($token->text);
@@ -208,7 +208,7 @@ final class TranslationCallExtractor
         if ($token?->text === '[') {
             $close = ']';
             $j = $i + 1;
-        } elseif ($token?->is(T_ARRAY) && ($tokens[$i + 1] ?? null)?->text === '(') {
+        } elseif ($token?->is(T_ARRAY) === true && ($tokens[$i + 1] ?? null)?->text === '(') {
             $close = ')';
             $j = $i + 2;
         } else {
@@ -218,7 +218,7 @@ final class TranslationCallExtractor
         $names = [];
         $position = 0;
         while (($tokens[$j] ?? null)?->text !== $close) {
-            if (($tokens[$j] ?? null)?->is(T_ELLIPSIS)) {
+            if (($tokens[$j] ?? null)?->is(T_ELLIPSIS) === true) {
                 return null;
             }
 

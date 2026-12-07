@@ -11,10 +11,10 @@ namespace app\components\helpers;
 
 use GeoIp2\Record\AbstractNamedRecord;
 use Yii;
+use yii\helpers\ArrayHelper;
 use yii\web\Request as WebRequest;
 
 use function array_column;
-use function array_filter;
 use function array_map;
 use function array_merge;
 use function dns_get_record;
@@ -49,7 +49,7 @@ final class IPHelper
             return null;
         }
 
-        $info = array_filter([
+        $info = ArrayHelper::withoutBlanks([
             $get($city->city),
             $get($city->mostSpecificSubdivision),
             $get($city->country),
@@ -100,7 +100,7 @@ final class IPHelper
         $results = [];
         foreach ($tasks as $task) {
             // phpcs:ignore Generic.PHP.NoSilencedErrors -- a failed DNS query warns; the result tells it
-            if ($records = @dns_get_record($hostName, $task[0])) {
+            if (($records = @dns_get_record($hostName, $task[0])) !== false) {
                 $results = array_merge(
                     $results,
                     array_map(TypeHelper::string(...), array_column($records, $task[1])),

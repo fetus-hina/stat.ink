@@ -26,7 +26,7 @@ use yii\web\View;
  * @var string $modalId
  */
 
-if (!$stats) {
+if ($stats === []) {
   return;
 }
 

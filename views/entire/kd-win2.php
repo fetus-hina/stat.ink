@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\actions\entire\KDWin2Action;
 use app\assets\TableResponsiveForceAsset;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\kdWin\KDWinTable;
 use app\components\widgets\kdWin\LegendWidget;
@@ -138,7 +139,7 @@ $_q = Rule2::find()->orderBy(['id' => SORT_ASC]);
 if (is_string($filter->map) && substr($filter->map, 0, 7) === 'mystery') {
   $_q->andWhere(['key' => 'nawabari']);
 }
-if ($filter->rank) {
+if (!TypeHelper::isBlankOrEmptyArray($filter->rank)) {
   $_q->andWhere(['<>', 'key', 'nawabari']);
 }
 ?>

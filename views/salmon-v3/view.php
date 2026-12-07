@@ -39,7 +39,7 @@ $canonicalUrl = Url::to(
   true,
 );
 
-$s3ImgGenUrl = ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen')
+$s3ImgGenUrl = ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true
   ? vsprintf('https://s3-img-gen.stats.ink/salmon/%s/%s.jpg', [
     rawurlencode(Yii::$app->language),
     rawurlencode($model->uuid),

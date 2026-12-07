@@ -26,7 +26,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$models) {
+if ($models === []) {
   return;
 }
 
@@ -39,7 +39,7 @@ $pointData = array_filter(
     $models,
     static function (StatInkColor3 $model): ?array {
       $battles = $model->battles;
-      if (!$battles) {
+      if ($battles === 0) {
         return null;
       }
 

@@ -32,11 +32,11 @@ $gears = [$headgear, $clothing, $shoes];
     </tr>
   </thead>
   <tbody>
-<?php if ($headgear?->gear_id || $clothing?->gear_id || $shoes?->gear_id) : ?>
+<?php if ($headgear?->gear_id !== null || $clothing?->gear_id !== null || $shoes?->gear_id !== null) : ?>
     <tr>
       <th><?= Html::encode(Yii::t('app-battle', 'Gear')) ?></th>
 <?php foreach ($gears as $gear) : ?>
-      <td><?= Html::encode($gear?->gear_id ? Yii::t('app-gear', $gear->gear->name ?? '') : '?') ?></td>
+      <td><?= Html::encode($gear?->gear_id !== null ? Yii::t('app-gear', $gear->gear->name ?? '') : '?') ?></td>
 <?php endforeach ?>
     </tr>
 <?php endif ?>

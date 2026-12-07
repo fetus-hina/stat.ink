@@ -26,7 +26,6 @@ use yii\i18n\Formatter;
 use yii\widgets\DetailView;
 
 use function array_any;
-use function array_filter;
 use function array_map;
 use function array_merge;
 use function chr;
@@ -58,7 +57,7 @@ final class UserMiniInfo2 extends Widget
                 'div',
                 implode('', [
                     $this->renderHeading(),
-                    implode('<hr>', array_filter([
+                    implode('<hr>', ArrayHelper::withoutBlanks([
                         $this->renderStatsTotal($stats),
                         $this->renderStatsRegular($stats),
                         $this->renderStatsRanked($stats),

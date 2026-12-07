@@ -62,7 +62,7 @@ final class Version
     public static function getFullHash(string $shortHash): ?string
     {
         $lines = self::doGit(sprintf('git rev-parse %s -q', escapeshellarg($shortHash)));
-        return $lines ? array_shift($lines) : null;
+        return $lines !== false ? array_shift($lines) : null;
     }
 
     /**
@@ -76,7 +76,7 @@ final class Version
             return [];
         }
 
-        if (!$lines = self::doGit(sprintf('git tag --points-at %s', escapeshellarg($revision)))) {
+        if (($lines = self::doGit(sprintf('git tag --points-at %s', escapeshellarg($revision)))) === false) {
             return [];
         }
 
@@ -125,7 +125,8 @@ final class Version
             'git log -n 1 --format=%s --date=raw',
             escapeshellarg($format),
         );
-        if (!$lines = self::doGit($gitCommand)) {
+        $lines = self::doGit($gitCommand);
+        if ($lines === false || $lines === []) {
             return false;
         }
         return trim(array_shift($lines));

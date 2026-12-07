@@ -256,7 +256,7 @@ final class DepsAuditReport
         } elseif ($old === null) {
             $lines[] = '- :warning: Comparison unavailable (audit of the previous lock file failed) / '
                 . '更新前の監査に失敗したため比較できません';
-            if ($new) {
+            if ($new !== []) {
                 $lines[] = '';
                 $lines[] = self::renderTable(self::sort($new));
             } else {
@@ -264,25 +264,25 @@ final class DepsAuditReport
             }
         } else {
             $result = self::compare($old, $new);
-            if (!$result['fixed'] && !$result['introduced'] && !$result['remaining']) {
+            if ($result['fixed'] === [] && $result['introduced'] === [] && $result['remaining'] === []) {
                 $lines[] = '- No known vulnerabilities / 既知の脆弱性はありません';
             } else {
                 $lines[] = sprintf('- Fixed / 解消: %d', count($result['fixed']));
                 $lines[] = sprintf('- Introduced / 新規: %d', count($result['introduced']));
                 $lines[] = sprintf('- Remaining / 残存: %d', count($result['remaining']));
-                if ($result['fixed']) {
+                if ($result['fixed'] !== []) {
                     $lines[] = '';
                     $lines[] = '#### Fixed / 解消';
                     $lines[] = '';
                     $lines[] = self::renderTable($result['fixed']);
                 }
-                if ($result['introduced']) {
+                if ($result['introduced'] !== []) {
                     $lines[] = '';
                     $lines[] = '#### Introduced / 新規';
                     $lines[] = '';
                     $lines[] = self::renderTable($result['introduced']);
                 }
-                if ($result['remaining']) {
+                if ($result['remaining'] !== []) {
                     $lines[] = '';
                     $lines[] = sprintf(
                         '<details><summary>Remaining / 残存 (%d)</summary>',
@@ -296,7 +296,7 @@ final class DepsAuditReport
             }
         }
 
-        if ($ignored) {
+        if ($ignored !== []) {
             $lines[] = '';
             $lines[] = sprintf('<details><summary>Ignored / 除外 (%d)</summary>', count($ignored));
             $lines[] = '';

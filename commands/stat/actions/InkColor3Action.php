@@ -101,7 +101,7 @@ final class InkColor3Action extends Action
             ),
             $select->createCommand($db)->rawSql,
         ]);
-        if (!$db->createCommand($sql)->execute()) {
+        if ($db->createCommand($sql)->execute() === 0) {
             throw new Exception('Failed to update');
         }
 

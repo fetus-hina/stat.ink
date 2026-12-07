@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\components\db\Migration;
 use yii\db\Query;
+use yii\helpers\ArrayHelper;
 
 final class m221222_223909_stat_special_use3 extends Migration
 {
@@ -128,7 +129,7 @@ final class m221222_223909_stat_special_use3 extends Migration
                 ['not', ['{{bp}}.[[special]]' => null]],
             ])
             ->groupBy(
-                array_filter([
+                ArrayHelper::withoutNulls([
                     '{{%season3}}.[[id]]',
                     $rule ? '{{%battle3}}.[[rule_id]]' : null,
                     '{{%weapon3}}.[[special_id]]',

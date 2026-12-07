@@ -189,7 +189,7 @@ $this->registerCss(Html::renderCss([
 <?php foreach (array_keys($rules) as $_ruleKey) { ?>
           <td>
 <?php $_data = $data[$_mapKey][$_ruleKey] ?? null ?>
-<?php if ($_data && $_data['battles'] > 0) { ?>
+<?php if ($_data !== null && $_data['battles'] > 0) { ?>
             <?= Html::tag('div', '', [
               'class' => 'pie-flot-container',
               'data' => [

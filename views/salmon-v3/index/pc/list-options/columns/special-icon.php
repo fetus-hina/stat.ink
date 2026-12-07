@@ -18,7 +18,7 @@ return [
   'format' => 'raw',
   'value' => static function (Salmon3 $model): ?string {
     $players = $model->salmonPlayer3s;
-    if (!$players) {
+    if ($players === []) {
       return null;
     }
 

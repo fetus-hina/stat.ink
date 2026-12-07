@@ -60,7 +60,7 @@ return [
             'waveNumber' => TypeHelper::instanceOf($column->grid->formatter, Formatter::class)->asInteger($clearWaves + 1),
           ]),
         ]),
-        $model->fail_reason_id
+        $model->fail_reason_id !== null
           ? Label::widget([
             'color' => $model->failReason?->color,
             'content' => Yii::t('app-salmon2', $model->failReason->short_name ?? ''),

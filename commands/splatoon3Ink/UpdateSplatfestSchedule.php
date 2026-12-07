@@ -94,7 +94,7 @@ trait UpdateSplatfestSchedule
             $model->end_at = gmdate(DateTimeInterface::ATOM, $festData['endAt']);
         }
 
-        if ($model->dirtyAttributes) {
+        if ($model->dirtyAttributes !== []) {
             if (!$model->save()) {
                 throw new Exception('Failed to save Splatfest3');
             }
@@ -138,7 +138,7 @@ trait UpdateSplatfestSchedule
             $model->color = $teamData['color'];
         }
 
-        if ($model->dirtyAttributes) {
+        if ($model->dirtyAttributes !== []) {
             if (!$model->save()) {
                 throw new Exception('Failed to save SplatfestTeam3');
             }

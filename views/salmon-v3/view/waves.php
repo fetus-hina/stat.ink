@@ -20,7 +20,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$waves) {
+if ($waves === []) {
   return;
 }
 

@@ -224,7 +224,7 @@ final class Battle
             ->orderBy(['battle2.id' => SORT_DESC])
             ->limit(1)
             ->one();
-        if ($lastBattle === null || !$lastBattle->period) {
+        if ($lastBattle === null || $lastBattle->period === null) {
             return null;
         }
 
@@ -250,7 +250,7 @@ final class Battle
             ->orderBy(['battle2.id' => SORT_ASC])
             ->limit(1)
             ->one();
-        if ($firstBattle === null || !$firstBattle->period) {
+        if ($firstBattle === null || $firstBattle->period === null) {
             return null;
         }
 

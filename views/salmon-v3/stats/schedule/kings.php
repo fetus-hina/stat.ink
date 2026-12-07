@@ -28,7 +28,7 @@ use yii\web\View;
  * }> $kingStats
  */
 
-if (!$kingStats) {
+if ($kingStats === []) {
   return;
 }
 

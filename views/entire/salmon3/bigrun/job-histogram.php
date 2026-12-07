@@ -14,6 +14,7 @@ use app\assets\JqueryEasyChartjsAsset;
 use app\assets\RatioAsset;
 use app\components\helpers\TypeHelper;
 use app\models\StatBigrunDistribJobAbstract3;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\JsExpression;
 use yii\web\View;
@@ -26,7 +27,7 @@ use yii\web\View;
  */
 
 if (
-    !$histogram ||
+    $histogram === [] ||
     $abstract === null ||
     count($histogram) < 5 ||
     $abstract->stddev === null
@@ -139,16 +140,14 @@ $datasetClearedDistrib = $makeWaveDistributionData($abstract, 4, 'clear');
   'data' => [
     'chart' => [
       'data' => [
-        'datasets' => [
+        'datasets' => array_values(ArrayHelper::withoutNulls([
           $datasetW1FailedDistrib,
           $datasetW2FailedDistrib,
           $datasetW3FailedDistrib,
           $datasetClearedDistrib,
           // $datasetNormalDistrib,
           $datasetHistogram,
-        ]
-          |> array_filter(...)
-          |> array_values(...),
+        ])),
       ],
       'options' => [
         'animation' => ['duration' => 0],

@@ -158,7 +158,7 @@ final class UserIcon extends ActiveRecord
     public function getUrl(): string
     {
         return vsprintf('%s/%s', [
-            Yii::$app->params['useAvatarStatsInk'] ?? null
+            (Yii::$app->params['useAvatarStatsInk'] ?? null) === true
                 ? 'https://avatar.stats.ink'
                 : Yii::getAlias('@web/profile-images'),
             $this->filename,

@@ -60,7 +60,7 @@ if (!TypeHelper::isBlank($user->sw_friend_code)) {
   ]);
 }
 
-if ($links) {
+if ($links !== []) {
   $this->registerCss(implode('', array_map(
     static fn ($key, $value): string => sprintf(
       '%s{%s}',

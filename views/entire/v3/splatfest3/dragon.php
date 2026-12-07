@@ -27,7 +27,7 @@ if ($totalSamples < 100) {
 
 $lobbies = [];
 $dragons = [];
-if ($totalSamples) {
+if ($totalSamples !== 0) {
   $lobbies = Lobby3::find()
     ->andWhere([
       'key' => [

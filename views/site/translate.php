@@ -56,7 +56,7 @@ $languages = ArrayHelper::sort(
 <?php foreach ($languages as $lang) { ?>
     <?= Html::tag(
       'li',
-      implode(' ', array_filter([
+      implode(' ', ArrayHelper::withoutBlanks([
         Html::tag('span', Html::encode($lang->name), ['lang' => $lang->lang]),
         $lang->name !== $lang->name_en
           ? Html::tag('span', Html::encode(sprintf('(%s)', $lang->name_en)), ['lang' => 'en-US'])

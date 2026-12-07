@@ -384,7 +384,7 @@ $normalizedSeconds = ($rule->key === 'nawabari' ? 3 : 5) * 60;
           'json' => Json::encode($dist->rows),
         ],
       ]),
-      Html::tag('div', implode('<br>', array_filter(array_map(
+      Html::tag('div', implode('<br>', ArrayHelper::withoutBlanks(array_map(
         static function (string $key, int|float|null $value): ?string {
           if ($value === null || is_nan($value)) {
             return null;
@@ -459,7 +459,7 @@ $normalizedSeconds = ($rule->key === 'nawabari' ? 3 : 5) * 60;
           'headerOptions' => ['data' => ['sort' => 'float']],
           'contentOptions' => static function (KeyName $map) use ($winRate): array {
             $data = $winRate[$map->key] ?? null;
-            if (!$data || $data['win'] + $data['lose'] < 1) {
+            if ($data === null || $data['win'] + $data['lose'] < 1) {
               return ['data' => ['sort-value' => '-1.0']];
             }
             return ['data' => [

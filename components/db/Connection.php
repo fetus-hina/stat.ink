@@ -61,7 +61,7 @@ final class Connection extends \yii\db\Connection
                     return $result;
                 } elseif (
                     is_callable($rollBack) &&
-                    call_user_func($rollBack, $result, $this)
+                    call_user_func($rollBack, $result, $this) === true
                 ) {
                     $transaction->rollBack();
                     return $result;

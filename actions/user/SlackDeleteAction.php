@@ -11,6 +11,7 @@ namespace app\actions\user;
 
 use Override;
 use Yii;
+use app\components\helpers\db\DeleteResult;
 use app\models\Slack;
 use app\models\SlackDeleteForm;
 use yii\web\BadRequestHttpException;
@@ -48,7 +49,7 @@ final class SlackDeleteAction extends BaseAction
         $resp = Yii::$app->response;
         $resp->format = 'json';
         return [
-            'result' => !!$model->delete(),
+            'result' => DeleteResult::isDeleted($model->delete()),
         ];
     }
 }

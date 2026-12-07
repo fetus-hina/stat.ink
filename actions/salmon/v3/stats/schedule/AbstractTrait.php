@@ -25,7 +25,7 @@ trait AbstractTrait
      */
     private function getStats(Connection $db, User $user, ?SalmonSchedule3 $schedule): array
     {
-        $waves = $schedule?->is_eggstra_work ? 5 : 3;
+        $waves = $schedule?->is_eggstra_work === true ? 5 : 3;
         // An aggregate query without GROUP BY always returns a row
         $row = new Query()
             ->select([
@@ -120,7 +120,7 @@ trait AbstractTrait
                     : ['{{%salmon3}}.[[is_eggstra_work]]' => false],
             )
             ->andWhere(
-                $schedule?->is_eggstra_work
+                $schedule?->is_eggstra_work === true
                     ? 'TRUE'
                     : ['not', ['{{%salmon3}}.[[danger_rate]]' => null]],
             )

@@ -319,7 +319,7 @@ final class CreateBattleWidget extends Dialog
             ])
             ->limit(10)
             ->all();
-        if (!$list) {
+        if ($list === []) {
             return [];
         }
 

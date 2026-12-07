@@ -103,7 +103,7 @@ final class I18nController extends Controller
             $this->stderr("Processing {$fileName} of $locale ...\n");
             $inPath = Yii::getAlias('@messages/ja') . '/' . $fileName;
             $outPath = Yii::getAlias('@messages') . '/' . $locale . '/' . $fileName;
-            $status &= $this->createTranslateFile($inPath, $outPath);
+            $status = $this->createTranslateFile($inPath, $outPath) && $status;
         }
         return $status ? 0 : 1;
     }

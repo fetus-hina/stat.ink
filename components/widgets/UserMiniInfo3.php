@@ -379,7 +379,7 @@ final class UserMiniInfo3 extends Widget
             static fn (?array $info): bool => $info !== null,
         );
 
-        if (!$list) {
+        if ($list === []) {
             return null;
         }
 

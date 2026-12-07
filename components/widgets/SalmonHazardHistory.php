@@ -16,10 +16,10 @@ use app\models\User;
 use jp3cki\yii2\flot\FlotAsset;
 use jp3cki\yii2\flot\FlotResizeAsset;
 use yii\base\Widget;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 
-use function array_filter;
 use function array_keys;
 use function array_map;
 use function array_reverse;
@@ -95,15 +95,13 @@ final class SalmonHazardHistory extends Widget
         // cleared
         $series2 = [
             'color' => '#3169b3',
-            'data' => array_map(
+            'data' => array_values(ArrayHelper::withoutNulls(array_map(
                 static fn (Salmon2 $model, int $index): ?array => $model->clear_waves >= 3
                         ? [$index, (float)$model->danger_rate]
                         : null,
                 array_reverse($history), // 古い順に取得
                 range(-1 * (count($history) - 1), 0), // 最新が 0 になるように
-            )
-                |> array_filter(...)
-                |> array_values(...),
+            ))),
             'lines' => [
                 'show' => false,
             ],
@@ -116,15 +114,13 @@ final class SalmonHazardHistory extends Widget
         // failed
         $series3 = [
             'color' => '#ec6110',
-            'data' => array_map(
+            'data' => array_values(ArrayHelper::withoutNulls(array_map(
                 static fn (Salmon2 $model, int $index): ?array => $model->clear_waves < 3
                         ? [$index, (float)$model->danger_rate]
                         : null,
                 array_reverse($history), // 古い順に取得
                 range(-1 * (count($history) - 1), 0), // 最新が 0 になるように
-            )
-                |> array_filter(...)
-                |> array_values(...),
+            ))),
             'lines' => [
                 'show' => false,
             ],

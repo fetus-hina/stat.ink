@@ -152,7 +152,7 @@ final class BattleRerecognizeForm extends Model
             'my_point' => $my->point,
         ];
 
-        if (!$battle->dirtyAttributes && !$this->playersChanged) {
+        if ($battle->dirtyAttributes === [] && !$this->playersChanged) {
             return true;
         }
 
@@ -230,7 +230,7 @@ final class BattleRerecognizeForm extends Model
                 'point' => $form->point,
             ];
 
-            if (!$model->dirtyAttributes) {
+            if ($model->dirtyAttributes === []) {
                 continue;
             }
 

@@ -36,6 +36,7 @@ use function fseek;
 use function fwrite;
 use function gmdate;
 use function implode;
+use function in_array;
 use function ksort;
 use function stream_copy_to_stream;
 use function strtotime;
@@ -362,7 +363,7 @@ trait SalmonTrait
                 return false;
             }
 
-            if (!stream_copy_to_stream($fh, $out, null)) {
+            if (in_array(stream_copy_to_stream($fh, $out, null), [0, false], true)) {
                 fclose($out);
                 unlink($outPath);
                 fwrite(STDERR, "Could not write CSV\n");
@@ -415,7 +416,7 @@ trait SalmonTrait
         }
 
         $specials = '';
-        if ($wave->salmonSpecialUse3s) {
+        if ($wave->salmonSpecialUse3s !== []) {
             $data = [];
             foreach ($wave->salmonSpecialUse3s as $tmp) {
                 $k = $tmp->special->key;

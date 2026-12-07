@@ -29,7 +29,7 @@ $langs = Language::find()
 ?>
 <ul class="dl-langs">
 <?php foreach ($langs as $lang) { ?>
-<?php if ($lang->languageCharsets) { ?>
+<?php if ($lang->languageCharsets !== []) { ?>
   <li>
     <?= Html::tag(
       'span',

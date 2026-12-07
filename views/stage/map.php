@@ -101,7 +101,7 @@ JS) ?>
         ) . "\n" ?>
       </h2>
 
-<?php if ($__rule->trends && $__rule->trendTotalBattles > 0) : ?>
+<?php if ($__rule->trends !== [] && $__rule->trendTotalBattles > 0) : ?>
 <?php $this->registerCss(<<<'CSS'
 .trends ul{list-style-type:none;display:block;overflow:hidden;margin:0;padding:0}
 .trends ul li{display:inline-block;width:20%;margin:0;padding:0}

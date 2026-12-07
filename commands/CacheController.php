@@ -30,7 +30,7 @@ final class CacheController extends BaseController
     {
         $cachesInput = func_get_args();
         $caches = $this->findCaches($cachesInput);
-        if (!$caches) {
+        if ($caches === []) {
             return ExitCode::OK;
         }
 

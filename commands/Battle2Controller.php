@@ -20,9 +20,9 @@ use app\models\UserStat2;
 use yii\console\Controller;
 use yii\db\ActiveQuery;
 use yii\db\Expression as DbExpr;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Console;
 
-use function array_filter;
 use function array_map;
 use function escapeshellarg;
 use function implode;
@@ -83,7 +83,7 @@ final class Battle2Controller extends Controller
     private function fixSquidtracks(): void
     {
         $this->stderr("Getting target agents...\n");
-        $agentIds = array_filter(array_map(
+        $agentIds = ArrayHelper::withoutNulls(array_map(
             function (Agent $agent): ?int {
                 if (
                     version_compare($agent->version, '0.1.4', '>') &&
@@ -127,7 +127,7 @@ final class Battle2Controller extends Controller
 
                 printf("Working %d of %d, #%d\r", $i + 1, $count, $battle->id);
 
-                if ($battle->is_win && $battle->my_point >= 1000) {
+                if ($battle->is_win === true && $battle->my_point >= 1000) {
                     $myPointTargets[] = $battle->id;
                 }
 

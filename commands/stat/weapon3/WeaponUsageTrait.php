@@ -30,7 +30,6 @@ use yii\db\Query;
 use yii\db\Transaction;
 use yii\helpers\ArrayHelper;
 
-use function array_filter;
 use function array_keys;
 use function array_map;
 use function array_merge;
@@ -284,7 +283,7 @@ trait WeaponUsageTrait
             throw new Exception();
         }
 
-        $selectPkey = array_filter(
+        $selectPkey = ArrayHelper::withoutNulls(
             [
                 'season_id' => $seasons !== null ? '{{%season3}}.[[id]]' : null,
                 'version_id' => ($versions ?? []) !== [] && $versions[0] instanceof SplatoonVersion3
@@ -310,7 +309,6 @@ trait WeaponUsageTrait
                     : null,
                 'weapon_id' => '{{%battle_player3}}.[[weapon_id]]',
             ],
-            static fn (mixed $v): bool => $v !== null,
         );
 
         $select = new Query()

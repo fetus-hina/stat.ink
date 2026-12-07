@@ -20,7 +20,7 @@ use yii\web\View;
  * @var array<int, ScheduleSpecialStats> $specialStats
  */
 
-if (!$specialStats) {
+if ($specialStats === []) {
   return;
 }
 
@@ -49,7 +49,7 @@ $fmt = Yii::$app->formatter;
     <tbody>
 <?php foreach ($specials as $specialId => $special) { ?>
 <?php $row = $specialStats[$specialId] ?? null; ?>
-<?php if ($row) { ?>
+<?php if ($row !== null) { ?>
       <tr>
         <th scope="row">
           <?= Icon::s3Special($special) . "\n" ?>

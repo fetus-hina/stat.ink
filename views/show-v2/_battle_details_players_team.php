@@ -13,6 +13,7 @@ use app\components\widgets\Label;
 use app\models\Battle2;
 use app\models\BattlePlayer2;
 use yii\bootstrap\Html;
+use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 /**
@@ -207,7 +208,7 @@ foreach ($players as $player) {
           ? implode(' ', [
             (static function () use ($player): string {
               // top player
-              if (!$player->top_500) {
+              if ($player->top_500 !== true) {
                 return '';
               }
 
@@ -217,7 +218,7 @@ foreach ($players as $player) {
             })(),
             Html::tag(
               'span',
-              implode(' ', array_filter([
+              implode(' ', ArrayHelper::withoutBlanks([
                 Html::img($icons->getIconUrl($player->weapon->key), ['class' => [
                   'w-auto',
                   'h-em',

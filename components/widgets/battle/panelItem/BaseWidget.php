@@ -19,8 +19,8 @@ use app\models\Battle2;
 use app\models\Battle3;
 use yii\base\Widget;
 use yii\bootstrap\Html;
+use yii\helpers\ArrayHelper;
 
-use function array_filter;
 use function implode;
 use function sprintf;
 
@@ -163,7 +163,7 @@ abstract class BaseWidget extends Widget
             ),
             Html::tag(
                 'div',
-                implode(' ', array_filter([
+                implode(' ', ArrayHelper::withoutBlanks([
                     $this->getWeaponIcon(),
                     Html::encode($this->getWeaponName()),
                     $this->getSubSpIcon(),

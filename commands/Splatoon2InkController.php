@@ -136,7 +136,7 @@ final class Splatoon2InkController extends Controller
         }
         $ruleKey = TypeHelper::string(TypeHelper::instanceOf($info->rule, stdClass::class)->key);
         $schedule->rule_id = $rules[$ruleKey] ?? throw new Exception("Unknown rule: {$ruleKey}");
-        if ($schedule->isNewRecord || $schedule->dirtyAttributes) {
+        if ($schedule->isNewRecord || $schedule->dirtyAttributes !== []) {
             if (!$schedule->save()) {
                 $this->stderr('Schedule insert/update error at line ' . __LINE__ . "\n");
                 throw new Exception();
@@ -146,7 +146,7 @@ final class Splatoon2InkController extends Controller
 
         $exists = $schedule->getScheduleMaps()->count();
         $stages = TypeHelper::arrayOf(
-            array_filter([
+            ArrayHelper::withoutBlanks([
                 $info->stage_a ?? null,
                 $info->stage_b ?? null,
                 $info->stage_c ?? null,
@@ -243,7 +243,7 @@ final class Splatoon2InkController extends Controller
             ])
             ->all();
         $schedule = null; // 開始・終了が一致するスケジュール
-        if ($schedules) {
+        if ($schedules !== []) {
             foreach ($schedules as $_) {
                 if (
                     strtotime($_->start_at) === $startTime->getTimestamp() &&

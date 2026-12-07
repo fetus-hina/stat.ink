@@ -126,7 +126,7 @@ $label = static fn (string $text): string => Html::tag(
 <?php if ($summary->is_v4) { ?>
   <div class="col-xs-4 col-md-2 mb-3">
     <?= $label(Yii::t('app-show-v2', 'Fest Power (Normal)')) . "\n" ?>
-    <div class="user-number"><?= $summary->fest_power_v4_normal
+    <div class="user-number"><?= $summary->fest_power_v4_normal !== null
       ? Yii::t('app-show-v2', '~{estPower}', [
         'estPower' => $f->asPower(round($summary->fest_power_v4_normal / 10) * 10, 0),
       ])
@@ -135,21 +135,21 @@ $label = static fn (string $text): string => Html::tag(
   </div>
   <div class="col-xs-4 col-md-2 mb-3">
     <?= $label(Yii::t('app-show-v2', 'Fest Power (Pro)')) . "\n" ?>
-    <div class="user-number"><?= $summary->fest_power_v4_pro
+    <div class="user-number"><?= $summary->fest_power_v4_pro !== null
       ? $f->asPower($summary->fest_power_v4_pro, 0)
       : '-'
     ?></div>
   </div>
   <div class="col-xs-4 col-md-2 mb-3">
     <?= $label(Yii::t('app-show-v2', 'Clout (Normal)')) . "\n" ?>
-    <div class="user-number"><?= $summary->clout_normal
+    <div class="user-number"><?= ($summary->clout_normal ?? 0) !== 0
       ? $f->asInteger($summary->clout_normal)
       : '-'
     ?></div>
   </div>
   <div class="col-xs-4 col-md-2 mb-3">
     <?= $label(Yii::t('app-show-v2', 'Clout (Pro)')) . "\n" ?>
-    <div class="user-number"><?= $summary->clout_pro
+    <div class="user-number"><?= ($summary->clout_pro ?? 0) !== 0
       ? $f->asInteger($summary->clout_pro)
       : '-'
     ?></div>
@@ -157,7 +157,7 @@ $label = static fn (string $text): string => Html::tag(
 <?php } else { ?>
   <div class="col-xs-4 col-md-2 mb-3">
     <?= $label(Yii::t('app', 'Fest Power')) . "\n" ?>
-    <div class="user-number"><?= $summary->fest_power_v1
+    <div class="user-number"><?= $summary->fest_power_v1 !== null
       ? $f->asPower($summary->fest_power_v1, 0)
       : '-'
     ?></div>

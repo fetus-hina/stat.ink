@@ -100,10 +100,10 @@ final class WaveForm extends Model
             return null;
         }
 
-        if ($this->special_uses && is_array($this->special_uses)) {
+        if (is_array($this->special_uses)) {
             foreach ($this->special_uses as $spKey => $spCount) {
                 $special = self::key2id($spKey, Special3::class, Special3Alias::class, 'special_id');
-                if ($special) {
+                if ($special !== null) {
                     $spCountN = filter_var($spCount, FILTER_VALIDATE_INT);
                     if (is_int($spCountN) && $spCountN > 0) {
                         $model2 = Yii::createObject([

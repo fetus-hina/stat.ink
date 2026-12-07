@@ -16,6 +16,7 @@ use app\models\BattleTricolorPlayer3;
 use app\models\Splatfest3Theme;
 use app\models\TricolorRole3;
 use app\models\XMatchingGroup3;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -92,7 +93,7 @@ if ($colorClass !== null) {
 <?= Html::beginTag(
   'tr',
   [
-    'class' => array_filter(['bg-warning', $colorClass]),
+    'class' => ArrayHelper::withoutNulls(['bg-warning', $colorClass]),
   ],
 ) . "\n" ?>
   <?= Html::tag(

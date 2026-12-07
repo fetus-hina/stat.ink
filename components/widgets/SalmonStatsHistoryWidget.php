@@ -21,7 +21,6 @@ use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\ServerErrorHttpException;
 
-use function array_filter;
 use function array_keys;
 use function array_map;
 use function array_values;
@@ -98,7 +97,7 @@ final class SalmonStatsHistoryWidget extends Widget
                     ),
                     [
                         'role' => 'presentation',
-                        'class' => array_filter([
+                        'class' => ArrayHelper::withoutBlanks([
                             $key === $this->getDefaultTab() ? 'active' : '',
                         ]),
                     ],
@@ -132,7 +131,7 @@ final class SalmonStatsHistoryWidget extends Widget
                     [
                         'id' => sprintf('%s-%s', $this->id, $key),
                         'role' => 'tabpanel',
-                        'class' => array_filter([
+                        'class' => ArrayHelper::withoutBlanks([
                             'tab-pane',
                             $key === $this->getDefaultTab() ? 'active' : '',
                         ]),

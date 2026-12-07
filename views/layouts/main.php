@@ -29,7 +29,7 @@ AppAsset::register($this);
 Yii::$app->theme->registerAssets($this);
 
 $flashes = Yii::$app->getSession()->getAllFlashes();
-if ($flashes) {
+if ($flashes !== []) {
   BootstrapNotifyAsset::register($this);
   foreach ($flashes as $key => $messages) {
     if (is_array($messages)) {

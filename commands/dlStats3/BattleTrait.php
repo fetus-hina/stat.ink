@@ -35,6 +35,7 @@ use function fseek;
 use function fwrite;
 use function gmdate;
 use function implode;
+use function in_array;
 use function stream_copy_to_stream;
 use function strtotime;
 use function tmpfile;
@@ -233,7 +234,7 @@ trait BattleTrait
                         $battle->rule?->key,
                         $battle->map?->key,
                         (string)(strtotime($battle->end_at ?? '') - strtotime($battle->start_at ?? '')),
-                        $battle->result?->is_win ? 'alpha' : 'bravo',
+                        $battle->result?->is_win === true ? 'alpha' : 'bravo',
                         $battle->is_knockout === null ? '' : ($battle->is_knockout ? 'TRUE' : 'FALSE'),
                         self::rank($battle->rankBefore, $battle->rank_before_s_plus),
                         match ($battle->lobby?->key) {
@@ -332,7 +333,7 @@ trait BattleTrait
                 return false;
             }
 
-            if (!stream_copy_to_stream($fh, $out, null)) {
+            if (in_array(stream_copy_to_stream($fh, $out, null), [0, false], true)) {
                 fclose($out);
                 unlink($outPath);
                 fwrite(STDERR, "Could not write CSV\n");

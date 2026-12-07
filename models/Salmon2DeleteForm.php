@@ -11,6 +11,7 @@ namespace app\models;
 
 use Override;
 use Yii;
+use app\components\helpers\db\DeleteResult;
 use yii\base\Model;
 use yii\web\ServerErrorHttpException;
 
@@ -55,6 +56,6 @@ final class Salmon2DeleteForm extends Model
             throw new ServerErrorHttpException('User mismatch and logic error');
         }
 
-        return !!$model->delete();
+        return DeleteResult::isDeleted($model->delete());
     }
 }

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\AppAsset;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
 use app\components\widgets\BattleSummaryItemWidget;
 use yii\helpers\Html;
@@ -37,7 +38,7 @@ $fmt = Yii::$app->formatter;
       <?= Html::encode(Yii::t('app', 'Battles')) . "\n" ?>
     </div>
     <div class="user-number">
-<?php if (isset($link) && $link) { ?>
+<?php if (!TypeHelper::isBlankOrEmptyArray($link ?? null)) { ?>
       <?= Html::a(
         Html::encode($fmt->asInteger($summary->battle_count)),
         $link,

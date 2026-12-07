@@ -108,7 +108,7 @@ final class LoginForm extends Model
 
         return $appUser->login(
             $user,
-            $this->remember_me
+            (bool)$this->remember_me
                 ? UserAuthKey::VALID_PERIOD
                 : 0,
         );

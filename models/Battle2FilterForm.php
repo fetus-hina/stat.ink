@@ -21,6 +21,7 @@ use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
 use yii\db\ActiveRecord;
+use yii\helpers\ArrayHelper;
 
 use function array_filter;
 use function array_map;
@@ -481,7 +482,7 @@ final class Battle2FilterForm extends Model
                 $formKey = sprintf('%s[filter]', $formName);
             }
 
-            $values = array_filter(
+            $values = ArrayHelper::withoutBlanks(
                 explode(' ', TypeHelper::stringOrEmpty($ret[$formKey] ?? null)),
             );
             $values = array_filter(

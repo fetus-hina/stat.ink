@@ -90,7 +90,7 @@ $total = array_sum(array_map(static fn (DeathCount $row): int => $row->count, $l
           <tbody>
 <?php $rank = 0 ?>
 <?php $last = null ?>
-<?php if (!$list) { ?>
+<?php if ($list === []) { ?>
             <tr>
               <td><?= Html::encode(Yii::t('app', 'There are no data.')) ?></td>
             </tr>

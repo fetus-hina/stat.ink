@@ -140,12 +140,12 @@ $typicalGearDialogId = 'typical-gear-dialog';
 <?php $candidates = $typicalGears[$weapon->id] ?? [] ?>
         <?= Html::beginTag('tr', ['data-key' => $weapon->key]) . "\n" ?>
           <?= Html::beginTag('th', [
-            'class' => array_filter([
+            'class' => ArrayHelper::withoutNulls([
               'text-nowrap',
               'vmiddle',
-              $candidates ? 'typical-gear-trigger' : null,
+              $candidates !== [] ? 'typical-gear-trigger' : null,
             ]),
-            'data' => $candidates
+            'data' => $candidates !== []
               ? [
                 'candidates' => $candidates,
                 'icon' => Icon::s3Weapon($weapon),
@@ -157,9 +157,9 @@ $typicalGearDialogId = 'typical-gear-dialog';
                 ]),
               ]
               : [],
-            'role' => $candidates ? 'button' : null,
+            'role' => $candidates !== [] ? 'button' : null,
             'scope' => 'row',
-            'tabindex' => $candidates ? '0' : null,
+            'tabindex' => $candidates !== [] ? '0' : null,
           ]) . "\n" ?>
             <?= Icon::s3Weapon($weapon, size: '1.2em') . "\n" ?>
             <?= Icon::s3Subweapon($weapon->subweapon, size: '0.8em') . "\n" ?>
@@ -349,7 +349,7 @@ $this->registerJs(vsprintf('(%s)(%s);', [
       ]),
       'dialog' => '#' . $typicalGearDialogId,
       'specials' => (object)ArrayHelper::map(
-        array_filter(array_map(static fn (Weapon3 $weapon): ?Special3 => $weapon->special, $weapons)),
+        ArrayHelper::withoutNulls(array_map(static fn (Weapon3 $weapon): ?Special3 => $weapon->special, $weapons)),
         'key',
         static fn (Special3 $special): array => [
           'icon' => Icon::s3Special($special) ?? '',
@@ -357,7 +357,7 @@ $this->registerJs(vsprintf('(%s)(%s);', [
         ],
       ),
       'subweapons' => (object)ArrayHelper::map(
-        array_filter(array_map(static fn (Weapon3 $weapon): ?Subweapon3 => $weapon->subweapon, $weapons)),
+        ArrayHelper::withoutNulls(array_map(static fn (Weapon3 $weapon): ?Subweapon3 => $weapon->subweapon, $weapons)),
         'key',
         static fn (Subweapon3 $sub): array => [
           'icon' => Icon::s3Subweapon($sub) ?? '',

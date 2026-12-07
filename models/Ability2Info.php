@@ -125,7 +125,7 @@ final class Ability2Info extends Model
                 return implode("\n", $rows);
 
             case 'ink_saver_main':
-                if (!$value = $this->getInkSaverMainCoefficient()) {
+                if (($value = $this->getInkSaverMainCoefficient()) === null) {
                     return null;
                 }
                 return $raw
@@ -135,7 +135,7 @@ final class Ability2Info extends Model
                     ]);
 
             case 'ink_saver_sub':
-                if (!$value = $this->getInkSaverSubCoefficient()) {
+                if (($value = $this->getInkSaverSubCoefficient()) === null) {
                     return null;
                 }
                 return $raw
@@ -233,7 +233,7 @@ final class Ability2Info extends Model
                 return implode("\n", $rows);
 
             case 'special_charge_up':
-                if (!$value = $this->getSpecialChargeUpCoefficient()) {
+                if (($value = $this->getSpecialChargeUpCoefficient()) === null) {
                     return null;
                 }
                 return $raw
@@ -498,7 +498,7 @@ final class Ability2Info extends Model
         ?SplatoonVersion2 $version,
         ?int $gp,
     ): ?array {
-        if ($weapon === null || $attack === null || $version === null || !$gp) {
+        if ($weapon === null || $attack === null || $version === null || ($gp ?? 0) === 0) {
             return null;
         }
 

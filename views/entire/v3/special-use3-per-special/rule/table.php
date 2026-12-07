@@ -17,7 +17,7 @@ use yii\web\View;
  * @var array<int, array{battles: int, wins: int}> $data
  */
 
-if (!$data) {
+if ($data === []) {
   return;
 }
 

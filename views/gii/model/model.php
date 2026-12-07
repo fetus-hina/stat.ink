@@ -119,7 +119,7 @@ use yii\db\ExpressionInterface;
  * @property-write <?= "{$columnWriteType} \${$column->name}\n" ?>
 <?php endif; ?>
 <?php endforeach; ?>
-<?php if ($relations): ?>
+<?php if ($relations !== []): ?>
  *
 <?php foreach ($relations as $name => $relation): ?>
  * @property <?= $relation[1] . ($relation[2] ? '[]' : '') . ($relationNullable($relation[0], $relation[2]) ? '|null' : '') . ' $' . lcfirst($name) . "\n" ?>

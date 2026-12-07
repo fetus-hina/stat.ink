@@ -60,7 +60,7 @@ $this->registerCss('#graph{height:300px}');
         ) . "\n" ?>
       </p>
     </div>
-<?php if ($combineds) : ?>
+<?php if ($combineds !== []) : ?>
     <div class="col-xs-6">
       <p class="text-right">
 <?php foreach ($combineds as $_combined) : ?>

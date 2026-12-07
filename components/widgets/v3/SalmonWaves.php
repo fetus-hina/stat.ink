@@ -226,7 +226,7 @@ final class SalmonWaves extends Widget
                                     return Html::encode('-');
                                 }
 
-                                return $wave['result']
+                                return $wave['result'] === true
                                     ? Label::widget([
                                         'content' => Yii::t('app-salmon2', '✓'),
                                         'color' => 'success',

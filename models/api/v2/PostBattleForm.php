@@ -252,11 +252,8 @@ final class PostBattleForm extends Model
                     Model::EVENT_BEFORE_VALIDATE => 'freshness',
                 ],
                 'value' => function ($event): mixed {
+                    // preserveNonEmptyValues calls it only when empty($this->freshness), 0 included
                     try {
-                        if ($this->freshness) {
-                            return $this->freshness;
-                        }
-
                         if (TypeHelper::isBlank($this->splatnet_json)) {
                             return null;
                         }
@@ -310,7 +307,7 @@ final class PostBattleForm extends Model
             ],
             [['mode'], 'default',
                 'value' => static function (self $model, string $attribute): ?string {
-                    if (!$model->rule) {
+                    if (TypeHelper::isBlank($model->rule)) {
                         return null;
                     }
                     if (($rule = Rule2::findOne(['key' => $model->rule])) === null) {
@@ -375,7 +372,7 @@ final class PostBattleForm extends Model
                     if (in_array($agent, ['ikalog', 'squidtracks', 'splatnet2statink'], true)) {
                         return 'yes';
                     }
-                    if ($this->splatnet_json) {
+                    if (!TypeHelper::isBlankOrEmptyArray($this->splatnet_json)) {
                         try {
                             $json = is_string($this->splatnet_json)
                                 ? Json::decode($this->splatnet_json)
@@ -527,9 +524,9 @@ final class PostBattleForm extends Model
         }
 
         // ミステリーゾーンが指定されていれば、期間からどのレイアウトか特定できるかもしれない
-        $time = $this->start_at
+        $time = !TypeHelper::isBlank($this->start_at)
             ? new DateTimeImmutable('@' . (int)TypeHelper::stringOrEmpty($this->start_at))
-            : ($this->end_at
+            : (!TypeHelper::isBlank($this->end_at)
                 ? new DateTimeImmutable('@' . (int)TypeHelper::stringOrEmpty($this->end_at))->sub(new DateInterval('PT3M'))
                 : new DateTimeImmutable()->sub(new DateInterval('PT3M15S'))
             );
@@ -674,7 +671,7 @@ final class PostBattleForm extends Model
         $battle->has_disconnect = $this->getHasDisconnect();
         $battle->agent_id = $this->getAgentId($this->agent, $this->agent_version);
         $battle->ua_custom = TypeHelper::stringOrNull($this->agent_custom);
-        $battle->ua_variables = $this->agent_variables
+        $battle->ua_variables = !TypeHelper::isBlankOrEmptyArray($this->agent_variables)
             ? Json::encode(
                 $this->agent_variables,
                 JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_FORCE_OBJECT,
@@ -683,7 +680,7 @@ final class PostBattleForm extends Model
         $battle->start_at = $datetime($this->start_at);
         $battle->end_at = $datetime($this->end_at);
         $battle->use_for_entire = $this->getIsUsableForEntireStats();
-        if ($this->gears) {
+        if (!TypeHelper::isBlankOrEmptyArray($this->gears)) {
             $battle->headgear_id = $this->processGear('headgear');
             $battle->clothing_id = $this->processGear('clothing');
             $battle->shoes_id = $this->processGear('shoes');
@@ -702,7 +699,7 @@ final class PostBattleForm extends Model
 
     public function toEvents(Battle2 $battle): ?BattleEvents2
     {
-        if (!$this->events) {
+        if (TypeHelper::isBlankOrEmptyArray($this->events)) {
             return null;
         }
         return Yii::createObject([
@@ -749,7 +746,7 @@ final class PostBattleForm extends Model
 
     public function toSplatnetJson(Battle2 $battle): ?Battle2Splatnet
     {
-        if (!$this->splatnet_json) {
+        if (TypeHelper::isBlankOrEmptyArray($this->splatnet_json)) {
             return null;
         }
         return Yii::createObject([
@@ -890,7 +887,7 @@ final class PostBattleForm extends Model
         }
 
         $gearModel = $gearForm->getGearModel(); // may null
-        $primaryAbility = $gearForm->primary_ability
+        $primaryAbility = !TypeHelper::isBlank($gearForm->primary_ability)
             ? Ability2::findOne(['key' => $gearForm->primary_ability])
             : null;
         $secondaryAbilityIdList = [];

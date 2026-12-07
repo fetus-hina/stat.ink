@@ -62,7 +62,7 @@ $rows[] = implode(' ', [
 ]);
 
 if (
-  ($abilities = $battle->getGearAbilitySummary()) &&
+  ($abilities = $battle->getGearAbilitySummary()) !== null &&
   isset($abilities['main_power_up']) &&
   $abilities['main_power_up']->get57Format() > 0
 ) {

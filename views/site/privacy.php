@@ -98,7 +98,7 @@ $this->title = $title;
           </td>
         </tr>
 <?php } ?>
-<?php if (Yii::$app->user->enableAutoLogin && Yii::$app->user->identityCookie) { ?>
+<?php if (Yii::$app->user->enableAutoLogin && Yii::$app->user->identityCookie !== []) { ?>
         <tr>
           <td><?= Html::encode($myOrigin) ?></td>
           <td><code><?= Html::encode(TypeHelper::string(Yii::$app->user->identityCookie['name'])) ?></code></td>

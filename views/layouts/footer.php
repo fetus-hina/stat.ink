@@ -45,7 +45,7 @@ if (!is_string($discordInviteCode)) {
   <div class="container text-muted">
     <div class="footer-version">
       <?= Html::encode(Yii::$app->name) . "\n" ?>
-      <?= implode(', ', array_filter([
+      <?= implode(', ', ArrayHelper::withoutBlanks([
         sprintf(
           'Version %s',
           Html::encode($ver),

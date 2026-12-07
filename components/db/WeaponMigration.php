@@ -10,10 +10,10 @@ declare(strict_types=1);
 namespace app\components\db;
 
 use Exception;
+use app\components\helpers\TypeHelper;
 use yii\db\Expression;
 use yii\db\Query;
-
-use function array_filter;
+use yii\helpers\ArrayHelper;
 
 trait WeaponMigration
 {
@@ -37,7 +37,7 @@ trait WeaponMigration
             $canonical,
             $splatnet
         ): void {
-            $this->insert('weapon2', array_filter([
+            $this->insert('weapon2', ArrayHelper::withoutNulls([
                 'key' => $key,
                 'name' => $name,
                 'type_id' => $this->findId('weapon_type2', $type),
@@ -113,7 +113,7 @@ trait WeaponMigration
             ->where(['key' => $key])
             ->limit(1)
             ->scalar();
-        if (!$id) {
+        if (TypeHelper::isBlank($id)) {
             throw new Exception("Could not found {$key} in {$table}");
         }
 

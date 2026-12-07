@@ -69,7 +69,7 @@ final class UserStatReportAction extends BaseAction
             ]);
             return null;
         }
-        return $form->month
+        return !TypeHelper::isBlank($form->month)
             ? $this->runMonth($form)
             : $this->runYear($form);
     }

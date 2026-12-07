@@ -126,7 +126,7 @@ final class UserStatNawabariAction extends BaseAction
             $bonus = TypeHelper::int(TypeHelper::array($battle['bonus'])['bonus']);
             $inkedByMap[$mapKey][] = max(
                 0,
-                TypeHelper::int($battle['my_point']) - ($battle['is_win'] ? $bonus : 0),
+                TypeHelper::int($battle['my_point']) - ($battle['is_win'] === true ? $bonus : 0),
             );
         }
 

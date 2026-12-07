@@ -24,7 +24,7 @@ use yii\web\View;
 
 $f = Yii::$app->formatter;
 
-if ($player->is_crowned || $player->crown !== null) {
+if ($player->is_crowned === true || $player->crown !== null) {
   echo Html::tag(
     'div',
     Icon::s3Crown($player->crown ?? 'x') ?? '',

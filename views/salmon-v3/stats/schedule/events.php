@@ -13,6 +13,7 @@ use app\models\SalmonEvent3;
 use app\models\SalmonMap3;
 use app\models\SalmonWaterLevel2;
 use app\models\User;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -26,7 +27,7 @@ use yii\web\View;
  * @var array<int, SalmonWaterLevel2> $tides
  */
 
-if (!$eventStats) {
+if ($eventStats === []) {
   return;
 }
 
@@ -68,7 +69,7 @@ if (!$eventStats) {
 </div>
 <?= Html::tag(
   'p',
-  implode(' ', array_filter([
+  implode(' ', ArrayHelper::withoutBlanks([
     $map !== null
       ? Yii::t(
         'app-salmon3',

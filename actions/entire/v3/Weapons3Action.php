@@ -376,7 +376,7 @@ final class Weapons3Action extends Action
         }
 
         $xpFilter = TypeHelper::intOrNull($xpFilter);
-        if ($lobby?->key !== 'xmatch' || !$xpFilter) {
+        if ($lobby?->key !== 'xmatch' || ($xpFilter ?? 0) === 0) {
             return null;
         }
 

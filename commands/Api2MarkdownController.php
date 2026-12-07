@@ -452,7 +452,7 @@ final class Api2MarkdownController extends Controller
                     $title->splatnet_str !== null
                         ? sprintf('`%s`', $title->splatnet_str)
                         : false,
-                ])),
+                ], static fn (mixed $v): bool => $v !== false)),
                 implode('<br>', [
                     Yii::t('app-salmon-boss2', $title->name, [], 'ja-JP'),
                     $title->name,

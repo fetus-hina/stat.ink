@@ -139,7 +139,7 @@ trait StatsTrait
      */
     private static function saveAggregatedStats(Connection $db, User $user, array $row): bool
     {
-        $lobby = $row['lobby_id']
+        $lobby = $row['lobby_id'] !== null
             ? Lobby3::find()
                 ->andWhere(['id' => $row['lobby_id']])
                 ->limit(1)

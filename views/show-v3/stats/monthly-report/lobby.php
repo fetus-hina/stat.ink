@@ -11,6 +11,7 @@ use app\components\widgets\Icon;
 use app\models\Lobby3;
 use app\models\Spl3YearMonthForm;
 use app\models\User;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -23,7 +24,7 @@ use yii\web\View;
  */
 
 // Columns: 2 (xs - md), 4 (lg)
-$clearfix = static fn (int $count): string => implode('', array_filter([
+$clearfix = static fn (int $count): string => implode('', ArrayHelper::withoutBlanks([
   $count % 2 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-xs-block visible-sm-block visible-md-block']) : null,
   $count % 4 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-lg-block']) : null,
 ]));
@@ -31,7 +32,7 @@ $clearfix = static fn (int $count): string => implode('', array_filter([
 ?>
 <?= Html::tag(
   'h3',
-  implode(' ', array_filter([
+  implode(' ', ArrayHelper::withoutBlanks([
     Icon::s3Lobby($lobby),
     Html::encode(Yii::t('app-lobby3', $lobby->name)),
   ])),

@@ -17,7 +17,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$playerStats) {
+if ($playerStats === []) {
   return;
 }
 

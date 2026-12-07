@@ -22,7 +22,7 @@ return [
       ->orderBy(['id' => SORT_ASC])
       ->all();
 
-    if (!$intermediates) {
+    if ($intermediates === []) {
       return null;
     }
 

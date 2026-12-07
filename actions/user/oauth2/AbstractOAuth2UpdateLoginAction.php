@@ -17,6 +17,7 @@ use RuntimeException;
 use Throwable;
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\DeleteResult;
 use app\models\User;
 use yii\base\Action;
 use yii\db\ActiveRecord;
@@ -87,7 +88,7 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
         $provider = $this->createProvider();
         $sessionKey = $this->getSessionKeyState();
 
-        if ($request->get('error')) {
+        if (!TypeHelper::isBlank($request->get('error'))) {
             $session->remove($sessionKey);
             return $response->redirect(Url::to(['user/profile'], true), 303);
         }
@@ -121,7 +122,7 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
             try {
                 $existing = $this->getCurrentUserLink($user);
                 if ($existing !== null) {
-                    if (!$existing->delete()) {
+                    if (!DeleteResult::isDeleted($existing->delete())) {
                         throw new Exception();
                     }
                 }

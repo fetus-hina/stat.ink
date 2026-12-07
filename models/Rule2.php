@@ -113,7 +113,7 @@ final class Rule2 extends ActiveRecord
                 ->andWhere(['mode2.key' => $mode]);
         }
 
-        if ($queryCallback && is_callable($queryCallback)) {
+        if (is_callable($queryCallback)) {
             call_user_func($queryCallback, $query);
         }
 

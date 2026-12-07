@@ -73,6 +73,20 @@ final class TypeHelper
             || ($value instanceof Stringable && (string)$value === '');
     }
 
+    /**
+     * Returns whether the value is blank as isBlank() tells, or an empty array
+     *
+     * It is for an input that may be a string or an array, such as a request parameter.
+     * Unlike empty(), 0 and '0' are not empty.
+     *
+     * @phpstan-assert-if-true =false|''|array{}|Stringable|null $value
+     * @phpstan-assert-if-false !=(false|''|array{}|null) $value
+     */
+    public static function isBlankOrEmptyArray(mixed $value): bool
+    {
+        return $value === [] || self::isBlank($value);
+    }
+
     public static function int(mixed $value): int
     {
         $value = self::intOrNull($value);

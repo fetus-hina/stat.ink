@@ -74,7 +74,7 @@ $fmt = Yii::$app->formatter;
     ) . "\n" ?>
   </div>
 
-<?php if ($schedules) { ?>
+<?php if ($schedules !== []) { ?>
   <div class="mb-3">
     <?= Html::tag(
       'select',

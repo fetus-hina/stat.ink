@@ -76,7 +76,7 @@ foreach ($series as $key => $info) {
   $n = $histograms[$key]['n'];
   $bins = $histograms[$key]['bins'];
   $data = [];
-  if ($bins && $minBin !== null && $maxBin !== null) {
+  if ($bins !== [] && $minBin !== null && $maxBin !== null) {
     // fill empty bins with zero to draw the polygon continuously
     $steps = (int)round(($maxBin - $minBin) / $width);
     for ($i = 0; $i <= $steps; ++$i) {

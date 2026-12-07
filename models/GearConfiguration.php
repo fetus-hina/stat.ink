@@ -125,7 +125,7 @@ final class GearConfiguration extends ActiveRecord
         return [
             'gear' => $this->gear !== null ? $this->gear->toJsonArray() : null,
             'primary_ability' => $this->primaryAbility !== null ? $this->primaryAbility->toJsonArray() : null,
-            'secondary_abilities' => $this->secondaries
+            'secondary_abilities' => $this->secondaries !== []
                 ? array_map(
                     static fn ($o): ?array => $o->toJsonArray(),
                     $this->secondaries,

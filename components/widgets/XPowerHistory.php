@@ -119,7 +119,7 @@ final class XPowerHistory extends Widget
         if (
             $this->current->rule_id === null ||
             ($this->current->x_power_after === null &&
-            !$this->current->estimate_x_power) ||
+            ($this->current->estimate_x_power ?? 0) === 0) ||
             $this->current->rank_id !== $rankX->id ||
             // not Rank X
             $this->current->lobby_id !== $standardLobby->id ||

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\db\Migration;
+use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
 final class m181106_083644_fix_jetsweeper_special extends Migration
@@ -44,7 +45,8 @@ final class m181106_083644_fix_jetsweeper_special extends Migration
             ->where(['key' => $key])
             ->limit(1);
 
-        if (!$value = $query->scalar()) {
+        $value = $query->scalar();
+        if (TypeHelper::isBlank($value)) {
             throw new Exception("Unknown special: {$key}");
         }
 

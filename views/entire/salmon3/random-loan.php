@@ -20,6 +20,7 @@ use app\models\SalmonWeapon3;
 use yii\bootstrap\Progress;
 use yii\data\ArrayDataProvider;
 use yii\grid\GridView;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\Controller;
@@ -148,7 +149,7 @@ $dataProvider = Yii::createObject([
       '',
       array_map(
         static fn (string $html): string => Html::tag('li', $html),
-        array_filter(
+        ArrayHelper::withoutBlanks(
           array_merge(
             [
               $schedule->big_map_id !== null || $schedule->is_random_map_big_run
