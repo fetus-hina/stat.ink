@@ -43,6 +43,7 @@ final class m171223_203717_update_automated_flag extends Migration
     #[Override]
     public function safeDown()
     {
-        return true;
+        echo "m171223_203717_update_automated_flag cannot be reverted.\n";
+        return false;
     }
 }

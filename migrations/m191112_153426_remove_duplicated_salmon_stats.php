@@ -44,6 +44,7 @@ final class m191112_153426_remove_duplicated_salmon_stats extends Migration
     #[Override]
     public function down()
     {
-        return true;
+        echo "m191112_153426_remove_duplicated_salmon_stats cannot be reverted.\n";
+        return false;
     }
 }
