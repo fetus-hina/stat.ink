@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use NoDiscard;
 use Yii;
 
 use function is_array;
@@ -65,6 +66,7 @@ final class PasskeyReauth
     /**
      * Checks the re-authentication state and invalidates it (one-time use)
      */
+    #[NoDiscard('the result is the outcome of the check')]
     public static function consume(int $userId): bool
     {
         $session = Yii::$app->session;

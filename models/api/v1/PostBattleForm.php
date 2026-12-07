@@ -11,6 +11,7 @@ namespace app\models\api\v1;
 
 use Exception;
 use Generator;
+use NoDiscard;
 use Override;
 use RuntimeException;
 use Stringable;
@@ -967,6 +968,7 @@ final class PostBattleForm extends Model
     /**
      * @return Resource<string>|false
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     public function acquireLock(int $timeout = 60): Resource|false
     {
         try {

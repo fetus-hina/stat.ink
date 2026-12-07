@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use NoDiscard;
 use Override;
 use Yii;
 use yii\base\Component;
@@ -26,6 +27,7 @@ final class CriticalSection extends Component
     /**
      * @return Resource<string>
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     public static function lock(
         string $name,
         int $timeout = 0,
@@ -56,6 +58,7 @@ final class CriticalSection extends Component
     /**
      * @return Resource<string>
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     public function enter(): Resource
     {
         if (TypeHelper::isBlank($this->name)) {

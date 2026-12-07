@@ -12,6 +12,7 @@ namespace app\models;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use LogicException;
+use NoDiscard;
 use Override;
 use Throwable;
 use Webauthn\CredentialRecord;
@@ -94,6 +95,7 @@ final class PasskeyAttestationForm extends Model
      * The options must be built the same way as those sent to the browser.
      * On failure, $errorCode is set. The details are logged, not exposed to the client.
      */
+    #[NoDiscard('the result is the outcome of the check')]
     public function verify(PublicKeyCredentialCreationOptions $options): bool
     {
         $this->errorCode = null;

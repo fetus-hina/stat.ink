@@ -13,6 +13,7 @@ use DateInterval;
 use DateTime;
 use DateTimeImmutable;
 use DateTimeZone;
+use NoDiscard;
 use Yii;
 use app\actions\entire\UsersAction;
 use app\components\helpers\DateTimeFormatter;
@@ -223,6 +224,7 @@ trait Splatoon3
     /**
      * @return Resource<string>
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     private function utc3(): Resource
     {
         $conn = Yii::$app->db;

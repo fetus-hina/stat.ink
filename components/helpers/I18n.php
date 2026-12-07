@@ -11,6 +11,7 @@ namespace app\components\helpers;
 
 use DateTimeImmutable;
 use DateTimeZone;
+use NoDiscard;
 use RuntimeException;
 use TypeError;
 use Yii;
@@ -142,6 +143,7 @@ final class I18n
     /**
      * @return Resource<array{int, string}>
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     private static function switchSystemLocale(int $category, string $locale): Resource
     {
         $oldLocale = setlocale($category, '0'); // get current locale

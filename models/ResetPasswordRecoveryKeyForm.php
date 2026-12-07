@@ -118,7 +118,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
             $isValid = Password::verify($secret, $key->secret_hash);
         } else {
             // Mitigate timing attacks by always running the slow verify
-            Password::verify($secret, Password::dummyHash());
+            (void)Password::verify($secret, Password::dummyHash());
         }
 
         if (!$isValid) {
