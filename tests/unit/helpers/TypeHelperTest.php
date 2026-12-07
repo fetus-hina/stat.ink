@@ -270,6 +270,29 @@ final class TypeHelperTest extends Unit
         ];
     }
 
+    /**
+     * @dataProvider provideNonEmptyStringOrNull
+     */
+    public function testNonEmptyStringOrNull(string|false|null $value, ?string $expected): void
+    {
+        $this->assertSame($expected, TypeHelper::nonEmptyStringOrNull($value));
+    }
+
+    /**
+     * @return array<string, array{string|false|null, string|null}>
+     */
+    public function provideNonEmptyStringOrNull(): array
+    {
+        return [
+            'string' => ['a', 'a'],
+            'zero string' => ['0', '0'],
+            'space' => [' ', ' '],
+            'empty string' => ['', null],
+            'false' => [false, null],
+            'null' => [null, null],
+        ];
+    }
+
     private static function stringable(string $value): Stringable
     {
         return new class ($value) implements Stringable {
