@@ -66,6 +66,7 @@
     "mspirkov/yii2-phpstan": "^0.21.0",
     "nikic/php-parser": "^4.19.5 || ^5.10.0",
     "phpstan/phpstan-deprecation-rules": "^2.0.6",
+    "phpstan/phpstan-strict-rules": "^2.1.3",
     "sebastian/diff": "^4.0.6 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0",
     "squizlabs/php_codesniffer": "^4.0.4",
     "yiisoft/yii2-debug": "^2.1.28",

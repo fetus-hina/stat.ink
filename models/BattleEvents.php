@@ -91,7 +91,7 @@ final class BattleEvents extends ActiveRecord
     public function decodeEvents(): void
     {
         if (str_starts_with($this->events, 'gz')) {
-            $binary = base64_decode(substr($this->events, 2));
+            $binary = TypeHelper::string(base64_decode(substr($this->events, 2), true));
             $this->events = TypeHelper::string(gzdecode($binary));
         }
     }

@@ -108,7 +108,7 @@ JS) ?>
 .trends img{width:100%;height:auto}
 CSS) ?>
 <?php $hasTrend = true ?>
-      <h3><?= Html::Encode(Yii::t('app', 'Trends')) ?></h3>
+      <h3><?= Html::encode(Yii::t('app', 'Trends')) ?></h3>
       <div class="trends">
         <ul>
           <?= implode('', array_map(

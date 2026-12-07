@@ -160,7 +160,7 @@ final class CounterAction extends Action
                 'type' => $type,
                 'icon' => $iconUrl,
                 'label' => Yii::t('app-counter', $labelEn),
-                'count' => (int)$count,
+                'count' => $count,
             ],
         ];
     }

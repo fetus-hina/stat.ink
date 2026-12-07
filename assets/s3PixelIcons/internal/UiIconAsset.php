@@ -14,9 +14,6 @@ use app\assets\s3PixelIcons\AssetBundle;
 
 abstract class UiIconAsset extends AssetBundle
 {
-    /**
-     * @var string
-     */
     #[Override]
     public $sourcePath = '@s3-pixel-icons/UI Icons';
 

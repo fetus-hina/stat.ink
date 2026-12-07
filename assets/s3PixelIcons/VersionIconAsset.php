@@ -13,15 +13,9 @@ use Override;
 
 final class VersionIconAsset extends AssetBundle
 {
-    /**
-     * @var string
-     */
     #[Override]
     public $sourcePath = '@s3-pixel-icons/Game Selection Icons';
 
-    /**
-     * @var array<string, string>
-     */
     #[Override]
     public array $fileNameMap = [
         'Splatoon 1.png' => 's1.png',

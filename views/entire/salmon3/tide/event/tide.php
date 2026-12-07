@@ -31,18 +31,12 @@ use yii\web\View;
 EntireSalmon3TideAsset::register($this);
 RatioAsset::register($this);
 
-/**
- * @var array<string, int> $values
- */
 $values = ArrayHelper::map(
   $stats,
   static fn (StatSalmon3TideEvent $model): string => (string)(int)$model->event_id,
   static fn (StatSalmon3TideEvent $model): int => $model->jobs,
 );
 
-/**
- * @var array<string, string> $labels
- */
 $labels = array_map(
   static fn (SalmonEvent3 $model): string => Yii::t('app-salmon-event3', $model->name),
   $events,

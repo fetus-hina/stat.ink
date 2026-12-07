@@ -228,7 +228,7 @@ $systematicError = (static function () use ($rule): ?float {
   </p>
 <?php
 $maxWP = max(0.0, ...array_map(
-  static fn (WeaponEntry $model): float => (float)$model->wp,
+  static fn (WeaponEntry $model): float => $model->wp,
   $rule->data->weapons,
 ));
 ?>
@@ -513,9 +513,9 @@ $maxWP = max(0.0, ...array_map(
 <?php $_list = array_map(
   static fn (WeaponEntry $model): array => [
     (float)$model->ink_performance,
-    (float)$model->wp,
+    $model->wp,
     $model->name,
-    (int)$model->count,
+    $model->count,
   ],
   $rule->data->weapons,
 );

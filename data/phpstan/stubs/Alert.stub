@@ -1,0 +1,14 @@
+<?php
+
+namespace yii\bootstrap;
+
+// Types $closeButton as its description says: the options of the button tag, or false. See
+// AttributeBehavior.stub for why, and Connection.stub for why the class has neither a PHPDoc nor
+// a parent.
+class Alert
+{
+    /**
+     * @var array<string, mixed>|false
+     */
+    public $closeButton = [];
+}

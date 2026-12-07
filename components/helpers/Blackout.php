@@ -25,7 +25,7 @@ final class Blackout
     public static function getBlackoutTargetList(
         mixed $lobbyKey,
         BlackoutMode $mode,
-        mixed $myPosition,
+        int|false $myPosition,
     ): array {
         if ($myPosition === false) {
             return [];
@@ -96,14 +96,14 @@ final class Blackout
     }
 
     /**
-     * @param array<mixed> $except
+     * @param list<int> $except
      * @return array<int, int>
      */
     private static function createList(array $except): array
     {
         return array_filter(
             range(1, 8),
-            static fn ($pos): bool => !in_array($pos, $except),
+            static fn (int $pos): bool => !in_array($pos, $except, true),
         );
     }
 }

@@ -29,7 +29,7 @@ $ver = Yii::$app->version;
 $revL = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.longHash'));
 $revS = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.shortHash'));
 if ($tmp = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.lastCommitted'))) {
-  $committed = new DateTimeImmutable($tmp)->setTimeZone(new DateTimeZone(Yii::$app->timeZone));
+  $committed = new DateTimeImmutable($tmp)->setTimezone(new DateTimeZone(Yii::$app->timeZone));
 } else {
   $committed = null;
 }
@@ -68,7 +68,7 @@ if (!is_string($discordInviteCode)) {
               ),
             ),
             [
-              'datetime' => $committed->setTimeZone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
+              'datetime' => $committed->setTimezone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
             ],
           )
           : null,
@@ -77,7 +77,7 @@ if (!is_string($discordInviteCode)) {
     <div class="footer-author">
       <?= implode(' ', [
         Html::encode(sprintf(
-          'Copyright © 2015-%d AIZAWA Hina.',
+          'Copyright © 2015-%s AIZAWA Hina.',
           $committed ? $committed->format('Y') : 2017,
         )),
         Html::a(

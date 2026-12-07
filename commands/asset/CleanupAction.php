@@ -88,7 +88,7 @@ final class CleanupAction extends Action
                 substr($entry->getBasename(), 0, 1) !== '.'
             ) {
                 $results[$entry->getPathname()] = new DateTimeImmutable()
-                    ->setTimezone(new DateTimeZOne('Etc/UTC'))
+                    ->setTimezone(new DateTimeZone('Etc/UTC'))
                     ->setTimestamp(TypeHelper::int($entry->getMTime()));
             }
         }

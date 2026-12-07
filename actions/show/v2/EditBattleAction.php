@@ -69,15 +69,12 @@ final class EditBattleAction extends Action
             $del->battle = $battle->id;
             if (Yii::$app->request->post('_action') === 'delete') {
                 if ($del->validate()) {
-                    $transaction = Yii::$app->db->beginTransaction();
-                    if ($del->delete()) {
-                        $transaction->commit();
+                    if (Yii::$app->db->transactionEx(static fn (): bool => $del->delete())) {
                         return TypeHelper::instanceOf($this->controller, Controller::class)->redirect([
                             'show-v2/user',
                             'screen_name' => $battle->user->screen_name,
                         ]);
                     }
-                    $transaction->rollback();
                 }
             } else {
                 if ($form->validate()) {

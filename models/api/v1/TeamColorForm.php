@@ -90,7 +90,7 @@ final class TeamColorForm extends Model
             return;
         }
         [$r, $g, $b] = $this->rgb;
-        $this->hue = (int)Color::getHueFromRGB(
+        $this->hue = Color::getHueFromRGB(
             InputValueHelper::colorComponent($r),
             InputValueHelper::colorComponent($g),
             InputValueHelper::colorComponent($b),

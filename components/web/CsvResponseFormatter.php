@@ -71,7 +71,7 @@ final class CsvResponseFormatter extends Component implements ResponseFormatterI
         mb_substitute_character($this->substituteCharacter);
 
         $tmpfile = tmpfile() ?: throw new RuntimeException('Could not create a temporary file');
-        if ($this->appendBOM && in_array($this->outputCharset, ['UTF-8', 'UTF-16', 'UTF-32'])) {
+        if ($this->appendBOM && in_array($this->outputCharset, ['UTF-8', 'UTF-16', 'UTF-32'], true)) {
             fwrite($tmpfile, mb_convert_encoding("\xfe\xff", $this->outputCharset, 'UTF-16BE'));
         }
         // The actions pass the rows as generators

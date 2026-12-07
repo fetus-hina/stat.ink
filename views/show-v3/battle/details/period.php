@@ -37,7 +37,7 @@ return [
       ),
       Html::encode(
         Yii::t('app', '{from} - {to}', [
-          'from' => Yii::$app->formatter->asDateTime($from, 'short'),
+          'from' => Yii::$app->formatter->asDatetime($from, 'short'),
           'to' => Yii::$app->formatter->asTime($to, 'short'),
         ]),
       ),

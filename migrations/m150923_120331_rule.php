@@ -22,7 +22,7 @@ final class m150923_120331_rule extends Migration
             'name' => $this->string(32)->notNull()->unique(),
         ]);
         $this->createTable('rule', [
-            'id' => $this->primarykey(),
+            'id' => $this->primaryKey(),
             'mode_id' => $this->integer()->notNull(),
             'key' => $this->string(16)->notNull()->unique(),
             'name' => $this->string(32)->notNull()->unique(),

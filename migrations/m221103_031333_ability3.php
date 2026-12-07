@@ -28,7 +28,7 @@ final class m221103_031333_ability3 extends Migration
     {
         $this->createTable('{{%ability3}}', [
             'id' => $this->primaryKey(),
-            'key' => $this->apikey3()->notNull()->unique(),
+            'key' => $this->apiKey3()->notNull()->unique(),
             'name' => $this->string(32)->notNull(),
             'rank' => $this->integer()->notNull()->unique(),
             'primary_only' => $this->boolean()->notNull(),

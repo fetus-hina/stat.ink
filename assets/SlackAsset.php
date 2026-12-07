@@ -16,23 +16,14 @@ use yii\web\YiiAsset;
 
 final class SlackAsset extends AssetBundle
 {
-    /**
-     * @var string
-     */
     #[Override]
     public $sourcePath = '@app/resources/.compiled/slack';
 
-    /**
-     * @var list<string>
-     */
     #[Override]
     public $js = [
         'slack.js',
     ];
 
-    /**
-     * @var list<class-string<AssetBundle>>
-     */
     #[Override]
     public $depends = [
         ApiFetchAsset::class,

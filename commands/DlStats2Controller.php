@@ -300,7 +300,7 @@ final class DlStats2Controller extends Controller
     private static function startDay(): DateTimeImmutable
     {
         return new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Asia/Tokyo'))
+            ->setTimezone(new DateTimeZone('Asia/Tokyo'))
             ->setDate(2017, 8, 10)
             ->setTime(0, 0, 0);
     }
@@ -308,7 +308,7 @@ final class DlStats2Controller extends Controller
     private static function today(): DateTimeImmutable
     {
         return new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Asia/Tokyo'))
+            ->setTimezone(new DateTimeZone('Asia/Tokyo'))
             ->setTimestamp(DateTimeHelper::requestTime())
             ->setTime(0, 0, 0);
     }

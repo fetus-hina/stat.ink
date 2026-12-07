@@ -186,9 +186,9 @@ $f = Yii::$app->formatter;
 <?php $t = new DateTimeImmutable($model->end_at, new DateTimeZone(Yii::$app->timeZone)) ?>
     <?= Html::tag(
       'time',
-      Html::encode($f->asDateTime($t, 'short')),
+      Html::encode($f->asDatetime($t, 'short')),
       [
-        'datetime' => $t->setTimeZone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
+        'datetime' => $t->setTimezone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
       ],
     ) . "\n" ?>
 <?php endif ?>
@@ -202,8 +202,8 @@ $f = Yii::$app->formatter;
       Html::encode($f->asRelativeTime($t, DateTimeHelper::requestTime())),
       [
         'class' => 'auto-tooltip',
-        'title' => $f->asDateTime($t, 'medium'),
-        'datetime' => $t->setTimeZone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
+        'title' => $f->asDatetime($t, 'medium'),
+        'datetime' => $t->setTimezone(new DateTimeZone('Etc/UTC'))->format(DateTime::ATOM),
       ],
     ) . "\n" ?>
 <?php endif ?>

@@ -147,7 +147,7 @@ class Dialog extends Widget implements Stringable
             return '';
         }
 
-        $footer = (string)$this->footer;
+        $footer = $this->footer;
         if ($footer === static::FOOTER_OK) {
             $footer = Html::tag(
                 'button',

@@ -132,7 +132,7 @@ final class PlayerForm extends Model
                 [
                     'class' => $isTricolor ? BattleTricolorPlayer3::class : BattlePlayer3::class,
                     'battle_id' => $battle->id,
-                    'is_me' => (bool)($isOurTeam && self::boolVal($this->me)),
+                    'is_me' => $isOurTeam && self::boolVal($this->me),
                     'rank_in_team' => self::intVal($this->rank_in_team),
                     'name' => self::strVal($this->name),
                     'number' => self::hashNumberVal($this->number),

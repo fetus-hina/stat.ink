@@ -13,9 +13,6 @@ use Override;
 
 final class ModeBackgroundAsset extends AssetBundle
 {
-    /**
-     * @var string
-     */
     #[Override]
     public $sourcePath = '@s3-pixel-icons/Mode Backgrounds';
 

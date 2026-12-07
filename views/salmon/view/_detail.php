@@ -188,8 +188,8 @@ $widget = Yii::createObject([
             [
               'class' => 'auto-tooltip',
               'title' => Yii::t('app', 'Search {from} - {to}', [
-                'from' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asDateTime($schedule->start_at, 'short'),
-                'to' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asDateTime($schedule->end_at, 'short'),
+                'from' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asDatetime($schedule->start_at, 'short'),
+                'to' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->asDatetime($schedule->end_at, 'short'),
               ]),
             ],
           ),

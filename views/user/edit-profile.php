@@ -181,7 +181,7 @@ JS) ?>
           Html::encode(Yii::t('app-user', 'Capture Environment')),
         ]),
       )
-      ->textArea([
+      ->textarea([
         'style' => [
           'height' => '10em',
         ],

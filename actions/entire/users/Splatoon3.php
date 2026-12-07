@@ -115,7 +115,7 @@ trait Splatoon3
         $tz = $this->utc3();
         try {
             $endAt = new DateTimeImmutable()
-                ->setTimeZone(new DateTimeZone('Etc/UTC'))
+                ->setTimezone(new DateTimeZone('Etc/UTC'))
                 ->setTimestamp(DateTimeHelper::requestTime());
             $startAt = $endAt->sub(new DateInterval('PT24H'));
             $list = array_map(

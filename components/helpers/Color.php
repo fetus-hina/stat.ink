@@ -36,14 +36,7 @@ final class Color
             default => 60 * (($r - $g) / ($max - $min)) + 240,
         };
 
-        $hue = (int)round($hue);
-        while ($hue >= 360) {
-            $hue -= 360;
-        }
-        while ($hue < 0) {
-            $hue += 360;
-        }
-        return $hue;
+        return ((int)round($hue) % 360 + 360) % 360;
     }
 
     /**

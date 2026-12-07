@@ -33,7 +33,7 @@ final class m230703_015652_eggstra_official_results extends Migration
 
         if (is_int($id)) {
             $this->insert('{{%eggstra_work_official_result3}}', [
-                'schedule_id' => (int)$id,
+                'schedule_id' => $id,
                 'gold' => 217,
                 'silver' => 178,
                 'bronze' => 143,

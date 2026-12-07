@@ -178,7 +178,7 @@ final class Battle
     public static function getActivityDisplayRange(): array
     {
         $today = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Etc/UTC'))
+            ->setTimezone(new DateTimeZone('Etc/UTC'))
             ->setTimestamp(time())
             ->setTime(23, 59, 59);
 

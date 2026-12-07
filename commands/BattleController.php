@@ -22,7 +22,7 @@ final class BattleController extends Controller
 {
     public function actionDelete(string $id): ?int
     {
-        $battle = Battle::findOne(['id' => (int)(string)$id]);
+        $battle = Battle::findOne(['id' => (int)$id]);
         if (!$battle) {
             $this->stderr("Could not find specified battle \"{$id}\"\n", Console::FG_RED);
             return 1;
@@ -35,7 +35,7 @@ final class BattleController extends Controller
 
     public function actionTestSlack(string $id): ?int
     {
-        $battle = Battle::findOne(['id' => (int)(string)$id]);
+        $battle = Battle::findOne(['id' => (int)$id]);
         if (!$battle) {
             $this->stderr("Could not find specified battle \"{$id}\"\n", Console::FG_RED);
             return 1;

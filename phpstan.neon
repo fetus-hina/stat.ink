@@ -3,6 +3,8 @@ includes:
   - phar://phpstan.phar/conf/bleedingEdge.neon
   # Reports the uses of deprecated classes, methods and constants (#2192)
   - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+  # Stricter checks, turned on one group at a time (#2193)
+  - vendor/phpstan/phpstan-strict-rules/rules.neon
   - vendor/mspirkov/yii2-phpstan/extension.neon
   - data/phpstan/extensions.neon
 
@@ -11,6 +13,21 @@ parameters:
   # #[Override] on the methods that override or implement a parent's (#2129)
   checkMissingOverrideMethodAttribute: true
   phpVersion: 80500
+
+  # The groups of phpstan-strict-rules that still report errors (#2193)
+  checkExplicitMixedMissingReturn: false
+  reportMaybesInMethodSignatures: false
+  reportStaticMethodSignatures: false
+  strictRules:
+    # Not truthy: array_filter() without a callback drops what is falsy, like the conditions
+    strictArrayFilter: false
+    # Registered below to look at the native types only
+    uselessCast: false
+    booleansInConditions: false
+    booleansInLoopConditions: false
+    disallowedShortTernary: false
+    noVariableVariables: false
+    numericOperandsInArithmeticOperators: false
 
   paths:
     - actions/
@@ -238,3 +255,16 @@ parameters:
           - commands
         files:
           - config/console.php
+
+services:
+  -
+    # The cast of a value whose type comes from PHPDoc alone, such as the attributes of the
+    # ActiveRecord models and the inputs of the forms, guards against the value that it does not
+    # have at runtime. Report the casts that the native types make useless only (#2193).
+    class: PHPStan\Rules\Cast\UselessCastRule
+    arguments:
+      treatPhpDocTypesAsCertain: false
+      treatPhpDocTypesAsCertainTip: false
+    autowired: false
+    tags:
+      - phpstan.rules.rule

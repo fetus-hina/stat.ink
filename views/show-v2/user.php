@@ -743,7 +743,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
                   )
                   : '',
               ];
-              return implode('&nbsp', array_filter($parts, static fn (string $value): bool => trim((string)$value) !== ''));
+              return implode('&nbsp', array_filter($parts, static fn (string $value): bool => trim($value) !== ''));
             },
           ],
           [

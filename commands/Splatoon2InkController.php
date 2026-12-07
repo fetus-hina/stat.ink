@@ -383,6 +383,6 @@ final class Splatoon2InkController extends Controller
     {
         return new DateTimeImmutable()
             ->setTimestamp($timestamp)
-            ->setTimeZone(new DateTimeZone(Yii::$app->timeZone));
+            ->setTimezone(new DateTimeZone(Yii::$app->timeZone));
     }
 }

@@ -10,6 +10,7 @@ declare(strict_types=1);
 use app\assets\BlackoutHintAsset;
 use app\enums\BlackoutMode;
 use yii\helpers\Html;
+use yii\helpers\Json;
 use yii\web\View;
 
 /**
@@ -35,6 +36,6 @@ BlackoutHintAsset::register($this);
 </div>
 <?php $this->registerJs(sprintf(
   'updateBlackOutHint(%s,%s);',
-  json_encode($conf->value),
-  json_encode('#' . $id),
+  Json::encode($conf->value),
+  Json::encode('#' . $id),
 )) ?>

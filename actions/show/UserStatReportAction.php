@@ -52,7 +52,7 @@ final class UserStatReportAction extends BaseAction
     public function run(): ?string
     {
         $now = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone(Yii::$app->timeZone))
+            ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
             ->setTimestamp(DateTimeHelper::requestTime());
 
         $request = Yii::$app->request;
@@ -79,12 +79,12 @@ final class UserStatReportAction extends BaseAction
         $tz = new DateTimeZone(Yii::$app->timeZone);
 
         $from = new DateTimeImmutable()
-            ->setTimeZone($tz)
+            ->setTimezone($tz)
             ->setDate((int)$form->year, (int)$form->month, 1)
             ->setTime(0, 0, 0);
 
         $next = new DateTimeImmutable()
-            ->setTimeZone($tz)
+            ->setTimezone($tz)
             ->setDate((int)$form->year, (int)$form->month + 1, 1)
             ->setTime(0, 0, 0);
 
@@ -93,7 +93,7 @@ final class UserStatReportAction extends BaseAction
         $prev = $from->sub(new DateInterval('P1M'));
 
         $upperBound = new DateTimeImmutable()
-            ->setTimeZone($tz)
+            ->setTimezone($tz)
             ->setTimestamp(DateTimeHelper::requestTime());
 
         $lowerBound = new DateTimeImmutable('2015-09-01T00:00:00', $tz);

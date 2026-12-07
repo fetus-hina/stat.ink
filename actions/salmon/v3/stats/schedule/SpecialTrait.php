@@ -72,7 +72,7 @@ trait SpecialTrait
                 ],
                 ['not', ['{{%salmon_player3}}.[[special_id]]' => null]],
             ])
-            ->groupby([
+            ->groupBy([
                 '{{%salmon_player3}}.[[special_id]]',
             ])
             ->all($db);

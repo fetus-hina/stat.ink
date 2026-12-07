@@ -70,7 +70,7 @@ final class RerecognizeController extends Controller
                 foreach ($form->getFirstErrors() as $k => $v) {
                     fwrite(STDERR, "  {$k}: {$v}\n");
                 }
-                $transaction->rollback();
+                $transaction->rollBack();
                 continue;
             } else {
                 $transaction->commit();

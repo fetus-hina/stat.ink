@@ -63,7 +63,7 @@ final class Battle2Controller extends Controller
 
     public function actionDelete(string $id): int
     {
-        $battle = Battle2::findOne(['id' => (int)(string)$id]);
+        $battle = Battle2::findOne(['id' => (int)$id]);
         if (!$battle) {
             $this->stderr("Could not find specified battle \"{$id}\"\n", Console::FG_RED);
             return 1;
@@ -115,7 +115,7 @@ final class Battle2Controller extends Controller
             ])
             ->orderBy(['id' => SORT_ASC]);
 
-        $count = $query->count();
+        $count = (int)$query->count();
         $this->stderr('Target battles = ' . $count . "\n");
 
         $i = -1;
@@ -160,7 +160,7 @@ final class Battle2Controller extends Controller
 
     public function actionTestSlack(string $id): ?int
     {
-        $battle = Battle2::findOne(['id' => (int)(string)$id]);
+        $battle = Battle2::findOne(['id' => (int)$id]);
         if (!$battle) {
             $this->stderr("Could not find specified battle \"{$id}\"\n", Console::FG_RED);
             return 1;

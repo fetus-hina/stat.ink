@@ -80,7 +80,7 @@ final class User2Action extends BaseAction
         }
 
         $now = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Etc/UTC'))
+            ->setTimezone(new DateTimeZone('Etc/UTC'))
             ->setTimestamp(DateTimeHelper::requestTime());
 
         $feed = new FeedWriter();
@@ -149,8 +149,8 @@ final class User2Action extends BaseAction
         );
         $feed->setLanguage($lang);
         $feed->setEncoding('UTF-8');
-        $feed->setDateModified((int)$now->getTimestamp());
-        $feed->setLastBuildDate((int)$now->getTimestamp());
+        $feed->setDateModified($now->getTimestamp());
+        $feed->setLastBuildDate($now->getTimestamp());
         $feed->setBaseUrl(Url::home(true));
 
         //FIXME

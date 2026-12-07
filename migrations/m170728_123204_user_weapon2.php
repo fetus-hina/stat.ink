@@ -16,7 +16,7 @@ final class m170728_123204_user_weapon2 extends Migration
     {
         $this->createTable('user_weapon2', [
             'user_id' => $this->integer()->notNull(),
-            'weapon_id' => $this->integer()->NotNull(),
+            'weapon_id' => $this->integer()->notNull(),
             'battles' => $this->bigInteger()->notNull()->check('[[battles]] >= 0'),
             'last_used_at' => $this->timestampTZ()->notNull(),
             'PRIMARY KEY ([[user_id]], [[weapon_id]])',

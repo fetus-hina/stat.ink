@@ -153,7 +153,7 @@ use yii\widgets\DetailView;
                     if ($rankExp !== null) {
                         return implode(' ', [
                             Yii::t('app-rank2', $rank->name ?? ''),
-                            (string)(int)$rankExp,
+                            (string)$rankExp,
                         ]);
                     }
                     break;
@@ -776,8 +776,8 @@ use yii\widgets\DetailView;
             [
               'class' => 'auto-tooltip',
               'title' => Yii::t('app', 'Search {from} - {to}', [
-                'from' => $fmt->asDateTime($periodFrom, 'short'),
-                'to' => $fmt->asDateTime($periodTo, 'short'),
+                'from' => $fmt->asDatetime($periodFrom, 'short'),
+                'to' => $fmt->asDatetime($periodTo, 'short'),
               ]),
             ],
           );

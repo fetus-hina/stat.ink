@@ -59,7 +59,7 @@ trait PermalinkTrait
 
             match ($termValue) {
                 'term' => $this->permaLinkTerm($pushTerm),
-                default => $push($key, $value),
+                default => $push('term', $termValue),
             };
         }
 

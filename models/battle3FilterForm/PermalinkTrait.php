@@ -77,7 +77,7 @@ trait PermalinkTrait
                     'this-period' => $this->permaLinkPeriod($pushTerm, 0),
                     'today' => $this->permaLinkDay($pushTerm, 0),
                     'yesterday' => $this->permaLinkDay($pushTerm, -1),
-                    default => $push($key, $value),
+                    default => $push('term', $termValue),
                 },
             };
         }

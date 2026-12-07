@@ -20,7 +20,7 @@ final class m221207_152341_season3 extends Migration
     {
         $this->createTable('{{%season3}}', [
             'id' => $this->primaryKey(),
-            'key' => $this->apikey3()->notNull(),
+            'key' => $this->apiKey3()->notNull(),
             'name' => $this->string(64)->notNull(),
             'start_at' => $this->timestampTZ(0)->notNull(),
             'end_at' => $this->timestampTZ(0)->notNull(),

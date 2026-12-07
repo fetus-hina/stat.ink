@@ -23,7 +23,7 @@ final class DateTimeFormatter
     {
         $isFloat = is_float($unixtime);
         $datetime = self::createDateTimeFromFloatedUnixtime(TypeHelper::floatOrNull($unixtime) ?? 0.0);
-        $datetime->setTimeZone($tz ?? self::getDefaultTimeZone());
+        $datetime->setTimezone($tz ?? self::getDefaultTimeZone());
         return $datetime->format(
             $isFloat ? 'Y-m-d\TH:i:s.uP' : 'Y-m-d\TH:i:sP',
         );
@@ -43,8 +43,8 @@ final class DateTimeFormatter
 
     private static function createDateTimeFromFloatedUnixtime(float $time): DateTime
     {
-        $t1 = (int)floor((float)$time); // time の整数部
-        $t2 = (float)$time - $t1; // time の小数部
+        $t1 = (int)floor($time); // time の整数部
+        $t2 = $time - $t1; // time の小数部
         return TypeHelper::instanceOf(
             DateTime::createFromFormat(
                 'U u',

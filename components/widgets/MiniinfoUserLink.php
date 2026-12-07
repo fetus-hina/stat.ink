@@ -74,7 +74,7 @@ final class MiniinfoUserLink extends Widget
         string $value,
         ?string $link = null,
     ): ?string {
-        $value = trim((string)$value);
+        $value = trim($value);
         if ($value === '') {
             return null;
         }

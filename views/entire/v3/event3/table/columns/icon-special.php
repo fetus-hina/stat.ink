@@ -27,7 +27,7 @@ return [
     ),
   ],
   'format' => 'raw',
-  'value' => static fn (Event3StatsSpecial|Event3StatsWeapon $model): string => Icon::s3special(
+  'value' => static fn (Event3StatsSpecial|Event3StatsWeapon $model): string => Icon::s3Special(
     match (true) {
       $model instanceof Event3StatsSpecial => $model->special,
       $model instanceof Event3StatsWeapon => $model->weapon->special,

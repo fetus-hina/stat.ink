@@ -29,6 +29,7 @@ use function file_get_contents;
 use function is_array;
 use function is_string;
 use function json_encode;
+use function json_last_error_msg;
 use function sprintf;
 
 use const JSON_INVALID_UTF8_SUBSTITUTE;
@@ -88,7 +89,7 @@ final class CreateAction extends BaseAction
             }
             $transaction->commit();
         } catch (Throwable $e) {
-            $transaction->rollback();
+            $transaction->rollBack();
             $this->logError([
                 'system' => [ $e->getMessage() ],
                 'stackTrace' => $e->getTraceAsString(),
@@ -333,7 +334,7 @@ final class CreateAction extends BaseAction
     {
         $resp = Yii::$app->getResponse();
         $resp->format = 'json';
-        $resp->statusCode = (int)$code;
+        $resp->statusCode = $code;
         return [
             'error' => $errors,
         ];
@@ -351,7 +352,8 @@ final class CreateAction extends BaseAction
         $text = sprintf(
             'API/Battle Error: RemoteAddr=[%s], Data=%s',
             Yii::$app->request->getUserIP(),
-            $output,
+            // Logging must not fail on the way to the error response
+            $output !== false ? $output : sprintf('(json_encode failed: %s)', json_last_error_msg()),
         );
         if (isset($errors['system'])) {
             Yii::error($text);

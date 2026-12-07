@@ -121,7 +121,7 @@ final class Wave extends Model
             $model = Yii::createObject([
                 'class' => SalmonWave2::class,
                 'salmon_id' => (int)$work->id,
-                'wave' => (int)$waveNumber,
+                'wave' => $waveNumber,
                 'event_id' => $keyValue(
                     SalmonEvent2::class,
                     TypeHelper::stringOrNull($this->known_occurrence),

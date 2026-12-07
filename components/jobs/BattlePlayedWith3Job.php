@@ -28,7 +28,7 @@ final class BattlePlayedWith3Job extends BaseObject implements JobInterface
     public function execute($queue): void
     {
         $user = User::find()
-            ->andWhere(['id' => (int)$this->user])
+            ->andWhere(['id' => $this->user])
             ->limit(1)
             ->one();
         if (!$user) {

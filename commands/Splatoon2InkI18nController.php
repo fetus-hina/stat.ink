@@ -145,7 +145,7 @@ final class Splatoon2InkI18nController extends Controller
             ->setUrl($url);
         $response = $request->send();
         if (!$response->isOk) {
-            fprintf(STDERR, "Fetch failed, HTTP %d\n", $response->statusCode);
+            fprintf(STDERR, "Fetch failed, HTTP %s\n", $response->statusCode);
             return 1;
         }
         $body = $response->content;

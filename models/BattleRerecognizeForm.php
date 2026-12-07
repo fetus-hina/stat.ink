@@ -172,7 +172,7 @@ final class BattleRerecognizeForm extends Model
         foreach (array_keys($battle->dirtyAttributes) as $k) {
             if ($k === 'weapon_id') {
                 printf(
-                    "[%d] %s = %s(%d) -> %s(%d)\n",
+                    "[%s] %s = %s(%s) -> %s(%s)\n",
                     $this->id,
                     $k,
                     Weapon::findOne(['id' => $battle->getOldAttribute($k)])->key ?? null,
@@ -182,7 +182,7 @@ final class BattleRerecognizeForm extends Model
                 );
             } else {
                 printf(
-                    "[%d]  %s = %s -> %s\n",
+                    "[%s]  %s = %s -> %s\n",
                     $this->id,
                     $k,
                     TypeHelper::stringOrNull($battle->getOldAttribute($k)) ?? '',
@@ -237,7 +237,7 @@ final class BattleRerecognizeForm extends Model
             foreach (array_keys($model->dirtyAttributes) as $k) {
                 if ($k === 'weapon_id') {
                     printf(
-                        "<%d:%d> %s = %s(%d) -> %s(%d)\n",
+                        "<%s:%s> %s = %s(%s) -> %s(%s)\n",
                         $this->id,
                         $i,
                         $k,
@@ -248,7 +248,7 @@ final class BattleRerecognizeForm extends Model
                     );
                 } else {
                     printf(
-                        "<%d:%d> %s = %s -> %s\n",
+                        "<%s:%s> %s = %s -> %s\n",
                         $this->id,
                         $i,
                         $k,

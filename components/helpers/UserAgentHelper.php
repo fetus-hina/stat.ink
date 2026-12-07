@@ -57,7 +57,7 @@ final class UserAgentHelper
             return null;
         }
 
-        $userAgent = trim((string)mb_convert_encoding((string)$userAgent, 'ASCII', 'ASCII'));
+        $userAgent = trim((string)mb_convert_encoding($userAgent, 'ASCII', 'ASCII'));
         if ($userAgent === '') {
             return null;
         }

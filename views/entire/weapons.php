@@ -157,7 +157,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         'headerOptions' => ['data-sort' => 'int'],
         'contentOptions' => static fn (WeaponEntry $w): array => [
           'class' => 'text-right',
-          'data-sort-value' => (string)(int)$w->count,
+          'data-sort-value' => (string)$w->count,
         ],
         'format' => 'raw',
         'value' => static function (WeaponEntry $w) use ($rule): string {
@@ -256,7 +256,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         'headerOptions' => ['data-sort' => 'int'],
         'contentOptions' => static fn (GroupStats $w): array => [
           'class' => 'text-right',
-          'data-sort-value' => (string)(int)$w->count,
+          'data-sort-value' => (string)$w->count,
         ],
         'format' => 'raw',
         'value' => static function (GroupStats $w) use ($rule): string {
@@ -353,7 +353,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         'headerOptions' => ['data-sort' => 'int'],
         'contentOptions' => static fn (GroupStats $w): array => [
           'class' => 'text-right',
-          'data-sort-value' => (string)(int)$w->count,
+          'data-sort-value' => (string)$w->count,
         ],
         'format' => 'raw',
         'value' => static function (GroupStats $w) use ($rule): string {

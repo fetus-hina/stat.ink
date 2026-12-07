@@ -119,12 +119,12 @@ final class PasskeyAssertionForm extends Model
             $passkey->sign_count = (int)$webAuthn->getSignatureCounter();
             $passkey->last_used_at = new Now();
             if (!$passkey->save()) {
-                $transaction->rollback();
+                $transaction->rollBack();
                 return $this->fail('save_failed');
             }
             $transaction->commit();
         } catch (Throwable $e) {
-            $transaction->rollback();
+            $transaction->rollBack();
             Yii::error($e, __METHOD__);
             return $this->fail('exception');
         }

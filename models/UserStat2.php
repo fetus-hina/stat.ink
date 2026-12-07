@@ -316,8 +316,8 @@ final class UserStat2 extends ActiveRecord
         // EXTRACT returns NUMERIC (e.g. "340.000000") since PostgreSQL 14, which fails the
         // integer validation. The columns are TIMESTAMP(0), so the cast loses nothing.
         $timestamp = static fn (string $column): string => sprintf('EXTRACT(EPOCH FROM %s)::BIGINT', $column);
-        $gachiRankPeak = function (string $ruleKey) use ($excludePrivate): string {
-            $db = $this->getDb();
+        $gachiRankPeak = static function (string $ruleKey) use ($excludePrivate): string {
+            $db = self::getDb();
             return sprintf('MAX(CASE %s END)', implode(' ', array_merge(
                 $excludePrivate,
                 [
@@ -347,8 +347,8 @@ final class UserStat2 extends ActiveRecord
                 ],
             )));
         };
-        $xPowerPeak = function (string $ruleKey) use ($excludePrivate): string {
-            $db = $this->getDb();
+        $xPowerPeak = static function (string $ruleKey) use ($excludePrivate): string {
+            $db = self::getDb();
             return sprintf('NULLIF(MAX(CASE %s END), 0.0)', implode(' ', array_merge(
                 $excludePrivate,
                 [

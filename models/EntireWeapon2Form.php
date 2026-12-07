@@ -180,11 +180,11 @@ final class EntireWeapon2Form extends Model
     {
         $interval = new DateInterval('P1M');
         $date = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Etc/UTC'))
+            ->setTimezone(new DateTimeZone('Etc/UTC'))
             ->setDate(2017, 7, 1)
             ->setTime(0, 0, 0);
         $limit = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Etc/UTC'))
+            ->setTimezone(new DateTimeZone('Etc/UTC'))
             ->setTimestamp(DateTimeHelper::requestTime());
         // The keys are UTC year-months (matching stat_weapon2_use_count_per_month.year_month),
         // so the display labels must be rendered in UTC too — otherwise a user-local timezone

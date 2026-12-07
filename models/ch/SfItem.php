@@ -13,6 +13,7 @@ use DomainException;
 use LogicException;
 use Override;
 use Stringable;
+use UnexpectedValueException;
 use Yii;
 use yii\base\Model;
 
@@ -197,9 +198,10 @@ final class SfItem extends Model implements Stringable
                     substr($match[0], 1, strlen($match[0]) - 2),
                 );
             } elseif (preg_match("/\\A{$sfBinary}\\z/", $encoded, $match)) {
-                return base64_decode(
-                    substr($match[0], 1, strlen($match[0]) - 2),
-                );
+                $binary = base64_decode(substr($match[0], 1, strlen($match[0]) - 2), true);
+                return $binary !== false
+                    ? $binary
+                    : throw new UnexpectedValueException('Invalid sf-binary');
             } elseif (preg_match("/\\A{$sfBoolean}\\z/", $encoded, $match)) {
                 return $encoded === '?1';
             } else {
@@ -217,31 +219,40 @@ final class SfItem extends Model implements Stringable
         ) {
             return null;
         }
-        $paramsStr = (string)$match['params'];
-        $remains = (string)$match['remains'];
+        $paramsStr = $match['params'];
+        $remains = $match['remains'];
 
-        $this->value = $parseValue((string)$match['bareItem']);
+        try {
+            $value = $parseValue($match['bareItem']);
 
-        $paramsStr = ltrim($paramsStr, "; \t");
-        while (strlen($paramsStr) > 0) {
-            if (
-                !preg_match(
-                    "/\\A(?<name>{$pname})(?:=(?<value>{$pvalue}))?/",
-                    $paramsStr,
-                    $match,
-                    PREG_UNMATCHED_AS_NULL,
-                )
-            ) {
-                throw new LogicException('BUG');
+            $params = [];
+            $paramsStr = ltrim($paramsStr, "; \t");
+            while (strlen($paramsStr) > 0) {
+                if (
+                    !preg_match(
+                        "/\\A(?<name>{$pname})(?:=(?<value>{$pvalue}))?/",
+                        $paramsStr,
+                        $match,
+                        PREG_UNMATCHED_AS_NULL,
+                    )
+                ) {
+                    throw new LogicException('BUG');
+                }
+
+                $params[$match['name']] = $match['value'] === null
+                    ? null
+                    : $parseValue($match['value']);
+
+                $paramsStr = ltrim(substr($paramsStr, strlen($match[0])), "; \t");
             }
-
-            $this->params[$match['name']] = $match['value'] === null
-                ? null
-                : $parseValue((string)$match['value']);
-
-            $paramsStr = ltrim(substr($paramsStr, strlen($match[0])), "; \t");
+        } catch (UnexpectedValueException) {
+            // An invalid sf-binary
+            return null;
         }
-        ksort($this->params, SORT_STRING);
+        ksort($params, SORT_STRING);
+
+        $this->value = $value;
+        $this->params = $params;
 
         return $remains;
     }
