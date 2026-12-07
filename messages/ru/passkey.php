@@ -36,7 +36,6 @@ return [
     'Secure' => 'Надёжный',
     'Strength' => 'Надёжность',
     'Transports' => 'Каналы связи',
-    'Unknown algorithm' => 'Неизвестный алгоритм',
     'Your browser does not support passkeys.' => 'Ваш браузер не поддерживает ключи доступа.',
     '{n, plural, =0{No passkeys registered.} one{# passkey registered.} other{# passkeys registered.}}' => '{n, plural, =0{Ключи доступа не зарегистрированы.} one{Зарегистрирован # ключ доступа.} few{Зарегистрировано # ключа доступа.} many{Зарегистрировано # ключей доступа.} other{Зарегистрировано # ключей доступа.}}',
     '{n, plural, =0{No passkeys registered} one{# passkey registered} other{# passkeys registered}}' => '{n, plural, =0{Нет ключей доступа} one{# ключ доступа} few{# ключа доступа} many{# ключей доступа} other{# ключей доступа}}',

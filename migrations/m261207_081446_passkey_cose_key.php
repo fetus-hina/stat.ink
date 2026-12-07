@@ -43,9 +43,18 @@ final class m261207_081446_passkey_cose_key extends Migration
             ->orderBy(['id' => SORT_ASC]);
         foreach ($query->each(100, $this->db) as $row) {
             $row = TypeHelper::array($row);
-            ['coseKey' => $coseKey, 'algorithm' => $algorithm, 'keyBits' => $keyBits] = PasskeyPublicKey::fromPem(
-                TypeHelper::string($row['public_key'] ?? null),
-            );
+            $id = TypeHelper::int($row['id'] ?? null);
+            try {
+                [
+                    'coseKey' => $coseKey,
+                    'algorithm' => $algorithm,
+                    'keyBits' => $keyBits,
+                ] = PasskeyPublicKey::fromPem(TypeHelper::string($row['public_key'] ?? null));
+            } catch (InvalidArgumentException $e) {
+                // Names the row, to be fixed by hand before this migration is run again
+                throw new InvalidArgumentException("Unable to convert the key of passkey #{$id}", 0, $e);
+            }
+
             $this->update(
                 '{{%user_passkey}}',
                 [
@@ -53,7 +62,7 @@ final class m261207_081446_passkey_cose_key extends Migration
                     'algorithm' => $algorithm->value,
                     'key_bits' => $keyBits,
                 ],
-                ['id' => TypeHelper::int($row['id'] ?? null)],
+                ['id' => $id],
             );
         }
 

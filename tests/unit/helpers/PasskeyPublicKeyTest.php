@@ -107,7 +107,10 @@ final class PasskeyPublicKeyTest extends Unit
     public function testInspect(CoseAlgorithm $algorithm, ?int $keyBits, string $hex): void
     {
         $this->assertSame(
-            ['algorithm' => $algorithm, 'keyBits' => $keyBits],
+            [
+                'algorithm' => $algorithm,
+                'keyBits' => $keyBits,
+            ],
             PasskeyPublicKey::inspect((string)hex2bin($hex)),
         );
     }
@@ -167,7 +170,10 @@ final class PasskeyPublicKeyTest extends Unit
         string $coseKeyHex,
     ): void {
         $this->assertSame(
-            ['algorithm' => $algorithm, 'keyBits' => $keyBits],
+            [
+                'algorithm' => $algorithm,
+                'keyBits' => $keyBits,
+            ],
             PasskeyPublicKey::inspect((string)hex2bin($coseKeyHex)),
         );
     }

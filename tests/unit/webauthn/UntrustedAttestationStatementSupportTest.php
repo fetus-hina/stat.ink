@@ -30,7 +30,10 @@ final class UntrustedAttestationStatementSupportTest extends Unit
     {
         $statement = new UntrustedAttestationStatementSupport('android-safetynet')->load([
             'fmt' => 'android-safetynet',
-            'attStmt' => ['ver' => '1', 'response' => 'opaque'],
+            'attStmt' => [
+                'ver' => '1',
+                'response' => 'opaque',
+            ],
         ]);
 
         $this->assertSame('android-safetynet', $statement->fmt);
@@ -54,9 +57,19 @@ final class UntrustedAttestationStatementSupportTest extends Unit
     public static function invalidAttestationProvider(): array
     {
         return [
-            'another format' => [['fmt' => 'packed', 'attStmt' => []]],
+            'another format' => [
+                [
+                    'fmt' => 'packed',
+                    'attStmt' => [],
+                ],
+            ],
             'no format' => [['attStmt' => []]],
-            'statement is not a map' => [['fmt' => 'android-safetynet', 'attStmt' => 'x']],
+            'statement is not a map' => [
+                [
+                    'fmt' => 'android-safetynet',
+                    'attStmt' => 'x',
+                ],
+            ],
         ];
     }
 
@@ -65,7 +78,10 @@ final class UntrustedAttestationStatementSupportTest extends Unit
         $support = new UntrustedAttestationStatementSupport('android-safetynet');
         $statement = $support->load([
             'fmt' => 'android-safetynet',
-            'attStmt' => ['ver' => '1', 'response' => 'opaque'],
+            'attStmt' => [
+                'ver' => '1',
+                'response' => 'opaque',
+            ],
         ]);
 
         $this->assertTrue($support->isValid(

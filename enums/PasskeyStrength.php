@@ -24,7 +24,7 @@ enum PasskeyStrength
     case ReplacementRequired;
 
     /**
-     * Returns the strength of a passkey by its key (user_passkey.algorithm and user_passkey.key_bits)
+     * Returns the strength of a passkey by its key (user_passkey.algorithm_id and user_passkey.key_bits)
      *
      * An algorithm this server does not know, or cannot verify (ML-DSA without
      * OpenSSL 3.5), makes a passkey that cannot be used to sign in.

@@ -36,7 +36,6 @@ return [
     'Secure' => 'Sicher',
     'Strength' => 'Stärke',
     'Transports' => 'Übertragung',
-    'Unknown algorithm' => 'Unbekannter Algorithmus',
     'Your browser does not support passkeys.' => 'Dein Browser unterstützt keine Passkeys.',
     '{n, plural, =0{No passkeys registered.} one{# passkey registered.} other{# passkeys registered.}}' => '{n, plural, =0{Keine Passkeys registriert.} one{# Passkey registriert.} other{# Passkeys registriert.}}',
     '{n, plural, =0{No passkeys registered} one{# passkey registered} other{# passkeys registered}}' => '{n, plural, =0{Keine Passkeys registriert} one{# Passkey registriert} other{# Passkeys registriert}}',

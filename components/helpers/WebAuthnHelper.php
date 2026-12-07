@@ -58,7 +58,6 @@ final class WebAuthnHelper
     private const int CHALLENGE_LENGTH = 32;
     private const int TIMEOUT_MSEC = 60000;
 
-    // An http origin is accepted only for this RP ID (development)
     /**
      * The attestation formats besides "none" (the IANA registry of WebAuthn attestation statement formats)
      */
@@ -72,6 +71,7 @@ final class WebAuthnHelper
         'compound',
     ];
 
+    // An http origin is accepted only for this RP ID (development)
     private const string INSECURE_RP_ID = 'localhost';
 
     public static function getRpId(): string

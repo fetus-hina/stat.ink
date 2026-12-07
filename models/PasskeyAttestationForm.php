@@ -113,9 +113,10 @@ final class PasskeyAttestationForm extends Model
                 (string)$options->rp->id,
             );
             // A "none" attestation is not signed, so nothing has checked the key yet
-            ['algorithm' => $this->algorithm, 'keyBits' => $this->keyBits] = PasskeyPublicKey::inspect(
-                $this->credential->credentialPublicKey,
-            );
+            [
+                'algorithm' => $this->algorithm,
+                'keyBits' => $this->keyBits,
+            ] = PasskeyPublicKey::inspect($this->credential->credentialPublicKey);
             $this->attestationFormat = $response->attestationObject->attStmt->fmt;
         } catch (WebauthnException | InvalidArgumentException $e) {
             Yii::warning($e->getMessage(), __METHOD__);
@@ -149,7 +150,7 @@ final class PasskeyAttestationForm extends Model
             'user_id' => $userId,
             'credential_id' => WebAuthnHelper::base64UrlEncode($credential->publicKeyCredentialId),
             'cose_key' => WebAuthnHelper::base64UrlEncode($credential->credentialPublicKey),
-            'algorithm' => $algorithm->value,
+            'algorithm_id' => $algorithm->value,
             'key_bits' => $this->keyBits,
             'sign_count' => $credential->counter,
             'aaguid' => $aaguid,

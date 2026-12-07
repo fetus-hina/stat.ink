@@ -36,7 +36,6 @@ return [
     'Secure' => '안전',
     'Strength' => '강도',
     'Transports' => '전송 방식',
-    'Unknown algorithm' => '알 수 없는 알고리즘',
     'Your browser does not support passkeys.' => '이 브라우저는 패스키를 지원하지 않습니다.',
     '{n, plural, =0{No passkeys registered.} one{# passkey registered.} other{# passkeys registered.}}' => '{n, plural, =0{등록된 패스키가 없습니다.} other{패스키 #개가 등록되어 있습니다.}}',
     '{n, plural, =0{No passkeys registered} one{# passkey registered} other{# passkeys registered}}' => '{n, plural, =0{패스키 미등록} other{패스키 #개 등록됨}}',

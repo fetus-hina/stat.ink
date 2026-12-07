@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\PasskeyAsset;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
-use app\enums\CoseAlgorithm;
 use app\models\User;
 use app\models\UserPasskey;
 use yii\helpers\Html;
@@ -130,8 +129,7 @@ $transportsOf = static function (UserPasskey $p): array {
                   Html::encode($passkey->strength->label()),
                   [
                     'class' => ['label', $passkey->strength->labelClass(), 'auto-tooltip'],
-                    'title' => CoseAlgorithm::tryFrom($passkey->algorithm)?->displayName()
-                      ?? Yii::t('app-passkey', 'Unknown algorithm'),
+                    'title' => $passkey->algorithm->name,
                   ],
                 ) . "\n" ?>
               </td>

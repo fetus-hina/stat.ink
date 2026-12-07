@@ -192,12 +192,25 @@ final class WebAuthnHelperTest extends Unit
         $this->assertSame(
             [
                 // The RP ID stands for the name
-                'rp' => ['id' => 'example.com', 'name' => 'example.com'],
+                'rp' => [
+                    'id' => 'example.com',
+                    'name' => 'example.com',
+                ],
                 'challenge' => 'AQID',
-                'user' => ['id' => '__4', 'name' => 'alice', 'displayName' => 'Alice'],
+                'user' => [
+                    'id' => '__4',
+                    'name' => 'alice',
+                    'displayName' => 'Alice',
+                ],
                 'excludeCredentials' => [
-                    ['type' => 'public-key', 'id' => 'qg'],
-                    ['type' => 'public-key', 'id' => 'uw'],
+                    [
+                        'type' => 'public-key',
+                        'id' => 'qg',
+                    ],
+                    [
+                        'type' => 'public-key',
+                        'id' => 'uw',
+                    ],
                 ],
             ],
             [
@@ -312,7 +325,11 @@ final class WebAuthnHelperTest extends Unit
 
         $statement = $manager->get($format)->load([
             'fmt' => $format,
-            'attStmt' => ['alg' => -7, 'sig' => 'not a signature', 'x5c' => ['not a certificate']],
+            'attStmt' => [
+                'alg' => -7,
+                'sig' => 'not a signature',
+                'x5c' => ['not a certificate'],
+            ],
         ]);
         $this->assertSame($format, $statement->fmt);
         $this->assertSame(AttestationStatement::TYPE_NONE, $statement->type);

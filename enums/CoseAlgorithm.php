@@ -27,7 +27,25 @@ use function array_values;
 /**
  * The signature algorithms of the passkeys, by their COSE identifiers
  *
- * The values are sent in pubKeyCredParams and stored in user_passkey.algorithm.
+ * The values are sent in pubKeyCredParams, and are the IDs of cose_algorithm
+ * (user_passkey.algorithm_id), which holds their names.
+ *
+ * To add an algorithm, update all of these together:
+ *
+ * - cose_algorithm must have a row of its value, or saving a passkey of it
+ *   fails on the foreign key. The master holds every algorithm of the IANA
+ *   "COSE Algorithms" registry as of 2026-12-07; one registered later needs
+ *   a migration that inserts it (tests\models\CoseAlgorithmTest checks this).
+ * - preferenceOrder(), which must list every case (tests\enums\CoseAlgorithmTest).
+ * - isSupported(), if the server may lack what it needs.
+ * - createImplementation(); the algorithm manager of WebAuthnHelper is built
+ *   from supported(), so it needs no change.
+ * - strength(), how strong a key of it is shown to be.
+ * - PasskeyPublicKey::inspect(), which checks that a new key fits the
+ *   algorithm and returns its size.
+ *
+ * The last three are match expressions over the cases: `make phpstan` reports
+ * the one that misses the new case.
  */
 enum CoseAlgorithm: int
 {
@@ -103,24 +121,6 @@ enum CoseAlgorithm: int
         return match ($this) {
             self::MLDSA87, self::MLDSA65, self::MLDSA44 => MLDSA::isSupported(),
             default => true,
-        };
-    }
-
-    /**
-     * Returns the name of the algorithm to show to the user
-     */
-    public function displayName(): string
-    {
-        return match ($this) {
-            self::MLDSA87 => 'ML-DSA-87',
-            self::MLDSA65 => 'ML-DSA-65',
-            self::MLDSA44 => 'ML-DSA-44',
-            self::ES512 => 'ES512',
-            self::ES384 => 'ES384',
-            // Ed448 is not accepted (see PasskeyPublicKey::inspect())
-            self::EdDSA => 'Ed25519',
-            self::ES256 => 'ES256',
-            self::RS256 => 'RS256',
         };
     }
 

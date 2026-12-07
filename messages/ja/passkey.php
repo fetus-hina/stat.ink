@@ -33,7 +33,6 @@ return [
     'Secure' => '安全',
     'Strength' => '強度',
     'Transports' => '経路',
-    'Unknown algorithm' => '不明なアルゴリズム',
     'You cannot delete your last passkey while your password is disabled.' => 'パスワードが無効の間は、最後のパスキーを削除できません。',
     'Your browser does not support passkeys.' => 'お使いのブラウザはパスキーに対応していません。',
     'e.g., "iPhone Face ID"' => '例: "iPhone Face ID"',

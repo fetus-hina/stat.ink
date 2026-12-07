@@ -36,7 +36,6 @@ return [
     'Secure' => 'Veilig',
     'Strength' => 'Sterkte',
     'Transports' => 'Verbindingen',
-    'Unknown algorithm' => 'Onbekend algoritme',
     'Your browser does not support passkeys.' => 'Je browser ondersteunt geen toegangssleutels.',
     '{n, plural, =0{No passkeys registered.} one{# passkey registered.} other{# passkeys registered.}}' => '{n, plural, =0{Geen toegangssleutels geregistreerd.} one{# toegangssleutel geregistreerd.} other{# toegangssleutels geregistreerd.}}',
     '{n, plural, =0{No passkeys registered} one{# passkey registered} other{# passkeys registered}}' => '{n, plural, =0{Geen toegangssleutels} one{# toegangssleutel geregistreerd} other{# toegangssleutels geregistreerd}}',

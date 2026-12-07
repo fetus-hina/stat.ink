@@ -42,10 +42,11 @@ use const SORT_ASC;
  * @property-read string|null $last_used_at
  * @property-write string|ExpressionInterface|null $last_used_at
  * @property string $cose_key
- * @property int $algorithm
+ * @property int $algorithm_id
  * @property int|null $key_bits
  *
  * @property-read PasskeyStrength $strength
+ * @property CoseAlgorithm $algorithm
  * @property UserPasskeyUser $user
  */
 final class UserPasskey extends ActiveRecord
@@ -70,9 +71,9 @@ final class UserPasskey extends ActiveRecord
         return [
             [['public_key', 'last_used_at'], 'default', 'value' => null],
             [['backup_state'], 'default', 'value' => 0],
-            [['user_id', 'credential_id', 'aaguid', 'attestation_format', 'nickname', 'cose_key', 'algorithm'], 'required'],
-            [['user_id', 'sign_count', 'algorithm', 'key_bits'], 'default', 'value' => null],
-            [['user_id', 'sign_count', 'algorithm', 'key_bits'], 'integer'],
+            [['user_id', 'credential_id', 'aaguid', 'attestation_format', 'nickname', 'cose_key', 'algorithm_id'], 'required'],
+            [['user_id', 'sign_count', 'algorithm_id', 'key_bits'], 'default', 'value' => null],
+            [['user_id', 'sign_count', 'algorithm_id', 'key_bits'], 'integer'],
             [['public_key', 'aaguid', 'cose_key'], 'string'],
             [['transports'], 'safe'],
             [['backup_eligible', 'backup_state'], 'boolean'],
@@ -81,6 +82,7 @@ final class UserPasskey extends ActiveRecord
             [['attestation_format'], 'string', 'max' => 32],
             [['nickname'], 'string', 'max' => 64],
             [['credential_id'], 'unique'],
+            [['algorithm_id'], 'exist', 'skipOnError' => true, 'targetClass' => CoseAlgorithm::class, 'targetAttribute' => ['algorithm_id' => 'id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => UserPasskeyUser::class, 'targetAttribute' => ['user_id' => 'user_id']],
         ];
     }
@@ -104,7 +106,7 @@ final class UserPasskey extends ActiveRecord
             'updated_at' => 'Updated At',
             'last_used_at' => 'Last Used At',
             'cose_key' => 'Cose Key',
-            'algorithm' => 'Algorithm',
+            'algorithm_id' => 'Algorithm ID',
             'key_bits' => 'Key Bits',
         ];
     }
@@ -124,7 +126,12 @@ final class UserPasskey extends ActiveRecord
 
     public function getStrength(): PasskeyStrength
     {
-        return PasskeyStrength::ofKey($this->algorithm, $this->key_bits);
+        return PasskeyStrength::ofKey($this->algorithm_id, $this->key_bits);
+    }
+
+    public function getAlgorithm(): ActiveQuery
+    {
+        return $this->hasOne(CoseAlgorithm::class, ['id' => 'algorithm_id']);
     }
 
     public function getUser(): ActiveQuery

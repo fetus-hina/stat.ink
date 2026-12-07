@@ -112,13 +112,13 @@ final class PasskeyAssertionForm extends Model
         $this->errorCode = null;
 
         // e.g., an ML-DSA passkey after the server lost its OpenSSL 3.5
-        $algorithm = CoseAlgorithm::tryFrom((int)$passkey->algorithm);
+        $algorithm = CoseAlgorithm::tryFrom($passkey->algorithm_id);
         if ($algorithm === null || !$algorithm->isSupported()) {
             Yii::error(
                 sprintf(
                     'Passkey #%d uses the algorithm %d, which this server cannot verify',
                     $passkey->id,
-                    $passkey->algorithm,
+                    $passkey->algorithm_id,
                 ),
                 __METHOD__,
             );

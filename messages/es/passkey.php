@@ -36,7 +36,6 @@ return [
     'Secure' => 'Segura',
     'Strength' => 'Robustez',
     'Transports' => 'Transportes',
-    'Unknown algorithm' => 'Algoritmo desconocido',
     'Your browser does not support passkeys.' => 'Su navegador no admite llaves de acceso.',
     '{n, plural, =0{No passkeys registered.} one{# passkey registered.} other{# passkeys registered.}}' => '{n, plural, =0{No hay llaves de acceso registradas.} one{# llave de acceso registrada.} other{# llaves de acceso registradas.}}',
     '{n, plural, =0{No passkeys registered} one{# passkey registered} other{# passkeys registered}}' => '{n, plural, =0{Sin llaves de acceso} one{# llave de acceso registrada} other{# llaves de acceso registradas}}',

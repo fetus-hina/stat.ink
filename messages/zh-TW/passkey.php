@@ -36,7 +36,6 @@ return [
     'Secure' => '安全',
     'Strength' => '強度',
     'Transports' => '傳輸方式',
-    'Unknown algorithm' => '未知演算法',
     'Your browser does not support passkeys.' => '您的瀏覽器不支援通行金鑰。',
     '{n, plural, =0{No passkeys registered.} one{# passkey registered.} other{# passkeys registered.}}' => '{n, plural, =0{尚未註冊通行金鑰。} other{已註冊 # 個通行金鑰。}}',
     '{n, plural, =0{No passkeys registered} one{# passkey registered} other{# passkeys registered}}' => '{n, plural, =0{未註冊通行金鑰} other{已註冊 # 個通行金鑰}}',

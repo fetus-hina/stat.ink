@@ -9,8 +9,6 @@ use Cose\Key\RsaKey;
 use app\enums\CoseAlgorithm;
 
 use function array_filter;
-use function array_map;
-use function array_unique;
 use function array_values;
 use function count;
 use function openssl_pkey_get_details;
@@ -80,27 +78,27 @@ final class CoseAlgorithmTest extends Unit
         }
     }
 
-    public function testEachAlgorithmHasItsOwnName(): void
-    {
-        $names = array_map(static fn (CoseAlgorithm $alg): string => $alg->displayName(), CoseAlgorithm::cases());
-        $this->assertCount(count(CoseAlgorithm::cases()), array_unique($names));
-        $this->assertSame('ML-DSA-65', CoseAlgorithm::MLDSA65->displayName());
-        $this->assertSame('ES256', CoseAlgorithm::ES256->displayName());
-    }
-
     /**
      * The passkeys registered with lbuchs/webauthn must keep working, even with a short RSA key
      */
     public function testRs256VerifiesAShortKeyRegisteredBefore(): void
     {
-        $private = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_RSA, 'private_key_bits' => 1024]);
+        $private = openssl_pkey_new([
+            'private_key_type' => OPENSSL_KEYTYPE_RSA,
+            'private_key_bits' => 1024,
+        ]);
         $this->assertNotFalse($private);
         $details = openssl_pkey_get_details($private);
         $this->assertIsArray($details);
         $this->assertTrue(openssl_sign('data', $signature, $private, OPENSSL_ALGO_SHA256));
         $this->assertIsString($signature);
 
-        $key = RsaKey::create([1 => 3, 3 => -257, -1 => $details['rsa']['n'], -2 => $details['rsa']['e']]);
+        $key = RsaKey::create([
+            1 => 3, // kty: RSA
+            3 => -257, // alg: RS256
+            -1 => $details['rsa']['n'],
+            -2 => $details['rsa']['e'],
+        ]);
         $this->assertTrue(CoseAlgorithm::RS256->createImplementation()->verify('data', $key, $signature));
     }
 }
