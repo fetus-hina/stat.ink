@@ -220,7 +220,7 @@ final class OgpProfile3Action extends Action
             ->cache(300)
             ->all();
         $data = ArrayHelper::map($models, 'rule.key', 'peak_x_power');
-        if (!$data) {
+        if ($data === []) {
             return null;
         }
 

@@ -150,7 +150,7 @@ $searchLink = static fn (string $date, array $filter): string => Html::a(
     </tr>
 <?php } ?>
 <?php } ?>
-<?php if (!$list) { ?>
+<?php if ($list === []) { ?>
     <tr>
       <?= Html::tag('td', Html::encode(Yii::t('app', 'There are no data.')), [
         'colspan' => (string)$colspan,

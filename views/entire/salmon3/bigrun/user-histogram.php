@@ -28,7 +28,7 @@ use yii\web\View;
  * @var int|null $chartMax
  */
 
-if (!$histogram) {
+if ($histogram === []) {
   return;
 }
 

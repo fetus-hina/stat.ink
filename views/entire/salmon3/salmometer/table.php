@@ -23,7 +23,7 @@ use yii\web\View;
 
 $fmt = Yii::$app->formatter;
 
-if ($totalSamples < 1 || !$data) {
+if ($totalSamples < 1 || $data === []) {
   return;
 }
 

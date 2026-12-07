@@ -58,7 +58,7 @@ $clearfix = static fn (int $count): string => implode('', array_filter([
       ])),
       ['class' => 'd-flex align-items-center mt-0 mb-2'],
     ) . "\n" ?>
-<?php if ($info['stats']) { ?>
+<?php if (($info['stats'] ?? []) !== []) { ?>
     <?= $this->render('win-pie', [
       'filter' => ['lobby' => '@' . $info['group']->key],
       'form' => $form,

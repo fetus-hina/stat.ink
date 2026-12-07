@@ -27,7 +27,7 @@ use yii\web\View;
 
 foreach ($weapons as $weaponKey => $weapon) {
   $weaponStats = $stats[$weaponKey] ?? null;
-  if (!$weaponStats) {
+  if (($weaponStats ?? []) === []) {
     continue;
   }
 

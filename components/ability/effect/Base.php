@@ -147,7 +147,7 @@ abstract class Base extends Component
                     ++$main;
                 }
             }
-            if ($gear->secondaries) {
+            if ($gear->secondaries !== []) {
                 foreach ($gear->secondaries as $secondary) {
                     if ($secondary->ability !== null) {
                         if ($secondary->ability->key === $key) {

@@ -41,7 +41,7 @@ $players = SalmonPlayer3::find()
     'id' => SORT_ASC,
   ])
   ->all();
-if (!$players) {
+if ($players === []) {
   return;
 }
 

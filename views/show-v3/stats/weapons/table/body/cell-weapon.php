@@ -22,7 +22,7 @@ use yii\web\View;
  */
 
 $totalBattles = 0;
-if ($stats) {
+if (($stats ?? []) !== []) {
   foreach ($stats as $info) {
     $totalBattles += TypeHelper::intOrNull(ArrayHelper::getValue($info, 'battles')) ?? 0;
   }

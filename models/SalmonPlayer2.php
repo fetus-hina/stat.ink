@@ -282,19 +282,19 @@ final class SalmonPlayer2 extends ActiveRecord
             'gender' => $this->gender_id
                 ? $this->gender?->toJsonArray()
                 : null,
-            'special_uses' => $this->specialUses
+            'special_uses' => $this->specialUses !== []
                 ? array_map(
                     static fn ($model): int => (int)$model->count,
                     $this->specialUses,
                 )
                 : null,
-            'weapons' => $this->weapons
+            'weapons' => $this->weapons !== []
                 ? array_map(
                     static fn ($model): array => $model->weapon->toJsonArray(),
                     $this->weapons,
                 )
                 : null,
-            'boss_kills' => $this->bossKills
+            'boss_kills' => $this->bossKills !== []
                 ? array_map(
                     static fn ($model): array => $model->toJsonArray(),
                     $this->bossKills,

@@ -25,7 +25,7 @@ echo Html::tag(
   'div',
   implode('', [
     $this->render('heading-lobby', ['lobby' => $lobby, 'lobbyGroup' => $lobbyGroup]),
-    $stats
+    $stats !== []
       ? $this->render('rules', [
         'lobby' => $lobby,
         'lobbyGroup' => $lobbyGroup,
@@ -38,7 +38,7 @@ echo Html::tag(
     'class' => array_filter(
       [
         'mb-4',
-        $stats ? null : 'text-muted',
+        $stats !== [] ? null : 'text-muted',
       ],
       static fn (?string $class): bool => $class !== null,
     ),

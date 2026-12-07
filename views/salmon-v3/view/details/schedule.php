@@ -35,7 +35,7 @@ return [
       ->andWhere(['schedule_id' => $schedule->id])
       ->orderBy(['id' => SORT_ASC])
       ->all();
-    if (!$weapons) {
+    if ($weapons === []) {
       return null;
     }
 

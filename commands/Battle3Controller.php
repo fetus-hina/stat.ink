@@ -61,7 +61,7 @@ final class Battle3Controller extends Controller
         }
 
         $players = $battle->battlePlayer3s ?: $battle->battleTricolorPlayer3s;
-        if (!$players) {
+        if ($players === []) {
             fwrite(STDERR, "No players\n");
 
             return ExitCode::UNSPECIFIED_ERROR;
@@ -175,7 +175,7 @@ final class Battle3Controller extends Controller
                     echo "Query...\n";
                     echo $thisQuery->createCommand()->rawSql . "\n";
 
-                    if (!$players = $thisQuery->all()) {
+                    if (($players = $thisQuery->all()) === []) {
                         echo "No players!\n";
                         return false;
                     }

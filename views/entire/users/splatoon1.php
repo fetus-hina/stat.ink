@@ -34,7 +34,7 @@ use yii\web\View;
     ],
   ],
 ) . "\n" ?>
-<?php if ($combineds) { ?>
+<?php if ($combineds !== []) { ?>
 <p>
   <?= implode(' | ', array_map(
     static fn (string $name): string => Html::a(
@@ -45,7 +45,7 @@ use yii\web\View;
   )) . "\n" ?>
 </p>
 <?php } ?>
-<?php if ($agentNames) { ?>
+<?php if ($agentNames !== []) { ?>
 <p>
   <?= implode(' | ', array_map(
     static fn (string $name): string => Html::a(

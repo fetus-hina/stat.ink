@@ -20,7 +20,7 @@ use yii\web\View;
  * @var array<int, WeaponStats> $weaponStats
  */
 
-if (!$weaponStats || !$weapons) {
+if ($weaponStats === [] || $weapons === []) {
   return;
 }
 

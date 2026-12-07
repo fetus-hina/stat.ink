@@ -415,7 +415,7 @@ trait SalmonTrait
         }
 
         $specials = '';
-        if ($wave->salmonSpecialUse3s) {
+        if ($wave->salmonSpecialUse3s !== []) {
             $data = [];
             foreach ($wave->salmonSpecialUse3s as $tmp) {
                 $k = $tmp->special->key;

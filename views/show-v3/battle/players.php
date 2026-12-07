@@ -78,7 +78,7 @@ $allPlayers = match ($model->rule?->key) {
     ->all(),
 };
 
-if (!$allPlayers) {
+if ($allPlayers === []) {
   return;
 }
 

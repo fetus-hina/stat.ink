@@ -965,7 +965,7 @@ final class Battle extends ActiveRecord
             $ret['rank_in_team'] = (int)$this->rank_in_team;
         }
 
-        if ($this->battlePlayers) {
+        if ($this->battlePlayers !== []) {
             $ret['players'] = array_map(
                 function ($p): array|stdClass {
                     $ret = [];
@@ -1078,7 +1078,7 @@ final class Battle extends ActiveRecord
                     ++$ret[$key]->count->main;
                 }
             }
-            if ($gear->secondaries) {
+            if ($gear->secondaries !== []) {
                 foreach ($gear->secondaries as $secondary) {
                     if ($secondary->ability !== null) {
                         if (($key = $secondary->ability->key) !== '') {
@@ -1149,7 +1149,7 @@ final class Battle extends ActiveRecord
             return true;
         }
 
-        if (!$this->dirtyAttributes) {
+        if ($this->dirtyAttributes === []) {
             return true;
         }
 

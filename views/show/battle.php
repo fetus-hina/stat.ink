@@ -506,7 +506,7 @@ $this->registerCss(implode('', [
   ->orderBy(['{{battle_death_reason}}.[[count]]' => SORT_DESC])
   ->all()
 ?>
-<?php if ($deathReasons) { ?>
+<?php if ($deathReasons !== []) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Cause of Death')) ?></th>
             <td>
@@ -800,7 +800,7 @@ $this->registerCss(implode('', [
       ) ?></p>
 <?php } ?>
 <?php $hasExtendedData = false ?>
-<?php if ($battle->myTeamPlayers && $battle->hisTeamPlayers) { ?>
+<?php if ($battle->myTeamPlayers !== [] && $battle->hisTeamPlayers !== []) { ?>
 <?php if (!TypeHelper::isBlank($battle->my_team_color_rgb) && !TypeHelper::isBlank($battle->his_team_color_rgb)) { ?>
 <?php $this->registerCss(Html::renderCss([
   '#players .bg-my' => [

@@ -227,11 +227,9 @@ final class MonthAction extends BaseAction
 
     private static function hasStageData(int $periodS, int $periodE): bool
     {
-        return !!PeriodMap::find()
-            ->select(['id' => '{{period_map}}.[[id]]'])
+        return PeriodMap::find()
             ->andWhere(['between', '{{period_map}}.[[period]]', $periodS, $periodE])
-            ->asArray()
-            ->one();
+            ->exists();
     }
 
     private static function http404(): never

@@ -26,7 +26,7 @@ use yii\web\View;
  * @var array<int, SalmonMap3> $maps
  */
 
-if (!$maps || !$goldenEggHistogramAbstracts) {
+if ($maps === [] || $goldenEggHistogramAbstracts === []) {
   return;
 }
 

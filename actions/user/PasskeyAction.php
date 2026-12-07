@@ -48,7 +48,7 @@ final class PasskeyAction extends BaseAction
     private function buildAaguidInfo(array $passkeys): array
     {
         $aaguids = ArrayHelper::getColumn($passkeys, 'aaguid');
-        if (!$aaguids) {
+        if ($aaguids === []) {
             return [];
         }
 

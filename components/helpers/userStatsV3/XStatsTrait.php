@@ -84,7 +84,7 @@ trait XStatsTrait
             ->innerJoinWith(['group'], false)
             ->andWhere(['{{%rule_group3}}.[[key]]' => 'gachi'])
             ->all();
-        if (!$rules) {
+        if ($rules === []) {
             throw new LogicException();
         }
 

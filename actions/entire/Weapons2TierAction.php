@@ -113,7 +113,7 @@ final class Weapons2TierAction extends ViewAction
                 'weapon.special',
             ])
             ->all();
-        if (!$data) {
+        if ($data === []) {
             self::error404();
         }
 

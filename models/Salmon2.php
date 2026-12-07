@@ -295,7 +295,7 @@ final class Salmon2 extends ActiveRecord
 
     public function getMyData(): ?SalmonPlayer2
     {
-        if (!$list = $this->players) {
+        if (($list = $this->players) === []) {
             return null;
         }
 
@@ -307,7 +307,7 @@ final class Salmon2 extends ActiveRecord
      */
     public function getTeamMates(): ?array
     {
-        if (!$list = $this->players) {
+        if (($list = $this->players) === []) {
             return null;
         }
 
@@ -325,7 +325,7 @@ final class Salmon2 extends ActiveRecord
     public function getSortedPlayers(): ?array
     {
         if ($this->sortedPlayersCache === false) {
-            if (!$list = $this->players) {
+            if (($list = $this->players) === []) {
                 $this->sortedPlayersCache = null;
                 return null;
             }
@@ -454,7 +454,7 @@ final class Salmon2 extends ActiveRecord
 
     public function getTeamTotalGoldenEggs(): ?int
     {
-        if (!$this->waves) {
+        if ($this->waves === []) {
             return null;
         }
 
@@ -475,7 +475,7 @@ final class Salmon2 extends ActiveRecord
      */
     public function getTeamTotalGoldenEggsPerWave(): ?array
     {
-        if (!$this->waves) {
+        if ($this->waves === []) {
             return null;
         }
 
@@ -496,7 +496,7 @@ final class Salmon2 extends ActiveRecord
 
     public function getTeamTotalPowerEggs(): ?int
     {
-        if (!$this->waves) {
+        if ($this->waves === []) {
             return null;
         }
 
@@ -517,7 +517,7 @@ final class Salmon2 extends ActiveRecord
      */
     public function getTeamTotalPowerEggsPerWave(): ?array
     {
-        if (!$this->waves) {
+        if ($this->waves === []) {
             return null;
         }
 
@@ -723,7 +723,7 @@ final class Salmon2 extends ActiveRecord
         $bosses = self::$bossesByName ??= array_values(
             SalmonBoss2::find()->orderBy(['name' => SORT_ASC])->all(),
         );
-        if (!$this->bossAppearances) {
+        if ($this->bossAppearances === []) {
             $bossAppearances = [];
         } else {
             $bossAppearances = ArrayHelper::map($this->bossAppearances, 'boss_id', 'count');
@@ -822,7 +822,7 @@ final class Salmon2 extends ActiveRecord
      */
     public function getBossAppearancesMap(): ?array
     {
-        if (!$this->bossAppearances) {
+        if ($this->bossAppearances === []) {
             return null;
         }
 
@@ -853,7 +853,7 @@ final class Salmon2 extends ActiveRecord
      */
     public function getWavesMap(): ?array
     {
-        if (!$this->waves) {
+        if ($this->waves === []) {
             return null;
         }
 

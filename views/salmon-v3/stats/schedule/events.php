@@ -26,7 +26,7 @@ use yii\web\View;
  * @var array<int, SalmonWaterLevel2> $tides
  */
 
-if (!$eventStats) {
+if ($eventStats === []) {
   return;
 }
 

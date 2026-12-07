@@ -18,7 +18,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$data) {
+if ($data === []) {
   return;
 }
 

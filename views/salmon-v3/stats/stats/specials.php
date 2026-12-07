@@ -21,7 +21,7 @@ use yii\web\View;
  * @var array<int, Special3> $specials
  */
 
-if (!$specialStats) {
+if ($specialStats === []) {
   return;
 }
 

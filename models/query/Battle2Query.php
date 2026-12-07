@@ -53,7 +53,7 @@ final class Battle2Query extends ActiveQuery
     public function withFreshness(): self
     {
         $alias = TypeHelper::string($this->getTableNameAndAlias()[1]);
-        if (!$this->select) {
+        if (($this->select ?? []) === []) {
             $this->select = ["{$alias}.*"];
         }
         $this->select['freshness_id'] = 'freshness2.id';

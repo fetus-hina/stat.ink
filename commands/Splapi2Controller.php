@@ -84,7 +84,7 @@ final class Splapi2Controller extends Controller
         }
         $ruleKey = TypeHelper::string(TypeHelper::instanceOf($info->mode, stdClass::class)->key);
         $schedule->rule_id = $rules[$ruleKey] ?? throw new Exception("Unknown rule: {$ruleKey}");
-        if ($schedule->isNewRecord || $schedule->dirtyAttributes) {
+        if ($schedule->isNewRecord || $schedule->dirtyAttributes !== []) {
             if (!$schedule->save()) {
                 $this->stderr('Schedule insert/update error at line ' . __LINE__ . "\n");
                 throw new Exception();

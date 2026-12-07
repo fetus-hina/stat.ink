@@ -105,7 +105,7 @@ final class EggstraWorkAction extends Action
         $chartMax = null;
         if (
             $abstract !== null &&
-            $histogram &&
+            $histogram !== [] &&
             $abstract->average >= 1 &&
             $abstract->p50 !== null &&
             $abstract->p25 !== null &&

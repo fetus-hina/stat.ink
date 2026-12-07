@@ -630,7 +630,7 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-battle', 'Cause of Death'),
       'format' => 'raw',
-      'value' => static fn (Battle2 $model): ?string => ($reasons = $model->battleDeathReasons)
+      'value' => static fn (Battle2 $model): ?string => (($reasons = $model->battleDeathReasons) !== [])
         ? BattleDeathReasonsTable::widget(['reasons' => $reasons])
         : null,
     ],

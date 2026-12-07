@@ -186,7 +186,7 @@ final class TimezoneDialog extends Dialog
             ->cache(86400)
             ->all();
         foreach ($groups as $group) {
-            if ($group->timezones) {
+            if ($group->timezones !== []) {
                 $ret .= $this->renderZoneGroupHeader($group);
                 $ret .= Html::tag(
                     'div',

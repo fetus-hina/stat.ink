@@ -20,7 +20,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$data) {
+if ($data === []) {
   return;
 }
 
@@ -48,7 +48,7 @@ $datasetHistogram = [
   'label' => Yii::t('app', 'Users'),
 ];
 
-$datasetNormalDistrib = $normalDistribData
+$datasetNormalDistrib = ($normalDistribData ?? []) !== []
   ? [
     'backgroundColor' => [new JsExpression('window.colorScheme.graph1')],
     'borderColor' => [new JsExpression('window.colorScheme.graph1')],

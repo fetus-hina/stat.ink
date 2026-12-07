@@ -133,7 +133,7 @@ trait AggregateFunctionsTrait
             )
             ->all();
 
-        if (!$list) {
+        if ($list === []) {
             throw new LogicException();
         }
 

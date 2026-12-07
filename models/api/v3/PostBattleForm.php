@@ -684,7 +684,8 @@ final class PostBattleForm extends Model
 
     private function saveMedals(Battle3 $battle): bool
     {
-        if (!$list = $this->medals) {
+        $list = $this->medals;
+        if (($list ?? []) === []) {
             return true;
         }
 

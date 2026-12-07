@@ -263,7 +263,7 @@ $_fmt = static function (string $key, string $item) use ($row): string {
           </td>
         </tr>
 <?php } ?>
-<?php if (!$list) { ?>
+<?php if ($list === []) { ?>
         <tr>
           <td colspan="13">
             <?= Html::encode(Yii::t('app', 'There are no data.')) . "\n" ?>

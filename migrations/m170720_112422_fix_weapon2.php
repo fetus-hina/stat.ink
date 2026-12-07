@@ -43,7 +43,7 @@ final class m170720_112422_fix_weapon2 extends Migration
             'special_id' => $this->findId('special2', $special),
         ];
         ArrayHelper::removeValue($update, null);
-        if (!$update) {
+        if ($update === []) {
             throw new Exception('No update field');
         }
         $this->update('weapon2', $update, ['key' => $weapon]);

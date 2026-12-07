@@ -119,7 +119,8 @@ $widget = Yii::createObject([
         ]);
         $this->registerCss("#{$widget->id} .progress{margin-bottom:0}");
 
-        if ($quota = $model->quota) {
+        $quota = $model->quota;
+        if (($quota ?? []) !== []) {
           $parts[] = Html::encode(sprintf(
             '(%s)',
             Yii::t('app-salmon2', 'Quota: {wave1} - {wave2} - {wave3}', [

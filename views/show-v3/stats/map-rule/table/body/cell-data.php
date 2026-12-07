@@ -21,7 +21,7 @@ use yii\web\View;
  * @var array<string, mixed>|null $stats
  */
 
-if (!$stats) {
+if (($stats ?? []) === []) {
   echo Html::tag('td', '');
   return;
 }

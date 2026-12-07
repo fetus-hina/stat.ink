@@ -33,7 +33,7 @@ $statsList = StatSalmon3TideEvent::find()
   ])
   ->all();
 
-if (!$statsList) {
+if ($statsList === []) {
   return;
 }
 

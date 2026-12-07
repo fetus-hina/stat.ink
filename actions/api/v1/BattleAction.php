@@ -152,7 +152,7 @@ final class BattleAction extends BaseAction
 
         $list = $query->all();
         if (!TypeHelper::isBlank($model->id)) {
-            return $list ? $this->runGetImpl(array_shift($list)) : null;
+            return $list !== [] ? $this->runGetImpl(array_shift($list)) : null;
         }
 
         $resp = Yii::$app->getResponse();

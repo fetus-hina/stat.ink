@@ -22,7 +22,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$data) {
+if ($data === []) {
   echo Html::tag(
     'div',
     Html::encode(Yii::t('yii', 'No results found.')),

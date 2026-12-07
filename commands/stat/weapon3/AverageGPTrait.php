@@ -60,7 +60,7 @@ trait AverageGPTrait
             ])
             ->all();
 
-        if (!$targetSeasons) {
+        if ($targetSeasons === []) {
             return;
         }
 

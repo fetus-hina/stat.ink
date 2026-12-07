@@ -459,7 +459,7 @@ $normalizedSeconds = ($rule->key === 'nawabari' ? 3 : 5) * 60;
           'headerOptions' => ['data' => ['sort' => 'float']],
           'contentOptions' => static function (KeyName $map) use ($winRate): array {
             $data = $winRate[$map->key] ?? null;
-            if (!$data || $data['win'] + $data['lose'] < 1) {
+            if ($data === null || $data['win'] + $data['lose'] < 1) {
               return ['data' => ['sort-value' => '-1.0']];
             }
             return ['data' => [

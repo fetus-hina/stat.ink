@@ -26,7 +26,7 @@ use yii\web\View;
  * @var View $this
  */
 
-if (!$models) {
+if ($models === []) {
   return;
 }
 

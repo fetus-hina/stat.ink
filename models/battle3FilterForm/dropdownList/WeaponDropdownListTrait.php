@@ -63,7 +63,7 @@ trait WeaponDropdownListTrait
             ])
             ->limit(10)
             ->all();
-        if (!$list) {
+        if ($list === []) {
             return [];
         }
 

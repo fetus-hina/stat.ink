@@ -62,7 +62,7 @@ OgpHelper::profileV3($this, $user, $permLink, description: $title);
           ['class' => 'mt-0 mb-3'],
         ) . "\n" ?>
       </div>
-<?php if ($dailyData) { ?>
+<?php if ($dailyData !== []) { ?>
       <div class="mb-3">
         <p class="m-0 p-0 small text-muted">
           <?= Html::encode(

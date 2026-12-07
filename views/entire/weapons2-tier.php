@@ -121,7 +121,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
     </li>
   </ul>
 
-<?php if ($data) { ?>
+<?php if ($data !== []) { ?>
   <p class="mb-3 text-right">
     Last Updated:
     <?= Yii::$app->formatter->asHtmlDatetime($data[0]->updated_at) ?>

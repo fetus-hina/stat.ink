@@ -75,7 +75,7 @@ final class CurrentSchedule3Action extends Action
             ->groupBy(['lobby_id'])
             ->column();
 
-        if (!$lobbyIds) {
+        if ($lobbyIds === []) {
             return [];
         }
 

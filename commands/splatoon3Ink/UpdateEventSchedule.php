@@ -122,7 +122,7 @@ trait UpdateEventSchedule
     private function registerEventSchedule3(Event3 $event, array $data): EventSchedule3
     {
         $periods = $data['periods'];
-        if (!$periods) {
+        if ($periods === []) {
             throw new Exception('Invalid periods');
         }
 
@@ -187,7 +187,7 @@ trait UpdateEventSchedule
     private function registerEventMaps(EventSchedule3 $schedule, array $data): void
     {
         $mapIds = $data['map_ids'];
-        if (!$mapIds) {
+        if ($mapIds === []) {
             throw new Exception('Invalid stages');
         }
 

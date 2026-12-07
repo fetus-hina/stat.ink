@@ -36,7 +36,7 @@ if (!isset($versionUrl)) {
 
 echo Html::tag(
   'select',
-  $versions && $versionUrl !== null
+  $versions !== [] && $versionUrl !== null
     ? implode('', [
       Html::tag(
         'optgroup',
