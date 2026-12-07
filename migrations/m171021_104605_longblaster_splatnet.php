@@ -15,11 +15,15 @@ final class m171021_104605_longblaster_splatnet extends Migration
     public function safeUp()
     {
         $this->update('weapon2', ['splatnet' => 220], ['key' => 'longblaster']);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('weapon2', ['splatnet' => null], ['key' => 'longblaster']);
+
+        return true;
     }
 }

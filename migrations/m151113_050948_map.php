@@ -18,11 +18,15 @@ final class m151113_050948_map extends Migration
             ['kinmedai', 'Museum d\'Alfonsino'],
             ['mahimahi', 'Mahi-Mahi Resort'],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('map', ['key' => ['kinmedai', 'mahimahi']]);
+
+        return true;
     }
 }

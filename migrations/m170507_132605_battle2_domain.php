@@ -17,6 +17,8 @@ final class m170507_132605_battle2_domain extends Migration
         $this->execute('ALTER DOMAIN {{rgb}} DROP NOT NULL');
         $this->execute('ALTER DOMAIN {{hue}} DROP NOT NULL');
         $this->execute('ALTER DOMAIN {{httpurl}} DROP NOT NULL');
+
+        return true;
     }
 
     #[Override]
@@ -25,5 +27,7 @@ final class m170507_132605_battle2_domain extends Migration
         $this->execute('ALTER DOMAIN {{rgb}} SET NOT NULL');
         $this->execute('ALTER DOMAIN {{hue}} SET NOT NULL');
         $this->execute('ALTER DOMAIN {{httpurl}} SET NOT NULL');
+
+        return true;
     }
 }

@@ -22,11 +22,15 @@ final class m180203_130822_cannon extends Migration
             'type_id' => $type,
             'weapon_id' => null,
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2', ['key' => 'cannon']);
+
+        return true;
     }
 }

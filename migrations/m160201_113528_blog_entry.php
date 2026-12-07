@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160201_113528_blog_entry extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -21,11 +24,18 @@ final class m160201_113528_blog_entry extends Migration
             'title' => 'VARCHAR(256) NOT NULL',
             'at' => 'TIMESTAMP(0) WITH TIME ZONE NOT NULL',
         ]);
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('blog_entry');
+
+        return true;
     }
 }

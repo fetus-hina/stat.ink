@@ -17,6 +17,8 @@ final class m170714_111746_weapon2 extends Migration
     {
         $this->upSpecial();
         $this->upSushikora();
+
+        return true;
     }
 
     #[Override]
@@ -24,6 +26,8 @@ final class m170714_111746_weapon2 extends Migration
     {
         $this->downSpecial();
         $this->downSushikora();
+
+        return true;
     }
 
     private function upSpecial(): void

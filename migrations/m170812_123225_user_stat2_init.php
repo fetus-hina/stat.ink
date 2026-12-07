@@ -18,12 +18,16 @@ final class m170812_123225_user_stat2_init extends Migration
             ?: throw new RuntimeException('Could not read ' . __FILE__);
         $insert = 'INSERT INTO "user_stat2" ' . trim($select) . ' ON CONFLICT DO NOTHING';
         $this->execute($insert);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('user_stat2');
+
+        return true;
     }
 }
 

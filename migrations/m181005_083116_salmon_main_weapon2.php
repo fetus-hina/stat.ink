@@ -40,11 +40,15 @@ final class m181005_083116_salmon_main_weapon2 extends Migration
                 ['kuma_slosher', 'Grizzco Slosher'],
             ]);
         });
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('salmon_main_weapon2');
+
+        return true;
     }
 }

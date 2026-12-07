@@ -25,6 +25,8 @@ final class m180608_184513_swc_logo_tee extends Migration
             'swim_speed_up',
             1061,
         );
+
+        return true;
     }
 
     #[Override]
@@ -33,5 +35,7 @@ final class m180608_184513_swc_logo_tee extends Migration
         $this->downGear2(
             static::name2key('SWC Logo Tee'),
         );
+
+        return true;
     }
 }

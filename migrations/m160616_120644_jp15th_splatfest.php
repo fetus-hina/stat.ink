@@ -39,6 +39,8 @@ final class m160616_120644_jp15th_splatfest extends Migration
             [ $festId, 1, 'きのこの山' ],
             [ $festId, 2, 'たけのこの里' ],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -56,5 +58,7 @@ final class m160616_120644_jp15th_splatfest extends Migration
         }
         $this->delete('splatfest_team', ['fest_id' => $fest->id]);
         $this->delete('splatfest', ['id' => $fest->id]);
+
+        return true;
     }
 }

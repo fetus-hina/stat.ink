@@ -27,6 +27,8 @@ final class m251016_041454_splatoon2_552 extends Migration
             '5.5.2',
             new DateTimeImmutable('2025-10-16T09:00:00+09:00'),
         );
+
+        return true;
     }
 
     /**
@@ -36,5 +38,7 @@ final class m251016_041454_splatoon2_552 extends Migration
     public function safeDown()
     {
         $this->downVersion2('5.5.2', '5.5.1');
+
+        return true;
     }
 }

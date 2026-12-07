@@ -15,11 +15,15 @@ final class m170813_090339_name extends Migration
     public function up()
     {
         $this->addColumn('battle_player2', 'name', 'VARCHAR(10) NULL');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropColumn('battle_player2', 'name');
+
+        return true;
     }
 }

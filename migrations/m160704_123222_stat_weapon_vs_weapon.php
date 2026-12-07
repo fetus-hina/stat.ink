@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160704_123222_stat_weapon_vs_weapon extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -28,11 +31,18 @@ final class m160704_123222_stat_weapon_vs_weapon extends Migration
                 'PRIMARY KEY ([[version_id]], [[rule_id]], [[weapon_id_1]], [[weapon_id_2]])',
             ]),
         ));
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('stat_weapon_vs_weapon');
+
+        return true;
     }
 }

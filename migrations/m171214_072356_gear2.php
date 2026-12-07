@@ -34,6 +34,8 @@ final class m171214_072356_gear2 extends Migration
             ['splatnet' => $updateCase],
             ['key' => array_keys($data)],
         );
+
+        return true;
     }
 
     #[Override]
@@ -45,6 +47,8 @@ final class m171214_072356_gear2 extends Migration
             ['splatnet' => null],
             ['key' => array_keys($data)],
         );
+
+        return true;
     }
 
     /**

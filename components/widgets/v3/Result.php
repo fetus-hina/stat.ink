@@ -27,11 +27,11 @@ final class Result extends Widget
     public string $separator = ' ';
 
     #[Override]
-    public function run(): ?string
+    public function run(): string
     {
         $result = $this->result;
         if ($result === null) {
-            return null;
+            return '';
         }
 
         if ($result->key === 'draw') {

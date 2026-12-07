@@ -20,6 +20,8 @@ final class m160101_024720_shottsuru_area extends Migration
         ], [
             'key' => 'shottsuru',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -31,5 +33,7 @@ final class m160101_024720_shottsuru_area extends Migration
         ], [
             'key' => 'shottsuru',
         ]);
+
+        return true;
     }
 }

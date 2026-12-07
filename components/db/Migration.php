@@ -35,13 +35,14 @@ class Migration extends BaseMigration
 {
     /**
      * @inheritdoc
+     * @return bool
      */
     #[Override]
     public function up()
     {
         $this->beforeUp();
-        $result = parent::up();
-        if ($result !== false) {
+        $result = parent::up() !== false;
+        if ($result) {
             $this->doVacuumTables();
             $this->afterUp();
         }
@@ -50,13 +51,14 @@ class Migration extends BaseMigration
 
     /**
      * @inheritdoc
+     * @return bool
      */
     #[Override]
     public function down()
     {
         $this->beforeDown();
-        $result = parent::down();
-        if ($result !== false) {
+        $result = parent::down() !== false;
+        if ($result) {
             $this->afterDown();
         }
         return $result;

@@ -38,6 +38,8 @@ final class m190211_165543_mx_timezones extends Migration
                 'country_id' => $countryId,
             ]);
         }
+
+        return true;
     }
 
     #[Override]
@@ -49,6 +51,8 @@ final class m190211_165543_mx_timezones extends Migration
             $this->delete('timezone', ['id' => $id]);
         }
         $this->delete('country', ['key' => 'mx']);
+
+        return true;
     }
 
     /**

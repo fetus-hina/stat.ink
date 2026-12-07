@@ -26,6 +26,8 @@ final class m170912_122103_map2_area extends Migration
         foreach ($map as $key => $area) {
             $this->update('map2', ['area' => $area], ['key' => $key]);
         }
+
+        return true;
     }
 
     #[Override]
@@ -46,5 +48,7 @@ final class m170912_122103_map2_area extends Migration
                 ],
             ],
         );
+
+        return true;
     }
 }

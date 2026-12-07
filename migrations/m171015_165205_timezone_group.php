@@ -28,11 +28,15 @@ final class m171015_165205_timezone_group extends Migration
             [ 60, 'Latin America' ],
             [ 999, 'Others' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('timezone_group');
+
+        return true;
     }
 }

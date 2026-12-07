@@ -39,6 +39,8 @@ final class m171201_164553_gear_v2 extends Migration
             ['key', 'type_id', 'brand_id', 'name', 'ability_id'],
             $insert,
         );
+
+        return true;
     }
 
     #[Override]
@@ -53,6 +55,8 @@ final class m171201_164553_gear_v2 extends Migration
                 $data,
             ),
         ]);
+
+        return true;
     }
 
     /**

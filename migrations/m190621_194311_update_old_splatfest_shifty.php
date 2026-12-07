@@ -45,6 +45,8 @@ final class m190621_194311_update_old_splatfest_shifty extends Migration
         $this->execute(vsprintf('DROP INDEX %s', [
             $db->quoteColumnName($tmpIndex),
         ]));
+
+        return true;
     }
 
     #[Override]
@@ -56,6 +58,8 @@ final class m190621_194311_update_old_splatfest_shifty extends Migration
             ['map_id' => $stages['mystery']],
             ['map_id' => array_values($stages)],
         );
+
+        return true;
     }
 
     /**

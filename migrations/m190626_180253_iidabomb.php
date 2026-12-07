@@ -19,6 +19,8 @@ final class m190626_180253_iidabomb extends Migration
             ['name' => 'Hyperbomb'],
             ['key' => 'iidabomb'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m190626_180253_iidabomb extends Migration
             ['name' => 'Marina Bomb'],
             ['key' => 'iidabomb'],
         );
+
+        return true;
     }
 }

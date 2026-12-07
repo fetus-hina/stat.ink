@@ -24,6 +24,8 @@ final class m190723_142850_update_stage extends Migration
             ],
             ['key' => 'mutsugoro'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -32,5 +34,7 @@ final class m190723_142850_update_stage extends Migration
         $this->update('map2', ['area' => null, 'release_at' => null], ['key' => 'mutsugoro']);
         $this->update('map2', ['area' => null], ['key' => 'mystery_24']);
         $this->update('map2', ['area' => null], ['key' => 'anchovy']);
+
+        return true;
     }
 }

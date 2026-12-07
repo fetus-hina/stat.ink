@@ -28,15 +28,15 @@ final class BattleEditableUrlWidget extends Widget
     public Battle3|Salmon3|null $model = null;
 
     #[Override]
-    public function run(): ?string
+    public function run(): string
     {
         if (!$model = $this->model) {
-            return null;
+            return '';
         }
 
         $disp = $this->renderDisplay($model);
         if ($disp === null) {
-            return null;
+            return '';
         }
 
         return implode('', [

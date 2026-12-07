@@ -213,6 +213,8 @@ final class m190621_112921_shifty_stations extends Migration
                 ],
             ],
         );
+
+        return true;
     }
 
     #[Override]
@@ -225,5 +227,7 @@ final class m190621_112921_shifty_stations extends Migration
             ),
         ]);
         $this->alterColumn('map2', 'name', $this->string(32)->notNull());
+
+        return true;
     }
 }

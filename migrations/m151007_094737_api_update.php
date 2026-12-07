@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151007_094737_api_update extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -27,8 +30,13 @@ final class m151007_094737_api_update extends Migration
         );
         $this->execute($sql);
         $this->addForeignKey('fk_battle_7', 'battle', 'rank_after_id', 'rank', 'id', 'RESTRICT');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
@@ -44,5 +52,7 @@ final class m151007_094737_api_update extends Migration
             ]),
         );
         $this->execute($sql);
+
+        return true;
     }
 }

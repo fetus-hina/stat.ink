@@ -39,6 +39,8 @@ final class m160304_151540_jp12th_splatfest extends Migration
             [ $festId, 1, 'ガンガンいこうぜ', 332],
             [ $festId, 2, 'いのちだいじに', 34],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -56,5 +58,7 @@ final class m160304_151540_jp12th_splatfest extends Migration
         }
         $this->delete('splatfest_team', ['fest_id' => $fest->id]);
         $this->delete('splatfest', ['fest_id' => $fest->id]);
+
+        return true;
     }
 }

@@ -29,6 +29,8 @@ final class m160107_100431_fiend extends Migration
             ['name' => '{1} Fiend'],
             ['name' => '{1} Friend'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -49,5 +51,7 @@ final class m160107_100431_fiend extends Migration
             ['name' => '{1} Friend'],
             ['name' => '{1} Fiend'],
         );
+
+        return true;
     }
 }

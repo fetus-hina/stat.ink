@@ -32,6 +32,8 @@ final class m160108_090118_weapon extends Migration
             'key' => 'screwslosher_neo',
             'name' => 'Sloshing Machine Neo',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -42,5 +44,7 @@ final class m160108_090118_weapon extends Migration
         ];
         $this->delete('death_reason', ['key' => $keys]);
         $this->delete('weapon', ['key' => $keys]);
+
+        return true;
     }
 }

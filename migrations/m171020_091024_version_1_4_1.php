@@ -29,6 +29,8 @@ final class m171020_091024_version_1_4_1 extends Migration
                 ),
             ],
         );
+
+        return true;
     }
 
     #[Override]
@@ -40,6 +42,8 @@ final class m171020_091024_version_1_4_1 extends Migration
             ['version_id' => $this->getId('1.4.1')],
         );
         $this->delete('splatoon_version2', ['tag' => '1.4.1']);
+
+        return true;
     }
 
     private function getId(string $tag): int

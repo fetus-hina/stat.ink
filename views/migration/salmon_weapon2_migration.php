@@ -28,6 +28,8 @@ use yii\web\View;
         "    'key',",
         "    'key',",
         ']);',
+        '',
+        'return true;',
     ]),
     'downCode' => implode("\n", [
         '$this->downSalmonWeapons2([',
@@ -35,5 +37,7 @@ use yii\web\View;
         "    'key',",
         "    'key',",
         ']);',
+        '',
+        'return true;',
     ]),
 ]) ?>

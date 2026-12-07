@@ -65,11 +65,15 @@ final class m181005_104443_salmon_special extends Migration
             "WHERE {{key}} IN ({$keys}) " .
             'ORDER BY [[name]] ASC',
         );
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('salmon_special2');
+
+        return true;
     }
 }

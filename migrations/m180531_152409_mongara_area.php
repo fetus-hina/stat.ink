@@ -15,11 +15,15 @@ final class m180531_152409_mongara_area extends Migration
     public function safeUp()
     {
         $this->update('map2', ['area' => 2338], ['key' => 'mongara']);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('map2', ['area' => null], ['key' => 'mongara']);
+
+        return true;
     }
 }

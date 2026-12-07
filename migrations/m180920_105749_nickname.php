@@ -23,6 +23,8 @@ final class m180920_105749_nickname extends Migration
             'my_team_nickname_id' => $this->pkRef('team_nickname2')->null(),
             'his_team_nickname_id' => $this->pkRef('team_nickname2')->null(),
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -30,5 +32,7 @@ final class m180920_105749_nickname extends Migration
     {
         $this->dropColumns('battle2', ['my_team_nickname_id', 'his_team_nickname_id']);
         $this->dropTable('team_nickname2');
+
+        return true;
     }
 }

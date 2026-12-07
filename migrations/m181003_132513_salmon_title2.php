@@ -28,11 +28,15 @@ final class m181003_132513_salmon_title2 extends Migration
             ['overachiever', 'Overachiever', 4],
             ['profreshional', 'Profreshional', 5],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('salmon_title2');
+
+        return true;
     }
 }

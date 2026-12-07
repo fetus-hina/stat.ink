@@ -32,6 +32,8 @@ final class m151127_102553_weapon extends Migration
             'key' => 'screwslosher',
             'name' => 'Sloshing Machine',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -39,5 +41,7 @@ final class m151127_102553_weapon extends Migration
     {
         $this->delete('death_reason', ['key' => 'screwslosher']);
         $this->delete('weapon', ['key' => 'screwslosher']);
+
+        return true;
     }
 }

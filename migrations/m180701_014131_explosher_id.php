@@ -15,11 +15,15 @@ final class m180701_014131_explosher_id extends Migration
     public function safeUp()
     {
         $this->update('weapon2', ['splatnet' => 3040], ['key' => 'explosher']);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('weapon2', ['splatnet' => 3030], ['key' => 'explosher']);
+
+        return true;
     }
 }

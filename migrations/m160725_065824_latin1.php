@@ -15,11 +15,15 @@ final class m160725_065824_latin1 extends Migration
     public function safeUp()
     {
         $this->update('charset', ['name' => 'Latin-1'], ['php_name' => 'CP1252']);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('charset', ['name' => 'Windows-1252'], ['php_name' => 'CP1252']);
+
+        return true;
     }
 }

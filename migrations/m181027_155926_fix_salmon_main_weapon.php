@@ -25,6 +25,8 @@ final class m181027_155926_fix_salmon_main_weapon extends Migration
                 'key' => 'promodeler_rg',
             ],
         );
+
+        return true;
     }
 
     #[Override]
@@ -41,5 +43,7 @@ final class m181027_155926_fix_salmon_main_weapon extends Migration
                 'key' => 'promodeler_mg',
             ],
         );
+
+        return true;
     }
 }

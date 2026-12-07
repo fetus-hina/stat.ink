@@ -32,6 +32,8 @@ final class m151211_095646_weapon extends Migration
             'key' => 'splatspinner_collabo',
             'name' => 'Zink Mini Splatling',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -39,5 +41,7 @@ final class m151211_095646_weapon extends Migration
     {
         $this->delete('death_reason', ['key' => 'splatspinner_collabo']);
         $this->delete('weapon', ['key' => 'splatspinner_collabo']);
+
+        return true;
     }
 }

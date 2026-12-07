@@ -23,11 +23,15 @@ final class m170329_090406_mode2 extends Migration
             'key' => 'regular',
             'name' => 'Regular Battle',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('mode2');
+
+        return true;
     }
 }

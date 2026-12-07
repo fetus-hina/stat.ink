@@ -21,6 +21,8 @@ final class m160604_121751_fix_gears extends Migration
         $this->upHeadgear();
         $this->upClothing();
         $this->upShoes();
+
+        return true;
     }
 
     #[Override]
@@ -63,6 +65,8 @@ final class m160604_121751_fix_gears extends Migration
             'white_sailor_suit',
         ];
         $this->delete('gear', ['key' => $keys]);
+
+        return true;
     }
 
     /**

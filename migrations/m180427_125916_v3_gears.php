@@ -24,6 +24,8 @@ final class m180427_125916_v3_gears extends Migration
         foreach ($this->upEach() as $item) {
             $this->upGear2(...$item);
         }
+
+        return true;
     }
 
     #[Override]
@@ -32,6 +34,8 @@ final class m180427_125916_v3_gears extends Migration
         foreach ($this->upEach() as $item) {
             $this->downGear2($item[0]);
         }
+
+        return true;
     }
 
     /**

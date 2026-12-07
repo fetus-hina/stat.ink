@@ -19,11 +19,15 @@ final class m181105_072606_salmon_polaris extends Migration
             'name' => 'Ruins of Ark Polaris',
             'splatnet_hint' => null,
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('salmon_map2', ['key' => 'polaris']);
+
+        return true;
     }
 }

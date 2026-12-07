@@ -19,6 +19,8 @@ final class m200908_060143_chinese_level extends Migration
             ['support_level_id' => 2], // ALMOST
             ['lang' => ['zh-CN', 'zh-TW']],
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m200908_060143_chinese_level extends Migration
             ['support_level_id' => 5], // Machine-translated
             ['lang' => ['zh-CN', 'zh-TW']],
         );
+
+        return true;
     }
 }

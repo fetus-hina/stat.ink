@@ -21,11 +21,15 @@ final class m190429_205003_maintenance_schedule extends Migration
             'end_at' => $this->timestampTZ(0)->notNull(),
             'enabled' => $this->boolean()->notNull()->defaultValue(true),
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->dropTable('maintenance_schedule');
+
+        return true;
     }
 }

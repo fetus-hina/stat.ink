@@ -22,11 +22,15 @@ final class m190622_142314_death_reason_inkfurler extends Migration
             'type_id' => $type,
             'weapon_id' => null,
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('death_reason2', ['key' => 'piropiro']);
+
+        return true;
     }
 }

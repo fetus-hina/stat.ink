@@ -29,6 +29,8 @@ final class m170901_124649_splatnet_ids extends Migration
         ]);
         $this->addColumn('battle_player2', 'splatnet_id', 'VARCHAR(16)');
         $this->createIndex('ix_battle_player2_splatnet_id', 'battle_player2', 'splatnet_id');
+
+        return true;
     }
 
     #[Override]
@@ -41,5 +43,7 @@ final class m170901_124649_splatnet_ids extends Migration
             'DROP COLUMN [[my_team_id]]',
             'DROP COLUMN [[his_team_id]]',
         ]));
+
+        return true;
     }
 }

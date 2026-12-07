@@ -41,6 +41,8 @@ final class m171215_094600_corocoro_gears extends Migration
             'run_speed_up',
             5032,
         );
+
+        return true;
     }
 
     #[Override]
@@ -54,5 +56,7 @@ final class m171215_094600_corocoro_gears extends Migration
         foreach ($list as $key) {
             $this->downGear2($key);
         }
+
+        return true;
     }
 }

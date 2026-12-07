@@ -19,6 +19,8 @@ final class m190210_135940_fix_timezone_label extends Migration
             ['name' => 'Brazil (Western Amazonas)'],
             ['identifier' => 'America/Eirunepe'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m190210_135940_fix_timezone_label extends Migration
             ['name' => 'Brazil (Weastern Amazonas)'],
             ['identifier' => 'America/Eirunepe'],
         );
+
+        return true;
     }
 }

@@ -3,6 +3,7 @@ parameters:
   stubFiles:
     - stubs/Alert.stub
     - stubs/AttributeBehavior.stub
+    - stubs/BaseHtml.stub
     - stubs/Cache.stub
     - stubs/CacheInterface.stub
     - stubs/Connection.stub

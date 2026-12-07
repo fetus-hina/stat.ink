@@ -36,6 +36,8 @@ final class m170810_080542_french extends Migration
             [ $frCa, $utf16, false ],
             [ $frCa, $ansi, true ],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -45,5 +47,7 @@ final class m170810_080542_french extends Migration
         $frCa = TypeHelper::instanceOf(Language::findOne(['lang' => 'fr-CA']), Language::class)->id;
         $this->delete('language_charset', ['language_id' => [$frFr, $frCa]]);
         $this->delete('language', ['id' => [$frFr, $frCa]]);
+
+        return true;
     }
 }

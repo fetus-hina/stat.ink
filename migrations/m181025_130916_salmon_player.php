@@ -46,6 +46,8 @@ final class m181025_130916_salmon_player extends Migration
             'count' => $this->integer()->notNull()->check('[[count]] > 0'),
             'PRIMARY KEY ([[player_id]], [[boss_id]])',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -57,5 +59,7 @@ final class m181025_130916_salmon_player extends Migration
             'salmon_player_weapon2',
             'salmon_player_boss_kill2',
         ]));
+
+        return true;
     }
 }

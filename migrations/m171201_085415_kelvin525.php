@@ -24,11 +24,15 @@ final class m171201_085415_kelvin525 extends Migration
             'trap',
             'jetpack',
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('kelvin525');
+
+        return true;
     }
 }

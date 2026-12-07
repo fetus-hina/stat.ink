@@ -23,12 +23,16 @@ final class m171219_110233_fest_theme_table extends Migration
             'name' => $this->string(32)->notNull()->unique(),
         ]);
         $this->batchInsert('splatfest2_theme', ['name'], $this->createData());
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('splatfest2_theme');
+
+        return true;
     }
 
     /**

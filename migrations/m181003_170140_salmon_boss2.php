@@ -32,11 +32,15 @@ final class m181003_170140_salmon_boss2 extends Migration
             ['griller', 'Griller', 16, 'sakedozer'],
             ['drizzler', 'Drizzler', 21, 'sakerocket'],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('salmon_boss2');
+
+        return true;
     }
 }

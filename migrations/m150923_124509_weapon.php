@@ -13,6 +13,9 @@ use yii\db\Migration;
 
 final class m150923_124509_weapon extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -92,12 +95,19 @@ final class m150923_124509_weapon extends Migration
             [ $splatling, 'barrelspinner', 'Heavy Splatling' ],
             [ $splatling, 'splatspinner', 'Mini Splatling' ],
         ]);
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('weapon');
+
+        return true;
     }
 
     private function getType(string $key): int

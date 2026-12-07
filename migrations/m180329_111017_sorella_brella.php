@@ -27,11 +27,15 @@ final class m180329_111017_sorella_brella extends Migration
             null,
             6001,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('parashelter_sorella');
+
+        return true;
     }
 }

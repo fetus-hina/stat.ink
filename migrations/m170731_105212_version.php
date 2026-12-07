@@ -22,6 +22,8 @@ final class m170731_105212_version extends Migration
             ['version_id' => $this->getId('1.1.2')],
             ['>=', 'end_at', '2017-07-27T10:00:00+09:00'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -33,6 +35,8 @@ final class m170731_105212_version extends Migration
             ['version_id' => $this->getId('1.1.2')],
         );
         $this->delete('splatoon_version2', ['tag' => '1.1.2']);
+
+        return true;
     }
 
     private function getId(string $tag): int

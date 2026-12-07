@@ -14,6 +14,9 @@ use yii\db\Migration;
 
 final class m151223_123831_splatfest_team extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -52,13 +55,20 @@ final class m151223_123831_splatfest_team extends Migration
                 [$this->fest($jp, 9), 2, '緑のたぬき', 155],
             ],
         );
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('splatfest_team');
         $this->dropTable('team');
+
+        return true;
     }
 
     private function fest(int $regionId, int $festOrder): int

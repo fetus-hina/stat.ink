@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160419_133036_battle_edit_history extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -21,11 +24,18 @@ final class m160419_133036_battle_edit_history extends Migration
             'at' => 'TIMESTAMP(0) WITH TIME ZONE',
         ]);
         $this->createIndex('ix_battle_edit_history_1', 'battle_edit_history', 'battle_id');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('battle_edit_history');
+
+        return true;
     }
 }

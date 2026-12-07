@@ -22,6 +22,8 @@ final class m190527_121013_fix_promodeler extends Migration
             ['main_group_id' => $w['promodeler_mg']],
             ['id' => [$w['promodeler_mg'], $w['promodeler_rg']]],
         );
+
+        return true;
     }
 
     #[Override]
@@ -33,6 +35,8 @@ final class m190527_121013_fix_promodeler extends Migration
             ['main_group_id' => $w['promodeler_rg']],
             ['id' => [$w['promodeler_mg'], $w['promodeler_rg']]],
         );
+
+        return true;
     }
 
     /**

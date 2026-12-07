@@ -27,6 +27,8 @@ final class m180423_184707_rank_x extends Migration
             'name' => 'X',
             'int_base' => 1010,
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -34,5 +36,7 @@ final class m180423_184707_rank_x extends Migration
     {
         $this->delete('rank2', ['key' => 'x']);
         $this->delete('rank_group2', ['key' => 'x']);
+
+        return true;
     }
 }

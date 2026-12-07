@@ -19,6 +19,8 @@ final class m181126_131112_new_abilities extends Migration
             ['bomb_defense_up_dx', 'Bomb Defense Up DX'],
             ['main_power_up', 'Main Power Up'],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -26,5 +28,7 @@ final class m181126_131112_new_abilities extends Migration
     {
         $this->delete('ability2', ['key' => ['bomb_defense_up_dx', 'main_power_up']]);
         $this->execute('ALTER TABLE {{ability2}} ALTER COLUMN [[splatnet]] SET NOT NULL');
+
+        return true;
     }
 }

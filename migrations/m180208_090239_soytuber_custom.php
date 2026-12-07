@@ -27,11 +27,15 @@ final class m180208_090239_soytuber_custom extends Migration
             null,
             2061,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('soytuber_custom');
+
+        return true;
     }
 }

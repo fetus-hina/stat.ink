@@ -134,11 +134,15 @@ final class m210123_012406_stat_salmon2_clear_rate extends Migration
             )
             GROUP BY {{salmon2}}.[[stage_id]]
         SQL_END);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->dropTable('stat_salmon2_clear_rate');
+
+        return true;
     }
 }

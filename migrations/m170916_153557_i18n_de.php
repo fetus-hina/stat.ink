@@ -31,6 +31,8 @@ final class m170916_153557_i18n_de extends Migration
             [ $deDe, $utf16, false ],
             [ $deDe, $ansi, true ],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -39,5 +41,7 @@ final class m170916_153557_i18n_de extends Migration
         $deDe = TypeHelper::instanceOf(Language::findOne(['lang' => 'de-DE']), Language::class)->id;
         $this->delete('language_charset', ['language_id' => $deDe]);
         $this->delete('language', ['id' => $deDe]);
+
+        return true;
     }
 }

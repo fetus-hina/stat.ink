@@ -35,7 +35,7 @@ final class SalmonIndexRowHeader extends Widget
     private static bool|null $lastIsPrivate = null;
 
     #[Override]
-    public function run(): ?string
+    public function run(): string
     {
         $widget = TypeHelper::instanceOf($this->gridView, GridView::class);
         $model = TypeHelper::instanceOf($this->model, Salmon3::class);
@@ -43,7 +43,7 @@ final class SalmonIndexRowHeader extends Widget
             self::$lastScheduleId === $model->schedule_id &&
             self::$lastIsPrivate === $model->is_private
         ) {
-            return null;
+            return '';
         }
 
         self::$lastScheduleId = $model->schedule_id;

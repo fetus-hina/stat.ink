@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160305_100403_splatoon_version extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -25,12 +28,19 @@ final class m160305_100403_splatoon_version extends Migration
         $this->execute('ALTER TABLE {{battle}} ' . implode(', ', [
             'ADD COLUMN [[version_id]] INTEGER REFERENCES {{splatoon_version}} ( [[id]] )',
         ]));
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[version_id]]');
         $this->dropTable('splatoon_version');
+
+        return true;
     }
 }

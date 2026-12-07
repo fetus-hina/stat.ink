@@ -52,6 +52,8 @@ final class m170917_152407_stat_weapon2_use_count_per_week extends Migration
                 'weapon_id',
             ]),
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -60,5 +62,7 @@ final class m170917_152407_stat_weapon2_use_count_per_week extends Migration
         $this->dropTable('stat_weapon2_use_count_per_week');
         $this->dropTable('stat_weapon2_use_count');
         $this->execute('DROP FUNCTION {{period2_to_timestamp}} ( IN INTEGER )');
+
+        return true;
     }
 }

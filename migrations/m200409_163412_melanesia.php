@@ -38,6 +38,8 @@ final class m200409_163412_melanesia extends Migration
                 ]);
             }
         }
+
+        return true;
     }
 
     #[Override]
@@ -70,6 +72,8 @@ final class m200409_163412_melanesia extends Migration
         $this->delete('timezone', ['id' => $tzIds]);
         $this->delete('country', ['id' => $countryIds]);
         $this->delete('timezone_group', ['id' => $this->getTzGroupId()]);
+
+        return true;
     }
 
     private function upTzGroup(): int

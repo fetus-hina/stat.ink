@@ -37,11 +37,15 @@ final class m180403_125022_salmon_map extends Migration
                 'Salmonid Smokeyard',
             ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('salmon_map2');
+
+        return true;
     }
 }

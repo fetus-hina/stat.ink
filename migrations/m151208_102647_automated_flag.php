@@ -12,6 +12,9 @@ use yii\db\Query;
 
 final class m151208_102647_automated_flag extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -46,12 +49,19 @@ final class m151208_102647_automated_flag extends Migration
             ),
         );
         $this->execute('VACUUM {{battle}}');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[is_automated]]');
         $this->dropTable('agent_attribute');
+
+        return true;
     }
 }

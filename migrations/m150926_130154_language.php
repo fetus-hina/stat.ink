@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m150926_130154_language extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -24,11 +27,18 @@ final class m150926_130154_language extends Migration
             [ 'en-US', 'English(US)', 'English(US)' ],
             [ 'ja-JP', '日本語', 'Japanese' ],
         ]);
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('language');
+
+        return true;
     }
 }

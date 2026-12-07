@@ -49,6 +49,8 @@ final class m220805_012235_korean extends Migration
             'rule' => 'ko*',
             'language_id' => $korean,
         ]);
+
+        return true;
     }
 
     /**
@@ -70,6 +72,8 @@ final class m220805_012235_korean extends Migration
                 ),
             ],
         );
+
+        return true;
     }
 
     public function getKoreanLanguageId(): int

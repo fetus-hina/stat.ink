@@ -21,6 +21,8 @@ final class m181006_113209_salmon_weapons extends Migration
                 ['key' => $k],
             );
         }
+
+        return true;
     }
 
     #[Override]
@@ -31,6 +33,8 @@ final class m181006_113209_salmon_weapons extends Migration
             ['splatnet' => null],
             ['key' => array_keys($this->getData())],
         );
+
+        return true;
     }
 
     /**

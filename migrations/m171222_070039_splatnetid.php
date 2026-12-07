@@ -15,11 +15,15 @@ final class m171222_070039_splatnetid extends Migration
     public function safeUp()
     {
         $this->update('weapon2', ['splatnet' => 400], ['key' => 'bottlegeyser']);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('weapon2', ['splatnet' => null], ['key' => 'bottlegeyser']);
+
+        return true;
     }
 }

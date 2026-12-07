@@ -37,6 +37,8 @@ final class m171013_094421_4k_custom extends Migration
             null,
             2041,
         );
+
+        return true;
     }
 
     #[Override]
@@ -44,5 +46,7 @@ final class m171013_094421_4k_custom extends Migration
     {
         $this->downWeapon('liter4k_custom');
         $this->downWeapon('liter4k_scope_custom');
+
+        return true;
     }
 }

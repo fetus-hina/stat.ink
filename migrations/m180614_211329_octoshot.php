@@ -27,11 +27,15 @@ final class m180614_211329_octoshot extends Migration
             'sshooter_collabo',
             46,
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('octoshooter_replica');
+
+        return true;
     }
 }

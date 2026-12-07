@@ -45,6 +45,8 @@ final class m190724_173449_freshness extends Migration
             ['SUPERFRESH!', 'white', $this->mkrange(20.0, 50.0)],
             ['SUPERFRESH!', 'gold', $this->mkrange(50.0, null)],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -52,6 +54,8 @@ final class m190724_173449_freshness extends Migration
     {
         $this->dropTable('freshness2');
         $this->dropColumn('battle2', 'freshness');
+
+        return true;
     }
 
     public function mkrange(?float $val1, ?float $val2): Expression

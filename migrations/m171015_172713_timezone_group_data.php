@@ -24,12 +24,16 @@ final class m171015_172713_timezone_group_data extends Migration
         );
         $this->upData();
         $this->execute('ALTER TABLE {{timezone}} ALTER COLUMN [[group_id]] SET NOT NULL');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropColumn('timezone', 'group_id');
+
+        return true;
     }
 
     private function upData(): void

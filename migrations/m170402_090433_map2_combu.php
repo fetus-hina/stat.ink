@@ -21,11 +21,15 @@ final class m170402_090433_map2_combu extends Migration
             'area' => null,
             'release_at' => null,
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => 'combu']);
+
+        return true;
     }
 }

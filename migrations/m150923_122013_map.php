@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m150923_122013_map extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -33,11 +36,18 @@ final class m150923_122013_map extends Migration
             [ 'hirame', 'Flounder Heights' ],
             [ 'masaba', 'Hammerhead Bridge' ],
         ]);
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('map');
+
+        return true;
     }
 }

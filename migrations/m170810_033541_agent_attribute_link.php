@@ -25,11 +25,15 @@ final class m170810_033541_agent_attribute_link extends Migration
             ['link_url' => 'https://play.google.com/store/apps/details?id=ink.pocketgopher.ikarec'],
             ['name' => ['IkaRec', 'IkaRecord']],
         );
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropColumn('agent_attribute', 'link_url');
+
+        return true;
     }
 }

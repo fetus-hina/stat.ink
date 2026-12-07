@@ -45,12 +45,16 @@ final class m171103_142752_brand2 extends Migration
             ['zink', 'Zink', $a->quick_super_jump, $a->quick_respawn],
         ]);
         $this->analyze('brand2');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('brand2');
+
+        return true;
     }
 
     public function getAbilities(): stdClass

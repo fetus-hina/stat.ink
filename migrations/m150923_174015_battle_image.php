@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m150923_174015_battle_image extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -32,12 +35,19 @@ final class m150923_174015_battle_image extends Migration
         ]);
         $this->addForeignKey('fk_battle_image_1', 'battle_image', 'battle_id', 'battle', 'id', 'RESTRICT');
         $this->addForeignKey('fk_battle_image_2', 'battle_image', 'type_id', 'battle_image_type', 'id', 'RESTRICT');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('battle_image');
         $this->dropTable('battle_image_type');
+
+        return true;
     }
 }

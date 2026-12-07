@@ -23,11 +23,15 @@ final class m170422_111900_ostatus_pubsubhubbub extends Migration
             'created_at' => $this->timestampTZ()->notNull(),
             'updated_at' => $this->timestampTZ()->notNull(),
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('ostatus_pubsubhubbub');
+
+        return true;
     }
 }

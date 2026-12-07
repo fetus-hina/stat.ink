@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151009_112532_user_stat extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -31,11 +34,18 @@ final class m151009_112532_user_stat extends Migration
             'gachi_death' => $this->bigInteger()->notNull()->defaultValue(0),
         ]);
         $this->addForeignKey('fk_user_stat_1', 'user_stat', 'user_id', 'user', 'id', 'CASCADE');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('user_stat');
+
+        return true;
     }
 }

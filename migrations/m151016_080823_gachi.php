@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151016_080823_gachi extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -34,8 +37,13 @@ final class m151016_080823_gachi extends Migration
         );
         $this->execute($update);
         $this->dropTable('battle_gachi');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

@@ -19,6 +19,8 @@ final class m171106_171939_gear2 extends Migration
             ['key' => 'painters_mask', 'splatnet' => 8004],
             ['key' => 'painter_s_mask'],
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m171106_171939_gear2 extends Migration
             ['key' => 'painter_s_mask', 'splatnet' => null],
             ['key' => 'painters_mask'],
         );
+
+        return true;
     }
 }

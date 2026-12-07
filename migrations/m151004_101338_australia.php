@@ -21,11 +21,15 @@ final class m151004_101338_australia extends Migration
             [ 'Australia/Darwin', 'Australia (Central, DST)', 44 ],
             [ 'Australia/Perth', 'Australia (West)', 45 ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('timezone', 'name LIKE :like', [':like' => 'Australia%']);
+
+        return true;
     }
 }

@@ -13,6 +13,9 @@ use yii\db\Migration;
 
 final class m150923_120331_rule extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -42,12 +45,19 @@ final class m150923_120331_rule extends Migration
             [ 'yagura', $modeGachi, 'Tower Control' ],
             [ 'hoko', $modeGachi, 'Rainmaker'],
         ]);
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('rule');
         $this->dropTable('game_mode');
+
+        return true;
     }
 }

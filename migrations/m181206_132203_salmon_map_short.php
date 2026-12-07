@@ -37,12 +37,16 @@ final class m181206_132203_salmon_map_short extends Migration
             ['key' => array_keys($names)],
         );
         $this->execute('ALTER TABLE {{salmon_map2}} ALTER COLUMN [[short_name]] SET NOT NULL');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropColumn('salmon_map2', 'short_name');
+
+        return true;
     }
 
     /**

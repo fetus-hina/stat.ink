@@ -14,6 +14,9 @@ use yii\db\Migration;
 
 final class m150928_122509_subweapon extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -47,13 +50,20 @@ final class m150928_122509_subweapon extends Migration
         }
         $this->addForeignKey('fk_weapon_1', 'weapon', 'subweapon_id', 'subweapon', 'id', 'RESTRICT');
         $this->execute('ALTER TABLE {{weapon}} ALTER COLUMN [[subweapon_id]] SET NOT NULL');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{weapon}} DROP COLUMN [[subweapon_id]]');
         $this->dropTable('subweapon');
+
+        return true;
     }
 
     /**

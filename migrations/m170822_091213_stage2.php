@@ -20,11 +20,15 @@ final class m170822_091213_stage2 extends Migration
             'short_name' => 'Manta',
             'release_at' => '2017-08-26T00:00:00+09',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->delete('map2', ['key' => 'manta']);
+
+        return true;
     }
 }

@@ -20,6 +20,8 @@ final class m181204_095915_4th_becchu extends Migration
         foreach ($this->getWeapons() as $weaponData) {
             $this->upWeapon(...$weaponData);
         }
+
+        return true;
     }
 
     #[Override]
@@ -28,6 +30,8 @@ final class m181204_095915_4th_becchu extends Migration
         foreach ($this->getWeapons() as $weaponData) {
             $this->downWeapon($weaponData[0]);
         }
+
+        return true;
     }
 
     /**

@@ -29,6 +29,8 @@ final class m151217_063309_map_add extends Migration
                 [ TypeHelper::instanceOf(Map::findOne(['key' => 'anchovy']), Map::class)->id, 'アンチョビットゲームズ' ],
             ],
         );
+
+        return true;
     }
 
     #[Override]
@@ -41,5 +43,7 @@ final class m151217_063309_map_add extends Migration
             ),
         ]);
         $this->delete('map', ['key' => ['shottsuru', 'anchovy']]);
+
+        return true;
     }
 }

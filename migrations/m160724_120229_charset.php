@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160724_120229_charset extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -25,11 +28,18 @@ final class m160724_120229_charset extends Migration
             [ 'Shift-JIS', 'CP932', 0x3013 ],
             [ 'Windows-1252', 'CP1252', ord('?') ],
         ]);
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('charset');
+
+        return true;
     }
 }

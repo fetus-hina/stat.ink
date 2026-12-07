@@ -28,6 +28,8 @@ final class m181005_114002_salmon_map_update extends Migration
             }
             $this->update('salmon_map2', ['key' => 'dam'], ['key' => 'damu']);
         });
+
+        return true;
     }
 
     #[Override]
@@ -35,5 +37,7 @@ final class m181005_114002_salmon_map_update extends Migration
     {
         $this->dropColumn('salmon_map2', 'splatnet_hint');
         $this->update('salmon_map2', ['key' => 'damu'], ['key' => 'dam']);
+
+        return true;
     }
 }

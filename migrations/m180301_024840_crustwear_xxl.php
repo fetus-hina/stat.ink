@@ -25,6 +25,8 @@ final class m180301_024840_crustwear_xxl extends Migration
             null,
             21004,
         );
+
+        return true;
     }
 
     #[Override]
@@ -33,5 +35,7 @@ final class m180301_024840_crustwear_xxl extends Migration
         $this->downGear2(
             static::name2key('Crustwear XXL'),
         );
+
+        return true;
     }
 }

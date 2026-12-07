@@ -25,6 +25,8 @@ final class m180316_081159_fix extends Migration
             ],
             ['key' => static::name2key('Sea Slug Volt 950s')],
         );
+
+        return true;
     }
 
     #[Override]
@@ -38,5 +40,7 @@ final class m180316_081159_fix extends Migration
             ],
             ['key' => static::name2key('Sea Slug Volt 95s')],
         );
+
+        return true;
     }
 }

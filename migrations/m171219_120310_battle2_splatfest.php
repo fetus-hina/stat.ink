@@ -18,6 +18,8 @@ final class m171219_120310_battle2_splatfest extends Migration
             'ADD COLUMN [[my_team_fest_theme_id]] INTEGER NULL REFERENCES {{splatfest2_theme}}([[id]])',
             'ADD COLUMN [[his_team_fest_theme_id]] INTEGER NULL REFERENCES {{splatfest2_theme}}([[id]])',
         ]));
+
+        return true;
     }
 
     #[Override]
@@ -27,5 +29,7 @@ final class m171219_120310_battle2_splatfest extends Migration
             'DROP COLUMN [[my_team_fest_theme_id]]',
             'DROP COLUMN [[his_team_fest_theme_id]]',
         ]));
+
+        return true;
     }
 }

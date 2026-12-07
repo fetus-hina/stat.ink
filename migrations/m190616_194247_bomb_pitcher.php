@@ -42,6 +42,8 @@ final class m190616_194247_bomb_pitcher extends Migration
                 ['key' => $data['weapons']],
             );
         }
+
+        return true;
     }
 
     #[Override]
@@ -63,6 +65,8 @@ final class m190616_194247_bomb_pitcher extends Migration
             'key',
             $this->string(16)->notNull(),
         );
+
+        return true;
     }
 
     /**

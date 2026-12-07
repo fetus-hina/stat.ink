@@ -12,6 +12,9 @@ use yii\db\Migration;
 
 final class m151203_080433_splapi_map extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -48,11 +51,18 @@ final class m151203_080433_splapi_map extends Migration
                 [ $map['tachiuo'], 'タチウオパーキング' ],
             ],
         );
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('splapi_map');
+
+        return true;
     }
 }

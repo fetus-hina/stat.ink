@@ -23,11 +23,15 @@ final class m181021_163348_force_blackout extends Migration
             'splatnet_id' => '97b91c651f048b43',
             'note' => 'https://twitter.com/Ad_Action7/status/1054005107728146432',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('force_blackout2');
+
+        return true;
     }
 }

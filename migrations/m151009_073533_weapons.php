@@ -40,6 +40,8 @@ final class m151009_073533_weapons extends Migration
             [ $mainWeapon, 'liter3k_scope_custom', 'Custom E-liter 3K Scope' ],
             [ $mainWeapon, 'longblaster_custom', 'Custom Range Blaster' ],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -53,5 +55,7 @@ final class m151009_073533_weapons extends Migration
             'weapon',
             ['in', 'key', ['liter3k_scope_custom', 'longblaster_custom']],
         );
+
+        return true;
     }
 }

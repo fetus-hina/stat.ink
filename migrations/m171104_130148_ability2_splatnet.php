@@ -20,12 +20,16 @@ final class m171104_130148_ability2_splatnet extends Migration
             'key' => array_keys($this->getData()),
         ]);
         $this->execute('ALTER TABLE {{ability2}} ALTER COLUMN [[splatnet]] SET NOT NULL');
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropColumn('ability2', 'splatnet');
+
+        return true;
     }
 
     /**

@@ -19,6 +19,8 @@ final class m170707_122145_special2 extends Migration
             ['pitcher', 'Bubble Blower'],
             ['armor', 'Ink Armor'],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -31,5 +33,7 @@ final class m170707_122145_special2 extends Migration
                 'armor',
             ],
         ]);
+
+        return true;
     }
 }

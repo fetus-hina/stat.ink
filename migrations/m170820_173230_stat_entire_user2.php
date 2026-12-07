@@ -19,11 +19,15 @@ final class m170820_173230_stat_entire_user2 extends Migration
             'battle_count' => 'BIGINT NOT NULL',
             'user_count' => 'BIGINT NOT NULL',
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('stat_entire_user2');
+
+        return true;
     }
 }

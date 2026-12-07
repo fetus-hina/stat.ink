@@ -19,6 +19,8 @@ final class m170720_112422_fix_weapon2 extends Migration
         $this->fix('manueuver', 'quickbomb', 'missile');
         $this->fix('sshooter', null, 'chakuchi');
         $this->fix('splatroller', 'curlingbomb', null);
+
+        return true;
     }
 
     #[Override]
@@ -27,6 +29,8 @@ final class m170720_112422_fix_weapon2 extends Migration
         $this->fix('manueuver', 'curlingbomb', 'jetpack');
         $this->fix('sshooter', null, 'missile');
         $this->fix('splatroller', 'kyubanbomb', null);
+
+        return true;
     }
 
     private function fix(

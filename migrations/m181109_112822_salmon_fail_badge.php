@@ -48,6 +48,8 @@ final class m181109_112822_salmon_fail_badge extends Migration
             'short_name',
             'color',
         ]);
+
+        return true;
     }
 
     #[Override]

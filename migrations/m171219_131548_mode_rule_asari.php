@@ -24,6 +24,8 @@ final class m171219_131548_mode_rule_asari extends Migration
             [$modes['gachi'], $rules['asari']],
             [$modes['private'], $rules['asari']],
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -31,6 +33,8 @@ final class m171219_131548_mode_rule_asari extends Migration
     {
         $rules = $this->getRules();
         $this->delete('mode_rule2', ['rule_id' => $rules['asari']]);
+
+        return true;
     }
 
     /**

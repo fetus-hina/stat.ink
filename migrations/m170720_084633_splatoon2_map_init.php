@@ -24,6 +24,8 @@ final class m170720_084633_splatoon2_map_init extends Migration
             ['release_at' => '2017-07-21 00:00:00+09'],
             ['key' => ['chozame', 'hokke']],
         );
+
+        return true;
     }
 
     #[Override]
@@ -38,5 +40,7 @@ final class m170720_084633_splatoon2_map_init extends Migration
                 ],
             ],
         );
+
+        return true;
     }
 }

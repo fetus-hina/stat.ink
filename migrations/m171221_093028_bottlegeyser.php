@@ -24,11 +24,15 @@ final class m171221_093028_bottlegeyser extends Migration
             'splashshield',
             'presser',
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->downWeapon('bottlegeyser');
+
+        return true;
     }
 }

@@ -26,11 +26,15 @@ final class m171108_191604_version_group extends Migration
             ['1.3', '1.3.x'],
             ['1.4', '1.4.x'],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('splatoon_version_group2');
+
+        return true;
     }
 }

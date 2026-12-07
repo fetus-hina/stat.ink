@@ -13,6 +13,9 @@ use yii\db\Migration;
 
 final class m151007_123045_death_reason extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -65,14 +68,21 @@ final class m151007_123045_death_reason extends Migration
         $this->addPrimaryKey('pk_battle_death_reason', 'battle_death_reason', ['battle_id', 'reason_id']);
         $this->addForeignKey('fk_battle_death_reason_1', 'battle_death_reason', 'battle_id', 'battle', 'id');
         $this->addForeignKey('fk_battle_death_reason_2', 'battle_death_reason', 'reason_id', 'death_reason', 'id');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->dropTable('battle_death_reason');
         $this->dropTable('death_reason');
         $this->dropTable('death_reason_type');
+
+        return true;
     }
 
     private function makeDeathReason(string $type_key, string $table): void

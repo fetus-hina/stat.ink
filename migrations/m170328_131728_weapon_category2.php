@@ -26,11 +26,15 @@ final class m170328_131728_weapon_category2 extends Migration
             [ 'slosher', 'Sloshers' ],
             [ 'splatling', 'Splatlings' ],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('weapon_category2');
+
+        return true;
     }
 }

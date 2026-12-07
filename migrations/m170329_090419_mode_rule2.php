@@ -28,12 +28,16 @@ final class m170329_090419_mode_rule2 extends Migration
             'mode_id' => $m['regular'],
             'rule_id' => $r['nawabari'],
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('mode_rule2');
+
+        return true;
     }
 
     /**

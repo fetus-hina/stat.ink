@@ -24,10 +24,13 @@ final class m151009_180741_ikalog_workaround extends Migration
             'gender_id' => null,
             'fest_title_id' => null,
         ]);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
+        return true;
     }
 }

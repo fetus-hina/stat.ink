@@ -84,6 +84,8 @@ final class m160411_084738_weapon extends Migration
                 ],
             ],
         );
+
+        return true;
     }
 
     #[Override]
@@ -97,5 +99,7 @@ final class m160411_084738_weapon extends Migration
         ];
         $this->delete('death_reason', ['key' => $keys]);
         $this->delete('weapon', ['key' => $keys]);
+
+        return true;
     }
 }

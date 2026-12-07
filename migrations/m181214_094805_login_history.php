@@ -40,6 +40,8 @@ final class m181214_094805_login_history extends Migration
             'updated_at' => $this->timestampTZ()->notNull(),
             'UNIQUE ( [[user_id]], [[id]] )',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -50,5 +52,7 @@ final class m181214_094805_login_history extends Migration
             'http_user_agent',
             'login_method',
         ]);
+
+        return true;
     }
 }

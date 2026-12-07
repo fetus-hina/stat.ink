@@ -15,11 +15,15 @@ final class m181105_080301_intern extends Migration
     public function safeUp()
     {
         $this->update('salmon_title2', ['splatnet' => null], ['key' => 'intern']);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->update('salmon_title2', ['splatnet' => 0], ['key' => 'intern']);
+
+        return true;
     }
 }

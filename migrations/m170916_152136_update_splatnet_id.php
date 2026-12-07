@@ -16,6 +16,8 @@ final class m170916_152136_update_splatnet_id extends Migration
     {
         $this->update('map2', ['splatnet' => 10], ['key' => 'mozuku']);
         $this->update('weapon2', ['splatnet' => 4011], ['key' => 'barrelspinner_deco']);
+
+        return true;
     }
 
     #[Override]
@@ -23,5 +25,7 @@ final class m170916_152136_update_splatnet_id extends Migration
     {
         $this->update('map2', ['splatnet' => null], ['key' => 'mozuku']);
         $this->update('weapon2', ['splatnet' => null], ['key' => 'barrelspinner_deco']);
+
+        return true;
     }
 }

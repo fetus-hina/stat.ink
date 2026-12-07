@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160304_184013_fest_power extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -19,8 +22,13 @@ final class m160304_184013_fest_power extends Migration
             'ADD COLUMN [[his_team_power]] INTEGER',
             'ADD COLUMN [[fest_power]] INTEGER',
         ]));
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
@@ -29,5 +37,7 @@ final class m160304_184013_fest_power extends Migration
             'DROP COLUMN [[his_team_power]]',
             'DROP COLUMN [[fest_power]]',
         ]));
+
+        return true;
     }
 }

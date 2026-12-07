@@ -24,11 +24,15 @@ final class m190529_131023_festpower_index extends Migration
                 '[[period]] IS NOT NULL',
             ]) . '))',
         );
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->execute('DROP INDEX {{battle2_festpower_diff}}');
+
+        return true;
     }
 }

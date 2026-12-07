@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151008_071213_lobby extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -30,12 +33,19 @@ final class m151008_071213_lobby extends Migration
 
         $this->execute('ALTER TABLE {{battle}} ADD COLUMN [[lobby_id]] INTEGER');
         $this->addForeignKey('fk_battle_8', 'battle', 'lobby_id', 'lobby', 'id');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{battle}} DROP COLUMN [[lobby_id]]');
         $this->dropTable('lobby');
+
+        return true;
     }
 }

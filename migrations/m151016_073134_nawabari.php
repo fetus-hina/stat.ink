@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m151016_073134_nawabari extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -38,8 +41,13 @@ final class m151016_073134_nawabari extends Migration
         );
         $this->execute($update);
         $this->dropTable('battle_nawabari');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {

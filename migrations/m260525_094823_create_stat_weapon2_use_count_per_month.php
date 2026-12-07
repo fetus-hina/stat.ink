@@ -104,12 +104,16 @@ final class m260525_094823_create_stat_weapon2_use_count_per_month extends Migra
             $this->db->quoteTableName('{{%stat_weapon2_use_count}}'),
             implode(', ', ['1', '[[rule_id]]', '[[weapon_id]]', '[[map_id]]']),
         ]));
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->dropTable('{{%stat_weapon2_use_count_per_month}}');
+
+        return true;
     }
 
     #[Override]

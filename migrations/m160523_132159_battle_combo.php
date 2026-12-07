@@ -11,6 +11,9 @@ use yii\db\Migration;
 
 final class m160523_132159_battle_combo extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
@@ -18,8 +21,13 @@ final class m160523_132159_battle_combo extends Migration
             'ADD COLUMN [[max_kill_combo]] INTEGER',
             'ADD COLUMN [[max_kill_streak]] INTEGER',
         ]));
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
@@ -27,5 +35,7 @@ final class m160523_132159_battle_combo extends Migration
             'DROP COLUMN [[max_kill_combo]]',
             'DROP COLUMN [[max_kill_streak]]',
         ]));
+
+        return true;
     }
 }

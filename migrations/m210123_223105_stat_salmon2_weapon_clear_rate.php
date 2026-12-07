@@ -56,11 +56,15 @@ final class m210123_223105_stat_salmon2_weapon_clear_rate extends Migration
             )
             GROUP BY {{salmon2}}.[[stage_id]], {{salmon_weapon2}}.[[weapon_id]]
         END_SQL);
+
+        return true;
     }
 
     #[Override]
     public function safeDown()
     {
         $this->dropTable('stat_salmon2_weapon_clear_rate');
+
+        return true;
     }
 }

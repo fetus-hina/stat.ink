@@ -32,13 +32,13 @@ class EmbedVideo extends Widget
     }
 
     #[Override]
-    public function run(): ?string
+    public function run(): string
     {
         $instance = static::factory($this->url);
         return $instance ? $instance->run() : '';
     }
 
-    protected static function factory(?string $url): ?Widget
+    protected static function factory(?string $url): embedVideo\Nicovideo|embedVideo\Twitch|embedVideo\Youtube|null
     {
         if ($url === null || $url === '') {
             return null;

@@ -27,11 +27,15 @@ final class m170514_100809_battle_player2 extends Migration
             'point' => $this->integer()->null(),
             'my_kill' => $this->integer()->null(),
         ]);
+
+        return true;
     }
 
     #[Override]
     public function down()
     {
         $this->dropTable('battle_player2');
+
+        return true;
     }
 }

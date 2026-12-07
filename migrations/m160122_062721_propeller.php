@@ -26,6 +26,8 @@ final class m160122_062721_propeller extends Migration
             'key' => 'propeller',
             'name' => 'Ink from a propeller',
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -33,5 +35,7 @@ final class m160122_062721_propeller extends Migration
     {
         $this->delete('death_reason', ['key' => 'propeller']);
         $this->delete('death_reason_type', ['key' => 'gadget']);
+
+        return true;
     }
 }

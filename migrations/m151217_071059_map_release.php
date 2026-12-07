@@ -11,15 +11,25 @@ use yii\db\Migration;
 
 final class m151217_071059_map_release extends Migration
 {
+    /**
+     * @return bool
+     */
     #[Override]
     public function up()
     {
         $this->execute('ALTER TABLE {{map}} ADD COLUMN [[release_at]] TIMESTAMP(0) WITH TIME ZONE NULL');
+
+        return true;
     }
 
+    /**
+     * @return bool
+     */
     #[Override]
     public function down()
     {
         $this->execute('ALTER TABLE {{map}} DROP COLUMN [[release_at]]');
+
+        return true;
     }
 }

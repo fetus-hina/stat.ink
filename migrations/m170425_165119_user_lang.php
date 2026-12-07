@@ -21,6 +21,8 @@ final class m170425_165119_user_lang extends Migration
             sprintf('ADD COLUMN [[default_language_id]] INTEGER NOT NULL DEFAULT %d ', (int)$langId) .
             'REFERENCES {{language}}([[id]])',
         );
+
+        return true;
     }
 
     #[Override]
@@ -29,5 +31,7 @@ final class m170425_165119_user_lang extends Migration
         $this->execute('ALTER TABLE {{user}} ' . implode(', ', [
             'DROP COLUMN [[default_language_id]]',
         ]));
+
+        return true;
     }
 }

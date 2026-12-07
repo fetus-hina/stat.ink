@@ -51,6 +51,8 @@ final class m200827_205403_chinese extends Migration
             'rule' => 'zh*',
             'language_id' => $chinese,
         ]);
+
+        return true;
     }
 
     #[Override]
@@ -70,6 +72,8 @@ final class m200827_205403_chinese extends Migration
             ],
         );
         $this->delete('support_level', ['id' => 5]);
+
+        return true;
     }
 
     public function getChineseLanguageId(): int
