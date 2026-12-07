@@ -25,6 +25,7 @@ use function hash;
 use function implode;
 use function is_callable;
 use function is_readable;
+use function method_exists;
 use function ob_get_clean;
 use function ob_start;
 use function preg_last_error_msg;
@@ -110,10 +111,12 @@ final class MarkdownRendererWidget extends Widget
             return preg_replace_callback(
                 '/\{icon:([\w]+)\}/i',
                 static function (array $match): string {
-                    $icon = [Icon::class, $match[1]];
-                    return is_callable($icon)
-                        ? TypeHelper::string(call_user_func($icon))
-                        : throw new RuntimeException('Unknown icon: ' . $match[1]);
+                    // A public method of Icon, or a name that Icon::__callStatic() looks up (which
+                    // throws for an unknown one), as Icon::name() calls them
+                    $method = [Icon::class, $match[1]];
+                    return method_exists(Icon::class, $match[1]) && is_callable($method)
+                        ? TypeHelper::string(call_user_func($method))
+                        : Icon::__callStatic($match[1], []);
                 },
                 $parser->parse($markdown),
             ) ?? throw new RuntimeException(preg_last_error_msg());

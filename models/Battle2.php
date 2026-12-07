@@ -297,9 +297,15 @@ final class Battle2 extends ActiveRecord
                 'attributes' => [
                     ActiveRecord::EVENT_BEFORE_INSERT => 'end_at',
                 ],
-                'value' => static fn (Event $event): string|Now => TypeHelper::nonEmptyStringOrNull(
-                    self::senderOf($event)->end_at,
-                ) ?? new Now(),
+                'value' => static function (Event $event): mixed {
+                    // Read it as mixed: it is a Now expression already when the insert is tried again
+                    $value = self::senderOf($event)->getAttribute('end_at');
+                    return match (true) {
+                        is_string($value) => TypeHelper::nonEmptyStringOrNull($value) ?? new Now(),
+                        $value === null => new Now(),
+                        default => $value,
+                    };
+                },
             ],
             [
                 // client_uuid の格納形式を作成する
