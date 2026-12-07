@@ -40,8 +40,9 @@ class Migration extends BaseMigration
     public function up()
     {
         $this->beforeUp();
-        $result = parent::up();
-        if ($result !== false) {
+        // Yii returns null for a success
+        $result = parent::up() !== false;
+        if ($result) {
             $this->doVacuumTables();
             $this->afterUp();
         }
@@ -55,8 +56,9 @@ class Migration extends BaseMigration
     public function down()
     {
         $this->beforeDown();
-        $result = parent::down();
-        if ($result !== false) {
+        // Yii returns null for a success
+        $result = parent::down() !== false;
+        if ($result) {
             $this->afterDown();
         }
         return $result;

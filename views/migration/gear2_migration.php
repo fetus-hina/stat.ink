@@ -38,11 +38,15 @@ $brand = implode(', ', array_map(
         'foreach ($this->getGears() as $gearData) {',
         '    $this->upGear2(...$gearData);',
         '}',
+        '',
+        'return true;',
     ]),
     'downCode' => implode("\n", [
         'foreach ($this->getGears() as $gearData) {',
         '    $this->downGear2($gearData[0]);',
         '}',
+        '',
+        'return true;',
     ]),
     'extraCode' => implode("\n", [
         'public function getGears(): array',

@@ -5,6 +5,10 @@ namespace yii\db;
 // Types $db as the connection that init() makes of it, and lets the column methods take the
 // ColumnSchemaBuilder of $this->string() and others, which QueryBuilder::getColumnType() accepts.
 //
+// Types the results of up(), down(), safeUp() and safeDown() as bool, as MigrationInterface does.
+// Yii takes false for a failure and any other value for a success (its PHPDoc says
+// false|void|mixed); the migrations return true for a success (#2193).
+//
 // PHPStan takes the PHPDoc from this stub and the rest from the real class (see Connection.stub).
 class Migration
 {
@@ -12,6 +16,34 @@ class Migration
      * @var Connection
      */
     public $db = 'db';
+
+    /**
+     * @return bool
+     */
+    public function up()
+    {
+    }
+
+    /**
+     * @return bool
+     */
+    public function down()
+    {
+    }
+
+    /**
+     * @return bool
+     */
+    public function safeUp()
+    {
+    }
+
+    /**
+     * @return bool
+     */
+    public function safeDown()
+    {
+    }
 
     /**
      * @param string $table
