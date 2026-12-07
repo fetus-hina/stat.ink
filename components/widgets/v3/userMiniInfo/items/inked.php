@@ -15,7 +15,7 @@ use app\models\UserStat3;
 return [
     'label' => Yii::t('app-results', 'Avg Inked'),
     'format' => ['decimal', 0],
-    'value' => static fn (UserStat3 $model): float => $model->agg_battles
+    'value' => static fn (UserStat3 $model): float => $model->agg_battles !== 0
         ? $model->inked / $model->agg_battles
         : 0.0,
 ];

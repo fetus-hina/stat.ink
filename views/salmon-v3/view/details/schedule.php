@@ -61,7 +61,7 @@ return [
       $parts[] = Icon::s3Eggstra();
     }
 
-    if ($schedule->big_map_id) {
+    if ($schedule->big_map_id !== null) {
       $parts[] = Icon::s3BigRun();
     }
 
@@ -85,7 +85,7 @@ return [
       }
     }
 
-    if ($schedule->big_map_id) {
+    if ($schedule->big_map_id !== null) {
       $bigrunStats = UserStatBigrun3::find()
         ->andWhere([
           'user_id' => $model->user_id,

@@ -290,7 +290,7 @@ final class UserAction extends Action
                 ),
             );
         }
-        if ($battle->level) {
+        if ($battle->level !== null) {
             $addItem(Yii::t('app', 'Level', [], $lang), (string)$battle->level);
         }
         if ($battle->is_win !== null) {

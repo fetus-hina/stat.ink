@@ -42,7 +42,7 @@ $myData = $model->myData;
               Yii::t('app-salmon2', 'Failed<br><small>in wave {waveNumber}</small>', [
                 'waveNumber' => $model->clear_waves + 1,
               ]),
-              $model->fail_reason_id
+              $model->fail_reason_id !== null
                 ? Html::tag('div', Label::widget([
                   'content' => Yii::t('app-salmon2', $model->failReason->short_name ?? ''),
                   'color' => $model->failReason?->color,
@@ -71,7 +71,7 @@ $myData = $model->myData;
           <?= Html::encode(
             Yii::t(
               'app-salmon-map2',
-              ($model->stage_id
+              ($model->stage_id !== null
                 ? $model->stage?->name
                 : '?') ?? '',
             ),
@@ -81,7 +81,7 @@ $myData = $model->myData;
           <?= Html::encode(
             Yii::t(
               'app-special2',
-              ($myData !== null && $myData->special_id
+              ($myData !== null && $myData->special_id !== null
                 ? $myData->special?->name
                 : '?') ?? '',
             ),

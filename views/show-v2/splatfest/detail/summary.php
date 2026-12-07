@@ -142,14 +142,14 @@ $label = static fn (string $text): string => Html::tag(
   </div>
   <div class="col-xs-4 col-md-2 mb-3">
     <?= $label(Yii::t('app-show-v2', 'Clout (Normal)')) . "\n" ?>
-    <div class="user-number"><?= $summary->clout_normal
+    <div class="user-number"><?= ($summary->clout_normal ?? 0) !== 0
       ? $f->asInteger($summary->clout_normal)
       : '-'
     ?></div>
   </div>
   <div class="col-xs-4 col-md-2 mb-3">
     <?= $label(Yii::t('app-show-v2', 'Clout (Pro)')) . "\n" ?>
-    <div class="user-number"><?= $summary->clout_pro
+    <div class="user-number"><?= ($summary->clout_pro ?? 0) !== 0
       ? $f->asInteger($summary->clout_pro)
       : '-'
     ?></div>

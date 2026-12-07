@@ -385,7 +385,7 @@ final class User3Action extends Action
     private function getRank(Battle3 $battle, Formatter $fmt, string $lang): ?string
     {
         $change = match (true) {
-            !$battle->rank_exp_change => null,
+            ($battle->rank_exp_change ?? 0) === 0 => null,
             $battle->rank_exp_change > 0 => '+' . $fmt->asInteger($battle->rank_exp_change),
             default => '-' . $fmt->asInteger(-$battle->rank_exp_change),
         };

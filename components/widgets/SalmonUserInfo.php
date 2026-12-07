@@ -197,7 +197,7 @@ class SalmonUserInfo extends Widget
             ],
         ];
         $datetime = '';
-        if (!$stats->isNewRecord && $stats->work_count) {
+        if (!$stats->isNewRecord && ($stats->work_count ?? 0) !== 0) {
             ob_start();
             $historyWidget = SalmonStatsHistoryWidget::begin(['user' => $this->user]);
             SalmonStatsHistoryWidget::end();

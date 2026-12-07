@@ -207,7 +207,7 @@ use yii\widgets\DetailView;
       'attribute' => 'special_battle_id',
       'format' => 'raw',
       'value' => static function (Battle2 $model): ?string {
-        if (!$model->special_battle_id || $model->specialBattle === null) {
+        if ($model->special_battle_id === null || $model->specialBattle === null) {
           return null;
         }
         return Label::widget([
@@ -823,7 +823,8 @@ use yii\widgets\DetailView;
     [
       'label' => Yii::t('app-battle', 'Elapsed Time'),
       'value' => static function (Battle2 $model): ?string {
-        if (!$value = $model->elapsedTime) {
+        $value = $model->elapsedTime;
+        if (($value ?? 0) === 0) {
           return null;
         }
 

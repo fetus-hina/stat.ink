@@ -38,6 +38,7 @@ use function fseek;
 use function fwrite;
 use function gmdate;
 use function implode;
+use function in_array;
 use function printf;
 use function str_contains;
 use function str_replace;
@@ -235,7 +236,7 @@ final class DlStats2Controller extends Controller
                 echo "Could not open outpath for writing\n";
                 return false;
             }
-            if (!stream_copy_to_stream($fh, $out)) {
+            if (in_array(stream_copy_to_stream($fh, $out), [0, false], true)) {
                 fclose($out);
                 unlink($outPath);
                 echo "Could not write CSV\n";

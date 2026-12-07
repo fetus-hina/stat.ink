@@ -20,6 +20,7 @@ use function array_merge;
 use function hash;
 use function hash_hmac;
 use function hex2bin;
+use function in_array;
 use function preg_match;
 use function str_repeat;
 use function substr;
@@ -269,17 +270,17 @@ final class SalmonPlayer2 extends ActiveRecord
         return [
             'splatnet_id' => $this->splatnet_id,
             'name' => $anonymize ? str_repeat('*', 10) : $this->name,
-            'special' => $this->special_id
+            'special' => $this->special_id !== null
                 ? $this->special?->toJsonArray()
                 : null,
             'rescue' => $this->rescue,
             'death' => $this->death,
             'golden_egg_delivered' => $this->golden_egg_delivered,
             'power_egg_collected' => $this->power_egg_collected,
-            'species' => $this->species_id
+            'species' => $this->species_id !== null
                 ? $this->species?->toJsonArray()
                 : null,
-            'gender' => $this->gender_id
+            'gender' => $this->gender_id !== null
                 ? $this->gender?->toJsonArray()
                 : null,
             'special_uses' => $this->specialUses !== []
@@ -311,19 +312,19 @@ final class SalmonPlayer2 extends ActiveRecord
             Yii::beginProfile($profile, __METHOD__);
 
             foreach ($this->bossKills as $_) {
-                if (!$_->delete()) {
+                if (in_array($_->delete(), [0, false], true)) {
                     return false;
                 }
             }
 
             foreach ($this->specialUses as $_) {
-                if (!$_->delete()) {
+                if (in_array($_->delete(), [0, false], true)) {
                     return false;
                 }
             }
 
             foreach ($this->weapons as $_) {
-                if (!$_->delete()) {
+                if (in_array($_->delete(), [0, false], true)) {
                     return false;
                 }
             }
@@ -331,7 +332,7 @@ final class SalmonPlayer2 extends ActiveRecord
             $result = parent::delete();
             Yii::endProfile($profile, __METHOD__);
             return $result;
-        }, static fn (int|false $result): bool => !$result);
+        }, static fn (int|false $result): bool => in_array($result, [0, false], true));
     }
 
     /**

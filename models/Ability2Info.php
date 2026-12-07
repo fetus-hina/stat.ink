@@ -498,7 +498,7 @@ final class Ability2Info extends Model
         ?SplatoonVersion2 $version,
         ?int $gp,
     ): ?array {
-        if ($weapon === null || $attack === null || $version === null || !$gp) {
+        if ($weapon === null || $attack === null || $version === null || ($gp ?? 0) === 0) {
             return null;
         }
 

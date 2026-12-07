@@ -135,7 +135,7 @@ final class Map2 extends ActiveRecord
             'name' => Translator::translateToAll('app-map2', $this->name),
             'short_name' => Translator::translateToAll('app-map2', $this->short_name),
             'area' => $this->area,
-            'release_at' => $t
+            'release_at' => $t !== null && $t !== false
                 ? DateTimeFormatter::unixTimeToJsonArray(
                     $t,
                     new DateTimeZone('Etc/UTC'),

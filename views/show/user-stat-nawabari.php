@@ -78,7 +78,7 @@ UserStatNawabariAsset::register($this);
                 ],
               ],
             ),
-            $map->area
+            ($map->area ?? 0) !== 0
               ? Html::encode(sprintf('(%sp)', Yii::$app->formatter->asInteger($map->area)))
               : null,
           ])),
@@ -90,7 +90,7 @@ UserStatNawabariAsset::register($this);
             $map->avgInked
               ? Html::encode(sprintf('%sp', Yii::$app->formatter->asDecimal($map->avgInked, 1)))
               : Html::encode(Yii::t('app', 'N/A')),
-            ($map->avgInked && $map->area)
+            ($map->avgInked && ($map->area ?? 0) !== 0)
               ? Html::encode(Yii::$app->formatter->asPercent($map->avgInked / $map->area, 1))
               : null,
           ])),

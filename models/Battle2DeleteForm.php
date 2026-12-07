@@ -15,6 +15,8 @@ use app\components\helpers\db\IntegerRange;
 use yii\base\Model;
 use yii\web\ServerErrorHttpException;
 
+use function in_array;
+
 final class Battle2DeleteForm extends Model
 {
     /**
@@ -65,6 +67,6 @@ final class Battle2DeleteForm extends Model
         if ($model->user_id !== Yii::$app->user->id) {
             throw new ServerErrorHttpException('User mismatch and logic error');
         }
-        return !!$model->delete();
+        return !in_array($model->delete(), [0, false], true);
     }
 }

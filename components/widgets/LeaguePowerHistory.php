@@ -163,10 +163,10 @@ final class LeaguePowerHistory extends Widget
 
         if (
             TypeHelper::isBlank($model->my_team_id) ||
-            !$model->lobby_id ||
-            !$model->mode_id ||
-            !$model->rule_id ||
-            !$model->period ||
+            $model->lobby_id === null ||
+            $model->mode_id === null ||
+            $model->rule_id === null ||
+            $model->period === null ||
             !in_array($model->lobby->key ?? '', ['squad_2', 'squad_4'], true) ||
             ($model->mode->key ?? '') !== 'gachi' ||
             !in_array($model->rule->key ?? '', ['area', 'yagura', 'hoko', 'asari'], true)
@@ -184,7 +184,7 @@ final class LeaguePowerHistory extends Widget
                 'my_team_id' => $model->my_team_id,
             ])
             ->andWhere(['not', ['is_win' => null]]);
-        if ($model->splatnet_number) {
+        if ($model->splatnet_number !== null) {
             $query->andWhere(['not', ['splatnet_number' => null]])
                 ->orderBy(['splatnet_number' => SORT_ASC]);
         } else {
@@ -204,9 +204,9 @@ final class LeaguePowerHistory extends Widget
 
         if (
             TypeHelper::isBlank($model->my_team_id) ||
-            !$model->lobby_id ||
-            !$model->mode_id ||
-            !$model->rule_id ||
+            $model->lobby_id === null ||
+            $model->mode_id === null ||
+            $model->rule_id === null ||
             !in_array($model->lobby->key ?? '', ['squad_2', 'squad_4'], true) ||
             ($model->mode->key ?? '') !== 'gachi' ||
             !in_array($model->rule->key ?? '', ['area', 'yagura', 'hoko', 'asari'], true)

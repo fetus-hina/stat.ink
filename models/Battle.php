@@ -622,7 +622,7 @@ final class Battle extends ActiveRecord
     public function setBonus(): void
     {
         $this->bonus_id = null;
-        if (!$this->rule_id) {
+        if ($this->rule_id === null) {
             return;
         }
         if (($rule = Rule::findOne(['id' => $this->rule_id])) === null) {
@@ -652,7 +652,7 @@ final class Battle extends ActiveRecord
 
     public function setSplatoonVersion(): void
     {
-        if ($this->version_id) {
+        if ($this->version_id !== null) {
             return;
         }
         $time = (function (): int|false {
@@ -695,7 +695,7 @@ final class Battle extends ActiveRecord
                 ]);
                 if ($old !== null) {
                     if ($old->count <= 1) {
-                        if (!$old->delete()) {
+                        if (in_array($old->delete(), [0, false], true)) {
                             return false;
                         }
                     } else {
@@ -707,7 +707,7 @@ final class Battle extends ActiveRecord
                 }
             }
         }
-        if ($this->weapon_id) {
+        if ($this->weapon_id !== null) {
             $new = UserWeapon::findOne([
                 'user_id' => $this->user_id,
                 'weapon_id' => $this->weapon_id,
@@ -737,7 +737,7 @@ final class Battle extends ActiveRecord
             return false;
         }
         foreach ($this->battleImages as $img) {
-            if (!$img->delete()) {
+            if (in_array($img->delete(), [0, false], true)) {
                 return false;
             }
         }
@@ -747,14 +747,14 @@ final class Battle extends ActiveRecord
         BattlePlayer::deleteAll([
             'battle_id' => $this->id,
         ]);
-        if ($this->weapon_id) {
+        if ($this->weapon_id !== null) {
             $userWeapon = UserWeapon::findOne([
                 'user_id' => $this->user_id,
                 'weapon_id' => $this->weapon_id,
             ]);
             if ($userWeapon !== null) {
                 if ($userWeapon->count <= 1) {
-                    if (!$userWeapon->delete()) {
+                    if (in_array($userWeapon->delete(), [0, false], true)) {
                         return false;
                     }
                 } else {

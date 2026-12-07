@@ -354,7 +354,7 @@ final class Battle2 extends ActiveRecord
                 ],
                 'value' => static function (Event $event): ?int {
                     $battle = self::senderOf($event);
-                    if ($battle->version_id) {
+                    if ($battle->version_id !== null) {
                         return TypeHelper::int($battle->version_id);
                     }
                     $time = (static function () use ($battle): ?int {
@@ -1148,30 +1148,30 @@ final class Battle2 extends ActiveRecord
             'fest_title' => $this->festTitle !== null
                 ? $this->festTitle->toJsonArray(
                     $this->gender,
-                    $this->my_team_fest_theme_id ? $this->myTeamFestTheme?->name : null,
+                    $this->my_team_fest_theme_id !== null ? $this->myTeamFestTheme?->name : null,
                 )
                 : null,
             'fest_exp' => $this->fest_exp,
             'fest_title_after' => $this->festTitleAfter !== null
                 ? $this->festTitleAfter->toJsonArray(
                     $this->gender,
-                    $this->my_team_fest_theme_id ? $this->myTeamFestTheme?->name : null,
+                    $this->my_team_fest_theme_id !== null ? $this->myTeamFestTheme?->name : null,
                 )
                 : null,
             'fest_exp_after' => $this->fest_exp_after,
             'fest_power' => $this->fest_power,
             'my_team_estimate_fest_power' => $this->my_team_estimate_fest_power,
             'his_team_my_team_estimate_fest_power' => $this->his_team_estimate_fest_power,
-            'my_team_fest_theme' => $this->my_team_fest_theme_id
+            'my_team_fest_theme' => $this->my_team_fest_theme_id !== null
                 ? $this->myTeamFestTheme?->name
                 : null,
-            'his_team_fest_theme' => $this->his_team_fest_theme_id
+            'his_team_fest_theme' => $this->his_team_fest_theme_id !== null
                 ? $this->hisTeamFestTheme?->name
                 : null,
-            'my_team_nickname' => $this->my_team_nickname_id
+            'my_team_nickname' => $this->my_team_nickname_id !== null
                 ? $this->myTeamNickname?->name
                 : null,
-            'his_team_nickname' => $this->his_team_nickname_id
+            'his_team_nickname' => $this->his_team_nickname_id !== null
                 ? $this->hisTeamNickname?->name
                 : null,
             'clout' => $this->clout,
@@ -1182,7 +1182,7 @@ final class Battle2 extends ActiveRecord
             'synergy_bonus' => $this->synergy_bonus === null
                 ? null
                 : new JsExpression(sprintf('%.1f', $this->synergy_bonus)),
-            'special_battle' => $this->special_battle_id
+            'special_battle' => $this->special_battle_id !== null
                 ? $this->specialBattle?->toJsonArray()
                 : null,
             'image_judge' => $this->battleImageJudge !== null
@@ -1206,13 +1206,13 @@ final class Battle2 extends ActiveRecord
             'gears' => in_array('gears', $skips, true)
                 ? null
                 : [
-                    'headgear' => $this->headgear_id ? $this->headgear?->toJsonArray() : null,
-                    'clothing' => $this->clothing_id ? $this->clothing?->toJsonArray() : null,
-                    'shoes' => $this->shoes_id ? $this->shoes?->toJsonArray() : null,
+                    'headgear' => $this->headgear_id !== null ? $this->headgear?->toJsonArray() : null,
+                    'clothing' => $this->clothing_id !== null ? $this->clothing?->toJsonArray() : null,
+                    'shoes' => $this->shoes_id !== null ? $this->shoes?->toJsonArray() : null,
                 ],
             'period' => $this->period,
             'period_range' => (function (): ?string {
-                if (!$this->period) {
+                if ($this->period === null) {
                     return null;
                 }
                 [$from, $to] = BattleHelper::periodToRange2($this->period);
@@ -1583,7 +1583,7 @@ final class Battle2 extends ActiveRecord
                 'weapon_id' => $weaponIds,
             ])
             ->groupBy('weapon_id');
-        if ($excludeBattle) {
+        if ($excludeBattle !== null) {
             $query->andWhere(['<>', 'id', $excludeBattle]);
         }
         $list = [];

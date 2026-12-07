@@ -24,7 +24,7 @@ use yii\web\View;
  * @var int $totalSamples
  */
 
-if (!$totalSamples || $data === []) {
+if ($totalSamples === 0 || $data === []) {
   return;
 }
 

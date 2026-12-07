@@ -443,7 +443,7 @@ trait QueryDecoratorTrait
                 return;
             }
 
-            if (!$groupId = self::findIdByKey($groupClass, substr($key, 1))) {
+            if (($groupId = self::findIdByKey($groupClass, substr($key, 1))) === null) {
                 $query->andWhere('1 <> 1');
                 return;
             }

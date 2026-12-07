@@ -349,7 +349,7 @@ $this->registerCss(implode('', [
             ])))) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->level || $battle->level_after) { ?>
+<?php if ($battle->level !== null || $battle->level_after !== null) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Level')) ?></th>
             <td><?= implode(' ', [
@@ -402,13 +402,13 @@ $this->registerCss(implode('', [
             </td>
           </tr>
 <?php } ?>
-<?php if ($battle->fest_power) { ?>
+<?php if (($battle->fest_power ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Splatfest Power')) ?></th>
             <td><?= Html::encode((string)$battle->fest_power) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->my_team_power || $battle->his_team_power) { ?>
+<?php if (($battle->my_team_power ?? 0) !== 0 || ($battle->his_team_power ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-show', 'My Team Splatfest Power')) ?></th>
             <td><?= Html::encode((string)($battle->my_team_power ?: '?')) ?></td>
@@ -445,7 +445,7 @@ $this->registerCss(implode('', [
             </td>
           </tr>
 <?php } ?>
-<?php if ($battle->rank_in_team) { ?>
+<?php if (($battle->rank_in_team ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Rank in Team')) ?></th>
             <td><?= Html::encode((string)$battle->rank_in_team) ?></td>
@@ -533,7 +533,7 @@ $this->registerCss(implode('', [
             </td>
           </tr>
 <?php } ?>
-<?php if ($battle->my_point) { ?>
+<?php if (($battle->my_point ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Turf Inked + Bonus')) ?></th>
             <td><?= Html::encode(vsprintf('%s P', [
@@ -550,11 +550,11 @@ $this->registerCss(implode('', [
             ])) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->my_team_final_point || $battle->his_team_final_point) { ?>
+<?php if (($battle->my_team_final_point ?? 0) !== 0 || ($battle->his_team_final_point ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-show', 'My Team Score')) ?></th>
             <td><?= Html::encode(vsprintf('%s P (%s)', [
-              $battle->my_team_final_point
+              ($battle->my_team_final_point ?? 0) !== 0
                 ? Yii::$app->formatter->asInteger($battle->my_team_final_point)
                 : '?',
               $battle->my_team_final_percent === null
@@ -565,7 +565,7 @@ $this->registerCss(implode('', [
           <tr>
             <th><?= Html::encode(Yii::t('app-show', 'Their Team Score')) ?></th>
             <td><?= Html::encode(vsprintf('%s P (%s)', [
-              $battle->his_team_final_point
+              ($battle->his_team_final_point ?? 0) !== 0
                 ? Yii::$app->formatter->asInteger($battle->his_team_final_point)
                 : '?',
               $battle->his_team_final_percent === null
@@ -574,7 +574,7 @@ $this->registerCss(implode('', [
             ])) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->my_team_count || $battle->his_team_count) { ?>
+<?php if (($battle->my_team_count ?? 0) !== 0 || ($battle->his_team_count ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'My Team Count')) ?></th>
             <td><?= Html::encode((string)($battle->my_team_count ?? '?')) ?></td>
@@ -584,7 +584,7 @@ $this->registerCss(implode('', [
             <td><?= Html::encode((string)($battle->his_team_count ?? '?')) ?></td>
           </tr>
 <?php } ?>
-<?php if ($battle->cash || $battle->cash_after) { ?>
+<?php if (($battle->cash ?? 0) !== 0 || ($battle->cash_after ?? 0) !== 0) { ?>
           <tr>
             <th><?= Html::encode(Yii::t('app-battle', 'Cash')) ?></th>
             <td>
@@ -698,7 +698,7 @@ $this->registerCss(implode('', [
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Data Sent')) ?></th>
             <td>
-<?php if ($battle->at !== '' && ($_t = strtotime($battle->at))) { ?>
+<?php if ($battle->at !== '' && (($_t = strtotime($battle->at)) !== false)) { ?>
               <?= TimestampColumnWidget::widget([
                 'value' => $battle->at,
                 'showRelative' => true,

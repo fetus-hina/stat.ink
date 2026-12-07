@@ -27,6 +27,7 @@ use yii\web\BadRequestHttpException;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
+use function in_array;
 use function is_array;
 use function is_string;
 
@@ -79,7 +80,7 @@ final class UpdateLoginWithTwitterAction extends Action
                 try {
                     $info = $user->loginWithTwitter;
                     if ($info !== null) {
-                        if (!$info->delete()) {
+                        if (in_array($info->delete(), [0, false], true)) {
                             throw new Exception();
                         }
                     }

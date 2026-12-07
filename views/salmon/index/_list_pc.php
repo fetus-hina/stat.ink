@@ -111,7 +111,7 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-map'],
       'contentOptions' => ['class' => 'cell-map'],
       'label' => Yii::t('app', 'Stage'),
-      'value' => static fn (Salmon2 $model): ?string => $model->stage_id
+      'value' => static fn (Salmon2 $model): ?string => $model->stage_id !== null
         ? Yii::t('app-salmon-map2', $model->stage->name ?? '')
         : null,
     ],
@@ -120,7 +120,7 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-map-short'],
       'contentOptions' => ['class' => 'cell-map-short'],
       'label' => Yii::t('app', 'Stage'),
-      'value' => static fn (Salmon2 $model): ?string => $model->stage_id
+      'value' => static fn (Salmon2 $model): ?string => $model->stage_id !== null
         ? Yii::t('app-salmon-map2', $model->stage->short_name ?? '')
         : null,
     ],
@@ -161,7 +161,7 @@ SalmonWorkListAsset::register($this);
                 'waveNumber' => TypeHelper::instanceOf($column->grid->formatter, Formatter::class)->asInteger($model->clear_waves + 1),
               ]),
             ]),
-            $model->fail_reason_id
+            $model->fail_reason_id !== null
               ? Label::widget([
                 'color' => $model->failReason?->color,
                 'content' => Yii::t('app-salmon2', $model->failReason->short_name ?? ''),
@@ -374,7 +374,7 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-title'],
       'contentOptions' => ['class' => 'cell-title'],
       'value' => static function (Salmon2 $model): ?string {
-        if (!$model->title_before_id) {
+        if ($model->title_before_id === null) {
           return null;
         }
 
@@ -391,7 +391,7 @@ SalmonWorkListAsset::register($this);
       'headerOptions' => ['class' => 'cell-title-after'],
       'contentOptions' => ['class' => 'cell-title-after'],
       'value' => static function (Salmon2 $model): ?string {
-        if (!$model->title_after_id) {
+        if ($model->title_after_id === null) {
           return null;
         }
 
@@ -428,7 +428,7 @@ SalmonWorkListAsset::register($this);
     if ($lastPeriod !== $model->shift_period) {
       $lastPeriod = $model->shift_period;
       $fmt = Yii::$app->formatter;
-      $from = $model->shift_period
+      $from = $model->shift_period !== null
         ? (BattleHelper::periodToRange2DT($model->shift_period)[0])
         : null;
       $shift = $from !== null

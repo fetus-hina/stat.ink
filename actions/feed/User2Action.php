@@ -357,7 +357,7 @@ final class User2Action extends BaseAction
                 ),
             );
         }
-        if ($battle->level) {
+        if ($battle->level !== null) {
             $addItem(Yii::t('app', 'Level', [], $lang), (string)$battle->level);
         }
         if ($battle->is_win !== null) {

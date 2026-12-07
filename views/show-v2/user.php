@@ -382,7 +382,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
             'contentOptions' => ['class' => 'cell-special-battle'],
             'format' => 'raw',
             'value' => static function (Battle2 $model): ?string {
-              if (!$model->special_battle_id || $model->specialBattle === null) {
+              if ($model->special_battle_id === null || $model->specialBattle === null) {
                 return null;
               }
               return Label::widget([
@@ -902,7 +902,8 @@ if (!TypeHelper::isBlank($user->twitter)) {
             'headerOptions' => ['class' => 'cell-elapsed'],
             'contentOptions' => ['class' => 'cell-elapsed text-right'],
             'value' => static function (Battle2 $model): string {
-              if (!$value = $model->elapsedTime) {
+              $value = $model->elapsedTime;
+              if (($value ?? 0) === 0) {
                   return '';
               }
               return vsprintf('%d:%02d', [

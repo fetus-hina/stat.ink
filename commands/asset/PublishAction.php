@@ -28,7 +28,7 @@ final class PublishAction extends Action
     {
         $url = Url::to(['site/asset-publish'], true);
         [$host, $port] = $this->getHostAndPortFromURL($url);
-        if (TypeHelper::isBlank($host) || !$port) {
+        if (TypeHelper::isBlank($host) || ($port ?? 0) === 0) {
             fwrite(STDERR, "Unable to detect host name/port\n");
             return 1;
         }

@@ -55,10 +55,10 @@ final class SummarizedWeaponVsWeapon extends Model
             ])
             ->groupBy(['weapon_id_1', 'weapon_id_2'])
             ->having(['>=', 'SUM([[battle_count]])', 1]);
-        if ($rule_id) {
+        if ($rule_id !== null) {
             $query->andWhere(['rule_id' => $rule_id]);
         }
-        if ($version_id) {
+        if ($version_id !== null) {
             $query->andWhere(['version_id' => $version_id]);
         }
 

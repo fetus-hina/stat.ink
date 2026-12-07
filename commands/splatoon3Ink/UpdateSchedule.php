@@ -25,6 +25,7 @@ use function array_filter;
 use function array_map;
 use function array_values;
 use function fwrite;
+use function in_array;
 use function sort;
 use function vfprintf;
 
@@ -192,12 +193,12 @@ trait UpdateSchedule
 
         try {
             foreach ($schedule->scheduleMap3s as $map) {
-                if (!$map->delete()) {
+                if (in_array($map->delete(), [0, false], true)) {
                     return false;
                 }
             }
 
-            if (!$schedule->delete()) {
+            if (in_array($schedule->delete(), [0, false], true)) {
                 return false;
             }
         } catch (Throwable $e) {

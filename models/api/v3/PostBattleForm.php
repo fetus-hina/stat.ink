@@ -939,11 +939,11 @@ final class PostBattleForm extends Model
             !is_int($startAt) ||
             $startAt < time() - Battle3Helper::ENTIRE_STATS_MAX_DELAY_DAYS * 86400 ||
             $startAt > time() ||
-            !$model->lobby_id ||
-            !$model->rule_id ||
-            !$model->map_id ||
-            !$model->weapon_id ||
-            !$model->result_id
+            $model->lobby_id === null ||
+            $model->rule_id === null ||
+            $model->map_id === null ||
+            $model->weapon_id === null ||
+            $model->result_id === null
         ) {
             return false;
         }

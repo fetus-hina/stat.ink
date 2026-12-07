@@ -138,7 +138,7 @@ trait UpdateEventSchedule
                 $periods,
             ),
         );
-        if (!$startAt || !$endAt) {
+        if ($startAt === 0 || $endAt === 0) {
             throw new Exception('Invalid periods');
         }
 

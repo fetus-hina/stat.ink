@@ -54,7 +54,7 @@ trait SplashtagTrait
     {
         // もし3桁以下の数字だったら0埋めする
         $intVal = self::intVal($value);
-        if ($intVal && $intVal < 1000) {
+        if (($intVal ?? 0) !== 0 && $intVal < 1000) {
             return sprintf('%04d', $intVal);
         }
 

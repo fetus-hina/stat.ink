@@ -25,6 +25,7 @@ use yii\web\BadRequestHttpException;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
+use function in_array;
 use function is_int;
 use function is_string;
 
@@ -121,7 +122,7 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
             try {
                 $existing = $this->getCurrentUserLink($user);
                 if ($existing !== null) {
-                    if (!$existing->delete()) {
+                    if (in_array($existing->delete(), [0, false], true)) {
                         throw new Exception();
                     }
                 }

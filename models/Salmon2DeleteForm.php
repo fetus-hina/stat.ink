@@ -14,6 +14,8 @@ use Yii;
 use yii\base\Model;
 use yii\web\ServerErrorHttpException;
 
+use function in_array;
+
 final class Salmon2DeleteForm extends Model
 {
     public ?Salmon2 $model = null;
@@ -55,6 +57,6 @@ final class Salmon2DeleteForm extends Model
             throw new ServerErrorHttpException('User mismatch and logic error');
         }
 
-        return !!$model->delete();
+        return !in_array($model->delete(), [0, false], true);
     }
 }

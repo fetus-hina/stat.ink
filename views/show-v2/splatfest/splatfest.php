@@ -20,7 +20,7 @@ use yii\web\View;
  * @var FestSummary|null $summary
  */
 
-if ($summary === null || !$summary->count) {
+if ($summary === null || $summary->count === 0) {
   return;
 }
 

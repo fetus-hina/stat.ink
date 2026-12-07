@@ -35,6 +35,7 @@ use function fseek;
 use function fwrite;
 use function gmdate;
 use function implode;
+use function in_array;
 use function stream_copy_to_stream;
 use function strtotime;
 use function tmpfile;
@@ -332,7 +333,7 @@ trait BattleTrait
                 return false;
             }
 
-            if (!stream_copy_to_stream($fh, $out, null)) {
+            if (in_array(stream_copy_to_stream($fh, $out, null), [0, false], true)) {
                 fclose($out);
                 unlink($outPath);
                 fwrite(STDERR, "Could not write CSV\n");

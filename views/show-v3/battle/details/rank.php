@@ -24,7 +24,7 @@ $renderRank = static function (?Rank3 $rank, ?int $splusNum, ?int $pts): string 
 };
 
 $renderPointChange = static function (?int $pts): ?string {
-  if (!$pts) {
+  if (($pts ?? 0) === 0) {
     return null;
   }
 
