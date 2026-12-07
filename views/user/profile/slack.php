@@ -95,7 +95,8 @@ echo GridView::widget([
           return Html::encode(Yii::t('app-user', '(default)'));
         }
 
-        if (str_starts_with(strtolower($value), 'http') || str_starts_with($value, '//')) {
+        // A URL, which the form validates as one when it has //, or a :shortcode:
+        if (preg_match('#\A(?:https?:)?//#i', $value) === 1) {
           return Html::img($value, ['class' => 'emoji emoji-url']);
         }
 

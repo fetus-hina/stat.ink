@@ -49,7 +49,8 @@ final class AssetManager extends FWAssetManager
 
         $appPath = dirname(Yii::getAlias('@webroot'));
         $path = (is_file($path) ? dirname($path) : $path);
-        if (str_starts_with($path, $appPath)) {
+        // The directory itself or one in it, not a sibling whose name only starts with it
+        if ($path === $appPath || str_starts_with($path, $appPath . '/')) {
             $path = '@app/' . ltrim(substr($path, strlen($appPath)), '/');
         }
 
