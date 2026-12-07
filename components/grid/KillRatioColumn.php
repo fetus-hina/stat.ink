@@ -12,6 +12,7 @@ namespace app\components\grid;
 use Override;
 use Yii;
 use app\assets\KillRatioColumnAsset;
+use app\components\helpers\RandomId;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
 use yii\db\ActiveRecord;
@@ -19,11 +20,7 @@ use yii\grid\DataColumn;
 use yii\helpers\Json;
 use yii\web\View;
 
-use function hash;
-use function microtime;
 use function sprintf;
-use function substr;
-use function uniqid;
 use function vsprintf;
 
 /**
@@ -42,11 +39,7 @@ class KillRatioColumn extends DataColumn
         parent::init();
 
         if (static::$idPrefix === null) {
-            static::$idPrefix = sprintf('col-kr-%s-', substr(
-                hash('sha256', uniqid(microtime(false), true)),
-                0,
-                8,
-            ));
+            static::$idPrefix = sprintf('col-kr-%s-', RandomId::hex());
         }
 
         $cellClass = $this->killRate ? 'cell-kill-rate' : 'cell-kill-ratio';

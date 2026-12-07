@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\RandomId;
 use app\components\helpers\SendouInk;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
@@ -100,7 +101,7 @@ if ($powers !== []) {
 
 $modalId = vsprintf('%s-%s', [
   $className,
-  substr(hash('sha1', uniqid('', true)), 0, 8),
+  RandomId::hex(),
 ]);
 
 $sendouInkUrl = SendouInk::getBuildUrl3($player->weapon, ...$gears);
