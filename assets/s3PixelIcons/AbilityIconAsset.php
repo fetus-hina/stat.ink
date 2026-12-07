@@ -13,9 +13,6 @@ use Override;
 
 final class AbilityIconAsset extends AssetBundle
 {
-    /**
-     * @var string
-     */
     #[Override]
     public $sourcePath = '@s3-pixel-icons/Chunks Icons/Square Frames';
 

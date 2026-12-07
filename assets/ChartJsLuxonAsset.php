@@ -14,23 +14,14 @@ use yii\web\AssetBundle;
 
 final class ChartJsLuxonAsset extends AssetBundle
 {
-    /**
-     * @var string
-     */
     #[Override]
     public $sourcePath = '@npm/chartjs-adapter-luxon/dist';
 
-    /**
-     * @var string[]
-     */
     #[Override]
     public $js = [
         'chartjs-adapter-luxon.umd.min.js',
     ];
 
-    /**
-     * @var class-string<AssetBundle>[]
-     */
     #[Override]
     public $depends = [
         ChartJsAsset::class,

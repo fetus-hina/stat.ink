@@ -17,7 +17,7 @@ use yii\db\ActiveRecord;
 final class RemotePortBehavior extends AttributeBehavior
 {
     /**
-     * @var array<string, string[]>
+     * @var array<string, string|list<string>>
      */
     #[Override]
     public $attributes = [

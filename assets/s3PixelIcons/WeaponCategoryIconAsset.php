@@ -13,9 +13,6 @@ use Override;
 
 final class WeaponCategoryIconAsset extends AssetBundle
 {
-    /**
-     * @var string
-     */
     #[Override]
     public $sourcePath = '@s3-pixel-icons/Generic Weapon Icons';
 
