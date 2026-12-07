@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\actions\show\v2;
 
-use LogicException;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\models\Region2;
@@ -25,28 +24,23 @@ use const SORT_DESC;
 final class UserStatSplatfestAction extends Action
 {
     private User $user;
-    private ?Region2 $region = null;
 
     public function run(): string
     {
         $this->initUser();
 
         $model = $this->processInput();
-        $this->initRegion($model);
-
-        if ($this->region === null) {
-            throw new LogicException();
-        }
+        $region = $this->findRegion($model);
 
         return $this->controller->render('user-stat-splatfest', [
             'input' => $model,
-            'region' => $this->region,
+            'region' => $region,
             'regions' => Region2::find()
                 ->orderBy(['id' => SORT_ASC])
                 ->all(),
             'splatfests' => Splatfest2::find()
                 ->innerJoinWith(['splatfest2Regions'], false)
-                ->andWhere(['splatfest2_region.region_id' => $this->region->id])
+                ->andWhere(['splatfest2_region.region_id' => $region->id])
                 ->orderBy(['splatfest2.term' => SORT_DESC])
                 ->all(),
             'user' => $this->user,
@@ -71,18 +65,14 @@ final class UserStatSplatfestAction extends Action
         );
     }
 
-    private function initRegion(UserStatSplatfest2Form $model): void
+    /**
+     * Returns the region the user asked for, or the one guessed from their battles
+     */
+    private function findRegion(UserStatSplatfest2Form $model): Region2
     {
-        if (
-            $model->region !== null &&
-            $model->region !== '' &&
-            !$model->hasErrors()
-        ) {
-            if (($this->region = Region2::findOne(['key' => $model->region])) !== null) {
-                return;
-            }
-        }
+        $key = $model->regionKey();
+        $region = $key !== null ? Region2::findOne(['key' => $key]) : null;
 
-        $this->region = $this->user->guessedSplatfest2Region;
+        return $region ?? $this->user->guessedSplatfest2Region;
     }
 }

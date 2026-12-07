@@ -129,7 +129,7 @@ final class BackupController extends Controller
     }
 
     /**
-     * @return array{cmdline: string, env: array<string, mixed>}
+     * @return array{cmdline: string, env: array<string, string>}
      */
     private function createDumpCommandLine(string $outPath): array
     {
@@ -167,8 +167,9 @@ final class BackupController extends Controller
             'XDG_DATA_DIRS',
         ];
         foreach ($copies as $key) {
-            if (isset($_SERVER[$key])) {
-                $env[$key] = $_SERVER[$key];
+            $value = TypeHelper::stringOrNull($_SERVER[$key] ?? null);
+            if ($value !== null) {
+                $env[$key] = $value;
             }
         }
         return [

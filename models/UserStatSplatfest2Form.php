@@ -12,6 +12,8 @@ namespace app\models;
 use Override;
 use yii\base\Model;
 
+use function is_string;
+
 final class UserStatSplatfest2Form extends Model
 {
     use ValidateDataTrait;
@@ -32,5 +34,17 @@ final class UserStatSplatfest2Form extends Model
                 'targetAttribute' => ['region' => 'key'],
             ],
         ];
+    }
+
+    /**
+     * Returns the key of the region asked for, or null if none is asked for or it is not valid
+     *
+     * The form must have been validated.
+     */
+    public function regionKey(): ?string
+    {
+        return is_string($this->region) && $this->region !== '' && !$this->hasErrors()
+            ? $this->region
+            : null;
     }
 }

@@ -8,6 +8,7 @@ use Codeception\Test\Unit;
 use InvalidArgumentException;
 use app\components\helpers\DiscreteHistogram;
 
+use function array_column;
 use function sqrt;
 
 final class DiscreteHistogramTest extends Unit
@@ -81,5 +82,58 @@ final class DiscreteHistogramTest extends Unit
     {
         $this->expectException(InvalidArgumentException::class);
         DiscreteHistogram::binStart(1.0, 0.25, 0.1);
+    }
+
+    public function testCountBinsAddsTheValuesOfEachBin(): void
+    {
+        // width 0.05 on a grid of 0.025: 0.000 and 0.025 share a bin
+        $this->assertSame(
+            [
+                '0.000000' => 5,
+                '0.050000' => 4,
+            ],
+            DiscreteHistogram::countBins(['0' => 2, '0.025' => 3, '0.05' => 4], 0.05, 0.025),
+        );
+        $this->assertSame([], DiscreteHistogram::countBins([], 0.05, 0.025));
+    }
+
+    public function testBinRangeSpansEverySeries(): void
+    {
+        $this->assertSame(
+            [0.05, 0.25],
+            DiscreteHistogram::binRange([
+                ['0.100000' => 1, '0.250000' => 2],
+                [],
+                ['0.050000' => 3],
+            ]),
+        );
+        $this->assertSame([0.1, 0.1], DiscreteHistogram::binRange([['0.100000' => 1]]));
+    }
+
+    public function testBinRangeOfNoBinIsNull(): void
+    {
+        $this->assertNull(DiscreteHistogram::binRange([]));
+        $this->assertNull(DiscreteHistogram::binRange([[], []]));
+    }
+
+    public function testPolygonFillsTheEmptyBinsWithZero(): void
+    {
+        $points = DiscreteHistogram::polygon(
+            ['0.100000' => 1, '0.300000' => 3],
+            4,
+            [0.1, 0.4],
+            0.1,
+        );
+
+        $this->assertSame([0.15, 0.25, 0.35, 0.45], array_column($points, 'x'));
+        $this->assertSame([25.0, 0.0, 75.0, 0.0], array_column($points, 'y'));
+    }
+
+    public function testPolygonOfASingleBin(): void
+    {
+        $this->assertSame(
+            [['x' => 0.15, 'y' => 100.0]],
+            DiscreteHistogram::polygon(['0.100000' => 2], 2, [0.1, 0.1], 0.1),
+        );
     }
 }
