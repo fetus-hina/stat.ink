@@ -25,8 +25,8 @@ final class MessagePackParser implements RequestParserInterface
     public bool $throwException = true;
 
     /**
-     * @return array<mixed>|object the unpacked body, or an empty array for a body that packs a scalar,
-     *     as JsonParser gives for null
+     * @return array<mixed>|object the unpacked body, or an empty array for nil and false, as JsonParser
+     *     gives for null
      */
     #[Override]
     public function parse($rawBody, $contentType): array|object
@@ -47,6 +47,16 @@ final class MessagePackParser implements RequestParserInterface
             throw new BadRequestHttpException('Invalid MsgPack data in request body');
         }
 
-        return is_array($unpacked) || is_object($unpacked) ? $unpacked : [];
+        if ($unpacked === null || $unpacked === false) {
+            return [];
+        }
+
+        // msgpack_unpack() reads the first value only, so a body of another format (JSON, for example)
+        // may give a scalar
+        if (!is_array($unpacked) && !is_object($unpacked)) {
+            throw new BadRequestHttpException('The MsgPack data in request body is not a map');
+        }
+
+        return $unpacked;
     }
 }

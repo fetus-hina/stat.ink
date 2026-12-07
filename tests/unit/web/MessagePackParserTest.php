@@ -36,11 +36,9 @@ final class MessagePackParserTest extends Unit
         );
     }
 
-    public function testScalarOrNilIsEmpty(): void
+    public function testNilOrFalseIsEmpty(): void
     {
         $parser = new MessagePackParser();
-        $this->assertSame([], $parser->parse(msgpack_pack(42), 'application/x-msgpack'));
-        $this->assertSame([], $parser->parse(msgpack_pack('text'), 'application/x-msgpack'));
         $this->assertSame([], $parser->parse(chr(0xc0), 'application/x-msgpack'));
         $this->assertSame([], $parser->parse(chr(0xc2), 'application/x-msgpack'));
     }
@@ -54,6 +52,9 @@ final class MessagePackParserTest extends Unit
             'never used' => [chr(0xc1)],
             'truncated map' => [chr(0x81)],
             'empty' => [''],
+            'integer' => [msgpack_pack(42)],
+            'string' => [msgpack_pack('text')],
+            'JSON' => ['{"agent":"test"}'],
         ];
     }
 
