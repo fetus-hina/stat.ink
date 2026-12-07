@@ -38,10 +38,10 @@ use function file_get_contents;
 use function is_array;
 use function is_string;
 use function json_encode;
+use function json_last_error_msg;
 use function sprintf;
 
 use const JSON_INVALID_UTF8_SUBSTITUTE;
-use const JSON_THROW_ON_ERROR;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
 
@@ -629,12 +629,13 @@ final class BattleAction extends BaseAction
     {
         $output = json_encode(
             ['error' => $errors],
-            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR,
+            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE,
         );
         $text = sprintf(
             'API/Battle Error: RemoteAddr=[%s], Data=%s',
             Yii::$app->request->getUserIP(),
-            $output,
+            // Logging must not fail on the way to the error response
+            $output !== false ? $output : sprintf('(json_encode failed: %s)', json_last_error_msg()),
         );
         if (isset($errors['system'])) {
             Yii::error($text);
