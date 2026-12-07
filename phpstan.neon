@@ -1,6 +1,8 @@
 includes:
   # The checks that the next major version of PHPStan turns on by default (#2191)
   - phar://phpstan.phar/conf/bleedingEdge.neon
+  # Reports the uses of deprecated classes, methods and constants (#2192)
+  - vendor/phpstan/phpstan-deprecation-rules/rules.neon
   - vendor/mspirkov/yii2-phpstan/extension.neon
   - data/phpstan/extensions.neon
 
