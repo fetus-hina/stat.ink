@@ -11,6 +11,7 @@ namespace app\components\validators;
 
 use Override;
 use Yii;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\models\Special;
 use app\models\Subweapon;
@@ -22,10 +23,10 @@ use function substr;
 
 final class WeaponKeyValidator extends Validator
 {
-    public const string PREFIX_WEAPON_GROUP = '@';
-    public const string PREFIX_MAIN_WEAPON = '~';
-    public const string PREFIX_SUB_WEAPON = '+';
-    public const string PREFIX_SPECIAL_WEAPON = '*';
+    public const string PREFIX_WEAPON_GROUP = PrefixedKey::WEAPON_TYPE;
+    public const string PREFIX_MAIN_WEAPON = PrefixedKey::MAIN_WEAPON;
+    public const string PREFIX_SUB_WEAPON = PrefixedKey::SUB_WEAPON;
+    public const string PREFIX_SPECIAL_WEAPON = PrefixedKey::SPECIAL_WEAPON;
 
     public bool $enableWeaponGroup = true;
     public bool $enableMainWeapon = true;

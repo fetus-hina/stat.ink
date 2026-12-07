@@ -122,32 +122,32 @@ final class Battle2Query extends ActiveQuery
             }
         }
         if (!TypeHelper::isBlank($form->weapon)) {
-            [$prefix, $key] = PrefixedKey::split($form->weapon, '@', '~', '+', '*');
+            [$prefix, $key] = PrefixedKey::split($form->weapon, ...PrefixedKey::WEAPON_PREFIXES);
             switch ($prefix) {
                 default:
                     $weapon = Weapon2::findOne(['key' => $key]);
                     $and[] = ['battle2.weapon_id' => $weapon?->id];
                     break;
 
-                case '@': // type
+                case PrefixedKey::WEAPON_TYPE:
                     $this->innerJoinWith('weapon');
                     $type = WeaponType2::findOne(['key' => $key]);
                     $and[] = ['weapon2.type_id' => $type?->id];
                     break;
 
-                case '~': // main weapon
+                case PrefixedKey::MAIN_WEAPON:
                     $this->innerJoinWith('weapon');
                     $main = Weapon2::findOne(['key' => $key]);
                     $and[] = ['weapon2.main_group_id' => $main?->id];
                     break;
 
-                case '+': // sub weapon
+                case PrefixedKey::SUB_WEAPON:
                     $this->innerJoinWith('weapon');
                     $sub = Subweapon2::findOne(['key' => $key]);
                     $and[] = ['weapon2.subweapon_id' => $sub?->id];
                     break;
 
-                case '*': // special
+                case PrefixedKey::SPECIAL_WEAPON:
                     $this->innerJoinWith('weapon');
                     $sp = Special2::findOne(['key' => $key]);
                     $and[] = ['weapon2.special_id' => $sp?->id];
@@ -156,8 +156,8 @@ final class Battle2Query extends ActiveQuery
         }
         if (!TypeHelper::isBlank($form->rank)) {
             $this->innerJoinWith(['rank', 'rank.group']);
-            [$prefix, $key] = PrefixedKey::split($form->rank, '~');
-            if ($prefix === '~') { // group
+            [$prefix, $key] = PrefixedKey::split($form->rank, PrefixedKey::RANK_GROUP);
+            if ($prefix === PrefixedKey::RANK_GROUP) {
                 $and[] = ['rank_group2.key' => $key];
             } else {
                 $and[] = ['rank2.key' => $key];

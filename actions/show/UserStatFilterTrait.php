@@ -62,8 +62,8 @@ trait UserStatFilterTrait
         if ($value === '') {
             return $this;
         }
-        [$prefix, $key] = PrefixedKey::split($value, '@');
-        if ($prefix === '@') {
+        [$prefix, $key] = PrefixedKey::split($value, PrefixedKey::GAME_MODE);
+        if ($prefix === PrefixedKey::GAME_MODE) {
             $query->andWhere(['{{game_mode}}.[[key]]' => $key]);
         } else {
             $query->andWhere(['{{rule}}.[[key]]' => $key]);
@@ -87,25 +87,25 @@ trait UserStatFilterTrait
         if ($value === '') {
             return $this;
         }
-        [$prefix, $key] = PrefixedKey::split($value, '@', '+', '*', '~');
+        [$prefix, $key] = PrefixedKey::split($value, ...PrefixedKey::WEAPON_PREFIXES);
         switch ($prefix) {
             default:
                 $query->andWhere(['{{weapon}}.[[key]]' => $key]);
                 break;
 
-            case '@':
+            case PrefixedKey::WEAPON_TYPE:
                 $query->andWhere(['{{weapon_type}}.[[key]]' => $key]);
                 break;
 
-            case '+':
+            case PrefixedKey::SUB_WEAPON:
                 $query->andWhere(['{{subweapon}}.[[key]]' => $key]);
                 break;
 
-            case '*':
+            case PrefixedKey::SPECIAL_WEAPON:
                 $query->andWhere(['{{special}}.[[key]]' => $key]);
                 break;
 
-            case '~':
+            case PrefixedKey::MAIN_WEAPON:
                 if (($main = Weapon::findOne(['key' => $key])) === null) {
                     $query->andWhere('1 = 0');
                 } else {
@@ -118,8 +118,8 @@ trait UserStatFilterTrait
 
     public function filterByRank(Query $query, mixed $value): static
     {
-        [$prefix, $key] = PrefixedKey::split(TypeHelper::stringOrNull($value) ?? '', '~');
-        if ($prefix === '~') {
+        [$prefix, $key] = PrefixedKey::split(TypeHelper::stringOrNull($value) ?? '', PrefixedKey::RANK_GROUP);
+        if ($prefix === PrefixedKey::RANK_GROUP) {
             $query->andWhere(['{{rank_group}}.[[key]]' => $key]);
         } elseif ($key !== '') {
             $query->andWhere(['{{rank}}.[[key]]' => $key]);

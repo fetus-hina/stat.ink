@@ -12,6 +12,7 @@ namespace app\components\widgets;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeLocal;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
@@ -166,7 +167,8 @@ final class BattleFilterWidget extends Widget
                     ->all();
                 $mode = [];
                 if (count($rules) > 1) {
-                    $mode['@' . $gameMode->key] = Yii::t('app-rule', 'All of {0}', [$gameModeText]);
+                    $mode[PrefixedKey::join(PrefixedKey::GAME_MODE, $gameMode->key)]
+                        = Yii::t('app-rule', 'All of {0}', [$gameModeText]);
                 }
                 foreach ($rules as $rule) {
                     $mode[$rule->key] = Yii::t('app-rule', $rule->name);
@@ -248,7 +250,9 @@ final class BattleFilterWidget extends Widget
             if (count($tmp) > 1) {
                 uasort($tmp, strnatcasecmp(...));
                 $ret[$typeName] = array_merge(
-                    ['@' . $type->key => Yii::t('app-weapon', 'All of {0}', [$typeName])],
+                    [
+                        PrefixedKey::join(PrefixedKey::WEAPON_TYPE, $type->key) => Yii::t('app-weapon', 'All of {0}', [$typeName]),
+                    ],
                     $tmp,
                 );
             } elseif (count($tmp) === 1) {
@@ -278,7 +282,8 @@ final class BattleFilterWidget extends Widget
                     ->andWhere(['{{weapon}}.[[id]]' => $subQuery])
                     ->all();
                 foreach ($list as $item) {
-                    $ret['~' . $item->key] = Yii::t('app', '{0} etc.', [Yii::t('app-weapon', $item->name)]);
+                    $ret[PrefixedKey::join(PrefixedKey::MAIN_WEAPON, $item->key)]
+                        = Yii::t('app', '{0} etc.', [Yii::t('app-weapon', $item->name)]);
                 }
                 uasort($ret, strnatcasecmp(...));
                 return $ret;
@@ -300,7 +305,7 @@ final class BattleFilterWidget extends Widget
                     ->andWhere(['{{weapon}}.[[id]]' => $weaponIdList])
                     ->all();
                 foreach ($list as $item) {
-                    $ret['+' . $item->key] = Yii::t('app-subweapon', $item->name);
+                    $ret[PrefixedKey::join(PrefixedKey::SUB_WEAPON, $item->key)] = Yii::t('app-subweapon', $item->name);
                 }
                 uasort($ret, strnatcasecmp(...));
                 return $ret;
@@ -322,7 +327,8 @@ final class BattleFilterWidget extends Widget
                     ->andWhere(['{{weapon}}.[[id]]' => $weaponIdList])
                     ->all();
                 foreach ($list as $item) {
-                    $ret['*' . $item->key] = Yii::t('app-special', $item->name);
+                    $ret[PrefixedKey::join(PrefixedKey::SPECIAL_WEAPON, $item->key)]
+                        = Yii::t('app-special', $item->name);
                 }
                 uasort($ret, strnatcasecmp(...));
                 return $ret;
@@ -342,7 +348,7 @@ final class BattleFilterWidget extends Widget
         $list = [];
         $list[''] = Yii::t('app-rank', 'Any Rank');
         foreach ($groups as $group) {
-            $list['~' . $group->key] = Yii::t('app-rank', $group->name);
+            $list[PrefixedKey::join(PrefixedKey::RANK_GROUP, $group->key)] = Yii::t('app-rank', $group->name);
             foreach ($group->ranks as $i => $rank) {
                 $list[$rank->key] = sprintf(
                     '%s %s',

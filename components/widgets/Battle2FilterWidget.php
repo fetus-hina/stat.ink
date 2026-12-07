@@ -12,6 +12,7 @@ namespace app\components\widgets;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeLocal;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\enums\FilterWidgetAction;
 use app\models\Battle2FilterForm;
@@ -309,7 +310,9 @@ final class Battle2FilterWidget extends Widget
                     uasort($weapons, strnatcasecmp(...));
                     $ret[$groupLabel] = count($weapons) > 1
                         ? array_merge(
-                            ['@' . $type->key => Yii::t('app-weapon2', 'All of {0}', [$typeName])],
+                            [
+                                PrefixedKey::join(PrefixedKey::WEAPON_TYPE, $type->key) => Yii::t('app-weapon2', 'All of {0}', [$typeName]),
+                            ],
                             $weapons,
                         )
                         : $weapons;
@@ -339,7 +342,7 @@ final class Battle2FilterWidget extends Widget
                     ->andWhere(['{{weapon2}}.[[id]]' => $subQuery])
                     ->all();
                 foreach ($list as $item) {
-                    $ret['~' . $item->key] = Yii::t('app', '{0} etc.', [
+                    $ret[PrefixedKey::join(PrefixedKey::MAIN_WEAPON, $item->key)] = Yii::t('app', '{0} etc.', [
                         Yii::t('app-weapon2', $item->name),
                     ]);
                 }
@@ -363,7 +366,8 @@ final class Battle2FilterWidget extends Widget
                     ->andWhere(['{{weapon2}}.[[id]]' => $weaponIdList])
                     ->all();
                 foreach ($list as $item) {
-                    $ret['+' . $item->key] = Yii::t('app-subweapon2', $item->name);
+                    $ret[PrefixedKey::join(PrefixedKey::SUB_WEAPON, $item->key)]
+                        = Yii::t('app-subweapon2', $item->name);
                 }
                 uasort($ret, strnatcasecmp(...));
                 return $ret;
@@ -385,7 +389,8 @@ final class Battle2FilterWidget extends Widget
                     ->andWhere(['{{weapon2}}.[[id]]' => $weaponIdList])
                     ->all();
                 foreach ($list as $item) {
-                    $ret['*' . $item->key] = Yii::t('app-special2', $item->name);
+                    $ret[PrefixedKey::join(PrefixedKey::SPECIAL_WEAPON, $item->key)]
+                        = Yii::t('app-special2', $item->name);
                 }
                 uasort($ret, strnatcasecmp(...));
                 return $ret;
@@ -405,7 +410,7 @@ final class Battle2FilterWidget extends Widget
         $list = [];
         $list[''] = Yii::t('app-rank', 'Any Rank');
         foreach ($groups as $group) {
-            $list['~' . $group->key] = Yii::t('app-rank2', $group->name);
+            $list[PrefixedKey::join(PrefixedKey::RANK_GROUP, $group->key)] = Yii::t('app-rank2', $group->name);
             foreach ($group->ranks as $i => $rank) {
                 $list[$rank->key] = sprintf(
                     '%s %s',
@@ -504,13 +509,13 @@ final class Battle2FilterWidget extends Widget
                 $n = count($groupVersions);
                 if ($n === 1) {
                     $version = $groupVersions[0];
-                    $result['v' . $version->tag] = Yii::t(
+                    $result[PrefixedKey::join(PrefixedKey::VERSION, $version->tag)] = Yii::t(
                         'app',
                         'Version {0}',
                         [Yii::t('app-version2', $version->name)],
                     );
                 } elseif ($n > 1) {
-                    $result['~v' . $group->tag] = Yii::t(
+                    $result[PrefixedKey::join(PrefixedKey::VERSION_GROUP, $group->tag ?? '')] = Yii::t(
                         'app',
                         'Version {0}',
                         [Yii::t('app-version2', (string)$group->name)],
@@ -521,7 +526,7 @@ final class Battle2FilterWidget extends Widget
                     );
                     foreach ($groupVersions as $i => $version) {
                         $isLast = ($i === $n - 1);
-                        $result['v' . $version->tag] = sprintf(
+                        $result[PrefixedKey::join(PrefixedKey::VERSION, $version->tag)] = sprintf(
                             '%s %s',
                             $isLast ? '┗' : '┣',
                             Yii::t(

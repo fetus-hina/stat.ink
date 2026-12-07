@@ -101,8 +101,8 @@ final class BattleQuery extends ActiveQuery
             return $this;
         }
         $this->innerJoinWith('rule');
-        [$prefix, $key] = PrefixedKey::split($value, '@');
-        if ($prefix === '@') {
+        [$prefix, $key] = PrefixedKey::split($value, PrefixedKey::GAME_MODE);
+        if ($prefix === PrefixedKey::GAME_MODE) {
             $this->innerJoinWith('rule.mode');
             $this->andWhere(['{{game_mode}}.[[key]]' => $key]);
         } else {
@@ -127,28 +127,28 @@ final class BattleQuery extends ActiveQuery
             return $this;
         }
         $this->innerJoinWith('weapon');
-        [$prefix, $key] = PrefixedKey::split($value, '@', '+', '*', '~');
+        [$prefix, $key] = PrefixedKey::split($value, ...PrefixedKey::WEAPON_PREFIXES);
         switch ($prefix) {
             default:
                 $this->andWhere(['{{weapon}}.[[key]]' => $key]);
                 break;
 
-            case '@':
+            case PrefixedKey::WEAPON_TYPE:
                 $this->innerJoinWith('weapon.type');
                 $this->andWhere(['{{weapon_type}}.[[key]]' => $key]);
                 break;
 
-            case '+':
+            case PrefixedKey::SUB_WEAPON:
                 $this->innerJoinWith('weapon.subweapon');
                 $this->andWhere(['{{subweapon}}.[[key]]' => $key]);
                 break;
 
-            case '*':
+            case PrefixedKey::SPECIAL_WEAPON:
                 $this->innerJoinWith('weapon.special');
                 $this->andWhere(['{{special}}.[[key]]' => $key]);
                 break;
 
-            case '~':
+            case PrefixedKey::MAIN_WEAPON:
                 if (($main = Weapon::findOne(['key' => $key])) === null) {
                     $this->andWhere('1 = 0');
                 } else {
@@ -161,8 +161,8 @@ final class BattleQuery extends ActiveQuery
 
     public function filterByRank(?string $rank): self
     {
-        [$prefix, $key] = PrefixedKey::split($rank ?? '', '~');
-        if ($prefix === '~') {
+        [$prefix, $key] = PrefixedKey::split($rank ?? '', PrefixedKey::RANK_GROUP);
+        if ($prefix === PrefixedKey::RANK_GROUP) {
             $this->innerJoinWith(['rank', 'rank.group']);
             $this->andWhere(['{{rank_group}}.[[key]]' => $key]);
         } elseif ($key !== '') {

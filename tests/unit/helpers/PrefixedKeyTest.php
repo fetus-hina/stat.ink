@@ -29,6 +29,20 @@ final class PrefixedKeyTest extends Unit
         $this->assertSame(['~v', '1'], PrefixedKey::split('~v1', '~v', '~'));
     }
 
+    public function testJoinIsWhatSplitUndoes(): void
+    {
+        $value = PrefixedKey::join(PrefixedKey::VERSION_GROUP, '2.0');
+        $this->assertSame('~v2.0', $value);
+        $this->assertSame(
+            [PrefixedKey::VERSION_GROUP, '2.0'],
+            PrefixedKey::split($value, PrefixedKey::VERSION, PrefixedKey::VERSION_GROUP),
+        );
+        $this->assertSame(
+            [PrefixedKey::WEAPON_TYPE, 'shooter'],
+            PrefixedKey::split(PrefixedKey::join(PrefixedKey::WEAPON_TYPE, 'shooter'), ...PrefixedKey::WEAPON_PREFIXES),
+        );
+    }
+
     public function testGivesAnEmptyKeyForThePrefixAlone(): void
     {
         $this->assertSame(['@', ''], PrefixedKey::split('@', '@'));

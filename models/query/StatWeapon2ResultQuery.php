@@ -64,8 +64,8 @@ final class StatWeapon2ResultQuery extends ActiveQuery
                 ->andWhere(['map2.key' => $filter->map]);
         }
         if (!TypeHelper::isBlank($filter->rank)) {
-            [$prefix, $key] = PrefixedKey::split($filter->rank, '~');
-            if ($prefix === '~') {
+            [$prefix, $key] = PrefixedKey::split($filter->rank, PrefixedKey::RANK_GROUP);
+            if ($prefix === PrefixedKey::RANK_GROUP) {
                 $this
                     ->innerJoinWith('rank.group', false)
                     ->andWhere(['rank_group2.key' => $key]);
@@ -76,8 +76,8 @@ final class StatWeapon2ResultQuery extends ActiveQuery
             }
         }
         if (!TypeHelper::isBlank($filter->weapon)) {
-            [$prefix, $key] = PrefixedKey::split($filter->weapon, '@');
-            if ($prefix === '@') {
+            [$prefix, $key] = PrefixedKey::split($filter->weapon, PrefixedKey::WEAPON_TYPE);
+            if ($prefix === PrefixedKey::WEAPON_TYPE) {
                 $this->innerJoinWith('weapon.type', false)
                     ->andWhere(['weapon_type2.key' => $key]);
             } else {
@@ -86,12 +86,12 @@ final class StatWeapon2ResultQuery extends ActiveQuery
             }
         }
         if (!TypeHelper::isBlank($filter->term)) {
-            [$prefix, $tag] = PrefixedKey::split($filter->term, 'v', '~v');
-            if ($prefix === 'v') {
+            [$prefix, $tag] = PrefixedKey::split($filter->term, PrefixedKey::VERSION, PrefixedKey::VERSION_GROUP);
+            if ($prefix === PrefixedKey::VERSION) {
                 $this
                     ->innerJoinWith('version', false)
                     ->andWhere(['splatoon_version2.tag' => $tag]);
-            } elseif ($prefix === '~v') {
+            } elseif ($prefix === PrefixedKey::VERSION_GROUP) {
                 $this
                     ->innerJoinWith('version.group', false)
                     ->andWhere(['splatoon_version_group2.tag' => $tag]);

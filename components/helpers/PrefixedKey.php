@@ -18,8 +18,36 @@ use function substr;
  */
 final class PrefixedKey
 {
+    public const string GAME_MODE = '@';
+    public const string RANK_GROUP = '~';
+    public const string VERSION = 'v';
+    public const string VERSION_GROUP = '~v';
+
+    public const string WEAPON_TYPE = '@';
+    public const string MAIN_WEAPON = '~';
+    public const string SUB_WEAPON = '+';
+    public const string SPECIAL_WEAPON = '*';
+
+    /**
+     * The prefixes of a weapon filter, which has the key of a weapon without one
+     */
+    public const array WEAPON_PREFIXES = [
+        self::WEAPON_TYPE,
+        self::MAIN_WEAPON,
+        self::SUB_WEAPON,
+        self::SPECIAL_WEAPON,
+    ];
+
     private function __construct()
     {
+    }
+
+    /**
+     * Prefixes the key, as split() takes it apart
+     */
+    public static function join(string $prefix, string $key): string
+    {
+        return $prefix . $key;
     }
 
     /**
