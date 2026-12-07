@@ -42,6 +42,7 @@ use function bin2hex;
 use function implode;
 use function in_array;
 use function is_array;
+use function is_int;
 use function is_string;
 use function parse_url;
 use function random_bytes;
@@ -49,6 +50,7 @@ use function strlen;
 use function substr;
 
 use const PHP_URL_HOST;
+use const PHP_URL_PORT;
 use const PHP_URL_SCHEME;
 
 final class WebAuthnHelper
@@ -121,6 +123,51 @@ final class WebAuthnHelper
             attestation: PublicKeyCredentialCreationOptions::ATTESTATION_CONVEYANCE_PREFERENCE_DIRECT,
             excludeCredentials: self::descriptors($excludeCredentialIds),
             timeout: self::TIMEOUT_MSEC,
+        );
+    }
+
+    /**
+     * Returns the display name of the user in the creation options: the name, or the screen name without one
+     */
+    public static function userDisplayName(string $screenName, string $name): string
+    {
+        return $name !== '' ? $name : $screenName;
+    }
+
+    /**
+     * Builds the options of navigator.credentials.get() to sign in with any passkey of the site
+     *
+     * The user verification is required, so that a security key without a PIN is
+     * refused by the browser, not by the server after the user has touched it.
+     *
+     * @param string $challenge the raw (binary) challenge
+     */
+    public static function loginRequestOptions(string $rpId, string $challenge): PublicKeyCredentialRequestOptions
+    {
+        return self::requestOptions(
+            rpId: $rpId,
+            challenge: $challenge,
+            allowCredentialIds: [],
+            userVerification: AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_REQUIRED,
+        );
+    }
+
+    /**
+     * Builds the options of navigator.credentials.get() to verify the user again, with their passkeys
+     *
+     * @param string $challenge the raw (binary) challenge
+     * @param list<string> $allowCredentialIds the raw (binary) credential IDs of the user
+     */
+    public static function reauthRequestOptions(
+        string $rpId,
+        string $challenge,
+        array $allowCredentialIds,
+    ): PublicKeyCredentialRequestOptions {
+        return self::requestOptions(
+            rpId: $rpId,
+            challenge: $challenge,
+            allowCredentialIds: $allowCredentialIds,
+            userVerification: AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_REQUIRED,
         );
     }
 
@@ -257,8 +304,12 @@ final class WebAuthnHelper
         }
 
         $scheme = parse_url($hostInfo, PHP_URL_SCHEME);
+        $port = parse_url($hostInfo, PHP_URL_PORT);
         if ($scheme === 'https' || ($scheme === 'http' && $rpId === self::INSECURE_RP_ID)) {
             $origins[] = $hostInfo;
+        } elseif ($scheme === 'http' && is_int($port)) {
+            // PHP sees http when TLS ends at a proxy, but the browser is on https
+            $origins[] = "https://{$rpId}:{$port}";
         }
         return $origins;
     }

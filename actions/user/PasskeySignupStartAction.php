@@ -60,7 +60,7 @@ final class PasskeySignupStartAction extends BaseAction
             challenge: $challenge,
             userHandle: WebAuthnHelper::base64UrlDecode($userHandle),
             userName: $screenName,
-            userDisplayName: $name !== '' ? $name : $screenName,
+            userDisplayName: WebAuthnHelper::userDisplayName($screenName, $name),
         );
 
         PasskeyChallengeStore::issue(

@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\actions\user;
 
 use Override;
-use Webauthn\AuthenticatorSelectionCriteria;
 use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyResponse;
@@ -42,11 +41,10 @@ final class PasskeyReauthStartAction extends BaseAction
         }
 
         $challenge = WebAuthnHelper::generateChallenge();
-        $options = WebAuthnHelper::requestOptions(
+        $options = WebAuthnHelper::reauthRequestOptions(
             rpId: WebAuthnHelper::getRpId(),
             challenge: $challenge,
             allowCredentialIds: $credentialIds,
-            userVerification: AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_REQUIRED,
         );
 
         PasskeyChallengeStore::issue(PasskeyPurpose::Reauth, $challenge, (int)$ident->id);

@@ -59,7 +59,7 @@ final class PasskeyRegisterFinishAction extends BaseAction
             challenge: WebAuthnHelper::base64UrlDecode($challenge->challenge),
             userHandle: WebAuthnHelper::base64UrlDecode($passkeyUser->user_handle),
             userName: $ident->screen_name,
-            userDisplayName: $ident->name,
+            userDisplayName: WebAuthnHelper::userDisplayName($ident->screen_name, $ident->name),
         );
         if (!$form->verify($options)) {
             return PasskeyResponse::failure((string)$form->errorCode);

@@ -291,6 +291,8 @@ final class WebAuthnHelperTest extends Unit
             'https with a port' => [['https://stat.ink', 'https://stat.ink:8443'], 'stat.ink', 'https://stat.ink:8443'],
             // http is allowed only for localhost (development)
             'http' => [['https://stat.ink'], 'stat.ink', 'http://stat.ink'],
+            // PHP sees http when TLS ends at a proxy: the browser is on https, with the port
+            'http with a port' => [['https://stat.ink', 'https://stat.ink:8443'], 'stat.ink', 'http://stat.ink:8443'],
             'localhost' => [['https://localhost', 'http://localhost:8080'], 'localhost', 'http://localhost:8080'],
             'localhost, no host info' => [['https://localhost'], 'localhost', null],
             // The host info of another host is never taken
@@ -298,6 +300,55 @@ final class WebAuthnHelperTest extends Unit
             'localhost, another host' => [['https://localhost'], 'localhost', 'http://example.com'],
             'not a URL' => [['https://stat.ink'], 'stat.ink', 'stat.ink'],
         ];
+    }
+
+    /**
+     * @dataProvider userDisplayNameProvider
+     */
+    public function testUserDisplayName(string $expected, string $screenName, string $name): void
+    {
+        $this->assertSame($expected, WebAuthnHelper::userDisplayName($screenName, $name));
+    }
+
+    /**
+     * @return array<string, array{string, string, string}>
+     */
+    public static function userDisplayNameProvider(): array
+    {
+        return [
+            'the name' => ['Alice', 'alice', 'Alice'],
+            'no name' => ['alice', 'alice', ''],
+        ];
+    }
+
+    public function testLoginRequestOptionsRequireUserVerificationOfAnyPasskey(): void
+    {
+        $options = WebAuthnHelper::loginRequestOptions('example.com', "\x01\x02\x03");
+
+        $this->assertSame('example.com', $options->rpId);
+        $this->assertSame("\x01\x02\x03", $options->challenge);
+        // Any discoverable passkey of the site
+        $this->assertSame([], $options->allowCredentials);
+        $this->assertSame(
+            AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_REQUIRED,
+            $options->userVerification,
+        );
+    }
+
+    public function testReauthRequestOptionsRequireUserVerification(): void
+    {
+        $options = WebAuthnHelper::reauthRequestOptions('example.com', "\x01\x02\x03", ["\xaa", "\xbb"]);
+
+        $this->assertSame('example.com', $options->rpId);
+        $this->assertSame("\x01\x02\x03", $options->challenge);
+        $this->assertSame(
+            ["\xaa", "\xbb"],
+            array_map(static fn (PublicKeyCredentialDescriptor $d): string => $d->id, $options->allowCredentials),
+        );
+        $this->assertSame(
+            AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_REQUIRED,
+            $options->userVerification,
+        );
     }
 
     private static function createCreationOptions(): PublicKeyCredentialCreationOptions

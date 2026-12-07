@@ -47,7 +47,7 @@ final class PasskeyRegisterStartAction extends BaseAction
             challenge: $challenge,
             userHandle: WebAuthnHelper::base64UrlDecode($passkeyUser->user_handle),
             userName: $ident->screen_name,
-            userDisplayName: $ident->name,
+            userDisplayName: WebAuthnHelper::userDisplayName($ident->screen_name, $ident->name),
             excludeCredentialIds: UserPasskey::findRawCredentialIds((int)$ident->id),
         );
 

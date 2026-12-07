@@ -72,7 +72,7 @@ final class PasskeySignupFinishAction extends BaseAction
             challenge: WebAuthnHelper::base64UrlDecode($challenge->challenge),
             userHandle: WebAuthnHelper::base64UrlDecode($pending['user_handle']),
             userName: $pending['screen_name'],
-            userDisplayName: $pending['name'] !== '' ? $pending['name'] : $pending['screen_name'],
+            userDisplayName: WebAuthnHelper::userDisplayName($pending['screen_name'], $pending['name']),
         );
         if (!$attestation->verify($options)) {
             return PasskeyResponse::failure((string)$attestation->errorCode);
