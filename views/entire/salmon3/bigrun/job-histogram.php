@@ -139,16 +139,14 @@ $datasetClearedDistrib = $makeWaveDistributionData($abstract, 4, 'clear');
   'data' => [
     'chart' => [
       'data' => [
-        'datasets' => [
+        'datasets' => array_values(array_filter([
           $datasetW1FailedDistrib,
           $datasetW2FailedDistrib,
           $datasetW3FailedDistrib,
           $datasetClearedDistrib,
           // $datasetNormalDistrib,
           $datasetHistogram,
-        ]
-          |> array_filter(...)
-          |> array_values(...),
+        ], static fn (mixed $v): bool => $v !== null)),
       ],
       'options' => [
         'animation' => ['duration' => 0],

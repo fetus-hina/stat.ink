@@ -346,7 +346,7 @@ $this->registerCss(implode('', [
                     : '',
                 ]
                 : '?',
-            ])))) ?></td>
+            ]), static fn (mixed $v): bool => !TypeHelper::isBlank($v)))) ?></td>
           </tr>
 <?php } ?>
 <?php if ($battle->level !== null || $battle->level_after !== null) { ?>
@@ -398,7 +398,7 @@ $this->registerCss(implode('', [
                       : '',
                   ]
                   : '?',
-              ])))) . "\n" ?>
+              ]), static fn (mixed $v): bool => !TypeHelper::isBlank($v)))) . "\n" ?>
             </td>
           </tr>
 <?php } ?>

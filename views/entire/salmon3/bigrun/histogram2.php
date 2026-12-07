@@ -184,7 +184,7 @@ if ($chartMax > 0) {
       'data' => [
         'chart' => [
           'data' => [
-            'datasets' => [
+            'datasets' => array_values(array_filter([
               $dataset50pct,
               $dataset80pct,
               $dataset95pct,
@@ -192,9 +192,7 @@ if ($chartMax > 0) {
               $datasetEstimatedDistrib,
               $datasetNormalDistrib,
               $datasetHistogram,
-            ]
-              |> array_filter(...)
-              |> array_values(...),
+            ], static fn (mixed $v): bool => $v !== null)),
           ],
           'options' => [
             'aspectRatio' => 4 / 3, // 16 / 10,

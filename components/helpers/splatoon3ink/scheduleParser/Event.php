@@ -41,12 +41,10 @@ trait Event
      */
     protected static function event(array $nodes): array
     {
-        return array_map(
+        return array_values(array_filter(array_map(
             static fn (mixed $schedule): ?array => self::processEventSchedule(TypeHelper::array($schedule)),
             $nodes,
-        )
-            |> array_filter(...)
-            |> array_values(...);
+        ), static fn (mixed $v): bool => $v !== null));
     }
 
     /**

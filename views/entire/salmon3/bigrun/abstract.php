@@ -53,14 +53,12 @@ $fmtEggs = static fn (int|float|null $value, bool $estimated = false): string =>
     <?= GridView::widget([
       'dataProvider' => Yii::createObject([
         'class' => ArrayDataProvider::class,
-        'allModels' => [
+        'allModels' => array_values(array_filter([
           $border,
           $model,
           $official,
           $ruleOfThumbDistrib,
-        ]
-          |> array_filter(...)
-          |> array_values(...),
+        ], static fn (mixed $v): bool => $v !== null)),
         'pagination' => false,
         'sort' => false,
       ]),

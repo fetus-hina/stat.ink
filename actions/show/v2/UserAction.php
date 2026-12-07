@@ -107,7 +107,7 @@ final class UserAction extends BaseAction
             // リダイレクトする
             if (!TypeHelper::isBlank($filter->id_from) && !TypeHelper::isBlank($filter->id_to)) {
                 $tmp = explode(' ', (string)$filter->filter);
-                $tmp = array_filter($tmp);
+                $tmp = array_filter($tmp, static fn (mixed $v): bool => !TypeHelper::isBlank($v));
                 $tmp = array_filter($tmp, static fn (string $value): bool => substr($value, 0, 3) !== 'id:');
                 $tmp[] = sprintf('id:%d-%d', (int)$filter->id_from, (int)$filter->id_to);
                 $filter->filter = implode(' ', $tmp);

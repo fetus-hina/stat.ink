@@ -13,6 +13,7 @@ use Override;
 use RuntimeException;
 use Yii;
 use app\assets\SalmonStatsHistoryAsset;
+use app\components\helpers\TypeHelper;
 use app\models\User;
 use yii\base\Widget;
 use yii\helpers\ArrayHelper;
@@ -100,7 +101,7 @@ final class SalmonStatsHistoryWidget extends Widget
                         'role' => 'presentation',
                         'class' => array_filter([
                             $key === $this->getDefaultTab() ? 'active' : '',
-                        ]),
+                        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)),
                     ],
                 ),
                 array_keys($tabs),
@@ -135,7 +136,7 @@ final class SalmonStatsHistoryWidget extends Widget
                         'class' => array_filter([
                             'tab-pane',
                             $key === $this->getDefaultTab() ? 'active' : '',
-                        ]),
+                        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)),
                     ],
                 ),
                 array_keys($tabs),

@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Salmon3;
 use yii\helpers\Html;
@@ -52,6 +53,7 @@ return [
           array_keys($counts),
           array_values($counts),
         ),
+        static fn (mixed $v): bool => !TypeHelper::isBlank($v),
       ),
     );
   },

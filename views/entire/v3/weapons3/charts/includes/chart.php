@@ -138,6 +138,7 @@ $chart = [
         $datasetPoints,
         $datasetLinerRegression,
       ],
+      static fn (mixed $v): bool => $v !== null,
     ),
   ],
   'options' => [

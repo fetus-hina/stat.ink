@@ -183,7 +183,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
                   Html::encode(implode(' ', array_filter([
                     $fmt->asDate($from, 'medium'),
                     $fmt->asTime($from, 'short'),
-                  ]))),
+                  ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)))),
                   [
                     'datetime' => $from->setTimezone(new DateTimeZone('Etc/UTC'))
                       ->format(DateTime::ATOM),
@@ -196,7 +196,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
                       ? $fmt->asDate($to, 'medium')
                       : null,
                     $fmt->asTime($to, 'short'),
-                  ]))),
+                  ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)))),
                   [
                     'datetime' => $to->setTimezone(new DateTimeZone('Etc/UTC'))
                       ->format(DateTime::ATOM),

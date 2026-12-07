@@ -398,7 +398,7 @@ $normalizedSeconds = ($rule->key === 'nawabari' ? 3 : 5) * 60;
         },
         array_keys($additional),
         array_values($additional),
-      )))),
+      ), static fn (mixed $v): bool => !TypeHelper::isBlank($v)))),
     ]);
   },
   'headerOptions' => ['data' => ['sort' => 'float']],

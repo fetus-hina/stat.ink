@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\FlexboxAsset;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Lobby3;
 use app\models\LobbyGroup3;
@@ -34,7 +35,7 @@ $clearfix = static fn (int $count): string => implode('', array_filter([
   $count % 2 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-xs-block visible-sm-block']) : null,
   $count % 3 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-md-block']) : null,
   $count % 6 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-lg-block']) : null,
-]));
+], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
 
 ?>
 <div class="row">
@@ -49,13 +50,13 @@ $clearfix = static fn (int $count): string => implode('', array_filter([
           implode(' ', array_filter([
             Icon::s3Lobby($info['group']),
             Html::encode(Yii::t('app-lobby3', $info['group']->name)),
-          ])),
+          ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
           ['class' => 'flex-grow-1 omit'],
         ),
         $info['firstLobby'] !== null
           ? Html::a(Icon::scrollTo(), '#lobby-' . $info['firstLobby']->key, ['class' => 'flex-shrink-0 ml-1'])
           : null,
-      ])),
+      ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
       ['class' => 'd-flex align-items-center mt-0 mb-2'],
     ) . "\n" ?>
 <?php if (($info['stats'] ?? []) !== []) { ?>

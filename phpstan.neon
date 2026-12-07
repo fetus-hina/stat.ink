@@ -16,8 +16,6 @@ parameters:
 
   # The groups of phpstan-strict-rules that still report errors (#2193)
   strictRules:
-    # Not truthy: array_filter() without a callback drops what is falsy, like the conditions
-    strictArrayFilter: false
     # Registered below to look at the native types only
     uselessCast: false
     booleansInConditions: false

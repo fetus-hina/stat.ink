@@ -61,7 +61,7 @@ $languages = ArrayHelper::sort(
         $lang->name !== $lang->name_en
           ? Html::tag('span', Html::encode(sprintf('(%s)', $lang->name_en)), ['lang' => 'en-US'])
           : null,
-      ])),
+      ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
     ) . "\n" ?>
 <?php } ?>
   </ul>

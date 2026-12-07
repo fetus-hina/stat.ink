@@ -43,7 +43,7 @@ final class UserAgentHelper
             static::browserSummary($bowser),
             static::osSummary($bowser),
             static::platformSummary($bowser, $language),
-        ]);
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v));
 
         return $result !== [] ? implode(' / ', $result) : $defaultValue;
     }

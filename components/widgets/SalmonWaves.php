@@ -217,7 +217,7 @@ final class SalmonWaves extends Widget
                 'format' => 'integer',
                 'total' => '+',
             ],
-        ]);
+        ], static fn (mixed $v): bool => $v !== null);
         return Html::tag('tbody', implode('', array_map(
             $this->renderRow(...),
             $data,

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\assets\BattleListGroupHeaderAsset;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\TypeHelper;
 use app\models\Battle3;
 use yii\grid\GridView;
 use yii\helpers\Html;
@@ -40,7 +41,7 @@ return static function (Battle3 $model, int $key, int $index, GridView $widget):
             implode(' ', array_filter([
               $fmt->asDate($from, 'medium'),
               $fmt->asTime($from, 'short'),
-            ])),
+            ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
           ),
           [
             'datetime' => $from->setTimezone(new DateTimeZone('Etc/UTC'))
@@ -55,7 +56,7 @@ return static function (Battle3 $model, int $key, int $index, GridView $widget):
                 ? $fmt->asDate($to, 'medium')
                 : null,
               $fmt->asTime($to, 'short'),
-            ])),
+            ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
           ),
           [
             'datetime' => $to->setTimezone(new DateTimeZone('Etc/UTC'))

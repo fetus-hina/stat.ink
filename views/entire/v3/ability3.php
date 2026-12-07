@@ -144,7 +144,7 @@ $typicalGearDialogId = 'typical-gear-dialog';
               'text-nowrap',
               'vmiddle',
               $candidates !== [] ? 'typical-gear-trigger' : null,
-            ]),
+            ], static fn (mixed $v): bool => $v !== null),
             'data' => $candidates !== []
               ? [
                 'candidates' => $candidates,
@@ -349,7 +349,7 @@ $this->registerJs(vsprintf('(%s)(%s);', [
       ]),
       'dialog' => '#' . $typicalGearDialogId,
       'specials' => (object)ArrayHelper::map(
-        array_filter(array_map(static fn (Weapon3 $weapon): ?Special3 => $weapon->special, $weapons)),
+        array_filter(array_map(static fn (Weapon3 $weapon): ?Special3 => $weapon->special, $weapons), static fn (mixed $v): bool => $v !== null),
         'key',
         static fn (Special3 $special): array => [
           'icon' => Icon::s3Special($special) ?? '',
@@ -357,7 +357,7 @@ $this->registerJs(vsprintf('(%s)(%s);', [
         ],
       ),
       'subweapons' => (object)ArrayHelper::map(
-        array_filter(array_map(static fn (Weapon3 $weapon): ?Subweapon3 => $weapon->subweapon, $weapons)),
+        array_filter(array_map(static fn (Weapon3 $weapon): ?Subweapon3 => $weapon->subweapon, $weapons), static fn (mixed $v): bool => $v !== null),
         'key',
         static fn (Subweapon3 $sub): array => [
           'icon' => Icon::s3Subweapon($sub) ?? '',

@@ -92,7 +92,7 @@ if ($colorClass !== null) {
 <?= Html::beginTag(
   'tr',
   [
-    'class' => array_filter(['bg-warning', $colorClass]),
+    'class' => array_filter(['bg-warning', $colorClass], static fn (mixed $v): bool => $v !== null),
   ],
 ) . "\n" ?>
   <?= Html::tag(

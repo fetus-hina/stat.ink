@@ -53,7 +53,7 @@ final class IPHelper
             $get($city->city),
             $get($city->mostSpecificSubdivision),
             $get($city->country),
-        ]);
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v));
         if ($info === []) {
             return null;
         }

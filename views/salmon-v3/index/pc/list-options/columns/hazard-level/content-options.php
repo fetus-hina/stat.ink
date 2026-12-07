@@ -18,7 +18,7 @@ return static fn (Salmon3 $model, $key, $index, Column $column): array => [
     'cell-danger-rate',
     ($model->danger_rate === null ? null : 'danger-rate-bg'),
     'text-center',
-  ]),
+  ], static fn (mixed $v): bool => $v !== null),
   'data' => [
     'danger-rate' => (string)$model->danger_rate,
     'max-danger-rate' => '333',

@@ -180,6 +180,7 @@ $dataProvider = Yii::createObject([
               $schedule->salmonScheduleWeapon3s,
             ),
           ),
+          static fn (mixed $v): bool => !TypeHelper::isBlank($v),
         ),
       ),
     ),

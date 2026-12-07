@@ -73,7 +73,7 @@ if (!is_string($discordInviteCode)) {
             ],
           )
           : null,
-      ])) . "\n" ?>
+      ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))) . "\n" ?>
     </div>
     <div class="footer-author">
       <?= implode(' ', [

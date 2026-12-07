@@ -33,7 +33,7 @@ final class m190209_180024_utc_offset_timezones extends Migration
                 ];
             },
             range(+14, -12, -1),
-        ));
+        ), static fn (mixed $v): bool => $v !== null);
         $this->batchInsert(
             'timezone',
             ['identifier', 'name', 'order', 'region_id', 'group_id'],

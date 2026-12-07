@@ -135,7 +135,7 @@ class Html extends BaseHtml
             },
             array_keys($style),
             array_values($style),
-        )));
+        ), static fn (mixed $v): bool => $v !== null));
         return $result === '' ? null : rtrim($result);
     }
 

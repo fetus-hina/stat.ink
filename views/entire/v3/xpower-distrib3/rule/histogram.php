@@ -69,12 +69,10 @@ $datasetNormalDistrib = ($normalDistribData ?? []) !== []
         'chart' => [
           'type' => 'bar',
           'data' => [
-            'datasets' => [
+            'datasets' => array_values(array_filter([
               $datasetNormalDistrib,
               $datasetHistogram,
-            ]
-              |> array_filter(...)
-              |> array_values(...),
+            ], static fn (mixed $v): bool => $v !== null)),
           ],
           'options' => [
             'aspectRatio' => new JsExpression('16/9'),

@@ -179,6 +179,7 @@ trait AverageGPTrait
                             ]),
                         array_keys($columns),
                     ),
+                    static fn (mixed $v): bool => $v !== null,
                 ),
             ),
         ]);

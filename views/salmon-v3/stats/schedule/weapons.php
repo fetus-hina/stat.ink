@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\SalmonSchedule3;
 use app\models\SalmonScheduleWeapon3;
@@ -216,7 +217,7 @@ $fmt = Yii::$app->formatter;
         ),
       ])
       : null,
-  ])),
+  ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
   [
     'class' => [
       'mb-3',

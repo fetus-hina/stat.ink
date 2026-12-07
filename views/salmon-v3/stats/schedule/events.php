@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Map3;
 use app\models\SalmonEvent3;
@@ -85,7 +86,7 @@ if ($eventStats === []) {
         ],
       ),
     ]),
-  ])),
+  ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
   [
     'class' => [
       'mb-3',

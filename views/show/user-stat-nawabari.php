@@ -81,7 +81,7 @@ UserStatNawabariAsset::register($this);
             ($map->area ?? 0) !== 0
               ? Html::encode(sprintf('(%sp)', Yii::$app->formatter->asInteger($map->area)))
               : null,
-          ])),
+          ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
           ['id' => sprintf('inked-%s', $map->key)],
         ) . "\n" ?>
         <p><?= vsprintf('%s %s', [
@@ -93,7 +93,7 @@ UserStatNawabariAsset::register($this);
             ($map->avgInked !== null && ($map->area ?? 0) !== 0)
               ? Html::encode(Yii::$app->formatter->asPercent($map->avgInked / $map->area, 1))
               : null,
-          ])),
+          ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
         ]) ?></p>
         <?= Html::tag('div', '', [
           'class' => 'graph stat-inked',

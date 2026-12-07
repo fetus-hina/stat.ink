@@ -223,7 +223,7 @@ $this->registerMetaTag(['name' => 'twitter:site', 'content' => '@stat_ink']);
         'format' => ['percent', 2],
         'attribute' => 'wp',
       ],
-    ]),
+    ], static fn (mixed $v): bool => $v !== null),
   ]) . "\n" ?>
   <?= GridView::widget([
     'dataProvider' => Yii::createObject([

@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Lobby3;
 use app\models\Map3;
@@ -35,7 +36,7 @@ use yii\web\View;
       'class' => 'auto-tooltip',
       'title' => Yii::t('app-rule3', $rule->name),
     ]),
-  ])),
+  ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
   ['class' => 'mt-0 mb-2 omit'],
 ) . "\n" ?>
 <?= $this->render('win-pie', [

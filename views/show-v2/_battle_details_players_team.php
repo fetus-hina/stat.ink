@@ -223,7 +223,7 @@ foreach ($players as $player) {
                   'h-em',
                 ]]),
                 Html::encode(Yii::t('app-weapon2', $player->weapon->name)),
-              ])),
+              ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
               [
                 'class' => 'auto-tooltip',
                 'title' => Html::encode(sprintf(

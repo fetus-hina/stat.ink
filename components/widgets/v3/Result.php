@@ -11,6 +11,7 @@ namespace app\components\widgets\v3;
 
 use Override;
 use Yii;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Label;
 use app\models\Result3;
 use app\models\Rule3;
@@ -41,7 +42,7 @@ final class Result extends Widget
         return implode($this->separator, array_filter([
             $this->renderResult($result),
             $this->renderTimeKO($this->isKnockout, $this->rule),
-        ]));
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
     }
 
     private function renderResult(Result3 $result): string

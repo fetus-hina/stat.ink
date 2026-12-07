@@ -132,7 +132,7 @@ final class m221222_223909_stat_special_use3 extends Migration
                     '{{%season3}}.[[id]]',
                     $rule ? '{{%battle3}}.[[rule_id]]' : null,
                     '{{%weapon3}}.[[special_id]]',
-                ]),
+                ], static fn (mixed $v): bool => $v !== null),
             );
     }
 }

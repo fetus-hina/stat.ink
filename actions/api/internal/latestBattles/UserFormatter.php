@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal\latestBattles;
 
+use app\components\helpers\TypeHelper;
 use app\models\User;
 use yii\helpers\Url;
 
@@ -23,13 +24,12 @@ trait UserFormatter
     protected function formatUser(User $model): array
     {
         return [
-            'icon' => [
+            'icon' => array_filter([
                 $model->userIcon !== null
                     ? Url::to($model->userIcon->url, true)
                     : null,
                 Url::to($model->jdenticonUrl, true),
-            ]
-                |> array_filter(...)
+            ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))
                 |> array_values(...),
             'name' => $model->name,
             'url' => Url::to(

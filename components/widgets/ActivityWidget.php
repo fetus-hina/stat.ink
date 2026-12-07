@@ -15,6 +15,7 @@ use Override;
 use Yii;
 use app\assets\LuxonAsset;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\TypeHelper;
 use app\models\User;
 use statink\yii2\calHeatmap\CalHeatmapTooltipAsset;
 use statink\yii2\calHeatmap\CalHeatmapWidget;
@@ -62,6 +63,7 @@ final class ActivityWidget extends CalHeatmapWidget
                     'screen_name' => $user->screen_name,
                     'only' => $this->only,
                 ],
+                static fn (mixed $v): bool => !TypeHelper::isBlank($v),
             ),
         );
         $this->jsOptions = [

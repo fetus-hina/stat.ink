@@ -51,7 +51,7 @@ trait WeaponMigration
                     ? $this->findId('weapon2', $canonical)
                     : new Expression("currval('weapon2_id_seq'::regclass)"),
                 'splatnet' => $this->splatnetId($splatnet, $main),
-            ]));
+            ], static fn (mixed $v): bool => $v !== null));
 
             $this->insert('death_reason2', [
                 'key' => $key,

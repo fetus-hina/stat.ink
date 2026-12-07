@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\Lobby3;
 use app\models\Spl3YearMonthForm;
@@ -26,7 +27,7 @@ use yii\web\View;
 $clearfix = static fn (int $count): string => implode('', array_filter([
   $count % 2 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-xs-block visible-sm-block visible-md-block']) : null,
   $count % 4 === 0 ? Html::tag('div', '', ['class' => 'clearfix visible-lg-block']) : null,
-]));
+], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
 
 ?>
 <?= Html::tag(
@@ -34,7 +35,7 @@ $clearfix = static fn (int $count): string => implode('', array_filter([
   implode(' ', array_filter([
     Icon::s3Lobby($lobby),
     Html::encode(Yii::t('app-lobby3', $lobby->name)),
-  ])),
+  ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
   [
     'class' => 'mt-0 mb-3',
     'id' => 'lobby-' . $lobby->key,

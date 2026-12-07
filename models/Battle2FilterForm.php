@@ -483,6 +483,7 @@ final class Battle2FilterForm extends Model
 
             $values = array_filter(
                 explode(' ', TypeHelper::stringOrEmpty($ret[$formKey] ?? null)),
+                static fn (mixed $v): bool => !TypeHelper::isBlank($v),
             );
             $values = array_filter(
                 $values,

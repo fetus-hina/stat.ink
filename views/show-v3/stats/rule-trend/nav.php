@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\LobbyGroup3;
 use app\models\Rule3;
@@ -39,7 +40,7 @@ $item = static fn (string $label, array $url, bool $active): string => Html::tag
     implode(' ', array_filter([
       Icon::s3Rule($r),
       Html::encode(Yii::t('app-rule3', $r->short_name)),
-    ])),
+    ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
     ['show-v3/stats-rule-trend', 'screen_name' => $user->screen_name, 'rule' => $r->key],
     $r->key === $rule->key,
   ) . "\n" ?>
@@ -57,7 +58,7 @@ $item = static fn (string $label, array $url, bool $active): string => Html::tag
     implode(' ', array_filter([
       Icon::s3Lobby($g),
       Html::encode(Yii::t('app-lobby3', $g->name)),
-    ])),
+    ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
     ['show-v3/stats-rule-trend', 'screen_name' => $user->screen_name, 'rule' => $rule->key, 'lobby' => $g->key],
     $g->key === $lobbyGroup?->key,
   ) . "\n" ?>

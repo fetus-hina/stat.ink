@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\User;
 use statink\yii2\jdenticon\Jdenticon;
@@ -124,7 +125,7 @@ $f = Yii::$app->formatter;
               ['class' => 'btn btn-default'],
             )
             : null,
-        ]));
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
       },
     ],
     [

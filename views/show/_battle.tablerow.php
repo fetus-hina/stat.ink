@@ -137,7 +137,7 @@ $f = Yii::$app->formatter;
         ? Html::tag('span', Html::encode(Yii::t('app-results', 'K.O.')), ['class' => 'label label-info auto-tooltip', 'title' => Yii::t('app-results', 'Knockout')])
         : Html::tag('span', Html::encode(Yii::t('app-results', 'Time')), ['class' => 'label label-warning auto-tooltip', 'title' => Yii::t('app-results', 'Time is up')])
       ),
-  ])) ?></td>
+  ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))) ?></td>
   <td class="cell-kd nobr">
 <?php $kd = static function ($value, $otherValue) use ($f): string {
   if ($value === null) {

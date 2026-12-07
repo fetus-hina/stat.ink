@@ -159,7 +159,7 @@ final class FA extends Widget implements Stringable
                         !TypeHelper::isBlank($this->icon) ? 'fa-' . $this->icon : null,
                         !TypeHelper::isBlank($this->size) ? 'fa-' . $this->size : null,
                         $this->rotate !== 0 ? sprintf('fa-rotate-%d', $this->rotate) : null,
-                    ]),
+                    ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)),
                 ],
                 $this->contentOptions,
             ),

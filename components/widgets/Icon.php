@@ -1012,14 +1012,13 @@ final class Icon
 
         $options = [
             'alt' => $alt ?? false,
-            'class' => [
+            'class' => array_filter([
                 'basic-icon',
                 match (true) {
                     is_string($title) => 'auto-tooltip',
                     default => null,
                 },
-            ]
-                |> array_filter(...),
+            ], static fn (mixed $v): bool => $v !== null),
             'draggable' => 'false',
             'style' => [
                 '--icon-height' => $size ?? '1em',

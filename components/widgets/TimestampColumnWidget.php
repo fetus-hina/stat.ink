@@ -82,6 +82,6 @@ final class TimestampColumnWidget extends Widget
             $this->showRelative
                 ? Html::encode('(' . $f->asRelativeTime($f->toUnixTimestamp($this->value)) . ')')
                 : null,
-        ]));
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
     }
 }

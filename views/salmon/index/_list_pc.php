@@ -361,7 +361,7 @@ SalmonWorkListAsset::register($this);
           'cell-danger-rate',
           ($model->danger_rate === null ? null : 'danger-rate-bg'),
           'text-center',
-        ]),
+        ], static fn (mixed $v): bool => $v !== null),
         'data' => [
           'danger-rate' => $model->danger_rate,
         ],

@@ -143,7 +143,7 @@ UserStatGachiAsset::register($this);
         'data' => array_filter([
           'map' => $mapKey,
           'limit' => $limit,
-        ]),
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)),
       ]) . "\n" ?>
 <?php } ?>
 <?php } ?>

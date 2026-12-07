@@ -166,7 +166,7 @@ $widget = Yii::createObject([
         ],
       ]
       : null,
-  ]),
+  ], static fn (mixed $v): bool => $v !== null),
 ]);
 
 $this->registerCss(implode('', [

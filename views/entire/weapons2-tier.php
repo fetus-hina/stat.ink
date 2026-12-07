@@ -146,7 +146,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
         'options' => [
           'class' => array_filter([
             $data['enabled'] ? null : 'disabled',
-          ]),
+          ], static fn (mixed $v): bool => $v !== null),
         ],
       ],
       array_keys($rules),

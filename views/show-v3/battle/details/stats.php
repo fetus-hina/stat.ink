@@ -44,7 +44,7 @@ return [
             $weapon !== null ? null : Yii::t('app', 'Weapon'),
             $map !== null ? null : Yii::t('app', 'Stage'),
             $result !== null ? null : Yii::t('app-results', 'Result'),
-          ]),
+          ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)),
         ),
       ]);
     }

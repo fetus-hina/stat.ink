@@ -95,7 +95,7 @@ final class Battle2Controller extends Controller
                 return null;
             },
             Agent::find()->andWhere(['name' => 'SquidTracks'])->all(),
-        ));
+        ), static fn (mixed $v): bool => $v !== null);
         $this->stderr('done. id = [' . implode(', ', $agentIds) . "]\n");
 
         $query = Battle2::find()

@@ -96,7 +96,7 @@ final class LocationColumnWidget extends Widget
                 array_filter([
                     $this->renderLocation(),
                     $this->renderIpAddress(),
-                ]),
+                ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)),
             )),
             [
                 'style' => [
@@ -121,7 +121,7 @@ final class LocationColumnWidget extends Widget
             return implode(' ', array_filter([
                 $this->renderLocationText($city),
                 $this->renderLocationIcon($city),
-            ]));
+            ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
         } catch (Throwable $e) {
             return null;
         }
@@ -142,7 +142,7 @@ final class LocationColumnWidget extends Widget
             $get($city->city),
             $get($city->mostSpecificSubdivision),
             $get($city->country),
-        ])));
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))));
     }
 
     protected function renderLocationIcon(City $city): ?string

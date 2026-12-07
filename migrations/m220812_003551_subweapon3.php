@@ -80,6 +80,7 @@ final class m220812_003551_subweapon3 extends Migration
                     array_keys($data),
                     array_values($data),
                 ),
+                static fn (mixed $v): bool => $v !== null,
             ),
         ));
     }

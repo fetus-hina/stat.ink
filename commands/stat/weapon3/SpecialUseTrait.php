@@ -126,7 +126,7 @@ trait SpecialUseTrait
                     '{{%season3}}.[[id]]',
                     $aggRule ? '{{%battle3}}.[[rule_id]]' : null,
                     '{{%weapon3}}.[[special_id]]',
-                ]),
+                ], static fn (mixed $v): bool => $v !== null),
             );
     }
 }

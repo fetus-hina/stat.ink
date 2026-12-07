@@ -102,7 +102,7 @@ final class OpenApiSpec extends Component
             'components' => array_filter([
                 'securitySchemes' => $this->renderSecuritySchemes(),
                 'schemas' => $this->renderSchemas(),
-            ]),
+            ], static fn (mixed $v): bool => !TypeHelper::isBlankOrEmptyArray($v)),
             'tags' => $this->renderTags(),
         ];
         return Json::encode(
@@ -168,7 +168,7 @@ final class OpenApiSpec extends Component
             $result[] = array_filter([
                 'name' => $key,
                 'description' => $description,
-            ]);
+            ], static fn (mixed $v): bool => !TypeHelper::isBlank($v));
         }
         return $result;
     }

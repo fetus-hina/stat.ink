@@ -143,7 +143,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
           $weapon !== null
             ? '(' . Yii::t('app-special', $weapon->special->name) . ')'
             : null,
-        ]));
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
       },
     ],
     [
@@ -162,7 +162,7 @@ $percent = static function ($value, $number = 1) use ($f): string {
           $weapon !== null
             ? '(' . Yii::t('app-weapon', $weapon->name) . ')'
             : null,
-        ]));
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
       },
     ],
     [

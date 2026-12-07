@@ -64,7 +64,7 @@ final class UserMiniInfo2 extends Widget
                         $this->renderStatsRanked($stats),
                         $this->renderActivity(),
                         $this->renderLinks(),
-                    ])),
+                    ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
                 ]),
                 ['id' => $this->id . '-box'],
             ),

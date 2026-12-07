@@ -70,7 +70,7 @@ final class UserDetailedStatsCell extends Widget
             },
             array_keys($map),
             array_values($map),
-        )));
+        ), static fn (mixed $v): bool => $v !== null));
     }
 
     public function renderWin(): string
@@ -88,7 +88,7 @@ final class UserDetailedStatsCell extends Widget
                     )),
                 ])
                 : null,
-        ]));
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
     }
 
     public function renderLose(): string
@@ -106,7 +106,7 @@ final class UserDetailedStatsCell extends Widget
                     )),
                 ])
                 : null,
-        ]));
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
     }
 
     public function renderWinPct(): string
@@ -139,7 +139,7 @@ final class UserDetailedStatsCell extends Widget
                     ),
                 ])
                 : null,
-        ]));
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
     }
 
     public function renderDeath(): string
@@ -161,7 +161,7 @@ final class UserDetailedStatsCell extends Widget
                     ),
                 ])
                 : null,
-        ]));
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
     }
 
     public function renderKD(): string

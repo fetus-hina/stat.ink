@@ -135,7 +135,7 @@ use yii\widgets\DetailView;
         return implode('<br>', array_filter([
           $statusLine,
           $history,
-        ]));
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
       },
     ],
     [
@@ -809,7 +809,7 @@ use yii\widgets\DetailView;
               ]),
             ],
           ),
-        ]));
+        ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)));
       },
     ],
     [

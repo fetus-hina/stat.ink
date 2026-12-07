@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\SimpleBattleListAsset;
+use app\components\helpers\TypeHelper;
 use app\components\widgets\KillRatioBadgeWidget;
 use app\models\Battle;
 use yii\helpers\Html;
@@ -48,7 +49,7 @@ $f = Yii::$app->formatter;
             ($model->isGachi && $model->is_knock_out !== null)
               ? Html::encode($model->is_knock_out ? Yii::t('app-results', 'K.O.') : Yii::t('app-results', 'Time'))
               : null,
-          ])),
+          ], static fn (mixed $v): bool => !TypeHelper::isBlank($v))),
           ['class' => [
             'simple-battle-result',
             $model->is_win
@@ -80,7 +81,7 @@ $f = Yii::$app->formatter;
                   'death' => $model->death,
                 ])
                 : null,
-            ]))
+            ], static fn (mixed $v): bool => !TypeHelper::isBlank($v)))
           ?></div>
         </div>
       </div>
