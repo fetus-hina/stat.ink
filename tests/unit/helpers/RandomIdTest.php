@@ -22,8 +22,8 @@ final class RandomIdTest extends Unit
 
     public function testHexIsRandom(): void
     {
-        // 100 values of 32 bits collide with a chance of about 1 in a million
-        $values = array_map(static fn (int $i): string => RandomId::hex(), range(1, 100));
+        // 100 values of 64 bits do not collide but by a chance of about 1 in 10^15
+        $values = array_map(static fn (int $i): string => RandomId::hex(16), range(1, 100));
         $this->assertCount(100, array_unique($values));
     }
 
