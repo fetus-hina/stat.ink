@@ -442,7 +442,7 @@ final class Slack extends ActiveRecord
                 'text' => sprintf(
                     "%s (%s)\nThis is a Webhook test message by %s with %s",
                     $i18n->translate('app', 'Keep doing it.', [], $lang),
-                    $formatter->asDateTime(DateTimeHelper::requestTime(), 'long'),
+                    $formatter->asDatetime(DateTimeHelper::requestTime(), 'long'),
                     Yii::$app->user->getIdentity()->name ?? '(Guest)',
                     Yii::$app->name,
                 ),

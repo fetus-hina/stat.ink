@@ -46,7 +46,7 @@ final class SlackAddAction extends BaseAction
                     }
                 } catch (Throwable $e) {
                 }
-                $transaction->rollback();
+                $transaction->rollBack();
             }
         } else {
             $lang = Language::findOne(['lang' => Yii::$app->language]);

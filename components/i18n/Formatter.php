@@ -57,7 +57,7 @@ final class Formatter extends \yii\i18n\Formatter
                 $this->asDate($timestamp, $formatD),
                 $this->asTime($timestamp, $formatT),
             ])),
-            ['datetime' => gmdate(Datetime::ATOM, $timestamp)],
+            ['datetime' => gmdate(DateTime::ATOM, $timestamp)],
         );
     }
 
@@ -72,7 +72,7 @@ final class Formatter extends \yii\i18n\Formatter
             'time',
             Html::encode($this->asRelativeTime($timestamp)),
             [
-                'datetime' => gmdate(Datetime::ATOM, $timestamp),
+                'datetime' => gmdate(DateTime::ATOM, $timestamp),
                 'title' => $this->asDatetime($timestamp, 'medium'),
                 'class' => 'auto-tooltip',
             ],

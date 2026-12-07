@@ -151,7 +151,7 @@ final class StatController extends Controller
     {
         // 集計対象期間を計算する
         $today = new DateTime(sprintf('@%d', DateTimeHelper::requestTime()), null)
-            ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
+            ->setTimezone(new DateTimeZone('Etc/GMT-6'))
             ->setTime(0, 0, 0); // 今日の 00:00:00+06 に設定する
 
         $db = Yii::$app->db;
@@ -190,7 +190,7 @@ final class StatController extends Controller
         // 集計対象期間を計算する
         $today = new DateTimeImmutable()
             ->setTimestamp(DateTimeHelper::requestTime())
-            ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
+            ->setTimezone(new DateTimeZone('Etc/GMT-6'))
             ->setTime(0, 0, 0); // 今日の 00:00:00+06 に設定する
 
         $db = Yii::$app->db;
@@ -317,7 +317,7 @@ final class StatController extends Controller
     {
         // 集計対象期間を計算する
         $today = new DateTime(sprintf('@%d', DateTimeHelper::requestTime()), null)
-            ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
+            ->setTimezone(new DateTimeZone('Etc/GMT-6'))
             ->setTime(0, 0, 0); // 今日の 00:00:00+06 に設定する
         // これで $today より前を抽出すれば前日までのサマリにできる
 
@@ -372,7 +372,7 @@ final class StatController extends Controller
     {
         // 集計対象期間を計算する
         $today = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Etc/GMT-6'))
+            ->setTimezone(new DateTimeZone('Etc/GMT-6'))
             ->setTimestamp(DateTimeHelper::requestTime())
             ->setTime(0, 0, 0); // 今日の 00:00:00+06 に設定する
 
@@ -687,7 +687,7 @@ final class StatController extends Controller
 
         $insert = sprintf(
             'INSERT INTO {{%s}} ( %s ) %s',
-            StatWeaponUseCount::tablename(),
+            StatWeaponUseCount::tableName(),
             implode(', ', array_map(
                 static fn (string $a): string => "[[{$a}]]",
                 array_keys($select->select ?? throw new LogicException('No columns selected')),
@@ -1005,7 +1005,7 @@ final class StatController extends Controller
 
         $insert = sprintf(
             'INSERT INTO {{%s}} ( %s ) %s',
-            StatWeapon2UseCount::tablename(),
+            StatWeapon2UseCount::tableName(),
             implode(', ', array_map(
                 static fn (string $a): string => "[[{$a}]]",
                 array_keys($select->select ?? throw new LogicException('No columns selected')),

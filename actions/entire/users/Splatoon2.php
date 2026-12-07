@@ -93,7 +93,7 @@ trait Splatoon2
     protected function getAgentStats2(): array
     {
         $endAt = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone(Yii::$app->timeZone))
+            ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
             ->setTimestamp(DateTimeHelper::requestTime());
         $startAt = $endAt->sub(new DateInterval('PT24H'));
         $list = array_map(

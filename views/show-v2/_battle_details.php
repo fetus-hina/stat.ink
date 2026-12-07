@@ -776,8 +776,8 @@ use yii\widgets\DetailView;
             [
               'class' => 'auto-tooltip',
               'title' => Yii::t('app', 'Search {from} - {to}', [
-                'from' => $fmt->asDateTime($periodFrom, 'short'),
-                'to' => $fmt->asDateTime($periodTo, 'short'),
+                'from' => $fmt->asDatetime($periodFrom, 'short'),
+                'to' => $fmt->asDatetime($periodTo, 'short'),
               ]),
             ],
           );

@@ -85,14 +85,14 @@ $this->title = implode(' | ', [
           <th><?= Html::encode(Yii::t('app', 'Note (public)')) ?></th>
           <td><?= $_->field($form, 'note')
             ->label(false)
-            ->textArea(['rows' => 7])
+            ->textarea(['rows' => 7])
           ?></td>
         </tr>
         <tr>
           <th><?= Html::encode(Yii::t('app', 'Note (private)')) ?></th>
           <td><?= $_->field($form, 'private_note')
             ->label(false)
-            ->textArea(['rows' => 7])
+            ->textarea(['rows' => 7])
           ?></td>
         </tr>
       </tbody>

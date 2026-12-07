@@ -45,7 +45,7 @@ trait ModelUtilTrait
     {
         if (self::$seasons === null) {
             $seasons = [];
-            foreach (Season3::find()->orderBY(['start_at' => SORT_ASC])->all() as $model) {
+            foreach (Season3::find()->orderBy(['start_at' => SORT_ASC])->all() as $model) {
                 $seasons[] = [
                     'start' => strtotime($model->start_at),
                     'end' => strtotime($model->end_at),

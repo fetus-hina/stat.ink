@@ -71,7 +71,7 @@ final class EditBattleAction extends BaseAction
                         ]);
                         return null;
                     }
-                    $transaction->rollback();
+                    $transaction->rollBack();
                 }
             } else {
                 if ($form->validate()) {

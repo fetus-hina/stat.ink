@@ -129,7 +129,7 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
                 $duplicate = $this->findDuplicateLink($externalId);
                 if ($duplicate) {
                     $session->addFlash('danger', $this->getAlreadyIntegratedMessage());
-                    $transaction->rollback();
+                    $transaction->rollBack();
                     return $response->redirect(Url::to(['user/profile'], true), 303);
                 }
 
@@ -140,7 +140,7 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
                 $transaction->commit();
                 return $response->redirect(Url::to(['user/profile'], true), 303);
             } catch (Throwable $e) {
-                $transaction->rollback();
+                $transaction->rollBack();
                 $session->addFlash('warning', Yii::t('app-user', 'Please try again later.'));
                 return $response->redirect(Url::to(['user/profile'], true), 303);
             }

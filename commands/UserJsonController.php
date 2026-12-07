@@ -195,7 +195,7 @@ final class UserJsonController extends Controller
     public function actionUpdate(): ?int
     {
         if (!$this->findUser()) {
-            $this->stdErr("ユーザが見つかりません (userId か screenName のどちらかは必須です)\n");
+            $this->stderr("ユーザが見つかりません (userId か screenName のどちらかは必須です)\n");
             return 1;
         }
 

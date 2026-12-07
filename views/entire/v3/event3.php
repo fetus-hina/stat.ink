@@ -93,8 +93,8 @@ $periods = ArrayHelper::sort(
         <?= Html::encode(mb_chr(0x2460 + $i, 'UTF-8')) ?>:
         <?= Html::encode(
           Yii::t('app', '{from} - {to}', [
-            'from' => $fmt->asDateTime($period->start_at, 'short'),
-            'to' => $fmt->asDateTime($period->end_at, 'short'),
+            'from' => $fmt->asDatetime($period->start_at, 'short'),
+            'to' => $fmt->asDatetime($period->end_at, 'short'),
           ]),
         ) . "\n" ?>
       </li>

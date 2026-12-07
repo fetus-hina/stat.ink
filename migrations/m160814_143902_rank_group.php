@@ -15,7 +15,7 @@ final class m160814_143902_rank_group extends Migration
     public function up()
     {
         $this->createTable('rank_group', [
-            'id' => $this->primarykey(),
+            'id' => $this->primaryKey(),
             'key' => $this->string(16)->notNull()->unique(),
             'name' => $this->string(16)->notNull()->unique(),
         ]);

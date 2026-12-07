@@ -89,7 +89,7 @@ final class CreateAction extends BaseAction
             }
             $transaction->commit();
         } catch (Throwable $e) {
-            $transaction->rollback();
+            $transaction->rollBack();
             $this->logError([
                 'system' => [ $e->getMessage() ],
                 'stackTrace' => $e->getTraceAsString(),

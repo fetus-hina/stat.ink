@@ -89,7 +89,7 @@ final class FeedAction extends Action
         }
 
         $now = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone('Etc/UTC'))
+            ->setTimezone(new DateTimeZone('Etc/UTC'))
             ->setTimestamp(DateTimeHelper::requestTime());
 
         $feed = new FeedWriter();

@@ -34,7 +34,7 @@ $f = Yii::$app->formatter;
       'value' => sprintf(
         '#%s (%s)',
         $f->asInteger($user->id),
-        $f->asDateTime($user->join_at, 'short'),
+        $f->asDatetime($user->join_at, 'short'),
       ),
     ],
     [

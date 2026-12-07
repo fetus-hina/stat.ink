@@ -151,10 +151,10 @@ $this->registerCss(implode('', [
       ) . "\n"
     ?>
     <?= $_->field($form, 'note')
-      ->textArea(['rows' => 7]) . "\n"
+      ->textarea(['rows' => 7]) . "\n"
     ?>
     <?= $_->field($form, 'private_note')
-      ->textArea(['rows' => 7]) . "\n"
+      ->textarea(['rows' => 7]) . "\n"
     ?>
     <?= Html::submitButton(
         Yii::t('app', 'Update'),

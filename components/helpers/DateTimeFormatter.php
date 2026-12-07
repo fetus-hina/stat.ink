@@ -23,7 +23,7 @@ final class DateTimeFormatter
     {
         $isFloat = is_float($unixtime);
         $datetime = self::createDateTimeFromFloatedUnixtime(TypeHelper::floatOrNull($unixtime) ?? 0.0);
-        $datetime->setTimeZone($tz ?? self::getDefaultTimeZone());
+        $datetime->setTimezone($tz ?? self::getDefaultTimeZone());
         return $datetime->format(
             $isFloat ? 'Y-m-d\TH:i:s.uP' : 'Y-m-d\TH:i:sP',
         );

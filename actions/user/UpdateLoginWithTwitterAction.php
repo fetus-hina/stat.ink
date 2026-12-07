@@ -90,7 +90,7 @@ final class UpdateLoginWithTwitterAction extends Action
                             'danger',
                             Yii::t('app-user', 'This twitter account has already been integrated with another user.'),
                         );
-                        $transaction->rollback();
+                        $transaction->rollBack();
                         return $response->redirect(Url::to(['user/profile'], true), 303);
                     }
 
@@ -107,7 +107,7 @@ final class UpdateLoginWithTwitterAction extends Action
                     $transaction->commit();
                     return $response->redirect(Url::to(['user/profile'], true), 303);
                 } catch (Throwable $e) {
-                    $transaction->rollback();
+                    $transaction->rollBack();
                     Yii::$app->session->addFlash(
                         'warning',
                         Yii::t('app-user', 'Please try again later.'),

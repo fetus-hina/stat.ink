@@ -18,7 +18,7 @@ trait DateUtilTrait
     private static function startDay(): DateTimeImmutable
     {
         return new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone(self::TIMEZONE))
+            ->setTimezone(new DateTimeZone(self::TIMEZONE))
             ->setDate(2022, 9, 9)
             ->setTime(0, 0, 0);
     }
@@ -26,7 +26,7 @@ trait DateUtilTrait
     private static function today(): DateTimeImmutable
     {
         return new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone(self::TIMEZONE))
+            ->setTimezone(new DateTimeZone(self::TIMEZONE))
             ->setTimestamp(DateTimeHelper::requestTime())
             ->setTime(0, 0, 0);
     }

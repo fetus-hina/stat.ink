@@ -85,7 +85,7 @@ final class EditIconAction extends BaseAction
                             );
                             return $this->controller->redirect(['user/profile'], 303);
                         } catch (Throwable $e) {
-                            $transaction->rollback();
+                            $transaction->rollBack();
                             throw $e;
                         }
                 }

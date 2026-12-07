@@ -72,8 +72,8 @@ $this->title = implode(
         ? Yii::t('app-map3', $map->name)
         : null,
       Yii::t('app', '{from} - {to}', [
-        'from' => $fmt->asDateTime($schedule->start_at, 'short'),
-        'to' => $fmt->asDateTime($schedule->end_at, 'short'),
+        'from' => $fmt->asDatetime($schedule->start_at, 'short'),
+        'to' => $fmt->asDatetime($schedule->end_at, 'short'),
       ]),
       Yii::$app->name,
     ],
@@ -117,8 +117,8 @@ $played = TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'count'));
       <p class="small text-muted">
         <?= Html::encode(
           Yii::t('app', '{from} - {to}', [
-            'from' => $fmt->asDateTime($schedule->start_at, 'medium'),
-            'to' => $fmt->asDateTime($schedule->end_at, 'medium'),
+            'from' => $fmt->asDatetime($schedule->start_at, 'medium'),
+            'to' => $fmt->asDatetime($schedule->end_at, 'medium'),
           ]),
         ) . "\n" ?>
       </p>

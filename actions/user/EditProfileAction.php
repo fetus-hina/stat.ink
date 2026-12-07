@@ -57,7 +57,7 @@ final class EditProfileAction extends BaseAction
                     }
                 } catch (Throwable $e) {
                 }
-                $transaction->rollback();
+                $transaction->rollBack();
             }
         } else {
             $form->attributes = $ident->attributes;

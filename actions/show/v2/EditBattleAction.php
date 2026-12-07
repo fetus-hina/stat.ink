@@ -77,7 +77,7 @@ final class EditBattleAction extends Action
                             'screen_name' => $battle->user->screen_name,
                         ]);
                     }
-                    $transaction->rollback();
+                    $transaction->rollBack();
                 }
             } else {
                 if ($form->validate()) {

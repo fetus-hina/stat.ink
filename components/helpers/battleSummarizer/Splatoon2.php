@@ -29,7 +29,7 @@ trait Splatoon2
         $db = Yii::$app->db;
         $turfWarId = TypeHelper::instanceOf(Rule2::findOne(['key' => 'nawabari']), Rule2::class)->id;
         $now = new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone(Yii::$app->timeZone))
+            ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
             ->setTimestamp(DateTimeHelper::requestTime());
         $cond24Hours = sprintf(
             '(({{battle2}}.[[end_at]] IS NOT NULL) AND ({{battle2}}.[[end_at]] BETWEEN %s AND %s))',

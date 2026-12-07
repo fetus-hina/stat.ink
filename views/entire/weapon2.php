@@ -243,7 +243,7 @@ $normalizedSeconds = ($rule->key === 'nawabari' ? 3 : 5) * 60;
         $row = array_map(TypeHelper::int(...), TypeHelper::array($row));
         return [
           'date' => new DateTimeImmutable()
-            ->setTimeZone(new DateTimeZone(Yii::$app->timeZone))
+            ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
             ->setISODate($row['isoyear'], $row['isoweek'])
             ->format('Y-m-d'),
           'use_pct' => $row['total_battles'] > 0

@@ -19,7 +19,7 @@ final class m221208_142359_tricolor_role extends Migration
     {
         $this->createTable('{{%tricolor_role3}}', [
             'id' => $this->primaryKey(),
-            'key' => $this->apikey3()->notNull(),
+            'key' => $this->apiKey3()->notNull(),
             'name' => $this->string(32)->notNull(),
         ]);
 
