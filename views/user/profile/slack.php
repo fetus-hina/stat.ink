@@ -95,8 +95,7 @@ echo GridView::widget([
           return Html::encode(Yii::t('app-user', '(default)'));
         }
 
-        // A URL, which the form validates as one when it has //, or a :shortcode:
-        if (preg_match('#\A(?:https?:)?//#i', $value) === 1) {
+        if (Slack::isIconUrl($value)) {
           return Html::img($value, ['class' => 'emoji emoji-url']);
         }
 
