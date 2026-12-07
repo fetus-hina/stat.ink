@@ -46,8 +46,8 @@ final class KDWinCell extends Widget
             implode('<br>', [
                 Html::encode(sprintf(
                     '%s / %s',
-                    $this->formatter->asInteger((int)$this->win),
-                    $this->formatter->asInteger((int)$this->battles),
+                    $this->formatter->asInteger($this->win),
+                    $this->formatter->asInteger($this->battles),
                 )),
                 Html::encode(
                     $this->battles > 0
@@ -62,7 +62,7 @@ final class KDWinCell extends Widget
                     'percent-cell',
                 ],
                 'data' => [
-                    'battle' => (string)(int)$this->battles,
+                    'battle' => (string)$this->battles,
                     'percent' => $this->battles > 0
                         ? ($this->win * 100 / $this->battles)
                         : '',

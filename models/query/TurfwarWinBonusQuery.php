@@ -38,7 +38,7 @@ final class TurfwarWinBonusQuery extends ActiveQuery
                         ? $time
                         : (is_numeric($time)
                             ? DateTimeFormatter::unixTimeToString($time, new DateTimeZone('Etc/UTC'))
-                            : (string)$time
+                            : $time
                         ),
             ]);
     }

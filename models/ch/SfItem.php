@@ -218,10 +218,10 @@ final class SfItem extends Model implements Stringable
         ) {
             return null;
         }
-        $paramsStr = (string)$match['params'];
-        $remains = (string)$match['remains'];
+        $paramsStr = $match['params'];
+        $remains = $match['remains'];
 
-        $this->value = $parseValue((string)$match['bareItem']);
+        $this->value = $parseValue($match['bareItem']);
 
         $paramsStr = ltrim($paramsStr, "; \t");
         while (strlen($paramsStr) > 0) {
@@ -238,7 +238,7 @@ final class SfItem extends Model implements Stringable
 
             $this->params[$match['name']] = $match['value'] === null
                 ? null
-                : $parseValue((string)$match['value']);
+                : $parseValue($match['value']);
 
             $paramsStr = ltrim(substr($paramsStr, strlen($match[0])), "; \t");
         }

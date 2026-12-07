@@ -70,7 +70,7 @@ trait Util
             'type' => 'string',
             'pattern' => '^[a-z0-9_]+$',
             'description' => $replaceDescription && $additionalDescription !== null
-                ? (string)$additionalDescription
+                ? $additionalDescription
                 : trim(implode("\n", [
                     Yii::t('app-apidoc1', 'Identification string for use with other API'),
                     '',

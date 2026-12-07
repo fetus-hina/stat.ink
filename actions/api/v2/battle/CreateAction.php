@@ -334,7 +334,7 @@ final class CreateAction extends BaseAction
     {
         $resp = Yii::$app->getResponse();
         $resp->format = 'json';
-        $resp->statusCode = (int)$code;
+        $resp->statusCode = $code;
         return [
             'error' => $errors,
         ];

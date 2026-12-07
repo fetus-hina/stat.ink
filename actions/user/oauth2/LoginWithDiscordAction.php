@@ -20,7 +20,7 @@ final class LoginWithDiscordAction extends AbstractOAuth2LoginAction
     #[Override]
     protected function isProviderEnabled(): bool
     {
-        return (bool)Yii::$app->params['discord']['read_enabled'];
+        return Yii::$app->params['discord']['read_enabled'];
     }
 
     #[Override]

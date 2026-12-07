@@ -740,7 +740,7 @@ final class PostBattleForm extends Model
                         'class' => BattleDeathReason2::class,
                         'battle_id' => $battle->id,
                         'reason_id' => $reason->id,
-                        'count' => (int)$unknownCount,
+                        'count' => $unknownCount,
                     ]);
                 }
             }

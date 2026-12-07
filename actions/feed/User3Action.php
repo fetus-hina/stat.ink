@@ -156,8 +156,8 @@ final class User3Action extends Action
         );
         $feed->setLanguage($lang);
         $feed->setEncoding('UTF-8');
-        $feed->setDateModified((int)$now->getTimestamp());
-        $feed->setLastBuildDate((int)$now->getTimestamp());
+        $feed->setDateModified($now->getTimestamp());
+        $feed->setLastBuildDate($now->getTimestamp());
         $feed->setBaseUrl(Url::home(true));
 
         //FIXME

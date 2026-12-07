@@ -153,7 +153,7 @@ use yii\widgets\DetailView;
                     if ($rankExp !== null) {
                         return implode(' ', [
                             Yii::t('app-rank2', $rank->name ?? ''),
-                            (string)(int)$rankExp,
+                            (string)$rankExp,
                         ]);
                     }
                     break;

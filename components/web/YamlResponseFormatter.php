@@ -42,11 +42,11 @@ final class YamlResponseFormatter extends Component implements ResponseFormatter
     #[Override]
     public function format($response): void
     {
-        $response->getHeaders()->set('Content-Type', (string)($this->contentType ?: 'text/yaml'));
+        $response->getHeaders()->set('Content-Type', $this->contentType ?: 'text/yaml');
         $response->content = Yaml::dump(
             $response->data,
-            (int)$this->inline,
-            (int)$this->indent,
+            $this->inline,
+            $this->indent,
             $this->encodeOptions ?? 0,
         );
     }

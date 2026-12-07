@@ -733,7 +733,7 @@ final class PostBattleForm extends Model
                     $o = new BattleDeathReason();
                     $o->battle_id = $battle->id;
                     $o->reason_id = $reason->id;
-                    $o->count = (int)$unknownCount;
+                    $o->count = $unknownCount;
                     yield $o;
                 }
             }

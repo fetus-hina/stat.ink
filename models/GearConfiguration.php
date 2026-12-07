@@ -41,10 +41,10 @@ final class GearConfiguration extends ActiveRecord
     {
         $data = [];
         if ($gearId > 0) {
-            $data['gear'] = (int)$gearId;
+            $data['gear'] = $gearId;
         }
         if ($primaryAbilityId > 0) {
-            $data['primary'] = (int)$primaryAbilityId;
+            $data['primary'] = $primaryAbilityId;
         }
         if (count($secondaryAbitilyIdList)) {
             $data['secondary'] = [];

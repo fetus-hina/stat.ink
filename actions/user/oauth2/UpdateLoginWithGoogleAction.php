@@ -21,7 +21,7 @@ final class UpdateLoginWithGoogleAction extends AbstractOAuth2UpdateLoginAction
     #[Override]
     protected function isProviderEnabled(): bool
     {
-        return (bool)Yii::$app->params['google']['read_enabled'];
+        return Yii::$app->params['google']['read_enabled'];
     }
 
     #[Override]

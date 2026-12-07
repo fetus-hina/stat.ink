@@ -166,6 +166,6 @@ final class PhpController extends Controller
             return null;
         }
 
-        return (string)$match[1];
+        return $match[1];
     }
 }

@@ -304,7 +304,7 @@ final class WeaponsUseAction extends Action
         if ($ruleName !== '') {
             return sprintf('%s (%s)', $weaponName, $ruleName);
         }
-        return (string)$weaponName;
+        return $weaponName;
     }
 
     /**

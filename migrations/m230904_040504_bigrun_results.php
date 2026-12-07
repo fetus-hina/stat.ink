@@ -30,7 +30,7 @@ final class m230904_040504_bigrun_results extends Migration
 
         if (is_int($id)) {
             $this->insert('{{%bigrun_official_result3}}', [
-                'schedule_id' => (int)$id,
+                'schedule_id' => $id,
                 'gold' => 156,
                 'silver' => 131,
                 'bronze' => 102,

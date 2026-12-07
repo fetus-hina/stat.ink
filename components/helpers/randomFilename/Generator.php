@@ -57,7 +57,7 @@ final class Generator
 
     public static function formatFileNameFlat(string $binary, string $ext): string
     {
-        $ext = trim((string)$ext);
+        $ext = trim($ext);
         return vsprintf('%s%s', [
             Base32::encodeUnpadded($binary),
             $ext !== '' ? '.' . $ext : '',

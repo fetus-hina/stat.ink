@@ -191,7 +191,7 @@ final class Player extends Model
 
             $model = SalmonMainWeapon2::findOne(['key' => $value]);
             if (!$model) {
-                $this->addError('weapons', sprintf('unknown key "%s"', (string)$value));
+                $this->addError('weapons', sprintf('unknown key "%s"', $value));
                 continue;
             }
         }

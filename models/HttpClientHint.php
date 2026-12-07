@@ -152,7 +152,7 @@ final class HttpClientHint extends ActiveRecord
             foreach ($list->items as $item) {
                 if (
                     !is_string($item->value) ||
-                    !preg_match('/\A[\x20-\x7e]+\z/', (string)$item->value)
+                    !preg_match('/\A[\x20-\x7e]+\z/', $item->value)
                 ) {
                     return null;
                 }
@@ -169,7 +169,7 @@ final class HttpClientHint extends ActiveRecord
             case 'string':
                 if (
                     !is_string($item->value) ||
-                    !preg_match('/\A[\x20-\x7e]+\z/', (string)$item->value)
+                    !preg_match('/\A[\x20-\x7e]+\z/', $item->value)
                 ) {
                     return null;
                 }

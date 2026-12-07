@@ -121,7 +121,7 @@ final class m210124_210928_splatfest2_data extends Migration
                     if ($line === false) {
                         return;
                     }
-                    $line = trim((string)$line);
+                    $line = trim($line);
                     if ($line !== '') {
                         $data = array_map(TypeHelper::string(...), str_getcsv($line, ',', '"', ''));
                         if (count($data) === 5) {

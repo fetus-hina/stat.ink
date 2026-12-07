@@ -191,7 +191,7 @@ final class SplatfestController extends Controller
 
     private function createHueRange(string $column, int $hue, int $permitError = 6): string
     {
-        $hue = (int)$hue;
+        $hue = $hue;
         $low = $hue - $permitError;
         $high = $hue + $permitError;
         if ($low <= 0) {
