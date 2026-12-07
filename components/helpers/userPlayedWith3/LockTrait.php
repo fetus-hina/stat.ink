@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\helpers\userPlayedWith3;
 
+use NoDiscard;
 use Throwable;
 use Yii;
 use app\components\helpers\CriticalSection;
@@ -23,6 +24,7 @@ trait LockTrait
     /**
      * @return Resource<string>|null
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     private static function tryLock(string $tableName, User $user): ?Resource
     {
         try {

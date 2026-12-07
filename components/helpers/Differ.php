@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\helpers;
 
 use Exception;
+use NoDiscard;
 use Yii;
 
 use function escapeshellarg;
@@ -64,6 +65,7 @@ final class Differ
     /**
      * @return Resource<string>
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     private static function createTmpFile(string $data): Resource
     {
         $directory = Yii::getAlias('@app/runtime/diff');

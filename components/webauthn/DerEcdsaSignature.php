@@ -11,6 +11,7 @@ namespace app\components\webauthn;
 
 use Cose\Algorithm\Signature\Signature;
 use Cose\Key\Key;
+use NoDiscard;
 use Override;
 
 use function intdiv;
@@ -48,6 +49,7 @@ abstract readonly class DerEcdsaSignature implements Signature
     }
 
     #[Override]
+    #[NoDiscard('the result is the outcome of the check')]
     public function verify(string $data, Key $key, string $signature): bool
     {
         if (strlen($signature) !== $this->length) {

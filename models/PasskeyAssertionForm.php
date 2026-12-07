@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use InvalidArgumentException;
+use NoDiscard;
 use Override;
 use Symfony\Component\Uid\Uuid;
 use Throwable;
@@ -104,6 +105,7 @@ final class PasskeyAssertionForm extends Model
      *
      * @param string $userHandle the base64url user handle of the owner of the passkey
      */
+    #[NoDiscard('the result is the outcome of the check')]
     public function verify(
         UserPasskey $passkey,
         string $userHandle,

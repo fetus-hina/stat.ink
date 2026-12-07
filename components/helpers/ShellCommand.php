@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use NoDiscard;
 use Yii;
 
 use function chdir;
@@ -29,6 +30,7 @@ final class ShellCommand
      * @param string $cmdline The command line, with its arguments escaped
      * @param string $workingDirectory The working directory, or its alias; the application directory by default
      */
+    #[NoDiscard('the result is the only report of a failed command')]
     public static function run(string $cmdline, string $workingDirectory = '@app'): ShellCommandResult
     {
         $directory = TypeHelper::string(Yii::getAlias($workingDirectory));

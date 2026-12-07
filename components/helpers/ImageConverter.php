@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\helpers;
 
 use Exception;
+use NoDiscard;
 use RuntimeException;
 use Throwable;
 use Yii;
@@ -102,6 +103,7 @@ final class ImageConverter
      * @param array<int> $blackoutPosList
      * @return Resource<string>|false
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     protected static function convertImpl(string $binary, array $blackoutPosList): Resource|false
     {
         try {

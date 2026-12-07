@@ -12,6 +12,7 @@ namespace app\models;
 use DateTime;
 use DateTimeZone;
 use LogicException;
+use NoDiscard;
 use Override;
 use RuntimeException;
 use SensitiveParameter;
@@ -606,12 +607,13 @@ class User extends ActiveRecord implements IdentityInterface
         return $this->hasPassword() || (int)$this->getUserPasskeys()->count() > 1;
     }
 
+    #[NoDiscard('the result is the outcome of the check')]
     public function validatePassword(#[SensitiveParameter] mixed $password): bool
     {
         if ($this->password === null) {
             // Spend the same time as a real verification, so as not to reveal
             // that this user has no password
-            Password::verify(TypeHelper::stringOrNull($password) ?? '', Password::dummyHash());
+            (void)Password::verify(TypeHelper::stringOrNull($password) ?? '', Password::dummyHash());
             return false;
         }
 

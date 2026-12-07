@@ -12,6 +12,7 @@ namespace app\actions\stage;
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeZone;
+use NoDiscard;
 use Override;
 use Yii;
 use app\actions\stage\month\MapCount;
@@ -269,6 +270,7 @@ final class MonthAction extends BaseAction
      *
      * @return Resource<string>
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     private static function setTimeZoneToFavorable(): Resource
     {
         $updateTZ = static function (string $timezone): void {

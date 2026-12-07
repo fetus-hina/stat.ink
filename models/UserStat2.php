@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use NoDiscard;
 use Override;
 use TypeError;
 use Yii;
@@ -109,6 +110,7 @@ final class UserStat2 extends ActiveRecord
     /**
      * @return bool|Resource<string>
      */
+    #[NoDiscard('the returned Resource undoes its work when it is dropped')]
     public static function getLock(int $userId, float $timeout = 10.0, bool $autoRelease = true): bool|Resource
     {
         $mutex = Yii::$app->pgMutex;
