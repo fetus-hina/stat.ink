@@ -18,8 +18,6 @@ parameters:
   strictRules:
     # Registered below to look at the native types only
     uselessCast: false
-    booleansInConditions: false
-    booleansInLoopConditions: false
     disallowedShortTernary: false
     noVariableVariables: false
     numericOperandsInArithmeticOperators: false
