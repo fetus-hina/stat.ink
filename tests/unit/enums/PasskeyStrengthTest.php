@@ -71,6 +71,8 @@ final class PasskeyStrengthTest extends Unit
             // Registered with lbuchs/webauthn: still verified, but shorter than RFC 8230 allows
             'RS256, 1024 bits' => [CoseAlgorithm::RS256->value, 1024],
             'RS256, 2047 bits' => [CoseAlgorithm::RS256->value, 2047],
+            // Not verified at all: too short to be trusted with a sign-in
+            'RS256, 768 bits' => [CoseAlgorithm::RS256->value, 768],
             'RS256, unknown size' => [CoseAlgorithm::RS256->value, null],
         ];
     }

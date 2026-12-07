@@ -15,6 +15,7 @@ use ParagonIE\ConstantTime\Base64UrlSafe;
 use Symfony\Component\Serializer\Normalizer\AbstractObjectNormalizer;
 use Symfony\Component\Serializer\Serializer;
 use Throwable;
+use Uri\WhatWg\Url as WhatWgUrl;
 use Webauthn\AttestationStatement\AttestationStatementSupportManager;
 use Webauthn\AttestationStatement\NoneAttestationStatementSupport;
 use Webauthn\AuthenticatorAssertionResponse;
@@ -42,16 +43,11 @@ use function bin2hex;
 use function implode;
 use function in_array;
 use function is_array;
-use function is_int;
 use function is_string;
-use function parse_url;
 use function random_bytes;
 use function strlen;
+use function strtolower;
 use function substr;
-
-use const PHP_URL_HOST;
-use const PHP_URL_PORT;
-use const PHP_URL_SCHEME;
 
 final class WebAuthnHelper
 {
@@ -78,7 +74,16 @@ final class WebAuthnHelper
 
     public static function getRpId(): string
     {
-        return TypeHelper::stringOrNull(Yii::$app->request->hostName) ?? 'stat.ink';
+        return self::rpIdOf(TypeHelper::stringOrNull(Yii::$app->request->hostName));
+    }
+
+    /**
+     * Returns the RP ID for the host of the request: the host in lower case, as the
+     * browsers compare it with the origin
+     */
+    public static function rpIdOf(?string $hostName): string
+    {
+        return $hostName !== null && $hostName !== '' ? strtolower($hostName) : 'stat.ink';
     }
 
     public static function generateChallenge(): string
@@ -291,7 +296,8 @@ final class WebAuthnHelper
      *
      * The https origin of the RP ID is allowed, and so is the origin of the
      * request if its host is the RP ID: with https, on any port, or with http
-     * only for localhost (development).
+     * only for localhost (development). A request PHP sees as http on another
+     * port, as when TLS ends at a proxy, comes from https on that port.
      *
      * @param string|null $hostInfo the origin of the request (scheme, host and port)
      * @return list<string>
@@ -299,19 +305,26 @@ final class WebAuthnHelper
     public static function allowedOrigins(string $rpId, ?string $hostInfo): array
     {
         $origins = ['https://' . $rpId];
-        if ($hostInfo === null || $hostInfo === $origins[0] || parse_url($hostInfo, PHP_URL_HOST) !== $rpId) {
+        $url = $hostInfo !== null ? WhatWgUrl::parse($hostInfo) : null;
+        if ($url === null || $url->getAsciiHost() !== $rpId) {
             return $origins;
         }
 
-        $scheme = parse_url($hostInfo, PHP_URL_SCHEME);
-        $port = parse_url($hostInfo, PHP_URL_PORT);
-        if ($scheme === 'https' || ($scheme === 'http' && $rpId === self::INSECURE_RP_ID)) {
-            $origins[] = $hostInfo;
-        } elseif ($scheme === 'http' && is_int($port)) {
-            // PHP sees http when TLS ends at a proxy, but the browser is on https
-            $origins[] = "https://{$rpId}:{$port}";
-        }
-        return $origins;
+        // As the browser serializes it: the host in lower case, no default port
+        $port = $url->getPort();
+        $hostPort = $port !== null ? "{$rpId}:{$port}" : $rpId;
+        $origin = match ($url->getScheme()) {
+            'https' => "https://{$hostPort}",
+            // http only for development, or seen by PHP when TLS ends at a proxy
+            'http' => $rpId === self::INSECURE_RP_ID
+                ? "http://{$hostPort}"
+                : ($port !== null ? "https://{$hostPort}" : null),
+            default => null,
+        };
+
+        return $origin !== null && $origin !== $origins[0]
+            ? [...$origins, $origin]
+            : $origins;
     }
 
     public static function generateUserHandleBase64(): string

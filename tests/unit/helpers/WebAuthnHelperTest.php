@@ -299,6 +299,32 @@ final class WebAuthnHelperTest extends Unit
             'another host' => [['https://stat.ink'], 'stat.ink', 'https://example.com'],
             'localhost, another host' => [['https://localhost'], 'localhost', 'http://example.com'],
             'not a URL' => [['https://stat.ink'], 'stat.ink', 'stat.ink'],
+            // The origins are compared as the browser serializes them (WHATWG URL)
+            'the default port' => [['https://stat.ink'], 'stat.ink', 'https://stat.ink:443'],
+            'http with its default port' => [['https://stat.ink'], 'stat.ink', 'http://stat.ink:80'],
+            'a host in upper case' => [['https://stat.ink', 'https://stat.ink:8443'], 'stat.ink', 'https://Stat.ink:8443'],
+        ];
+    }
+
+    /**
+     * @dataProvider rpIdProvider
+     */
+    public function testRpIdOf(string $expected, ?string $hostName): void
+    {
+        $this->assertSame($expected, WebAuthnHelper::rpIdOf($hostName));
+    }
+
+    /**
+     * @return array<string, array{string, string|null}>
+     */
+    public static function rpIdProvider(): array
+    {
+        return [
+            'the host' => ['stat.ink', 'stat.ink'],
+            // The browsers compare the RP ID with the origin in lower case
+            'a host in upper case' => ['stat.ink', 'Stat.INK'],
+            'no host' => ['stat.ink', null],
+            'an empty host' => ['stat.ink', ''],
         ];
     }
 

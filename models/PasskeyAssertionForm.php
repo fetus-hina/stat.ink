@@ -111,14 +111,16 @@ final class PasskeyAssertionForm extends Model
     ): bool {
         $this->errorCode = null;
 
-        // e.g., an ML-DSA passkey after the server lost its OpenSSL 3.5
+        // e.g., an ML-DSA passkey after the server lost its OpenSSL 3.5, or an RSA
+        // key too short to be trusted, registered with lbuchs/webauthn
         $algorithm = CoseAlgorithm::tryFrom($passkey->algorithm_id);
-        if ($algorithm === null || !$algorithm->isSupported()) {
+        if ($algorithm === null || !$algorithm->canVerify($passkey->key_bits)) {
             Yii::error(
                 sprintf(
-                    'Passkey #%d uses the algorithm %d, which this server cannot verify',
+                    'Passkey #%d uses the algorithm %d (%s bits), which this server cannot verify',
                     $passkey->id,
                     $passkey->algorithm_id,
+                    $passkey->key_bits ?? '-',
                 ),
                 __METHOD__,
             );

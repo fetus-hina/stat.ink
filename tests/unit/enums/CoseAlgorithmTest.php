@@ -117,4 +117,28 @@ final class CoseAlgorithmTest extends Unit
         ]);
         $this->assertTrue(CoseAlgorithm::RS256->createImplementation()->verify('data', $key, $signature));
     }
+
+    /**
+     * @dataProvider verifiableKeyProvider
+     */
+    public function testCanVerify(bool $expected, CoseAlgorithm $algorithm, ?int $keyBits): void
+    {
+        $this->assertSame($expected, $algorithm->canVerify($keyBits));
+    }
+
+    /**
+     * @return array<string, array{bool, CoseAlgorithm, int|null}>
+     */
+    public static function verifiableKeyProvider(): array
+    {
+        return [
+            'ES256' => [true, CoseAlgorithm::ES256, 256],
+            'RS256, 2048 bits' => [true, CoseAlgorithm::RS256, 2048],
+            // Registered with lbuchs/webauthn
+            'RS256, 1024 bits' => [true, CoseAlgorithm::RS256, 1024],
+            'RS256, 1023 bits' => [false, CoseAlgorithm::RS256, 1023],
+            'RS256, 768 bits' => [false, CoseAlgorithm::RS256, 768],
+            'RS256, unknown size' => [false, CoseAlgorithm::RS256, null],
+        ];
+    }
 }

@@ -179,6 +179,19 @@ enum CoseAlgorithm: int
         };
     }
 
+    /**
+     * Whether this server verifies the signatures of a key of the algorithm
+     *
+     * @param int|null $keyBits the size of the key (user_passkey.key_bits)
+     */
+    public function canVerify(?int $keyBits): bool
+    {
+        return $this->isSupported() && match ($this) {
+            self::RS256 => $keyBits !== null && $keyBits >= self::RSA_MIN_VERIFIABLE_MODULUS_BITS,
+            default => true,
+        };
+    }
+
     public function createImplementation(): Signature
     {
         return match ($this) {

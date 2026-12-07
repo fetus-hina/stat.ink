@@ -26,13 +26,13 @@ enum PasskeyStrength
     /**
      * Returns the strength of a passkey by its key (user_passkey.algorithm_id and user_passkey.key_bits)
      *
-     * An algorithm this server does not know, or cannot verify (ML-DSA without
-     * OpenSSL 3.5), makes a passkey that cannot be used to sign in.
+     * A key this server does not know, or cannot verify (ML-DSA without OpenSSL 3.5,
+     * an RSA key under 1024 bits), makes a passkey that cannot be used to sign in.
      */
     public static function ofKey(int $algorithm, ?int $keyBits): self
     {
         $alg = CoseAlgorithm::tryFrom($algorithm);
-        return $alg !== null && $alg->isSupported()
+        return $alg !== null && $alg->canVerify($keyBits)
             ? $alg->strength($keyBits)
             : self::ReplacementRequired;
     }
