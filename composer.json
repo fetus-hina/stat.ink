@@ -36,7 +36,7 @@
     "lipis/flag-icons": "^7.6.0",
     "markrogoyski/math-php": "^2.13.0",
     "paragonie/constant_time_encoding": "^3.1.5",
-    "spomky-labs/cbor-php": "^3.4.2",
+    "spomky-labs/cbor-php": "^3.4.3",
     "statink/yii2-anonymizer": "^1.0.4",
     "statink/yii2-bukiicons": "^1.0.1",
     "statink/yii2-cal-heatmap": "^2.1.1",
@@ -153,6 +153,10 @@
       "cooldown": {
         "period": "3 days",
         "ignore": {
+          "spomky-labs/cbor-php": {
+            "constraint": "3.4.3",
+            "reason": "Security fix for GHSA-38w6-mw8w-m6fx (decode() exhausts memory with tags 40 and 1040); remove this entry after the cooldown ends at 2026-12-08T22:23:28Z"
+          },
           "web-auth/cose-lib": {
             "constraint": "4.9.0",
             "reason": "Adds ML-DSA (RFC 9964) for the post-quantum passkeys; remove this entry after the cooldown ends at 2026-12-08T22:58:11Z"
