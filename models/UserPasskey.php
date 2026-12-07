@@ -29,7 +29,7 @@ use const SORT_ASC;
  * @property int $id
  * @property int $user_id
  * @property string $credential_id
- * @property string|null $public_key
+ * @property string $public_key
  * @property int $sign_count
  * @property string $aaguid
  * @property string $attestation_format
@@ -69,9 +69,9 @@ final class UserPasskey extends ActiveRecord
     public function rules(): array
     {
         return [
-            [['public_key', 'last_used_at'], 'default', 'value' => null],
+            [['last_used_at'], 'default', 'value' => null],
             [['backup_state'], 'default', 'value' => 0],
-            [['user_id', 'credential_id', 'aaguid', 'attestation_format', 'nickname', 'cose_key', 'algorithm_id'], 'required'],
+            [['user_id', 'credential_id', 'public_key', 'aaguid', 'attestation_format', 'nickname', 'cose_key', 'algorithm_id'], 'required'],
             [['user_id', 'sign_count', 'algorithm_id', 'key_bits'], 'default', 'value' => null],
             [['user_id', 'sign_count', 'algorithm_id', 'key_bits'], 'integer'],
             [['public_key', 'aaguid', 'cose_key'], 'string'],

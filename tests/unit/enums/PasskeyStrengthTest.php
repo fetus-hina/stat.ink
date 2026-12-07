@@ -38,12 +38,17 @@ final class PasskeyStrengthTest extends Unit
             'ML-DSA-87' => [CoseAlgorithm::MLDSA87, null],
             'ML-DSA-65' => [CoseAlgorithm::MLDSA65, null],
             'ML-DSA-44' => [CoseAlgorithm::MLDSA44, null],
+            'ESP512' => [CoseAlgorithm::ESP512, 521],
             'ES512' => [CoseAlgorithm::ES512, 521],
+            'Ed448' => [CoseAlgorithm::Ed448, 448],
+            'ESP384' => [CoseAlgorithm::ESP384, 384],
             'ES384' => [CoseAlgorithm::ES384, 384],
             'RS256, 4096 bits' => [CoseAlgorithm::RS256, 4096],
             'RS256, 2048 bits' => [CoseAlgorithm::RS256, 2048],
             'EdDSA' => [CoseAlgorithm::EdDSA, 256],
+            'Ed25519' => [CoseAlgorithm::Ed25519, 256],
             'ES256' => [CoseAlgorithm::ES256, 256],
+            'ESP256' => [CoseAlgorithm::ESP256, 256],
         ];
     }
 
@@ -61,8 +66,8 @@ final class PasskeyStrengthTest extends Unit
     public static function weakKeyProvider(): array
     {
         return [
-            // Ed448, which this server does not verify
-            'unknown algorithm' => [-53, 456],
+            // ES256K, which this server does not verify
+            'unknown algorithm' => [-47, 256],
             // Registered with lbuchs/webauthn: still verified, but shorter than RFC 8230 allows
             'RS256, 1024 bits' => [CoseAlgorithm::RS256->value, 1024],
             'RS256, 2047 bits' => [CoseAlgorithm::RS256->value, 2047],

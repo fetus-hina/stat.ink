@@ -16,7 +16,12 @@ use CBOR\IndefiniteLengthByteStringObject;
 use CBOR\IndefiniteLengthMapObject;
 use CBOR\MapObject;
 use CBOR\NegativeIntegerObject;
+use CBOR\Normalizable;
 use CBOR\UnsignedIntegerObject;
+use Cose\Key\AkpKey;
+use Cose\Key\Ec2Key;
+use Cose\Key\Key;
+use Cose\Key\OkpKey;
 use Cose\Key\RsaKey;
 use Cose\Key\RsaKeyValidator;
 use InvalidArgumentException;
@@ -28,6 +33,7 @@ use function is_array;
 use function is_string;
 use function openssl_pkey_get_details;
 use function openssl_pkey_get_public;
+use function rtrim;
 use function str_pad;
 use function strlen;
 
@@ -52,6 +58,7 @@ final class PasskeyPublicKey
     private const int CRV_P384 = 2;
     private const int CRV_P521 = 3;
     private const int CRV_ED25519 = 6;
+    private const int CRV_ED448 = 7;
     private const int LABEL_CRV = -1; // EC2, OKP
     private const int LABEL_X = -2; // EC2, OKP
     private const int LABEL_Y = -3; // EC2
@@ -63,6 +70,9 @@ final class PasskeyPublicKey
 
     // The size of a key of Ed25519, as it is named (RFC 8032 calls it 256 bits)
     private const int ED25519_KEY_BITS = 256;
+
+    // The size of the curve of Ed448, as it is named
+    private const int ED448_KEY_BITS = 448;
 
     /**
      * Converts a PEM public key that lbuchs/webauthn stored into a COSE key
@@ -87,6 +97,39 @@ final class PasskeyPublicKey
             OPENSSL_KEYTYPE_RSA => self::fromRsaDetails($details),
             default => throw new InvalidArgumentException('Unsupported key type'),
         };
+    }
+
+    /**
+     * Converts a COSE key into a PEM public key (SubjectPublicKeyInfo), as lbuchs/webauthn stored them
+     *
+     * The PEM keys stay in user_passkey.public_key, in the standard form any library
+     * reads, along with the COSE keys web-auth/webauthn-lib reads.
+     *
+     * @throws InvalidArgumentException if the key is malformed, or of a type that has no PEM form
+     */
+    public static function toPem(string $coseKey): string
+    {
+        try {
+            $stream = new StringStream($coseKey);
+            $object = Decoder::create()->decode($stream);
+            $stream->close();
+            $data = $object instanceof Normalizable ? $object->normalize() : null;
+            if (!is_array($data)) {
+                throw new InvalidArgumentException('Malformed COSE key');
+            }
+
+            $key = Key::createFromData($data);
+            $pem = match (true) {
+                $key instanceof AkpKey, $key instanceof Ec2Key, $key instanceof OkpKey => $key->asPEM(),
+                $key instanceof RsaKey => $key->asPem(),
+                default => throw new InvalidArgumentException('Unsupported key type'),
+            };
+        } catch (Throwable $e) {
+            throw new InvalidArgumentException('Unable to convert the COSE key into PEM', 0, $e);
+        }
+
+        // As OpenSSL writes it; cose-lib leaves the last newline out of some types
+        return rtrim($pem, "\n") . "\n";
     }
 
     /**
@@ -129,10 +172,14 @@ final class PasskeyPublicKey
 
         // false: the key does not fit the algorithm
         $keyBits = match ($algorithm) {
-            CoseAlgorithm::ES256 => self::isEc2Key($object, self::CRV_P256, 32) ? 256 : false,
-            CoseAlgorithm::ES384 => self::isEc2Key($object, self::CRV_P384, 48) ? 384 : false,
-            CoseAlgorithm::ES512 => self::isEc2Key($object, self::CRV_P521, 66) ? 521 : false,
-            CoseAlgorithm::EdDSA => self::isOkpKey($object, self::CRV_ED25519, 32) ? self::ED25519_KEY_BITS : false,
+            CoseAlgorithm::ES256, CoseAlgorithm::ESP256 => self::isEc2Key($object, self::CRV_P256, 32) ? 256 : false,
+            CoseAlgorithm::ES384, CoseAlgorithm::ESP384 => self::isEc2Key($object, self::CRV_P384, 48) ? 384 : false,
+            CoseAlgorithm::ES512, CoseAlgorithm::ESP512 => self::isEc2Key($object, self::CRV_P521, 66) ? 521 : false,
+            // Only Ed25519: Ed448 is accepted under its own identifier, which cose-lib verifies
+            CoseAlgorithm::EdDSA, CoseAlgorithm::Ed25519 => self::isOkpKey($object, self::CRV_ED25519, 32)
+                ? self::ED25519_KEY_BITS
+                : false,
+            CoseAlgorithm::Ed448 => self::isOkpKey($object, self::CRV_ED448, 57) ? self::ED448_KEY_BITS : false,
             CoseAlgorithm::RS256 => self::rsaKeyBits($object) ?? false,
             // FIPS 204, table 2
             CoseAlgorithm::MLDSA44 => self::isAkpKey($object, 1312) ? null : false,

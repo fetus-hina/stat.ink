@@ -11,13 +11,15 @@ use app\components\db\Migration;
 use app\components\helpers\PasskeyPublicKey;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\WebAuthnHelper;
+use app\enums\CoseAlgorithm;
 use yii\db\Query;
 
 /**
  * Stores the public keys of the passkeys as COSE keys, with their algorithms and sizes
  *
- * lbuchs/webauthn stored them as PEM, which cannot hold an ML-DSA key. The PEM
- * column is kept (nullable, no longer written) until the new one has proven itself.
+ * web-auth/webauthn-lib reads COSE keys. The PEM keys lbuchs/webauthn stored stay
+ * in public_key, which goes on being written: it is the standard form any library
+ * reads, should the passkeys move to another one.
  */
 final class m261207_081446_passkey_cose_key extends Migration
 {
@@ -68,7 +70,6 @@ final class m261207_081446_passkey_cose_key extends Migration
 
         $this->alterColumn('{{%user_passkey}}', 'cose_key', $this->text()->notNull());
         $this->alterColumn('{{%user_passkey}}', 'algorithm', $this->integer()->notNull());
-        $this->alterColumn('{{%user_passkey}}', 'public_key', $this->text()->null());
 
         return true;
     }
@@ -79,19 +80,27 @@ final class m261207_081446_passkey_cose_key extends Migration
     #[Override]
     public function safeDown()
     {
-        // The passkeys registered after this migration have no PEM key, and
-        // lbuchs/webauthn cannot verify them. Deleting them could leave a user
-        // with no way to sign in, so the migration is not reverted then.
+        // lbuchs/webauthn verifies only ES256, EdDSA and RS256. Deleting the passkeys
+        // of the other algorithms could leave a user with no way to sign in, so the
+        // migration is not reverted then.
         $count = new Query()
             ->from('{{%user_passkey}}')
-            ->where(['public_key' => null])
+            ->where([
+                'not',
+                [
+                    'algorithm' => [
+                        CoseAlgorithm::ES256->value,
+                        CoseAlgorithm::EdDSA->value,
+                        CoseAlgorithm::RS256->value,
+                    ],
+                ],
+            ])
             ->count('*', $this->db);
         if ($count > 0) {
-            echo "{$count} passkeys have no PEM key; this migration cannot be reverted.\n";
+            echo "{$count} passkeys use an algorithm lbuchs/webauthn cannot verify; this migration cannot be reverted.\n";
             return false;
         }
 
-        $this->alterColumn('{{%user_passkey}}', 'public_key', $this->text()->notNull());
         $this->dropColumns('{{%user_passkey}}', ['cose_key', 'algorithm', 'key_bits']);
 
         return true;

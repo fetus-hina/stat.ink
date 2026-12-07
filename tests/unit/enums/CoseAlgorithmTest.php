@@ -31,14 +31,19 @@ final class CoseAlgorithmTest extends Unit
                 CoseAlgorithm::MLDSA87,
                 CoseAlgorithm::MLDSA65,
                 CoseAlgorithm::MLDSA44,
-                // Larger elliptic curves
+                // Larger elliptic curves, the fully-specified identifier (RFC 9864) after the other
                 CoseAlgorithm::ES512,
+                CoseAlgorithm::ESP512,
+                CoseAlgorithm::Ed448,
                 CoseAlgorithm::ES384,
+                CoseAlgorithm::ESP384,
                 // RSA, before the 256-bit elliptic curves
                 CoseAlgorithm::RS256,
                 // The 256-bit elliptic curves
                 CoseAlgorithm::EdDSA,
+                CoseAlgorithm::Ed25519,
                 CoseAlgorithm::ES256,
+                CoseAlgorithm::ESP256,
             ],
             CoseAlgorithm::preferenceOrder(),
         );
@@ -66,7 +71,18 @@ final class CoseAlgorithmTest extends Unit
 
     public function testTheClassicAlgorithmsAreAlwaysSupported(): void
     {
-        foreach ([CoseAlgorithm::ES512, CoseAlgorithm::ES384, CoseAlgorithm::EdDSA, CoseAlgorithm::ES256, CoseAlgorithm::RS256] as $alg) {
+        $algorithms = [
+            CoseAlgorithm::ESP512,
+            CoseAlgorithm::ES512,
+            CoseAlgorithm::ESP384,
+            CoseAlgorithm::ES384,
+            CoseAlgorithm::EdDSA,
+            CoseAlgorithm::Ed25519,
+            CoseAlgorithm::ES256,
+            CoseAlgorithm::ESP256,
+            CoseAlgorithm::RS256,
+        ];
+        foreach ($algorithms as $alg) {
             $this->assertTrue($alg->isSupported(), $alg->name);
         }
     }

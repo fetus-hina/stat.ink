@@ -12,11 +12,20 @@ use app\enums\CoseAlgorithm;
 use function array_filter;
 use function bin2hex;
 use function hex2bin;
+use function openssl_pkey_get_details;
+use function openssl_pkey_get_private;
+use function openssl_pkey_get_public;
+use function openssl_pkey_new;
+use function shell_exec;
 use function sprintf;
+use function str_pad;
 use function str_repeat;
 
+use const OPENSSL_KEYTYPE_EC;
+use const STR_PAD_LEFT;
+
 /**
- * Tests the conversion of the PEM public keys stored by lbuchs/webauthn into COSE keys
+ * Tests the conversion between the PEM public keys and the COSE keys, and the checks of the COSE keys
  */
 final class PasskeyPublicKeyTest extends Unit
 {
@@ -102,6 +111,90 @@ final class PasskeyPublicKeyTest extends Unit
     }
 
     /**
+     * The PEM keys lbuchs/webauthn stored come back as they were, to the byte
+     *
+     * @dataProvider pemProvider
+     */
+    public function testToPemGivesBackTheStoredKey(
+        string $pem,
+        CoseAlgorithm $algorithm,
+        int $keyBits,
+        string $coseKeyHex,
+    ): void {
+        $this->assertSame($pem . "\n", PasskeyPublicKey::toPem((string)hex2bin($coseKeyHex)));
+    }
+
+    /**
+     * The keys lbuchs/webauthn could not store are written as OpenSSL writes them
+     *
+     * @dataProvider newEcKeyProvider
+     */
+    public function testToPemWritesANewEcKey(string $curveName, string $alg, string $crv, int $length): void
+    {
+        $private = openssl_pkey_new([
+            'private_key_type' => OPENSSL_KEYTYPE_EC,
+            'curve_name' => $curveName,
+        ]);
+        $this->assertNotFalse($private);
+        $details = openssl_pkey_get_details($private);
+        $this->assertIsArray($details);
+
+        // {1: 2 (EC2), 3: alg, -1: crv, -2: x, -3: y}
+        $coseKey = (string)hex2bin(
+            'a5010203' . $alg . '20' . $crv .
+                '21' . self::bstr($length) . bin2hex(str_pad($details['ec']['x'], $length, "\0", STR_PAD_LEFT)) .
+                '22' . self::bstr($length) . bin2hex(str_pad($details['ec']['y'], $length, "\0", STR_PAD_LEFT)),
+        );
+        $this->assertSame($details['key'], PasskeyPublicKey::toPem($coseKey));
+    }
+
+    /**
+     * @return array<string, array{string, string, string, int}>
+     */
+    public static function newEcKeyProvider(): array
+    {
+        return [
+            'ES384' => ['secp384r1', '3822', '02', 48],
+            'ES512' => ['secp521r1', '3823', '03', 66],
+            'ESP256' => ['prime256v1', '28', '01', 32],
+            'ESP384' => ['secp384r1', '3832', '02', 48],
+            'ESP512' => ['secp521r1', '3833', '03', 66],
+        ];
+    }
+
+    public function testToPemWritesAnEd448Key(): void
+    {
+        $private = openssl_pkey_get_private((string)shell_exec('openssl genpkey -algorithm ED448 2>/dev/null'));
+        $this->assertNotFalse($private, 'The openssl command must make an Ed448 key');
+        $details = openssl_pkey_get_details($private);
+        $this->assertIsArray($details);
+
+        // {1: 1 (OKP), 3: -53, -1: 7 (Ed448), -2: x}
+        $coseKey = (string)hex2bin('a40101033834200721' . '5839' . bin2hex($details['ed448']['pub_key']));
+        $this->assertSame($details['key'], PasskeyPublicKey::toPem($coseKey));
+    }
+
+    public function testToPemWritesAnMlDsaKey(): void
+    {
+        if (!CoseAlgorithm::MLDSA65->isSupported()) {
+            $this->markTestSkipped('ML-DSA needs OpenSSL 3.5');
+        }
+
+        $pem = PasskeyPublicKey::toPem((string)hex2bin(self::akp('3830', 1952)));
+        $key = openssl_pkey_get_public($pem);
+        $this->assertNotFalse($key);
+        $details = openssl_pkey_get_details($key);
+        $this->assertIsArray($details);
+        $this->assertSame($pem, $details['key']);
+    }
+
+    public function testToPemRejectsAMalformedKey(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        PasskeyPublicKey::toPem((string)hex2bin('a10102'));
+    }
+
+    /**
      * @dataProvider validCoseKeyProvider
      */
     public function testInspect(CoseAlgorithm $algorithm, ?int $keyBits, string $hex): void
@@ -125,6 +218,13 @@ final class PasskeyPublicKeyTest extends Unit
             'ES256' => [CoseAlgorithm::ES256, 256, self::ec2('26', '01', 32)],
             'ES384' => [CoseAlgorithm::ES384, 384, self::ec2('3822', '02', 48)],
             'ES512' => [CoseAlgorithm::ES512, 521, self::ec2('3823', '03', 66)],
+            'ESP256' => [CoseAlgorithm::ESP256, 256, self::ec2('28', '01', 32)],
+            'ESP384' => [CoseAlgorithm::ESP384, 384, self::ec2('3832', '02', 48)],
+            'ESP512' => [CoseAlgorithm::ESP512, 521, self::ec2('3833', '03', 66)],
+            // {1: 1 (OKP), 3: -19, -1: 6 (Ed25519), -2: x}
+            'Ed25519' => [CoseAlgorithm::Ed25519, 256, 'a4010103322006215820' . str_repeat('11', 32)],
+            // {1: 1 (OKP), 3: -53, -1: 7 (Ed448), -2: x}
+            'Ed448' => [CoseAlgorithm::Ed448, 448, 'a40101033834200721' . '5839' . str_repeat('11', 57)],
             // {1: 1 (OKP), 3: -8, -1: 6 (Ed25519), -2: x}
             'EdDSA' => [CoseAlgorithm::EdDSA, 256, 'a4010103272006215820' . str_repeat('11', 32)],
             // {1: 3 (RSA), 3: -257, -1: n, -2: e}; the size of the modulus
@@ -219,7 +319,13 @@ final class PasskeyPublicKeyTest extends Unit
             'ES384 on P-256' => [self::ec2('3822', '01', 32)],
             'ES256 with a short coordinate' => [self::ec2('26', '01', 31)],
             'ES256 without y' => ['a4010203262001215820' . str_repeat('11', 32)],
+            // Ed448 is accepted only under its fully-specified identifier
             'EdDSA on Ed448' => ['a4010103272007215839' . str_repeat('11', 57)],
+            'Ed25519 on Ed448' => ['a4010103322007215839' . str_repeat('11', 57)],
+            'ESP256 on P-384' => [self::ec2('28', '02', 48)],
+            'Ed448 on Ed25519' => ['a40101033834200621' . '5820' . str_repeat('11', 32)],
+            'ESP384 on P-256' => [self::ec2('3832', '01', 32)],
+            'ESP512 on P-384' => [self::ec2('3833', '02', 48)],
             'EdDSA with a short key' => ['a401010327200621581f' . str_repeat('11', 31)],
             'RS256, 1024 bits' => [self::rsa(128)],
             'RS256, 2047 bits' => ['a4010303390100' . '20' . self::bstr(256) . '7f' . str_repeat('ff', 255) . '2143010001'],

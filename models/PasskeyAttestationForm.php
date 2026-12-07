@@ -149,6 +149,7 @@ final class PasskeyAttestationForm extends Model
             'class' => UserPasskey::class,
             'user_id' => $userId,
             'credential_id' => WebAuthnHelper::base64UrlEncode($credential->publicKeyCredentialId),
+            'public_key' => PasskeyPublicKey::toPem($credential->credentialPublicKey),
             'cose_key' => WebAuthnHelper::base64UrlEncode($credential->credentialPublicKey),
             'algorithm_id' => $algorithm->value,
             'key_bits' => $this->keyBits,
