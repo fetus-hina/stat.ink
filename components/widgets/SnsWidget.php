@@ -11,6 +11,7 @@ namespace app\components\widgets;
 
 use Closure;
 use Override;
+use RuntimeException;
 use Yii;
 use app\assets\PermalinkDialogAsset;
 use jp3cki\yii2\twitter\widget\TweetButton;
@@ -21,6 +22,7 @@ use yii\helpers\Url;
 use function implode;
 use function lcfirst;
 use function pathinfo;
+use function preg_last_error_msg;
 use function preg_match;
 use function preg_replace_callback;
 use function strtolower;
@@ -112,7 +114,7 @@ final class SnsWidget extends Widget
     }
 
     #[Override]
-    public function run(): ?string
+    public function run(): string
     {
         $replace = [
             'feed' => fn (): ?string => $this->procFeed(),
@@ -133,7 +135,7 @@ final class SnsWidget extends Widget
                 return $match[0];
             },
             $this->template,
-        );
+        ) ?? throw new RuntimeException(preg_last_error_msg());
     }
 
     protected function procPermaLink(): ?string
