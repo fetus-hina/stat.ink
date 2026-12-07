@@ -31,7 +31,6 @@ use function is_dir;
 use function is_readable;
 use function sprintf;
 use function str_starts_with;
-use function substr;
 use function uasort;
 
 use const STDERR;
@@ -85,7 +84,7 @@ final class CleanupAction extends Action
             $entry = TypeHelper::instanceOf($entry, SplFileInfo::class);
             if (
                 $entry->isDir() &&
-                substr($entry->getBasename(), 0, 1) !== '.'
+                !str_starts_with($entry->getBasename(), '.')
             ) {
                 $results[$entry->getPathname()] = new DateTimeImmutable()
                     ->setTimezone(new DateTimeZone('Etc/UTC'))

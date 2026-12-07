@@ -28,6 +28,7 @@ use function escapeshellarg;
 use function implode;
 use function printf;
 use function sprintf;
+use function str_starts_with;
 use function substr;
 use function version_compare;
 
@@ -37,7 +38,7 @@ final class Battle2Controller extends Controller
 {
     public function actionUserStat(string $id): int
     {
-        if (substr($id, 0, 1) === '@') {
+        if (str_starts_with($id, '@')) {
             $user = User::findOne(['screen_name' => substr($id, 1)]);
         } else {
             $user = User::findOne(['id' => (int)$id]);

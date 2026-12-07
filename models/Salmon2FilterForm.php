@@ -18,6 +18,7 @@ use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
 use yii\base\Model;
@@ -241,14 +242,14 @@ final class Salmon2FilterForm extends Model
         }
 
         if (!TypeHelper::isBlank($this->term)) {
+            [$versionPrefix, $vID] = PrefixedKey::split($this->term, PrefixedKey::VERSION);
             if ($this->term === 'this-rotation' || $this->term === 'prev-rotation') {
                 if (($schedule = $this->getSchedule()) !== null) {
                     $query->andWhere(['{{salmon2}}.[[shift_period]]' => $schedule->period]);
                 } else {
                     $query->andWhere('0 = 1');
                 }
-            } elseif (substr($this->term, 0, 1) === 'v') {
-                $vID = substr($this->term, 1);
+            } elseif ($versionPrefix === PrefixedKey::VERSION) {
                 if (isset($this->versions[$vID])) {
                     [$date1, $date2] = $this->versions[$vID]->getAvailableDateRange();
 
@@ -371,7 +372,7 @@ final class Salmon2FilterForm extends Model
     {
         $results = [];
         foreach ($this->versions as $v) {
-            $results['v' . $v->tag] = Yii::t('app', 'Version {0}', [
+            $results[PrefixedKey::join(PrefixedKey::VERSION, $v->tag ?? '')] = Yii::t('app', 'Version {0}', [
                 Yii::t('app-version2', $v->name ?? ''),
             ]);
         }

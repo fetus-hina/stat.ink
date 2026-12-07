@@ -14,6 +14,7 @@ use yii\db\BaseActiveRecord;
 
 use function filter_var;
 use function preg_match;
+use function str_starts_with;
 use function substr;
 use function trim;
 
@@ -53,7 +54,7 @@ final class ApiInputFormatter extends Component
             return null;
         }
 
-        if ($splatnetIdColumn !== null && substr($value, 0, 1) === '#' && preg_match('/^#\d+$/', $value) === 1) {
+        if ($splatnetIdColumn !== null && str_starts_with($value, '#') && preg_match('/^#\d+$/', $value) === 1) {
             $model = $class::findOne([$splatnetIdColumn => substr($value, 1)]);
         } else {
             $model = $class::findOne([$keyColumn => $value]);

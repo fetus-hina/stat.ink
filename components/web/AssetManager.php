@@ -24,8 +24,8 @@ use function is_callable;
 use function is_file;
 use function ltrim;
 use function str_replace;
+use function str_starts_with;
 use function strlen;
-use function strncmp;
 use function substr;
 use function vsprintf;
 
@@ -49,7 +49,8 @@ final class AssetManager extends FWAssetManager
 
         $appPath = dirname(Yii::getAlias('@webroot'));
         $path = (is_file($path) ? dirname($path) : $path);
-        if (strncmp($path, $appPath, strlen($appPath)) === 0) {
+        // The directory itself or one in it, not a sibling whose name only starts with it
+        if ($path === $appPath || str_starts_with($path, $appPath . '/')) {
             $path = '@app/' . ltrim(substr($path, strlen($appPath)), '/');
         }
 

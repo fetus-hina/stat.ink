@@ -30,7 +30,7 @@ use function implode;
 use function in_array;
 use function sprintf;
 use function str_contains;
-use function substr;
+use function str_starts_with;
 use function time;
 
 use const ARRAY_FILTER_USE_KEY;
@@ -109,7 +109,7 @@ final class UserAction extends BaseAction
             if (!TypeHelper::isBlank($filter->id_from) && !TypeHelper::isBlank($filter->id_to)) {
                 $tmp = explode(' ', (string)$filter->filter);
                 $tmp = ArrayHelper::withoutBlanks($tmp);
-                $tmp = array_filter($tmp, static fn (string $value): bool => substr($value, 0, 3) !== 'id:');
+                $tmp = array_filter($tmp, static fn (string $value): bool => !str_starts_with($value, 'id:'));
                 $tmp[] = sprintf('id:%d-%d', (int)$filter->id_from, (int)$filter->id_to);
                 $filter->filter = implode(' ', $tmp);
 

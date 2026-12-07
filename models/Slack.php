@@ -112,6 +112,16 @@ final class Slack extends ActiveRecord
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    /**
+     * Returns whether the icon is a URL (sent as icon_url) rather than an emoji :shortcode: (icon_emoji)
+     *
+     * An icon with // is a URL, which SlackAddForm validates as one.
+     */
+    public static function isIconUrl(string $icon): bool
+    {
+        return str_contains($icon, '//');
+    }
+
     public function send(Battle|Battle2|Battle3 $battle, bool $realSend = true): ?string
     {
         return match (true) {
@@ -469,7 +479,7 @@ final class Slack extends ActiveRecord
                 !isset($params['icon_url']) &&
                 trim((string)$this->icon) !== ''
             ) {
-                if (str_contains((string)$this->icon, '//')) {
+                if (self::isIconUrl(trim((string)$this->icon))) {
                     $params['icon_url'] = trim((string)$this->icon);
                 } else {
                     $params['icon_emoji'] = trim((string)$this->icon);

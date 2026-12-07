@@ -34,7 +34,7 @@ use function is_array;
 use function is_int;
 use function is_string;
 use function preg_match;
-use function substr;
+use function str_starts_with;
 
 use const FILTER_VALIDATE_INT;
 use const SORT_ASC;
@@ -92,11 +92,11 @@ final class Salmon3FilterForm extends Model
             ],
             [['term_from', 'term_to'], 'datetime',
                 'format' => 'php:Y-m-d H:i:s',
-                'when' => static fn (self $model, string $attribute): bool => substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($model, $attribute)), 0, 1) !== '@',
+                'when' => static fn (self $model, string $attribute): bool => !str_starts_with(TypeHelper::stringOrEmpty(ArrayHelper::getValue($model, $attribute)), '@'),
             ],
             [['term_from', 'term_to'], 'match',
                 'pattern' => '/^@\d+$/',
-                'when' => static fn (self $model, string $attribute): bool => substr(TypeHelper::stringOrEmpty(ArrayHelper::getValue($model, $attribute)), 0, 1) === '@',
+                'when' => static fn (self $model, string $attribute): bool => str_starts_with(TypeHelper::stringOrEmpty(ArrayHelper::getValue($model, $attribute)), '@'),
             ],
         ];
     }

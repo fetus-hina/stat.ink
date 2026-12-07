@@ -15,6 +15,7 @@ use DateTimeZone;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\PrefixedKey;
 use yii\base\Model;
 
 use function array_keys;
@@ -52,7 +53,7 @@ final class EntireWeapon2Form extends Model
             ->orderBy(['released_at' => SORT_DESC])
             ->limit(1)
             ->one();
-        return $latest !== null ? 'v' . $latest->tag : '';
+        return $latest !== null ? PrefixedKey::join(PrefixedKey::VERSION, $latest->tag) : '';
     }
 
     #[Override]
@@ -144,13 +145,13 @@ final class EntireWeapon2Form extends Model
 
                 case 1:
                     $version = $versions[0];
-                    $result['v' . $version->tag] = Yii::t('app', 'Version {0}', [
+                    $result[PrefixedKey::join(PrefixedKey::VERSION, $version->tag)] = Yii::t('app', 'Version {0}', [
                         Yii::t('app-version2', $version->name),
                     ]);
                     break;
 
                 default:
-                    $result['~v' . $group->tag] = Yii::t('app', 'Version {0}', [
+                    $result[PrefixedKey::join(PrefixedKey::VERSION_GROUP, $group->tag ?? '')] = Yii::t('app', 'Version {0}', [
                         Yii::t('app-version2', (string)$group->name),
                     ]);
                     usort(
@@ -159,7 +160,7 @@ final class EntireWeapon2Form extends Model
                     );
                     $n = count($versions);
                     foreach ($versions as $i => $version) {
-                        $result['v' . $version->tag] = sprintf(
+                        $result[PrefixedKey::join(PrefixedKey::VERSION, $version->tag)] = sprintf(
                             '%s %s',
                             $i === $n - 1 ? '┗' : '┣',
                             Yii::t('app', 'Version {0}', [

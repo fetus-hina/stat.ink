@@ -18,6 +18,7 @@ use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\DateTimeLocal;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
 use yii\db\ActiveRecord;
@@ -35,7 +36,7 @@ use function is_scalar;
 use function mktime;
 use function preg_match;
 use function sprintf;
-use function strlen;
+use function str_starts_with;
 use function strpos;
 use function strtotime;
 use function substr;
@@ -179,36 +180,36 @@ final class Battle2FilterForm extends Model
             [['weapon'], 'exist',
                 'targetClass' => Weapon2::class,
                 'targetAttribute' => 'key',
-                'when' => fn (): bool => !in_array(substr($this->weapon ?? '', 0, 1), ['@', '+', '*', '~'], true),
+                'when' => fn (): bool => PrefixedKey::split(TypeHelper::stringOrEmpty($this->weapon), ...PrefixedKey::WEAPON_PREFIXES)[0] === '',
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => WeaponType2::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '@',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->weapon), PrefixedKey::WEAPON_TYPE),
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => Subweapon2::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '+',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->weapon), PrefixedKey::SUB_WEAPON),
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => Special2::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '*',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->weapon), PrefixedKey::SPECIAL_WEAPON),
             ],
             [['weapon'], 'validateRepresentativeWeapon',
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '~',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->weapon), PrefixedKey::MAIN_WEAPON),
             ],
             [['rank'], 'exist',
                 'targetClass' => Rank2::class,
                 'targetAttribute' => 'key',
-                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) !== '~',
+                'when' => fn (): bool => !str_starts_with(TypeHelper::stringOrEmpty($this->rank), PrefixedKey::RANK_GROUP),
             ],
             [['rank'], 'validateRankGroup',
-                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) === '~',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->rank), PrefixedKey::RANK_GROUP),
             ],
             [['result'], 'boolean',
                 'trueValue' => 'win',
@@ -240,11 +241,11 @@ final class Battle2FilterForm extends Model
                         'term',
                     ],
                     array_map(
-                        static fn (SplatoonVersionGroup2 $a): string => '~v' . $a->tag,
+                        static fn (SplatoonVersionGroup2 $a): string => PrefixedKey::join(PrefixedKey::VERSION_GROUP, $a->tag ?? ''),
                         SplatoonVersionGroup2::find()->all(),
                     ),
                     array_map(
-                        static fn (SplatoonVersion2 $a): string => 'v' . $a->tag,
+                        static fn (SplatoonVersion2 $a): string => PrefixedKey::join(PrefixedKey::VERSION, $a->tag),
                         SplatoonVersion2::find()->all(),
                     ),
                 ),
@@ -487,7 +488,7 @@ final class Battle2FilterForm extends Model
             );
             $values = array_filter(
                 $values,
-                static fn (string $_): bool => substr($_, 0, strlen($key) + 1) !== $key . ':',
+                static fn (string $_): bool => !str_starts_with($_, $key . ':'),
             );
             $values[] = $key . ':' . $value;
             $ret[$formKey] = implode(' ', $values);

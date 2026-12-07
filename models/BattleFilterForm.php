@@ -14,6 +14,7 @@ use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\DateTimeLocal;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use yii\base\Model;
 use yii\db\ActiveRecord;
@@ -29,6 +30,7 @@ use function is_scalar;
 use function mktime;
 use function preg_match;
 use function sprintf;
+use function str_starts_with;
 use function strtotime;
 use function substr;
 use function trim;
@@ -110,10 +112,10 @@ final class BattleFilterForm extends Model
             [['rule'], 'exist',
                 'targetClass' => Rule::class,
                 'targetAttribute' => 'key',
-                'when' => fn (): bool => substr($this->rule ?? '', 0, 1) !== '@',
+                'when' => fn (): bool => !str_starts_with(TypeHelper::stringOrEmpty($this->rule), PrefixedKey::GAME_MODE),
             ],
             [['rule'], 'validateGameMode',
-                'when' => fn (): bool => substr($this->rule ?? '', 0, 1) === '@',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->rule), PrefixedKey::GAME_MODE),
             ],
             [['map'], 'exist',
                 'targetClass' => Map::class,
@@ -122,35 +124,35 @@ final class BattleFilterForm extends Model
             [['weapon'], 'exist',
                 'targetClass' => Weapon::class,
                 'targetAttribute' => 'key',
-                'when' => fn (): bool => !in_array(substr($this->weapon ?? '', 0, 1), ['@', '+', '*', '~'], true),
+                'when' => fn (): bool => PrefixedKey::split(TypeHelper::stringOrEmpty($this->weapon), ...PrefixedKey::WEAPON_PREFIXES)[0] === '',
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => WeaponType::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '@',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->weapon), PrefixedKey::WEAPON_TYPE),
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => Subweapon::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '+',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->weapon), PrefixedKey::SUB_WEAPON),
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => Special::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '*',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->weapon), PrefixedKey::SPECIAL_WEAPON),
             ],
             [['weapon'], 'validateRepresentativeWeapon',
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '~',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->weapon), PrefixedKey::MAIN_WEAPON),
             ],
             [['rank'], 'exist',
                 'targetClass' => Rank::class, 'targetAttribute' => 'key',
-                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) !== '~',
+                'when' => fn (): bool => !str_starts_with(TypeHelper::stringOrEmpty($this->rank), PrefixedKey::RANK_GROUP),
             ],
             [['rank'], 'validateRankGroup',
-                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) === '~',
+                'when' => fn (): bool => str_starts_with(TypeHelper::stringOrEmpty($this->rank), PrefixedKey::RANK_GROUP),
             ],
             [['result'], 'boolean', 'trueValue' => 'win', 'falseValue' => 'lose'],
             [['term'], 'in',
@@ -169,7 +171,7 @@ final class BattleFilterForm extends Model
                         'term',
                     ],
                     array_map(
-                        static fn (SplatoonVersion $a): string => 'v' . $a->tag,
+                        static fn (SplatoonVersion $a): string => PrefixedKey::join(PrefixedKey::VERSION, $a->tag),
                         SplatoonVersion::find()->all(),
                     ),
                 ),

@@ -9,13 +9,12 @@ declare(strict_types=1);
 
 namespace app\models\query;
 
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\models\Battle2FilterForm;
 use app\models\StatWeapon2Result;
 use app\models\Weapon2StageFilterForm;
 use yii\db\ActiveQuery;
-
-use function substr;
 
 /**
  * @extends ActiveQuery<StatWeapon2Result>
@@ -65,34 +64,37 @@ final class StatWeapon2ResultQuery extends ActiveQuery
                 ->andWhere(['map2.key' => $filter->map]);
         }
         if (!TypeHelper::isBlank($filter->rank)) {
-            if (substr($filter->rank, 0, 1) === '~') {
+            [$prefix, $key] = PrefixedKey::split($filter->rank, PrefixedKey::RANK_GROUP);
+            if ($prefix === PrefixedKey::RANK_GROUP) {
                 $this
                     ->innerJoinWith('rank.group', false)
-                    ->andWhere(['rank_group2.key' => substr($filter->rank, 1)]);
+                    ->andWhere(['rank_group2.key' => $key]);
             } else {
                 $this
                     ->innerJoinWith('rank', false)
-                    ->andWhere(['rank2.key' => $filter->rank]);
+                    ->andWhere(['rank2.key' => $key]);
             }
         }
         if (!TypeHelper::isBlank($filter->weapon)) {
-            if (substr($filter->weapon, 0, 1) === '@') {
+            [$prefix, $key] = PrefixedKey::split($filter->weapon, PrefixedKey::WEAPON_TYPE);
+            if ($prefix === PrefixedKey::WEAPON_TYPE) {
                 $this->innerJoinWith('weapon.type', false)
-                    ->andWhere(['weapon_type2.key' => substr($filter->weapon, 1)]);
+                    ->andWhere(['weapon_type2.key' => $key]);
             } else {
                 $this->innerJoinWith('weapon', false)
-                    ->andWhere(['weapon2.key' => $filter->weapon]);
+                    ->andWhere(['weapon2.key' => $key]);
             }
         }
         if (!TypeHelper::isBlank($filter->term)) {
-            if (substr($filter->term, 0, 1) === 'v') {
+            [$prefix, $tag] = PrefixedKey::split($filter->term, PrefixedKey::VERSION, PrefixedKey::VERSION_GROUP);
+            if ($prefix === PrefixedKey::VERSION) {
                 $this
                     ->innerJoinWith('version', false)
-                    ->andWhere(['splatoon_version2.tag' => substr($filter->term, 1)]);
-            } elseif (substr($filter->term, 0, 2) === '~v') {
+                    ->andWhere(['splatoon_version2.tag' => $tag]);
+            } elseif ($prefix === PrefixedKey::VERSION_GROUP) {
                 $this
                     ->innerJoinWith('version.group', false)
-                    ->andWhere(['splatoon_version_group2.tag' => substr($filter->term, 2)]);
+                    ->andWhere(['splatoon_version_group2.tag' => $tag]);
             }
         }
         return $this;

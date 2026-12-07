@@ -30,7 +30,6 @@ use function natcasesort;
 use function preg_match;
 use function preg_split;
 use function str_starts_with;
-use function substr;
 use function trim;
 use function vsprintf;
 
@@ -231,7 +230,7 @@ trait LicenseCheckTrait
         }
 
         // Process JSON encoded
-        if (substr($license, 0, 1) === '[') {
+        if (str_starts_with($license, '[')) {
             try {
                 $list = Json::decode($license);
                 if (is_array($list)) {

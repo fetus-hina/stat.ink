@@ -34,9 +34,9 @@ use function is_array;
 use function is_string;
 use function mb_convert_encoding;
 use function pow;
+use function str_starts_with;
 use function strtolower;
 use function strtr;
-use function substr;
 
 use const SORT_ASC;
 
@@ -869,9 +869,9 @@ final class UserMiniInfo2 extends Widget
     private function formatShortNumber(int $value): string
     {
         $lang = strtolower(Yii::$app->language);
-        if (substr($lang, 0, 3) === 'ja-') {
+        if (str_starts_with($lang, 'ja-')) {
             return $this->formatShortNumberJapanese($value);
-        } elseif (substr($lang, 0, 3) === 'ko-') {
+        } elseif (str_starts_with($lang, 'ko-')) {
             return $this->formatShortNumberKorean($value);
         } elseif ($lang === 'zh-cn') {
             return $this->formatShortNumberChineseS($value);

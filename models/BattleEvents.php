@@ -74,7 +74,7 @@ final class BattleEvents extends ActiveRecord
 
     public function encodeEvents(): void
     {
-        if (substr($this->events, 0, 2) !== '[{') {
+        if (!str_starts_with($this->events, '[{')) {
             return;
         }
         $compressed = gzencode($this->events, 9, FORCE_GZIP);

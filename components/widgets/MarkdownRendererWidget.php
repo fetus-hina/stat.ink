@@ -33,9 +33,8 @@ use function preg_match;
 use function preg_replace_callback;
 use function sprintf;
 use function str_replace;
-use function strlen;
+use function str_starts_with;
 use function strtolower;
-use function substr;
 
 use const DIRECTORY_SEPARATOR;
 
@@ -166,7 +165,7 @@ final class MarkdownRendererWidget extends Widget
                 ) {
                     if (
                         $match !== [] &&
-                        strtolower($match[1]) === substr($lang, 0, strlen($match[1]))
+                        str_starts_with($lang, strtolower($match[1]))
                     ) {
                         $this->translated = true;
                     }

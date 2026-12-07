@@ -32,8 +32,8 @@ use function preg_last_error_msg;
 use function preg_quote;
 use function preg_replace_callback;
 use function rtrim;
+use function str_ends_with;
 use function str_starts_with;
-use function substr;
 use function vsprintf;
 
 final class DocCommentController extends Controller
@@ -103,7 +103,7 @@ final class DocCommentController extends Controller
                     $entry->getPathname(),
                     ltrim($relPath . '/' . $entry->getFilename(), '/'),
                 );
-            } elseif ($entry->isFile() && substr($entry->getFilename(), -4) === '.php') {
+            } elseif ($entry->isFile() && str_ends_with($entry->getFilename(), '.php')) {
                 $fileRelPath = ltrim($relPath . '/' . $entry->getFilename(), '/');
                 if ($fileRelPath === 'requirements.php') {
                     continue;

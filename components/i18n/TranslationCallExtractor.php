@@ -23,9 +23,10 @@ use function preg_match;
 use function preg_replace;
 use function preg_replace_callback;
 use function str_replace;
+use function str_starts_with;
 use function strcasecmp;
-use function stripos;
 use function strrpos;
+use function strtolower;
 use function substr;
 
 use const T_ARRAY;
@@ -141,7 +142,7 @@ final class TranslationCallExtractor
         }
 
         // Translator::translate*(
-        if (self::isClassName($t0, 'Translator') && stripos($t2->text, 'translate') === 0) {
+        if (self::isClassName($t0, 'Translator') && str_starts_with(strtolower($t2->text), 'translate')) {
             return $i + 3;
         }
 
