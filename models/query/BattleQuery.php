@@ -31,6 +31,7 @@ use function gmdate;
 use function is_scalar;
 use function mktime;
 use function preg_match;
+use function str_starts_with;
 use function strtotime;
 use function substr;
 use function trim;
@@ -100,7 +101,7 @@ final class BattleQuery extends ActiveQuery
             return $this;
         }
         $this->innerJoinWith('rule');
-        if (substr($value, 0, 1) === '@') {
+        if (str_starts_with($value, '@')) {
             $this->innerJoinWith('rule.mode');
             $this->andWhere(['{{game_mode}}.[[key]]' => substr($value, 1)]);
         } else {
@@ -158,7 +159,7 @@ final class BattleQuery extends ActiveQuery
 
     public function filterByRank(?string $rank): self
     {
-        if (substr($rank ?? '', 0, 1) === '~') {
+        if (str_starts_with($rank ?? '', '~')) {
             $this->innerJoinWith(['rank', 'rank.group']);
             $this->andWhere(['{{rank_group}}.[[key]]' => substr($rank, 1)]);
         } elseif (($rank ?? '') !== '') {

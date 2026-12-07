@@ -22,6 +22,7 @@ use function date;
 use function gmdate;
 use function mktime;
 use function preg_match;
+use function str_starts_with;
 use function strtotime;
 use function substr;
 use function trim;
@@ -61,7 +62,7 @@ trait UserStatFilterTrait
         if ($value === '') {
             return $this;
         }
-        if (substr($value, 0, 1) === '@') {
+        if (str_starts_with($value, '@')) {
             $query->andWhere(['{{game_mode}}.[[key]]' => substr($value, 1)]);
         } else {
             $query->andWhere(['{{rule}}.[[key]]' => $value]);
@@ -116,7 +117,7 @@ trait UserStatFilterTrait
     public function filterByRank(Query $query, mixed $value): static
     {
         $value = TypeHelper::stringOrNull($value) ?? '';
-        if (substr($value, 0, 1) === '~') {
+        if (str_starts_with($value, '~')) {
             $query->andWhere(['{{rank_group}}.[[key]]' => substr($value, 1)]);
         } elseif ($value !== '') {
             $query->andWhere(['{{rank}}.[[key]]' => $value]);

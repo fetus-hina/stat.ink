@@ -29,6 +29,7 @@ use function is_scalar;
 use function mktime;
 use function preg_match;
 use function sprintf;
+use function str_starts_with;
 use function strtotime;
 use function substr;
 use function trim;
@@ -110,10 +111,10 @@ final class BattleFilterForm extends Model
             [['rule'], 'exist',
                 'targetClass' => Rule::class,
                 'targetAttribute' => 'key',
-                'when' => fn (): bool => substr($this->rule ?? '', 0, 1) !== '@',
+                'when' => fn (): bool => !str_starts_with($this->rule ?? '', '@'),
             ],
             [['rule'], 'validateGameMode',
-                'when' => fn (): bool => substr($this->rule ?? '', 0, 1) === '@',
+                'when' => fn (): bool => str_starts_with($this->rule ?? '', '@'),
             ],
             [['map'], 'exist',
                 'targetClass' => Map::class,
@@ -128,29 +129,29 @@ final class BattleFilterForm extends Model
                 'params' => [
                     'modelClass' => WeaponType::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '@',
+                'when' => fn (): bool => str_starts_with($this->weapon ?? '', '@'),
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => Subweapon::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '+',
+                'when' => fn (): bool => str_starts_with($this->weapon ?? '', '+'),
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => Special::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '*',
+                'when' => fn (): bool => str_starts_with($this->weapon ?? '', '*'),
             ],
             [['weapon'], 'validateRepresentativeWeapon',
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '~',
+                'when' => fn (): bool => str_starts_with($this->weapon ?? '', '~'),
             ],
             [['rank'], 'exist',
                 'targetClass' => Rank::class, 'targetAttribute' => 'key',
-                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) !== '~',
+                'when' => fn (): bool => !str_starts_with($this->rank ?? '', '~'),
             ],
             [['rank'], 'validateRankGroup',
-                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) === '~',
+                'when' => fn (): bool => str_starts_with($this->rank ?? '', '~'),
             ],
             [['result'], 'boolean', 'trueValue' => 'win', 'falseValue' => 'lose'],
             [['term'], 'in',

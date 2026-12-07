@@ -34,6 +34,7 @@ use function preg_last_error_msg;
 use function preg_match;
 use function preg_replace;
 use function sprintf;
+use function str_starts_with;
 use function strcmp;
 use function strpos;
 use function strtolower;
@@ -149,7 +150,7 @@ final class CloudflareController extends Controller
             $contentTypes = (array)$response->headers->get('Content-Type', [], false);
             $contentType = TypeHelper::stringOrEmpty(end($contentTypes));
             $contentType = strtolower($contentType);
-            if (substr($contentType, 0, 10) !== 'text/plain') {
+            if (!str_starts_with($contentType, 'text/plain')) {
                 fwrite(STDERR, "Downloaded data looks not a plain text\n");
                 return null;
             }

@@ -32,6 +32,7 @@ use function in_array;
 use function preg_match;
 use function preg_quote;
 use function sprintf;
+use function str_starts_with;
 use function strpos;
 use function substr;
 use function trim;
@@ -247,7 +248,7 @@ final class Salmon2FilterForm extends Model
                 } else {
                     $query->andWhere('0 = 1');
                 }
-            } elseif (substr($this->term, 0, 1) === 'v') {
+            } elseif (str_starts_with($this->term, 'v')) {
                 $vID = substr($this->term, 1);
                 if (isset($this->versions[$vID])) {
                     [$date1, $date2] = $this->versions[$vID]->getAvailableDateRange();

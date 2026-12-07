@@ -26,7 +26,7 @@ use function array_values;
 use function class_exists;
 use function natsort;
 use function preg_match;
-use function substr;
+use function str_starts_with;
 
 final class AssetPublishAction extends Action
 {
@@ -88,7 +88,7 @@ final class AssetPublishAction extends Action
         $it = new DirectoryIterator(Yii::getAlias($directory));
         foreach ($it as $entry) {
             $fileName = $entry->getBasename();
-            if (substr($fileName, 0, 1) === '.') {
+            if (str_starts_with($fileName, '.')) {
                 continue;
             }
 

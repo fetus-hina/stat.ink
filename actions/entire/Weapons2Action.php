@@ -43,6 +43,7 @@ use function date;
 use function intval;
 use function preg_match;
 use function sprintf;
+use function str_starts_with;
 use function strnatcasecmp;
 use function strtotime;
 use function substr;
@@ -303,7 +304,7 @@ final class Weapons2Action extends BaseAction
                     '{{stat_weapon2_use_count_per_month}}.[[year_month]]' =>
                         intval($match[1], 10) * 100 + intval($match[2], 10),
                 ]);
-            } elseif (substr($term, 0, 1) === 'v') {
+            } elseif (str_starts_with($term, 'v')) {
                 if (($v1 = SplatoonVersion2::findOne(['tag' => substr($term, 1)])) === null) {
                     throw new Exception();
                 }
@@ -324,7 +325,7 @@ final class Weapons2Action extends BaseAction
                         YearMonth::fromDateString($v2->released_at),
                     ]);
                 }
-            } elseif (substr($term, 0, 2) === '~v') {
+            } elseif (str_starts_with($term, '~v')) {
                 if (($vg = SplatoonVersionGroup2::findOne(['tag' => substr($term, 2)])) === null) {
                     throw new Exception();
                 }

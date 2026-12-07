@@ -22,7 +22,7 @@ use yii\web\ViewAction as BaseAction;
 use function array_merge;
 use function implode;
 use function sprintf;
-use function substr;
+use function str_starts_with;
 
 use const SORT_ASC;
 
@@ -141,7 +141,7 @@ final class UserStatByMapRuleAction extends BaseAction
             $cell['kd_battle'] += $kdBattle;
             $ret[$mapKey][$ruleKey] = $cell;
 
-            $sumTargets = substr($mapKey, 0, 8) === 'mystery_' ? ['total', 'mystery'] : ['total'];
+            $sumTargets = str_starts_with($mapKey, 'mystery_') ? ['total', 'mystery'] : ['total'];
             foreach ($sumTargets as $target) {
                 $cell = $ret[$target][$ruleKey] ?? $empty;
                 $cell[$result] += $count;

@@ -368,7 +368,7 @@ final class WeaponsUseAction extends Action
 
             $rule = $form->{"rule{$i}"};
             if (!TypeHelper::isBlank($rule)) {
-                if (substr($rule, 0, 1) === '@') {
+                if (str_starts_with($rule, '@')) {
                     $when[] = '{{game_mode}}.[[key]] = ' . $db->quoteValue(substr($rule, 1));
                     $whenRule[] = '{{game_mode}}.[[key]] = ' . $db->quoteValue(substr($rule, 1));
                 } else {

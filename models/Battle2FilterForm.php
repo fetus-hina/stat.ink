@@ -35,6 +35,7 @@ use function is_scalar;
 use function mktime;
 use function preg_match;
 use function sprintf;
+use function str_starts_with;
 use function strlen;
 use function strpos;
 use function strtotime;
@@ -185,30 +186,30 @@ final class Battle2FilterForm extends Model
                 'params' => [
                     'modelClass' => WeaponType2::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '@',
+                'when' => fn (): bool => str_starts_with($this->weapon ?? '', '@'),
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => Subweapon2::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '+',
+                'when' => fn (): bool => str_starts_with($this->weapon ?? '', '+'),
             ],
             [['weapon'], 'validateWeapon',
                 'params' => [
                     'modelClass' => Special2::class,
                 ],
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '*',
+                'when' => fn (): bool => str_starts_with($this->weapon ?? '', '*'),
             ],
             [['weapon'], 'validateRepresentativeWeapon',
-                'when' => fn (): bool => substr($this->weapon ?? '', 0, 1) === '~',
+                'when' => fn (): bool => str_starts_with($this->weapon ?? '', '~'),
             ],
             [['rank'], 'exist',
                 'targetClass' => Rank2::class,
                 'targetAttribute' => 'key',
-                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) !== '~',
+                'when' => fn (): bool => !str_starts_with($this->rank ?? '', '~'),
             ],
             [['rank'], 'validateRankGroup',
-                'when' => fn (): bool => substr($this->rank ?? '', 0, 1) === '~',
+                'when' => fn (): bool => str_starts_with($this->rank ?? '', '~'),
             ],
             [['result'], 'boolean',
                 'trueValue' => 'win',

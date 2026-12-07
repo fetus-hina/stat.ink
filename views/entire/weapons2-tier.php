@@ -96,7 +96,7 @@ $kdCell = static fn (StatWeapon2Tier $model, string $column): string => implode(
         ])) ?></li>
         <li>Excluded the uploader (<?= Html::encode(Yii::$app->name) ?>'s user)</li>
         <li><?= Html::encode(vsprintf('Filtered: n%s%s', [
-          substr(Yii::$app->language, 0, 3) === 'ja-' ? '≧' : '≥',
+          str_starts_with(Yii::$app->language, 'ja-') ? '≧' : '≥',
           Yii::$app->formatter->asInteger(StatWeapon2Tier::PLAYERS_COUNT_THRESHOLD),
         ])) ?></li>
       </ul>

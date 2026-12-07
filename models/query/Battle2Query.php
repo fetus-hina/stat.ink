@@ -42,6 +42,7 @@ use function in_array;
 use function is_bool;
 use function preg_match;
 use function sprintf;
+use function str_starts_with;
 use function substr;
 
 /**
@@ -153,7 +154,7 @@ final class Battle2Query extends ActiveQuery
         }
         if (!TypeHelper::isBlank($form->rank)) {
             $this->innerJoinWith(['rank', 'rank.group']);
-            if (substr($form->rank, 0, 1) === '~') { // group
+            if (str_starts_with($form->rank, '~')) { // group
                 $and[] = ['rank_group2.key' => substr($form->rank, 1)];
             } else {
                 $and[] = ['rank2.key' => $form->rank];
@@ -390,7 +391,7 @@ final class Battle2Query extends ActiveQuery
                 } elseif (preg_match('/^~?v\d+/', $term) === 1) {
                     $versions = (static function () use ($term): array {
                         $query = SplatoonVersion2::find();
-                        if (substr($term, 0, 1) === '~') {
+                        if (str_starts_with($term, '~')) {
                             $query->innerJoinWith('group', false)
                                 ->andWhere([
                                     'splatoon_version_group2.tag' => substr($term, 2),

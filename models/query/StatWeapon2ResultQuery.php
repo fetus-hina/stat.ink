@@ -15,6 +15,7 @@ use app\models\StatWeapon2Result;
 use app\models\Weapon2StageFilterForm;
 use yii\db\ActiveQuery;
 
+use function str_starts_with;
 use function substr;
 
 /**
@@ -65,7 +66,7 @@ final class StatWeapon2ResultQuery extends ActiveQuery
                 ->andWhere(['map2.key' => $filter->map]);
         }
         if (!TypeHelper::isBlank($filter->rank)) {
-            if (substr($filter->rank, 0, 1) === '~') {
+            if (str_starts_with($filter->rank, '~')) {
                 $this
                     ->innerJoinWith('rank.group', false)
                     ->andWhere(['rank_group2.key' => substr($filter->rank, 1)]);
@@ -76,7 +77,7 @@ final class StatWeapon2ResultQuery extends ActiveQuery
             }
         }
         if (!TypeHelper::isBlank($filter->weapon)) {
-            if (substr($filter->weapon, 0, 1) === '@') {
+            if (str_starts_with($filter->weapon, '@')) {
                 $this->innerJoinWith('weapon.type', false)
                     ->andWhere(['weapon_type2.key' => substr($filter->weapon, 1)]);
             } else {
@@ -85,11 +86,11 @@ final class StatWeapon2ResultQuery extends ActiveQuery
             }
         }
         if (!TypeHelper::isBlank($filter->term)) {
-            if (substr($filter->term, 0, 1) === 'v') {
+            if (str_starts_with($filter->term, 'v')) {
                 $this
                     ->innerJoinWith('version', false)
                     ->andWhere(['splatoon_version2.tag' => substr($filter->term, 1)]);
-            } elseif (substr($filter->term, 0, 2) === '~v') {
+            } elseif (str_starts_with($filter->term, '~v')) {
                 $this
                     ->innerJoinWith('version.group', false)
                     ->andWhere(['splatoon_version_group2.tag' => substr($filter->term, 2)]);

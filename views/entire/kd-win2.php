@@ -136,7 +136,7 @@ TableResponsiveForceAsset::register($this);
 
 <?php
 $_q = Rule2::find()->orderBy(['id' => SORT_ASC]);
-if (is_string($filter->map) && substr($filter->map, 0, 7) === 'mystery') {
+if (is_string($filter->map) && str_starts_with($filter->map, 'mystery')) {
   $_q->andWhere(['key' => 'nawabari']);
 }
 if (!TypeHelper::isBlankOrEmptyArray($filter->rank)) {
