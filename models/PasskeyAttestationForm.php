@@ -10,14 +10,18 @@ declare(strict_types=1);
 namespace app\models;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use LogicException;
 use Override;
+use Throwable;
+use Webauthn\CredentialRecord;
+use Webauthn\Exception\WebauthnException;
+use Webauthn\PublicKeyCredentialCreationOptions;
 use Yii;
 use app\components\helpers\PasskeyNickname;
-use app\components\helpers\TypeHelper;
+use app\components\helpers\PasskeyPublicKey;
 use app\components\helpers\WebAuthnHelper;
-use lbuchs\WebAuthn\WebAuthnException;
-use stdClass;
+use app\enums\CoseAlgorithm;
 use yii\base\Model;
 use yii\db\ArrayExpression;
 use yii\web\Request;
@@ -32,9 +36,11 @@ final class PasskeyAttestationForm extends Model
 {
     // Rough upper bounds for the base64url-encoded payload:
     //   - clientDataJSON is a tiny JSON object (a few hundred bytes)
-    //   - attestationObject depends on the attestation format; even packed/tpm rarely exceeds a few KB
+    //   - attestationObject depends on the algorithm and the attestation format: an ML-DSA-87
+    //     public key is 2,592 bytes and its signature 4,627 bytes, and a packed attestation
+    //     may add a certificate chain of such keys and signatures
     private const int MAX_CLIENT_DATA_LEN = 4096;
-    private const int MAX_ATTESTATION_OBJECT_LEN = 16384;
+    private const int MAX_ATTESTATION_OBJECT_LEN = 65536;
 
     private const string BASE64URL_PATTERN = '/\A[A-Za-z0-9_-]+\z/';
 
@@ -52,7 +58,10 @@ final class PasskeyAttestationForm extends Model
      */
     public ?string $errorCode = null;
 
-    private ?stdClass $data = null;
+    private ?CredentialRecord $credential = null;
+    private ?CoseAlgorithm $algorithm = null;
+    private ?int $keyBits = null;
+    private string $attestationFormat = '';
 
     public static function fromRequest(Request $request): self
     {
@@ -80,28 +89,41 @@ final class PasskeyAttestationForm extends Model
     }
 
     /**
-     * Verifies the attestation against the challenge
+     * Verifies the attestation against the options of the registration
      *
+     * The options must be built the same way as those sent to the browser.
      * On failure, $errorCode is set. The details are logged, not exposed to the client.
      */
-    public function verify(string $challengeB64): bool
+    public function verify(PublicKeyCredentialCreationOptions $options): bool
     {
         $this->errorCode = null;
-        $this->data = null;
+        $this->credential = null;
+        $this->algorithm = null;
+        $this->keyBits = null;
+        $this->attestationFormat = '';
 
         try {
-            $webAuthn = WebAuthnHelper::create();
-            $this->data = $webAuthn->processCreate(
-                clientDataJSON: WebAuthnHelper::base64UrlDecode($this->client_data_json),
-                attestationObject: WebAuthnHelper::base64UrlDecode($this->attestation_object),
-                challenge: WebAuthnHelper::base64UrlDecode($challengeB64),
-                requireUserVerification: true,
-                requireUserPresent: true,
-                failIfRootMismatch: false,
+            $response = WebAuthnHelper::loadAttestationResponse(
+                $this->client_data_json,
+                $this->attestation_object,
             );
-        } catch (WebAuthnException $e) {
+            $this->credential = WebAuthnHelper::attestationValidator((string)$options->rp->id)->check(
+                $response,
+                $options,
+                (string)$options->rp->id,
+            );
+            // A "none" attestation is not signed, so nothing has checked the key yet
+            ['algorithm' => $this->algorithm, 'keyBits' => $this->keyBits] = PasskeyPublicKey::inspect(
+                $this->credential->credentialPublicKey,
+            );
+            $this->attestationFormat = $response->attestationObject->attStmt->fmt;
+        } catch (WebauthnException | InvalidArgumentException $e) {
             Yii::warning($e->getMessage(), __METHOD__);
             $this->errorCode = 'verification_failed';
+            return false;
+        } catch (Throwable $e) {
+            Yii::error($e, __METHOD__);
+            $this->errorCode = 'exception';
             return false;
         }
 
@@ -113,26 +135,28 @@ final class PasskeyAttestationForm extends Model
      */
     public function buildPasskey(int $userId): UserPasskey
     {
-        $data = $this->data;
-        if ($data === null) {
+        $credential = $this->credential;
+        $algorithm = $this->algorithm;
+        if ($credential === null || $algorithm === null) {
             throw new LogicException('The attestation has not been verified yet');
         }
 
-        $aaguid = WebAuthnHelper::binaryToUuidString(TypeHelper::string($data->AAGUID));
+        $aaguid = WebAuthnHelper::binaryToUuidString($credential->aaguid->toBinary());
         $now = new DateTimeImmutable();
 
         return Yii::createObject([
             'class' => UserPasskey::class,
             'user_id' => $userId,
-            'credential_id' => WebAuthnHelper::base64UrlEncode(TypeHelper::string($data->credentialId)),
-            'public_key' => TypeHelper::stringOrEmpty($data->credentialPublicKey),
-            // The library leaves the counter null for an authenticator without it
-            'sign_count' => TypeHelper::intOrNull($data->signatureCounter) ?? 0,
+            'credential_id' => WebAuthnHelper::base64UrlEncode($credential->publicKeyCredentialId),
+            'cose_key' => WebAuthnHelper::base64UrlEncode($credential->credentialPublicKey),
+            'algorithm' => $algorithm->value,
+            'key_bits' => $this->keyBits,
+            'sign_count' => $credential->counter,
             'aaguid' => $aaguid,
-            'attestation_format' => TypeHelper::stringOrEmpty($data->attestationFormat),
+            'attestation_format' => $this->attestationFormat,
             'transports' => new ArrayExpression($this->transports, 'text', 1),
-            'backup_eligible' => (bool)($data->isBackupEligible ?? false),
-            'backup_state' => (bool)($data->isBackedUp ?? false),
+            'backup_eligible' => (bool)$credential->backupEligible,
+            'backup_state' => (bool)$credential->backupStatus,
             'nickname' => $this->nickname !== ''
                 ? $this->nickname
                 : $this->buildDefaultNickname($aaguid, $now),

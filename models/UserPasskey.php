@@ -11,10 +11,16 @@ namespace app\models;
 
 use Override;
 use app\components\behaviors\TimestampBehavior;
+use app\components\helpers\WebAuthnHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\ArrayExpression;
 use yii\db\ExpressionInterface;
+
+use function array_map;
+use function array_values;
+
+use const SORT_ASC;
 
 /**
  * This is the model class for table "user_passkey".
@@ -22,7 +28,7 @@ use yii\db\ExpressionInterface;
  * @property int $id
  * @property int $user_id
  * @property string $credential_id
- * @property string $public_key
+ * @property string|null $public_key
  * @property int $sign_count
  * @property string $aaguid
  * @property string $attestation_format
@@ -34,6 +40,9 @@ use yii\db\ExpressionInterface;
  * @property string $updated_at
  * @property-read string|null $last_used_at
  * @property-write string|ExpressionInterface|null $last_used_at
+ * @property string $cose_key
+ * @property int $algorithm
+ * @property int|null $key_bits
  *
  * @property UserPasskeyUser $user
  */
@@ -57,12 +66,12 @@ final class UserPasskey extends ActiveRecord
     public function rules(): array
     {
         return [
-            [['last_used_at'], 'default', 'value' => null],
+            [['public_key', 'last_used_at'], 'default', 'value' => null],
             [['backup_state'], 'default', 'value' => 0],
-            [['user_id', 'credential_id', 'public_key', 'aaguid', 'attestation_format', 'nickname'], 'required'],
-            [['user_id', 'sign_count'], 'default', 'value' => null],
-            [['user_id', 'sign_count'], 'integer'],
-            [['public_key', 'aaguid'], 'string'],
+            [['user_id', 'credential_id', 'aaguid', 'attestation_format', 'nickname', 'cose_key', 'algorithm'], 'required'],
+            [['user_id', 'sign_count', 'algorithm', 'key_bits'], 'default', 'value' => null],
+            [['user_id', 'sign_count', 'algorithm', 'key_bits'], 'integer'],
+            [['public_key', 'aaguid', 'cose_key'], 'string'],
             [['transports'], 'safe'],
             [['backup_eligible', 'backup_state'], 'boolean'],
             [['created_at', 'updated_at', 'last_used_at'], 'safe'],
@@ -92,7 +101,23 @@ final class UserPasskey extends ActiveRecord
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
             'last_used_at' => 'Last Used At',
+            'cose_key' => 'Cose Key',
+            'algorithm' => 'Algorithm',
+            'key_bits' => 'Key Bits',
         ];
+    }
+
+    /**
+     * Returns the raw (binary) credential IDs of the passkeys of the user
+     *
+     * @return list<string>
+     */
+    public static function findRawCredentialIds(int $userId): array
+    {
+        return array_values(array_map(
+            static fn (self $passkey): string => WebAuthnHelper::base64UrlDecode($passkey->credential_id),
+            self::find()->andWhere(['user_id' => $userId])->orderBy(['id' => SORT_ASC])->all(),
+        ));
     }
 
     public function getUser(): ActiveQuery

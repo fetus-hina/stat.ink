@@ -16,15 +16,17 @@ use app\components\helpers\WebAuthnHelper;
 use app\enums\PasskeyPurpose;
 use app\models\UserPasskey;
 use app\models\UserPasskeyUser;
-use stdClass;
 use yii\web\BadRequestHttpException;
 use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
 
 final class PasskeyRegisterStartAction extends BaseAction
 {
+    /**
+     * @return array{publicKey: array<string, mixed>}
+     */
     #[Override]
-    public function run(): stdClass
+    public function run(): array
     {
         $ident = Yii::$app->user->getIdentity();
         if ($ident === null) {
@@ -39,28 +41,18 @@ final class PasskeyRegisterStartAction extends BaseAction
             throw new ServerErrorHttpException('Failed to prepare passkey user');
         }
 
-        $excludeCredentialIds = [];
-        foreach (UserPasskey::find()->andWhere(['user_id' => $ident->id])->all() as $passkey) {
-            $excludeCredentialIds[] = WebAuthnHelper::base64UrlDecode($passkey->credential_id);
-        }
-
-        $webAuthn = WebAuthnHelper::create();
-        $createArgs = $webAuthn->getCreateArgs(
-            userId: WebAuthnHelper::base64UrlDecode($passkeyUser->user_handle),
+        $challenge = WebAuthnHelper::generateChallenge();
+        $options = WebAuthnHelper::creationOptions(
+            rpId: WebAuthnHelper::getRpId(),
+            challenge: $challenge,
+            userHandle: WebAuthnHelper::base64UrlDecode($passkeyUser->user_handle),
             userName: $ident->screen_name,
             userDisplayName: $ident->name,
-            timeout: 60,
-            requireResidentKey: 'required',
-            requireUserVerification: 'required',
-            excludeCredentialIds: $excludeCredentialIds,
+            excludeCredentialIds: UserPasskey::findRawCredentialIds((int)$ident->id),
         );
 
-        PasskeyChallengeStore::issue(
-            PasskeyPurpose::Register,
-            $webAuthn->getChallenge()->getBinaryString(),
-            (int)$ident->id,
-        );
+        PasskeyChallengeStore::issue(PasskeyPurpose::Register, $challenge, (int)$ident->id);
 
-        return $createArgs;
+        return WebAuthnHelper::toJson($options);
     }
 }

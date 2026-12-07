@@ -10,9 +10,11 @@ declare(strict_types=1);
 namespace app\actions\user;
 
 use Override;
+use Webauthn\AuthenticatorSelectionCriteria;
 use Yii;
 use app\components\helpers\PasskeyChallengeStore;
 use app\components\helpers\PasskeyResponse;
+use app\components\helpers\WebAuthnHelper;
 use app\enums\PasskeyPurpose;
 use app\models\LoginMethod;
 use app\models\PasskeyAssertionForm;
@@ -79,7 +81,14 @@ final class PasskeyLoginFinishAction extends BaseAction
             return PasskeyResponse::failure('user_not_found');
         }
 
-        if (!$form->verify($passkey, $challenge->challenge)) {
+        // The user verification is offered as "preferred" but required here, as before
+        $options = WebAuthnHelper::requestOptions(
+            rpId: WebAuthnHelper::getRpId(),
+            challenge: WebAuthnHelper::base64UrlDecode($challenge->challenge),
+            allowCredentialIds: [],
+            userVerification: AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_REQUIRED,
+        );
+        if (!$form->verify($passkey, $passkeyUser->user_handle, $options)) {
             return PasskeyResponse::failure((string)$form->errorCode);
         }
 
