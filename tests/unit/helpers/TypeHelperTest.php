@@ -241,6 +241,35 @@ final class TypeHelperTest extends Unit
         ];
     }
 
+    /**
+     * @dataProvider provideIsBlankOrEmptyArray
+     */
+    public function testIsBlankOrEmptyArray(mixed $value, bool $expected): void
+    {
+        $this->assertSame($expected, TypeHelper::isBlankOrEmptyArray($value));
+    }
+
+    /**
+     * @return array<string, array{mixed, bool}>
+     */
+    public function provideIsBlankOrEmptyArray(): array
+    {
+        return [
+            'null' => [null, true],
+            'false' => [false, true],
+            'empty string' => ['', true],
+            'empty array' => [[], true],
+            'empty Stringable' => [self::stringable(''), true],
+            'zero string' => ['0', false],
+            'zero' => [0, false],
+            'zero float' => [0.0, false],
+            'true' => [true, false],
+            'array' => [[null], false],
+            'string' => ['a', false],
+            'object' => [new stdClass(), false],
+        ];
+    }
+
     private static function stringable(string $value): Stringable
     {
         return new class ($value) implements Stringable {
