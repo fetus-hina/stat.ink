@@ -43,8 +43,6 @@ use function in_array;
 use function is_bool;
 use function preg_match;
 use function sprintf;
-use function str_starts_with;
-use function substr;
 
 /**
  * @extends ActiveQuery<Battle2>
@@ -394,13 +392,18 @@ final class Battle2Query extends ActiveQuery
                 } elseif (preg_match('/^~?v\d+/', $term) === 1) {
                     $versions = (static function () use ($term): array {
                         $query = SplatoonVersion2::find();
-                        if (str_starts_with($term, '~')) {
+                        [$prefix, $tag] = PrefixedKey::split(
+                            $term,
+                            PrefixedKey::VERSION,
+                            PrefixedKey::VERSION_GROUP,
+                        );
+                        if ($prefix === PrefixedKey::VERSION_GROUP) {
                             $query->innerJoinWith('group', false)
                                 ->andWhere([
-                                    'splatoon_version_group2.tag' => substr($term, 2),
+                                    'splatoon_version_group2.tag' => $tag,
                                 ]);
                         } else {
-                            $query->andWhere(['tag' => substr($term, 1)]);
+                            $query->andWhere(['tag' => $tag]);
                         }
                         return array_map(
                             static fn (SplatoonVersion2 $version): int => $version->id,

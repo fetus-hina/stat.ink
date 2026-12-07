@@ -21,6 +21,7 @@ use app\actions\entire\weapons2\RuleStats;
 use app\actions\entire\weapons2\RuleWeapons;
 use app\actions\entire\weapons2\WeaponEntry;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\YearMonth;
 use app\models\EntireWeapon2Form;
@@ -43,10 +44,8 @@ use function date;
 use function intval;
 use function preg_match;
 use function sprintf;
-use function str_starts_with;
 use function strnatcasecmp;
 use function strtotime;
-use function substr;
 use function usort;
 
 use const SORT_ASC;
@@ -296,6 +295,11 @@ final class Weapons2Action extends BaseAction
                 ]);
             }
             $term = TypeHelper::stringOrNull($form->term) ?? '';
+            [$versionPrefix, $versionTag] = PrefixedKey::split(
+                $term,
+                PrefixedKey::VERSION,
+                PrefixedKey::VERSION_GROUP,
+            );
             // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
             if ($term === '') {
                 // nothing to do
@@ -304,8 +308,8 @@ final class Weapons2Action extends BaseAction
                     '{{stat_weapon2_use_count_per_month}}.[[year_month]]' =>
                         intval($match[1], 10) * 100 + intval($match[2], 10),
                 ]);
-            } elseif (str_starts_with($term, 'v')) {
-                if (($v1 = SplatoonVersion2::findOne(['tag' => substr($term, 1)])) === null) {
+            } elseif ($versionPrefix === PrefixedKey::VERSION) {
+                if (($v1 = SplatoonVersion2::findOne(['tag' => $versionTag])) === null) {
                     throw new Exception();
                 }
                 $v2 = SplatoonVersion2::find()
@@ -325,8 +329,8 @@ final class Weapons2Action extends BaseAction
                         YearMonth::fromDateString($v2->released_at),
                     ]);
                 }
-            } elseif (str_starts_with($term, '~v')) {
-                if (($vg = SplatoonVersionGroup2::findOne(['tag' => substr($term, 2)])) === null) {
+            } elseif ($versionPrefix === PrefixedKey::VERSION_GROUP) {
+                if (($vg = SplatoonVersionGroup2::findOne(['tag' => $versionTag])) === null) {
                     throw new Exception();
                 }
 

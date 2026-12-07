@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\actions\entire\kdWin\KDWinGrid;
 use app\actions\entire\kdWin\RuleKDWin;
+use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\GameMode;
@@ -27,7 +28,6 @@ use function array_map;
 use function array_merge;
 use function asort;
 use function strcmp;
-use function substr;
 use function usort;
 
 /**
@@ -111,41 +111,48 @@ final class KDWinAction extends BaseAction
             }
             if (!TypeHelper::isBlank($filter->weapon)) {
                 $query->innerJoin('weapon', "{{{$t}}}.[[weapon_id]] = {{weapon}}.[[id]]");
-                switch (substr($filter->weapon, 0, 1)) {
+                // The main weapon (~) has no filter here, and its value matches no weapon key
+                [$prefix, $key] = PrefixedKey::split(
+                    $filter->weapon,
+                    PrefixedKey::WEAPON_TYPE,
+                    PrefixedKey::SUB_WEAPON,
+                    PrefixedKey::SPECIAL_WEAPON,
+                );
+                switch ($prefix) {
                     default:
-                        $query->andWhere(['{{weapon}}.[[key]]' => $filter->weapon]);
+                        $query->andWhere(['{{weapon}}.[[key]]' => $key]);
                         break;
 
-                    case '@':
+                    case PrefixedKey::WEAPON_TYPE:
                         $query
                             ->innerJoin(
                                 'weapon_type',
                                 '{{weapon}}.[[type_id]] = {{weapon_type}}.[[id]]',
                             )
                             ->andWhere([
-                                '{{weapon_type}}.[[key]]' => substr($filter->weapon, 1),
+                                '{{weapon_type}}.[[key]]' => $key,
                             ]);
                         break;
 
-                    case '+':
+                    case PrefixedKey::SUB_WEAPON:
                         $query
                             ->innerJoin(
                                 'subweapon',
                                 '{{weapon}}.[[subweapon_id]] = {{subweapon}}.[[id]]',
                             )
                             ->andWhere([
-                                '{{subweapon}}.[[key]]' => substr($filter->weapon, 1),
+                                '{{subweapon}}.[[key]]' => $key,
                             ]);
                         break;
 
-                    case '*':
+                    case PrefixedKey::SPECIAL_WEAPON:
                         $query
                             ->innerJoin(
                                 'special',
                                 '{{weapon}}.[[special_id]] = {{special}}.[[id]]',
                             )
                             ->andWhere([
-                                '{{special}}.[[key]]' => substr($filter->weapon, 1),
+                                '{{special}}.[[key]]' => $key,
                             ]);
                         break;
                 }
@@ -181,7 +188,7 @@ final class KDWinAction extends BaseAction
         foreach (WeaponType::find()->orderBy('id ASC')->all() as $type) {
             $ret[Yii::t('app-weapon', $type->name)] = array_merge(
                 [
-                    "@{$type->key}" => Yii::t('app-weapon', 'All of {0}', [
+                    PrefixedKey::join(PrefixedKey::WEAPON_TYPE, $type->key) => Yii::t('app-weapon', 'All of {0}', [
                         Yii::t('app-weapon', $type->name),
                     ]),
                 ],

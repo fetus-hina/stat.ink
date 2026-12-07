@@ -33,7 +33,6 @@ use function is_scalar;
 use function mktime;
 use function preg_match;
 use function strtotime;
-use function substr;
 use function trim;
 
 /**
@@ -257,7 +256,8 @@ final class BattleQuery extends ActiveQuery
                             $this->andWhere(['between', '{{battle}}.[[id]]', $range['min_id'], $range['max_id']]);
                         }
                     } elseif (preg_match('/^v\d+/', $value ?? '') === 1) {
-                        $version = SplatoonVersion::findOne(['tag' => substr($value, 1)]);
+                        [, $tag] = PrefixedKey::split($value, PrefixedKey::VERSION);
+                        $version = SplatoonVersion::findOne(['tag' => $tag]);
                         if ($version === null) {
                             $this->andWhere('1 <> 1'); // Always false
                         } else {
