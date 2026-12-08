@@ -169,12 +169,27 @@ final class AppParamsTest extends Unit
         $this->assertEquals(new CloudflareTurnstile('site', 'secret'), AppParams::cloudflareTurnstile());
     }
 
-    public function testCloudflareTurnstileNotConfigured(): void
+    /**
+     * @dataProvider turnstileNotConfiguredProvider
+     */
+    public function testCloudflareTurnstileNotConfigured(mixed $value): void
     {
-        foreach ([null, [], ['siteKey' => 'site'], ['siteKey' => 'site', 'secretKey' => '']] as $value) {
-            $this->setParams(['cloudflareTurnstile' => $value]);
-            $this->assertNull(AppParams::cloudflareTurnstile());
-        }
+        $this->setParams(['cloudflareTurnstile' => $value]);
+        $this->expectException(InvalidConfigException::class);
+        AppParams::cloudflareTurnstile();
+    }
+
+    /**
+     * @return array<string, array{mixed}>
+     */
+    public static function turnstileNotConfiguredProvider(): array
+    {
+        return [
+            'missing' => [null],
+            'empty' => [[]],
+            'without the secret key' => [['siteKey' => 'site']],
+            'with an empty secret key' => [['siteKey' => 'site', 'secretKey' => '']],
+        ];
     }
 
     public function testOAuthClients(): void

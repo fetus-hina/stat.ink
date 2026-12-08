@@ -65,8 +65,9 @@ final class AppParams
     /**
      * The revision of the deployed code (config/git-revision.php), or null when it is not generated
      *
-     * The long hash alone is enough, since the cache keys use only it; the short hash is then made
-     * from it as `git rev-parse --short` does.
+     * The long hash alone is enough, since the cache keys use only it; a missing short hash is then
+     * its first 9 characters, the length that `git log --format=%h` (RevisionDataController) gives for
+     * this repository today.
      */
     public static function gitRevision(): ?GitRevision
     {
@@ -118,15 +119,19 @@ final class AppParams
     }
 
     /**
-     * The keys of Cloudflare Turnstile, or null when they are not configured
+     * The keys of Cloudflare Turnstile
+     *
+     * @throws InvalidConfigException when they are not configured
      */
-    public static function cloudflareTurnstile(): ?CloudflareTurnstile
+    public static function cloudflareTurnstile(): CloudflareTurnstile
     {
         $siteKey = self::string('cloudflareTurnstile', 'siteKey');
         $secretKey = self::string('cloudflareTurnstile', 'secretKey');
-        return $siteKey !== null && $secretKey !== null
-            ? new CloudflareTurnstile($siteKey, $secretKey)
-            : null;
+        if ($siteKey === null || $secretKey === null) {
+            throw new InvalidConfigException('Cloudflare Turnstile is not configured.');
+        }
+
+        return new CloudflareTurnstile($siteKey, $secretKey);
     }
 
     public static function discord(): OAuthClient

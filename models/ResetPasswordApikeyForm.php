@@ -16,7 +16,6 @@ use Yii;
 use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\UserNotifier;
-use yii\base\InvalidConfigException;
 use yii\base\Model;
 use yii\helpers\ArrayHelper;
 use yii\httpclient\Client;
@@ -109,10 +108,8 @@ final class ResetPasswordApikeyForm extends Model
             return;
         }
 
-        $turnstile = AppParams::cloudflareTurnstile()
-            ?? throw new InvalidConfigException('Cloudflare Turnstile is not configured.');
         $cfData = [
-            'secret' => $turnstile->secretKey,
+            'secret' => AppParams::cloudflareTurnstile()->secretKey,
             'response' => $this->cf_turnstile_response,
         ];
 

@@ -14,7 +14,6 @@ use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\models\ResetPasswordApikeyForm;
 use yii\base\Action;
-use yii\base\InvalidConfigException;
 use yii\web\Controller;
 use yii\web\Request;
 use yii\web\Response;
@@ -27,9 +26,7 @@ final class ResetPasswordApikeyAction extends Action
 {
     public function run(): string|Response
     {
-        $turnstile = AppParams::cloudflareTurnstile()
-            ?? throw new InvalidConfigException('Cloudflare Turnstile is not configured.');
-        $cfToken = $turnstile->siteKey;
+        $cfToken = AppParams::cloudflareTurnstile()->siteKey;
 
         $request = TypeHelper::instanceOf(Yii::$app->request, Request::class);
         $form = Yii::createObject(ResetPasswordApikeyForm::class);
