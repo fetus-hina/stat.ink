@@ -14,9 +14,11 @@ use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Password;
 use app\components\helpers\TypeHelper;
+use yii\base\InvalidConfigException;
 use yii\base\Model;
 use yii\helpers\ArrayHelper;
 use yii\httpclient\Client;
@@ -136,9 +138,8 @@ final class ResetPasswordRecoveryKeyForm extends Model
         }
 
         $cfData = [
-            'secret' => TypeHelper::string(
-                ArrayHelper::getValue(Yii::$app->params, 'cloudflareTurnstile.secretKey'),
-            ),
+            'secret' => AppParams::cloudflareTurnstile()->secretKey
+                ?? throw new InvalidConfigException('Cloudflare Turnstile is not configured.'),
             'response' => $this->cf_turnstile_response,
         ];
 

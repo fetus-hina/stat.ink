@@ -15,6 +15,7 @@ use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version;
 use Override;
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\CombinedBattles;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\FeedEntryContent;
@@ -27,7 +28,6 @@ use app\models\User3FeedForm;
 use jp3cki\uuid\NS as UuidNS;
 use jp3cki\uuid\Uuid;
 use yii\base\Action;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -493,7 +493,7 @@ final class User3Action extends Action
             return $urls;
         }
 
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true) {
+        if (AppParams::useS3ImgGen()) {
             return [
                 vsprintf('https://s3-img-gen.stats.ink/results/%s/%s.jpg', [
                     rawurlencode($lang),

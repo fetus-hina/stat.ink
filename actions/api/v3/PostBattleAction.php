@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\actions\api\v3\traits\ApiInitializerTrait;
 use app\components\formatters\api\v3\BattleApiFormatter;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\components\jobs\BattlePlayedWith3Job;
 use app\components\jobs\S3ImgGenPrefetchJob;
@@ -190,7 +191,7 @@ final class PostBattleAction extends Action
         // Prefetch s3-img-gen
         if (
             !$user->hide_data_on_toppage &&
-            ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true &&
+            AppParams::useS3ImgGen() &&
             false // disabled for now
         ) {
             Yii::$app->queue

@@ -10,11 +10,11 @@ declare(strict_types=1);
 namespace app\actions\user;
 
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\models\ResetPasswordRecoveryKeyForm;
 use yii\base\Action;
 use yii\base\InvalidConfigException;
-use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\Request;
 use yii\web\Response;
@@ -22,16 +22,13 @@ use yii\web\Response;
 use function compact;
 use function implode;
 use function is_array;
-use function is_string;
 
 final class ResetPasswordRecoveryKeyAction extends Action
 {
     public function run(): string|Response
     {
-        $cfToken = ArrayHelper::getValue(Yii::$app->params, 'cloudflareTurnstile.siteKey');
-        if (!is_string($cfToken)) {
-            throw new InvalidConfigException('Cloudflare Turnstile is not configured.');
-        }
+        $cfToken = AppParams::cloudflareTurnstile()->siteKey
+            ?? throw new InvalidConfigException('Cloudflare Turnstile is not configured.');
 
         $request = TypeHelper::instanceOf(Yii::$app->request, Request::class);
         $form = Yii::createObject(ResetPasswordRecoveryKeyForm::class);

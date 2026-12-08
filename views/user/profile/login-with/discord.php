@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\AppParams;
 use app\components\widgets\Icon;
 use app\models\User;
 use yii\helpers\Html;
@@ -17,7 +18,7 @@ use yii\web\View;
  * @var View $this
  */
 
-$configured = Yii::$app->params['discord']['read_enabled'];
+$configured = AppParams::discord()->enabled;
 if (!$configured) {
   echo Html::tag(
     'tr',

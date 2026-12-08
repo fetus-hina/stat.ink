@@ -11,12 +11,12 @@ namespace app\models;
 
 use Override;
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\ExpressionInterface;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\httpclient\Client as HttpClient;
@@ -420,7 +420,7 @@ final class Slack extends ActiveRecord
                 $battle->battleImageResult3->filename,
             ]);
         } elseif (
-            ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true &&
+            AppParams::useS3ImgGen() &&
             $battle->rule !== null
         ) {
             $attachment['image_url'] = vsprintf('https://s3-img-gen.stats.ink/results/%s/%s.jpg', [

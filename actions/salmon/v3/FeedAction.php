@@ -15,6 +15,7 @@ use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version as FeedVersion;
 use Override;
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\CombinedBattles;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\FeedEntryContent;
@@ -28,7 +29,6 @@ use app\models\User;
 use jp3cki\uuid\NS as UuidNS;
 use jp3cki\uuid\Uuid;
 use yii\base\Action;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -387,7 +387,7 @@ final class FeedAction extends Action
 
     private function getEntryImageUrl(Salmon3 $model, string $lang): ?string
     {
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true) {
+        if (AppParams::useS3ImgGen()) {
             return vsprintf('https://s3-img-gen.stats.ink/salmon/%s/%s.jpg', [
                 rawurlencode($lang),
                 rawurlencode($model->uuid),

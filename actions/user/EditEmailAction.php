@@ -12,6 +12,7 @@ namespace app\actions\user;
 use Override;
 use Yii;
 use app\components\helpers\AddressUpdatedEmailSender;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\models\EmailForm;
 use app\models\EmailVerifyForm;
@@ -93,7 +94,7 @@ final class EditEmailAction extends ViewAction
                         'code' => $verifyCode,
                     ],
                 );
-                $mail->setFrom(Yii::$app->params['notifyEmail'])
+                $mail->setFrom(AppParams::notifyEmail())
                     ->setTo($form->email)
                     ->setSubject(Yii::t(
                         'app-email',

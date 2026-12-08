@@ -113,7 +113,7 @@ final class UserNotifier
         try {
             $sent = Yii::$app->mailer
                 ->compose(['text' => $view], ['user' => $user, ...($params !== null ? $params() : [])])
-                ->setFrom(Yii::$app->params['notifyEmail'])
+                ->setFrom(AppParams::notifyEmail())
                 ->setTo([$user->email => $user->name])
                 ->setSubject($subject(self::subjectParams($user), self::language($user)))
                 ->send();

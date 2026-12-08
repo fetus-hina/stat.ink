@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\PasskeyLoginNavbarAsset;
+use app\components\helpers\AppParams;
 use app\components\widgets\Icon;
 use app\components\widgets\UserIcon;
 use yii\helpers\Html;
@@ -20,9 +21,9 @@ use yii\web\View;
  */
 
 $user = Yii::$app->user->getIdentity();
-$discordEnabled = Yii::$app->params['discord']['read_enabled'];
-$googleEnabled = Yii::$app->params['google']['read_enabled'];
-$twitterEnabled = Yii::$app->params['twitter']['read_enabled'];
+$discordEnabled = AppParams::discord()->enabled;
+$googleEnabled = AppParams::google()->enabled;
+$twitterEnabled = AppParams::twitter()->enabled;
 
 if ($user === null) {
     PasskeyLoginNavbarAsset::register($this);

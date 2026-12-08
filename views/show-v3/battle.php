@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\assets\BattleDetailAsset;
 use app\components\formatters\v3\BattleSummaryFormatter;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo3;
@@ -40,7 +41,7 @@ $canonicalUrl = Url::to(
   true,
 );
 
-$isS3ImgGenAvailable = ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true &&
+$isS3ImgGenAvailable = AppParams::useS3ImgGen() &&
   $model->rule !== null;
 $s3ImgGenUrl = $isS3ImgGenAvailable
   ? vsprintf('https://s3-img-gen.stats.ink/results/%s/%s.jpg', [

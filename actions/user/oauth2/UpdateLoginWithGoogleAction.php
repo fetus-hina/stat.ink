@@ -12,6 +12,7 @@ namespace app\actions\user\oauth2;
 use League\OAuth2\Client\Provider\Google as GoogleProvider;
 use Override;
 use Yii;
+use app\components\helpers\AppParams;
 use app\models\LoginWithGoogle;
 use app\models\User;
 use yii\helpers\Url;
@@ -21,15 +22,15 @@ final class UpdateLoginWithGoogleAction extends AbstractOAuth2UpdateLoginAction
     #[Override]
     protected function isProviderEnabled(): bool
     {
-        return Yii::$app->params['google']['read_enabled'];
+        return AppParams::google()->enabled;
     }
 
     #[Override]
     protected function createProvider(): GoogleProvider
     {
         return new GoogleProvider([
-            'clientId' => Yii::$app->params['google']['client_id'],
-            'clientSecret' => Yii::$app->params['google']['client_secret'],
+            'clientId' => AppParams::google()->clientId,
+            'clientSecret' => AppParams::google()->clientSecret,
             'redirectUri' => Url::to(['user/update-login-with-google'], true),
         ]);
     }

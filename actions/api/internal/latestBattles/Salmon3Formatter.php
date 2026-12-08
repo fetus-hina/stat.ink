@@ -12,9 +12,9 @@ namespace app\actions\api\internal\latestBattles;
 use Yii;
 use app\assets\s3PixelIcons\ModeBackgroundAsset;
 use app\assets\s3PixelIcons\SalmonModeIconAsset;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\web\AssetManager;
 
@@ -119,7 +119,7 @@ trait Salmon3Formatter
 
     private static function salmonImage3(Salmon3 $model): ?string
     {
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true) {
+        if (AppParams::useS3ImgGen()) {
             return vsprintf('https://s3-img-gen.stats.ink/salmon/%s/%s.jpg', [
                 rawurlencode(Yii::$app->language),
                 rawurlencode($model->uuid),
@@ -131,7 +131,7 @@ trait Salmon3Formatter
 
     private static function salmonThumb3(Salmon3 $model): ?string
     {
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true) {
+        if (AppParams::useS3ImgGen()) {
             return vsprintf('https://s3-img-gen.stats.ink/salmon/thumb-<w>x<h>/%s/%s.jpg', [
                 rawurlencode(Yii::$app->language),
                 rawurlencode($model->uuid),

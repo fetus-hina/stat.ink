@@ -12,6 +12,7 @@ use app\assets\ChartJsErrorBarsAsset;
 use app\assets\ColorSchemeAsset;
 use app\assets\RatioAsset;
 use app\assets\ShadowAsset;
+use app\components\helpers\AppParams;
 use app\components\helpers\OgpHelper;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
@@ -21,7 +22,6 @@ use app\models\Season3;
 use app\models\SplatoonVersion3;
 use app\models\Weapon3;
 use yii\base\Model;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
@@ -55,8 +55,8 @@ $disableCache = YII_ENV_DEV;
 // The fragment cache serializes the ID and the variations into its key
 $cacheVariations = [
   Json::encode($data),
-  ArrayHelper::getValue(Yii::$app->params, 'gitRevision.longHash'),
-  ArrayHelper::getValue(Yii::$app->params, 'assetRevision'),
+  AppParams::gitRevision()?->longHash,
+  AppParams::assetRevision(),
   Yii::$app->version,
   Yii::$app->language,
   1, // cache version

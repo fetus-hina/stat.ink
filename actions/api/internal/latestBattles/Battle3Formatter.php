@@ -13,9 +13,9 @@ use Yii;
 use app\assets\s3PixelIcons\LobbyIconAsset;
 use app\assets\s3PixelIcons\ModeBackgroundAsset;
 use app\assets\s3PixelIcons\RuleIconAsset;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\models\Battle3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\web\AssetManager;
 
@@ -58,7 +58,7 @@ trait Battle3Formatter
             );
         }
 
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true) {
+        if (AppParams::useS3ImgGen()) {
             return vsprintf('https://s3-img-gen.stats.ink/results/%s/%s.jpg', [
                 rawurlencode(Yii::$app->language),
                 rawurlencode($model->uuid),
@@ -83,7 +83,7 @@ trait Battle3Formatter
             return null;
         }
 
-        if (ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true) {
+        if (AppParams::useS3ImgGen()) {
             return vsprintf('https://s3-img-gen.stats.ink/results/thumb-<w>x<h>/%s/%s.jpg', [
                 rawurlencode(Yii::$app->language),
                 rawurlencode($model->uuid),

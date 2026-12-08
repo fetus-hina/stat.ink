@@ -8,8 +8,8 @@
 declare(strict_types=1);
 
 use app\assets\InlineListAsset;
+use app\components\helpers\AppParams;
 use app\components\helpers\DateTimeHelper;
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -21,24 +21,10 @@ use yii\web\View;
 
 InlineListAsset::register($this);
 
-$params = Yii::$app->params;
-
 $ver = Yii::$app->version;
-// config/git-revision.php is generated at deployment and may be absent, so the values are checked
-// whether PHPStan knows the file or not
-$revL = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.longHash'));
-$revS = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.shortHash'));
-$tmp = TypeHelper::stringOrNull(ArrayHelper::getValue($params, 'gitRevision.lastCommitted'));
-if (!TypeHelper::isBlank($tmp)) {
-  $committed = new DateTimeImmutable($tmp)->setTimezone(new DateTimeZone(Yii::$app->timeZone));
-} else {
-  $committed = null;
-}
-
-$discordInviteCode = ArrayHelper::getValue(Yii::$app->params, 'discordInviteCode');
-if (!is_string($discordInviteCode)) {
-  $discordInviteCode = null;
-}
+$revision = AppParams::gitRevision();
+$committed = $revision?->lastCommitted?->setTimezone(new DateTimeZone(Yii::$app->timeZone));
+$discordInviteCode = AppParams::discordInviteCode();
 
 ?>
 <footer class="footer">
@@ -50,12 +36,12 @@ if (!is_string($discordInviteCode)) {
           'Version %s',
           Html::encode($ver),
         ),
-        (!TypeHelper::isBlank($revL) && !TypeHelper::isBlank($revS))
+        $revision !== null
           ? sprintf(
             'Revision %s',
             Html::a(
-              Html::encode($revS),
-              'https://github.com/fetus-hina/stat.ink/tree/' . $revL,
+              Html::encode($revision->shortHash),
+              'https://github.com/fetus-hina/stat.ink/tree/' . $revision->longHash,
             ),
           )
           : null,
@@ -147,7 +133,7 @@ if (!is_string($discordInviteCode)) {
                   Html::encode(Yii::t('app-site', 'Open Source Licenses')),
                   ['/site/license'],
                 ),
-                !TypeHelper::isBlank($discordInviteCode)
+                $discordInviteCode !== null
                   ? Html::a(
                     Html::img(
                       'https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white',
