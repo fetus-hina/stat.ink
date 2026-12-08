@@ -14,10 +14,6 @@ parameters:
 
 services:
   -
-    class: app\components\phpstan\YiiParamsGetValueReturnTypeExtension
-    tags:
-      - phpstan.broker.dynamicStaticMethodReturnTypeExtension
-  -
     class: app\components\phpstan\ArrayHelperGetColumnReturnTypeExtension
     tags:
       - phpstan.broker.dynamicStaticMethodReturnTypeExtension
