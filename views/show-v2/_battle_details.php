@@ -51,10 +51,10 @@ use yii\widgets\DetailView;
       throw new LogicException('Unexpected format');
     }
     $captionOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
+      TypeHelper::array($attribute['captionOptions'] ?? []),
     );
     $contentOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
+      TypeHelper::array($attribute['contentOptions'] ?? []),
     );
     return strtr(
       '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>',

@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\models\Rule3;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 /**
@@ -25,7 +24,7 @@ foreach ($rules as $ruleKey => $rule) {
   echo $this->render('cell-data', [
     'map' => null,
     'rule' => $rule,
-    'stats' => ArrayHelper::getValue($totalStats, $ruleKey),
+    'stats' => $totalStats[$ruleKey] ?? null,
     'user' => $user,
   ]);
 }

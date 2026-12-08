@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\models\Map3;
 use app\models\Rule3;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\web\View;
 
 /**
@@ -32,7 +31,7 @@ foreach ($maps as $mapKey => $map) {
     echo $this->render('cell-data', [
       'map' => $map,
       'rule' => $rule,
-      'stats' => ArrayHelper::getValue($mapStats, [$mapKey, $ruleKey]),
+      'stats' => $mapStats[$mapKey][$ruleKey] ?? null,
       'user' => $user,
     ]);
   }

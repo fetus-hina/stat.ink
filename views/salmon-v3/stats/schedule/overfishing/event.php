@@ -11,7 +11,6 @@ use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\SalmonEvent3;
 use app\models\SalmonWaterLevel2;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\i18n\Formatter;
 use yii\web\View;
@@ -50,13 +49,13 @@ if ($stats === []) {
   <?= Html::tag(
     'td',
     implode(' ', [
-      ArrayHelper::getValue($tides, [$stat['tide_id'], 'key'])
+      ($tides[$stat['tide_id']]->key ?? null)
         |> TypeHelper::string(...)
         |> Icon::s3SalmonTide(...),
       Html::encode(
         Yii::t(
           'app-salmon-tide2',
-          TypeHelper::string(ArrayHelper::getValue($tides, [$stat['tide_id'], 'name'])),
+          TypeHelper::string($tides[$stat['tide_id']]->name ?? null),
         ),
       ),
     ]),

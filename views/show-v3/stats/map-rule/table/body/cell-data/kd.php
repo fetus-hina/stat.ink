@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -43,13 +42,13 @@ echo Html::tag(
   implode(' / ', [
     $f(
       Yii::t('app-results', 'Avg Kills'),
-      TypeHelper::floatOrNull(ArrayHelper::getValue($stats, 'kills', null)),
-      TypeHelper::floatOrNull(ArrayHelper::getValue($stats, 'kill_stddev', null)),
+      TypeHelper::floatOrNull($stats['kills'] ?? null),
+      TypeHelper::floatOrNull($stats['kill_stddev'] ?? null),
     ),
     $f(
       Yii::t('app-results', 'Avg Deaths'),
-      TypeHelper::floatOrNull(ArrayHelper::getValue($stats, 'deaths', null)),
-      TypeHelper::floatOrNull(ArrayHelper::getValue($stats, 'death_stddev', null)),
+      TypeHelper::floatOrNull($stats['deaths'] ?? null),
+      TypeHelper::floatOrNull($stats['death_stddev'] ?? null),
     ),
   ]),
   [

@@ -119,14 +119,14 @@ $sendouInkUrl = SendouInk::getBuildUrl3($player->weapon, ...$gears);
     <span class="d-inline-block gear-block"><?= implode('', [
       Html::tag(
         'span',
-        Icon::s3Ability(ArrayHelper::getValue($gear ?? [], 'ability.key', 'unknown')) ?? '',
+        Icon::s3Ability($gear->ability->key ?? 'unknown') ?? '',
         ['class' => 'main-ability'],
       ),
       Html::tag(
         'span',
         implode('', array_map(
           static fn (?GearConfigurationSecondary3 $secondary): string => (string)Icon::s3Ability(
-            ArrayHelper::getValue($secondary ?? [], 'ability.key', 'unknown'),
+            $secondary->ability->key ?? 'unknown',
           ),
           array_slice(
             array_merge(

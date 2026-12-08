@@ -45,8 +45,8 @@ $percent = static function ($value, $number = 1) use ($f): string {
     if (trim($value) === '') {
       return '';
     }
-    $captionOptions = Html::renderTagAttributes(TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])));
-    $contentOptions = Html::renderTagAttributes(TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])));
+    $captionOptions = Html::renderTagAttributes(TypeHelper::array($attribute['captionOptions'] ?? []));
+    $contentOptions = Html::renderTagAttributes(TypeHelper::array($attribute['contentOptions'] ?? []));
     $template = '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>';
     return strtr($template, [
       '{label}' => Html::encode(TypeHelper::string($attribute['label'])),

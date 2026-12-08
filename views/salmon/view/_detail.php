@@ -19,7 +19,6 @@ use app\models\SalmonSchedule2;
 use app\models\SalmonTitle2;
 use app\models\User;
 use yii\bootstrap\Progress;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 use yii\widgets\DetailView;
@@ -271,10 +270,10 @@ $widget = Yii::createObject([
     }
 
     $captionOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
+      TypeHelper::array($attribute['captionOptions'] ?? []),
     );
     $contentOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
+      TypeHelper::array($attribute['contentOptions'] ?? []),
     );
     return strtr('<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>', [
       '{label}' => TypeHelper::string($attribute['label']),

@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\models\Rule3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -76,8 +75,8 @@ $fmt = Yii::$app->formatter;
       ) . "\n" ?>
 <?php foreach (range(0, 20) as $k) { ?>
       <?= $this->render('table/cell', [
-        'battles' => (int)ArrayHelper::getValue($data, [$d, $k, 'battles']),
-        'wins' => (int)ArrayHelper::getValue($data, [$d, $k, 'wins']),
+        'battles' => $data[$d][$k]['battles'] ?? 0,
+        'wins' => $data[$d][$k]['wins'] ?? 0,
       ]) . "\n" ?>
 <?php } ?>
     </tr>

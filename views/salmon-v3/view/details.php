@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\i18n\Formatter;
 use yii\web\View;
@@ -35,10 +34,10 @@ echo DetailView::widget([
       throw new LogicException('Unexpected format');
     }
     $captionOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
+      TypeHelper::array($attribute['captionOptions'] ?? []),
     );
     $contentOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
+      TypeHelper::array($attribute['contentOptions'] ?? []),
     );
     return strtr(
       '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>',

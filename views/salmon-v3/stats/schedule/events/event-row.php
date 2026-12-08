@@ -7,11 +7,9 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\models\SalmonEvent3;
 use app\models\SalmonWaterLevel2;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -50,12 +48,12 @@ foreach ($eventStats as $row1) {
 <?php foreach ($tides as $tide) { ?>
 <?php $row = $tideStats[$tide->id] ?? null; ?>
   <?= $this->render('event-row/tide', [
-    'cleared' => TypeHelper::intOrNull(ArrayHelper::getValue($row ?? [], 'cleared')),
+    'cleared' => $row['cleared'] ?? null,
     'tideWaves' => $totalWavesPerTide[$tide->id] ?? 0,
-    'totalDelivered' => TypeHelper::intOrNull(ArrayHelper::getValue($row ?? [], 'total_delivered')),
-    'totalQuota' => TypeHelper::intOrNull(ArrayHelper::getValue($row ?? [], 'total_quota')),
+    'totalDelivered' => $row['total_delivered'] ?? null,
+    'totalQuota' => $row['total_quota'] ?? null,
     'totalWaves' => $totalWaves,
-    'waves' => TypeHelper::intOrNull(ArrayHelper::getValue($row ?? [], 'waves')),
+    'waves' => $row['waves'] ?? null,
   ]) . "\n" ?>
 <?php } ?>
 </tr>

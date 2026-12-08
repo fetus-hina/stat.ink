@@ -16,7 +16,6 @@ use app\components\widgets\UserMiniInfo3;
 use app\models\Battle3FilterForm;
 use app\models\User;
 use yii\data\BaseDataProvider;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\View;
@@ -77,8 +76,8 @@ OgpHelper::profileV3($this, $user, $permLink);
       $filter->toPermLink(),
       ['show-v3/user-json',
         'full' => preg_match('/^(?:en|ja)-/', (string)Yii::$app->language) === 1 ? null : '1',
-        'page' => ArrayHelper::getValue(Yii::$app->request->get(), 'page'),
-        'per-page' => ArrayHelper::getValue(Yii::$app->request->get(), 'per-page'),
+        'page' => Yii::$app->request->get('page'),
+        'per-page' => Yii::$app->request->get('per-page'),
         'screen_name' => $user->screen_name,
       ],
     ),

@@ -27,7 +27,6 @@ use app\models\SalmonWaterLevel2;
 use app\models\SalmonWeapon3;
 use app\models\Special3;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use yii\web\View;
@@ -81,7 +80,7 @@ OgpHelper::profileV3(
   description: Yii::t('app-salmon3', "{name}'s Salmon Stats", ['name' => $user->name]),
 );
 
-$played = TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'count'));
+$played = TypeHelper::intOrNull($stats['count'] ?? null);
 
 ?>
 <div class="container">
