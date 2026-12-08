@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 $tryLoad = static fn (string $path, $default = null): mixed => file_exists($path) && is_file($path) && is_readable($path) ? require $path : $default;
 
+// The config is read before the request component exists (and also by the console)
 $isOfficialStatink = ($_SERVER['HTTP_HOST'] ?? 'stat.ink') === 'stat.ink';
 $isProductionDB = false;
 if ($isOfficialStatink) {

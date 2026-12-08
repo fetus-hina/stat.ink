@@ -9,11 +9,10 @@ declare(strict_types=1);
 
 namespace app\commands;
 
-use Exception;
 use Override;
-use RuntimeException;
 use Throwable;
 use Yii;
+use app\components\helpers\EnvPlaceholder;
 use app\components\helpers\GeoipCipher;
 use app\components\helpers\Resource;
 use app\components\helpers\ShellCommand;
@@ -45,7 +44,6 @@ use function is_file;
 use function is_readable;
 use function is_string;
 use function is_writable;
-use function preg_last_error_msg;
 use function preg_replace_callback;
 use function random_bytes;
 use function rename;
@@ -327,7 +325,7 @@ final class GeoipController extends Controller
         $success = true;
         foreach ($this->saveFiles as $tgzFileName => $info) {
             $tgzFilePath = rtrim(Yii::getAlias(static::BASE_DIR), '/') . '/' . $tgzFileName;
-            if (!$this->downloadFile($this->rewriteEnvValue($info['url']), $tgzFilePath)) {
+            if (!$this->downloadFile(EnvPlaceholder::expand($info['url']), $tgzFilePath)) {
                 $success = false;
                 continue;
             }
@@ -428,25 +426,6 @@ final class GeoipController extends Controller
 
         fwrite(STDERR, "Extracted.\n");
         return true;
-    }
-
-    protected function rewriteEnvValue(string $text): string
-    {
-        return preg_replace_callback(
-            '/(?:\[|%5[bB])([0-9A-Z_]+)(?:\]|%5[dD])/',
-            static function (array $match): string {
-                $envName = $match[1];
-                $value = $_SERVER[$envName] ?? null;
-                if (!is_string($value)) {
-                    throw new Exception(vsprintf('The environment variable `%s` is not defined.', [
-                        $envName,
-                    ]));
-                }
-
-                return $value;
-            },
-            $text,
-        ) ?? throw new RuntimeException(preg_last_error_msg());
     }
 
     private function downloadTo(string $url, string $savePath): bool

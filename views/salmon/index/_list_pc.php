@@ -456,7 +456,7 @@ SalmonWorkListAsset::register($this);
                 ['salmon/index',
                   'screen_name' => $user->screen_name,
                   'filter' => ArrayHelper::merge(
-                    (array)($_GET['filter'] ?? []),
+                    TypeHelper::arrayOrNull(Yii::$app->request->get('filter')) ?? [],
                     ['filter' => sprintf('rotation:%d', $shift->period)],
                   ),
                 ],

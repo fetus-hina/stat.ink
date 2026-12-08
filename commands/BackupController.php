@@ -25,6 +25,7 @@ use function escapeshellarg;
 use function fclose;
 use function file_exists;
 use function getcwd;
+use function getenv;
 use function mkdir;
 use function parse_str;
 use function preg_match;
@@ -167,8 +168,8 @@ final class BackupController extends Controller
             'XDG_DATA_DIRS',
         ];
         foreach ($copies as $key) {
-            $value = TypeHelper::stringOrNull($_SERVER[$key] ?? null);
-            if ($value !== null) {
+            $value = getenv($key);
+            if ($value !== false) {
                 $env[$key] = $value;
             }
         }

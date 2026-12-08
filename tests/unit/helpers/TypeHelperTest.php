@@ -181,6 +181,14 @@ final class TypeHelperTest extends Unit
         TypeHelper::array('not array');
     }
 
+    public function testArrayOrNull(): void
+    {
+        $this->assertSame(['a' => 1], TypeHelper::arrayOrNull(['a' => 1]));
+        $this->assertSame([], TypeHelper::arrayOrNull([]));
+        $this->assertNull(TypeHelper::arrayOrNull('abc'));
+        $this->assertNull(TypeHelper::arrayOrNull(null));
+    }
+
     public function testArrayOfReturnsTheArrayWhenEveryElementMatches(): void
     {
         $a = new stdClass();

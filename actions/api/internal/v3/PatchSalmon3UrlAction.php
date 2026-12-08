@@ -102,7 +102,7 @@ final class PatchSalmon3UrlAction extends Action
     public function run(): array
     {
         $form = Yii::createObject(PatchBattle3UrlForm::class);
-        $form->load($_POST, '');
+        $form->load(Yii::$app->request->getBodyParamsAsArray(), '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors());
         }

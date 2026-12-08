@@ -15,12 +15,10 @@ use app\components\helpers\TypeHelper;
 use app\models\ResetPasswordRecoveryKeyForm;
 use yii\base\Action;
 use yii\web\Controller;
-use yii\web\Request;
 use yii\web\Response;
 
 use function compact;
 use function implode;
-use function is_array;
 
 final class ResetPasswordRecoveryKeyAction extends Action
 {
@@ -28,11 +26,10 @@ final class ResetPasswordRecoveryKeyAction extends Action
     {
         $cfToken = AppParams::cloudflareTurnstile()->siteKey;
 
-        $request = TypeHelper::instanceOf(Yii::$app->request, Request::class);
+        $request = Yii::$app->request;
         $form = Yii::createObject(ResetPasswordRecoveryKeyForm::class);
         if ($request->isPost) {
-            $params = $request->post();
-            if ($form->load(is_array($params) ? $params : [])) {
+            if ($form->load($request->getBodyParamsAsArray())) {
                 $form->cf_turnstile_response = TypeHelper::stringOrNull($request->post('cf-turnstile-response')) ?? '';
                 if (
                     $form->validate() &&

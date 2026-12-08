@@ -26,7 +26,6 @@ use yii\web\ViewAction as BaseAction;
 use function array_merge;
 use function base64_encode;
 use function file_get_contents;
-use function is_array;
 use function is_string;
 use function json_encode;
 use function json_last_error_msg;
@@ -44,10 +43,9 @@ final class CreateAction extends BaseAction
     #[Override]
     public function run(): array|Response
     {
-        $request = Yii::$app->getRequest();
+        $request = Yii::$app->request;
         $form = new PostBattleForm();
-        $params = $request->getBodyParams();
-        $form->load(is_array($params) ? $params : [], '');
+        $form->load($request->getBodyParamsAsArray(), '');
         foreach (['image_judge', 'image_result', 'image_gear'] as $key) {
             if (TypeHelper::isBlank($form->$key)) {
                 $form->$key = UploadedFile::getInstanceByName($key);

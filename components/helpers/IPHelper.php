@@ -118,6 +118,7 @@ final class IPHelper
      */
     public static function getRemotePort(): ?int
     {
+        // yii\web\Request has no accessor for it
         return TypeHelper::intOrNull($_SERVER['REMOTE_PORT'] ?? null);
     }
 

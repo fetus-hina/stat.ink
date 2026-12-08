@@ -50,7 +50,7 @@ final class WeaponsUseAction extends Action
     public function run(): string
     {
         $form = Yii::createObject(WeaponCompareForm::class);
-        if (!$form->load($_GET) || !$form->validate()) {
+        if (!$form->load(Yii::$app->request->getQueryParams()) || !$form->validate()) {
             $form = Yii::createObject(WeaponCompareForm::class);
         }
         // 意味のある情報がセットされていないとき、デモ用表示にする

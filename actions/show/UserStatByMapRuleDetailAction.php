@@ -42,7 +42,7 @@ final class UserStatByMapRuleDetailAction extends BaseAction
         }
 
         $filter = new BattleFilterForm();
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         $filter->screen_name = $user->screen_name;
         $filter->validate();
 

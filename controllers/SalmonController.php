@@ -12,8 +12,10 @@ namespace app\controllers;
 use Override;
 use Yii;
 use app\actions\salmon\FeedAction;
+use app\components\helpers\ListViewHelper;
 use app\components\helpers\TypeHelper;
 use app\components\web\Controller;
+use app\enums\ListView;
 use app\models\Salmon2;
 use app\models\Salmon2DeleteForm;
 use app\models\Salmon2FilterForm;
@@ -25,7 +27,6 @@ use yii\filters\VerbFilter;
 use yii\helpers\Url;
 use yii\web\Cookie;
 
-use function is_array;
 use function str_contains;
 use function time;
 
@@ -98,26 +99,24 @@ final class SalmonController extends Controller
         // リスト表示モード切替
         $request = Yii::$app->getRequest();
         if (!TypeHelper::isBlank($request->get('v'))) {
-            $view = $request->get('v');
-            if ($view === 'simple' || $view === 'standard') {
+            $view = ListView::tryFrom(TypeHelper::stringOrEmpty($request->get('v')));
+            if ($view !== null) {
                 Yii::$app->response->cookies->add(
                     new Cookie([
                         'name' => 'work-list',
-                        'value' => $view,
+                        'value' => $view->value,
                         'expire' => time() + 86400 * 366,
                     ]),
                 );
             }
 
-            $next = $_GET;
-            unset($next['v']);
-            $next[0] = 'salmon/index';
+            $next = ListViewHelper::redirectParams('salmon/index', $request->getQueryParams());
             $this->redirect(Url::to($next));
             return null;
         }
 
         $filter = Yii::createObject(Salmon2FilterForm::class);
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
 
         $query = Salmon2::find()
             ->orderBy(['id' => SORT_DESC])
@@ -250,8 +249,7 @@ final class SalmonController extends Controller
         }
 
         $form = Yii::createObject(Salmon2DeleteForm::class);
-        $params = Yii::$app->getRequest()->post();
-        $form->load(is_array($params) ? $params : []);
+        $form->load(Yii::$app->request->getBodyParamsAsArray());
         $form->model = $model;
         if ($form->delete()) {
             $this->redirect(

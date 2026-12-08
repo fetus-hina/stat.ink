@@ -11,7 +11,9 @@ namespace app\actions\show;
 
 use Override;
 use Yii;
+use app\components\helpers\ListViewHelper;
 use app\components\helpers\TypeHelper;
+use app\enums\ListView;
 use app\models\Battle;
 use app\models\BattleFilterForm;
 use app\models\User;
@@ -39,20 +41,18 @@ final class UserAction extends BaseAction
 
         // リスト表示モード切替
         if (!TypeHelper::isBlank($request->get('v'))) {
-            $view = $request->get('v');
-            if ($view === 'simple' || $view === 'standard') {
+            $view = ListView::tryFrom(TypeHelper::stringOrEmpty($request->get('v')));
+            if ($view !== null) {
                 Yii::$app->response->cookies->add(
                     new Cookie([
                         'name' => 'battle-list',
-                        'value' => $view,
+                        'value' => $view->value,
                         'expire' => time() + 86400 * 366,
                     ]),
                 );
             }
 
-            $next = $_GET;
-            unset($next['v']);
-            $next[0] = 'show/user';
+            $next = ListViewHelper::redirectParams('show/user', $request->getQueryParams());
             $this->controller->redirect(Url::to($next));
             return null;
         }
@@ -72,7 +72,7 @@ final class UserAction extends BaseAction
             ]);
 
         $filter = new BattleFilterForm();
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         $filter->screen_name = $user->screen_name;
         if ($filter->validate()) {
             $battle->filter($filter);

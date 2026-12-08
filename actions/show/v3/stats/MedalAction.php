@@ -61,7 +61,7 @@ final class MedalAction extends Action
         }
 
         $filter = Yii::createObject(Battle3FilterForm::class);
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         $filter->validate();
 
         $data = Yii::$app->db->transaction(

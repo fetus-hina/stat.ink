@@ -39,12 +39,12 @@ final class UserStatCauseOfDeathAction extends BaseAction
         }
 
         $filter = new BattleFilterForm();
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         $filter->screen_name = $user->screen_name;
         $filter->validate();
 
         $group = new CauseOfDeathGroupForm();
-        $group->load($_GET);
+        $group->load(Yii::$app->request->getQueryParams());
         $group->validate();
 
         return $this->controller->render('user-stat-cause-of-death', [

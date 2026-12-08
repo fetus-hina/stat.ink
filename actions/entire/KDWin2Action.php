@@ -32,7 +32,7 @@ final class KDWin2Action extends ViewAction
     public function run(): ?string
     {
         $filter = Yii::createObject(KDWin2FilterForm::class);
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         if ($filter->validate()) {
             if (TypeHelper::isBlank($filter->version)) {
                 $latest = $this->getLatestVersionGroup();

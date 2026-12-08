@@ -47,8 +47,7 @@ final class PostBattleAction extends Action
     public function run(): Response
     {
         $form = Yii::createObject(PostBattleForm::class);
-        $params = Yii::$app->request->getBodyParams();
-        $form->load(is_array($params) ? $params : [], '');
+        $form->load(Yii::$app->request->getBodyParamsAsArray(), '');
         foreach (['image_judge', 'image_result', 'image_gear'] as $key) {
             if (TypeHelper::isBlank($form->$key)) {
                 $form->$key = UploadedFile::getInstanceByName($key);

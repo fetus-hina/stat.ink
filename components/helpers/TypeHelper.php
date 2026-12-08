@@ -186,6 +186,16 @@ final class TypeHelper
     }
 
     /**
+     * The value if it is an array, or null
+     *
+     * @return array<mixed>|null
+     */
+    public static function arrayOrNull(mixed $value): ?array
+    {
+        return is_array($value) ? $value : null;
+    }
+
+    /**
      * Checks that the value is an array whose elements are all instances of the class
      *
      * @template T of object

@@ -24,7 +24,6 @@ use yii\helpers\Url;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
-use function is_array;
 use function rawurlencode;
 use function vsprintf;
 
@@ -42,8 +41,7 @@ final class PostSalmonAction extends Action
     public function run(): Response
     {
         $form = Yii::createObject(PostSalmonForm::class);
-        $params = Yii::$app->request->getBodyParams();
-        $form->load(is_array($params) ? $params : [], '');
+        $form->load(Yii::$app->request->getBodyParamsAsArray(), '');
 
         $battle = $form->save();
         if ($battle === null) {
