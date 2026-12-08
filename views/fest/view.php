@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\SnsWidget;
 use app\models\Splatfest;
 use app\models\SplatfestTeam;
@@ -85,8 +84,8 @@ if ($bravo->color_hue !== null) {
 $this->registerJs(
   sprintf(
     'window.fest={start:new Date(%d*1000),end:new Date(%d*1000),data:%s};',
-    TypeHelper::int(strtotime($fest->start_at)),
-    TypeHelper::int(strtotime($fest->end_at)),
+    new DateTimeImmutable($fest->start_at)->getTimestamp(),
+    new DateTimeImmutable($fest->end_at)->getTimestamp(),
     Json::encode($results),
   ),
   View::POS_BEGIN,

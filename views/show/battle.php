@@ -14,6 +14,7 @@ use app\assets\BattleTimelineAsset;
 use app\assets\GearCalcAsset;
 use app\assets\GraphIconAsset;
 use app\assets\PhotoSwipeAsset;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\IkalogVersion;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\EmbedVideo;
@@ -698,7 +699,7 @@ $this->registerCss(implode('', [
           <tr>
             <th><?= Html::encode(Yii::t('app', 'Data Sent')) ?></th>
             <td>
-<?php if ($battle->at !== '' && (($_t = strtotime($battle->at)) !== false)) { ?>
+<?php if (($_t = DateTimeHelper::parse($battle->at)) !== null) { ?>
               <?= TimestampColumnWidget::widget([
                 'value' => $battle->at,
                 'showRelative' => true,
@@ -706,7 +707,7 @@ $this->registerCss(implode('', [
 <?php foreach (['dateCreated', 'dateModified', 'datePublished'] as $itemprop) { ?>
               <?= Html::tag('meta', '', [
                 'itemprop' => $itemprop,
-                'content' => gmdate('Y-m-d\TH:i:sP', $_t),
+                'content' => $_t->setTimezone(new DateTimeZone('Etc/UTC'))->format(DateTimeInterface::ATOM),
               ]) . "\n" ?>
 <?php } ?>
 <?php } ?>

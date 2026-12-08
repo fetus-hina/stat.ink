@@ -65,6 +65,21 @@ final class DateTimeHelper
         }
     }
 
+    /**
+     * Seconds from $start to $end, negative when $end is earlier
+     *
+     * Returns null when either cannot be parsed by parse().
+     */
+    public static function elapsedSeconds(?string $start, ?string $end): ?int
+    {
+        $start = self::parse($start);
+        $end = self::parse($end);
+
+        return $start !== null && $end !== null
+            ? $end->getTimestamp() - $start->getTimestamp()
+            : null;
+    }
+
     public static function now(): DateTimeImmutable
     {
         return new DateTimeImmutable()

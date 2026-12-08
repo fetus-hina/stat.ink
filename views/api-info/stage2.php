@@ -105,10 +105,16 @@ $fmt = Yii::$app->formatter;
               : Html::tag(
                 'time',
                 Html::encode($fmt->asDatetime($stage->release_at)),
-                ['datetime' => gmdate(DateTime::ATOM, TypeHelper::int(strtotime($stage->release_at)))],
+                [
+                  'datetime' => new DateTimeImmutable($stage->release_at)
+                    ->setTimezone(new DateTimeZone('Etc/UTC'))
+                    ->format(DateTimeInterface::ATOM),
+                ],
               ),
             ['data' => [
-              'sort-value' => $stage->release_at === null ? -1 : strtotime($stage->release_at),
+              'sort-value' => $stage->release_at === null
+                ? -1
+                : new DateTimeImmutable($stage->release_at)->getTimestamp(),
             ]],
           ) . "\n" ?>
 <?php endif ?>
