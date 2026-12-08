@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\db;
 
 use Closure;
+use LogicException;
 use Throwable;
 use Yii;
 use yii\db\Transaction;
@@ -30,6 +31,9 @@ final class Connection extends \yii\db\Connection
     /**
      * Runs the callback in a transaction, and rolls it back when the result matches $rollBack
      *
+     * A transaction that the callback begins and leaves open is a bug: it is rolled back with the
+     * transaction of this call, and LogicException is thrown.
+     *
      * @template T
      * @param callable(static, Transaction): T $callback
      * @param array<mixed>|(Closure(T): bool)|null $rollBack The results to roll back on, or a
@@ -45,6 +49,10 @@ final class Connection extends \yii\db\Connection
         $level = $transaction->level;
         try {
             $result = $callback($this, $transaction);
+            if ($transaction->isActive && $transaction->level > $level) {
+                throw new LogicException('The callback left a nested transaction open');
+            }
+
             if ($transaction->isActive && $transaction->level === $level) {
                 if (self::isRollBackResult($result, $rollBack ?? [false, null])) {
                     $transaction->rollBack();
@@ -77,9 +85,14 @@ final class Connection extends \yii\db\Connection
             : in_array($result, $rollBack, true);
     }
 
+    /**
+     * Rolls back the transaction of the level, and the nested ones that are left open
+     *
+     * Transaction::rollBack() lowers the level before it fails, so the loop always ends.
+     */
     private function rollbackTransactionOnLevel(Transaction $transaction, int $level): void
     {
-        if ($transaction->isActive && $transaction->level === $level) {
+        while ($transaction->isActive && $transaction->level >= $level) {
             try {
                 $transaction->rollBack();
             } catch (Throwable $e) {
