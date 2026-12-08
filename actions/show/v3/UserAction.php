@@ -12,7 +12,9 @@ namespace app\actions\show\v3;
 use Yii;
 use app\components\formatters\api\v3\BattleApiFormatter;
 use app\components\helpers\BattleSummarizer;
+use app\components\helpers\ListViewHelper;
 use app\components\helpers\TypeHelper;
+use app\enums\ListView;
 use app\models\Battle3;
 use app\models\Battle3FilterForm;
 use app\models\User;
@@ -60,20 +62,18 @@ final class UserAction extends Action
             $this->format !== Response::FORMAT_JSON &&
             (TypeHelper::stringOrNull($request->get('v')) ?? '') !== ''
         ) {
-            $view = $request->get('v');
-            if ($view === 'simple' || $view === 'standard') {
+            $view = ListView::tryFrom(TypeHelper::stringOrEmpty($request->get('v')));
+            if ($view !== null) {
                 Yii::$app->response->cookies->add(
                     new Cookie([
                         'name' => 'battle-list',
-                        'value' => $view,
+                        'value' => $view->value,
                         'expire' => time() + 86400 * 366,
                     ]),
                 );
             }
 
-            $next = Yii::$app->request->getQueryParams();
-            unset($next['v']);
-            $next[0] = 'show-v3/user';
+            $next = ListViewHelper::redirectParams('show-v3/user', $request->getQueryParams());
             return TypeHelper::instanceOf($this->controller, Controller::class)->redirect(Url::to($next));
         }
 
