@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use Closure;
 use DateTimeZone;
 use Override;
 use Yii;
@@ -21,9 +22,7 @@ use yii\helpers\ArrayHelper;
 use function array_map;
 use function array_merge;
 use function array_values;
-use function call_user_func;
 use function count;
-use function is_callable;
 use function sprintf;
 use function str_starts_with;
 use function strcmp;
@@ -59,15 +58,16 @@ final class Map2 extends ActiveRecord
     }
 
     /**
+     * @param (Closure(Map2Query): void)|null $callback
      * @return array<string, string>
      */
-    public static function getSortedMap(mixed $callback = null): array
+    public static function getSortedMap(?Closure $callback = null): array
     {
         Yii::beginProfile(__METHOD__, self::class);
         try {
             $query = self::find();
-            if (is_callable($callback)) {
-                call_user_func($callback, $query);
+            if ($callback !== null) {
+                $callback($query);
             }
 
             return Yii::$app->cache->getOrSet(

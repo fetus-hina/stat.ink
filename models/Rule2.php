@@ -20,8 +20,6 @@ use yii\helpers\ArrayHelper;
 
 use function array_map;
 use function array_values;
-use function call_user_func;
-use function is_callable;
 
 use const SORT_ASC;
 
@@ -99,12 +97,13 @@ final class Rule2 extends ActiveRecord
 
     /**
      * @template T
+     * @param (Closure(ActiveQuery<self>): void)|null $queryCallback
      * @param (Closure(self): T)|string|null $valueCallback
      * @return ($valueCallback is Closure ? array<string, T> : array<string, mixed>)
      */
     public static function getSortedAll(
         ?string $mode,
-        mixed $queryCallback = null,
+        ?Closure $queryCallback = null,
         Closure|string|null $valueCallback = null,
     ): array {
         $query = static::find()->orderBy(['rule2.id' => SORT_ASC]);
@@ -113,8 +112,8 @@ final class Rule2 extends ActiveRecord
                 ->andWhere(['mode2.key' => $mode]);
         }
 
-        if (is_callable($queryCallback)) {
-            call_user_func($queryCallback, $query);
+        if ($queryCallback !== null) {
+            $queryCallback($query);
         }
 
         if ($valueCallback === null) {

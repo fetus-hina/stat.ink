@@ -14,7 +14,6 @@ use Throwable;
 use Yii;
 use yii\db\Transaction;
 
-use function call_user_func;
 use function in_array;
 use function is_array;
 use function is_callable;
@@ -50,7 +49,7 @@ final class Connection extends \yii\db\Connection
         $transaction = $this->beginTransaction($isolationLevel);
         $level = $transaction->level;
         try {
-            $result = call_user_func($callback, $this, $transaction);
+            $result = $callback($this, $transaction);
             if ($transaction->isActive && $transaction->level === $level) {
                 if (
                     is_array($rollBack) &&
@@ -61,7 +60,7 @@ final class Connection extends \yii\db\Connection
                     return $result;
                 } elseif (
                     is_callable($rollBack) &&
-                    call_user_func($rollBack, $result, $this) === true
+                    $rollBack($result, $this) === true
                 ) {
                     $transaction->rollBack();
                     return $result;
