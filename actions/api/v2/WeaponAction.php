@@ -99,14 +99,14 @@ final class WeaponAction extends BaseAction
         foreach ($weapons as $weapon) {
             yield array_merge(
                 [
-                    (string)ArrayHelper::getValue($weapon, 'type.category.key'),
-                    (string)ArrayHelper::getValue($weapon, 'type.key'),
-                    (string)ArrayHelper::getValue($weapon, 'key'),
-                    (string)ArrayHelper::getValue($weapon, 'subweapon.key'),
-                    (string)ArrayHelper::getValue($weapon, 'special.key'),
-                    (string)ArrayHelper::getValue($weapon, 'mainReference.key'),
-                    (string)ArrayHelper::getValue($weapon, 'canonical.key'),
-                    (string)ArrayHelper::getValue($weapon, 'splatnet'),
+                    $weapon->type->category->key,
+                    $weapon->type->key,
+                    $weapon->key,
+                    $weapon->subweapon->key,
+                    $weapon->special->key,
+                    $weapon->mainReference->key,
+                    $weapon->canonical->key,
+                    (string)$weapon->splatnet,
                 ],
                 ArrayHelper::getColumn(
                     $langs,

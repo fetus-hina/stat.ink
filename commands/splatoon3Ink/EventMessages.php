@@ -105,7 +105,7 @@ trait EventMessages
         ];
 
         $updated = false;
-        $eventIds = array_keys(TypeHelper::array(ArrayHelper::getValue($srcJson, 'events')));
+        $eventIds = array_keys(TypeHelper::array($srcJson['events'] ?? null));
         foreach ($eventIds as $eventId) {
             foreach ($categoryMap as $key => $category) {
                 if (

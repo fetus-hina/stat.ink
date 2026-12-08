@@ -11,7 +11,6 @@ use app\components\helpers\TypeHelper;
 use app\models\Rule3;
 use app\models\User;
 use app\models\Weapon3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -39,7 +38,7 @@ echo Html::tag(
   ]),
   [
     'data' => [
-      'sort-value' => TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'battles')) ?? 0,
+      'sort-value' => TypeHelper::intOrNull($stats['battles'] ?? null) ?? 0,
     ],
   ],
 );

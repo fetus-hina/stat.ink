@@ -85,7 +85,7 @@ trait Event
                     static fn (mixed $stage): int => TypeHelper::int(
                         self::key2id(
                             (string)TypeHelper::int(
-                                ArrayHelper::getValue(TypeHelper::array($stage), 'vsStageId'),
+                                TypeHelper::array($stage)['vsStageId'] ?? null,
                             ),
                             Map3::class,
                             Map3Alias::class,
@@ -98,16 +98,16 @@ trait Event
                     static fn (mixed $period): array => [
                         'start_at' => self::parseTimestamp(
                             TypeHelper::string(
-                                ArrayHelper::getValue(TypeHelper::array($period), 'startTime'),
+                                TypeHelper::array($period)['startTime'] ?? null,
                             ),
                         ),
                         'end_at' => self::parseTimestamp(
                             TypeHelper::string(
-                                ArrayHelper::getValue(TypeHelper::array($period), 'endTime'),
+                                TypeHelper::array($period)['endTime'] ?? null,
                             ),
                         ),
                     ],
-                    TypeHelper::array(ArrayHelper::getValue($schedule, 'timePeriods')),
+                    TypeHelper::array($schedule['timePeriods'] ?? null),
                 ),
             ];
         } catch (Throwable $e) {

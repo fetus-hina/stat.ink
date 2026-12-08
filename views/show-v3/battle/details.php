@@ -7,11 +7,10 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\DetailViewHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle3;
 use app\models\User;
-use yii\bootstrap\Html;
-use yii\helpers\ArrayHelper;
 use yii\i18n\Formatter;
 use yii\web\View;
 use yii\widgets\DetailView;
@@ -32,24 +31,9 @@ echo DetailView::widget([
     if ($attribute['value'] === null) {
       return null;
     }
-    $format = $attribute['format'];
-    if (!is_string($format) && !is_array($format) && !$format instanceof Closure) {
-      throw new LogicException('Unexpected format');
-    }
-    $captionOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
-    );
-    $contentOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
-    );
-    return strtr(
-      '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>',
-      [
-        '{label}' => TypeHelper::string($attribute['label']),
-        '{value}' => TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $format),
-        '{captionOptions}' => $captionOptions,
-        '{contentOptions}' => $contentOptions,
-      ],
+    return DetailViewHelper::renderTemplate(
+      $attribute,
+      DetailViewHelper::formatValue($attribute, TypeHelper::instanceOf($widget->formatter, Formatter::class)),
     );
   },
   'attributes' => [

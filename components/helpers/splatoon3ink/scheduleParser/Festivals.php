@@ -49,7 +49,7 @@ trait Festivals
             $festNodes = ArrayHelper::getValue($nodes, [$regionCode, 'data', 'festRecords', 'nodes']);
             if (is_array($festNodes) && $festNodes !== []) {
                 foreach ($festNodes as $festNode) {
-                    $id = is_array($festNode) ? ArrayHelper::getValue($festNode, '__splatoon3ink_id') : null;
+                    $id = is_array($festNode) ? ($festNode['__splatoon3ink_id'] ?? null) : null;
                     if (!is_string($id) || $id === '') {
                         fwrite(STDERR, "Festival ID is not string\n");
                         continue;
@@ -84,12 +84,12 @@ trait Festivals
     private static function parseFestivalNode(array $node): array
     {
         return [
-            'title' => TypeHelper::string(ArrayHelper::getValue($node, 'title')),
+            'title' => TypeHelper::string($node['title'] ?? null),
             'startAt' => self::parseTimestamp(
-                TypeHelper::string(ArrayHelper::getValue($node, 'startTime')),
+                TypeHelper::string($node['startTime'] ?? null),
             ),
             'endAt' => self::parseTimestamp(
-                TypeHelper::string(ArrayHelper::getValue($node, 'endTime')),
+                TypeHelper::string($node['endTime'] ?? null),
             ),
             'teams' => [
                 'alpha' => self::parseFestivalTeam(
@@ -113,9 +113,9 @@ trait Festivals
     private static function parseFestivalTeam(array $node): array
     {
         return [
-            'name' => TypeHelper::string(ArrayHelper::getValue($node, 'teamName')),
+            'name' => TypeHelper::string($node['teamName'] ?? null),
             'color' => self::festivalTeamColor(
-                TypeHelper::array(ArrayHelper::getValue($node, 'color')),
+                TypeHelper::array($node['color'] ?? null),
             ),
         ];
     }
@@ -125,10 +125,10 @@ trait Festivals
      */
     private static function festivalTeamColor(array $color): string
     {
-        $r = round(TypeHelper::float(ArrayHelper::getValue($color, 'r')) * 255);
-        $g = round(TypeHelper::float(ArrayHelper::getValue($color, 'g')) * 255);
-        $b = round(TypeHelper::float(ArrayHelper::getValue($color, 'b')) * 255);
-        $a = round(TypeHelper::float(ArrayHelper::getValue($color, 'a')) * 255);
+        $r = round(TypeHelper::float($color['r'] ?? null) * 255);
+        $g = round(TypeHelper::float($color['g'] ?? null) * 255);
+        $b = round(TypeHelper::float($color['b'] ?? null) * 255);
+        $a = round(TypeHelper::float($color['a'] ?? null) * 255);
 
         return vsprintf('%02x%02x%02x%02x', [
             min(255, max(0, $r)),

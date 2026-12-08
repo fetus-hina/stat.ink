@@ -120,7 +120,7 @@ trait Matches
             }
 
             $setting = TypeHelper::array(ArrayHelper::getValue($node, $structureKey));
-            $startTime = TypeHelper::string(ArrayHelper::getValue($node, 'startTime'));
+            $startTime = TypeHelper::string($node['startTime'] ?? null);
             if ($modeField === null) {
                 $results[] = self::processNode($setting, $startTime);
             } else {
@@ -154,10 +154,10 @@ trait Matches
                 |> strtolower(...)
                 |> self::rule(...),
             'map_ids' => array_map(
-                static fn (mixed $stage): ?int => ArrayHelper::getValue(TypeHelper::array($stage), 'vsStageId')
+                static fn (mixed $stage): ?int => (TypeHelper::array($stage)['vsStageId'] ?? null)
                     |> TypeHelper::int(...)
                     |> self::map(...),
-                TypeHelper::array(ArrayHelper::getValue($dataStructure, 'vsStages')),
+                TypeHelper::array($dataStructure['vsStages'] ?? null),
             ),
         ];
     }

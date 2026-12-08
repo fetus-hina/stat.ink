@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 use app\components\widgets\Icon;
 use app\models\Salmon3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -18,7 +17,7 @@ use yii\web\View;
  * @var View $this
  */
 
-$value = ArrayHelper::getValue($model, ['salmonPlayer3s', 0, 'defeat_boss']);
+$value = $model->salmonPlayer3s[0]->defeat_boss ?? null;
 
 echo Html::tag(
   'span',

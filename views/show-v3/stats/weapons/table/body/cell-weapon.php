@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\components\helpers\TypeHelper;
 use app\models\User;
 use app\models\Weapon3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -24,7 +23,7 @@ use yii\web\View;
 $totalBattles = 0;
 if (($stats ?? []) !== []) {
   foreach ($stats as $info) {
-    $totalBattles += TypeHelper::intOrNull(ArrayHelper::getValue($info, 'battles')) ?? 0;
+    $totalBattles += TypeHelper::intOrNull($info['battles'] ?? null) ?? 0;
   }
 }
 

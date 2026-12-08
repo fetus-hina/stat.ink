@@ -20,7 +20,6 @@ use app\models\Salmon3;
 use app\models\SalmonPlayer3;
 use app\models\User;
 use yii\base\Widget;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
 use function implode;
@@ -44,7 +43,7 @@ final class SalmonItem3Widget extends Widget
             $this->user = $this->model->user;
         }
 
-        $tmp = ArrayHelper::getValue($this->model, 'salmonPlayer3s.0');
+        $tmp = $this->model->salmonPlayer3s[0] ?? null;
         if ($tmp instanceof SalmonPlayer3) {
             $this->myData = $tmp;
         }

@@ -225,10 +225,10 @@ final class OgpProfile3Action extends Action
         }
 
         return [
-            'area' => TypeHelper::floatOrNull(ArrayHelper::getValue($data, 'area')),
-            'yagura' => TypeHelper::floatOrNull(ArrayHelper::getValue($data, 'yagura')),
-            'hoko' => TypeHelper::floatOrNull(ArrayHelper::getValue($data, 'hoko')),
-            'asari' => TypeHelper::floatOrNull(ArrayHelper::getValue($data, 'asari')),
+            'area' => TypeHelper::floatOrNull($data['area'] ?? null),
+            'yagura' => TypeHelper::floatOrNull($data['yagura'] ?? null),
+            'hoko' => TypeHelper::floatOrNull($data['hoko'] ?? null),
+            'asari' => TypeHelper::floatOrNull($data['asari'] ?? null),
         ];
     }
 }

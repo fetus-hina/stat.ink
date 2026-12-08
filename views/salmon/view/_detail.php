@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DetailViewHelper;
 use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\components\widgets\FA;
@@ -19,7 +20,6 @@ use app\models\SalmonSchedule2;
 use app\models\SalmonTitle2;
 use app\models\User;
 use yii\bootstrap\Progress;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 use yii\widgets\DetailView;
@@ -261,27 +261,8 @@ $widget = Yii::createObject([
   // Override \yii\widgets\DetailView::renderAttribute() to skip empty cell
   // https://github.com/yiisoft/yii2/blob/558cd482d8a0525fceec8646ea20ccc9b7c3fdf4/framework/widgets/DetailView.php#L167-L187
   'template' => static function (array $attribute, int $index, DetailView $widget): string {
-    $format = $attribute['format'];
-    if (!is_string($format) && !is_array($format) && !$format instanceof Closure) {
-      throw new LogicException('Unexpected format');
-    }
-    $value = TypeHelper::instanceOf($widget->formatter, Formatter::class)->format($attribute['value'], $format);
-    if ($value === '') {
-      return '';
-    }
-
-    $captionOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
-    );
-    $contentOptions = Html::renderTagAttributes(
-      TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
-    );
-    return strtr('<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>', [
-      '{label}' => TypeHelper::string($attribute['label']),
-      '{value}' => $value,
-      '{captionOptions}' => $captionOptions,
-      '{contentOptions}' => $contentOptions,
-    ]);
+    $value = DetailViewHelper::formatValue($attribute, TypeHelper::instanceOf($widget->formatter, Formatter::class));
+    return $value === '' ? '' : DetailViewHelper::renderTemplate($attribute, $value);
   },
 ]);
 

@@ -7,11 +7,9 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
 use app\components\widgets\Icon;
 use app\models\SalmonEvent3;
 use app\models\SalmonWaterLevel2;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -79,7 +77,7 @@ $fmt->nullDisplay = '';
                 <?= Icon::goldenEgg() . "\n" ?>
                 <?= Html::encode(
                   $fmt->asInteger(
-                    TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'total.total_3_night')),
+                    $stats['total']['total_3_night'],
                   ),
                 ) . "\n" ?>
               </td>
@@ -94,7 +92,7 @@ $fmt->nullDisplay = '';
                 <?= Icon::goldenEgg() . "\n" ?>
                 <?= Html::encode(
                   $fmt->asInteger(
-                    TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'total.total_2_night')),
+                    $stats['total']['total_2_night'],
                   ),
                 ) . "\n" ?>
               </td>
@@ -109,7 +107,7 @@ $fmt->nullDisplay = '';
                 <?= Icon::goldenEgg() . "\n" ?>
                 <?= Html::encode(
                   $fmt->asInteger(
-                    TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'total.total_1_night')),
+                    $stats['total']['total_1_night'],
                   ),
                 ) . "\n" ?>
               </td>
@@ -124,7 +122,7 @@ $fmt->nullDisplay = '';
                 <?= Icon::goldenEgg() . "\n" ?>
                 <?= Html::encode(
                   $fmt->asInteger(
-                    TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'total.total_0_night')),
+                    $stats['total']['total_0_night'],
                   ),
                 ) . "\n" ?>
               </td>
@@ -134,7 +132,7 @@ $fmt->nullDisplay = '';
               'fmt' => $fmt,
               'stats' => array_values(
                 array_filter(
-                  ArrayHelper::getValue($stats, 'waves', []),
+                  $stats['waves'],
                   static fn ($wave): bool => $wave['event_id'] === -1,
                 ),
               ),
@@ -146,7 +144,7 @@ $fmt->nullDisplay = '';
               'fmt' => $fmt,
               'stats' => array_values(
                 array_filter(
-                  ArrayHelper::getValue($stats, 'waves', []),
+                  $stats['waves'],
                   static fn ($wave): bool => $wave['event_id'] === $event->id,
                 ),
               ),

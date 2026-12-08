@@ -10,7 +10,6 @@ declare(strict_types=1);
 use app\assets\RatioAsset;
 use app\assets\SimpleWinLosePieAsset;
 use app\components\helpers\TypeHelper;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
@@ -20,8 +19,8 @@ use yii\web\View;
  * @var array<string, mixed> $stats
  */
 
-$n = TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'battles'));
-$win = (int)TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'wins'));
+$n = TypeHelper::intOrNull($stats['battles'] ?? null);
+$win = (int)TypeHelper::intOrNull($stats['wins'] ?? null);
 if ($n < 1) {
   return;
 }

@@ -14,7 +14,6 @@ use app\models\Battle3PlayedWith;
 use app\models\BattlePlayer3;
 use app\models\BattleTricolorPlayer3;
 use app\models\XMatchingGroup3;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -58,7 +57,9 @@ if ($player->is_me) {
   <td>
     <?= $this->render('player/name', [
       'battle' => $battle,
-      'history' => ArrayHelper::getValue($playedWith, [$player->name, $player->number], null),
+      'history' => $player->name !== null && $player->number !== null
+        ? $playedWith[$player->name][$player->number] ?? null
+        : null,
       'player' => $player,
     ]) . "\n" ?>
   </td>

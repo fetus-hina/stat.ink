@@ -12,17 +12,16 @@ use app\models\StatWeapon3Usage;
 use app\models\StatWeapon3UsagePerVersion;
 use app\models\StatWeapon3XUsage;
 use app\models\StatWeapon3XUsagePerVersion;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
 $getParams = Yii::$app->request->get();
 $weaponUrl = static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): array => [
   'entire/weapon3',
-  'lobby' => ArrayHelper::getValue($getParams, 'lobby'),
-  'rule' => ArrayHelper::getValue($getParams, 'rule'),
-  'season' => ArrayHelper::getValue($getParams, 'season'),
-  'version' => ArrayHelper::getValue($getParams, 'version'),
-  'weapon' => ArrayHelper::getValue($model, 'weapon.key'),
+  'lobby' => $getParams['lobby'] ?? null,
+  'rule' => $getParams['rule'] ?? null,
+  'season' => $getParams['season'] ?? null,
+  'version' => $getParams['version'] ?? null,
+  'weapon' => $model->weapon->key,
 ];
 
 return [

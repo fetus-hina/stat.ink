@@ -18,7 +18,6 @@ use app\models\SalmonScheduleWeapon3;
 use app\models\SalmonWaterLevel2;
 use app\models\SplatoonVersion3;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 use yii\widgets\DetailView;
@@ -44,7 +43,7 @@ $totalAndAvg = static fn (string $attrTotal, string $attrAvg, string $attrSD): s
   Html::tag(
     'span',
     $fmt->asDecimal(
-      TypeHelper::floatOrNull(ArrayHelper::getValue($stats, $attrAvg)),
+      TypeHelper::floatOrNull($stats[$attrAvg] ?? null),
       2,
     ),
     [
@@ -55,7 +54,7 @@ $totalAndAvg = static fn (string $attrTotal, string $attrAvg, string $attrSD): s
   Html::tag(
     'span',
     $fmt->asDecimal(
-      TypeHelper::floatOrNull(ArrayHelper::getValue($stats, $attrSD)),
+      TypeHelper::floatOrNull($stats[$attrSD] ?? null),
       2,
     ),
     [
@@ -64,7 +63,7 @@ $totalAndAvg = static fn (string $attrTotal, string $attrAvg, string $attrSD): s
     ],
   ),
   Yii::t('app', 'Total'),
-  $fmt->asInteger(TypeHelper::intOrNull(ArrayHelper::getValue($stats, $attrTotal))),
+  $fmt->asInteger(TypeHelper::intOrNull($stats[$attrTotal] ?? null)),
 );
 
 echo DetailView::widget([
@@ -124,7 +123,7 @@ echo DetailView::widget([
         'label' => Yii::t('app-salmon2', 'Jobs'),
         'format' => 'raw',
         'value' => implode(' ', [
-          $fmt->asInteger(ArrayHelper::getValue($stats, 'count')),
+          $fmt->asInteger($stats['count'] ?? null),
           Html::a(
             Icon::search(),
             ['salmon-v3/index',
@@ -151,24 +150,24 @@ echo DetailView::widget([
             'span',
             Html::encode(
               $fmt->asPercent(
-                TypeHelper::int(ArrayHelper::getValue($stats, 'cleared')) /
-                  TypeHelper::int(ArrayHelper::getValue($stats, 'count')),
+                TypeHelper::int($stats['cleared'] ?? null) /
+                  TypeHelper::int($stats['count'] ?? null),
                 1,
               ),
             ),
             [
               'class' => 'auto-tooltip',
               'title' => Yii::t('app', '{nFormatted} {n, plural, =1{time} other{times}}', [
-                'n' => TypeHelper::int(ArrayHelper::getValue($stats, 'cleared')),
+                'n' => TypeHelper::int($stats['cleared'] ?? null),
                 'nFormatted' => $fmt->asInteger(
-                  TypeHelper::int(ArrayHelper::getValue($stats, 'cleared')),
+                  TypeHelper::int($stats['cleared'] ?? null),
                 ),
               ]),
             ],
           ),
           Html::encode(Yii::t('app-salmon2', 'Avg. Waves')),
           Html::encode(
-            match (is_float($v = TypeHelper::floatOrNull(ArrayHelper::getValue($stats, 'avg_waves')))) {
+            match (is_float($v = TypeHelper::floatOrNull($stats['avg_waves'] ?? null))) {
               true => $fmt->asDecimal($v, 2),
               default => '-',
             },
@@ -184,14 +183,14 @@ echo DetailView::widget([
               ? Icon::s3BossSalmonid($schedule->king)
               : '',
             Html::encode(
-              match ($v = TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'king_appears'))) {
+              match ($v = TypeHelper::intOrNull($stats['king_appears'] ?? null)) {
                 0, null => Yii::t('app', 'N/A'),
                 default => vsprintf('%s (%s / %s)', [
                   $fmt->asPercent(
-                    (TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'king_defeated')) ?? 0) / $v,
+                    (TypeHelper::intOrNull($stats['king_defeated'] ?? null) ?? 0) / $v,
                     1,
                   ),
-                  $fmt->asInteger((int)TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'king_defeated'))),
+                  $fmt->asInteger((int)TypeHelper::intOrNull($stats['king_defeated'] ?? null)),
                   $fmt->asInteger($v),
                 ]),
               },
@@ -202,7 +201,7 @@ echo DetailView::widget([
       [
         'label' => Yii::t('app-salmon3', 'Max. Hazard Level (cleared)'),
         'format' => 'raw',
-        'value' => match ($v = TypeHelper::floatOrNull(ArrayHelper::getValue($stats, 'max_danger_rate'))) {
+        'value' => match ($v = TypeHelper::floatOrNull($stats['max_danger_rate'] ?? null)) {
           null => '-',
           default => $v >= 333
             ? vsprintf('%s %s', [
@@ -223,7 +222,7 @@ echo DetailView::widget([
             'span',
             implode(' ', [
               Icon::goldenEgg(),
-              $fmt->asInteger(TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'max_golden'))),
+              $fmt->asInteger(TypeHelper::intOrNull($stats['max_golden'] ?? null)),
             ]),
             ['class' => 'nobr mr-3'],
           ),
@@ -231,7 +230,7 @@ echo DetailView::widget([
             'span',
             implode(' ', [
               Icon::powerEgg(),
-              $fmt->asInteger(TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'max_power'))),
+              $fmt->asInteger(TypeHelper::intOrNull($stats['max_power'] ?? null)),
             ]),
             ['class' => 'nobr mr-3'],
           ),
@@ -248,10 +247,10 @@ echo DetailView::widget([
             'span',
             implode(' ', [
               Icon::goldenEgg(),
-              $fmt->asDecimal(TypeHelper::floatOrNull(ArrayHelper::getValue($stats, 'avg_golden')), 1),
+              $fmt->asDecimal(TypeHelper::floatOrNull($stats['avg_golden'] ?? null), 1),
               Html::tag(
                 'small',
-                sprintf('(σ=%s)', $fmt->asDecimal(TypeHelper::floatOrNull(ArrayHelper::getValue($stats, 'sd_golden')), 1)),
+                sprintf('(σ=%s)', $fmt->asDecimal(TypeHelper::floatOrNull($stats['sd_golden'] ?? null), 1)),
                 ['class' => 'auto-tooltip text-muted', 'title' => Yii::t('app-statistics', 'Standard Deviation')],
               ),
             ]),
@@ -261,10 +260,10 @@ echo DetailView::widget([
             'span',
             implode(' ', [
               Icon::powerEgg(),
-              $fmt->asDecimal(TypeHelper::floatOrNull(ArrayHelper::getValue($stats, 'avg_power')), 0),
+              $fmt->asDecimal(TypeHelper::floatOrNull($stats['avg_power'] ?? null), 0),
               Html::tag(
                 'small',
-                sprintf('(σ=%s)', $fmt->asDecimal(TypeHelper::floatOrNull(ArrayHelper::getValue($stats, 'sd_power')), 0)),
+                sprintf('(σ=%s)', $fmt->asDecimal(TypeHelper::floatOrNull($stats['sd_power'] ?? null), 0)),
                 ['class' => 'auto-tooltip text-muted', 'title' => Yii::t('app-statistics', 'Standard Deviation')],
               ),
             ]),
@@ -283,7 +282,7 @@ echo DetailView::widget([
             'span',
             implode(' ', [
               Icon::goldenEgg(),
-              $fmt->asInteger(TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'max_golden_individual'))),
+              $fmt->asInteger(TypeHelper::intOrNull($stats['max_golden_individual'] ?? null)),
             ]),
             ['class' => 'nobr mr-3'],
           ),
@@ -291,7 +290,7 @@ echo DetailView::widget([
             'span',
             implode(' ', [
               Icon::powerEgg(),
-              $fmt->asInteger(TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'max_power_individual'))),
+              $fmt->asInteger(TypeHelper::intOrNull($stats['max_power_individual'] ?? null)),
             ]),
             ['class' => 'nobr mr-3'],
           ),
@@ -308,10 +307,10 @@ echo DetailView::widget([
             'span',
             implode(' ', [
               Icon::goldenEgg(),
-              $fmt->asDecimal(TypeHelper::floatOrNull(ArrayHelper::getValue($stats, 'avg_golden_individual')), 1),
+              $fmt->asDecimal(TypeHelper::floatOrNull($stats['avg_golden_individual'] ?? null), 1),
               Html::tag(
                 'small',
-                sprintf('(σ=%s)', $fmt->asDecimal(TypeHelper::floatOrNull(ArrayHelper::getValue($stats, 'sd_golden_individual')), 1)),
+                sprintf('(σ=%s)', $fmt->asDecimal(TypeHelper::floatOrNull($stats['sd_golden_individual'] ?? null), 1)),
                 ['class' => 'auto-tooltip text-muted', 'title' => Yii::t('app-statistics', 'Standard Deviation')],
               ),
             ]),
@@ -321,10 +320,10 @@ echo DetailView::widget([
             'span',
             implode(' ', [
               Icon::powerEgg(),
-              $fmt->asDecimal(TypeHelper::floatOrNull(ArrayHelper::getValue($stats, 'avg_power_individual')), 0),
+              $fmt->asDecimal(TypeHelper::floatOrNull($stats['avg_power_individual'] ?? null), 0),
               Html::tag(
                 'small',
-                sprintf('(σ=%s)', $fmt->asDecimal(TypeHelper::floatOrNull(ArrayHelper::getValue($stats, 'sd_power_individual')), 0)),
+                sprintf('(σ=%s)', $fmt->asDecimal(TypeHelper::floatOrNull($stats['sd_power_individual'] ?? null), 0)),
                 ['class' => 'auto-tooltip text-muted', 'title' => Yii::t('app-statistics', 'Standard Deviation')],
               ),
             ]),
@@ -367,7 +366,7 @@ echo DetailView::widget([
             'span',
             implode(' ', [
               Icon::goldScale(),
-              $fmt->asInteger((int)TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'total_gold_scale'))),
+              $fmt->asInteger((int)TypeHelper::intOrNull($stats['total_gold_scale'] ?? null)),
             ]),
             ['class' => 'nobr mr-3'],
           ),
@@ -375,7 +374,7 @@ echo DetailView::widget([
             'span',
             implode(' ', [
               Icon::silverScale(),
-              $fmt->asInteger((int)TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'total_silver_scale'))),
+              $fmt->asInteger((int)TypeHelper::intOrNull($stats['total_silver_scale'] ?? null)),
             ]),
             ['class' => 'nobr mr-3'],
           ),
@@ -383,7 +382,7 @@ echo DetailView::widget([
             'span',
             implode(' ', [
               Icon::bronzeScale(),
-              $fmt->asInteger((int)TypeHelper::intOrNull(ArrayHelper::getValue($stats, 'total_bronze_scale'))),
+              $fmt->asInteger((int)TypeHelper::intOrNull($stats['total_bronze_scale'] ?? null)),
             ]),
             ['class' => 'nobr mr-3'],
           ),

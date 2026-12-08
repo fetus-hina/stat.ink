@@ -53,8 +53,8 @@ trait Salmon
     private static function processSalmonSchedule(array $schedule, bool $isBigRun): array
     {
         return [
-            'startAt' => self::parseTimestamp(TypeHelper::string(ArrayHelper::getValue($schedule, 'startTime'))),
-            'endAt' => self::parseTimestamp(TypeHelper::string(ArrayHelper::getValue($schedule, 'endTime'))),
+            'startAt' => self::parseTimestamp(TypeHelper::string($schedule['startTime'] ?? null)),
+            'endAt' => self::parseTimestamp(TypeHelper::string($schedule['endTime'] ?? null)),
             'map_id' => self::parseSalmonStage(
                 TypeHelper::string(ArrayHelper::getValue($schedule, 'setting.coopStage.name')),
                 $isBigRun,
@@ -107,7 +107,7 @@ trait Salmon
     {
         // the JSON does not contain ID value. Let's find by English name
 
-        $name = ArrayHelper::getValue($info, 'name');
+        $name = $info['name'] ?? null;
         if (!is_string($name)) {
             return null;
         }
@@ -115,7 +115,7 @@ trait Salmon
         if ($name === 'Random') {
             return SalmonRandom3::find()
                 ->andWhere([
-                    'key' => match (ArrayHelper::getValue($info, '__splatoon3ink_id')) {
+                    'key' => match ($info['__splatoon3ink_id'] ?? null) {
                         '6e17fbe20efecca9', '747937841598fff7', '9d04354f179ebf6f', 'edcfecb7e8acd1a7' => 'random_rare',
                         default => 'random',
                     },

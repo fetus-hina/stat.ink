@@ -64,7 +64,7 @@ final class Label extends Widget
             $options['id'] = $this->getId();
         }
 
-        $class = ArrayHelper::getValue($options, 'class');
+        $class = $options['class'] ?? null;
         if (is_array($class)) {
             $class[] = 'label';
             $class[] = "label-{$this->color}";

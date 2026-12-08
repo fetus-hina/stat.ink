@@ -9,12 +9,11 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
-use Closure;
-use LogicException;
 use Override;
 use Yii;
 use app\assets\GameModeIconsAsset;
 use app\assets\UserMiniinfoAsset;
+use app\components\helpers\DetailViewHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Rule2;
 use app\models\User;
@@ -30,13 +29,10 @@ use function array_map;
 use function array_merge;
 use function chr;
 use function implode;
-use function is_array;
-use function is_string;
 use function mb_convert_encoding;
 use function pow;
 use function str_starts_with;
 use function strtolower;
-use function strtr;
 
 use const SORT_ASC;
 
@@ -942,21 +938,10 @@ final class UserMiniInfo2 extends Widget
      */
     private static function fillTemplate(string $html, array $attribute, DetailView $widget): string
     {
-        $format = $attribute['format'];
-        if (!is_string($format) && !is_array($format) && !$format instanceof Closure) {
-            throw new LogicException('Unexpected format');
-        }
-
-        return strtr($html, [
-            '{captionOptions}' => Html::renderTagAttributes(
-                TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
-            ),
-            '{contentOptions}' => Html::renderTagAttributes(
-                TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
-            ),
-            '{label}' => TypeHelper::string($attribute['label']),
-            '{value}' => TypeHelper::instanceOf($widget->formatter, Formatter::class)
-                ->format($attribute['value'], $format),
-        ]);
+        return DetailViewHelper::renderTemplate(
+            $attribute,
+            DetailViewHelper::formatValue($attribute, TypeHelper::instanceOf($widget->formatter, Formatter::class)),
+            $html,
+        );
     }
 }

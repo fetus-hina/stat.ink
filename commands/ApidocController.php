@@ -22,7 +22,6 @@ use app\models\Country;
 use app\models\Timezone;
 use app\models\TimezoneGroup;
 use yii\console\Controller;
-use yii\helpers\ArrayHelper;
 use yii\helpers\FileHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
@@ -363,7 +362,7 @@ final class ApidocController extends Controller
             throw new Exception('Failed to parse json that has flag-icons version');
         }
 
-        $versions = ArrayHelper::getValue($json, 'versions');
+        $versions = $json['versions'] ?? null;
         if (!is_array($versions)) {
             throw new Exception('Failed to get versions from json that has flag-icons version');
         }
