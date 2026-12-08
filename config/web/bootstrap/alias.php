@@ -8,7 +8,6 @@
 declare(strict_types=1);
 
 use app\components\helpers\AppParams;
-use yii\web\Application;
 
 // https://github.com/fetus-hina/stat.ink/pull/1211
 //
@@ -17,7 +16,7 @@ use yii\web\Application;
 // @web を利用する alias の設定をアプリケーション設定で行うと
 // 「未定義のalias」を参照するため、上記PRで指摘されているエラーが発生する。
 // そこで、bootstrap としてこの登録を行うことで @web が登録されるまで遅延させる
-return static function (Application $app): bool {
+return static function (): bool {
     $useImgStatInk = AppParams::useImgStatInk();
 
     Yii::setAlias(

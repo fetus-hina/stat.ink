@@ -20,6 +20,7 @@ use yii\base\InvalidConfigException;
 
 use function is_array;
 use function is_string;
+use function substr;
 
 /**
  * Typed access to the application params (config/params.php)
@@ -63,18 +64,20 @@ final class AppParams
 
     /**
      * The revision of the deployed code (config/git-revision.php), or null when it is not generated
+     *
+     * The long hash alone is enough, since the cache keys use only it; the short hash is then made
+     * from it as `git rev-parse --short` does.
      */
     public static function gitRevision(): ?GitRevision
     {
         $longHash = self::string('gitRevision', 'longHash');
-        $shortHash = self::string('gitRevision', 'shortHash');
-        if ($longHash === null || $shortHash === null) {
+        if ($longHash === null) {
             return null;
         }
 
         return new GitRevision(
             longHash: $longHash,
-            shortHash: $shortHash,
+            shortHash: self::string('gitRevision', 'shortHash') ?? substr($longHash, 0, 9),
             lastCommitted: self::dateTime('gitRevision', 'lastCommitted'),
         );
     }

@@ -137,9 +137,10 @@ final class ResetPasswordRecoveryKeyForm extends Model
             return;
         }
 
+        $turnstile = AppParams::cloudflareTurnstile()
+            ?? throw new InvalidConfigException('Cloudflare Turnstile is not configured.');
         $cfData = [
-            'secret' => AppParams::cloudflareTurnstile()->secretKey
-                ?? throw new InvalidConfigException('Cloudflare Turnstile is not configured.'),
+            'secret' => $turnstile->secretKey,
             'response' => $this->cf_turnstile_response,
         ];
 

@@ -27,8 +27,9 @@ final class ResetPasswordRecoveryKeyAction extends Action
 {
     public function run(): string|Response
     {
-        $cfToken = AppParams::cloudflareTurnstile()->siteKey
+        $turnstile = AppParams::cloudflareTurnstile()
             ?? throw new InvalidConfigException('Cloudflare Turnstile is not configured.');
+        $cfToken = $turnstile->siteKey;
 
         $request = TypeHelper::instanceOf(Yii::$app->request, Request::class);
         $form = Yii::createObject(ResetPasswordRecoveryKeyForm::class);

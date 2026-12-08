@@ -110,8 +110,17 @@ final class AppParamsTest extends Unit
         $this->setParams(['gitRevision' => null]);
         $this->assertNull(AppParams::gitRevision());
 
-        $this->setParams(['gitRevision' => ['longHash' => 'a6438508035c39da236f4819719c26e35d76d271']]);
+        $this->setParams(['gitRevision' => ['shortHash' => 'a64385080']]);
         $this->assertNull(AppParams::gitRevision());
+    }
+
+    public function testGitRevisionWithoutShortHash(): void
+    {
+        // The long hash alone identifies the revision, e.g. in the cache keys
+        $this->setParams(['gitRevision' => ['longHash' => 'a6438508035c39da236f4819719c26e35d76d271']]);
+        $revision = AppParams::gitRevision();
+        $this->assertSame('a6438508035c39da236f4819719c26e35d76d271', $revision?->longHash);
+        $this->assertSame('a64385080', $revision?->shortHash);
     }
 
     public function testDiscordInviteCode(): void
