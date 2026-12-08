@@ -36,6 +36,7 @@ use function filesize;
 use function fopen;
 use function fprintf;
 use function fwrite;
+use function getenv;
 use function http_build_query;
 use function implode;
 use function ini_get;
@@ -436,8 +437,8 @@ final class GeoipController extends Controller
             '/(?:\[|%5[bB])([0-9A-Z_]+)(?:\]|%5[dD])/',
             static function (array $match): string {
                 $envName = $match[1];
-                $value = $_SERVER[$envName] ?? null;
-                if (!is_string($value)) {
+                $value = getenv($envName);
+                if ($value === false) {
                     throw new Exception(vsprintf('The environment variable `%s` is not defined.', [
                         $envName,
                     ]));

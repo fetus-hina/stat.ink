@@ -50,7 +50,7 @@ final class UserAction extends BaseAction
                 );
             }
 
-            $next = $_GET;
+            $next = Yii::$app->request->getQueryParams();
             unset($next['v']);
             $next[0] = 'show/user';
             $this->controller->redirect(Url::to($next));
@@ -72,7 +72,7 @@ final class UserAction extends BaseAction
             ]);
 
         $filter = new BattleFilterForm();
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         $filter->screen_name = $user->screen_name;
         if ($filter->validate()) {
             $battle->filter($filter);

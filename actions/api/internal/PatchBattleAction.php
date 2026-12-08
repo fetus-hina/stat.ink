@@ -68,7 +68,7 @@ final class PatchBattleAction extends ViewAction
     public function run(): array
     {
         $form = new Form();
-        $form->load($_POST, '');
+        $form->load(Yii::$app->request->getBodyParamsAsArray(), '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors());
         }

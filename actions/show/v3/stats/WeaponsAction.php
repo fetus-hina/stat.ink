@@ -56,7 +56,7 @@ final class WeaponsAction extends Action
         }
 
         $form = Yii::createObject(Battle3FilterForm::class);
-        if ($form->load($_GET)) {
+        if ($form->load(Yii::$app->request->getQueryParams())) {
             $form->validate();
         }
 

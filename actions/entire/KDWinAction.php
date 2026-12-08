@@ -42,7 +42,7 @@ final class KDWinAction extends BaseAction
     public function run(): string
     {
         $filter = new BattleFilterForm();
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         $filter->validate();
 
         $data = [];

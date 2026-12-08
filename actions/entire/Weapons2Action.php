@@ -78,7 +78,7 @@ final class Weapons2Action extends BaseAction
     public function run(): string
     {
         $form = Yii::createObject(['class' => EntireWeapon2Form::class]);
-        $form->load($_GET) && $form->validate();
+        $form->load(Yii::$app->request->getQueryParams()) && $form->validate();
 
         return $this->controller->render('weapons2', [
             'form' => $form,

@@ -21,6 +21,7 @@ use function explode;
 use function get_object_vars;
 use function gzdecode;
 use function in_array;
+use function is_array;
 use function is_object;
 use function is_string;
 use function strtoupper;
@@ -30,6 +31,7 @@ final class Request extends Base
     #[Override]
     public function getMethod(): string
     {
+        // The request component reads the server variables itself, as the parent does
         $method = TypeHelper::nonEmptyStringOrNull(TypeHelper::stringOrNull($_SERVER['REQUEST_METHOD'] ?? null)) ?? '?';
         if (strtoupper($method) === 'POST') {
             // The media type as getBodyParams() looks up the parser with it. Reading the body without
@@ -89,5 +91,18 @@ final class Request extends Base
             default:
                 throw new UnsupportedMediaTypeHttpException('Unsupported Content-Encoding: ' . $contentEncoding);
         }
+    }
+
+    /**
+     * The params of the body as an array, for Model::load()
+     *
+     * A parser may give an object, which is taken as no params, as the callers did before.
+     *
+     * @return array<mixed>
+     */
+    public function getBodyParamsAsArray(): array
+    {
+        $params = $this->getBodyParams();
+        return is_array($params) ? $params : [];
     }
 }

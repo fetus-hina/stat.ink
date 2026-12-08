@@ -57,8 +57,9 @@ final class EditBattleAction extends BaseAction
         $form = new BattleForm();
         $del = new BattleDeleteForm();
         if (Yii::$app->request->isPost) {
-            $form->load($_POST);
-            $del->load($_POST);
+            $params = Yii::$app->request->getBodyParamsAsArray();
+            $form->load($params);
+            $del->load($params);
 
             if (Yii::$app->request->post('_action') === 'delete') {
                 if ($del->validate()) {

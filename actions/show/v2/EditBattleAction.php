@@ -64,8 +64,9 @@ final class EditBattleAction extends Action
         $del = Yii::createObject(Battle2DeleteForm::class);
         if (Yii::$app->request->isPost) {
             $form = Yii::createObject(['class' => Battle2Form::class]);
-            $form->load($_POST);
-            $del->load($_POST);
+            $params = Yii::$app->request->getBodyParamsAsArray();
+            $form->load($params);
+            $del->load($params);
             $del->battle = $battle->id;
             if (Yii::$app->request->post('_action') === 'delete') {
                 if ($del->validate()) {

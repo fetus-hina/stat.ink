@@ -55,7 +55,7 @@ final class Weapon2Action extends ViewAction
         });
 
         $stageFilter = Yii::createObject(Weapon2StageFilterForm::class);
-        $stageFilter->load($_GET) && $stageFilter->validate();
+        $stageFilter->load(Yii::$app->request->getQueryParams()) && $stageFilter->validate();
 
         $winRate = ArrayHelper::map(
             StatWeapon2Result::find()

@@ -53,7 +53,7 @@ final class BattleAction extends BaseAction
     #[Override]
     public function run(): ?array
     {
-        $request = Yii::$app->getRequest();
+        $request = Yii::$app->request;
         if ($request->isDelete) {
             return $this->runDelete();
         } elseif ($request->isPatch) {
@@ -72,7 +72,7 @@ final class BattleAction extends BaseAction
      */
     private function runGet(): ?array
     {
-        $request = Yii::$app->getRequest();
+        $request = Yii::$app->request;
         $model = ApiV1BattleListForm::validateData(
             [
                 'id' => $request->get('id'),
@@ -168,10 +168,9 @@ final class BattleAction extends BaseAction
      */
     private function runPost(): array
     {
-        $request = Yii::$app->getRequest();
+        $request = Yii::$app->request;
         $form = new PostBattleForm();
-        $params = $request->getBodyParams();
-        $form->load(is_array($params) ? $params : [], '');
+        $form->load($request->getBodyParamsAsArray(), '');
         foreach (['image_judge', 'image_result', 'image_gear'] as $key) {
             if (TypeHelper::isBlank($form->$key)) {
                 $form->$key = UploadedFile::getInstanceByName($key);
@@ -487,10 +486,9 @@ final class BattleAction extends BaseAction
      */
     private function runDelete(): array
     {
-        $request = Yii::$app->getRequest();
+        $request = Yii::$app->request;
         $form = new DeleteBattleForm();
-        $params = $request->getBodyParams();
-        $form->load(is_array($params) ? $params : [], '');
+        $form->load($request->getBodyParamsAsArray(), '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors(), 400);
         }
@@ -524,10 +522,9 @@ final class BattleAction extends BaseAction
      */
     private function runPatch(): array
     {
-        $request = Yii::$app->getRequest();
+        $request = Yii::$app->request;
         $form = new PatchBattleForm();
-        $params = $request->getBodyParams();
-        $form->load(is_array($params) ? $params : [], '');
+        $form->load($request->getBodyParamsAsArray(), '');
         if (!$form->validate()) {
             return $this->formatError($form->getErrors(), 400);
         }

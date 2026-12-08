@@ -57,7 +57,7 @@ final class IndexAction extends Action
                 );
             }
 
-            $next = $_GET;
+            $next = Yii::$app->request->getQueryParams();
             unset($next['v']);
             $next[0] = 'salmon-v3/index';
             return $controller->redirect(Url::to($next));
@@ -97,7 +97,7 @@ final class IndexAction extends Action
             ]);
 
         $form = Yii::createObject(Salmon3FilterForm::class);
-        if ($form->load($_GET) && $form->validate()) {
+        if ($form->load(Yii::$app->request->getQueryParams()) && $form->validate()) {
             $form->decorateQuery($query);
         }
 

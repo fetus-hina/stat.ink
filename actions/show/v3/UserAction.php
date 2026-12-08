@@ -71,7 +71,7 @@ final class UserAction extends Action
                 );
             }
 
-            $next = $_GET;
+            $next = Yii::$app->request->getQueryParams();
             unset($next['v']);
             $next[0] = 'show-v3/user';
             return TypeHelper::instanceOf($this->controller, Controller::class)->redirect(Url::to($next));
@@ -103,7 +103,7 @@ final class UserAction extends Action
             ]);
 
         $form = Yii::createObject(Battle3FilterForm::class);
-        if ($form->load($_GET) && $form->validate()) {
+        if ($form->load(Yii::$app->request->getQueryParams()) && $form->validate()) {
             $form->decorateQuery($battle, $user);
         }
 

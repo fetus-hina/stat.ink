@@ -44,7 +44,7 @@ final class UserStatVsWeaponAction extends BaseAction
         $this->user = $user;
 
         $this->filter = new BattleFilterForm();
-        $this->filter->load($_GET);
+        $this->filter->load(Yii::$app->request->getQueryParams());
         $this->filter->screen_name = $this->user->screen_name;
         $this->filter->validate();
     }

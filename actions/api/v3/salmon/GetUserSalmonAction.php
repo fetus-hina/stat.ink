@@ -92,7 +92,7 @@ final class GetUserSalmonAction extends Action
             ]);
 
         $filter = Yii::createObject(Salmon3FilterForm::class);
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         $filter->validate();
         $filter->decorateQuery($query);
 

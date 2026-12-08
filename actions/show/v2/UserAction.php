@@ -63,7 +63,7 @@ final class UserAction extends BaseAction
                 );
             }
 
-            $next = $_GET;
+            $next = Yii::$app->request->getQueryParams();
             unset($next['v']);
             $next[0] = 'show-v2/user';
             $this->controller->redirect(Url::to($next));
@@ -102,7 +102,7 @@ final class UserAction extends BaseAction
 
         $filter = Yii::createObject(Battle2FilterForm::class);
         $filter->screen_name = $user->screen_name;
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         if ($filter->validate()) {
             // id_from, id_to が指定されているときは filter に id:<from>-<to> をセットして
             // リダイレクトする

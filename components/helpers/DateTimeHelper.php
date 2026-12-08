@@ -29,6 +29,7 @@ final class DateTimeHelper
      */
     public static function requestTime(): int
     {
+        // yii\web\Request has no accessor for it, and the console has no request component
         return TypeHelper::intOrNull($_SERVER['REQUEST_TIME'] ?? null) ?? time();
     }
 
@@ -39,6 +40,7 @@ final class DateTimeHelper
      */
     public static function requestTimeFloat(): float
     {
+        // yii\web\Request has no accessor for it, and the console has no request component
         return TypeHelper::floatOrNull($_SERVER['REQUEST_TIME_FLOAT'] ?? null) ?? microtime(true);
     }
 

@@ -16,7 +16,6 @@ use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\ViewAction;
 
-use function is_array;
 use function sprintf;
 
 use const JSON_UNESCAPED_SLASHES;
@@ -40,8 +39,7 @@ final class PostAction extends ViewAction
     public function run(): array|string
     {
         $form = Yii::createObject(PostForm::class);
-        $params = Yii::$app->request->post();
-        $form->load(is_array($params) ? $params : [], '');
+        $form->load(Yii::$app->request->getBodyParamsAsArray(), '');
         if (($model = $form->save()) === null) {
             return $this->error($form->getErrors(), 400);
         }

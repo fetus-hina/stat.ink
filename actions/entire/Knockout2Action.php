@@ -37,7 +37,7 @@ final class Knockout2Action extends BaseAction
                 'avg_knockout_time' => 'SUM(avg_knockout_time * knockouts) / NULLIF(SUM(knockouts), 0)',
             ]);
 
-        if ($form->load($_GET) && $form->validate()) {
+        if ($form->load(Yii::$app->request->getQueryParams()) && $form->validate()) {
             if (!TypeHelper::isBlank($form->lobby)) {
                 $query
                     ->innerJoinWith('lobby', false)

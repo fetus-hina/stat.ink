@@ -25,7 +25,6 @@ use yii\filters\VerbFilter;
 use yii\helpers\Url;
 use yii\web\Cookie;
 
-use function is_array;
 use function str_contains;
 use function time;
 
@@ -109,7 +108,7 @@ final class SalmonController extends Controller
                 );
             }
 
-            $next = $_GET;
+            $next = Yii::$app->request->getQueryParams();
             unset($next['v']);
             $next[0] = 'salmon/index';
             $this->redirect(Url::to($next));
@@ -117,7 +116,7 @@ final class SalmonController extends Controller
         }
 
         $filter = Yii::createObject(Salmon2FilterForm::class);
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
 
         $query = Salmon2::find()
             ->orderBy(['id' => SORT_DESC])
@@ -250,8 +249,7 @@ final class SalmonController extends Controller
         }
 
         $form = Yii::createObject(Salmon2DeleteForm::class);
-        $params = Yii::$app->getRequest()->post();
-        $form->load(is_array($params) ? $params : []);
+        $form->load(Yii::$app->request->getBodyParamsAsArray());
         $form->model = $model;
         if ($form->delete()) {
             $this->redirect(

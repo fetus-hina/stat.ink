@@ -41,7 +41,7 @@ final class KDWin3Action extends Action
         }
 
         $filter = Yii::createObject(KDWin3FilterForm::class);
-        $filter->load($_GET);
+        $filter->load(Yii::$app->request->getQueryParams());
         if ($filter->validate()) {
             if (TypeHelper::isBlank($filter->season)) {
                 $filter->season = Season3Helper::getCurrentSeason()?->key;
