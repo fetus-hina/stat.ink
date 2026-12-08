@@ -949,10 +949,10 @@ final class UserMiniInfo2 extends Widget
 
         return strtr($html, [
             '{captionOptions}' => Html::renderTagAttributes(
-                TypeHelper::array(ArrayHelper::getValue($attribute, 'captionOptions', [])),
+                TypeHelper::array($attribute['captionOptions'] ?? []),
             ),
             '{contentOptions}' => Html::renderTagAttributes(
-                TypeHelper::array(ArrayHelper::getValue($attribute, 'contentOptions', [])),
+                TypeHelper::array($attribute['contentOptions'] ?? []),
             ),
             '{label}' => TypeHelper::string($attribute['label']),
             '{value}' => TypeHelper::instanceOf($widget->formatter, Formatter::class)

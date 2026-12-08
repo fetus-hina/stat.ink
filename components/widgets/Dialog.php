@@ -17,9 +17,9 @@ use app\enums\DialogSize;
 use yii\base\Widget;
 use yii\bootstrap\BootstrapAsset;
 use yii\bootstrap\BootstrapPluginAsset;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
+use function array_key_exists;
 use function implode;
 use function is_string;
 
@@ -98,9 +98,9 @@ class Dialog extends Widget implements Stringable
     protected function renderHeader(): string
     {
         $options = $this->headerOptions;
-        $tag = ArrayHelper::getValue($options, 'tag', 'h4');
+        $tag = array_key_exists('tag', $options) ? $options['tag'] : 'h4';
         $tag = is_string($tag) || $tag === false || $tag === null ? $tag : 'h4';
-        $classes = (array)ArrayHelper::getValue($options, 'class', []);
+        $classes = (array)($options['class'] ?? []);
         $classes[] = 'modal-title';
         $options['class'] = $classes;
         unset($options['tag']);

@@ -274,7 +274,7 @@ final class Battle2FilterWidget extends Widget
             UserWeapon2::find()
                 ->andWhere(['user_id' => $user->id])
                 ->all(),
-            static fn (UserWeapon2 $model): int => (int)ArrayHelper::getValue($model, 'weapon_id'),
+            static fn (UserWeapon2 $model): int => $model->weapon_id,
         );
     }
 
