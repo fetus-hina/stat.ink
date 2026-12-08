@@ -117,7 +117,7 @@ final class Rule2 extends ActiveRecord
         }
 
         if ($valueCallback === null) {
-            $valueCallback = static fn (self $row): string => Yii::t('app-rule2', ArrayHelper::getValue($row, 'name'));
+            $valueCallback = static fn (self $row): string => Yii::t('app-rule2', $row->name);
         }
 
         return ArrayHelper::map($query->all(), 'key', $valueCallback);

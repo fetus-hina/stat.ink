@@ -17,7 +17,6 @@ use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\UserNotifier;
 use yii\base\Model;
-use yii\helpers\ArrayHelper;
 use yii\httpclient\Client;
 use yii\httpclient\CurlTransport;
 
@@ -128,7 +127,7 @@ final class ResetPasswordApikeyForm extends Model
                 ->setData($cfData)
                 ->send();
             if ($response->isOk) {
-                $isSuccess = ArrayHelper::getValue(TypeHelper::array($response->data), 'success');
+                $isSuccess = TypeHelper::array($response->data)['success'] ?? null;
                 if ($isSuccess === true) {
                     return;
                 }
