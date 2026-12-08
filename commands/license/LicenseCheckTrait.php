@@ -172,6 +172,7 @@ trait LicenseCheckTrait
                 $json,
             ));
         } catch (Throwable $e) {
+            fwrite(STDERR, "Failed to check the licenses of {$manager}: {$e->getMessage()}\n");
             return 1;
         }
     }
