@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\commands\license;
 
+use Closure;
 use Throwable;
 use Yii;
 use app\components\helpers\TypeHelper;
@@ -18,7 +19,6 @@ use yii\helpers\Json;
 
 use function array_map;
 use function array_shift;
-use function call_user_func;
 use function count;
 use function escapeshellarg;
 use function fwrite;
@@ -131,7 +131,10 @@ trait LicenseCheckTrait
         );
     }
 
-    protected function check(string $manager, string $cmdline, ?string $packagesSelector, ?callable $normalizer): int
+    /**
+     * @param (Closure(array<mixed>): array<mixed>)|null $normalizer
+     */
+    protected function check(string $manager, string $cmdline, ?string $packagesSelector, ?Closure $normalizer): int
     {
         try {
             $jsonStr = $this->execCommand($cmdline);
@@ -154,13 +157,13 @@ trait LicenseCheckTrait
                 $json = ArrayHelper::getValue($json, $packagesSelector);
             }
 
-            if ($normalizer !== null) {
-                $json = call_user_func($normalizer, $json);
-            }
-
             if (!is_array($json)) {
                 fwrite(STDERR, "Failed to get the packages: is not an array\n");
                 return 1;
+            }
+
+            if ($normalizer !== null) {
+                $json = $normalizer($json);
             }
 
             // A license that is not a string is checked as an empty (unknown) license
@@ -169,6 +172,7 @@ trait LicenseCheckTrait
                 $json,
             ));
         } catch (Throwable $e) {
+            fwrite(STDERR, "Failed to check the licenses of {$manager}: {$e->getMessage()}\n");
             return 1;
         }
     }

@@ -18,7 +18,6 @@ use cebe\markdown\GithubMarkdown;
 use yii\base\Widget;
 use yii\helpers\Html;
 
-use function call_user_func;
 use function file_exists;
 use function file_get_contents;
 use function hash;
@@ -114,7 +113,7 @@ final class MarkdownRendererWidget extends Widget
                     // throws for an unknown one), as Icon::name() calls them
                     $method = [Icon::class, $match[1]];
                     return method_exists(Icon::class, $match[1]) && is_callable($method)
-                        ? TypeHelper::string(call_user_func($method))
+                        ? TypeHelper::string($method())
                         : Icon::__callStatic($match[1], []);
                 },
                 $parser->parse($markdown),

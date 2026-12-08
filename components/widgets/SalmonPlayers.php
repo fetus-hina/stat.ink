@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Closure;
 use Override;
 use Yii;
 use app\components\i18n\Formatter;
@@ -21,13 +22,11 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
 use function array_map;
-use function call_user_func;
 use function implode;
-use function is_callable;
 use function sprintf;
 
 /**
- * @phpstan-type RowInfo array{label: string, attribute?: string, value?: callable, format?: string}
+ * @phpstan-type RowInfo array{label: string, attribute?: string, value?: (Closure(SalmonPlayer2, self): mixed), format?: string}
  */
 final class SalmonPlayers extends Widget
 {
@@ -228,15 +227,12 @@ final class SalmonPlayers extends Widget
      */
     protected function renderCellValue(array $rowInfo, SalmonPlayer2 $player): mixed
     {
-        $value = $rowInfo['value'] ?? null;
-        if ($value === null && isset($rowInfo['attribute'])) {
-            $value = ArrayHelper::getValue($player, $rowInfo['attribute']);
+        if (isset($rowInfo['value'])) {
+            return $rowInfo['value']($player, $this);
         }
 
-        if (is_callable($value)) {
-            $value = call_user_func($value, $player, $this);
-        }
-
-        return $value;
+        return isset($rowInfo['attribute'])
+            ? ArrayHelper::getValue($player, $rowInfo['attribute'])
+            : null;
     }
 }

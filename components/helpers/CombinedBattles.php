@@ -23,7 +23,6 @@ use yii\db\ActiveQuery;
 
 use function array_merge;
 use function array_slice;
-use function call_user_func;
 use function ceil;
 use function count;
 use function filter_var;
@@ -96,7 +95,7 @@ final class CombinedBattles
                 Yii::beginProfile($_['query']->modelClass, __METHOD__);
                 $query = clone $_['query'];
                 if (isset($_['callback'])) {
-                    call_user_func($_['callback'], $query, $threshold);
+                    $_['callback']($query, $threshold);
                 }
                 if (($list = $query->all()) !== []) {
                     $merged = array_merge($merged, $list);

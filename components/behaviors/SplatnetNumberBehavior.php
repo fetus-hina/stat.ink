@@ -18,9 +18,7 @@ use yii\base\Model;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
-use function call_user_func;
 use function filter_var;
-use function is_callable;
 use function is_scalar;
 use function str_starts_with;
 use function strlen;
@@ -43,7 +41,12 @@ final class SplatnetNumberBehavior extends Behavior
      * @var (Closure(Query): void)|null
      */
     public ?Closure $modifier = null; // function (Query $query) : void {}
-    public mixed $notFound = null; // value || function (int $value) : ?string {}
+    /**
+     * The key to set when no row has the number, or a closure that returns it
+     *
+     * @var (Closure(int): ?string)|string|null
+     */
+    public Closure|string|null $notFound = null;
 
     /**
      * @return array<string, callable|string>
@@ -92,16 +95,14 @@ final class SplatnetNumberBehavior extends Behavior
             ])
             ->limit(1);
         if ($this->modifier !== null) {
-            call_user_func($this->modifier, $query);
+            ($this->modifier)($query);
         }
 
         $key = $query->scalar();
         if (TypeHelper::isBlank($key)) {
-            if (is_callable($this->notFound)) {
-                $key = call_user_func($this->notFound, $value);
-            } else {
-                $key = $this->notFound;
-            }
+            $key = $this->notFound instanceof Closure
+                ? ($this->notFound)($value)
+                : $this->notFound;
         }
 
         Yii::configure($owner, [$attrName => $key]);

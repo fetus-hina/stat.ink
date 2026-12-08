@@ -17,7 +17,6 @@ use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 use yii\web\AssetManager as FWAssetManager;
 
-use function call_user_func;
 use function dirname;
 use function hash_hmac;
 use function is_callable;
@@ -38,7 +37,7 @@ final class AssetManager extends FWAssetManager
     protected function hash($path): string
     {
         if (is_callable($this->hashCallback)) {
-            return TypeHelper::string(call_user_func($this->hashCallback, $path));
+            return TypeHelper::string(($this->hashCallback)($path));
         }
 
         $options = [

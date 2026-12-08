@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\widgets;
 
+use Closure;
 use Override;
 use Yii;
 use app\assets\SalmonWavesAsset;
@@ -23,12 +24,10 @@ use yii\helpers\Html;
 use yii\web\View;
 
 use function array_map;
-use function call_user_func;
 use function implode;
-use function is_callable;
 
 /**
- * @phpstan-type RowInfo array{label: string, attribute?: string, value?: callable, format?: string, total?: string|null}
+ * @phpstan-type RowInfo array{label: string, attribute?: string, value?: (Closure(SalmonWave2, int, self): mixed), format?: string, total?: string|null}
  */
 final class SalmonWaves extends Widget
 {
@@ -274,16 +273,13 @@ final class SalmonWaves extends Widget
             return null;
         }
 
-        $value = $rowInfo['value'] ?? null;
-        if ($value === null && isset($rowInfo['attribute'])) {
-            $value = ArrayHelper::getValue($wave, $rowInfo['attribute']);
+        if (isset($rowInfo['value'])) {
+            return $rowInfo['value']($wave, $waveNumber, $this);
         }
 
-        if (is_callable($value)) {
-            $value = call_user_func($value, $wave, $waveNumber, $this);
-        }
-
-        return $value;
+        return isset($rowInfo['attribute'])
+            ? ArrayHelper::getValue($wave, $rowInfo['attribute'])
+            : null;
     }
 
     /**
@@ -314,16 +310,7 @@ final class SalmonWaves extends Widget
             case 'add':
                 $total = 0;
                 foreach ($waves as $i => $wave) {
-                    if ($wave === null) {
-                        continue;
-                    }
-                    $value = $rowInfo['value'] ?? null;
-                    if ($value === null && isset($rowInfo['attribute'])) {
-                        $value = ArrayHelper::getValue($wave, $rowInfo['attribute']);
-                    }
-                    if (is_callable($value)) {
-                        $value = call_user_func($value, $wave, $i + 1, $this);
-                    }
+                    $value = $this->renderCellValue($rowInfo, $wave, $i + 1);
                     $total += TypeHelper::numericOrNull($value) ?? 0;
                 }
                 return $this->formatter->format(

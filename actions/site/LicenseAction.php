@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\site;
 
+use Closure;
 use Override;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -20,7 +21,6 @@ use cebe\markdown\GithubMarkdown as Markdown;
 use yii\helpers\Html;
 
 use function array_merge;
-use function call_user_func;
 use function file_get_contents;
 use function preg_match;
 use function preg_replace;
@@ -210,7 +210,10 @@ final class LicenseAction extends SimpleAction
         return $ret;
     }
 
-    private function loadPlain(string $path, ?callable $checker = null): ?string
+    /**
+     * @param (Closure(string): bool)|null $checker
+     */
+    private function loadPlain(string $path, ?Closure $checker = null): ?string
     {
         $text = $this->loadFile($path, $checker);
         return $text !== null
@@ -218,7 +221,10 @@ final class LicenseAction extends SimpleAction
             : null;
     }
 
-    private function loadMarkdown(string $path, ?callable $checker = null): ?string
+    /**
+     * @param (Closure(string): bool)|null $checker
+     */
+    private function loadMarkdown(string $path, ?Closure $checker = null): ?string
     {
         $text = $this->loadFile($path, $checker);
         return $text !== null
@@ -226,14 +232,17 @@ final class LicenseAction extends SimpleAction
             : null;
     }
 
-    private function loadFile(string $path, ?callable $checker): ?string
+    /**
+     * @param (Closure(string): bool)|null $checker
+     */
+    private function loadFile(string $path, ?Closure $checker): ?string
     {
         $text = file_get_contents($path, false);
         if ($text === false) {
             return null;
         }
 
-        if ($checker !== null && call_user_func($checker, $text) !== true) {
+        if ($checker !== null && $checker($text) !== true) {
             return null;
         }
         return $text;
