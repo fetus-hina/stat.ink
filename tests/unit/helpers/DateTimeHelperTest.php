@@ -8,6 +8,8 @@ use Codeception\Test\Unit;
 use Override;
 use app\components\helpers\DateTimeHelper;
 
+use function date_default_timezone_get;
+use function date_default_timezone_set;
 use function microtime;
 use function time;
 
@@ -80,5 +82,43 @@ final class DateTimeHelperTest extends Unit
     {
         $_SERVER['REQUEST_TIME'] = 1700000000;
         $this->assertSame(1700000000, DateTimeHelper::now()->getTimestamp());
+    }
+
+    public function testParse(): void
+    {
+        $actual = DateTimeHelper::parse('2023-12-01T09:00:00+09:00');
+        $this->assertNotNull($actual);
+        $this->assertSame(1701388800, $actual->getTimestamp());
+
+        // The format of PostgreSQL timestamptz
+        $this->assertSame(
+            1701388800,
+            DateTimeHelper::parse('2023-12-01 09:00:00.123+09')?->getTimestamp(),
+        );
+    }
+
+    public function testParseInDefaultTimeZone(): void
+    {
+        // A string without an offset is in the default time zone, as strtotime() does
+        $timeZone = date_default_timezone_get();
+        try {
+            date_default_timezone_set('Etc/UTC');
+            $this->assertSame(1701421200, DateTimeHelper::parse('2023-12-01 09:00:00')?->getTimestamp());
+
+            date_default_timezone_set('Asia/Tokyo');
+            $this->assertSame(1701388800, DateTimeHelper::parse('2023-12-01 09:00:00')?->getTimestamp());
+        } finally {
+            date_default_timezone_set($timeZone);
+        }
+    }
+
+    public function testParseInvalid(): void
+    {
+        $this->assertNull(DateTimeHelper::parse(null));
+        $this->assertNull(DateTimeHelper::parse('bogus'));
+
+        // new DateTimeImmutable('') would be the current time
+        $this->assertNull(DateTimeHelper::parse(''));
+        $this->assertNull(DateTimeHelper::parse(' '));
     }
 }

@@ -22,7 +22,6 @@ use yii\db\Query;
 
 use function floor;
 use function sprintf;
-use function time;
 
 use const SORT_ASC;
 use const SORT_DESC;
@@ -177,9 +176,7 @@ final class Battle
      */
     public static function getActivityDisplayRange(): array
     {
-        $today = new DateTimeImmutable()
-            ->setTimezone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp(time())
+        $today = new DateTimeImmutable('now', new DateTimeZone('Etc/UTC'))
             ->setTime(23, 59, 59);
 
         $aYearAgo = $today->sub(new DateInterval('P1Y'));

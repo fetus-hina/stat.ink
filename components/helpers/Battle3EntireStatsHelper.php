@@ -15,7 +15,6 @@ use app\models\BattleTricolorPlayer3;
 
 use function array_sum;
 use function in_array;
-use function strtotime;
 
 /**
  * バトルが全体統計に使用されない理由を推定する
@@ -64,8 +63,8 @@ final class Battle3EntireStatsHelper
 
         return self::detectExclusionReasons(
             isAutomated: (bool)$model->is_automated,
-            startAt: $model->start_at !== null ? TypeHelper::intOrNull(strtotime($model->start_at)) : null,
-            uploadedAt: TypeHelper::intOrNull(strtotime($model->created_at)) ?? 0,
+            startAt: DateTimeHelper::parse($model->start_at)?->getTimestamp(),
+            uploadedAt: DateTimeHelper::parse($model->created_at)?->getTimestamp() ?? 0,
             lobbyKey: $model->lobby?->key,
             ruleKey: $rule?->key,
             eventInternalId: $model->event?->internal_id,

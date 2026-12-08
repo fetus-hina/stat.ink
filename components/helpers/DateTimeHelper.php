@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use DateMalformedStringException;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
@@ -17,6 +18,7 @@ use app\components\helpers\dateTimeHelper\FormatTrait;
 
 use function microtime;
 use function time;
+use function trim;
 
 final class DateTimeHelper
 {
@@ -42,6 +44,25 @@ final class DateTimeHelper
     {
         // yii\web\Request has no accessor for it, and the console has no request component
         return TypeHelper::floatOrNull($_SERVER['REQUEST_TIME_FLOAT'] ?? null) ?? microtime(true);
+    }
+
+    /**
+     * Parses a date/time string as strtotime() does, in the default time zone unless the string has one
+     *
+     * Returns null where strtotime() returns false. A blank string is null too, while
+     * new DateTimeImmutable('') would be the current time.
+     */
+    public static function parse(?string $value): ?DateTimeImmutable
+    {
+        if ($value === null || trim($value) === '') {
+            return null;
+        }
+
+        try {
+            return new DateTimeImmutable($value);
+        } catch (DateMalformedStringException) {
+            return null;
+        }
     }
 
     public static function now(): DateTimeImmutable

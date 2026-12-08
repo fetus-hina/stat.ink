@@ -28,7 +28,6 @@ use function count;
 use function filter_var;
 use function is_int;
 use function is_string;
-use function strtotime;
 use function usort;
 
 use const FILTER_VALIDATE_INT;
@@ -161,13 +160,8 @@ final class CombinedBattles
             return $intVal;
         }
 
-        if (is_string($value)) {
-            $intVal = strtotime($value);
-            if (is_int($intVal)) {
-                return $intVal;
-            }
-        }
-
-        return null;
+        return is_string($value)
+            ? DateTimeHelper::parse($value)?->getTimestamp()
+            : null;
     }
 }

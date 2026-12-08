@@ -25,7 +25,6 @@ use yii\web\View;
 
 use function preg_match;
 use function sprintf;
-use function time;
 use function vsprintf;
 
 /**
@@ -152,9 +151,7 @@ final class Theme extends Component
             return $this;
         }
 
-        $expires = new DateTimeImmutable()
-            ->setTimezone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp(time())
+        $expires = new DateTimeImmutable('now', new DateTimeZone('Etc/UTC'))
             ->add(new DateInterval('P1Y1D'))
             ->setTime(0, 0, 0);
 
