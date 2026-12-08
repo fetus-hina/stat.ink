@@ -21,6 +21,7 @@ use app\actions\salmon\v3\stats\schedule\PlayerTrait;
 use app\actions\salmon\v3\stats\schedule\SpecialTrait;
 use app\actions\salmon\v3\stats\schedule\VersionTrait;
 use app\actions\salmon\v3\stats\schedule\WeaponTrait;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\models\SalmonSchedule3;
 use app\models\User;
@@ -28,7 +29,6 @@ use yii\base\Action;
 use yii\db\Connection;
 use yii\db\Query;
 use yii\db\Transaction;
-use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 
@@ -96,7 +96,7 @@ final class ScheduleAction extends Action
                 [
                     'cond' => $this->getCachingCondition($db, $user, $schedule),
                     'id' => __METHOD__,
-                    'revision' => ArrayHelper::getValue(Yii::$app->params, 'gitRevision.longHash'),
+                    'revision' => AppParams::gitRevision()?->longHash,
                     'schedule' => $schedule->id,
                     'user' => $user->id,
                     'version' => 13,

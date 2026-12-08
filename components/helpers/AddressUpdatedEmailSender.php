@@ -43,7 +43,7 @@ final class AddressUpdatedEmailSender
                 'new' => $newEmail,
             ],
         );
-        $mail->setFrom(Yii::$app->params['notifyEmail'])
+        $mail->setFrom(AppParams::notifyEmail())
             ->setSubject(Yii::t(
                 'app-email',
                 '[{site}] {name} (@{screen_name}): Your email address has been updated',

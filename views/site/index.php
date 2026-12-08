@@ -11,6 +11,7 @@ use app\assets\InlineListAsset;
 use app\assets\PaintballAsset;
 use app\assets\ReactCounterAppAsset;
 use app\assets\ReactIndexAppAsset;
+use app\components\helpers\AppParams;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\HappyNewYearWidget;
@@ -35,7 +36,7 @@ TypeHelper::instanceOf($this->context, Controller::class)->layout = 'main';
 
 PaintballAsset::register($this);
 
-$discordInviteCode = ArrayHelper::getValue(Yii::$app->params, 'discordInviteCode');
+$discordInviteCode = AppParams::discordInviteCode();
 $identity = Yii::$app->user->getIdentity();
 
 OgpHelper::default($this, Url::to(['site/index'], true));
@@ -106,7 +107,7 @@ OgpHelper::default($this, Url::to(['site/index'], true));
           ]),
         Html::a(Html::encode(Yii::t('app-site', 'Getting Started')), ['site/start']),
         Html::a(Html::encode(Yii::t('app-site', 'FAQ')), ['site/faq']),
-        is_string($discordInviteCode) && $discordInviteCode !== ''
+        $discordInviteCode !== null
           ? Html::a(
             implode(' ', [
               Icon::discord(),

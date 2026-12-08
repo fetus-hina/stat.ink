@@ -13,7 +13,7 @@ use Exception;
 use NoDiscard;
 use RuntimeException;
 use Throwable;
-use Yii;
+use app\enums\LeptonMode;
 
 use function chmod;
 use function dirname;
@@ -72,16 +72,16 @@ final class ImageConverter
         if (($tmpName = self::convertImpl($binary, $blackoutPosList)) === false) {
             return false;
         }
-        $leptonMode = Yii::$app->params['lepton']['mode'] ?? 'none';
+        $leptonMode = AppParams::leptonMode();
         if (!self::copyJpeg($tmpName->get(), $outPathJpeg)) {
             if (file_exists($outPathJpeg)) {
                 unlink($outPathJpeg);
             }
             return false;
         }
-        if ($leptonMode === 'both' || $leptonMode === 'only') {
+        if ($leptonMode === LeptonMode::Both || $leptonMode === LeptonMode::Only) {
             if (self::copyLepton($outPathJpeg)) {
-                if ($leptonMode === 'only') {
+                if ($leptonMode === LeptonMode::Only) {
                     if (file_exists($outPathJpeg)) {
                         unlink($outPathJpeg);
                     }
@@ -211,8 +211,8 @@ final class ImageConverter
 
     protected static function copyLepton(string $jpegPath): bool
     {
-        $binPath = TypeHelper::stringOrEmpty(Yii::$app->params['lepton']['bin'] ?? null);
-        if ($binPath === '' || !file_exists($binPath) || !is_executable($binPath)) {
+        $binPath = AppParams::leptonBin();
+        if ($binPath === null || !file_exists($binPath) || !is_executable($binPath)) {
             return false;
         }
 

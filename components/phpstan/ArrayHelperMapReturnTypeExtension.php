@@ -60,7 +60,7 @@ use function str_contains;
  * When the first argument is not an array, $group may be null (the result may be nested or not), a
  * key cannot be inferred, contains mixed or is not a valid array key (such as an object), the
  * declared return type (array) is kept. As in ArrayHelperIndexReturnTypeExtension, the declared
- * type is kept for Yii::$app->params and for the subclasses that override map().
+ * type is kept for the subclasses that override map().
  */
 final class ArrayHelperMapReturnTypeExtension implements DynamicStaticMethodReturnTypeExtension
 {
@@ -93,11 +93,6 @@ final class ArrayHelperMapReturnTypeExtension implements DynamicStaticMethodRetu
             if ($arg->unpack || $arg->name !== null) {
                 return null;
             }
-        }
-
-        // The params depend on the config files of the environment (see YiiParamsGetValueReturnTypeExtension)
-        if (YiiParamsGetValueReturnTypeExtension::isYiiParams($args[0]->value)) {
-            return null;
         }
 
         $array = $scope->getType($args[0]->value);

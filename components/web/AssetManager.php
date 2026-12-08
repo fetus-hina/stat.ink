@@ -12,8 +12,8 @@ namespace app\components\web;
 use Override;
 use ParagonIE\ConstantTime\Base32;
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Json;
 use yii\web\AssetManager as FWAssetManager;
 
@@ -41,7 +41,7 @@ final class AssetManager extends FWAssetManager
         }
 
         $options = [
-            'assetRevision' => TypeHelper::stringOrNull(ArrayHelper::getValue(Yii::$app->params, 'assetRevision')) ?? '-1',
+            'assetRevision' => AppParams::assetRevision() ?? '-1',
             'linkAssets' => !!$this->linkAssets,
         ];
         Yii::info("Asset revision = {$options['assetRevision']}", __METHOD__);

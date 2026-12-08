@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\AppParams;
 use app\components\widgets\Icon;
 use yii\helpers\Html;
 use yii\web\View;
@@ -15,9 +16,9 @@ use yii\web\View;
  * @var View $this
  */
 
-$enableDiscord = Yii::$app->params['discord']['read_enabled'];
-$enableGoogle = Yii::$app->params['google']['read_enabled'];
-$enableTwitter = Yii::$app->params['twitter']['read_enabled'];
+$enableDiscord = AppParams::discord()->enabled;
+$enableGoogle = AppParams::google()->enabled;
+$enableTwitter = AppParams::twitter()->enabled;
 $provided = $enableDiscord || $enableGoogle || $enableTwitter;
 
 ?>

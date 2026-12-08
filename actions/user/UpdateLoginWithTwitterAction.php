@@ -18,6 +18,7 @@ use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\DeleteResult;
 use app\models\LoginWithTwitter;
@@ -39,7 +40,7 @@ final class UpdateLoginWithTwitterAction extends Action
     #[Override]
     public function init(): void
     {
-        if (!Yii::$app->params['twitter']['read_enabled']) {
+        if (!AppParams::twitter()->enabled) {
             throw new BadRequestHttpException();
         }
     }
@@ -132,8 +133,8 @@ final class UpdateLoginWithTwitterAction extends Action
     private function createServer(): TwitterServer
     {
         return new TwitterServer([
-            'identifier' => Yii::$app->params['twitter']['consumer_key'],
-            'secret' => Yii::$app->params['twitter']['consumer_secret'],
+            'identifier' => AppParams::twitter()->clientId,
+            'secret' => AppParams::twitter()->clientSecret,
             'callback_uri' => Url::to(['user/update-login-with-twitter'], true),
         ]);
     }

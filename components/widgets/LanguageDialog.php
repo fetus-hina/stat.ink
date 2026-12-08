@@ -12,6 +12,7 @@ namespace app\components\widgets;
 use Override;
 use Yii;
 use app\assets\LanguageDialogAsset;
+use app\components\helpers\AppParams;
 use app\models\Language;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
@@ -74,7 +75,7 @@ final class LanguageDialog extends Dialog
             [
                 __METHOD__,
                 Yii::$app->getLocale(),
-                ArrayHelper::getValue(Yii::$app->params, 'assetRevision'),
+                AppParams::assetRevision(),
             ],
             fn (): array => array_map(
                 fn (Language $lang): string => match ($lang->lang) {

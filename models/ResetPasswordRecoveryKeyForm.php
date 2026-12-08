@@ -14,6 +14,7 @@ use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Password;
 use app\components\helpers\TypeHelper;
@@ -136,9 +137,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
         }
 
         $cfData = [
-            'secret' => TypeHelper::string(
-                ArrayHelper::getValue(Yii::$app->params, 'cloudflareTurnstile.secretKey'),
-            ),
+            'secret' => AppParams::cloudflareTurnstile()->secretKey,
             'response' => $this->cf_turnstile_response,
         ];
 

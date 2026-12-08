@@ -14,6 +14,7 @@ use GdImage;
 use Override;
 use ParagonIE\ConstantTime\Base32;
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -158,7 +159,7 @@ final class UserIcon extends ActiveRecord
     public function getUrl(): string
     {
         return vsprintf('%s/%s', [
-            (Yii::$app->params['useAvatarStatsInk'] ?? null) === true
+            AppParams::useAvatarStatsInk()
                 ? 'https://avatar.stats.ink'
                 : Yii::getAlias('@web/profile-images'),
             $this->filename,

@@ -13,13 +13,13 @@ use Override;
 use Yii;
 use app\actions\api\v3\traits\ApiInitializerTrait;
 use app\components\formatters\api\v3\SalmonApiFormatter;
+use app\components\helpers\AppParams;
 use app\components\jobs\S3ImgGenPrefetchJob;
 use app\components\jobs\SalmonPlayedWith3Job;
 use app\enums\S3ImgGenPrefetchType;
 use app\models\Salmon3;
 use app\models\api\v3\PostSalmonForm;
 use yii\base\Action;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Url;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
@@ -140,7 +140,7 @@ final class PostSalmonAction extends Action
         // Prefetch s3-img-gen
         if (
             !$user->hide_data_on_toppage &&
-            ArrayHelper::getValue(Yii::$app->params, 'useS3ImgGen') === true &&
+            AppParams::useS3ImgGen() &&
             false // disable for now
         ) {
             Yii::$app->queue

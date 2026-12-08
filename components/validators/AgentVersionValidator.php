@@ -11,11 +11,11 @@ namespace app\components\validators;
 
 use Override;
 use Yii;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use yii\helpers\ArrayHelper;
 use yii\validators\Validator;
 
-use function is_string;
 use function trim;
 use function version_compare;
 
@@ -47,17 +47,11 @@ final class AgentVersionValidator extends Validator
         $agentVersion = trim(TypeHelper::stringOrNull(ArrayHelper::getValue($model, 'agent_version')) ?? '');
 
         $minimumVersion = match ($agentName) {
-            's3s' => ArrayHelper::getValue(
-                Yii::$app->params,
-                ['agentRequirements', $this->gameVersion, 's3s'],
-            ),
-            's3si.ts' => ArrayHelper::getValue(
-                Yii::$app->params,
-                ['agentRequirements', $this->gameVersion, 's3sits'],
-            ),
+            's3s' => AppParams::agentRequirement($this->gameVersion, 's3s'),
+            's3si.ts' => AppParams::agentRequirement($this->gameVersion, 's3sits'),
             default => null,
         };
-        if (!is_string($minimumVersion)) {
+        if ($minimumVersion === null) {
             return;
         }
 

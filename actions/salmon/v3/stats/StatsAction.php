@@ -21,13 +21,13 @@ use app\actions\salmon\v3\stats\stats\MapTrait;
 use app\actions\salmon\v3\stats\stats\PlayerTrait;
 use app\actions\salmon\v3\stats\stats\SpecialTrait;
 use app\actions\salmon\v3\stats\stats\WeaponTrait;
+use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\models\User;
 use yii\base\Action;
 use yii\db\Connection;
 use yii\db\Query;
 use yii\db\Transaction;
-use yii\helpers\ArrayHelper;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 
@@ -77,7 +77,7 @@ final class StatsAction extends Action
                 [
                     'cond' => $this->getCachingCondition($db, $user),
                     'id' => __METHOD__,
-                    'revision' => ArrayHelper::getValue(Yii::$app->params, 'gitRevision.longHash'),
+                    'revision' => AppParams::gitRevision()?->longHash,
                     'user' => $user->id,
                     'version' => 10,
                 ],

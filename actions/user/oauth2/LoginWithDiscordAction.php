@@ -12,6 +12,7 @@ namespace app\actions\user\oauth2;
 use Override;
 use Wohali\OAuth2\Client\Provider\Discord as DiscordProvider;
 use Yii;
+use app\components\helpers\AppParams;
 use app\models\LoginWithDiscord;
 use yii\helpers\Url;
 
@@ -20,15 +21,15 @@ final class LoginWithDiscordAction extends AbstractOAuth2LoginAction
     #[Override]
     protected function isProviderEnabled(): bool
     {
-        return Yii::$app->params['discord']['read_enabled'];
+        return AppParams::discord()->enabled;
     }
 
     #[Override]
     protected function createProvider(): DiscordProvider
     {
         return new DiscordProvider([
-            'clientId' => Yii::$app->params['discord']['client_id'],
-            'clientSecret' => Yii::$app->params['discord']['client_secret'],
+            'clientId' => AppParams::discord()->clientId,
+            'clientSecret' => AppParams::discord()->clientSecret,
             'redirectUri' => Url::to(['user/login-with-discord'], true),
         ]);
     }

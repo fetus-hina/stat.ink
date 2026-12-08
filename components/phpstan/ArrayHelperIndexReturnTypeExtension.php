@@ -44,9 +44,8 @@ use function count;
  *
  * When the first argument is not an array, the key is null, groups are given (they nest the
  * result), or the key type cannot be inferred, is never, contains mixed or is not a valid array
- * key (such as an object), the declared return type (array) is kept. As in
- * ArrayHelperGetColumnReturnTypeExtension, the declared type is kept for Yii::$app->params and for
- * the subclasses that override index().
+ * key (such as an object), the declared return type (array) is kept. The declared type is also
+ * kept for the subclasses that override index().
  */
 final class ArrayHelperIndexReturnTypeExtension implements DynamicStaticMethodReturnTypeExtension
 {
@@ -79,11 +78,6 @@ final class ArrayHelperIndexReturnTypeExtension implements DynamicStaticMethodRe
             if ($arg->unpack || $arg->name !== null) {
                 return null;
             }
-        }
-
-        // The params depend on the config files of the environment (see YiiParamsGetValueReturnTypeExtension)
-        if (YiiParamsGetValueReturnTypeExtension::isYiiParams($args[0]->value)) {
-            return null;
         }
 
         // Groups nest the result by the values of the groups
