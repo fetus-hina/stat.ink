@@ -12,6 +12,9 @@ parameters:
     - stubs/Command.stub
     - stubs/Migration.stub
 
+rules:
+  - app\components\phpstan\YiiParamsAccessRule
+
 services:
   -
     class: app\components\phpstan\ArrayHelperGetColumnReturnTypeExtension
