@@ -164,13 +164,7 @@ final class AuditController extends Controller
         foreach ($dependencies as $name => $info) {
             $result[] = vsprintf('npm::%s@%s', [
                 $name,
-                TypeHelper::string(
-                    ArrayHelper::getValue(
-                        TypeHelper::array($info),
-                        'version',
-                        'unknown',
-                    ),
-                ),
+                TypeHelper::string(TypeHelper::array($info)['version'] ?? 'unknown'),
             ]);
         }
 

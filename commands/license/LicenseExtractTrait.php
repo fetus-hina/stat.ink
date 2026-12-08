@@ -14,7 +14,6 @@ use RuntimeException;
 use Yii;
 use app\components\helpers\TypeHelper;
 use stdClass;
-use yii\helpers\ArrayHelper;
 use yii\helpers\FileHelper;
 use yii\helpers\Json;
 
@@ -62,12 +61,8 @@ trait LicenseExtractTrait
             escapeshellarg(Yii::getAlias('@app/composer.phar')),
             escapeshellarg('json'),
         ]);
-        return TypeHelper::array(
-            ArrayHelper::getValue(
-                TypeHelper::array(Json::decode($this->execCommand($cmdline) ?? '')),
-                'dependencies',
-            ),
-        );
+        $json = TypeHelper::array(Json::decode($this->execCommand($cmdline) ?? ''));
+        return TypeHelper::array($json['dependencies'] ?? null);
     }
 
     /**

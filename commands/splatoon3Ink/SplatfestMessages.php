@@ -108,7 +108,7 @@ trait SplatfestMessages
         ];
 
         $updated = false;
-        $splatfestIds = array_keys(TypeHelper::array(ArrayHelper::getValue($srcJson, 'festivals')));
+        $splatfestIds = array_keys(TypeHelper::array($srcJson['festivals'] ?? null));
         foreach ($splatfestIds as $splatfestId) {
             foreach ($categoryMap as $key => $category) {
                 if (
