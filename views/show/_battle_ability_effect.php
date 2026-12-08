@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\ability\effect\Base as AbilityEffect;
+use app\components\helpers\DetailViewHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle;
 use yii\helpers\ArrayHelper;
@@ -39,21 +40,16 @@ $percent = static function ($value, $number = 1) use ($f): string {
 <?= DetailView::widget([
   'model' => $effects,
   'template' => static function (array $attribute, int $index, DetailView $widget): string {
-    // Every attribute of this view has a string format
-    $value = TypeHelper::instanceOf($widget->formatter, Formatter::class)
-      ->format($attribute['value'], TypeHelper::string($attribute['format']));
+    $value = DetailViewHelper::formatValue($attribute, TypeHelper::instanceOf($widget->formatter, Formatter::class));
     if (trim($value) === '') {
       return '';
     }
-    $captionOptions = Html::renderTagAttributes(TypeHelper::array($attribute['captionOptions'] ?? []));
-    $contentOptions = Html::renderTagAttributes(TypeHelper::array($attribute['contentOptions'] ?? []));
-    $template = '<tr><th{captionOptions}>{label}</th><td{contentOptions}>{value}</td></tr>';
-    return strtr($template, [
-      '{label}' => Html::encode(TypeHelper::string($attribute['label'])),
-      '{value}' => $value,
-      '{captionOptions}' => $captionOptions,
-      '{contentOptions}' => $contentOptions,
-    ]);
+
+    // The labels of this view are plain text
+    return DetailViewHelper::renderTemplate(
+      ['label' => Html::encode(TypeHelper::string($attribute['label']))] + $attribute,
+      $value,
+    );
   },
   'options' => ['class' => ['table table-striped detail-view']],
   'attributes' => [
