@@ -9,14 +9,14 @@ declare(strict_types=1);
 
 namespace app\components\formatters\api\v3;
 
+use DateTimeImmutable;
 use TypeError;
 use app\components\formatters\api\v3\traits\FloatValTrait;
-use app\components\helpers\TypeHelper;
+use app\components\helpers\DateTimeHelper;
 use app\models\Salmon3;
 use app\models\SalmonKing3;
 use yii\helpers\Url;
 
-use function strtotime;
 use function version_compare;
 
 final class SalmonApiFormatter
@@ -113,8 +113,8 @@ final class SalmonApiFormatter
                 return null;
             }
 
-            $startAt = $schedule->start_at |> strtotime(...) |> TypeHelper::int(...);
-            if ($startAt < ('2023-12-01T00:00:00+00:00' |> strtotime(...) |> TypeHelper::int(...))) {
+            $startAt = DateTimeHelper::parse($schedule->start_at);
+            if ($startAt === null || $startAt < new DateTimeImmutable('2023-12-01T00:00:00+00:00')) {
                 return null;
             }
 

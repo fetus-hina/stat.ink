@@ -9,11 +9,10 @@ declare(strict_types=1);
 
 namespace app\components\formatters\api\v3;
 
+use DateTimeImmutable;
+use DateTimeInterface;
 use DateTimeZone;
-use app\components\helpers\DateTimeFormatter;
 use app\models\SalmonSchedule3;
-
-use function strtotime;
 
 final class SalmonScheduleApiFormatter
 {
@@ -29,14 +28,8 @@ final class SalmonScheduleApiFormatter
         $tz = new DateTimeZone('Etc/UTC');
 
         return [
-            'from' => DateTimeFormatter::unixTimeToString(
-                strtotime($model->start_at),
-                $tz,
-            ),
-            'to' => DateTimeFormatter::unixTimeToString(
-                strtotime($model->end_at),
-                $tz,
-            ),
+            'from' => new DateTimeImmutable($model->start_at)->setTimezone($tz)->format(DateTimeInterface::ATOM),
+            'to' => new DateTimeImmutable($model->end_at)->setTimezone($tz)->format(DateTimeInterface::ATOM),
         ];
     }
 }

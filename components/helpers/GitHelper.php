@@ -32,7 +32,7 @@ final class GitHelper
         ]);
 
         $startYear = $f->asDate($earliestCommit, 'yyyy');
-        $currentYear = $f->asDate(time(), 'yyyy');
+        $currentYear = $f->asDate(new DateTimeImmutable(), 'yyyy');
 
         return $startYear === $currentYear
             ? $startYear

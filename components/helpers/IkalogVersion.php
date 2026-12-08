@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use DateTimeImmutable;
 use app\models\Agent;
 use app\models\Battle;
 use app\models\IkalogVersion as ARIkalogVersion;
 
 use function in_array;
 use function preg_match;
-use function strtotime;
 
 final class IkalogVersion
 {
@@ -59,7 +59,7 @@ final class IkalogVersion
             return false;
         }
 
-        return strtotime($agentRevision->at) < strtotime($minimumRevision->at);
+        return new DateTimeImmutable($agentRevision->at) < new DateTimeImmutable($minimumRevision->at);
     }
 
     public static function isIkaLog(Agent $agent): bool

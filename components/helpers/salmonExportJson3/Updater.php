@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\components\helpers\salmonExportJson3;
 
+use DateTimeImmutable;
+use DateTimeInterface;
 use RuntimeException;
 use Yii;
 use app\components\formatters\api\v3\SalmonApiFormatter;
@@ -18,7 +20,6 @@ use app\models\User;
 use yii\helpers\FileHelper;
 use yii\helpers\Json;
 
-use function date;
 use function dirname;
 use function fclose;
 use function fflush;
@@ -27,7 +28,6 @@ use function fopen;
 use function fseek;
 use function fwrite;
 use function gzencode;
-use function time;
 
 use const JSON_THROW_ON_ERROR;
 use const JSON_UNESCAPED_SLASHES;
@@ -155,7 +155,7 @@ trait Updater
             ]);
 
         $model->last_battle_id = $id;
-        $model->updated_at = date('Y-m-d\TH:i:sP', time());
+        $model->updated_at = new DateTimeImmutable()->format(DateTimeInterface::ATOM);
         $model->save();
     }
 }

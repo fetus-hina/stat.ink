@@ -81,4 +81,27 @@ final class DateTimeHelperTest extends Unit
         $_SERVER['REQUEST_TIME'] = 1700000000;
         $this->assertSame(1700000000, DateTimeHelper::now()->getTimestamp());
     }
+
+    public function testParse(): void
+    {
+        $actual = DateTimeHelper::parse('2023-12-01T09:00:00+09:00');
+        $this->assertNotNull($actual);
+        $this->assertSame(1701388800, $actual->getTimestamp());
+
+        // The format of PostgreSQL timestamptz
+        $this->assertSame(
+            1701388800,
+            DateTimeHelper::parse('2023-12-01 09:00:00.123+09')?->getTimestamp(),
+        );
+    }
+
+    public function testParseInvalid(): void
+    {
+        $this->assertNull(DateTimeHelper::parse(null));
+        $this->assertNull(DateTimeHelper::parse('bogus'));
+
+        // new DateTimeImmutable('') would be the current time
+        $this->assertNull(DateTimeHelper::parse(''));
+        $this->assertNull(DateTimeHelper::parse(' '));
+    }
 }
