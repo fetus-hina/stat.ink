@@ -22,7 +22,7 @@ final class YiiParamsAccessRuleTest extends RuleTestCase
 {
     public function testRule(): void
     {
-        $message = 'Read the application params through app\components\helpers\AppParams, not ->params of the application.';
+        $message = 'Read the application params through ' . AllowedReader::class . ', not ->params of the application.';
         $this->analyse([__DIR__ . '/data/yii-params-access.php'], [
             [$message, 18],
             [$message, 19],

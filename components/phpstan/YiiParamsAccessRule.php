@@ -28,6 +28,13 @@ use yii\base\Application;
  * read would then be typed differently depending on where PHPStan runs, while AppParams reads them
  * as an untyped array and checks each value.
  *
+ * The rule catches a direct read written by mistake, not every way around it. It does not cover:
+ *
+ * - a receiver typed only as yii\base\Module (e.g. $this->module->params in a controller), since
+ *   the params of the other modules are not the application params
+ * - a dynamic property name (e.g. $app->{'params'}) or a path through ArrayHelper::getValue()
+ *   (e.g. getValue(Yii::$app, 'params.foo'))
+ *
  * @implements Rule<PropertyFetch>
  */
 final class YiiParamsAccessRule implements Rule
@@ -63,7 +70,7 @@ final class YiiParamsAccessRule implements Rule
 
         return [
             RuleErrorBuilder::message(
-                'Read the application params through ' . AppParams::class . ', not ->params of the application.',
+                'Read the application params through ' . $this->allowedClass . ', not ->params of the application.',
             )
                 ->identifier('statink.yiiParams')
                 ->build(),
