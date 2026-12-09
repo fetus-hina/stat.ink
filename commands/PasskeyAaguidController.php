@@ -14,6 +14,7 @@ use Throwable;
 use Yii;
 use app\components\helpers\DataUri;
 use app\components\helpers\db\Now;
+use app\enums\PasskeyAaguidSource;
 use yii\console\Controller;
 use yii\console\ExitCode;
 use yii\db\Connection;
@@ -147,16 +148,19 @@ final class PasskeyAaguidController extends Controller
     {
         $sql =
             'INSERT INTO {{%passkey_aaguid}} ' .
-            '([[aaguid]], [[name]], [[created_at]], [[updated_at]]) ' .
-            "VALUES (:aaguid, :name, {$now}, {$now}) " .
+            '([[aaguid]], [[name]], [[source]], [[created_at]], [[updated_at]]) ' .
+            "VALUES (:aaguid, :name, :source, {$now}, {$now}) " .
             'ON CONFLICT ([[aaguid]]) DO UPDATE SET ' .
             '[[name]] = {{excluded}}.[[name]], ' .
             '[[updated_at]] = {{excluded}}.[[updated_at]] ' .
-            'WHERE {{%passkey_aaguid}}.[[name]] IS DISTINCT FROM {{excluded}}.[[name]]';
+            'WHERE {{%passkey_aaguid}}.[[source]] = {{excluded}}.[[source]] ' .
+            'AND {{%passkey_aaguid}}.[[name]] IS DISTINCT FROM {{excluded}}.[[name]]';
 
+        // The rows taken from C-MDS take precedence and are left alone
         $db->createCommand($sql, [
             ':aaguid' => $aaguid,
             ':name' => $name,
+            ':source' => PasskeyAaguidSource::Community->value,
         ])->execute();
     }
 
@@ -176,10 +180,18 @@ final class PasskeyAaguidController extends Controller
             '[[mime_type]] = {{excluded}}.[[mime_type]], ' .
             '[[data]] = {{excluded}}.[[data]], ' .
             '[[updated_at]] = {{excluded}}.[[updated_at]] ' .
-            'WHERE {{%passkey_aaguid_icon}}.[[mime_type]] IS DISTINCT FROM {{excluded}}.[[mime_type]] ' .
-            'OR {{%passkey_aaguid_icon}}.[[data]] IS DISTINCT FROM {{excluded}}.[[data]]';
+            'WHERE (' .
+            '{{%passkey_aaguid_icon}}.[[mime_type]] IS DISTINCT FROM {{excluded}}.[[mime_type]] ' .
+            'OR {{%passkey_aaguid_icon}}.[[data]] IS DISTINCT FROM {{excluded}}.[[data]]' .
+            ') AND EXISTS (' .
+            'SELECT 1 FROM {{%passkey_aaguid}} ' .
+            'WHERE {{%passkey_aaguid}}.[[aaguid]] = {{excluded}}.[[aaguid]] ' .
+            'AND {{%passkey_aaguid}}.[[source]] = :source' .
+            ')';
 
+        // The icons of the rows taken from C-MDS take precedence and are left alone
         $db->createCommand($sql, [
+            ':source' => PasskeyAaguidSource::Community->value,
             ':aaguid' => $aaguid,
             ':theme' => $theme,
             ':mime' => $mimeType,
