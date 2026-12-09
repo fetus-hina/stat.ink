@@ -80,11 +80,19 @@ final class DateTimeHelper
             : null;
     }
 
-    public static function now(): DateTimeImmutable
+    /**
+     * A Unix timestamp in the application's time zone, as date() formats it
+     */
+    public static function fromTimestamp(int $timestamp): DateTimeImmutable
     {
         return new DateTimeImmutable()
             ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp(self::requestTime());
+            ->setTimestamp($timestamp);
+    }
+
+    public static function now(): DateTimeImmutable
+    {
+        return self::fromTimestamp(self::requestTime());
     }
 
     public static function utcNow(): DateTimeImmutable

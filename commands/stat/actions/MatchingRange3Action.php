@@ -42,7 +42,6 @@ use function implode;
 use function max;
 use function min;
 use function sprintf;
-use function strtotime;
 use function vsprintf;
 
 use const SORT_ASC;
@@ -128,7 +127,7 @@ final class MatchingRange3Action extends Action
     }
 
     /**
-     * @return array<string, int> lobby key => release timestamp of the minimum version
+     * @return array<string, DateTimeImmutable> lobby key => release time of the minimum version
      */
     private function getMinReleases(Connection $db): array
     {
@@ -137,15 +136,15 @@ final class MatchingRange3Action extends Action
             ->andWhere(['tag' => array_values(MatchingRange3Helper::MIN_VERSIONS)])
             ->all($db);
         foreach ($models as $v) {
-            $versions[$v->tag] = TypeHelper::int(strtotime($v->release_at));
+            $versions[$v->tag] = new DateTimeImmutable($v->release_at);
         }
 
         return array_filter(
             array_map(
-                static fn (string $tag): ?int => $versions[$tag] ?? null,
+                static fn (string $tag): ?DateTimeImmutable => $versions[$tag] ?? null,
                 MatchingRange3Helper::MIN_VERSIONS,
             ),
-            static fn (?int $v): bool => $v !== null,
+            static fn (?DateTimeImmutable $v): bool => $v !== null,
         );
     }
 
@@ -154,7 +153,7 @@ final class MatchingRange3Action extends Action
      *
      * @return Season3[]
      */
-    private function getTargetSeasons(Connection $db, int $minRelease): array
+    private function getTargetSeasons(Connection $db, DateTimeImmutable $minRelease): array
     {
         $startDay = new DateTimeImmutable()
             ->setTimezone(new DateTimeZone('Etc/UTC'))
@@ -164,12 +163,8 @@ final class MatchingRange3Action extends Action
         $now = new DateTimeImmutable()
             ->setTimezone(new DateTimeZone('Etc/UTC'));
 
-        $minReleaseAt = new DateTimeImmutable()
-            ->setTimezone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp($minRelease);
-
         return Season3::find()
-            ->andWhere(['>', 'end_at', $minReleaseAt->format(DateTimeInterface::ATOM)])
+            ->andWhere(['>', 'end_at', $minRelease->setTimezone(new DateTimeZone('Etc/UTC'))->format(DateTimeInterface::ATOM)])
             ->andWhere(['<=', 'start_at', $now->format(DateTimeInterface::ATOM)])
             ->andWhere(['or',
                 ['&&', 'term',
@@ -195,7 +190,7 @@ final class MatchingRange3Action extends Action
      * Creates a temporary table which has one row per battle
      *
      * @param non-empty-array<Season3> $seasons
-     * @param non-empty-array<string, int> $minReleases
+     * @param non-empty-array<string, DateTimeImmutable> $minReleases
      */
     private function createTmpTable(Connection $db, array $seasons, array $minReleases): void
     {
@@ -203,16 +198,13 @@ final class MatchingRange3Action extends Action
         $minStartAt = max(
             min($minReleases),
             min(array_map(
-                static fn (Season3 $season): int => TypeHelper::int(strtotime($season->start_at)),
+                static fn (Season3 $season): DateTimeImmutable => new DateTimeImmutable($season->start_at),
                 $seasons,
             )),
         );
 
-        $ts = static fn (int $t): string => $db->quoteValue(
-            new DateTimeImmutable()
-                ->setTimezone(new DateTimeZone('Etc/UTC'))
-                ->setTimestamp($t)
-                ->format(DateTimeInterface::ATOM),
+        $ts = static fn (DateTimeImmutable $t): string => $db->quoteValue(
+            $t->setTimezone(new DateTimeZone('Etc/UTC'))->format(DateTimeInterface::ATOM),
         );
 
         $lobbyConds = [];

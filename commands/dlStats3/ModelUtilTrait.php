@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\commands\dlStats3;
 
+use DateTimeImmutable;
+use app\components\helpers\DateTimeHelper;
 use app\models\Battle3;
 use app\models\BattlePlayer3;
 use app\models\GearConfigurationSecondary3;
@@ -27,7 +29,6 @@ use function is_float;
 use function is_int;
 use function ksort;
 use function sprintf;
-use function strtotime;
 use function uasort;
 
 use const FILTER_VALIDATE_FLOAT;
@@ -37,7 +38,7 @@ use const SORT_STRING;
 trait ModelUtilTrait
 {
     /**
-     * @var list<array{start: int|false, end: int|false, name: string}>|null
+     * @var list<array{start: DateTimeImmutable, end: DateTimeImmutable, name: string}>|null
      */
     private static ?array $seasons = null;
 
@@ -47,15 +48,19 @@ trait ModelUtilTrait
             $seasons = [];
             foreach (Season3::find()->orderBy(['start_at' => SORT_ASC])->all() as $model) {
                 $seasons[] = [
-                    'start' => strtotime($model->start_at),
-                    'end' => strtotime($model->end_at),
+                    'start' => new DateTimeImmutable($model->start_at),
+                    'end' => new DateTimeImmutable($model->end_at),
                     'name' => $model->name,
                 ];
             }
             self::$seasons = $seasons;
         }
 
-        $t = strtotime($battle->start_at ?? '');
+        $t = DateTimeHelper::parse($battle->start_at);
+        if ($t === null) {
+            return '';
+        }
+
         foreach (self::$seasons as $season) {
             if ($season['start'] <= $t && $t < $season['end']) {
                 return $season['name'];

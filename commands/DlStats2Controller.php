@@ -12,6 +12,7 @@ namespace app\commands;
 use DateInterval;
 use DateTime;
 use DateTimeImmutable;
+use DateTimeInterface;
 use DateTimeZone;
 use Override;
 use Throwable;
@@ -36,14 +37,12 @@ use function file_exists;
 use function fopen;
 use function fseek;
 use function fwrite;
-use function gmdate;
 use function implode;
 use function in_array;
 use function printf;
 use function str_contains;
 use function str_replace;
 use function stream_copy_to_stream;
-use function strtotime;
 use function tempnam;
 use function tmpfile;
 use function unlink;
@@ -197,13 +196,15 @@ final class DlStats2Controller extends Controller
                     printf("      #%d %s\n", $battle->id, $battle->start_at);
 
                     $csv = self::csvRow([
-                        gmdate(DateTime::ATOM, BattleHelper::periodToRange2(TypeHelper::int($battle->period))[0]),
+                        BattleHelper::periodToRange2DT(TypeHelper::int($battle->period))[0]
+                            ->setTimezone(new DateTimeZone('Etc/UTC'))
+                            ->format(DateTimeInterface::ATOM),
                         $battle->version->tag ?? '',
                         $battle->mode->key ?? '',
                         $battle->lobby->key ?? '',
                         $battle->rule->key ?? '',
                         $battle->map->key ?? '',
-                        (string)((int)strtotime($battle->end_at ?? '') - (int)strtotime($battle->start_at ?? '')),
+                        (string)(DateTimeHelper::elapsedSeconds($battle->start_at, $battle->end_at) ?? 0),
                         $battle->is_win === true ? 'alpha' : 'bravo',
                         $battle->is_knockout === null ? '' : ($battle->is_knockout ? 'TRUE' : 'FALSE'),
                     ]);
