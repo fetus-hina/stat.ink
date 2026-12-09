@@ -24,24 +24,21 @@ use const SORT_ASC;
 
 trait OverfishingTrait
 {
-    /**
-     * @phpstan-return OverfishingStats|null
-     */
     private function getOverfishingStats(
         Connection $db,
         User $user,
         SalmonSchedule3 $schedule,
-    ): ?array {
+    ): ?OverfishingStats {
         return $db->transaction(
-            function (Connection $db) use ($user, $schedule): ?array {
+            function (Connection $db) use ($user, $schedule): ?OverfishingStats {
                 if ($this->createOverfishingEventWaveCountTmpTable($db, $user, $schedule) < 1) {
                     return null;
                 }
 
-                return [
-                    'total' => $this->getOverfishingTotalStats($db, $user, $schedule),
-                    'waves' => $this->getOverfishingWavesStats($db, $user, $schedule),
-                ];
+                return new OverfishingStats(
+                    total: $this->getOverfishingTotalStats($db, $user, $schedule),
+                    waves: $this->getOverfishingWavesStats($db, $user, $schedule),
+                );
             },
             Transaction::REPEATABLE_READ,
         );
@@ -105,14 +102,11 @@ trait OverfishingTrait
         );
     }
 
-    /**
-     * @phpstan-return TotalEggs
-     */
     private function getOverfishingTotalStats(
         Connection $db,
         User $user,
         SalmonSchedule3 $schedule,
-    ): array {
+    ): OverfishingTotal {
         $totalNight = static fn (int $n): string => vsprintf(
             'MAX(CASE WHEN %s.%s <= %d THEN %s.%s ELSE 0 END)',
             [
@@ -144,16 +138,11 @@ trait OverfishingTrait
                 '{{%salmon3}}.[[user_id]]' => (int)$user->id,
             ]);
         $row = TypeHelper::array($select->createCommand($db)->queryOne());
-        return [
-            'total_3_night' => TypeHelper::intOrNull($row['total_3_night']),
-            'total_2_night' => TypeHelper::intOrNull($row['total_2_night']),
-            'total_1_night' => TypeHelper::intOrNull($row['total_1_night']),
-            'total_0_night' => TypeHelper::intOrNull($row['total_0_night']),
-        ];
+        return OverfishingTotal::fromRow($row);
     }
 
     /**
-     * @phpstan-return WaveStats[]
+     * @return list<OverfishingWave>
      */
     private function getOverfishingWavesStats(
         Connection $db,
@@ -197,11 +186,7 @@ trait OverfishingTrait
 
         $results = [];
         foreach ($select->createCommand($db)->queryAll() as $row) {
-            $results[] = [
-                'event_id' => TypeHelper::int($row['event_id']),
-                'tide_id' => TypeHelper::int($row['tide_id']),
-                'golden_eggs' => TypeHelper::int($row['golden_eggs']),
-            ];
+            $results[] = OverfishingWave::fromRow($row);
         }
 
         return $results;

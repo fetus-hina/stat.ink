@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\actions\salmon\v3\stats\schedule\EventStats;
+use app\actions\salmon\v3\stats\schedule\OverfishingStats;
 use app\actions\salmon\v3\stats\schedule\PlayerStats;
 use app\actions\salmon\v3\stats\schedule\ScheduleSpecialStats;
 use app\components\helpers\OgpHelper;
