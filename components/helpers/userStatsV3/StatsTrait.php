@@ -39,6 +39,7 @@ trait StatsTrait
 
     protected static function createUserStats(Connection $db, User $user, DateTimeImmutable $now): bool
     {
+        $failure = null;
         try {
             UserStat3::deleteAll(['user_id' => $user->id]);
 
@@ -48,14 +49,19 @@ trait StatsTrait
 
             foreach ($rows as $row) {
                 if (!self::saveAggregatedStats($db, $user, $row)) {
-                    return TransactionFailure::rollBack($db, 'Could not save the aggregated stats', __METHOD__);
+                    $failure = 'Could not save the aggregated stats';
+                    break;
                 }
             }
 
-            return true;
+            if ($failure === null) {
+                return true;
+            }
         } catch (DbException $e) {
-            return TransactionFailure::rollBack($db, $e, __METHOD__);
+            $failure = $e;
         }
+
+        return TransactionFailure::rollBack($db, $failure, __METHOD__);
     }
 
     private static function createStatsAggregateQuery(

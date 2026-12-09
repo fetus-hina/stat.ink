@@ -42,18 +42,16 @@ trait StatsTrait
                 self::makeTitleStats($db, $user),
             );
 
-            if (!$model->save()) {
-                return TransactionFailure::rollBack(
-                    $db,
-                    'Failed to save: ' . Json::encode($model->getErrors()),
-                    __METHOD__,
-                );
+            if ($model->save()) {
+                return true;
             }
 
-            return true;
+            $failure = 'Failed to save: ' . Json::encode($model->getErrors());
         } catch (Throwable $e) {
-            return TransactionFailure::rollBack($db, $e, __METHOD__);
+            $failure = $e;
         }
+
+        return TransactionFailure::rollBack($db, $failure, __METHOD__);
     }
 
     /**

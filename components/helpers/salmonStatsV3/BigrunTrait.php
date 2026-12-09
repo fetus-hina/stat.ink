@@ -26,6 +26,7 @@ trait BigrunTrait
         User $user,
         DateTimeImmutable $now,
     ): bool {
+        $failure = null;
         try {
             UserStatBigrun3::deleteAll([
                 'user_id' => $user->id,
@@ -35,18 +36,19 @@ trait BigrunTrait
                 $model = Yii::createObject(UserStatBigrun3::class);
                 $model->attributes = $row;
                 if (!$model->save()) {
-                    return TransactionFailure::rollBack(
-                        $db,
-                        'Failed to save: ' . Json::encode($model->getErrors()),
-                        __METHOD__,
-                    );
+                    $failure = 'Failed to save: ' . Json::encode($model->getErrors());
+                    break;
                 }
             }
 
-            return true;
+            if ($failure === null) {
+                return true;
+            }
         } catch (Throwable $e) {
-            return TransactionFailure::rollBack($db, $e, __METHOD__);
+            $failure = $e;
         }
+
+        return TransactionFailure::rollBack($db, $failure, __METHOD__);
     }
 
     /**
