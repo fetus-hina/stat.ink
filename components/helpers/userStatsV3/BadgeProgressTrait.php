@@ -11,9 +11,8 @@ namespace app\components\helpers\userStatsV3;
 
 use DateTimeImmutable;
 use DateTimeInterface;
-use LogicException;
-use Yii;
 use app\components\helpers\Battle3SeriesWin;
+use app\components\helpers\db\TransactionFailure;
 use app\models\User;
 use app\models\UserBadge3Rule;
 use app\models\UserBadge3SeriesWin;
@@ -41,16 +40,7 @@ trait BadgeProgressTrait
                 self::updateBadgeProgressTricolor($db, $user) &&
                 self::updateBadgeProgressSeriesWin($db, $user, $now);
         } catch (DbException $e) {
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            return TransactionFailure::rollBack($db, $e, __METHOD__);
         }
     }
 

@@ -10,16 +10,14 @@ declare(strict_types=1);
 namespace app\components\helpers\salmonStatsV3;
 
 use DateTimeImmutable;
-use Exception;
-use LogicException;
 use Throwable;
 use Yii;
+use app\components\helpers\db\TransactionFailure;
 use app\models\User;
 use app\models\UserStatBigrun3;
 use yii\db\Connection;
 use yii\db\Query;
-
-use function vsprintf;
+use yii\helpers\Json;
 
 trait BigrunTrait
 {
@@ -37,22 +35,17 @@ trait BigrunTrait
                 $model = Yii::createObject(UserStatBigrun3::class);
                 $model->attributes = $row;
                 if (!$model->save()) {
-                    throw new Exception('Failed to save');
+                    return TransactionFailure::rollBack(
+                        $db,
+                        'Failed to save: ' . Json::encode($model->getErrors()),
+                        __METHOD__,
+                    );
                 }
             }
 
             return true;
         } catch (Throwable $e) {
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            return TransactionFailure::rollBack($db, $e, __METHOD__);
         }
     }
 

@@ -11,10 +11,10 @@ namespace app\components\helpers\userStatsV3;
 
 use DateTimeImmutable;
 use DateTimeInterface;
-use LogicException;
 use PDO;
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\db\TransactionFailure;
 use app\models\Battle3;
 use app\models\Lobby3;
 use app\models\Rank3;
@@ -48,24 +48,13 @@ trait StatsTrait
 
             foreach ($rows as $row) {
                 if (!self::saveAggregatedStats($db, $user, $row)) {
-                    ($db->transaction ?? throw new LogicException('No active transaction'))
-                        ->rollBack();
-                    return false;
+                    return TransactionFailure::rollBack($db, 'Could not save the aggregated stats', __METHOD__);
                 }
             }
 
             return true;
         } catch (DbException $e) {
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            return TransactionFailure::rollBack($db, $e, __METHOD__);
         }
     }
 

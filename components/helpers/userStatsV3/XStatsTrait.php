@@ -14,6 +14,7 @@ use DateTimeInterface;
 use LogicException;
 use PDO;
 use Yii;
+use app\components\helpers\db\TransactionFailure;
 use app\models\Lobby3;
 use app\models\Rule3;
 use app\models\User;
@@ -48,24 +49,13 @@ trait XStatsTrait
 
             foreach ($rows as $row) {
                 if (!self::saveAggregatedStatsX($row)) {
-                    ($db->transaction ?? throw new LogicException('No active transaction'))
-                        ->rollBack();
-                    return false;
+                    return TransactionFailure::rollBack($db, 'Could not save the aggregated stats', __METHOD__);
                 }
             }
 
             return true;
         } catch (DbException $e) {
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            return TransactionFailure::rollBack($db, $e, __METHOD__);
         }
     }
 
