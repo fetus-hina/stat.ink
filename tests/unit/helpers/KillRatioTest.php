@@ -7,19 +7,19 @@
 
 declare(strict_types=1);
 
-namespace tests\actions\entire\weapons;
+namespace tests\helpers;
 
 use Codeception\Test\Unit;
-use app\actions\entire\weapons\WeaponEntry;
+use app\components\helpers\KillRatio;
 
-final class WeaponEntryTest extends Unit
+final class KillRatioTest extends Unit
 {
     /**
      * @dataProvider killRatioProvider
      */
-    public function testKillRatio(int $kills, int $deaths, ?float $expected): void
+    public function testFromCounts(int $kills, int $deaths, ?float $expected): void
     {
-        $this->assertSame($expected, WeaponEntry::killRatio($kills, $deaths));
+        $this->assertSame($expected, KillRatio::fromCounts($kills, $deaths));
     }
 
     /**

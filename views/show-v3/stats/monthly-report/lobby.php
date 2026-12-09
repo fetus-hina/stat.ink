@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\monthlyReport\RuleReport;
 use app\components\widgets\Icon;
 use app\models\Lobby3;
 use app\models\Spl3YearMonthForm;
@@ -20,7 +21,7 @@ use yii\web\View;
  * @var Spl3YearMonthForm $form
  * @var User $user
  * @var View $this
- * @var list<array<string, mixed>> $rules
+ * @var list<RuleReport> $rules
  */
 
 // Columns: 2 (xs - md), 4 (lg)
@@ -47,9 +48,9 @@ $clearfix = static fn (int $count): string => implode('', ArrayHelper::withoutBl
     <?= $this->render('rule', [
       'form' => $form,
       'lobby' => $lobby,
-      'maps' => $ruleInfo['maps'],
-      'rule' => $ruleInfo['rule'],
-      'stats' => $ruleInfo['stats'],
+      'maps' => $ruleInfo->maps,
+      'rule' => $ruleInfo->rule,
+      'stats' => $ruleInfo->stats,
       'user' => $user,
     ]) . "\n" ?>
   </div>

@@ -7,9 +7,10 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\monthlyReport\MapReport;
+use app\components\helpers\Battle3WinLoseStats;
 use app\components\widgets\Icon;
 use app\models\Lobby3;
-use app\models\Map3;
 use app\models\Rule3;
 use app\models\Spl3YearMonthForm;
 use app\models\User;
@@ -23,8 +24,8 @@ use yii\web\View;
  * @var Spl3YearMonthForm $form
  * @var User $user
  * @var View $this
- * @var array<string, int|bool> $stats
- * @var list<array{map: Map3, stats: array<string, int|bool>}> $maps
+ * @var Battle3WinLoseStats $stats
+ * @var list<MapReport> $maps
  */
 
 ?>
@@ -53,19 +54,19 @@ use yii\web\View;
   <div class="col-xs-6 small pt-3">
     <div class="omit"><?= Html::tag(
       'span',
-      Html::encode(Yii::t('app-map3', $mapInfo['map']->short_name)),
+      Html::encode(Yii::t('app-map3', $mapInfo->map->short_name)),
       [
         'class' => 'auto-tooltip',
-        'title' => Yii::t('app-map3', $mapInfo['map']->name),
+        'title' => Yii::t('app-map3', $mapInfo->map->name),
       ],
     ) ?></div>
     <?= $this->render('battles', [
       'align' => 'text-left',
-      'battles' => (int)$mapInfo['stats']['battles'],
+      'battles' => $mapInfo->stats->battles,
       'filter' => [
         'lobby' => $lobby->key,
         'rule' => $rule->key,
-        'map' => $mapInfo['map']->key,
+        'map' => $mapInfo->map->key,
       ],
       'form' => $form,
       'user' => $user,
@@ -73,8 +74,8 @@ use yii\web\View;
   </div>
   <div class="col-xs-6">
     <?= $this->render('//show-v3/stats/win-kd/chart', [
-      'battles' => (int)$mapInfo['stats']['battles'],
-      'wins' => (int)$mapInfo['stats']['wins'],
+      'battles' => $mapInfo->stats->battles,
+      'wins' => $mapInfo->stats->wins,
     ]) . "\n" ?>
   </div>
 </div>
