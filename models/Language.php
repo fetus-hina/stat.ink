@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use Exception;
 use Override;
+use UnexpectedValueException;
 use app\models\query\LanguageQuery;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -104,7 +104,7 @@ final class Language extends ActiveRecord
     private function splitLangId(): array
     {
         if (preg_match('/^(\w+)[-_](\w+)/', $this->lang, $match) !== 1) {
-            throw new Exception('Invalid language format: ' . $this->lang);
+            throw new UnexpectedValueException('Invalid language format: ' . $this->lang);
         }
 
         return [

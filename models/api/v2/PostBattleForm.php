@@ -11,8 +11,8 @@ namespace app\models\api\v2;
 
 use DateInterval;
 use DateTimeImmutable;
-use Exception;
 use Generator;
+use LogicException;
 use NoDiscard;
 use Override;
 use RuntimeException;
@@ -766,7 +766,7 @@ final class PostBattleForm extends Model
         if (is_array($this->players) && $this->players !== []) {
             foreach ($this->players as $form) {
                 if (!$form instanceof PostBattlePlayerForm) {
-                    throw new Exception('Logic error: assert: instanceof PostBattlePlayerForm');
+                    throw new LogicException('Logic error: assert: instanceof PostBattlePlayerForm');
                 }
 
                 $weapon = TypeHelper::isBlank($form->weapon)
@@ -921,7 +921,7 @@ final class PostBattleForm extends Model
                     'primary_ability_id' => $primaryAbility !== null ? $primaryAbility->id : null,
                 ]);
                 if (!$config->save()) {
-                    throw new Exception('Could not save gear_counfiguration2');
+                    throw new RuntimeException('Could not save gear_counfiguration2');
                 }
 
                 foreach ($secondaryAbilityIdList as $aId) {
@@ -931,7 +931,7 @@ final class PostBattleForm extends Model
                         'ability_id' => $aId,
                     ]);
                     if (!$sub->save()) {
-                        throw new Exception('Could not save gear_configuration_secondary2');
+                        throw new RuntimeException('Could not save gear_configuration_secondary2');
                     }
                 }
             }
