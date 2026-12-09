@@ -16,7 +16,6 @@ use Yii;
 use function escapeshellarg;
 use function file_exists;
 use function file_put_contents;
-use function gmdate;
 use function implode;
 use function mkdir;
 use function sprintf;
@@ -55,7 +54,7 @@ final class Differ
             && isset($lines[1])
             && str_starts_with($lines[1], '+++ ')
         ) {
-            $time = gmdate('Y-m-d H:i:s', DateTimeHelper::requestTime()) . '.000000000 +0000';
+            $time = DateTimeHelper::utcNow()->format('Y-m-d H:i:s') . '.000000000 +0000';
             $lines[0] = "--- $nameBefore\t$time";
             $lines[1] = "+++ $nameAfter\t$time";
         }

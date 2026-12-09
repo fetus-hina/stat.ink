@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 namespace app\components\helpers\battleSummarizer;
 
+use DateInterval;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
-use function gmdate;
 use function implode;
 use function sprintf;
 
@@ -23,11 +23,12 @@ trait Splatoon1
     public static function getSummary(Query $oldQuery): BattleSummary
     {
         $db = Yii::$app->db;
-        $now = DateTimeHelper::requestTime();
+        $now = DateTimeHelper::utcNow();
+        $from = $now->sub(new DateInterval('PT24H'))->add(new DateInterval('PT1S'));
         $cond24Hours = sprintf(
             '(({{battle}}.[[end_at]] IS NOT NULL) AND ({{battle}}.[[end_at]] BETWEEN %s AND %s))',
-            $db->quoteValue(gmdate('Y-m-d H:i:sO', $now - 86400 + 1)),
-            $db->quoteValue(gmdate('Y-m-d H:i:sO', $now)),
+            $db->quoteValue($from->format('Y-m-d H:i:sO')),
+            $db->quoteValue($now->format('Y-m-d H:i:sO')),
         );
         $condResultPresent = sprintf('(%s)', implode(' AND ', [
             '{{battle}}.[[is_win]] IS NOT NULL',
