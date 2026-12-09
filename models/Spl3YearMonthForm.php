@@ -88,9 +88,7 @@ final class Spl3YearMonthForm extends Model
     public function getCurrentTimestamp(): DateTimeImmutable
     {
         if ($this->now === null) {
-            $this->now = new DateTimeImmutable()
-                ->setTimestamp(DateTimeHelper::requestTime())
-                ->setTimezone($this->getTimeZone());
+            $this->now = DateTimeHelper::now()->setTimezone($this->getTimeZone());
         }
 
         return $this->now;

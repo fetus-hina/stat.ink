@@ -9,21 +9,21 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use DateTime;
-use DateTimeImmutable;
-use DateTimeZone;
+use DateInterval;
+use DateTimeInterface;
 use Override;
 use SensitiveParameter;
 use Yii;
 use app\components\behaviors\TimestampBehavior;
 use app\components\behaviors\UserAuthKeyBehavior;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\db\Now;
 use yii\behaviors\AttributeBehavior;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 use function password_verify;
-use function time;
+use function sprintf;
 
 /**
  * This is the model class for table "user_auth_key".
@@ -73,10 +73,9 @@ class UserAuthKey extends ActiveRecord
                 'attributes' => [
                     self::EVENT_BEFORE_VALIDATE => 'expires_at',
                 ],
-                'value' => static fn ($event): string => new DateTimeImmutable()
-                        ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
-                        ->setTimestamp(time() + static::VALID_PERIOD)
-                        ->format(DateTime::ATOM),
+                'value' => static fn ($event): string => DateTimeHelper::now()
+                        ->add(new DateInterval(sprintf('PT%dS', static::VALID_PERIOD)))
+                        ->format(DateTimeInterface::ATOM),
             ],
         ];
     }

@@ -184,9 +184,7 @@ final class EntireWeapon2Form extends Model
             ->setTimezone(new DateTimeZone('Etc/UTC'))
             ->setDate(2017, 7, 1)
             ->setTime(0, 0, 0);
-        $limit = new DateTimeImmutable()
-            ->setTimezone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $limit = DateTimeHelper::utcNow();
         // The keys are UTC year-months (matching stat_weapon2_use_count_per_month.year_month),
         // so the display labels must be rendered in UTC too — otherwise a user-local timezone
         // west of UTC would shift midnight back into the previous month.

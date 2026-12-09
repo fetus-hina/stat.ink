@@ -15,9 +15,6 @@ use app\components\helpers\DateTimeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
-use function gmdate;
-use function is_int;
-
 /**
  * This is the model class for table "splatoon_version2".
  *
@@ -33,18 +30,10 @@ use function is_int;
  */
 final class SplatoonVersion2 extends ActiveRecord
 {
-    public static function findCurrentVersion(DateTimeInterface|int|string|null $at = null): ?self
+    public static function findCurrentVersion(?DateTimeInterface $at = null): ?self
     {
-        if ($at === null) {
-            $at = DateTimeHelper::requestTime();
-        }
-        if (is_int($at)) {
-            $at = gmdate('Y-m-d\TH:i:sP', $at);
-        } elseif ($at instanceof DateTimeInterface) {
-            $at = $at->format('Y-m-d\TH:i:sP');
-        }
         return static::find()
-            ->andWhere(['<=', 'released_at', $at])
+            ->andWhere(['<=', 'released_at', ($at ?? DateTimeHelper::now())->format(DateTimeInterface::ATOM)])
             ->orderBy('[[released_at]] DESC')
             ->limit(1)
             ->one();

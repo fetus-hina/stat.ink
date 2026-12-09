@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use Override;
 use Throwable;
 use Yii;
@@ -32,7 +34,6 @@ use yii\helpers\Url;
 use function array_keys;
 use function array_map;
 use function count;
-use function date;
 use function filter_var;
 use function in_array;
 use function is_array;
@@ -43,7 +44,6 @@ use function json_decode;
 use function ksort;
 use function sprintf;
 use function str_replace;
-use function strtotime;
 use function trim;
 use function ucwords;
 use function usort;
@@ -595,27 +595,22 @@ final class Battle extends ActiveRecord
         // 開始時間があれば開始時間から15秒(適当)引いた値を使うを使う。
         // 終了時間があれば終了時間から3分30秒(適当)引いた値を仕方ないので使う。
         // どっちもなければ登録時間から3分45秒(適当)引いた値を仕方ないので使う。
-        $onSale = strtotime('2015-05-28 00:00:00+09:00');
-        $now = DateTimeHelper::requestTime();
+        $onSale = new DateTimeImmutable('2015-05-28 00:00:00+09:00');
+        $now = DateTimeHelper::now();
 
-        $time = false;
-        if (is_string($this->start_at) && trim($this->start_at) !== '') {
-            if (($t = strtotime($this->start_at)) !== false && $t >= $onSale && $t <= $now) {
-                $time = $t - 15;
+        $time = $now->getTimestamp();
+        $candidates = [
+            [$this->start_at, 15],
+            [$this->end_at, 180 + 30],
+            [$this->at, 180 + 45],
+        ];
+        foreach ($candidates as [$value, $offset]) {
+            // Read them as mixed: they may be a Now expression before insert
+            $t = is_string($value) ? DateTimeHelper::parse($value) : null;
+            if ($t !== null && $t >= $onSale && $t <= $now) {
+                $time = $t->getTimestamp() - $offset;
+                break;
             }
-        }
-        if ($time === false && is_string($this->end_at) && trim($this->end_at) !== '') {
-            if (($t = strtotime($this->end_at)) !== false && $t >= $onSale && $t <= $now) {
-                $time = $t - (180 + 30);
-            }
-        }
-        if ($time === false && is_string($this->at) && trim($this->at) !== '') {
-            if (($t = strtotime($this->at)) !== false && $t >= $onSale && $t <= $now) {
-                $time = $t - (180 + 45);
-            }
-        }
-        if ($time === false) {
-            $time = $now;
         }
         $this->period = \app\components\helpers\Battle::calcPeriod($time);
     }
@@ -656,18 +651,15 @@ final class Battle extends ActiveRecord
         if ($this->version_id !== null) {
             return;
         }
-        $time = (function (): int|false {
+        $time = (function (): ?DateTimeImmutable {
             if (is_string($this->end_at) && trim($this->end_at) !== '') {
-                return strtotime($this->end_at);
+                return DateTimeHelper::parse($this->end_at);
             }
             if (is_string($this->at) && trim($this->at) !== '') {
-                return strtotime($this->at);
+                return DateTimeHelper::parse($this->at);
             }
-            return false;
+            return null;
         })();
-        if (!is_int($time)) {
-            $time = DateTimeHelper::requestTime();
-        }
         $version = SplatoonVersion::findCurrentVersion($time);
         $this->version_id = $version !== null ? $version->id : null;
     }
@@ -882,13 +874,9 @@ final class Battle extends ActiveRecord
             'nawabari_bonus' => ($this->rule->key ?? null) === 'nawabari' && $this->bonus !== null
                 ? (int)$this->bonus->bonus
                 : null,
-            'start_at' => !TypeHelper::isBlank($this->start_at)
-                ? ($this->start_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...))
-                : null,
-            'end_at' => !TypeHelper::isBlank($this->end_at)
-                ? ($this->end_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...))
-                : null,
-            'register_at' => $this->at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...),
+            'start_at' => DateTimeFormatter::dateTimeToJsonArray(DateTimeHelper::parse($this->start_at)),
+            'end_at' => DateTimeFormatter::dateTimeToJsonArray(DateTimeHelper::parse($this->end_at)),
+            'register_at' => DateTimeFormatter::dateTimeToJsonArray(new DateTimeImmutable($this->at)),
         ];
     }
 
@@ -902,14 +890,15 @@ final class Battle extends ActiveRecord
 
         // t_str = t.strftime("%Y,%m,%d,%H,%M")
         // t_str を埋め込むときはそれぞれ別フィールドになるようにする（"" でくくって一つにしたりしない）
-        $t = ($this->end_at ?? $this->at) |> strtotime(...) |> TypeHelper::int(...);
+        $t = new DateTimeImmutable($this->end_at ?? $this->at)
+            ->setTimezone(new DateTimeZone(Yii::$app->timeZone));
         return [
-            (string)$t,
-            date('Y', $t),
-            date('m', $t),
-            date('d', $t),
-            date('H', $t),
-            date('i', $t),
+            (string)$t->getTimestamp(),
+            $t->format('Y'),
+            $t->format('m'),
+            $t->format('d'),
+            $t->format('H'),
+            $t->format('i'),
             $this->map !== null ? Yii::t('app-map', $this->map->name) : '?',
             $this->rule !== null ? Yii::t('app-rule', $this->rule->name) : '?',
             $this->is_win === true
@@ -924,7 +913,7 @@ final class Battle extends ActiveRecord
     public function toIkaLogJson(): array
     {
         $ret = [
-            'time' => strtotime($this->end_at ?? $this->at),
+            'time' => new DateTimeImmutable($this->end_at ?? $this->at)->getTimestamp(),
             'event' => 'GameResult',
             'map' => $this->map !== null ? Yii::t('app-map', $this->map->name) : '?',
             'rule' => $this->rule !== null ? Yii::t('app-rule', $this->rule->name) : '?',
@@ -1196,6 +1185,6 @@ final class Battle extends ActiveRecord
 
     public function getCreatedAt(): int
     {
-        return $this->at |> strtotime(...) |> TypeHelper::int(...);
+        return new DateTimeImmutable($this->at)->getTimestamp();
     }
 }

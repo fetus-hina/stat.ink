@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use DateTime;
+use DateTimeImmutable;
 use DateTimeZone;
 use LogicException;
 use NoDiscard;
@@ -37,7 +37,6 @@ use yii\web\IdentityInterface;
 
 use function array_column;
 use function base64_encode;
-use function date;
 use function file_exists;
 use function filemtime;
 use function filesize;
@@ -52,7 +51,6 @@ use function random_bytes;
 use function rawurlencode;
 use function rtrim;
 use function sprintf;
-use function strtotime;
 use function strtr;
 use function substr;
 use function trim;
@@ -638,10 +636,7 @@ class User extends ActiveRecord implements IdentityInterface
 
         UserPasswordRecoveryKey::updateAll(
             [
-                'revoked_at' => date(
-                    DateTime::ATOM,
-                    DateTimeHelper::requestTime(),
-                ),
+                'revoked_at' => DateTimeHelper::isoNow(),
                 'revoked_reason' => UserPasswordRecoveryKeyRevokeReason::REASON_PASSWORD_CHANGED,
             ],
             [
@@ -681,8 +676,8 @@ class User extends ActiveRecord implements IdentityInterface
             'name' => $this->name,
             'screen_name' => $this->screen_name,
             'url' => Url::to(['show-user/profile', 'screen_name' => $this->screen_name], true),
-            'join_at' => DateTimeFormatter::unixTimeToJsonArray(
-                strtotime($this->join_at),
+            'join_at' => DateTimeFormatter::dateTimeToJsonArray(
+                new DateTimeImmutable($this->join_at),
                 new DateTimeZone('Etc/UTC'),
             ),
             'profile' => [
@@ -741,8 +736,8 @@ class User extends ActiveRecord implements IdentityInterface
             'battle_url' => Url::to(['show-v2/user',
                 'screen_name' => $this->screen_name,
             ], true),
-            'join_at' => DateTimeFormatter::unixTimeToJsonArray(
-                strtotime($this->join_at),
+            'join_at' => DateTimeFormatter::dateTimeToJsonArray(
+                new DateTimeImmutable($this->join_at),
                 new DateTimeZone('Etc/UTC'),
             ),
             'profile' => [

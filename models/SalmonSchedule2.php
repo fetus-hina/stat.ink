@@ -9,16 +9,14 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use DateTimeImmutable;
 use Override;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
-use app\components\helpers\TypeHelper;
 use app\components\helpers\db\DeleteResult;
 use app\models\query\SalmonSchedule2Query;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-
-use function strtotime;
 
 use const SORT_ASC;
 
@@ -93,7 +91,7 @@ final class SalmonSchedule2 extends ActiveRecord
 
     public function getPeriod(): int
     {
-        return $this->start_at |> strtotime(...) |> TypeHelper::int(...) |> BattleHelper::calcPeriod2(...);
+        return BattleHelper::calcPeriod2(new DateTimeImmutable($this->start_at)->getTimestamp());
     }
 
     #[Override]

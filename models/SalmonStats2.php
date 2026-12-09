@@ -9,11 +9,12 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use DateTime;
+use DateTimeImmutable;
 use Override;
 use Yii;
 use app\components\behaviors\TimestampBehavior;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -22,8 +23,6 @@ use yii\helpers\Html;
 use function array_filter;
 use function array_merge;
 use function filter_var;
-use function gmdate;
-use function strtotime;
 
 use const FILTER_VALIDATE_INT;
 
@@ -73,7 +72,9 @@ final class SalmonStats2 extends ActiveRecord
             [['as_of'], 'filter',
                 'filter' => static function (mixed $value): mixed {
                     $unixTime = filter_var($value, FILTER_VALIDATE_INT);
-                    return $unixTime !== false ? gmdate(DateTime::ATOM, $unixTime) : $value;
+                    return $unixTime !== false
+                        ? DateTimeFormatter::unixTimeToString($unixTime)
+                        : $value;
                 },
             ],
             [['user_id'], 'integer'],
@@ -113,16 +114,9 @@ final class SalmonStats2 extends ActiveRecord
      */
     public function toJsonArray(): array
     {
-        $timestamp = static function (mixed $value): ?array {
-            if (TypeHelper::isBlank($value)) {
-                return null;
-            }
-            $value = strtotime(TypeHelper::stringOrEmpty($value));
-            if ($value === false) {
-                return null;
-            }
-            return DateTimeFormatter::unixTimeToJsonArray($value);
-        };
+        $timestamp = static fn (mixed $value): ?array => DateTimeFormatter::dateTimeToJsonArray(
+            DateTimeHelper::parse(TypeHelper::stringOrNull($value)),
+        );
 
         return [
             'work_count' => TypeHelper::intOrNull($this->work_count),
@@ -191,7 +185,9 @@ final class SalmonStats2 extends ActiveRecord
      */
     public static function openapiExample(): array
     {
-        $ts = static fn (string $timestamp): array => $timestamp |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...);
+        $ts = static fn (string $timestamp): array => DateTimeFormatter::dateTimeToJsonArray(
+            new DateTimeImmutable($timestamp),
+        );
 
         return [
             'work_count' => 388,

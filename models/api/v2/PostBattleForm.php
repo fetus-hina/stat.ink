@@ -23,6 +23,7 @@ use app\components\behaviors\FixAttributesBehavior;
 use app\components\behaviors\SplatnetNumberBehavior;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\helpers\CriticalSection;
+use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
@@ -74,7 +75,6 @@ use function filter_var;
 use function floatval;
 use function floor;
 use function get_object_vars;
-use function gmdate;
 use function hash_hmac;
 use function http_build_query;
 use function imagecreatefromstring;
@@ -91,8 +91,8 @@ use function mb_check_encoding;
 use function preg_last_error_msg;
 use function preg_replace;
 use function rtrim;
+use function sprintf;
 use function strtolower;
-use function time;
 use function trim;
 use function usort;
 use function vsprintf;
@@ -480,14 +480,15 @@ final class PostBattleForm extends Model
         if (($user = Yii::$app->user->identity) === null) {
             return null;
         }
-        $t = DateTimeHelper::requestTime();
+        $threshold = DateTimeHelper::utcNow()
+            ->sub(new DateInterval(sprintf('PT%dS', static::SAME_BATTLE_THRESHOLD_TIME)));
         return Battle2::find()
             ->where(['and',
                 [
                     'user_id' => $user->id,
                     'client_uuid' => Battle2::createClientUuid($this->uuid),
                 ],
-                ['>=', 'created_at', gmdate('Y-m-d H:i:sP', $t - static::SAME_BATTLE_THRESHOLD_TIME)],
+                ['>=', 'created_at', $threshold->format('Y-m-d H:i:sP')],
             ])
             ->limit(1)
             ->one();
@@ -560,7 +561,7 @@ final class PostBattleForm extends Model
         };
         $datetime = static function (mixed $value) use ($intval): ?string {
             $value = $intval($value);
-            return $value === null ? null : gmdate('Y-m-d\TH:i:sP', $value);
+            return $value === null ? null : DateTimeFormatter::unixTimeToString($value);
         };
         $key2id = static function (mixed $key, string $class): ?int {
             if ($key === null) {
@@ -687,11 +688,11 @@ final class PostBattleForm extends Model
             $battle->shoes_id = $this->processGear('shoes');
         }
         if ($this->getIsTest()) {
-            $now = DateTimeHelper::requestTime();
+            $now = DateTimeHelper::utcNow()->format('Y-m-d H:i:sP');
             $battle->id = 0;
             foreach ($battle->attributes as $k => $v) {
                 if ($v instanceof Now) {
-                    Yii::configure($battle, [$k => gmdate('Y-m-d H:i:sP', $now)]);
+                    Yii::configure($battle, [$k => $now]);
                 }
             }
         }
@@ -951,7 +952,7 @@ final class PostBattleForm extends Model
         if ($startAt === false) {
             return false;
         }
-        return $startAt >= time() - 86400;
+        return $startAt >= DateTimeHelper::requestTime() - 86400;
     }
 
     public function getCriticalSectionName(): string

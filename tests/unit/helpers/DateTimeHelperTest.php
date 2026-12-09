@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace tests\helpers;
 
 use Codeception\Test\Unit;
+use DateTimeImmutable;
 use DateTimeInterface;
+use DateTimeZone;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
@@ -114,6 +116,16 @@ final class DateTimeHelperTest extends Unit
         }
     }
 
+    public function testParseInTimeZone(): void
+    {
+        // A string without an offset is in the given time zone
+        $utc = new DateTimeZone('Etc/UTC');
+        $this->assertSame(1701421200, DateTimeHelper::parse('2023-12-01 09:00:00', $utc)?->getTimestamp());
+
+        // An offset in the string wins over the given time zone
+        $this->assertSame(1701388800, DateTimeHelper::parse('2023-12-01T09:00:00+09:00', $utc)?->getTimestamp());
+    }
+
     public function testParseInvalid(): void
     {
         $this->assertNull(DateTimeHelper::parse(null));
@@ -202,5 +214,30 @@ final class DateTimeHelperTest extends Unit
         $this->assertSame(['2023-12-31', '2024-01-01'], DateTimeHelper::dateRange('2023-12-31', '2024-01-01'));
         $this->assertSame(['2024-03-01'], DateTimeHelper::dateRange('2024-03-01', '2024-03-01'));
         $this->assertSame([], DateTimeHelper::dateRange('2024-03-02', '2024-03-01'));
+    }
+
+    public function testUtcMonthStart(): void
+    {
+        // 2024-03-01T05:00:00+09:00 is still February in UTC
+        $time = new DateTimeImmutable('2024-03-01T05:00:00+09:00');
+        $this->assertSame(
+            '2024-02-01T00:00:00+00:00',
+            DateTimeHelper::utcMonthStart($time)->format(DateTimeInterface::ATOM),
+        );
+        $this->assertSame(
+            '2024-01-01T00:00:00+00:00',
+            DateTimeHelper::utcMonthStart($time, -1)->format(DateTimeInterface::ATOM),
+        );
+        $this->assertSame(
+            '2024-03-01T00:00:00+00:00',
+            DateTimeHelper::utcMonthStart($time, 1)->format(DateTimeInterface::ATOM),
+        );
+
+        // Across a year
+        $this->assertSame(
+            '2023-12-01T00:00:00+00:00',
+            DateTimeHelper::utcMonthStart(new DateTimeImmutable('2024-01-31T23:59:59+00:00'), -1)
+                ->format(DateTimeInterface::ATOM),
+        );
     }
 }

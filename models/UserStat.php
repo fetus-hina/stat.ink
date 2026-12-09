@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use DateInterval;
 use LogicException;
 use Override;
 use Yii;
@@ -18,7 +19,6 @@ use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\Query;
 
-use function gmdate;
 use function implode;
 use function sprintf;
 
@@ -152,11 +152,12 @@ final class UserStat extends ActiveRecord
             self::$privateLobbyId,
         );
 
-        $now = DateTimeHelper::requestTime();
+        $now = DateTimeHelper::utcNow();
+        $from = $now->sub(new DateInterval('PT24H'))->add(new DateInterval('PT1S'));
         $cond24Hours = sprintf(
             '(({{battle}}.[[end_at]] IS NOT NULL) AND ({{battle}}.[[end_at]] BETWEEN %s AND %s))',
-            $db->quoteValue(gmdate('Y-m-d H:i:sO', $now - 86400 + 1)),
-            $db->quoteValue(gmdate('Y-m-d H:i:sO', $now)),
+            $db->quoteValue($from->format('Y-m-d H:i:sO')),
+            $db->quoteValue($now->format('Y-m-d H:i:sO')),
         );
 
         $condKDPresent = sprintf('(%s)', implode(' AND ', [

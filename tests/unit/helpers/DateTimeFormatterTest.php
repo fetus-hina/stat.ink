@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace tests\helpers;
 
 use Codeception\Test\Unit;
+use DateTimeImmutable;
 use DateTimeZone;
 use app\components\helpers\DateTimeFormatter;
 
@@ -53,5 +54,25 @@ final class DateTimeFormatterTest extends Unit
         $this->assertSame(1609556645, $arr['time']);
         // unixTimeToJsonArray casts to int before formatting, so iso8601 has no fractional part.
         $this->assertSame('2021-01-02T03:04:05+00:00', $arr['iso8601']);
+    }
+
+    public function testDateTimeToJsonArray(): void
+    {
+        $time = new DateTimeImmutable('2021-01-02T12:04:05.5+09:00');
+        $this->assertSame(
+            [
+                'time' => 1609556645,
+                'iso8601' => '2021-01-02T03:04:05+00:00',
+            ],
+            DateTimeFormatter::dateTimeToJsonArray($time),
+        );
+        $this->assertSame(
+            [
+                'time' => 1609556645,
+                'iso8601' => '2021-01-02T12:04:05+09:00',
+            ],
+            DateTimeFormatter::dateTimeToJsonArray($time, new DateTimeZone('Asia/Tokyo')),
+        );
+        $this->assertNull(DateTimeFormatter::dateTimeToJsonArray(null));
     }
 }

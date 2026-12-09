@@ -9,7 +9,11 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use DateInterval;
+use DateTimeImmutable;
+use DateTimeZone;
 use Override;
+use UnexpectedValueException;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
@@ -23,15 +27,12 @@ use yii\helpers\ArrayHelper;
 use function array_filter;
 use function array_map;
 use function array_merge;
-use function date;
 use function in_array;
 use function is_array;
 use function is_scalar;
-use function mktime;
 use function preg_match;
 use function sprintf;
 use function str_starts_with;
-use function strtotime;
 use function substr;
 use function trim;
 
@@ -342,57 +343,62 @@ final class BattleFilterForm extends Model
             }
         }
 
-        $now = DateTimeHelper::requestTime();
+        $now = DateTimeHelper::now();
         $tz = Yii::$app->timeZone;
+        $format = static fn (DateTimeImmutable $time): string => $time->format('Y-m-d H:i:s');
+        $parse = static fn (?string $value): DateTimeImmutable => (
+            DateTimeHelper::parse($value) ?? throw new UnexpectedValueException('Invalid date')
+        )->setTimezone(new DateTimeZone($tz));
         switch ($this->term) {
             case 'this-period':
-                $t = BattleHelper::periodToRange(BattleHelper::calcPeriod($now), 180);
+                $t = BattleHelper::periodToRange(BattleHelper::calcPeriod($now->getTimestamp()), 180);
                 $push('term', 'term');
-                $push('term_from', date('Y-m-d H:i:s', $t[0]));
-                $push('term_to', date('Y-m-d H:i:s', $now));
+                $push('term_from', $format(DateTimeHelper::fromTimestamp($t[0])));
+                $push('term_to', $format($now));
                 $push('timezone', $tz);
                 break;
 
             case 'last-period':
-                $t = BattleHelper::periodToRange(BattleHelper::calcPeriod($now - 14400), 180);
+                $t = BattleHelper::periodToRange(BattleHelper::calcPeriod($now->getTimestamp() - 14400), 180);
                 $push('term', 'term');
-                $push('term_from', date('Y-m-d H:i:s', $t[0]));
-                $push('term_to', date('Y-m-d H:i:s', $t[1] - 1));
+                $push('term_from', $format(DateTimeHelper::fromTimestamp($t[0])));
+                $push('term_to', $format(DateTimeHelper::fromTimestamp($t[1] - 1)));
                 $push('timezone', $tz);
                 break;
 
             case '24h':
                 $push('term', 'term');
-                $push('term_from', date('Y-m-d H:i:s', $now - 86400));
-                $push('term_to', date('Y-m-d H:i:s', $now));
+                $push('term_from', $format($now->sub(new DateInterval('PT24H'))));
+                $push('term_to', $format($now));
                 $push('timezone', $tz);
                 break;
 
             case 'today':
                 $push('term', 'term');
-                $push('term_from', date('Y-m-d 00:00:00', $now));
-                $push('term_to', date('Y-m-d H:i:s', $now));
+                $push('term_from', $now->format('Y-m-d 00:00:00'));
+                $push('term_to', $format($now));
                 $push('timezone', $tz);
                 break;
 
             case 'yesterday':
-                $t = TypeHelper::int(mktime(12, 0, 0, (int)date('n', $now), (int)date('j', $now) - 1, (int)date('Y', $now)));
+                $t = $now->setTime(12, 0, 0)->sub(new DateInterval('P1D'));
                 $push('term', 'term');
-                $push('term_from', date('Y-m-d 00:00:00', $t));
-                $push('term_to', date('Y-m-d 23:59:59', $t));
+                $push('term_from', $t->format('Y-m-d 00:00:00'));
+                $push('term_to', $t->format('Y-m-d 23:59:59'));
                 $push('timezone', $tz);
                 break;
 
             case 'term':
+                // Either end may be blank; the query ignores a missing end
+                // The dates are in the filter's time zone, as the query reads them
+                $filterTz = Timezone::findDateTimeZone($this->timezone);
                 $push('term', 'term');
-                $push(
-                    'term_from',
-                    date('Y-m-d H:i:s', ($this->term_from ?? '') |> strtotime(...) |> TypeHelper::int(...)),
-                );
-                $push(
-                    'term_to',
-                    date('Y-m-d H:i:s', ($this->term_to ?? '') |> strtotime(...) |> TypeHelper::int(...)),
-                );
+                foreach (['term_from' => $this->term_from, 'term_to' => $this->term_to] as $key => $value) {
+                    $time = DateTimeHelper::parse(TypeHelper::stringOrNull($value), $filterTz);
+                    if ($time !== null) {
+                        $push($key, $format($time->setTimezone(new DateTimeZone($tz))));
+                    }
+                }
                 $push('timezone', $tz);
                 break;
 
@@ -403,10 +409,8 @@ final class BattleFilterForm extends Model
                         break;
                     }
                     $push('term', 'term');
-                    $minAt = TypeHelper::int(strtotime($range['min_at']));
-                    $maxAt = TypeHelper::int(strtotime($range['max_at']));
-                    $push('term_from', date('Y-m-d H:i:s', $minAt));
-                    $push('term_to', date('Y-m-d H:i:s', $maxAt));
+                    $push('term_from', $format($parse($range['min_at'])));
+                    $push('term_to', $format($parse($range['max_at'])));
                     $push('timezone', $tz);
                 } elseif (preg_match('/^v\d+/', $this->term ?? '') === 1) {
                     $push('term', $this->term);

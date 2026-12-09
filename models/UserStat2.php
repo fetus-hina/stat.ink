@@ -9,11 +9,13 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use DateTimeImmutable;
 use NoDiscard;
 use Override;
 use TypeError;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
@@ -36,7 +38,6 @@ use function is_numeric;
 use function microtime;
 use function sprintf;
 use function str_contains;
-use function strtotime;
 use function usleep;
 use function vsprintf;
 
@@ -710,10 +711,10 @@ final class UserStat2 extends ActiveRecord
     public function toJsonArray(): array
     {
         return [
-            // A new instance for a user without the stats has no time, which gives false as before
-            'updated_at' => (string)$this->updated_at
-                |> strtotime(...)
-                |> DateTimeFormatter::unixTimeToJsonArray(...),
+            // A new instance for a user without the stats has no time, which gives the epoch as before
+            'updated_at' => DateTimeFormatter::dateTimeToJsonArray(
+                DateTimeHelper::parse($this->updated_at) ?? new DateTimeImmutable('@0'),
+            ),
             'entire' => [
                 'battles' => $this->battles,
                 'win_pct' => $this->have_win_lose > 0

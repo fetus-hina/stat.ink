@@ -9,17 +9,16 @@ declare(strict_types=1);
 
 namespace app\components\i18n;
 
-use DateTime;
 use DateTimeInterface;
 use InvalidArgumentException;
 use NumberFormatter;
 use RuntimeException;
 use Yii;
+use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\TimestampColumnWidget;
 use yii\helpers\Html;
 
-use function gmdate;
 use function http_build_query;
 use function implode;
 use function is_float;
@@ -57,7 +56,7 @@ final class Formatter extends \yii\i18n\Formatter
                 $this->asDate($timestamp, $formatD),
                 $this->asTime($timestamp, $formatT),
             ])),
-            ['datetime' => gmdate(DateTime::ATOM, $timestamp)],
+            ['datetime' => DateTimeFormatter::unixTimeToString($timestamp)],
         );
     }
 
@@ -72,7 +71,7 @@ final class Formatter extends \yii\i18n\Formatter
             'time',
             Html::encode($this->asRelativeTime($timestamp)),
             [
-                'datetime' => gmdate(DateTime::ATOM, $timestamp),
+                'datetime' => DateTimeFormatter::unixTimeToString($timestamp),
                 'title' => $this->asDatetime($timestamp, 'medium'),
                 'class' => 'auto-tooltip',
             ],

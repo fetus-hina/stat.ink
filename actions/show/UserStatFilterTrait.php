@@ -18,6 +18,7 @@ use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
 use app\models\SplatoonVersion;
+use app\models\Timezone;
 use app\models\Weapon;
 use yii\db\Query;
 
@@ -38,6 +39,7 @@ trait UserStatFilterTrait
             ->filterByTerm($query, $filter->term, [
                 'from' => $filter->term_from,
                 'to' => $filter->term_to,
+                'tz' => $filter->timezone,
                 'form' => $filter,
             ])
             ->filterByIdRange($query, $filter->id_from, $filter->id_to);
@@ -135,12 +137,14 @@ trait UserStatFilterTrait
     }
 
     /**
-     * @param array{from?: mixed, to?: mixed, form?: BattleFilterForm} $options
+     * @param array{from?: mixed, to?: mixed, tz?: mixed, form?: BattleFilterForm} $options
      */
     public function filterByTerm(Query $query, mixed $value, array $options = []): static
     {
         $value = TypeHelper::stringOrNull($value) ?? '';
-        $now = DateTimeHelper::now();
+        // 指定されたタイムゾーンで処理する
+        $tz = Timezone::findDateTimeZone($options['tz'] ?? null);
+        $now = DateTimeHelper::now()->setTimezone($tz);
         $currentPeriod = BattleHelper::calcPeriod($now->getTimestamp());
         $today = $now->setTime(0, 0, 0);
 
@@ -178,13 +182,13 @@ trait UserStatFilterTrait
             case 'term':
                 $from = TypeHelper::stringOrNull($options['from'] ?? null) ?? '';
                 if ($from !== '') {
-                    if (($t = DateTimeHelper::parse($from)) !== null) {
+                    if (($t = DateTimeHelper::parse($from, $tz)) !== null) {
                         $query->andWhere(['>=', '{{battle}}.[[at]]', $t->format(DateTimeInterface::ATOM)]);
                     }
                 }
                 $to = TypeHelper::stringOrNull($options['to'] ?? null) ?? '';
                 if ($to !== '') {
-                    if (($t = DateTimeHelper::parse($to)) !== null) {
+                    if (($t = DateTimeHelper::parse($to, $tz)) !== null) {
                         $query->andWhere(['<=', '{{battle}}.[[at]]', $t->format(DateTimeInterface::ATOM)]);
                     }
                 }

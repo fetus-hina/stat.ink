@@ -9,12 +9,15 @@ declare(strict_types=1);
 
 namespace app\models\api\v3;
 
+use DateTimeImmutable;
 use Override;
 use Throwable;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\db\Connection;
 use app\components\helpers\CriticalSection;
+use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\IPHelper;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\UuidRegexp;
@@ -52,7 +55,6 @@ use yii\helpers\Json;
 use function array_keys;
 use function array_values;
 use function base64_encode;
-use function date;
 use function floor;
 use function hash_hmac;
 use function is_array;
@@ -61,8 +63,6 @@ use function is_string;
 use function ksort;
 use function min;
 use function rtrim;
-use function strtotime;
-use function time;
 use function vsprintf;
 
 /**
@@ -163,8 +163,8 @@ final class PostSalmonForm extends Model
             [['job_point', 'job_score', 'job_bonus'], 'integer', 'min' => 0],
             [['job_rate'], 'number', 'min' => 0],
             [['start_at', 'end_at'], 'integer',
-                'min' => strtotime('2022-01-01T00:00:00+00:00'),
-                'max' => time() + 3600,
+                'min' => new DateTimeImmutable('2022-01-01T00:00:00+00:00')->getTimestamp(),
+                'max' => DateTimeHelper::requestTime() + 3600,
             ],
 
             [['uuid'], 'match', 'pattern' => UuidRegexp::get(true)],
@@ -563,12 +563,12 @@ final class PostSalmonForm extends Model
         ?int $endAt,
         ?int $clearWaves = null,
     ): ?int {
-        $startAt = self::guessStartAt($startAt, $endAt, $clearWaves);
+        $at = DateTimeFormatter::unixTimeToString(self::guessStartAt($startAt, $endAt, $clearWaves));
         $model = SalmonSchedule3::find()
             ->andWhere(['and',
                 ['is_eggstra_work' => $isEggstraWork],
-                ['<=', 'start_at', date('Y-m-d\TH:i:sP', $startAt)],
-                ['>', 'end_at', date('Y-m-d\TH:i:sP', $startAt)],
+                ['<=', 'start_at', $at],
+                ['>', 'end_at', $at],
             ])
             ->limit(1)
             ->one();
@@ -591,7 +591,7 @@ final class PostSalmonForm extends Model
             }
         }
 
-        return time() - 370;
+        return DateTimeHelper::requestTime() - 370;
     }
 
     private static function guessPlayTime(?int $clearWaves): ?int

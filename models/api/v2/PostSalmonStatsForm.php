@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\api\v2;
 
+use DateTimeImmutable;
 use Override;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
@@ -25,7 +26,6 @@ use function array_map;
 use function array_sum;
 use function implode;
 use function is_numeric;
-use function strtotime;
 
 use const SORT_DESC;
 
@@ -222,7 +222,7 @@ final class PostSalmonStatsForm extends Model
             'total_eggs' => 3042663,
             'total_rescued' => 13258,
             'total_point' => 966048,
-            'as_of' => strtotime('2019-11-08T04:08:05+09:00'),
+            'as_of' => new DateTimeImmutable('2019-11-08T04:08:05+09:00')->getTimestamp(),
         ];
     }
 }

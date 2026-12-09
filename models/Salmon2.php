@@ -10,12 +10,15 @@ declare(strict_types=1);
 namespace app\models;
 
 use DateTimeImmutable;
+use DateTimeInterface;
+use DateTimeZone;
 use Override;
 use Throwable;
 use Yii;
 use app\components\behaviors\TimestampBehavior;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\DeleteResult;
 use stdClass;
@@ -32,7 +35,6 @@ use function array_map;
 use function array_merge;
 use function array_reduce;
 use function array_values;
-use function date;
 use function filter_var;
 use function implode;
 use function is_int;
@@ -41,10 +43,8 @@ use function preg_replace;
 use function range;
 use function sprintf;
 use function strtolower;
-use function strtotime;
 use function usort;
 
-use const DATE_ATOM;
 use const FILTER_VALIDATE_INT;
 use const SORT_ASC;
 use const SORT_DESC;
@@ -631,13 +631,9 @@ final class Salmon2 extends ActiveRecord
                     BattleHelper::periodToRange2($this->shift_period)[0],
                 )
                 : null,
-            'start_at' => !TypeHelper::isBlank($this->start_at)
-                ? ($this->start_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...))
-                : null,
-            'end_at' => !TypeHelper::isBlank($this->end_at)
-                ? ($this->end_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...))
-                : null,
-            'register_at' => $this->created_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...),
+            'start_at' => DateTimeFormatter::dateTimeToJsonArray(DateTimeHelper::parse($this->start_at)),
+            'end_at' => DateTimeFormatter::dateTimeToJsonArray(DateTimeHelper::parse($this->end_at)),
+            'register_at' => DateTimeFormatter::dateTimeToJsonArray(new DateTimeImmutable($this->created_at)),
         ];
     }
 
@@ -732,13 +728,16 @@ final class Salmon2 extends ActiveRecord
 
         $players = $this->getSortedPlayers() ?? [];
         $bossKillMap = $this->getBossKillMap();
+        $startAt = $this->start_at !== null
+            ? new DateTimeImmutable($this->start_at)->setTimezone(new DateTimeZone(Yii::$app->timeZone))
+            : null;
 
         return ArrayHelper::toFlatten(array_merge(
             [
                 (string)$this->id,
                 (string)$this->shift_period,
-                $this->start_at !== null ? (string)strtotime($this->start_at) : '',
-                $this->start_at !== null ? date(DATE_ATOM, $this->start_at |> strtotime(...) |> TypeHelper::int(...)) : '',
+                $startAt !== null ? (string)$startAt->getTimestamp() : '',
+                $startAt?->format(DateTimeInterface::ATOM) ?? '',
                 (string)$this->splatnet_number,
                 $this->stage_id !== null ? $this->stage?->key : '',
                 $this->stage_id !== null ? Yii::t('app-salmon-map2', $this->stage->name ?? '') : '',

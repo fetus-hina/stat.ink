@@ -14,8 +14,6 @@ use app\components\helpers\DateTimeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
-use function gmdate;
-
 /**
  * This is the model class for table "splatfest".
  *
@@ -36,7 +34,7 @@ final class Splatfest extends ActiveRecord
 {
     public static function findCurrentFest(): ActiveQuery
     {
-        $t = gmdate('Y-m-d\TH:i:sP', DateTimeHelper::requestTime());
+        $t = DateTimeHelper::isoUtcNow();
         return static::find()
             ->innerJoinWith('region', false)
             ->andWhere(['and',

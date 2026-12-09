@@ -9,12 +9,12 @@ declare(strict_types=1);
 
 namespace app\models\query;
 
-use Yii;
+use DateInterval;
+use DateTimeInterface;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\BattleSummarizer;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\PrefixedKey;
-use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
 use app\models\Battle;
@@ -25,14 +25,7 @@ use app\models\Timezone;
 use app\models\Weapon;
 use yii\db\ActiveQuery;
 
-use function date;
-use function date_default_timezone_get;
-use function date_default_timezone_set;
-use function gmdate;
-use function is_scalar;
-use function mktime;
 use function preg_match;
-use function strtotime;
 use function trim;
 
 /**
@@ -186,91 +179,67 @@ final class BattleQuery extends ActiveQuery
      */
     public function filterByTerm(?string $value, array $options = []): self
     {
-        $raii = null;
-        try {
-            $now = DateTimeHelper::requestTime();
-            $currentPeriod = BattleHelper::calcPeriod($now);
+        // 指定されたタイムゾーンで処理する
+        $tz = Timezone::findDateTimeZone($options['tz'] ?? null);
+        $now = DateTimeHelper::now()->setTimezone($tz);
+        $today = $now->setTime(0, 0, 0);
+        $currentPeriod = BattleHelper::calcPeriod($now->getTimestamp());
+        $format = static fn (DateTimeInterface $time): string => $time->format(DateTimeInterface::ATOM);
 
-            // 指定されたタイムゾーンで処理する
-            // この関数を抜けると元のタイムゾーンに戻る
-            $tzIdent = $options['tz'] ?? Yii::$app->timeZone;
-            if (!is_scalar($tzIdent) || ($tzModel = Timezone::findOne(['identifier' => $tzIdent])) === null) {
-                $tzModel = Timezone::findOne(['identifier' => Yii::$app->timeZone]);
-            }
-            if ($tzModel !== null) {
-                $oldTz = date_default_timezone_get();
-                $raii = new Resource(true, static function () use ($oldTz): void {
-                    date_default_timezone_set($oldTz);
-                });
-                date_default_timezone_set($tzModel->identifier);
-            }
+        switch ($value) {
+            case 'this-period':
+                $this->andWhere(['{{battle}}.[[period]]' => $currentPeriod]);
+                break;
 
-            switch ($value) {
-                case 'this-period':
-                    $this->andWhere(['{{battle}}.[[period]]' => $currentPeriod]);
-                    break;
+            case 'last-period':
+                $this->andWhere(['{{battle}}.[[period]]' => $currentPeriod - 1]);
+                break;
 
-                case 'last-period':
-                    $this->andWhere(['{{battle}}.[[period]]' => $currentPeriod - 1]);
-                    break;
+            case '24h':
+                $this->andWhere(['>=', '{{battle}}.[[at]]', $format($now->sub(new DateInterval('PT24H')))]);
+                break;
 
-                case '24h':
-                    $this->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $now - 86400)]);
-                    break;
+            case 'today':
+                $this->andWhere(['>=', '{{battle}}.[[at]]', $format($today)]);
+                break;
 
-                case 'today':
-                    $t = TypeHelper::int(mktime(0, 0, 0, (int)date('n', $now), (int)date('j', $now), (int)date('Y', $now)));
-                    $this->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
-                    break;
+            case 'yesterday':
+                $this->andWhere(['>=', '{{battle}}.[[at]]', $format($today->sub(new DateInterval('P1D')))]);
+                $this->andWhere(['<', '{{battle}}.[[at]]', $format($today)]);
+                break;
 
-                case 'yesterday':
-                    // 昨日の 00:00:00
-                    $t1 = TypeHelper::int(mktime(0, 0, 0, (int)date('n', $now), (int)date('j', $now) - 1, (int)date('Y', $now)));
-                    // 今日の 00:00:00
-                    $t2 = TypeHelper::int(mktime(0, 0, 0, (int)date('n', $now), (int)date('j', $now), (int)date('Y', $now)));
-                    $this->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t1)]);
-                    $this->andWhere(['<', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t2)]);
-                    break;
+            case 'term':
+                $from = DateTimeHelper::parse(TypeHelper::stringOrNull($options['from'] ?? null), $tz);
+                if ($from !== null) {
+                    $this->andWhere(['>=', '{{battle}}.[[at]]', $format($from)]);
+                }
+                $to = DateTimeHelper::parse(TypeHelper::stringOrNull($options['to'] ?? null), $tz);
+                if ($to !== null) {
+                    $this->andWhere(['<=', '{{battle}}.[[at]]', $format($to)]);
+                }
+                break;
 
-                case 'term':
-                    $from = TypeHelper::stringOrNull($options['from'] ?? null) ?? '';
-                    if ($from !== '') {
-                        if (($t = strtotime($from)) !== false) {
-                            $this->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
-                        }
+            default:
+                if (isset($options['filter']) && preg_match('/^last-(\d+)-battles$/', $value ?? '', $match) === 1) {
+                    $range = BattleHelper::getNBattlesRange($options['filter'], (int)$match[1]);
+                    if (($range ?? []) === [] || $range['min_id'] < 1 || $range['max_id'] < 1) {
+                        $this->andWhere('1 <> 1'); // Always false
+                    } else {
+                        $this->andWhere(['between', '{{battle}}.[[id]]', $range['min_id'], $range['max_id']]);
                     }
-                    $to = TypeHelper::stringOrNull($options['to'] ?? null) ?? '';
-                    if ($to !== '') {
-                        if (($t = strtotime($to)) !== false) {
-                            $this->andWhere(['<=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
-                        }
+                } elseif (preg_match('/^v\d+/', $value ?? '') === 1) {
+                    [, $tag] = PrefixedKey::split($value, PrefixedKey::VERSION);
+                    $version = SplatoonVersion::findOne(['tag' => $tag]);
+                    if ($version === null) {
+                        $this->andWhere('1 <> 1'); // Always false
+                    } else {
+                        $this->andWhere(['{{battle}}.[[version_id]]' => $version->id]);
                     }
-                    break;
-
-                default:
-                    if (isset($options['filter']) && preg_match('/^last-(\d+)-battles$/', $value ?? '', $match) === 1) {
-                        $range = BattleHelper::getNBattlesRange($options['filter'], (int)$match[1]);
-                        if (($range ?? []) === [] || $range['min_id'] < 1 || $range['max_id'] < 1) {
-                            $this->andWhere('1 <> 1'); // Always false
-                        } else {
-                            $this->andWhere(['between', '{{battle}}.[[id]]', $range['min_id'], $range['max_id']]);
-                        }
-                    } elseif (preg_match('/^v\d+/', $value ?? '') === 1) {
-                        [, $tag] = PrefixedKey::split($value, PrefixedKey::VERSION);
-                        $version = SplatoonVersion::findOne(['tag' => $tag]);
-                        if ($version === null) {
-                            $this->andWhere('1 <> 1'); // Always false
-                        } else {
-                            $this->andWhere(['{{battle}}.[[version_id]]' => $version->id]);
-                        }
-                    }
-                    break;
-            }
-
-            return $this;
-        } finally {
-            unset($raii);
+                }
+                break;
         }
+
+        return $this;
     }
 
     public function filterByIdRange(int|string|null $idFrom, int|string|null $idTo): self

@@ -10,14 +10,13 @@ declare(strict_types=1);
 namespace app\models\api\v2\salmon;
 
 use DateInterval;
-use DateTime;
-use DateTimeImmutable;
-use DateTimeZone;
+use DateTimeInterface;
 use Override;
 use Throwable;
 use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\IPHelper;
 use app\components\helpers\TypeHelper;
@@ -45,7 +44,6 @@ use function array_keys;
 use function array_map;
 use function array_values;
 use function count;
-use function gmdate;
 use function implode;
 use function is_array;
 use function is_object;
@@ -363,16 +361,14 @@ final class PostForm extends Model
 
     private function findByUuid(): ?Salmon2
     {
-        $findThreshold = new DateTimeImmutable()
-            ->setTimestamp(DateTimeHelper::requestTime())
-            ->setTimezone(new DateTimeZone('Etc/UTC'))
+        $findThreshold = DateTimeHelper::utcNow()
             ->sub(new DateInterval('P1D')); // 24 hours, No DST because timezone is now UTC.
 
         return Salmon2::find()
             ->andWhere(['and',
                 ['user_id' => Yii::$app->user->id],
                 ['uuid' => $this->getUuidFormatted()],
-                ['>=', 'created_at', $findThreshold->format(DateTime::ATOM)],
+                ['>=', 'created_at', $findThreshold->format(DateTimeInterface::ATOM)],
             ])
             ->limit(1)
             ->one();
@@ -411,10 +407,10 @@ final class PostForm extends Model
                     : BattleHelper::calcPeriod2((int)TypeHelper::stringOrEmpty($this->shift_start_at)),
                 'start_at' => TypeHelper::isBlank($this->start_at)
                     ? null
-                    : gmdate(DateTime::ATOM, (int)TypeHelper::stringOrEmpty($this->start_at)),
+                    : DateTimeFormatter::unixTimeToString((int)TypeHelper::stringOrEmpty($this->start_at)),
                 'end_at' => TypeHelper::isBlank($this->end_at)
                     ? null
-                    : gmdate(DateTime::ATOM, (int)TypeHelper::stringOrEmpty($this->end_at)),
+                    : DateTimeFormatter::unixTimeToString((int)TypeHelper::stringOrEmpty($this->end_at)),
                 'note' => $this->note,
                 'private_note' => $this->private_note,
                 'link_url' => $this->link_url,

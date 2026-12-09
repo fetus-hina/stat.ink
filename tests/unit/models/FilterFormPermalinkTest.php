@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace tests\models;
 
 use Codeception\Test\Unit;
+use Yii;
+use app\models\Battle2FilterForm;
 use app\models\Battle3FilterForm;
+use app\models\BattleFilterForm;
 use app\models\Salmon3FilterForm;
 
 final class FilterFormPermalinkTest extends Unit
@@ -100,5 +103,56 @@ final class FilterFormPermalinkTest extends Unit
             ],
             $form->toPermLink(''),
         );
+    }
+
+    public function testSplatoon1TermIsInFilterTimeZone(): void
+    {
+        $tz = Yii::$app->timeZone;
+        try {
+            Yii::$app->timeZone = 'Asia/Tokyo';
+
+            // 2023-12-01 00:00 in New York is 14:00 in Tokyo; the blank end is left out
+            $form = new BattleFilterForm();
+            $form->term = 'term';
+            $form->term_from = '2023-12-01 00:00:00';
+            $form->timezone = 'America/New_York';
+
+            $this->assertSame(
+                [
+                    'term' => 'term',
+                    'term_from' => '2023-12-01 14:00:00',
+                    'timezone' => 'Asia/Tokyo',
+                ],
+                $form->toPermLink(''),
+            );
+        } finally {
+            Yii::$app->timeZone = $tz;
+        }
+    }
+
+    public function testSplatoon2TermIsInFilterTimeZone(): void
+    {
+        $tz = Yii::$app->timeZone;
+        try {
+            Yii::$app->timeZone = 'Asia/Tokyo';
+
+            $form = new Battle2FilterForm();
+            $form->term = 'term';
+            $form->term_from = '2023-12-01 00:00:00';
+            $form->term_to = '2023-12-02 00:00:00';
+            $form->timezone = 'America/New_York';
+
+            $this->assertSame(
+                [
+                    'term' => 'term',
+                    'term_from' => '2023-12-01 14:00:00',
+                    'term_to' => '2023-12-02 14:00:00',
+                    'timezone' => 'Asia/Tokyo',
+                ],
+                $form->toPermLink(''),
+            );
+        } finally {
+            Yii::$app->timeZone = $tz;
+        }
     }
 }

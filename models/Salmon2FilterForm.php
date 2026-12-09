@@ -270,9 +270,7 @@ final class Salmon2FilterForm extends Model
                     $query->andWhere('0 = 1');
                 }
             } elseif (preg_match('/^(\d{4})-(\d{2})$/', $this->term, $match) === 1) {
-                $now = new DateTimeImmutable()
-                    ->setTimezone(new DateTimeZone('Etc/UTC'))
-                    ->setTimestamp(DateTimeHelper::requestTime());
+                $now = DateTimeHelper::utcNow();
                 $year = (int)$match[1];
                 $month = (int)$match[2];
                 if (

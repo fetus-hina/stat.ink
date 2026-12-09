@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\api\v3;
 
+use DateTimeImmutable;
 use Override;
 use Throwable;
 use Yii;
@@ -17,6 +18,7 @@ use app\components\db\Connection;
 use app\components\helpers\Battle3EntireStatsHelper;
 use app\components\helpers\Battle3Helper;
 use app\components\helpers\CriticalSection;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\IPHelper;
 use app\components\helpers\ImageConverter;
 use app\components\helpers\TypeHelper;
@@ -79,9 +81,7 @@ use function is_readable;
 use function is_string;
 use function rtrim;
 use function strtolower;
-use function strtotime;
 use function substr;
-use function time;
 use function trim;
 use function vsprintf;
 
@@ -254,8 +254,8 @@ final class PostBattleForm extends Model
             [['clout_before', 'clout_after', 'clout_change'], 'integer', 'min' => 0],
             [['cash_before', 'cash_after'], 'integer', 'min' => 0, 'max' => 9999999],
             [['start_at', 'end_at'], 'integer',
-                'min' => strtotime('2022-01-01T00:00:00+00:00'),
-                'max' => time() + 3600,
+                'min' => new DateTimeImmutable('2022-01-01T00:00:00+00:00')->getTimestamp(),
+                'max' => DateTimeHelper::requestTime() + 3600,
             ],
 
             [['challenge_win'], 'integer', 'min' => 0, 'max' => 5,
@@ -508,7 +508,7 @@ final class PostBattleForm extends Model
             'is_automated' => self::boolVal($this->automated) ?? false,
             'use_for_entire' => false, // あとで上書き
             'start_at' => self::tsVal(self::intVal($this->start_at)),
-            'end_at' => self::tsVal(self::intVal($this->end_at) ?? time()),
+            'end_at' => self::tsVal(self::intVal($this->end_at) ?? DateTimeHelper::requestTime()),
             'period' => self::guessPeriod(self::intVal($this->start_at), self::intVal($this->end_at)),
             'remote_addr' => Yii::$app->request->getUserIP() ?? '127.0.0.2',
             'remote_port' => IPHelper::getRemotePort() ?? 0,
@@ -929,7 +929,7 @@ final class PostBattleForm extends Model
         }
 
         // Use 5 minutes before the current time as an estimated value if the time is unknown.
-        return time() - 300;
+        return DateTimeHelper::requestTime() - 300;
     }
 
     private function isUsableForEntireStats(Battle3 $model, ?int $startAt): bool
@@ -937,8 +937,8 @@ final class PostBattleForm extends Model
         if (
             !$model->is_automated ||
             !is_int($startAt) ||
-            $startAt < time() - Battle3Helper::ENTIRE_STATS_MAX_DELAY_DAYS * 86400 ||
-            $startAt > time() ||
+            $startAt < DateTimeHelper::requestTime() - Battle3Helper::ENTIRE_STATS_MAX_DELAY_DAYS * 86400 ||
+            $startAt > DateTimeHelper::requestTime() ||
             $model->lobby_id === null ||
             $model->rule_id === null ||
             $model->map_id === null ||

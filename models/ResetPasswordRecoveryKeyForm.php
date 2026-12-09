@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use DateTime;
 use Override;
 use RuntimeException;
 use Throwable;
@@ -22,7 +21,6 @@ use yii\base\Model;
 use yii\httpclient\Client;
 use yii\httpclient\CurlTransport;
 
-use function date;
 use function is_string;
 use function preg_match;
 use function strtolower;
@@ -182,10 +180,7 @@ final class ResetPasswordRecoveryKeyForm extends Model
         try {
             Yii::$app->db->transaction(function () use ($key, $user): void {
                 $req = Yii::$app->request;
-                $now = date(
-                    DateTime::ATOM,
-                    DateTimeHelper::requestTime(),
-                );
+                $now = DateTimeHelper::isoNow();
 
                 $key->used_at = $now;
                 $key->used_ip = $req->userIP;

@@ -13,6 +13,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use yii\base\Component;
 
 use function filter_var;
@@ -66,9 +67,7 @@ final class DateTime extends Component
     {
         if (!$value instanceof DateTimeInterface) {
             if (is_int($value) || !in_array(filter_var($value, FILTER_VALIDATE_INT), [0, false], true)) {
-                $value = new DateTimeImmutable()
-                    ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
-                    ->setTimestamp((int)$value);
+                $value = DateTimeHelper::fromTimestamp((int)$value);
             } else {
                 $value = new DateTimeImmutable($value)
                     ->setTimezone(new DateTimeZone(Yii::$app->timeZone));
@@ -77,7 +76,7 @@ final class DateTime extends Component
 
         return [
             'time' => $value->getTimestamp(),
-            'iso8601' => $value->format(\DateTime::ATOM),
+            'iso8601' => $value->format(DateTimeInterface::ATOM),
         ];
     }
 }

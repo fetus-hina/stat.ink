@@ -10,12 +10,10 @@ declare(strict_types=1);
 namespace app\models\query;
 
 use DateInterval;
-use DateTime;
 use DateTimeImmutable;
-use DateTimeZone;
+use DateTimeInterface;
 use Exception;
 use Throwable;
-use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\BattleSummarizer;
 use app\components\helpers\DateTimeHelper;
@@ -223,18 +221,8 @@ final class Battle2Query extends ActiveQuery
      */
     public function filterTerm(string $term, array $options): self
     {
-        // DateTimeZone
-        $tz = (static function (?string $tzIdent): DateTimeZone {
-            if (!TypeHelper::isBlank($tzIdent) && (($model = Timezone::findOne(['identifier' => $tzIdent])) !== null)) {
-                return new DateTimeZone($model->identifier);
-            }
-            return new DateTimeZone(Yii::$app->timeZone);
-        })(TypeHelper::stringOrNull($options['timeZone'] ?? null));
-
-        // DateTimeImmutable
-        $now = new DateTimeImmutable()
-            ->setTimestamp(DateTimeHelper::requestTime())
-            ->setTimezone($tz);
+        $tz = Timezone::findDateTimeZone($options['timeZone'] ?? null);
+        $now = DateTimeHelper::now()->setTimezone($tz);
         $currentPeriod = BattleHelper::calcPeriod2($now->getTimestamp());
         $date = sprintf('(CASE %s END)::timestamp with time zone', implode(' ', [
             'WHEN {{battle2}}.[[start_at]] IS NOT NULL THEN {{battle2}}.[[start_at]]',
@@ -255,7 +243,7 @@ final class Battle2Query extends ActiveQuery
             case '24h':
                 $t = $now->sub(new DateInterval('PT24H'));
                 $this->andWhere(
-                    ['>', $date, $t->format(DateTime::ATOM)],
+                    ['>', $date, $t->format(DateTimeInterface::ATOM)],
                 );
                 break;
 
@@ -263,8 +251,8 @@ final class Battle2Query extends ActiveQuery
                 $today = $now->setTime(0, 0, 0);
                 $tomorrow = $today->add(new DateInterval('P1D'));
                 $this->andWhere(['and',
-                    ['>=', $date, $today->format(DateTime::ATOM)],
-                    ['<', $date, $tomorrow->format(DateTime::ATOM)],
+                    ['>=', $date, $today->format(DateTimeInterface::ATOM)],
+                    ['<', $date, $tomorrow->format(DateTimeInterface::ATOM)],
                 ]);
                 break;
 
@@ -272,51 +260,26 @@ final class Battle2Query extends ActiveQuery
                 $today = $now->setTime(0, 0, 0);
                 $yesterday = $today->sub(new DateInterval('P1D'));
                 $this->andWhere(['and',
-                    ['>=', $date, $yesterday->format(DateTime::ATOM)],
-                    ['<', $date, $today->format(DateTime::ATOM)],
+                    ['>=', $date, $yesterday->format(DateTimeInterface::ATOM)],
+                    ['<', $date, $today->format(DateTimeInterface::ATOM)],
                 ]);
                 break;
 
             case 'this-month-utc':
-                $utcNow = new DateTimeImmutable()
-                    ->setTimezone(new DateTimeZone('Etc/UTC'))
-                    ->setTimestamp($now->getTimestamp());
-                $thisMonth = new DateTimeImmutable()
-                    ->setTimezone(new DateTimeZone('Etc/UTC'))
-                    ->setDate((int)$utcNow->format('Y'), (int)$utcNow->format('n'), 1)
-                    ->setTime(0, 0, 0);
                 $this->andWhere([
                     'between',
                     'battle2.period',
-                    BattleHelper::calcPeriod2($thisMonth->getTimestamp()),
+                    BattleHelper::calcPeriod2(DateTimeHelper::utcMonthStart($now)->getTimestamp()),
                     BattleHelper::calcPeriod2($now->getTimestamp()),
                 ]);
                 break;
 
             case 'last-month-utc':
-                $utcNow = new DateTimeImmutable()
-                    ->setTimezone(new DateTimeZone('Etc/UTC'))
-                    ->setTimestamp($now->getTimestamp());
-
-                $lastMonthPeriod = BattleHelper::calcPeriod2(
-                    new DateTimeImmutable()
-                        ->setTimezone(new DateTimeZone('Etc/UTC'))
-                        ->setDate((int)$utcNow->format('Y'), (int)$utcNow->format('n') - 1, 1)
-                        ->setTime(0, 0, 0)
-                        ->getTimestamp(),
-                );
-
-                $thisMonthPeriod = BattleHelper::calcPeriod2(
-                    new DateTimeImmutable()
-                        ->setTimezone(new DateTimeZone('Etc/UTC'))
-                        ->setDate((int)$utcNow->format('Y'), (int)$utcNow->format('n'), 1)
-                        ->setTime(0, 0, 0)
-                        ->getTimestamp(),
-                );
-
+                $lastMonth = DateTimeHelper::utcMonthStart($now, -1);
+                $thisMonth = DateTimeHelper::utcMonthStart($now);
                 $this->andWhere(['and',
-                    ['>=', 'battle2.period', $lastMonthPeriod],
-                    ['<', 'battle2.period', $thisMonthPeriod],
+                    ['>=', 'battle2.period', BattleHelper::calcPeriod2($lastMonth->getTimestamp())],
+                    ['<', 'battle2.period', BattleHelper::calcPeriod2($thisMonth->getTimestamp())],
                 ]);
                 break;
 
@@ -345,19 +308,19 @@ final class Battle2Query extends ActiveQuery
                     $fromStr = TypeHelper::stringOrNull($options['from'] ?? null) ?? '';
                     $toStr = TypeHelper::stringOrNull($options['to'] ?? null) ?? '';
                     $from = $fromStr !== ''
-                        ? new DateTimeImmutable($fromStr)->setTimezone($tz)
+                        ? new DateTimeImmutable($fromStr, $tz)
                         : null;
                     $to = $toStr !== ''
-                        ? new DateTimeImmutable($toStr)->setTimezone($tz)
+                        ? new DateTimeImmutable($toStr, $tz)
                         : null;
                     if ($from !== null) {
                         $this->andWhere(
-                            ['>=', $date, $from->format(DateTime::ATOM)],
+                            ['>=', $date, $from->format(DateTimeInterface::ATOM)],
                         );
                     }
                     if ($to !== null) {
                         $this->andWhere(
-                            ['<', $date, $to->format(DateTime::ATOM)],
+                            ['<', $date, $to->format(DateTimeInterface::ATOM)],
                         );
                     }
                 } catch (Throwable $e) {

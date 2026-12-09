@@ -21,7 +21,6 @@ use app\models\Season3;
 use function floor;
 use function is_string;
 use function sprintf;
-use function strtotime;
 use function substr;
 use function trim;
 
@@ -118,8 +117,8 @@ trait PermalinkTrait
             ->one();
         if ($season !== null) {
             $push(
-                $season->start_at |> strtotime(...) |> TypeHelper::int(...),
-                ($season->end_at |> strtotime(...) |> TypeHelper::int(...)) - 1,
+                new DateTimeImmutable($season->start_at)->getTimestamp(),
+                new DateTimeImmutable($season->end_at)->getTimestamp() - 1,
             );
         }
     }
@@ -147,9 +146,7 @@ trait PermalinkTrait
      */
     private function permaLinkDay(callable $push, int $offset): void
     {
-        $now = new DateTimeImmutable('now', new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp(DateTimeHelper::requestTime());
-        $today = $now->setTime(0, 0, 0);
+        $today = DateTimeHelper::now()->setTime(0, 0, 0);
         $target = match (true) {
             $offset < 0 => $today->sub(new DateInterval(sprintf('P%dD', -1 * $offset))),
             $offset > 0 => $today->add(new DateInterval(sprintf('P%dD', $offset))),

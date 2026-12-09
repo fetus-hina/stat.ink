@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\helpers;
 
 use DateTime;
+use DateTimeInterface;
 use DateTimeZone;
 
 use function floor;
@@ -39,6 +40,18 @@ final class DateTimeFormatter
             'time' => $time,
             'iso8601' => static::unixTimeToString($time, $tz),
         ];
+    }
+
+    /**
+     * The same shape as unixTimeToJsonArray(), in seconds; null stays null
+     *
+     * @return ($time is null ? null : array{time: int, iso8601: string})
+     */
+    public static function dateTimeToJsonArray(?DateTimeInterface $time, ?DateTimeZone $tz = null): ?array
+    {
+        return $time !== null
+            ? self::unixTimeToJsonArray($time->getTimestamp(), $tz)
+            : null;
     }
 
     private static function createDateTimeFromFloatedUnixtime(float $time): DateTime
