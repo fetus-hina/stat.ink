@@ -25,7 +25,7 @@ use yii\web\View;
  */
 
 $number = $data->count ?? 0;
-if ($number < 1) {
+if ($data === null || $number < 1) {
   for ($i = 0; $i < 3; ++$i) {
     echo Html::tag('td', '-', ['class' => 'text-center text-muted']);
   }
@@ -58,12 +58,12 @@ echo Html::tag(
 
 echo Html::tag(
   'td',
-  Yii::$app->formatter->asPower($data?->min),
+  Yii::$app->formatter->asPower($data->min),
   ['class' => 'text-center'],
 );
 
 echo Html::tag(
   'td',
-  Yii::$app->formatter->asPower($data?->max),
+  Yii::$app->formatter->asPower($data->max),
   ['class' => 'text-center'],
 );

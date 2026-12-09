@@ -20,8 +20,8 @@ final readonly class DailyXPower
     /**
      * @param string $date The date in UTC, as YYYY-MM-DD
      * @param int $count The battles
-     * @param int $maxId The ID of the last battle of the day
-     * @param float|null $final The X Power after the last battle, null when it is not known
+     * @param int $maxId The largest ID of the battles of the day
+     * @param float|null $final The X Power after the battle of $maxId, null when it is not known
      */
     public function __construct(
         public int $ruleId,
@@ -36,11 +36,12 @@ final readonly class DailyXPower
     }
 
     /**
+     * Reads a row of the query, without the final X Power (see withFinal())
+     *
      * @param array<mixed> $row A row of the query
-     * @param float|null $final The X Power after the last battle of the day
      * @throws TypeError
      */
-    public static function fromRow(array $row, ?float $final): self
+    public static function fromRow(array $row): self
     {
         return new self(
             ruleId: TypeHelper::int($row['rule_id'] ?? null),
@@ -50,6 +51,23 @@ final readonly class DailyXPower
             max: TypeHelper::float($row['max'] ?? null),
             avg: TypeHelper::float($row['avg'] ?? null),
             maxId: TypeHelper::int($row['max_id'] ?? null),
+            final: null,
+        );
+    }
+
+    /**
+     * Returns a copy with the final X Power
+     */
+    public function withFinal(?float $final): self
+    {
+        return new self(
+            ruleId: $this->ruleId,
+            date: $this->date,
+            count: $this->count,
+            min: $this->min,
+            max: $this->max,
+            avg: $this->avg,
+            maxId: $this->maxId,
             final: $final,
         );
     }

@@ -120,18 +120,16 @@ final class SeasonXPowerAction extends Action
             return [];
         }
 
+        $list = array_map(static fn (array $row): DailyXPower => DailyXPower::fromRow($row), $rows);
         $xPowers = $this->getXPowerOfBattles(
             $db,
             $user,
-            array_map(static fn (array $row): int => TypeHelper::int($row['max_id'] ?? null), $rows),
+            array_map(static fn (DailyXPower $daily): int => $daily->maxId, $list),
         );
 
         return array_map(
-            static fn (array $row): DailyXPower => DailyXPower::fromRow(
-                $row,
-                $xPowers[TypeHelper::int($row['max_id'] ?? null)] ?? null,
-            ),
-            $rows,
+            static fn (DailyXPower $daily): DailyXPower => $daily->withFinal($xPowers[$daily->maxId] ?? null),
+            $list,
         );
     }
 
