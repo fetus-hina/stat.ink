@@ -184,8 +184,7 @@ final class StatController extends Controller
     private function updateEntireUser2(): void
     {
         // 集計対象期間を計算する
-        $today = new DateTimeImmutable()
-            ->setTimestamp(DateTimeHelper::requestTime())
+        $today = DateTimeHelper::now()
             ->setTimezone(new DateTimeZone('Etc/GMT-6'))
             ->setTime(0, 0, 0); // 今日の 00:00:00+06 に設定する
 
@@ -238,9 +237,7 @@ final class StatController extends Controller
                 $db->createCommand("SET LOCAL TIMEZONE TO 'Etc/UTC'")->execute();
 
                 // 今日の 00:00:00 UTC。これより前 (= 昨日まで) を集計対象とする。
-                $today = new DateTimeImmutable('now', new DateTimeZone('Etc/UTC'))
-                    ->setTimestamp(DateTimeHelper::requestTime())
-                    ->setTime(0, 0, 0);
+                $today = DateTimeHelper::utcNow()->setTime(0, 0, 0);
 
                 $select = new Query()
                     ->select([
@@ -367,9 +364,8 @@ final class StatController extends Controller
     private function updateAgentUser2(): void
     {
         // 集計対象期間を計算する
-        $today = new DateTimeImmutable()
+        $today = DateTimeHelper::now()
             ->setTimezone(new DateTimeZone('Etc/GMT-6'))
-            ->setTimestamp(DateTimeHelper::requestTime())
             ->setTime(0, 0, 0); // 今日の 00:00:00+06 に設定する
 
         $db = Yii::$app->db;
