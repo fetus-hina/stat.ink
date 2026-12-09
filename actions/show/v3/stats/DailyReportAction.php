@@ -13,6 +13,9 @@ use DateTimeInterface;
 use LogicException;
 use Override;
 use Yii;
+use app\actions\show\v3\stats\dailyReport\Day;
+use app\actions\show\v3\stats\dailyReport\Row;
+use app\actions\show\v3\stats\dailyReport\Summary;
 use app\components\helpers\TypeHelper;
 use app\models\Lobby3;
 use app\models\Map3;
@@ -42,27 +45,6 @@ use function vsprintf;
 
 use const SORT_STRING;
 
-/**
- * @phpstan-type DailyReportSummary array{
- *   battles: int,
- *   wins: int,
- *   kills_for_ratio: int,
- *   deaths_for_ratio: int,
- *   stats: array<string, array{avg: ?float, min: ?float, max: ?float, med: ?float, mod: ?float, sd: ?float}>
- * }
- * @phpstan-type DailyReportRow array{
- *   lobby: Lobby3,
- *   rule: Rule3,
- *   map: Map3,
- *   weapon: Weapon3,
- *   summary: DailyReportSummary
- * }
- * @phpstan-type DailyReportDay array{
- *   date: string,
- *   summary: DailyReportSummary,
- *   rows: list<DailyReportRow>
- * }
- */
 final class DailyReportAction extends Action
 {
     private const int CACHE_DURATION = 300;
@@ -128,7 +110,7 @@ final class DailyReportAction extends Action
     }
 
     /**
-     * @return list<DailyReportDay>
+     * @return list<Day>
      */
     private function makeList(Connection $db, User $user, Spl3YearMonthForm $form): array
     {
@@ -136,6 +118,8 @@ final class DailyReportAction extends Action
         if ($rows === []) {
             return [];
         }
+
+        $columns = array_keys(self::getStatsColumns());
 
         // GROUPING(...) = 1 means the row is the daily total (grouped by date only)
         $dailyRows = array_values(array_filter($rows, static fn (array $row): bool => TypeHelper::int($row['is_daily']) === 1));
@@ -146,45 +130,45 @@ final class DailyReportAction extends Action
         $maps = self::fetchModels(Map3::class, $detailRows, 'map_id');
         $weapons = self::fetchModels(Weapon3::class, $detailRows, 'weapon_id');
 
-        /** @var array<string, DailyReportDay> $days */
+        /** @var array<string, list<Row>> $rowsByDate */
+        $rowsByDate = [];
+        foreach ($detailRows as $row) {
+            $rowsByDate[TypeHelper::string($row['date'])][] = new Row(
+                lobby: TypeHelper::instanceOf($lobbies[TypeHelper::int($row['lobby_id'])] ?? null, Lobby3::class),
+                rule: TypeHelper::instanceOf($rules[TypeHelper::int($row['rule_id'])] ?? null, Rule3::class),
+                map: TypeHelper::instanceOf($maps[TypeHelper::int($row['map_id'])] ?? null, Map3::class),
+                weapon: TypeHelper::instanceOf($weapons[TypeHelper::int($row['weapon_id'])] ?? null, Weapon3::class),
+                summary: Summary::fromRow($row, $columns),
+            );
+        }
+
+        /** @var array<string, Day> $days */
         $days = [];
         foreach ($dailyRows as $row) {
             $date = TypeHelper::string($row['date']);
-            $days[$date] = [
-                'date' => $date,
-                'summary' => self::makeSummary($row),
-                'rows' => [],
-            ];
-        }
-
-        foreach ($detailRows as $row) {
-            $date = TypeHelper::string($row['date']);
-            if (!isset($days[$date])) {
-                throw new LogicException("Daily total is missing for {$date}");
-            }
-
-            $days[$date]['rows'][] = [
-                'lobby' => TypeHelper::instanceOf($lobbies[TypeHelper::int($row['lobby_id'])] ?? null, Lobby3::class),
-                'rule' => TypeHelper::instanceOf($rules[TypeHelper::int($row['rule_id'])] ?? null, Rule3::class),
-                'map' => TypeHelper::instanceOf($maps[TypeHelper::int($row['map_id'])] ?? null, Map3::class),
-                'weapon' => TypeHelper::instanceOf($weapons[TypeHelper::int($row['weapon_id'])] ?? null, Weapon3::class),
-                'summary' => self::makeSummary($row),
-            ];
-        }
-
-        foreach ($days as &$day) {
+            $dayRows = $rowsByDate[$date] ?? [];
+            unset($rowsByDate[$date]);
             usort(
-                $day['rows'],
-                static fn (array $a, array $b): int => $a['lobby']->rank <=> $b['lobby']->rank
-                    ?: $a['rule']->rank <=> $b['rule']->rank
-                    ?: strnatcasecmp(Yii::t('app-map3', $a['map']->name), Yii::t('app-map3', $b['map']->name))
+                $dayRows,
+                static fn (Row $a, Row $b): int => $a->lobby->rank <=> $b->lobby->rank
+                    ?: $a->rule->rank <=> $b->rule->rank
+                    ?: strnatcasecmp(Yii::t('app-map3', $a->map->name), Yii::t('app-map3', $b->map->name))
                     ?: strnatcasecmp(
-                        Yii::t('app-weapon3', $a['weapon']->name),
-                        Yii::t('app-weapon3', $b['weapon']->name),
+                        Yii::t('app-weapon3', $a->weapon->name),
+                        Yii::t('app-weapon3', $b->weapon->name),
                     ),
             );
+
+            $days[$date] = new Day(
+                date: $date,
+                summary: Summary::fromRow($row, $columns),
+                rows: $dayRows,
+            );
         }
-        unset($day);
+
+        if ($rowsByDate !== []) {
+            throw new LogicException('Daily total is missing for ' . implode(', ', array_keys($rowsByDate)));
+        }
 
         krsort($days, SORT_STRING);
 
@@ -283,42 +267,6 @@ final class DailyReportAction extends Action
                 "ELSE {{%battle3}}.[[{$column}]]",
             ]),
         ]);
-    }
-
-    /**
-     * @param array<string, mixed> $row
-     * @return DailyReportSummary
-     */
-    private static function makeSummary(array $row): array
-    {
-        return [
-            'battles' => TypeHelper::int($row['battles']),
-            'wins' => TypeHelper::int($row['wins']),
-            'kills_for_ratio' => TypeHelper::int($row['kills_for_ratio']),
-            'deaths_for_ratio' => TypeHelper::int($row['deaths_for_ratio']),
-            'stats' => self::extractStats($row),
-        ];
-    }
-
-    /**
-     * @param array<string, mixed> $row
-     * @return array<string, array{avg: ?float, min: ?float, max: ?float, med: ?float, mod: ?float, sd: ?float}>
-     */
-    private static function extractStats(array $row): array
-    {
-        $ret = [];
-        foreach (array_keys(self::getStatsColumns()) as $name) {
-            $ret[$name] = [
-                'avg' => TypeHelper::floatOrNull($row["avg_{$name}"] ?? null),
-                'min' => TypeHelper::floatOrNull($row["min_{$name}"] ?? null),
-                'max' => TypeHelper::floatOrNull($row["max_{$name}"] ?? null),
-                'med' => TypeHelper::floatOrNull($row["med_{$name}"] ?? null),
-                'mod' => TypeHelper::floatOrNull($row["mod_{$name}"] ?? null),
-                'sd' => TypeHelper::floatOrNull($row["sd_{$name}"] ?? null),
-            ];
-        }
-
-        return $ret;
     }
 
     /**

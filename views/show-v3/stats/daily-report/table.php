@@ -8,43 +8,18 @@
 declare(strict_types=1);
 
 use app\actions\show\v3\stats\DailyReportAction;
+use app\actions\show\v3\stats\dailyReport\Day;
 use app\components\widgets\Icon;
 use app\enums\BattleResultFilter3;
 use app\models\Battle3FilterForm;
-use app\models\Lobby3;
-use app\models\Map3;
-use app\models\Rule3;
 use app\models\User;
-use app\models\Weapon3;
 use yii\helpers\Html;
 use yii\web\View;
 
 /**
  * @var User $user
  * @var View $this
- * @var list<array{
- *   date: string,
- *   summary: array{
- *     battles: int,
- *     wins: int,
- *     kills_for_ratio: int,
- *     deaths_for_ratio: int,
- *     stats: array<string, array{avg: ?float, min: ?float, max: ?float, med: ?float, mod: ?float, sd: ?float}>
- *   },
- *   rows: list<array{
- *     lobby: Lobby3,
- *     rule: Rule3,
- *     map: Map3,
- *     weapon: Weapon3,
- *     summary: array{
- *       battles: int,
- *       wins: int,
- *       kills_for_ratio: int,
- *       deaths_for_ratio: int,
- *       stats: array<string, array{avg: ?float, min: ?float, max: ?float, med: ?float, mod: ?float, sd: ?float}>
- *     }
- *   }>
- * }> $list
+ * @var list<Day> $list
  */
 
 $fmt = Yii::$app->formatter;
@@ -102,51 +77,51 @@ $searchLink = static fn (string $date, array $filter): string => Html::a(
       <?= Html::tag(
         'th',
         implode(' ', [
-          $searchLink($day['date'], ['lobby' => Battle3FilterForm::LOBBY_NOT_PRIVATE]),
-          Html::encode($fmt->asDate(new DateTimeImmutable($day['date'] . 'T00:00:00', $tz), 'full')),
+          $searchLink($day->date, ['lobby' => Battle3FilterForm::LOBBY_NOT_PRIVATE]),
+          Html::encode($fmt->asDate(new DateTimeImmutable($day->date . 'T00:00:00', $tz), 'full')),
         ]),
         [
           'class' => 'nobr',
           'colspan' => '5',
-          'id' => 'date-' . $day['date'],
+          'id' => 'date-' . $day->date,
         ],
       ) . "\n" ?>
-      <?= $this->render('summary-cells', ['summary' => $day['summary']]) ?>
+      <?= $this->render('summary-cells', ['summary' => $day->summary]) ?>
     </tr>
-<?php foreach ($day['rows'] as $row) { ?>
+<?php foreach ($day->rows as $row) { ?>
     <tr>
-      <td><?= $searchLink($day['date'], [
-        'lobby' => $row['lobby']->key,
-        'rule' => $row['rule']->key,
-        'map' => $row['map']->key,
-        'weapon' => $row['weapon']->key,
+      <td><?= $searchLink($day->date, [
+        'lobby' => $row->lobby->key,
+        'rule' => $row->rule->key,
+        'map' => $row->map->key,
+        'weapon' => $row->weapon->key,
       ]) ?></td>
       <td class="nobr"><?= implode(' ', [
-        (string)Icon::s3Lobby($row['lobby']),
+        (string)Icon::s3Lobby($row->lobby),
         $shortLabel(
-          Yii::t('app-lobby3', $row['lobby']->short_name),
-          Yii::t('app-lobby3', $row['lobby']->name),
+          Yii::t('app-lobby3', $row->lobby->short_name),
+          Yii::t('app-lobby3', $row->lobby->name),
         ),
       ]) ?></td>
       <td class="nobr"><?= implode(' ', [
-        (string)Icon::s3Rule($row['rule']),
+        (string)Icon::s3Rule($row->rule),
         $shortLabel(
-          Yii::t('app-rule3', $row['rule']->short_name),
-          Yii::t('app-rule3', $row['rule']->name),
+          Yii::t('app-rule3', $row->rule->short_name),
+          Yii::t('app-rule3', $row->rule->name),
         ),
       ]) ?></td>
       <td class="nobr"><?= $shortLabel(
-        Yii::t('app-map3', $row['map']->short_name),
-        Yii::t('app-map3', $row['map']->name),
+        Yii::t('app-map3', $row->map->short_name),
+        Yii::t('app-map3', $row->map->name),
       ) ?></td>
       <td class="nobr"><?= implode(' ', [
-        (string)Icon::s3Weapon($row['weapon']),
+        (string)Icon::s3Weapon($row->weapon),
         $shortLabel(
-          Yii::$app->weaponShortener->get(Yii::t('app-weapon3', $row['weapon']->name)),
-          Yii::t('app-weapon3', $row['weapon']->name),
+          Yii::$app->weaponShortener->get(Yii::t('app-weapon3', $row->weapon->name)),
+          Yii::t('app-weapon3', $row->weapon->name),
         ),
       ]) ?></td>
-      <?= $this->render('summary-cells', ['summary' => $row['summary']]) ?>
+      <?= $this->render('summary-cells', ['summary' => $row->summary]) ?>
     </tr>
 <?php } ?>
 <?php } ?>

@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\dailyReport\Day;
 use app\assets\UserStatReportAsset;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\SnsWidget;
@@ -21,7 +22,7 @@ use yii\web\View;
  * @var Spl3YearMonthForm $form
  * @var User $user
  * @var View $this
- * @var list<array<string, mixed>> $list
+ * @var list<Day> $list
  */
 
 $route = 'show-v3/stats-daily-report';
