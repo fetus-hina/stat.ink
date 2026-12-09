@@ -86,7 +86,7 @@
     "license-checker-rseidelsohn": {
       "glob": "^14.0.7",
       "minimatch": "^11.0.10",
-      "tar": "^8.1.2"
+      "tar": "^8.1.3"
     }
   },
   "scripts": {
