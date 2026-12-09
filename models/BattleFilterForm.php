@@ -389,9 +389,14 @@ final class BattleFilterForm extends Model
                 break;
 
             case 'term':
+                // Either end may be blank; the query ignores a missing end
                 $push('term', 'term');
-                $push('term_from', $format($parse(TypeHelper::stringOrNull($this->term_from))));
-                $push('term_to', $format($parse(TypeHelper::stringOrNull($this->term_to))));
+                foreach (['term_from' => $this->term_from, 'term_to' => $this->term_to] as $key => $value) {
+                    $time = DateTimeHelper::parse(TypeHelper::stringOrNull($value));
+                    if ($time !== null) {
+                        $push($key, $format($time->setTimezone(new DateTimeZone($tz))));
+                    }
+                }
                 $push('timezone', $tz);
                 break;
 
