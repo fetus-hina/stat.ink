@@ -11,7 +11,6 @@ namespace app\models\query;
 
 use DateTimeImmutable;
 use DateTimeInterface;
-use Exception;
 use Throwable;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\BattleSummarizer;
@@ -26,7 +25,6 @@ use app\models\Special2;
 use app\models\SplatoonVersion2;
 use app\models\Subweapon2;
 use app\models\Timezone;
-use app\models\User;
 use app\models\Weapon2;
 use app\models\WeaponType2;
 use yii\db\ActiveQuery;
@@ -275,22 +273,11 @@ final class Battle2Query extends ActiveQuery
                 break;
 
             case 'this-fest':
-                try {
-                    if (($form = $options['filter'] ?? null) === null) {
-                        throw new Exception();
-                    }
-
-                    if (($user = User::findOne(['screen_name' => $form->screen_name])) === null) {
-                        throw new Exception();
-                    }
-
-                    if ((($range = BattleHelper::getLastPlayedSplatfestPeriodRange2($user)) ?? []) === []) {
-                        throw new Exception();
-                    }
-
-                    $this->andWhere(['between', 'battle2.period', $range[0], $range[1]]);
-                } catch (Throwable $e) {
+                $range = ($options['filter'] ?? null)?->getLastSplatfestPeriodRange();
+                if ($range === null) {
                     $this->andWhere('0 = 1');
+                } else {
+                    $this->andWhere(['between', 'battle2.period', $range[0], $range[1]]);
                 }
                 break;
 

@@ -12,9 +12,7 @@ namespace app\models;
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeZone;
-use Exception;
 use Override;
-use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
@@ -388,68 +386,71 @@ final class Battle2FilterForm extends Model
             return;
         }
 
-        try {
-            foreach (explode(' ', $value) as $v) {
-                $v = trim($v);
-                if ($v === '') {
-                    continue;
-                }
-
-                $pos = strpos($v, ':');
-                if ($pos === false || $pos < 1) {
-                    throw new Exception();
-                }
-
-                switch (substr($v, 0, $pos)) {
-                    case 'team':
-                        $v = substr($v, $pos + 1);
-                        if (!$this->isValidTeamFilter($v)) {
-                            throw new Exception();
-                        }
-                        $this->filterTeam = $v;
-                        break;
-
-                    case 'id':
-                        if (preg_match('/^(\d+)-(\d+)$/', substr($v, $pos + 1), $match) !== 1) {
-                            throw new Exception();
-                        }
-                        $this->filterIdRange = [
-                            (int)$match[1],
-                            (int)$match[2],
-                        ];
-                        break;
-
-                    case 'period':
-                        $v = substr($v, $pos + 1);
-                        if (preg_match('/^\d+$/', $v) === 1) {
-                            $this->filterPeriod = [(int)$v, (int)$v];
-                        } elseif (preg_match('/^(\d+)-(\d+)$/', $v, $match) === 1) {
-                            $this->filterPeriod = [
-                                (int)$match[1],
-                                (int)$match[2],
-                            ];
-                        } else {
-                            throw new Exception();
-                        }
-                        break;
-
-                    case 'with':
-                        $v = substr($v, $pos + 1);
-                        if (preg_match('/^[0-9a-f]{16}$/', $v) === 1) {
-                            $this->filterWithPrincipalId = $v;
-                        } else {
-                            throw new Exception();
-                        }
-                        break;
-
-                    default:
-                        throw new Exception();
-                }
+        foreach (explode(' ', $value) as $v) {
+            $v = trim($v);
+            if ($v !== '' && !$this->applyFilterCondition($v)) {
+                $this->addError($attr, Yii::t('yii', '{attribute} is invalid.', [
+                    'attribute' => $this->getAttributeLabel($attr),
+                ]));
+                return;
             }
-        } catch (Throwable $e) {
-            $this->addError($attr, Yii::t('yii', '{attribute} is invalid.', [
-                'attribute' => $this->getAttributeLabel($attr),
-            ]));
+        }
+    }
+
+    /**
+     * Applies one "key:value" condition of the filter
+     *
+     * Returns false when the condition is not valid.
+     */
+    private function applyFilterCondition(string $condition): bool
+    {
+        $pos = strpos($condition, ':');
+        if ($pos === false || $pos < 1) {
+            return false;
+        }
+
+        $value = substr($condition, $pos + 1);
+        switch (substr($condition, 0, $pos)) {
+            case 'team':
+                if (!$this->isValidTeamFilter($value)) {
+                    return false;
+                }
+                $this->filterTeam = $value;
+                return true;
+
+            case 'id':
+                if (preg_match('/^(\d+)-(\d+)$/', $value, $match) !== 1) {
+                    return false;
+                }
+                $this->filterIdRange = [
+                    (int)$match[1],
+                    (int)$match[2],
+                ];
+                return true;
+
+            case 'period':
+                if (preg_match('/^\d+$/', $value) === 1) {
+                    $this->filterPeriod = [(int)$value, (int)$value];
+                    return true;
+                }
+                if (preg_match('/^(\d+)-(\d+)$/', $value, $match) === 1) {
+                    $this->filterPeriod = [
+                        (int)$match[1],
+                        (int)$match[2],
+                    ];
+                    return true;
+                }
+                return false;
+
+            case 'with':
+                if (preg_match('/^[0-9a-f]{16}$/', $value) !== 1) {
+                    return false;
+                }
+                $this->filterWithPrincipalId = $value;
+                return true;
+
+            default:
+                return false;
         }
     }
 
@@ -568,9 +569,9 @@ final class Battle2FilterForm extends Model
                 break;
 
             case 'this-fest':
-                $user = User::findOne(['screen_name' => $this->screen_name]);
-                if ($user !== null && ((($_ = BattleHelper::getLastPlayedSplatfestPeriodRange2($user)) ?? []) !== [])) {
-                    $pushFilter('period', vsprintf('%d-%d', $_));
+                $range = $this->getLastSplatfestPeriodRange();
+                if ($range !== null) {
+                    $pushFilter('period', vsprintf('%d-%d', $range));
                 } else {
                     $pushFilter('period', '0');
                 }
@@ -647,6 +648,19 @@ final class Battle2FilterForm extends Model
         }
 
         return $ret;
+    }
+
+    /**
+     * Returns the periods of the last splatfest the user of the form played
+     *
+     * @return array{int, int}|null
+     */
+    public function getLastSplatfestPeriodRange(): ?array
+    {
+        $user = User::findOne(['screen_name' => $this->screen_name]);
+        return $user === null
+            ? null
+            : BattleHelper::getLastPlayedSplatfestPeriodRange2($user);
     }
 
     public function getFilterTeam(): ?string

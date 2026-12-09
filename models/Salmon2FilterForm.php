@@ -11,15 +11,13 @@ namespace app\models;
 
 use DateInterval;
 use DateTimeImmutable;
-use DateTimeZone;
-use Exception;
 use Override;
-use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\YearMonth;
 use app\components\helpers\db\Now;
 use yii\base\Model;
 use yii\db\ActiveQuery;
@@ -33,8 +31,6 @@ use function in_array;
 use function preg_match;
 use function preg_quote;
 use function sprintf;
-use function strpos;
-use function substr;
 use function trim;
 use function version_compare;
 
@@ -150,39 +146,45 @@ final class Salmon2FilterForm extends Model
             return;
         }
 
-        try {
-            foreach (explode(' ', $value) as $v) {
-                $v = trim($v);
-                if ($v === '') {
-                    continue;
-                }
-
-                $pos = strpos($v, ':');
-                if ($pos === false || $pos < 1) {
-                    throw new Exception();
-                }
-
-                if (substr($v, 0, $pos) !== 'rotation') {
-                    throw new Exception();
-                }
-
-                $v = substr($v, $pos + 1);
-                if (preg_match('/^\d+$/', $v) === 1) {
-                    $this->filterRotation = [(int)$v, (int)$v];
-                } elseif (preg_match('/^(\d+)-(\d+)$/', $v, $match) === 1) {
-                    $this->filterRotation = [
-                        (int)$match[1],
-                        (int)$match[2],
-                    ];
-                } else {
-                    throw new Exception();
-                }
+        foreach (explode(' ', $value) as $v) {
+            $v = trim($v);
+            if ($v === '') {
+                continue;
             }
-        } catch (Throwable $e) {
-            $this->addError($attr, Yii::t('yii', '{attribute} is invalid.', [
-                'attribute' => $this->getAttributeLabel($attr),
-            ]));
+
+            $rotation = self::parseRotationCondition($v);
+            if ($rotation === null) {
+                $this->addError($attr, Yii::t('yii', '{attribute} is invalid.', [
+                    'attribute' => $this->getAttributeLabel($attr),
+                ]));
+                return;
+            }
+            $this->filterRotation = $rotation;
         }
+    }
+
+    /**
+     * Reads a "rotation:N" or "rotation:N-M" condition of the filter
+     *
+     * @return array{int, int}|null null when the condition is not valid
+     */
+    private static function parseRotationCondition(string $condition): ?array
+    {
+        if (preg_match('/^rotation:(\d+)$/', $condition, $match) === 1) {
+            return [(int)$match[1], (int)$match[1]];
+        }
+        if (preg_match('/^rotation:(\d+)-(\d+)$/', $condition, $match) === 1) {
+            return [(int)$match[1], (int)$match[2]];
+        }
+        return null;
+    }
+
+    /**
+     * @return array{int, int}|null
+     */
+    public function getFilterRotation(): ?array
+    {
+        return $this->filterRotation;
     }
 
     public function decorateQuery(ActiveQuery $query): ActiveQuery
@@ -269,24 +271,12 @@ final class Salmon2FilterForm extends Model
                 } else {
                     $query->andWhere('0 = 1');
                 }
-            } elseif (preg_match('/^(\d{4})-(\d{2})$/', $this->term, $match) === 1) {
-                $now = DateTimeHelper::utcNow();
-                $year = (int)$match[1];
-                $month = (int)$match[2];
+            } elseif (($lowerLimit = YearMonth::monthStartFromString($this->term)) !== null) {
                 if (
-                    (
-                        2018 <= $year && $year < (int)$now->format('Y') &&
-                        (1 <= $month && $month <= 12)
-                    ) || (
-                        ($year === (int)$now->format('Y')) &&
-                        (1 <= $month && $month <= (int)$now->format('n'))
-                    )
+                    $lowerLimit >= new DateTimeImmutable('2018-01-01T00:00:00+00:00') &&
+                    $lowerLimit <= DateTimeHelper::utcMonthStart(DateTimeHelper::utcNow())
                 ) {
                     // 開始日時基準で検索する
-                    $lowerLimit = new DateTimeImmutable()
-                        ->setTimezone(new DateTimeZone('Etc/UTC'))
-                        ->setTime(0, 0, 0)
-                        ->setDate($year, $month, 1);
                     $upperLimit = $lowerLimit->add(new DateInterval('P1M'));
                     $query->andWhere([
                         'BETWEEN',
