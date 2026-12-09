@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\models\battle3FilterForm;
 
-use DateInterval;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
@@ -251,18 +250,12 @@ trait QueryDecoratorTrait
         };
     }
 
+    /**
+     * @param '24h'|'today'|'yesterday' $key
+     */
     private function decorateDateFilter(ActiveQuery $query, string $key): void
     {
-        $now = DateTimeHelper::now();
-        $today = $now->setTime(0, 0, 0);
-        $oneDay = new DateInterval('P1D');
-
-        [$startT, $endT] = match ($key) {
-            '24h' => [$now->sub(new DateInterval('PT24H')), $now],
-            'today' => [$today, $today->add($oneDay)],
-            'yesterday' => [$today->sub($oneDay), $today],
-            default => throw new LogicException(),
-        };
+        [$startT, $endT] = DateTimeHelper::termRange($key, DateTimeHelper::now());
 
         $start = $startT->format(DateTimeInterface::ATOM);
         $end = $endT->format(DateTimeInterface::ATOM);

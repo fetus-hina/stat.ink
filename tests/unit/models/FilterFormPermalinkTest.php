@@ -155,4 +155,31 @@ final class FilterFormPermalinkTest extends Unit
             Yii::$app->timeZone = $tz;
         }
     }
+
+    public function testYesterdayIsInFilterTimeZone(): void
+    {
+        $tz = Yii::$app->timeZone;
+        $server = $_SERVER;
+        try {
+            Yii::$app->timeZone = 'Asia/Tokyo';
+            // 2024-01-01 19:00 in Los Angeles, 2024-01-02 12:00 in Tokyo
+            $_SERVER['REQUEST_TIME'] = 1704164400;
+
+            // Yesterday in Los Angeles, written in Tokyo time
+            $expected = [
+                'term' => 'term',
+                'term_from' => '2023-12-31 17:00:00',
+                'term_to' => '2024-01-01 16:59:59',
+                'timezone' => 'Asia/Tokyo',
+            ];
+            foreach ([new BattleFilterForm(), new Battle2FilterForm()] as $form) {
+                $form->term = 'yesterday';
+                $form->timezone = 'America/Los_Angeles';
+                $this->assertSame($expected, $form->toPermLink(''), $form::class);
+            }
+        } finally {
+            Yii::$app->timeZone = $tz;
+            $_SERVER = $server;
+        }
+    }
 }

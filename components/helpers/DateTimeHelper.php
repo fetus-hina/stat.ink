@@ -138,6 +138,29 @@ final class DateTimeHelper
             ->setTime(0, 0, 0);
     }
 
+    /**
+     * The range of a relative term filter, from the start (included) to the end (excluded), in the time zone of $now
+     *
+     * "24h" is the 24 hours up to $now, "today" and "yesterday" are the calendar days.
+     *
+     * @param '24h'|'today'|'yesterday' $term
+     * @return array{DateTimeImmutable, DateTimeImmutable}
+     */
+    public static function termRange(string $term, DateTimeImmutable $now): array
+    {
+        // Move the date at noon, which always exists, then go to the start of that day.
+        // Where midnight is skipped for daylight saving time, the day starts at the first time that exists.
+        $noon = $now->setTime(12, 0, 0);
+        $oneDay = new DateInterval('P1D');
+        $today = $noon->setTime(0, 0, 0);
+
+        return match ($term) {
+            '24h' => [$now->sub(new DateInterval('PT24H')), $now],
+            'today' => [$today, $noon->add($oneDay)->setTime(0, 0, 0)],
+            'yesterday' => [$noon->sub($oneDay)->setTime(0, 0, 0), $today],
+        };
+    }
+
     public static function now(): DateTimeImmutable
     {
         return self::fromTimestamp(self::requestTime());

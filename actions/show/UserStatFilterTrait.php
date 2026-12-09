@@ -9,20 +9,13 @@ declare(strict_types=1);
 
 namespace app\actions\show;
 
-use DateInterval;
-use DateTimeInterface;
-use LogicException;
-use app\components\helpers\Battle as BattleHelper;
-use app\components\helpers\DateTimeHelper;
 use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\models\BattleFilterForm;
-use app\models\SplatoonVersion;
-use app\models\Timezone;
 use app\models\Weapon;
+use app\models\query\BattleQuery;
 use yii\db\Query;
 
-use function preg_match;
 use function trim;
 
 trait UserStatFilterTrait
@@ -40,7 +33,7 @@ trait UserStatFilterTrait
                 'from' => $filter->term_from,
                 'to' => $filter->term_to,
                 'tz' => $filter->timezone,
-                'form' => $filter,
+                'filter' => $filter,
             ])
             ->filterByIdRange($query, $filter->id_from, $filter->id_to);
     }
@@ -137,83 +130,15 @@ trait UserStatFilterTrait
     }
 
     /**
-     * @param array{from?: mixed, to?: mixed, tz?: mixed, form?: BattleFilterForm} $options
+     * @param array{from?: mixed, to?: mixed, tz?: mixed, filter?: BattleFilterForm} $options
      */
     public function filterByTerm(Query $query, mixed $value, array $options = []): static
     {
-        $value = TypeHelper::stringOrNull($value) ?? '';
-        // 指定されたタイムゾーンで処理する
-        $tz = Timezone::findDateTimeZone($options['tz'] ?? null);
-        $now = DateTimeHelper::now()->setTimezone($tz);
-        $currentPeriod = BattleHelper::calcPeriod($now->getTimestamp());
-        $today = $now->setTime(0, 0, 0);
-
-        switch ($value) {
-            case 'this-period':
-                $query->andWhere(['{{battle}}.[[period]]' => $currentPeriod]);
-                break;
-
-            case 'last-period':
-                $query->andWhere(['{{battle}}.[[period]]' => $currentPeriod - 1]);
-                break;
-
-            case '24h':
-                $query->andWhere([
-                    '>=',
-                    '{{battle}}.[[at]]',
-                    $now->sub(new DateInterval('PT24H'))->format(DateTimeInterface::ATOM),
-                ]);
-                break;
-
-            case 'today':
-                $query->andWhere(['>=', '{{battle}}.[[at]]', $today->format(DateTimeInterface::ATOM)]);
-                break;
-
-            case 'yesterday':
-                // 昨日の 00:00:00 から今日の 00:00:00 まで
-                $query->andWhere([
-                    '>=',
-                    '{{battle}}.[[at]]',
-                    $today->sub(new DateInterval('P1D'))->format(DateTimeInterface::ATOM),
-                ]);
-                $query->andWhere(['<', '{{battle}}.[[at]]', $today->format(DateTimeInterface::ATOM)]);
-                break;
-
-            case 'term':
-                $from = TypeHelper::stringOrNull($options['from'] ?? null) ?? '';
-                if ($from !== '') {
-                    if (($t = DateTimeHelper::parse($from, $tz)) !== null) {
-                        $query->andWhere(['>=', '{{battle}}.[[at]]', $t->format(DateTimeInterface::ATOM)]);
-                    }
-                }
-                $to = TypeHelper::stringOrNull($options['to'] ?? null) ?? '';
-                if ($to !== '') {
-                    if (($t = DateTimeHelper::parse($to, $tz)) !== null) {
-                        $query->andWhere(['<=', '{{battle}}.[[at]]', $t->format(DateTimeInterface::ATOM)]);
-                    }
-                }
-                break;
-
-            default:
-                if (preg_match('/^last-(\d+)-battles$/', $value, $match) === 1) {
-                    $form = $options['form'] ?? throw new LogicException('The filter form is required');
-                    $range = BattleHelper::getNBattlesRange($form, (int)$match[1]);
-                    if (($range ?? []) === [] || $range['min_id'] < 1 || $range['max_id'] < 1) {
-                        $query->andWhere('0 = 1');
-                        break;
-                    }
-                    $query->andWhere(['between', '{{battle}}.[[id]]', $range['min_id'], $range['max_id']]);
-                } elseif (preg_match('/^v\d+/', $value) === 1) {
-                    [, $tag] = PrefixedKey::split($value, PrefixedKey::VERSION);
-                    $version = SplatoonVersion::findOne(['tag' => $tag]);
-                    if ($version === null) {
-                        $query->andWhere('0 = 1');
-                        break;
-                    }
-                    $query->andWhere(['{{battle}}.[[version_id]]' => $version->id]);
-                }
-                break;
+        // Same conditions as BattleQuery::filterByTerm()
+        foreach (BattleQuery::termConditions(TypeHelper::stringOrNull($value), $options) as $condition) {
+            $query->andWhere($condition);
         }
+
         return $this;
     }
 

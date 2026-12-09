@@ -9,9 +9,11 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Override;
+use UnhandledMatchError;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 
+use function array_map;
 use function date_default_timezone_get;
 use function date_default_timezone_set;
 use function microtime;
@@ -239,5 +241,61 @@ final class DateTimeHelperTest extends Unit
             DateTimeHelper::utcMonthStart(new DateTimeImmutable('2024-01-31T23:59:59+00:00'), -1)
                 ->format(DateTimeInterface::ATOM),
         );
+    }
+
+    public function testTermRange(): void
+    {
+        $now = new DateTimeImmutable('2024-03-01T09:30:15+09:00');
+        $range = static fn (string $term): array => array_map(
+            static fn (DateTimeImmutable $t): string => $t->format(DateTimeInterface::ATOM),
+            DateTimeHelper::termRange($term, $now),
+        );
+
+        $this->assertSame(['2024-02-29T09:30:15+09:00', '2024-03-01T09:30:15+09:00'], $range('24h'));
+        $this->assertSame(['2024-03-01T00:00:00+09:00', '2024-03-02T00:00:00+09:00'], $range('today'));
+        $this->assertSame(['2024-02-29T00:00:00+09:00', '2024-03-01T00:00:00+09:00'], $range('yesterday'));
+    }
+
+    public function testTermRangeWhenMidnightIsSkipped(): void
+    {
+        // In Santiago, clocks went forward at 00:00 on 2024-09-08: the day starts at 01:00
+        $tz = new DateTimeZone('America/Santiago');
+
+        [$from, $to] = DateTimeHelper::termRange('today', new DateTimeImmutable('2024-09-08T12:00:00', $tz));
+        $this->assertSame('2024-09-08T01:00:00-03:00', $from->format(DateTimeInterface::ATOM));
+        $this->assertSame('2024-09-09T00:00:00-03:00', $to->format(DateTimeInterface::ATOM));
+
+        [$from, $to] = DateTimeHelper::termRange('yesterday', new DateTimeImmutable('2024-09-08T12:00:00', $tz));
+        $this->assertSame('2024-09-07T00:00:00-04:00', $from->format(DateTimeInterface::ATOM));
+        $this->assertSame('2024-09-08T01:00:00-03:00', $to->format(DateTimeInterface::ATOM));
+
+        [$from, $to] = DateTimeHelper::termRange('today', new DateTimeImmutable('2024-09-07T12:00:00', $tz));
+        $this->assertSame('2024-09-07T00:00:00-04:00', $from->format(DateTimeInterface::ATOM));
+        $this->assertSame('2024-09-08T01:00:00-03:00', $to->format(DateTimeInterface::ATOM));
+
+        [$from] = DateTimeHelper::termRange('yesterday', new DateTimeImmutable('2024-09-09T00:30:00', $tz));
+        $this->assertSame('2024-09-08T01:00:00-03:00', $from->format(DateTimeInterface::ATOM));
+    }
+
+    public function testTermRangeUnknown(): void
+    {
+        $this->expectException(UnhandledMatchError::class);
+        DateTimeHelper::termRange('this-period', new DateTimeImmutable());
+    }
+
+    public function testTermRangeAcrossDaylightSavingTime(): void
+    {
+        // Clocks went forward at 02:00 on 2024-03-10 in New York: the day is 23 hours long,
+        // while "24 hours" is still 24 hours
+        $now = new DateTimeImmutable('2024-03-11T12:00:00', new DateTimeZone('America/New_York'));
+
+        [$from, $to] = DateTimeHelper::termRange('yesterday', $now);
+        $this->assertSame('2024-03-10T00:00:00-05:00', $from->format(DateTimeInterface::ATOM));
+        $this->assertSame('2024-03-11T00:00:00-04:00', $to->format(DateTimeInterface::ATOM));
+
+        // 12:00 on the day of the change is 23 hours after midnight, so 24 hours earlier is 11:00 the day before
+        $now = new DateTimeImmutable('2024-03-10T12:00:00', new DateTimeZone('America/New_York'));
+        [$from] = DateTimeHelper::termRange('24h', $now);
+        $this->assertSame('2024-03-09T11:00:00-05:00', $from->format(DateTimeInterface::ATOM));
     }
 }

@@ -345,7 +345,12 @@ final class BattleFilterForm extends Model
 
         $now = DateTimeHelper::now();
         $tz = Yii::$app->timeZone;
-        $format = static fn (DateTimeImmutable $time): string => $time->format('Y-m-d H:i:s');
+        // The query reads the terms in the filter's time zone; the permalink writes them in the application's
+        $filterTz = Timezone::findDateTimeZone($this->timezone);
+        $filterNow = $now->setTimezone($filterTz);
+        $format = static fn (DateTimeImmutable $time): string => $time
+            ->setTimezone(new DateTimeZone($tz))
+            ->format('Y-m-d H:i:s');
         $parse = static fn (?string $value): DateTimeImmutable => (
             DateTimeHelper::parse($value) ?? throw new UnexpectedValueException('Invalid date')
         )->setTimezone(new DateTimeZone($tz));
@@ -367,36 +372,31 @@ final class BattleFilterForm extends Model
                 break;
 
             case '24h':
-                $push('term', 'term');
-                $push('term_from', $format($now->sub(new DateInterval('PT24H'))));
-                $push('term_to', $format($now));
-                $push('timezone', $tz);
-                break;
-
             case 'today':
+                // Up to now
+                [$from] = DateTimeHelper::termRange($this->term === '24h' ? '24h' : 'today', $filterNow);
                 $push('term', 'term');
-                $push('term_from', $now->format('Y-m-d 00:00:00'));
+                $push('term_from', $format($from));
                 $push('term_to', $format($now));
                 $push('timezone', $tz);
                 break;
 
             case 'yesterday':
-                $t = $now->setTime(12, 0, 0)->sub(new DateInterval('P1D'));
+                // The term filter includes term_to, so the day ends one second before the next day
+                [$from, $to] = DateTimeHelper::termRange('yesterday', $filterNow);
                 $push('term', 'term');
-                $push('term_from', $t->format('Y-m-d 00:00:00'));
-                $push('term_to', $t->format('Y-m-d 23:59:59'));
+                $push('term_from', $format($from));
+                $push('term_to', $format($to->sub(new DateInterval('PT1S'))));
                 $push('timezone', $tz);
                 break;
 
             case 'term':
                 // Either end may be blank; the query ignores a missing end
-                // The dates are in the filter's time zone, as the query reads them
-                $filterTz = Timezone::findDateTimeZone($this->timezone);
                 $push('term', 'term');
                 foreach (['term_from' => $this->term_from, 'term_to' => $this->term_to] as $key => $value) {
                     $time = DateTimeHelper::parse(TypeHelper::stringOrNull($value), $filterTz);
                     if ($time !== null) {
-                        $push($key, $format($time->setTimezone(new DateTimeZone($tz))));
+                        $push($key, $format($time));
                     }
                 }
                 $push('timezone', $tz);
