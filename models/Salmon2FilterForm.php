@@ -114,7 +114,7 @@ final class Salmon2FilterForm extends Model
                 'targetAttribute' => 'key',
             ],
             [['term'], 'match',
-                'pattern' => sprintf('/^(?:(?:%s))$/', implode(')|(?:', [
+                'pattern' => sprintf('/^(?:(?:%s))$/D', implode(')|(?:', [
                     '\d{4}-\d{2}', // YYYY-MM
                     ...array_map(
                         static fn (string $fixedPattern): string => preg_quote($fixedPattern, '/'),
@@ -161,6 +161,15 @@ final class Salmon2FilterForm extends Model
             }
             $this->filterRotation = $rotation;
         }
+    }
+
+    /**
+     * Returns whether a month can be selected as the term: from 2018-01 to the current month in UTC
+     */
+    public static function isSelectableMonth(DateTimeImmutable $monthStart, DateTimeImmutable $now): bool
+    {
+        return $monthStart >= new DateTimeImmutable('2018-01-01T00:00:00+00:00') &&
+            $monthStart <= DateTimeHelper::utcMonthStart($now);
     }
 
     /**
@@ -272,10 +281,7 @@ final class Salmon2FilterForm extends Model
                     $query->andWhere('0 = 1');
                 }
             } elseif (($lowerLimit = YearMonth::monthStartFromString($this->term)) !== null) {
-                if (
-                    $lowerLimit >= new DateTimeImmutable('2018-01-01T00:00:00+00:00') &&
-                    $lowerLimit <= DateTimeHelper::utcMonthStart(DateTimeHelper::utcNow())
-                ) {
+                if (self::isSelectableMonth($lowerLimit, DateTimeHelper::utcNow())) {
                     // 開始日時基準で検索する
                     $upperLimit = $lowerLimit->add(new DateInterval('P1M'));
                     $query->andWhere([
