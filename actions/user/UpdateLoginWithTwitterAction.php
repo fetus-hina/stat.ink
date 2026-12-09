@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\actions\user;
 
-use Exception;
 use GuzzleHttp\Client as GuzzleClient;
 use League\OAuth1\Client\Credentials\TemporaryCredentials;
 use League\OAuth1\Client\Credentials\TokenCredentials;
@@ -78,12 +77,15 @@ final class UpdateLoginWithTwitterAction extends Action
                 }
 
                 $transaction = Yii::$app->db->beginTransaction();
+                $failed = static function () use ($transaction, $session, $response): Response {
+                    $transaction->rollBack();
+                    $session->addFlash('warning', Yii::t('app-user', 'Please try again later.'));
+                    return $response->redirect(Url::to(['user/profile'], true), 303);
+                };
                 try {
                     $info = $user->loginWithTwitter;
-                    if ($info !== null) {
-                        if (!DeleteResult::isDeleted($info->delete())) {
-                            throw new Exception();
-                        }
+                    if ($info !== null && !DeleteResult::isDeleted($info->delete())) {
+                        return $failed();
                     }
 
                     $dupInfo = LoginWithTwitter::findOne(['twitter_id' => $twUser['id']]);
@@ -104,17 +106,12 @@ final class UpdateLoginWithTwitterAction extends Action
                         'name' => $twUser['name'],
                     ]);
                     if (!$info->save()) {
-                        throw new Exception();
+                        return $failed();
                     }
                     $transaction->commit();
                     return $response->redirect(Url::to(['user/profile'], true), 303);
                 } catch (Throwable $e) {
-                    $transaction->rollBack();
-                    Yii::$app->session->addFlash(
-                        'warning',
-                        Yii::t('app-user', 'Please try again later.'),
-                    );
-                    return $response->redirect(Url::to(['user/profile'], true), 303);
+                    return $failed();
                 }
             } else {
                 $tempCreds = $twitter->getTemporaryCredentials();

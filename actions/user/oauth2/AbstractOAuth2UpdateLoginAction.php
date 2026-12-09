@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\actions\user\oauth2;
 
-use Exception;
 use League\OAuth2\Client\Provider\AbstractProvider;
 use League\OAuth2\Client\Token\AccessToken;
 use Override;
@@ -119,12 +118,15 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
             }
 
             $transaction = Yii::$app->db->beginTransaction();
+            $failed = static function () use ($transaction, $session, $response): Response {
+                $transaction->rollBack();
+                $session->addFlash('warning', Yii::t('app-user', 'Please try again later.'));
+                return $response->redirect(Url::to(['user/profile'], true), 303);
+            };
             try {
                 $existing = $this->getCurrentUserLink($user);
-                if ($existing !== null) {
-                    if (!DeleteResult::isDeleted($existing->delete())) {
-                        throw new Exception();
-                    }
+                if ($existing !== null && !DeleteResult::isDeleted($existing->delete())) {
+                    return $failed();
                 }
 
                 $duplicate = $this->findDuplicateLink($externalId);
@@ -136,14 +138,12 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
 
                 $newLink = $this->createNewLink($user, $externalId, $userData);
                 if (!$newLink->save()) {
-                    throw new Exception();
+                    return $failed();
                 }
                 $transaction->commit();
                 return $response->redirect(Url::to(['user/profile'], true), 303);
             } catch (Throwable $e) {
-                $transaction->rollBack();
-                $session->addFlash('warning', Yii::t('app-user', 'Please try again later.'));
-                return $response->redirect(Url::to(['user/profile'], true), 303);
+                return $failed();
             }
         }
 

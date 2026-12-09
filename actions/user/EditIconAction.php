@@ -9,13 +9,13 @@ declare(strict_types=1);
 
 namespace app\actions\user;
 
-use Exception;
 use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\DeleteResult;
 use app\models\EditIconForm;
+use app\models\User;
 use app\models\UserIcon;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
@@ -37,22 +37,12 @@ final class EditIconAction extends BaseAction
         }
         if ($request->isPost) {
             $message = null;
+            $isUpdated = false;
             try {
                 switch (TypeHelper::stringOrNull($request->post('action')) ?? '') {
                     case 'delete':
-                        if (($current = $user->userIcon) !== null) {
-                            $deleted = Yii::$app->db->transactionEx(
-                                static fn (): bool => (int)$current->delete() > 0,
-                            );
-                            if (!$deleted) {
-                                throw new Exception();
-                            }
-                        }
-                        Yii::$app->session->addFlash(
-                            'success',
-                            Yii::t('app-user', 'Your profile icon has been updated.'),
-                        );
-                        return $this->controller->redirect(['user/profile'], 303);
+                        $isUpdated = self::deleteIcon($user);
+                        break;
 
                     case 'update':
                         $model = EditIconForm::validateData([
@@ -62,39 +52,21 @@ final class EditIconAction extends BaseAction
                             $message = $model->getFirstError('image');
                             break;
                         }
-                        $transaction = Yii::$app->db->beginTransaction();
-                        try {
-                            if (($current = $user->userIcon) !== null) {
-                                if (!DeleteResult::isDeleted($current->delete())) {
-                                    throw new Exception();
-                                }
-                            }
-                            $image = TypeHelper::instanceOf($model->image, UploadedFile::class);
-                            if (!is_file($image->tempName) || !is_readable($image->tempName)) {
-                                throw new Exception();
-                            }
-                            $binary = file_get_contents($image->tempName);
-                            if (TypeHelper::isBlank($binary)) {
-                                throw new Exception();
-                            }
-                            $icon = UserIcon::createNew($user->id, $binary);
-                            if (!$icon->save()) {
-                                throw new Exception();
-                            }
-                            $transaction->commit();
-                            Yii::$app->session->addFlash(
-                                'success',
-                                Yii::t('app-user', 'Your profile icon has been updated.'),
-                            );
-                            return $this->controller->redirect(['user/profile'], 303);
-                        } catch (Throwable $e) {
-                            $transaction->rollBack();
-                            throw $e;
-                        }
+                        $isUpdated = self::updateIcon($user, TypeHelper::instanceOf($model->image, UploadedFile::class));
+                        break;
                 }
             } catch (Throwable $e) {
                 Yii::error($e, __METHOD__);
             }
+
+            if ($isUpdated) {
+                Yii::$app->session->addFlash(
+                    'success',
+                    Yii::t('app-user', 'Your profile icon has been updated.'),
+                );
+                return $this->controller->redirect(['user/profile'], 303);
+            }
+
             Yii::$app->session->addFlash(
                 'danger',
                 TypeHelper::nonEmptyStringOrNull($message)
@@ -105,5 +77,47 @@ final class EditIconAction extends BaseAction
             'user' => $user,
             'current' => $user->userIcon,
         ]);
+    }
+
+    private static function deleteIcon(User $user): bool
+    {
+        if (($current = $user->userIcon) === null) {
+            return true;
+        }
+
+        if (!Yii::$app->db->transactionEx(static fn (): bool => DeleteResult::isDeleted($current->delete()))) {
+            Yii::error('Could not delete the icon', __METHOD__);
+            return false;
+        }
+
+        return true;
+    }
+
+    private static function updateIcon(User $user, UploadedFile $image): bool
+    {
+        if (!is_file($image->tempName) || !is_readable($image->tempName)) {
+            Yii::error('Could not read the uploaded icon', __METHOD__);
+            return false;
+        }
+
+        $binary = file_get_contents($image->tempName);
+        if (TypeHelper::isBlank($binary)) {
+            Yii::error('Could not read the uploaded icon', __METHOD__);
+            return false;
+        }
+
+        return Yii::$app->db->transactionEx(static function () use ($user, $binary): bool {
+            if (($current = $user->userIcon) !== null && !DeleteResult::isDeleted($current->delete())) {
+                Yii::error('Could not delete the current icon', __METHOD__);
+                return false;
+            }
+
+            if (!UserIcon::createNew($user->id, $binary)->save()) {
+                Yii::error('Could not save the icon', __METHOD__);
+                return false;
+            }
+
+            return true;
+        });
     }
 }
