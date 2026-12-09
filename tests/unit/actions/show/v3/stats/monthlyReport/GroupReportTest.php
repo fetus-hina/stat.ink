@@ -13,9 +13,7 @@ use Codeception\Test\Unit;
 use Override;
 use app\actions\show\v3\stats\monthlyReport\GroupReport;
 use app\actions\show\v3\stats\monthlyReport\LobbyReport;
-use app\actions\show\v3\stats\monthlyReport\MapReport;
 use app\actions\show\v3\stats\monthlyReport\Row;
-use app\actions\show\v3\stats\monthlyReport\RuleReport;
 use app\components\helpers\Battle3WinLoseStats;
 use app\models\Lobby3;
 use app\models\LobbyGroup3;
@@ -24,7 +22,7 @@ use app\models\Rule3;
 
 use function array_map;
 
-final class ReportTest extends Unit
+final class GroupReportTest extends Unit
 {
     private LobbyGroup3 $groupA;
     private LobbyGroup3 $groupB;
@@ -54,68 +52,6 @@ final class ReportTest extends Unit
         $this->mapB = new Map3(['id' => 2, 'key' => 'map-b', 'name' => 'Map B']);
     }
 
-    public function testLobbiesAreSortedByGroupThenLobby(): void
-    {
-        $lobbies = LobbyReport::buildList([
-            new Row($this->lobbyB, $this->ruleA, $this->mapA, self::stats(1, 1)),
-            new Row($this->lobbyA2, $this->ruleA, $this->mapA, self::stats(1, 1)),
-            new Row($this->lobbyA1, $this->ruleA, $this->mapA, self::stats(1, 1)),
-        ]);
-
-        $this->assertSame(
-            ['lobby-a1', 'lobby-a2', 'lobby-b'],
-            array_map(static fn (LobbyReport $report): string => $report->lobby->key, $lobbies),
-        );
-    }
-
-    public function testLobbiesExcludePrivateBattlesAndUnknownRules(): void
-    {
-        $lobbies = LobbyReport::buildList([
-            new Row($this->lobbyPrivate, $this->ruleA, $this->mapA, self::stats(1, 1)),
-            new Row($this->lobbyA1, null, null, self::stats(1, 1)),
-        ]);
-
-        $this->assertSame([], $lobbies);
-    }
-
-    public function testRulesAreSortedAndIncludeUnknownStages(): void
-    {
-        $lobbies = LobbyReport::buildList([
-            new Row($this->lobbyA1, $this->ruleB, $this->mapA, self::stats(1, 1)),
-            new Row($this->lobbyA1, $this->ruleA, $this->mapA, self::stats(2, 1)),
-            new Row($this->lobbyA1, $this->ruleA, null, self::stats(3, 0)),
-        ]);
-
-        $this->assertCount(1, $lobbies);
-        $rules = $lobbies[0]->rules;
-        $this->assertSame(
-            ['rule-a', 'rule-b'],
-            array_map(static fn (RuleReport $report): string => $report->rule->key, $rules),
-        );
-
-        // The total of the rule includes the battles without the stage, but the stages do not
-        $this->assertSame(5, $rules[0]->stats->battles);
-        $this->assertSame(1, $rules[0]->stats->wins);
-        $this->assertSame(
-            ['map-a'],
-            array_map(static fn (MapReport $report): string => $report->map->key, $rules[0]->maps),
-        );
-    }
-
-    public function testStagesAreSortedByWinRateThenName(): void
-    {
-        $lobbies = LobbyReport::buildList([
-            new Row($this->lobbyA1, $this->ruleA, $this->mapB, self::stats(2, 1)),
-            new Row($this->lobbyA1, $this->ruleA, $this->mapA, self::stats(2, 1)),
-            new Row($this->lobbyA1, $this->ruleA, new Map3(['id' => 3, 'key' => 'map-c', 'name' => 'Map C']), self::stats(2, 2)),
-        ]);
-
-        $this->assertSame(
-            ['map-c', 'map-a', 'map-b'],
-            array_map(static fn (MapReport $report): string => $report->map->key, $lobbies[0]->rules[0]->maps),
-        );
-    }
-
     public function testGroupsSumEveryBattleOfTheGroup(): void
     {
         $rows = [
@@ -127,7 +63,10 @@ final class ReportTest extends Unit
         $groups = GroupReport::buildList(
             [$this->groupA, $this->groupB, $this->groupPrivate],
             $rows,
-            LobbyReport::buildList($rows),
+            [
+                new LobbyReport($this->lobbyA1, []),
+                new LobbyReport($this->lobbyA2, []),
+            ],
         );
 
         $this->assertSame(
