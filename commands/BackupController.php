@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use DateTimeImmutable;
 use DirectoryIterator;
 use Override;
 use Yii;
@@ -19,7 +20,6 @@ use yii\helpers\Console;
 use function array_reverse;
 use function array_slice;
 use function count;
-use function date;
 use function dirname;
 use function escapeshellarg;
 use function fclose;
@@ -35,7 +35,6 @@ use function rsort;
 use function sprintf;
 use function str_replace;
 use function stream_get_contents;
-use function time;
 use function unlink;
 
 final class BackupController extends Controller
@@ -50,7 +49,7 @@ final class BackupController extends Controller
         $outPath = sprintf(
             '%s/statink-%s.dump.xz.gpg',
             Yii::getAlias('@app/runtime/backup'),
-            date('YmdHis', time()),
+            new DateTimeImmutable()->format('YmdHis'),
         );
         if (!file_exists(dirname($outPath))) {
             mkdir(dirname($outPath), 0755, true);

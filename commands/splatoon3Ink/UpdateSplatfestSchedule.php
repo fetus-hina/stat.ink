@@ -13,16 +13,13 @@ use DateTimeInterface;
 use Exception;
 use LogicException;
 use Yii;
-use app\components\helpers\TypeHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\Splatfest3;
 use app\models\SplatfestTeam3;
 use yii\console\ExitCode;
 use yii\db\Connection;
 use yii\db\Transaction;
-
-use function gmdate;
-use function strtotime;
 
 /**
  * @phpstan-import-type Festival from ScheduleParser
@@ -86,12 +83,12 @@ trait UpdateSplatfestSchedule
             $model->name = $festData['title'];
         }
 
-        if (TypeHelper::isBlank($model->start_at) || strtotime($model->start_at) !== $festData['startAt']) {
-            $model->start_at = gmdate(DateTimeInterface::ATOM, $festData['startAt']);
+        if (DateTimeHelper::parse($model->start_at)?->getTimestamp() !== $festData['startAt']) {
+            $model->start_at = DateTimeHelper::fromTimestamp($festData['startAt'])->format(DateTimeInterface::ATOM);
         }
 
-        if (TypeHelper::isBlank($model->end_at) || strtotime($model->end_at) !== $festData['endAt']) {
-            $model->end_at = gmdate(DateTimeInterface::ATOM, $festData['endAt']);
+        if (DateTimeHelper::parse($model->end_at)?->getTimestamp() !== $festData['endAt']) {
+            $model->end_at = DateTimeHelper::fromTimestamp($festData['endAt'])->format(DateTimeInterface::ATOM);
         }
 
         if ($model->dirtyAttributes !== []) {

@@ -9,10 +9,12 @@ declare(strict_types=1);
 
 namespace app\commands\splatoon3Ink;
 
+use DateTimeImmutable;
 use DateTimeInterface;
 use Exception;
 use LogicException;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\Event3;
 use app\models\EventMap3;
@@ -26,10 +28,8 @@ use yii\db\Transaction;
 use function array_map;
 use function count;
 use function fwrite;
-use function gmdate;
 use function max;
 use function min;
-use function strtotime;
 use function vfprintf;
 
 use const STDERR;
@@ -151,7 +151,7 @@ trait UpdateEventSchedule
         }
 
         $model = EventSchedule3::find()
-            ->andWhere(['start_at' => gmdate(DateTimeInterface::ATOM, $startAt)])
+            ->andWhere(['start_at' => DateTimeHelper::fromTimestamp($startAt)->format(DateTimeInterface::ATOM)])
             ->limit(1)
             ->one();
         if ($model === null) {
@@ -164,13 +164,13 @@ trait UpdateEventSchedule
             $model->isNewRecord ||
             $model->event_id !== $event->id ||
             $model->rule_id !== $rule->id ||
-            strtotime($model->start_at) !== $startAt ||
-            strtotime($model->end_at) !== $endAt
+            new DateTimeImmutable($model->start_at)->getTimestamp() !== $startAt ||
+            new DateTimeImmutable($model->end_at)->getTimestamp() !== $endAt
         ) {
             $model->event_id = $event->id;
             $model->rule_id = $rule->id;
-            $model->start_at = gmdate(DateTimeInterface::ATOM, $startAt);
-            $model->end_at = gmdate(DateTimeInterface::ATOM, $endAt);
+            $model->start_at = DateTimeHelper::fromTimestamp($startAt)->format(DateTimeInterface::ATOM);
+            $model->end_at = DateTimeHelper::fromTimestamp($endAt)->format(DateTimeInterface::ATOM);
             if (!$model->save()) {
                 throw new Exception('Failed to create/udate EventSchedule3');
             }
@@ -227,8 +227,8 @@ trait UpdateEventSchedule
     {
         $convData = array_map(
             static fn (array $period): array => [
-                'start_at' => gmdate(DateTimeInterface::ATOM, $period['start_at']),
-                'end_at' => gmdate(DateTimeInterface::ATOM, $period['end_at']),
+                'start_at' => DateTimeHelper::fromTimestamp($period['start_at'])->format(DateTimeInterface::ATOM),
+                'end_at' => DateTimeHelper::fromTimestamp($period['end_at'])->format(DateTimeInterface::ATOM),
             ],
             $data['periods'],
         );

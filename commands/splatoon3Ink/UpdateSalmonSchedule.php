@@ -9,9 +9,11 @@ declare(strict_types=1);
 
 namespace app\commands\splatoon3Ink;
 
-use DateTime;
+use DateTimeImmutable;
+use DateTimeInterface;
 use LogicException;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\SalmonKing3;
 use app\models\SalmonRandom3;
@@ -25,7 +27,6 @@ use function array_filter;
 use function array_merge;
 use function array_values;
 use function count;
-use function date;
 use function vfprintf;
 
 use const SORT_ASC;
@@ -47,8 +48,8 @@ trait UpdateSalmonSchedule
         foreach ($schedules['salmon_regular'] as $info) {
             if (
                 !$this->registerSalmonSchedule(
-                    startAt: $info['startAt'],
-                    endAt: $info['endAt'],
+                    startAt: DateTimeHelper::fromTimestamp($info['startAt']),
+                    endAt: DateTimeHelper::fromTimestamp($info['endAt']),
                     mapId: $info['map_id'] === null && $info['is_random_map']
                         ? self::RANDOM_MAP
                         : $info['map_id'],
@@ -65,8 +66,8 @@ trait UpdateSalmonSchedule
         foreach ($schedules['salmon_bigrun'] as $info) {
             if (
                 !$this->registerSalmonSchedule(
-                    startAt: $info['startAt'],
-                    endAt: $info['endAt'],
+                    startAt: DateTimeHelper::fromTimestamp($info['startAt']),
+                    endAt: DateTimeHelper::fromTimestamp($info['endAt']),
                     mapId: $info['map_id'] === null && $info['is_random_map']
                         ? self::RANDOM_MAP
                         : $info['map_id'],
@@ -83,8 +84,8 @@ trait UpdateSalmonSchedule
         foreach ($schedules['salmon_eggstra'] as $info) {
             if (
                 !$this->registerSalmonSchedule(
-                    startAt: $info['startAt'],
-                    endAt: $info['endAt'],
+                    startAt: DateTimeHelper::fromTimestamp($info['startAt']),
+                    endAt: DateTimeHelper::fromTimestamp($info['endAt']),
                     mapId: $info['map_id'] === null && $info['is_random_map']
                         ? self::RANDOM_MAP
                         : $info['map_id'],
@@ -106,8 +107,8 @@ trait UpdateSalmonSchedule
      * @param array<SalmonWeapon3|SalmonRandom3|null> $weapons
      */
     private function registerSalmonSchedule(
-        int $startAt,
-        int $endAt,
+        DateTimeImmutable $startAt,
+        DateTimeImmutable $endAt,
         int|string|null $mapId,
         ?SalmonKing3 $king,
         array $weapons,
@@ -146,8 +147,8 @@ trait UpdateSalmonSchedule
                     vfprintf(STDERR, "Salmon run schedule registered, %s, %s, period=%s - %s\n", [
                         $isEggstraWork ? 'eggstra' : 'standard',
                         $isBigRun ? 'bigrun' : 'standard',
-                        date(DateTime::ATOM, $startAt),
-                        date(DateTime::ATOM, $endAt),
+                        $startAt->format(DateTimeInterface::ATOM),
+                        $endAt->format(DateTimeInterface::ATOM),
                     ]);
 
                     return true;
@@ -166,8 +167,8 @@ trait UpdateSalmonSchedule
      * @param array<SalmonWeapon3|SalmonRandom3|null> $weapons
      */
     private function isSalmonScheduleRegistered(
-        int $startAt,
-        int $endAt,
+        DateTimeImmutable $startAt,
+        DateTimeImmutable $endAt,
         int|string|null $mapId,
         ?SalmonKing3 $king,
         array $weapons,
@@ -176,10 +177,10 @@ trait UpdateSalmonSchedule
     ): bool {
         $schedule = SalmonSchedule3::find()
             ->andWhere([
-                'end_at' => date(DateTime::ATOM, $endAt),
+                'end_at' => $endAt->format(DateTimeInterface::ATOM),
                 'is_eggstra_work' => $isEggstraWork,
                 'king_id' => $king->id ?? null,
-                'start_at' => date(DateTime::ATOM, $startAt),
+                'start_at' => $startAt->format(DateTimeInterface::ATOM),
             ])
             ->andWhere(
                 match ([$isBigRun, $mapId === self::RANDOM_MAP]) {
@@ -243,11 +244,11 @@ trait UpdateSalmonSchedule
         return true;
     }
 
-    private function cleanUpSalmonSchedule(int $startAt, bool $isEggstraWork): bool
+    private function cleanUpSalmonSchedule(DateTimeImmutable $startAt, bool $isEggstraWork): bool
     {
         $model = SalmonSchedule3::find()
             ->andWhere([
-                'start_at' => date(DateTime::ATOM, $startAt),
+                'start_at' => $startAt->format(DateTimeInterface::ATOM),
                 'is_eggstra_work' => $isEggstraWork,
             ])
             ->limit(1)
@@ -267,8 +268,8 @@ trait UpdateSalmonSchedule
      * @param array<SalmonWeapon3|SalmonRandom3|null> $weapons
      */
     private function registerSalmonScheduleImpl(
-        int $startAt,
-        int $endAt,
+        DateTimeImmutable $startAt,
+        DateTimeImmutable $endAt,
         int|string|null $mapId,
         ?SalmonKing3 $king,
         array $weapons,
@@ -277,12 +278,12 @@ trait UpdateSalmonSchedule
     ): bool {
         $attributes = [
             'big_map_id' => null,
-            'end_at' => date(DateTime::ATOM, $endAt),
+            'end_at' => $endAt->format(DateTimeInterface::ATOM),
             'is_eggstra_work' => $isEggstraWork,
             'is_random_map_big_run' => false,
             'king_id' => $king->id ?? null,
             'map_id' => null,
-            'start_at' => date(DateTime::ATOM, $startAt),
+            'start_at' => $startAt->format(DateTimeInterface::ATOM),
         ];
 
         if ($isBigRun) {

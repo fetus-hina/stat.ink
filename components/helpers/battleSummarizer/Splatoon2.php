@@ -11,8 +11,6 @@ namespace app\components\helpers\battleSummarizer;
 
 use DateInterval;
 use DateTime;
-use DateTimeImmutable;
-use DateTimeZone;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
@@ -28,9 +26,7 @@ trait Splatoon2
     {
         $db = Yii::$app->db;
         $turfWarId = TypeHelper::instanceOf(Rule2::findOne(['key' => 'nawabari']), Rule2::class)->id;
-        $now = new DateTimeImmutable()
-            ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $now = DateTimeHelper::now();
         $cond24Hours = sprintf(
             '(({{battle2}}.[[end_at]] IS NOT NULL) AND ({{battle2}}.[[end_at]] BETWEEN %s AND %s))',
             $db->quoteValue($now->sub(new DateInterval('PT86399S'))->format(DateTime::ATOM)),

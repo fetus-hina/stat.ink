@@ -11,12 +11,12 @@ namespace app\commands;
 
 use DateTime;
 use DateTimeImmutable;
-use DateTimeZone;
 use Exception;
 use Override;
 use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Map2;
 use app\models\Rule2;
@@ -41,7 +41,6 @@ use function array_values;
 use function count;
 use function preg_match;
 use function sprintf;
-use function strtotime;
 use function usort;
 
 use const SORT_ASC;
@@ -230,8 +229,8 @@ final class Splatoon2InkController extends Controller
 
     private function importCoopSchedule(stdClass $json): bool
     {
-        $startTime = $this->dateTimeFromTimestamp(TypeHelper::int($json->start_time));
-        $endTime = $this->dateTimeFromTimestamp(TypeHelper::int($json->end_time));
+        $startTime = DateTimeHelper::fromTimestamp(TypeHelper::int($json->start_time));
+        $endTime = DateTimeHelper::fromTimestamp(TypeHelper::int($json->end_time));
 
         echo 'Schedule: ' . $startTime->format(DateTime::ATOM) . ' - ' . $endTime->format(DateTime::ATOM) . "\n";
 
@@ -246,8 +245,8 @@ final class Splatoon2InkController extends Controller
         if ($schedules !== []) {
             foreach ($schedules as $_) {
                 if (
-                    strtotime($_->start_at) === $startTime->getTimestamp() &&
-                    strtotime($_->end_at) === $endTime->getTimestamp()
+                    new DateTimeImmutable($_->start_at)->getTimestamp() === $startTime->getTimestamp() &&
+                    new DateTimeImmutable($_->end_at)->getTimestamp() === $endTime->getTimestamp()
                 ) {
                     $schedule = $_;
                     echo 'Found same term schedule data, id = ' . $_->id . "\n";
@@ -377,12 +376,5 @@ final class Splatoon2InkController extends Controller
             throw new Exception("Request failed: url={$url}, code={$response->statusCode}");
         }
         return Json::decode($response->content, false);
-    }
-
-    private function dateTimeFromTimestamp(int $timestamp): DateTimeImmutable
-    {
-        return new DateTimeImmutable()
-            ->setTimestamp($timestamp)
-            ->setTimezone(new DateTimeZone(Yii::$app->timeZone));
     }
 }

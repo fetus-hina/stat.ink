@@ -12,7 +12,6 @@ namespace app\components\helpers;
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeZone;
-use Yii;
 use app\models\Battle as BattleModel;
 use app\models\Battle2 as Battle2Model;
 use app\models\Battle2FilterForm;
@@ -67,8 +66,8 @@ final class Battle
     {
         [$from, $to] = static::periodToRange2($period, $offset);
         return [
-            self::timestamp2datetime($from),
-            self::timestamp2datetime($to),
+            DateTimeHelper::fromTimestamp($from),
+            DateTimeHelper::fromTimestamp($to),
         ];
     }
 
@@ -255,12 +254,5 @@ final class Battle
             (int)$firstBattle->period,
             (int)$lastBattle->period,
         ];
-    }
-
-    private static function timestamp2datetime(int $timestamp): DateTimeImmutable
-    {
-        return new DateTimeImmutable()
-            ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp($timestamp);
     }
 }

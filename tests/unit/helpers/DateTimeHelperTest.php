@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace tests\helpers;
 
 use Codeception\Test\Unit;
+use DateTimeInterface;
 use Override;
+use Yii;
 use app\components\helpers\DateTimeHelper;
 
 use function date_default_timezone_get;
@@ -145,5 +147,24 @@ final class DateTimeHelperTest extends Unit
         $this->assertNull(DateTimeHelper::elapsedSeconds('2023-12-01 09:00:00+09', null));
         $this->assertNull(DateTimeHelper::elapsedSeconds('bogus', '2023-12-01 09:00:00+09'));
         $this->assertNull(DateTimeHelper::elapsedSeconds('2023-12-01 09:00:00+09', ''));
+    }
+
+    public function testFromTimestamp(): void
+    {
+        $tz = Yii::$app->timeZone;
+        try {
+            Yii::$app->timeZone = 'Asia/Tokyo';
+            $value = DateTimeHelper::fromTimestamp(1701388800);
+            $this->assertSame(1701388800, $value->getTimestamp());
+            $this->assertSame('2023-12-01T09:00:00+09:00', $value->format(DateTimeInterface::ATOM));
+
+            Yii::$app->timeZone = 'Etc/UTC';
+            $this->assertSame(
+                '2023-12-01T00:00:00+00:00',
+                DateTimeHelper::fromTimestamp(1701388800)->format(DateTimeInterface::ATOM),
+            );
+        } finally {
+            Yii::$app->timeZone = $tz;
+        }
     }
 }

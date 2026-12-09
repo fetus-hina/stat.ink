@@ -12,9 +12,9 @@ namespace app\commands\dlStats3;
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeInterface;
+use DateTimeZone;
 use Throwable;
 use Yii;
-use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
 use app\models\SalmonPlayer3;
 use app\models\SalmonPlayerWeapon3;
@@ -34,12 +34,10 @@ use function fopen;
 use function fprintf;
 use function fseek;
 use function fwrite;
-use function gmdate;
 use function implode;
 use function in_array;
 use function ksort;
 use function stream_copy_to_stream;
-use function strtotime;
 use function tmpfile;
 use function unlink;
 use function vfprintf;
@@ -241,7 +239,9 @@ trait SalmonTrait
                 $csvColumns = [
                     self::season($battle),
                     $battle->schedule !== null
-                        ? gmdate(DateTimeInterface::ATOM, TypeHelper::int(strtotime($battle->schedule->start_at)))
+                        ? new DateTimeImmutable($battle->schedule->start_at)
+                            ->setTimezone(new DateTimeZone('Etc/UTC'))
+                            ->format(DateTimeInterface::ATOM)
                         : '',
                     $battle->version?->tag,
                     match (true) {

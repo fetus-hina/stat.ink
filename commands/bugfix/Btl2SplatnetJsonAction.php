@@ -9,20 +9,19 @@ declare(strict_types=1);
 
 namespace app\commands\bugfix;
 
+use DateTimeImmutable;
+use DateTimeInterface;
 use Yii;
 use app\components\helpers\TypeHelper;
 use yii\base\Action;
 use yii\db\Query;
 
 use function array_map;
-use function date;
 use function hash;
 use function implode;
 use function max;
 use function min;
-use function time;
 
-use const DATE_ATOM;
 use const SORT_ASC;
 
 final class Btl2SplatnetJsonAction extends Action
@@ -62,7 +61,7 @@ final class Btl2SplatnetJsonAction extends Action
             if ($count < 1) {
                 break;
             }
-            echo date(DATE_ATOM, time()) . " {$count} rows remains ... ";
+            echo new DateTimeImmutable()->format(DateTimeInterface::ATOM) . " {$count} rows remains ... ";
 
             $db->transaction(static function ($db): void {
                 $idList = array_map(

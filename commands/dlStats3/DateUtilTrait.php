@@ -25,9 +25,8 @@ trait DateUtilTrait
 
     private static function today(): DateTimeImmutable
     {
-        return new DateTimeImmutable()
+        return DateTimeHelper::now()
             ->setTimezone(new DateTimeZone(self::TIMEZONE))
-            ->setTimestamp(DateTimeHelper::requestTime())
             ->setTime(0, 0, 0);
     }
 }

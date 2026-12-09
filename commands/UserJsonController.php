@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use DateTimeImmutable;
+use DateTimeInterface;
 use Exception;
 use LogicException;
 use Override;
@@ -26,7 +28,6 @@ use yii\helpers\Json;
 
 use function clearstatcache;
 use function count;
-use function date;
 use function dirname;
 use function escapeshellarg;
 use function fclose;
@@ -50,7 +51,6 @@ use function random_int;
 use function rtrim;
 use function sprintf;
 use function strlen;
-use function strtotime;
 use function touch;
 use function unlink;
 
@@ -159,7 +159,11 @@ final class UserJsonController extends Controller
                 'last_updated' => 'MAX({{battle}}.[[at]])',
             ])
             ->from('battle')
-            ->where(['>=', '{{battle}}.[[at]]', date('Y-m-d\TH:i:sP', $lastExec)])
+            ->where([
+                '>=',
+                '{{battle}}.[[at]]',
+                DateTimeHelper::fromTimestamp($lastExec)->format(DateTimeInterface::ATOM),
+            ])
             ->groupBy('{{battle}}.[[user_id]]')
             ->orderBy('MAX({{battle}}.[[at]]), {{battle}}.[[user_id]]');
         echo $query->createCommand()->rawSql . "\n";
@@ -168,7 +172,8 @@ final class UserJsonController extends Controller
             $row = TypeHelper::array($row);
             $userId = TypeHelper::int($row['user_id']);
             $jsonPath = $this->basePath . '/' . $userId . '.json.gz';
-            if (!file_exists($jsonPath) || filemtime($jsonPath) < strtotime(TypeHelper::string($row['last_updated']))) {
+            $lastUpdated = new DateTimeImmutable(TypeHelper::string($row['last_updated']));
+            if (!file_exists($jsonPath) || filemtime($jsonPath) < $lastUpdated->getTimestamp()) {
                 $cmdline = sprintf(
                     '/usr/bin/env %s user-json/update --userId=%s --basePath=%s',
                     escapeshellarg(dirname(__DIR__) . '/yii'),
@@ -210,7 +215,7 @@ final class UserJsonController extends Controller
             foreach ($list as $battle) {
                 $this->appendJson(
                     Json::encode($battle->toJsonArray(['user']), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
-                    TypeHelper::int(strtotime($battle->at)),
+                    new DateTimeImmutable($battle->at)->getTimestamp(),
                 );
                 $lastId = (string)$battle->id;
                 ++$count;
@@ -260,7 +265,12 @@ final class UserJsonController extends Controller
         $last = Battle::find()
             ->andWhere(['and',
                 ['{{battle}}.[[user_id]]' => $user->id],
-                ['<=', '{{battle}}.[[at]]', date('Y-m-d\TH:i:sP', TypeHelper::int(filemtime($jsonPath)))],
+                [
+                    '<=',
+                    '{{battle}}.[[at]]',
+                    DateTimeHelper::fromTimestamp(TypeHelper::int(filemtime($jsonPath)))
+                        ->format(DateTimeInterface::ATOM),
+                ],
             ])
             ->orderBy('{{battle}}.[[id]] DESC')
             ->limit(1)

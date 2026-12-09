@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\commands;
 
+use DateTimeImmutable;
+use DateTimeInterface;
 use Exception;
 use Override;
 use Yii;
@@ -32,11 +34,9 @@ use yii\httpclient\Exception as HttpClientException;
 use function array_map;
 use function array_values;
 use function count;
-use function gmdate;
+use function intdiv;
 use function printf;
 use function sprintf;
-use function strtotime;
-use function time;
 use function usort;
 
 final class SplapiController extends Controller
@@ -88,7 +88,7 @@ final class SplapiController extends Controller
         $latestPeriod = $this->getLatestPeriod(
             TypeHelper::instanceOf(GameMode::findOne(['key' => 'regular']), GameMode::class),
         );
-        $currntPeriod = Battle::calcPeriod(time());
+        $currntPeriod = Battle::calcPeriod(DateTimeHelper::requestTime());
         $futureOnly = ($latestPeriod >= $currntPeriod);
         $json = $this->parseSchedules(
             $this->queryJson(
@@ -138,7 +138,7 @@ final class SplapiController extends Controller
         echo "gachi...\n";
         $gameMode = TypeHelper::instanceOf(GameMode::findOne(['key' => 'gachi']), GameMode::class);
         $latestPeriod = $this->getLatestPeriod($gameMode);
-        $currntPeriod = Battle::calcPeriod(time());
+        $currntPeriod = Battle::calcPeriod(DateTimeHelper::requestTime());
         $futureOnly = ($latestPeriod >= $currntPeriod);
         $json = $this->parseSchedules(
             $this->queryJson(
@@ -201,7 +201,7 @@ final class SplapiController extends Controller
             stdClass::class,
         );
         foreach ($items as $item) {
-            $period = Battle::calcPeriod(self::parseTime($item->start));
+            $period = Battle::calcPeriod(self::parseTime($item->start)->getTimestamp());
             if ($period > $latestPeriod) {
                 $results[] = [
                     'period' => $period,
@@ -216,13 +216,12 @@ final class SplapiController extends Controller
     }
 
     /**
-     * Converts a time of splapi to a timestamp, throwing for a time that cannot be parsed
+     * Parses a time of splapi, throwing for a time that cannot be parsed
      */
-    private static function parseTime(mixed $value): int
+    private static function parseTime(mixed $value): DateTimeImmutable
     {
         $time = TypeHelper::string($value);
-        $timestamp = strtotime($time);
-        return $timestamp !== false ? $timestamp : throw new Exception("Invalid time: {$time}");
+        return DateTimeHelper::parse($time) ?? throw new Exception("Invalid time: {$time}");
     }
 
     private function getLatestPeriod(GameMode $gameMode): int
@@ -254,7 +253,8 @@ final class SplapiController extends Controller
         foreach (TypeHelper::arrayOf($json->result ?? null, stdClass::class) as $data) {
             $start_at = self::parseTime($data->start);
             $end_at = self::parseTime($data->end);
-            $t = gmdate('Y-m-d\TH:i:sP', (int)(($start_at + $end_at) / 2));
+            $t = DateTimeHelper::fromTimestamp(intdiv($start_at->getTimestamp() + $end_at->getTimestamp(), 2))
+                ->format(DateTimeInterface::ATOM);
             $fest = Splatfest::find()
                 ->innerJoinWith('region', false)
                 ->andWhere(['and',
@@ -299,10 +299,7 @@ final class SplapiController extends Controller
         }
 
         // 今がフェス中でなければ不要
-        $now = gmdate(
-            'Y-m-d\TH:i:sP',
-            DateTimeHelper::requestTime(),
-        );
+        $now = DateTimeHelper::isoUtcNow();
         $fest = Splatfest::find()
             ->innerJoinWith('region', false)
             ->andWhere(['and',

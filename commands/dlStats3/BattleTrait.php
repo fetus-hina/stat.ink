@@ -12,9 +12,11 @@ namespace app\commands\dlStats3;
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeInterface;
+use DateTimeZone;
 use Throwable;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle3;
 use app\models\BattlePlayer3;
@@ -33,11 +35,9 @@ use function fopen;
 use function fprintf;
 use function fseek;
 use function fwrite;
-use function gmdate;
 use function implode;
 use function in_array;
 use function stream_copy_to_stream;
-use function strtotime;
 use function tmpfile;
 use function unlink;
 use function vfprintf;
@@ -225,15 +225,14 @@ trait BattleTrait
 
                     $csvColumns = [
                         self::season($battle),
-                        gmdate(
-                            DateTimeInterface::ATOM,
-                            BattleHelper::periodToRange2(TypeHelper::int($battle->period))[0],
-                        ),
+                        BattleHelper::periodToRange2DT(TypeHelper::int($battle->period))[0]
+                            ->setTimezone(new DateTimeZone('Etc/UTC'))
+                            ->format(DateTimeInterface::ATOM),
                         $battle->version?->tag,
                         $battle->lobby?->key,
                         $battle->rule?->key,
                         $battle->map?->key,
-                        (string)((int)strtotime($battle->end_at ?? '') - (int)strtotime($battle->start_at ?? '')),
+                        (string)(DateTimeHelper::elapsedSeconds($battle->start_at, $battle->end_at) ?? 0),
                         $battle->result?->is_win === true ? 'alpha' : 'bravo',
                         $battle->is_knockout === null ? '' : ($battle->is_knockout ? 'TRUE' : 'FALSE'),
                         self::rank($battle->rankBefore, $battle->rank_before_s_plus),

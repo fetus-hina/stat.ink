@@ -10,10 +10,10 @@ declare(strict_types=1);
 namespace app\components;
 
 use DateTimeImmutable;
-use DateTimeZone;
 use Exception;
 use Throwable;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\ShellCommand;
 use app\components\helpers\TypeHelper;
 
@@ -109,9 +109,7 @@ final class Version
 
             self::$revision = $revisions[0];
             self::$shortRevision = $revisions[1];
-            self::$lastCommited = new DateTimeImmutable()
-                ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
-                ->setTimestamp((int)$revisions[2]);
+            self::$lastCommited = DateTimeHelper::fromTimestamp((int)$revisions[2]);
         } catch (Throwable $e) {
             self::$revision = false;
             self::$shortRevision = false;
