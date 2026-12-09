@@ -10,13 +10,13 @@ declare(strict_types=1);
 namespace app\models\api\v3;
 
 use DateTimeImmutable;
-use DateTimeInterface;
 use Override;
 use Throwable;
 use Yii;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\db\Connection;
 use app\components\helpers\CriticalSection;
+use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\IPHelper;
 use app\components\helpers\TypeHelper;
@@ -563,8 +563,7 @@ final class PostSalmonForm extends Model
         ?int $endAt,
         ?int $clearWaves = null,
     ): ?int {
-        $at = DateTimeImmutable::createFromTimestamp(self::guessStartAt($startAt, $endAt, $clearWaves))
-            ->format(DateTimeInterface::ATOM);
+        $at = DateTimeFormatter::unixTimeToString(self::guessStartAt($startAt, $endAt, $clearWaves));
         $model = SalmonSchedule3::find()
             ->andWhere(['and',
                 ['is_eggstra_work' => $isEggstraWork],

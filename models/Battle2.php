@@ -11,7 +11,6 @@ namespace app\models;
 
 use DateInterval;
 use DateTimeImmutable;
-use DateTimeInterface;
 use DateTimeZone;
 use Override;
 use Throwable;
@@ -1214,8 +1213,8 @@ final class Battle2 extends ActiveRecord
                 [$from, $to] = BattleHelper::periodToRange2($this->period);
                 return sprintf(
                     '%s/%s',
-                    DateTimeImmutable::createFromTimestamp($from)->format(DateTimeInterface::ATOM),
-                    DateTimeImmutable::createFromTimestamp($to)->format(DateTimeInterface::ATOM),
+                    DateTimeFormatter::unixTimeToString($from),
+                    DateTimeFormatter::unixTimeToString($to),
                 );
             })(),
             'players' => in_array('players', $skips, true) || count($this->battlePlayers) === 0

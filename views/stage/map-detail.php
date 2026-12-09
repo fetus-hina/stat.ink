@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\actions\stage\map\History;
+use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use app\components\widgets\SnsWidget;
 use app\models\Map;
@@ -173,13 +174,13 @@ JS) ?>
               <td class="text-right"><?= Html::tag(
                 'time',
                 Html::encode($formatter->asDatetime($_h->start)),
-                ['datetime' => DateTimeImmutable::createFromTimestamp($_h->start)->format(DateTimeInterface::ATOM)],
+                ['datetime' => DateTimeFormatter::unixTimeToString($_h->start)],
               ) ?></td>
               <td class="range">-</td>
               <td class="text-left"><?= Html::tag(
                 'time',
                 Html::encode($formatter->asDatetime($_h->end)),
-                ['datetime' => DateTimeImmutable::createFromTimestamp($_h->end)->format(DateTimeInterface::ATOM)],
+                ['datetime' => DateTimeFormatter::unixTimeToString($_h->end)],
               ) . "\n" ?></td>
               <td class="text-left"><?php
                 if ($_h->interval === null) {

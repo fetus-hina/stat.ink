@@ -9,9 +9,8 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use DateTimeImmutable;
-use DateTimeInterface;
 use Override;
+use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\IntegerRange;
 use yii\base\Model;
@@ -170,8 +169,7 @@ final class BattleRerecognizeForm extends Model
                         TypeHelper::nonEmptyStringOrNull($this->agent) ?? 'unknown',
                         TypeHelper::nonEmptyStringOrNull($this->agent_version) ?? 'unknown',
                     ),
-                    'rerecognized_at' => DateTimeImmutable::createFromTimestamp(TypeHelper::int($this->recognition_at))
-                        ->format(DateTimeInterface::ATOM),
+                    'rerecognized_at' => DateTimeFormatter::unixTimeToString(TypeHelper::int($this->recognition_at)),
                 ],
             ),
             JSON_THROW_ON_ERROR,

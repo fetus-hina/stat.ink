@@ -11,7 +11,6 @@ namespace app\models\api\v2;
 
 use DateInterval;
 use DateTimeImmutable;
-use DateTimeInterface;
 use Exception;
 use Generator;
 use NoDiscard;
@@ -24,6 +23,7 @@ use app\components\behaviors\FixAttributesBehavior;
 use app\components\behaviors\SplatnetNumberBehavior;
 use app\components\behaviors\TrimAttributesBehavior;
 use app\components\helpers\CriticalSection;
+use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
@@ -561,7 +561,7 @@ final class PostBattleForm extends Model
         };
         $datetime = static function (mixed $value) use ($intval): ?string {
             $value = $intval($value);
-            return $value === null ? null : DateTimeImmutable::createFromTimestamp($value)->format(DateTimeInterface::ATOM);
+            return $value === null ? null : DateTimeFormatter::unixTimeToString($value);
         };
         $key2id = static function (mixed $key, string $class): ?int {
             if ($key === null) {

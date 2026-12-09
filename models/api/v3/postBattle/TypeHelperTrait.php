@@ -9,8 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\api\v3\postBattle;
 
-use DateTimeImmutable;
-use DateTimeInterface;
+use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\TypeHelper;
 use app\models\Event3;
 use app\models\EventPeriod3;
@@ -139,7 +138,7 @@ trait TypeHelperTrait
             return null;
         }
 
-        return DateTimeImmutable::createFromTimestamp($value)->format(DateTimeInterface::ATOM);
+        return DateTimeFormatter::unixTimeToString($value);
     }
 
     /**

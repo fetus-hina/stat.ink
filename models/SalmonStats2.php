@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\models;
 
 use DateTimeImmutable;
-use DateTimeInterface;
 use Override;
 use Yii;
 use app\components\behaviors\TimestampBehavior;
@@ -74,7 +73,7 @@ final class SalmonStats2 extends ActiveRecord
                 'filter' => static function (mixed $value): mixed {
                     $unixTime = filter_var($value, FILTER_VALIDATE_INT);
                     return $unixTime !== false
-                        ? DateTimeImmutable::createFromTimestamp($unixTime)->format(DateTimeInterface::ATOM)
+                        ? DateTimeFormatter::unixTimeToString($unixTime)
                         : $value;
                 },
             ],

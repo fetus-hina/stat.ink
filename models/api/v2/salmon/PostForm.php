@@ -10,13 +10,13 @@ declare(strict_types=1);
 namespace app\models\api\v2\salmon;
 
 use DateInterval;
-use DateTimeImmutable;
 use DateTimeInterface;
 use Override;
 use Throwable;
 use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\IPHelper;
 use app\components\helpers\TypeHelper;
@@ -407,12 +407,10 @@ final class PostForm extends Model
                     : BattleHelper::calcPeriod2((int)TypeHelper::stringOrEmpty($this->shift_start_at)),
                 'start_at' => TypeHelper::isBlank($this->start_at)
                     ? null
-                    : DateTimeImmutable::createFromTimestamp((int)TypeHelper::stringOrEmpty($this->start_at))
-                        ->format(DateTimeInterface::ATOM),
+                    : DateTimeFormatter::unixTimeToString((int)TypeHelper::stringOrEmpty($this->start_at)),
                 'end_at' => TypeHelper::isBlank($this->end_at)
                     ? null
-                    : DateTimeImmutable::createFromTimestamp((int)TypeHelper::stringOrEmpty($this->end_at))
-                        ->format(DateTimeInterface::ATOM),
+                    : DateTimeFormatter::unixTimeToString((int)TypeHelper::stringOrEmpty($this->end_at)),
                 'note' => $this->note,
                 'private_note' => $this->private_note,
                 'link_url' => $this->link_url,
