@@ -9,8 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\helpers\salmonStatsV3;
 
-use LogicException;
-use Yii;
+use app\components\helpers\db\TransactionFailure;
 use app\models\User;
 use app\models\UserBadge3BossSalmonid;
 use app\models\UserBadge3EggsecutiveReached;
@@ -30,16 +29,7 @@ trait BadgeProgressTrait
                 self::updateBadgeProgressBoss($db, $user) &&
                 self::updateBadgeProgressReached($db, $user);
         } catch (DbException $e) {
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            return TransactionFailure::rollBack($db, $e, __METHOD__);
         }
     }
 

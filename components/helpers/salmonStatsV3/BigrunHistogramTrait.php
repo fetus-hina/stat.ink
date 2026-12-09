@@ -13,6 +13,7 @@ use LogicException;
 use Throwable;
 use Yii;
 use app\components\helpers\CriticalSection;
+use app\components\helpers\db\TransactionFailure;
 use app\models\StatBigrunDistribJobAbstract3;
 use app\models\StatBigrunDistribJobHistogram3;
 use app\models\StatBigrunDistribUserAbstract3;
@@ -49,16 +50,7 @@ trait BigrunHistogramTrait
 
             return true;
         } catch (Throwable $e) {
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            return TransactionFailure::rollBack($db, $e, __METHOD__);
         } finally {
             if ($lock !== null) {
                 unset($lock);

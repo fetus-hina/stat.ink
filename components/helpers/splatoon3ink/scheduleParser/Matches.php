@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\components\helpers\splatoon3ink\scheduleParser;
 
-use Exception;
+use UnexpectedValueException;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\splatoon3ink\ScheduleParser;
@@ -165,7 +165,7 @@ trait Matches
             return (int)ceil($startTime->getTimestamp() / 7200);
         }
 
-        throw new Exception("Failed to parse timestamp \"{$startTimeStr}\"");
+        throw new UnexpectedValueException("Failed to parse timestamp \"{$startTimeStr}\"");
     }
 
     private static function rule(string $splatnetKey): ?int

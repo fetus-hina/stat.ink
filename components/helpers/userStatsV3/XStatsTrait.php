@@ -14,6 +14,7 @@ use DateTimeInterface;
 use LogicException;
 use PDO;
 use Yii;
+use app\components\helpers\db\TransactionFailure;
 use app\models\Lobby3;
 use app\models\Rule3;
 use app\models\User;
@@ -39,6 +40,7 @@ trait XStatsTrait
         User $user,
         DateTimeImmutable $now,
     ): bool {
+        $failure = null;
         try {
             UserStat3XMatch::deleteAll(['user_id' => $user->id]);
 
@@ -48,25 +50,19 @@ trait XStatsTrait
 
             foreach ($rows as $row) {
                 if (!self::saveAggregatedStatsX($row)) {
-                    ($db->transaction ?? throw new LogicException('No active transaction'))
-                        ->rollBack();
-                    return false;
+                    $failure = 'Could not save the aggregated stats';
+                    break;
                 }
             }
 
-            return true;
+            if ($failure === null) {
+                return true;
+            }
         } catch (DbException $e) {
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            $failure = $e;
         }
+
+        return TransactionFailure::rollBack($db, $failure, __METHOD__);
     }
 
     private static function createStatsAggregateQueryX(

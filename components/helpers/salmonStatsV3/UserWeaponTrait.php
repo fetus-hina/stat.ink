@@ -11,7 +11,7 @@ namespace app\components\helpers\salmonStatsV3;
 
 use LogicException;
 use Throwable;
-use Yii;
+use app\components\helpers\db\TransactionFailure;
 use app\models\Salmon3UserStatsWeapon;
 use app\models\User;
 use yii\db\Connection;
@@ -118,16 +118,7 @@ trait UserWeaponTrait
 
             return true;
         } catch (Throwable $e) {
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            return TransactionFailure::rollBack($db, $e, __METHOD__);
         }
     }
 }

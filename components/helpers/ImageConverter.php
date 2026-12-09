@@ -9,10 +9,10 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
-use Exception;
 use NoDiscard;
 use RuntimeException;
 use Throwable;
+use Yii;
 use app\enums\LeptonMode;
 
 use function chmod;
@@ -110,12 +110,12 @@ final class ImageConverter
             // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
             $in = @imagecreatefromstring($binary);
             if ($in === false) {
-                throw new Exception();
+                return false;
             }
             $inW = imagesx($in);
             $inH = imagesy($in);
             if ($inW < 100 || $inH < 100) {
-                throw new Exception();
+                return false;
             }
 
             if ($inW > self::OUT_WIDTH || $inH > self::OUT_HEIGHT) {
@@ -134,7 +134,7 @@ final class ImageConverter
             $cpY = (int)round($canvasH / 2 - $cpH / 2);
             $out = imagecreatetruecolor($canvasW, $canvasH);
             if (!$out) {
-                throw new Exception();
+                return false;
             }
             imagealphablending($out, false);
             imagefill($out, 0, 0, 0xffffff);
@@ -177,6 +177,7 @@ final class ImageConverter
             imagepng($out, $tmpPath, 9, PNG_ALL_FILTERS);
             return $tmpName;
         } catch (Throwable $e) {
+            Yii::warning($e, __METHOD__);
         }
         return false;
     }

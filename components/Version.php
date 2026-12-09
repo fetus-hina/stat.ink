@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\components;
 
 use DateTimeImmutable;
-use Exception;
 use Throwable;
 use Yii;
 use app\components\helpers\DateTimeHelper;
@@ -98,23 +97,42 @@ final class Version
         }
 
         try {
-            $line = self::getGitLog('%H:%h:%cd');
-            if (TypeHelper::isBlank($line)) {
-                throw new Exception();
-            }
-            $revisions = explode(':', $line);
-            if (count($revisions) !== 3) {
-                throw new Exception();
-            }
-
-            self::$revision = $revisions[0];
-            self::$shortRevision = $revisions[1];
-            self::$lastCommited = DateTimeHelper::fromTimestamp((int)$revisions[2]);
+            $revisions = self::parseRevisionLine(self::getGitLog('%H:%h:%cd'));
+            $lastCommited = $revisions === null ? null : DateTimeHelper::fromTimestamp($revisions[2]);
         } catch (Throwable $e) {
+            $revisions = null;
+            $lastCommited = null;
+        }
+
+        if ($revisions === null || $lastCommited === null) {
             self::$revision = false;
             self::$shortRevision = false;
             self::$lastCommited = false;
+            return;
         }
+
+        self::$revision = $revisions[0];
+        self::$shortRevision = $revisions[1];
+        self::$lastCommited = $lastCommited;
+    }
+
+    /**
+     * Reads a "hash:short hash:raw date" line of git log
+     *
+     * @return array{string, string, int}|null null when the line is not available or not in the format
+     */
+    public static function parseRevisionLine(string|false $line): ?array
+    {
+        if ($line === false || $line === '') {
+            return null;
+        }
+
+        $revisions = explode(':', $line);
+        if (count($revisions) !== 3 || preg_match('/\A(\d+)/', $revisions[2], $match) !== 1) {
+            return null;
+        }
+
+        return [$revisions[0], $revisions[1], (int)$match[1]];
     }
 
     private static function getGitLog(string $format): string|false

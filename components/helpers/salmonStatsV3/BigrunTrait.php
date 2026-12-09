@@ -10,16 +10,14 @@ declare(strict_types=1);
 namespace app\components\helpers\salmonStatsV3;
 
 use DateTimeImmutable;
-use Exception;
-use LogicException;
 use Throwable;
 use Yii;
+use app\components\helpers\db\TransactionFailure;
 use app\models\User;
 use app\models\UserStatBigrun3;
 use yii\db\Connection;
 use yii\db\Query;
-
-use function vsprintf;
+use yii\helpers\Json;
 
 trait BigrunTrait
 {
@@ -28,6 +26,7 @@ trait BigrunTrait
         User $user,
         DateTimeImmutable $now,
     ): bool {
+        $failure = null;
         try {
             UserStatBigrun3::deleteAll([
                 'user_id' => $user->id,
@@ -37,23 +36,19 @@ trait BigrunTrait
                 $model = Yii::createObject(UserStatBigrun3::class);
                 $model->attributes = $row;
                 if (!$model->save()) {
-                    throw new Exception('Failed to save');
+                    $failure = 'Failed to save: ' . Json::encode($model->getErrors());
+                    break;
                 }
             }
 
-            return true;
+            if ($failure === null) {
+                return true;
+            }
         } catch (Throwable $e) {
-            Yii::error(
-                vsprintf('Catch %s, message=%s', [
-                    $e::class,
-                    $e->getMessage(),
-                ]),
-                __METHOD__,
-            );
-            ($db->transaction ?? throw new LogicException('No active transaction'))
-                ->rollBack();
-            return false;
+            $failure = $e;
         }
+
+        return TransactionFailure::rollBack($db, $failure, __METHOD__);
     }
 
     /**
