@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\actions\salmon\v3\stats\schedule;
 
-use app\components\helpers\TypeHelper;
 use app\models\SalmonSchedule3;
 use app\models\User;
 use yii\db\Connection;
