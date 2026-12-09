@@ -28,8 +28,6 @@ final class Battle3WinLoseStatsTest extends Unit
         $this->assertEquals(
             new Battle3WinLoseStats(
                 canKnockout: true,
-                battles: 21,
-                wins: 6,
                 winKnockout: 1,
                 winTime: 2,
                 winUnknown: 3,
@@ -46,8 +44,6 @@ final class Battle3WinLoseStatsTest extends Unit
         $this->assertEquals(
             new Battle3WinLoseStats(
                 canKnockout: false,
-                battles: 21,
-                wins: 6,
                 winKnockout: 0,
                 winTime: 6,
                 winUnknown: 0,
@@ -67,8 +63,6 @@ final class Battle3WinLoseStatsTest extends Unit
         $this->assertEquals(
             new Battle3WinLoseStats(
                 canKnockout: false,
-                battles: 21,
-                wins: 6,
                 winKnockout: 1,
                 winTime: 2,
                 winUnknown: 3,
@@ -85,8 +79,6 @@ final class Battle3WinLoseStatsTest extends Unit
         $this->assertEquals(
             new Battle3WinLoseStats(
                 canKnockout: false,
-                battles: 21,
-                wins: 6,
                 winKnockout: 1,
                 winTime: 2,
                 winUnknown: 3,
@@ -106,8 +98,6 @@ final class Battle3WinLoseStatsTest extends Unit
         $this->assertEquals(
             new Battle3WinLoseStats(
                 canKnockout: true,
-                battles: 42,
-                wins: 12,
                 winKnockout: 1,
                 winTime: 8,
                 winUnknown: 3,
@@ -121,13 +111,27 @@ final class Battle3WinLoseStatsTest extends Unit
         $this->assertFalse(Battle3WinLoseStats::sum([$turf, $turf])->canKnockout);
     }
 
+    public function testBattlesAndWinsComeFromTheBreakdown(): void
+    {
+        $stats = new Battle3WinLoseStats(
+            canKnockout: true,
+            winKnockout: 1,
+            winTime: 2,
+            winUnknown: 3,
+            loseKnockout: 4,
+            loseTime: 5,
+            loseUnknown: 6,
+        );
+
+        $this->assertSame(21, $stats->battles);
+        $this->assertSame(6, $stats->wins);
+    }
+
     public function testSumOfEmptyList(): void
     {
         $this->assertEquals(
             new Battle3WinLoseStats(
                 canKnockout: false,
-                battles: 0,
-                wins: 0,
                 winKnockout: 0,
                 winTime: 0,
                 winUnknown: 0,

@@ -39,13 +39,16 @@ final readonly class Battle3WinLoseStats
         'loseUnknown' => [false, null],
     ];
 
+    public int $battles;
+    public int $wins;
+
     /**
+     * The battles and the wins are counted from the breakdown
+     *
      * @param bool $canKnockout Whether the battles can end in a knockout (ranked rules)
      */
     public function __construct(
         public bool $canKnockout,
-        public int $battles,
-        public int $wins,
         public int $winKnockout,
         public int $winTime,
         public int $winUnknown,
@@ -53,6 +56,8 @@ final readonly class Battle3WinLoseStats
         public int $loseTime,
         public int $loseUnknown,
     ) {
+        $this->wins = $winKnockout + $winTime + $winUnknown;
+        $this->battles = $this->wins + $loseKnockout + $loseTime + $loseUnknown;
     }
 
     /**
@@ -74,13 +79,8 @@ final readonly class Battle3WinLoseStats
             ];
         }
 
-        $wins = $counts['winKnockout'] + $counts['winTime'] + $counts['winUnknown'];
-        $loses = $counts['loseKnockout'] + $counts['loseTime'] + $counts['loseUnknown'];
-
         return new self(
             canKnockout: $ruleGroupKey === 'gachi',
-            battles: $wins + $loses,
-            wins: $wins,
             winKnockout: $counts['winKnockout'],
             winTime: $counts['winTime'],
             winUnknown: $counts['winUnknown'],
@@ -97,8 +97,6 @@ final readonly class Battle3WinLoseStats
     {
         return new self(
             canKnockout: array_any($list, static fn (self $stats): bool => $stats->canKnockout),
-            battles: self::sumOf($list, static fn (self $stats): int => $stats->battles),
-            wins: self::sumOf($list, static fn (self $stats): int => $stats->wins),
             winKnockout: self::sumOf($list, static fn (self $stats): int => $stats->winKnockout),
             winTime: self::sumOf($list, static fn (self $stats): int => $stats->winTime),
             winUnknown: self::sumOf($list, static fn (self $stats): int => $stats->winUnknown),
