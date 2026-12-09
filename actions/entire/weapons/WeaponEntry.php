@@ -34,16 +34,4 @@ final readonly class WeaponEntry
         public ?float $avg_inked,
     ) {
     }
-
-    /**
-     * The kill ratio, 99.99 without deaths, or null without kills nor deaths
-     */
-    public static function killRatio(int $kills, int $deaths): ?float
-    {
-        if ($deaths < 1) {
-            return $kills < 1 ? null : 99.99;
-        }
-
-        return $kills / $deaths;
-    }
 }

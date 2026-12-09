@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\show\v3\stats\dailyReport;
 
 use TypeError;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 
 /**
@@ -65,10 +66,6 @@ final readonly class Summary
      */
     public function killRatio(): ?float
     {
-        return match (true) {
-            $this->deathsForRatio > 0 => $this->killsForRatio / $this->deathsForRatio,
-            $this->killsForRatio > 0 => 99.99,
-            default => null,
-        };
+        return KillRatio::fromCounts($this->killsForRatio, $this->deathsForRatio);
     }
 }
