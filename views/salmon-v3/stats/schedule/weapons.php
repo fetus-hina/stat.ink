@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\salmon\v3\stats\schedule\WeaponStats;
 use app\components\widgets\Icon;
 use app\models\SalmonSchedule3;
 use app\models\SalmonScheduleWeapon3;
@@ -27,8 +28,8 @@ if ($weaponStats === []) {
   return;
 }
 
-$normalWaves = array_sum(ArrayHelper::getColumn($weaponStats, 'normal_waves'));
-$xtraWaves = array_sum(ArrayHelper::getColumn($weaponStats, 'xtra_waves'));
+$normalWaves = array_sum(array_map(static fn (WeaponStats $v): int => $v->normalWaves, $weaponStats));
+$xtraWaves = array_sum(array_map(static fn (WeaponStats $v): int => $v->xtraWaves, $weaponStats));
 if ($normalWaves < 1 || $xtraWaves < 0) {
   return;
 }
@@ -98,7 +99,7 @@ $fmt = Yii::$app->formatter;
           'td',
           Html::encode(
             $fmt->asPercent(
-              array_sum(ArrayHelper::getColumn($weaponStats, 'normal_cleared')) / $normalWaves,
+              array_sum(array_map(static fn (WeaponStats $v): int => $v->normalCleared, $weaponStats)) / $normalWaves,
               1,
             ),
           ),
@@ -115,7 +116,7 @@ $fmt = Yii::$app->formatter;
           'td',
           Html::encode(
             $fmt->asPercent(
-              array_sum(ArrayHelper::getColumn($weaponStats, 'xtra_cleared')) / $xtraWaves,
+              array_sum(array_map(static fn (WeaponStats $v): int => $v->xtraCleared, $weaponStats)) / $xtraWaves,
               1,
             ),
           ),
@@ -139,33 +140,33 @@ $fmt = Yii::$app->formatter;
         ) . "\n" ?>
         <?= Html::tag(
           'td',
-          Html::encode($fmt->asInteger($row['normal_waves'] + $row['xtra_waves'])),
+          Html::encode($fmt->asInteger($row->totalWaves())),
           ['class' => 'text-center'],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
           Html::encode(
             $fmt->asPercent(
-              ($row['normal_waves'] + $row['xtra_waves']) / ($normalWaves + $xtraWaves),
+              $row->totalWaves() / ($normalWaves + $xtraWaves),
               2,
             ),
           ),
           ['class' => 'text-center'],
         ) . "\n" ?>
-<?php if ($row['normal_waves'] > 0) { ?>
+<?php if ($row->normalWaves > 0) { ?>
         <?= Html::tag(
           'td',
-          Html::encode($fmt->asInteger($row['normal_waves'])),
+          Html::encode($fmt->asInteger($row->normalWaves)),
           ['class' => 'text-center'],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
-          Html::encode($fmt->asPercent($row['normal_waves'] / $normalWaves, 2)),
+          Html::encode($fmt->asPercent($row->normalWaves / $normalWaves, 2)),
           ['class' => 'text-center'],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
-          Html::encode($fmt->asPercent($row['normal_cleared'] / $row['normal_waves'], 1)),
+          Html::encode($fmt->asPercent($row->normalClearRate(), 1)),
           ['class' => 'text-center'],
         ) . "\n" ?>
 <?php } else { ?>
@@ -173,20 +174,20 @@ $fmt = Yii::$app->formatter;
         <td></td>
         <td></td>
 <?php } ?>
-<?php if ($row['xtra_waves'] > 0) { ?>
+<?php if ($row->xtraWaves > 0) { ?>
         <?= Html::tag(
           'td',
-          Html::encode($fmt->asInteger($row['xtra_waves'])),
+          Html::encode($fmt->asInteger($row->xtraWaves)),
           ['class' => 'text-center'],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
-          Html::encode($fmt->asPercent($row['xtra_waves'] / $xtraWaves, 2)),
+          Html::encode($fmt->asPercent($row->xtraWaves / $xtraWaves, 2)),
           ['class' => 'text-center'],
         ) . "\n" ?>
         <?= Html::tag(
           'td',
-          Html::encode($fmt->asPercent($row['xtra_cleared'] / $row['xtra_waves'], 1)),
+          Html::encode($fmt->asPercent($row->xtraClearRate(), 1)),
           ['class' => 'text-center'],
         ) . "\n" ?>
 <?php } else { ?>

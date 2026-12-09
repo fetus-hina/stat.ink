@@ -11,6 +11,7 @@ use app\actions\salmon\v3\stats\schedule\EventStats;
 use app\actions\salmon\v3\stats\schedule\OverfishingStats;
 use app\actions\salmon\v3\stats\schedule\PlayerStats;
 use app\actions\salmon\v3\stats\schedule\ScheduleSpecialStats;
+use app\actions\salmon\v3\stats\schedule\WeaponStats;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\SalmonUserInfo3;
