@@ -21,7 +21,7 @@ use yii\web\View;
  * @var User $user
  * @var UserPasskey[] $passkeys
  * @var View $this
- * @var array<string, array{name: string, mime_type: ?string, base64_data: ?string}> $aaguidInfo
+ * @var array<string, string> $providerNames
  */
 
 $title = Yii::t('app-passkey', 'Passkeys');
@@ -92,7 +92,6 @@ $transportsOf = static function (UserPasskey $p): array {
       <table class="table table-striped">
         <thead>
           <tr>
-            <th></th>
             <th><?= Html::encode(Yii::t('app-passkey', 'Nickname')) ?></th>
             <th><?= Html::encode(Yii::t('app-passkey', 'Transports')) ?></th>
             <th><?= Html::encode(Yii::t('app-passkey', 'Strength')) ?></th>
@@ -105,23 +104,18 @@ $transportsOf = static function (UserPasskey $p): array {
           <?php
           $fmt = Yii::$app->formatter;
           foreach ($passkeys as $passkey) :
-            $info = $aaguidInfo[$passkey->aaguid] ?? null;
           ?>
             <tr>
               <td>
-                <?php if ($info !== null && $info['mime_type'] !== null && $info['base64_data'] !== null) : ?>
-                  <?= Html::img(
-                    sprintf('data:%s;base64,%s', $info['mime_type'], $info['base64_data']),
-                    [
-                      'class' => 'auto-tooltip',
-                      'title' => $info['name'],
-                      'alt' => '',
-                      'style' => 'height:2em;width:auto',
-                    ],
-                  ) . "\n" ?>
+                <?php if (isset($providerNames[$passkey->aaguid])) : ?>
+                  <?= Html::tag(
+                    'span',
+                    Html::encode($providerNames[$passkey->aaguid]),
+                    ['class' => 'label label-default'],
+                  ) ?><br>
                 <?php endif ?>
+                <?= Html::encode($passkey->nickname) . "\n" ?>
               </td>
-              <td><?= Html::encode($passkey->nickname) ?></td>
               <td><?= Html::encode(implode(', ', $transportsOf($passkey))) ?></td>
               <td>
                 <?= Html::tag(

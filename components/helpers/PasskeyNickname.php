@@ -36,15 +36,27 @@ final class PasskeyNickname
         DateTimeInterface $now,
         string $dateFallbackTemplate,
     ): string {
-        if (self::isKnownAaguid($aaguid) && $aaguidName !== null) {
-            $name = trim($aaguidName);
-            if ($name !== '') {
-                return self::truncate($name);
-            }
+        $name = self::providerName($aaguid, $aaguidName);
+        if ($name !== null) {
+            return self::truncate($name);
         }
 
         $date = (string)Yii::$app->formatter->asDate($now, 'short');
         return self::truncate(strtr($dateFallbackTemplate, ['{date}' => $date]));
+    }
+
+    /**
+     * Returns the name of the passkey provider to show, or null if it is unknown: the
+     * AAGUID is the all-zero placeholder, or the name is missing or blank
+     */
+    public static function providerName(string $aaguid, ?string $aaguidName): ?string
+    {
+        if (!self::isKnownAaguid($aaguid) || $aaguidName === null) {
+            return null;
+        }
+
+        $name = trim($aaguidName);
+        return $name !== '' ? $name : null;
     }
 
     public static function isKnownAaguid(string $aaguid): bool

@@ -12,7 +12,6 @@ namespace app\commands;
 use Override;
 use Throwable;
 use Yii;
-use app\components\helpers\DataUri;
 use app\components\helpers\db\Now;
 use app\enums\PasskeyAaguidSource;
 use yii\console\Controller;
@@ -22,7 +21,6 @@ use yii\helpers\Json;
 use yii\httpclient\Client as HttpClient;
 use yii\httpclient\CurlTransport;
 
-use function bin2hex;
 use function count;
 use function fprintf;
 use function fwrite;
@@ -126,22 +124,6 @@ final class PasskeyAaguidController extends Controller
         }
 
         $this->upsertName($db, $aaguid, $name, $now);
-
-        foreach (['light', 'dark'] as $theme) {
-            $value = $info["icon_{$theme}"] ?? null;
-            if (!is_string($value) || $value === '') {
-                continue;
-            }
-
-            $parsed = DataUri::parse($value);
-            if ($parsed === null) {
-                fwrite(STDERR, "Skipping invalid icon_{$theme} for {$aaguid}\n");
-                continue;
-            }
-
-            [$mimeType, $binary] = $parsed;
-            $this->upsertIcon($db, $aaguid, $theme, $mimeType, $binary, $now);
-        }
     }
 
     private function upsertName(Connection $db, string $aaguid, string $name, Now $now): void
@@ -161,41 +143,6 @@ final class PasskeyAaguidController extends Controller
             ':aaguid' => $aaguid,
             ':name' => $name,
             ':source' => PasskeyAaguidSource::Community->value,
-        ])->execute();
-    }
-
-    private function upsertIcon(
-        Connection $db,
-        string $aaguid,
-        string $theme,
-        string $mimeType,
-        string $binary,
-        Now $now,
-    ): void {
-        $sql =
-            'INSERT INTO {{%passkey_aaguid_icon}} ' .
-            '([[aaguid]], [[theme]], [[mime_type]], [[data]], [[created_at]], [[updated_at]]) ' .
-            "VALUES (:aaguid, :theme, :mime, decode(:data_hex, 'hex'), {$now}, {$now}) " .
-            'ON CONFLICT ([[aaguid]], [[theme]]) DO UPDATE SET ' .
-            '[[mime_type]] = {{excluded}}.[[mime_type]], ' .
-            '[[data]] = {{excluded}}.[[data]], ' .
-            '[[updated_at]] = {{excluded}}.[[updated_at]] ' .
-            'WHERE (' .
-            '{{%passkey_aaguid_icon}}.[[mime_type]] IS DISTINCT FROM {{excluded}}.[[mime_type]] ' .
-            'OR {{%passkey_aaguid_icon}}.[[data]] IS DISTINCT FROM {{excluded}}.[[data]]' .
-            ') AND EXISTS (' .
-            'SELECT 1 FROM {{%passkey_aaguid}} ' .
-            'WHERE {{%passkey_aaguid}}.[[aaguid]] = {{excluded}}.[[aaguid]] ' .
-            'AND {{%passkey_aaguid}}.[[source]] = :source' .
-            ')';
-
-        // The icons of the rows taken from C-MDS take precedence and are left alone
-        $db->createCommand($sql, [
-            ':source' => PasskeyAaguidSource::Community->value,
-            ':aaguid' => $aaguid,
-            ':theme' => $theme,
-            ':mime' => $mimeType,
-            ':data_hex' => bin2hex($binary),
         ])->execute();
     }
 }

@@ -11,7 +11,6 @@ namespace app\models;
 
 use Override;
 use app\enums\PasskeyAaguidSource;
-use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\ExpressionInterface;
 
@@ -27,8 +26,6 @@ use function array_column;
  * @property-read string $updated_at
  * @property-write string|ExpressionInterface $updated_at
  * @property string $source
- *
- * @property PasskeyAaguidIcon[] $passkeyAaguidIcons
  */
 final class PasskeyAaguid extends ActiveRecord
 {
@@ -64,10 +61,5 @@ final class PasskeyAaguid extends ActiveRecord
             'updated_at' => 'Updated At',
             'source' => 'Source',
         ];
-    }
-
-    public function getPasskeyAaguidIcons(): ActiveQuery
-    {
-        return $this->hasMany(PasskeyAaguidIcon::class, ['aaguid' => 'aaguid']);
     }
 }

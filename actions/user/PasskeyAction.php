@@ -11,9 +11,10 @@ namespace app\actions\user;
 
 use Override;
 use Yii;
+use app\components\helpers\PasskeyNickname;
 use app\components\helpers\TypeHelper;
+use app\models\PasskeyAaguid;
 use app\models\UserPasskey;
-use yii\db\Query;
 use yii\helpers\ArrayHelper;
 use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
@@ -41,48 +42,36 @@ final class PasskeyAction extends BaseAction
         return $this->controller->render('passkey', [
             'user' => $ident,
             'passkeys' => $passkeys,
-            'aaguidInfo' => $this->buildAaguidInfo($passkeys),
+            'providerNames' => $this->buildProviderNames($passkeys),
         ]);
     }
 
     /**
      * @param UserPasskey[] $passkeys
-     * @return array<string, array{name: string, mime_type: ?string, base64_data: ?string}>
+     * @return array<string, string> The names of the passkey providers to show, keyed by AAGUID
      */
-    private function buildAaguidInfo(array $passkeys): array
+    private function buildProviderNames(array $passkeys): array
     {
         $aaguids = ArrayHelper::getColumn($passkeys, 'aaguid');
         if ($aaguids === []) {
             return [];
         }
 
-        $theme = Yii::$app->theme->isDarkTheme ? 'dark' : 'light';
-
-        $rows = new Query()
-            ->select([
-                'aaguid' => '{{pa}}.[[aaguid]]',
-                'name' => '{{pa}}.[[name]]',
-                'mime_type' => '{{pai}}.[[mime_type]]',
-                'base64_data' => "REPLACE(ENCODE({{pai}}.[[data]], 'base64'), E'\\n', '')",
-            ])
-            ->from(['pa' => '{{%passkey_aaguid}}'])
-            ->leftJoin(
-                ['pai' => '{{%passkey_aaguid_icon}}'],
-                '{{pa}}.[[aaguid]] = {{pai}}.[[aaguid]] AND {{pai}}.[[theme]] = :theme',
-                [':theme' => $theme],
-            )
-            ->andWhere(['{{pa}}.[[aaguid]]' => $aaguids])
+        $rows = PasskeyAaguid::find()
+            ->select(['name', 'aaguid'])
+            ->andWhere(['aaguid' => $aaguids])
+            ->asArray()
             ->all();
 
-        $info = [];
+        $names = [];
         foreach ($rows as $row) {
-            $info[TypeHelper::string($row['aaguid'])] = [
-                'name' => TypeHelper::string($row['name']),
-                'mime_type' => TypeHelper::stringOrNull($row['mime_type']),
-                'base64_data' => TypeHelper::stringOrNull($row['base64_data']),
-            ];
+            $aaguid = TypeHelper::string($row['aaguid'] ?? null);
+            $name = PasskeyNickname::providerName($aaguid, TypeHelper::stringOrNull($row['name'] ?? null));
+            if ($name !== null) {
+                $names[$aaguid] = $name;
+            }
         }
 
-        return $info;
+        return $names;
     }
 }
