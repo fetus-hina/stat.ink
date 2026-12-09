@@ -7,13 +7,13 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
+use app\actions\show\v3\stats\WinKdStats;
 use yii\helpers\Html;
 use yii\web\View;
 
 /**
  * @var View $this
- * @var array<string, mixed> $stats
+ * @var WinKdStats $stats
  */
 
 $fmt = Yii::$app->formatter;
@@ -42,13 +42,13 @@ echo Html::tag(
   implode(' / ', [
     $f(
       Yii::t('app-results', 'Avg Kills'),
-      TypeHelper::floatOrNull($stats['kills'] ?? null),
-      TypeHelper::floatOrNull($stats['kill_stddev'] ?? null),
+      $stats->kills,
+      $stats->killStddev,
     ),
     $f(
       Yii::t('app-results', 'Avg Deaths'),
-      TypeHelper::floatOrNull($stats['deaths'] ?? null),
-      TypeHelper::floatOrNull($stats['death_stddev'] ?? null),
+      $stats->deaths,
+      $stats->deathStddev,
     ),
   ]),
   [

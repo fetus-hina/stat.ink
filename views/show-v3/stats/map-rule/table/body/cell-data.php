@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\WinKdStats;
 use app\models\Map3;
 use app\models\Rule3;
 use app\models\User;
@@ -18,10 +19,10 @@ use yii\web\View;
  * @var Rule3 $rule
  * @var User $user
  * @var View $this
- * @var array<string, mixed>|null $stats
+ * @var WinKdStats|null $stats
  */
 
-if (($stats ?? []) === []) {
+if ($stats === null) {
   echo Html::tag('td', '');
   return;
 }
@@ -29,7 +30,7 @@ if (($stats ?? []) === []) {
 echo Html::tag(
   'td',
   implode('', [
-    $this->render('cell-data-chart', compact('stats')),
+    $this->render('//show-v3/stats/win-kd/chart', compact('stats')),
     $this->render('cell-data-data', compact('map', 'rule', 'stats', 'user')),
   ]),
 );

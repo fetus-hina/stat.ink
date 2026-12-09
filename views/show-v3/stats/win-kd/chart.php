@@ -7,20 +7,20 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\WinKdStats;
 use app\assets\RatioAsset;
 use app\assets\SimpleWinLosePieAsset;
-use app\components\helpers\TypeHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
 
 /**
  * @var View $this
- * @var array<string, mixed> $stats
+ * @var WinKdStats $stats
  */
 
-$n = TypeHelper::intOrNull($stats['battles'] ?? null);
-$win = (int)TypeHelper::intOrNull($stats['wins'] ?? null);
+$n = $stats->battles;
+$win = $stats->wins;
 if ($n < 1) {
   return;
 }

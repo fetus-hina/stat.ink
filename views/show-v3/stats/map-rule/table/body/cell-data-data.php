@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
+use app\actions\show\v3\stats\WinKdStats;
 use app\models\Map3;
 use app\models\Rule3;
 use app\models\User;
@@ -19,14 +19,14 @@ use yii\web\View;
  * @var Rule3 $rule
  * @var User $user
  * @var View $this
- * @var array<string, mixed> $stats
+ * @var WinKdStats $stats
  */
 
 echo Html::tag(
   'div',
   implode('', [
-    $this->render('cell-data/n', array_merge(compact('map', 'rule', 'user'), ['n' => TypeHelper::intOrNull($stats['battles'] ?? null) ?? 0])),
-    $this->render('cell-data/kd', compact('stats')),
+    $this->render('cell-data/n', array_merge(compact('map', 'rule', 'user'), ['n' => $stats->battles])),
+    $this->render('//show-v3/stats/win-kd/kd', compact('stats')),
   ]),
   ['class' => 'mb-2'],
 );

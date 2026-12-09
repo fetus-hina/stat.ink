@@ -102,7 +102,7 @@ final class WeaponsAction extends Action
     }
 
     /**
-     * @return array<string, array<string, array<string, mixed>>> `[weaponKey => [ruleKey => data]]`
+     * @return array<string, array<string, WinKdStats>> `[weaponKey => [ruleKey => stats]]`
      */
     private function makeStats(Connection $db, User $user, Battle3FilterForm $form): array
     {
@@ -150,7 +150,7 @@ final class WeaponsAction extends Action
 
         $stats = [];
         foreach ($q->createCommand($db)->queryAll() as $row) {
-            $stats[TypeHelper::string($row['weapon_key'])][TypeHelper::string($row['rule_key'])] = $row;
+            $stats[TypeHelper::string($row['weapon_key'])][TypeHelper::string($row['rule_key'])] = WinKdStats::fromRow($row);
         }
 
         return $stats;

@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\WinKdStats;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Battle3FilterWidget;
 use app\components\widgets\Icon;
@@ -29,7 +30,7 @@ use yii\web\View;
  * @var array<string, Map3> $maps
  * @var array<string, Rule3> $rules
  * @var array<string, Weapon3> $weapons
- * @var array<string, array<string, array<string, mixed>>> $stats
+ * @var array<string, array<string, WinKdStats>> $stats
  */
 
 $permLink = Url::to(
