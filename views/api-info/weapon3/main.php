@@ -269,7 +269,7 @@ $this->registerJs('$(".mr-value").matchingRange();');
             static function (Weapon3 $weapon): string {
               $dt = new DateTimeImmutable($weapon->release_at)
                 ->setTimezone(new DateTimeZone('Etc/UTC'));
-              return $dt->getTimestamp() <= (int)strtotime('2022-09-01T00:00:00+00:00')
+              return $dt <= new DateTimeImmutable('2022-09-01T00:00:00+00:00')
                 ? Html::encode(Yii::t('app-api-info', 'Launch'))
                 : Html::encode(Yii::$app->formatter->asDate($dt, 'medium'));
             },

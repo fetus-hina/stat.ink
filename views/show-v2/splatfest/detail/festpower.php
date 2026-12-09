@@ -50,7 +50,7 @@ $values = [];
 foreach ($query->asArray()->all() as $row) {
   $row = TypeHelper::array($row);
   $values[] = [
-    'at' => strtotime(TypeHelper::string($row['end_at'])),
+    'at' => new DateTimeImmutable(TypeHelper::string($row['end_at']))->getTimestamp(),
     'bad' => $power($row['his_team_estimate_fest_power']),
     'good' => $power($row['my_team_estimate_fest_power']),
     'id' => TypeHelper::int($row['id']),

@@ -7,26 +7,17 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\DateTimeHelper;
 use app\models\Battle3;
-
-$t = static function (?string $start, ?string $end): ?int {
-  if ($start === null || $end === null) {
-    return null;
-  }
-
-  $tS = strtotime($start);
-  $tE = strtotime($end);
-  return (is_int($tS) && is_int($tE) && $tE > $tS) ? $tE - $tS : null;
-};
 
 return [
   '-label' => Yii::t('app-battle', 'Elapsed Time'),
   'contentOptions' => ['class' => 'cell-elapsed text-right'],
   'headerOptions' => ['class' => 'cell-elapsed'],
   'label' => Yii::t('app-battle', 'Elapsed'),
-  'value' => static function (Battle3 $model) use ($t): ?string {
-    $value = $t($model->start_at, $model->end_at);
-    return ($value ?? 0) !== 0
+  'value' => static function (Battle3 $model): ?string {
+    $value = DateTimeHelper::elapsedSeconds($model->start_at, $model->end_at);
+    return $value !== null && $value > 0
       ? sprintf('%d:%02d', (int)floor($value / 60), $value % 60)
       : null;
   },

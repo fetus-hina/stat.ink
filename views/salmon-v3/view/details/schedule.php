@@ -51,8 +51,8 @@ return [
             default => 'normal',
           },
           'term' => 'term',
-          'term_from' => sprintf('@%d', (int)strtotime($schedule->start_at)),
-          'term_to' => sprintf('@%d', (int)strtotime($schedule->end_at) - 1),
+          'term_from' => sprintf('@%d', new DateTimeImmutable($schedule->start_at)->getTimestamp()),
+          'term_to' => sprintf('@%d', new DateTimeImmutable($schedule->end_at)->getTimestamp() - 1),
         ],
       ],
     );

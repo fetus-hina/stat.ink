@@ -121,4 +121,29 @@ final class DateTimeHelperTest extends Unit
         $this->assertNull(DateTimeHelper::parse(''));
         $this->assertNull(DateTimeHelper::parse(' '));
     }
+
+    public function testElapsedSeconds(): void
+    {
+        $this->assertSame(
+            90,
+            DateTimeHelper::elapsedSeconds('2023-12-01 09:00:00+09', '2023-12-01 09:01:30+09'),
+        );
+        $this->assertSame(
+            90,
+            DateTimeHelper::elapsedSeconds('2023-12-01 09:00:00+09', '2023-12-01T00:01:30+00:00'),
+        );
+        $this->assertSame(0, DateTimeHelper::elapsedSeconds('2023-12-01 09:00:00+09', '2023-12-01 09:00:00+09'));
+        $this->assertSame(
+            -90,
+            DateTimeHelper::elapsedSeconds('2023-12-01 09:01:30+09', '2023-12-01 09:00:00+09'),
+        );
+    }
+
+    public function testElapsedSecondsInvalid(): void
+    {
+        $this->assertNull(DateTimeHelper::elapsedSeconds(null, '2023-12-01 09:00:00+09'));
+        $this->assertNull(DateTimeHelper::elapsedSeconds('2023-12-01 09:00:00+09', null));
+        $this->assertNull(DateTimeHelper::elapsedSeconds('bogus', '2023-12-01 09:00:00+09'));
+        $this->assertNull(DateTimeHelper::elapsedSeconds('2023-12-01 09:00:00+09', ''));
+    }
 }

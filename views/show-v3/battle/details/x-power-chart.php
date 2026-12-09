@@ -69,8 +69,8 @@ return [
           ['not', ['{{%battle3}}.[[period]]' => null]],
           ['<=', '{{%battle3}}.[[end_at]]', $model->end_at],
           ['between', '{{%battle3}}.[[period]]',
-            (int)floor(TypeHelper::int(strtotime($season->start_at)) / 7200),
-            (int)floor(TypeHelper::int(strtotime($season->end_at)) / 7200) - 1,
+            (int)floor(new DateTimeImmutable($season->start_at)->getTimestamp() / 7200),
+            (int)floor(new DateTimeImmutable($season->end_at)->getTimestamp() / 7200) - 1,
           ],
           'COALESCE({{%battle3}}.[[x_power_after]], {{%battle3}}.[[x_power_before]]) IS NOT NULL',
         ])
