@@ -256,6 +256,27 @@ final class DateTimeHelperTest extends Unit
         $this->assertSame(['2024-02-29T00:00:00+09:00', '2024-03-01T00:00:00+09:00'], $range('yesterday'));
     }
 
+    public function testTermRangeWhenMidnightIsSkipped(): void
+    {
+        // In Santiago, clocks went forward at 00:00 on 2024-09-08: the day starts at 01:00
+        $tz = new DateTimeZone('America/Santiago');
+
+        [$from, $to] = DateTimeHelper::termRange('today', new DateTimeImmutable('2024-09-08T12:00:00', $tz));
+        $this->assertSame('2024-09-08T01:00:00-03:00', $from->format(DateTimeInterface::ATOM));
+        $this->assertSame('2024-09-09T00:00:00-03:00', $to->format(DateTimeInterface::ATOM));
+
+        [$from, $to] = DateTimeHelper::termRange('yesterday', new DateTimeImmutable('2024-09-08T12:00:00', $tz));
+        $this->assertSame('2024-09-07T00:00:00-04:00', $from->format(DateTimeInterface::ATOM));
+        $this->assertSame('2024-09-08T01:00:00-03:00', $to->format(DateTimeInterface::ATOM));
+
+        [$from, $to] = DateTimeHelper::termRange('today', new DateTimeImmutable('2024-09-07T12:00:00', $tz));
+        $this->assertSame('2024-09-07T00:00:00-04:00', $from->format(DateTimeInterface::ATOM));
+        $this->assertSame('2024-09-08T01:00:00-03:00', $to->format(DateTimeInterface::ATOM));
+
+        [$from] = DateTimeHelper::termRange('yesterday', new DateTimeImmutable('2024-09-09T00:30:00', $tz));
+        $this->assertSame('2024-09-08T01:00:00-03:00', $from->format(DateTimeInterface::ATOM));
+    }
+
     public function testTermRangeUnknown(): void
     {
         $this->expectException(UnhandledMatchError::class);
