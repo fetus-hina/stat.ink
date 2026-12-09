@@ -47,6 +47,48 @@ final class PasskeyNicknameTest extends Unit
         ];
     }
 
+    /**
+     * @dataProvider providerNameDataProvider
+     */
+    public function testProviderName(string $aaguid, ?string $aaguidName, ?string $expected): void
+    {
+        $this->assertSame($expected, PasskeyNickname::providerName($aaguid, $aaguidName));
+    }
+
+    /**
+     * @return array<string, array{string, ?string, ?string}>
+     */
+    public function providerNameDataProvider(): array
+    {
+        return [
+            'known name' => [
+                'cb69481e-8ff7-4039-93ec-0a2729a154a8',
+                '1Password',
+                '1Password',
+            ],
+            'trimmed' => [
+                'cb69481e-8ff7-4039-93ec-0a2729a154a8',
+                '  1Password  ',
+                '1Password',
+            ],
+            'no name' => [
+                'cb69481e-8ff7-4039-93ec-0a2729a154a8',
+                null,
+                null,
+            ],
+            'blank name' => [
+                'cb69481e-8ff7-4039-93ec-0a2729a154a8',
+                '   ',
+                null,
+            ],
+            'all-zero AAGUID' => [
+                '00000000-0000-0000-0000-000000000000',
+                'Unknown',
+                null,
+            ],
+        ];
+    }
+
     public function testBuildDefaultUsesAaguidName(): void
     {
         $now = new DateTimeImmutable('2026-05-08T12:00:00+09:00');
