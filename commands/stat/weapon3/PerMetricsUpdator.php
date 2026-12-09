@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace app\commands\stat\weapon3;
 
-use Exception;
 use LogicException;
+use UnexpectedValueException;
 use Yii;
 use app\models\Lobby3;
 use app\models\Rule3;
@@ -138,7 +138,7 @@ final class PerMetricsUpdator
             ->limit(1)
             ->one($db);
         if ($tricolor === null) {
-            throw new Exception();
+            throw new UnexpectedValueException('Could not find the tricolor rule');
         }
 
         $selectPkey = ArrayHelper::withoutNulls(

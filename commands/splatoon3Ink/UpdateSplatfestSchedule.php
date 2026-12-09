@@ -10,8 +10,9 @@ declare(strict_types=1);
 namespace app\commands\splatoon3Ink;
 
 use DateTimeInterface;
-use Exception;
 use LogicException;
+use RuntimeException;
+use UnexpectedValueException;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\splatoon3ink\ScheduleParser;
@@ -93,7 +94,7 @@ trait UpdateSplatfestSchedule
 
         if ($model->dirtyAttributes !== []) {
             if (!$model->save()) {
-                throw new Exception('Failed to save Splatfest3');
+                throw new RuntimeException('Failed to save Splatfest3');
             }
         }
 
@@ -109,7 +110,7 @@ trait UpdateSplatfestSchedule
             'alpha' => 1,
             'bravo' => 2,
             'charlie' => 3,
-            default => throw new Exception('Unknown team key: ' . $teamKey),
+            default => throw new UnexpectedValueException('Unknown team key: ' . $teamKey),
         };
 
         $model = SplatfestTeam3::find()
@@ -137,7 +138,7 @@ trait UpdateSplatfestSchedule
 
         if ($model->dirtyAttributes !== []) {
             if (!$model->save()) {
-                throw new Exception('Failed to save SplatfestTeam3');
+                throw new RuntimeException('Failed to save SplatfestTeam3');
             }
         }
 

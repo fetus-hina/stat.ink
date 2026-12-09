@@ -11,9 +11,9 @@ namespace app\commands;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use Exception;
 use Override;
 use RuntimeException;
+use UnexpectedValueException;
 use Yii;
 use app\components\helpers\ShellCommand;
 use app\components\openapi\doc\V1 as V1Generator;
@@ -322,7 +322,7 @@ final class ApidocController extends Controller
     {
         if ($this->flagIconCssVersion === null) {
             if (($version = $this->getFlagIconCssVersion()) === '') {
-                throw new Exception('Could not detect the version of flag-icons');
+                throw new UnexpectedValueException('Could not detect the version of flag-icons');
             }
             $this->flagIconCssVersion = $version;
         }
@@ -354,24 +354,24 @@ final class ApidocController extends Controller
 
         $result = ShellCommand::run($cmdline);
         if (!$result->isSuccessful()) {
-            throw new Exception('Failed to execute composer to get flag-icons version');
+            throw new RuntimeException('Failed to execute composer to get flag-icons version');
         }
 
         $json = Json::decode(implode("\n", $result->lines));
         if (!is_array($json)) {
-            throw new Exception('Failed to parse json that has flag-icons version');
+            throw new UnexpectedValueException('Failed to parse json that has flag-icons version');
         }
 
         $versions = $json['versions'] ?? null;
         if (!is_array($versions)) {
-            throw new Exception('Failed to get versions from json that has flag-icons version');
+            throw new UnexpectedValueException('Failed to get versions from json that has flag-icons version');
         }
         $versions = array_filter(
             $versions,
             static fn (mixed $v): bool => is_string($v) && preg_match('/^v\d+/', $v) === 1,
         );
         if ($versions === []) {
-            throw new Exception('No flag-icons versions found');
+            throw new UnexpectedValueException('No flag-icons versions found');
         }
         usort($versions, static fn (string $a, string $b): int => version_compare($b, $a));
 

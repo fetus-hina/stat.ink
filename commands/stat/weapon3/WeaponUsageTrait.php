@@ -13,8 +13,8 @@ use DateInterval;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
-use Exception;
 use LogicException;
+use UnexpectedValueException;
 use Yii;
 use app\models\Lobby3;
 use app\models\Rule3;
@@ -192,7 +192,7 @@ trait WeaponUsageTrait
             ->limit(1)
             ->one($db);
         if ($minModel === null) {
-            throw new Exception();
+            throw new UnexpectedValueException('Could not find the season of the date');
         }
 
         return Season3::find()
@@ -280,7 +280,7 @@ trait WeaponUsageTrait
             ->limit(1)
             ->one();
         if ($tricolor === null) {
-            throw new Exception();
+            throw new UnexpectedValueException('Could not find the tricolor rule');
         }
 
         $selectPkey = ArrayHelper::withoutNulls(

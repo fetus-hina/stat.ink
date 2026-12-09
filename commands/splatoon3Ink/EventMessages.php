@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\commands\splatoon3Ink;
 
-use Exception;
+use RuntimeException;
 use Yii;
 use app\components\helpers\TypeHelper;
 use app\models\TranslateMessage;
@@ -160,7 +160,7 @@ trait EventMessages
             return true;
         }
 
-        throw new Exception('Failed to update ' . implode(' / ', [
+        throw new RuntimeException('Failed to update ' . implode(' / ', [
             $langCode,
             $category,
             $srcText,

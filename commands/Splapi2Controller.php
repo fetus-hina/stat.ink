@@ -9,7 +9,8 @@ declare(strict_types=1);
 
 namespace app\commands;
 
-use Exception;
+use RuntimeException;
+use UnexpectedValueException;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\TypeHelper;
@@ -83,11 +84,11 @@ final class Splapi2Controller extends Controller
             ]);
         }
         $ruleKey = TypeHelper::string(TypeHelper::instanceOf($info->mode, stdClass::class)->key);
-        $schedule->rule_id = $rules[$ruleKey] ?? throw new Exception("Unknown rule: {$ruleKey}");
+        $schedule->rule_id = $rules[$ruleKey] ?? throw new UnexpectedValueException("Unknown rule: {$ruleKey}");
         if ($schedule->isNewRecord || $schedule->dirtyAttributes !== []) {
             if (!$schedule->save()) {
                 $this->stderr('Schedule insert/update error at line ' . __LINE__ . "\n");
-                throw new Exception();
+                throw new RuntimeException('Could not save the schedule');
             }
             echo 'Created or updated schedule ' . Json::encode($schedule) . "\n";
         }
@@ -95,7 +96,7 @@ final class Splapi2Controller extends Controller
         $mapIds = array_map(
             static function (stdClass $stage) use ($maps): int {
                 $key = TypeHelper::string($stage->key);
-                return $maps[$key] ?? throw new Exception("Unknown stage: {$key}");
+                return $maps[$key] ?? throw new UnexpectedValueException("Unknown stage: {$key}");
             },
             TypeHelper::arrayOf($info->stages, stdClass::class),
         );
@@ -120,7 +121,7 @@ final class Splapi2Controller extends Controller
             ]);
             if (!$stage->save()) {
                 $this->stderr('Could not insert to schedule_map2. ' . Json::encode($stage) . "\n");
-                throw new Exception();
+                throw new RuntimeException('Could not save the stage of the schedule');
             }
         }
         $this->stderr("  => updated\n");
@@ -159,10 +160,10 @@ final class Splapi2Controller extends Controller
                 ->setData($data)
                 ->send();
         } catch (HttpClientException $e) {
-            throw new Exception("Request failed: url={$url}, msg={$e->getMessage()}", 0, $e);
+            throw new RuntimeException("Request failed: url={$url}, msg={$e->getMessage()}", 0, $e);
         }
         if (!$response->isOk) {
-            throw new Exception("Request failed: url={$url}, code={$response->statusCode}");
+            throw new RuntimeException("Request failed: url={$url}, code={$response->statusCode}");
         }
         return Json::decode($response->content, false);
     }

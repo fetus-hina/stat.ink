@@ -11,8 +11,9 @@ namespace app\commands;
 
 use DateTimeImmutable;
 use DateTimeInterface;
-use Exception;
 use Override;
+use RuntimeException;
+use UnexpectedValueException;
 use Yii;
 use app\components\helpers\Battle;
 use app\components\helpers\DateTimeHelper;
@@ -221,7 +222,7 @@ final class SplapiController extends Controller
     private static function parseTime(mixed $value): DateTimeImmutable
     {
         $time = TypeHelper::string($value);
-        return DateTimeHelper::parse($time) ?? throw new Exception("Invalid time: {$time}");
+        return DateTimeHelper::parse($time) ?? throw new UnexpectedValueException("Invalid time: {$time}");
     }
 
     private function getLatestPeriod(GameMode $gameMode): int
@@ -281,7 +282,7 @@ final class SplapiController extends Controller
                     'map_id' => $map->map_id,
                 ];
                 if (!$o->save()) {
-                    throw new Exception('Save failed');
+                    throw new RuntimeException('Save failed');
                 }
             }
         }
@@ -347,10 +348,10 @@ final class SplapiController extends Controller
                 ->setData($data)
                 ->send();
         } catch (HttpClientException $e) {
-            throw new Exception("Request failed: url={$url}, msg={$e->getMessage()}", 0, $e);
+            throw new RuntimeException("Request failed: url={$url}, msg={$e->getMessage()}", 0, $e);
         }
         if (!$response->isOk) {
-            throw new Exception("Request failed: url={$url}, code={$response->statusCode}");
+            throw new RuntimeException("Request failed: url={$url}, code={$response->statusCode}");
         }
         return Json::decode($response->content, false);
     }

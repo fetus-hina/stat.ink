@@ -11,8 +11,9 @@ namespace app\commands\splatoon3Ink;
 
 use DateTimeImmutable;
 use DateTimeInterface;
-use Exception;
 use LogicException;
+use RuntimeException;
+use UnexpectedValueException;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\splatoon3ink\ScheduleParser;
@@ -107,7 +108,7 @@ trait UpdateEventSchedule
             $model->desc = $desc;
             $model->regulation = $regu;
             if (!$model->save()) {
-                throw new Exception('Failed to save Event3');
+                throw new RuntimeException('Failed to save Event3');
             }
 
             fwrite(STDERR, "Event3 created/updated: $name\n");
@@ -123,7 +124,7 @@ trait UpdateEventSchedule
     {
         $periods = $data['periods'];
         if ($periods === []) {
-            throw new Exception('Invalid periods');
+            throw new UnexpectedValueException('Invalid periods');
         }
 
         $startAt = min(
@@ -139,7 +140,7 @@ trait UpdateEventSchedule
             ),
         );
         if ($startAt === 0 || $endAt === 0) {
-            throw new Exception('Invalid periods');
+            throw new UnexpectedValueException('Invalid periods');
         }
 
         $rule = Rule3::find()
@@ -147,7 +148,7 @@ trait UpdateEventSchedule
             ->limit(1)
             ->one();
         if ($rule === null) {
-            throw new Exception('Invalid rule');
+            throw new UnexpectedValueException('Invalid rule');
         }
 
         $model = EventSchedule3::find()
@@ -172,7 +173,7 @@ trait UpdateEventSchedule
             $model->start_at = DateTimeHelper::fromTimestamp($startAt)->format(DateTimeInterface::ATOM);
             $model->end_at = DateTimeHelper::fromTimestamp($endAt)->format(DateTimeInterface::ATOM);
             if (!$model->save()) {
-                throw new Exception('Failed to create/udate EventSchedule3');
+                throw new RuntimeException('Failed to create/update EventSchedule3');
             }
 
             fwrite(STDERR, "EventSchedule3 created/updated\n");
@@ -188,7 +189,7 @@ trait UpdateEventSchedule
     {
         $mapIds = $data['map_ids'];
         if ($mapIds === []) {
-            throw new Exception('Invalid stages');
+            throw new UnexpectedValueException('Invalid stages');
         }
 
         // 一致しないデータを消す
@@ -212,7 +213,7 @@ trait UpdateEventSchedule
                     'map_id' => $mapId,
                 ]);
                 if (!$model->save()) {
-                    throw new Exception("Failed to register EventMap3 ({$schedule->id} / {$mapId})");
+                    throw new RuntimeException("Failed to register EventMap3 ({$schedule->id} / {$mapId})");
                 }
 
                 fwrite(STDERR, "Registered EventMap3 ({$schedule->id} / {$mapId})\n");
@@ -264,7 +265,7 @@ trait UpdateEventSchedule
                 'end_at' => $tmp['end_at'],
             ]);
             if (!$model->save()) {
-                throw new Exception('Failed to create EventPeriod');
+                throw new RuntimeException('Failed to create EventPeriod');
             }
 
             vfprintf(STDERR, "Registered EventPeriod: schedule=%s, %s-%s\n", [

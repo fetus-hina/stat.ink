@@ -11,9 +11,9 @@ namespace app\commands;
 
 use DateTimeImmutable;
 use DateTimeInterface;
-use Exception;
 use LogicException;
 use Override;
+use RuntimeException;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\ShellCommand;
@@ -351,7 +351,7 @@ final class UserJsonController extends Controller
 
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
         if (($fh = @fopen($path, 'cb')) === false) {
-            throw new Exception('Could not open file in "c" mode: ' . $path);
+            throw new RuntimeException('Could not open file in "c" mode: ' . $path);
         }
         flock($fh, LOCK_EX);
         fseek($fh, 0, SEEK_END);
@@ -366,7 +366,7 @@ final class UserJsonController extends Controller
         $mainPath = $this->jsonPath;
         $tmpPath = $mainPath . '.tmp';
         if (!file_exists($mainPath)) {
-            throw new Exception('File does not exists : ' . $mainPath);
+            throw new RuntimeException('File does not exist: ' . $mainPath);
         }
         if (file_exists($tmpPath)) {
             unlink($tmpPath);
@@ -375,7 +375,7 @@ final class UserJsonController extends Controller
         // 書き換えを防ぐためにロックする
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- a file that cannot be opened warns; the result tells it
         if (($fh = @fopen($mainPath, 'r+')) === false) {
-            throw new Exception('Could not open file in "r+" mode: ' . $mainPath);
+            throw new RuntimeException('Could not open file in "r+" mode: ' . $mainPath);
         }
         flock($fh, LOCK_EX);
         $mtime = TypeHelper::int(filemtime($mainPath));
@@ -395,7 +395,7 @@ final class UserJsonController extends Controller
             }
             flock($fh, LOCK_UN);
             fclose($fh);
-            throw new Exception('Could not recompress file');
+            throw new RuntimeException('Could not recompress file');
         }
         echo "Recomressed.\n";
         echo '  Before: ' . number_format(TypeHelper::int(filesize($mainPath))) . "\n";

@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace app\commands;
 
-use Exception;
 use Override;
+use RuntimeException;
 use Yii;
 use app\commands\splatoon3Ink\EventMessages;
 use app\commands\splatoon3Ink\SplatfestMessages;
@@ -139,10 +139,10 @@ final class Splatoon3InkController extends Controller
                         ->setData($data)
                         ->send();
                 } catch (HttpClientException $e) {
-                    throw new Exception("Request failed: url={$url}, msg={$e->getMessage()}", 0, $e);
+                    throw new RuntimeException("Request failed: url={$url}, msg={$e->getMessage()}", 0, $e);
                 }
                 if (!$response->isOk) {
-                    throw new Exception("Request failed: url={$url}, code={$response->statusCode}");
+                    throw new RuntimeException("Request failed: url={$url}, code={$response->statusCode}");
                 }
                 return TypeHelper::array(Json::decode($response->content, true));
             },
@@ -169,7 +169,7 @@ final class Splatoon3InkController extends Controller
             'message' => $message,
         ]);
         if (!$model->save()) {
-            throw new Exception('Failed to save TranslateSourceMessage for "' . $message . '"');
+            throw new RuntimeException('Failed to save TranslateSourceMessage for "' . $message . '"');
         }
 
         return $model;
