@@ -7,7 +7,6 @@
 
 declare(strict_types=1);
 
-use app\actions\show\v3\stats\WinKdStats;
 use app\assets\RatioAsset;
 use app\assets\SimpleWinLosePieAsset;
 use yii\helpers\Html;
@@ -16,12 +15,11 @@ use yii\web\View;
 
 /**
  * @var View $this
- * @var WinKdStats $stats
+ * @var int $battles
+ * @var int $wins
  */
 
-$n = $stats->battles;
-$win = $stats->wins;
-if ($n < 1) {
+if ($battles < 1) {
   return;
 }
 
@@ -40,8 +38,8 @@ echo Html::tag(
         'lose' => Yii::t('app-results', 'Lose'),
       ]),
       'values' => Json::encode([
-        'win' => $win,
-        'lose' => $n - $win,
+        'win' => $wins,
+        'lose' => $battles - $wins,
       ]),
     ],
   ]),

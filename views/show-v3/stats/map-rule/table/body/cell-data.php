@@ -30,7 +30,10 @@ if ($stats === null) {
 echo Html::tag(
   'td',
   implode('', [
-    $this->render('//show-v3/stats/win-kd/chart', compact('stats')),
+    $this->render('//show-v3/stats/win-kd/chart', [
+      'battles' => $stats->battles,
+      'wins' => $stats->wins,
+    ]),
     $this->render('cell-data-data', compact('map', 'rule', 'stats', 'user')),
   ]),
 );
