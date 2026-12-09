@@ -519,7 +519,12 @@ final class Battle2FilterForm extends Model
 
         $now = DateTimeHelper::now();
         $tz = Yii::$app->timeZone;
-        $format = static fn (DateTimeImmutable $time): string => $time->format('Y-m-d H:i:s');
+        // The query reads the terms in the filter's time zone; the permalink writes them in the application's
+        $filterTz = Timezone::findDateTimeZone($this->timezone);
+        $filterNow = $now->setTimezone($filterTz);
+        $format = static fn (DateTimeImmutable $time): string => $time
+            ->setTimezone(new DateTimeZone($tz))
+            ->format('Y-m-d H:i:s');
         switch ($this->term) {
             case 'this-period':
                 $pushFilter('period', (string)BattleHelper::calcPeriod2($now->getTimestamp()));
@@ -532,7 +537,7 @@ final class Battle2FilterForm extends Model
             case '24h':
             case 'today':
                 // Up to now
-                [$from] = DateTimeHelper::termRange($this->term === '24h' ? '24h' : 'today', $now);
+                [$from] = DateTimeHelper::termRange($this->term === '24h' ? '24h' : 'today', $filterNow);
                 $push('term', 'term');
                 $push('term_from', $format($from));
                 $push('term_to', $format($now));
@@ -541,7 +546,7 @@ final class Battle2FilterForm extends Model
 
             case 'yesterday':
                 // The term filter includes term_to, so the day ends one second before the next day
-                [$from, $to] = DateTimeHelper::termRange('yesterday', $now);
+                [$from, $to] = DateTimeHelper::termRange('yesterday', $filterNow);
                 $push('term', 'term');
                 $push('term_from', $format($from));
                 $push('term_to', $format($to->sub(new DateInterval('PT1S'))));
@@ -572,14 +577,12 @@ final class Battle2FilterForm extends Model
                 break;
 
             case 'term':
-                // The dates are in the filter's time zone, as the query reads them
-                $filterTz = Timezone::findDateTimeZone($this->timezone);
                 $from = DateTimeHelper::parse(TypeHelper::stringOrNull($this->term_from), $filterTz)
                     ?? new DateTimeImmutable('@0'); // 1970-01-01 00:00:00 UTC
                 $to = DateTimeHelper::parse(TypeHelper::stringOrNull($this->term_to), $filterTz) ?? $now;
                 $push('term', 'term');
-                $push('term_from', $format($from->setTimezone(new DateTimeZone($tz))));
-                $push('term_to', $format($to->setTimezone(new DateTimeZone($tz))));
+                $push('term_from', $format($from));
+                $push('term_to', $format($to));
                 $push('timezone', $tz);
                 break;
 
