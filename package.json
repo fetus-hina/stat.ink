@@ -31,7 +31,7 @@
     "bootswatch": "^3.4.1",
     "bowser": "^2.15.1",
     "cal-heatmap": "^4.2.4",
-    "chart.js": "^4.6.2",
+    "chart.js": "^4.6.3",
     "chartjs-adapter-luxon": "^1.3.1",
     "chartjs-chart-error-bars": "^4.4.5",
     "chartjs-plugin-datalabels": "^2.2.0",
@@ -63,7 +63,7 @@
     "cssnano": "^9.9.0",
     "eslint": "^10.16.0",
     "license-checker-rseidelsohn": "^5.0.1",
-    "neostandard": "^0.14.1",
+    "neostandard": "^0.14.2",
     "patch-package": "^8.0.1",
     "postcss": "^8.5.34",
     "postcss-cli": "^12.0.0",
@@ -84,9 +84,9 @@
   },
   "overrides": {
     "license-checker-rseidelsohn": {
-      "glob": "^14.0.7",
+      "glob": "^14.0.8",
       "minimatch": "^11.0.10",
-      "tar": "^8.1.3"
+      "tar": "^8.1.4"
     }
   },
   "scripts": {
