@@ -13,6 +13,7 @@ use DateTimeZone;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Translator;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -21,7 +22,6 @@ use yii\helpers\ArrayHelper;
 use function array_map;
 use function array_merge;
 use function array_values;
-use function strtotime;
 
 use const SORT_ASC;
 
@@ -106,17 +106,14 @@ final class Map extends ActiveRecord
      */
     public function toJsonArray(): array
     {
-        $t = $this->release_at !== null ? strtotime($this->release_at) : null;
         return [
             'key' => $this->key,
             'name' => Translator::translateToAll('app-map', $this->name),
             'area' => $this->area,
-            'release_at' => $t !== null && $t !== false
-                ? DateTimeFormatter::unixTimeToJsonArray(
-                    $t,
-                    new DateTimeZone('Etc/UTC'),
-                )
-                : null,
+            'release_at' => DateTimeFormatter::dateTimeToJsonArray(
+                DateTimeHelper::parse($this->release_at),
+                new DateTimeZone('Etc/UTC'),
+            ),
         ];
     }
 

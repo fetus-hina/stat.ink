@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use DateTimeImmutable;
+use DateTimeInterface;
 use Override;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\IntegerRange;
@@ -19,7 +21,6 @@ use function array_find;
 use function array_keys;
 use function array_merge;
 use function count;
-use function gmdate;
 use function is_array;
 use function is_string;
 use function json_decode;
@@ -169,7 +170,8 @@ final class BattleRerecognizeForm extends Model
                         TypeHelper::nonEmptyStringOrNull($this->agent) ?? 'unknown',
                         TypeHelper::nonEmptyStringOrNull($this->agent_version) ?? 'unknown',
                     ),
-                    'rerecognized_at' => gmdate('Y-m-d\TH:i:sP', TypeHelper::int($this->recognition_at)),
+                    'rerecognized_at' => DateTimeImmutable::createFromTimestamp(TypeHelper::int($this->recognition_at))
+                        ->format(DateTimeInterface::ATOM),
                 ],
             ),
             JSON_THROW_ON_ERROR,

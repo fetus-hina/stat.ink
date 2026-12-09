@@ -10,8 +10,9 @@ declare(strict_types=1);
 namespace app\models;
 
 use DateInterval;
-use DateTime;
 use DateTimeImmutable;
+use DateTimeInterface;
+use DateTimeZone;
 use Override;
 use Throwable;
 use Yii;
@@ -43,10 +44,8 @@ use function array_key_exists;
 use function array_map;
 use function array_unique;
 use function count;
-use function date;
 use function filter_var;
 use function floatval;
-use function gmdate;
 use function hash;
 use function implode;
 use function in_array;
@@ -63,7 +62,6 @@ use function sprintf;
 use function str_replace;
 use function strcmp;
 use function strtolower;
-use function strtotime;
 use function substr;
 use function trim;
 use function uasort;
@@ -365,20 +363,17 @@ final class Battle2 extends ActiveRecord
                     if ($battle->version_id !== null) {
                         return TypeHelper::int($battle->version_id);
                     }
-                    $time = (static function () use ($battle): ?int {
+                    $time = (static function () use ($battle): ?DateTimeImmutable {
                         // Read them as mixed: they may be a Now expression before insert
                         foreach (['end_at', 'created_at'] as $attr) {
                             $value = $battle->getAttribute($attr);
-                            $time = is_string($value) && trim($value) !== '' ? strtotime($value) : false;
-                            if ($time !== false) {
+                            $time = is_string($value) ? DateTimeHelper::parse($value) : null;
+                            if ($time !== null) {
                                 return $time;
                             }
                         }
                         return null;
                     })();
-                    if (!is_int($time)) {
-                        $time = DateTimeHelper::requestTime();
-                    }
                     $version = SplatoonVersion2::findCurrentVersion($time);
                     return $version !== null ? $version->id : null;
                 },
@@ -969,20 +964,13 @@ final class Battle2 extends ActiveRecord
         if ($this->rule !== null && $this->rule->key === 'nawabari') {
             return 180;
         }
-        if ($this->start_at === null || $this->end_at === null) {
-            return null;
-        }
-        $s = strtotime($this->start_at);
-        $e = strtotime($this->end_at);
-        if ($s === false || $e === false || $e - $s < 1) {
-            return null;
-        }
-        return $e - $s;
+        $elapsed = DateTimeHelper::elapsedSeconds($this->start_at, $this->end_at);
+        return $elapsed !== null && $elapsed >= 1 ? $elapsed : null;
     }
 
     public function getCreatedAt(): int
     {
-        return $this->created_at |> strtotime(...) |> TypeHelper::int(...);
+        return new DateTimeImmutable($this->created_at)->getTimestamp();
     }
 
     public function getIsNawabari(): bool
@@ -1226,8 +1214,8 @@ final class Battle2 extends ActiveRecord
                 [$from, $to] = BattleHelper::periodToRange2($this->period);
                 return sprintf(
                     '%s/%s',
-                    gmdate(DateTime::ATOM, $from),
-                    gmdate(DateTime::ATOM, $to),
+                    DateTimeImmutable::createFromTimestamp($from)->format(DateTimeInterface::ATOM),
+                    DateTimeImmutable::createFromTimestamp($to)->format(DateTimeInterface::ATOM),
                 );
             })(),
             'players' => in_array('players', $skips, true) || count($this->battlePlayers) === 0
@@ -1259,13 +1247,9 @@ final class Battle2 extends ActiveRecord
             'nawabari_bonus' => ($this->rule->key ?? null) === 'nawabari'
                 ? 1000
                 : null,
-            'start_at' => !TypeHelper::isBlank($this->start_at)
-                ? ($this->start_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...))
-                : null,
-            'end_at' => !TypeHelper::isBlank($this->end_at)
-                ? ($this->end_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...))
-                : null,
-            'register_at' => $this->created_at |> strtotime(...) |> DateTimeFormatter::unixTimeToJsonArray(...),
+            'start_at' => DateTimeFormatter::dateTimeToJsonArray(DateTimeHelper::parse($this->start_at)),
+            'end_at' => DateTimeFormatter::dateTimeToJsonArray(DateTimeHelper::parse($this->end_at)),
+            'register_at' => DateTimeFormatter::dateTimeToJsonArray(new DateTimeImmutable($this->created_at)),
         ];
     }
 
@@ -1279,14 +1263,15 @@ final class Battle2 extends ActiveRecord
 
         // t_str = t.strftime("%Y,%m,%d,%H,%M")
         // t_str を埋め込むときはそれぞれ別フィールドになるようにする（"" でくくって一つにしたりしない）
-        $t = ($this->end_at ?? $this->created_at) |> strtotime(...) |> TypeHelper::int(...);
+        $t = new DateTimeImmutable($this->end_at ?? $this->created_at)
+            ->setTimezone(new DateTimeZone(Yii::$app->timeZone));
         return [
-            (string)$t,
-            date('Y', $t),
-            date('m', $t),
-            date('d', $t),
-            date('H', $t),
-            date('i', $t),
+            (string)$t->getTimestamp(),
+            $t->format('Y'),
+            $t->format('m'),
+            $t->format('d'),
+            $t->format('H'),
+            $t->format('i'),
             $this->map !== null ? Yii::t('app-map2', $this->map->name) : '?',
             $this->rule !== null ? Yii::t('app-rule2', $this->rule->name) : '?',
             $this->is_win === true
@@ -1303,7 +1288,8 @@ final class Battle2 extends ActiveRecord
      */
     public function toCsvArray(): array
     {
-        $t = ($this->end_at ?? $this->created_at) |> strtotime(...) |> TypeHelper::int(...);
+        $t = new DateTimeImmutable($this->end_at ?? $this->created_at)
+            ->setTimezone(new DateTimeZone(Yii::$app->timeZone));
         $mode = (function (): string {
             if ($this->lobby !== null && $this->lobby->key === 'private') {
                 return 'Private Battle';
@@ -1337,8 +1323,8 @@ final class Battle2 extends ActiveRecord
         })();
 
         return [
-            $t,
-            date('Y/m/d H:i:s', $t),
+            $t->getTimestamp(),
+            $t->format('Y/m/d H:i:s'),
             Yii::t('app-rule2', $mode),
             $this->rule !== null ? Yii::t('app-rule2', $this->rule->name) : '',
             $this->map !== null ? Yii::t('app-map2', $this->map->name) : '',

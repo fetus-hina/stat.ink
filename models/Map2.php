@@ -14,6 +14,7 @@ use DateTimeZone;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Translator;
 use app\models\query\Map2Query;
 use yii\db\ActiveRecord;
@@ -27,7 +28,6 @@ use function sprintf;
 use function str_starts_with;
 use function strcmp;
 use function strnatcasecmp;
-use function strtotime;
 use function substr;
 
 /**
@@ -128,19 +128,16 @@ final class Map2 extends ActiveRecord
      */
     public function toJsonArray(): array
     {
-        $t = $this->release_at !== null ? strtotime($this->release_at) : null;
         return [
             'key' => $this->key,
             'splatnet' => $this->splatnet,
             'name' => Translator::translateToAll('app-map2', $this->name),
             'short_name' => Translator::translateToAll('app-map2', $this->short_name),
             'area' => $this->area,
-            'release_at' => $t !== null && $t !== false
-                ? DateTimeFormatter::unixTimeToJsonArray(
-                    $t,
-                    new DateTimeZone('Etc/UTC'),
-                )
-                : null,
+            'release_at' => DateTimeFormatter::dateTimeToJsonArray(
+                DateTimeHelper::parse($this->release_at),
+                new DateTimeZone('Etc/UTC'),
+            ),
         ];
     }
 
