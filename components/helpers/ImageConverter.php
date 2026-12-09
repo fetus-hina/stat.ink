@@ -177,7 +177,7 @@ final class ImageConverter
             imagepng($out, $tmpPath, 9, PNG_ALL_FILTERS);
             return $tmpName;
         } catch (Throwable $e) {
-            Yii::error($e, __METHOD__);
+            Yii::warning($e, __METHOD__);
         }
         return false;
     }

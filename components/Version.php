@@ -98,11 +98,13 @@ final class Version
 
         try {
             $revisions = self::parseRevisionLine(self::getGitLog('%H:%h:%cd'));
+            $lastCommited = $revisions === null ? null : DateTimeHelper::fromTimestamp($revisions[2]);
         } catch (Throwable $e) {
             $revisions = null;
+            $lastCommited = null;
         }
 
-        if ($revisions === null) {
+        if ($revisions === null || $lastCommited === null) {
             self::$revision = false;
             self::$shortRevision = false;
             self::$lastCommited = false;
@@ -111,7 +113,7 @@ final class Version
 
         self::$revision = $revisions[0];
         self::$shortRevision = $revisions[1];
-        self::$lastCommited = DateTimeHelper::fromTimestamp($revisions[2]);
+        self::$lastCommited = $lastCommited;
     }
 
     /**
@@ -126,11 +128,11 @@ final class Version
         }
 
         $revisions = explode(':', $line);
-        if (count($revisions) !== 3) {
+        if (count($revisions) !== 3 || preg_match('/\A(\d+)/', $revisions[2], $match) !== 1) {
             return null;
         }
 
-        return [$revisions[0], $revisions[1], (int)$revisions[2]];
+        return [$revisions[0], $revisions[1], (int)$match[1]];
     }
 
     private static function getGitLog(string $format): string|false

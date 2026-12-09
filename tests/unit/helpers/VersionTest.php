@@ -33,6 +33,8 @@ final class VersionTest extends Unit
             'empty' => ['', null],
             'two fields' => ["{$hash}:0f0a79be5", null],
             'four fields' => ["{$hash}:0f0a79be5:1796839490:x", null],
+            'empty date' => ["{$hash}:0f0a79be5:", null],
+            'date not a number' => ["{$hash}:0f0a79be5:Thu Dec 10 2026", null],
         ];
     }
 }
