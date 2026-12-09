@@ -7,10 +7,9 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\monthlyReport\GroupReport;
 use app\assets\FlexboxAsset;
 use app\components\widgets\Icon;
-use app\models\Lobby3;
-use app\models\LobbyGroup3;
 use app\models\Spl3YearMonthForm;
 use app\models\User;
 use yii\helpers\ArrayHelper;
@@ -21,11 +20,7 @@ use yii\web\View;
  * @var Spl3YearMonthForm $form
  * @var User $user
  * @var View $this
- * @var list<array{
- *   group: LobbyGroup3,
- *   firstLobby: Lobby3|null,
- *   stats: array<string, int|bool>|null
- * }> $groups
+ * @var list<GroupReport> $groups
  */
 
 FlexboxAsset::register($this);
@@ -48,22 +43,22 @@ $clearfix = static fn (int $count): string => implode('', ArrayHelper::withoutBl
         Html::tag(
           'span',
           implode(' ', ArrayHelper::withoutBlanks([
-            Icon::s3Lobby($info['group']),
-            Html::encode(Yii::t('app-lobby3', $info['group']->name)),
+            Icon::s3Lobby($info->group),
+            Html::encode(Yii::t('app-lobby3', $info->group->name)),
           ])),
           ['class' => 'flex-grow-1 omit'],
         ),
-        $info['firstLobby'] !== null
-          ? Html::a(Icon::scrollTo(), '#lobby-' . $info['firstLobby']->key, ['class' => 'flex-shrink-0 ml-1'])
+        $info->firstLobby !== null
+          ? Html::a(Icon::scrollTo(), '#lobby-' . $info->firstLobby->key, ['class' => 'flex-shrink-0 ml-1'])
           : null,
       ])),
       ['class' => 'd-flex align-items-center mt-0 mb-2'],
     ) . "\n" ?>
-<?php if (($info['stats'] ?? []) !== []) { ?>
+<?php if ($info->stats !== null) { ?>
     <?= $this->render('win-pie', [
-      'filter' => ['lobby' => '@' . $info['group']->key],
+      'filter' => ['lobby' => '@' . $info->group->key],
       'form' => $form,
-      'stats' => $info['stats'],
+      'stats' => $info->stats,
       'user' => $user,
     ]) . "\n" ?>
 <?php } else { ?>

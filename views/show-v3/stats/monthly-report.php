@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\monthlyReport\GroupReport;
+use app\actions\show\v3\stats\monthlyReport\LobbyReport;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\SnsWidget;
 use app\components\widgets\UserMiniInfo3;
@@ -20,8 +22,8 @@ use yii\web\View;
  * @var Spl3YearMonthForm $form
  * @var User $user
  * @var View $this
- * @var list<array<string, mixed>> $groups
- * @var list<array<string, mixed>> $lobbies
+ * @var list<GroupReport> $groups
+ * @var list<LobbyReport> $lobbies
  */
 
 $route = 'show-v3/stats-monthly-report';
@@ -81,12 +83,12 @@ if (!TypeHelper::isBlank($user->twitter)) {
         'user' => $user,
       ]) . "\n" ?>
       <?= $this->render('monthly-report/groups', compact('form', 'groups', 'user')) . "\n" ?>
-<?php foreach ($lobbies as $lobbyInfo) { ?>
+<?php foreach ($lobbies as $lobbyReport) { ?>
       <hr>
       <?= $this->render('monthly-report/lobby', [
         'form' => $form,
-        'lobby' => $lobbyInfo['lobby'],
-        'rules' => $lobbyInfo['rules'],
+        'lobby' => $lobbyReport->lobby,
+        'rules' => $lobbyReport->rules,
         'user' => $user,
       ]) . "\n" ?>
 <?php } ?>

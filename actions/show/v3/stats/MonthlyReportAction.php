@@ -12,6 +12,10 @@ namespace app\actions\show\v3\stats;
 use DateTimeInterface;
 use Override;
 use Yii;
+use app\actions\show\v3\stats\monthlyReport\GroupReport;
+use app\actions\show\v3\stats\monthlyReport\LobbyReport;
+use app\actions\show\v3\stats\monthlyReport\MapReport;
+use app\actions\show\v3\stats\monthlyReport\RuleReport;
 use app\components\helpers\Battle3WinLoseStats;
 use app\components\helpers\TypeHelper;
 use app\models\Lobby3;
@@ -40,30 +44,11 @@ use function vsprintf;
 use const SORT_ASC;
 
 /**
- * @phpstan-import-type WinLoseStats from Battle3WinLoseStats
- * @phpstan-type MonthlyReportGroup array{
- *   group: LobbyGroup3,
- *   firstLobby: Lobby3|null,
- *   stats: WinLoseStats|null
- * }
- * @phpstan-type MonthlyReportMap array{
- *   map: Map3,
- *   stats: WinLoseStats
- * }
- * @phpstan-type MonthlyReportRule array{
- *   rule: Rule3,
- *   stats: WinLoseStats,
- *   maps: list<MonthlyReportMap>
- * }
- * @phpstan-type MonthlyReportLobby array{
- *   lobby: Lobby3,
- *   rules: list<MonthlyReportRule>
- * }
  * @phpstan-type MonthlyReportRow array{
  *   lobby: Lobby3,
  *   rule: Rule3|null,
  *   map: Map3|null,
- *   stats: WinLoseStats
+ *   stats: Battle3WinLoseStats
  * }
  */
 final class MonthlyReportAction extends Action
@@ -119,12 +104,12 @@ final class MonthlyReportAction extends Action
      * Summary by lobby group, including private battles and battles without the rule or the stage
      *
      * @param list<MonthlyReportRow> $rows
-     * @param list<MonthlyReportLobby> $lobbies
-     * @return list<MonthlyReportGroup>
+     * @param list<LobbyReport> $lobbies
+     * @return list<GroupReport>
      */
     private static function makeGroups(array $rows, array $lobbies): array
     {
-        /** @var array<int, list<WinLoseStats>> $statsByGroup */
+        /** @var array<int, list<Battle3WinLoseStats>> $statsByGroup */
         $statsByGroup = [];
         foreach ($rows as $row) {
             $statsByGroup[(int)$row['lobby']->group_id][] = $row['stats'];
@@ -133,21 +118,21 @@ final class MonthlyReportAction extends Action
         // $lobbies is sorted by the group, then by the lobby, so the first match is the first section of the group
         /** @var array<int, Lobby3> $firstLobbies */
         $firstLobbies = [];
-        foreach ($lobbies as $lobbyInfo) {
-            $firstLobbies[(int)$lobbyInfo['lobby']->group_id] ??= $lobbyInfo['lobby'];
+        foreach ($lobbies as $lobbyReport) {
+            $firstLobbies[(int)$lobbyReport->lobby->group_id] ??= $lobbyReport->lobby;
         }
 
         $groups = LobbyGroup3::find()->orderBy(['rank' => SORT_ASC])->all();
 
         return array_values(
             array_map(
-                static fn (LobbyGroup3 $group): array => [
-                    'group' => $group,
-                    'firstLobby' => $firstLobbies[(int)$group->id] ?? null,
-                    'stats' => isset($statsByGroup[(int)$group->id])
+                static fn (LobbyGroup3 $group): GroupReport => new GroupReport(
+                    group: $group,
+                    firstLobby: $firstLobbies[(int)$group->id] ?? null,
+                    stats: isset($statsByGroup[(int)$group->id])
                         ? Battle3WinLoseStats::sum($statsByGroup[(int)$group->id])
                         : null,
-                ],
+                ),
                 $groups,
             ),
         );
@@ -159,11 +144,11 @@ final class MonthlyReportAction extends Action
      * The rule total includes battles without the stage, so that it matches the battle list.
      *
      * @param list<MonthlyReportRow> $rows
-     * @return list<MonthlyReportLobby>
+     * @return list<LobbyReport>
      */
     private static function makeLobbies(array $rows): array
     {
-        /** @var array<int, array{lobby: Lobby3, rules: array<int, array{rule: Rule3, stats: list<WinLoseStats>, maps: list<MonthlyReportMap>}>}> $tree */
+        /** @var array<int, array{lobby: Lobby3, rules: array<int, array{rule: Rule3, stats: list<Battle3WinLoseStats>, maps: list<MapReport>}>}> $tree */
         $tree = [];
         foreach ($rows as $row) {
             $rule = $row['rule'];
@@ -177,34 +162,31 @@ final class MonthlyReportAction extends Action
             $tree[$lobbyId]['rules'][$ruleId] ??= ['rule' => $rule, 'stats' => [], 'maps' => []];
             $tree[$lobbyId]['rules'][$ruleId]['stats'][] = $row['stats'];
             if ($row['map'] !== null) {
-                $tree[$lobbyId]['rules'][$ruleId]['maps'][] = [
-                    'map' => $row['map'],
-                    'stats' => $row['stats'],
-                ];
+                $tree[$lobbyId]['rules'][$ruleId]['maps'][] = new MapReport($row['map'], $row['stats']);
             }
         }
 
         $lobbies = array_map(
-            static fn (array $lobbyInfo): array => [
-                'lobby' => $lobbyInfo['lobby'],
-                'rules' => self::sortRules(
+            static fn (array $lobbyInfo): LobbyReport => new LobbyReport(
+                lobby: $lobbyInfo['lobby'],
+                rules: self::sortRules(
                     array_map(
-                        static fn (array $ruleInfo): array => [
-                            'rule' => $ruleInfo['rule'],
-                            'stats' => Battle3WinLoseStats::sum($ruleInfo['stats']),
-                            'maps' => self::sortMaps($ruleInfo['maps']),
-                        ],
+                        static fn (array $ruleInfo): RuleReport => new RuleReport(
+                            rule: $ruleInfo['rule'],
+                            stats: Battle3WinLoseStats::sum($ruleInfo['stats']),
+                            maps: self::sortMaps($ruleInfo['maps']),
+                        ),
                         array_values($lobbyInfo['rules']),
                     ),
                 ),
-            ],
+            ),
             array_values($tree),
         );
 
         usort(
             $lobbies,
-            static fn (array $a, array $b): int => $a['lobby']->group->rank <=> $b['lobby']->group->rank
-                ?: $a['lobby']->rank <=> $b['lobby']->rank,
+            static fn (LobbyReport $a, LobbyReport $b): int => $a->lobby->group->rank <=> $b->lobby->group->rank
+                ?: $a->lobby->rank <=> $b->lobby->rank,
         );
 
         return $lobbies;
@@ -216,25 +198,25 @@ final class MonthlyReportAction extends Action
     }
 
     /**
-     * @param list<MonthlyReportRule> $rules
-     * @return list<MonthlyReportRule>
+     * @param list<RuleReport> $rules
+     * @return list<RuleReport>
      */
     private static function sortRules(array $rules): array
     {
-        usort($rules, static fn (array $a, array $b): int => $a['rule']->rank <=> $b['rule']->rank);
+        usort($rules, static fn (RuleReport $a, RuleReport $b): int => $a->rule->rank <=> $b->rule->rank);
         return $rules;
     }
 
     /**
-     * @param list<MonthlyReportMap> $maps
-     * @return list<MonthlyReportMap>
+     * @param list<MapReport> $maps
+     * @return list<MapReport>
      */
     private static function sortMaps(array $maps): array
     {
         usort(
             $maps,
-            static fn (array $a, array $b): int => Battle3WinLoseStats::compareByWinRate($a['stats'], $b['stats'])
-                ?: strnatcasecmp(Yii::t('app-map3', $a['map']->name), Yii::t('app-map3', $b['map']->name)),
+            static fn (MapReport $a, MapReport $b): int => Battle3WinLoseStats::compareByWinRate($a->stats, $b->stats)
+                ?: strnatcasecmp(Yii::t('app-map3', $a->map->name), Yii::t('app-map3', $b->map->name)),
         );
 
         return $maps;
