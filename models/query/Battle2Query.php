@@ -243,7 +243,7 @@ final class Battle2Query extends ActiveQuery
                 // Up to the latest battle, with no end
                 [$from] = DateTimeHelper::termRange('24h', $now);
                 $this->andWhere(
-                    ['>', $date, $from->format(DateTimeInterface::ATOM)],
+                    ['>=', $date, $from->format(DateTimeInterface::ATOM)],
                 );
                 break;
 
