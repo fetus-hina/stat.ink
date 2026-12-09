@@ -34,12 +34,11 @@ final class BlogFeedController extends Controller
 {
     public function actionCrawl(): void
     {
-        $transaction = Yii::$app->db->beginTransaction();
-        $entries = $this->fetchFeed();
-        foreach ($entries as $entry) {
-            $this->processEntry($entry);
-        }
-        $transaction->commit();
+        Yii::$app->db->transaction(function (): void {
+            foreach ($this->fetchFeed() as $entry) {
+                $this->processEntry($entry);
+            }
+        });
     }
 
     /**

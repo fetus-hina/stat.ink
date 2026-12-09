@@ -173,7 +173,7 @@ trait UpdateEventSchedule
             $model->start_at = DateTimeHelper::fromTimestamp($startAt)->format(DateTimeInterface::ATOM);
             $model->end_at = DateTimeHelper::fromTimestamp($endAt)->format(DateTimeInterface::ATOM);
             if (!$model->save()) {
-                throw new RuntimeException('Failed to create/udate EventSchedule3');
+                throw new RuntimeException('Failed to create/update EventSchedule3');
             }
 
             fwrite(STDERR, "EventSchedule3 created/updated\n");

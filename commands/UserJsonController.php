@@ -366,7 +366,7 @@ final class UserJsonController extends Controller
         $mainPath = $this->jsonPath;
         $tmpPath = $mainPath . '.tmp';
         if (!file_exists($mainPath)) {
-            throw new RuntimeException('File does not exists : ' . $mainPath);
+            throw new RuntimeException('File does not exist: ' . $mainPath);
         }
         if (file_exists($tmpPath)) {
             unlink($tmpPath);
