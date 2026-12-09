@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\salmon\v3\stats\schedule\EventStats;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\SalmonUserInfo3;

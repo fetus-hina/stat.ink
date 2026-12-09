@@ -7,13 +7,14 @@
 
 declare(strict_types=1);
 
+use app\actions\salmon\v3\stats\schedule\PlayerStats;
 use app\components\widgets\Icon;
 use yii\helpers\Html;
 use yii\web\View;
 
 /**
  *
- * @var PlayerStats[] $playerStats
+ * @var list<PlayerStats> $playerStats
  * @var View $this
  */
 
@@ -61,41 +62,41 @@ $fmt = Yii::$app->formatter;
         <th scope="row"><?=
           Html::tag(
             'span',
-            Html::encode($row['name']),
+            Html::encode($row->name),
             [
               'class' => 'auto-tooltip',
-              'title' => sprintf('%s #%s', $row['name'], $row['number']),
+              'title' => sprintf('%s #%s', $row->name, $row->number),
             ],
           )
         ?></th>
-        <td class="text-center"><?= Html::encode($fmt->asInteger($row['jobs'])) ?></td>
+        <td class="text-center"><?= Html::encode($fmt->asInteger($row->jobs)) ?></td>
         <td class="text-center"><?=
-          Html::encode($fmt->asPercent($row['cleared'] / $row['jobs'], 1))
+          Html::encode($fmt->asPercent($row->clearRate(), 1))
         ?></td>
         <td class="text-center"><?=
-          Html::encode($fmt->asDecimal($row['waves'] / $row['jobs'], 2))
+          Html::encode($fmt->asDecimal($row->wavesPerJob(), 2))
         ?></td>
         <td class="text-center"><?=
           Html::encode(
-            $row['clear_danger_rate'] === null
+            $row->clearDangerRate === null
               ? ''
-              : $fmt->asPercent((int)$row['clear_danger_rate'] / 100, 0),
+              : $fmt->asPercent((int)$row->clearDangerRate / 100, 0),
           )
         ?></td>
         <td class="text-center"><?=
           Html::encode(
-            $row['max_danger_rate'] === null
+            $row->maxDangerRate === null
               ? ''
-              : $fmt->asPercent((int)$row['max_danger_rate'] / 100, 0),
+              : $fmt->asPercent((int)$row->maxDangerRate / 100, 0),
           )
         ?></td>
-        <td class="text-center"><?= Html::encode($fmt->asInteger($row['max_golden_result'])) ?></td>
-        <td class="text-center"><?= Html::encode($fmt->asDecimal($row['avg_golden_result'], 1)) ?></td>
-        <td class="text-center"><?= Html::encode($fmt->asInteger($row['max_golden'])) ?></td>
-        <td class="text-center"><?= Html::encode($fmt->asDecimal($row['avg_golden'], 1)) ?></td>
-        <td class="text-center"><?= Html::encode($fmt->asDecimal($row['avg_rescue'], 1)) ?></td>
-        <td class="text-center"><?= Html::encode($fmt->asDecimal($row['avg_rescued'], 1)) ?></td>
-        <td class="text-center"><?= Html::encode($fmt->asDecimal($row['avg_boss'], 1)) ?></td>
+        <td class="text-center"><?= Html::encode($fmt->asInteger($row->maxGoldenResult)) ?></td>
+        <td class="text-center"><?= Html::encode($fmt->asDecimal($row->avgGoldenResult, 1)) ?></td>
+        <td class="text-center"><?= Html::encode($fmt->asInteger($row->maxGolden)) ?></td>
+        <td class="text-center"><?= Html::encode($fmt->asDecimal($row->avgGolden, 1)) ?></td>
+        <td class="text-center"><?= Html::encode($fmt->asDecimal($row->avgRescue, 1)) ?></td>
+        <td class="text-center"><?= Html::encode($fmt->asDecimal($row->avgRescued, 1)) ?></td>
+        <td class="text-center"><?= Html::encode($fmt->asDecimal($row->avgBoss, 1)) ?></td>
       </tr>
 <?php } ?>
     </tbody>

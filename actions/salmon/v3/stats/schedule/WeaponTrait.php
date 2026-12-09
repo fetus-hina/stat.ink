@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\actions\salmon\v3\stats\schedule;
 
-use app\components\helpers\TypeHelper;
 use app\models\SalmonSchedule3;
 use app\models\SalmonScheduleWeapon3;
 use app\models\SalmonWeapon3;
@@ -108,14 +107,8 @@ trait WeaponTrait
 
         $stats = [];
         foreach ($rows as $row) {
-            $weaponId = TypeHelper::int($row['weapon_id']);
-            $stats[$weaponId] = [
-                'weapon_id' => $weaponId,
-                'normal_waves' => TypeHelper::int($row['normal_waves']),
-                'normal_cleared' => TypeHelper::int($row['normal_cleared']),
-                'xtra_waves' => TypeHelper::int($row['xtra_waves']),
-                'xtra_cleared' => TypeHelper::int($row['xtra_cleared']),
-            ];
+            $stat = WeaponStats::fromRow($row);
+            $stats[$stat->weaponId] = $stat;
         }
 
         return $stats;
