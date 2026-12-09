@@ -11,9 +11,7 @@ namespace app\actions\entire;
 
 use DateInterval;
 use DateTimeZone;
-use Exception;
 use Override;
-use Throwable;
 use Yii;
 use app\actions\entire\weapons2\GroupStats;
 use app\actions\entire\weapons2\RuleStats;
@@ -31,6 +29,7 @@ use app\models\SplatoonVersionGroup2;
 use app\models\StatWeapon2UseCountPerMonth;
 use app\models\Subweapon2;
 use app\models\Weapon2;
+use yii\db\ActiveQuery;
 use yii\db\Query;
 use yii\web\ViewAction as BaseAction;
 
@@ -39,8 +38,6 @@ use function array_last;
 use function array_map;
 use function array_merge;
 use function array_values;
-use function intval;
-use function preg_match;
 use function sprintf;
 use function strnatcasecmp;
 use function usort;
@@ -281,86 +278,7 @@ final class Weapons2Action extends BaseAction
             ])
             ->andWhere(['{{stat_weapon2_use_count_per_month}}.[[rule_id]]' => $rule->id])
             ->groupBy('{{stat_weapon2_use_count_per_month}}.[[weapon_id]]');
-        try {
-            if ($form->hasErrors()) {
-                throw new Exception();
-            }
-            if (!TypeHelper::isBlank($form->map)) {
-                $query->innerJoinWith('map');
-                $query->andWhere([
-                    '{{map2}}.[[key]]' => $form->map,
-                ]);
-            }
-            $term = TypeHelper::stringOrNull($form->term) ?? '';
-            [$versionPrefix, $versionTag] = PrefixedKey::split(
-                $term,
-                PrefixedKey::VERSION,
-                PrefixedKey::VERSION_GROUP,
-            );
-            // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
-            if ($term === '') {
-                // nothing to do
-            } elseif (preg_match('/^(\d{4})-(\d{2})$/', $term, $match) === 1) {
-                $query->andWhere([
-                    '{{stat_weapon2_use_count_per_month}}.[[year_month]]' =>
-                        intval($match[1], 10) * 100 + intval($match[2], 10),
-                ]);
-            } elseif ($versionPrefix === PrefixedKey::VERSION) {
-                if (($v1 = SplatoonVersion2::findOne(['tag' => $versionTag])) === null) {
-                    throw new Exception();
-                }
-                $v2 = SplatoonVersion2::find()
-                    ->andWhere(['>', 'released_at', $v1->released_at])
-                    ->orderBy(['released_at' => SORT_ASC])
-                    ->limit(1)
-                    ->one();
-                $query->andWhere([
-                    '>=',
-                    '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
-                    YearMonth::fromDateString($v1->released_at),
-                ]);
-                if ($v2 !== null) {
-                    $query->andWhere([
-                        '<',
-                        '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
-                        YearMonth::fromDateString($v2->released_at),
-                    ]);
-                }
-            } elseif ($versionPrefix === PrefixedKey::VERSION_GROUP) {
-                if (($vg = SplatoonVersionGroup2::findOne(['tag' => $versionTag])) === null) {
-                    throw new Exception();
-                }
-
-                $versions = SplatoonVersion2::find()
-                    ->andWhere(['group_id' => $vg->id])
-                    ->orderBy(['released_at' => SORT_ASC])
-                    ->all();
-                if ($versions === []) {
-                    throw new Exception();
-                }
-                $v1 = array_first($versions);
-                $v2 = array_last($versions);
-                $v3 = SplatoonVersion2::find()
-                    ->andWhere(['>', 'released_at', $v2->released_at])
-                    ->orderBy(['released_at' => SORT_ASC])
-                    ->limit(1)
-                    ->one();
-                $query->andWhere([
-                    '>=',
-                    '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
-                    YearMonth::fromDateString($v1->released_at),
-                ]);
-                if ($v3 !== null) {
-                    $query->andWhere([
-                        '<',
-                        '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
-                        YearMonth::fromDateString($v3->released_at),
-                    ]);
-                }
-            } else {
-                throw new Exception();
-            }
-        } catch (Throwable $e) {
+        if (!self::filterByForm($query, $form)) {
             $query->andWhere('0 = 1');
         }
 
@@ -427,6 +345,88 @@ final class Weapons2Action extends BaseAction
             player_count: $totalPlayers,
             weapons: $list,
         );
+    }
+
+    /**
+     * Filters by the map and the term of the form
+     *
+     * Returns false when the form or the version in it is not valid.
+     */
+    private static function filterByForm(ActiveQuery $query, EntireWeapon2Form $form): bool
+    {
+        if ($form->hasErrors()) {
+            return false;
+        }
+        if (!TypeHelper::isBlank($form->map)) {
+            $query->innerJoinWith('map');
+            $query->andWhere([
+                '{{map2}}.[[key]]' => $form->map,
+            ]);
+        }
+        $term = TypeHelper::stringOrNull($form->term) ?? '';
+        [$versionPrefix, $versionTag] = PrefixedKey::split(
+            $term,
+            PrefixedKey::VERSION,
+            PrefixedKey::VERSION_GROUP,
+        );
+        // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
+        if ($term === '') {
+            // nothing to do
+        } elseif (($yearMonth = YearMonth::fromYearMonthString($term)) !== null) {
+            $query->andWhere([
+                '{{stat_weapon2_use_count_per_month}}.[[year_month]]' => $yearMonth,
+            ]);
+        } elseif ($versionPrefix === PrefixedKey::VERSION) {
+            if (($version = SplatoonVersion2::findOne(['tag' => $versionTag])) === null) {
+                return false;
+            }
+            self::filterByVersions($query, $version, $version);
+        } elseif ($versionPrefix === PrefixedKey::VERSION_GROUP) {
+            if (($vg = SplatoonVersionGroup2::findOne(['tag' => $versionTag])) === null) {
+                return false;
+            }
+
+            $versions = SplatoonVersion2::find()
+                ->andWhere(['group_id' => $vg->id])
+                ->orderBy(['released_at' => SORT_ASC])
+                ->all();
+            if ($versions === []) {
+                return false;
+            }
+            self::filterByVersions($query, array_first($versions), array_last($versions));
+        } else {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Filters by the months from the release of the first version until the release of the version after the last
+     */
+    private static function filterByVersions(
+        ActiveQuery $query,
+        SplatoonVersion2 $first,
+        SplatoonVersion2 $last,
+    ): void {
+        $query->andWhere([
+            '>=',
+            '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
+            YearMonth::fromDateString($first->released_at),
+        ]);
+
+        $next = SplatoonVersion2::find()
+            ->andWhere(['>', 'released_at', $last->released_at])
+            ->orderBy(['released_at' => SORT_ASC])
+            ->limit(1)
+            ->one();
+        if ($next !== null) {
+            $query->andWhere([
+                '<',
+                '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
+                YearMonth::fromDateString($next->released_at),
+            ]);
+        }
     }
 
     /**

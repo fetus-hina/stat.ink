@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\actions\user;
 
-use Exception;
 use Override;
 use RuntimeException;
 use Yii;
@@ -101,7 +100,7 @@ final class EditProfileAction extends BaseAction
         $model->sha256sum = $hash;
         $model->text = $text;
         if (!$model->save()) {
-            throw new Exception();
+            throw new RuntimeException('Could not save the environment');
         }
         return $model->id;
     }

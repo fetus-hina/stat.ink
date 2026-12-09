@@ -9,18 +9,19 @@ declare(strict_types=1);
 
 namespace app\actions\user\oauth2;
 
-use Exception;
 use League\OAuth2\Client\Provider\AbstractProvider;
 use League\OAuth2\Client\Token\AccessToken;
 use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
+use app\actions\user\traits\UpdateLoginFailureTrait;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\DeleteResult;
 use app\models\User;
 use yii\base\Action;
 use yii\db\ActiveRecord;
+use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\BadRequestHttpException;
 use yii\web\Response;
@@ -31,6 +32,8 @@ use function is_string;
 
 abstract class AbstractOAuth2UpdateLoginAction extends Action
 {
+    use UpdateLoginFailureTrait;
+
     abstract protected function isProviderEnabled(): bool;
 
     abstract protected function createProvider(): AbstractProvider;
@@ -121,10 +124,13 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
             $transaction = Yii::$app->db->beginTransaction();
             try {
                 $existing = $this->getCurrentUserLink($user);
-                if ($existing !== null) {
-                    if (!DeleteResult::isDeleted($existing->delete())) {
-                        throw new Exception();
-                    }
+                if ($existing !== null && !DeleteResult::isDeleted($existing->delete())) {
+                    return self::failToUpdateLogin(
+                        $transaction,
+                        $session,
+                        $response,
+                        'Could not delete the current login link',
+                    );
                 }
 
                 $duplicate = $this->findDuplicateLink($externalId);
@@ -136,14 +142,22 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
 
                 $newLink = $this->createNewLink($user, $externalId, $userData);
                 if (!$newLink->save()) {
-                    throw new Exception();
+                    return self::failToUpdateLogin(
+                        $transaction,
+                        $session,
+                        $response,
+                        'Could not save the login link: ' . Json::encode($newLink->getErrors()),
+                    );
                 }
                 $transaction->commit();
                 return $response->redirect(Url::to(['user/profile'], true), 303);
             } catch (Throwable $e) {
-                $transaction->rollBack();
-                $session->addFlash('warning', Yii::t('app-user', 'Please try again later.'));
-                return $response->redirect(Url::to(['user/profile'], true), 303);
+                return self::failToUpdateLogin(
+                    $transaction,
+                    $session,
+                    $response,
+                    $e,
+                );
             }
         }
 
