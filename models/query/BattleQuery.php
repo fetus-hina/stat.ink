@@ -11,6 +11,7 @@ namespace app\models\query;
 
 use DateTimeInterface;
 use DateTimeZone;
+use LogicException;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\BattleSummarizer;
 use app\components\helpers\DateTimeHelper;
@@ -249,8 +250,11 @@ final class BattleQuery extends ActiveQuery
      */
     private static function otherTermConditions(?string $value, ?BattleFilterForm $filter): array
     {
-        if ($filter !== null && preg_match('/^last-(\d+)-battles$/', $value ?? '', $match) === 1) {
-            $range = BattleHelper::getNBattlesRange($filter, (int)$match[1]);
+        if (preg_match('/^last-(\d+)-battles$/', $value ?? '', $match) === 1) {
+            $range = BattleHelper::getNBattlesRange(
+                $filter ?? throw new LogicException('The filter form is required'),
+                (int)$match[1],
+            );
             if (($range ?? []) === [] || $range['min_id'] < 1 || $range['max_id'] < 1) {
                 return ['1 <> 1']; // Always false
             }
