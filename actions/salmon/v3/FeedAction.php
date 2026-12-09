@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\actions\salmon\v3;
 
 use DateTimeImmutable;
-use DateTimeZone;
 use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version as FeedVersion;
 use Override;
@@ -38,7 +37,6 @@ use function floor;
 use function implode;
 use function rawurlencode;
 use function sprintf;
-use function strtotime;
 use function substr;
 use function trim;
 use function vsprintf;
@@ -88,9 +86,7 @@ final class FeedAction extends Action
             return ['error' => 'something happend'];
         }
 
-        $now = new DateTimeImmutable()
-            ->setTimezone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $now = DateTimeHelper::utcNow();
 
         $feed = new FeedWriter();
         $feed->setGenerator(
@@ -209,7 +205,7 @@ final class FeedAction extends Action
                 'uri' => Url::to(['salmon-v3/index', 'screen_name' => $user->screen_name], true),
             ]);
             $entry->setDateCreated(TypeHelper::int(CombinedBattles::getPlayedAt($model)));
-            $entry->setDateModified(TypeHelper::int(strtotime($model->updated_at)));
+            $entry->setDateModified(new DateTimeImmutable($model->updated_at)->getTimestamp());
             $entry->setId(
                 Uuid::v5(
                     UuidNS::url(),

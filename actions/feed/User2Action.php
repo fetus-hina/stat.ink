@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\actions\feed;
 
 use DateTimeImmutable;
-use DateTimeZone;
 use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version;
 use Override;
@@ -29,7 +28,6 @@ use yii\web\ViewAction as BaseAction;
 
 use function implode;
 use function sprintf;
-use function strtotime;
 use function version_compare;
 use function vsprintf;
 
@@ -79,9 +77,7 @@ final class User2Action extends BaseAction
             return ['error' => 'something happend'];
         }
 
-        $now = new DateTimeImmutable()
-            ->setTimezone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $now = DateTimeHelper::utcNow();
 
         $feed = new FeedWriter();
         $feed->setGenerator(
@@ -197,8 +193,8 @@ final class User2Action extends BaseAction
                     true,
                 ),
             ]);
-            $entry->setDateCreated(TypeHelper::int(strtotime($battle->created_at)));
-            $entry->setDateModified(TypeHelper::int(strtotime($battle->updated_at)));
+            $entry->setDateCreated(new DateTimeImmutable($battle->created_at)->getTimestamp());
+            $entry->setDateModified(new DateTimeImmutable($battle->updated_at)->getTimestamp());
             $entry->setId(
                 Uuid::v5(
                     UuidNS::url(),

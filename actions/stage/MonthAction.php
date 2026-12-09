@@ -11,6 +11,7 @@ namespace app\actions\stage;
 
 use DateInterval;
 use DateTimeImmutable;
+use DateTimeInterface;
 use DateTimeZone;
 use NoDiscard;
 use Override;
@@ -32,9 +33,7 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_map;
 use function array_values;
-use function date;
 use function is_string;
-use function mktime;
 use function preg_match;
 use function strnatcasecmp;
 use function usort;
@@ -131,10 +130,11 @@ final class MonthAction extends BaseAction
     public function getMaps(): array
     {
         $q = Map::find()
-            ->andWhere(['<=', 'release_at', date(
-                'Y-m-d\TH:i:sP',
-                BattleHelper::periodToRange($this->periodE)[1],
-            ),
+            ->andWhere([
+                '<=',
+                'release_at',
+                DateTimeHelper::fromTimestamp(BattleHelper::periodToRange($this->periodE)[1])
+                    ->format(DateTimeInterface::ATOM),
             ]);
         $ret = [];
         foreach ($q->all() as $_) {
@@ -196,9 +196,9 @@ final class MonthAction extends BaseAction
 
     public function getRelativeMonthUrl(int $rel): ?string
     {
-        $t = TypeHelper::int(mktime(0, 0, 0, $this->month + $rel, 1, $this->year));
-        $y = (int)date('Y', $t);
-        $m = (int)date('n', $t);
+        $date = DateTimeHelper::now()->setDate($this->year, $this->month + $rel, 1);
+        $y = (int)$date->format('Y');
+        $m = (int)$date->format('n');
         return self::isValidMonth($y, $m)
             ? Url::to(['stage/month', 'year' => $y, 'month' => $m])
             : null;
@@ -240,11 +240,11 @@ final class MonthAction extends BaseAction
 
     private static function isValidMonth(int $year, int $month): bool
     {
-        $now = DateTimeHelper::requestTime();
+        $now = DateTimeHelper::now();
 
         if (
             $year < 2015 ||
-                $year > date('Y', $now) ||
+                $year > (int)$now->format('Y') ||
                 $month < 1 ||
                 $month > 12
         ) {
@@ -253,8 +253,8 @@ final class MonthAction extends BaseAction
 
         // 今年なら今月以前のはず
         if (
-            $year === (int)date('Y', $now) &&
-            $month > (int)date('n', $now)
+            $year === (int)$now->format('Y') &&
+            $month > (int)$now->format('n')
         ) {
             return false;
         }

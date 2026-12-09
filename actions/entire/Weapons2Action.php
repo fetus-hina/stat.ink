@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\actions\entire;
 
 use DateInterval;
-use DateTime;
 use DateTimeZone;
 use Exception;
 use Override;
@@ -40,12 +39,10 @@ use function array_last;
 use function array_map;
 use function array_merge;
 use function array_values;
-use function date;
 use function intval;
 use function preg_match;
 use function sprintf;
 use function strnatcasecmp;
-use function strtotime;
 use function usort;
 
 use const SORT_ASC;
@@ -93,7 +90,7 @@ final class Weapons2Action extends BaseAction
     public function getWeaponUses(): array
     {
         $threshold = (static function (): array {
-            $date = new DateTime('@' . DateTimeHelper::requestTime())
+            $date = DateTimeHelper::now()
                 ->setTimezone(new DateTimeZone('Asia/Tokyo'))
                 ->sub(new DateInterval('P1W'));
             return [
@@ -176,9 +173,9 @@ final class Weapons2Action extends BaseAction
                 ];
                 $total += $count;
             }
-            $date = sprintf('%04d-W%02d', TypeHelper::int($row['isoyear']), TypeHelper::int($row['isoweek']));
             return [
-                'date' => date('Y-m-d', TypeHelper::int(strtotime($date))),
+                'date' => DateTimeHelper::isoWeekStart(TypeHelper::int($row['isoyear']), TypeHelper::int($row['isoweek']))
+                    ->format('Y-m-d'),
                 'battles' => $battles,
                 'weapons' => $w,
                 'others' => $battles - $total,

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\fest;
 
+use DateTimeImmutable;
 use Override;
 use Yii;
 use app\models\FestViewForm;
@@ -20,7 +21,6 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_map;
 use function array_values;
-use function strtotime;
 
 use const SORT_ASC;
 
@@ -100,7 +100,7 @@ final class ViewAction extends BaseAction
 
         return array_values(array_map(
             static fn (SplatfestBattleSummary $a): array => [
-                'at' => strtotime($a->timestamp),
+                'at' => new DateTimeImmutable($a->timestamp)->getTimestamp(),
                 'alpha' => $a->alpha_win + $a->bravo_lose,
                 'bravo' => $a->bravo_win + $a->alpha_lose,
             ],

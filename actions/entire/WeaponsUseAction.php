@@ -9,7 +9,10 @@ declare(strict_types=1);
 
 namespace app\actions\entire;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\models\Event;
@@ -30,12 +33,10 @@ use function array_map;
 use function array_merge;
 use function array_values;
 use function count;
-use function date;
 use function implode;
 use function range;
 use function sprintf;
 use function strnatcasecmp;
-use function strtotime;
 use function uasort;
 
 use const SORT_ASC;
@@ -212,11 +213,10 @@ final class WeaponsUseAction extends Action
                     static function (array $row) use ($columnKey, $bColumnKey): array {
                         $battles = TypeHelper::int($row[$bColumnKey]);
                         return [
-                            date('Y-m-d', TypeHelper::int(strtotime(sprintf(
-                                '%04d-W%02d',
+                            DateTimeHelper::isoWeekStart(
                                 TypeHelper::int($row['isoyear']),
                                 TypeHelper::int($row['isoweek']),
-                            )))),
+                            )->format('Y-m-d'),
                             $battles > 0 ? TypeHelper::int($row[$columnKey]) * 100 / $battles : null,
                         ];
                     },
@@ -234,30 +234,35 @@ final class WeaponsUseAction extends Action
      */
     protected function getEventData(array $firstData, array $lastData): array
     {
-        $first = TypeHelper::int(strtotime(sprintf(
-            '%04d-W%02d',
+        $first = DateTimeHelper::isoWeekStart(
             TypeHelper::int($firstData['isoyear']),
             TypeHelper::int($firstData['isoweek']),
-        )));
-        $last = TypeHelper::int(strtotime(sprintf(
-            '%04d-W%02d',
+        );
+        $last = DateTimeHelper::isoWeekStart(
             TypeHelper::int($lastData['isoyear']),
             TypeHelper::int($lastData['isoweek']),
-        )));
+        );
 
         $query = Event::find()
             ->andWhere(['between',
                 'date',
-                date('Y-m-d\TH:i:sO', $first),
-                date('Y-m-d\TH:i:sO', $last),
+                $first->format('Y-m-d\TH:i:sO'),
+                $last->format('Y-m-d\TH:i:sO'),
             ])
             ->orderBy('[[date]] ASC');
 
-        return array_values(array_map(static fn (Event $event): array => [
-            date('Y-m-d', TypeHelper::int(strtotime(date('o-\WW', TypeHelper::int(strtotime($event->date)))))),
-            Yii::t('app-event', $event->name),
-            $event->icon,
-        ], $query->all()));
+        return array_values(array_map(
+            static function (Event $event): array {
+                $date = new DateTimeImmutable($event->date)
+                    ->setTimezone(new DateTimeZone(Yii::$app->timeZone));
+                return [
+                    DateTimeHelper::isoWeekStart((int)$date->format('o'), (int)$date->format('W'))->format('Y-m-d'),
+                    Yii::t('app-event', $event->name),
+                    $event->icon,
+                ];
+            },
+            $query->all(),
+        ));
     }
 
     protected function makeLegend(?string $weapon, ?string $rule): string

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\actions\show;
 
+use DateInterval;
+use DateTimeInterface;
 use LogicException;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
@@ -19,11 +21,7 @@ use app\models\SplatoonVersion;
 use app\models\Weapon;
 use yii\db\Query;
 
-use function date;
-use function gmdate;
-use function mktime;
 use function preg_match;
-use function strtotime;
 use function trim;
 
 trait UserStatFilterTrait
@@ -142,8 +140,9 @@ trait UserStatFilterTrait
     public function filterByTerm(Query $query, mixed $value, array $options = []): static
     {
         $value = TypeHelper::stringOrNull($value) ?? '';
-        $now = DateTimeHelper::requestTime();
-        $currentPeriod = BattleHelper::calcPeriod($now);
+        $now = DateTimeHelper::now();
+        $currentPeriod = BattleHelper::calcPeriod($now->getTimestamp());
+        $today = $now->setTime(0, 0, 0);
 
         switch ($value) {
             case 'this-period':
@@ -155,34 +154,38 @@ trait UserStatFilterTrait
                 break;
 
             case '24h':
-                $query->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $now - 86400)]);
+                $query->andWhere([
+                    '>=',
+                    '{{battle}}.[[at]]',
+                    $now->sub(new DateInterval('PT24H'))->format(DateTimeInterface::ATOM),
+                ]);
                 break;
 
             case 'today':
-                $t = TypeHelper::int(mktime(0, 0, 0, (int)date('n', $now), (int)date('j', $now), (int)date('Y', $now)));
-                $query->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
+                $query->andWhere(['>=', '{{battle}}.[[at]]', $today->format(DateTimeInterface::ATOM)]);
                 break;
 
             case 'yesterday':
-                // 昨日の 00:00:00
-                $t1 = TypeHelper::int(mktime(0, 0, 0, (int)date('n', $now), (int)date('j', $now) - 1, (int)date('Y', $now)));
-                // 今日の 00:00:00
-                $t2 = TypeHelper::int(mktime(0, 0, 0, (int)date('n', $now), (int)date('j', $now), (int)date('Y', $now)));
-                $query->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t1)]);
-                $query->andWhere(['<', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t2)]);
+                // 昨日の 00:00:00 から今日の 00:00:00 まで
+                $query->andWhere([
+                    '>=',
+                    '{{battle}}.[[at]]',
+                    $today->sub(new DateInterval('P1D'))->format(DateTimeInterface::ATOM),
+                ]);
+                $query->andWhere(['<', '{{battle}}.[[at]]', $today->format(DateTimeInterface::ATOM)]);
                 break;
 
             case 'term':
                 $from = TypeHelper::stringOrNull($options['from'] ?? null) ?? '';
                 if ($from !== '') {
-                    if (($t = strtotime($from)) !== false) {
-                        $query->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
+                    if (($t = DateTimeHelper::parse($from)) !== null) {
+                        $query->andWhere(['>=', '{{battle}}.[[at]]', $t->format(DateTimeInterface::ATOM)]);
                     }
                 }
                 $to = TypeHelper::stringOrNull($options['to'] ?? null) ?? '';
                 if ($to !== '') {
-                    if (($t = strtotime($to)) !== false) {
-                        $query->andWhere(['<=', '{{battle}}.[[at]]', gmdate('Y-m-d\TH:i:sP', $t)]);
+                    if (($t = DateTimeHelper::parse($to)) !== null) {
+                        $query->andWhere(['<=', '{{battle}}.[[at]]', $t->format(DateTimeInterface::ATOM)]);
                     }
                 }
                 break;

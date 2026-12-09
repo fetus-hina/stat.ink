@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\actions\entire\users;
 
+use DateInterval;
+use DateTimeInterface;
 use app\actions\entire\UsersAction;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
@@ -18,8 +20,6 @@ use yii\db\Query;
 use function array_last;
 use function array_map;
 use function array_values;
-use function gmdate;
-use function gmmktime;
 use function implode;
 
 /**
@@ -113,15 +113,9 @@ trait Splatoon1
      */
     private function queryAgentStats(): array
     {
-        $t2 = DateTimeHelper::requestTime();
-        $t1 = TypeHelper::int(gmmktime(
-            (int)gmdate('H', $t2),
-            (int)gmdate('i', $t2),
-            (int)gmdate('s', $t2) + 1,
-            (int)gmdate('n', $t2),
-            (int)gmdate('j', $t2) - 1,
-            (int)gmdate('Y', $t2),
-        ));
+        // From 1 day minus 1 second ago to now
+        $t2 = DateTimeHelper::utcNow();
+        $t1 = $t2->sub(new DateInterval('P1D'))->add(new DateInterval('PT1S'));
         $query = new Query()
             ->select([
                 'agent_id',
@@ -131,8 +125,8 @@ trait Splatoon1
             ->from('battle')
             ->innerJoin('agent', '{{battle}}.[[agent_id]] = {{agent}}.[[id]]')
             ->andWhere(['between', '{{battle}}.[[at]]',
-                gmdate('Y-m-d\TH:i:sP', $t1),
-                gmdate('Y-m-d\TH:i:sP', $t2),
+                $t1->format(DateTimeInterface::ATOM),
+                $t2->format(DateTimeInterface::ATOM),
             ])
             ->groupBy('{{battle}}.[[agent_id]]')
             ->orderBy(implode(', ', [

@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\actions\salmon;
 
 use DateTimeImmutable;
-use DateTimeZone;
 use Laminas\Feed\Writer\Feed as FeedWriter;
 use Laminas\Feed\Writer\Version as FeedVersion;
 use Override;
@@ -32,7 +31,6 @@ use yii\helpers\Url;
 use function array_map;
 use function implode;
 use function sprintf;
-use function strtotime;
 use function vsprintf;
 
 use const SORT_DESC;
@@ -80,9 +78,7 @@ final class FeedAction extends Action
             return ['error' => 'something happend'];
         }
 
-        $now = new DateTimeImmutable()
-            ->setTimezone(new DateTimeZone('Etc/UTC'))
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $now = DateTimeHelper::utcNow();
 
         $feed = new FeedWriter();
         $feed->setGenerator(
@@ -177,8 +173,8 @@ final class FeedAction extends Action
                 'name' => $user->name,
                 'uri' => Url::to(['salmon/index', 'screen_name' => $user->screen_name], true),
             ]);
-            $entry->setDateCreated(TypeHelper::int(strtotime($model->created_at)));
-            $entry->setDateModified(TypeHelper::int(strtotime($model->updated_at)));
+            $entry->setDateCreated(new DateTimeImmutable($model->created_at)->getTimestamp());
+            $entry->setDateModified(new DateTimeImmutable($model->updated_at)->getTimestamp());
             $entry->setId(
                 Uuid::v5(
                     UuidNS::url(),

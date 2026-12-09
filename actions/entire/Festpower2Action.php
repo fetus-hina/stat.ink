@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\entire;
 
+use DateTimeImmutable;
 use Override;
 use Yii;
 use app\actions\entire\festpower2\PowerDiffRow;
@@ -22,7 +23,6 @@ use function ceil;
 use function floor;
 use function implode;
 use function sprintf;
-use function strtotime;
 use function vsprintf;
 
 use const SORT_ASC;
@@ -56,8 +56,8 @@ final class Festpower2Action extends ViewAction
     {
         $my = '{{battle2}}.[[my_team_estimate_fest_power]]';
         $his = '{{battle2}}.[[his_team_estimate_fest_power]]';
-        $mistakeBegin = (int)floor(strtotime(static::MISTAKE_BEGIN) / 7200);
-        $mistakeEnd = (int)ceil(strtotime(static::MISTAKE_END) / 7200);
+        $mistakeBegin = (int)floor(new DateTimeImmutable(static::MISTAKE_BEGIN)->getTimestamp() / 7200);
+        $mistakeEnd = (int)ceil(new DateTimeImmutable(static::MISTAKE_END)->getTimestamp() / 7200);
         $diff = sprintf('ABS(%s - %s)', $my, $his);
         $query = new Query()
             ->select([
@@ -128,8 +128,8 @@ final class Festpower2Action extends ViewAction
     {
         $my = '{{battle2}}.[[my_team_estimate_fest_power]]';
         $his = '{{battle2}}.[[his_team_estimate_fest_power]]';
-        $mistakeBegin = (int)floor(strtotime(static::MISTAKE_BEGIN) / 7200);
-        $mistakeEnd = (int)ceil(strtotime(static::MISTAKE_END) / 7200);
+        $mistakeBegin = (int)floor(new DateTimeImmutable(static::MISTAKE_BEGIN)->getTimestamp() / 7200);
+        $mistakeEnd = (int)ceil(new DateTimeImmutable(static::MISTAKE_END)->getTimestamp() / 7200);
         $diff = sprintf('ABS(%s - %s)', $my, $his);
         $diffMistake = sprintf('CASE %s END', implode(' ', [
             vsprintf('WHEN {{battle2}}.[[period]] BETWEEN %d AND %d THEN %s', [

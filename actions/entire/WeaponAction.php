@@ -11,6 +11,7 @@ namespace app\actions\entire;
 
 use Override;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Map;
 use app\models\Rule;
@@ -28,11 +29,8 @@ use yii\web\Response;
 use function array_map;
 use function array_values;
 use function array_walk;
-use function date;
 use function is_scalar;
-use function sprintf;
 use function strnatcasecmp;
-use function strtotime;
 use function usort;
 
 use const SORT_ASC;
@@ -237,11 +235,10 @@ final class WeaponAction extends Action
             $battles = TypeHelper::int($row['battles']);
             $wins = TypeHelper::int($row['wins']);
             $results[] = [
-                'date' => date('Y-m-d', TypeHelper::int(strtotime(sprintf(
-                    '%04d-W%02d',
+                'date' => DateTimeHelper::isoWeekStart(
                     TypeHelper::int($row['isoyear']),
                     TypeHelper::int($row['isoweek']),
-                )))),
+                )->format('Y-m-d'),
                 'battles' => $allBattles,
                 'use_pct' => $battles / $allBattles * 100,
                 'win_pct' => $battles > 0 ? $wins / $battles * 100 : 0,

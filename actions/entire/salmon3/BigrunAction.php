@@ -31,7 +31,6 @@ use function array_keys;
 use function array_shift;
 use function assert;
 use function filter_var;
-use function gmdate;
 use function is_int;
 use function max;
 
@@ -214,7 +213,7 @@ final class BigrunAction extends Action
      */
     private static function getBigrunSchedules(Connection $db): array
     {
-        $date = gmdate('Y-m-d', DateTimeHelper::requestTime());
+        $date = DateTimeHelper::utcNow()->format('Y-m-d');
         $version = 5;
 
         return Yii::$app->cache->getOrSet(

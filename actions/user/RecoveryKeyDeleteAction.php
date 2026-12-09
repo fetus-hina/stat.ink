@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\actions\user;
 
-use DateTime;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
@@ -20,8 +19,6 @@ use yii\web\BadRequestHttpException;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
-
-use function date;
 
 final class RecoveryKeyDeleteAction extends BaseAction
 {
@@ -47,10 +44,7 @@ final class RecoveryKeyDeleteAction extends BaseAction
             'revoked_at' => null,
         ]);
         if ($model !== null) {
-            $model->revoked_at = date(
-                DateTime::ATOM,
-                DateTimeHelper::requestTime(),
-            );
+            $model->revoked_at = DateTimeHelper::isoNow();
             $model->revoked_reason = UserPasswordRecoveryKeyRevokeReason::REASON_USER_REQUEST;
             $model->save();
         }

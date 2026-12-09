@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal\latestBattles;
 
+use DateTimeImmutable;
 use Yii;
 use app\assets\s3PixelIcons\LobbyIconAsset;
 use app\assets\s3PixelIcons\ModeBackgroundAsset;
@@ -20,7 +21,6 @@ use yii\helpers\Url;
 use yii\web\AssetManager;
 
 use function rawurlencode;
-use function strtotime;
 use function vsprintf;
 
 trait Battle3Formatter
@@ -41,7 +41,7 @@ trait Battle3Formatter
             'stage' => null,
             'summary' => self::summary3a($battle),
             'summary2' => self::summary3b($battle),
-            'time' => strtotime($battle->end_at ?? $battle->created_at),
+            'time' => new DateTimeImmutable($battle->end_at ?? $battle->created_at)->getTimestamp(),
             'rule' => self::rule3($battle),
             'url' => self::url3($battle),
             'user' => self::formatUser($battle->user),
