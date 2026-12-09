@@ -9,9 +9,9 @@ declare(strict_types=1);
 
 namespace app\commands\bugfix;
 
-use Exception;
 use Generator;
 use LogicException;
+use RuntimeException;
 use Yii;
 use app\models\Agent;
 use app\models\AgentVariable3;
@@ -263,7 +263,7 @@ final class S3sKillAssistAction extends Action
             'value' => 'Fixed by stat.ink',
         ]);
         if (!$model->save()) {
-            throw new Exception();
+            throw new RuntimeException('Could not save the agent variable');
         }
 
         return $model->id;

@@ -11,9 +11,10 @@ namespace app\commands;
 
 use DateTime;
 use DateTimeImmutable;
-use Exception;
 use Override;
+use RuntimeException;
 use Throwable;
+use UnexpectedValueException;
 use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeHelper;
@@ -134,11 +135,11 @@ final class Splatoon2InkController extends Controller
             ]);
         }
         $ruleKey = TypeHelper::string(TypeHelper::instanceOf($info->rule, stdClass::class)->key);
-        $schedule->rule_id = $rules[$ruleKey] ?? throw new Exception("Unknown rule: {$ruleKey}");
+        $schedule->rule_id = $rules[$ruleKey] ?? throw new UnexpectedValueException("Unknown rule: {$ruleKey}");
         if ($schedule->isNewRecord || $schedule->dirtyAttributes !== []) {
             if (!$schedule->save()) {
                 $this->stderr('Schedule insert/update error at line ' . __LINE__ . "\n");
-                throw new Exception();
+                throw new RuntimeException('Could not save the schedule');
             }
             echo 'Created or updated schedule ' . Json::encode($schedule) . "\n";
         }
@@ -188,7 +189,7 @@ final class Splatoon2InkController extends Controller
 
             if (!$stage->save()) {
                 $this->stderr('Could not insert to schedule_map2. ' . Json::encode($stage) . "\n");
-                throw new Exception();
+                throw new RuntimeException('Could not save the stage of the schedule');
             }
         }
 
@@ -370,10 +371,10 @@ final class Splatoon2InkController extends Controller
                 ->setData($data)
                 ->send();
         } catch (HttpClientException $e) {
-            throw new Exception("Request failed: url={$url}, msg={$e->getMessage()}", 0, $e);
+            throw new RuntimeException("Request failed: url={$url}, msg={$e->getMessage()}", 0, $e);
         }
         if (!$response->isOk) {
-            throw new Exception("Request failed: url={$url}, code={$response->statusCode}");
+            throw new RuntimeException("Request failed: url={$url}, code={$response->statusCode}");
         }
         return Json::decode($response->content, false);
     }

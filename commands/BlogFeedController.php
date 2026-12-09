@@ -10,13 +10,13 @@ declare(strict_types=1);
 namespace app\commands;
 
 use DateTimeInterface;
-use Exception;
 use GuzzleHttp\Client as GuzzleHttpClient;
 use Laminas\Feed\Reader\Entry\EntryInterface;
 use Laminas\Feed\Reader\Http\ClientInterface as FeedReaderHttpClientInterface;
 use Laminas\Feed\Reader\Http\Psr7ResponseDecorator;
 use Laminas\Feed\Reader\Reader as FeedReader;
 use Override;
+use RuntimeException;
 use TypeError;
 use Yii;
 use app\components\helpers\TypeHelper;
@@ -111,7 +111,7 @@ final class BlogFeedController extends Controller
         ];
         if (!$model->save()) {
             echo "Could not create new blog entry\n";
-            throw new Exception('Could not create new blog entry');
+            throw new RuntimeException('Could not create new blog entry');
         }
         echo "Registered new blog entry\n";
         printf("  #%d, %s %s\n", $model->id, $model->url, $model->title);

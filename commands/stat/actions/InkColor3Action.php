@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace app\commands\stat\actions;
 
-use Exception;
 use LogicException;
+use RuntimeException;
 use Yii;
 use app\models\StatInkColor3;
 use yii\base\Action;
@@ -102,7 +102,7 @@ final class InkColor3Action extends Action
             $select->createCommand($db)->rawSql,
         ]);
         if ($db->createCommand($sql)->execute() === 0) {
-            throw new Exception('Failed to update');
+            throw new RuntimeException('Failed to update');
         }
 
         return true;
