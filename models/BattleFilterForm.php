@@ -390,9 +390,11 @@ final class BattleFilterForm extends Model
 
             case 'term':
                 // Either end may be blank; the query ignores a missing end
+                // The dates are in the filter's time zone, as the query reads them
+                $filterTz = Timezone::findDateTimeZone($this->timezone);
                 $push('term', 'term');
                 foreach (['term_from' => $this->term_from, 'term_to' => $this->term_to] as $key => $value) {
-                    $time = DateTimeHelper::parse(TypeHelper::stringOrNull($value));
+                    $time = DateTimeHelper::parse(TypeHelper::stringOrNull($value), $filterTz);
                     if ($time !== null) {
                         $push($key, $format($time->setTimezone(new DateTimeZone($tz))));
                     }

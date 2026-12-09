@@ -575,9 +575,11 @@ final class Battle2FilterForm extends Model
                 break;
 
             case 'term':
-                $from = DateTimeHelper::parse(TypeHelper::stringOrNull($this->term_from))
+                // The dates are in the filter's time zone, as the query reads them
+                $filterTz = Timezone::findDateTimeZone($this->timezone);
+                $from = DateTimeHelper::parse(TypeHelper::stringOrNull($this->term_from), $filterTz)
                     ?? new DateTimeImmutable('@0'); // 1970-01-01 00:00:00 UTC
-                $to = DateTimeHelper::parse(TypeHelper::stringOrNull($this->term_to)) ?? $now;
+                $to = DateTimeHelper::parse(TypeHelper::stringOrNull($this->term_to), $filterTz) ?? $now;
                 $push('term', 'term');
                 $push('term_from', $format($from->setTimezone(new DateTimeZone($tz))));
                 $push('term_to', $format($to->setTimezone(new DateTimeZone($tz))));
