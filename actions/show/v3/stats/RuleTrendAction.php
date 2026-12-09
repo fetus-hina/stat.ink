@@ -12,6 +12,7 @@ namespace app\actions\show\v3\stats;
 use Override;
 use Yii;
 use app\actions\show\v3\stats\ruleTrend\TrendData;
+use app\components\helpers\AppParams;
 use app\components\helpers\Rank3Helper;
 use app\components\helpers\TypeHelper;
 use app\models\LobbyGroup3;
@@ -35,7 +36,6 @@ use const SORT_ASC;
 
 /**
  * Trend charts of a rule (turf war or a ranked rule)
- *
  *
  * @phpstan-import-type TrendRow from TrendData
  */
@@ -141,7 +141,6 @@ final class RuleTrendAction extends Action
 
     /**
      * Calculates the chart data. The result is cached.
-     *
      */
     private static function calc(Connection $db, User $user, Rule3 $rule, ?LobbyGroup3 $lobbyGroup): TrendData
     {
@@ -183,7 +182,12 @@ final class RuleTrendAction extends Action
 
         return TypeHelper::instanceOf(
             Yii::$app->cache->getOrSet(
-                [__METHOD__, TrendData::class, $command->rawSql],
+                [
+                    'id' => __METHOD__,
+                    'revision' => AppParams::gitRevision()?->longHash,
+                    'sql' => $command->rawSql,
+                    'version' => 1,
+                ],
                 static fn (): TrendData => TrendData::fromRows(
                     self::convertRows(array_values($command->queryAll())),
                     self::MAX_POINTS,

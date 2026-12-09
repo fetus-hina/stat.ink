@@ -22,6 +22,12 @@ final readonly class ScheduleSpecialStats
     /**
      * @param int $count The jobs
      * @param int $cleared The cleared jobs
+     * @param int|float|numeric-string|null $avgWaves
+     * @param int|float|numeric-string|null $avgGolden
+     * @param int|float|numeric-string|null $avgPower
+     * @param int|float|numeric-string|null $avgRescues
+     * @param int|float|numeric-string|null $avgRescued
+     * @param int|float|numeric-string|null $avgDefeatBoss
      */
     public function __construct(
         public int $specialId,

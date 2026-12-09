@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\actions\salmon\v3\stats\schedule;
 
-use app\components\helpers\TypeHelper;
 use app\models\SalmonSchedule3;
 use app\models\Special3;
 use app\models\User;
@@ -79,7 +78,8 @@ trait SpecialTrait
 
         $stats = [];
         foreach ($rows as $row) {
-            $stats[TypeHelper::int($row['special_id'])] = ScheduleSpecialStats::fromRow($row);
+            $stat = ScheduleSpecialStats::fromRow($row);
+            $stats[$stat->specialId] = $stat;
         }
 
         return $stats;

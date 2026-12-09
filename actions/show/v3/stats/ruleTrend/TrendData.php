@@ -64,7 +64,7 @@ final readonly class TrendData
     /**
      * @param list<TrendRow> $rows The battles, oldest first
      * @param int<2, max> $maxPoints The maximum number of the points of the chart of all battles
-     * @param int $recentBattles The number of the battles of the chart of recent battles
+     * @param int<1, max> $recentBattles The number of the battles of the chart of recent battles
      */
     public static function fromRows(array $rows, int $maxPoints, int $recentBattles): self
     {
