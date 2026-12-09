@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
+use app\actions\show\v3\stats\WinKdStats;
 use app\models\Rule3;
 use app\models\User;
 use app\models\Weapon3;
@@ -19,10 +19,10 @@ use yii\web\View;
  * @var User $user
  * @var View $this
  * @var Weapon3 $weapon
- * @var array<string, mixed>|null $stats
+ * @var WinKdStats|null $stats
  */
 
-if (($stats ?? []) === []) {
+if ($stats === null) {
   echo Html::tag('td', '', ['data-sort-value' => '0']);
   return;
 }
@@ -30,7 +30,10 @@ if (($stats ?? []) === []) {
 echo Html::tag(
   'td',
   implode('', [
-    $this->render('cell-data-chart', compact('stats')),
+    $this->render('//show-v3/stats/win-kd/chart', [
+      'battles' => $stats->battles,
+      'wins' => $stats->wins,
+    ]),
     $this->render(
       'cell-data-data',
       compact('rule', 'stats', 'user', 'weapon'),
@@ -38,7 +41,7 @@ echo Html::tag(
   ]),
   [
     'data' => [
-      'sort-value' => TypeHelper::intOrNull($stats['battles'] ?? null) ?? 0,
+      'sort-value' => $stats->battles,
     ],
   ],
 );

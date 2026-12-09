@@ -72,8 +72,9 @@ use yii\web\View;
     ]) . "\n" ?>
   </div>
   <div class="col-xs-6">
-    <?= $this->render('//show-v3/stats/map-rule/table/body/cell-data-chart', [
-      'stats' => $mapInfo['stats'],
+    <?= $this->render('//show-v3/stats/win-kd/chart', [
+      'battles' => (int)$mapInfo['stats']['battles'],
+      'wins' => (int)$mapInfo['stats']['wins'],
     ]) . "\n" ?>
   </div>
 </div>

@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
+use app\actions\show\v3\stats\WinKdStats;
 use app\models\User;
 use app\models\Weapon3;
 use yii\helpers\Html;
@@ -17,14 +17,12 @@ use yii\web\View;
  * @var User $user
  * @var View $this
  * @var Weapon3 $weapon
- * @var array<string, array<string, mixed>>|null $stats
+ * @var array<string, WinKdStats>|null $stats
  */
 
 $totalBattles = 0;
-if (($stats ?? []) !== []) {
-  foreach ($stats as $info) {
-    $totalBattles += TypeHelper::intOrNull($info['battles'] ?? null) ?? 0;
-  }
+foreach ($stats ?? [] as $info) {
+  $totalBattles += $info->battles;
 }
 
 echo Html::tag(

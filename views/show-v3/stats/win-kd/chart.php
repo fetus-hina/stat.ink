@@ -9,19 +9,17 @@ declare(strict_types=1);
 
 use app\assets\RatioAsset;
 use app\assets\SimpleWinLosePieAsset;
-use app\components\helpers\TypeHelper;
 use yii\helpers\Html;
 use yii\helpers\Json;
 use yii\web\View;
 
 /**
  * @var View $this
- * @var array<string, mixed> $stats
+ * @var int $battles
+ * @var int $wins
  */
 
-$n = TypeHelper::intOrNull($stats['battles'] ?? null);
-$win = (int)TypeHelper::intOrNull($stats['wins'] ?? null);
-if ($n < 1) {
+if ($battles < 1) {
   return;
 }
 
@@ -40,8 +38,8 @@ echo Html::tag(
         'lose' => Yii::t('app-results', 'Lose'),
       ]),
       'values' => Json::encode([
-        'win' => $win,
-        'lose' => $n - $win,
+        'win' => $wins,
+        'lose' => $battles - $wins,
       ]),
     ],
   ]),

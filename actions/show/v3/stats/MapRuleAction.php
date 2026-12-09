@@ -113,7 +113,7 @@ final class MapRuleAction extends Action
     }
 
     /**
-     * @return array<string, array<string, array<string, mixed>>> `[mapKey => [ruleKey => data]]`
+     * @return array<string, array<string, WinKdStats>> `[mapKey => [ruleKey => stats]]`
      */
     private function makeMapStats(Connection $db, User $user, Battle3FilterForm $form): array
     {
@@ -152,14 +152,14 @@ final class MapRuleAction extends Action
 
         $stats = [];
         foreach ($q->createCommand($db)->queryAll() as $row) {
-            $stats[TypeHelper::string($row['map_key'])][TypeHelper::string($row['rule_key'])] = $row;
+            $stats[TypeHelper::string($row['map_key'])][TypeHelper::string($row['rule_key'])] = WinKdStats::fromRow($row);
         }
 
         return $stats;
     }
 
     /**
-     * @return array<string, array<string, mixed>> `[ruleKey => data]`
+     * @return array<string, WinKdStats> `[ruleKey => stats]`
      */
     private function makeTotalStats(Connection $db, User $user, Battle3FilterForm $form): array
     {
@@ -195,7 +195,7 @@ final class MapRuleAction extends Action
 
         $stats = [];
         foreach ($q->createCommand($db)->queryAll() as $row) {
-            $stats[TypeHelper::string($row['rule_key'])] = $row;
+            $stats[TypeHelper::string($row['rule_key'])] = WinKdStats::fromRow($row);
         }
 
         return $stats;

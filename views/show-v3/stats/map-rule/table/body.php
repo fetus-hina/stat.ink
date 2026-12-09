@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\WinKdStats;
 use app\models\Map3;
 use app\models\Rule3;
 use app\models\User;
@@ -18,8 +19,8 @@ use yii\web\View;
  * @var View $this
  * @var array<string, Map3> $maps
  * @var array<string, Rule3> $rules
- * @var array<string, array<string, array<string, mixed>>> $mapStats
- * @var array<string, array<string, mixed>> $totalStats
+ * @var array<string, array<string, WinKdStats>> $mapStats
+ * @var array<string, WinKdStats> $totalStats
  */
 
 echo Html::tag(
