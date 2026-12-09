@@ -367,24 +367,21 @@ final class BattleFilterForm extends Model
                 break;
 
             case '24h':
-                $push('term', 'term');
-                $push('term_from', $format($now->sub(new DateInterval('PT24H'))));
-                $push('term_to', $format($now));
-                $push('timezone', $tz);
-                break;
-
             case 'today':
+                // Up to now
+                [$from] = DateTimeHelper::termRange($this->term === '24h' ? '24h' : 'today', $now);
                 $push('term', 'term');
-                $push('term_from', $now->format('Y-m-d 00:00:00'));
+                $push('term_from', $format($from));
                 $push('term_to', $format($now));
                 $push('timezone', $tz);
                 break;
 
             case 'yesterday':
-                $t = $now->setTime(12, 0, 0)->sub(new DateInterval('P1D'));
+                // The term filter includes term_to, so the day ends one second before the next day
+                [$from, $to] = DateTimeHelper::termRange('yesterday', $now);
                 $push('term', 'term');
-                $push('term_from', $t->format('Y-m-d 00:00:00'));
-                $push('term_to', $t->format('Y-m-d 23:59:59'));
+                $push('term_from', $format($from));
+                $push('term_to', $format($to->sub(new DateInterval('PT1S'))));
                 $push('timezone', $tz);
                 break;
 

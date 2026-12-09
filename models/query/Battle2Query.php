@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\models\query;
 
-use DateInterval;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Exception;
@@ -241,27 +240,19 @@ final class Battle2Query extends ActiveQuery
                 break;
 
             case '24h':
-                $t = $now->sub(new DateInterval('PT24H'));
+                // Up to the latest battle, with no end
+                [$from] = DateTimeHelper::termRange('24h', $now);
                 $this->andWhere(
-                    ['>', $date, $t->format(DateTimeInterface::ATOM)],
+                    ['>', $date, $from->format(DateTimeInterface::ATOM)],
                 );
                 break;
 
             case 'today':
-                $today = $now->setTime(0, 0, 0);
-                $tomorrow = $today->add(new DateInterval('P1D'));
-                $this->andWhere(['and',
-                    ['>=', $date, $today->format(DateTimeInterface::ATOM)],
-                    ['<', $date, $tomorrow->format(DateTimeInterface::ATOM)],
-                ]);
-                break;
-
             case 'yesterday':
-                $today = $now->setTime(0, 0, 0);
-                $yesterday = $today->sub(new DateInterval('P1D'));
+                [$from, $to] = DateTimeHelper::termRange($term === 'today' ? 'today' : 'yesterday', $now);
                 $this->andWhere(['and',
-                    ['>=', $date, $yesterday->format(DateTimeInterface::ATOM)],
-                    ['<', $date, $today->format(DateTimeInterface::ATOM)],
+                    ['>=', $date, $from->format(DateTimeInterface::ATOM)],
+                    ['<', $date, $to->format(DateTimeInterface::ATOM)],
                 ]);
                 break;
 
