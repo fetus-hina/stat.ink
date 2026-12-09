@@ -48,6 +48,7 @@ final class CounterAction extends Action
             try {
                 return $this->make();
             } catch (Throwable $e) {
+                Yii::error($e, __METHOD__);
             }
         }
 
@@ -63,12 +64,12 @@ final class CounterAction extends Action
             __METHOD__,
             static fn (): array => Yii::$app->db->transaction(
                 static fn (Connection $db): array => [
-                    'battle1' => Battle::getRoughCount(),
-                    'battle2' => Battle2::getRoughCount(),
-                    'battle3' => self::getBattle3RoughCount($db),
-                    'salmon2' => Salmon2::getRoughCount(),
-                    'salmon3' => self::getSalmon3RoughCount($db),
-                    'user' => User::getRoughCount(),
+                    'battle1' => self::requireCount('battle1', Battle::getRoughCount()),
+                    'battle2' => self::requireCount('battle2', Battle2::getRoughCount()),
+                    'battle3' => self::requireCount('battle3', self::getBattle3RoughCount($db)),
+                    'salmon2' => self::requireCount('salmon2', Salmon2::getRoughCount()),
+                    'salmon3' => self::requireCount('salmon3', self::getSalmon3RoughCount($db)),
+                    'user' => self::requireCount('user', User::getRoughCount()),
                 ],
                 Transaction::REPEATABLE_READ,
             ),
@@ -135,14 +136,10 @@ final class CounterAction extends Action
         string $key,
         string $type,
         string $labelEn,
-        ?int $count,
+        int $count,
         ?string $iconAsset = null,
         ?string $iconFile = null,
     ): array {
-        if ($count === null || $count < 0) {
-            throw new UnexpectedValueException("The count of {$key} is not available");
-        }
-
         $iconUrl = null;
         if ($iconAsset !== null && !TypeHelper::isBlank($iconFile)) {
             $am = Yii::$app->assetManager;
@@ -164,6 +161,18 @@ final class CounterAction extends Action
                 'count' => $count,
             ],
         ];
+    }
+
+    /**
+     * Returns the count, or throws so that the cache does not keep a count that is not available
+     */
+    private static function requireCount(string $key, ?int $count): int
+    {
+        if ($count === null || $count < 0) {
+            throw new UnexpectedValueException("The count of {$key} is not available");
+        }
+
+        return $count;
     }
 
     private static function getBattle3RoughCount(Connection $db): ?int
