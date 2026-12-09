@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use Exception;
 use GdImage;
+use InvalidArgumentException;
 use Override;
 use ParagonIE\ConstantTime\Base32;
 use Yii;
@@ -91,7 +91,7 @@ final class UserIcon extends ActiveRecord
     {
         // phpcs:ignore Generic.PHP.NoSilencedErrors -- broken image data warns; the result tells it
         if (($in = @imagecreatefromstring($binary)) === false) {
-            throw new Exception();
+            throw new InvalidArgumentException('Could not read the image');
         }
         $out = imagecreatetruecolor(self::ICON_WIDTH, self::ICON_HEIGHT);
         $inSize = min(imagesx($in), imagesy($in));
