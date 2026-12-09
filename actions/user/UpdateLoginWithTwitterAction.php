@@ -113,7 +113,7 @@ final class UpdateLoginWithTwitterAction extends Action
                             $transaction,
                             $session,
                             $response,
-                            'Could not save the Twitter link',
+                            'Could not save the Twitter link: ' . Json::encode($info->getErrors()),
                         );
                     }
                     $transaction->commit();

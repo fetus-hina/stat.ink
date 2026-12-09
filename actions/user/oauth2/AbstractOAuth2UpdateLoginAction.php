@@ -21,6 +21,7 @@ use app\components\helpers\db\DeleteResult;
 use app\models\User;
 use yii\base\Action;
 use yii\db\ActiveRecord;
+use yii\helpers\Json;
 use yii\helpers\Url;
 use yii\web\BadRequestHttpException;
 use yii\web\Response;
@@ -145,7 +146,7 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
                         $transaction,
                         $session,
                         $response,
-                        'Could not save the login link',
+                        'Could not save the login link: ' . Json::encode($newLink->getErrors()),
                     );
                 }
                 $transaction->commit();

@@ -17,6 +17,7 @@ use app\components\helpers\db\DeleteResult;
 use app\models\EditIconForm;
 use app\models\User;
 use app\models\UserIcon;
+use yii\helpers\Json;
 use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 use yii\web\UploadedFile;
@@ -110,14 +111,16 @@ final class EditIconAction extends BaseAction
             return false;
         }
 
-        return Yii::$app->db->transactionEx(static function () use ($user, $binary): bool {
+        $category = __METHOD__;
+        return Yii::$app->db->transactionEx(static function () use ($user, $binary, $category): bool {
             if (($current = $user->userIcon) !== null && !DeleteResult::isDeleted($current->delete())) {
-                Yii::error('Could not delete the current icon', __METHOD__);
+                Yii::error('Could not delete the current icon', $category);
                 return false;
             }
 
-            if (!UserIcon::createNew($user->id, $binary)->save()) {
-                Yii::error('Could not save the icon', __METHOD__);
+            $icon = UserIcon::createNew($user->id, $binary);
+            if (!$icon->save()) {
+                Yii::error('Could not save the icon: ' . Json::encode($icon->getErrors()), $category);
                 return false;
             }
 
