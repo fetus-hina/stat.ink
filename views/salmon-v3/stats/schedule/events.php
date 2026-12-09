@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\salmon\v3\stats\schedule\EventStats;
 use app\components\widgets\Icon;
 use app\models\Map3;
 use app\models\SalmonEvent3;
@@ -18,7 +19,6 @@ use yii\helpers\Html;
 use yii\web\View;
 
 /**
- *
  * @var EventStats $eventStats
  * @var Map3|SalmonMap3|null $map
  * @var User $user
@@ -27,7 +27,7 @@ use yii\web\View;
  * @var array<int, SalmonWaterLevel2> $tides
  */
 
-if ($eventStats === []) {
+if ($eventStats->isEmpty()) {
   return;
 }
 

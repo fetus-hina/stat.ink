@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\salmon\v3\stats\schedule\EventStats;
 use app\models\SalmonEvent3;
 use app\models\SalmonWaterLevel2;
 use app\models\User;
@@ -14,7 +15,6 @@ use yii\helpers\Html;
 use yii\web\View;
 
 /**
- *
  * @var EventStats $eventStats
  * @var SalmonEvent3|null $event
  * @var User $user
@@ -22,19 +22,12 @@ use yii\web\View;
  * @var array<int, SalmonWaterLevel2> $tides
  */
 
-$tideStats = $eventStats[$event->id ?? 0] ?? null;
-if (($tideStats ?? []) === []) {
+$tideStats = $eventStats->forEvent($event?->id);
+if ($tideStats === []) {
   return;
 }
 
-$totalWaves = 0;
-$totalWavesPerTide = [];
-foreach ($eventStats as $row1) {
-  foreach ($row1 as $id2 => $row2) {
-    $totalWaves += $row2['waves'];
-    $totalWavesPerTide[$id2] = ($totalWavesPerTide[$id2] ?? 0) + $row2['waves'];
-  }
-}
+$totalWaves = $eventStats->totalWaves();
 
 ?>
 <tr>
@@ -48,12 +41,12 @@ foreach ($eventStats as $row1) {
 <?php foreach ($tides as $tide) { ?>
 <?php $row = $tideStats[$tide->id] ?? null; ?>
   <?= $this->render('event-row/tide', [
-    'cleared' => $row['cleared'] ?? null,
-    'tideWaves' => $totalWavesPerTide[$tide->id] ?? 0,
-    'totalDelivered' => $row['total_delivered'] ?? null,
-    'totalQuota' => $row['total_quota'] ?? null,
+    'cleared' => $row?->cleared,
+    'tideWaves' => $eventStats->tideTotal($tide->id)->waves ?? 0,
+    'totalDelivered' => $row?->totalDelivered,
+    'totalQuota' => $row?->totalQuota,
     'totalWaves' => $totalWaves,
-    'waves' => $row['waves'] ?? null,
+    'waves' => $row?->waves,
   ]) . "\n" ?>
 <?php } ?>
 </tr>

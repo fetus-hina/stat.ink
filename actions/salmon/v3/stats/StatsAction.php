@@ -79,7 +79,7 @@ final class StatsAction extends Action
                     'id' => __METHOD__,
                     'revision' => AppParams::gitRevision()?->longHash,
                     'user' => $user->id,
-                    'version' => 10,
+                    'version' => 11,
                 ],
                 fn (): array => [
                     'bossStats' => $this->getBossStats($db, $user, null),

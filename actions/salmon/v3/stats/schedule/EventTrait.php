@@ -25,10 +25,7 @@ use const SORT_ASC;
 
 trait EventTrait
 {
-    /**
-     * @phpstan-return EventStats
-     */
-    private function getEventStats(Connection $db, User $user, ?SalmonSchedule3 $schedule): array
+    private function getEventStats(Connection $db, User $user, ?SalmonSchedule3 $schedule): EventStats
     {
         $waves = $schedule?->is_eggstra_work === true ? 5 : 3;
 
@@ -71,22 +68,7 @@ trait EventTrait
             ])
             ->all($db);
 
-        // Indexed by the event (0 for no event) and then by the tide
-        $stats = [];
-        foreach ($data as $row) {
-            $tideId = TypeHelper::int($row['tide_id']);
-            $eventId = TypeHelper::int($row['event_id']);
-            $stats[$eventId][$tideId] = [
-                'tide_id' => $tideId,
-                'event_id' => $eventId,
-                'waves' => TypeHelper::int($row['waves']),
-                'cleared' => TypeHelper::int($row['cleared']),
-                'total_quota' => TypeHelper::int($row['total_quota']),
-                'total_delivered' => TypeHelper::int($row['total_delivered']),
-            ];
-        }
-
-        return $stats;
+        return EventStats::fromRows($data);
     }
 
     /**

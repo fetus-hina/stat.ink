@@ -176,7 +176,6 @@ parameters:
 
   typeAliases:
     DailyData: 'array{rule_id: int, date: string, count: int, avg: float, final: ?float, max: float, max_id: int, min: float}'
-    EventStats: 'array<int, array<int, array{tide_id: int, event_id: int, waves: int, cleared: int, total_quota: int, total_delivered: int}>>'
     NumericOrNull: 'int|float|numeric-string|null'
     OverfishingStats: 'array{total: TotalEggs, waves: WaveStats[]}'
     SalmonMapTide3: 'array{stage_id: int|null, big_stage_id: int|null, total: int, clear: int, tides: array<int, int>, clears: array<int, int>}'
