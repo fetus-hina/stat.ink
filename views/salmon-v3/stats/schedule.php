@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\salmon\v3\stats\schedule\ScheduleSpecialStats;
 use app\components\helpers\OgpHelper;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\SalmonUserInfo3;
@@ -45,7 +46,7 @@ use yii\web\View;
  * @var array<int, SalmonWeapon3> $weapons
  * @var array<int, Special3> $specials
  * @var array<int, WeaponStats> $weaponStats
- * @var array<int, array<string, mixed>> $specialStats
+ * @var array<int, ScheduleSpecialStats> $specialStats
  * @var array<int, array{boss_id: int, appearances: int, defeated: int, defeated_by_me: int}> $bossStats
  * @var array<int, array{king_id: int, appearances: int, defeated: int}> $kingStats
  * @var array<string, scalar|null> $stats

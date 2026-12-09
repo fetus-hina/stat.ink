@@ -79,25 +79,7 @@ trait SpecialTrait
 
         $stats = [];
         foreach ($rows as $row) {
-            $specialId = TypeHelper::int($row['special_id']);
-            $stats[$specialId] = [
-                'special_id' => $specialId,
-                'count' => TypeHelper::int($row['count']),
-                'cleared' => TypeHelper::int($row['cleared']),
-                'avg_waves' => TypeHelper::numericOrNull($row['avg_waves']),
-                'max_golden' => TypeHelper::intOrNull($row['max_golden']),
-                'total_golden' => TypeHelper::intOrNull($row['total_golden']),
-                'avg_golden' => TypeHelper::numericOrNull($row['avg_golden']),
-                'max_power' => TypeHelper::intOrNull($row['max_power']),
-                'total_power' => TypeHelper::intOrNull($row['total_power']),
-                'avg_power' => TypeHelper::numericOrNull($row['avg_power']),
-                'total_rescues' => TypeHelper::intOrNull($row['total_rescues']),
-                'avg_rescues' => TypeHelper::numericOrNull($row['avg_rescues']),
-                'total_rescued' => TypeHelper::intOrNull($row['total_rescued']),
-                'avg_rescued' => TypeHelper::numericOrNull($row['avg_rescued']),
-                'total_defeat_boss' => TypeHelper::intOrNull($row['total_defeat_boss']),
-                'avg_defeat_boss' => TypeHelper::numericOrNull($row['avg_defeat_boss']),
-            ];
+            $stats[TypeHelper::int($row['special_id'])] = ScheduleSpecialStats::fromRow($row);
         }
 
         return $stats;
