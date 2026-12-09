@@ -8,12 +8,13 @@
 declare(strict_types=1);
 
 use app\actions\show\v3\stats\RuleTrendAction;
+use app\actions\show\v3\stats\ruleTrend\TrendData;
 use yii\helpers\Html;
 use yii\web\View;
 
 /**
  * @var View $this
- * @var array<string, mixed> $data
+ * @var TrendData $data
  * @var bool $isRanked
  * @var string $charts
  * @var string $id
@@ -24,12 +25,12 @@ echo Html::tag('h2', Html::a(Html::encode($title), '#' . $id), ['id' => $id]) . 
 
 echo $this->render('chart', [
   'isRanked' => $isRanked,
-  'showPerBattle' => $data['thinned'] !== true,
+  'showPerBattle' => !$data->thinned,
   'kind' => $charts,
-  'series' => $data['all'],
+  'series' => $data->all,
 ]) . "\n";
 
-if ($data['recent'] !== null) {
+if ($data->recent !== null) {
   echo Html::tag(
     'h3',
     Html::encode(Yii::t('app', 'Last {n} Battles', ['n' => RuleTrendAction::RECENT_BATTLES])),
@@ -38,6 +39,6 @@ if ($data['recent'] !== null) {
     'isRanked' => $isRanked,
     'showPerBattle' => true,
     'kind' => $charts,
-    'series' => $data['recent'],
+    'series' => $data->recent,
   ]) . "\n";
 }

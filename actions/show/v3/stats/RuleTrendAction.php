@@ -11,8 +11,9 @@ namespace app\actions\show\v3\stats;
 
 use Override;
 use Yii;
+use app\actions\show\v3\stats\ruleTrend\TrendData;
+use app\components\helpers\AppParams;
 use app\components\helpers\Rank3Helper;
-use app\components\helpers\TrendSeries;
 use app\components\helpers\TypeHelper;
 use app\models\LobbyGroup3;
 use app\models\Rule3;
@@ -25,13 +26,8 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 
-use function array_column;
-use function array_keys;
 use function array_map;
-use function array_merge;
-use function array_slice;
 use function array_values;
-use function count;
 use function implode;
 use function is_string;
 use function vsprintf;
@@ -41,35 +37,7 @@ use const SORT_ASC;
 /**
  * Trend charts of a rule (turf war or a ranked rule)
  *
- * @phpstan-type TrendRow array{
- *   is_win: bool,
- *   kill: int|null,
- *   death: int|null,
- *   special: int|null,
- *   inked: int|null,
- *   rank: int|null,
- *   x_power: float|null
- * }
- * @phpstan-type RuleTrendSeries array{
- *   battle: list<int>,
- *   winRate: list<float>,
- *   winRate20: list<float>,
- *   winRate50: list<float>,
- *   killRatio: list<float|null>,
- *   avgKill: list<float|null>,
- *   avgDeath: list<float|null>,
- *   avgSpecial: list<float|null>,
- *   inked: list<int|null>,
- *   avgInked: list<float|null>,
- *   rank: list<int|null>,
- *   xPower: list<float|null>
- * }
- * @phpstan-type RuleTrendData array{
- *   battles: int,
- *   thinned: bool,
- *   all: RuleTrendSeries,
- *   recent: RuleTrendSeries|null
- * }
+ * @phpstan-import-type TrendRow from TrendData
  */
 final class RuleTrendAction extends Action
 {
@@ -173,10 +141,8 @@ final class RuleTrendAction extends Action
 
     /**
      * Calculates the chart data. The result is cached.
-     *
-     * @return RuleTrendData
      */
-    private static function calc(Connection $db, User $user, Rule3 $rule, ?LobbyGroup3 $lobbyGroup): array
+    private static function calc(Connection $db, User $user, Rule3 $rule, ?LobbyGroup3 $lobbyGroup): TrendData
     {
         $query = self::buildBaseQuery($user, $rule)
             ->select([
@@ -214,11 +180,22 @@ final class RuleTrendAction extends Action
 
         $command = $query->createCommand($db);
 
-        /** @var RuleTrendData */
-        return Yii::$app->cache->getOrSet(
-            [__METHOD__, $command->rawSql],
-            static fn (): array => self::makeData(self::convertRows(array_values($command->queryAll()))),
-            self::CACHE_DURATION,
+        return TypeHelper::instanceOf(
+            Yii::$app->cache->getOrSet(
+                [
+                    'id' => __METHOD__,
+                    'revision' => AppParams::gitRevision()?->longHash,
+                    'sql' => $command->rawSql,
+                    'version' => 1,
+                ],
+                static fn (): TrendData => TrendData::fromRows(
+                    self::convertRows(array_values($command->queryAll())),
+                    self::MAX_POINTS,
+                    self::RECENT_BATTLES,
+                ),
+                self::CACHE_DURATION,
+            ),
+            TrendData::class,
         );
     }
 
@@ -252,100 +229,6 @@ final class RuleTrendAction extends Action
             $ret[$group->key] = $group;
         }
 
-        return $ret;
-    }
-
-    /**
-     * @param list<TrendRow> $rows
-     * @return RuleTrendData
-     */
-    private static function makeData(array $rows): array
-    {
-        $wins = array_column($rows, 'is_win');
-
-        /** @var RuleTrendSeries $series */
-        $series = array_merge(
-            [
-                'battle' => array_map(static fn (int $i): int => $i + 1, array_keys($rows)),
-                'winRate20' => TrendSeries::movingRate($wins, 20),
-                'winRate50' => TrendSeries::movingRate($wins, 50),
-                'inked' => array_column($rows, 'inked'),
-                // The rank and X power at the time; filled so that thinning out does not drop them
-                'rank' => TrendSeries::carryForward(array_column($rows, 'rank')),
-                'xPower' => TrendSeries::carryForward(array_column($rows, 'x_power')),
-            ],
-            self::makeCumulativeSeries($rows),
-        );
-
-        $battles = count($rows);
-        $indices = TrendSeries::pickIndices($battles, self::MAX_POINTS);
-
-        return [
-            'battles' => $battles,
-            'thinned' => count($indices) < $battles,
-            'all' => self::mapSeries($series, static fn (array $values): array => TrendSeries::pick($values, $indices)),
-            'recent' => $battles > self::RECENT_BATTLES
-                ? array_merge(
-                    self::mapSeries(
-                        $series,
-                        static fn (array $values): array => array_slice($values, -self::RECENT_BATTLES),
-                    ),
-                    // Cumulative values within the recent battles
-                    self::makeCumulativeSeries(array_slice($rows, -self::RECENT_BATTLES)),
-                )
-                : null,
-        ];
-    }
-
-    /**
-     * @param list<TrendRow> $rows
-     * @return array{
-     *   winRate: list<float>,
-     *   killRatio: list<float|null>,
-     *   avgKill: list<float|null>,
-     *   avgDeath: list<float|null>,
-     *   avgSpecial: list<float|null>,
-     *   avgInked: list<float|null>
-     * }
-     */
-    private static function makeCumulativeSeries(array $rows): array
-    {
-        $kills = array_column($rows, 'kill');
-        $deaths = array_column($rows, 'death');
-
-        // Kills and deaths are counted only when both of them are known
-        $hasKD = array_map(
-            static fn (array $row): bool => $row['kill'] !== null && $row['death'] !== null,
-            $rows,
-        );
-
-        return [
-            'winRate' => TrendSeries::cumulativeRate(array_column($rows, 'is_win')),
-            'killRatio' => TrendSeries::cumulativeRatio($kills, $deaths),
-            'avgKill' => TrendSeries::cumulativeAverage(
-                array_map(static fn (?int $v, bool $ok): ?int => $ok ? $v : null, $kills, $hasKD),
-            ),
-            'avgDeath' => TrendSeries::cumulativeAverage(
-                array_map(static fn (?int $v, bool $ok): ?int => $ok ? $v : null, $deaths, $hasKD),
-            ),
-            'avgSpecial' => TrendSeries::cumulativeAverage(array_column($rows, 'special')),
-            'avgInked' => TrendSeries::cumulativeAverage(array_column($rows, 'inked')),
-        ];
-    }
-
-    /**
-     * @param RuleTrendSeries $series
-     * @param callable(list<mixed>): list<mixed> $callback
-     * @return RuleTrendSeries
-     */
-    private static function mapSeries(array $series, callable $callback): array
-    {
-        $ret = [];
-        foreach ($series as $key => $values) {
-            $ret[$key] = $callback($values);
-        }
-
-        /** @var RuleTrendSeries */
         return $ret;
     }
 
