@@ -6,6 +6,7 @@ namespace tests\helpers;
 
 use Codeception\Test\Unit;
 use DateTimeImmutable;
+use DateTimeInterface;
 use DateTimeZone;
 use app\components\helpers\YearMonth;
 
@@ -58,6 +59,37 @@ final class YearMonthTest extends Unit
             'empty' => ['', null],
             'version tag' => ['v2.12.0', null],
         ];
+    }
+
+    /**
+     * @dataProvider provideMonthStarts
+     */
+    public function testMonthStartFromString(string $input, ?string $expected): void
+    {
+        $actual = YearMonth::monthStartFromString($input);
+        $this->assertSame($expected, $actual?->format(DateTimeInterface::ATOM));
+    }
+
+    /**
+     * @return array<string, array{string, ?string}>
+     */
+    public function provideMonthStarts(): array
+    {
+        return [
+            'year and month' => ['2018-07', '2018-07-01T00:00:00+00:00'],
+            'December' => ['2018-12', '2018-12-01T00:00:00+00:00'],
+            'month 00' => ['2018-00', null],
+            'month 13' => ['2018-13', null],
+            'with a day' => ['2018-07-01', null],
+            'empty' => ['', null],
+        ];
+    }
+
+    public function testMonthStartFromStringIsUtc(): void
+    {
+        $actual = YearMonth::monthStartFromString('2018-07');
+        $this->assertNotNull($actual);
+        $this->assertSame('+00:00', $actual->format('P'));
     }
 
     public function testFromDateTimeUsesUtcWallClock(): void

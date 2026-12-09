@@ -37,14 +37,29 @@ final class YearMonth
      */
     public static function fromYearMonthString(string $value): ?int
     {
+        $monthStart = self::monthStartFromString($value);
+        return $monthStart === null ? null : self::fromDateTime($monthStart);
+    }
+
+    /**
+     * Returns the start of the month of a "YYYY-MM" string in UTC
+     *
+     * Returns null when the string is not a year and a valid month.
+     */
+    public static function monthStartFromString(string $value): ?DateTimeImmutable
+    {
         if (preg_match('/\A(\d{4})-(\d{2})\z/', $value, $match) !== 1) {
             return null;
         }
 
         $month = intval($match[2], 10);
-        return $month >= 1 && $month <= 12
-            ? intval($match[1], 10) * 100 + $month
-            : null;
+        if ($month < 1 || $month > 12) {
+            return null;
+        }
+
+        return new DateTimeImmutable('now', new DateTimeZone('Etc/UTC'))
+            ->setDate(intval($match[1], 10), $month, 1)
+            ->setTime(0, 0, 0);
     }
 
     private function __construct()
