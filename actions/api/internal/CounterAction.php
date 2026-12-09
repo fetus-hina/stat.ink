@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal;
 
-use Exception;
 use Throwable;
+use UnexpectedValueException;
 use Yii;
 use app\assets\s3PixelIcons\LobbyIconAsset;
 use app\assets\s3PixelIcons\SalmonModeIconAsset;
@@ -140,7 +140,7 @@ final class CounterAction extends Action
         ?string $iconFile = null,
     ): array {
         if ($count === null || $count < 0) {
-            throw new Exception();
+            throw new UnexpectedValueException("The count of {$key} is not available");
         }
 
         $iconUrl = null;
