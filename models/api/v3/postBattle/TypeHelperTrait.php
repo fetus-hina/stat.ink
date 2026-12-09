@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\models\api\v3\postBattle;
 
+use DateTimeImmutable;
+use DateTimeInterface;
 use app\components\helpers\TypeHelper;
 use app\models\Event3;
 use app\models\EventPeriod3;
@@ -16,7 +18,6 @@ use yii\db\ActiveRecord;
 
 use function filter_var;
 use function floor;
-use function gmdate;
 use function is_array;
 use function is_bool;
 use function is_float;
@@ -138,7 +139,7 @@ trait TypeHelperTrait
             return null;
         }
 
-        return gmdate('Y-m-d\TH:i:sP', $value);
+        return DateTimeImmutable::createFromTimestamp($value)->format(DateTimeInterface::ATOM);
     }
 
     /**

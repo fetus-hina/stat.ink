@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\models\api\v1;
 
+use DateInterval;
+use DateTimeImmutable;
 use Exception;
 use Generator;
 use NoDiscard;
@@ -57,7 +59,6 @@ use function explode;
 use function file_get_contents;
 use function filter_var;
 use function get_object_vars;
-use function gmdate;
 use function hash_hmac;
 use function imagecreatefromstring;
 use function implode;
@@ -75,6 +76,7 @@ use function preg_last_error_msg;
 use function preg_match;
 use function preg_replace;
 use function rtrim;
+use function sprintf;
 use function strtolower;
 use function substr;
 use function trim;
@@ -299,14 +301,15 @@ final class PostBattleForm extends Model
         if (($user = $this->getUser()) === null) {
             return null;
         }
-        $t = DateTimeHelper::requestTime();
+        $threshold = DateTimeHelper::utcNow()
+            ->sub(new DateInterval(sprintf('PT%dS', static::SAME_BATTLE_THRESHOLD_TIME)));
         return Battle::find()
             ->where(['and',
                 [
                     'user_id' => $user->id,
                     'client_uuid' => $this->uuid,
                 ],
-                ['>=', 'at', gmdate('Y-m-d H:i:sP', $t - static::SAME_BATTLE_THRESHOLD_TIME)],
+                ['>=', 'at', $threshold->format('Y-m-d H:i:sP')],
             ])
             ->limit(1)
             ->one();
@@ -650,10 +653,10 @@ final class PostBattleForm extends Model
         $o->his_team_color_hue = InputValueHelper::teamColorHue($this->his_team_color);
         $o->his_team_color_rgb = InputValueHelper::teamColorRgb($this->his_team_color);
         $o->start_at = !TypeHelper::isBlank($this->start_at)
-            ? gmdate('Y-m-d H:i:sP', (int)TypeHelper::stringOrEmpty($this->start_at))
+            ? DateTimeImmutable::createFromTimestamp((int)TypeHelper::stringOrEmpty($this->start_at))->format('Y-m-d H:i:sP')
             : null;
         $o->end_at = !TypeHelper::isBlank($this->end_at)
-            ? gmdate('Y-m-d H:i:sP', (int)TypeHelper::stringOrEmpty($this->end_at))
+            ? DateTimeImmutable::createFromTimestamp((int)TypeHelper::stringOrEmpty($this->end_at))->format('Y-m-d H:i:sP')
             : new Now();
         $o->agent_id = null;
         $o->ua_custom = InputValueHelper::optionalString($this->agent_custom);
@@ -691,11 +694,11 @@ final class PostBattleForm extends Model
         }
 
         if ($this->getIsTest()) {
-            $now = DateTimeHelper::requestTime();
+            $now = DateTimeHelper::utcNow()->format('Y-m-d H:i:sP');
             $o->id = 0;
             foreach ($o->attributes as $k => $v) {
                 if ($v instanceof Now) {
-                    Yii::configure($o, [$k => gmdate('Y-m-d H:i:sP', $now)]);
+                    Yii::configure($o, [$k => $now]);
                 }
             }
         }
