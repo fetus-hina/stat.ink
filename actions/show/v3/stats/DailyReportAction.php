@@ -10,12 +10,9 @@ declare(strict_types=1);
 namespace app\actions\show\v3\stats;
 
 use DateTimeInterface;
-use LogicException;
 use Override;
 use Yii;
 use app\actions\show\v3\stats\dailyReport\Day;
-use app\actions\show\v3\stats\dailyReport\Row;
-use app\actions\show\v3\stats\dailyReport\Summary;
 use app\components\helpers\TypeHelper;
 use app\models\Lobby3;
 use app\models\Map3;
@@ -37,13 +34,8 @@ use function array_map;
 use function array_unique;
 use function array_values;
 use function implode;
-use function krsort;
 use function sprintf;
-use function strnatcasecmp;
-use function usort;
 use function vsprintf;
-
-use const SORT_STRING;
 
 final class DailyReportAction extends Action
 {
@@ -119,60 +111,16 @@ final class DailyReportAction extends Action
             return [];
         }
 
-        $columns = array_keys(self::getStatsColumns());
+        $detailRows = array_values(array_filter($rows, static fn (array $row): bool => !Day::isDailyTotal($row)));
 
-        // GROUPING(...) = 1 means the row is the daily total (grouped by date only)
-        $dailyRows = array_values(array_filter($rows, static fn (array $row): bool => TypeHelper::int($row['is_daily']) === 1));
-        $detailRows = array_values(array_filter($rows, static fn (array $row): bool => TypeHelper::int($row['is_daily']) !== 1));
-
-        $lobbies = self::fetchModels(Lobby3::class, $detailRows, 'lobby_id');
-        $rules = self::fetchModels(Rule3::class, $detailRows, 'rule_id');
-        $maps = self::fetchModels(Map3::class, $detailRows, 'map_id');
-        $weapons = self::fetchModels(Weapon3::class, $detailRows, 'weapon_id');
-
-        /** @var array<string, list<Row>> $rowsByDate */
-        $rowsByDate = [];
-        foreach ($detailRows as $row) {
-            $rowsByDate[TypeHelper::string($row['date'])][] = new Row(
-                lobby: TypeHelper::instanceOf($lobbies[TypeHelper::int($row['lobby_id'])] ?? null, Lobby3::class),
-                rule: TypeHelper::instanceOf($rules[TypeHelper::int($row['rule_id'])] ?? null, Rule3::class),
-                map: TypeHelper::instanceOf($maps[TypeHelper::int($row['map_id'])] ?? null, Map3::class),
-                weapon: TypeHelper::instanceOf($weapons[TypeHelper::int($row['weapon_id'])] ?? null, Weapon3::class),
-                summary: Summary::fromRow($row, $columns),
-            );
-        }
-
-        /** @var array<string, Day> $days */
-        $days = [];
-        foreach ($dailyRows as $row) {
-            $date = TypeHelper::string($row['date']);
-            $dayRows = $rowsByDate[$date] ?? [];
-            unset($rowsByDate[$date]);
-            usort(
-                $dayRows,
-                static fn (Row $a, Row $b): int => $a->lobby->rank <=> $b->lobby->rank
-                    ?: $a->rule->rank <=> $b->rule->rank
-                    ?: strnatcasecmp(Yii::t('app-map3', $a->map->name), Yii::t('app-map3', $b->map->name))
-                    ?: strnatcasecmp(
-                        Yii::t('app-weapon3', $a->weapon->name),
-                        Yii::t('app-weapon3', $b->weapon->name),
-                    ),
-            );
-
-            $days[$date] = new Day(
-                date: $date,
-                summary: Summary::fromRow($row, $columns),
-                rows: $dayRows,
-            );
-        }
-
-        if ($rowsByDate !== []) {
-            throw new LogicException('Daily total is missing for ' . implode(', ', array_keys($rowsByDate)));
-        }
-
-        krsort($days, SORT_STRING);
-
-        return array_values($days);
+        return Day::buildList(
+            $rows,
+            self::fetchModels(Lobby3::class, $detailRows, 'lobby_id'),
+            self::fetchModels(Rule3::class, $detailRows, 'rule_id'),
+            self::fetchModels(Map3::class, $detailRows, 'map_id'),
+            self::fetchModels(Weapon3::class, $detailRows, 'weapon_id'),
+            array_keys(self::getStatsColumns()),
+        );
     }
 
     /**
