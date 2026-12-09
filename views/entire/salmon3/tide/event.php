@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\salmon3\MapTideStats;
 use app\models\BigrunMap3;
 use app\models\SalmonEvent3;
 use app\models\SalmonMap3;
@@ -20,7 +21,7 @@ use yii\web\View;
  * @var array<int, SalmonEvent3> $events
  * @var array<int, SalmonMap3> $maps
  * @var array<int, SalmonWaterLevel2> $tides
- * @var list<SalmonMapTide3> $mapTides
+ * @var list<MapTideStats> $mapTides
  */
 
 echo Html::tag(
@@ -33,8 +34,8 @@ foreach ($mapTides as $row) {
    * @var SalmonMap3|BigrunMap3|null $map
    */
   $map = match (true) {
-    $row['big_stage_id'] !== null => $bigMaps[$row['big_stage_id']] ?? null,
-    $row['stage_id'] !== null => $maps[$row['stage_id']] ?? null,
+    $row->bigStageId !== null => $bigMaps[$row->bigStageId] ?? null,
+    $row->stageId !== null => $maps[$row->stageId] ?? null,
     default => null,
   };
   if ($map !== null) {
