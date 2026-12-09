@@ -7,17 +7,17 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\seasonXPower\DailyXPower;
 use app\components\helpers\TypeHelper;
 use app\models\Rule3;
 use app\models\Season3;
 use app\models\User;
-use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
 /**
  *
- * @var DailyData[] $dailyData
+ * @var list<DailyXPower> $dailyData
  * @var Rule3[] $rules
  * @var Season3 $season,
  * @var User $user
@@ -34,7 +34,7 @@ $dateFormat = TypeHelper::nonEmptyStringOrNull(
   IntlDatePatternGenerator::create(Yii::$app->getLocale())?->getBestPattern('MMM d'),
 ) ?? 'd MMM';
 
-$data = ArrayHelper::index($dailyData, 'rule_id', 'date');
+$data = DailyXPower::indexByDateAndRule($dailyData);
 
 ?>
 <tbody>
@@ -62,7 +62,7 @@ $data = ArrayHelper::index($dailyData, 'rule_id', 'date');
       ),
       implode('', array_map(
         fn (Rule3 $rule): string => $this->render('tbody/rule', [
-          'data' => ArrayHelper::getValue($data, [$date->format('Y-m-d'), $rule->id]),
+          'data' => $data[$date->format('Y-m-d')][$rule->id] ?? null,
           'date' => $date,
           'rule' => $rule,
           'season' => $season,

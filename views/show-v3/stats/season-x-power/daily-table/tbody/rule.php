@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\actions\show\v3\stats\seasonXPower\DailyXPower;
 use app\models\Rule3;
 use app\models\Season3;
 use app\models\User;
@@ -15,7 +16,7 @@ use yii\web\View;
 
 /**
  *
- * @var DailyData|null $data
+ * @var DailyXPower|null $data
  * @var DateTimeInterface $date
  * @var Rule3 $rule
  * @var Season3 $season,
@@ -23,7 +24,7 @@ use yii\web\View;
  * @var View $this
  */
 
-$number = $data['count'] ?? 0;
+$number = $data->count ?? 0;
 if ($number < 1) {
   for ($i = 0; $i < 3; ++$i) {
     echo Html::tag('td', '-', ['class' => 'text-center text-muted']);
@@ -57,12 +58,12 @@ echo Html::tag(
 
 echo Html::tag(
   'td',
-  Yii::$app->formatter->asPower($data['min'] ?? null),
+  Yii::$app->formatter->asPower($data?->min),
   ['class' => 'text-center'],
 );
 
 echo Html::tag(
   'td',
-  Yii::$app->formatter->asPower($data['max'] ?? null),
+  Yii::$app->formatter->asPower($data?->max),
   ['class' => 'text-center'],
 );
