@@ -12,8 +12,6 @@ namespace app\actions\entire\users;
 use DateInterval;
 use DateTime;
 use DateTimeImmutable;
-use DateTimeZone;
-use Yii;
 use app\actions\entire\UsersAction;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
@@ -92,9 +90,7 @@ trait Splatoon2
      */
     protected function getAgentStats2(): array
     {
-        $endAt = new DateTimeImmutable()
-            ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $endAt = DateTimeHelper::now();
         $startAt = $endAt->sub(new DateInterval('PT24H'));
         $list = array_map(
             static fn (array $row): array => [

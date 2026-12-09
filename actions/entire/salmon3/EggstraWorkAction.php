@@ -33,7 +33,6 @@ use function assert;
 use function ceil;
 use function filter_var;
 use function floor;
-use function gmdate;
 use function is_int;
 use function max;
 use function round;
@@ -234,7 +233,7 @@ final class EggstraWorkAction extends Action
      */
     private static function getSchedules(Connection $db): array
     {
-        $date = gmdate('Y-m-d', DateTimeHelper::requestTime());
+        $date = DateTimeHelper::utcNow()->format('Y-m-d');
         $version = 2;
 
         return Yii::$app->cache->getOrSet(

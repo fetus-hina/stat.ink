@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace app\actions\user;
 
-use DateTime;
 use Override;
 use ParagonIE\ConstantTime\Base64UrlSafe;
 use Yii;
@@ -21,7 +20,6 @@ use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
 
-use function date;
 use function random_bytes;
 
 final class RecoveryKeyCreateAction extends BaseAction
@@ -60,10 +58,7 @@ final class RecoveryKeyCreateAction extends BaseAction
             'user_id' => $ident->id,
             'public_id' => $publicId,
             'secret_hash' => Password::hash($secret),
-            'created_at' => date(
-                DateTime::ATOM,
-                DateTimeHelper::requestTime(),
-            ),
+            'created_at' => DateTimeHelper::isoNow(),
             'created_ip' => $req->userIP,
         ]);
 

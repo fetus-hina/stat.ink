@@ -51,9 +51,7 @@ final class UserStatReportAction extends BaseAction
     #[Override]
     public function run(): ?string
     {
-        $now = new DateTimeImmutable()
-            ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $now = DateTimeHelper::now();
 
         $request = Yii::$app->request;
         $form = UserStatReportForm::validateData([
@@ -92,9 +90,7 @@ final class UserStatReportAction extends BaseAction
 
         $prev = $from->sub(new DateInterval('P1M'));
 
-        $upperBound = new DateTimeImmutable()
-            ->setTimezone($tz)
-            ->setTimestamp(DateTimeHelper::requestTime());
+        $upperBound = DateTimeHelper::now()->setTimezone($tz);
 
         $lowerBound = new DateTimeImmutable('2015-09-01T00:00:00', $tz);
 

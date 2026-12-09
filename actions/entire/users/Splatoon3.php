@@ -12,7 +12,6 @@ namespace app\actions\entire\users;
 use DateInterval;
 use DateTime;
 use DateTimeImmutable;
-use DateTimeZone;
 use NoDiscard;
 use Yii;
 use app\actions\entire\UsersAction;
@@ -115,9 +114,7 @@ trait Splatoon3
     {
         $tz = $this->utc3();
         try {
-            $endAt = new DateTimeImmutable()
-                ->setTimezone(new DateTimeZone('Etc/UTC'))
-                ->setTimestamp(DateTimeHelper::requestTime());
+            $endAt = DateTimeHelper::utcNow();
             $startAt = $endAt->sub(new DateInterval('PT24H'));
             $list = array_map(
                 static fn (array $row): array => [

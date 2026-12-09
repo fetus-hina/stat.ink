@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use DateInterval;
 use DateMalformedStringException;
+use DatePeriod;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
@@ -88,6 +90,39 @@ final class DateTimeHelper
         return new DateTimeImmutable()
             ->setTimezone(new DateTimeZone(Yii::$app->timeZone))
             ->setTimestamp($timestamp);
+    }
+
+    /**
+     * Monday 00:00 of an ISO week in the application's time zone, as strtotime('2023-W49') gives it
+     */
+    public static function isoWeekStart(int $year, int $week): DateTimeImmutable
+    {
+        return new DateTimeImmutable('now', new DateTimeZone(Yii::$app->timeZone))
+            ->setISODate($year, $week, 1)
+            ->setTime(0, 0, 0);
+    }
+
+    /**
+     * The dates from $from to $to, both included, as Y-m-d strings
+     *
+     * @return list<string>
+     */
+    public static function dateRange(string $from, string $to): array
+    {
+        $utc = new DateTimeZone('Etc/UTC');
+        $period = new DatePeriod(
+            new DateTimeImmutable($from, $utc),
+            new DateInterval('P1D'),
+            new DateTimeImmutable($to, $utc),
+            DatePeriod::INCLUDE_END_DATE,
+        );
+
+        $dates = [];
+        foreach ($period as $date) {
+            $dates[] = $date->format('Y-m-d');
+        }
+
+        return $dates;
     }
 
     public static function now(): DateTimeImmutable

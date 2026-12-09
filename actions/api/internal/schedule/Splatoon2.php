@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal\schedule;
 
+use DateTimeImmutable;
 use DateTime;
 use Yii;
 use app\assets\GameModeIconsAsset;
@@ -137,8 +138,8 @@ trait Splatoon2
             'schedules' => array_map(
                 fn (SalmonSchedule2 $sc): array => [
                     'time' => [
-                        strtotime($sc->start_at),
-                        strtotime($sc->end_at),
+                        new DateTimeImmutable($sc->start_at)->getTimestamp(),
+                        new DateTimeImmutable($sc->end_at)->getTimestamp(),
                     ],
                     'maps' => [[
                         'key' => $sc->map->key,

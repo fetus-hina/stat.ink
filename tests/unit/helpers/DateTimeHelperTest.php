@@ -167,4 +167,40 @@ final class DateTimeHelperTest extends Unit
             Yii::$app->timeZone = $tz;
         }
     }
+
+    public function testIsoWeekStart(): void
+    {
+        $tz = Yii::$app->timeZone;
+        try {
+            Yii::$app->timeZone = 'Asia/Tokyo';
+            $this->assertSame(
+                '2023-12-04T00:00:00+09:00',
+                DateTimeHelper::isoWeekStart(2023, 49)->format(DateTimeInterface::ATOM),
+            );
+
+            // The first week of an ISO year can start in the previous calendar year
+            $this->assertSame('2024-12-30', DateTimeHelper::isoWeekStart(2025, 1)->format('Y-m-d'));
+            $this->assertSame('2020-12-28', DateTimeHelper::isoWeekStart(2020, 53)->format('Y-m-d'));
+            $this->assertSame('2021-01-04', DateTimeHelper::isoWeekStart(2021, 1)->format('Y-m-d'));
+
+            Yii::$app->timeZone = 'Etc/UTC';
+            $this->assertSame(
+                '2023-12-04T00:00:00+00:00',
+                DateTimeHelper::isoWeekStart(2023, 49)->format(DateTimeInterface::ATOM),
+            );
+        } finally {
+            Yii::$app->timeZone = $tz;
+        }
+    }
+
+    public function testDateRange(): void
+    {
+        $this->assertSame(
+            ['2024-02-27', '2024-02-28', '2024-02-29', '2024-03-01'],
+            DateTimeHelper::dateRange('2024-02-27', '2024-03-01'),
+        );
+        $this->assertSame(['2023-12-31', '2024-01-01'], DateTimeHelper::dateRange('2023-12-31', '2024-01-01'));
+        $this->assertSame(['2024-03-01'], DateTimeHelper::dateRange('2024-03-01', '2024-03-01'));
+        $this->assertSame([], DateTimeHelper::dateRange('2024-03-02', '2024-03-01'));
+    }
 }

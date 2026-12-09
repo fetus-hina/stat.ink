@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\api\v1;
 
+use DateInterval;
 use Override;
 use Yii;
 use app\components\helpers\DateTimeHelper;
@@ -20,7 +21,6 @@ use yii\web\ViewAction as BaseAction;
 
 use function array_shift;
 use function count;
-use function gmdate;
 use function is_scalar;
 
 final class UserAction extends BaseAction
@@ -49,11 +49,11 @@ final class UserAction extends BaseAction
             }
         }
 
-        $now = DateTimeHelper::requestTime();
+        $now = DateTimeHelper::utcNow();
         $subQuery = new Query()
             ->select(['id' => 'MAX({{battle}}.[[id]])'])
             ->from('battle')
-            ->andWhere(['>=', '{{battle}}.[[at]]', gmdate('Y-m-d H:i:sO', $now - 60 * 86400)])
+            ->andWhere(['>=', '{{battle}}.[[at]]', $now->sub(new DateInterval('P60D'))->format('Y-m-d H:i:sO')])
             ->groupBy('{{battle}}.[[user_id]]');
         if ($user !== null) {
             $subQuery->andWhere(['{{battle}}.[[user_id]]' => $user->id]);

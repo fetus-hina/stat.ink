@@ -39,12 +39,10 @@ use function array_merge;
 use function array_unique;
 use function array_values;
 use function count;
-use function gmdate;
 use function implode;
 use function sprintf;
 use function vsprintf;
 
-use const DATE_ATOM;
 use const SORT_ASC;
 use const SORT_DESC;
 
@@ -57,7 +55,7 @@ final class Splatfest3Action extends Action
         $controller = TypeHelper::instanceOf($this->controller, Controller::class);
         if ($id === null) {
             $model = Splatfest3::find()
-                ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, DateTimeHelper::requestTime())])
+                ->andWhere(['<=', 'start_at', DateTimeHelper::isoUtcNow()])
                 ->orderBy(['start_at' => SORT_DESC])
                 ->limit(1)
                 ->one();
@@ -75,7 +73,7 @@ final class Splatfest3Action extends Action
 
         $model = Splatfest3::find()
             ->andWhere(['id' => $id])
-            ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, DateTimeHelper::requestTime())])
+            ->andWhere(['<=', 'start_at', DateTimeHelper::isoUtcNow()])
             ->orderBy(['start_at' => SORT_DESC])
             ->limit(1)
             ->one();
@@ -141,7 +139,7 @@ final class Splatfest3Action extends Action
     private function getFestList(Connection $db): array
     {
         return Splatfest3::find()
-            ->andWhere(['<=', 'start_at', gmdate(DATE_ATOM, DateTimeHelper::requestTime())])
+            ->andWhere(['<=', 'start_at', DateTimeHelper::isoUtcNow()])
             ->orderBy([
                 'start_at' => SORT_DESC,
                 'id' => SORT_DESC,

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal\latestBattles;
 
+use DateTimeImmutable;
 use Yii;
 use app\assets\GameModeIconsAsset;
 use app\models\Battle2;
@@ -17,7 +18,6 @@ use yii\helpers\Url;
 
 use function in_array;
 use function sprintf;
-use function strtotime;
 use function vsprintf;
 
 trait Battle2Formatter
@@ -132,7 +132,7 @@ trait Battle2Formatter
 
                 return null;
             })(),
-            'time' => strtotime($battle->end_at ?? $battle->created_at),
+            'time' => new DateTimeImmutable($battle->end_at ?? $battle->created_at)->getTimestamp(),
             'rule' => $battle->rule !== null
                 ? [
                     'icon' => Url::to(

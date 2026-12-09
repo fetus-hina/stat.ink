@@ -22,10 +22,7 @@ use yii\web\Response;
 use yii\web\ServerErrorHttpException;
 
 use function assert;
-use function date;
 use function preg_match;
-
-use const DATE_ATOM;
 
 final class DeleteBattleAction extends Action
 {
@@ -55,7 +52,7 @@ final class DeleteBattleAction extends Action
         }
 
         $model->is_deleted = true;
-        $model->updated_at = date(DATE_ATOM, DateTimeHelper::requestTime());
+        $model->updated_at = DateTimeHelper::isoNow();
         if (!$model->save(false)) {
             throw new ServerErrorHttpException();
         }

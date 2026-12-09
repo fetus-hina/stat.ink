@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal\latestBattles;
 
+use DateTimeImmutable;
 use Yii;
 use app\models\Battle;
 use statink\yii2\stages\spl1\StagesAsset;
@@ -16,7 +17,6 @@ use yii\helpers\Url;
 
 use function in_array;
 use function sprintf;
-use function strtotime;
 use function vsprintf;
 
 trait Battle1Formatter
@@ -115,7 +115,7 @@ trait Battle1Formatter
                 }
                 return null;
             })(),
-            'time' => strtotime($battle->end_at ?? $battle->at),
+            'time' => new DateTimeImmutable($battle->end_at ?? $battle->at)->getTimestamp(),
             'rule' => $battle->rule !== null
                 ? [
                     'icon' => null,

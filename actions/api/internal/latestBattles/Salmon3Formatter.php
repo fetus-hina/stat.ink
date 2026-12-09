@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal\latestBattles;
 
+use DateTimeImmutable;
 use Yii;
 use app\assets\s3PixelIcons\ModeBackgroundAsset;
 use app\assets\s3PixelIcons\SalmonModeIconAsset;
@@ -20,7 +21,6 @@ use yii\web\AssetManager;
 
 use function rawurlencode;
 use function sprintf;
-use function strtotime;
 use function vsprintf;
 
 trait Salmon3Formatter
@@ -103,7 +103,7 @@ trait Salmon3Formatter
                 $battle->is_eggstra_work === true => Yii::t('app-salmon3', 'Eggstra Work'),
                 default => Yii::t('app-salmon3', 'Salmon Run'),
             },
-            'time' => strtotime($battle->start_at ?? $battle->created_at),
+            'time' => new DateTimeImmutable($battle->start_at ?? $battle->created_at)->getTimestamp(),
             'rule' => null,
             'url' => Url::to(
                 ['salmon-v3/view',

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal\schedule;
 
+use DateTimeImmutable;
 use DateTime;
 use Yii;
 use app\models\BigrunMap3;
@@ -71,8 +72,8 @@ trait Salmon3
                         ->all(),
                     fn (SalmonSchedule3 $sc): array => [
                         'time' => [
-                            strtotime($sc->start_at),
-                            strtotime($sc->end_at),
+                            new DateTimeImmutable($sc->start_at)->getTimestamp(),
+                            new DateTimeImmutable($sc->end_at)->getTimestamp(),
                         ],
                         'maps' => [
                             $this->salmonMap3($sc->map ?? $sc->bigMap),
