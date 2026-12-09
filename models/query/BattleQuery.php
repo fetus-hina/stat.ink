@@ -11,8 +11,6 @@ namespace app\models\query;
 
 use DateInterval;
 use DateTimeInterface;
-use DateTimeZone;
-use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\BattleSummarizer;
 use app\components\helpers\DateTimeHelper;
@@ -27,7 +25,6 @@ use app\models\Timezone;
 use app\models\Weapon;
 use yii\db\ActiveQuery;
 
-use function is_scalar;
 use function preg_match;
 use function trim;
 
@@ -183,11 +180,7 @@ final class BattleQuery extends ActiveQuery
     public function filterByTerm(?string $value, array $options = []): self
     {
         // 指定されたタイムゾーンで処理する
-        $tzIdent = $options['tz'] ?? Yii::$app->timeZone;
-        if (!is_scalar($tzIdent) || ($tzModel = Timezone::findOne(['identifier' => $tzIdent])) === null) {
-            $tzModel = Timezone::findOne(['identifier' => Yii::$app->timeZone]);
-        }
-        $tz = new DateTimeZone($tzModel->identifier ?? Yii::$app->timeZone);
+        $tz = Timezone::findDateTimeZone($options['tz'] ?? null);
         $now = DateTimeHelper::now()->setTimezone($tz);
         $today = $now->setTime(0, 0, 0);
         $currentPeriod = BattleHelper::calcPeriod($now->getTimestamp());

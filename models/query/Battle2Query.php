@@ -12,10 +12,8 @@ namespace app\models\query;
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeInterface;
-use DateTimeZone;
 use Exception;
 use Throwable;
-use Yii;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\BattleSummarizer;
 use app\components\helpers\DateTimeHelper;
@@ -223,15 +221,7 @@ final class Battle2Query extends ActiveQuery
      */
     public function filterTerm(string $term, array $options): self
     {
-        // DateTimeZone
-        $tz = (static function (?string $tzIdent): DateTimeZone {
-            if (!TypeHelper::isBlank($tzIdent) && (($model = Timezone::findOne(['identifier' => $tzIdent])) !== null)) {
-                return new DateTimeZone($model->identifier);
-            }
-            return new DateTimeZone(Yii::$app->timeZone);
-        })(TypeHelper::stringOrNull($options['timeZone'] ?? null));
-
-        // DateTimeImmutable
+        $tz = Timezone::findDateTimeZone($options['timeZone'] ?? null);
         $now = DateTimeHelper::now()->setTimezone($tz);
         $currentPeriod = BattleHelper::calcPeriod2($now->getTimestamp());
         $date = sprintf('(CASE %s END)::timestamp with time zone', implode(' ', [
@@ -318,10 +308,10 @@ final class Battle2Query extends ActiveQuery
                     $fromStr = TypeHelper::stringOrNull($options['from'] ?? null) ?? '';
                     $toStr = TypeHelper::stringOrNull($options['to'] ?? null) ?? '';
                     $from = $fromStr !== ''
-                        ? new DateTimeImmutable($fromStr)->setTimezone($tz)
+                        ? new DateTimeImmutable($fromStr, $tz)
                         : null;
                     $to = $toStr !== ''
-                        ? new DateTimeImmutable($toStr)->setTimezone($tz)
+                        ? new DateTimeImmutable($toStr, $tz)
                         : null;
                     if ($from !== null) {
                         $this->andWhere(

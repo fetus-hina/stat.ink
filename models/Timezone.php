@@ -9,7 +9,10 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use DateTimeZone;
 use Override;
+use Yii;
+use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -32,6 +35,19 @@ use const SORT_ASC;
  */
 final class Timezone extends ActiveRecord
 {
+    /**
+     * The time zone of a registered identifier, or the application's time zone
+     */
+    public static function findDateTimeZone(mixed $identifier): DateTimeZone
+    {
+        $identifier = TypeHelper::stringOrNull($identifier);
+        $model = !TypeHelper::isBlank($identifier)
+            ? self::findOne(['identifier' => $identifier])
+            : null;
+
+        return new DateTimeZone($model->identifier ?? Yii::$app->timeZone);
+    }
+
     #[Override]
     public static function find(): ActiveQuery
     {
