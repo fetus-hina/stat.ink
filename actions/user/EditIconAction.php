@@ -101,8 +101,12 @@ final class EditIconAction extends BaseAction
         }
 
         $binary = file_get_contents($image->tempName);
-        if (TypeHelper::isBlank($binary)) {
+        if ($binary === false) {
             Yii::error('Could not read the uploaded icon', __METHOD__);
+            return false;
+        }
+        if ($binary === '') {
+            Yii::error('The uploaded icon is empty', __METHOD__);
             return false;
         }
 

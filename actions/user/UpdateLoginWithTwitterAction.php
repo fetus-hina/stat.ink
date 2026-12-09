@@ -17,6 +17,7 @@ use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
+use app\actions\user\traits\UpdateLoginFailureTrait;
 use app\components\helpers\AppParams;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\DeleteResult;
@@ -33,6 +34,8 @@ use function is_string;
 
 final class UpdateLoginWithTwitterAction extends Action
 {
+    use UpdateLoginFailureTrait;
+
     private const string SESSION_KEY_TEMP_CREDS = 'oauth1tempcreds.twitter.update';
     private const string TWITTER_V2_USERS_ME = 'https://api.twitter.com/2/users/me';
 
@@ -77,15 +80,15 @@ final class UpdateLoginWithTwitterAction extends Action
                 }
 
                 $transaction = Yii::$app->db->beginTransaction();
-                $failed = static function () use ($transaction, $session, $response): Response {
-                    $transaction->rollBack();
-                    $session->addFlash('warning', Yii::t('app-user', 'Please try again later.'));
-                    return $response->redirect(Url::to(['user/profile'], true), 303);
-                };
                 try {
                     $info = $user->loginWithTwitter;
                     if ($info !== null && !DeleteResult::isDeleted($info->delete())) {
-                        return $failed();
+                        return self::failToUpdateLogin(
+                            $transaction,
+                            $session,
+                            $response,
+                            'Could not delete the current Twitter link',
+                        );
                     }
 
                     $dupInfo = LoginWithTwitter::findOne(['twitter_id' => $twUser['id']]);
@@ -106,12 +109,22 @@ final class UpdateLoginWithTwitterAction extends Action
                         'name' => $twUser['name'],
                     ]);
                     if (!$info->save()) {
-                        return $failed();
+                        return self::failToUpdateLogin(
+                            $transaction,
+                            $session,
+                            $response,
+                            'Could not save the Twitter link',
+                        );
                     }
                     $transaction->commit();
                     return $response->redirect(Url::to(['user/profile'], true), 303);
                 } catch (Throwable $e) {
-                    return $failed();
+                    return self::failToUpdateLogin(
+                        $transaction,
+                        $session,
+                        $response,
+                        $e,
+                    );
                 }
             } else {
                 $tempCreds = $twitter->getTemporaryCredentials();

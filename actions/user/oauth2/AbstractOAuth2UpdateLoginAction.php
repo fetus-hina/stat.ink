@@ -15,6 +15,7 @@ use Override;
 use RuntimeException;
 use Throwable;
 use Yii;
+use app\actions\user\traits\UpdateLoginFailureTrait;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\DeleteResult;
 use app\models\User;
@@ -30,6 +31,8 @@ use function is_string;
 
 abstract class AbstractOAuth2UpdateLoginAction extends Action
 {
+    use UpdateLoginFailureTrait;
+
     abstract protected function isProviderEnabled(): bool;
 
     abstract protected function createProvider(): AbstractProvider;
@@ -118,15 +121,15 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
             }
 
             $transaction = Yii::$app->db->beginTransaction();
-            $failed = static function () use ($transaction, $session, $response): Response {
-                $transaction->rollBack();
-                $session->addFlash('warning', Yii::t('app-user', 'Please try again later.'));
-                return $response->redirect(Url::to(['user/profile'], true), 303);
-            };
             try {
                 $existing = $this->getCurrentUserLink($user);
                 if ($existing !== null && !DeleteResult::isDeleted($existing->delete())) {
-                    return $failed();
+                    return self::failToUpdateLogin(
+                        $transaction,
+                        $session,
+                        $response,
+                        'Could not delete the current login link',
+                    );
                 }
 
                 $duplicate = $this->findDuplicateLink($externalId);
@@ -138,12 +141,22 @@ abstract class AbstractOAuth2UpdateLoginAction extends Action
 
                 $newLink = $this->createNewLink($user, $externalId, $userData);
                 if (!$newLink->save()) {
-                    return $failed();
+                    return self::failToUpdateLogin(
+                        $transaction,
+                        $session,
+                        $response,
+                        'Could not save the login link',
+                    );
                 }
                 $transaction->commit();
                 return $response->redirect(Url::to(['user/profile'], true), 303);
             } catch (Throwable $e) {
-                return $failed();
+                return self::failToUpdateLogin(
+                    $transaction,
+                    $session,
+                    $response,
+                    $e,
+                );
             }
         }
 
