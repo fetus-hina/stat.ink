@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\battle3FilterForm;
 
+use DateInterval;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
@@ -40,12 +41,9 @@ use yii\db\ActiveRecord;
 use yii\helpers\ArrayHelper;
 
 use function array_filter;
-use function date;
 use function filter_var;
-use function gmdate;
 use function is_int;
 use function is_string;
-use function mktime;
 use function str_starts_with;
 use function substr;
 use function trim;
@@ -255,28 +253,19 @@ trait QueryDecoratorTrait
 
     private function decorateDateFilter(ActiveQuery $query, string $key): void
     {
-        $now = DateTimeHelper::requestTime();
-        $today = mktime(
-            year: (int)date('Y', $now),
-            month: (int)date('n', $now),
-            day: (int)date('j', $now),
-            hour: 0,
-            minute: 0,
-            second: 0,
-        );
-        if ($today === false) {
-            throw new LogicException();
-        }
+        $now = DateTimeHelper::now();
+        $today = $now->setTime(0, 0, 0);
+        $oneDay = new DateInterval('P1D');
 
         [$startT, $endT] = match ($key) {
-            '24h' => [$now - 86400, $now],
-            'today' => [$today, $today + 86400],
-            'yesterday' => [$today - 86400, $today],
+            '24h' => [$now->sub(new DateInterval('PT24H')), $now],
+            'today' => [$today, $today->add($oneDay)],
+            'yesterday' => [$today->sub($oneDay), $today],
             default => throw new LogicException(),
         };
 
-        $start = gmdate(DateTimeInterface::ATOM, $startT);
-        $end = gmdate(DateTimeInterface::ATOM, $endT);
+        $start = $startT->format(DateTimeInterface::ATOM);
+        $end = $endT->format(DateTimeInterface::ATOM);
 
         $query->andWhere(['and',
             ['>=', '{{%battle3}}.[[start_at]]', $start],

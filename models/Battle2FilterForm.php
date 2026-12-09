@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\models;
 
+use DateInterval;
 use DateTimeImmutable;
 use DateTimeZone;
 use Exception;
@@ -27,18 +28,15 @@ use yii\helpers\ArrayHelper;
 use function array_filter;
 use function array_map;
 use function array_merge;
-use function date;
 use function explode;
 use function implode;
 use function in_array;
 use function is_array;
 use function is_scalar;
-use function mktime;
 use function preg_match;
 use function sprintf;
 use function str_starts_with;
 use function strpos;
-use function strtotime;
 use function substr;
 use function trim;
 use function vsprintf;
@@ -519,76 +517,51 @@ final class Battle2FilterForm extends Model
             $push('with_team', $this->with_team);
         }
 
-        $now = DateTimeHelper::requestTime();
+        $now = DateTimeHelper::now();
         $tz = Yii::$app->timeZone;
+        $format = static fn (DateTimeImmutable $time): string => $time->format('Y-m-d H:i:s');
         switch ($this->term) {
             case 'this-period':
-                $pushFilter('period', (string)BattleHelper::calcPeriod2($now));
+                $pushFilter('period', (string)BattleHelper::calcPeriod2($now->getTimestamp()));
                 break;
 
             case 'last-period':
-                $pushFilter('period', (string)BattleHelper::calcPeriod2($now) - 1);
+                $pushFilter('period', (string)BattleHelper::calcPeriod2($now->getTimestamp()) - 1);
                 break;
 
             case '24h':
                 $push('term', 'term');
-                $push('term_from', date('Y-m-d H:i:s', $now - 86400));
-                $push('term_to', date('Y-m-d H:i:s', $now));
+                $push('term_from', $format($now->sub(new DateInterval('PT24H'))));
+                $push('term_to', $format($now));
                 $push('timezone', $tz);
                 break;
 
             case 'today':
                 $push('term', 'term');
-                $push('term_from', date('Y-m-d 00:00:00', $now));
-                $push('term_to', date('Y-m-d H:i:s', $now));
+                $push('term_from', $now->format('Y-m-d 00:00:00'));
+                $push('term_to', $format($now));
                 $push('timezone', $tz);
                 break;
 
             case 'yesterday':
-                $t = TypeHelper::int(mktime(12, 0, 0, (int)date('n', $now), (int)date('j', $now) - 1, (int)date('Y', $now)));
+                $t = $now->setTime(12, 0, 0)->sub(new DateInterval('P1D'));
                 $push('term', 'term');
-                $push('term_from', date('Y-m-d 00:00:00', $t));
-                $push('term_to', date('Y-m-d 23:59:59', $t));
+                $push('term_from', $t->format('Y-m-d 00:00:00'));
+                $push('term_to', $t->format('Y-m-d 23:59:59'));
                 $push('timezone', $tz);
                 break;
 
             case 'this-month-utc':
-                $utcNow = new DateTimeImmutable()
-                    ->setTimezone(new DateTimeZone('Etc/UTC'))
-                    ->setTimestamp($now);
-                $thisMonth = new DateTimeImmutable()
-                    ->setTimezone(new DateTimeZone('Etc/UTC'))
-                    ->setDate((int)$utcNow->format('Y'), (int)$utcNow->format('n'), 1)
-                    ->setTime(0, 0, 0);
                 $pushFilter('period', vsprintf('%d-%d', [
-                    BattleHelper::calcPeriod2($thisMonth->getTimestamp()),
-                    BattleHelper::calcPeriod2($utcNow->getTimestamp()),
+                    BattleHelper::calcPeriod2(DateTimeHelper::utcMonthStart($now)->getTimestamp()),
+                    BattleHelper::calcPeriod2($now->getTimestamp()),
                 ]));
                 break;
 
             case 'last-month-utc':
-                $utcNow = new DateTimeImmutable()
-                    ->setTimezone(new DateTimeZone('Etc/UTC'))
-                    ->setTimestamp($now);
-
-                $lastMonthPeriod = BattleHelper::calcPeriod2(
-                    new DateTimeImmutable()
-                        ->setTimezone(new DateTimeZone('Etc/UTC'))
-                        ->setDate((int)$utcNow->format('Y'), (int)$utcNow->format('n') - 1, 1)
-                        ->setTime(0, 0, 0)
-                        ->getTimestamp(),
-                );
-
-                $thisMonthPeriod = BattleHelper::calcPeriod2(
-                    new DateTimeImmutable()
-                        ->setTimezone(new DateTimeZone('Etc/UTC'))
-                        ->setDate((int)$utcNow->format('Y'), (int)$utcNow->format('n'), 1)
-                        ->setTime(0, 0, 0)
-                        ->getTimestamp(),
-                );
                 $pushFilter('period', vsprintf('%d-%d', [
-                    $lastMonthPeriod,
-                    $thisMonthPeriod - 1,
+                    BattleHelper::calcPeriod2(DateTimeHelper::utcMonthStart($now, -1)->getTimestamp()),
+                    BattleHelper::calcPeriod2(DateTimeHelper::utcMonthStart($now)->getTimestamp()) - 1,
                 ]));
                 break;
 
@@ -602,17 +575,12 @@ final class Battle2FilterForm extends Model
                 break;
 
             case 'term':
-                $from = strtotime($this->term_from ?? '');
-                if ($from === false) {
-                    $from = 0; // 1970-01-01 00:00:00 UTC
-                }
-                $to = strtotime($this->term_to ?? '');
-                if ($to === false) {
-                    $to = DateTimeHelper::requestTime();
-                }
+                $from = DateTimeHelper::parse(TypeHelper::stringOrNull($this->term_from))
+                    ?? new DateTimeImmutable('@0'); // 1970-01-01 00:00:00 UTC
+                $to = DateTimeHelper::parse(TypeHelper::stringOrNull($this->term_to)) ?? $now;
                 $push('term', 'term');
-                $push('term_from', date('Y-m-d H:i:s', $from));
-                $push('term_to', date('Y-m-d H:i:s', $to));
+                $push('term_from', $format($from->setTimezone(new DateTimeZone($tz))));
+                $push('term_to', $format($to->setTimezone(new DateTimeZone($tz))));
                 $push('timezone', $tz);
                 break;
 
@@ -627,7 +595,7 @@ final class Battle2FilterForm extends Model
                         sprintf('%d-%d', $range['min_id'], $range['max_id']),
                     );
                 } elseif (preg_match('/^last-(\d+)-periods/', $this->term ?? '', $match) === 1) {
-                    $currentPeriod = BattleHelper::calcPeriod2($now);
+                    $currentPeriod = BattleHelper::calcPeriod2($now->getTimestamp());
                     $pushFilter(
                         'period',
                         sprintf('%d-%d', $currentPeriod - (int)$match[1] + 1, $currentPeriod),

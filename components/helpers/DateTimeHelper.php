@@ -53,15 +53,16 @@ final class DateTimeHelper
      *
      * Returns null where strtotime() returns false. A blank string is null too, while
      * new DateTimeImmutable('') would be the current time.
+     * A string without an offset is in $timeZone when it is given.
      */
-    public static function parse(?string $value): ?DateTimeImmutable
+    public static function parse(?string $value, ?DateTimeZone $timeZone = null): ?DateTimeImmutable
     {
         if ($value === null || trim($value) === '') {
             return null;
         }
 
         try {
-            return new DateTimeImmutable($value);
+            return new DateTimeImmutable($value, $timeZone);
         } catch (DateMalformedStringException) {
             return null;
         }
@@ -123,6 +124,18 @@ final class DateTimeHelper
         }
 
         return $dates;
+    }
+
+    /**
+     * 00:00 UTC on the first day of the UTC month of $time, moved by $monthOffset months
+     */
+    public static function utcMonthStart(DateTimeInterface $time, int $monthOffset = 0): DateTimeImmutable
+    {
+        $utc = DateTimeImmutable::createFromInterface($time)->setTimezone(new DateTimeZone('Etc/UTC'));
+
+        return $utc
+            ->setDate((int)$utc->format('Y'), (int)$utc->format('n') + $monthOffset, 1)
+            ->setTime(0, 0, 0);
     }
 
     public static function now(): DateTimeImmutable

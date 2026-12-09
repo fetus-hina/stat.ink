@@ -9,11 +9,10 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use DateTimeImmutable;
-use DateTimeZone;
 use Override;
 use Throwable;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\TypeHelper;
 use app\enums\SalmonLobbyFilter3;
@@ -140,9 +139,7 @@ final class Salmon3FilterForm extends Model
         }
 
         try {
-            return new DateTimeImmutable('now', new DateTimeZone(Yii::$app->timeZone))
-                ->setTimestamp($timestamp)
-                ->format('Y-m-d H:i:s');
+            return DateTimeHelper::fromTimestamp($timestamp)->format('Y-m-d H:i:s');
         } catch (Throwable $e) {
         }
         return $value;
