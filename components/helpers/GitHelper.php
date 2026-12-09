@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\components\helpers;
 
 use DateTimeImmutable;
-use Exception;
+use RuntimeException;
 use Yii;
 use yii\i18n\Formatter;
 
@@ -47,7 +47,7 @@ final class GitHelper
         ]);
         $result = ShellCommand::run($cmdline);
         if (!$result->isSuccessful()) {
-            throw new Exception('Could not get commits');
+            throw new RuntimeException('Could not get commits');
         }
 
         $earliest = time();
