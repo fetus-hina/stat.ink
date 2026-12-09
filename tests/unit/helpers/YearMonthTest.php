@@ -34,6 +34,32 @@ final class YearMonthTest extends Unit
         ];
     }
 
+    /**
+     * @dataProvider provideYearMonthStrings
+     */
+    public function testFromYearMonthString(string $input, ?int $expected): void
+    {
+        $this->assertSame($expected, YearMonth::fromYearMonthString($input));
+    }
+
+    /**
+     * @return array<string, array{string, ?int}>
+     */
+    public function provideYearMonthStrings(): array
+    {
+        return [
+            'year and month' => ['2017-07', 201707],
+            'January' => ['2018-01', 201801],
+            'December' => ['2018-12', 201812],
+            'month 00' => ['2018-00', null],
+            'month 13' => ['2018-13', null],
+            'single-digit month' => ['2018-7', null],
+            'with a day' => ['2018-07-01', null],
+            'empty' => ['', null],
+            'version tag' => ['v2.12.0', null],
+        ];
+    }
+
     public function testFromDateTimeUsesUtcWallClock(): void
     {
         $dt = new DateTimeImmutable('2017-08-01T10:00:00', new DateTimeZone('Asia/Tokyo'));

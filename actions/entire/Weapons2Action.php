@@ -12,7 +12,6 @@ namespace app\actions\entire;
 use DateInterval;
 use DateTimeZone;
 use Override;
-use Throwable;
 use Yii;
 use app\actions\entire\weapons2\GroupStats;
 use app\actions\entire\weapons2\RuleStats;
@@ -39,8 +38,6 @@ use function array_last;
 use function array_map;
 use function array_merge;
 use function array_values;
-use function intval;
-use function preg_match;
 use function sprintf;
 use function strnatcasecmp;
 use function usort;
@@ -281,12 +278,7 @@ final class Weapons2Action extends BaseAction
             ])
             ->andWhere(['{{stat_weapon2_use_count_per_month}}.[[rule_id]]' => $rule->id])
             ->groupBy('{{stat_weapon2_use_count_per_month}}.[[weapon_id]]');
-        try {
-            $isApplied = self::filterByForm($query, $form);
-        } catch (Throwable $e) {
-            $isApplied = false;
-        }
-        if (!$isApplied) {
+        if (!self::filterByForm($query, $form)) {
             $query->andWhere('0 = 1');
         }
 
@@ -380,32 +372,15 @@ final class Weapons2Action extends BaseAction
         // phpcs:ignore Generic.CodeAnalysis.EmptyStatement
         if ($term === '') {
             // nothing to do
-        } elseif (preg_match('/^(\d{4})-(\d{2})$/', $term, $match) === 1) {
+        } elseif (($yearMonth = YearMonth::fromYearMonthString($term)) !== null) {
             $query->andWhere([
-                '{{stat_weapon2_use_count_per_month}}.[[year_month]]' =>
-                    intval($match[1], 10) * 100 + intval($match[2], 10),
+                '{{stat_weapon2_use_count_per_month}}.[[year_month]]' => $yearMonth,
             ]);
         } elseif ($versionPrefix === PrefixedKey::VERSION) {
-            if (($v1 = SplatoonVersion2::findOne(['tag' => $versionTag])) === null) {
+            if (($version = SplatoonVersion2::findOne(['tag' => $versionTag])) === null) {
                 return false;
             }
-            $v2 = SplatoonVersion2::find()
-                ->andWhere(['>', 'released_at', $v1->released_at])
-                ->orderBy(['released_at' => SORT_ASC])
-                ->limit(1)
-                ->one();
-            $query->andWhere([
-                '>=',
-                '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
-                YearMonth::fromDateString($v1->released_at),
-            ]);
-            if ($v2 !== null) {
-                $query->andWhere([
-                    '<',
-                    '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
-                    YearMonth::fromDateString($v2->released_at),
-                ]);
-            }
+            self::filterByVersions($query, $version, $version);
         } elseif ($versionPrefix === PrefixedKey::VERSION_GROUP) {
             if (($vg = SplatoonVersionGroup2::findOne(['tag' => $versionTag])) === null) {
                 return false;
@@ -418,30 +393,40 @@ final class Weapons2Action extends BaseAction
             if ($versions === []) {
                 return false;
             }
-            $v1 = array_first($versions);
-            $v2 = array_last($versions);
-            $v3 = SplatoonVersion2::find()
-                ->andWhere(['>', 'released_at', $v2->released_at])
-                ->orderBy(['released_at' => SORT_ASC])
-                ->limit(1)
-                ->one();
-            $query->andWhere([
-                '>=',
-                '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
-                YearMonth::fromDateString($v1->released_at),
-            ]);
-            if ($v3 !== null) {
-                $query->andWhere([
-                    '<',
-                    '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
-                    YearMonth::fromDateString($v3->released_at),
-                ]);
-            }
+            self::filterByVersions($query, array_first($versions), array_last($versions));
         } else {
             return false;
         }
 
         return true;
+    }
+
+    /**
+     * Filters by the months from the release of the first version until the release of the version after the last
+     */
+    private static function filterByVersions(
+        ActiveQuery $query,
+        SplatoonVersion2 $first,
+        SplatoonVersion2 $last,
+    ): void {
+        $query->andWhere([
+            '>=',
+            '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
+            YearMonth::fromDateString($first->released_at),
+        ]);
+
+        $next = SplatoonVersion2::find()
+            ->andWhere(['>', 'released_at', $last->released_at])
+            ->orderBy(['released_at' => SORT_ASC])
+            ->limit(1)
+            ->one();
+        if ($next !== null) {
+            $query->andWhere([
+                '<',
+                '{{stat_weapon2_use_count_per_month}}.[[year_month]]',
+                YearMonth::fromDateString($next->released_at),
+            ]);
+        }
     }
 
     /**
