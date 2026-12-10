@@ -7,7 +7,10 @@
 
 declare(strict_types=1);
 
+use app\actions\entire\knockout\KnockoutCount;
+use app\actions\entire\knockout2\StageRuleKnockouts;
 use app\assets\EntireKnockoutAsset;
+use app\components\helpers\DateTimeHelper;
 use app\components\widgets\SnsWidget;
 use app\models\Knockout2FilterForm;
 use app\models\Map2;
@@ -22,14 +25,7 @@ use yii\widgets\ActiveForm;
 /**
  * @var Knockout2FilterForm $form
  * @var View $this
- * @var array<string, array<string, array{
- *   rule: string,
- *   map: string,
- *   battles: int,
- *   knockouts: int,
- *   avg_game_time: NumericOrNull,
- *   avg_knockout_time: NumericOrNull,
- * }>> $data
+ * @var array<string, array<string, StageRuleKnockouts>> $data By the key of the stage and of the mode
  */
 
 $title = Yii::t('app-entire', 'Knockout Rate');
@@ -60,20 +56,14 @@ asort($maps);
 
 // ルール別の合計データを作成する
 $_total = [];
-foreach ($rules as $_key => $_name) {
-  $_total[$_key] = [
-    'battle' => 0,
-    'ko' => 0,
-  ];
-}
-foreach ($data as $_map) {
-  foreach ($_map as $_key => $_value) {
-    $_cell = $_total[$_key] ?? ['battle' => 0, 'ko' => 0];
-    $_total[$_key] = [
-      'battle' => $_cell['battle'] + (int)$_value['battles'],
-      'ko' => $_cell['ko'] + (int)$_value['knockouts'],
-    ];
+foreach (array_keys($rules) as $_key) {
+  $_counts = [];
+  foreach ($data as $_map) {
+    if (($_stats = $_map[$_key] ?? null) !== null) {
+      $_counts[] = $_stats->count;
+    }
   }
+  $_total[$_key] = KnockoutCount::sum($_counts);
 }
 
 $this->registerCss(Html::renderCss([
@@ -169,11 +159,11 @@ $this->registerCss(Html::renderCss([
           <th><?= $this->render('knockout/legends') ?></th>
 <?php foreach (array_keys($rules) as $_key) { ?>
           <td>
-<?php if ($_total[$_key]['battle'] > 0) { ?>
+<?php if ($_total[$_key]->battles > 0) { ?>
             <?= Html::tag('div', '', [
               'class' => 'pie-flot-container',
               'data' => [
-                'json' => Json::encode($_total[$_key]),
+                'json' => Json::encode($_total[$_key]->pieData()),
               ],
             ]) . "\n" ?>
 <?php } ?>
@@ -189,25 +179,21 @@ $this->registerCss(Html::renderCss([
 <?php foreach (array_keys($rules) as $_ruleKey) { ?>
           <td>
 <?php $_data = $data[$_mapKey][$_ruleKey] ?? null ?>
-<?php if ($_data !== null && $_data['battles'] > 0) { ?>
+<?php if ($_data !== null && $_data->count->battles > 0) { ?>
             <?= Html::tag('div', '', [
               'class' => 'pie-flot-container',
               'data' => [
-                'json' => Json::encode([
-                    'battle' => (int)$_data['battles'],
-                    'ko' => (int)$_data['knockouts'],
-                ]),
+                'json' => Json::encode($_data->count->pieData()),
               ],
             ]) . "\n" ?>
-<?php $_t = (int)round((float)$_data['avg_game_time']); ?>
-<?php if ($_t > 0) { ?>
+<?php if (($_t = $_data->avgGameSeconds()) !== null) { ?>
             <?= Html::tag(
               'p',
               Html::encode(Yii::t(
                 'app',
                 'Avg. game in {time}',
                 [
-                  'time' => sprintf('%d:%02d', intdiv($_t, 60), $_t % 60),
+                  'time' => DateTimeHelper::formatMinutesSeconds($_t),
                 ],
               )),
               [
@@ -215,15 +201,14 @@ $this->registerCss(Html::renderCss([
               ],
             ) . "\n" ?>
 <?php } ?>
-<?php $_t = (int)round((float)($_data['avg_knockout_time'] ?? 300)); ?>
-<?php if ($_t > 0 && $_t < 300) { ?>
+<?php if (($_t = $_data->avgKnockoutSeconds()) !== null) { ?>
             <?= Html::tag(
               'p',
               Html::encode(Yii::t(
                 'app-entire',
                 'Avg. K.O. in {time}',
                 [
-                  'time' => sprintf('%d:%02d', intdiv($_t, 60), $_t % 60),
+                  'time' => DateTimeHelper::formatMinutesSeconds($_t),
                 ],
               )),
               [

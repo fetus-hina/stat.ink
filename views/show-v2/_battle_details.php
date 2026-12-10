@@ -10,6 +10,7 @@ declare(strict_types=1);
 use app\assets\FontAwesomeAsset;
 use app\assets\PhotoSwipeAsset;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\DetailViewHelper;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\BattleDeathReasonsTable;
@@ -814,9 +815,8 @@ use yii\widgets\DetailView;
           return null;
         }
 
-        return vsprintf('%d:%02d (%s)', [
-          (int)floor($value / 60),
-          $value % 60,
+        return vsprintf('%s (%s)', [
+          DateTimeHelper::formatMinutesSeconds($value),
           Yii::t('app-battle', '{sec,plural,=1{# second} other{# seconds}}', ['sec' => $value]),
         ]);
       },

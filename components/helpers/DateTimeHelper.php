@@ -19,7 +19,10 @@ use ValueError;
 use Yii;
 use app\components\helpers\dateTimeHelper\FormatTrait;
 
+use function abs;
+use function intdiv;
 use function microtime;
+use function sprintf;
 use function time;
 use function trim;
 
@@ -84,6 +87,15 @@ final class DateTimeHelper
         }
 
         return $date;
+    }
+
+    /**
+     * Formats seconds as minutes and seconds, such as "4:05", or "-4:05" for negative seconds
+     */
+    public static function formatMinutesSeconds(int $seconds): string
+    {
+        $abs = abs($seconds);
+        return sprintf('%s%d:%02d', $seconds < 0 ? '-' : '', intdiv($abs, 60), $abs % 60);
     }
 
     /**
