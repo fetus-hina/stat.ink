@@ -99,7 +99,7 @@ final class UserStatReportAction extends BaseAction
 
         return $this->controller->render('user-stat-report-month', [
             'user' => $this->user,
-            'list' => $this->query($from, $to),
+            'list' => $this->query($from, $to, $tz),
             'next' => $next <= $upperBound
                 ? Url::to(['show-v2/user-stat-report',
                     'screen_name' => $this->user->screen_name,
@@ -118,9 +118,10 @@ final class UserStatReportAction extends BaseAction
     }
 
     /**
+     * @param DateTimeZone $tz The time zone that the database uses for the date
      * @return list<ReportRow>
      */
-    private function query(DateTimeImmutable $from, DateTimeImmutable $to): array
+    private function query(DateTimeImmutable $from, DateTimeImmutable $to, DateTimeZone $tz): array
     {
         $date = sprintf('(CASE %s END)::date', implode(' ', [
             'WHEN {{battle2}}.[[start_at]] IS NOT NULL THEN {{battle2}}.[[start_at]]',
@@ -208,7 +209,7 @@ final class UserStatReportAction extends BaseAction
                 'mod_special' => 'MODE() WITHIN GROUP (ORDER BY {{battle2}}.[[special]])',
             ]);
         $list = array_map(
-            static fn (array $row): ReportRow => ReportRow::fromRow($row),
+            static fn (array $row): ReportRow => ReportRow::fromRow($row, $tz),
             $query->asArray()->all(),
         );
         usort($list, ReportRow::compare(...));

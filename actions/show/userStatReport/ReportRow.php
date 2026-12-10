@@ -13,7 +13,9 @@ use DateTimeImmutable;
 use DateTimeZone;
 use TypeError;
 use Yii;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\WinRate;
 use yii\helpers\ArrayHelper;
 
 /**
@@ -93,9 +95,12 @@ final readonly class ReportRow
             ?: ArrayHelper::compareLocale($a->weapon_name, $b->weapon_name);
     }
 
+    /**
+     * @see WinRate::fromCounts()
+     */
     public function winRate(): ?float
     {
-        return $this->battles < 1 ? null : $this->wins / $this->battles;
+        return WinRate::fromCounts($this->wins, $this->battles);
     }
 
     public function killsPerBattle(): ?float
@@ -109,14 +114,10 @@ final readonly class ReportRow
     }
 
     /**
-     * Returns the kill ratio, 99.999 for kills without deaths, or null without kills and deaths
+     * @see KillRatio::fromCounts()
      */
     public function killRatio(): ?float
     {
-        if ($this->death > 0) {
-            return $this->kill / $this->death;
-        }
-
-        return $this->kill > 0 ? 99.999 : null;
+        return KillRatio::fromCounts($this->kill, $this->death);
     }
 }

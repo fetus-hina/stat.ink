@@ -82,7 +82,7 @@ final class ReportRowTest extends Unit
 
     public function testKillRatioWithoutDeaths(): void
     {
-        $this->assertSame(99.999, self::row(battles: 1, wins: 1, kill: 3, death: 0)->killRatio());
+        $this->assertSame(99.99, self::row(battles: 1, wins: 1, kill: 3, death: 0)->killRatio());
     }
 
     public function testCompare(): void

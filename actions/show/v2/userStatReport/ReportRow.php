@@ -9,10 +9,13 @@ declare(strict_types=1);
 
 namespace app\actions\show\v2\userStatReport;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use TypeError;
 use Yii;
 use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\WinRate;
 use yii\helpers\ArrayHelper;
 
 use function sprintf;
@@ -25,7 +28,7 @@ use function version_compare;
 final readonly class ReportRow
 {
     /**
-     * @param string $date The day in the Y-m-d format
+     * @param DateTimeImmutable $date The start of the day
      * @param string $ruleName The translated name
      * @param string $mapName The translated name
      * @param string $weaponName The translated name
@@ -33,7 +36,7 @@ final readonly class ReportRow
      * @param int $deathsForRatio The deaths of the battles that have both the kills and the deaths
      */
     public function __construct(
-        public string $date,
+        public DateTimeImmutable $date,
         public int $lobbyId,
         public string $lobbyKey,
         public int $modeId,
@@ -63,12 +66,18 @@ final readonly class ReportRow
      * Builds a row from a result row of the query, translating the names
      *
      * @param array<mixed> $row
+     * @param DateTimeZone $tz The time zone of the date column
      * @throws TypeError
      */
-    public static function fromRow(array $row): self
+    public static function fromRow(array $row, DateTimeZone $tz): self
     {
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', TypeHelper::string($row['date']), $tz);
+        if ($date === false || $date->format('Y-m-d') !== $row['date']) {
+            throw new TypeError('The date is not in the Y-m-d format');
+        }
+
         return new self(
-            date: TypeHelper::string($row['date']),
+            date: $date,
             lobbyId: TypeHelper::int($row['lobby_id']),
             lobbyKey: TypeHelper::string($row['lobby_key']),
             modeId: TypeHelper::int($row['mode_id']),
@@ -96,21 +105,21 @@ final readonly class ReportRow
 
     /**
      * Orders by the date (newest first), the lobby, the mode, the team, the rule, the names of the
-     * stage and the weapon in the order of the language, and the version
+     * stage and the weapon in the order of the language, and the version (newest first)
      *
      * The rows of a day that the game was updated differ only in the version, which the report does
      * not show; it fixes their order.
      */
     public static function compare(self $a, self $b): int
     {
-        return strcmp($b->date, $a->date)
+        return $b->date <=> $a->date
             ?: $a->lobbyId <=> $b->lobbyId
             ?: $a->modeId <=> $b->modeId
             ?: strcmp($a->teamId ?? '', $b->teamId ?? '')
             ?: $a->ruleId <=> $b->ruleId
             ?: ArrayHelper::compareLocale($a->mapName, $b->mapName)
             ?: ArrayHelper::compareLocale($a->weaponName, $b->weaponName)
-            ?: version_compare($a->versionTag, $b->versionTag);
+            ?: version_compare($b->versionTag, $a->versionTag);
     }
 
     /**
@@ -143,9 +152,12 @@ final readonly class ReportRow
         return sprintf('%s-%s-%s', $this->lobbyKey, $this->modeKey, $this->ruleKey);
     }
 
+    /**
+     * @see WinRate::fromCounts()
+     */
     public function winRate(): ?float
     {
-        return $this->battles < 1 ? null : $this->wins / $this->battles;
+        return WinRate::fromCounts($this->wins, $this->battles);
     }
 
     /**

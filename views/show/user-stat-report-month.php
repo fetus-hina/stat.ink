@@ -174,7 +174,7 @@ UserStatReportAsset::register($this);
       ],
       [
         'label' => Yii::t('app-results', 'KR'),
-        'format' => ['decimal', 3],
+        'format' => ['decimal', 2],
         'contentOptions' => static fn (ReportRow $row): array => [
           'class' => 'text-right',
         ],

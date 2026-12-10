@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace tests\actions\show\v2\userStatReport;
 
 use Codeception\Test\Unit;
+use DateTimeImmutable;
+use DateTimeZone;
 use TypeError;
 use app\actions\show\v2\userStatReport\ReportRow;
 
@@ -20,9 +22,10 @@ final class ReportRowTest extends Unit
 {
     public function testFromRowReadsTheColumns(): void
     {
-        $row = ReportRow::fromRow(self::row());
+        $row = self::fromRow(self::row());
 
-        $this->assertSame('2018-03-04', $row->date);
+        $this->assertEquals(new DateTimeImmutable('2018-03-04T00:00:00+09:00'), $row->date);
+        $this->assertSame('Asia/Tokyo', $row->date->getTimezone()->getName());
         $this->assertSame(1, $row->lobbyId);
         $this->assertSame('standard', $row->lobbyKey);
         $this->assertSame(2, $row->modeId);
@@ -50,20 +53,26 @@ final class ReportRowTest extends Unit
     public function testFromRowRejectsMissingValues(): void
     {
         $this->expectException(TypeError::class);
-        ReportRow::fromRow([...self::row(), 'battles' => null]);
+        self::fromRow([...self::row(), 'battles' => null]);
+    }
+
+    public function testFromRowRejectsAnInvalidDate(): void
+    {
+        $this->expectException(TypeError::class);
+        self::fromRow([...self::row(), 'date' => '2018-02-30']);
     }
 
     public function testCompareOrdersByNewestDateThenLobbyModeTeamRuleStageAndWeapon(): void
     {
         $rows = [
-            ReportRow::fromRow([...self::row(), 'weapon_name' => 'Splattershot Jr.']),
-            ReportRow::fromRow([...self::row(), 'weapon_name' => 'Aerospray MG']),
-            ReportRow::fromRow([...self::row(), 'map_name' => 'Arowana Mall']),
-            ReportRow::fromRow([...self::row(), 'rule_id' => 2]),
-            ReportRow::fromRow([...self::row(), 'team_id' => 'abc']),
-            ReportRow::fromRow([...self::row(), 'mode_id' => 1]),
-            ReportRow::fromRow([...self::row(), 'lobby_id' => 0]),
-            ReportRow::fromRow([...self::row(), 'date' => '2018-03-05']),
+            self::fromRow([...self::row(), 'weapon_name' => 'Splattershot Jr.']),
+            self::fromRow([...self::row(), 'weapon_name' => 'Aerospray MG']),
+            self::fromRow([...self::row(), 'map_name' => 'Arowana Mall']),
+            self::fromRow([...self::row(), 'rule_id' => 2]),
+            self::fromRow([...self::row(), 'team_id' => 'abc']),
+            self::fromRow([...self::row(), 'mode_id' => 1]),
+            self::fromRow([...self::row(), 'lobby_id' => 0]),
+            self::fromRow([...self::row(), 'date' => '2018-03-05']),
         ];
         usort($rows, ReportRow::compare(...));
 
@@ -80,7 +89,7 @@ final class ReportRowTest extends Unit
             ],
             array_map(
                 static fn (ReportRow $row): string => match (true) {
-                    $row->date !== '2018-03-04' => $row->date,
+                    $row->date->format('Y-m-d') !== '2018-03-04' => $row->date->format('Y-m-d'),
                     $row->lobbyId !== 1 => "lobby {$row->lobbyId}",
                     $row->modeId !== 2 => "mode {$row->modeId}",
                     $row->teamId !== null => "team {$row->teamId}",
@@ -93,24 +102,24 @@ final class ReportRowTest extends Unit
         );
     }
 
-    public function testCompareOrdersTheVersionsLast(): void
+    public function testCompareOrdersTheVersionsLastAndNewestFirst(): void
     {
         $rows = [
-            ReportRow::fromRow([...self::row(), 'version_tag' => '3.2.0']),
-            ReportRow::fromRow([...self::row(), 'version_tag' => '3.10.0']),
-            ReportRow::fromRow([...self::row(), 'version_tag' => '3.1.0']),
+            self::fromRow([...self::row(), 'version_tag' => '3.2.0']),
+            self::fromRow([...self::row(), 'version_tag' => '3.10.0']),
+            self::fromRow([...self::row(), 'version_tag' => '3.1.0']),
         ];
         usort($rows, ReportRow::compare(...));
 
         $this->assertSame(
-            ['3.1.0', '3.2.0', '3.10.0'],
+            ['3.10.0', '3.2.0', '3.1.0'],
             array_map(static fn (ReportRow $row): string => $row->versionTag, $rows),
         );
     }
 
     public function testLobbyNameNamesTheBattleType(): void
     {
-        $name = static fn (string $lobby, string $mode, string $rule = 'area', string $version = '2.2.0'): string => ReportRow::fromRow([
+        $name = static fn (string $lobby, string $mode, string $rule = 'area', string $version = '2.2.0'): string => self::fromRow([
             ...self::row(),
             'lobby_key' => $lobby,
             'mode_key' => $mode,
@@ -131,31 +140,31 @@ final class ReportRowTest extends Unit
 
     public function testRuleFilterJoinsTheLobbyTheModeAndTheRule(): void
     {
-        $this->assertSame('standard-gachi-area', ReportRow::fromRow(self::row())->ruleFilter());
+        $this->assertSame('standard-gachi-area', self::fromRow(self::row())->ruleFilter());
     }
 
     public function testWinRate(): void
     {
-        $this->assertSame(0.6, ReportRow::fromRow(self::row())->winRate());
-        $this->assertNull(ReportRow::fromRow([...self::row(), 'battles' => 0, 'wins' => 0])->winRate());
+        $this->assertSame(0.6, self::fromRow(self::row())->winRate());
+        $this->assertNull(self::fromRow([...self::row(), 'battles' => 0, 'wins' => 0])->winRate());
     }
 
     public function testKillRatioUsesTheBattlesThatHaveBothTheKillsAndTheDeaths(): void
     {
-        $this->assertSame(2.0, ReportRow::fromRow(self::row())->killRatio());
+        $this->assertSame(2.0, self::fromRow(self::row())->killRatio());
         $this->assertSame(
             99.99,
-            ReportRow::fromRow([...self::row(), 'deaths_for_ratio' => 0])->killRatio(),
+            self::fromRow([...self::row(), 'deaths_for_ratio' => 0])->killRatio(),
         );
     }
 
     public function testCompareOrdersTheNamesInTheOrderOfTheLanguage(): void
     {
         $rows = [
-            ReportRow::fromRow([...self::row(), 'map_name' => 'Zebra']),
-            ReportRow::fromRow([...self::row(), 'map_name' => 'Éclair']),
-            ReportRow::fromRow([...self::row(), 'map_name' => 'Abc', 'weapon_name' => 'Zap']),
-            ReportRow::fromRow([...self::row(), 'map_name' => 'Abc', 'weapon_name' => 'Épée']),
+            self::fromRow([...self::row(), 'map_name' => 'Zebra']),
+            self::fromRow([...self::row(), 'map_name' => 'Éclair']),
+            self::fromRow([...self::row(), 'map_name' => 'Abc', 'weapon_name' => 'Zap']),
+            self::fromRow([...self::row(), 'map_name' => 'Abc', 'weapon_name' => 'Épée']),
         ];
         usort($rows, ReportRow::compare(...));
 
@@ -168,6 +177,14 @@ final class ReportRowTest extends Unit
                 $rows,
             ),
         );
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     */
+    private static function fromRow(array $row): ReportRow
+    {
+        return ReportRow::fromRow($row, new DateTimeZone('Asia/Tokyo'));
     }
 
     /**

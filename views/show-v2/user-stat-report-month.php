@@ -110,8 +110,9 @@ $weapons = Spl2WeaponAsset::register($this);
       <tbody>
 <?php $_lastDate = null ?>
 <?php foreach ($list as $row) { ?>
-<?php if ($_lastDate !== $row->date) { ?>
-<?php $_lastDate = $row->date ?>
+<?php $_date = $row->date->format('Y-m-d') ?>
+<?php if ($_lastDate !== $_date) { ?>
+<?php $_lastDate = $_date ?>
         <tr class="row-date">
           <?= Html::tag(
             'th',
@@ -119,7 +120,7 @@ $weapons = Spl2WeaponAsset::register($this);
               Yii::$app->formatter->asDate($row->date, 'full'),
             ),
             [
-              'id' => 'date-' . $row->date,
+              'id' => 'date-' . $_date,
               'colspan' => 13,
             ],
           ) . "\n" ?>
@@ -136,8 +137,8 @@ $weapons = Spl2WeaponAsset::register($this);
                   'map' => $row->mapKey,
                   'weapon' => $row->weaponKey,
                   'term' => 'term',
-                  'term_from' => $row->date . ' 00:00:00',
-                  'term_to' => $row->date . ' 23:59:59',
+                  'term_from' => $_date . ' 00:00:00',
+                  'term_to' => $_date . ' 23:59:59',
                   'timezone' => Yii::$app->timeZone,
                 ],
               ],
