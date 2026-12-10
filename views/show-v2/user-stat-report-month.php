@@ -184,7 +184,6 @@ $weapons = Spl2WeaponAsset::register($this);
               ? ''
               : Yii::$app->formatter->asPercent($_winRate, 1),
           ) ?></td>
-          </td>
 <?php
 $_fmt = static fn (int|float|string|null $value): string => $value === null
   ? ''
@@ -217,7 +216,6 @@ $_fmt = static fn (int|float|string|null $value): string => $value === null
               ? ''
               : Yii::$app->formatter->asDecimal($_killRatio, 2),
           ) ?></td>
-          </td>
         </tr>
 <?php } ?>
 <?php if ($list === []) { ?>
