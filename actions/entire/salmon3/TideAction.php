@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\actions\entire\salmon3;
 
 use Yii;
-use app\components\helpers\TypeHelper;
 use app\models\BigrunMap3;
 use app\models\SalmonEvent3;
 use app\models\SalmonMap3;
@@ -20,9 +19,6 @@ use yii\db\Connection;
 use yii\db\Query;
 use yii\db\Transaction;
 use yii\helpers\ArrayHelper;
-
-use function array_values;
-use function sprintf;
 
 use const SORT_ASC;
 
@@ -54,7 +50,7 @@ final class TideAction extends Action
     }
 
     /**
-     * @return list<SalmonMapTide3>
+     * @return list<MapTideStats>
      */
     private function getMapTides(Connection $db): array
     {
@@ -79,32 +75,7 @@ final class TideAction extends Action
             ])
             ->all($db);
 
-        $results = [];
-        foreach ($data as $row) {
-            $stageId = TypeHelper::intOrNull($row['stage_id']);
-            $bigStageId = TypeHelper::intOrNull($row['big_stage_id']);
-            $tideId = TypeHelper::int($row['tide_id']);
-            $jobs = TypeHelper::int($row['jobs']);
-            $cleared = TypeHelper::int($row['cleared']);
-            $tmpId = sprintf('%d-%d', $stageId ?? 0, $bigStageId ?? 0);
-            if (!isset($results[$tmpId])) {
-                $results[$tmpId] = [
-                    'stage_id' => $stageId,
-                    'big_stage_id' => $bigStageId,
-                    'total' => 0,
-                    'clear' => 0,
-                    'tides' => [],
-                    'clears' => [],
-                ];
-            }
-
-            $results[$tmpId]['total'] += $jobs;
-            $results[$tmpId]['clear'] += $cleared;
-            $results[$tmpId]['tides'][$tideId] = $jobs;
-            $results[$tmpId]['clears'][$tideId] = $cleared;
-        }
-
-        return array_values($results);
+        return MapTideStats::listFromRows($data);
     }
 
     /**

@@ -11,6 +11,7 @@ namespace app\actions\show\v3\stats;
 
 use Override;
 use Yii;
+use app\actions\show\v3\stats\seasonXPower\DailyXPower;
 use app\components\helpers\Season3Helper;
 use app\components\helpers\TypeHelper;
 use app\models\Lobby3;
@@ -26,7 +27,8 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 
-use function array_column;
+use function array_map;
+use function array_values;
 
 use const SORT_ASC;
 
@@ -110,33 +112,31 @@ final class SeasonXPowerAction extends Action
     }
 
     /**
-     * @return DailyData[]
+     * @return list<DailyXPower>
      */
     private function makeDailyData(Connection $db, User $user, Season3 $season): array
     {
-        if (($list = $this->makeDailyDataCore($db, $user, $season)) === []) {
+        if (($rows = $this->makeDailyDataCore($db, $user, $season)) === []) {
             return [];
         }
 
-        $xPowers = $this->getXPowerOfBattles($db, $user, array_column($list, 'max_id'));
-        $results = [];
-        foreach ($list as $row) {
-            $results[] = [...$row, 'final' => $xPowers[$row['max_id']] ?? null];
-        }
+        $list = array_map(static fn (array $row): DailyXPower => DailyXPower::fromRow($row), $rows);
+        $xPowers = $this->getXPowerOfBattles(
+            $db,
+            $user,
+            array_map(static fn (DailyXPower $daily): int => $daily->maxId, $list),
+        );
 
-        return $results;
+        return array_map(
+            static fn (DailyXPower $daily): DailyXPower => $daily->withFinal($xPowers[$daily->maxId] ?? null),
+            $list,
+        );
     }
 
     /**
-     * @return array{
-     *   rule_id: int,
-     *   date: string,
-     *   count: int,
-     *   min: float,
-     *   max: float,
-     *   avg: float,
-     *   max_id: int
-     * }[]
+     * The X Power by rule and date, without the X Power after the last battle of the day
+     *
+     * @return list<array<mixed>>
      */
     private function makeDailyDataCore(Connection $db, User $user, Season3 $season): array
     {
@@ -192,21 +192,7 @@ final class SeasonXPowerAction extends Action
         $rows = TypeHelper::array(
             Yii::$app->cache->getOrSet([$command->rawSql], static fn (): array => $command->queryAll(), 300),
         );
-        $results = [];
-        foreach ($rows as $row) {
-            $row = TypeHelper::array($row);
-            $results[] = [
-                'rule_id' => TypeHelper::int($row['rule_id']),
-                'date' => TypeHelper::string($row['date']),
-                'count' => TypeHelper::int($row['count']),
-                'min' => TypeHelper::float($row['min']),
-                'max' => TypeHelper::float($row['max']),
-                'avg' => TypeHelper::float($row['avg']),
-                'max_id' => TypeHelper::int($row['max_id']),
-            ];
-        }
-
-        return $results;
+        return array_values(array_map(static fn (mixed $row): array => TypeHelper::array($row), $rows));
     }
 
     /**
