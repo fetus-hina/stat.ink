@@ -95,8 +95,11 @@ final readonly class ReportRow
     }
 
     /**
-     * Orders by the date (newest first), the lobby, the mode, the team, the rule, and the names of
-     * the stage and the weapon in the order of the language
+     * Orders by the date (newest first), the lobby, the mode, the team, the rule, the names of the
+     * stage and the weapon in the order of the language, and the version
+     *
+     * The rows of a day that the game was updated differ only in the version, which the report does
+     * not show; it fixes their order.
      */
     public static function compare(self $a, self $b): int
     {
@@ -106,7 +109,8 @@ final readonly class ReportRow
             ?: strcmp($a->teamId ?? '', $b->teamId ?? '')
             ?: $a->ruleId <=> $b->ruleId
             ?: ArrayHelper::compareLocale($a->mapName, $b->mapName)
-            ?: ArrayHelper::compareLocale($a->weaponName, $b->weaponName);
+            ?: ArrayHelper::compareLocale($a->weaponName, $b->weaponName)
+            ?: version_compare($a->versionTag, $b->versionTag);
     }
 
     /**

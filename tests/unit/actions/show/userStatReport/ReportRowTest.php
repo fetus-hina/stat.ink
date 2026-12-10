@@ -114,6 +114,27 @@ final class ReportRowTest extends Unit
         );
     }
 
+    public function testCompareOrdersTheNamesInTheOrderOfTheLanguage(): void
+    {
+        $rows = [
+            self::row(rule: 'Zone', map: 'A', weapon: 'A'),
+            self::row(rule: 'Éclair', map: 'A', weapon: 'A'),
+            self::row(rule: 'A', map: 'Zebra', weapon: 'A'),
+            self::row(rule: 'A', map: 'Étang', weapon: 'A'),
+            self::row(rule: 'A', map: 'A', weapon: 'Zap'),
+            self::row(rule: 'A', map: 'A', weapon: 'Épée'),
+        ];
+        usort($rows, ReportRow::compare(...));
+
+        $this->assertSame(
+            ['A A Épée', 'A A Zap', 'A Étang A', 'A Zebra A', 'Éclair A A', 'Zone A A'],
+            array_map(
+                static fn (ReportRow $row): string => "{$row->rule_name} {$row->map_name} {$row->weapon_name}",
+                $rows,
+            ),
+        );
+    }
+
     /**
      * @return array<string, mixed>
      */

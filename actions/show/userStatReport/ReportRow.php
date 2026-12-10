@@ -14,8 +14,7 @@ use DateTimeZone;
 use TypeError;
 use Yii;
 use app\components\helpers\TypeHelper;
-
-use function strcmp;
+use yii\helpers\ArrayHelper;
 
 /**
  * The battles of a day with a lobby, a mode, a stage and a weapon
@@ -83,14 +82,15 @@ final readonly class ReportRow
 
     /**
      * Orders by the date (newest first), the lobby, and the names of the mode, the stage and the weapon
+     * in the order of the language
      */
     public static function compare(self $a, self $b): int
     {
         return $b->date <=> $a->date
             ?: $a->lobby_id <=> $b->lobby_id
-            ?: strcmp($a->rule_name, $b->rule_name)
-            ?: strcmp($a->map_name, $b->map_name)
-            ?: strcmp($a->weapon_name, $b->weapon_name);
+            ?: ArrayHelper::compareLocale($a->rule_name, $b->rule_name)
+            ?: ArrayHelper::compareLocale($a->map_name, $b->map_name)
+            ?: ArrayHelper::compareLocale($a->weapon_name, $b->weapon_name);
     }
 
     public function winRate(): ?float

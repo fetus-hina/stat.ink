@@ -93,6 +93,21 @@ final class ReportRowTest extends Unit
         );
     }
 
+    public function testCompareOrdersTheVersionsLast(): void
+    {
+        $rows = [
+            ReportRow::fromRow([...self::row(), 'version_tag' => '3.2.0']),
+            ReportRow::fromRow([...self::row(), 'version_tag' => '3.10.0']),
+            ReportRow::fromRow([...self::row(), 'version_tag' => '3.1.0']),
+        ];
+        usort($rows, ReportRow::compare(...));
+
+        $this->assertSame(
+            ['3.1.0', '3.2.0', '3.10.0'],
+            array_map(static fn (ReportRow $row): string => $row->versionTag, $rows),
+        );
+    }
+
     public function testLobbyNameNamesTheBattleType(): void
     {
         $name = static fn (string $lobby, string $mode, string $rule = 'area', string $version = '2.2.0'): string => ReportRow::fromRow([
