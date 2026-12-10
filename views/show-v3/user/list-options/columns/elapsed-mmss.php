@@ -18,7 +18,7 @@ return [
   'value' => static function (Battle3 $model): ?string {
     $value = DateTimeHelper::elapsedSeconds($model->start_at, $model->end_at);
     return $value !== null && $value > 0
-      ? sprintf('%d:%02d', (int)floor($value / 60), $value % 60)
+      ? DateTimeHelper::formatMinutesSeconds($value)
       : null;
   },
 ];

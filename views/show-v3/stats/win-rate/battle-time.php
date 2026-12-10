@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\DateTimeHelper;
 use yii\helpers\Html;
 use yii\web\View;
 
@@ -21,10 +22,7 @@ if ($battles > 0) {
   echo Html::tag(
     'p',
     Yii::t('app', 'Avg. game in {time}', [
-      'time' => vsprintf('%d:%02d', [
-        (int)floor($average / 60),
-        $average % 60,
-      ]),
+      'time' => DateTimeHelper::formatMinutesSeconds($average),
     ]),
     [
       'class' => 'small mt-2 mb-0 omit',

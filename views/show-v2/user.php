@@ -11,6 +11,7 @@ use app\assets\BattleListAsset;
 use app\assets\BattleListGroupHeaderAsset;
 use app\components\grid\KillRatioColumn;
 use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;
 use app\components\widgets\Battle2FilterWidget;
@@ -902,10 +903,7 @@ if (!TypeHelper::isBlank($user->twitter)) {
               if (($value ?? 0) === 0) {
                   return '';
               }
-              return vsprintf('%d:%02d', [
-                (int)floor($value / 60),
-                $value % 60,
-              ]);
+              return DateTimeHelper::formatMinutesSeconds($value);
             },
           ],
           [

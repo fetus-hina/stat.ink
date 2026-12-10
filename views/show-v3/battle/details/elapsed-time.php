@@ -18,9 +18,8 @@ return [
       return null;
     }
 
-    return vsprintf('%d:%02d (%s)', [
-      (int)floor($value / 60),
-      $value % 60,
+    return vsprintf('%s (%s)', [
+      DateTimeHelper::formatMinutesSeconds($value),
       Yii::t('app-battle', '{sec,plural,=1{# second} other{# seconds}}', ['sec' => $value]),
     ]);
   },

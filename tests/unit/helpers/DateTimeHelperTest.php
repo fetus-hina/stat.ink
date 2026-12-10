@@ -165,6 +165,15 @@ final class DateTimeHelperTest extends Unit
         }
     }
 
+    public function testFormatMinutesSeconds(): void
+    {
+        $this->assertSame('0:00', DateTimeHelper::formatMinutesSeconds(0));
+        $this->assertSame('0:09', DateTimeHelper::formatMinutesSeconds(9));
+        $this->assertSame('1:00', DateTimeHelper::formatMinutesSeconds(60));
+        $this->assertSame('4:59', DateTimeHelper::formatMinutesSeconds(299));
+        $this->assertSame('125:05', DateTimeHelper::formatMinutesSeconds(7505));
+    }
+
     public function testElapsedSeconds(): void
     {
         $this->assertSame(
