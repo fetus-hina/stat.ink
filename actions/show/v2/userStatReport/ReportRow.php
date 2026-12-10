@@ -1,0 +1,156 @@
+<?php
+
+/**
+ * @copyright Copyright (C) 2026 AIZAWA Hina
+ * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
+ */
+
+declare(strict_types=1);
+
+namespace app\actions\show\v2\userStatReport;
+
+use TypeError;
+use Yii;
+use app\components\helpers\TypeHelper;
+
+use function sprintf;
+use function strcmp;
+use function version_compare;
+
+/**
+ * The battles of a day with a lobby, a mode, a team, a stage, a weapon and a version of Splatoon 2
+ */
+final readonly class ReportRow
+{
+    /**
+     * @param string $date The day in the Y-m-d format
+     * @param string $ruleName The translated name
+     * @param string $mapName The translated name
+     * @param string $weaponName The translated name
+     * @param int $killsForRatio The kills of the battles that have both the kills and the deaths
+     * @param int $deathsForRatio The deaths of the battles that have both the kills and the deaths
+     */
+    public function __construct(
+        public string $date,
+        public int $lobbyId,
+        public string $lobbyKey,
+        public int $modeId,
+        public string $modeKey,
+        public int $ruleId,
+        public string $ruleKey,
+        public string $ruleName,
+        public ?string $teamId,
+        public string $mapKey,
+        public string $mapName,
+        public string $weaponKey,
+        public string $weaponName,
+        public string $versionTag,
+        public string $versionName,
+        public int $battles,
+        public int $wins,
+        public int $killsForRatio,
+        public int $deathsForRatio,
+        public ValueSummary $kill,
+        public ValueSummary $death,
+        public ValueSummary $killOrAssist,
+        public ValueSummary $special,
+    ) {
+    }
+
+    /**
+     * Builds a row from a result row of the query, translating the names
+     *
+     * @param array<mixed> $row
+     * @throws TypeError
+     */
+    public static function fromRow(array $row): self
+    {
+        return new self(
+            date: TypeHelper::string($row['date']),
+            lobbyId: TypeHelper::int($row['lobby_id']),
+            lobbyKey: TypeHelper::string($row['lobby_key']),
+            modeId: TypeHelper::int($row['mode_id']),
+            modeKey: TypeHelper::string($row['mode_key']),
+            ruleId: TypeHelper::int($row['rule_id']),
+            ruleKey: TypeHelper::string($row['rule_key']),
+            ruleName: Yii::t('app-rule2', TypeHelper::string($row['rule_name'])),
+            teamId: TypeHelper::stringOrNull($row['team_id']),
+            mapKey: TypeHelper::string($row['map_key']),
+            mapName: Yii::t('app-map2', TypeHelper::string($row['map_name'])),
+            weaponKey: TypeHelper::string($row['weapon_key']),
+            weaponName: Yii::t('app-weapon2', TypeHelper::string($row['weapon_name'])),
+            versionTag: TypeHelper::string($row['version_tag']),
+            versionName: TypeHelper::string($row['version_name']),
+            battles: TypeHelper::int($row['battles']),
+            wins: TypeHelper::int($row['wins']),
+            killsForRatio: TypeHelper::int($row['kills_for_ratio']),
+            deathsForRatio: TypeHelper::int($row['deaths_for_ratio']),
+            kill: ValueSummary::fromRow($row, 'kill'),
+            death: ValueSummary::fromRow($row, 'death'),
+            killOrAssist: ValueSummary::fromRow($row, 'kill_or_assist'),
+            special: ValueSummary::fromRow($row, 'special'),
+        );
+    }
+
+    /**
+     * Orders by the date (newest first), the lobby, the mode, the team, the rule, and the names of
+     * the stage and the weapon
+     */
+    public static function compare(self $a, self $b): int
+    {
+        return strcmp($b->date, $a->date)
+            ?: $a->lobbyId <=> $b->lobbyId
+            ?: $a->modeId <=> $b->modeId
+            ?: strcmp($a->teamId ?? '', $b->teamId ?? '')
+            ?: $a->ruleId <=> $b->ruleId
+            ?: strcmp($a->mapName, $b->mapName)
+            ?: strcmp($a->weaponName, $b->weaponName);
+    }
+
+    /**
+     * Returns the translated name of the battle type, such as "Ranked Battle" or "Splatfest (Pro)"
+     */
+    public function lobbyName(): string
+    {
+        return match ($this->lobbyKey) {
+            'standard' => match (true) {
+                $this->modeKey === 'fest' => version_compare($this->versionTag, '4.0.0', '>=')
+                    ? Yii::t('app-rule2', 'Splatfest (Pro)')
+                    : Yii::t('app-rule2', 'Splatfest (Solo)'),
+                $this->ruleKey === 'nawabari' => Yii::t('app-rule2', 'Regular Battle'),
+                default => Yii::t('app-rule2', 'Ranked Battle'),
+            },
+            'fest_normal' => Yii::t('app-rule2', 'Splatfest (Normal)'),
+            'squad_2' => Yii::t('app-rule2', 'League Battle (Twin)'),
+            'squad_4' => $this->modeKey === 'fest'
+                ? Yii::t('app-rule2', 'Splatfest (Team)')
+                : Yii::t('app-rule2', 'League Battle (Quad)'),
+            default => $this->lobbyKey,
+        };
+    }
+
+    /**
+     * Returns the value of the "rule" filter of the battle list, such as "standard-gachi-area"
+     */
+    public function ruleFilter(): string
+    {
+        return sprintf('%s-%s-%s', $this->lobbyKey, $this->modeKey, $this->ruleKey);
+    }
+
+    public function winRate(): ?float
+    {
+        return $this->battles < 1 ? null : $this->wins / $this->battles;
+    }
+
+    /**
+     * Returns the kill ratio, 99.99 for kills without deaths, or null without kills and deaths
+     */
+    public function killRatio(): ?float
+    {
+        if ($this->deathsForRatio > 0) {
+            return $this->killsForRatio / $this->deathsForRatio;
+        }
+
+        return $this->killsForRatio > 0 ? 99.99 : null;
+    }
+}
