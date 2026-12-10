@@ -11,6 +11,7 @@ namespace app\actions\entire;
 
 use Override;
 use Yii;
+use app\actions\entire\knockout2\StageRuleKnockouts;
 use app\components\helpers\TypeHelper;
 use app\models\Knockout2;
 use app\models\Knockout2FilterForm;
@@ -59,16 +60,8 @@ final class Knockout2Action extends BaseAction
         // $data[map][rule]
         $data = [];
         foreach ($query->all() as $row) {
-            $rule = TypeHelper::string($row['rule']);
-            $map = TypeHelper::string($row['map']);
-            $data[$map][$rule] = [
-                'rule' => $rule,
-                'map' => $map,
-                'battles' => TypeHelper::int($row['battles']),
-                'knockouts' => TypeHelper::int($row['knockouts']),
-                'avg_game_time' => TypeHelper::numericOrNull($row['avg_game_time']),
-                'avg_knockout_time' => TypeHelper::numericOrNull($row['avg_knockout_time']),
-            ];
+            $stats = StageRuleKnockouts::fromRow($row);
+            $data[$stats->map][$stats->rule] = $stats;
         }
 
         return $this->controller->render('knockout2.php', [

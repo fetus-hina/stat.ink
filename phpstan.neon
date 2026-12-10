@@ -175,7 +175,6 @@ parameters:
       path: views/entire/weapon2.php
 
   typeAliases:
-    NumericOrNull: 'int|float|numeric-string|null'
     SAssists: '\app\models\StatWeapon3Assist[]|\app\models\StatWeapon3AssistPerVersion[]'
     SDeaths: '\app\models\StatWeapon3Death[]|\app\models\StatWeapon3DeathPerVersion[]'
     SInkeds: '\app\models\StatWeapon3Inked[]|\app\models\StatWeapon3InkedPerVersion[]'
