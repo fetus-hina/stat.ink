@@ -23,7 +23,7 @@
     "ext-zlib": "*",
     "cweagans/composer-patches": "^2.0.0",
     "geoip2/geoip2": "^3.5.0",
-    "guzzlehttp/guzzle": "^7.17.2 || ^8.6.0",
+    "guzzlehttp/guzzle": "^7.17.4 || ^8.6.0",
     "jaybizzle/crawler-detect": "^1.4.3",
     "jp3cki/uuid": "^7.0.0",
     "jp3cki/yii2-flot": "^1.0",
@@ -56,7 +56,7 @@
     "yiisoft/yii2": "^2.0.55",
     "yiisoft/yii2-bootstrap": "^2.0.11",
     "yiisoft/yii2-httpclient": "^2.0.17",
-    "yiisoft/yii2-queue": "^3.0.1",
+    "yiisoft/yii2-queue": "^3.0.2",
     "yiisoft/yii2-symfonymailer": "^4.0.0"
   },
   "require-dev": {

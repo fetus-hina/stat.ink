@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4a55967b3d6e053fa154e0318024125b",
+    "content-hash": "995ec8ab199411146e5bac948fae4361",
     "packages": [
         {
             "name": "brick/math",
@@ -646,22 +646,22 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.17.2",
+            "version": "7.17.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "fb9a458ae0be20eb36c5d16fefdf3ee4e303f080"
+                "reference": "12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/fb9a458ae0be20eb36c5d16fefdf3ee4e303f080",
-                "reference": "fb9a458ae0be20eb36c5d16fefdf3ee4e303f080",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3",
+                "reference": "12219cc5a3dbfa40f1795d1aefc8a610c2be2dc3",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
                 "guzzlehttp/promises": "^2.6.2",
-                "guzzlehttp/psr7": "^2.13.6",
+                "guzzlehttp/psr7": "^2.13.7",
                 "php": "^7.2.5 || ^8.0",
                 "psr/http-client": "^1.0",
                 "symfony/deprecation-contracts": "^2.5 || ^3.0",
@@ -754,7 +754,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.17.2"
+                "source": "https://github.com/guzzle/guzzle/tree/7.17.4"
             },
             "funding": [
                 {
@@ -770,8 +770,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-01T23:28:22+00:00",
-            "published-time": "2026-12-01T23:29:35+00:00"
+            "time": "2026-12-07T03:06:33+00:00",
+            "published-time": "2026-12-07T03:08:09+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -5315,16 +5315,16 @@
         },
         {
             "name": "yiisoft/yii2-queue",
-            "version": "3.0.1",
+            "version": "3.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yiisoft/yii2-queue.git",
-                "reference": "7d82ad3a2673049a95fcb419c777e03f38b5f53b"
+                "reference": "26490644be7943cdf09765dc365b4bbbb7ba5ee6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/yii2-queue/zipball/7d82ad3a2673049a95fcb419c777e03f38b5f53b",
-                "reference": "7d82ad3a2673049a95fcb419c777e03f38b5f53b",
+                "url": "https://api.github.com/repos/yiisoft/yii2-queue/zipball/26490644be7943cdf09765dc365b4bbbb7ba5ee6",
+                "reference": "26490644be7943cdf09765dc365b4bbbb7ba5ee6",
                 "shasum": ""
             },
             "require": {
@@ -5423,8 +5423,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-26T11:40:18+00:00",
-            "published-time": "2026-11-26T11:43:15+00:00"
+            "time": "2026-12-07T13:03:08+00:00",
+            "published-time": "2026-12-07T13:06:09+00:00"
         },
         {
             "name": "yiisoft/yii2-symfonymailer",
