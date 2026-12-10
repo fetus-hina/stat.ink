@@ -11,7 +11,9 @@ namespace app\actions\show\v2\userStatReport;
 
 use TypeError;
 use Yii;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
+use yii\helpers\ArrayHelper;
 
 use function sprintf;
 use function strcmp;
@@ -94,7 +96,7 @@ final readonly class ReportRow
 
     /**
      * Orders by the date (newest first), the lobby, the mode, the team, the rule, and the names of
-     * the stage and the weapon
+     * the stage and the weapon in the order of the language
      */
     public static function compare(self $a, self $b): int
     {
@@ -103,8 +105,8 @@ final readonly class ReportRow
             ?: $a->modeId <=> $b->modeId
             ?: strcmp($a->teamId ?? '', $b->teamId ?? '')
             ?: $a->ruleId <=> $b->ruleId
-            ?: strcmp($a->mapName, $b->mapName)
-            ?: strcmp($a->weaponName, $b->weaponName);
+            ?: ArrayHelper::compareLocale($a->mapName, $b->mapName)
+            ?: ArrayHelper::compareLocale($a->weaponName, $b->weaponName);
     }
 
     /**
@@ -143,14 +145,12 @@ final readonly class ReportRow
     }
 
     /**
-     * Returns the kill ratio, 99.99 for kills without deaths, or null without kills and deaths
+     * Returns the kill ratio of the battles that have both the kills and the deaths
+     *
+     * @see KillRatio::fromCounts()
      */
     public function killRatio(): ?float
     {
-        if ($this->deathsForRatio > 0) {
-            return $this->killsForRatio / $this->deathsForRatio;
-        }
-
-        return $this->killsForRatio > 0 ? 99.99 : null;
+        return KillRatio::fromCounts($this->killsForRatio, $this->deathsForRatio);
     }
 }

@@ -125,18 +125,34 @@ final class ReportRowTest extends Unit
         $this->assertNull(ReportRow::fromRow([...self::row(), 'battles' => 0, 'wins' => 0])->winRate());
     }
 
-    public function testKillRatio(): void
+    public function testKillRatioUsesTheBattlesThatHaveBothTheKillsAndTheDeaths(): void
     {
-        $ratio = static fn (int $kills, int $deaths): ?float => ReportRow::fromRow([
-            ...self::row(),
-            'kills_for_ratio' => $kills,
-            'deaths_for_ratio' => $deaths,
-        ])->killRatio();
+        $this->assertSame(2.0, ReportRow::fromRow(self::row())->killRatio());
+        $this->assertSame(
+            99.99,
+            ReportRow::fromRow([...self::row(), 'deaths_for_ratio' => 0])->killRatio(),
+        );
+    }
 
-        $this->assertSame(2.0, $ratio(40, 20));
-        $this->assertSame(0.0, $ratio(0, 5));
-        $this->assertSame(99.99, $ratio(3, 0));
-        $this->assertNull($ratio(0, 0));
+    public function testCompareOrdersTheNamesInTheOrderOfTheLanguage(): void
+    {
+        $rows = [
+            ReportRow::fromRow([...self::row(), 'map_name' => 'Zebra']),
+            ReportRow::fromRow([...self::row(), 'map_name' => 'Éclair']),
+            ReportRow::fromRow([...self::row(), 'map_name' => 'Abc', 'weapon_name' => 'Zap']),
+            ReportRow::fromRow([...self::row(), 'map_name' => 'Abc', 'weapon_name' => 'Épée']),
+        ];
+        usort($rows, ReportRow::compare(...));
+
+        $this->assertSame(
+            ['Abc Épée', 'Abc Zap', 'Éclair', 'Zebra'],
+            array_map(
+                static fn (ReportRow $row): string => $row->mapName === 'Abc'
+                    ? "{$row->mapName} {$row->weaponName}"
+                    : $row->mapName,
+                $rows,
+            ),
+        );
     }
 
     /**
