@@ -12,7 +12,9 @@ namespace app\actions\show\userStatReport;
 use DateTimeImmutable;
 use DateTimeZone;
 use TypeError;
+use ValueError;
 use Yii;
+use app\components\helpers\DateTimeHelper;
 use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\WinRate;
@@ -56,16 +58,12 @@ final readonly class ReportRow
      * @param array<mixed> $row
      * @param DateTimeZone $tz The time zone of the date column
      * @throws TypeError
+     * @throws ValueError if the date is not in the Y-m-d format
      */
     public static function fromRow(array $row, DateTimeZone $tz): self
     {
-        $date = DateTimeImmutable::createFromFormat('!Y-m-d', TypeHelper::string($row['date']), $tz);
-        if ($date === false || $date->format('Y-m-d') !== $row['date']) {
-            throw new TypeError('The date is not in the Y-m-d format');
-        }
-
         return new self(
-            date: $date,
+            date: DateTimeHelper::startOfDay(TypeHelper::string($row['date']), $tz),
             lobby_id: TypeHelper::int($row['lobby_id']),
             lobby_key: TypeHelper::string($row['lobby_key']),
             lobby_name: Yii::t('app-rule', TypeHelper::string($row['lobby_name'])),

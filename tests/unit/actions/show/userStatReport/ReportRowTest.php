@@ -12,7 +12,7 @@ namespace tests\actions\show\userStatReport;
 use Codeception\Test\Unit;
 use DateTimeImmutable;
 use DateTimeZone;
-use TypeError;
+use ValueError;
 use app\actions\show\userStatReport\ReportRow;
 
 use function array_map;
@@ -52,7 +52,7 @@ final class ReportRowTest extends Unit
 
     public function testFromRowRejectsAnInvalidDate(): void
     {
-        $this->expectException(TypeError::class);
+        $this->expectException(ValueError::class);
 
         ReportRow::fromRow(
             [...self::columns(), 'date' => '2016-05'],

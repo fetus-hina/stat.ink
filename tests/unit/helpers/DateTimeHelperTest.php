@@ -10,6 +10,7 @@ use DateTimeInterface;
 use DateTimeZone;
 use Override;
 use UnhandledMatchError;
+use ValueError;
 use Yii;
 use app\components\helpers\DateTimeHelper;
 
@@ -136,6 +137,32 @@ final class DateTimeHelperTest extends Unit
         // new DateTimeImmutable('') would be the current time
         $this->assertNull(DateTimeHelper::parse(''));
         $this->assertNull(DateTimeHelper::parse(' '));
+    }
+
+    public function testStartOfDay(): void
+    {
+        $date = DateTimeHelper::startOfDay('2024-03-01', new DateTimeZone('Asia/Tokyo'));
+        $this->assertSame('2024-03-01T00:00:00+09:00', $date->format(DateTimeInterface::ATOM));
+        $this->assertSame('Asia/Tokyo', $date->getTimezone()->getName());
+    }
+
+    public function testStartOfDayWhenMidnightIsSkipped(): void
+    {
+        // In Santiago, clocks went forward at 00:00 on 2024-09-08: the day starts at 01:00
+        $date = DateTimeHelper::startOfDay('2024-09-08', new DateTimeZone('America/Santiago'));
+        $this->assertSame('2024-09-08T01:00:00-03:00', $date->format(DateTimeInterface::ATOM));
+    }
+
+    public function testStartOfDayRejectsOtherFormats(): void
+    {
+        $tz = new DateTimeZone('Asia/Tokyo');
+        foreach (['2024-02-30', '2024-3-1', '2024-03-01 00:00:00', ''] as $value) {
+            try {
+                DateTimeHelper::startOfDay($value, $tz);
+                $this->fail("Accepted {$value}");
+            } catch (ValueError) {
+            }
+        }
     }
 
     public function testElapsedSeconds(): void

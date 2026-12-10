@@ -15,6 +15,7 @@ use DatePeriod;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
+use ValueError;
 use Yii;
 use app\components\helpers\dateTimeHelper\FormatTrait;
 
@@ -66,6 +67,23 @@ final class DateTimeHelper
         } catch (DateMalformedStringException) {
             return null;
         }
+    }
+
+    /**
+     * Returns the start of the day of a "Y-m-d" date in the time zone
+     *
+     * The start is 00:00, or the first time of the day when the clocks skip midnight.
+     *
+     * @throws ValueError if the value is not a valid date in the "Y-m-d" format
+     */
+    public static function startOfDay(string $value, DateTimeZone $timeZone): DateTimeImmutable
+    {
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value, $timeZone);
+        if ($date === false || $date->format('Y-m-d') !== $value) {
+            throw new ValueError("The date is not in the Y-m-d format: {$value}");
+        }
+
+        return $date;
     }
 
     /**

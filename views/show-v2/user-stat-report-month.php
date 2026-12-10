@@ -107,6 +107,7 @@ $weapons = Spl2WeaponAsset::register($this);
           <?= Html::tag('th', Html::encode($_value)) . "\n" ?>
 <?php } ?>
         </tr>
+      </thead>
       <tbody>
 <?php $_lastDate = null ?>
 <?php foreach ($list as $row) { ?>
