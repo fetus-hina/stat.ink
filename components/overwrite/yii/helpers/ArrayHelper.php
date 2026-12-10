@@ -32,7 +32,7 @@ use const SORT_STRING;
 class ArrayHelper extends BaseArrayHelper
 {
     /**
-     * The collators of asortLocale() by the locales
+     * The collators of asortLocale() and compareLocale() by the locales
      *
      * @var array<string, Collator>
      */
@@ -161,13 +161,34 @@ class ArrayHelper extends BaseArrayHelper
      */
     public static function asortLocale(array $array, ?string $locale = null): array
     {
-        $locale ??= Yii::$app->language;
-        $collator = self::$collators[$locale] ??= self::createNaturalCollator($locale);
-        if (!$collator->asort($array, Collator::SORT_STRING)) {
+        if (!self::collator($locale)->asort($array, Collator::SORT_STRING)) {
             throw new RuntimeException(intl_get_error_message());
         }
 
         return $array;
+    }
+
+    /**
+     * Compares the strings naturally in the order of the language, as the callback of a sort
+     *
+     * The order is the one of asortLocale().
+     *
+     * @param string|null $locale the locale such as "ja-JP"; the language of the application when null
+     */
+    public static function compareLocale(string $a, string $b, ?string $locale = null): int
+    {
+        $result = self::collator($locale)->compare($a, $b);
+        if ($result === false) {
+            throw new RuntimeException(intl_get_error_message());
+        }
+
+        return $result;
+    }
+
+    private static function collator(?string $locale): Collator
+    {
+        $locale ??= Yii::$app->language;
+        return self::$collators[$locale] ??= self::createNaturalCollator($locale);
     }
 
     private static function createNaturalCollator(string $locale): Collator

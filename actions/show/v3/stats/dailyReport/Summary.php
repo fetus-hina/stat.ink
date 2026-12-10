@@ -12,6 +12,7 @@ namespace app\actions\show\v3\stats\dailyReport;
 use TypeError;
 use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
+use app\components\helpers\WinRate;
 
 /**
  * The battles, wins and statistics of a group of battles: a day, or a lobby, rule, stage and weapon of a day
@@ -54,11 +55,11 @@ final readonly class Summary
     }
 
     /**
-     * Returns the wins per battle, or null without battles
+     * @see WinRate::fromCounts()
      */
     public function winRate(): ?float
     {
-        return $this->battles > 0 ? $this->wins / $this->battles : null;
+        return WinRate::fromCounts($this->wins, $this->battles);
     }
 
     /**

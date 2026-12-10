@@ -176,7 +176,6 @@ parameters:
 
   typeAliases:
     NumericOrNull: 'int|float|numeric-string|null'
-    UserStatReport2Row: 'array{date: string, lobby_id: int, lobby_key: string, mode_id: int, mode_key: string, rule_id: int, rule_key: string, rule_name: string, team_id: string|null, map_key: string, map_name: string, weapon_key: string, weapon_name: string, version_tag: string, version_name: string, battles: int, wins: int, kills_for_ratio: int, deaths_for_ratio: int, avg_kill_or_assist: NumericOrNull, avg_kill: NumericOrNull, avg_death: NumericOrNull, avg_special: NumericOrNull, min_kill_or_assist: NumericOrNull, min_kill: NumericOrNull, min_death: NumericOrNull, min_special: NumericOrNull, max_kill_or_assist: NumericOrNull, max_kill: NumericOrNull, max_death: NumericOrNull, max_special: NumericOrNull, med_kill_or_assist: NumericOrNull, med_kill: NumericOrNull, med_death: NumericOrNull, med_special: NumericOrNull, mod_kill_or_assist: NumericOrNull, mod_kill: NumericOrNull, mod_death: NumericOrNull, mod_special: NumericOrNull}'
     SAssists: '\app\models\StatWeapon3Assist[]|\app\models\StatWeapon3AssistPerVersion[]'
     SDeaths: '\app\models\StatWeapon3Death[]|\app\models\StatWeapon3DeathPerVersion[]'
     SInkeds: '\app\models\StatWeapon3Inked[]|\app\models\StatWeapon3InkedPerVersion[]'

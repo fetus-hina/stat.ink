@@ -117,6 +117,26 @@ final class ArrayHelperSortTest extends Unit
         $this->assertSame([], ArrayHelper::asortLocale([], 'ja-JP'));
     }
 
+    public function testCompareLocaleComparesInTheOrderOfTheLanguage(): void
+    {
+        // German sorts "ä" with "a", Swedish after "z"
+        $this->assertLessThan(0, ArrayHelper::compareLocale('ä', 'z', 'de-DE'));
+        $this->assertGreaterThan(0, ArrayHelper::compareLocale('ä', 'z', 'sv-SE'));
+        $this->assertSame(0, ArrayHelper::compareLocale('a', 'a', 'de-DE'));
+        $this->assertLessThan(0, ArrayHelper::compareLocale('item2', 'item10', 'en-US'));
+    }
+
+    public function testCompareLocaleUsesTheLanguageOfTheApplicationByDefault(): void
+    {
+        $language = Yii::$app->language;
+        try {
+            Yii::$app->language = 'sv-SE';
+            $this->assertGreaterThan(0, ArrayHelper::compareLocale('ä', 'z'));
+        } finally {
+            Yii::$app->language = $language;
+        }
+    }
+
     public function testAsortStringsRejectsUnsupportedFlags(): void
     {
         $this->expectException(InvalidArgumentException::class);

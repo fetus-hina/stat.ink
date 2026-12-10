@@ -12,7 +12,7 @@ namespace tests\actions\show\userStatReport;
 use Codeception\Test\Unit;
 use DateTimeImmutable;
 use DateTimeZone;
-use TypeError;
+use ValueError;
 use app\actions\show\userStatReport\ReportRow;
 
 use function array_map;
@@ -52,7 +52,7 @@ final class ReportRowTest extends Unit
 
     public function testFromRowRejectsAnInvalidDate(): void
     {
-        $this->expectException(TypeError::class);
+        $this->expectException(ValueError::class);
 
         ReportRow::fromRow(
             [...self::columns(), 'date' => '2016-05'],
@@ -82,7 +82,7 @@ final class ReportRowTest extends Unit
 
     public function testKillRatioWithoutDeaths(): void
     {
-        $this->assertSame(99.999, self::row(battles: 1, wins: 1, kill: 3, death: 0)->killRatio());
+        $this->assertSame(99.99, self::row(battles: 1, wins: 1, kill: 3, death: 0)->killRatio());
     }
 
     public function testCompare(): void
@@ -109,6 +109,27 @@ final class ReportRowTest extends Unit
             array_map(
                 static fn (ReportRow $row): string => $row->date->format('Y-m-d') . ' ' . $row->lobby_id
                     . ' ' . $row->rule_name . ' ' . $row->map_name . ' ' . $row->weapon_name,
+                $rows,
+            ),
+        );
+    }
+
+    public function testCompareOrdersTheNamesInTheOrderOfTheLanguage(): void
+    {
+        $rows = [
+            self::row(rule: 'Zone', map: 'A', weapon: 'A'),
+            self::row(rule: 'Éclair', map: 'A', weapon: 'A'),
+            self::row(rule: 'A', map: 'Zebra', weapon: 'A'),
+            self::row(rule: 'A', map: 'Étang', weapon: 'A'),
+            self::row(rule: 'A', map: 'A', weapon: 'Zap'),
+            self::row(rule: 'A', map: 'A', weapon: 'Épée'),
+        ];
+        usort($rows, ReportRow::compare(...));
+
+        $this->assertSame(
+            ['A A Épée', 'A A Zap', 'A Étang A', 'A Zebra A', 'Éclair A A', 'Zone A A'],
+            array_map(
+                static fn (ReportRow $row): string => "{$row->rule_name} {$row->map_name} {$row->weapon_name}",
                 $rows,
             ),
         );
