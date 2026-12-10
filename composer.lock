@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8da1c8d8d8f798d1d25cc6a71642e89a",
+    "content-hash": "4a55967b3d6e053fa154e0318024125b",
     "packages": [
         {
             "name": "brick/math",
@@ -860,16 +860,16 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "2.13.6",
+            "version": "2.13.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2"
+                "reference": "efbd6638fa19e42cefbe89ed4f3467ed473991bb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2",
-                "reference": "2bd3dccf56e99cdacf74b1ad5e06a08a5a7739f2",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/efbd6638fa19e42cefbe89ed4f3467ed473991bb",
+                "reference": "efbd6638fa19e42cefbe89ed4f3467ed473991bb",
                 "shasum": ""
             },
             "require": {
@@ -959,7 +959,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/2.13.6"
+                "source": "https://github.com/guzzle/psr7/tree/2.13.7"
             },
             "funding": [
                 {
@@ -975,8 +975,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-21T23:48:40+00:00",
-            "published-time": "2026-11-21T23:49:39+00:00"
+            "time": "2026-12-06T00:13:21+00:00",
+            "published-time": "2026-12-06T00:14:32+00:00"
         },
         {
             "name": "jaybizzle/crawler-detect",
@@ -2633,34 +2633,22 @@
         },
         {
             "name": "spomky-labs/aes-key-wrap",
-            "version": "v7.0.0",
+            "version": "v7.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Spomky-Labs/aes-key-wrap.git",
-                "reference": "fbeb834b1f83aa8fbdfbd4c12124f71d4c1606ae"
+                "reference": "08a83f62d311ab348f137cad30a893d5cbe58580"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Spomky-Labs/aes-key-wrap/zipball/fbeb834b1f83aa8fbdfbd4c12124f71d4c1606ae",
-                "reference": "fbeb834b1f83aa8fbdfbd4c12124f71d4c1606ae",
+                "url": "https://api.github.com/repos/Spomky-Labs/aes-key-wrap/zipball/08a83f62d311ab348f137cad30a893d5cbe58580",
+                "reference": "08a83f62d311ab348f137cad30a893d5cbe58580",
                 "shasum": ""
             },
             "require": {
                 "ext-mbstring": "*",
                 "ext-openssl": "*",
                 "php": ">=8.0"
-            },
-            "require-dev": {
-                "infection/infection": "^0.25.4",
-                "phpstan/extension-installer": "^1.1",
-                "phpstan/phpstan": "^1.0",
-                "phpstan/phpstan-beberlei-assert": "^1.0",
-                "phpstan/phpstan-deprecation-rules": "^1.0",
-                "phpstan/phpstan-phpunit": "^1.0",
-                "phpstan/phpstan-strict-rules": "^1.0",
-                "phpunit/phpunit": "^9.0",
-                "rector/rector": "^0.12.5",
-                "symplify/easy-coding-standard": "^10.0"
             },
             "type": "library",
             "autoload": {
@@ -2693,7 +2681,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Spomky-Labs/aes-key-wrap/issues",
-                "source": "https://github.com/Spomky-Labs/aes-key-wrap/tree/v7.0.0"
+                "source": "https://github.com/Spomky-Labs/aes-key-wrap/tree/v7.0.1"
             },
             "funding": [
                 {
@@ -2705,8 +2693,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2021-12-08T20:36:59+00:00",
-            "published-time": "2021-12-08T20:37:55+00:00"
+            "time": "2026-12-06T06:58:11+00:00",
+            "published-time": "2026-12-06T07:00:25+00:00"
         },
         {
             "name": "spomky-labs/cbor-php",
@@ -7192,16 +7180,16 @@
         },
         {
             "name": "mspirkov/yii2-phpstan",
-            "version": "0.21.0",
+            "version": "0.21.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mspirkov/yii2-phpstan.git",
-                "reference": "075d91af145b4c4b4540325c9ea3642f1a1e0a2d"
+                "reference": "12a929c6e362cf9d2a03f88983379f5b5a853c39"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mspirkov/yii2-phpstan/zipball/075d91af145b4c4b4540325c9ea3642f1a1e0a2d",
-                "reference": "075d91af145b4c4b4540325c9ea3642f1a1e0a2d",
+                "url": "https://api.github.com/repos/mspirkov/yii2-phpstan/zipball/12a929c6e362cf9d2a03f88983379f5b5a853c39",
+                "reference": "12a929c6e362cf9d2a03f88983379f5b5a853c39",
                 "shasum": ""
             },
             "require": {
@@ -7213,16 +7201,16 @@
                 "mspirkov/yii2-phpstan-rules": "self.version"
             },
             "require-dev": {
-                "ergebnis/phpstan-rules": "^2.13",
-                "friendsofphp/php-cs-fixer": "^3.89",
+                "ergebnis/phpstan-rules": "^2.19",
+                "friendsofphp/php-cs-fixer": "^3.95",
                 "kubawerlos/php-cs-fixer-custom-fixers": "^3.37",
                 "mspirkov/yii2-db": "^0.3",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpstan/phpstan-phpunit": "^2.1",
+                "phpstan/phpstan-strict-rules": "^2.1",
                 "phpunit/phpunit": "^9.6",
-                "rector/rector": "^2.2",
+                "rector/rector": "^2.9",
                 "shipmonk/phpstan-rules": "^4.2",
-                "spaze/phpstan-disallowed-calls": "^4.7",
+                "spaze/phpstan-disallowed-calls": "^4.15",
                 "yiisoft/yii2-mongodb": "^3.0",
                 "yiisoft/yii2-redis": "^2.1"
             },
@@ -7263,10 +7251,10 @@
             ],
             "support": {
                 "issues": "https://github.com/mspirkov/yii2-phpstan/issues",
-                "source": "https://github.com/mspirkov/yii2-phpstan/tree/0.21.0"
+                "source": "https://github.com/mspirkov/yii2-phpstan/tree/0.21.1"
             },
-            "time": "2026-11-30T12:34:19+00:00",
-            "published-time": "2026-11-30T12:37:09+00:00"
+            "time": "2026-12-06T07:54:01+00:00",
+            "published-time": "2026-12-06T07:56:20+00:00"
         },
         {
             "name": "myclabs/deep-copy",

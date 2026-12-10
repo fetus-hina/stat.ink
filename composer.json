@@ -68,7 +68,7 @@
     "codeception/verify": "^3.4.0",
     "ergebnis/composer-normalize": "^2.59.0",
     "jp3cki/coding-standard": "^2.0.0",
-    "mspirkov/yii2-phpstan": "^0.21.0",
+    "mspirkov/yii2-phpstan": "^0.21.1",
     "nikic/php-parser": "^4.19.5 || ^5.10.0",
     "phpstan/phpstan-deprecation-rules": "^2.0.7",
     "phpstan/phpstan-strict-rules": "^2.1.3",
