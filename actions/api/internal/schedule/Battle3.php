@@ -53,8 +53,9 @@ trait Battle3
         );
     }
 
-    // 直近に開催されるロビーの一覧を取得
     /**
+     * 直近に開催されるロビーの一覧を取得
+     *
      * @return Lobby3[]
      */
     private function getLobbies3(int $period): array

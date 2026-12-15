@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace app\actions\salmon\v3\stats\schedule;
 
-use function array_sum;
 use function array_map;
+use function array_sum;
 
 /**
  * The waves of a user at a water level (and an event), and their golden eggs
