@@ -55,7 +55,7 @@ final class FeedAction extends Action
     }
 
     /**
-     * @return array{error: mixed}|string
+     * @return array{error: array<string, string[]>|string}|string
      */
     public function run(): array|string
     {

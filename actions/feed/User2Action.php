@@ -44,7 +44,7 @@ final class User2Action extends BaseAction
     }
 
     /**
-     * @return array{error: mixed}|string
+     * @return array{error: array<string, string[]>|string}|string
      */
     #[Override]
     public function run(): array|string

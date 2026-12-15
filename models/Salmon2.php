@@ -833,17 +833,21 @@ final class Salmon2 extends ActiveRecord
     }
 
     /**
-     * @return array<int, array<mixed>>
+     * Returns the bosses that each player defeated: the counts by the boss ID, by the index of the sorted players
+     *
+     * @return list<array<int, int>>
      */
     public function getBossKillMap(): array
     {
-        // $pks[player_index][boss_id] = count
         return array_map(
-            static fn (SalmonPlayer2 $player): array => ArrayHelper::map(
-                $player->bossKills,
-                'boss_id',
-                'count',
-            ),
+            static function (SalmonPlayer2 $player): array {
+                $counts = [];
+                foreach ($player->bossKills as $kill) {
+                    $counts[$kill->boss_id] = $kill->count;
+                }
+
+                return $counts;
+            },
             $this->getSortedPlayers() ?? [],
         );
     }
