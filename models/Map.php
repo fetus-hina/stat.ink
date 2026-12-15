@@ -110,7 +110,7 @@ final class Map extends ActiveRecord
             'key' => $this->key,
             'name' => Translator::translateToAll('app-map', $this->name),
             'area' => $this->area,
-            'release_at' => DateTimeFormatter::dateTimeToJsonArray(
+            'release_at' => DateTimeFormatter::dateTimeToJsonTime(
                 DateTimeHelper::parse($this->release_at),
                 new DateTimeZone('Etc/UTC'),
             ),

@@ -712,7 +712,7 @@ final class UserStat2 extends ActiveRecord
     {
         return [
             // A new instance for a user without the stats has no time, which gives the epoch as before
-            'updated_at' => DateTimeFormatter::dateTimeToJsonArray(
+            'updated_at' => DateTimeFormatter::dateTimeToJsonTime(
                 DateTimeHelper::parse($this->updated_at) ?? new DateTimeImmutable('@0'),
             ),
             'entire' => [

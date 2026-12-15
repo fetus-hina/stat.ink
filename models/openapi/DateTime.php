@@ -9,18 +9,8 @@ declare(strict_types=1);
 
 namespace app\models\openapi;
 
-use DateTimeImmutable;
-use DateTimeInterface;
-use DateTimeZone;
 use Yii;
-use app\components\helpers\DateTimeHelper;
 use yii\base\Component;
-
-use function filter_var;
-use function in_array;
-use function is_int;
-
-use const FILTER_VALIDATE_INT;
 
 final class DateTime extends Component
 {
@@ -58,25 +48,5 @@ final class DateTime extends Component
     public static function openApiDepends(): array
     {
         return [];
-    }
-
-    /**
-     * @return array{time: int, iso8601: string}
-     */
-    public static function example(DateTimeInterface|int|string $value): array
-    {
-        if (!$value instanceof DateTimeInterface) {
-            if (is_int($value) || !in_array(filter_var($value, FILTER_VALIDATE_INT), [0, false], true)) {
-                $value = DateTimeHelper::fromTimestamp((int)$value);
-            } else {
-                $value = new DateTimeImmutable($value)
-                    ->setTimezone(new DateTimeZone(Yii::$app->timeZone));
-            }
-        }
-
-        return [
-            'time' => $value->getTimestamp(),
-            'iso8601' => $value->format(DateTimeInterface::ATOM),
-        ];
     }
 }

@@ -627,13 +627,13 @@ final class Salmon2 extends ActiveRecord
             'note' => (string)$this->note !== '' ? $this->note : null,
             'link_url' => (string)$this->link_url !== '' ? $this->link_url : null,
             'shift_start_at' => $this->shift_period !== null
-                ? DateTimeFormatter::unixTimeToJsonArray(
+                ? DateTimeFormatter::unixTimeToJsonTime(
                     BattleHelper::periodToRange2($this->shift_period)[0],
                 )
                 : null,
-            'start_at' => DateTimeFormatter::dateTimeToJsonArray(DateTimeHelper::parse($this->start_at)),
-            'end_at' => DateTimeFormatter::dateTimeToJsonArray(DateTimeHelper::parse($this->end_at)),
-            'register_at' => DateTimeFormatter::dateTimeToJsonArray(new DateTimeImmutable($this->created_at)),
+            'start_at' => DateTimeFormatter::dateTimeToJsonTime(DateTimeHelper::parse($this->start_at)),
+            'end_at' => DateTimeFormatter::dateTimeToJsonTime(DateTimeHelper::parse($this->end_at)),
+            'register_at' => DateTimeFormatter::dateTimeToJsonTime(new DateTimeImmutable($this->created_at)),
         ];
     }
 
@@ -1278,10 +1278,10 @@ final class Salmon2 extends ActiveRecord
             'automated' => true,
             'note' => null,
             'link_url' => null,
-            'shift_start_at' => DateTimeFormatter::unixTimeToJsonArray(1573106400),
-            'start_at' => DateTimeFormatter::unixTimeToJsonArray(1573151096),
+            'shift_start_at' => DateTimeFormatter::unixTimeToJsonTime(1573106400),
+            'start_at' => DateTimeFormatter::unixTimeToJsonTime(1573151096),
             'end_at' => null,
-            'register_at' => DateTimeFormatter::unixTimeToJsonArray(1573153689),
+            'register_at' => DateTimeFormatter::unixTimeToJsonTime(1573153689),
         ];
     }
 }

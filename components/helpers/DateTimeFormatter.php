@@ -16,7 +16,6 @@ use DateTimeZone;
 
 use function floor;
 use function is_float;
-use function is_int;
 use function sprintf;
 
 final class DateTimeFormatter
@@ -29,30 +28,6 @@ final class DateTimeFormatter
         return $datetime->format(
             $isFloat ? 'Y-m-d\TH:i:s.uP' : 'Y-m-d\TH:i:sP',
         );
-    }
-
-    /**
-     * @return array{time: int, iso8601: string}
-     */
-    public static function unixTimeToJsonArray(mixed $unixtime, ?DateTimeZone $tz = null): array
-    {
-        $time = is_int($unixtime) ? $unixtime : (int)(TypeHelper::floatOrNull($unixtime) ?? 0.0);
-        return [
-            'time' => $time,
-            'iso8601' => static::unixTimeToString($time, $tz),
-        ];
-    }
-
-    /**
-     * The same shape as unixTimeToJsonArray(), in seconds; null stays null
-     *
-     * @return ($time is null ? null : array{time: int, iso8601: string})
-     */
-    public static function dateTimeToJsonArray(?DateTimeInterface $time, ?DateTimeZone $tz = null): ?array
-    {
-        return $time !== null
-            ? self::unixTimeToJsonArray($time->getTimestamp(), $tz)
-            : null;
     }
 
     public static function unixTimeToJsonTime(int $unixtime, ?DateTimeZone $tz = null): JsonTime

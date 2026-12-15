@@ -676,7 +676,7 @@ class User extends ActiveRecord implements IdentityInterface
             'name' => $this->name,
             'screen_name' => $this->screen_name,
             'url' => Url::to(['show-user/profile', 'screen_name' => $this->screen_name], true),
-            'join_at' => DateTimeFormatter::dateTimeToJsonArray(
+            'join_at' => DateTimeFormatter::dateTimeToJsonTime(
                 new DateTimeImmutable($this->join_at),
                 new DateTimeZone('Etc/UTC'),
             ),
@@ -736,7 +736,7 @@ class User extends ActiveRecord implements IdentityInterface
             'battle_url' => Url::to(['show-v2/user',
                 'screen_name' => $this->screen_name,
             ], true),
-            'join_at' => DateTimeFormatter::dateTimeToJsonArray(
+            'join_at' => DateTimeFormatter::dateTimeToJsonTime(
                 new DateTimeImmutable($this->join_at),
                 new DateTimeZone('Etc/UTC'),
             ),
