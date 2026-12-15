@@ -12,6 +12,7 @@ namespace app\actions\entire;
 use DateTimeImmutable;
 use DateTimeZone;
 use Yii;
+use app\actions\entire\weaponsUse\WeekUses;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
@@ -196,53 +197,38 @@ final class WeaponsUseAction extends Action
      */
     public function getData(WeaponCompareForm $form): array
     {
-        $list = $this->queryData($form);
+        $weeks = $this->queryData($form);
+        $first = array_first($weeks);
+        $last = array_last($weeks);
         $ret = [
             'data' => [],
-            'events' => count($list) !== 0 ? $this->getEventData(array_first($list), array_last($list)) : [],
+            'events' => $first !== null && $last !== null
+                ? $this->getEventData($first->weekStart, $last->weekStart)
+                : [],
         ];
         foreach (range(1, WeaponCompareForm::NUMBER) as $i) {
-            $columnKey = "w{$i}";
-            $bColumnKey = "b{$i}";
-            if (!isset($list[0][$columnKey])) {
+            if (!isset($first?->weapons[$i])) {
                 continue;
             }
             $ret['data'][] = [
                 'legend' => $this->makeLegend($form->{"weapon{$i}"}, $form->{"rule{$i}"}),
-                'data' => array_values(array_map(
-                    static function (array $row) use ($columnKey, $bColumnKey): array {
-                        $battles = TypeHelper::int($row[$bColumnKey]);
-                        return [
-                            DateTimeHelper::isoWeekStart(
-                                TypeHelper::int($row['isoyear']),
-                                TypeHelper::int($row['isoweek']),
-                            )->format('Y-m-d'),
-                            $battles > 0 ? TypeHelper::int($row[$columnKey]) * 100 / $battles : null,
-                        ];
-                    },
-                    $list,
-                )),
+                'data' => array_map(
+                    static fn (WeekUses $week): array => [
+                        $week->weekStart->format('Y-m-d'),
+                        $week->usePct($i),
+                    ],
+                    $weeks,
+                ),
             ];
         }
         return $ret;
     }
 
     /**
-     * @param array<string, mixed> $firstData
-     * @param array<string, mixed> $lastData
      * @return list<array{string, string, string}>
      */
-    protected function getEventData(array $firstData, array $lastData): array
+    protected function getEventData(DateTimeImmutable $first, DateTimeImmutable $last): array
     {
-        $first = DateTimeHelper::isoWeekStart(
-            TypeHelper::int($firstData['isoyear']),
-            TypeHelper::int($firstData['isoweek']),
-        );
-        $last = DateTimeHelper::isoWeekStart(
-            TypeHelper::int($lastData['isoyear']),
-            TypeHelper::int($lastData['isoweek']),
-        );
-
         $query = Event::find()
             ->andWhere(['between',
                 'date',
@@ -316,7 +302,7 @@ final class WeaponsUseAction extends Action
     }
 
     /**
-     * @return array<array<string, mixed>>
+     * @return list<WeekUses>
      */
     protected function queryData(WeaponCompareForm $form): array
     {
@@ -395,6 +381,9 @@ final class WeaponsUseAction extends Action
                 implode(' AND ', $whenRule),
             );
         }
-        return $query->all();
+        return array_values(array_map(
+            static fn (array $row): WeekUses => WeekUses::fromRow($row),
+            $query->all(),
+        ));
     }
 }
