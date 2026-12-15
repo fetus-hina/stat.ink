@@ -32,7 +32,13 @@ use yii\web\View;
 /**
  * @var EntireWeapon2Form $form
  * @var View $this
- * @var list<array<string, mixed>> $uses
+ * @var list<array{
+ *   date: string,
+ *   battles: int,
+ *   weapons: list<array{name: string, battles: int, pct: int|float|null}>,
+ *   others: int,
+ *   others_pct: int|float|null,
+ * }> $uses
  * @var list<RuleStats> $entire
  */
 

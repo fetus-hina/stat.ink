@@ -25,7 +25,7 @@ usort($rules, static fn (Rule2 $a, Rule2 $b): int => $a->id <=> $b->id);
 <?php foreach ($rules as $rule) { ?>
   <div class="col-12 col-md-6 col-lg-3 mb-3">
     <?= $this->render('//show-v2/user-stat-monthly-report/summarized-rule', [
-      'rule' => $rule->attributes,
+      'rule' => $rule,
       'maps' => $data['rules'][$rule->key]['maps'] ?? null,
     ]) . "\n" ?>
   </div>

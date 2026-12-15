@@ -17,7 +17,7 @@ use yii\web\View;
  * @var array{int, ?int, int, int}[] $steps
  * @var bool $isEditing
  * @var int $adjust
- * @var mixed $value Current Value (count), ignored if not integer
+ * @var int|null $value Current Value (count), null if the user has no count
  * @var string $badgePath badge asset relative path
  * @var string $icon Icon (most left) URL
  * @var string $itemKey
@@ -29,7 +29,7 @@ $fmt = Yii::$app->formatter;
 $am = Yii::$app->assetManager;
 $bundle = Spl3BadgeAsset::register($this);
 
-$rawValue = (int)(is_scalar($value) ? filter_var($value, FILTER_VALIDATE_INT) : 0);
+$rawValue = $value ?? 0;
 $value = $isEditing ? $rawValue : max(0, $rawValue + $adjust);
 
 $step = [0, 1, 0, 0];
