@@ -29,6 +29,7 @@ use yii\web\Response;
 
 use function array_map;
 use function array_values;
+use function vsprintf;
 
 use const SORT_ASC;
 
@@ -112,33 +113,11 @@ final class SeasonXPowerAction extends Action
     }
 
     /**
+     * The X Power by rule and date
+     *
      * @return list<DailyXPower>
      */
     private function makeDailyData(Connection $db, User $user, Season3 $season): array
-    {
-        if (($rows = $this->makeDailyDataCore($db, $user, $season)) === []) {
-            return [];
-        }
-
-        $list = array_map(static fn (array $row): DailyXPower => DailyXPower::fromRow($row), $rows);
-        $xPowers = $this->getXPowerOfBattles(
-            $db,
-            $user,
-            array_map(static fn (DailyXPower $daily): int => $daily->maxId, $list),
-        );
-
-        return array_map(
-            static fn (DailyXPower $daily): DailyXPower => $daily->withFinal($xPowers[$daily->maxId] ?? null),
-            $list,
-        );
-    }
-
-    /**
-     * The X Power by rule and date, without the X Power after the last battle of the day
-     *
-     * @return list<array<mixed>>
-     */
-    private function makeDailyDataCore(Connection $db, User $user, Season3 $season): array
     {
         $lobby = TypeHelper::instanceOf(
             Lobby3::find()->andWhere(['key' => 'xmatch'])->limit(1)->cache(86400)->one($db),
@@ -164,7 +143,11 @@ final class SeasonXPowerAction extends Action
                 'min' => "MIN({$xPower})",
                 'max' => "MAX({$xPower})",
                 'avg' => "ROUND(AVG({$xPower}), 1)",
-                'max_id' => 'MAX({{%battle3}}.[[id]])',
+                // The last battle played, not the last one received: an older battle may be sent later
+                'final' => vsprintf('(ARRAY_AGG(%s ORDER BY %s))[1]', [
+                    $xPower,
+                    '{{%battle3}}.[[start_at]] DESC, {{%battle3}}.[[id]] DESC',
+                ]),
             ])
             ->from('{{%battle3}}')
             ->andWhere(['and',
@@ -192,40 +175,12 @@ final class SeasonXPowerAction extends Action
         $rows = TypeHelper::array(
             Yii::$app->cache->getOrSet([$command->rawSql], static fn (): array => $command->queryAll(), 300),
         );
-        return array_values(array_map(static fn (mixed $row): array => TypeHelper::array($row), $rows));
-    }
 
-    /**
-     * @param int[] $idList
-     * @return array<int, float>
-     */
-    private function getXPowerOfBattles(Connection $db, User $user, array $idList): array
-    {
-        $command = new Query()
-            ->select([
-                'id' => '{{%battle3}}.[[id]]',
-                'xp' => 'COALESCE({{%battle3}}.[[x_power_after]], {{%battle3}}.[[x_power_before]])',
-            ])
-            ->from('{{%battle3}}')
-            ->andWhere([
-                'id' => $idList,
-                'is_deleted' => false,
-                'user_id' => $user->id,
-            ])
-            ->andWhere(['or',
-                '{{%battle3}}.[[x_power_after]] IS NOT NULL',
-                '{{%battle3}}.[[x_power_before]] IS NOT NULL',
-            ])
-            ->createCommand($db);
-        $rows = TypeHelper::array(
-            Yii::$app->cache->getOrSet([$command->rawSql], static fn (): array => $command->queryAll(), 86400),
+        return array_values(
+            array_map(
+                static fn (mixed $row): DailyXPower => DailyXPower::fromRow(TypeHelper::array($row)),
+                $rows,
+            ),
         );
-        $results = [];
-        foreach ($rows as $row) {
-            $row = TypeHelper::array($row);
-            $results[TypeHelper::int($row['id'])] = TypeHelper::float($row['xp']);
-        }
-
-        return $results;
     }
 }

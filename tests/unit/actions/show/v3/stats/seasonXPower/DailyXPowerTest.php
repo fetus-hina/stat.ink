@@ -25,8 +25,7 @@ final class DailyXPowerTest extends Unit
                 min: 1800.5,
                 max: 1900.0,
                 avg: 1850.3,
-                maxId: 1234,
-                final: null,
+                final: 1875.2,
             ),
             DailyXPower::fromRow(
                 [
@@ -36,7 +35,7 @@ final class DailyXPowerTest extends Unit
                     'min' => '1800.5',
                     'max' => '1900.0',
                     'avg' => '1850.3',
-                    'max_id' => '1234',
+                    'final' => '1875.2',
                 ],
             ),
         );
@@ -46,16 +45,6 @@ final class DailyXPowerTest extends Unit
     {
         $this->expectException(TypeError::class);
         DailyXPower::fromRow(['rule_id' => '2', 'date' => '2023-03-01']);
-    }
-
-    public function testWithFinal(): void
-    {
-        $daily = self::daily(1, '2023-03-01');
-        $withFinal = $daily->withFinal(2100.5);
-
-        $this->assertNull($daily->final);
-        $this->assertSame(2100.5, $withFinal->final);
-        $this->assertEquals(new DailyXPower(1, '2023-03-01', 1, 2000.0, 2000.0, 2000.0, 1, 2100.5), $withFinal);
     }
 
     public function testIndexByDateAndRule(): void
@@ -76,6 +65,6 @@ final class DailyXPowerTest extends Unit
 
     private static function daily(int $ruleId, string $date): DailyXPower
     {
-        return new DailyXPower($ruleId, $date, 1, 2000.0, 2000.0, 2000.0, 1, null);
+        return new DailyXPower($ruleId, $date, 1, 2000.0, 2000.0, 2000.0, 2000.0);
     }
 }
