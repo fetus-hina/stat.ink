@@ -10,10 +10,10 @@ declare(strict_types=1);
 use app\actions\salmon\v3\stats\schedule\EventStats;
 use app\actions\salmon\v3\stats\schedule\OverfishingStats;
 use app\actions\salmon\v3\stats\schedule\PlayerStats;
+use app\actions\salmon\v3\stats\schedule\Salmon3Summary;
 use app\actions\salmon\v3\stats\schedule\ScheduleSpecialStats;
 use app\actions\salmon\v3\stats\schedule\WeaponStats;
 use app\components\helpers\OgpHelper;
-use app\components\helpers\TypeHelper;
 use app\components\widgets\SalmonUserInfo3;
 use app\components\widgets\SnsWidget;
 use app\models\BigrunMap3;
@@ -53,7 +53,7 @@ use yii\web\View;
  * @var array<int, ScheduleSpecialStats> $specialStats
  * @var array<int, array{boss_id: int, appearances: int, defeated: int, defeated_by_me: int}> $bossStats
  * @var array<int, array{king_id: int, appearances: int, defeated: int}> $kingStats
- * @var array<string, scalar|null> $stats
+ * @var Salmon3Summary $stats
  * @var bool $isRandomWeapon
  */
 
@@ -92,8 +92,6 @@ OgpHelper::profileV3(
   description: Yii::t('app-salmon3', "{name}'s Salmon Stats", ['name' => $user->name]),
 );
 
-$played = TypeHelper::intOrNull($stats['count'] ?? null);
-
 ?>
 <div class="container">
   <h1>
@@ -126,7 +124,7 @@ $played = TypeHelper::intOrNull($stats['count'] ?? null);
           ]),
         ) . "\n" ?>
       </p>
-<?php if (is_int($played) && $played > 0) { ?>
+<?php if ($stats->count > 0) { ?>
       <?= $this->render('schedule/abstract', compact(
         'events',
         'map',

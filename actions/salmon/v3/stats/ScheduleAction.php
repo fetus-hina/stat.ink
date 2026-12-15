@@ -99,7 +99,7 @@ final class ScheduleAction extends Action
                     'revision' => AppParams::gitRevision()?->longHash,
                     'schedule' => $schedule->id,
                     'user' => $user->id,
-                    'version' => 15,
+                    'version' => 16,
                 ],
                 fn (): array => [
                     'bossStats' => $this->getBossStats($db, $user, $schedule),
