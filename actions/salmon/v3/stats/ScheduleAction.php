@@ -14,6 +14,7 @@ use Override;
 use Yii;
 use app\actions\salmon\v3\stats\schedule\AbstractTrait;
 use app\actions\salmon\v3\stats\schedule\BossSalmonidTrait;
+use app\actions\salmon\v3\stats\schedule\CachingConditionTrait;
 use app\actions\salmon\v3\stats\schedule\EventTrait;
 use app\actions\salmon\v3\stats\schedule\KingSalmonidTrait;
 use app\actions\salmon\v3\stats\schedule\OverfishingTrait;
@@ -27,7 +28,6 @@ use app\models\SalmonSchedule3;
 use app\models\User;
 use yii\base\Action;
 use yii\db\Connection;
-use yii\db\Query;
 use yii\db\Transaction;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -40,6 +40,7 @@ final class ScheduleAction extends Action
 {
     use AbstractTrait;
     use BossSalmonidTrait;
+    use CachingConditionTrait;
     use EventTrait;
     use KingSalmonidTrait;
     use OverfishingTrait;
@@ -94,7 +95,7 @@ final class ScheduleAction extends Action
         $data = Yii::$app->db->transaction(
             fn (Connection $db): array => Yii::$app->cache->getOrSet(
                 [
-                    'cond' => $this->getCachingCondition($db, $user, $schedule),
+                    'cond' => $this->getCachingCondition($db, $user, ['schedule_id' => $schedule->id]),
                     'id' => __METHOD__,
                     'revision' => AppParams::gitRevision()?->longHash,
                     'schedule' => $schedule->id,
@@ -136,31 +137,5 @@ final class ScheduleAction extends Action
                     ],
                 ),
             );
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function getCachingCondition(
-        Connection $db,
-        User $user,
-        SalmonSchedule3 $schedule,
-    ): array {
-        // An aggregate query without GROUP BY always returns a row
-        $row = new Query()
-            ->select([
-                'max' => 'MAX([[id]])',
-                'count' => 'COUNT(*)',
-            ])
-            ->from('{{%salmon3}}')
-            ->andWhere([
-                'is_deleted' => false,
-                'is_private' => false,
-                'schedule_id' => $schedule->id,
-                'user_id' => $user->id,
-            ])
-            ->one($db);
-
-        return $row !== false ? $row : throw new LogicException('The aggregate query returned no rows');
     }
 }

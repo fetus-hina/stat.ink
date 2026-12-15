@@ -14,6 +14,7 @@ use Override;
 use Yii;
 use app\actions\salmon\v3\stats\schedule\AbstractTrait;
 use app\actions\salmon\v3\stats\schedule\BossSalmonidTrait;
+use app\actions\salmon\v3\stats\schedule\CachingConditionTrait;
 use app\actions\salmon\v3\stats\schedule\EventTrait;
 use app\actions\salmon\v3\stats\schedule\KingSalmonidTrait;
 use app\actions\salmon\v3\stats\stats\GoldenEggHistogramTrait;
@@ -26,7 +27,6 @@ use app\components\helpers\TypeHelper;
 use app\models\User;
 use yii\base\Action;
 use yii\db\Connection;
-use yii\db\Query;
 use yii\db\Transaction;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -38,6 +38,7 @@ final class StatsAction extends Action
 {
     use AbstractTrait;
     use BossSalmonidTrait;
+    use CachingConditionTrait;
     use EventTrait;
     use GoldenEggHistogramTrait;
     use KingSalmonidTrait;
@@ -75,7 +76,7 @@ final class StatsAction extends Action
         $data = Yii::$app->db->transaction(
             fn (Connection $db): array => Yii::$app->cache->getOrSet(
                 [
-                    'cond' => $this->getCachingCondition($db, $user),
+                    'cond' => $this->getCachingCondition($db, $user, ['is_eggstra_work' => false]),
                     'id' => __METHOD__,
                     'revision' => AppParams::gitRevision()?->longHash,
                     'user' => $user->id,
@@ -116,28 +117,5 @@ final class StatsAction extends Action
                     ],
                 ),
             );
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function getCachingCondition(Connection $db, User $user): array
-    {
-        // An aggregate query without GROUP BY always returns a row
-        $row = new Query()
-            ->select([
-                'max' => 'MAX([[id]])',
-                'count' => 'COUNT(*)',
-            ])
-            ->from('{{%salmon3}}')
-            ->andWhere([
-                'is_deleted' => false,
-                'is_eggstra_work' => false,
-                'is_private' => false,
-                'user_id' => $user->id,
-            ])
-            ->one($db);
-
-        return $row !== false ? $row : throw new LogicException('The aggregate query returned no rows');
     }
 }
