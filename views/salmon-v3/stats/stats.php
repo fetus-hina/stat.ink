@@ -8,8 +8,8 @@
 declare(strict_types=1);
 
 use app\actions\salmon\v3\stats\schedule\EventStats;
+use app\actions\salmon\v3\stats\schedule\Salmon3Summary;
 use app\components\helpers\OgpHelper;
-use app\components\helpers\TypeHelper;
 use app\components\widgets\SalmonUserInfo3;
 use app\components\widgets\SnsWidget;
 use app\models\Salmon3;
@@ -54,7 +54,7 @@ use yii\web\View;
  * @var array<int, Special3> $specials
  * @var array<int, array{boss_id: int, appearances: int, defeated: int, defeated_by_me: int}> $bossStats
  * @var array<int, array{king_id: int, appearances: int, defeated: int}> $kingStats
- * @var array<string, scalar|null> $stats
+ * @var Salmon3Summary $stats
  * @var null $version
  */
 
@@ -80,8 +80,6 @@ OgpHelper::profileV3(
   url: $permLink,
   description: Yii::t('app-salmon3', "{name}'s Salmon Stats", ['name' => $user->name]),
 );
-
-$played = TypeHelper::intOrNull($stats['count'] ?? null);
 
 ?>
 <div class="container">
@@ -114,7 +112,7 @@ $played = TypeHelper::intOrNull($stats['count'] ?? null);
           </li>
         </ul>
       </div>
-<?php if (is_int($played) && $played > 0) { ?>
+<?php if ($stats->count > 0) { ?>
       <?= $this->render('schedule/abstract', [
         'events' => $events,
         'map' => null,
