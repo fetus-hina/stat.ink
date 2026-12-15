@@ -13,6 +13,7 @@ use DateTimeInterface;
 use DateTimeZone;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\JsonTime;
 use yii\base\InvalidArgumentException;
 
 use function is_int;
@@ -21,14 +22,15 @@ use function is_string;
 final class DateTimeApiFormatter
 {
     /**
-     * @return array<string, mixed>|null
+     * @return ($value is null ? null : JsonTime)
+     * @throws InvalidArgumentException when $value is a string that is not a time
      */
-    public static function toJson(DateTimeInterface|int|string|null $value): ?array
+    public static function toJson(DateTimeInterface|int|string|null $value): ?JsonTime
     {
         $value = self::convert($value);
         return $value === null
             ? null
-            : DateTimeFormatter::unixTimeToJsonArray($value, new DateTimeZone('Etc/UTC'));
+            : DateTimeFormatter::unixTimeToJsonTime($value, new DateTimeZone('Etc/UTC'));
     }
 
     private static function convert(DateTimeInterface|int|string|null $value): ?int
