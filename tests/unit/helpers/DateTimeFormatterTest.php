@@ -75,4 +75,34 @@ final class DateTimeFormatterTest extends Unit
         );
         $this->assertNull(DateTimeFormatter::dateTimeToJsonArray(null));
     }
+
+    public function testUnixTimeToJsonTimeEncodesLikeTheJsonArray(): void
+    {
+        $this->assertSame(
+            DateTimeFormatter::unixTimeToJsonArray(1609556645),
+            DateTimeFormatter::unixTimeToJsonTime(1609556645)->jsonSerialize(),
+        );
+
+        $tokyo = new DateTimeZone('Asia/Tokyo');
+        $this->assertSame(
+            DateTimeFormatter::unixTimeToJsonArray(1609556645, $tokyo),
+            DateTimeFormatter::unixTimeToJsonTime(1609556645, $tokyo)->jsonSerialize(),
+        );
+    }
+
+    public function testDateTimeToJsonTimeEncodesLikeTheJsonArray(): void
+    {
+        $time = new DateTimeImmutable('2021-01-02T12:04:05.5+09:00');
+        $this->assertSame(
+            DateTimeFormatter::dateTimeToJsonArray($time),
+            DateTimeFormatter::dateTimeToJsonTime($time)?->jsonSerialize(),
+        );
+
+        $tokyo = new DateTimeZone('Asia/Tokyo');
+        $this->assertSame(
+            DateTimeFormatter::dateTimeToJsonArray($time, $tokyo),
+            DateTimeFormatter::dateTimeToJsonTime($time, $tokyo)?->jsonSerialize(),
+        );
+        $this->assertNull(DateTimeFormatter::dateTimeToJsonTime(null));
+    }
 }

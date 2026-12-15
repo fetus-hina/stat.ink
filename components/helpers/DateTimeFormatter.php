@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\components\helpers;
 
 use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 
@@ -51,6 +52,26 @@ final class DateTimeFormatter
     {
         return $time !== null
             ? self::unixTimeToJsonArray($time->getTimestamp(), $tz)
+            : null;
+    }
+
+    public static function unixTimeToJsonTime(int $unixtime, ?DateTimeZone $tz = null): JsonTime
+    {
+        return new JsonTime(
+            new DateTimeImmutable(sprintf('@%d', $unixtime)),
+            $tz ?? self::getDefaultTimeZone(),
+        );
+    }
+
+    /**
+     * The same as unixTimeToJsonTime(), from a DateTimeInterface; null stays null
+     *
+     * @return ($time is null ? null : JsonTime)
+     */
+    public static function dateTimeToJsonTime(?DateTimeInterface $time, ?DateTimeZone $tz = null): ?JsonTime
+    {
+        return $time !== null
+            ? new JsonTime($time, $tz ?? self::getDefaultTimeZone())
             : null;
     }
 
