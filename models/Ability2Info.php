@@ -436,17 +436,6 @@ final class Ability2Info extends Model
             return null;
         }
 
-        $getMaxDamage = static function (float $baseDamage): float {
-            if ($baseDamage >= 100.0) {
-                return 300.0;
-            }
-            for ($i = 1;; ++$i) {
-                if ($baseDamage > 100.0 / ($i + 1)) {
-                    return floor(((100.0 / $i) - 0.01) * 10) / 10;
-                }
-            }
-        };
-
         /**
          * @return Damage
          */
@@ -454,11 +443,8 @@ final class Ability2Info extends Model
             float $baseDamage,
             float $maxRate,
             float $mid = 0.5,
-        ) use (
-            $gp,
-            $getMaxDamage
-        ): array {
-            $maxDamage = $getMaxDamage($baseDamage);
+        ) use ($gp): array {
+            $maxDamage = self::damageCap($baseDamage);
             $c = self::calcCoefficient($gp, $maxRate, 1.0);
             $damage = floor($baseDamage * $c * 10.0) / 10.0;
             return [
@@ -792,6 +778,25 @@ final class Ability2Info extends Model
                 ? $calcSpeed(1.728, 0.5376, 0.64285714285, 0.9)
                 : $calcSpeed(1.728, 0.672, 0.64285714285, 1.0),
         };
+    }
+
+    /**
+     * Returns the largest damage that Main Power Up gives to a weapon of the base damage
+     *
+     * It is just below 100 / (hits - 1), so that the weapon keeps the number of hits to splat;
+     * 300 for a weapon that splats in one hit.
+     */
+    public static function damageCap(float $baseDamage): float
+    {
+        if ($baseDamage >= 100.0) {
+            return 300.0;
+        }
+
+        for ($i = 1;; ++$i) {
+            if ($baseDamage > 100.0 / ($i + 1)) {
+                return floor(((100.0 / $i) - 0.01) * 10) / 10;
+            }
+        }
     }
 
     /**
