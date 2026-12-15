@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\TypeHelper;
+use app\models\Rule2;
 use statink\yii2\stages\spl2\Spl2Stage;
 use yii\helpers\Html;
 use yii\web\View;
@@ -15,12 +15,12 @@ use yii\web\View;
 /**
  * @var View $this
  * @var array<string, array{key: string, name: string, battles: int, wins: int}>|null $maps
- * @var array<string, mixed> $rule
+ * @var Rule2 $rule
  */
 
 $this->registerCss('.text-truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}');
 
-echo Html::tag('h3', Html::encode(Yii::t('app-rule2', TypeHelper::string($rule['name']))), ['class' => 'mt-0']) . "\n";
+echo Html::tag('h3', Html::encode(Yii::t('app-rule2', $rule->name)), ['class' => 'mt-0']) . "\n";
 
 if (($maps ?? []) === []) {
   echo Html::tag(
