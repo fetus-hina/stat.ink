@@ -11,6 +11,7 @@ namespace app\models;
 
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\models\salmon2Query\Salmon2Summary;
 use yii\db\ActiveQuery;
 
 use function array_merge;
@@ -22,15 +23,9 @@ use function sprintf;
  */
 final class Salmon2Query extends ActiveQuery
 {
-    /**
-     * @var array<mixed>|null
-     */
-    private ?array $summaryCache = null;
+    private ?Salmon2Summary $summaryCache = null;
 
-    /**
-     * @return array<mixed> the aggregate row
-     */
-    public function summary(): array
+    public function summary(): Salmon2Summary
     {
         if ($this->summaryCache === null) {
             $stats = static fn (
@@ -69,7 +64,7 @@ final class Salmon2Query extends ActiveQuery
                     $stats('rescue', '{{salmon_player2}}.[[rescue]]'),
                     $stats('death', '{{salmon_player2}}.[[death]]'),
                 ));
-            $this->summaryCache = TypeHelper::array($query->asArray()->one());
+            $this->summaryCache = Salmon2Summary::fromRow(TypeHelper::array($query->asArray()->one()));
         }
 
         return $this->summaryCache;
@@ -78,7 +73,7 @@ final class Salmon2Query extends ActiveQuery
     public function getHumanReadableSummary(User $user): ?string
     {
         $summary = $this->summary();
-        if ($summary === [] || $summary['count'] < 1 || $summary['has_result'] < 1) {
+        if ($summary->count < 1 || $summary->hasResult < 1) {
             return null;
         }
 
@@ -95,15 +90,12 @@ final class Salmon2Query extends ActiveQuery
                 'Jobs: {jobCount} / Clear %: {clearPct} / Golden Eggs: {avgGoldenEggs} / ' .
                 'Power Eggs: {avgPowerEggs} / Deaths: {avgDeaths} / Rescues: {avgRescues}',
                 [
-                    'jobCount' => $f->asInteger($summary['count']),
-                    'clearPct' => $f->asPercent(
-                        TypeHelper::int($summary['w3_cleared']) / TypeHelper::int($summary['has_result']),
-                        1,
-                    ),
-                    'avgGoldenEggs' => $f->asDecimal($summary['avg_golden'], 2),
-                    'avgPowerEggs' => $f->asDecimal($summary['avg_power'], 2),
-                    'avgDeaths' => $f->asDecimal($summary['avg_death'], 2),
-                    'avgRescues' => $f->asDecimal($summary['avg_rescue'], 2),
+                    'jobCount' => $f->asInteger($summary->count),
+                    'clearPct' => $f->asPercent($summary->clearRate(3), 1),
+                    'avgGoldenEggs' => $f->asDecimal($summary->golden->avg, 2),
+                    'avgPowerEggs' => $f->asDecimal($summary->power->avg, 2),
+                    'avgDeaths' => $f->asDecimal($summary->death->avg, 2),
+                    'avgRescues' => $f->asDecimal($summary->rescue->avg, 2),
                 ],
             ),
         );
