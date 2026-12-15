@@ -68,7 +68,13 @@ trait OverfishingTrait
             ->from('{{%salmon3}}')
             ->innerJoin(
                 '{{%salmon_wave3}}',
-                '{{%salmon3}}.[[id]] = {{%salmon_wave3}}.[[salmon_id]]',
+                vsprintf('((%s))', [
+                    implode(') AND (', [
+                        '{{%salmon3}}.[[id]] = {{%salmon_wave3}}.[[salmon_id]]',
+                        // The normal waves only, as getOverfishingWavesStats(): a job may be sent with more of them
+                        '{{%salmon_wave3}}.[[wave]] BETWEEN 1 AND 3',
+                    ]),
+                ]),
             )
             ->andWhere([
                 '{{%salmon3}}.[[is_deleted]]' => false,
