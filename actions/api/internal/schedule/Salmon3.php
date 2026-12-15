@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal\schedule;
 
-use DateTimeImmutable;
 use DateTime;
+use DateTimeImmutable;
 use Yii;
 use app\models\BigrunMap3;
 use app\models\Map3;
@@ -21,7 +21,6 @@ use app\models\SalmonScheduleWeapon3;
 use yii\helpers\ArrayHelper;
 
 use function array_merge;
-use function strtotime;
 
 use const SORT_ASC;
 

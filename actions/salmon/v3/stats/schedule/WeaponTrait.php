@@ -17,6 +17,7 @@ use yii\db\Connection;
 use yii\db\Query;
 use yii\helpers\ArrayHelper;
 
+use function array_reduce;
 use function implode;
 use function sprintf;
 use function vsprintf;

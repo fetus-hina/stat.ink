@@ -12,8 +12,8 @@ namespace app\actions\salmon\v3\stats\schedule;
 use TypeError;
 use app\components\helpers\TypeHelper;
 
-use function array_sum;
 use function array_map;
+use function array_sum;
 
 /**
  * The waves of a user by event and water level

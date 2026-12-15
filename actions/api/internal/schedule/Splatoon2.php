@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace app\actions\api\internal\schedule;
 
-use DateTimeImmutable;
 use DateTime;
+use DateTimeImmutable;
 use Yii;
 use app\assets\GameModeIconsAsset;
 use app\assets\Spl2WeaponAsset;
@@ -27,7 +27,6 @@ use function array_map;
 use function array_merge;
 use function count;
 use function sprintf;
-use function strtotime;
 
 use const SORT_ASC;
 
