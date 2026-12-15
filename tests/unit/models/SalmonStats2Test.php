@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace tests\models;
 
 use Codeception\Test\Unit;
-use app\components\helpers\DateTimeFormatter;
 use app\models\SalmonStats2;
+use yii\helpers\Json;
 
 /**
  * Tests SalmonStats2::toJsonArray(), the card of Salmon Run (Splatoon 2) that the API returns
@@ -31,10 +31,10 @@ final class SalmonStats2Test extends Unit
                 'total_eggs' => 345678,
                 'total_rescued' => 4567,
                 'total_point' => 567890,
-                'as_of' => DateTimeFormatter::unixTimeToJsonArray(1577934245),
-                'registered_at' => DateTimeFormatter::unixTimeToJsonArray(1578009600),
+                'as_of' => ['time' => 1577934245, 'iso8601' => '2020-01-02T03:04:05+00:00'],
+                'registered_at' => ['time' => 1578009600, 'iso8601' => '2020-01-03T00:00:00+00:00'],
             ],
-            $model->toJsonArray(),
+            Json::decode(Json::encode($model->toJsonArray())),
         );
     }
 

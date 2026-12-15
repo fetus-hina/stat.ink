@@ -1246,9 +1246,9 @@ final class Battle2 extends ActiveRecord
             'nawabari_bonus' => ($this->rule->key ?? null) === 'nawabari'
                 ? 1000
                 : null,
-            'start_at' => DateTimeFormatter::dateTimeToJsonArray(DateTimeHelper::parse($this->start_at)),
-            'end_at' => DateTimeFormatter::dateTimeToJsonArray(DateTimeHelper::parse($this->end_at)),
-            'register_at' => DateTimeFormatter::dateTimeToJsonArray(new DateTimeImmutable($this->created_at)),
+            'start_at' => DateTimeFormatter::dateTimeToJsonTime(DateTimeHelper::parse($this->start_at)),
+            'end_at' => DateTimeFormatter::dateTimeToJsonTime(DateTimeHelper::parse($this->end_at)),
+            'register_at' => DateTimeFormatter::dateTimeToJsonTime(new DateTimeImmutable($this->created_at)),
         ];
     }
 

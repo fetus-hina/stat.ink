@@ -15,6 +15,7 @@ use Yii;
 use app\components\behaviors\TimestampBehavior;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\JsonTime;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -114,7 +115,7 @@ final class SalmonStats2 extends ActiveRecord
      */
     public function toJsonArray(): array
     {
-        $timestamp = static fn (mixed $value): ?array => DateTimeFormatter::dateTimeToJsonArray(
+        $timestamp = static fn (mixed $value): ?JsonTime => DateTimeFormatter::dateTimeToJsonTime(
             DateTimeHelper::parse(TypeHelper::stringOrNull($value)),
         );
 
@@ -185,7 +186,7 @@ final class SalmonStats2 extends ActiveRecord
      */
     public static function openapiExample(): array
     {
-        $ts = static fn (string $timestamp): array => DateTimeFormatter::dateTimeToJsonArray(
+        $ts = static fn (string $timestamp): JsonTime => DateTimeFormatter::dateTimeToJsonTime(
             new DateTimeImmutable($timestamp),
         );
 
