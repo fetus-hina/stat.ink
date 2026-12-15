@@ -15,8 +15,8 @@ use DateTimeImmutable;
 use NoDiscard;
 use Yii;
 use app\actions\entire\UsersAction;
-use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\JsonTerm;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
 use app\models\Battle3;
@@ -108,7 +108,7 @@ trait Splatoon3
     }
 
     /**
-     * @return array{term: array{s: array<string, mixed>, e: array<string, mixed>}, agents: list<AgentStats>}
+     * @return array{term: JsonTerm, agents: list<AgentStats>}
      */
     protected function getAgentStats3(): array
     {
@@ -148,10 +148,7 @@ trait Splatoon3
                     <=> [$a['battles'], $a['users'], $a['min_id']],
             );
             return [
-                'term' => [
-                    's' => DateTimeFormatter::unixTimeToJsonArray($startAt->getTimestamp()),
-                    'e' => DateTimeFormatter::unixTimeToJsonArray($endAt->getTimestamp() - 1),
-                ],
+                'term' => JsonTerm::fromHalfOpen($startAt, $endAt),
                 'agents' => array_map(
                     fn (array $row): array => [
                         'name' => $row['name'],

@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\actions\entire\users\AgentStatsRow;
+use app\components\helpers\JsonTerm;
 use app\components\helpers\OgpHelper;
 use app\components\widgets\Icon;
 use app\components\widgets\SnsWidget;
@@ -26,7 +27,7 @@ use yii\web\View;
  * @var list<array{date: string, battle: int, user: int}> $posts3
  * @var list<array{date: string, job: int, user: int}> $postsSalmon3
  * @var array{
- *   term: array{s: array<string, mixed>, e: array<string, mixed>},
+ *   term: JsonTerm,
  *   agents: list<array{
  *     name: string,
  *     battles: int,
@@ -35,7 +36,7 @@ use yii\web\View;
  *   }>,
  * } $agents2
  * @var array{
- *   term: array{s: array<string, mixed>, e: array<string, mixed>},
+ *   term: JsonTerm,
  *   agents: list<array{
  *     name: string,
  *     battles: int,

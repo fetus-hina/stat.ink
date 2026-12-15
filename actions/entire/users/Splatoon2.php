@@ -13,8 +13,8 @@ use DateInterval;
 use DateTime;
 use DateTimeImmutable;
 use app\actions\entire\UsersAction;
-use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\JsonTerm;
 use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\StatEntireUser2;
@@ -86,7 +86,7 @@ trait Splatoon2
     }
 
     /**
-     * @return array{term: array{s: array<string, mixed>, e: array<string, mixed>}, agents: list<AgentStats>}
+     * @return array{term: JsonTerm, agents: list<AgentStats>}
      */
     protected function getAgentStats2(): array
     {
@@ -123,10 +123,7 @@ trait Splatoon2
                 <=> [$a['battles'], $a['users'], $a['min_id']],
         );
         return [
-            'term' => [
-                's' => DateTimeFormatter::unixTimeToJsonArray($startAt->getTimestamp()),
-                'e' => DateTimeFormatter::unixTimeToJsonArray($endAt->getTimestamp() - 1),
-            ],
+            'term' => JsonTerm::fromHalfOpen($startAt, $endAt),
             'agents' => array_map(
                 fn (array $row): array => [
                     'name' => $row['name'],
