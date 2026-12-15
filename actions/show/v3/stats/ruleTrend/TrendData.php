@@ -142,7 +142,7 @@ final readonly class TrendData
 
     /**
      * @param TrendDataSeries $series
-     * @param callable(list<mixed>): list<mixed> $callback
+     * @param callable(list<int|float|null>): list<int|float|null> $callback
      * @return TrendDataSeries
      */
     private static function mapSeries(array $series, callable $callback): array
