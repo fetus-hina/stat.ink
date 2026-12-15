@@ -35,9 +35,6 @@
   <exclude-pattern type="relative">(?-i)^salmon[^/]{0,}\.php$</exclude-pattern>
   <exclude-pattern type="relative">(?-i)^test[^/]{0,}\.php$</exclude-pattern>
 
-  <!-- todo -->
-  <exclude-pattern>*/schedule/</exclude-pattern>
-
   <rule ref="JP3CKI">
     <exclude name="SlevomatCodingStandard.Variables.DisallowSuperGlobalVariable"/><!-- $_SERVER ないのはつらい -->
     <exclude name="Squiz.NamingConventions.ValidVariableName.MemberNotCamelCaps"/>
