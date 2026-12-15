@@ -13,13 +13,11 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Override;
 use RuntimeException;
-use app\components\helpers\TypeHelper;
+use app\components\helpers\db\TimestampRange;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
-use function is_array;
 use function preg_last_error_msg;
-use function preg_match;
 use function preg_replace;
 use function strtolower;
 use function substr;
@@ -74,72 +72,27 @@ final class Splatfest2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @var array<mixed>|null
-     */
-    private ?array $termCache = null;
-    /**
-     * @var array<mixed>|null
-     */
-    private ?array $queryTermCache = null;
-
-    /**
-     * @return array<mixed>|null
-     */
-    private function splitTerm(): ?array
-    {
-        if ($this->termCache === null) {
-            $this->termCache = $this->splitTermImpl($this->term);
-        }
-        return $this->termCache;
-    }
-
-    /**
-     * @return array<mixed>|null
-     */
-    private function splitQueryTerm(): ?array
-    {
-        if ($this->queryTermCache === null) {
-            $this->queryTermCache = $this->splitTermImpl($this->query_term);
-        }
-        return $this->queryTermCache;
-    }
-
-    /**
-     * @return array<mixed>|null
-     */
-    private function splitTermImpl(mixed $term): ?array
-    {
-        // 将来ネイティブに range に対応が入ればたぶんこうなるんじゃないかな…
-        if (is_array($term)) {
-            return $term;
-        } elseif (preg_match('/^[\[(](.*?)\s*,\s*(.*?)[)\]]$/', trim(TypeHelper::stringOrNull($term) ?? ''), $match) === 1) {
-            return [
-                new DateTimeImmutable(trim($match[1], ' "\'')),
-                new DateTimeImmutable(trim($match[2], ' "\'')),
-            ];
-        }
-        return null;
-    }
+    private ?TimestampRange $termCache = null;
+    private ?TimestampRange $queryTermCache = null;
 
     public function getBeginTime(): DateTimeImmutable
     {
-        return TypeHelper::instanceOf($this->splitTerm()[0] ?? null, DateTimeImmutable::class);
+        return $this->term()->lower;
     }
 
     public function getEndTime(): DateTimeImmutable
     {
-        return TypeHelper::instanceOf($this->splitTerm()[1] ?? null, DateTimeImmutable::class);
+        return $this->term()->upper;
     }
 
     public function getQueryBeginTime(): DateTimeImmutable
     {
-        return TypeHelper::instanceOf($this->splitQueryTerm()[0] ?? null, DateTimeImmutable::class);
+        return $this->queryTerm()->lower;
     }
 
     public function getQueryEndTime(): DateTimeImmutable
     {
-        return TypeHelper::instanceOf($this->splitQueryTerm()[1] ?? null, DateTimeImmutable::class);
+        return $this->queryTerm()->upper;
     }
 
     public function getPermaID(): string
@@ -151,6 +104,16 @@ final class Splatfest2 extends ActiveRecord
             substr(preg_replace('/[^\w]+/', '_', $this->name_b |> strtolower(...) |> trim(...))
                 ?? throw new RuntimeException(preg_last_error_msg()), 0, 15),
         ]);
+    }
+
+    private function term(): TimestampRange
+    {
+        return $this->termCache ??= TimestampRange::fromPgsql($this->term);
+    }
+
+    private function queryTerm(): TimestampRange
+    {
+        return $this->queryTermCache ??= TimestampRange::fromPgsql($this->query_term);
     }
 
     public function getRegions(): ActiveQuery
