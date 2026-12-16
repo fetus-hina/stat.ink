@@ -590,12 +590,12 @@ final class Battle2FilterForm extends Model
             default:
                 if (preg_match('/^last-(\d+)-battles/', $this->term ?? '', $match) === 1) {
                     $range = BattleHelper::getNBattlesRange2($this, (int)$match[1]);
-                    if (($range ?? []) === [] || $range['min_id'] < 1 || $range['max_id'] < 1) {
+                    if ($range === null || !$range->hasValidIds()) {
                         break;
                     }
                     $pushFilter(
                         'id',
-                        sprintf('%d-%d', $range['min_id'], $range['max_id']),
+                        sprintf('%d-%d', $range->minId, $range->maxId),
                     );
                 } elseif (preg_match('/^last-(\d+)-periods/', $this->term ?? '', $match) === 1) {
                     $currentPeriod = BattleHelper::calcPeriod2($now->getTimestamp());

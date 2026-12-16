@@ -255,10 +255,10 @@ final class BattleQuery extends ActiveQuery
                 $filter ?? throw new LogicException('The filter form is required'),
                 (int)$match[1],
             );
-            if (($range ?? []) === [] || $range['min_id'] < 1 || $range['max_id'] < 1) {
+            if ($range === null || !$range->hasValidIds()) {
                 return ['1 <> 1']; // Always false
             }
-            return [['between', '{{battle}}.[[id]]', $range['min_id'], $range['max_id']]];
+            return [['between', '{{battle}}.[[id]]', $range->minId, $range->maxId]];
         }
 
         if (preg_match('/^v\d+/', $value ?? '') === 1) {
