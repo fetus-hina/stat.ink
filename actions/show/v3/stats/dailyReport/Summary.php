@@ -63,7 +63,7 @@ final readonly class Summary
     }
 
     /**
-     * Returns the kills per death: 99.99 for kills without deaths, null without kills and deaths
+     * Returns the kills per death: KillRatio::INFINITY for kills without deaths, null without kills and deaths
      */
     public function killRatio(): ?float
     {

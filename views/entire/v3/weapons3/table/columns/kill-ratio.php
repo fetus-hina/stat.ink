@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\components\grid\WinRateCorrelationFilter;
+use app\components\helpers\KillRatio;
 use app\components\widgets\KillRatioBadgeWidget;
 use app\models\StatWeapon3Usage;
 use app\models\StatWeapon3UsagePerVersion;
@@ -15,9 +16,10 @@ use app\models\StatWeapon3XUsage;
 use app\models\StatWeapon3XUsagePerVersion;
 use yii\helpers\Html;
 
-$ratio = static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): ?float => $model->avg_death > 0
-  ? $model->avg_kill / $model->avg_death
-  : null;
+$ratio = static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): ?float => KillRatio::fromAverages(
+  $model->avg_kill,
+  $model->avg_death,
+);
 
 return [
   'contentOptions' => static function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model) use ($ratio): array {
@@ -32,7 +34,12 @@ return [
     'data-sort' => 'float',
     'data-sort-default' => 'desc',
   ],
-  'filter' => WinRateCorrelationFilter::create($ratio),
+  // Only the ratios with deaths: KillRatio::INFINITY is a stand-in, and would decide the correlation alone
+  'filter' => WinRateCorrelationFilter::create(
+    static fn (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model): ?float => $model->avg_death > 0.0
+      ? $ratio($model)
+      : null,
+  ),
   'filterOptions' => ['class' => 'text-right'],
   'label' => Yii::t('app-results', 'Kill Ratio'),
   'value' => static function (StatWeapon3Usage|StatWeapon3UsagePerVersion|StatWeapon3XUsage|StatWeapon3XUsagePerVersion $model) use ($ratio): string {

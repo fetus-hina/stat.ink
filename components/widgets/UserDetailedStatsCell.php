@@ -13,6 +13,7 @@ use Override;
 use Yii;
 use app\assets\AutoTooltipAsset;
 use app\assets\UserDetailedStatsCellAsset;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;
 use app\components\widgets\userDetailedStatsCell\CellData;
@@ -166,17 +167,14 @@ final class UserDetailedStatsCell extends Widget
 
     public function renderKD(): string
     {
-        if ($this->data->kill_sum < 1 && $this->data->death_sum < 1) {
+        $kill = $this->data->kill_sum;
+        $death = $this->data->death_sum;
+        $ratio = KillRatio::fromCounts($kill, $death);
+        if ($ratio === null) {
             return $this->na();
         }
 
-        if ($this->data->death_sum < 1) {
-            $ratio = 99.99;
-            $rate = 1.00;
-        } else {
-            $ratio = $this->data->kill_sum / $this->data->death_sum;
-            $rate = $this->data->kill_sum / ($this->data->kill_sum + $this->data->death_sum);
-        }
+        $rate = $kill / ($kill + $death);
 
         AutoTooltipAsset::register($this->view);
         return vsprintf('%s (%s)', [

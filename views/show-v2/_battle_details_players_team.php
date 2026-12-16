@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\Spl2WeaponAsset;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Label;
 use app\models\Battle2;
@@ -59,16 +60,12 @@ foreach ($players as $player) {
   $totalSP = ($totalSP === null || $player->special === null) ? null : $totalSP + $player->special;
 }
 if ($totalK !== null && $totalD !== null) {
-  if ($totalD === 0) {
-    if ($totalK === 0) {
-      $totalRatio = 'N/A';
-      $totalRate = 'N/A';
-    } else {
-      $totalRatio = $fmt->asDecimal(99.99, 2);
-      $totalRate = $fmt->asPercent(1, 2);
-    }
+  $ratio = KillRatio::fromCounts($totalK, $totalD);
+  if ($ratio === null) {
+    $totalRatio = 'N/A';
+    $totalRate = 'N/A';
   } else {
-    $totalRatio = $fmt->asDecimal($totalK / $totalD, 2);
+    $totalRatio = $fmt->asDecimal($ratio, 2);
     $totalRate = $fmt->asPercent($totalK / ($totalK + $totalD), 2);
   }
 }

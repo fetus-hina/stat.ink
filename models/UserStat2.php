@@ -16,6 +16,7 @@ use TypeError;
 use Yii;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\KillRatio;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
@@ -721,17 +722,7 @@ final class UserStat2 extends ActiveRecord
                     ? ($this->win_battles * 100 / $this->have_win_lose)
                     : null,
                 'kill_ratio' => $this->have_kill_death > 0
-                    ? new JsExpression(
-                        // 小数点以下の精度を保証するために
-                        // 浮動小数点数をそのまま渡すのではなく、
-                        // あらかじめ規定の精度でフォーマットしたものをそのまま出力させる
-                        $this->death > 0
-                            ? sprintf('%.2f', $this->kill / $this->death)
-                            : ($this->kill > 0
-                                ? '99.99'
-                                : 'null'
-                            ),
-                    )
+                    ? $this->killRatioForJson($this->kill, $this->death)
                     : null,
                 'kill_total' => $this->kill,
                 'kill_avg' => $this->have_kill_death > 0
@@ -754,17 +745,7 @@ final class UserStat2 extends ActiveRecord
                     ? $this->turf_win_battles * 100 / $this->turf_have_win_lose
                     : null,
                 'kill_ratio' => $this->turf_have_kill_death > 0
-                    ? new JsExpression(
-                        // 小数点以下の精度を保証するために
-                        // 浮動小数点数をそのまま渡すのではなく、
-                        // あらかじめ規定の精度でフォーマットしたものをそのまま出力させる
-                        $this->turf_death > 0
-                            ? sprintf('%.2f', $this->turf_kill / $this->turf_death)
-                            : ($this->turf_kill > 0
-                                ? '99.99' // infinity が返したい
-                                : 'null'
-                            ),
-                    )
+                    ? $this->killRatioForJson($this->turf_kill, $this->turf_death)
                     : null,
                 'kill_total' => $this->turf_kill,
                 'kill_avg' => $this->turf_have_kill_death > 0
@@ -792,17 +773,7 @@ final class UserStat2 extends ActiveRecord
                     ? $this->gachi_win_battles * 100 / $this->gachi_have_win_lose
                     : null,
                 'kill_ratio' => $this->gachi_have_kill_death > 0
-                    ? new JsExpression(
-                        // 小数点以下の精度を保証するために
-                        // 浮動小数点数をそのまま渡すのではなく、
-                        // あらかじめ規定の精度でフォーマットしたものをそのまま出力させる
-                        $this->gachi_death > 0
-                            ? sprintf('%.2f', $this->gachi_kill / $this->gachi_death)
-                            : ($this->gachi_kill > 0
-                                ? '99.99' // infinity が返したい
-                                : 'null'
-                            ),
-                    )
+                    ? $this->killRatioForJson($this->gachi_kill, $this->gachi_death)
                     : null,
                 'kill_total' => $this->gachi_kill,
                 'kill_avg' => $this->gachi_have_kill_death > 0
@@ -881,6 +852,17 @@ final class UserStat2 extends ActiveRecord
         }
 
         return self::$rankNames[$value];
+    }
+
+    /**
+     * Returns the kill ratio as a number with 2 decimal places, or null
+     *
+     * Formatted in advance, so that the JSON keeps the precision instead of printing the float as it is.
+     */
+    private function killRatioForJson(int $kill, int $death): JsExpression
+    {
+        $ratio = KillRatio::fromCounts($kill, $death);
+        return new JsExpression($ratio === null ? 'null' : sprintf('%.2f', $ratio));
     }
 
     private function xPowerFormatForJson(mixed $value): JsExpression

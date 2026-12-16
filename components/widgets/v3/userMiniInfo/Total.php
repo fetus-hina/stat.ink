@@ -11,6 +11,7 @@ namespace app\components\widgets\v3\userMiniInfo;
 
 use Override;
 use Yii;
+use app\components\helpers\KillRatio;
 use app\models\User;
 use app\models\UserStat3;
 use yii\base\Widget;
@@ -94,13 +95,8 @@ final class Total extends Widget
                                 return Yii::t('app', 'N/A');
                             }
 
-                            if ($aggDeaths === 0) {
-                                return $aggKills === 0
-                                    ? Yii::t('app', 'N/A')
-                                    : $fmt->asDecimal(99.99, 2);
-                            }
-
-                            return $fmt->asDecimal($aggKills / $aggDeaths, 2);
+                            $ratio = KillRatio::fromCounts($aggKills, $aggDeaths);
+                            return $ratio === null ? Yii::t('app', 'N/A') : $fmt->asDecimal($ratio, 2);
                         },
                     ],
                 ],

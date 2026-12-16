@@ -18,6 +18,7 @@ use app\actions\entire\weapons2\RuleStats;
 use app\actions\entire\weapons2\RuleWeapons;
 use app\actions\entire\weapons2\WeaponEntry;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\KillRatio;
 use app\components\helpers\PrefixedKey;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\YearMonth;
@@ -316,9 +317,7 @@ final class Weapons2Action extends BaseAction
                     avg_death: $avgDeath,
                     sum_death: self::toInt($model['sum_death']),
                     death_per_min: self::toFloat($model['death_per_min']),
-                    kill_ratio: $avgDeath === 0.0
-                        ? ($avgKill === 0.0 ? null : 99.99)
-                        : $avgKill / $avgDeath,
+                    kill_ratio: KillRatio::fromAverages($avgKill, $avgDeath),
                     wp: self::toFloat($model['wp']),
                     win_count: self::toInt($model['win_count']),
                     avg_inked: self::toFloat($model['avg_inked']),

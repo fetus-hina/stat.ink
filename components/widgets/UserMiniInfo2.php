@@ -14,6 +14,7 @@ use Yii;
 use app\assets\GameModeIconsAsset;
 use app\assets\UserMiniinfoAsset;
 use app\components\helpers\DetailViewHelper;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use app\models\Rule2;
 use app\models\User;
@@ -200,14 +201,8 @@ final class UserMiniInfo2 extends Widget
                                 return Yii::t('app', 'N/A');
                             }
 
-                            if ($model->death === 0) {
-                                if ($model->kill === 0) {
-                                    return Yii::t('app', 'N/A');
-                                } else {
-                                    return $fmt->asDecimal(99.99, 2);
-                                }
-                            }
-                            return $fmt->asDecimal($model->kill / $model->death, 2);
+                            $ratio = KillRatio::fromCounts($model->kill, $model->death);
+                            return $ratio === null ? Yii::t('app', 'N/A') : $fmt->asDecimal($ratio, 2);
                         },
                     ],
                     [
@@ -329,14 +324,8 @@ final class UserMiniInfo2 extends Widget
                                 if ($model->turf_have_kill_death < 1) {
                                     return Yii::t('app', 'N/A');
                                 }
-                                if ($model->turf_death === 0) {
-                                    if ($model->turf_kill === 0) {
-                                        return Yii::t('app', 'N/A');
-                                    } else {
-                                        return $fmt->asDecimal(99.99, 2);
-                                    }
-                                }
-                                return $fmt->asDecimal($model->turf_kill / $model->turf_death, 2);
+                                $ratio = KillRatio::fromCounts($model->turf_kill, $model->turf_death);
+                                return $ratio === null ? Yii::t('app', 'N/A') : $fmt->asDecimal($ratio, 2);
                             },
                         ],
                         [
@@ -464,14 +453,8 @@ final class UserMiniInfo2 extends Widget
                                 if ($model->gachi_have_kill_death < 1) {
                                     return Yii::t('app', 'N/A');
                                 }
-                                if ($model->gachi_death === 0) {
-                                    if ($model->gachi_kill === 0) {
-                                        return Yii::t('app', 'N/A');
-                                    } else {
-                                        return $fmt->asDecimal(99.99, 2);
-                                    }
-                                }
-                                return $fmt->asDecimal($model->gachi_kill / $model->gachi_death, 2);
+                                $ratio = KillRatio::fromCounts($model->gachi_kill, $model->gachi_death);
+                                return $ratio === null ? Yii::t('app', 'N/A') : $fmt->asDecimal($ratio, 2);
                             },
                         ],
                         [

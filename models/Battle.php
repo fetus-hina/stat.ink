@@ -19,6 +19,7 @@ use app\components\ability\effect\Base as AbilityEffect;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Differ;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\DeleteResult;
 use app\components\helpers\db\Now;
@@ -640,7 +641,7 @@ final class Battle extends ActiveRecord
             return;
         }
         if ((int)$this->death === 0) {
-            $this->kill_ratio = (int)$this->kill === 0 ? 1.00 : 99.99;
+            $this->kill_ratio = (int)$this->kill === 0 ? 1.00 : KillRatio::INFINITY;
             return;
         }
         $this->kill_ratio = sprintf('%.2f', $this->kill / $this->death);

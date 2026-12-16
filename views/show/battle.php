@@ -16,6 +16,7 @@ use app\assets\GraphIconAsset;
 use app\assets\PhotoSwipeAsset;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\IkalogVersion;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\FA;
@@ -923,15 +924,9 @@ foreach ($battle->$attr as $player) {
                     Yii::$app->formatter->asInteger($totalDeath),
                   ]))
               ?></td>
-              <td class="text-right"><?=
-                ($hasNull || ($totalDeath === 0) && ($totalKill === 0))
-                  ? ''
-                  : Html::encode(Yii::$app->formatter->asDecimal(
-                    $totalDeath === 0
-                      ? 99.99
-                      : $totalKill / $totalDeath,
-                    2,
-                  ))
+              <td class="text-right"><?php
+                $totalRatio = $hasNull ? null : KillRatio::fromCounts($totalKill, $totalDeath);
+                echo $totalRatio === null ? '' : Html::encode(Yii::$app->formatter->asDecimal($totalRatio, 2));
               ?></td>
               <td class="text-right">
 <?php if (!$hasNull && ($totalDeath > 0 || $totalKill > 0)) { ?>
@@ -993,15 +988,9 @@ foreach ($battle->$attr as $player) {
               </td>
               <td class="col-kr text-right"><?php
                 if ($player->kill !== null && $player->death !== null) {
-                  if ($player->death === 0) {
-                    if ($player->kill > 0) {
-                      echo Html::encode(Yii::$app->formatter->asDecimal(99.99, 2));
-                    }
-                  } else {
-                    echo Html::encode(Yii::$app->formatter->asDecimal(
-                      $player->kill / $player->death,
-                      2,
-                    ));
+                  $ratio = KillRatio::fromCounts($player->kill, $player->death);
+                  if ($ratio !== null) {
+                    echo Html::encode(Yii::$app->formatter->asDecimal($ratio, 2));
                   }
                 }
               ?></td>
