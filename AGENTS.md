@@ -46,6 +46,7 @@ make clean             # 生成ファイルの削除
 ```
 actions/       # Yii スタンドアロンアクションクラス (機能別に整理)
 assets/        # Yii アセットバンドル定義
+attributes/    # PHP のアトリビュート (名前空間 app\attributes)
 commands/      # コンソールコマンド (./yii <command>)
 components/    # 再利用可能なコンポーネント (ヘルパー, バリデータ, ウィジェット, ジョブ)
 config/        # アプリケーション設定 (web.php, console.php, db.php 等)
@@ -54,7 +55,7 @@ data/          # 静的データファイル, パッチ
 enums/         # enum (名前空間 app\enums)。値が DB・API・URL に出るものは backed enum で、値は元の定数と同じにする
 messages/      # i18n 翻訳ファイル
 migrations/    # データベースマイグレーション (Yii 形式: m{timestamp}_{name}.php)
-models/        # ActiveRecord モデル, フォームモデル
+models/        # ActiveRecord モデル, フォームモデル (traits/ に gii が生成するモデルへ組み込む trait)
 resources/     # フロントエンドソース (JS, SCSS, React, 画像)
 tests/         # Codeception テストスイート
 views/         # PHP ビューテンプレート (2スペースインデント, phpcs-views.xml で検査)
@@ -72,6 +73,11 @@ web/           # Web ドキュメントルート
 - マイグレーションと `components/ability/` では非キャメルケースのクラス名を許可
 - ビューは `phpcs-views.xml` で検査する (2スペースインデント)。テンプレートでは phpcbf の修正 (特にインデントや改行が変わるもの) が不自然になることがあるため、適用したら差分を確認すること
 - オートロード名前空間: `app\` がプロジェクトルートに対応
+
+### モデル (gii)
+- テーブルのモデルは gii (`./yii gii/model`、`models.sh` 参照) で生成する。テンプレートは `views/gii/model/`、ジェネレータは `components/gii/model/Generator.php`。既存のモデルには手で書き足した部分が残っているが、生成し直しても失われないように、新しく足すものはモデルに直接書かず次の trait に書く
+- モデルにメソッドや定数を足すときは `models/traits/` (`app\models\traits`) に trait を作り、`#[InjectTo([Foo::class])]` で組み込み先のモデルを指定する。trait でインターフェースを実装するときは `#[Implement([BarInterface::class])]` も付ける。gii はモデルの生成時にこれらを読み、trait の `use` と `implements` を出力する
+- trait を追加・変更したら、組み込み先のモデルを gii で生成し直す
 
 ### JavaScript
 - **規約**: neostandard (Standard Style 後継 + セミコロン)

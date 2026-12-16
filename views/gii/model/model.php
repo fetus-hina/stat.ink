@@ -17,18 +17,20 @@
  *   separate read and write types for the columns that accept expressions
  * - Nullable types for nullable columns and for hasOne relations that may find nothing
  * - The model class of each relation as the generic type of ActiveQuery
+ * - The traits in models/traits with #[InjectTo] that name the model, and the interfaces of their #[Implement]
  *
  * The ENUM constants and methods, and the column comments of the default template are not generated.
  */
 
 declare(strict_types=1);
 
+use app\components\gii\model\Generator;
+use app\components\gii\model\InjectedTrait;
 use app\components\helpers\GitHelper;
 use app\components\helpers\TypeHelper;
 use yii\db\ColumnSchema;
 use yii\db\Schema;
 use yii\db\TableSchema;
-use yii\gii\generators\model\Generator;
 use yii\web\View;
 
 /**
@@ -114,6 +116,44 @@ $queryClassImport = $queryClass !== null && $generator->ns !== $generator->query
   ? TypeHelper::string($generator->queryNs) . '\\' . $queryClass
   : null;
 
+// The traits with #[InjectTo] that name this model, and the interfaces they implement with #[Implement]
+$traits = $generator->getInjectedTraits($className);
+$interfaces = $generator->getImplementedInterfaces($className);
+$shortName = static fn (string $name): string => (string)preg_replace('/^.*\\\\/', '', $name);
+$implements = array_map($shortName, $interfaces);
+
+$modelNs = TypeHelper::string($generator->ns);
+$imports = array_filter([
+  'Override',
+  $hasCustomDb || $generator->enableI18N ? 'Yii' : null,
+  $hasCustomDb ? 'app\\components\\helpers\\TypeHelper' : null,
+  $queryClassImport,
+  $relations !== [] ? 'yii\\db\\ActiveQuery' : null,
+  ltrim($generator->baseClass, '\\'),
+  $hasCustomDb ? 'yii\\db\\Connection' : null,
+  $useExpressionInterface ? 'yii\\db\\ExpressionInterface' : null,
+  ...array_map(static fn (InjectedTrait $trait): string => $trait->name, $traits),
+  // An interface in the namespace of the model needs no import
+  ...array_filter(
+    $interfaces,
+    static fn (string $interface): bool => $interface !== $modelNs . '\\' . $shortName($interface),
+  ),
+], static fn (?string $import): bool => $import !== null);
+$imports = array_unique($imports);
+sort($imports, SORT_STRING);
+
+$declaration = sprintf(
+  'final class %s extends %s',
+  $className,
+  $shortName($generator->baseClass),
+);
+if ($implements !== []) {
+  // PSR-12: a list of implements that does not fit on the line puts one interface on each line
+  $declaration = strlen($declaration . ' implements ' . implode(', ', $implements)) <= 120
+    ? $declaration . ' implements ' . implode(', ', $implements)
+    : $declaration . " implements\n    " . implode(",\n    ", $implements);
+}
+
 echo "<?php\n";
 echo "\n";
 ?>
@@ -126,26 +166,9 @@ declare(strict_types=1);
 
 namespace <?= TypeHelper::string($generator->ns) ?>;
 
-use Override;
-<?php if ($hasCustomDb || $generator->enableI18N): ?>
-use Yii;
-<?php endif; ?>
-<?php if ($hasCustomDb): ?>
-use app\components\helpers\TypeHelper;
-<?php endif; ?>
-<?php if ($queryClassImport !== null): ?>
-use <?= $queryClassImport ?>;
-<?php endif; ?>
-<?php if ($relations !== []): ?>
-use yii\db\ActiveQuery;
-<?php endif; ?>
-use <?= ltrim($generator->baseClass, '\\') ?>;
-<?php if ($hasCustomDb): ?>
-use yii\db\Connection;
-<?php endif; ?>
-<?php if ($useExpressionInterface): ?>
-use yii\db\ExpressionInterface;
-<?php endif; ?>
+<?php foreach ($imports as $import): ?>
+use <?= $import ?>;
+<?php endforeach; ?>
 
 /**
  * This is the model class for table "<?= $generator->generateTableName($tableName) ?>".
@@ -166,8 +189,14 @@ use yii\db\ExpressionInterface;
 <?php endforeach; ?>
 <?php endif; ?>
  */
-final class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$1', $generator->baseClass) . "\n" ?>
+<?= $declaration . "\n" ?>
 {
+<?php foreach ($traits as $trait): ?>
+    use <?= $trait->shortName() ?>;
+<?php endforeach; ?>
+<?php if ($traits !== []): ?>
+
+<?php endif; ?>
     #[Override]
     public static function tableName(): string
     {
