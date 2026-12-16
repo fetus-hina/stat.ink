@@ -15,9 +15,8 @@ use app\assets\SalmonWavesAsset;
 use app\components\i18n\Formatter;
 use app\components\widgets\Icon;
 use app\components\widgets\Label;
+use app\components\widgets\v3\salmonWaves\WaveData;
 use app\models\Salmon3;
-use app\models\SalmonEvent3;
-use app\models\SalmonKing3;
 use app\models\SalmonSpecialUse3;
 use app\models\SalmonWaterLevel2;
 use app\models\SalmonWave3;
@@ -29,11 +28,8 @@ use yii\helpers\Html;
 use yii\i18n\Formatter as BaseFormatter;
 use yii\web\View;
 
-use function array_column;
 use function array_filter;
 use function array_map;
-use function array_reduce;
-use function array_slice;
 use function count;
 use function implode;
 use function min;
@@ -207,7 +203,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array{result: ?bool, ...}[] $waves
+     * @param list<WaveData> $waves
      */
     private function renderResults(array $waves, bool $isEggstraWork): string
     {
@@ -215,32 +211,25 @@ final class SalmonWaves extends Widget
             'tr',
             implode('', [
                 Html::tag('th', Html::encode(Yii::t('app-results', 'Result'))),
-                implode('', ArrayHelper::getColumn(
-                    $waves,
-                    fn (array $wave): string => Html::tag(
+                implode('', array_map(
+                    fn (WaveData $wave): string => Html::tag(
                         'td',
-                        ArrayHelper::getValue(
-                            $wave,
-                            function (array $wave): string {
-                                if ($wave['result'] === null) {
-                                    return Html::encode('-');
-                                }
-
-                                return $wave['result'] === true
-                                    ? Label::widget([
-                                        'content' => Yii::t('app-salmon2', '✓'),
-                                        'color' => 'success',
-                                        'formatter' => $this->formatter,
-                                    ])
-                                    : Label::widget([
-                                        'content' => Yii::t('app-salmon2', '✘'),
-                                        'color' => 'danger',
-                                        'formatter' => $this->formatter,
-                                    ]);
-                            },
-                        ),
+                        match ($wave->result) {
+                            null => Html::encode('-'),
+                            true => Label::widget([
+                                'content' => Yii::t('app-salmon2', '✓'),
+                                'color' => 'success',
+                                'formatter' => $this->formatter,
+                            ]),
+                            false => Label::widget([
+                                'content' => Yii::t('app-salmon2', '✘'),
+                                'color' => 'danger',
+                                'formatter' => $this->formatter,
+                            ]),
+                        },
                         ['class' => 'text-center'],
                     ),
+                    $waves,
                 )),
                 $isEggstraWork ? '' : Html::tag('td', ''),
             ]),
@@ -248,7 +237,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array{danger: numeric-string|null, ...}[] $waves
+     * @param list<WaveData> $waves
      */
     private function renderDangerRate(array $waves, bool $isEggstraWork): string
     {
@@ -261,23 +250,23 @@ final class SalmonWaves extends Widget
             implode('', [
                 Html::tag('th', Html::encode(Yii::t('app-salmon2', 'Hazard Level'))),
                 implode('', array_map(
-                    static fn (?string $danger): string => Html::tag(
+                    static fn (WaveData $wave): string => Html::tag(
                         'td',
-                        $danger === null
+                        $wave->danger === null
                             ? ''
                             : Html::encode(
-                                Yii::$app->formatter->asPercent((int)$danger / 100, 0),
+                                Yii::$app->formatter->asPercent((int)$wave->danger / 100, 0),
                             ),
                         ['class' => 'text-center'],
                     ),
-                    array_column($waves, 'danger'),
+                    $waves,
                 )),
             ]),
         );
     }
 
     /**
-     * @param array{event: ?SalmonEvent3, king: ?SalmonKing3, ...}[] $waves
+     * @param list<WaveData> $waves
      */
     private function renderEvents(array $waves, bool $isEggstraWork): string
     {
@@ -286,7 +275,9 @@ final class SalmonWaves extends Widget
             implode('', [
                 Html::tag('th', Html::encode(Yii::t('app-salmon-event2', 'Event'))),
                 implode('', array_map(
-                    static function (?SalmonEvent3 $event, ?SalmonKing3 $king): string {
+                    static function (WaveData $wave): string {
+                        $king = $wave->king;
+                        $event = $wave->event;
                         if ($king !== null) {
                             return Html::tag(
                                 'td',
@@ -305,8 +296,7 @@ final class SalmonWaves extends Widget
 
                         return Html::tag('td', Html::encode('-'), ['class' => 'text-center']);
                     },
-                    array_column($waves, 'event'),
-                    array_column($waves, 'king'),
+                    $waves,
                 )),
                 $isEggstraWork ? '' : Html::tag('td', ''),
             ]),
@@ -314,7 +304,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array{tide: ?SalmonWaterLevel2, ...}[] $waves
+     * @param list<WaveData> $waves
      */
     private function renderTides(array $waves, bool $isEggstraWork): string
     {
@@ -323,12 +313,12 @@ final class SalmonWaves extends Widget
             implode('', [
                 Html::tag('th', Html::encode(Yii::t('app-salmon-tide2', 'Water Level'))),
                 implode('', array_map(
-                    fn (?SalmonWaterLevel2 $tide): string => Html::tag(
+                    fn (WaveData $wave): string => Html::tag(
                         'td',
-                        $this->renderTideCell($tide),
+                        $this->renderTideCell($wave->tide),
                         ['class' => 'text-center'],
                     ),
-                    array_column($waves, 'tide'),
+                    $waves,
                 )),
                 $isEggstraWork ? '' : Html::tag('td', ''),
             ]),
@@ -365,7 +355,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array{quota: ?int, deliv: ?int, ...}[] $waves
+     * @param list<WaveData> $waves
      */
     private function renderGoldenEggs(array $waves, bool $isEggstraWork): string
     {
@@ -381,7 +371,9 @@ final class SalmonWaves extends Widget
                     ]),
                 ),
                 implode('', array_map(
-                    function (?int $quota, ?int $deliv) use ($isEggstraWork): string {
+                    function (WaveData $wave) use ($isEggstraWork): string {
+                        $quota = $wave->quota;
+                        $deliv = $wave->deliv;
                         if ($quota !== null && $deliv !== null && $quota > 0 && $deliv >= 0) {
                             return Html::tag(
                                 'td',
@@ -431,22 +423,13 @@ final class SalmonWaves extends Widget
 
                         return Html::tag('td', Html::encode('-'), ['class' => 'text-center']);
                     },
-                    array_column($waves, 'quota'),
-                    array_column($waves, 'deliv'),
+                    $waves,
                 )),
                 $isEggstraWork
                     ? ''
                     : Html::tag(
                         'td',
-                        Html::encode(
-                            $this->formatter->asInteger(
-                                array_reduce(
-                                    ArrayHelper::getColumn($waves, 'deliv'),
-                                    static fn (int $carry, ?int $item): int => $carry + (int)$item,
-                                    0,
-                                ),
-                            ),
-                        ),
+                        Html::encode($this->formatter->asInteger(WaveData::totalDelivered($waves))),
                         ['class' => 'text-center'],
                     ),
             ]),
@@ -454,7 +437,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array{apper: ?int, ...}[] $waves
+     * @param list<WaveData> $waves
      */
     private function renderGoldenAppearances(array $waves, bool $isEggstraWork): string
     {
@@ -469,11 +452,11 @@ final class SalmonWaves extends Widget
                     ]),
                 ),
                 implode('', array_map(
-                    fn (array $wave, int $waveNumber): string => Html::tag(
+                    fn (WaveData $wave, int $waveNumber): string => Html::tag(
                         'td',
                         $isEggstraWork || $waveNumber < 4
-                            ? $this->formatter->asInteger($wave['apper'])
-                            : sprintf('(%s)', $this->formatter->asInteger($wave['apper'])),
+                            ? $this->formatter->asInteger($wave->apper)
+                            : sprintf('(%s)', $this->formatter->asInteger($wave->apper)),
                         ['class' => 'text-center'],
                     ),
                     $waves,
@@ -483,19 +466,7 @@ final class SalmonWaves extends Widget
                     ? ''
                     : Html::tag(
                         'td',
-                        Html::encode(
-                            $this->formatter->asInteger(
-                                array_reduce(
-                                    array_slice(
-                                        ArrayHelper::getColumn($waves, 'apper'),
-                                        0,
-                                        3, // ignores xtrawave
-                                    ),
-                                    static fn (int $carry, ?int $item): int => $carry + (int)$item,
-                                    0,
-                                ),
-                            ),
-                        ),
+                        Html::encode($this->formatter->asInteger(WaveData::totalAppearances($waves))),
                         ['class' => 'text-center'],
                     ),
             ]),
@@ -503,7 +474,7 @@ final class SalmonWaves extends Widget
     }
 
     /**
-     * @param array{result: ?bool, specials: SalmonSpecialUse3[], ...}[] $waves
+     * @param list<WaveData> $waves
      */
     private function renderSpecialUses(array $waves, bool $isEggstraWork): string
     {
@@ -512,63 +483,41 @@ final class SalmonWaves extends Widget
             implode('', [
                 Html::tag('th', Html::encode(Yii::t('app-results', 'Specials'))),
                 implode('', array_map(
-                    fn (array $specials): string => Html::tag(
+                    fn (WaveData $wave): string => Html::tag(
                         'td',
-                        $this->renderSpecialsCell($specials),
+                        $this->renderSpecialsCell($wave->specials),
                         ['class' => 'text-center'],
                     ),
-                    array_column($waves, 'specials'),
+                    $waves,
                 )),
                 $isEggstraWork ? '' : Html::tag('td', ''),
             ]),
         );
     }
 
-    /**
-     * @return array{
-     *   result: bool|null,
-     *   event: SalmonEvent3|null,
-     *   king: SalmonKing3|null,
-     *   tide: SalmonWaterLevel2|null,
-     *   quota: int|null,
-     *   deliv: int|null,
-     *   apper: int|null,
-     *   danger: numeric-string|null,
-     *   specials: SalmonSpecialUse3[],
-     * }
-     */
-    private function makeData(?SalmonWave3 $wave): array
+    private function makeData(?SalmonWave3 $wave): WaveData
     {
         $isEggstraWork = $this->job->is_eggstra_work;
-        $clearWaves = $this->job->clear_waves;
-        $result = null;
-        if ($clearWaves !== null && $wave !== null) {
-            if (!$isEggstraWork && $clearWaves >= 3 && $wave->wave === 4) {
-                // extra wave
-                $result = $this->job->clear_extra;
-            } elseif ($clearWaves >= $wave->wave) {
-                $result = true;
-            } elseif ($clearWaves + 1 === $wave->wave) {
-                $result = false;
-            }
-        }
+        $isGoldenEggWave = $isEggstraWork || $wave?->wave < 4;
 
-        return [
-            'result' => $result,
-            'event' => $wave?->event,
-            'king' => !$isEggstraWork && $wave?->wave === 4 ? $this->job->kingSalmonid : null,
-            'tide' => $wave?->tide,
-            'quota' => $isEggstraWork || $wave?->wave < 4 ? $wave?->golden_quota : null,
-            'deliv' => $isEggstraWork || $wave?->wave < 4 ? $wave?->golden_delivered : null,
-            'apper' => $wave?->golden_appearances,
-            'danger' => $isEggstraWork ? $wave?->danger_rate : null,
-            'specials' => $wave !== null
-                ? ArrayHelper::sort(
+        return new WaveData(
+            result: $wave === null
+                ? null
+                : WaveData::resultOf($isEggstraWork, $this->job->clear_waves, $this->job->clear_extra, $wave->wave),
+            event: $wave?->event,
+            king: !$isEggstraWork && $wave?->wave === 4 ? $this->job->kingSalmonid : null,
+            tide: $wave?->tide,
+            quota: $isGoldenEggWave ? $wave?->golden_quota : null,
+            deliv: $isGoldenEggWave ? $wave?->golden_delivered : null,
+            apper: $wave?->golden_appearances,
+            danger: $isEggstraWork ? $wave?->danger_rate : null,
+            specials: $wave === null
+                ? []
+                : ArrayHelper::sort(
                     $wave->salmonSpecialUse3s,
                     static fn (SalmonSpecialUse3 $a, SalmonSpecialUse3 $b): int => $a->special_id <=> $b->special_id,
-                )
-                : [],
-        ];
+                ),
+        );
     }
 
     /**
