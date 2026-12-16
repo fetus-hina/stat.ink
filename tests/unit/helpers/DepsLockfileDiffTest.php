@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace tests\helpers;
 
 use Codeception\Test\Unit;
+use app\components\helpers\DependencyChange;
 use app\components\helpers\DepsLockfileDiff;
 
 final class DepsLockfileDiffTest extends Unit
@@ -57,14 +58,8 @@ final class DepsLockfileDiffTest extends Unit
             ],
             'packages-dev' => [],
         ];
-        $this->assertSame(
-            [[
-                'name' => 'foo/bar',
-                'oldVersion' => '1.0.0',
-                'newVersion' => '1.1.0',
-                'repo' => 'foo/bar',
-            ],
-            ],
+        $this->assertEquals(
+            [new DependencyChange('foo/bar', '1.0.0', '1.1.0', 'foo/bar')],
             DepsLockfileDiff::diffComposerPackages($old, $new),
         );
     }
@@ -86,12 +81,12 @@ final class DepsLockfileDiffTest extends Unit
         $changes = DepsLockfileDiff::diffComposerPackages($old, $new);
         $this->assertCount(2, $changes);
         // Sorted alphabetically by name
-        $this->assertSame('a/added', $changes[0]['name']);
-        $this->assertNull($changes[0]['oldVersion']);
-        $this->assertSame('2.0.0', $changes[0]['newVersion']);
-        $this->assertSame('a/removed', $changes[1]['name']);
-        $this->assertSame('1.0.0', $changes[1]['oldVersion']);
-        $this->assertNull($changes[1]['newVersion']);
+        $this->assertSame('a/added', $changes[0]->name);
+        $this->assertNull($changes[0]->oldVersion);
+        $this->assertSame('2.0.0', $changes[0]->newVersion);
+        $this->assertSame('a/removed', $changes[1]->name);
+        $this->assertSame('1.0.0', $changes[1]->oldVersion);
+        $this->assertNull($changes[1]->newVersion);
     }
 
     public function testDiffComposerPackagesIgnoresUnchanged(): void
@@ -121,7 +116,7 @@ final class DepsLockfileDiffTest extends Unit
         ];
         $changes = DepsLockfileDiff::diffComposerPackages($old, $new);
         $this->assertCount(1, $changes);
-        $this->assertSame('foo/devtool', $changes[0]['name']);
+        $this->assertSame('foo/devtool', $changes[0]->name);
     }
 
     public function testDiffNpmPackagesDetectsVersionBump(): void
@@ -138,8 +133,8 @@ final class DepsLockfileDiffTest extends Unit
                 'node_modules/react' => ['version' => '18.3.0'],
             ],
         ];
-        $this->assertSame(
-            [['name' => 'react', 'oldVersion' => '18.2.0', 'newVersion' => '18.3.0']],
+        $this->assertEquals(
+            [new DependencyChange('react', '18.2.0', '18.3.0')],
             DepsLockfileDiff::diffNpmPackages($old, $new),
         );
     }
@@ -173,9 +168,9 @@ final class DepsLockfileDiffTest extends Unit
         ];
         $changes = DepsLockfileDiff::diffNpmPackages($old, $new);
         $this->assertCount(1, $changes);
-        $this->assertSame('@scope/pkg', $changes[0]['name']);
-        $this->assertSame('1.0.0', $changes[0]['oldVersion']);
-        $this->assertSame('1.1.0', $changes[0]['newVersion']);
+        $this->assertSame('@scope/pkg', $changes[0]->name);
+        $this->assertSame('1.0.0', $changes[0]->oldVersion);
+        $this->assertSame('1.1.0', $changes[0]->newVersion);
     }
 
     public function testIsDowngradeDetectsLowerVersion(): void
@@ -236,8 +231,8 @@ final class DepsLockfileDiffTest extends Unit
             'node_modules/foo/node_modules/bar' => ['version' => '3.0.0'],
         ],
         ];
-        $this->assertSame(
-            [['name' => 'bar', 'oldVersion' => '3.2.0', 'newVersion' => '3.0.0']],
+        $this->assertEquals(
+            [new DependencyChange('bar', '3.2.0', '3.0.0')],
             DepsLockfileDiff::findNpmDowngrades($old, $new),
         );
     }
@@ -270,8 +265,8 @@ final class DepsLockfileDiffTest extends Unit
             'node_modules/bar/node_modules/foo' => ['version' => '1.0.0'],
         ],
         ];
-        $this->assertSame(
-            [['name' => 'foo', 'oldVersion' => '2.1.0', 'newVersion' => '2.0.0']],
+        $this->assertEquals(
+            [new DependencyChange('foo', '2.1.0', '2.0.0')],
             DepsLockfileDiff::findNpmDowngrades($old, $new),
         );
     }
@@ -291,5 +286,15 @@ final class DepsLockfileDiffTest extends Unit
         ],
         ];
         $this->assertSame([], DepsLockfileDiff::findNpmDowngrades($old, $new));
+    }
+
+    public function testNpmPackagesWithADigitOnlyNameKeepTheNameAsAString(): void
+    {
+        // PHP turns the array key "1" into an integer
+        $old = ['packages' => ['node_modules/1' => ['version' => '2.0.0']]];
+        $new = ['packages' => ['node_modules/1' => ['version' => '1.0.0']]];
+
+        $this->assertEquals([new DependencyChange('1', '2.0.0', '1.0.0')], DepsLockfileDiff::diffNpmPackages($old, $new));
+        $this->assertEquals([new DependencyChange('1', '2.0.0', '1.0.0')], DepsLockfileDiff::findNpmDowngrades($old, $new));
     }
 }
