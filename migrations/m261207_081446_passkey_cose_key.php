@@ -47,11 +47,7 @@ final class m261207_081446_passkey_cose_key extends Migration
             $row = TypeHelper::array($row);
             $id = TypeHelper::int($row['id'] ?? null);
             try {
-                [
-                    'coseKey' => $coseKey,
-                    'algorithm' => $algorithm,
-                    'keyBits' => $keyBits,
-                ] = PasskeyPublicKey::fromPem(TypeHelper::string($row['public_key'] ?? null));
+                $converted = PasskeyPublicKey::fromPem(TypeHelper::string($row['public_key'] ?? null));
             } catch (InvalidArgumentException $e) {
                 // Names the row, to be fixed by hand before this migration is run again
                 throw new InvalidArgumentException("Unable to convert the key of passkey #{$id}", 0, $e);
@@ -60,9 +56,9 @@ final class m261207_081446_passkey_cose_key extends Migration
             $this->update(
                 '{{%user_passkey}}',
                 [
-                    'cose_key' => WebAuthnHelper::base64UrlEncode($coseKey),
-                    'algorithm' => $algorithm->value,
-                    'key_bits' => $keyBits,
+                    'cose_key' => WebAuthnHelper::base64UrlEncode($converted->coseKey),
+                    'algorithm' => $converted->algorithm->value,
+                    'key_bits' => $converted->keyBits,
                 ],
                 ['id' => $id],
             );

@@ -27,6 +27,8 @@ use Cose\Key\RsaKeyValidator;
 use InvalidArgumentException;
 use Throwable;
 use Webauthn\StringStream;
+use app\components\helpers\passkeyPublicKey\ConvertedCoseKey;
+use app\components\helpers\passkeyPublicKey\KeyInfo;
 use app\enums\CoseAlgorithm;
 
 use function is_array;
@@ -80,10 +82,9 @@ final class PasskeyPublicKey
      * lbuchs/webauthn accepted only ES256 (P-256), EdDSA (Ed25519) and RS256, so the
      * algorithm follows from the type of the key.
      *
-     * @return array{coseKey: string, algorithm: CoseAlgorithm, keyBits: int}
      * @throws InvalidArgumentException if the key is not one of them
      */
-    public static function fromPem(string $pem): array
+    public static function fromPem(string $pem): ConvertedCoseKey
     {
         $key = $pem !== '' ? openssl_pkey_get_public($pem) : false;
         $details = $key !== false ? openssl_pkey_get_details($key) : false;
@@ -142,10 +143,9 @@ final class PasskeyPublicKey
      * The size is that of the modulus for RSA, and that of the curve for the
      * elliptic curves. ML-DSA has none: the algorithm names its parameter set.
      *
-     * @return array{algorithm: CoseAlgorithm, keyBits: int|null}
      * @throws InvalidArgumentException if the key is malformed, its algorithm is not one we offer, or it does not fit
      */
-    public static function inspect(string $coseKey): array
+    public static function inspect(string $coseKey): KeyInfo
     {
         try {
             $stream = new StringStream($coseKey);
@@ -190,10 +190,7 @@ final class PasskeyPublicKey
             throw new InvalidArgumentException('The key does not fit the algorithm');
         }
 
-        return [
-            'algorithm' => $algorithm,
-            'keyBits' => $keyBits,
-        ];
+        return new KeyInfo($algorithm, $keyBits);
     }
 
     private static function isEc2Key(MapObject $key, int $crv, int $coordinateLength): bool
@@ -288,9 +285,8 @@ final class PasskeyPublicKey
 
     /**
      * @param array<mixed> $details
-     * @return array{coseKey: string, algorithm: CoseAlgorithm, keyBits: int}
      */
-    private static function fromEcDetails(array $details): array
+    private static function fromEcDetails(array $details): ConvertedCoseKey
     {
         $ec = $details['ec'] ?? null;
         if (
@@ -314,9 +310,8 @@ final class PasskeyPublicKey
 
     /**
      * @param array<mixed> $details
-     * @return array{coseKey: string, algorithm: CoseAlgorithm, keyBits: int}
      */
-    private static function fromEd25519Details(array $details): array
+    private static function fromEd25519Details(array $details): ConvertedCoseKey
     {
         $ed = $details['ed25519'] ?? null;
         if (!is_array($ed) || !is_string($ed['pub_key'] ?? null)) {
@@ -333,9 +328,8 @@ final class PasskeyPublicKey
 
     /**
      * @param array<mixed> $details
-     * @return array{coseKey: string, algorithm: CoseAlgorithm, keyBits: int}
      */
-    private static function fromRsaDetails(array $details): array
+    private static function fromRsaDetails(array $details): ConvertedCoseKey
     {
         $rsa = $details['rsa'] ?? null;
         if (!is_array($rsa) || !is_string($rsa['n'] ?? null) || !is_string($rsa['e'] ?? null)) {
@@ -352,20 +346,15 @@ final class PasskeyPublicKey
 
     /**
      * @param array<int, CBORObject> $entries
-     * @return array{coseKey: string, algorithm: CoseAlgorithm, keyBits: int}
      */
-    private static function build(CoseAlgorithm $algorithm, int $keyBits, array $entries): array
+    private static function build(CoseAlgorithm $algorithm, int $keyBits, array $entries): ConvertedCoseKey
     {
         $map = MapObject::create();
         foreach ($entries as $label => $value) {
             $map->add(self::int($label), $value);
         }
 
-        return [
-            'coseKey' => (string)$map,
-            'algorithm' => $algorithm,
-            'keyBits' => $keyBits,
-        ];
+        return new ConvertedCoseKey((string)$map, $algorithm, $keyBits);
     }
 
     private static function int(int $value): CBORObject
