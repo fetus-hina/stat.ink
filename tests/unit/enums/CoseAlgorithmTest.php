@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\enums;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use Cose\Key\RsaKey;
 use app\enums\CoseAlgorithm;
@@ -118,9 +119,7 @@ final class CoseAlgorithmTest extends Unit
         $this->assertTrue(CoseAlgorithm::RS256->createImplementation()->verify('data', $key, $signature));
     }
 
-    /**
-     * @dataProvider verifiableKeyProvider
-     */
+    #[DataProvider('verifiableKeyProvider')]
     public function testCanVerify(bool $expected, CoseAlgorithm $algorithm, ?int $keyBits): void
     {
         $this->assertSame($expected, $algorithm->canVerify($keyBits));

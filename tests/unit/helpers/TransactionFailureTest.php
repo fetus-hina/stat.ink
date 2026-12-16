@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use LogicException;
 use Override;
@@ -28,9 +29,7 @@ final class TransactionFailureTest extends Unit
         $this->assertSame([], $db->createCommand('SELECT v FROM t')->queryColumn());
     }
 
-    /**
-     * @dataProvider provideReasons
-     */
+    #[DataProvider('provideReasons')]
     public function testDescribe(string|Throwable $reason, string $expected): void
     {
         $this->assertSame($expected, TransactionFailure::describe($reason));
@@ -39,7 +38,7 @@ final class TransactionFailureTest extends Unit
     /**
      * @return array<string, array{string|Throwable, string}>
      */
-    public function provideReasons(): array
+    public static function provideReasons(): array
     {
         return [
             'message' => ['Could not save', 'Could not save'],

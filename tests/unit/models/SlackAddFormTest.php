@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\models;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use Yii;
 use app\models\Language;
@@ -13,9 +14,7 @@ use function array_merge;
 
 final class SlackAddFormTest extends Unit
 {
-    /**
-     * @dataProvider webhookUrlData
-     */
+    #[DataProvider('webhookUrlData')]
     public function testWebhookUrl(bool $expect, string $url): void
     {
         $model = Yii::createObject(array_merge(
@@ -30,7 +29,7 @@ final class SlackAddFormTest extends Unit
     /**
      * @return array<string, array{bool, string}>
      */
-    public function webhookUrlData(): array
+    public static function webhookUrlData(): array
     {
         return [
             'example.com' => [

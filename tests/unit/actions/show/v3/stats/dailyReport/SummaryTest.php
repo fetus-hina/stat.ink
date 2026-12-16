@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace tests\actions\show\v3\stats\dailyReport;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use TypeError;
 use app\actions\show\v3\stats\dailyReport\ColumnStats;
@@ -57,9 +58,7 @@ final class SummaryTest extends Unit
         Summary::fromRow(['battles' => '1'], []);
     }
 
-    /**
-     * @dataProvider provideWinRates
-     */
+    #[DataProvider('provideWinRates')]
     public function testWinRate(int $battles, int $wins, ?float $expected): void
     {
         $this->assertSame($expected, self::summary(battles: $battles, wins: $wins)->winRate());
@@ -68,7 +67,7 @@ final class SummaryTest extends Unit
     /**
      * @return array<string, array{int, int, ?float}>
      */
-    public function provideWinRates(): array
+    public static function provideWinRates(): array
     {
         return [
             'no battles' => [0, 0, null],
@@ -77,9 +76,7 @@ final class SummaryTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider provideKillRatios
-     */
+    #[DataProvider('provideKillRatios')]
     public function testKillRatio(int $kills, int $deaths, ?float $expected): void
     {
         $this->assertSame(
@@ -91,7 +88,7 @@ final class SummaryTest extends Unit
     /**
      * @return array<string, array{int, int, ?float}>
      */
-    public function provideKillRatios(): array
+    public static function provideKillRatios(): array
     {
         return [
             'kills and deaths' => [9, 4, 2.25],

@@ -4,15 +4,16 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\Version;
 
 final class VersionTest extends Unit
 {
     /**
-     * @dataProvider provideRevisionLines
      * @param array{string, string, int}|null $expected
      */
+    #[DataProvider('provideRevisionLines')]
     public function testParseRevisionLine(string|false $line, ?array $expected): void
     {
         $this->assertSame($expected, Version::parseRevisionLine($line));
@@ -21,7 +22,7 @@ final class VersionTest extends Unit
     /**
      * @return array<string, array{string|false, array{string, string, int}|null}>
      */
-    public function provideRevisionLines(): array
+    public static function provideRevisionLines(): array
     {
         $hash = '0f0a79be5c0f0a79be5c0f0a79be5c0f0a79be5c';
         return [

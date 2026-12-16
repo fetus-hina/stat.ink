@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\models;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\models\UserStatSplatfest2Form;
 
@@ -12,9 +13,7 @@ use app\models\UserStatSplatfest2Form;
  */
 final class UserStatSplatfest2FormTest extends Unit
 {
-    /**
-     * @dataProvider regionKeyProvider
-     */
+    #[DataProvider('regionKeyProvider')]
     public function testRegionKey(?string $expected, mixed $region): void
     {
         $this->assertSame($expected, UserStatSplatfest2Form::validateData(['region' => $region])->regionKey());

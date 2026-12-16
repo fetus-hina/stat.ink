@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace tests\helpers;
 
 use ArrayObject;
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use Override;
 use Stringable;
@@ -223,9 +224,8 @@ final class TypeHelperTest extends Unit
 
     /**
      * The expected values are those of the loose comparison $value == '' in PHP 8
-     *
-     * @dataProvider provideIsBlank
      */
+    #[DataProvider('provideIsBlank')]
     public function testIsBlankMatchesTheLooseComparisonWithAnEmptyString(mixed $value, bool $expected): void
     {
         $this->assertSame($expected, TypeHelper::isBlank($value));
@@ -234,7 +234,7 @@ final class TypeHelperTest extends Unit
     /**
      * @return array<string, array{mixed, bool}>
      */
-    public function provideIsBlank(): array
+    public static function provideIsBlank(): array
     {
         return [
             'null' => [null, true],
@@ -249,9 +249,7 @@ final class TypeHelperTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider provideIsBlankOrEmptyArray
-     */
+    #[DataProvider('provideIsBlankOrEmptyArray')]
     public function testIsBlankOrEmptyArray(mixed $value, bool $expected): void
     {
         $this->assertSame($expected, TypeHelper::isBlankOrEmptyArray($value));
@@ -260,7 +258,7 @@ final class TypeHelperTest extends Unit
     /**
      * @return array<string, array{mixed, bool}>
      */
-    public function provideIsBlankOrEmptyArray(): array
+    public static function provideIsBlankOrEmptyArray(): array
     {
         return [
             'null' => [null, true],
@@ -278,9 +276,7 @@ final class TypeHelperTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider provideNonEmptyStringOrNull
-     */
+    #[DataProvider('provideNonEmptyStringOrNull')]
     public function testNonEmptyStringOrNull(string|false|null $value, ?string $expected): void
     {
         $this->assertSame($expected, TypeHelper::nonEmptyStringOrNull($value));
@@ -289,7 +285,7 @@ final class TypeHelperTest extends Unit
     /**
      * @return array<string, array{string|false|null, string|null}>
      */
-    public function provideNonEmptyStringOrNull(): array
+    public static function provideNonEmptyStringOrNull(): array
     {
         return [
             'string' => ['a', 'a'],

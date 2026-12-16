@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\DependencyChange;
 
@@ -26,9 +27,7 @@ final class DependencyChangeTest extends Unit
         $this->assertNull($change->repo);
     }
 
-    /**
-     * @dataProvider provideDowngrades
-     */
+    #[DataProvider('provideDowngrades')]
     public function testIsDowngrade(?string $oldVersion, ?string $newVersion, bool $expected): void
     {
         $this->assertSame($expected, (new DependencyChange('foo', $oldVersion, $newVersion))->isDowngrade());

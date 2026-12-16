@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\TrendSeries;
 
@@ -59,8 +60,8 @@ final class TrendSeriesTest extends Unit
 
     /**
      * @param list<int> $expected
-     * @dataProvider providePickIndices
      */
+    #[DataProvider('providePickIndices')]
     public function testPickIndices(array $expected, int $count, int $max): void
     {
         $this->assertSame($expected, TrendSeries::pickIndices($count, $max));
@@ -69,7 +70,7 @@ final class TrendSeriesTest extends Unit
     /**
      * @return array<string, array{list<int>, int, int}>
      */
-    public function providePickIndices(): array
+    public static function providePickIndices(): array
     {
         return [
             'empty' => [[], 0, 3],

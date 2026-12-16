@@ -4,15 +4,14 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use DomainException;
 use app\components\helpers\Color;
 
 final class ColorTest extends Unit
 {
-    /**
-     * @dataProvider hueDataProvider
-     */
+    #[DataProvider('hueDataProvider')]
     public function testGetHueFromRGB(int $r, int $g, int $b, int $expected): void
     {
         $this->assertSame($expected, Color::getHueFromRGB($r, $g, $b));
@@ -21,7 +20,7 @@ final class ColorTest extends Unit
     /**
      * @return array<string, array{int, int, int, int}>
      */
-    public function hueDataProvider(): array
+    public static function hueDataProvider(): array
     {
         return [
             'pure red' => [255, 0, 0, 0],

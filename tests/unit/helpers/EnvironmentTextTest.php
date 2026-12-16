@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\EnvironmentText;
 
@@ -11,9 +12,7 @@ use function strlen;
 
 final class EnvironmentTextTest extends Unit
 {
-    /**
-     * @dataProvider provideNormalize
-     */
+    #[DataProvider('provideNormalize')]
     public function testNormalize(string $text, ?string $expected): void
     {
         $this->assertSame($expected, EnvironmentText::normalize($text));
@@ -22,7 +21,7 @@ final class EnvironmentTextTest extends Unit
     /**
      * @return array<string, array{string, ?string}>
      */
-    public function provideNormalize(): array
+    public static function provideNormalize(): array
     {
         return [
             'plain' => ['IkaLog on Windows', 'IkaLog on Windows'],

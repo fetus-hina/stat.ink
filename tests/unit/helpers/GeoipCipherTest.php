@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use InvalidArgumentException;
 use LogicException;
@@ -29,9 +30,7 @@ final class GeoipCipherTest extends Unit
     private const string SECRET = 'O3AbjqYVYCnP3SexD2xPV3hmLbNuIoAZlgNqhbRgz4E';
     private const string CONTEXT = 'GeoLite2-City.tar.xz';
 
-    /**
-     * @dataProvider providePlaintext
-     */
+    #[DataProvider('providePlaintext')]
     public function testRoundTrip(string $plaintext): void
     {
         $encrypted = GeoipCipher::encrypt($plaintext, self::SECRET, self::CONTEXT);
@@ -42,7 +41,7 @@ final class GeoipCipherTest extends Unit
     /**
      * @return array<string, array{string}>
      */
-    public function providePlaintext(): array
+    public static function providePlaintext(): array
     {
         return [
             'empty' => [''],
@@ -96,9 +95,7 @@ final class GeoipCipherTest extends Unit
         $this->assertNull($method->invoke(null, $cipher));
     }
 
-    /**
-     * @dataProvider provideMismatchedCipher
-     */
+    #[DataProvider('provideMismatchedCipher')]
     public function testCipherParameterMismatchIsLogicError(string $cipher, string $message): void
     {
         $method = new ReflectionMethod(GeoipCipher::class, 'assertCipherParameters');
@@ -111,7 +108,7 @@ final class GeoipCipherTest extends Unit
     /**
      * @return array<string, array{string, string}>
      */
-    public function provideMismatchedCipher(): array
+    public static function provideMismatchedCipher(): array
     {
         return [
             'key length differs' => [
@@ -155,9 +152,7 @@ final class GeoipCipherTest extends Unit
         GeoipCipher::decrypt($encrypted, self::SECRET, 'GeoLite2-Country.tar.xz');
     }
 
-    /**
-     * @dataProvider provideTamperOffset
-     */
+    #[DataProvider('provideTamperOffset')]
     public function testDecryptFailsWhenTampered(int $offset): void
     {
         $encrypted = GeoipCipher::encrypt('some database content', self::SECRET, self::CONTEXT);
@@ -171,7 +166,7 @@ final class GeoipCipherTest extends Unit
     /**
      * @return array<string, array{int}>
      */
-    public function provideTamperOffset(): array
+    public static function provideTamperOffset(): array
     {
         return [
             'magic' => [0],
@@ -190,18 +185,14 @@ final class GeoipCipherTest extends Unit
         GeoipCipher::decrypt(substr($encrypted, 0, -1), self::SECRET, self::CONTEXT);
     }
 
-    /**
-     * @dataProvider provideInvalidSecret
-     */
+    #[DataProvider('provideInvalidSecret')]
     public function testInvalidSecretIsRejectedOnEncrypt(string $secret): void
     {
         $this->expectException(InvalidArgumentException::class);
         GeoipCipher::encrypt('data', $secret, self::CONTEXT);
     }
 
-    /**
-     * @dataProvider provideInvalidSecret
-     */
+    #[DataProvider('provideInvalidSecret')]
     public function testInvalidSecretIsRejectedOnDecrypt(string $secret): void
     {
         $encrypted = GeoipCipher::encrypt('data', self::SECRET, self::CONTEXT);
@@ -213,7 +204,7 @@ final class GeoipCipherTest extends Unit
     /**
      * @return array<string, array{string}>
      */
-    public function provideInvalidSecret(): array
+    public static function provideInvalidSecret(): array
     {
         return [
             'empty' => [''],

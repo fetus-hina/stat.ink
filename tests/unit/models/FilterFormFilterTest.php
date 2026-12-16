@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\models;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\models\Battle2FilterForm;
 use app\models\Salmon2FilterForm;
@@ -31,9 +32,7 @@ final class FilterFormFilterTest extends Unit
         $this->assertSame([300, 310], $form->getFilterPeriod());
     }
 
-    /**
-     * @dataProvider provideInvalidBattle2Filters
-     */
+    #[DataProvider('provideInvalidBattle2Filters')]
     public function testBattle2RejectsInvalidCondition(string $filter): void
     {
         $form = new Battle2FilterForm();
@@ -46,7 +45,7 @@ final class FilterFormFilterTest extends Unit
     /**
      * @return array<string, array{string}>
      */
-    public function provideInvalidBattle2Filters(): array
+    public static function provideInvalidBattle2Filters(): array
     {
         return [
             'no colon' => ['team'],
@@ -61,9 +60,9 @@ final class FilterFormFilterTest extends Unit
     }
 
     /**
-     * @dataProvider provideSalmon2Filters
      * @param array{int, int} $expected
      */
+    #[DataProvider('provideSalmon2Filters')]
     public function testSalmon2ReadsRotation(string $filter, array $expected): void
     {
         $form = new Salmon2FilterForm();
@@ -76,7 +75,7 @@ final class FilterFormFilterTest extends Unit
     /**
      * @return array<string, array{string, array{int, int}}>
      */
-    public function provideSalmon2Filters(): array
+    public static function provideSalmon2Filters(): array
     {
         return [
             'single' => ['rotation:300', [300, 300]],
@@ -85,9 +84,7 @@ final class FilterFormFilterTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider provideInvalidSalmon2Filters
-     */
+    #[DataProvider('provideInvalidSalmon2Filters')]
     public function testSalmon2RejectsInvalidCondition(string $filter): void
     {
         $form = new Salmon2FilterForm();
@@ -100,7 +97,7 @@ final class FilterFormFilterTest extends Unit
     /**
      * @return array<string, array{string}>
      */
-    public function provideInvalidSalmon2Filters(): array
+    public static function provideInvalidSalmon2Filters(): array
     {
         return [
             'no colon' => ['rotation'],

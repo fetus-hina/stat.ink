@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\DateTimeLocal;
 
 final class DateTimeLocalTest extends Unit
 {
-    /**
-     * @dataProvider provideToFormValue
-     */
+    #[DataProvider('provideToFormValue')]
     public function testToFormValue(mixed $value, mixed $expected): void
     {
         $this->assertSame($expected, DateTimeLocal::toFormValue($value));
@@ -20,7 +19,7 @@ final class DateTimeLocalTest extends Unit
     /**
      * @return array<string, array{string|null, string|null}>
      */
-    public function provideToFormValue(): array
+    public static function provideToFormValue(): array
     {
         return [
             'with seconds' => ['2026-11-27T12:34:56', '2026-11-27 12:34:56'],
@@ -33,9 +32,7 @@ final class DateTimeLocalTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider provideToInputValue
-     */
+    #[DataProvider('provideToInputValue')]
     public function testToInputValue(mixed $value, string $expected): void
     {
         $this->assertSame($expected, DateTimeLocal::toInputValue($value));
@@ -44,7 +41,7 @@ final class DateTimeLocalTest extends Unit
     /**
      * @return array<string, array{string|null, string}>
      */
-    public function provideToInputValue(): array
+    public static function provideToInputValue(): array
     {
         return [
             'form value' => ['2026-11-27 12:34:56', '2026-11-27T12:34:56'],

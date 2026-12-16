@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\web;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use Override;
 use app\components\web\MessagePackParser;
@@ -58,9 +59,7 @@ final class MessagePackParserTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider provideBrokenBodies
-     */
+    #[DataProvider('provideBrokenBodies')]
     public function testBrokenBody(string $body): void
     {
         $this->expectException(BadRequestHttpException::class);

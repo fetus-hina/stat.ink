@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use InvalidArgumentException;
 use Webauthn\AttestationStatement\AttestationStatement;
@@ -23,9 +24,7 @@ use const JSON_THROW_ON_ERROR;
 
 final class WebAuthnHelperTest extends Unit
 {
-    /**
-     * @dataProvider binaryToUuidStringProvider
-     */
+    #[DataProvider('binaryToUuidStringProvider')]
     public function testBinaryToUuidString(string $expected, string $hex): void
     {
         $this->assertSame(
@@ -58,9 +57,7 @@ final class WebAuthnHelperTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider invalidLengthProvider
-     */
+    #[DataProvider('invalidLengthProvider')]
     public function testBinaryToUuidStringRejectsInvalidLength(string $binary): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -103,9 +100,7 @@ final class WebAuthnHelperTest extends Unit
         );
     }
 
-    /**
-     * @dataProvider nonArrayProvider
-     */
+    #[DataProvider('nonArrayProvider')]
     public function testNormalizeTransportsReturnsEmptyForNonArray(mixed $value): void
     {
         $this->assertSame([], WebAuthnHelper::normalizeTransports($value));
@@ -224,9 +219,7 @@ final class WebAuthnHelperTest extends Unit
         $this->assertJson(json_encode($json, JSON_THROW_ON_ERROR));
     }
 
-    /**
-     * @dataProvider malformedAttestationProvider
-     */
+    #[DataProvider('malformedAttestationProvider')]
     public function testLoadAttestationResponseRejectsMalformedData(string $clientDataJson, string $attestationObject): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -246,9 +239,7 @@ final class WebAuthnHelperTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider malformedAssertionProvider
-     */
+    #[DataProvider('malformedAssertionProvider')]
     public function testLoadAssertionResponseRejectsMalformedData(
         string $clientDataJson,
         string $authenticatorData,
@@ -272,8 +263,8 @@ final class WebAuthnHelperTest extends Unit
 
     /**
      * @param list<string> $expected
-     * @dataProvider allowedOriginsProvider
      */
+    #[DataProvider('allowedOriginsProvider')]
     public function testAllowedOrigins(array $expected, string $rpId, ?string $hostInfo): void
     {
         $this->assertSame($expected, WebAuthnHelper::allowedOrigins($rpId, $hostInfo));
@@ -306,9 +297,7 @@ final class WebAuthnHelperTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider rpIdProvider
-     */
+    #[DataProvider('rpIdProvider')]
     public function testRpIdOf(string $expected, ?string $hostName): void
     {
         $this->assertSame($expected, WebAuthnHelper::rpIdOf($hostName));
@@ -328,9 +317,7 @@ final class WebAuthnHelperTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider userDisplayNameProvider
-     */
+    #[DataProvider('userDisplayNameProvider')]
     public function testUserDisplayName(string $expected, string $screenName, string $name): void
     {
         $this->assertSame($expected, WebAuthnHelper::userDisplayName($screenName, $name));
@@ -392,9 +379,8 @@ final class WebAuthnHelperTest extends Unit
     /**
      * No attestation is trusted, so a statement that would not verify (e.g., a certificate
      * without the OU packed asks for) must not keep the authenticator from registering
-     *
-     * @dataProvider attestationFormatProvider
      */
+    #[DataProvider('attestationFormatProvider')]
     public function testEveryAttestationFormatIsAcceptedWithoutVerification(string $format): void
     {
         $manager = WebAuthnHelper::attestationStatementSupportManager();

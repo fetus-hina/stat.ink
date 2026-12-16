@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\webauthn;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use Webauthn\AttestationStatement\AttestationStatement;
 use Webauthn\AuthenticatorData;
@@ -43,8 +44,8 @@ final class UntrustedAttestationStatementSupportTest extends Unit
 
     /**
      * @param array<string, mixed> $attestation
-     * @dataProvider invalidAttestationProvider
      */
+    #[DataProvider('invalidAttestationProvider')]
     public function testLoadRejectsInvalidAttestation(array $attestation): void
     {
         $this->expectException(AttestationStatementLoadingException::class);

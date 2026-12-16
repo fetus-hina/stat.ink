@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use DateTimeImmutable;
 use DateTimeInterface;
@@ -12,9 +13,7 @@ use app\components\helpers\YearMonth;
 
 final class YearMonthTest extends Unit
 {
-    /**
-     * @dataProvider provideDateStrings
-     */
+    #[DataProvider('provideDateStrings')]
     public function testFromDateString(string $input, int $expected): void
     {
         $this->assertSame($expected, YearMonth::fromDateString($input));
@@ -23,7 +22,7 @@ final class YearMonthTest extends Unit
     /**
      * @return array<string, array{string, int}>
      */
-    public function provideDateStrings(): array
+    public static function provideDateStrings(): array
     {
         return [
             'UTC start of month' => ['2017-07-01T00:00:00+00:00', 201707],
@@ -35,9 +34,7 @@ final class YearMonthTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider provideYearMonthStrings
-     */
+    #[DataProvider('provideYearMonthStrings')]
     public function testFromYearMonthString(string $input, ?int $expected): void
     {
         $this->assertSame($expected, YearMonth::fromYearMonthString($input));
@@ -46,7 +43,7 @@ final class YearMonthTest extends Unit
     /**
      * @return array<string, array{string, ?int}>
      */
-    public function provideYearMonthStrings(): array
+    public static function provideYearMonthStrings(): array
     {
         return [
             'year and month' => ['2017-07', 201707],
@@ -61,9 +58,7 @@ final class YearMonthTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider provideMonthStarts
-     */
+    #[DataProvider('provideMonthStarts')]
     public function testMonthStartFromString(string $input, ?string $expected): void
     {
         $actual = YearMonth::monthStartFromString($input);
@@ -73,7 +68,7 @@ final class YearMonthTest extends Unit
     /**
      * @return array<string, array{string, ?string}>
      */
-    public function provideMonthStarts(): array
+    public static function provideMonthStarts(): array
     {
         return [
             'year and month' => ['2018-07', '2018-07-01T00:00:00+00:00'],

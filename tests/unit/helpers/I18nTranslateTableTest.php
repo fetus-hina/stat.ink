@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use Override;
 use TypeError;
@@ -64,9 +65,7 @@ final class I18nTranslateTableTest extends Unit
         $this->assertSame([], I18n::loadTranslateTable($this->createFile([])));
     }
 
-    /**
-     * @dataProvider invalidTableProvider
-     */
+    #[DataProvider('invalidTableProvider')]
     public function testLoadInvalidTranslateTable(mixed $table): void
     {
         $this->expectException(TypeError::class);

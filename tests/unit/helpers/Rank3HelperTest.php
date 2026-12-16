@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use Yii;
 use app\components\helpers\Rank3Helper;
@@ -11,9 +12,7 @@ use app\models\Rank3;
 
 final class Rank3HelperTest extends Unit
 {
-    /**
-     * @dataProvider provideToNumber
-     */
+    #[DataProvider('provideToNumber')]
     public function testToNumber(?int $expected, ?string $key, ?int $sPlus): void
     {
         $this->assertSame($expected, Rank3Helper::toNumber($key, $sPlus));
@@ -22,7 +21,7 @@ final class Rank3HelperTest extends Unit
     /**
      * @return array<string, array{int|null, string|null, int|null}>
      */
-    public function provideToNumber(): array
+    public static function provideToNumber(): array
     {
         return [
             'C-' => [0, 'c-', null],
@@ -37,9 +36,7 @@ final class Rank3HelperTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider provideToLabel
-     */
+    #[DataProvider('provideToLabel')]
     public function testToLabel(?string $expected, int $number): void
     {
         $this->assertSame($expected, Rank3Helper::toLabel($number));
@@ -48,7 +45,7 @@ final class Rank3HelperTest extends Unit
     /**
      * @return array<string, array{string|null, int}>
      */
-    public function provideToLabel(): array
+    public static function provideToLabel(): array
     {
         return [
             'C-' => ['C-', 0],

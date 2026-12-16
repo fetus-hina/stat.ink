@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use InvalidArgumentException;
 use app\components\helpers\PasskeyPublicKey;
@@ -30,9 +31,7 @@ use const STR_PAD_LEFT;
  */
 final class PasskeyPublicKeyTest extends Unit
 {
-    /**
-     * @dataProvider pemProvider
-     */
+    #[DataProvider('pemProvider')]
     public function testFromPem(string $pem, CoseAlgorithm $algorithm, int $keyBits, string $coseKeyHex): void
     {
         $result = PasskeyPublicKey::fromPem($pem);
@@ -113,9 +112,8 @@ final class PasskeyPublicKeyTest extends Unit
 
     /**
      * The PEM keys lbuchs/webauthn stored come back as they were, to the byte
-     *
-     * @dataProvider pemProvider
      */
+    #[DataProvider('pemProvider')]
     public function testToPemGivesBackTheStoredKey(
         string $pem,
         CoseAlgorithm $algorithm,
@@ -127,9 +125,8 @@ final class PasskeyPublicKeyTest extends Unit
 
     /**
      * The keys lbuchs/webauthn could not store are written as OpenSSL writes them
-     *
-     * @dataProvider newEcKeyProvider
      */
+    #[DataProvider('newEcKeyProvider')]
     public function testToPemWritesANewEcKey(string $curveName, string $alg, string $crv, int $length): void
     {
         $private = openssl_pkey_new([
@@ -195,9 +192,7 @@ final class PasskeyPublicKeyTest extends Unit
         PasskeyPublicKey::toPem((string)hex2bin('a10102'));
     }
 
-    /**
-     * @dataProvider validCoseKeyProvider
-     */
+    #[DataProvider('validCoseKeyProvider')]
     public function testInspect(CoseAlgorithm $algorithm, ?int $keyBits, string $hex): void
     {
         $this->assertEquals(
@@ -258,9 +253,7 @@ final class PasskeyPublicKeyTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider convertedKeyProvider
-     */
+    #[DataProvider('convertedKeyProvider')]
     public function testInspectAgreesWithTheConvertedKeys(
         string $pem,
         CoseAlgorithm $algorithm,
@@ -286,9 +279,7 @@ final class PasskeyPublicKeyTest extends Unit
         );
     }
 
-    /**
-     * @dataProvider invalidCoseKeyProvider
-     */
+    #[DataProvider('invalidCoseKeyProvider')]
     public function testInspectRejectsInvalidKeys(string $hex): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -337,9 +328,7 @@ final class PasskeyPublicKeyTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider invalidPemProvider
-     */
+    #[DataProvider('invalidPemProvider')]
     public function testFromPemRejectsUnsupportedKeys(string $pem): void
     {
         $this->expectException(InvalidArgumentException::class);

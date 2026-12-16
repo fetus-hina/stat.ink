@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\CombinedBattles;
 use app\models\Battle2;
@@ -23,8 +24,8 @@ final class CombinedBattlesTest extends Unit
     /**
      * @param class-string<Battle2|Battle3|Salmon2|Salmon3>|null $class
      * @param array<string, string|null> $attributes
-     * @dataProvider playedAtProvider
      */
+    #[DataProvider('playedAtProvider')]
     public function testGetPlayedAt(?string $class, array $attributes, ?int $expected): void
     {
         $model = $class === null ? null : new $class($attributes);

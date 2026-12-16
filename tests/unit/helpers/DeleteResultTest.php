@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\db\DeleteResult;
 
 final class DeleteResultTest extends Unit
 {
-    /**
-     * @dataProvider provideIsDeleted
-     */
+    #[DataProvider('provideIsDeleted')]
     public function testIsDeleted(int|false $result, bool $expected): void
     {
         $this->assertSame($expected, DeleteResult::isDeleted($result));
@@ -20,7 +19,7 @@ final class DeleteResultTest extends Unit
     /**
      * @return array<string, array{int|false, bool}>
      */
-    public function provideIsDeleted(): array
+    public static function provideIsDeleted(): array
     {
         return [
             'one row' => [1, true],
