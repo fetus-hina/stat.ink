@@ -79,7 +79,7 @@ final class DepsLockfileDiff
      *
      * @param array<mixed> $oldData parsed old package-lock.json
      * @param array<mixed> $newData parsed new package-lock.json
-     * @return list<array{name: string, oldVersion: string, newVersion: string}>
+     * @return list<DependencyChange>
      */
     public static function findNpmDowngrades(array $oldData, array $newData): array
     {
@@ -90,11 +90,7 @@ final class DepsLockfileDiff
         foreach ($newMap as $name => $newVersion) {
             $oldVersion = $oldMap[$name] ?? null;
             if ($oldVersion !== null && self::isDowngrade($oldVersion, $newVersion)) {
-                $downgrades[] = [
-                    'name' => $name,
-                    'oldVersion' => $oldVersion,
-                    'newVersion' => $newVersion,
-                ];
+                $downgrades[] = new DependencyChange((string)$name, $oldVersion, $newVersion);
             }
         }
         return $downgrades;
@@ -102,7 +98,7 @@ final class DepsLockfileDiff
 
     /**
      * @param array<mixed> $data
-     * @return array<string, string>
+     * @return array<array-key, string> a name of digits only becomes an integer key
      */
     private static function mapNpmHighestVersions(array $data): array
     {
@@ -164,7 +160,7 @@ final class DepsLockfileDiff
      *
      * @param array<mixed> $oldData parsed old composer.lock (may be empty)
      * @param array<mixed> $newData parsed new composer.lock
-     * @return list<array{name: string, oldVersion: ?string, newVersion: ?string, repo: ?string}>
+     * @return list<DependencyChange>
      */
     public static function diffComposerPackages(array $oldData, array $newData): array
     {
@@ -181,16 +177,15 @@ final class DepsLockfileDiff
             if ($oldVersion === $newVersion) {
                 continue;
             }
-            $repo = self::extractGithubRepo($new['sourceUrl'] ?? $old['sourceUrl'] ?? null);
-            $changes[] = [
-                'name' => $name,
-                'oldVersion' => $oldVersion,
-                'newVersion' => $newVersion,
-                'repo' => $repo,
-            ];
+            $changes[] = new DependencyChange(
+                $name,
+                $oldVersion,
+                $newVersion,
+                self::extractGithubRepo($new['sourceUrl'] ?? $old['sourceUrl'] ?? null),
+            );
         }
 
-        usort($changes, static fn (array $a, array $b): int => strcmp($a['name'], $b['name']));
+        usort($changes, self::compareNames(...));
         return $changes;
     }
 
@@ -203,7 +198,7 @@ final class DepsLockfileDiff
      *
      * @param array<mixed> $oldData parsed old package-lock.json (may be empty)
      * @param array<mixed> $newData parsed new package-lock.json
-     * @return list<array{name: string, oldVersion: ?string, newVersion: ?string}>
+     * @return list<DependencyChange>
      */
     public static function diffNpmPackages(array $oldData, array $newData): array
     {
@@ -218,15 +213,16 @@ final class DepsLockfileDiff
             if ($oldVersion === $newVersion) {
                 continue;
             }
-            $changes[] = [
-                'name' => $name,
-                'oldVersion' => $oldVersion,
-                'newVersion' => $newVersion,
-            ];
+            $changes[] = new DependencyChange((string)$name, $oldVersion, $newVersion);
         }
 
-        usort($changes, static fn (array $a, array $b): int => strcmp($a['name'], $b['name']));
+        usort($changes, self::compareNames(...));
         return $changes;
+    }
+
+    private static function compareNames(DependencyChange $a, DependencyChange $b): int
+    {
+        return strcmp($a->name, $b->name);
     }
 
     /**
@@ -267,7 +263,7 @@ final class DepsLockfileDiff
 
     /**
      * @param array<mixed> $data
-     * @return array<string, string>
+     * @return array<array-key, string> a name of digits only becomes an integer key
      */
     private static function mapNpmPackages(array $data): array
     {

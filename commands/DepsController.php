@@ -11,6 +11,7 @@ namespace app\commands;
 
 use Throwable;
 use Yii;
+use app\components\helpers\DependencyChange;
 use app\components\helpers\DepsAuditReport;
 use app\components\helpers\DepsLockfileDiff;
 use app\components\helpers\TypeHelper;
@@ -22,11 +23,11 @@ use yii\httpclient\Client as HttpClient;
 use yii\httpclient\CurlTransport;
 
 use function array_filter;
+use function array_map;
 use function basename;
 use function bin2hex;
 use function count;
 use function escapeshellarg;
-use function explode;
 use function fclose;
 use function file_exists;
 use function file_get_contents;
@@ -45,7 +46,6 @@ use function shell_exec;
 use function sleep;
 use function sprintf;
 use function stream_get_contents;
-use function strlen;
 use function substr;
 use function sys_get_temp_dir;
 use function trim;
@@ -99,9 +99,9 @@ final class DepsController extends Controller
         $deployComposerDiff = $this->gitDiff('deploy/composer.lock');
         $npmDiff = $this->gitDiff('package-lock.json');
 
-        $this->enrichComposerReleaseNotes($appComposer, $githubToken);
-        $this->enrichComposerReleaseNotes($deployComposer, $githubToken);
-        $this->enrichNpmReleaseNotes($npm, $githubToken);
+        $appComposer = $this->withComposerReleaseNotes($appComposer, $githubToken);
+        $deployComposer = $this->withComposerReleaseNotes($deployComposer, $githubToken);
+        $npm = $this->withNpmReleaseNotes($npm, $githubToken);
 
         $userPrompt = $this->buildUserPrompt(
             $appComposer,
@@ -153,14 +153,14 @@ final class DepsController extends Controller
                 ? DepsLockfileDiff::findNpmDowngrades($oldData, $newData)
                 : array_filter(
                     DepsLockfileDiff::diffComposerPackages($oldData, $newData),
-                    static fn (array $c): bool => DepsLockfileDiff::isDowngrade($c['oldVersion'], $c['newVersion']),
+                    static fn (DependencyChange $c): bool => $c->isDowngrade(),
                 );
             foreach ($downgrades as $change) {
                 $lines[] = vsprintf('- `%s` (%s): %s -> %s', [
-                    $change['name'],
+                    $change->name,
                     $path,
-                    (string)$change['oldVersion'],
-                    (string)$change['newVersion'],
+                    (string)$change->oldVersion,
+                    (string)$change->newVersion,
                 ]);
             }
         }
@@ -417,7 +417,7 @@ final class DepsController extends Controller
     }
 
     /**
-     * @return list<array{name: string, oldVersion: ?string, newVersion: ?string, repo: ?string, releaseNotes: ?string}>
+     * @return list<DependencyChange>
      */
     private function collectComposerChanges(string $path): array
     {
@@ -439,22 +439,11 @@ final class DepsController extends Controller
             return [];
         }
 
-        $changes = DepsLockfileDiff::diffComposerPackages($oldData, $newData);
-        $result = [];
-        foreach ($changes as $c) {
-            $result[] = [
-                'name' => $c['name'],
-                'oldVersion' => $c['oldVersion'],
-                'newVersion' => $c['newVersion'],
-                'repo' => $c['repo'],
-                'releaseNotes' => null,
-            ];
-        }
-        return $result;
+        return DepsLockfileDiff::diffComposerPackages($oldData, $newData);
     }
 
     /**
-     * @return list<array{name: string, oldVersion: ?string, newVersion: ?string, repo: ?string, releaseNotes: ?string}>
+     * @return list<DependencyChange>
      */
     private function collectNpmChanges(string $path): array
     {
@@ -476,50 +465,44 @@ final class DepsController extends Controller
             return [];
         }
 
-        $changes = DepsLockfileDiff::diffNpmPackages($oldData, $newData);
-        $result = [];
-        foreach ($changes as $c) {
-            $result[] = [
-                'name' => $c['name'],
-                'oldVersion' => $c['oldVersion'],
-                'newVersion' => $c['newVersion'],
-                'repo' => null,
-                'releaseNotes' => null,
-            ];
-        }
-        return $result;
+        return DepsLockfileDiff::diffNpmPackages($oldData, $newData);
     }
 
     /**
-     * @param list<array{name: string, oldVersion: ?string, newVersion: ?string, repo: ?string, releaseNotes: ?string}> $changes
+     * @param list<DependencyChange> $changes
+     * @return list<DependencyChange>
      */
-    private function enrichComposerReleaseNotes(array &$changes, string $token): void
+    private function withComposerReleaseNotes(array $changes, string $token): array
     {
-        foreach ($changes as &$c) {
-            if (!is_string($c['repo']) || !is_string($c['newVersion'])) {
-                continue;
-            }
-            $c['releaseNotes'] = $this->fetchGithubReleaseNotes($c['repo'], $c['newVersion'], $token);
-        }
-        unset($c);
+        return array_map(
+            fn (DependencyChange $c): DependencyChange => $c->repo === null || $c->newVersion === null
+                ? $c
+                : $c->withReleaseNotes($this->fetchGithubReleaseNotes($c->repo, $c->newVersion, $token)),
+            $changes,
+        );
     }
 
     /**
-     * @param list<array{name: string, oldVersion: ?string, newVersion: ?string, repo: ?string, releaseNotes: ?string}> $changes
+     * Looks up the repositories of the packages on the npm registry, and their release notes
+     *
+     * @param list<DependencyChange> $changes
+     * @return list<DependencyChange>
      */
-    private function enrichNpmReleaseNotes(array &$changes, string $token): void
+    private function withNpmReleaseNotes(array $changes, string $token): array
     {
-        foreach ($changes as &$c) {
-            if (!is_string($c['newVersion'])) {
-                continue;
-            }
-            $repo = $this->fetchNpmRepo($c['name']);
-            $c['repo'] = $repo;
-            if (is_string($repo)) {
-                $c['releaseNotes'] = $this->fetchGithubReleaseNotes($repo, $c['newVersion'], $token);
-            }
-        }
-        unset($c);
+        return array_map(
+            function (DependencyChange $c) use ($token): DependencyChange {
+                if ($c->newVersion === null) {
+                    return $c;
+                }
+
+                $repo = $this->fetchNpmRepo($c->name);
+                return $repo === null
+                    ? $c
+                    : $c->withRepo($repo)->withReleaseNotes($this->fetchGithubReleaseNotes($repo, $c->newVersion, $token));
+            },
+            $changes,
+        );
     }
 
     private function fetchNpmRepo(string $packageName): ?string
@@ -643,9 +626,9 @@ final class DepsController extends Controller
     }
 
     /**
-     * @param list<array{name: string, oldVersion: ?string, newVersion: ?string, repo: ?string, releaseNotes: ?string}> $appComposer
-     * @param list<array{name: string, oldVersion: ?string, newVersion: ?string, repo: ?string, releaseNotes: ?string}> $deployComposer
-     * @param list<array{name: string, oldVersion: ?string, newVersion: ?string, repo: ?string, releaseNotes: ?string}> $npm
+     * @param list<DependencyChange> $appComposer
+     * @param list<DependencyChange> $deployComposer
+     * @param list<DependencyChange> $npm
      * @param string $auditSection Markdown produced by DepsAuditReport
      */
     private function buildUserPrompt(
@@ -701,7 +684,7 @@ final class DepsController extends Controller
     }
 
     /**
-     * @param list<array{name: string, oldVersion: ?string, newVersion: ?string, repo: ?string, releaseNotes: ?string}> $changes
+     * @param list<DependencyChange> $changes
      */
     private function renderChangeList(array $changes): string
     {
@@ -710,26 +693,7 @@ final class DepsController extends Controller
         }
         $lines = [];
         foreach ($changes as $c) {
-            $line = sprintf(
-                '- %s: %s -> %s',
-                $c['name'],
-                $c['oldVersion'] ?? '(none)',
-                $c['newVersion'] ?? '(removed)',
-            );
-            if (is_string($c['repo'])) {
-                $line .= sprintf(' (https://github.com/%s)', $c['repo']);
-            }
-            $lines[] = $line;
-            if (is_string($c['releaseNotes']) && $c['releaseNotes'] !== '') {
-                $notes = $c['releaseNotes'];
-                if (strlen($notes) > self::NOTES_PER_PACKAGE_LIMIT) {
-                    $notes = substr($notes, 0, self::NOTES_PER_PACKAGE_LIMIT) . "\n... (truncated)";
-                }
-                $lines[] = sprintf('  Release notes for %s:', $c['newVersion'] ?? '?');
-                foreach (explode("\n", $notes) as $noteLine) {
-                    $lines[] = '  > ' . $noteLine;
-                }
-            }
+            $lines = [...$lines, ...$c->describe(self::NOTES_PER_PACKAGE_LIMIT)];
         }
         return implode("\n", $lines) . "\n";
     }
