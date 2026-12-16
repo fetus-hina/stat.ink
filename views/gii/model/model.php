@@ -13,8 +13,8 @@
  *
  * - strict_types, final classes, native types and #[Override]
  * - Imports in place of fully qualified names, ::class in place of ::className(), and self::class for the class itself
- * - Column types as PHPStan reads them: numeric-string for decimal columns, and separate read and write types
- *   for the columns that accept expressions
+ * - Column types as PHPStan reads them: numeric-string for decimal columns, array<mixed> for JSON columns, and
+ *   separate read and write types for the columns that accept expressions
  * - Nullable types for nullable columns and for hasOne relations that may find nothing
  * - The model class of each relation as the generic type of ActiveQuery
  *
@@ -49,6 +49,8 @@ $hasCustomDb = $generator->db !== 'db';
 // The type read from the DB. ColumnSchema::$phpType gives the type name as gettype() does
 $readType = static fn (ColumnSchema $column): string => match (true) {
   $column->type === Schema::TYPE_DECIMAL => 'numeric-string',
+  // Yii decodes a JSON column to an array, whose keys and values the schema does not tell
+  $column->type === Schema::TYPE_JSON => 'array<mixed>',
   $column->phpType === 'integer' => 'int',
   $column->phpType === 'boolean' => 'bool',
   $column->phpType === 'double' => 'float',
