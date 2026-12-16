@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\actions\show\userStatByWeapon;
 
 use TypeError;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 
 /**
@@ -70,18 +71,10 @@ final readonly class WeaponRow
     }
 
     /**
-     * Returns the kill ratio, 99.999 for kills without deaths, or 0.0 without kills and deaths
+     * @see KillRatio::fromCounts()
      */
-    public function killRatio(): int|float|null
+    public function killRatio(): ?float
     {
-        if ($this->kd_available < 1) {
-            return null;
-        }
-
-        if ($this->deaths === 0) {
-            return $this->kills === 0 ? 0.0 : 99.999;
-        }
-
-        return $this->kills / $this->deaths;
+        return $this->kd_available < 1 ? null : KillRatio::fromCounts($this->kills, $this->deaths);
     }
 }

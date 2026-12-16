@@ -21,6 +21,7 @@ use app\components\behaviors\TimestampBehavior;
 use app\components\helpers\Battle as BattleHelper;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
 use app\components\jobs\UserStatsJob;
@@ -328,10 +329,8 @@ final class Battle2 extends ActiveRecord
                     if ($kill === null || $death === null) {
                         return null;
                     }
-                    if ($death >= 1) {
-                        return round($kill / $death, 2);
-                    }
-                    return $kill === 0 ? null : 99.99;
+                    $ratio = KillRatio::fromCounts($kill, $death);
+                    return $ratio === null ? null : round($ratio, 2);
                 },
             ],
             [

@@ -128,11 +128,7 @@ if (
             : $f->asPercent($summary->wp / 100, 1),
           $summary->averageKills() === null ? '-' : $f->asDecimal($summary->averageKills(), 2),
           $summary->averageDeaths() === null ? '-' : $f->asDecimal($summary->averageDeaths(), 2),
-          match (true) {
-            $summary->killRatio() === null => '-',
-            is_infinite($summary->killRatio()) => '∞',
-            default => $f->asDecimal($summary->killRatio(), 2),
-          },
+          $summary->killRatio() === null ? '-' : $f->asDecimal($summary->killRatio(), 2),
         ],
       ),
     ),

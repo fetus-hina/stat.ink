@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\actions\show\v2\userStatByWeapon\WeaponRow;
 use app\assets\Spl2WeaponAsset;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\Battle2FilterWidget;
 use app\components\widgets\BattleSummaryItemWidget;
@@ -237,14 +238,9 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
             'label' => Yii::t('app', 'Ratio'),
             'headerOptions' => [ 'data-sort' => 'float' ],
             'contentOptions' => static function (WeaponRow $row): array {
-              $value = null;
-              if ($row->kill->avg !== null && $row->death->avg !== null) {
-                if ($row->death->avg === 0.0) {
-                  $value = ($row->kill->avg === 0.0 ? null : 100);
-                } else {
-                  $value = $row->kill->avg / $row->death->avg;
-                }
-              }
+              $value = $row->kill->avg === null || $row->death->avg === null
+                ? null
+                : KillRatio::fromAverages($row->kill->avg, $row->death->avg);
               return [
                 'class' => 'text-right',
                 'data-sort-value' => ($value ?? -1),
@@ -254,12 +250,10 @@ $dataColumn = static function (string $label, string $colKey, ?string $longLabel
               if ($row->kill->avg === null || $row->death->avg === null) {
                 return '';
               }
-              if ($row->death->avg === 0.0) {
-                return $row->kill->avg === 0.0
-                  ? Yii::t('app', 'N/A')
-                  : Yii::$app->formatter->asDecimal(99.99, 2);
-              }
-              return Yii::$app->formatter->asDecimal($row->kill->avg / $row->death->avg, 2);
+              $ratio = KillRatio::fromAverages($row->kill->avg, $row->death->avg);
+              return $ratio === null
+                ? Yii::t('app', 'N/A')
+                : Yii::$app->formatter->asDecimal($ratio, 2);
             },
           ],
         ],

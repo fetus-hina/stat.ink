@@ -11,9 +11,8 @@ namespace tests\helpers\battleSummarizer;
 
 use Codeception\Test\Unit;
 use TypeError;
+use app\components\helpers\KillRatio;
 use app\components\helpers\battleSummarizer\BattleSummary;
-
-use const INF;
 
 final class BattleSummaryTest extends Unit
 {
@@ -77,7 +76,7 @@ final class BattleSummaryTest extends Unit
         $summary = self::kd(kdPresent: 2, kill: 3, death: 0);
 
         $this->assertSame(0.0, $summary->averageDeaths());
-        $this->assertSame(INF, $summary->killRatio());
+        $this->assertSame(KillRatio::INFINITY, $summary->killRatio());
         $this->assertSame(1.0, $summary->killRate());
     }
 

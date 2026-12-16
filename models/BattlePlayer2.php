@@ -11,6 +11,7 @@ namespace app\models;
 
 use Override;
 use Yii;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -18,13 +19,11 @@ use yii\db\ActiveRecord;
 use function hash;
 use function hash_hmac;
 use function hex2bin;
-use function is_infinite;
 use function is_nan;
 use function preg_match;
 use function substr;
 use function trim;
 
-use const INF;
 use const NAN;
 use const SORT_DESC;
 
@@ -222,34 +221,29 @@ final class BattlePlayer2 extends ActiveRecord
         return $this->user;
     }
 
+    /**
+     * @see KillRatio::fromCounts()
+     */
     public function getKillRatio(): ?float
+    {
+        return $this->kill === null || $this->death === null
+            ? null
+            : KillRatio::fromCounts($this->kill, $this->death);
+    }
+
+    /**
+     * Returns the kill ratio to show, "N/A" without kills and deaths, or null when either of them is unknown
+     */
+    public function getFormattedKillRatio(): ?string
     {
         if ($this->kill === null || $this->death === null) {
             return null;
         }
-        if ($this->death === 0) {
-            if ($this->kill === 0) {
-                return NAN;
-            }
-            return INF;
-        }
-        return $this->kill / $this->death;
-    }
 
-    public function getFormattedKillRatio(): ?string
-    {
         $ratio = $this->getKillRatio();
-        if ($ratio === null) {
-            return null;
-        }
-        if (is_nan($ratio)) {
-            return Yii::t('app', 'N/A');
-        }
-        $fmt = Yii::$app->formatter;
-        if (is_infinite($ratio)) {
-            return $fmt->asDecimal(99.99, 2);
-        }
-        return $fmt->asDecimal($ratio, 2);
+        return $ratio === null
+            ? Yii::t('app', 'N/A')
+            : Yii::$app->formatter->asDecimal($ratio, 2);
     }
 
     public function getKillRate(): ?float

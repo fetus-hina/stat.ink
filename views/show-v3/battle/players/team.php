@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use app\models\Ability3;
 use app\models\Battle3;
@@ -109,13 +110,8 @@ if ($colorClass !== null) {
   <td class="text-right"><?= $f->asInteger($totalD) ?></td>
   <td class="text-right"><?php
     if ($totalK !== null && $totalD !== null) {
-      if ($totalD > 0) {
-        echo $f->asDecimal($totalK / $totalD, 2);
-      } elseif ($totalK > 0) {
-        echo $f->asDecimal(99.99, 2);
-      } else {
-        echo '-';
-      }
+      $ratio = KillRatio::fromCounts($totalK, $totalD);
+      echo $ratio === null ? '-' : $f->asDecimal($ratio, 2);
     }
   ?></td>
   <td class="text-right"><?= $f->asInteger($total('special')) ?></td>

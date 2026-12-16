@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use app\actions\show\v2\userStatSplatfest\FestSummary;
+use app\components\helpers\KillRatio;
 use app\components\widgets\BattleSummaryItemWidget;
 use yii\helpers\Html;
 use yii\web\View;
@@ -83,7 +84,7 @@ $label = static fn (string $text): string => Html::tag(
     <div class="user-number"><?php
       if (($summary->death->total ?? 0) === 0) {
         if ($summary->kill->total > 0) {
-          echo $f->asDecimal(99.99, 2);
+          echo $f->asDecimal(KillRatio::INFINITY, 2);
         } else {
           echo Html::encode(Yii::t('app', 'N/A'));
         }

@@ -141,11 +141,7 @@ $fmt = Yii::$app->formatter;
 <?php } else { ?>
       <?= Html::tag(
         'span',
-        Html::encode(
-          is_infinite($summary->killRatio())
-            ? '∞'
-            : $fmt->asDecimal($summary->killRatio(), 2),
-        ),
+        Html::encode($fmt->asDecimal($summary->killRatio(), 2)),
         [
           'class' => 'auto-tooltip',
           'title' => sprintf(
