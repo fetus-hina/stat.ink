@@ -18,7 +18,7 @@ use Override;
 use Yii;
 use app\actions\stage\month\MapCount;
 use app\actions\stage\month\RuleMaps;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Resource;
 use app\components\helpers\TypeHelper;

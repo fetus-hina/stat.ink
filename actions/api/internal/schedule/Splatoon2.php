@@ -14,7 +14,7 @@ use DateTimeImmutable;
 use Yii;
 use app\assets\GameModeIconsAsset;
 use app\assets\Spl2WeaponAsset;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\models\Map2;
 use app\models\SalmonSchedule2;
 use app\models\SalmonWeapon2;

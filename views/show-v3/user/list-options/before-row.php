@@ -8,7 +8,7 @@
 declare(strict_types=1);
 
 use app\assets\BattleListGroupHeaderAsset;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\models\Battle3;
 use yii\grid\GridView;
 use yii\helpers\ArrayHelper;

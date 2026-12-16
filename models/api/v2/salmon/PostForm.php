@@ -15,7 +15,7 @@ use Override;
 use Throwable;
 use Yii;
 use app\components\behaviors\AutoTrimAttributesBehavior;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\IPHelper;

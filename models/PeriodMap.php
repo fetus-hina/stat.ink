@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\components\helpers\Battle;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use stdClass;
 use yii\db\ActiveQuery;
@@ -33,7 +33,7 @@ final class PeriodMap extends ActiveRecord
     {
         return static::findByModeAndPeriod(
             'regular',
-            Battle::calcPeriod(
+            BattleHelper::calcPeriod(
                 DateTimeHelper::requestTime(),
             ),
         );
@@ -43,7 +43,7 @@ final class PeriodMap extends ActiveRecord
     {
         return static::findByModeAndPeriod(
             'gachi',
-            Battle::calcPeriod(
+            BattleHelper::calcPeriod(
                 DateTimeHelper::requestTime(),
             ),
         );
@@ -66,7 +66,7 @@ final class PeriodMap extends ActiveRecord
 
     public static function getSchedule(): stdClass
     {
-        $currentPeriod = Battle::calcPeriod(
+        $currentPeriod = BattleHelper::calcPeriod(
             DateTimeHelper::requestTime(),
         );
         /** @var array<'current'|'next', array<'regular'|'gachi', list<self>>> $maps */
@@ -88,11 +88,11 @@ final class PeriodMap extends ActiveRecord
 
         return (object)[
             'current' => (object)[
-                't' => Battle::periodToRange($currentPeriod),
+                't' => BattleHelper::periodToRange($currentPeriod),
                 ...$maps['current'],
             ],
             'next' => (object)[
-                't' => Battle::periodToRange($currentPeriod + 1),
+                't' => BattleHelper::periodToRange($currentPeriod + 1),
                 ...$maps['next'],
             ],
         ];

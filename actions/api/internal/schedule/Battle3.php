@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\actions\api\internal\schedule;
 
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\models\Lobby3;
 use app\models\Schedule3;
 use app\models\ScheduleMap3;

@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DetailViewHelper;
 use app\components\helpers\TypeHelper;
 use app\components\i18n\Formatter;

@@ -25,7 +25,7 @@ use function sprintf;
 use const SORT_ASC;
 use const SORT_DESC;
 
-final class Battle
+final class BattleHelper
 {
     public static function calcPeriod(int $unixTime): int
     {

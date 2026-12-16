@@ -11,7 +11,7 @@ namespace tests\actions\stage;
 
 use Codeception\Test\Unit;
 use app\actions\stage\MonthAction;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\TypeHelper;
 
 use function date_default_timezone_get;

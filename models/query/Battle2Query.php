@@ -12,7 +12,7 @@ namespace app\models\query;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Throwable;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\BattleSummarizer;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\PrefixedKey;

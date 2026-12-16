@@ -10,7 +10,7 @@ declare(strict_types=1);
 use app\assets\BattleListAsset;
 use app\assets\BattleListGroupHeaderAsset;
 use app\components\grid\KillRatioColumn;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\battleSummarizer\BattleSummary;

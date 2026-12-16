@@ -12,7 +12,7 @@ namespace app\components\widgets;
 use Override;
 use Yii;
 use app\assets\LeaguePowerHistoryAsset;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle2;
 use app\models\User;

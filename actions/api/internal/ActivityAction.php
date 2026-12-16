@@ -13,7 +13,7 @@ use DateTime;
 use DateTimeImmutable;
 use Override;
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\TypeHelper;
 use app\models\InternalActivityForm;
 use app\models\User;

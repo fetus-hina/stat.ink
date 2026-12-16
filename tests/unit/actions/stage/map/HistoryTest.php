@@ -11,7 +11,7 @@ namespace tests\actions\stage\map;
 
 use Codeception\Test\Unit;
 use app\actions\stage\map\History;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 
 final class HistoryTest extends Unit
 {

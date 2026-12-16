@@ -15,7 +15,7 @@ use Override;
 use RuntimeException;
 use UnexpectedValueException;
 use Yii;
-use app\components\helpers\Battle;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\GameMode;
@@ -89,7 +89,7 @@ final class SplapiController extends Controller
         $latestPeriod = $this->getLatestPeriod(
             TypeHelper::instanceOf(GameMode::findOne(['key' => 'regular']), GameMode::class),
         );
-        $currntPeriod = Battle::calcPeriod(DateTimeHelper::requestTime());
+        $currntPeriod = BattleHelper::calcPeriod(DateTimeHelper::requestTime());
         $futureOnly = ($latestPeriod >= $currntPeriod);
         $json = $this->parseSchedules(
             $this->queryJson(
@@ -139,7 +139,7 @@ final class SplapiController extends Controller
         echo "gachi...\n";
         $gameMode = TypeHelper::instanceOf(GameMode::findOne(['key' => 'gachi']), GameMode::class);
         $latestPeriod = $this->getLatestPeriod($gameMode);
-        $currntPeriod = Battle::calcPeriod(DateTimeHelper::requestTime());
+        $currntPeriod = BattleHelper::calcPeriod(DateTimeHelper::requestTime());
         $futureOnly = ($latestPeriod >= $currntPeriod);
         $json = $this->parseSchedules(
             $this->queryJson(
@@ -202,7 +202,7 @@ final class SplapiController extends Controller
             stdClass::class,
         );
         foreach ($items as $item) {
-            $period = Battle::calcPeriod(self::parseTime($item->start)->getTimestamp());
+            $period = BattleHelper::calcPeriod(self::parseTime($item->start)->getTimestamp());
             if ($period > $latestPeriod) {
                 $results[] = [
                     'period' => $period,

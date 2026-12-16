@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\actions\showUser;
 
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\TypeHelper;
 use app\models\User;
 use yii\base\Action;
