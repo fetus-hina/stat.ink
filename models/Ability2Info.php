@@ -14,10 +14,10 @@ use app\enums\WeaponWeight2;
 use yii\base\Model;
 
 use function ceil;
+use function clamp;
 use function floor;
 use function implode;
 use function log;
-use function max;
 use function min;
 use function pow;
 use function round;
@@ -72,10 +72,7 @@ final class Ability2Info extends Model
      */
     public function get57Format(): int
     {
-        return max(0, min(
-            $this->primary * 10 + $this->secondary * 3,
-            57,
-        ));
+        return clamp($this->primary * 10 + $this->secondary * 3, 0, 57);
     }
 
     // phpcs:disable

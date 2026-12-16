@@ -12,9 +12,8 @@ namespace app\components\helpers\randomFilename;
 use ParagonIE\ConstantTime\Base32;
 
 use function chr;
+use function clamp;
 use function implode;
-use function max;
-use function min;
 use function ord;
 use function random_bytes;
 use function substr;
@@ -43,7 +42,7 @@ final class Generator
     public static function formatFileName(string $binary, string $ext, int $level): string
     {
         $fileName = static::formatFileNameFlat($binary, $ext);
-        $level = min(max(0, $level), 10); // because of b32'ed UUID length = 26
+        $level = clamp($level, 0, 10); // because of b32'ed UUID length = 26
         if ($level > 0) {
             $parts = [];
             for ($i = 0; $i < $level; ++$i) {
