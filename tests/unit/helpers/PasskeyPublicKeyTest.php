@@ -7,6 +7,7 @@ namespace tests\helpers;
 use Codeception\Test\Unit;
 use InvalidArgumentException;
 use app\components\helpers\PasskeyPublicKey;
+use app\components\helpers\passkeyPublicKey\KeyInfo;
 use app\enums\CoseAlgorithm;
 
 use function array_filter;
@@ -35,9 +36,9 @@ final class PasskeyPublicKeyTest extends Unit
     public function testFromPem(string $pem, CoseAlgorithm $algorithm, int $keyBits, string $coseKeyHex): void
     {
         $result = PasskeyPublicKey::fromPem($pem);
-        $this->assertSame($algorithm, $result['algorithm']);
-        $this->assertSame($keyBits, $result['keyBits']);
-        $this->assertSame($coseKeyHex, bin2hex($result['coseKey']));
+        $this->assertSame($algorithm, $result->algorithm);
+        $this->assertSame($keyBits, $result->keyBits);
+        $this->assertSame($coseKeyHex, bin2hex($result->coseKey));
     }
 
     /**
@@ -199,11 +200,8 @@ final class PasskeyPublicKeyTest extends Unit
      */
     public function testInspect(CoseAlgorithm $algorithm, ?int $keyBits, string $hex): void
     {
-        $this->assertSame(
-            [
-                'algorithm' => $algorithm,
-                'keyBits' => $keyBits,
-            ],
+        $this->assertEquals(
+            new KeyInfo($algorithm, $keyBits),
             PasskeyPublicKey::inspect((string)hex2bin($hex)),
         );
     }
@@ -269,11 +267,8 @@ final class PasskeyPublicKeyTest extends Unit
         int $keyBits,
         string $coseKeyHex,
     ): void {
-        $this->assertSame(
-            [
-                'algorithm' => $algorithm,
-                'keyBits' => $keyBits,
-            ],
+        $this->assertEquals(
+            new KeyInfo($algorithm, $keyBits),
             PasskeyPublicKey::inspect((string)hex2bin($coseKeyHex)),
         );
     }
