@@ -39,6 +39,7 @@ return [
     'Change Screen Name' => 'Inlognaam wijzigen',
     'Could not change your password.' => 'Je wachtwoord kon niet worden gewijzigd.',
     'Could not disable your password.' => 'Je wachtwoord kon niet worden uitgeschakeld.',
+    'Could not save your capture environment. Please try again.' => 'Je opnameomgeving kon niet worden opgeslagen. Probeer het opnieuw.',
     'Could not update your icon. Please try again.' => 'Je pictogram kon niet worden bijgewerkt. Probeer het opnieuw.',
     'Create new webhook' => 'Nieuwe webhook aanmaken',
     'CSV' => 'CSV',
