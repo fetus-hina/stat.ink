@@ -9,28 +9,34 @@ declare(strict_types=1);
 
 namespace app\models\openapi;
 
-use Override;
 use Yii;
 use app\models\SalmonStats2;
-use app\models\User;
 
 use function array_merge;
 use function str_replace;
 
-final class UserForSalmon2 extends User
+/**
+ * The schema of the users in the Salmon Run results of Splatoon 2
+ *
+ * It is a schema, not a model, so that the model of the users can be final.
+ */
+final class UserForSalmon2
 {
-    use Util;
+    use Util {
+        oapiRefName as private schemaRefName;
+    }
 
-    #[Override]
+    /**
+     * Returns the name of the schema, the same as the users
+     */
     public static function oapiRefName(): string
     {
-        return str_replace('UserForSalmon2', 'User', parent::oapiRefName());
+        return str_replace('UserForSalmon2', 'User', self::schemaRefName());
     }
 
     /**
      * @return array<string, mixed>
      */
-    #[Override]
     public static function openApiSchema(): array
     {
         return [
@@ -124,7 +130,6 @@ final class UserForSalmon2 extends User
     /**
      * @return list<class-string>
      */
-    #[Override]
     public static function openApiDepends(): array
     {
         return [
@@ -135,7 +140,6 @@ final class UserForSalmon2 extends User
     /**
      * @return array<string, mixed>
      */
-    #[Override]
     public static function openapiExample(): array
     {
         return [];
