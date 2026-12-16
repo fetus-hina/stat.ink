@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\Blackout;
 use app\enums\BlackoutMode;
@@ -116,9 +117,7 @@ final class BlackoutTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider nameSettingProvider
-     */
+    #[DataProvider('nameSettingProvider')]
     public function testNameFollowsSettingOfOwner(
         BlackoutMode $mode,
         bool $isPrivate,
@@ -216,9 +215,7 @@ final class BlackoutTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider emptyNameProvider
-     */
+    #[DataProvider('emptyNameProvider')]
     public function testEmptyNameIsHiddenEvenFromOwner(?string $name): void
     {
         // Only the anonymized name can be shown

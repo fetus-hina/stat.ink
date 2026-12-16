@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\widgets\v3;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use Override;
 use Yii;
@@ -53,8 +54,8 @@ final class ResultTest extends Unit
     /**
      * @param list<string> $contains
      * @param list<string> $notContains
-     * @dataProvider resultProvider
      */
+    #[DataProvider('resultProvider')]
     public function testRender(
         string $resultKey,
         ?bool $isKnockout,

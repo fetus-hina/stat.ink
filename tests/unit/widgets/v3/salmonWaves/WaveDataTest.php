@@ -9,14 +9,13 @@ declare(strict_types=1);
 
 namespace tests\widgets\v3\salmonWaves;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\widgets\v3\salmonWaves\WaveData;
 
 final class WaveDataTest extends Unit
 {
-    /**
-     * @dataProvider provideResults
-     */
+    #[DataProvider('provideResults')]
     public function testResultOf(
         bool $isEggstraWork,
         ?int $clearWaves,

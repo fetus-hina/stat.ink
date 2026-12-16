@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace tests\widgets\v3;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\widgets\v3\ChallengeProgress;
 use yii\base\View;
@@ -18,9 +19,7 @@ use yii\base\View;
  */
 final class ChallengeProgressTest extends Unit
 {
-    /**
-     * @dataProvider provideCounts
-     */
+    #[DataProvider('provideCounts')]
     public function testCounter(int $win, int $lose, bool $isRankUpBattle, string $expected): void
     {
         $html = ChallengeProgress::widget([

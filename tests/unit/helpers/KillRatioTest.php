@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\KillRatio;
 
@@ -19,9 +20,7 @@ final class KillRatioTest extends Unit
         $this->assertSame(99.99, KillRatio::INFINITY);
     }
 
-    /**
-     * @dataProvider killRatioProvider
-     */
+    #[DataProvider('killRatioProvider')]
     public function testFromCounts(int $kills, int $deaths, ?float $expected): void
     {
         $this->assertSame($expected, KillRatio::fromCounts($kills, $deaths));
@@ -42,9 +41,7 @@ final class KillRatioTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider fromAveragesProvider
-     */
+    #[DataProvider('fromAveragesProvider')]
     public function testFromAverages(float $avgKills, float $avgDeaths, ?float $expected): void
     {
         $this->assertSame($expected, KillRatio::fromAverages($avgKills, $avgDeaths));

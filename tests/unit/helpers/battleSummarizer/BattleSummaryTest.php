@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace tests\helpers\battleSummarizer;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use TypeError;
 use app\components\helpers\KillRatio;
@@ -90,9 +91,7 @@ final class BattleSummaryTest extends Unit
         $this->assertNull($summary->killRate());
     }
 
-    /**
-     * @dataProvider provideNoBattlesWithKillsAndDeaths
-     */
+    #[DataProvider('provideNoBattlesWithKillsAndDeaths')]
     public function testNoBattlesWithKillsAndDeaths(?int $kdPresent, ?int $kill, ?int $death): void
     {
         $summary = self::kd($kdPresent, $kill, $death);
@@ -106,7 +105,7 @@ final class BattleSummaryTest extends Unit
     /**
      * @return array<string, array{int|null, int|null, int|null}>
      */
-    public function provideNoBattlesWithKillsAndDeaths(): array
+    public static function provideNoBattlesWithKillsAndDeaths(): array
     {
         return [
             'no battles' => [null, null, null],

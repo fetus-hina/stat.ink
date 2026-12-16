@@ -9,14 +9,13 @@ declare(strict_types=1);
 
 namespace tests\models;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\models\Slack;
 
 final class SlackIconTest extends Unit
 {
-    /**
-     * @dataProvider provideIsIconUrl
-     */
+    #[DataProvider('provideIsIconUrl')]
     public function testIsIconUrl(string $icon, bool $expected): void
     {
         $this->assertSame($expected, Slack::isIconUrl($icon));
@@ -25,7 +24,7 @@ final class SlackIconTest extends Unit
     /**
      * @return array<string, array{string, bool}>
      */
-    public function provideIsIconUrl(): array
+    public static function provideIsIconUrl(): array
     {
         return [
             'https' => ['https://example.com/icon.png', true],

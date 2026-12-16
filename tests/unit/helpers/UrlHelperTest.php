@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\UrlHelper;
 
 final class UrlHelperTest extends Unit
 {
-    /**
-     * @dataProvider provideLastPathSegment
-     */
+    #[DataProvider('provideLastPathSegment')]
     public function testLastPathSegment(string $url, ?string $expected): void
     {
         $this->assertSame($expected, UrlHelper::lastPathSegment($url));
@@ -20,7 +19,7 @@ final class UrlHelperTest extends Unit
     /**
      * @return array<string, array{string, string|null}>
      */
-    public function provideLastPathSegment(): array
+    public static function provideLastPathSegment(): array
     {
         return [
             'advisory' => ['https://github.com/advisories/GHSA-grv7-fg5c-xmjg', 'GHSA-grv7-fg5c-xmjg'],

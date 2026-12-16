@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use InvalidArgumentException;
 use app\components\helpers\ConvenienceMetadata;
@@ -15,8 +16,8 @@ final class ConvenienceMetadataTest extends Unit
 
     /**
      * @param array<string, mixed> $entry
-     * @dataProvider entryDataProvider
      */
+    #[DataProvider('entryDataProvider')]
     public function testParseName(array $entry, ?string $expected): void
     {
         $this->assertSame($expected, ConvenienceMetadata::parseName($entry));
@@ -25,7 +26,7 @@ final class ConvenienceMetadataTest extends Unit
     /**
      * @return array<string, array{array<string, mixed>, ?string}>
      */
-    public function entryDataProvider(): array
+    public static function entryDataProvider(): array
     {
         return [
             'en-US' => [
@@ -67,9 +68,7 @@ final class ConvenienceMetadataTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider serialDataProvider
-     */
+    #[DataProvider('serialDataProvider')]
     public function testParseSerial(string $text, ?int $expected): void
     {
         $this->assertSame($expected, ConvenienceMetadata::parseSerial($text));
@@ -78,7 +77,7 @@ final class ConvenienceMetadataTest extends Unit
     /**
      * @return array<string, array{string, ?int}>
      */
-    public function serialDataProvider(): array
+    public static function serialDataProvider(): array
     {
         return [
             'number' => ['307', 307],
@@ -95,9 +94,7 @@ final class ConvenienceMetadataTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider isNewerDataProvider
-     */
+    #[DataProvider('isNewerDataProvider')]
     public function testIsNewer(int $serial, ?int $localSerial, bool $expected): void
     {
         $this->assertSame($expected, ConvenienceMetadata::isNewer($serial, $localSerial));
@@ -106,7 +103,7 @@ final class ConvenienceMetadataTest extends Unit
     /**
      * @return array<string, array{int, ?int, bool}>
      */
-    public function isNewerDataProvider(): array
+    public static function isNewerDataProvider(): array
     {
         return [
             'no local copy' => [307, null, true],
@@ -137,9 +134,7 @@ final class ConvenienceMetadataTest extends Unit
         );
     }
 
-    /**
-     * @dataProvider invalidBlobDataProvider
-     */
+    #[DataProvider('invalidBlobDataProvider')]
     public function testParseBlobRejectsInvalidBlob(mixed $blob): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -149,7 +144,7 @@ final class ConvenienceMetadataTest extends Unit
     /**
      * @return array<string, array{mixed}>
      */
-    public function invalidBlobDataProvider(): array
+    public static function invalidBlobDataProvider(): array
     {
         $entry = ['friendlyNames' => ['en-US' => 'Key']];
 

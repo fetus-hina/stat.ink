@@ -4,15 +4,14 @@ declare(strict_types=1);
 
 namespace tests\models;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use DateTimeImmutable;
 use app\models\Salmon2FilterForm;
 
 final class Salmon2FilterFormTest extends Unit
 {
-    /**
-     * @dataProvider provideMonths
-     */
+    #[DataProvider('provideMonths')]
     public function testIsSelectableMonth(string $monthStart, string $now, bool $expected): void
     {
         $this->assertSame(
@@ -27,7 +26,7 @@ final class Salmon2FilterFormTest extends Unit
     /**
      * @return array<string, array{string, string, bool}>
      */
-    public function provideMonths(): array
+    public static function provideMonths(): array
     {
         return [
             'before the first month' => ['2017-12-01T00:00:00+00:00', '2020-06-15T00:00:00+00:00', false],
@@ -40,9 +39,7 @@ final class Salmon2FilterFormTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider provideTerms
-     */
+    #[DataProvider('provideTerms')]
     public function testValidatesTerm(string $term, bool $expected): void
     {
         $form = new Salmon2FilterForm();
@@ -54,7 +51,7 @@ final class Salmon2FilterFormTest extends Unit
     /**
      * @return array<string, array{string, bool}>
      */
-    public function provideTerms(): array
+    public static function provideTerms(): array
     {
         return [
             'year and month' => ['2018-07', true],

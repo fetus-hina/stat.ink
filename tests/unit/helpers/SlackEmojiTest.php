@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\SlackEmoji;
 
@@ -48,9 +49,7 @@ final class SlackEmojiTest extends Unit
         );
     }
 
-    /**
-     * @dataProvider provideShortcodes
-     */
+    #[DataProvider('provideShortcodes')]
     public function testFromShortcode(string $shortcode, ?string $expected): void
     {
         $this->assertSame($expected, SlackEmoji::fromShortcode($shortcode));
@@ -59,7 +58,7 @@ final class SlackEmojiTest extends Unit
     /**
      * @return array<string, array{string, string|null}>
      */
-    public function provideShortcodes(): array
+    public static function provideShortcodes(): array
     {
         return [
             'simple' => [':smile:', "\u{1F604}"],

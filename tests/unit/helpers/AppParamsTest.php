@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use DateTimeImmutable;
 use Override;
@@ -39,9 +40,7 @@ final class AppParamsTest extends Unit
         Yii::$app->params = $this->savedParams;
     }
 
-    /**
-     * @dataProvider flagProvider
-     */
+    #[DataProvider('flagProvider')]
     public function testFlags(mixed $value, bool $expected): void
     {
         foreach (['useAvatarStatsInk', 'useImgStatInk', 'useS3ImgGen'] as $key) {
@@ -169,9 +168,7 @@ final class AppParamsTest extends Unit
         $this->assertEquals(new CloudflareTurnstile('site', 'secret'), AppParams::cloudflareTurnstile());
     }
 
-    /**
-     * @dataProvider turnstileNotConfiguredProvider
-     */
+    #[DataProvider('turnstileNotConfiguredProvider')]
     public function testCloudflareTurnstileNotConfigured(mixed $value): void
     {
         $this->setParams(['cloudflareTurnstile' => $value]);

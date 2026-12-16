@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use DateTimeImmutable;
 use Yii;
@@ -14,9 +15,7 @@ use function str_repeat;
 
 final class PasskeyNicknameTest extends Unit
 {
-    /**
-     * @dataProvider isKnownAaguidDataProvider
-     */
+    #[DataProvider('isKnownAaguidDataProvider')]
     public function testIsKnownAaguid(string $aaguid, bool $expected): void
     {
         $this->assertSame($expected, PasskeyNickname::isKnownAaguid($aaguid));
@@ -25,7 +24,7 @@ final class PasskeyNicknameTest extends Unit
     /**
      * @return array<string, array{string, bool}>
      */
-    public function isKnownAaguidDataProvider(): array
+    public static function isKnownAaguidDataProvider(): array
     {
         return [
             'real aaguid (lowercase)' => [
@@ -47,9 +46,7 @@ final class PasskeyNicknameTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider providerNameDataProvider
-     */
+    #[DataProvider('providerNameDataProvider')]
     public function testProviderName(string $aaguid, ?string $aaguidName, ?string $expected): void
     {
         $this->assertSame($expected, PasskeyNickname::providerName($aaguid, $aaguidName));
@@ -58,7 +55,7 @@ final class PasskeyNicknameTest extends Unit
     /**
      * @return array<string, array{string, ?string, ?string}>
      */
-    public function providerNameDataProvider(): array
+    public static function providerNameDataProvider(): array
     {
         return [
             'known name' => [

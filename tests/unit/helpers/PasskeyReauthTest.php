@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\PasskeyReauth;
 
@@ -45,9 +46,7 @@ final class PasskeyReauthTest extends Unit
         $this->assertFalse(PasskeyReauth::isVerified($state, 43, self::NOW));
     }
 
-    /**
-     * @dataProvider malformedStateProvider
-     */
+    #[DataProvider('malformedStateProvider')]
     public function testRejectsMalformedState(mixed $state): void
     {
         $this->assertFalse(PasskeyReauth::isVerified($state, 42, self::NOW));

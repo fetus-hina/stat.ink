@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\StepChartHelper;
 
@@ -12,8 +13,8 @@ final class StepChartHelperTest extends Unit
     /**
      * @param int[] $expected
      * @param array<float|null> $values
-     * @dataProvider providePointRadiiOnChange
      */
+    #[DataProvider('providePointRadiiOnChange')]
     public function testPointRadiiOnChange(array $expected, array $values): void
     {
         $this->assertSame($expected, StepChartHelper::pointRadiiOnChange($values, 3));
@@ -22,7 +23,7 @@ final class StepChartHelperTest extends Unit
     /**
      * @return array<string, array{list<int>, list<float|null>}>
      */
-    public function providePointRadiiOnChange(): array
+    public static function providePointRadiiOnChange(): array
     {
         return [
             'empty' => [[], []],

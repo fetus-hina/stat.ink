@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\webauthn;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use Cose\Algorithm\Signature\Signature;
 use Cose\Key\Ec2Key;
@@ -33,8 +34,8 @@ final class DerEcdsaSignatureTest extends Unit
 {
     /**
      * @param class-string<Signature> $class
-     * @dataProvider algorithmProvider
      */
+    #[DataProvider('algorithmProvider')]
     public function testIdentifierIsTheFullySpecifiedOne(string $class, int $identifier): void
     {
         $this->assertSame($identifier, $class::identifier());
@@ -42,8 +43,8 @@ final class DerEcdsaSignatureTest extends Unit
 
     /**
      * @param class-string<Esp256|Esp384|Esp512> $class
-     * @dataProvider algorithmProvider
      */
+    #[DataProvider('algorithmProvider')]
     public function testVerifiesADerSignature(
         string $class,
         int $identifier,
@@ -99,9 +100,7 @@ final class DerEcdsaSignatureTest extends Unit
         return [$key, $signature];
     }
 
-    /**
-     * @dataProvider derProvider
-     */
+    #[DataProvider('derProvider')]
     public function testToRaw(?string $expectedHex, string $derHex, int $length): void
     {
         $raw = DerEcdsaSignature::toRaw((string)hex2bin($derHex), $length);

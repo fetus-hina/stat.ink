@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\RandomFilename;
 use app\components\helpers\randomFilename\Generator;
@@ -36,9 +37,7 @@ final class RandomFilenameTest extends Unit
         }
     }
 
-    /**
-     * @dataProvider getFileNameDataset
-     */
+    #[DataProvider('getFileNameDataset')]
     public function testFormatFileNameFlat(
         string $vector,
         string $ext,
@@ -54,9 +53,7 @@ final class RandomFilenameTest extends Unit
         );
     }
 
-    /**
-     * @dataProvider getFileNameDataset
-     */
+    #[DataProvider('getFileNameDataset')]
     public function testFormatFileName(
         string $vector,
         string $ext,
@@ -72,7 +69,7 @@ final class RandomFilenameTest extends Unit
     /**
      * @return list<array{string, string, int, string}>
      */
-    public function getFileNameDataset(): array
+    public static function getFileNameDataset(): array
     {
         return [
             ['7c3b90f406bc5f0bd5c7ee8ddf73757f', '', 0, 'pq5zb5agxrpqxvoh52g5643vp4'],

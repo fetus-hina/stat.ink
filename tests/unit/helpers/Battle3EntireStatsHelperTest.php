@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\Battle3EntireStatsHelper as H;
 use app\enums\EntireStatsExclusionReason3 as Reason;
@@ -16,10 +17,10 @@ final class Battle3EntireStatsHelperTest extends Unit
     private const string PAIR_CUP = 'TGVhZ3VlTWF0Y2hFdmVudC1QYWlyQ3Vw';
 
     /**
-     * @dataProvider provideCases
      * @param array<string, mixed> $override
      * @param list<Reason> $expected
      */
+    #[DataProvider('provideCases')]
     public function testDetectExclusionReasons(array $override, array $expected): void
     {
         $params = array_merge(
@@ -43,7 +44,7 @@ final class Battle3EntireStatsHelperTest extends Unit
     /**
      * @return array<string, array{array<string, mixed>, list<Reason>}>
      */
-    public function provideCases(): array
+    public static function provideCases(): array
     {
         $day = 86400;
 
@@ -167,9 +168,9 @@ final class Battle3EntireStatsHelperTest extends Unit
     }
 
     /**
-     * @dataProvider providePlayers
      * @param array{int, int, int} $teamPlayerCounts
      */
+    #[DataProvider('providePlayers')]
     public function testIsValidPlayers(
         string $lobbyKey,
         string $ruleKey,

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\widgets;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\widgets\EmbedVideo;
 use app\components\widgets\embedVideo\Nicovideo;
@@ -13,9 +14,7 @@ use yii\base\Widget;
 
 final class EmbedVideoTest extends Unit
 {
-    /**
-     * @dataProvider provideSupportedUrls
-     */
+    #[DataProvider('provideSupportedUrls')]
     public function testFactory(
         string $url,
         string $expectedClass,
@@ -34,7 +33,7 @@ final class EmbedVideoTest extends Unit
     /**
      * @return array<string, array{string, class-string<Widget>, string, string|null}>
      */
-    public function provideSupportedUrls(): array
+    public static function provideSupportedUrls(): array
     {
         return [
             'YouTube watch' => [
@@ -94,9 +93,7 @@ final class EmbedVideoTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider provideUnsupportedUrls
-     */
+    #[DataProvider('provideUnsupportedUrls')]
     public function testUnsupported(?string $url): void
     {
         $this->assertNull($this->factory($url));
@@ -108,7 +105,7 @@ final class EmbedVideoTest extends Unit
     /**
      * @return array<string, array{string|null}>
      */
-    public function provideUnsupportedUrls(): array
+    public static function provideUnsupportedUrls(): array
     {
         return [
             'null' => [null],

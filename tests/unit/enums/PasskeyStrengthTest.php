@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace tests\enums;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\enums\CoseAlgorithm;
 use app\enums\PasskeyStrength;
@@ -17,9 +18,7 @@ use function count;
  */
 final class PasskeyStrengthTest extends Unit
 {
-    /**
-     * @dataProvider secureKeyProvider
-     */
+    #[DataProvider('secureKeyProvider')]
     public function testEveryKeyThisServerAcceptsIsSecureForNow(CoseAlgorithm $algorithm, ?int $keyBits): void
     {
         if (!$algorithm->isSupported()) {
@@ -52,9 +51,7 @@ final class PasskeyStrengthTest extends Unit
         ];
     }
 
-    /**
-     * @dataProvider weakKeyProvider
-     */
+    #[DataProvider('weakKeyProvider')]
     public function testAKeyTooWeakOrUnknownMustBeReplaced(int $algorithm, ?int $keyBits): void
     {
         $this->assertSame(PasskeyStrength::ReplacementRequired, PasskeyStrength::ofKey($algorithm, $keyBits));

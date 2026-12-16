@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace app\tests\unit\phpstan;
 
+use Codeception\Attribute\DataProvider;
 use Override;
 use PHPStan\Testing\TypeInferenceTestCase;
 
@@ -22,9 +23,7 @@ final class DbTransactionTypeTest extends TypeInferenceTestCase
         yield from self::gatherAssertTypes(__DIR__ . '/data/db-transaction.php');
     }
 
-    /**
-     * @dataProvider dataFileAsserts
-     */
+    #[DataProvider('dataFileAsserts')]
     public function testFileAsserts(string $assertType, string $file, mixed ...$args): void
     {
         $this->assertFileAsserts($assertType, $file, ...$args);

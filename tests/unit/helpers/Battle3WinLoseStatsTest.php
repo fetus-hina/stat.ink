@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace tests\helpers;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use app\components\helpers\Battle3WinLoseStats;
 
@@ -146,8 +147,8 @@ final class Battle3WinLoseStatsTest extends Unit
     /**
      * @param array{int, int} $a
      * @param array{int, int} $b
-     * @dataProvider provideCompareByWinRate
      */
+    #[DataProvider('provideCompareByWinRate')]
     public function testCompareByWinRate(int $expected, array $a, array $b): void
     {
         $this->assertSame(
@@ -159,7 +160,7 @@ final class Battle3WinLoseStatsTest extends Unit
     /**
      * @return array<string, array{int, array{int, int}, array{int, int}}>
      */
-    public function provideCompareByWinRate(): array
+    public static function provideCompareByWinRate(): array
     {
         return [
             'higher win rate first' => [-1, [2, 3], [1, 3]],
