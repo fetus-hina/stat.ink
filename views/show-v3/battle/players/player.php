@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use app\components\helpers\KillRatio;
 use app\components\widgets\Icon;
 use app\models\Ability3;
 use app\models\Battle3;
@@ -108,13 +109,8 @@ if ($player->is_me) {
   <td class="text-right"><?= $f->asInteger($player->death) ?></td>
   <td class="text-right"><?php
     if ($player->kill !== null && $player->death !== null) {
-      if ($player->death > 0) {
-        echo $f->asDecimal($player->kill / $player->death, 2);
-      } elseif ($player->kill > 0) {
-        echo $f->asDecimal(99.99, 2);
-      } else {
-        echo $f->asDecimal(1.0, 2);
-      }
+      $ratio = KillRatio::fromCounts($player->kill, $player->death);
+      echo $ratio === null ? '-' : $f->asDecimal($ratio, 2);
     }
   ?></td>
   <td class="text-right"><?php
