@@ -17,7 +17,6 @@ use app\models\User;
  * Tells whether the users have the integrations with the other services
  *
  * @property-read bool $isSlackIntegrated
- * @property-read bool $isOstatusIntegrated
  */
 #[InjectTo([User::class])]
 trait UserIntegrationTrait
@@ -30,10 +29,5 @@ trait UserIntegrationTrait
                 'suspended' => false,
             ])
             ->exists();
-    }
-
-    public function getIsOstatusIntegrated(): bool
-    {
-        return false;
     }
 }
