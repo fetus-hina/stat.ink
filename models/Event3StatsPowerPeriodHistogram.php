@@ -52,6 +52,9 @@ final class Event3StatsPowerPeriodHistogram extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<EventPeriod3>
+     */
     public function getPeriod(): ActiveQuery
     {
         return $this->hasOne(EventPeriod3::class, ['id' => 'period_id']);

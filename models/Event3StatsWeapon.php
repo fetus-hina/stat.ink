@@ -157,11 +157,17 @@ final class Event3StatsWeapon extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<EventSchedule3>
+     */
     public function getSchedule(): ActiveQuery
     {
         return $this->hasOne(EventSchedule3::class, ['id' => 'schedule_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon3::class, ['id' => 'weapon_id']);

@@ -78,21 +78,33 @@ final class Schedule2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Rule2>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<ScheduleMode2>
+     */
     public function getMode(): ActiveQuery
     {
         return $this->hasOne(ScheduleMode2::class, ['id' => 'mode_id']);
     }
 
+    /**
+     * @return ActiveQuery<ScheduleMap2>
+     */
     public function getScheduleMaps(): ActiveQuery
     {
         return $this->hasMany(ScheduleMap2::class, ['schedule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Map2>
+     */
     public function getMaps(): ActiveQuery
     {
         return $this->hasMany(Map2::class, ['id' => 'map_id'])->viaTable('schedule_map2', ['schedule_id' => 'id']);

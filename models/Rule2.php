@@ -74,11 +74,17 @@ final class Rule2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<ModeRule2>
+     */
     public function getModeRules(): ActiveQuery
     {
         return $this->hasMany(ModeRule2::class, ['rule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Mode2>
+     */
     public function getModes(): ActiveQuery
     {
         return $this->hasMany(Mode2::class, ['id' => 'mode_id'])->viaTable('mode_rule2', ['rule_id' => 'id']);

@@ -129,11 +129,17 @@ final class UserPasskey extends ActiveRecord
         return PasskeyStrength::ofKey($this->algorithm_id, $this->key_bits);
     }
 
+    /**
+     * @return ActiveQuery<CoseAlgorithm>
+     */
     public function getAlgorithm(): ActiveQuery
     {
         return $this->hasOne(CoseAlgorithm::class, ['id' => 'algorithm_id']);
     }
 
+    /**
+     * @return ActiveQuery<UserPasskeyUser>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(UserPasskeyUser::class, ['user_id' => 'user_id']);

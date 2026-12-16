@@ -57,11 +57,17 @@ final class SalmonUniform3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayer3>
+     */
     public function getSalmonPlayer3s(): ActiveQuery
     {
         return $this->hasMany(SalmonPlayer3::class, ['uniform_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonUniform3Alias>
+     */
     public function getSalmonUniform3Aliases(): ActiveQuery
     {
         return $this->hasMany(SalmonUniform3Alias::class, ['uniform_id' => 'id']);

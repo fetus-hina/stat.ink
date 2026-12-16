@@ -73,26 +73,41 @@ final class SalmonWave3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonEvent3>
+     */
     public function getEvent(): ActiveQuery
     {
         return $this->hasOne(SalmonEvent3::class, ['id' => 'event_id']);
     }
 
+    /**
+     * @return ActiveQuery<Salmon3>
+     */
     public function getSalmon(): ActiveQuery
     {
         return $this->hasOne(Salmon3::class, ['id' => 'salmon_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonSpecialUse3>
+     */
     public function getSalmonSpecialUse3s(): ActiveQuery
     {
         return $this->hasMany(SalmonSpecialUse3::class, ['wave_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Special3>
+     */
     public function getSpecials(): ActiveQuery
     {
         return $this->hasMany(Special3::class, ['id' => 'special_id'])->viaTable('salmon_special_use3', ['wave_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonWaterLevel2>
+     */
     public function getTide(): ActiveQuery
     {
         return $this->hasOne(SalmonWaterLevel2::class, ['id' => 'tide_id']);

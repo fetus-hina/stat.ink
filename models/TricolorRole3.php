@@ -54,26 +54,41 @@ final class TricolorRole3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['our_team_role_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s0(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['their_team_role_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s1(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['third_team_role_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<UserBadge3Tricolor>
+     */
     public function getUserBadge3Tricolors(): ActiveQuery
     {
         return $this->hasMany(UserBadge3Tricolor::class, ['role_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers(): ActiveQuery
     {
         return $this->hasMany(User::class, ['id' => 'user_id'])->viaTable('user_badge3_tricolor', ['role_id' => 'id']);

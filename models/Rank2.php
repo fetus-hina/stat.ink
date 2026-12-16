@@ -72,11 +72,17 @@ final class Rank2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['rank_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<RankGroup2>
+     */
     public function getGroup(): ActiveQuery
     {
         return $this->hasOne(RankGroup2::class, ['id' => 'group_id']);

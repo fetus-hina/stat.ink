@@ -54,6 +54,9 @@ final class Special3Alias extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Special3>
+     */
     public function getSpecial(): ActiveQuery
     {
         return $this->hasOne(Special3::class, ['id' => 'special_id']);

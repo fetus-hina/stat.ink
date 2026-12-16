@@ -62,6 +62,9 @@ final class LinkMode extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers(): ActiveQuery
     {
         return $this->hasMany(User::class, ['link_mode_id' => 'id']);

@@ -63,26 +63,41 @@ final class Rank3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['rank_before_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s0(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['rank_after_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<RankGroup3>
+     */
     public function getGroup(): ActiveQuery
     {
         return $this->hasOne(RankGroup3::class, ['id' => 'group_id']);
     }
 
+    /**
+     * @return ActiveQuery<UserStat3>
+     */
     public function getUserStat3s(): ActiveQuery
     {
         return $this->hasMany(UserStat3::class, ['peak_rank_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<UserStat3>
+     */
     public function getUserStat3s0(): ActiveQuery
     {
         return $this->hasMany(UserStat3::class, ['current_rank_id' => 'id']);

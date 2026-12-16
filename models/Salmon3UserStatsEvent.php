@@ -70,21 +70,33 @@ final class Salmon3UserStatsEvent extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonEvent3>
+     */
     public function getEvent(): ActiveQuery
     {
         return $this->hasOne(SalmonEvent3::class, ['id' => 'event_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonMap3>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(SalmonMap3::class, ['id' => 'map_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonWaterLevel2>
+     */
     public function getTide(): ActiveQuery
     {
         return $this->hasOne(SalmonWaterLevel2::class, ['id' => 'tide_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

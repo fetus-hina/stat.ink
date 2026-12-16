@@ -362,79 +362,124 @@ final class Battle extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Agent>
+     */
     public function getAgent(): ActiveQuery
     {
         return $this->hasOne(Agent::class, ['id' => 'agent_id']);
     }
 
+    /**
+     * @return ActiveQuery<Environment>
+     */
     public function getEnv(): ActiveQuery
     {
         return $this->hasOne(Environment::class, ['id' => 'env_id']);
     }
 
+    /**
+     * @return ActiveQuery<FestTitle>
+     */
     public function getFestTitle(): ActiveQuery
     {
         return $this->hasOne(FestTitle::class, ['id' => 'fest_title_id']);
     }
 
+    /**
+     * @return ActiveQuery<FestTitle>
+     */
     public function getFestTitleAfter(): ActiveQuery
     {
         return $this->hasOne(FestTitle::class, ['id' => 'fest_title_after_id']);
     }
 
+    /**
+     * @return ActiveQuery<GearConfiguration>
+     */
     public function getHeadgear(): ActiveQuery
     {
         return $this->hasOne(GearConfiguration::class, ['id' => 'headgear_id'])
             ->with(['primaryAbility', 'secondaries.ability']);
     }
 
+    /**
+     * @return ActiveQuery<GearConfiguration>
+     */
     public function getClothing(): ActiveQuery
     {
         return $this->hasOne(GearConfiguration::class, ['id' => 'clothing_id'])
             ->with(['primaryAbility', 'secondaries.ability']);
     }
 
+    /**
+     * @return ActiveQuery<GearConfiguration>
+     */
     public function getShoes(): ActiveQuery
     {
         return $this->hasOne(GearConfiguration::class, ['id' => 'shoes_id'])
             ->with(['primaryAbility', 'secondaries.ability']);
     }
 
+    /**
+     * @return ActiveQuery<Gender>
+     */
     public function getGender(): ActiveQuery
     {
         return $this->hasOne(Gender::class, ['id' => 'gender_id']);
     }
 
+    /**
+     * @return ActiveQuery<Lobby>
+     */
     public function getLobby(): ActiveQuery
     {
         return $this->hasOne(Lobby::class, ['id' => 'lobby_id']);
     }
 
+    /**
+     * @return ActiveQuery<Map>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map::class, ['id' => 'map_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rank>
+     */
     public function getRank(): ActiveQuery
     {
         return $this->hasOne(Rank::class, ['id' => 'rank_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rank>
+     */
     public function getRankAfter(): ActiveQuery
     {
         return $this->hasOne(Rank::class, ['id' => 'rank_after_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);
@@ -449,11 +494,17 @@ final class Battle extends ActiveRecord
             : null;
     }
 
+    /**
+     * @return ActiveQuery<BattleDeathReason>
+     */
     public function getBattleDeathReasons(): ActiveQuery
     {
         return $this->hasMany(BattleDeathReason::class, ['battle_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<DeathReason>
+     */
     public function getReasons(): ActiveQuery
     {
         return $this
@@ -461,6 +512,9 @@ final class Battle extends ActiveRecord
             ->viaTable('battle_death_reason', ['battle_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattlePlayer>
+     */
     public function getBattlePlayers(): ActiveQuery
     {
         return $this->hasMany(BattlePlayer::class, ['battle_id' => 'id'])
@@ -468,41 +522,62 @@ final class Battle extends ActiveRecord
             ->orderBy('{{battle_player}}.[[id]] ASC');
     }
 
+    /**
+     * @return ActiveQuery<BattlePlayer>
+     */
     public function getMyTeamPlayers(): ActiveQuery
     {
         return $this->getBattlePlayers()
             ->andWhere(['{{battle_player}}.[[is_my_team]]' => true]);
     }
 
+    /**
+     * @return ActiveQuery<BattlePlayer>
+     */
     public function getHisTeamPlayers(): ActiveQuery
     {
         return $this->getBattlePlayers()
             ->andWhere(['{{battle_player}}.[[is_my_team]]' => false]);
     }
 
+    /**
+     * @return ActiveQuery<BattleImage>
+     */
     public function getBattleImages(): ActiveQuery
     {
         return $this->hasMany(BattleImage::class, ['battle_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattleImage>
+     */
     public function getBattleImageJudge(): ActiveQuery
     {
         return $this->hasOne(BattleImage::class, ['battle_id' => 'id'])
             ->andWhere(['type_id' => BattleImageType::ID_JUDGE]);
     }
 
+    /**
+     * @return ActiveQuery<BattleImage>
+     */
     public function getBattleImageResult(): ActiveQuery
     {
         return $this->hasOne(BattleImage::class, ['battle_id' => 'id'])
             ->andWhere(['type_id' => BattleImageType::ID_RESULT]);
     }
 
+    /**
+     * @return ActiveQuery<BattleImage>
+     */
     public function getBattleImageGear(): ActiveQuery
     {
         return $this->hasOne(BattleImage::class, ['battle_id' => 'id'])
             ->andWhere(['type_id' => BattleImageType::ID_GEAR]);
     }
 
+    /**
+     * @return ActiveQuery<BattleEvents>
+     */
     public function getBattleEvents(): ActiveQuery
     {
         return $this->hasOne(BattleEvents::class, ['id' => 'id']);
@@ -514,16 +589,25 @@ final class Battle extends ActiveRecord
         return $model !== null ? $model->events : null;
     }
 
+    /**
+     * @return ActiveQuery<SplatoonVersion>
+     */
     public function getSplatoonVersion(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersion::class, ['id' => 'version_id']);
     }
 
+    /**
+     * @return ActiveQuery<SplatoonVersion>
+     */
     public function getAgentGameVersion(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersion::class, ['id' => 'agent_game_version_id']);
     }
 
+    /**
+     * @return ActiveQuery<TurfwarWinBonus>
+     */
     public function getBonus(): ActiveQuery
     {
         return $this->hasOne(TurfwarWinBonus::class, ['id' => 'bonus_id']);
@@ -576,6 +660,9 @@ final class Battle extends ActiveRecord
             : $this->my_point;
     }
 
+    /**
+     * @return ActiveQuery<static>
+     */
     public function getPreviousBattle(): ActiveQuery
     {
         return $this->hasOne(static::class, ['user_id' => 'user_id'])
@@ -584,6 +671,9 @@ final class Battle extends ActiveRecord
             ->limit(1);
     }
 
+    /**
+     * @return ActiveQuery<static>
+     */
     public function getNextBattle(): ActiveQuery
     {
         return $this->hasOne(static::class, ['user_id' => 'user_id'])

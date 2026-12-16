@@ -68,11 +68,17 @@ final class StatWeaponUseCount extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Rule>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);

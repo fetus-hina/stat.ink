@@ -95,6 +95,9 @@ final class StatSalmon2ClearRate extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonMap2>
+     */
     public function getStage(): ActiveQuery
     {
         return $this->hasOne(SalmonMap2::class, ['id' => 'stage_id']);

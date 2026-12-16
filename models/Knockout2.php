@@ -90,21 +90,33 @@ final class Knockout2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Lobby2>
+     */
     public function getLobby(): ActiveQuery
     {
         return $this->hasOne(Lobby2::class, ['id' => 'lobby_id']);
     }
 
+    /**
+     * @return ActiveQuery<Map2>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map2::class, ['id' => 'map_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rank2>
+     */
     public function getRank(): ActiveQuery
     {
         return $this->hasOne(Rank2::class, ['id' => 'rank_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule2>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);

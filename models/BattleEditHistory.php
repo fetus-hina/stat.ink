@@ -61,6 +61,9 @@ final class BattleEditHistory extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle::class, ['id' => 'battle_id']);

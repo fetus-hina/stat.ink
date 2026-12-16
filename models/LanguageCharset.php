@@ -73,11 +73,17 @@ final class LanguageCharset extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Charset>
+     */
     public function getCharset(): ActiveQuery
     {
         return $this->hasOne(Charset::class, ['id' => 'charset_id']);
     }
 
+    /**
+     * @return ActiveQuery<Language>
+     */
     public function getLanguage(): ActiveQuery
     {
         return $this->hasOne(Language::class, ['id' => 'language_id']);

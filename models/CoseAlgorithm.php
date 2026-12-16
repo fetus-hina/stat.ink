@@ -61,6 +61,9 @@ final class CoseAlgorithm extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<UserPasskey>
+     */
     public function getUserPasskeys(): ActiveQuery
     {
         return $this->hasMany(UserPasskey::class, ['algorithm_id' => 'id']);

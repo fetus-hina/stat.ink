@@ -63,26 +63,41 @@ final class SalmonBoss3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Salmon3>
+     */
     public function getSalmon(): ActiveQuery
     {
         return $this->hasMany(Salmon3::class, ['id' => 'salmon_id'])->viaTable('salmon_boss_appearance3', ['boss_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonBoss3Alias>
+     */
     public function getSalmonBoss3Aliases(): ActiveQuery
     {
         return $this->hasMany(SalmonBoss3Alias::class, ['salmonid_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonBossAppearance3>
+     */
     public function getSalmonBossAppearance3s(): ActiveQuery
     {
         return $this->hasMany(SalmonBossAppearance3::class, ['boss_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<UserBadge3BossSalmonid>
+     */
     public function getUserBadge3BossSalmons(): ActiveQuery
     {
         return $this->hasMany(UserBadge3BossSalmonid::class, ['boss_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers(): ActiveQuery
     {
         return $this->hasMany(User::class, ['id' => 'user_id'])->viaTable('user_badge3_boss_salmonid', ['boss_id' => 'id']);

@@ -53,6 +53,9 @@ final class Rule3Alias extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Rule3>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule3::class, ['id' => 'rule_id']);

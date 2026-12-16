@@ -107,171 +107,273 @@ final class Weapon3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattlePlayer3>
+     */
     public function getBattlePlayer3s(): ActiveQuery
     {
         return $this->hasMany(BattlePlayer3::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattleTricolorPlayer3>
+     */
     public function getBattleTricolorPlayer3s(): ActiveQuery
     {
         return $this->hasMany(BattleTricolorPlayer3::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<self>
+     */
     public function getCanonical(): ActiveQuery
     {
         return $this->hasOne(self::class, ['id' => 'canonical_id']);
     }
 
+    /**
+     * @return ActiveQuery<Event3StatsWeapon>
+     */
     public function getEvent3StatsWeapons(): ActiveQuery
     {
         return $this->hasMany(Event3StatsWeapon::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Mainweapon3>
+     */
     public function getMainweapon(): ActiveQuery
     {
         return $this->hasOne(Mainweapon3::class, ['id' => 'mainweapon_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonWeapon3>
+     */
     public function getSalmonWeapon3(): ActiveQuery
     {
         return $this->hasOne(SalmonWeapon3::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<EventSchedule3>
+     */
     public function getSchedules(): ActiveQuery
     {
         return $this->hasMany(EventSchedule3::class, ['id' => 'schedule_id'])->viaTable('event3_stats_weapon', ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Special3>
+     */
     public function getSpecial(): ActiveQuery
     {
         return $this->hasOne(Special3::class, ['id' => 'special_id']);
     }
 
+    /**
+     * @return ActiveQuery<Splatfest3StatsWeapon>
+     */
     public function getSplatfest3StatsWeapons(): ActiveQuery
     {
         return $this->hasMany(Splatfest3StatsWeapon::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatAbility3XUsage>
+     */
     public function getStatAbility3XUsages(): ActiveQuery
     {
         return $this->hasMany(StatAbility3XUsage::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3AssistPerVersion>
+     */
     public function getStatWeapon3AssistPerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3AssistPerVersion::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Assist>
+     */
     public function getStatWeapon3Assists(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Assist::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3DeathPerVersion>
+     */
     public function getStatWeapon3DeathPerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3DeathPerVersion::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Death>
+     */
     public function getStatWeapon3Deaths(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Death::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3InkedPerVersion>
+     */
     public function getStatWeapon3InkedPerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3InkedPerVersion::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Inked>
+     */
     public function getStatWeapon3Inkeds(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Inked::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3KillOrAssistPerVersion>
+     */
     public function getStatWeapon3KillOrAssistPerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3KillOrAssistPerVersion::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3KillOrAssist>
+     */
     public function getStatWeapon3KillOrAssists(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3KillOrAssist::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3KillPerVersion>
+     */
     public function getStatWeapon3KillPerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3KillPerVersion::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Kill>
+     */
     public function getStatWeapon3Kills(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Kill::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3SpecialPerVersion>
+     */
     public function getStatWeapon3SpecialPerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3SpecialPerVersion::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Special>
+     */
     public function getStatWeapon3Specials(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Special::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3UsagePerVersion>
+     */
     public function getStatWeapon3UsagePerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3UsagePerVersion::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Usage>
+     */
     public function getStatWeapon3Usages(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Usage::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3XUsagePerVersion>
+     */
     public function getStatWeapon3XUsagePerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3XUsagePerVersion::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3XUsage>
+     */
     public function getStatWeapon3XUsages(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3XUsage::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Subweapon3>
+     */
     public function getSubweapon(): ActiveQuery
     {
         return $this->hasOne(Subweapon3::class, ['id' => 'subweapon_id']);
     }
 
+    /**
+     * @return ActiveQuery<UserWeapon3>
+     */
     public function getUserWeapon3s(): ActiveQuery
     {
         return $this->hasMany(UserWeapon3::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers(): ActiveQuery
     {
         return $this->hasMany(User::class, ['id' => 'user_id'])->viaTable('user_weapon3', ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<XMatchingGroupVersion3>
+     */
     public function getVersions(): ActiveQuery
     {
         return $this->hasMany(XMatchingGroupVersion3::class, ['id' => 'version_id'])->viaTable('x_matching_group_weapon3', ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3Alias>
+     */
     public function getWeapon3Aliases(): ActiveQuery
     {
         return $this->hasMany(Weapon3Alias::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<self>
+     */
     public function getWeapon3s(): ActiveQuery
     {
         return $this->hasMany(self::class, ['canonical_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<XMatchingGroupWeapon3>
+     */
     public function getXMatchingGroupWeapon3s(): ActiveQuery
     {
         return $this->hasMany(XMatchingGroupWeapon3::class, ['weapon_id' => 'id']);

@@ -60,16 +60,25 @@ final class EventPeriod3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Event3StatsPowerPeriod>
+     */
     public function getEvent3StatsPowerPeriod(): ActiveQuery
     {
         return $this->hasOne(Event3StatsPowerPeriod::class, ['period_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Event3StatsPowerPeriodHistogram>
+     */
     public function getEvent3StatsPowerPeriodHistograms(): ActiveQuery
     {
         return $this->hasMany(Event3StatsPowerPeriodHistogram::class, ['period_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<EventSchedule3>
+     */
     public function getSchedule(): ActiveQuery
     {
         return $this->hasOne(EventSchedule3::class, ['id' => 'schedule_id']);

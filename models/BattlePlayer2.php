@@ -162,36 +162,57 @@ final class BattlePlayer2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
     public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle2::class, ['id' => 'battle_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon2>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rank2>
+     */
     public function getRank(): ActiveQuery
     {
         return $this->hasOne(Rank2::class, ['id' => 'rank_id']);
     }
 
+    /**
+     * @return ActiveQuery<Gender>
+     */
     public function getGender(): ActiveQuery
     {
         return $this->hasOne(Gender::class, ['id' => 'gender_id']);
     }
 
+    /**
+     * @return ActiveQuery<Species2>
+     */
     public function getSpecies(): ActiveQuery
     {
         return $this->hasOne(Species2::class, ['id' => 'species_id']);
     }
 
+    /**
+     * @return ActiveQuery<FestTitle>
+     */
     public function getFestTitle(): ActiveQuery
     {
         return $this->hasOne(FestTitle::class, ['id' => 'fest_title_id']);
     }
 
+    /**
+     * @return ActiveQuery<ForceBlackout2>
+     */
     public function getForceBlackout(): ActiveQuery
     {
         return $this->hasOne(ForceBlackout2::class, ['splatnet_id' => 'splatnet_id']);

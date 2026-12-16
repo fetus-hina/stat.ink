@@ -70,11 +70,17 @@ final class BattleDeathReason2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
     public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle2::class, ['id' => 'battle_id']);
     }
 
+    /**
+     * @return ActiveQuery<DeathReason2>
+     */
     public function getReason(): ActiveQuery
     {
         return $this->hasOne(DeathReason2::class, ['id' => 'reason_id']);

@@ -62,6 +62,9 @@ final class SupportLevel extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Language>
+     */
     public function getLanguages(): ActiveQuery
     {
         return $this->hasMany(Language::class, ['support_level_id' => 'id']);

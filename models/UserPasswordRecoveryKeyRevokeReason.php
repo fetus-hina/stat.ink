@@ -58,6 +58,9 @@ final class UserPasswordRecoveryKeyRevokeReason extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<UserPasswordRecoveryKey>
+     */
     public function getUserPasswordRecoveryKeys(): ActiveQuery
     {
         return $this->hasMany(UserPasswordRecoveryKey::class, ['revoked_reason' => 'id']);

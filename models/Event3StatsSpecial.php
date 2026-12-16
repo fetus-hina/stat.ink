@@ -157,11 +157,17 @@ final class Event3StatsSpecial extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<EventSchedule3>
+     */
     public function getSchedule(): ActiveQuery
     {
         return $this->hasOne(EventSchedule3::class, ['id' => 'schedule_id']);
     }
 
+    /**
+     * @return ActiveQuery<Special3>
+     */
     public function getSpecial(): ActiveQuery
     {
         return $this->hasOne(Special3::class, ['id' => 'special_id']);

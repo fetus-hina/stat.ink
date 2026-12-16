@@ -55,16 +55,25 @@ final class XMatchingGroupVersion3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Season3>
+     */
     public function getMinimumSeason(): ActiveQuery
     {
         return $this->hasOne(Season3::class, ['id' => 'minimum_season_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
     public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(Weapon3::class, ['id' => 'weapon_id'])->viaTable('x_matching_group_weapon3', ['version_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<XMatchingGroupWeapon3>
+     */
     public function getXMatchingGroupWeapon3s(): ActiveQuery
     {
         return $this->hasMany(XMatchingGroupWeapon3::class, ['version_id' => 'id']);

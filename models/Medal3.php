@@ -56,16 +56,25 @@ final class Medal3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<BattleMedal3>
+     */
     public function getBattleMedal3s(): ActiveQuery
     {
         return $this->hasMany(BattleMedal3::class, ['medal_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['id' => 'battle_id'])->viaTable('battle_medal3', ['medal_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<MedalCanonical3>
+     */
     public function getCanonical(): ActiveQuery
     {
         return $this->hasOne(MedalCanonical3::class, ['id' => 'canonical_id']);

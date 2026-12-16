@@ -86,136 +86,217 @@ final class Lobby3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<LobbyGroup3>
+     */
     public function getGroup(): ActiveQuery
     {
         return $this->hasOne(LobbyGroup3::class, ['id' => 'group_id']);
     }
 
+    /**
+     * @return ActiveQuery<Schedule3>
+     */
     public function getSchedule3s(): ActiveQuery
     {
         return $this->hasMany(Schedule3::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Splatfest3StatsWeapon>
+     */
     public function getSplatfest3StatsWeapons(): ActiveQuery
     {
         return $this->hasMany(Splatfest3StatsWeapon::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatKdWinRate3>
+     */
     public function getStatKdWinRate3s(): ActiveQuery
     {
         return $this->hasMany(StatKdWinRate3::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatMatchingRangeDiff3>
+     */
     public function getStatMatchingRangeDiff3s(): ActiveQuery
     {
         return $this->hasMany(StatMatchingRangeDiff3::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatMatchingRangeSpread3>
+     */
     public function getStatMatchingRangeSpread3s(): ActiveQuery
     {
         return $this->hasMany(StatMatchingRangeSpread3::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatMatchingRangeSpreadDiff3>
+     */
     public function getStatMatchingRangeSpreadDiff3s(): ActiveQuery
     {
         return $this->hasMany(StatMatchingRangeSpreadDiff3::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatMatchingRangeTeam3>
+     */
     public function getStatMatchingRangeTeam3s(): ActiveQuery
     {
         return $this->hasMany(StatMatchingRangeTeam3::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3AssistPerVersion>
+     */
     public function getStatWeapon3AssistPerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3AssistPerVersion::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Assist>
+     */
     public function getStatWeapon3Assists(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Assist::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3DeathPerVersion>
+     */
     public function getStatWeapon3DeathPerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3DeathPerVersion::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Death>
+     */
     public function getStatWeapon3Deaths(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Death::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3InkedPerVersion>
+     */
     public function getStatWeapon3InkedPerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3InkedPerVersion::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Inked>
+     */
     public function getStatWeapon3Inkeds(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Inked::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3KillOrAssistPerVersion>
+     */
     public function getStatWeapon3KillOrAssistPerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3KillOrAssistPerVersion::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3KillOrAssist>
+     */
     public function getStatWeapon3KillOrAssists(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3KillOrAssist::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3KillPerVersion>
+     */
     public function getStatWeapon3KillPerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3KillPerVersion::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Kill>
+     */
     public function getStatWeapon3Kills(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Kill::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3SpecialPerVersion>
+     */
     public function getStatWeapon3SpecialPerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3SpecialPerVersion::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Special>
+     */
     public function getStatWeapon3Specials(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Special::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3UsagePerVersion>
+     */
     public function getStatWeapon3UsagePerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3UsagePerVersion::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Usage>
+     */
     public function getStatWeapon3Usages(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Usage::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<UserBadge3SeriesWin>
+     */
     public function getUserBadge3SeriesWins(): ActiveQuery
     {
         return $this->hasMany(UserBadge3SeriesWin::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<UserStat3>
+     */
     public function getUserStat3s(): ActiveQuery
     {
         return $this->hasMany(UserStat3::class, ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers(): ActiveQuery
     {
         return $this->hasMany(User::class, ['id' => 'user_id'])->viaTable('user_badge3_series_win', ['lobby_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers0(): ActiveQuery
     {
         return $this->hasMany(User::class, ['id' => 'user_id'])->viaTable('user_stat3', ['lobby_id' => 'id']);

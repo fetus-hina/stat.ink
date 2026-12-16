@@ -58,6 +58,9 @@ final class SpecialBattle2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['special_battle_id' => 'id']);

@@ -82,26 +82,41 @@ final class Splatfest extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Region>
+     */
     public function getRegion(): ActiveQuery
     {
         return $this->hasOne(Region::class, ['id' => 'region_id']);
     }
 
+    /**
+     * @return ActiveQuery<SplatfestBattleSummary>
+     */
     public function getSplatfestBattleSummaries(): ActiveQuery
     {
         return $this->hasMany(SplatfestBattleSummary::class, ['fest_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SplatfestMap>
+     */
     public function getSplatfestMaps(): ActiveQuery
     {
         return $this->hasMany(SplatfestMap::class, ['splatfest_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SplatfestTeam>
+     */
     public function getSplatfestTeams(): ActiveQuery
     {
         return $this->hasMany(SplatfestTeam::class, ['fest_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Team>
+     */
     public function getTeams(): ActiveQuery
     {
         return $this->hasMany(Team::class, ['id' => 'team_id'])->viaTable('splatfest_team', ['fest_id' => 'id']);

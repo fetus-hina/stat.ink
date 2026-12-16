@@ -80,11 +80,17 @@ final class StatXPowerDistribAbstract3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Rule3>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule3::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<Season3>
+     */
     public function getSeason(): ActiveQuery
     {
         return $this->hasOne(Season3::class, ['id' => 'season_id']);

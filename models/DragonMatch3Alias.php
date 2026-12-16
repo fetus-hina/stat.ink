@@ -53,6 +53,9 @@ final class DragonMatch3Alias extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<DragonMatch3>
+     */
     public function getDragon(): ActiveQuery
     {
         return $this->hasOne(DragonMatch3::class, ['id' => 'dragon_id']);

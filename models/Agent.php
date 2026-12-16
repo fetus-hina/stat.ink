@@ -75,11 +75,17 @@ final class Agent extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['agent_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<AgentAttribute>
+     */
     public function getAgentAttribute(): ActiveQuery
     {
         return $this->hasOne(AgentAttribute::class, ['name' => 'name']);

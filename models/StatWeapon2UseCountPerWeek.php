@@ -121,11 +121,17 @@ final class StatWeapon2UseCountPerWeek extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Rule2>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon2>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);

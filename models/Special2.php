@@ -68,6 +68,9 @@ final class Special2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Weapon2>
+     */
     public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(Weapon2::class, ['special_id' => 'id']);

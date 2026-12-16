@@ -88,6 +88,9 @@ final class OstatusPubsubhubbub extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getTopicUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'topic']);

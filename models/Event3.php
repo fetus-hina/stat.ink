@@ -57,11 +57,17 @@ final class Event3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattle3s(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['event_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<EventSchedule3>
+     */
     public function getEventSchedule3s(): ActiveQuery
     {
         return $this->hasMany(EventSchedule3::class, ['event_id' => 'id']);

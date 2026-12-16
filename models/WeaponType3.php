@@ -57,6 +57,9 @@ final class WeaponType3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Mainweapon3>
+     */
     public function getMainweapon3s(): ActiveQuery
     {
         return $this->hasMany(Mainweapon3::class, ['type_id' => 'id']);

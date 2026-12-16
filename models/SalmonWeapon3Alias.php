@@ -53,6 +53,9 @@ final class SalmonWeapon3Alias extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonWeapon3>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(SalmonWeapon3::class, ['id' => 'weapon_id']);

@@ -71,6 +71,9 @@ final class SalmonMap2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonSchedule2>
+     */
     public function getSchedules(): ActiveQuery
     {
         return $this->hasMany(SalmonSchedule2::class, ['map_id' => 'id']);

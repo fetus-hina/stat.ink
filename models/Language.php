@@ -124,27 +124,42 @@ final class Language extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SupportLevel>
+     */
     public function getSupportLevel(): ActiveQuery
     {
         return $this->hasOne(SupportLevel::class, ['id' => 'support_level_id']);
     }
 
+    /**
+     * @return ActiveQuery<LanguageCharset>
+     */
     public function getLanguageCharsets(): ActiveQuery
     {
         return $this->hasMany(LanguageCharset::class, ['language_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Charset>
+     */
     public function getCharsets(): ActiveQuery
     {
         return $this->hasMany(Charset::class, ['id' => 'charset_id'])
             ->viaTable('language_charset', ['language_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Slack>
+     */
     public function getSlacks(): ActiveQuery
     {
         return $this->hasMany(Slack::class, ['language_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers(): ActiveQuery
     {
         return $this->hasMany(User::class, ['default_language_id' => 'id']);

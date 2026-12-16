@@ -69,6 +69,9 @@ final class SalmonFailReason2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Salmon2>
+     */
     public function getSalmon2s(): ActiveQuery
     {
         return $this->hasMany(Salmon2::class, ['fail_reason_id' => 'id']);

@@ -81,16 +81,25 @@ final class SplatoonVersion2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['version_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SplatoonVersionGroup2>
+     */
     public function getGroup(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersionGroup2::class, ['id' => 'group_id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon2Result>
+     */
     public function getStatWeapon2Results(): ActiveQuery
     {
         return $this->hasMany(StatWeapon2Result::class, ['version_id' => 'id']);

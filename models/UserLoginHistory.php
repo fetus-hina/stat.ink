@@ -162,21 +162,33 @@ final class UserLoginHistory extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<HttpClientHint>
+     */
     public function getClientHint(): ActiveQuery
     {
         return $this->hasOne(HttpClientHint::class, ['id' => 'client_hint_id']);
     }
 
+    /**
+     * @return ActiveQuery<LoginMethod>
+     */
     public function getMethod(): ActiveQuery
     {
         return $this->hasOne(LoginMethod::class, ['id' => 'method_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    /**
+     * @return ActiveQuery<HttpUserAgent>
+     */
     public function getUserAgent(): ActiveQuery
     {
         return $this->hasOne(HttpUserAgent::class, ['id' => 'user_agent_id']);

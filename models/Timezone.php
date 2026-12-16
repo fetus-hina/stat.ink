@@ -103,21 +103,33 @@ final class Timezone extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Region>
+     */
     public function getRegion(): ActiveQuery
     {
         return $this->hasOne(Region::class, ['id' => 'region_id']);
     }
 
+    /**
+     * @return ActiveQuery<TimezoneGroup>
+     */
     public function getGroup(): ActiveQuery
     {
         return $this->hasOne(TimezoneGroup::class, ['id' => 'group_id']);
     }
 
+    /**
+     * @return ActiveQuery<TimezoneCountry>
+     */
     public function getTimezoneCountries(): ActiveQuery
     {
         return $this->hasMany(TimezoneCountry::class, ['timezone_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Country>
+     */
     public function getCountries(): ActiveQuery
     {
         return $this->hasMany(Country::class, ['id' => 'country_id'])

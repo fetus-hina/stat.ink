@@ -51,6 +51,9 @@ final class StatWeapon3XUsageTerm extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3XUsageRange>
+     */
     public function getStatWeapon3XUsageRanges(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3XUsageRange::class, ['term_id' => 'id']);

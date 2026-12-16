@@ -276,146 +276,233 @@ final class Battle3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Agent>
+     */
     public function getAgent(): ActiveQuery
     {
         return $this->hasOne(Agent::class, ['id' => 'agent_id']);
     }
 
+    /**
+     * @return ActiveQuery<BattleAgentVariable3>
+     */
     public function getBattleAgentVariable3s(): ActiveQuery
     {
         return $this->hasMany(BattleAgentVariable3::class, ['battle_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattleImageGear3>
+     */
     public function getBattleImageGear3(): ActiveQuery
     {
         return $this->hasOne(BattleImageGear3::class, ['battle_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattleImageJudge3>
+     */
     public function getBattleImageJudge3(): ActiveQuery
     {
         return $this->hasOne(BattleImageJudge3::class, ['battle_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattleImageResult3>
+     */
     public function getBattleImageResult3(): ActiveQuery
     {
         return $this->hasOne(BattleImageResult3::class, ['battle_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattleMedal3>
+     */
     public function getBattleMedal3s(): ActiveQuery
     {
         return $this->hasMany(BattleMedal3::class, ['battle_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattlePlayer3>
+     */
     public function getBattlePlayer3s(): ActiveQuery
     {
         return $this->hasMany(BattlePlayer3::class, ['battle_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattleTricolorPlayer3>
+     */
     public function getBattleTricolorPlayer3s(): ActiveQuery
     {
         return $this->hasMany(BattleTricolorPlayer3::class, ['battle_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<ConchClash3>
+     */
     public function getConchClash(): ActiveQuery
     {
         return $this->hasOne(ConchClash3::class, ['id' => 'conch_clash_id']);
     }
 
+    /**
+     * @return ActiveQuery<Event3>
+     */
     public function getEvent(): ActiveQuery
     {
         return $this->hasOne(Event3::class, ['id' => 'event_id']);
     }
 
+    /**
+     * @return ActiveQuery<DragonMatch3>
+     */
     public function getFestDragon(): ActiveQuery
     {
         return $this->hasOne(DragonMatch3::class, ['id' => 'fest_dragon_id']);
     }
 
+    /**
+     * @return ActiveQuery<Lobby3>
+     */
     public function getLobby(): ActiveQuery
     {
         return $this->hasOne(Lobby3::class, ['id' => 'lobby_id']);
     }
 
+    /**
+     * @return ActiveQuery<Map3>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map3::class, ['id' => 'map_id']);
     }
 
+    /**
+     * @return ActiveQuery<Medal3>
+     */
     public function getMedals(): ActiveQuery
     {
         return $this->hasMany(Medal3::class, ['id' => 'medal_id'])->viaTable('battle_medal3', ['battle_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<TricolorRole3>
+     */
     public function getOurTeamRole(): ActiveQuery
     {
         return $this->hasOne(TricolorRole3::class, ['id' => 'our_team_role_id']);
     }
 
+    /**
+     * @return ActiveQuery<Splatfest3Theme>
+     */
     public function getOurTeamTheme(): ActiveQuery
     {
         return $this->hasOne(Splatfest3Theme::class, ['id' => 'our_team_theme_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rank3>
+     */
     public function getRankAfter(): ActiveQuery
     {
         return $this->hasOne(Rank3::class, ['id' => 'rank_after_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rank3>
+     */
     public function getRankBefore(): ActiveQuery
     {
         return $this->hasOne(Rank3::class, ['id' => 'rank_before_id']);
     }
 
+    /**
+     * @return ActiveQuery<Result3>
+     */
     public function getResult(): ActiveQuery
     {
         return $this->hasOne(Result3::class, ['id' => 'result_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule3>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule3::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<TricolorRole3>
+     */
     public function getTheirTeamRole(): ActiveQuery
     {
         return $this->hasOne(TricolorRole3::class, ['id' => 'their_team_role_id']);
     }
 
+    /**
+     * @return ActiveQuery<Splatfest3Theme>
+     */
     public function getTheirTeamTheme(): ActiveQuery
     {
         return $this->hasOne(Splatfest3Theme::class, ['id' => 'their_team_theme_id']);
     }
 
+    /**
+     * @return ActiveQuery<TricolorRole3>
+     */
     public function getThirdTeamRole(): ActiveQuery
     {
         return $this->hasOne(TricolorRole3::class, ['id' => 'third_team_role_id']);
     }
 
+    /**
+     * @return ActiveQuery<Splatfest3Theme>
+     */
     public function getThirdTeamTheme(): ActiveQuery
     {
         return $this->hasOne(Splatfest3Theme::class, ['id' => 'third_team_theme_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    /**
+     * @return ActiveQuery<UserExportJson3>
+     */
     public function getUserExportJson3s(): ActiveQuery
     {
         return $this->hasMany(UserExportJson3::class, ['last_battle_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<AgentVariable3>
+     */
     public function getVariables(): ActiveQuery
     {
         return $this->hasMany(AgentVariable3::class, ['id' => 'variable_id'])->viaTable('battle_agent_variable3', ['battle_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SplatoonVersion3>
+     */
     public function getVersion(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersion3::class, ['id' => 'version_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon3::class, ['id' => 'weapon_id']);

@@ -64,11 +64,17 @@ final class Charset extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<LanguageCharset>
+     */
     public function getLanguageCharsets(): ActiveQuery
     {
         return $this->hasMany(LanguageCharset::class, ['charset_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Language>
+     */
     public function getLanguages(): ActiveQuery
     {
         return $this->hasMany(Language::class, ['id' => 'language_id'])->viaTable('language_charset', ['charset_id' => 'id']);

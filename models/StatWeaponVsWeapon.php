@@ -87,21 +87,33 @@ final class StatWeaponVsWeapon extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SplatoonVersion>
+     */
     public function getVersion(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersion::class, ['id' => 'version_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon>
+     */
     public function getWeaponId1(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id_1']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon>
+     */
     public function getWeaponId2(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id_2']);

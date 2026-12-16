@@ -57,36 +57,57 @@ final class SalmonKing3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Salmon3>
+     */
     public function getSalmon3s(): ActiveQuery
     {
         return $this->hasMany(Salmon3::class, ['king_salmonid_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonKing3Alias>
+     */
     public function getSalmonKing3Aliases(): ActiveQuery
     {
         return $this->hasMany(SalmonKing3Alias::class, ['salmonid_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonSchedule3>
+     */
     public function getSalmonSchedule3s(): ActiveQuery
     {
         return $this->hasMany(SalmonSchedule3::class, ['king_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatSalmon3MapKingTide>
+     */
     public function getStatSalmon3MapKingTides(): ActiveQuery
     {
         return $this->hasMany(StatSalmon3MapKingTide::class, ['king_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatSalmon3MapKing>
+     */
     public function getStatSalmon3MapKings(): ActiveQuery
     {
         return $this->hasMany(StatSalmon3MapKing::class, ['king_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<UserBadge3KingSalmonid>
+     */
     public function getUserBadge3KingSalmons(): ActiveQuery
     {
         return $this->hasMany(UserBadge3KingSalmonid::class, ['king_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers(): ActiveQuery
     {
         return $this->hasMany(User::class, ['id' => 'user_id'])->viaTable('user_badge3_king_salmonid', ['king_id' => 'id']);

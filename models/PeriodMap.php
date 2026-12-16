@@ -130,16 +130,25 @@ final class PeriodMap extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Map>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map::class, ['id' => 'map_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeaponMapTrend>
+     */
     public function getWeaponTrends(): ActiveQuery
     {
         $query = StatWeaponMapTrend::find()

@@ -84,116 +84,185 @@ final class Season3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Knockout3Histogram>
+     */
     public function getKnockout3Histograms(): ActiveQuery
     {
         return $this->hasMany(Knockout3Histogram::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Knockout3>
+     */
     public function getKnockout3s(): ActiveQuery
     {
         return $this->hasMany(Knockout3::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule3>
+     */
     public function getRules(): ActiveQuery
     {
         return $this->hasMany(Rule3::class, ['id' => 'rule_id'])->viaTable('stat_x_power_distrib_abstract3', ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatAbility3XUsage>
+     */
     public function getStatAbility3XUsages(): ActiveQuery
     {
         return $this->hasMany(StatAbility3XUsage::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatKdWinRate3>
+     */
     public function getStatKdWinRate3s(): ActiveQuery
     {
         return $this->hasMany(StatKdWinRate3::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatMatchingRangeDiff3>
+     */
     public function getStatMatchingRangeDiff3s(): ActiveQuery
     {
         return $this->hasMany(StatMatchingRangeDiff3::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatMatchingRangeSpread3>
+     */
     public function getStatMatchingRangeSpread3s(): ActiveQuery
     {
         return $this->hasMany(StatMatchingRangeSpread3::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatMatchingRangeSpreadDiff3>
+     */
     public function getStatMatchingRangeSpreadDiff3s(): ActiveQuery
     {
         return $this->hasMany(StatMatchingRangeSpreadDiff3::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatMatchingRangeTeam3>
+     */
     public function getStatMatchingRangeTeam3s(): ActiveQuery
     {
         return $this->hasMany(StatMatchingRangeTeam3::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatSpecialUse3>
+     */
     public function getStatSpecialUse3s(): ActiveQuery
     {
         return $this->hasMany(StatSpecialUse3::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatSpecialUseCount3>
+     */
     public function getStatSpecialUseCount3s(): ActiveQuery
     {
         return $this->hasMany(StatSpecialUseCount3::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatStealthJumpEquipment3>
+     */
     public function getStatStealthJumpEquipment3s(): ActiveQuery
     {
         return $this->hasMany(StatStealthJumpEquipment3::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Assist>
+     */
     public function getStatWeapon3Assists(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Assist::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Death>
+     */
     public function getStatWeapon3Deaths(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Death::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Inked>
+     */
     public function getStatWeapon3Inkeds(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Inked::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3KillOrAssist>
+     */
     public function getStatWeapon3KillOrAssists(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3KillOrAssist::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Kill>
+     */
     public function getStatWeapon3Kills(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Kill::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Special>
+     */
     public function getStatWeapon3Specials(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Special::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3Usage>
+     */
     public function getStatWeapon3Usages(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3Usage::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3XUsage>
+     */
     public function getStatWeapon3XUsages(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3XUsage::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatXPowerDistribAbstract3>
+     */
     public function getStatXPowerDistribAbstract3s(): ActiveQuery
     {
         return $this->hasMany(StatXPowerDistribAbstract3::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatXPowerDistribHistogram3>
+     */
     public function getStatXPowerDistribHistogram3s(): ActiveQuery
     {
         return $this->hasMany(StatXPowerDistribHistogram3::class, ['season_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<XMatchingGroupVersion3>
+     */
     public function getXMatchingGroupVersion3s(): ActiveQuery
     {
         return $this->hasMany(XMatchingGroupVersion3::class, ['minimum_season_id' => 'id']);

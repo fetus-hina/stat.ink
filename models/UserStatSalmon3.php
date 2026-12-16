@@ -83,11 +83,17 @@ final class UserStatSalmon3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonTitle3>
+     */
     public function getPeakTitle(): ActiveQuery
     {
         return $this->hasOne(SalmonTitle3::class, ['id' => 'peak_title_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

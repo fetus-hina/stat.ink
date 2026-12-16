@@ -60,11 +60,17 @@ final class ModeRule2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Mode2>
+     */
     public function getMode(): ActiveQuery
     {
         return $this->hasOne(Mode2::class, ['id' => 'mode_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule2>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);

@@ -54,21 +54,33 @@ final class SalmonEvent3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Salmon3UserStatsEvent>
+     */
     public function getSalmon3UserStatsEvents(): ActiveQuery
     {
         return $this->hasMany(Salmon3UserStatsEvent::class, ['event_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonEvent3Alias>
+     */
     public function getSalmonEvent3Aliases(): ActiveQuery
     {
         return $this->hasMany(SalmonEvent3Alias::class, ['event_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonWave3>
+     */
     public function getSalmonWave3s(): ActiveQuery
     {
         return $this->hasMany(SalmonWave3::class, ['event_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatSalmon3TideEvent>
+     */
     public function getStatSalmon3TideEvents(): ActiveQuery
     {
         return $this->hasMany(StatSalmon3TideEvent::class, ['event_id' => 'id']);

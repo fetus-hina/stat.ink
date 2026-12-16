@@ -66,6 +66,9 @@ final class GameMode extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Rule>
+     */
     public function getRules(): ActiveQuery
     {
         return $this->hasMany(Rule::class, ['mode_id' => 'id']);

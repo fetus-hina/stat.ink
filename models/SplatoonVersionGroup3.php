@@ -50,6 +50,9 @@ final class SplatoonVersionGroup3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SplatoonVersion3>
+     */
     public function getSplatoonVersion3s(): ActiveQuery
     {
         return $this->hasMany(SplatoonVersion3::class, ['group_id' => 'id']);

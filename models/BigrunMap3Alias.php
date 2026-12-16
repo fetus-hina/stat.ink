@@ -53,6 +53,9 @@ final class BigrunMap3Alias extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<BigrunMap3>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(BigrunMap3::class, ['id' => 'map_id']);

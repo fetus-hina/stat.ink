@@ -55,11 +55,17 @@ final class SplatfestCamp3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Splatfest3>
+     */
     public function getFests(): ActiveQuery
     {
         return $this->hasMany(Splatfest3::class, ['id' => 'fest_id'])->viaTable('splatfest_team3', ['camp_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SplatfestTeam3>
+     */
     public function getSplatfestTeam3s(): ActiveQuery
     {
         return $this->hasMany(SplatfestTeam3::class, ['camp_id' => 'id']);

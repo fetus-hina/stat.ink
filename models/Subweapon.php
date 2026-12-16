@@ -67,6 +67,9 @@ final class Subweapon extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Weapon>
+     */
     public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(Weapon::class, ['subweapon_id' => 'id']);

@@ -57,11 +57,17 @@ final class UserExportJson3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getLastBattle(): ActiveQuery
     {
         return $this->hasOne(Battle3::class, ['id' => 'last_battle_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

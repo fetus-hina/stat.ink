@@ -83,6 +83,9 @@ final class Map extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['map_id' => 'id']);
@@ -96,6 +99,9 @@ final class Map extends ActiveRecord
         return $this->hasMany(PeriodMap::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SplapiMap>
+     */
     public function getSplapiMaps(): ActiveQuery
     {
         return $this->hasMany(SplapiMap::class, ['map_id' => 'id']);

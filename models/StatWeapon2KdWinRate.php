@@ -110,26 +110,41 @@ final class StatWeapon2KdWinRate extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Map2>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map2::class, ['id' => 'map_id']);
     }
 
+    /**
+     * @return ActiveQuery<RankGroup2>
+     */
     public function getRankGroup(): ActiveQuery
     {
         return $this->hasOne(RankGroup2::class, ['id' => 'rank_group_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule2>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule2::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<SplatoonVersion2>
+     */
     public function getVersionGroup(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersion2::class, ['id' => 'version_group_id']);
     }
 
+    /**
+     * @return ActiveQuery<WeaponType2>
+     */
     public function getWeaponType(): ActiveQuery
     {
         return $this->hasOne(WeaponType2::class, ['id' => 'weapon_type_id']);

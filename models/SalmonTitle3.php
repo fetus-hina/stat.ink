@@ -60,21 +60,33 @@ final class SalmonTitle3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Salmon3>
+     */
     public function getSalmon3s(): ActiveQuery
     {
         return $this->hasMany(Salmon3::class, ['title_before_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Salmon3>
+     */
     public function getSalmon3s0(): ActiveQuery
     {
         return $this->hasMany(Salmon3::class, ['title_after_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonTitle3Alias>
+     */
     public function getSalmonTitle3Aliases(): ActiveQuery
     {
         return $this->hasMany(SalmonTitle3Alias::class, ['title_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<UserStatSalmon3>
+     */
     public function getUserStatSalmon3s(): ActiveQuery
     {
         return $this->hasMany(UserStatSalmon3::class, ['peak_title_id' => 'id']);

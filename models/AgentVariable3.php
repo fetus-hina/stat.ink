@@ -54,21 +54,33 @@ final class AgentVariable3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<BattleAgentVariable3>
+     */
     public function getBattleAgentVariable3s(): ActiveQuery
     {
         return $this->hasMany(BattleAgentVariable3::class, ['variable_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle3>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle3::class, ['id' => 'battle_id'])->viaTable('battle_agent_variable3', ['variable_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Salmon3>
+     */
     public function getSalmon(): ActiveQuery
     {
         return $this->hasMany(Salmon3::class, ['id' => 'salmon_id'])->viaTable('salmon_agent_variable3', ['variable_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonAgentVariable3>
+     */
     public function getSalmonAgentVariable3s(): ActiveQuery
     {
         return $this->hasMany(SalmonAgentVariable3::class, ['variable_id' => 'id']);

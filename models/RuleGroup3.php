@@ -55,6 +55,9 @@ final class RuleGroup3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Rule3>
+     */
     public function getRule3s(): ActiveQuery
     {
         return $this->hasMany(Rule3::class, ['group_id' => 'id']);

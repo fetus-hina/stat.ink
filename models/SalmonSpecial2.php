@@ -68,6 +68,9 @@ final class SalmonSpecial2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Special2>
+     */
     public function getSpecial(): ActiveQuery
     {
         return $this->hasOne(Special2::class, ['id' => 'special_id']);

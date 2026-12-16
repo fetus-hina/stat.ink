@@ -56,11 +56,17 @@ final class SplatfestMap extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Map>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map::class, ['id' => 'map_id']);
     }
 
+    /**
+     * @return ActiveQuery<Splatfest>
+     */
     public function getSplatfest(): ActiveQuery
     {
         return $this->hasOne(Splatfest::class, ['id' => 'splatfest_id']);

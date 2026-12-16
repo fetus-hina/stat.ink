@@ -109,21 +109,33 @@ final class UserStat3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Rank3>
+     */
     public function getCurrentRank(): ActiveQuery
     {
         return $this->hasOne(Rank3::class, ['id' => 'current_rank_id']);
     }
 
+    /**
+     * @return ActiveQuery<Lobby3>
+     */
     public function getLobby(): ActiveQuery
     {
         return $this->hasOne(Lobby3::class, ['id' => 'lobby_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rank3>
+     */
     public function getPeakRank(): ActiveQuery
     {
         return $this->hasOne(Rank3::class, ['id' => 'peak_rank_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

@@ -94,16 +94,25 @@ final class Gear2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Ability2>
+     */
     public function getAbility(): ActiveQuery
     {
         return $this->hasOne(Ability2::class, ['id' => 'ability_id']);
     }
 
+    /**
+     * @return ActiveQuery<Brand2>
+     */
     public function getBrand(): ActiveQuery
     {
         return $this->hasOne(Brand2::class, ['id' => 'brand_id']);
     }
 
+    /**
+     * @return ActiveQuery<GearType>
+     */
     public function getType(): ActiveQuery
     {
         return $this->hasOne(GearType::class, ['id' => 'type_id']);
