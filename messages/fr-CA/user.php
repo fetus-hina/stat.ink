@@ -39,6 +39,7 @@ return [
     'Change Screen Name' => '',
     'Could not change your password.' => '',
     'Could not disable your password.' => '',
+    'Could not save your capture environment. Please try again.' => '',
     'Could not update your icon. Please try again.' => '',
     'Create new webhook' => '',
     'CSV' => '',

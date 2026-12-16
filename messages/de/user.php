@@ -39,6 +39,7 @@ return [
     'Change Screen Name' => 'Benutzernamen ändern',
     'Could not change your password.' => 'Dein Passwort konnte nicht geändert werden.',
     'Could not disable your password.' => 'Dein Passwort konnte nicht deaktiviert werden.',
+    'Could not save your capture environment. Please try again.' => 'Deine Aufnahmeumgebung konnte nicht gespeichert werden. Bitte versuche es erneut.',
     'Could not update your icon. Please try again.' => 'Dein Symbol konnte nicht aktualisiert werden. Bitte versuche es erneut.',
     'Create new webhook' => 'Neuen Webhook erstellen',
     'CSV' => 'CSV',

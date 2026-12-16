@@ -39,6 +39,7 @@ return [
     'Change Screen Name' => 'ログイン名の変更',
     'Could not change your password.' => 'パスワードを変更できませんでした。',
     'Could not disable your password.' => 'パスワードを無効にできませんでした。',
+    'Could not save your capture environment. Please try again.' => 'キャプチャ環境を保存できませんでした。もう一度お試しください。',
     'Could not update your icon. Please try again.' => 'アイコンのアップデートに失敗しました。やり直してください。',
     'Create new webhook' => '新しいWebhookの作成',
     'CSV' => 'CSV',

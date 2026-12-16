@@ -39,6 +39,7 @@ return [
     'Change Screen Name' => '更改登入名',
     'Could not change your password.' => '無法變更密碼。',
     'Could not disable your password.' => '無法停用密碼。',
+    'Could not save your capture environment. Please try again.' => '無法儲存擷取環境。請再試一次。',
     'Could not update your icon. Please try again.' => '未能更新頭像。請稍後再試。',
     'Create new webhook' => '建立新的 webhook',
     'CSV' => 'CSV',
