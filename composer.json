@@ -62,10 +62,9 @@
   },
   "require-dev": {
     "codeception/codeception": "^5.4.0",
-    "codeception/module-asserts": "^3.2.1",
+    "codeception/module-asserts": "^3.3.0",
     "codeception/module-filesystem": "^3.0.2",
     "codeception/module-yii2": "^2.0.5",
-    "codeception/specify": "^2.0.0",
     "codeception/verify": "^3.4.0",
     "ergebnis/composer-normalize": "^2.59.0",
     "jp3cki/coding-standard": "^2.0.0",
@@ -73,7 +72,7 @@
     "nikic/php-parser": "^4.19.5 || ^5.10.0",
     "phpstan/phpstan-deprecation-rules": "^2.0.7",
     "phpstan/phpstan-strict-rules": "^2.1.3",
-    "sebastian/diff": "^4.0.6 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0",
+    "sebastian/diff": "^9.0.1",
     "squizlabs/php_codesniffer": "^4.0.4",
     "yiisoft/yii2-debug": "^2.1.28",
     "yiisoft/yii2-gii": "^2.2.7"
