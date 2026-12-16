@@ -142,6 +142,21 @@ $imports = array_filter([
 $imports = array_unique($imports);
 sort($imports, SORT_STRING);
 
+// The classes of the namespace that the model refers to by their short names
+$localNames = array_values(array_unique([
+  $className,
+  ...array_map(static fn (array $relation): string => $relation[1], array_values($relations)),
+  ...($queryClass !== null && $queryClassImport === null ? [$queryClass] : []),
+]));
+$conflicts = Generator::findNameConflicts($imports, $localNames);
+if ($conflicts !== []) {
+  throw new RuntimeException(sprintf(
+    'The imports of %s take the names already in use: %s. Rename the traits or interfaces injected into it.',
+    $className,
+    implode(', ', $conflicts),
+  ));
+}
+
 $declaration = sprintf(
   'final class %s extends %s',
   $className,

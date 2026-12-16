@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace tests\gii;
 
+use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use JsonSerializable;
 use Stringable;
@@ -64,6 +65,46 @@ final class GeneratorTest extends Unit
             $generator->getImplementedInterfaces('Bar'),
         );
         $this->assertSame([], $generator->getImplementedInterfaces('Baz'));
+    }
+
+    /**
+     * @return array<string, array{list<string>, list<string>, list<string>}>
+     */
+    public static function nameConflictProvider(): array
+    {
+        return [
+            'no conflict' => [
+                ['Override', 'Stringable', 'app\\models\\traits\\FooTrait', 'yii\\db\\ActiveRecord'],
+                ['Foo', 'Bar'],
+                [],
+            ],
+            'two imports' => [
+                ['app\\interfaces\\IdentityInterface', 'yii\\db\\ActiveRecord', 'yii\\web\\IdentityInterface'],
+                ['Foo'],
+                ['IdentityInterface'],
+            ],
+            'an import and a class in the namespace' => [
+                ['app\\models\\traits\\Foo', 'yii\\db\\ActiveRecord'],
+                ['Foo', 'Bar'],
+                ['Foo'],
+            ],
+            'case-insensitive' => [
+                ['app\\models\\traits\\FOO', 'yii\\db\\ActiveRecord'],
+                ['Foo'],
+                ['FOO'],
+            ],
+        ];
+    }
+
+    /**
+     * @param list<string> $imports
+     * @param list<string> $localNames
+     * @param list<string> $expected
+     */
+    #[DataProvider('nameConflictProvider')]
+    public function testFindNameConflicts(array $imports, array $localNames, array $expected): void
+    {
+        $this->assertSame($expected, Generator::findNameConflicts($imports, $localNames));
     }
 
     public function testTheTraitsOfAnotherNamespace(): void

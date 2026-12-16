@@ -21,6 +21,7 @@ use function array_values;
 use function str_replace;
 use function strcmp;
 use function strrpos;
+use function strtolower;
 use function substr;
 use function usort;
 
@@ -78,6 +79,36 @@ final class Generator extends BaseGenerator
         );
 
         return $interfaces;
+    }
+
+    /**
+     * Finds the short names of the imports that are already taken by another import or by a class of the namespace
+     *
+     * PHP fails to load a file that imports a name twice, or imports the name of a class it declares. An import
+     * that takes the name of another class of the namespace makes the references to that class point at the
+     * import.
+     *
+     * @param list<string> $imports The fully qualified names of the imports
+     * @param list<string> $localNames The names of the classes of the namespace that the file refers to
+     * @return list<string>
+     */
+    public static function findNameConflicts(array $imports, array $localNames): array
+    {
+        $taken = [];
+        foreach ($localNames as $name) {
+            $taken[strtolower($name)] = true;
+        }
+
+        $conflicts = [];
+        foreach ($imports as $import) {
+            $name = self::shortName($import);
+            if (isset($taken[strtolower($name)])) {
+                $conflicts[$name] = $name;
+            }
+            $taken[strtolower($name)] = true;
+        }
+
+        return array_values($conflicts);
     }
 
     private static function shortName(string $name): string
