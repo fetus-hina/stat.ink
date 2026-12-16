@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\LanguageCharsetTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -25,13 +26,7 @@ use yii\db\ActiveRecord;
  */
 final class LanguageCharset extends ActiveRecord
 {
-    #[Override]
-    public static function find(): ActiveQuery
-    {
-        return parent::find()
-            ->innerJoinWith('charset')
-            ->orderBy('{{charset}}.[[order]] ASC');
-    }
+    use LanguageCharsetTrait;
 
     #[Override]
     public static function tableName(): string
@@ -39,30 +34,20 @@ final class LanguageCharset extends ActiveRecord
         return 'language_charset';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['language_id', 'charset_id', 'is_win_acp'], 'required'],
+            [['language_id', 'charset_id'], 'default', 'value' => null],
             [['language_id', 'charset_id'], 'integer'],
             [['is_win_acp'], 'boolean'],
-            [['charset_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Charset::class,
-                'targetAttribute' => ['charset_id' => 'id'],
-            ],
-            [['language_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Language::class,
-                'targetAttribute' => ['language_id' => 'id'],
-            ],
+            [['language_id', 'charset_id'], 'unique', 'targetAttribute' => ['language_id', 'charset_id']],
+            [['charset_id'], 'exist', 'skipOnError' => true, 'targetClass' => Charset::class, 'targetAttribute' => ['charset_id' => 'id']],
+            [['language_id'], 'exist', 'skipOnError' => true, 'targetClass' => Language::class, 'targetAttribute' => ['language_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\models\query\StatWeapon2ResultQuery;
+use app\models\traits\StatWeapon2ResultTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -42,11 +42,7 @@ use yii\db\ActiveRecord;
  */
 final class StatWeapon2Result extends ActiveRecord
 {
-    #[Override]
-    public static function find(): StatWeapon2ResultQuery
-    {
-        return new StatWeapon2ResultQuery(static::class);
-    }
+    use StatWeapon2ResultTrait;
 
     #[Override]
     public static function tableName(): string
@@ -54,57 +50,24 @@ final class StatWeapon2Result extends ActiveRecord
         return 'stat_weapon2_result';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
-            [['weapon_id', 'rule_id', 'map_id', 'lobby_id', 'mode_id', 'rank_id'], 'required'],
-            [['version_id', 'kill', 'death', 'assist', 'special', 'points', 'battles', 'wins'], 'required'],
-            [['weapon_id', 'rule_id', 'map_id', 'lobby_id', 'mode_id', 'rank_id'], 'default',
-                'value' => null,
-            ],
-            [['version_id', 'kill', 'death', 'assist', 'special', 'points', 'battles', 'wins'], 'default',
-                'value' => null,
-            ],
-            [['weapon_id', 'rule_id', 'map_id', 'lobby_id', 'mode_id', 'rank_id'], 'integer'],
-            [['version_id', 'kill', 'death', 'assist', 'special', 'points', 'battles', 'wins'], 'integer'],
-            [['lobby_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Lobby2::class,
-                'targetAttribute' => ['lobby_id' => 'id'],
-            ],
-            [['map_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Map2::class,
-                'targetAttribute' => ['map_id' => 'id'],
-            ],
-            [['mode_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Mode2::class,
-                'targetAttribute' => ['mode_id' => 'id'],
-            ],
-            [['rank_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Rank2::class,
-                'targetAttribute' => ['rank_id' => 'id'],
-            ],
-            [['rule_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Rule2::class,
-                'targetAttribute' => ['rule_id' => 'id'],
-            ],
-            [['version_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => SplatoonVersion2::class,
-                'targetAttribute' => ['version_id' => 'id'],
-            ],
-            [['weapon_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Weapon2::class,
-                'targetAttribute' => ['weapon_id' => 'id'],
-            ],
+            [['weapon_id', 'rule_id', 'map_id', 'lobby_id', 'mode_id', 'rank_id', 'version_id', 'kill', 'death', 'assist', 'special', 'points', 'battles', 'wins'], 'required'],
+            [['weapon_id', 'rule_id', 'map_id', 'lobby_id', 'mode_id', 'rank_id', 'version_id', 'kill', 'death', 'assist', 'special', 'points', 'battles', 'wins'], 'default', 'value' => null],
+            [['weapon_id', 'rule_id', 'map_id', 'lobby_id', 'mode_id', 'rank_id', 'version_id', 'kill', 'death', 'assist', 'special', 'points', 'battles', 'wins'], 'integer'],
+            [['weapon_id', 'rule_id', 'map_id', 'lobby_id', 'mode_id', 'rank_id', 'version_id', 'kill', 'death', 'assist', 'special', 'points'], 'unique', 'targetAttribute' => ['weapon_id', 'rule_id', 'map_id', 'lobby_id', 'mode_id', 'rank_id', 'version_id', 'kill', 'death', 'assist', 'special', 'points']],
+            [['lobby_id'], 'exist', 'skipOnError' => true, 'targetClass' => Lobby2::class, 'targetAttribute' => ['lobby_id' => 'id']],
+            [['map_id'], 'exist', 'skipOnError' => true, 'targetClass' => Map2::class, 'targetAttribute' => ['map_id' => 'id']],
+            [['mode_id'], 'exist', 'skipOnError' => true, 'targetClass' => Mode2::class, 'targetAttribute' => ['mode_id' => 'id']],
+            [['rank_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rank2::class, 'targetAttribute' => ['rank_id' => 'id']],
+            [['rule_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rule2::class, 'targetAttribute' => ['rule_id' => 'id']],
+            [['version_id'], 'exist', 'skipOnError' => true, 'targetClass' => SplatoonVersion2::class, 'targetAttribute' => ['version_id' => 'id']],
+            [['weapon_id'], 'exist', 'skipOnError' => true, 'targetClass' => Weapon2::class, 'targetAttribute' => ['weapon_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

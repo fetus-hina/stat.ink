@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\LoginMethodTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -23,12 +24,7 @@ use yii\db\ActiveRecord;
  */
 final class LoginMethod extends ActiveRecord
 {
-    public const int METHOD_PASSWORD = 1;
-    public const int METHOD_COOKIE = 2;
-    public const int METHOD_TWITTER = 3;
-    public const int METHOD_PASSKEY = 4;
-    public const int METHOD_GOOGLE = 5;
-    public const int METHOD_DISCORD = 6;
+    use LoginMethodTrait;
 
     #[Override]
     public static function tableName(): string

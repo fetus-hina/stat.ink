@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\ControllerMode2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -20,20 +21,19 @@ use yii\db\ActiveRecord;
  * @property string $key
  * @property string $name
  *
- * @property Playstyle2[] $playstyles
  * @property NsMode2[] $nsModes
+ * @property Playstyle2[] $playstyle2s
  */
 final class ControllerMode2 extends ActiveRecord
 {
+    use ControllerMode2Trait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'controller_mode2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -46,9 +46,6 @@ final class ControllerMode2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -60,19 +57,18 @@ final class ControllerMode2 extends ActiveRecord
     }
 
     /**
-     * @return ActiveQuery<Playstyle2>
-     */
-    public function getPlaystyles(): ActiveQuery
-    {
-        return $this->hasMany(Playstyle2::class, ['controller_mode_id' => 'id']);
-    }
-
-    /**
      * @return ActiveQuery<NsMode2>
      */
     public function getNsModes(): ActiveQuery
     {
-        return $this->hasMany(NsMode2::class, ['id' => 'ns_mode_id'])
-            ->viaTable('playstyle2', ['controller_mode_id' => 'id']);
+        return $this->hasMany(NsMode2::class, ['id' => 'ns_mode_id'])->viaTable('playstyle2', ['controller_mode_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Playstyle2>
+     */
+    public function getPlaystyle2s(): ActiveQuery
+    {
+        return $this->hasMany(Playstyle2::class, ['controller_mode_id' => 'id']);
     }
 }

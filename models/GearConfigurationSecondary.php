@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\GearConfigurationSecondaryJsonTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -25,27 +26,27 @@ use yii\db\ActiveRecord;
  */
 final class GearConfigurationSecondary extends ActiveRecord
 {
+    use GearConfigurationSecondaryJsonTrait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'gear_configuration_secondary';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['ability_id'], 'default', 'value' => null],
             [['config_id'], 'required'],
+            [['config_id', 'ability_id'], 'default', 'value' => null],
             [['config_id', 'ability_id'], 'integer'],
+            [['ability_id'], 'exist', 'skipOnError' => true, 'targetClass' => Ability::class, 'targetAttribute' => ['ability_id' => 'id']],
+            [['config_id'], 'exist', 'skipOnError' => true, 'targetClass' => GearConfiguration::class, 'targetAttribute' => ['config_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -70,13 +71,5 @@ final class GearConfigurationSecondary extends ActiveRecord
     public function getConfig(): ActiveQuery
     {
         return $this->hasOne(GearConfiguration::class, ['id' => 'config_id']);
-    }
-
-    /**
-     * @return array<string, mixed>|null
-     */
-    public function toJsonArray(): ?array
-    {
-        return $this->ability !== null ? $this->ability->toJsonArray() : null;
     }
 }

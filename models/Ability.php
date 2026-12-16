@@ -10,16 +10,10 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
+use app\models\traits\AbilityJsonTrait;
+use app\models\traits\AbilityTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use function array_map;
-use function array_values;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "ability".
@@ -28,12 +22,16 @@ use const SORT_ASC;
  * @property string $key
  * @property string $name
  *
- * @property Brand[] $strengthBrands
- * @property Brand[] $weaknessBrands
+ * @property Brand[] $brands
+ * @property Brand[] $brands0
+ * @property GearConfigurationSecondary[] $gearConfigurationSecondaries
+ * @property GearConfiguration[] $gearConfigurations
+ * @property Gear[] $gears
  */
 final class Ability extends ActiveRecord
 {
-    use openapi\Util;
+    use AbilityJsonTrait;
+    use AbilityTrait;
 
     #[Override]
     public static function tableName(): string
@@ -41,9 +39,6 @@ final class Ability extends ActiveRecord
         return 'ability';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -54,9 +49,6 @@ final class Ability extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -70,7 +62,7 @@ final class Ability extends ActiveRecord
     /**
      * @return ActiveQuery<Brand>
      */
-    public function getStrengthBrands(): ActiveQuery
+    public function getBrands(): ActiveQuery
     {
         return $this->hasMany(Brand::class, ['strength_id' => 'id']);
     }
@@ -78,69 +70,32 @@ final class Ability extends ActiveRecord
     /**
      * @return ActiveQuery<Brand>
      */
-    public function getWeaknessBrands(): ActiveQuery
+    public function getBrands0(): ActiveQuery
     {
         return $this->hasMany(Brand::class, ['weakness_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<GearConfigurationSecondary>
      */
-    public function toJsonArray(): array
+    public function getGearConfigurationSecondaries(): ActiveQuery
     {
-        return [
-            'key' => $this->key,
-            'name' => Translator::translateToAll('app-ability', $this->name),
-        ];
+        return $this->hasMany(GearConfigurationSecondary::class, ['ability_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<GearConfiguration>
      */
-    public static function openApiSchema(): array
+    public function getGearConfigurations(): ActiveQuery
     {
-        $values = static::find()
-            ->orderBy(['key' => SORT_ASC])
-            ->all();
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc1', 'Ability information'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc1', 'Ability'),
-                        'app-ability',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'name' => static::oapiRef(openapi\Name::class),
-            ],
-            'example' => $values[0]->toJsonArray(),
-        ];
+        return $this->hasMany(GearConfiguration::class, ['primary_ability_id' => 'id']);
     }
 
     /**
-     * @return class-string[]
+     * @return ActiveQuery<Gear>
      */
-    public static function openApiDepends(): array
+    public function getGears(): ActiveQuery
     {
-        return [
-            openapi\Name::class,
-        ];
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    public static function openapiExample(): array
-    {
-        $models = static::find()
-            ->orderBy(['key' => SORT_ASC])
-            ->all();
-        return array_values(array_map(
-            static fn ($model): array => $model->toJsonArray(),
-            $models,
-        ));
+        return $this->hasMany(Gear::class, ['ability_id' => 'id']);
     }
 }

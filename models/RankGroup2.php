@@ -10,7 +10,8 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\components\helpers\Translator;
+use app\models\traits\RankGroup2JsonTrait;
+use app\models\traits\RankGroup2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -22,24 +23,26 @@ use yii\db\ActiveRecord;
  * @property string $key
  * @property string $name
  *
- * @property Rank2[] $ranks
+ * @property Rank2[] $rank2s
+ * @property StatWeapon2KdWinRate[] $statWeapon2KdWinRates
  */
 final class RankGroup2 extends ActiveRecord
 {
+    use RankGroup2JsonTrait;
+    use RankGroup2Trait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'rank_group2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['rank', 'key', 'name'], 'required'],
+            [['rank'], 'default', 'value' => null],
             [['rank'], 'integer'],
             [['key'], 'string', 'max' => 16],
             [['name'], 'string', 'max' => 32],
@@ -49,9 +52,6 @@ final class RankGroup2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -66,19 +66,16 @@ final class RankGroup2 extends ActiveRecord
     /**
      * @return ActiveQuery<Rank2>
      */
-    public function getRanks(): ActiveQuery
+    public function getRank2s(): ActiveQuery
     {
         return $this->hasMany(Rank2::class, ['group_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<StatWeapon2KdWinRate>
      */
-    public function toJsonArray(): array
+    public function getStatWeapon2KdWinRates(): ActiveQuery
     {
-        return [
-            'key' => $this->key,
-            'name' => Translator::translateToAll('app-rank2', $this->name),
-        ];
+        return $this->hasMany(StatWeapon2KdWinRate::class, ['rank_group_id' => 'id']);
     }
 }

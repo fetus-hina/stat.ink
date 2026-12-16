@@ -10,10 +10,10 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\GearConfigurationSecondary2JsonTrait;
+use app\models\traits\GearConfigurationSecondary2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "gear_configuration_secondary2".
@@ -22,16 +22,13 @@ use const SORT_ASC;
  * @property int $config_id
  * @property int|null $ability_id
  *
- * @property GearConfiguration2 $config
  * @property Ability2|null $ability
+ * @property GearConfiguration2 $config
  */
 final class GearConfigurationSecondary2 extends ActiveRecord
 {
-    #[Override]
-    public static function find(): ActiveQuery
-    {
-        return parent::find()->orderBy(['gear_configuration_secondary2.config_id' => SORT_ASC]);
-    }
+    use GearConfigurationSecondary2JsonTrait;
+    use GearConfigurationSecondary2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -39,30 +36,19 @@ final class GearConfigurationSecondary2 extends ActiveRecord
         return 'gear_configuration_secondary2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['ability_id'], 'default', 'value' => null],
             [['config_id'], 'required'],
             [['config_id', 'ability_id'], 'default', 'value' => null],
             [['config_id', 'ability_id'], 'integer'],
-            [['config_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => GearConfiguration2::class,
-                'targetAttribute' => ['config_id' => 'id'],
-            ],
-            [['ability_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Ability2::class,
-                'targetAttribute' => ['ability_id' => 'id'],
-            ],
+            [['ability_id'], 'exist', 'skipOnError' => true, 'targetClass' => Ability2::class, 'targetAttribute' => ['ability_id' => 'id']],
+            [['config_id'], 'exist', 'skipOnError' => true, 'targetClass' => GearConfiguration2::class, 'targetAttribute' => ['config_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -74,14 +60,6 @@ final class GearConfigurationSecondary2 extends ActiveRecord
     }
 
     /**
-     * @return ActiveQuery<GearConfiguration2>
-     */
-    public function getConfig(): ActiveQuery
-    {
-        return $this->hasOne(GearConfiguration2::class, ['id' => 'config_id']);
-    }
-
-    /**
      * @return ActiveQuery<Ability2>
      */
     public function getAbility(): ActiveQuery
@@ -90,10 +68,10 @@ final class GearConfigurationSecondary2 extends ActiveRecord
     }
 
     /**
-     * @return array<string, mixed>|null
+     * @return ActiveQuery<GearConfiguration2>
      */
-    public function toJsonArray(): ?array
+    public function getConfig(): ActiveQuery
     {
-        return $this->ability !== null ? $this->ability->toJsonArray() : null;
+        return $this->hasOne(GearConfiguration2::class, ['id' => 'config_id']);
     }
 }

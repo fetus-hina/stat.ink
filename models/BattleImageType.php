@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\BattleImageTypeTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -19,13 +20,13 @@ use yii\db\ActiveRecord;
  * @property int $id
  * @property string $name
  *
+ * @property BattleImage2[] $battleImage2s
  * @property BattleImage[] $battleImages
+ * @property Battle2[] $battles
  */
 final class BattleImageType extends ActiveRecord
 {
-    public const int ID_JUDGE = 1;
-    public const int ID_RESULT = 2;
-    public const int ID_GEAR = 3;
+    use BattleImageTypeTrait;
 
     #[Override]
     public static function tableName(): string
@@ -33,23 +34,19 @@ final class BattleImageType extends ActiveRecord
         return 'battle_image_type';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['id', 'name'], 'required'],
+            [['id'], 'default', 'value' => null],
             [['id'], 'integer'],
             [['name'], 'string', 'max' => 16],
             [['name'], 'unique'],
+            [['id'], 'unique'],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -60,10 +57,26 @@ final class BattleImageType extends ActiveRecord
     }
 
     /**
+     * @return ActiveQuery<BattleImage2>
+     */
+    public function getBattleImage2s(): ActiveQuery
+    {
+        return $this->hasMany(BattleImage2::class, ['type_id' => 'id']);
+    }
+
+    /**
      * @return ActiveQuery<BattleImage>
      */
     public function getBattleImages(): ActiveQuery
     {
         return $this->hasMany(BattleImage::class, ['type_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Battle2>
+     */
+    public function getBattles(): ActiveQuery
+    {
+        return $this->hasMany(Battle2::class, ['id' => 'battle_id'])->viaTable('battle_image2', ['type_id' => 'id']);
     }
 }

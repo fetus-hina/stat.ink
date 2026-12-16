@@ -10,25 +10,24 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\models\query\MaintenanceScheduleQuery;
+use app\models\traits\MaintenanceScheduleTrait;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "maintenance_schedule".
  *
  * @property int $id
  * @property string $reason
- * @property string $start_at
- * @property string $end_at
+ * @property-read string $start_at
+ * @property-write string|ExpressionInterface $start_at
+ * @property-read string $end_at
+ * @property-write string|ExpressionInterface $end_at
  * @property bool $enabled
  */
 final class MaintenanceSchedule extends ActiveRecord
 {
-    #[Override]
-    public static function find(): MaintenanceScheduleQuery
-    {
-        return new MaintenanceScheduleQuery(static::class);
-    }
+    use MaintenanceScheduleTrait;
 
     #[Override]
     public static function tableName(): string
@@ -40,6 +39,7 @@ final class MaintenanceSchedule extends ActiveRecord
     public function rules(): array
     {
         return [
+            [['enabled'], 'default', 'value' => 1],
             [['reason', 'start_at', 'end_at'], 'required'],
             [['reason'], 'string'],
             [['start_at', 'end_at'], 'safe'],

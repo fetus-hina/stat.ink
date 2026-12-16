@@ -10,16 +10,10 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
+use app\models\traits\SalmonTitle2JsonTrait;
+use app\models\traits\SalmonTitle2Trait;
+use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use function array_map;
-use function array_merge;
-use function array_values;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "salmon_title2".
@@ -28,10 +22,14 @@ use const SORT_ASC;
  * @property string $key
  * @property string $name
  * @property int|null $splatnet
+ *
+ * @property Salmon2[] $salmon2s
+ * @property Salmon2[] $salmon2s0
  */
 final class SalmonTitle2 extends ActiveRecord
 {
-    use openapi\Util;
+    use SalmonTitle2JsonTrait;
+    use SalmonTitle2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -39,13 +37,11 @@ final class SalmonTitle2 extends ActiveRecord
         return 'salmon_title2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['splatnet'], 'default', 'value' => null],
             [['key', 'name'], 'required'],
             [['splatnet'], 'default', 'value' => null],
             [['splatnet'], 'integer'],
@@ -55,9 +51,6 @@ final class SalmonTitle2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -69,103 +62,19 @@ final class SalmonTitle2 extends ActiveRecord
         ];
     }
 
-    public function getTranslatedName(?Gender $gender = null): string
+    /**
+     * @return ActiveQuery<Salmon2>
+     */
+    public function getSalmon2s(): ActiveQuery
     {
-        $text = $this->name;
-        if ($gender !== null) {
-            if ($gender->id === 1) {
-                $text = "{boy}{$text}";
-            } else {
-                $text = "{girl}{$text}";
-            }
-        }
-
-        return Yii::t('app-salmon-title2', $text, [
-            'boy' => '',
-            'girl' => '',
-        ]);
+        return $this->hasMany(Salmon2::class, ['title_before_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<Salmon2>
      */
-    public function toJsonArray(?Gender $gender = null): array
+    public function getSalmon2s0(): ActiveQuery
     {
-        $text = $this->name;
-        if ($gender !== null) {
-            if ($gender->id === 1) {
-                $text = "{boy}{$text}";
-            } else {
-                $text = "{girl}{$text}";
-            }
-        }
-
-        return [
-            'key' => $this->key,
-            'splatnet' => $this->splatnet,
-            'name' => Translator::translateToAll('app-salmon-title2', $text, [
-                'boy' => '',
-                'girl' => '',
-            ]),
-            'generic_name' => Translator::translateToAll('app-salmon-title2', $this->name),
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function openApiSchema(): array
-    {
-        $values = static::find()
-            ->orderBy(['id' => SORT_ASC])
-            ->all();
-
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc2', 'Salmon Run title information'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc2', 'Title'),
-                        'app-salmon-title2',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'splatnet' => static::oapiRef(openapi\SplatNet2ID::class),
-                'name' => array_merge(openapi\Name::openApiSchema(), [
-                    'description' => Yii::t('app-apidoc2', 'Salmon Run title (consider gender)'),
-                ]),
-                'generic_name' => array_merge(openapi\Name::openApiSchema(), [
-                    'description' => Yii::t(
-                        'app-apidoc2',
-                        'Salmon Run title (doesn\'t consider gender)',
-                    ),
-                ]),
-            ],
-        ];
-    }
-
-    /**
-     * @return class-string[]
-     */
-    public static function openApiDepends(): array
-    {
-        return [
-            openapi\SplatNet2ID::class,
-        ];
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    public static function openapiExample(): array
-    {
-        return array_values(array_map(
-            static fn (self $model): array => $model->toJsonArray(),
-            static::find()
-                ->orderBy(['id' => SORT_ASC])
-                ->all(),
-        ));
+        return $this->hasMany(Salmon2::class, ['title_after_id' => 'id']);
     }
 }

@@ -9,11 +9,11 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use DateTimeInterface;
 use Override;
-use app\components\helpers\DateTimeHelper;
+use app\models\traits\SplatoonVersionTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "splatoon_version".
@@ -21,20 +21,18 @@ use yii\db\ActiveRecord;
  * @property int $id
  * @property string $tag
  * @property string $name
- * @property string $released_at
+ * @property-read string $released_at
+ * @property-write string|ExpressionInterface $released_at
  *
  * @property Battle[] $battles
+ * @property Battle[] $battles0
+ * @property Weapon[] $mainWeapons
+ * @property StatWeaponVsWeapon[] $statWeaponVsWeapons
+ * @property WeaponAttack[] $weaponAttacks
  */
 final class SplatoonVersion extends ActiveRecord
 {
-    public static function findCurrentVersion(?DateTimeInterface $at = null): ?self
-    {
-        return static::find()
-            ->andWhere(['<=', 'released_at', ($at ?? DateTimeHelper::now())->format(DateTimeInterface::ATOM)])
-            ->orderBy('[[released_at]] DESC')
-            ->limit(1)
-            ->one();
-    }
+    use SplatoonVersionTrait;
 
     #[Override]
     public static function tableName(): string
@@ -42,9 +40,6 @@ final class SplatoonVersion extends ActiveRecord
         return 'splatoon_version';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -56,9 +51,6 @@ final class SplatoonVersion extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -76,5 +68,37 @@ final class SplatoonVersion extends ActiveRecord
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['version_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Battle>
+     */
+    public function getBattles0(): ActiveQuery
+    {
+        return $this->hasMany(Battle::class, ['agent_game_version_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Weapon>
+     */
+    public function getMainWeapons(): ActiveQuery
+    {
+        return $this->hasMany(Weapon::class, ['id' => 'main_weapon_id'])->viaTable('weapon_attack', ['version_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeaponVsWeapon>
+     */
+    public function getStatWeaponVsWeapons(): ActiveQuery
+    {
+        return $this->hasMany(StatWeaponVsWeapon::class, ['version_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<WeaponAttack>
+     */
+    public function getWeaponAttacks(): ActiveQuery
+    {
+        return $this->hasMany(WeaponAttack::class, ['version_id' => 'id']);
     }
 }

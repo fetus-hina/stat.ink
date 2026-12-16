@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\BattleDeathReason2JsonTrait;
+use app\models\traits\BattleDeathReason2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -25,11 +27,8 @@ use yii\db\ActiveRecord;
  */
 final class BattleDeathReason2 extends ActiveRecord
 {
-    #[Override]
-    public static function find(): ActiveQuery
-    {
-        return parent::find()->with('reason');
-    }
+    use BattleDeathReason2JsonTrait;
+    use BattleDeathReason2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -37,29 +36,19 @@ final class BattleDeathReason2 extends ActiveRecord
         return 'battle_death_reason2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['battle_id', 'reason_id', 'count'], 'required'],
+            [['battle_id', 'reason_id', 'count'], 'default', 'value' => null],
             [['battle_id', 'reason_id', 'count'], 'integer'],
-            [['battle_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Battle2::class,
-                'targetAttribute' => ['battle_id' => 'id'],
-            ],
-            [['reason_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => DeathReason2::class,
-                'targetAttribute' => ['reason_id' => 'id'],
-            ],
+            [['battle_id', 'reason_id'], 'unique', 'targetAttribute' => ['battle_id', 'reason_id']],
+            [['battle_id'], 'exist', 'skipOnError' => true, 'targetClass' => Battle2::class, 'targetAttribute' => ['battle_id' => 'id']],
+            [['reason_id'], 'exist', 'skipOnError' => true, 'targetClass' => DeathReason2::class, 'targetAttribute' => ['reason_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -84,16 +73,5 @@ final class BattleDeathReason2 extends ActiveRecord
     public function getReason(): ActiveQuery
     {
         return $this->hasOne(DeathReason2::class, ['id' => 'reason_id']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'reason' => $this->reason->toJsonArray(),
-            'count' => (int)$this->count,
-        ];
     }
 }

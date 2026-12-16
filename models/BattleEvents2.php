@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\components\behaviors\CompressBehavior;
+use app\models\traits\BattleEvents2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -20,10 +20,12 @@ use yii\db\ActiveRecord;
  * @property int $id
  * @property string $events
  *
- * @property Battle2 $battle2
+ * @property Battle2 $id0
  */
 final class BattleEvents2 extends ActiveRecord
 {
+    use BattleEvents2Trait;
+
     #[Override]
     public static function tableName(): string
     {
@@ -31,36 +33,18 @@ final class BattleEvents2 extends ActiveRecord
     }
 
     #[Override]
-    public function behaviors(): array
-    {
-        return [
-            [
-                'class' => CompressBehavior::class,
-                'attribute' => 'events',
-            ],
-        ];
-    }
-
-    /**
-     * @inheritdoc
-     */
-    #[Override]
     public function rules(): array
     {
         return [
             [['id', 'events'], 'required'],
+            [['id'], 'default', 'value' => null],
             [['id'], 'integer'],
             [['events'], 'string'],
-            [['id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Battle2::class,
-                'targetAttribute' => ['id' => 'id'],
-            ],
+            [['id'], 'unique'],
+            [['id'], 'exist', 'skipOnError' => true, 'targetClass' => Battle2::class, 'targetAttribute' => ['id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -73,7 +57,7 @@ final class BattleEvents2 extends ActiveRecord
     /**
      * @return ActiveQuery<Battle2>
      */
-    public function getBattle2(): ActiveQuery
+    public function getId0(): ActiveQuery
     {
         return $this->hasOne(Battle2::class, ['id' => 'id']);
     }

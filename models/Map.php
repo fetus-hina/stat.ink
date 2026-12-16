@@ -9,21 +9,12 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use DateTimeZone;
 use Override;
-use Yii;
-use app\components\helpers\DateTimeFormatter;
-use app\components\helpers\DateTimeHelper;
-use app\components\helpers\Translator;
+use app\models\traits\MapJsonTrait;
+use app\models\traits\MapTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use function array_map;
-use function array_merge;
-use function array_values;
-
-use const SORT_ASC;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "map".
@@ -32,17 +23,23 @@ use const SORT_ASC;
  * @property string $key
  * @property string $name
  * @property int|null $area
- * @property string|null $release_at
+ * @property-read string|null $release_at
+ * @property-write string|ExpressionInterface|null $release_at
  * @property string $short_name
  *
  * @property Battle[] $battles
+ * @property Knockout[] $knockouts
  * @property PeriodMap[] $periodMaps
+ * @property Rule[] $rules
  * @property SplapiMap[] $splapiMaps
+ * @property SplatfestMap[] $splatfestMaps
+ * @property StatWeaponKdWinRate[] $statWeaponKdWinRates
+ * @property StatWeaponMapTrend[] $statWeaponMapTrends
  */
 final class Map extends ActiveRecord
 {
-    use SafeFindOneTrait;
-    use openapi\Util;
+    use MapJsonTrait;
+    use MapTrait;
 
     #[Override]
     public static function tableName(): string
@@ -50,14 +47,13 @@ final class Map extends ActiveRecord
         return 'map';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['area', 'release_at'], 'default', 'value' => null],
             [['key', 'name', 'short_name'], 'required'],
+            [['area'], 'default', 'value' => null],
             [['area'], 'integer'],
             [['release_at'], 'safe'],
             [['key', 'short_name'], 'string', 'max' => 16],
@@ -67,9 +63,6 @@ final class Map extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -92,11 +85,27 @@ final class Map extends ActiveRecord
     }
 
     /**
+     * @return ActiveQuery<Knockout>
+     */
+    public function getKnockouts(): ActiveQuery
+    {
+        return $this->hasMany(Knockout::class, ['map_id' => 'id']);
+    }
+
+    /**
      * @return ActiveQuery<PeriodMap>
      */
     public function getPeriodMaps(): ActiveQuery
     {
         return $this->hasMany(PeriodMap::class, ['map_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Rule>
+     */
+    public function getRules(): ActiveQuery
+    {
+        return $this->hasMany(Rule::class, ['id' => 'rule_id'])->viaTable('knockout', ['map_id' => 'id']);
     }
 
     /**
@@ -108,78 +117,26 @@ final class Map extends ActiveRecord
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<SplatfestMap>
      */
-    public function toJsonArray(): array
+    public function getSplatfestMaps(): ActiveQuery
     {
-        return [
-            'key' => $this->key,
-            'name' => Translator::translateToAll('app-map', $this->name),
-            'area' => $this->area,
-            'release_at' => DateTimeFormatter::dateTimeToJsonTime(
-                DateTimeHelper::parse($this->release_at),
-                new DateTimeZone('Etc/UTC'),
-            ),
-        ];
+        return $this->hasMany(SplatfestMap::class, ['map_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<StatWeaponKdWinRate>
      */
-    public static function openApiSchema(): array
+    public function getStatWeaponKdWinRates(): ActiveQuery
     {
-        $values = static::find()
-            ->orderBy(['key' => SORT_ASC])
-            ->all();
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc1', 'Mode information'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc1', 'Stage'),
-                        'app-map',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'name' => static::oapiRef(openapi\Name::class),
-                'area' => [
-                    'type' => 'integer',
-                    'format' => 'int32',
-                    'nullable' => true,
-                    'description' => Yii::t('app-apidoc1', 'Total area'),
-                ],
-                'release_at' => array_merge(openapi\DateTime::openApiSchema(), [
-                    'description' => Yii::t('app-apidoc1', 'Date and time when ready to play'),
-                    'nullable' => true,
-                ]),
-            ],
-            'example' => $values[0]->toJsonArray(),
-        ];
+        return $this->hasMany(StatWeaponKdWinRate::class, ['map_id' => 'id']);
     }
 
     /**
-     * @return class-string[]
+     * @return ActiveQuery<StatWeaponMapTrend>
      */
-    public static function openApiDepends(): array
+    public function getStatWeaponMapTrends(): ActiveQuery
     {
-        return [
-            openapi\Name::class,
-        ];
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    public static function openapiExample(): array
-    {
-        $values = static::find()
-            ->orderBy(['key' => SORT_ASC])
-            ->all();
-        return array_values(array_map(
-            static fn (self $model): array => $model->toJsonArray(),
-            $values,
-        ));
+        return $this->hasMany(StatWeaponMapTrend::class, ['map_id' => 'id']);
     }
 }

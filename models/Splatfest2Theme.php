@@ -10,12 +10,9 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
+use app\models\traits\Splatfest2ThemeTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-
-use function microtime;
-use function usleep;
 
 /**
  * This is the model class for table "splatfest2_theme".
@@ -28,50 +25,7 @@ use function usleep;
  */
 final class Splatfest2Theme extends ActiveRecord
 {
-    public static function findOrCreate(string $name): ?self
-    {
-        if (($model = static::findOne(['name' => $name])) !== null) {
-            return $model;
-        }
-        if (!self::lockForFindOrCreate()) {
-            return null;
-        }
-        try {
-            // maybe created in another process while getting a lock
-            if (($model = static::findOne(['name' => $name])) !== null) {
-                return $model;
-            }
-
-            $model = Yii::createObject([
-                'class' => static::class,
-                'name' => $name,
-            ]);
-            if (!$model->save()) {
-                // WTF
-                return null;
-            }
-            return $model;
-        } finally {
-            self::freeForFindOrCreate();
-        }
-    }
-
-    private static function lockForFindOrCreate(): bool
-    {
-        $timeout = microtime(true) + 30.0;
-        while (microtime(true) <= $timeout) {
-            if (Yii::$app->pgMutex->acquire(self::class)) {
-                return true;
-            }
-            usleep(1);
-        }
-        return false;
-    }
-
-    private static function freeForFindOrCreate(): void
-    {
-        Yii::$app->pgMutex->release(self::class);
-    }
+    use Splatfest2ThemeTrait;
 
     #[Override]
     public static function tableName(): string
@@ -79,9 +33,6 @@ final class Splatfest2Theme extends ActiveRecord
         return 'splatfest2_theme';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -92,9 +43,6 @@ final class Splatfest2Theme extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

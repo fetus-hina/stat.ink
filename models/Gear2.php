@@ -10,17 +10,10 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
-use app\components\helpers\TypeHelper;
+use app\models\traits\Gear2JsonTrait;
+use app\models\traits\Gear2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-
-use function array_map;
-use function array_merge;
-use function array_values;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "gear2".
@@ -35,13 +28,13 @@ use const SORT_ASC;
  *
  * @property Ability2|null $ability
  * @property Brand2 $brand
+ * @property GearConfiguration2[] $gearConfiguration2s
  * @property GearType $type
  */
 final class Gear2 extends ActiveRecord
 {
-    use openapi\Util;
-
-    private ?string $translatedName = null;
+    use Gear2JsonTrait;
+    use Gear2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -49,37 +42,23 @@ final class Gear2 extends ActiveRecord
         return 'gear2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['ability_id', 'splatnet'], 'default', 'value' => null],
             [['key', 'type_id', 'brand_id', 'name'], 'required'],
             [['type_id', 'brand_id', 'ability_id', 'splatnet'], 'default', 'value' => null],
             [['type_id', 'brand_id', 'ability_id', 'splatnet'], 'integer'],
             [['key', 'name'], 'string', 'max' => 32],
             [['key'], 'unique'],
-            [['splatnet'], 'unique'],
-            [['ability_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Ability2::class,
-                'targetAttribute' => ['ability_id' => 'id'],
-            ],
-            [['brand_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Brand2::class,
-                'targetAttribute' => ['brand_id' => 'id'],
-            ],
-            [['type_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => GearType::class,
-                'targetAttribute' => ['type_id' => 'id'],
-            ],
+            [['type_id', 'splatnet'], 'unique', 'targetAttribute' => ['type_id', 'splatnet']],
+            [['ability_id'], 'exist', 'skipOnError' => true, 'targetClass' => Ability2::class, 'targetAttribute' => ['ability_id' => 'id']],
+            [['brand_id'], 'exist', 'skipOnError' => true, 'targetClass' => Brand2::class, 'targetAttribute' => ['brand_id' => 'id']],
+            [['type_id'], 'exist', 'skipOnError' => true, 'targetClass' => GearType::class, 'targetAttribute' => ['type_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -111,90 +90,18 @@ final class Gear2 extends ActiveRecord
     }
 
     /**
+     * @return ActiveQuery<GearConfiguration2>
+     */
+    public function getGearConfiguration2s(): ActiveQuery
+    {
+        return $this->hasMany(GearConfiguration2::class, ['gear_id' => 'id']);
+    }
+
+    /**
      * @return ActiveQuery<GearType>
      */
     public function getType(): ActiveQuery
     {
         return $this->hasOne(GearType::class, ['id' => 'type_id']);
-    }
-
-    public function getTranslatedName(): string
-    {
-        if ($this->translatedName === null) {
-            $this->translatedName = Yii::t('app-gear2', $this->name);
-        }
-        return $this->translatedName;
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'key' => $this->key,
-            'type' => $this->type->toJsonArray(),
-            'brand' => $this->brand->toJsonArray(),
-            'name' => Translator::translateToAll('app-gear2', $this->name),
-            'primary_ability' => $this->ability !== null ? $this->ability->toJsonArray() : null,
-            'splatnet' => $this->splatnet,
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function openApiSchema(): array
-    {
-        $row = static::find()
-            ->orderBy(['key' => SORT_ASC])
-            ->limit(1)
-            ->one();
-
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc2', 'Gear information'),
-            'properties' => [
-                'key' => static::oapiKey(),
-                'type' => static::oapiRef(GearType::class),
-                'brand' => static::oapiRef(Brand2::class),
-                'name' => static::oapiRef(openapi\Name::class),
-                'primary_ability' => array_merge(Ability2::openApiSchema(), [
-                    'nullable' => true,
-                ]),
-                'splatnet' => static::oapiRef(openapi\SplatNet2ID::class),
-            ],
-            'example' => [
-                TypeHelper::instanceOf($row, static::class)->toJsonArray(),
-            ],
-        ];
-    }
-
-    /**
-     * @return class-string[]
-     */
-    public static function openApiDepends(): array
-    {
-        return [
-            Ability2::class,
-            Brand2::class,
-            GearType::class,
-            openapi\Name::class,
-            openapi\SplatNet2ID::class,
-        ];
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    public static function openapiExample(): array
-    {
-        return array_values(array_map(
-            static fn (self $model): array => $model->toJsonArray(),
-            static::find()
-                ->orderBy(['key' => SORT_ASC])
-                ->limit(5)
-                ->all(),
-        ));
     }
 }

@@ -10,9 +10,10 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\components\helpers\DateTimeHelper;
+use app\models\traits\SplatfestTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "splatfest".
@@ -20,8 +21,10 @@ use yii\db\ActiveRecord;
  * @property int $id
  * @property int $region_id
  * @property string $name
- * @property string $start_at
- * @property string $end_at
+ * @property-read string $start_at
+ * @property-write string|ExpressionInterface $start_at
+ * @property-read string $end_at
+ * @property-write string|ExpressionInterface $end_at
  * @property int $order
  *
  * @property Region $region
@@ -32,16 +35,7 @@ use yii\db\ActiveRecord;
  */
 final class Splatfest extends ActiveRecord
 {
-    public static function findCurrentFest(): ActiveQuery
-    {
-        $t = DateTimeHelper::isoUtcNow();
-        return static::find()
-            ->innerJoinWith('region', false)
-            ->andWhere(['and',
-                ['<=', '{{splatfest}}.[[start_at]]', $t],
-                ['>', '{{splatfest}}.[[end_at]]', $t],
-            ]);
-    }
+    use SplatfestTrait;
 
     #[Override]
     public static function tableName(): string
@@ -49,26 +43,20 @@ final class Splatfest extends ActiveRecord
         return 'splatfest';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['region_id', 'name', 'start_at', 'end_at', 'order'], 'required'],
+            [['region_id', 'order'], 'default', 'value' => null],
             [['region_id', 'order'], 'integer'],
             [['start_at', 'end_at'], 'safe'],
             [['name'], 'string', 'max' => 64],
-            [['region_id', 'order'], 'unique', 'targetAttribute' => ['region_id', 'order'],
-                'message' => 'The combination of  and Region ID has already been taken.',
-            ],
+            [['region_id', 'order'], 'unique', 'targetAttribute' => ['region_id', 'order']],
+            [['region_id'], 'exist', 'skipOnError' => true, 'targetClass' => Region::class, 'targetAttribute' => ['region_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

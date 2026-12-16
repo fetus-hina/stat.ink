@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\BattleDeathReasonJsonTrait;
+use app\models\traits\BattleDeathReasonTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -25,11 +27,8 @@ use yii\db\ActiveRecord;
  */
 final class BattleDeathReason extends ActiveRecord
 {
-    #[Override]
-    public static function find(): ActiveQuery
-    {
-        return parent::find()->with('reason');
-    }
+    use BattleDeathReasonJsonTrait;
+    use BattleDeathReasonTrait;
 
     #[Override]
     public static function tableName(): string
@@ -37,21 +36,19 @@ final class BattleDeathReason extends ActiveRecord
         return 'battle_death_reason';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['battle_id', 'reason_id', 'count'], 'required'],
+            [['battle_id', 'reason_id', 'count'], 'default', 'value' => null],
             [['battle_id', 'reason_id', 'count'], 'integer'],
+            [['battle_id', 'reason_id'], 'unique', 'targetAttribute' => ['battle_id', 'reason_id']],
+            [['battle_id'], 'exist', 'skipOnError' => true, 'targetClass' => Battle::class, 'targetAttribute' => ['battle_id' => 'id']],
+            [['reason_id'], 'exist', 'skipOnError' => true, 'targetClass' => DeathReason::class, 'targetAttribute' => ['reason_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -76,16 +73,5 @@ final class BattleDeathReason extends ActiveRecord
     public function getReason(): ActiveQuery
     {
         return $this->hasOne(DeathReason::class, ['id' => 'reason_id']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'reason' => $this->reason->toJsonArray(),
-            'count' => (int)$this->count,
-        ];
     }
 }

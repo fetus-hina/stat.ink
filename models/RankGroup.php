@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\components\helpers\Translator;
+use app\models\traits\RankGroupJsonTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -25,15 +25,14 @@ use yii\db\ActiveRecord;
  */
 final class RankGroup extends ActiveRecord
 {
+    use RankGroupJsonTrait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'rank_group';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -45,9 +44,6 @@ final class RankGroup extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -55,17 +51,6 @@ final class RankGroup extends ActiveRecord
             'id' => 'ID',
             'key' => 'Key',
             'name' => 'Name',
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'key' => $this->key,
-            'name' => Translator::translateToAll('app-rank', $this->name),
         ];
     }
 

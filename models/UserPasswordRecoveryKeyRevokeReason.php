@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\UserPasswordRecoveryKeyRevokeReasonTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -24,9 +25,7 @@ use yii\db\ActiveRecord;
  */
 final class UserPasswordRecoveryKeyRevokeReason extends ActiveRecord
 {
-    public const int REASON_USER_REQUEST = 1;
-    public const int REASON_PASSWORD_CHANGED = 2;
-    public const int REASON_SET_REGENERATED = 3;
+    use UserPasswordRecoveryKeyRevokeReasonTrait;
 
     #[Override]
     public static function tableName(): string

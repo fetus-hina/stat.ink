@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\SupportLevelTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -23,11 +24,7 @@ use yii\db\ActiveRecord;
  */
 final class SupportLevel extends ActiveRecord
 {
-    public const int FULL = 1;
-    public const int ALMOST = 2;
-    public const int PARTIAL = 3;
-    public const int FEW = 4;
-    public const int MACHINE = 5;
+    use SupportLevelTrait;
 
     #[Override]
     public static function tableName(): string
@@ -35,9 +32,6 @@ final class SupportLevel extends ActiveRecord
         return 'support_level';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -50,9 +44,6 @@ final class SupportLevel extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

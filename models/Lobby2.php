@@ -10,7 +10,8 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\components\helpers\Translator;
+use app\models\traits\Lobby2JsonTrait;
+use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
 /**
@@ -19,18 +20,21 @@ use yii\db\ActiveRecord;
  * @property int $id
  * @property string $key
  * @property string $name
+ *
+ * @property Battle2[] $battle2s
+ * @property Knockout2[] $knockout2s
+ * @property StatWeapon2Result[] $statWeapon2Results
  */
 final class Lobby2 extends ActiveRecord
 {
+    use Lobby2JsonTrait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'lobby2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -43,9 +47,6 @@ final class Lobby2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -57,13 +58,26 @@ final class Lobby2 extends ActiveRecord
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<Battle2>
      */
-    public function toJsonArray(): array
+    public function getBattle2s(): ActiveQuery
     {
-        return [
-            'key' => $this->key,
-            'name' => Translator::translateToAll('app-rule', $this->name),
-        ];
+        return $this->hasMany(Battle2::class, ['lobby_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Knockout2>
+     */
+    public function getKnockout2s(): ActiveQuery
+    {
+        return $this->hasMany(Knockout2::class, ['lobby_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon2Result>
+     */
+    public function getStatWeapon2Results(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon2Result::class, ['lobby_id' => 'id']);
     }
 }

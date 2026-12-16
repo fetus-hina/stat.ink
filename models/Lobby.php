@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\components\helpers\Translator;
+use app\models\traits\LobbyJsonTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -25,15 +25,14 @@ use yii\db\ActiveRecord;
  */
 final class Lobby extends ActiveRecord
 {
+    use LobbyJsonTrait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'lobby';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -46,9 +45,6 @@ final class Lobby extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -65,16 +61,5 @@ final class Lobby extends ActiveRecord
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['lobby_id' => 'id']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'key' => $this->key,
-            'name' => Translator::translateToAll('app-rule', $this->name),
-        ];
     }
 }
