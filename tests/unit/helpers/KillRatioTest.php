@@ -37,6 +37,8 @@ final class KillRatioTest extends Unit
             'no deaths' => [3, 0, KillRatio::INFINITY],
             'no kills nor deaths' => [0, 0, null],
             'no kills' => [0, 2, 0.0],
+            'at the cap' => [9999, 100, KillRatio::INFINITY],
+            'beyond the cap' => [120, 1, KillRatio::INFINITY],
         ];
     }
 
@@ -58,6 +60,7 @@ final class KillRatioTest extends Unit
             'no deaths' => [4.5, 0.0, KillRatio::INFINITY],
             'no kills nor deaths' => [0.0, 0.0, null],
             'no kills' => [0.0, 3.0, 0.0],
+            'beyond the cap' => [5.0, 0.01, KillRatio::INFINITY],
         ];
     }
 }

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace app\components\helpers;
 
+use function clamp;
+
 /**
  * The kill ratio (kills per death) shown in the stats
  */
@@ -17,13 +19,13 @@ final class KillRatio
     /**
      * The kill ratio of kills without deaths, a finite number that stands in for infinity
      *
-     * INF cannot be written to JSON nor to a NUMERIC column; no real battle reaches this value,
-     * so it still sorts after the others.
+     * INF cannot be written to JSON nor to a NUMERIC column. It is also the cap of every kill ratio, the
+     * largest value of NUMERIC(4,2) that the battles keep, so that no ratio sorts after kills without deaths.
      */
     public const float INFINITY = 99.99;
 
     /**
-     * Returns the kills per death: INFINITY for kills without deaths, null without kills nor deaths
+     * Returns the kills per death, up to INFINITY: INFINITY for kills without deaths, null without kills nor deaths
      */
     public static function fromCounts(int $kills, int $deaths): ?float
     {
@@ -31,7 +33,7 @@ final class KillRatio
             return $kills < 1 ? null : self::INFINITY;
         }
 
-        return $kills / $deaths;
+        return self::cap($kills / $deaths);
     }
 
     /**
@@ -43,7 +45,12 @@ final class KillRatio
             return $avgKills <= 0.0 ? null : self::INFINITY;
         }
 
-        return $avgKills / $avgDeaths;
+        return self::cap($avgKills / $avgDeaths);
+    }
+
+    private static function cap(int|float $ratio): float
+    {
+        return clamp($ratio, 0.0, self::INFINITY);
     }
 
     private function __construct()
