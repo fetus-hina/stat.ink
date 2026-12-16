@@ -55,6 +55,7 @@ return [
             'generators' => [
                 'model' => [
                     'class' => GiiModelGenerator::class,
+                    'useClassConstant' => true,
                     'templates' => [
                         'default' => '@app/views/gii/model',
                     ],
