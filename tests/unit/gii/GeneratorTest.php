@@ -18,6 +18,10 @@ use app\components\gii\model\InjectedTrait;
 use app\tests\unit\gii\data\traits\ConstantsTrait;
 use app\tests\unit\gii\data\traits\IdentityTrait;
 use app\tests\unit\gii\data\traits\nested\NestedTrait;
+use yii\db\ColumnSchema;
+use yii\db\Schema;
+use yii\db\TableSchema;
+use yii\db\pgsql\ColumnSchema as PgsqlColumnSchema;
 use yii\web\IdentityInterface;
 
 use function array_map;
@@ -113,5 +117,43 @@ final class GeneratorTest extends Unit
         $generator->ns = 'app\models\other';
 
         $this->assertSame([], $generator->getInjectedTraits('Foo'));
+    }
+
+    public function testArrayColumnsAreSafe(): void
+    {
+        $table = new TableSchema();
+        $table->name = 'gii_test_array_columns';
+        foreach (
+            [
+                ['tags', Schema::TYPE_TEXT, 1, false],
+                ['scores', Schema::TYPE_INTEGER, 1, true],
+                ['name', Schema::TYPE_TEXT, 0, false],
+            ] as [$name, $type, $dimension, $allowNull]
+        ) {
+            $column = new PgsqlColumnSchema();
+            $column->name = $name;
+            $column->type = $type;
+            $column->dimension = $dimension;
+            $column->allowNull = $allowNull;
+            $table->columns[$name] = $column;
+        }
+
+        $rules = $this->createGenerator()->generateRules($table);
+
+        // The arrays are read as ArrayExpression, which the string and integer validators reject
+        $this->assertContains("[['tags', 'scores'], 'safe']", $rules);
+        $this->assertContains("[['name'], 'string']", $rules);
+        $this->assertNotContains("[['scores'], 'integer']", $rules);
+        $this->assertSame('text', $table->columns['tags']->type, 'The table schema is left as it is');
+    }
+
+    public function testIsArrayColumn(): void
+    {
+        $array = new PgsqlColumnSchema();
+        $array->dimension = 1;
+
+        $this->assertTrue(Generator::isArrayColumn($array));
+        $this->assertFalse(Generator::isArrayColumn(new PgsqlColumnSchema()));
+        $this->assertFalse(Generator::isArrayColumn(new ColumnSchema()));
     }
 }
