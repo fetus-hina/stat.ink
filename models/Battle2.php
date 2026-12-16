@@ -26,6 +26,7 @@ use app\components\helpers\TypeHelper;
 use app\components\helpers\db\Now;
 use app\components\jobs\UserStatsJob;
 use app\models\query\Battle2Query;
+use app\models\traits\RoughCountTrait;
 use jp3cki\uuid\Uuid;
 use yii\base\Event;
 use yii\behaviors\AttributeBehavior;
@@ -44,13 +45,11 @@ use function array_key_exists;
 use function array_map;
 use function array_unique;
 use function count;
-use function filter_var;
 use function floatval;
 use function hash;
 use function implode;
 use function in_array;
 use function is_array;
-use function is_int;
 use function is_object;
 use function is_scalar;
 use function is_string;
@@ -69,7 +68,6 @@ use function ucwords;
 use function usort;
 use function version_compare;
 
-use const FILTER_VALIDATE_INT;
 use const SORT_ASC;
 use const SORT_STRING;
 
@@ -239,6 +237,8 @@ use const SORT_STRING;
  */
 final class Battle2 extends ActiveRecord
 {
+    use RoughCountTrait;
+
     protected const string CLIENT_UUID_NAMESPACE = '15de9082-1c7b-11e7-8f94-001b21a098c2';
 
     public int|string|null $freshness_id = null;
@@ -247,25 +247,6 @@ final class Battle2 extends ActiveRecord
      * @var array{key: string, value: array<string, Ability2Info>|null}|null
      */
     private ?array $gearAbilitySummary = null;
-
-    public static function getRoughCount(): ?int
-    {
-        try {
-            $count = filter_var(
-                new Query()
-                    ->select('[[last_value]]')
-                    ->from('{{battle2_id_seq}}')
-                    ->scalar(),
-                FILTER_VALIDATE_INT,
-            );
-            if (is_int($count)) {
-                return $count;
-            }
-        } catch (Throwable $e) {
-        }
-
-        return null;
-    }
 
     #[Override]
     public static function find(): Battle2Query

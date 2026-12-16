@@ -13,7 +13,6 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Override;
-use Throwable;
 use Yii;
 use app\components\behaviors\TimestampBehavior;
 use app\components\helpers\BattleHelper;
@@ -21,6 +20,7 @@ use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\DeleteResult;
+use app\models\traits\RoughCountTrait;
 use stdClass;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -35,9 +35,7 @@ use function array_map;
 use function array_merge;
 use function array_reduce;
 use function array_values;
-use function filter_var;
 use function implode;
-use function is_int;
 use function min;
 use function preg_replace;
 use function range;
@@ -45,7 +43,6 @@ use function sprintf;
 use function strtolower;
 use function usort;
 
-use const FILTER_VALIDATE_INT;
 use const SORT_ASC;
 use const SORT_DESC;
 
@@ -97,6 +94,7 @@ use const SORT_DESC;
  */
 final class Salmon2 extends ActiveRecord
 {
+    use RoughCountTrait;
     use openapi\Util;
 
     /**
@@ -105,25 +103,6 @@ final class Salmon2 extends ActiveRecord
      * @var list<SalmonBoss2>|null
      */
     private static ?array $bossesByName = null;
-
-    public static function getRoughCount(): ?int
-    {
-        try {
-            $count = filter_var(
-                new Query()
-                    ->select('[[last_value]]')
-                    ->from('{{salmon2_id_seq}}')
-                    ->scalar(),
-                FILTER_VALIDATE_INT,
-            );
-            if (is_int($count)) {
-                return $count;
-            }
-        } catch (Throwable $e) {
-        }
-
-        return null;
-    }
 
     #[Override]
     public static function find(): Salmon2Query

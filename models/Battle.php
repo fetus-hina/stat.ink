@@ -25,21 +25,19 @@ use app\components\helpers\TypeHelper;
 use app\components\helpers\db\DeleteResult;
 use app\components\helpers\db\Now;
 use app\models\query\BattleQuery;
+use app\models\traits\RoughCountTrait;
 use stdClass;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\ExpressionInterface;
-use yii\db\Query;
 use yii\helpers\Json;
 use yii\helpers\Url;
 
 use function array_keys;
 use function array_map;
 use function count;
-use function filter_var;
 use function in_array;
 use function is_array;
-use function is_int;
 use function is_object;
 use function is_string;
 use function json_decode;
@@ -50,7 +48,6 @@ use function trim;
 use function ucwords;
 use function usort;
 
-use const FILTER_VALIDATE_INT;
 use const JSON_PRETTY_PRINT;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
@@ -169,6 +166,8 @@ use const SORT_STRING;
  */
 final class Battle extends ActiveRecord
 {
+    use RoughCountTrait;
+
     public bool $skipSaveHistory = false;
 
     #[Override]
@@ -177,25 +176,6 @@ final class Battle extends ActiveRecord
         $query = new BattleQuery(static::class);
         $query->orderBy('{{battle}}.[[id]] DESC');
         return $query;
-    }
-
-    public static function getRoughCount(): ?int
-    {
-        try {
-            $count = filter_var(
-                new Query()
-                    ->select('[[last_value]]')
-                    ->from('{{battle_id_seq}}')
-                    ->scalar(),
-                FILTER_VALIDATE_INT,
-            );
-            if (is_int($count)) {
-                return $count;
-            }
-        } catch (Throwable $e) {
-        }
-
-        return null;
     }
 
     public static function getTotalRoughCount(): int|false
