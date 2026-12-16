@@ -14,6 +14,7 @@ use app\attributes\InjectTo;
 use app\models\Battle;
 use app\models\Battle2;
 use app\models\Salmon2;
+use app\models\User;
 use yii\db\Query;
 
 use function filter_var;
@@ -26,7 +27,7 @@ use const FILTER_VALIDATE_INT;
  *
  * Counting a large table is slow, while the sequence is the number of the rows ever inserted.
  */
-#[InjectTo([Battle::class, Battle2::class, Salmon2::class])]
+#[InjectTo([Battle::class, Battle2::class, Salmon2::class, User::class])]
 trait RoughCountTrait
 {
     /**
