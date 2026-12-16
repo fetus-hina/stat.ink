@@ -57,8 +57,7 @@ final class Region2 extends ActiveRecord
      */
     public function getFests(): ActiveQuery
     {
-        return $this->hasMany(Splatfest2::class, ['id' => 'fest_id'])
-            ->viaTable('splatfest2_region', ['region_id' => 'id']);
+        return $this->hasMany(Splatfest2::class, ['id' => 'fest_id'])->viaTable('splatfest2_region', ['region_id' => 'id']);
     }
 
     /**

@@ -39,11 +39,7 @@ final class ShiftyMap2 extends ActiveRecord
             [['period_range', 'range_hint'], 'string'],
             [['map_id'], 'default', 'value' => null],
             [['map_id'], 'integer'],
-            [['map_id'], 'exist',
-                'skipOnError' => true,
-                'targetClass' => Map2::class,
-                'targetAttribute' => ['map_id' => 'id'],
-            ],
+            [['map_id'], 'exist', 'skipOnError' => true, 'targetClass' => Map2::class, 'targetAttribute' => ['map_id' => 'id']],
         ];
     }
 

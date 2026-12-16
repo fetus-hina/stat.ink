@@ -32,21 +32,19 @@ final class Knockout extends ActiveRecord
         return 'knockout';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['map_id', 'rule_id', 'battles', 'knockouts'], 'required'],
+            [['map_id', 'rule_id', 'battles', 'knockouts'], 'default', 'value' => null],
             [['map_id', 'rule_id', 'battles', 'knockouts'], 'integer'],
+            [['map_id', 'rule_id'], 'unique', 'targetAttribute' => ['map_id', 'rule_id']],
+            [['map_id'], 'exist', 'skipOnError' => true, 'targetClass' => Map::class, 'targetAttribute' => ['map_id' => 'id']],
+            [['rule_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rule::class, 'targetAttribute' => ['rule_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

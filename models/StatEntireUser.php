@@ -11,11 +11,13 @@ namespace app\models;
 
 use Override;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "stat_entire_user".
  *
- * @property string $date
+ * @property-read string $date
+ * @property-write string|ExpressionInterface $date
  * @property int $battle_count
  * @property int $user_count
  */
@@ -27,22 +29,18 @@ final class StatEntireUser extends ActiveRecord
         return 'stat_entire_user';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['date', 'battle_count', 'user_count'], 'required'],
             [['date'], 'safe'],
+            [['battle_count', 'user_count'], 'default', 'value' => null],
             [['battle_count', 'user_count'], 'integer'],
+            [['date'], 'unique'],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

@@ -29,26 +29,19 @@ final class AgentGroupMap extends ActiveRecord
         return 'agent_group_map';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['group_id', 'agent_name'], 'required'],
+            [['group_id'], 'default', 'value' => null],
             [['group_id'], 'integer'],
             [['agent_name'], 'string', 'max' => 64],
-            [['group_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => AgentGroup::class,
-                'targetAttribute' => ['group_id' => 'id'],
-            ],
+            [['group_id', 'agent_name'], 'unique', 'targetAttribute' => ['group_id', 'agent_name']],
+            [['group_id'], 'exist', 'skipOnError' => true, 'targetClass' => AgentGroup::class, 'targetAttribute' => ['group_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

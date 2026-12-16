@@ -20,8 +20,8 @@ use yii\db\ActiveRecord;
  * @property int $wave
  * @property int $weapon_id
  *
- * @property SalmonMainWeapon2 $weapon
  * @property SalmonPlayer2 $player
+ * @property SalmonMainWeapon2 $weapon
  */
 final class SalmonPlayerWeapon2 extends ActiveRecord
 {
@@ -39,14 +39,8 @@ final class SalmonPlayerWeapon2 extends ActiveRecord
             [['player_id', 'wave', 'weapon_id'], 'default', 'value' => null],
             [['player_id', 'wave', 'weapon_id'], 'integer'],
             [['player_id', 'wave'], 'unique', 'targetAttribute' => ['player_id', 'wave']],
-            [['weapon_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => SalmonMainWeapon2::class,
-                'targetAttribute' => ['weapon_id' => 'id'],
-            ],
-            [['player_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => SalmonPlayer2::class,
-                'targetAttribute' => ['player_id' => 'id'],
-            ],
+            [['weapon_id'], 'exist', 'skipOnError' => true, 'targetClass' => SalmonMainWeapon2::class, 'targetAttribute' => ['weapon_id' => 'id']],
+            [['player_id'], 'exist', 'skipOnError' => true, 'targetClass' => SalmonPlayer2::class, 'targetAttribute' => ['player_id' => 'id']],
         ];
     }
 
@@ -61,18 +55,18 @@ final class SalmonPlayerWeapon2 extends ActiveRecord
     }
 
     /**
-     * @return ActiveQuery<SalmonMainWeapon2>
-     */
-    public function getWeapon(): ActiveQuery
-    {
-        return $this->hasOne(SalmonMainWeapon2::class, ['id' => 'weapon_id']);
-    }
-
-    /**
      * @return ActiveQuery<SalmonPlayer2>
      */
     public function getPlayer(): ActiveQuery
     {
         return $this->hasOne(SalmonPlayer2::class, ['id' => 'player_id']);
+    }
+
+    /**
+     * @return ActiveQuery<SalmonMainWeapon2>
+     */
+    public function getWeapon(): ActiveQuery
+    {
+        return $this->hasOne(SalmonMainWeapon2::class, ['id' => 'weapon_id']);
     }
 }

@@ -34,21 +34,19 @@ final class StatWeaponKillDeath extends ActiveRecord
         return 'stat_weapon_kill_death';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['weapon_id', 'rule_id', 'kill', 'death', 'battle', 'win'], 'required'],
+            [['weapon_id', 'rule_id', 'kill', 'death', 'battle', 'win'], 'default', 'value' => null],
             [['weapon_id', 'rule_id', 'kill', 'death', 'battle', 'win'], 'integer'],
+            [['weapon_id', 'rule_id', 'kill', 'death'], 'unique', 'targetAttribute' => ['weapon_id', 'rule_id', 'kill', 'death']],
+            [['rule_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rule::class, 'targetAttribute' => ['rule_id' => 'id']],
+            [['weapon_id'], 'exist', 'skipOnError' => true, 'targetClass' => Weapon::class, 'targetAttribute' => ['weapon_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

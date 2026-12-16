@@ -12,6 +12,7 @@ namespace app\models;
 use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "user_password_recovery_key".
@@ -20,11 +21,14 @@ use yii\db\ActiveRecord;
  * @property int $user_id
  * @property string $public_id
  * @property string $secret_hash
- * @property string $created_at
+ * @property-read string $created_at
+ * @property-write string|ExpressionInterface $created_at
  * @property string|null $created_ip
- * @property string|null $used_at
+ * @property-read string|null $used_at
+ * @property-write string|ExpressionInterface|null $used_at
  * @property string|null $used_ip
- * @property string|null $revoked_at
+ * @property-read string|null $revoked_at
+ * @property-write string|ExpressionInterface|null $revoked_at
  * @property int|null $revoked_reason
  *
  * @property UserPasswordRecoveryKeyRevokeReason|null $revokedReason

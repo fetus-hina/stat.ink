@@ -35,6 +35,7 @@ final class GearConfigurationSecondary3 extends ActiveRecord
     public function rules(): array
     {
         return [
+            [['ability_id'], 'default', 'value' => null],
             [['config_id'], 'required'],
             [['config_id', 'ability_id'], 'default', 'value' => null],
             [['config_id', 'ability_id'], 'integer'],

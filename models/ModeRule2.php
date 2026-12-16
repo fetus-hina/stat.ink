@@ -30,27 +30,19 @@ final class ModeRule2 extends ActiveRecord
         return 'mode_rule2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['mode_id', 'rule_id'], 'required'],
+            [['mode_id', 'rule_id'], 'default', 'value' => null],
             [['mode_id', 'rule_id'], 'integer'],
-            [['mode_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Mode2::class, 'targetAttribute' => ['mode_id' => 'id'],
-            ],
-            [['rule_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Rule2::class, 'targetAttribute' => ['rule_id' => 'id'],
-            ],
+            [['mode_id', 'rule_id'], 'unique', 'targetAttribute' => ['mode_id', 'rule_id']],
+            [['mode_id'], 'exist', 'skipOnError' => true, 'targetClass' => Mode2::class, 'targetAttribute' => ['mode_id' => 'id']],
+            [['rule_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rule2::class, 'targetAttribute' => ['rule_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

@@ -29,21 +29,17 @@ final class StatWeaponBattleCount extends ActiveRecord
         return 'stat_weapon_battle_count';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['count'], 'required'],
+            [['count'], 'default', 'value' => null],
             [['count'], 'integer'],
+            [['rule_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rule::class, 'targetAttribute' => ['rule_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

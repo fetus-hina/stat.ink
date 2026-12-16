@@ -11,12 +11,14 @@ namespace app\models;
 
 use Override;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "event".
  *
  * @property int $id
- * @property string $date
+ * @property-read string $date
+ * @property-write string|ExpressionInterface $date
  * @property string $name
  * @property string $icon
  */
@@ -28,9 +30,6 @@ final class Event extends ActiveRecord
         return 'event';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -42,9 +41,6 @@ final class Event extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
