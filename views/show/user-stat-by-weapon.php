@@ -150,11 +150,7 @@ SortableTableAsset::register($this);
             'value' => static fn (WeaponRow $row): ?float => $row->killRatio(),
             'contentOptions' => static fn (WeaponRow $row): array => [
               'class' => 'text-right',
-              'data-sort-value' => match (true) {
-                $row->kd_available < 1 => '-1',
-                $row->deaths === 0 => $row->kills === 0 ? '0.0' : '99.9999',
-                default => (string)$row->killRatio(),
-              },
+              'data-sort-value' => (string)($row->killRatio() ?? -1),
             ],
           ],
         ],

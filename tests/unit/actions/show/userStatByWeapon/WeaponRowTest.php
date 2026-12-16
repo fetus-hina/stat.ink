@@ -12,6 +12,7 @@ namespace tests\actions\show\userStatByWeapon;
 use Codeception\Test\Unit;
 use TypeError;
 use app\actions\show\userStatByWeapon\WeaponRow;
+use app\components\helpers\KillRatio;
 
 final class WeaponRowTest extends Unit
 {
@@ -56,7 +57,7 @@ final class WeaponRowTest extends Unit
         $this->assertSame(0.5, $row->winRate());
         $this->assertSame(2, $row->killsPerBattle());
         $this->assertSame(1, $row->deathsPerBattle());
-        $this->assertSame(2, $row->killRatio());
+        $this->assertSame(2.0, $row->killRatio());
     }
 
     public function testRatesWithoutKillsAndDeaths(): void
@@ -70,8 +71,8 @@ final class WeaponRowTest extends Unit
 
     public function testKillRatioWithoutDeaths(): void
     {
-        $this->assertSame(99.999, self::row(kills: 3, deaths: 0, kdAvailable: 1)->killRatio());
-        $this->assertSame(0.0, self::row(kills: 0, deaths: 0, kdAvailable: 1)->killRatio());
+        $this->assertSame(KillRatio::INFINITY, self::row(kills: 3, deaths: 0, kdAvailable: 1)->killRatio());
+        $this->assertNull(self::row(kills: 0, deaths: 0, kdAvailable: 1)->killRatio());
     }
 
     private static function row(
