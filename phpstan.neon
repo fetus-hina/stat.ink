@@ -25,6 +25,7 @@ parameters:
 
   paths:
     - actions/
+    - attributes/
     - assets/
     - commands/
     - components/

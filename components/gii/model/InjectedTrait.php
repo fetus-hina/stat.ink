@@ -1,0 +1,111 @@
+<?php
+
+/**
+ * @copyright Copyright (C) 2026 AIZAWA Hina
+ * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
+ */
+
+declare(strict_types=1);
+
+namespace app\components\gii\model;
+
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+use ReflectionClass;
+use SplFileInfo;
+use app\attributes\Implement;
+use app\attributes\InjectTo;
+
+use function in_array;
+use function is_dir;
+use function str_replace;
+use function strcmp;
+use function strlen;
+use function substr;
+use function trait_exists;
+use function usort;
+
+/**
+ * A trait that the gii model generator uses in the models named by its #[InjectTo]
+ */
+final readonly class InjectedTrait
+{
+    /**
+     * @param class-string $name The name of the trait
+     * @param list<class-string> $targets The models that use the trait
+     * @param list<class-string> $interfaces The interfaces that the models implement with the trait
+     */
+    public function __construct(
+        public string $name,
+        public array $targets,
+        public array $interfaces,
+    ) {
+    }
+
+    /**
+     * Reads the attributes of a trait, or returns null if it is not a trait with #[InjectTo]
+     */
+    public static function fromTrait(string $name): ?self
+    {
+        if (!trait_exists($name)) {
+            return null;
+        }
+
+        $reflection = new ReflectionClass($name);
+        $injectTo = $reflection->getAttributes(InjectTo::class)[0] ?? null;
+        if ($injectTo === null) {
+            return null;
+        }
+
+        $implement = $reflection->getAttributes(Implement::class)[0] ?? null;
+
+        return new self(
+            $reflection->getName(),
+            $injectTo->newInstance()->targetClasses,
+            $implement?->newInstance()->interfaces ?? [],
+        );
+    }
+
+    /**
+     * Finds the traits with #[InjectTo] in a directory of a namespace and its subdirectories, sorted by name
+     *
+     * @return list<self>
+     */
+    public static function findIn(string $directory, string $namespace): array
+    {
+        if (!is_dir($directory)) {
+            return [];
+        }
+
+        $results = [];
+        $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory));
+        foreach ($files as $file) {
+            if (!$file instanceof SplFileInfo || !$file->isFile() || $file->getExtension() !== 'php') {
+                continue;
+            }
+
+            $subNamespace = str_replace('/', '\\', substr($file->getPath(), strlen($directory)));
+            $trait = self::fromTrait($namespace . $subNamespace . '\\' . $file->getBasename('.php'));
+            if ($trait !== null) {
+                $results[] = $trait;
+            }
+        }
+
+        usort($results, static fn (self $a, self $b): int => strcmp($a->name, $b->name));
+
+        return $results;
+    }
+
+    public function shortName(): string
+    {
+        return new ReflectionClass($this->name)->getShortName();
+    }
+
+    /**
+     * @param string $className The fully qualified name of a model class
+     */
+    public function injectsInto(string $className): bool
+    {
+        return in_array($className, $this->targets, true);
+    }
+}
