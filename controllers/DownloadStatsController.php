@@ -37,8 +37,8 @@ final class DownloadStatsController extends Controller
     public function actions(): array
     {
         return [
-            'index' => [ 'class' => IndexAction::class ],
-            'weapon-rule-map' => [ 'class' => WeaponRuleMapAction::class ],
+            'index' => IndexAction::class,
+            'weapon-rule-map' => WeaponRuleMapAction::class,
         ];
     }
 }

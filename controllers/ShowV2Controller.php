@@ -63,22 +63,22 @@ final class ShowV2Controller extends Controller
     public function actions(): array
     {
         return [
-            'battle' => [ 'class' => BattleAction::class ],
-            'edit-battle' => [ 'class' => EditBattleAction::class ],
-            'user' => [ 'class' => UserAction::class ],
-            // 'user-stat-by-map' => [ 'class' => UserStatByMapAction::class ],
-            'user-stat-by-map-rule' => [ 'class' => UserStatByMapRuleAction::class ],
-            // 'user-stat-by-map-rule-detail' => [ 'class' => UserStatByMapRuleDetailAction::class ],
-            // 'user-stat-by-rule' => [ 'class' => UserStatByRuleAction::class ],
-            'user-stat-by-weapon' => [ 'class' => UserStatByWeaponAction::class ],
-            // 'user-stat-cause-of-death' => [ 'class' => UserStatCauseOfDeathAction::class ],
-            'user-stat-gachi' => [ 'class' => UserStatGachiAction::class ],
-            'user-stat-monthly-report' => [ 'class' => UserStatMonthlyReportAction::class ],
-            'user-stat-nawabari' => [ 'class' => UserStatNawabariAction::class ],
-            'user-stat-report' => [ 'class' => UserStatReportAction::class ],
-            'user-stat-splatfest' => [ 'class' => UserStatSplatfestAction::class ],
-            // 'user-stat-vs-weapon' => [ 'class' => UserStatVsWeaponAction::class ],
-            // 'user-stat-weapon' => [ 'class' => UserStatWeaponAction::class ],
+            'battle' => BattleAction::class,
+            'edit-battle' => EditBattleAction::class,
+            'user' => UserAction::class,
+            // 'user-stat-by-map' => UserStatByMapAction::class,
+            'user-stat-by-map-rule' => UserStatByMapRuleAction::class,
+            // 'user-stat-by-map-rule-detail' => UserStatByMapRuleDetailAction::class,
+            // 'user-stat-by-rule' => UserStatByRuleAction::class,
+            'user-stat-by-weapon' => UserStatByWeaponAction::class,
+            // 'user-stat-cause-of-death' => UserStatCauseOfDeathAction::class,
+            'user-stat-gachi' => UserStatGachiAction::class,
+            'user-stat-monthly-report' => UserStatMonthlyReportAction::class,
+            'user-stat-nawabari' => UserStatNawabariAction::class,
+            'user-stat-report' => UserStatReportAction::class,
+            'user-stat-splatfest' => UserStatSplatfestAction::class,
+            // 'user-stat-vs-weapon' => UserStatVsWeaponAction::class,
+            // 'user-stat-weapon' => UserStatWeaponAction::class,
         ];
     }
 }

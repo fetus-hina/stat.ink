@@ -36,7 +36,7 @@ final class FestController extends Controller
     public function actions(): array
     {
         return [
-            'view' => [ 'class' => ViewAction::class ],
+            'view' => ViewAction::class,
         ];
     }
 }

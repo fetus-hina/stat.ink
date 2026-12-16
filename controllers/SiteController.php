@@ -81,19 +81,13 @@ final class SiteController extends Controller
                     YiiAsset::class,
                 ],
             ],
-            'index' => [
-                'class' => IndexAction::class,
-            ],
-            'license' => [
-                'class' => LicenseAction::class,
-            ],
+            'index' => IndexAction::class,
+            'license' => LicenseAction::class,
             'privacy' => [
                 'class' => SimpleAction::class,
                 'view' => 'privacy',
             ],
-            'start' => [
-                'class' => StartAction::class,
-            ],
+            'start' => StartAction::class,
             'kamiup' => [
                 'class' => SimpleAction::class,
                 'view' => 'kamiup',
