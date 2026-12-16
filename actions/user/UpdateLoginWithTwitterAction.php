@@ -9,9 +9,7 @@ declare(strict_types=1);
 
 namespace app\actions\user;
 
-use GuzzleHttp\Client as GuzzleClient;
 use League\OAuth1\Client\Credentials\TemporaryCredentials;
-use League\OAuth1\Client\Credentials\TokenCredentials;
 use League\OAuth1\Client\Server\Twitter as TwitterServer;
 use Override;
 use RuntimeException;
@@ -19,6 +17,7 @@ use Throwable;
 use Yii;
 use app\actions\user\traits\UpdateLoginFailureTrait;
 use app\components\helpers\AppParams;
+use app\components\helpers\TwitterV2User;
 use app\components\helpers\TypeHelper;
 use app\components\helpers\db\DeleteResult;
 use app\models\LoginWithTwitter;
@@ -37,7 +36,6 @@ final class UpdateLoginWithTwitterAction extends Action
     use UpdateLoginFailureTrait;
 
     private const string SESSION_KEY_TEMP_CREDS = 'oauth1tempcreds.twitter.update';
-    private const string TWITTER_V2_USERS_ME = 'https://api.twitter.com/2/users/me';
 
     #[Override]
     public function init(): void
@@ -71,7 +69,7 @@ final class UpdateLoginWithTwitterAction extends Action
                     TypeHelper::stringOrNull($request->get('oauth_verifier')) ?? '',
                 );
 
-                $twUser = $this->fetchTwitterV2User($twitter, $tokenCredentials);
+                $twUser = TwitterV2User::fetch($twitter, $tokenCredentials);
                 if ($twUser === null) {
                     throw new RuntimeException('Failed to fetch your information from Twitter');
                 }
@@ -160,35 +158,5 @@ final class UpdateLoginWithTwitterAction extends Action
         $tempCreds->setIdentifier($identifier);
         $tempCreds->setSecret($secret);
         return $tempCreds;
-    }
-
-    /**
-     * Returns null when the response has no user ID
-     *
-     * @return array{id: int, username: string|null, name: string|null}|null
-     */
-    private function fetchTwitterV2User(TwitterServer $twitter, TokenCredentials $tokenCredentials): ?array
-    {
-        $url = self::TWITTER_V2_USERS_ME;
-        $headers = $twitter->getHeaders($tokenCredentials, 'GET', $url);
-        $client = new GuzzleClient();
-        $response = $client->get($url, ['headers' => $headers]);
-        $json = Json::decode((string)$response->getBody());
-        $data = is_array($json) ? ($json['data'] ?? null) : null;
-        if (!is_array($data)) {
-            return null;
-        }
-
-        // The ID comes as a string; the column is an integer
-        $id = TypeHelper::intOrNull($data['id'] ?? null);
-        if ($id === null) {
-            return null;
-        }
-
-        return [
-            'id' => $id,
-            'username' => TypeHelper::stringOrNull($data['username'] ?? null),
-            'name' => TypeHelper::stringOrNull($data['name'] ?? null),
-        ];
     }
 }

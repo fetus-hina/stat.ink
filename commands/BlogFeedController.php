@@ -10,12 +10,8 @@ declare(strict_types=1);
 namespace app\commands;
 
 use DateTimeInterface;
-use GuzzleHttp\Client as GuzzleHttpClient;
 use Laminas\Feed\Reader\Entry\EntryInterface;
-use Laminas\Feed\Reader\Http\ClientInterface as FeedReaderHttpClientInterface;
-use Laminas\Feed\Reader\Http\Psr7ResponseDecorator;
 use Laminas\Feed\Reader\Reader as FeedReader;
-use Override;
 use RuntimeException;
 use TypeError;
 use Yii;
@@ -24,10 +20,13 @@ use app\models\BlogEntry;
 use jp3cki\uuid\NS as UuidNS;
 use jp3cki\uuid\Uuid;
 use yii\console\Controller;
+use yii\httpclient\Client as HttpClient;
+use yii\httpclient\CurlTransport;
 
 use function count;
 use function preg_match;
 use function printf;
+use function sprintf;
 use function usort;
 
 final class BlogFeedController extends Controller
@@ -47,18 +46,27 @@ final class BlogFeedController extends Controller
     private function fetchFeed(): array
     {
         echo "Fetching feed...\n";
-        FeedReader::setHttpClient(
-            new class () implements FeedReaderHttpClientInterface {
-                #[Override]
-                public function get($uri): Psr7ResponseDecorator
-                {
-                    return new Psr7ResponseDecorator(
-                        new GuzzleHttpClient()->request('GET', $uri),
-                    );
-                }
-            },
-        );
-        $feed = FeedReader::import('https://blog.fetus.jp/category/website/stat-ink/feed');
+        $client = Yii::createObject([
+            'class' => HttpClient::class,
+            'transport' => Yii::createObject(['class' => CurlTransport::class]),
+        ]);
+        $response = $client->createRequest()
+            ->setOptions([
+                'timeout' => 30,
+                'userAgent' => sprintf(
+                    'stat.ink/%s (+https://github.com/fetus-hina/stat.ink)',
+                    Yii::$app->version,
+                ),
+                'followLocation' => true,
+                'maxRedirects' => 5,
+            ])
+            ->setMethod('GET')
+            ->setUrl('https://blog.fetus.jp/category/website/stat-ink/feed')
+            ->send();
+        if (!$response->isOk) {
+            throw new RuntimeException(sprintf('Could not fetch the feed, HTTP %s', $response->statusCode));
+        }
+        $feed = FeedReader::importString($response->content);
         echo "done.\n";
         $ret = [];
         foreach ($feed as $entry) {
