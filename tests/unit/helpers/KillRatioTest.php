@@ -14,6 +14,11 @@ use app\components\helpers\KillRatio;
 
 final class KillRatioTest extends Unit
 {
+    public function testInfinityIsShownAsANumber(): void
+    {
+        $this->assertSame(99.99, KillRatio::INFINITY);
+    }
+
     /**
      * @dataProvider killRatioProvider
      */
@@ -29,9 +34,30 @@ final class KillRatioTest extends Unit
     {
         return [
             'typical' => [3, 2, 1.5],
-            'no deaths' => [3, 0, 99.99],
+            'no deaths' => [3, 0, KillRatio::INFINITY],
             'no kills nor deaths' => [0, 0, null],
             'no kills' => [0, 2, 0.0],
+        ];
+    }
+
+    /**
+     * @dataProvider fromAveragesProvider
+     */
+    public function testFromAverages(float $avgKills, float $avgDeaths, ?float $expected): void
+    {
+        $this->assertSame($expected, KillRatio::fromAverages($avgKills, $avgDeaths));
+    }
+
+    /**
+     * @return array<string, array{float, float, float|null}>
+     */
+    public static function fromAveragesProvider(): array
+    {
+        return [
+            'typical' => [4.5, 3.0, 1.5],
+            'no deaths' => [4.5, 0.0, KillRatio::INFINITY],
+            'no kills nor deaths' => [0.0, 0.0, null],
+            'no kills' => [0.0, 3.0, 0.0],
         ];
     }
 }
