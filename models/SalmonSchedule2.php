@@ -12,7 +12,7 @@ namespace app\models;
 use DateTimeImmutable;
 use Override;
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\db\DeleteResult;
 use app\models\query\SalmonSchedule2Query;
 use yii\db\ActiveQuery;

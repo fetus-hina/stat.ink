@@ -15,7 +15,7 @@ use DateTimeZone;
 use Override;
 use UnexpectedValueException;
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\DateTimeLocal;
 use app\components\helpers\PrefixedKey;

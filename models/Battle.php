@@ -16,6 +16,7 @@ use Throwable;
 use Yii;
 use app\components\ability\Effect;
 use app\components\ability\effect\Base as AbilityEffect;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\Differ;
@@ -613,7 +614,7 @@ final class Battle extends ActiveRecord
                 break;
             }
         }
-        $this->period = \app\components\helpers\Battle::calcPeriod($time);
+        $this->period = BattleHelper::calcPeriod($time);
     }
 
     public function setBonus(): void

@@ -18,7 +18,7 @@ use Override;
 use Throwable;
 use Yii;
 use ZipArchive;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Battle2;

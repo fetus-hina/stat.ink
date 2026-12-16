@@ -10,7 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\components\helpers\Battle;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use stdClass;
 use yii\db\ActiveQuery;
@@ -100,11 +100,11 @@ final class Schedule2 extends ActiveRecord
 
     public static function getInfo(): stdClass
     {
-        $currentPeriod = Battle::calcPeriod2(
+        $currentPeriod = BattleHelper::calcPeriod2(
             DateTimeHelper::requestTime(),
         );
         $formatter = static fn (int $period): array => array_merge(
-            ['_t' => Battle::periodToRange2($period)],
+            ['_t' => BattleHelper::periodToRange2($period)],
             ArrayHelper::map(
                 static::find()
                         ->andWhere(['period' => $period])

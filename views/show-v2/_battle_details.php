@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 use app\assets\FontAwesomeAsset;
 use app\assets\PhotoSwipeAsset;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeHelper;
 use app\components\helpers\DetailViewHelper;
 use app\components\helpers\TypeHelper;

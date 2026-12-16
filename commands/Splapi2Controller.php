@@ -12,7 +12,7 @@ namespace app\commands;
 use RuntimeException;
 use UnexpectedValueException;
 use Yii;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Map2;
 use app\models\Rule2;

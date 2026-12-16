@@ -12,7 +12,7 @@ namespace app\components\db;
 use DateTime;
 use DateTimeInterface;
 use RuntimeException;
-use app\components\helpers\Battle as BattleHelper;
+use app\components\helpers\BattleHelper;
 use app\components\helpers\TypeHelper;
 use yii\db\Query;
 
