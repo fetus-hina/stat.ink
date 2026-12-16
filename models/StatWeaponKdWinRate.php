@@ -28,7 +28,7 @@ use yii\db\ActiveRecord;
  * @property Rule $rule
  * @property Weapon $weapon
  */
-final class StatWeaponKDWinRate extends ActiveRecord
+final class StatWeaponKdWinRate extends ActiveRecord
 {
     #[Override]
     public static function tableName(): string

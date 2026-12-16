@@ -15,7 +15,7 @@ use app\components\helpers\DateTimeHelper;
 use app\components\helpers\TypeHelper;
 use app\models\Map;
 use app\models\Rule;
-use app\models\StatWeaponKDWinRate;
+use app\models\StatWeaponKdWinRate;
 use app\models\StatWeaponKillDeath;
 use app\models\Weapon;
 use app\models\WeaponType;
@@ -174,7 +174,7 @@ final class WeaponAction extends Action
      */
     public function getMapWinPercentage(): array
     {
-        $table = StatWeaponKDWinRate::tableName();
+        $table = StatWeaponKdWinRate::tableName();
         $map = Map::tableName();
         $query = new Query()
             ->select([

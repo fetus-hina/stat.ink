@@ -178,7 +178,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_weapon3_x_usage_range --modelClass=StatWeapon3XUsageRange
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_weapon3_x_usage_term --modelClass=StatWeapon3XUsageTerm
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_weapon_battle_count --modelClass=StatWeaponBattleCount
-./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_weapon_kd_win_rate --modelClass=StatWeaponKDWinRate
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_weapon_kd_win_rate --modelClass=StatWeaponKdWinRate
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_weapon_kill_death --modelClass=StatWeaponKillDeath
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_weapon_use_count --modelClass=StatWeaponUseCount
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_weapon_use_count_per_week --modelClass=StatWeaponUseCountPerWeek

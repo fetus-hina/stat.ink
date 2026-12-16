@@ -49,7 +49,7 @@ use app\models\StatEntireUser3;
 use app\models\StatWeapon2UseCount;
 use app\models\StatWeapon2UseCountPerMonth;
 use app\models\StatWeapon2UseCountPerWeek;
-use app\models\StatWeaponKDWinRate;
+use app\models\StatWeaponKdWinRate;
 use app\models\StatWeaponUseCount;
 use app\models\StatWeaponUseCountPerWeek;
 use app\models\StatWeaponVsWeapon;
@@ -433,7 +433,7 @@ final class StatController extends Controller
         $db = Yii::$app->db;
         $transaction = $db->beginTransaction();
 
-        StatWeaponKDWinRate::deleteAll();
+        StatWeaponKdWinRate::deleteAll();
 
         $select = new Query()
             ->select([
@@ -519,7 +519,7 @@ final class StatController extends Controller
 
         $sql = sprintf(
             'INSERT INTO {{%s}} ( %s ) %s',
-            StatWeaponKDWinRate::tableName(),
+            StatWeaponKdWinRate::tableName(),
             implode(', ', array_map(
                 static fn ($col): string => "[[{$col}]]",
                 array_keys($select->select ?? throw new LogicException('No columns selected')),
@@ -528,7 +528,7 @@ final class StatController extends Controller
         );
         $db->createCommand($sql)->execute();
         $transaction->commit();
-        $db->createCommand(sprintf('VACUUM ANALYZE {{%s}}', StatWeaponKDWinRate::tableName()))->execute();
+        $db->createCommand(sprintf('VACUUM ANALYZE {{%s}}', StatWeaponKdWinRate::tableName()))->execute();
     }
 
     /**

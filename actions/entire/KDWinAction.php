@@ -19,7 +19,7 @@ use app\models\BattleFilterForm;
 use app\models\GameMode;
 use app\models\Map;
 use app\models\Rule;
-use app\models\StatWeaponKDWinRate;
+use app\models\StatWeaponKdWinRate;
 use app\models\WeaponType;
 use yii\db\Query;
 use yii\web\ViewAction as BaseAction;
@@ -92,7 +92,7 @@ final class KDWinAction extends BaseAction
      */
     private function query(Rule $rule, BattleFilterForm $filter): array
     {
-        $t = StatWeaponKDWinRate::tableName();
+        $t = StatWeaponKdWinRate::tableName();
         $query = new Query()
             ->select([
                 'kill' => "{{{$t}}}.[[kill]]",
