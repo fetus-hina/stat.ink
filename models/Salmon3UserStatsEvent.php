@@ -46,7 +46,6 @@ final class Salmon3UserStatsEvent extends ActiveRecord
             [['user_id', 'map_id', 'tide_id', 'waves', 'cleared', 'total_quota', 'total_delivered'], 'required'],
             [['user_id', 'map_id', 'tide_id', 'event_id', 'waves', 'cleared', 'total_quota', 'total_delivered'], 'default', 'value' => null],
             [['user_id', 'map_id', 'tide_id', 'event_id', 'waves', 'cleared', 'total_quota', 'total_delivered'], 'integer'],
-            [['user_id', 'map_id', 'tide_id'], 'unique', 'targetAttribute' => ['user_id', 'map_id', 'tide_id']],
             [['user_id', 'map_id', 'tide_id', 'event_id'], 'unique', 'targetAttribute' => ['user_id', 'map_id', 'tide_id', 'event_id']],
             [['event_id'], 'exist', 'skipOnError' => true, 'targetClass' => SalmonEvent3::class, 'targetAttribute' => ['event_id' => 'id']],
             [['map_id'], 'exist', 'skipOnError' => true, 'targetClass' => SalmonMap3::class, 'targetAttribute' => ['map_id' => 'id']],

@@ -39,8 +39,9 @@ final class Battle3PlayedWith extends ActiveRecord
     public function rules(): array
     {
         return [
+            [['count_teammate', 'count_opponent'], 'default', 'value' => null],
             [['user_id', 'name', 'number', 'ref_id', 'count', 'disconnect'], 'required'],
-            [['user_id', 'count', 'disconnect'], 'default', 'value' => null],
+            [['user_id', 'count', 'disconnect', 'count_teammate', 'count_opponent'], 'default', 'value' => null],
             [['user_id', 'count', 'disconnect', 'count_teammate', 'count_opponent'], 'integer'],
             [['name'], 'string', 'max' => 10],
             [['number', 'ref_id'], 'string', 'max' => 32],
