@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use app\assets\AppLinkAsset;
 use app\assets\UserMiniinfoAsset;
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
 use app\components\widgets\ActivityWidget;
 use app\components\widgets\Icon;
@@ -71,6 +72,10 @@ $f = Yii::$app->formatter;
     : Html::encode($value),
 ) ?>
 <?php $na = Yii::t('app', 'N/A') ?>
+<?php $killRatio = static function (int $kill, int $death) use ($f, $na): string {
+  $ratio = KillRatio::fromCounts($kill, $death);
+  return $ratio === null ? $na : $f->asDecimal($ratio, 2);
+} ?>
     <div class="row">
       <?= $boxEx(
         Html::tag(
@@ -113,12 +118,7 @@ $f = Yii::$app->formatter;
       ) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Kill Ratio'),
-        ($stat->total_kill === 0 && $stat->total_death === 0)
-          ? $na
-          : ($stat->total_death === 0
-            ? '∞'
-            : $f->asDecimal($stat->total_kill / $stat->total_death, 2)
-          ),
+        $killRatio($stat->total_kill, $stat->total_death),
         ($stat->total_kill === 0 && $stat->total_death === 0)
           ? $na
           : vsprintf('%s: %s', [
@@ -151,12 +151,7 @@ $f = Yii::$app->formatter;
       <?= $box(Yii::t('app-results', 'Win %'), $stat->nawabari_wp === null ? $na : $f->asPercent($stat->nawabari_wp / 100, 1)) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Kill Ratio'),
-        ($stat->nawabari_kill === 0 && $stat->nawabari_death === 0)
-          ? $na
-          : ($stat->nawabari_death === 0
-            ? '∞'
-            : $f->asDecimal($stat->nawabari_kill / $stat->nawabari_death, 2)
-          ),
+        $killRatio($stat->nawabari_kill, $stat->nawabari_death),
         ($stat->nawabari_kill === 0 && $stat->nawabari_death === 0)
           ? null
           : vsprintf('%s: %s', [
@@ -238,12 +233,7 @@ $f = Yii::$app->formatter;
       ) . "\n" ?>
       <?= $box(
         Yii::t('app-results', 'Kill Ratio'),
-        ($stat->gachi_kill === 0 && $stat->gachi_death === 0)
-          ? $na
-          : ($stat->gachi_death === 0
-            ? '∞'
-            : $f->asDecimal($stat->gachi_kill / $stat->gachi_death, 2)
-          ),
+        $killRatio($stat->gachi_kill, $stat->gachi_death),
         ($stat->gachi_kill === 0 && $stat->gachi_death === 0)
           ? null
           : vsprintf('%s: %s', [

@@ -55,11 +55,7 @@ OgpHelper::profileV3($this, $user, $permLink);
           $summary->wp === null ? '-' : $fmt->asPercent($summary->wp / 100, 1),
           $summary->averageKills() === null ? '-' : $fmt->asDecimal($summary->averageKills(), 2),
           $summary->averageDeaths() === null ? '-' : $fmt->asDecimal($summary->averageDeaths(), 2),
-          match (true) {
-            $summary->killRatio() === null => '-',
-            is_infinite($summary->killRatio()) => '∞',
-            default => $fmt->asDecimal($summary->killRatio(), 2),
-          },
+          $summary->killRatio() === null ? '-' : $fmt->asDecimal($summary->killRatio(), 2),
         ]),
       );
     })(),

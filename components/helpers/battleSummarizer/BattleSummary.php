@@ -9,9 +9,8 @@ declare(strict_types=1);
 
 namespace app\components\helpers\battleSummarizer;
 
+use app\components\helpers\KillRatio;
 use app\components\helpers\TypeHelper;
-
-use const INF;
 
 /**
  * The summary of a user's battles, as BattleSummarizer computes it
@@ -206,16 +205,12 @@ final readonly class BattleSummary
     }
 
     /**
-     * Returns the kills per death, INF for kills without deaths, or null for neither of them
+     * @see KillRatio::fromCounts()
      */
     public function killRatio(): ?float
     {
         [$kill, $death] = $this->killsAndDeaths();
-        return match (true) {
-            $kill === 0 && $death === 0 => null,
-            $death === 0 => INF,
-            default => $kill / $death,
-        };
+        return KillRatio::fromCounts($kill, $death);
     }
 
     /**
