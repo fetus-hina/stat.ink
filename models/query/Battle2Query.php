@@ -314,12 +314,12 @@ final class Battle2Query extends ActiveQuery
                         $options['filter'],
                         (int)$match[1],
                     );
-                    if (($range ?? []) !== [] && $range['min_id'] !== 0 && $range['max_id'] !== 0) {
+                    if ($range !== null && $range->hasValidIds()) {
                         $this->andWhere([
                             'between',
                             'battle2.id',
-                            $range['min_id'],
-                            $range['max_id'],
+                            $range->minId,
+                            $range->maxId,
                         ]);
                     }
                 } elseif (preg_match('/^last-(\d+)-periods$/', $term, $match) === 1) {

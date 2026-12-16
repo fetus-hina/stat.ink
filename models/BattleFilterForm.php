@@ -405,12 +405,12 @@ final class BattleFilterForm extends Model
             default:
                 if (preg_match('/^last-(\d+)-battles/', $this->term ?? '', $match) === 1) {
                     $range = BattleHelper::getNBattlesRange($this, (int)$match[1]);
-                    if (($range ?? []) === [] || $range['min_id'] < 1 || $range['max_id'] < 1) {
+                    if ($range === null || !$range->hasValidIds()) {
                         break;
                     }
                     $push('term', 'term');
-                    $push('term_from', $format($parse($range['min_at'])));
-                    $push('term_to', $format($parse($range['max_at'])));
+                    $push('term_from', $format($parse($range->minAt)));
+                    $push('term_to', $format($parse($range->maxAt)));
                     $push('timezone', $tz);
                 } elseif (preg_match('/^v\d+/', $this->term ?? '') === 1) {
                     $push('term', $this->term);

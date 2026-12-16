@@ -73,10 +73,8 @@ final class Battle
 
     /**
      * Returns null when there are no battles
-     *
-     * @return array{min_id: int, max_id: int, min_at: string, max_at: string}|null
      */
-    public static function getNBattlesRange(BattleFilterForm $filter, int $num): ?array
+    public static function getNBattlesRange(BattleFilterForm $filter, int $num): ?BattleIdRange
     {
         $filter = clone $filter;
         $filter->term = null;
@@ -100,15 +98,13 @@ final class Battle
                 '(%s) {{t}}',
                 $subQuery->createCommand()->rawSql,
             ));
-        return self::toBattleRange($query->createCommand()->queryOne());
+        return BattleIdRange::fromRow($query->createCommand()->queryOne());
     }
 
     /**
      * Returns null when there are no battles
-     *
-     * @return array{min_id: int, max_id: int, min_at: string, max_at: string}|null
      */
-    public static function getNBattlesRange2(Battle2FilterForm $filter, int $num): ?array
+    public static function getNBattlesRange2(Battle2FilterForm $filter, int $num): ?BattleIdRange
     {
         $filter = clone $filter;
         $filter->term = null;
@@ -136,38 +132,7 @@ final class Battle
                 $subQuery->createCommand()->rawSql,
             ));
 
-        return self::toBattleRange($query->createCommand()->queryOne());
-    }
-
-    /**
-     * Converts the row of getNBattlesRange() and getNBattlesRange2()
-     *
-     * Returns null when there is no row, or when the aggregates are NULL (no battles).
-     *
-     * @param array<string, mixed>|false $row
-     * @return array{min_id: int, max_id: int, min_at: string, max_at: string}|null
-     */
-    public static function toBattleRange(array|false $row): ?array
-    {
-        if ($row === false) {
-            return null;
-        }
-
-        // The aggregates are NULL when there are no battles
-        $minId = TypeHelper::intOrNull($row['min_id'] ?? null);
-        $maxId = TypeHelper::intOrNull($row['max_id'] ?? null);
-        $minAt = TypeHelper::stringOrNull($row['min_at'] ?? null);
-        $maxAt = TypeHelper::stringOrNull($row['max_at'] ?? null);
-        if ($minId === null || $maxId === null || $minAt === null || $maxAt === null) {
-            return null;
-        }
-
-        return [
-            'min_id' => $minId,
-            'max_id' => $maxId,
-            'min_at' => $minAt,
-            'max_at' => $maxAt,
-        ];
+        return BattleIdRange::fromRow($query->createCommand()->queryOne());
     }
 
     /**
