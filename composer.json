@@ -46,6 +46,7 @@
     "statink/yii2-spl1-stages": "^1.0.3",
     "statink/yii2-spl2-stages": "^1.0.2",
     "statink/yii2-twitter-webintents": "^1.0.3",
+    "symfony/polyfill-php86": "^1.44.1",
     "symfony/serializer": "^8.2.1",
     "symfony/uid": "^8.2.1",
     "symfony/yaml": "^8.2.1",
