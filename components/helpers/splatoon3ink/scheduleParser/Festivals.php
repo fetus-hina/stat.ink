@@ -15,11 +15,10 @@ use app\components\helpers\splatoon3ink\ScheduleParser;
 use app\models\api\v3\postBattle\TypeHelperTrait;
 use yii\helpers\ArrayHelper;
 
+use function clamp;
 use function fwrite;
 use function is_array;
 use function is_string;
-use function max;
-use function min;
 use function round;
 use function uasort;
 use function vsprintf;
@@ -131,10 +130,10 @@ trait Festivals
         $a = round(TypeHelper::float($color['a'] ?? null) * 255);
 
         return vsprintf('%02x%02x%02x%02x', [
-            min(255, max(0, $r)),
-            min(255, max(0, $g)),
-            min(255, max(0, $b)),
-            min(255, max(0, $a)),
+            clamp($r, 0, 255),
+            clamp($g, 0, 255),
+            clamp($b, 0, 255),
+            clamp($a, 0, 255),
         ]);
     }
 }

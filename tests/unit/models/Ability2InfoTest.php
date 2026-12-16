@@ -35,4 +35,26 @@ final class Ability2InfoTest extends Unit
         $this->assertSame(300.0, Ability2Info::damageCap(100.0));
         $this->assertSame(300.0, Ability2Info::damageCap(150.0));
     }
+
+    /**
+     * @dataProvider provide57Format
+     */
+    public function testGet57Format(int $primary, int $secondary, int $expected): void
+    {
+        $info = new Ability2Info(['primary' => $primary, 'secondary' => $secondary]);
+        $this->assertSame($expected, $info->get57Format());
+    }
+
+    /**
+     * @return array<string, array{int, int, int}>
+     */
+    public static function provide57Format(): array
+    {
+        return [
+            'none' => [0, 0, 0],
+            'typical' => [1, 2, 16],
+            'the maximum' => [3, 9, 57],
+            'beyond the maximum' => [5, 9, 57],
+        ];
+    }
 }
