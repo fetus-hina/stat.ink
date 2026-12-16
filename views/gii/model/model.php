@@ -5,6 +5,21 @@
  * @license https://github.com/fetus-hina/stat.ink/blob/master/LICENSE MIT
  */
 
+/**
+ * This is the template for generating the model class of a specified table.
+ *
+ * It follows the default template of yii2-gii (src/generators/model/default/model.php) section by section,
+ * and generates the code to the coding standard of this project:
+ *
+ * - strict_types, final classes, native types and #[Override]
+ * - Imports in place of fully qualified names, ::class in place of ::className(), and self::class for the class itself
+ * - Column types as PHPStan reads them: numeric-string for decimal columns, and separate read and write types
+ *   for the columns that accept expressions
+ * - Nullable types for nullable columns and for hasOne relations that may find nothing
+ *
+ * The ENUM constants and methods, and the column comments of the default template are not generated.
+ */
+
 declare(strict_types=1);
 
 use app\components\helpers\GitHelper;
@@ -20,15 +35,24 @@ use yii\web\View;
  * @var TableSchema $tableSchema
  * @var View $this
  * @var array<string, array{string, string, bool}> $relations list of relations (name => [code, class name, has many])
- * @var array<string, string> $labels list of attribute labels
+ * @var array<string, string> $labels list of attribute labels (name => label)
  * @var string $className class name
- * @var string $queryClassName query class name
  * @var string $tableName full table name
  * @var string[] $rules list of validation rules
+ * @var string|false $queryClassName query class name, or false if the query class is not generated
  */
 
-$path = Yii::getAlias('@app/models/' . $className . '.php');
+$path = Yii::getAlias('@' . str_replace('\\', '/', TypeHelper::string($generator->ns)) . '/' . $className . '.php');
+$hasCustomDb = $generator->db !== 'db';
 
+// The type read from the DB. ColumnSchema::$phpType gives the type name as gettype() does
+$readType = static fn (ColumnSchema $column): string => match (true) {
+  $column->type === Schema::TYPE_DECIMAL => 'numeric-string',
+  $column->phpType === 'integer' => 'int',
+  $column->phpType === 'boolean' => 'bool',
+  $column->phpType === 'double' => 'float',
+  default => (string)$column->phpType,
+};
 // The type accepted on assignment, when it differs from the type read from the DB
 $writeType = static fn (ColumnSchema $column): ?string => match ($column->type) {
   Schema::TYPE_DECIMAL => 'float|string',
@@ -38,19 +62,12 @@ $writeType = static fn (ColumnSchema $column): ?string => match ($column->type) 
   Schema::TYPE_TIMESTAMP => 'string|ExpressionInterface',
   default => null,
 };
-// The native name of the PHP type of a column, which ColumnSchema::$phpType gives as gettype() does
-$nativeTypeName = static fn (string $type): string => match ($type) {
-  'integer' => 'int',
-  'boolean' => 'bool',
-  'double' => 'float',
-  default => $type,
-};
 $nullable = static fn (ColumnSchema $column, ?string $type): ?string => $type !== null && $column->allowNull
   ? $type . '|null'
   : $type;
 // A hasOne relation is non-null only when its link is a foreign key of this table whose columns are all NOT NULL
 $relationNullable = static function (string $code, bool $hasMany) use ($tableSchema): bool {
-  if ($hasMany || preg_match('/->hasOne\(\s*[\w\\\\]+::class(?:Name\(\))?,\s*\[(.*?)\]\s*\)/s', $code, $match) !== 1) {
+  if ($hasMany || preg_match('/->hasOne\(\s*[\w\\\\]+::class,\s*\[(.*?)\]\s*\)/s', $code, $match) !== 1) {
     return !$hasMany;
   }
 
@@ -76,10 +93,23 @@ $relationNullable = static function (string $code, bool $hasMany) use ($tableSch
 
   return true;
 };
+
+// References to the class itself, as in the rules and relations of a self-referencing table, use self::class
+$selfReference = static fn (string $code): string => (string)preg_replace(
+  '/(?<![\\w\\\\])' . preg_quote($className, '/') . '::class\b/',
+  'self::class',
+  $code,
+);
+
 $useExpressionInterface = array_any(
   $tableSchema->columns,
   static fn (ColumnSchema $column): bool => str_contains((string)$writeType($column), 'ExpressionInterface'),
 );
+// The query class, imported when it is in another namespace
+$queryClass = TypeHelper::isBlank($queryClassName) ? null : (string)$queryClassName;
+$queryClassImport = $queryClass !== null && $generator->ns !== $generator->queryNs
+  ? TypeHelper::string($generator->queryNs) . '\\' . $queryClass
+  : null;
 
 echo "<?php\n";
 echo "\n";
@@ -94,13 +124,20 @@ declare(strict_types=1);
 namespace <?= TypeHelper::string($generator->ns) ?>;
 
 use Override;
+<?php if ($hasCustomDb || $generator->enableI18N): ?>
 use Yii;
-<?php if ($generator->db !== 'db'): ?>
+<?php endif; ?>
+<?php if ($hasCustomDb): ?>
 use app\components\helpers\TypeHelper;
 <?php endif; ?>
+<?php if ($queryClassImport !== null): ?>
+use <?= $queryClassImport ?>;
+<?php endif; ?>
+<?php if ($relations !== []): ?>
 use yii\db\ActiveQuery;
+<?php endif; ?>
 use <?= ltrim($generator->baseClass, '\\') ?>;
-<?php if ($generator->db !== 'db'): ?>
+<?php if ($hasCustomDb): ?>
 use yii\db\Connection;
 <?php endif; ?>
 <?php if ($useExpressionInterface): ?>
@@ -111,7 +148,7 @@ use yii\db\ExpressionInterface;
  * This is the model class for table "<?= $generator->generateTableName($tableName) ?>".
  *
 <?php foreach ($tableSchema->columns as $column): ?>
-<?php $columnReadType = $nullable($column, $column->type === Schema::TYPE_DECIMAL ? 'numeric-string' : $nativeTypeName($column->phpType)); ?>
+<?php $columnReadType = $nullable($column, $readType($column)); ?>
 <?php if (($columnWriteType = $nullable($column, $writeType($column))) === null): ?>
  * @property <?= "{$columnReadType} \${$column->name}\n" ?>
 <?php else: ?>
@@ -133,7 +170,7 @@ final class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$
     {
         return '<?= $generator->generateTableName($tableName) ?>';
     }
-<?php if ($generator->db !== 'db'): ?>
+<?php if ($hasCustomDb): ?>
 
     #[Override]
     public static function getDb(): Connection
@@ -145,7 +182,7 @@ final class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$
     #[Override]
     public function rules(): array
     {
-        return [<?= "\n            " . preg_replace('/::className\(\)/', '::class', implode(",\n            ", $rules)) . ",\n        " ?>];
+        return [<?= $rules === [] ? '' : "\n            " . implode(",\n            ", array_map($selfReference, $rules)) . ",\n        " ?>];
     }
 
     #[Override]
@@ -161,18 +198,15 @@ final class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$
 
     public function get<?= $name ?>(): ActiveQuery
     {
-        <?= preg_replace('/::className\(\)/', '::class', $relation[0]) . "\n" ?>
+        <?= $selfReference($relation[0]) . "\n" ?>
     }
 <?php endforeach; ?>
-<?php if (!TypeHelper::isBlank($queryClassName)): ?>
-<?php
-    $queryClassFullName = $generator->ns === $generator->queryNs ? $queryClassName : '\\' . TypeHelper::string($generator->queryNs) . '\\' . $queryClassName;
-    echo "\n";
-?>
+<?php if ($queryClass !== null): ?>
+
     #[Override]
-    public static function find(): <?= $queryClassFullName ?>
+    public static function find(): <?= $queryClass . "\n" ?>
     {
-        return new <?= $queryClassFullName ?>(get_called_class());
+        return new <?= $queryClass ?>(self::class);
     }
 <?php endif; ?>
 }
