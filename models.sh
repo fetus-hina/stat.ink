@@ -1,10 +1,5 @@
 #!/bin/bash
 
-# Not generated: replaced by stat_eggstra_work_distrib_user_*3 (m240610_100425_eggstra_histogram_renew),
-# and kept only until they are dropped
-# ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_eggstra_work_distrib3 --modelClass=StatEggstraWorkDistrib3
-# ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_eggstra_work_distrib_abstract3 --modelClass=StatEggstraWorkDistribAbstract3
-
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=ability3 --modelClass=Ability3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=agent_attribute --modelClass=AgentAttribute
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=agent_group_map --modelClass=AgentGroupMap
