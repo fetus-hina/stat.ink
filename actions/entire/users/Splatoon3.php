@@ -116,14 +116,8 @@ trait Splatoon3
         try {
             $endAt = DateTimeHelper::utcNow();
             $startAt = $endAt->sub(new DateInterval('PT24H'));
-            $list = array_map(
-                static fn (array $row): array => [
-                    'name' => TypeHelper::string($row['name']),
-                    'battles' => TypeHelper::int($row['battles']),
-                    'users' => TypeHelper::int($row['users']),
-                    'min_id' => TypeHelper::int($row['min_id']),
-                    'max_id' => TypeHelper::int($row['max_id']),
-                ],
+            $list = AgentTotal::sort(array_map(
+                static fn (array $row): AgentTotal => AgentTotal::fromRow($row),
                 Battle3::find()
                     ->innerJoinWith(['agent'], false)
                     ->where(['and',
@@ -141,25 +135,20 @@ trait Splatoon3
                     ->groupBy(['{{agent}}.[[name]]'])
                     ->asArray()
                     ->all(),
-            );
-            usort(
-                $list,
-                static fn (array $a, array $b): int => [$b['battles'], $b['users'], $b['min_id']]
-                    <=> [$a['battles'], $a['users'], $a['min_id']],
-            );
+            ));
             return [
                 'term' => JsonTerm::fromHalfOpen($startAt, $endAt),
                 'agents' => array_map(
-                    fn (array $row): array => [
-                        'name' => $row['name'],
-                        'battles' => $row['battles'],
-                        'users' => $row['users'],
+                    fn (AgentTotal $agent): array => [
+                        'name' => $agent->name,
+                        'battles' => $agent->battles,
+                        'users' => $agent->users,
                         'versions' => $this->getAgentVersion3(
-                            $row['name'],
+                            $agent->name,
                             $startAt,
                             $endAt,
-                            $row['min_id'],
-                            $row['max_id'],
+                            $agent->minId,
+                            $agent->maxId,
                         ),
                     ],
                     $list,
