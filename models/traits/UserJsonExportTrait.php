@@ -14,14 +14,12 @@ use app\attributes\InjectTo;
 use app\models\User;
 
 use function file_exists;
-use function filemtime;
 use function filesize;
 
 /**
  * Gives the exported JSON file of the Splatoon battles of the users
  *
  * @property-read bool $isUserJsonReady
- * @property-read int|false $userJsonLastUpdatedAt
  * @property-read string $userJsonPath
  */
 #[InjectTo([User::class])]
@@ -35,10 +33,5 @@ trait UserJsonExportTrait
     public function getIsUserJsonReady(): bool
     {
         return file_exists($this->getUserJsonPath()) && filesize($this->getUserJsonPath()) > 0;
-    }
-
-    public function getUserJsonLastUpdatedAt(): int|false
-    {
-        return filemtime($this->getUserJsonPath());
     }
 }
