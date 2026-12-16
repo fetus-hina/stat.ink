@@ -16,6 +16,7 @@
  * - Column types as PHPStan reads them: numeric-string for decimal columns, and separate read and write types
  *   for the columns that accept expressions
  * - Nullable types for nullable columns and for hasOne relations that may find nothing
+ * - The model class of each relation as the generic type of ActiveQuery
  *
  * The ENUM constants and methods, and the column comments of the default template are not generated.
  */
@@ -196,6 +197,9 @@ final class <?= $className ?> extends <?= preg_replace('!^.+\x5c([^\x5c]+)!', '$
     }
 <?php foreach ($relations as $name => $relation): ?>
 
+    /**
+     * @return ActiveQuery<<?= $relation[1] === $className ? 'self' : $relation[1] ?>>
+     */
     public function get<?= $name ?>(): ActiveQuery
     {
         <?= $selfReference($relation[0]) . "\n" ?>
