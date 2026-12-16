@@ -70,11 +70,17 @@ final class SalmonBossAppearance2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Salmon2>
+     */
     public function getSalmon(): ActiveQuery
     {
         return $this->hasOne(Salmon2::class, ['id' => 'salmon_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonBoss2>
+     */
     public function getBoss(): ActiveQuery
     {
         return $this->hasOne(SalmonBoss2::class, ['id' => 'boss_id']);

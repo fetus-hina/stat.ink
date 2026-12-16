@@ -225,48 +225,75 @@ final class Salmon2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Agent>
+     */
     public function getAgent(): ActiveQuery
     {
         return $this->hasOne(Agent::class, ['id' => 'agent_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonFailReason2>
+     */
     public function getFailReason(): ActiveQuery
     {
         return $this->hasOne(SalmonFailReason2::class, ['id' => 'fail_reason_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonMap2>
+     */
     public function getStage(): ActiveQuery
     {
         return $this->hasOne(SalmonMap2::class, ['id' => 'stage_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonTitle2>
+     */
     public function getTitleBefore(): ActiveQuery
     {
         return $this->hasOne(SalmonTitle2::class, ['id' => 'title_before_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonTitle2>
+     */
     public function getTitleAfter(): ActiveQuery
     {
         return $this->hasOne(SalmonTitle2::class, ['id' => 'title_after_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonBossAppearance2>
+     */
     public function getBossAppearances(): ActiveQuery
     {
         return $this->hasMany(SalmonBossAppearance2::class, ['salmon_id' => 'id'])
             ->with('boss');
     }
 
+    /**
+     * @return ActiveQuery<SalmonBoss2>
+     */
     public function getBosses(): ActiveQuery
     {
         return $this->hasMany(SalmonBoss2::class, ['id' => 'boss_id'])
             ->viaTable('salmon_boss_appearance2', ['salmon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonWave2>
+     */
     public function getWaves(): ActiveQuery
     {
         return $this->hasMany(SalmonWave2::class, ['salmon_id' => 'id'])
@@ -274,11 +301,17 @@ final class Salmon2 extends ActiveRecord
             ->with(['event', 'water']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonWave2>
+     */
     public function getSalmonWave2s(): ActiveQuery
     {
         return $this->getWaves();
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayer2>
+     */
     public function getPlayers(): ActiveQuery
     {
         return $this->hasMany(SalmonPlayer2::class, ['work_id' => 'id'])

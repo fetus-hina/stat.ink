@@ -129,43 +129,67 @@ final class SalmonPlayer2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Gender>
+     */
     public function getGender(): ActiveQuery
     {
         return $this->hasOne(Gender::class, ['id' => 'gender_id']);
     }
 
+    /**
+     * @return ActiveQuery<Salmon2>
+     */
     public function getWork(): ActiveQuery
     {
         return $this->hasOne(Salmon2::class, ['id' => 'work_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonSpecial2>
+     */
     public function getSpecial(): ActiveQuery
     {
         return $this->hasOne(SalmonSpecial2::class, ['id' => 'special_id']);
     }
 
+    /**
+     * @return ActiveQuery<Species2>
+     */
     public function getSpecies(): ActiveQuery
     {
         return $this->hasOne(Species2::class, ['id' => 'species_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayerBossKill2>
+     */
     public function getBossKills(): ActiveQuery
     {
         return $this->hasMany(SalmonPlayerBossKill2::class, ['player_id' => 'id'])
             ->with('boss');
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayerBossKill2>
+     */
     public function getSalmonPlayerBossKill2s(): ActiveQuery
     {
         return $this->getBossKills();
     }
 
+    /**
+     * @return ActiveQuery<SalmonBoss2>
+     */
     public function getBosses(): ActiveQuery
     {
         return $this->hasMany(SalmonBoss2::class, ['id' => 'boss_id'])
             ->viaTable('salmon_player_boss_kill2', ['player_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayerSpecialUse2>
+     */
     public function getSpecialUses(): ActiveQuery
     {
         return $this->hasMany(SalmonPlayerSpecialUse2::class, ['player_id' => 'id'])
@@ -175,11 +199,17 @@ final class SalmonPlayer2 extends ActiveRecord
             ]);
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayerSpecialUse2>
+     */
     public function getSalmonPlayerSpecialUse2s(): ActiveQuery
     {
         return $this->getSpecialUses();
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayerWeapon2>
+     */
     public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(SalmonPlayerWeapon2::class, ['player_id' => 'id'])
@@ -190,6 +220,9 @@ final class SalmonPlayer2 extends ActiveRecord
             ]);
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayerWeapon2>
+     */
     public function getSalmonPlayerWeapon2s(): ActiveQuery
     {
         return $this->getWeapons();
@@ -225,6 +258,9 @@ final class SalmonPlayer2 extends ActiveRecord
         return Yii::getAlias('@jdenticon') . '/' . $hash . '.' . $ext;
     }
 
+    /**
+     * @return ActiveQuery<ForceBlackout2>
+     */
     public function getForceBlackout(): ActiveQuery
     {
         return $this->hasOne(ForceBlackout2::class, ['splatnet_id' => 'splatnet_id']);

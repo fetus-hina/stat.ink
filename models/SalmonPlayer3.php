@@ -90,31 +90,49 @@ final class SalmonPlayer3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Salmon3>
+     */
     public function getSalmon(): ActiveQuery
     {
         return $this->hasOne(Salmon3::class, ['id' => 'salmon_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayerWeapon3>
+     */
     public function getSalmonPlayerWeapon3s(): ActiveQuery
     {
         return $this->hasMany(SalmonPlayerWeapon3::class, ['player_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Special3>
+     */
     public function getSpecial(): ActiveQuery
     {
         return $this->hasOne(Special3::class, ['id' => 'special_id']);
     }
 
+    /**
+     * @return ActiveQuery<Species3>
+     */
     public function getSpecies(): ActiveQuery
     {
         return $this->hasOne(Species3::class, ['id' => 'species_id']);
     }
 
+    /**
+     * @return ActiveQuery<SplashtagTitle3>
+     */
     public function getSplashtagTitle(): ActiveQuery
     {
         return $this->hasOne(SplashtagTitle3::class, ['id' => 'splashtag_title_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonUniform3>
+     */
     public function getUniform(): ActiveQuery
     {
         return $this->hasOne(SalmonUniform3::class, ['id' => 'uniform_id']);

@@ -57,6 +57,9 @@ final class SplapiMap extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Map>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map::class, ['id' => 'map_id']);

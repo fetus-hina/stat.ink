@@ -58,11 +58,17 @@ final class Region extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Splatfest>
+     */
     public function getSplatfests(): ActiveQuery
     {
         return $this->hasMany(Splatfest::class, ['region_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Timezone>
+     */
     public function getTimezones(): ActiveQuery
     {
         return $this->hasMany(Timezone::class, ['region_id' => 'id']);

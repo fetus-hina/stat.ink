@@ -63,16 +63,25 @@ final class Knockout3Histogram extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Map3>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map3::class, ['id' => 'map_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule3>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule3::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<Season3>
+     */
     public function getSeason(): ActiveQuery
     {
         return $this->hasOne(Season3::class, ['id' => 'season_id']);

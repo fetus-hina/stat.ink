@@ -122,6 +122,9 @@ class UserAuthKey extends ActiveRecord
         return $result;
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

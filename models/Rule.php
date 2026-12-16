@@ -78,31 +78,49 @@ final class Rule extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['rule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<GameMode>
+     */
     public function getMode(): ActiveQuery
     {
         return $this->hasOne(GameMode::class, ['id' => 'mode_id']);
     }
 
+    /**
+     * @return ActiveQuery<SplapiRule>
+     */
     public function getSplapiRules(): ActiveQuery
     {
         return $this->hasMany(SplapiRule::class, ['rule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon>
+     */
     public function getStatWeapons(): ActiveQuery
     {
         return $this->hasMany(StatWeapon::class, ['rule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon>
+     */
     public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(Weapon::class, ['id' => 'weapon_id'])->viaTable('stat_weapon', ['rule_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeaponBattleCount>
+     */
     public function getStatWeaponBattleCount(): ActiveQuery
     {
         return $this->hasOne(StatWeaponBattleCount::class, ['rule_id' => 'id']);

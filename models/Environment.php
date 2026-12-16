@@ -58,11 +58,17 @@ final class Environment extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['env_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers(): ActiveQuery
     {
         return $this->hasMany(User::class, ['env_id' => 'id']);

@@ -99,11 +99,17 @@ final class UserPasskeyUser extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    /**
+     * @return ActiveQuery<UserPasskey>
+     */
     public function getUserPasskeys(): ActiveQuery
     {
         return $this->hasMany(UserPasskey::class, ['user_id' => 'user_id']);

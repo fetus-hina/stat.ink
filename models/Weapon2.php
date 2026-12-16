@@ -131,36 +131,57 @@ final class Weapon2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Special2>
+     */
     public function getSpecial(): ActiveQuery
     {
         return $this->hasOne(Special2::class, ['id' => 'special_id']);
     }
 
+    /**
+     * @return ActiveQuery<Subweapon2>
+     */
     public function getSubweapon(): ActiveQuery
     {
         return $this->hasOne(Subweapon2::class, ['id' => 'subweapon_id']);
     }
 
+    /**
+     * @return ActiveQuery<self>
+     */
     public function getCanonical(): ActiveQuery
     {
         return $this->hasOne(self::class, ['id' => 'canonical_id']);
     }
 
+    /**
+     * @return ActiveQuery<self>
+     */
     public function getMainReference(): ActiveQuery
     {
         return $this->hasOne(self::class, ['id' => 'main_group_id']);
     }
 
+    /**
+     * @return ActiveQuery<WeaponType2>
+     */
     public function getType(): ActiveQuery
     {
         return $this->hasOne(WeaponType2::class, ['id' => 'type_id']);
     }
 
+    /**
+     * @return ActiveQuery<MainPowerUp2>
+     */
     public function getMainPowerUp(): ActiveQuery
     {
         return $this->hasOne(MainPowerUp2::class, ['id' => 'main_power_up_id']);
     }
 
+    /**
+     * @return ActiveQuery<WeaponAttack2>
+     */
     public function getWeaponAttacks(): ActiveQuery
     {
         return $this->hasMany(WeaponAttack2::class, ['weapon_id' => 'id']);

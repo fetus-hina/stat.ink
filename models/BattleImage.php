@@ -97,16 +97,25 @@ final class BattleImage extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle::class, ['id' => 'battle_id']);
     }
 
+    /**
+     * @return ActiveQuery<ImageBucket>
+     */
     public function getBucket(): ActiveQuery
     {
         return $this->hasOne(ImageBucket::class, ['id' => 'bucket_id']);
     }
 
+    /**
+     * @return ActiveQuery<BattleImageType>
+     */
     public function getType(): ActiveQuery
     {
         return $this->hasOne(BattleImageType::class, ['id' => 'type_id']);

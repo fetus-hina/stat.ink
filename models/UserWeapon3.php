@@ -57,11 +57,17 @@ final class UserWeapon3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon3::class, ['id' => 'weapon_id']);

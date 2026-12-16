@@ -116,12 +116,18 @@ final class Splatfest2 extends ActiveRecord
         return $this->queryTermCache ??= TimestampRange::fromPgsql($this->query_term);
     }
 
+    /**
+     * @return ActiveQuery<Region2>
+     */
     public function getRegions(): ActiveQuery
     {
         return $this->hasMany(Region2::class, ['id' => 'region_id'])
             ->viaTable('splatfest2_region', ['fest_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Splatfest2Region>
+     */
     public function getSplatfest2Regions(): ActiveQuery
     {
         return $this->hasMany(Splatfest2Region::class, ['fest_id' => 'id']);

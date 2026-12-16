@@ -59,6 +59,9 @@ final class BattleImageType extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<BattleImage>
+     */
     public function getBattleImages(): ActiveQuery
     {
         return $this->hasMany(BattleImage::class, ['type_id' => 'id']);

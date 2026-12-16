@@ -57,11 +57,17 @@ final class SalmonExportJson3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Salmon3>
+     */
     public function getLastBattle(): ActiveQuery
     {
         return $this->hasOne(Salmon3::class, ['id' => 'last_battle_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

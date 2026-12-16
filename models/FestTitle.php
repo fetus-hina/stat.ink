@@ -80,16 +80,25 @@ final class FestTitle extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['fest_title_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<FestTitleGender>
+     */
     public function getFestTitleGenders(): ActiveQuery
     {
         return $this->hasMany(FestTitleGender::class, ['title_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Gender>
+     */
     public function getGenders(): ActiveQuery
     {
         return $this

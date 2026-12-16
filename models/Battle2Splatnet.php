@@ -88,6 +88,9 @@ final class Battle2Splatnet extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
     public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle2::class, ['id' => 'id']);

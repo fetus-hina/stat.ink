@@ -48,11 +48,17 @@ final class ImageBucket extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<BattleImage2>
+     */
     public function getBattleImage2s(): ActiveQuery
     {
         return $this->hasMany(BattleImage2::class, ['bucket_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattleImage>
+     */
     public function getBattleImages(): ActiveQuery
     {
         return $this->hasMany(BattleImage::class, ['bucket_id' => 'id']);

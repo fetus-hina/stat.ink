@@ -84,16 +84,25 @@ final class BattlePlayer extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattle(): ActiveQuery
     {
         return $this->hasOne(Battle::class, ['id' => 'battle_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rank>
+     */
     public function getRank(): ActiveQuery
     {
         return $this->hasOne(Rank::class, ['id' => 'rank_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);

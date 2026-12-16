@@ -67,11 +67,17 @@ final class Ability extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Brand>
+     */
     public function getStrengthBrands(): ActiveQuery
     {
         return $this->hasMany(Brand::class, ['strength_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Brand>
+     */
     public function getWeaknessBrands(): ActiveQuery
     {
         return $this->hasMany(Brand::class, ['weakness_id' => 'id']);

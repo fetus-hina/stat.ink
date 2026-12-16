@@ -106,6 +106,9 @@ final class HttpClientHint extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<UserLoginHistory>
+     */
     public function getUserLoginHistories(): ActiveQuery
     {
         return $this->hasMany(UserLoginHistory::class, ['client_hint_id' => 'id']);

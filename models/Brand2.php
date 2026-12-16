@@ -82,11 +82,17 @@ final class Brand2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Ability2>
+     */
     public function getStrength(): ActiveQuery
     {
         return $this->hasOne(Ability2::class, ['id' => 'strength_id']);
     }
 
+    /**
+     * @return ActiveQuery<Ability2>
+     */
     public function getWeakness(): ActiveQuery
     {
         return $this->hasOne(Ability2::class, ['id' => 'weakness_id']);

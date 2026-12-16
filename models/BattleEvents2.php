@@ -70,6 +70,9 @@ final class BattleEvents2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
     public function getBattle2(): ActiveQuery
     {
         return $this->hasOne(Battle2::class, ['id' => 'id']);

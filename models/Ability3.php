@@ -75,11 +75,17 @@ final class Ability3 extends ActiveRecord
         return $this->hasOne(GearType::class, ['id' => 'gear_type_id']);
     }
 
+    /**
+     * @return ActiveQuery<GearConfiguration3>
+     */
     public function getGearConfiguration3s(): ActiveQuery
     {
         return $this->hasMany(GearConfiguration3::class, ['ability_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<GearConfigurationSecondary3>
+     */
     public function getGearConfigurationSecondary3s(): ActiveQuery
     {
         return $this->hasMany(GearConfigurationSecondary3::class, ['ability_id' => 'id']);

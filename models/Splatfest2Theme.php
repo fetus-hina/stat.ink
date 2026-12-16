@@ -104,11 +104,17 @@ final class Splatfest2Theme extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
     public function getBattle2s(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['my_team_fest_theme_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
     public function getBattle2s0(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['his_team_fest_theme_id' => 'id']);

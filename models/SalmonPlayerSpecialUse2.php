@@ -55,6 +55,9 @@ final class SalmonPlayerSpecialUse2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayer2>
+     */
     public function getPlayer(): ActiveQuery
     {
         return $this->hasOne(SalmonPlayer2::class, ['id' => 'player_id']);

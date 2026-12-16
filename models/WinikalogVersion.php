@@ -56,6 +56,9 @@ final class WinikalogVersion extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<IkalogVersion>
+     */
     public function getRevision(): ActiveQuery
     {
         return $this->hasOne(IkalogVersion::class, ['id' => 'revision_id']);

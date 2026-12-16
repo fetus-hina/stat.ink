@@ -82,11 +82,17 @@ final class DeathReason extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<BattleDeathReason>
+     */
     public function getBattleDeathReasons(): ActiveQuery
     {
         return $this->hasMany(BattleDeathReason::class, ['reason_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this
@@ -94,11 +100,17 @@ final class DeathReason extends ActiveRecord
             ->viaTable('battle_death_reason', ['reason_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<DeathReasonType>
+     */
     public function getType(): ActiveQuery
     {
         return $this->hasOne(DeathReasonType::class, ['id' => 'type_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);

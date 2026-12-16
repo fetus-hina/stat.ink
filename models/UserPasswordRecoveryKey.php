@@ -72,11 +72,17 @@ final class UserPasswordRecoveryKey extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<UserPasswordRecoveryKeyRevokeReason>
+     */
     public function getRevokedReason(): ActiveQuery
     {
         return $this->hasOne(UserPasswordRecoveryKeyRevokeReason::class, ['id' => 'revoked_reason']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

@@ -102,16 +102,25 @@ final class GearConfiguration extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Ability>
+     */
     public function getPrimaryAbility(): ActiveQuery
     {
         return $this->hasOne(Ability::class, ['id' => 'primary_ability_id']);
     }
 
+    /**
+     * @return ActiveQuery<Gear>
+     */
     public function getGear(): ActiveQuery
     {
         return $this->hasOne(Gear::class, ['id' => 'gear_id']);
     }
 
+    /**
+     * @return ActiveQuery<GearConfigurationSecondary>
+     */
     public function getSecondaries(): ActiveQuery
     {
         return $this->hasMany(GearConfigurationSecondary::class, ['config_id' => 'id']);

@@ -291,21 +291,33 @@ class User extends ActiveRecord implements IdentityInterface
         );
     }
 
+    /**
+     * @return ActiveQuery<LoginWithDiscord>
+     */
     public function getLoginWithDiscord(): ActiveQuery
     {
         return $this->hasOne(LoginWithDiscord::class, ['user_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<LoginWithGoogle>
+     */
     public function getLoginWithGoogle(): ActiveQuery
     {
         return $this->hasOne(LoginWithGoogle::class, ['user_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<LoginWithTwitter>
+     */
     public function getLoginWithTwitter(): ActiveQuery
     {
         return $this->hasOne(LoginWithTwitter::class, ['user_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Slack>
+     */
     public function getSlacks(): ActiveQuery
     {
         return $this->hasMany(Slack::class, ['user_id' => 'id']);
@@ -326,57 +338,90 @@ class User extends ActiveRecord implements IdentityInterface
         return false;
     }
 
+    /**
+     * @return ActiveQuery<Environment>
+     */
     public function getEnv(): ActiveQuery
     {
         return $this->hasOne(Environment::class, ['id' => 'env_id']);
     }
 
+    /**
+     * @return ActiveQuery<Language>
+     */
     public function getDefaultLanguage(): ActiveQuery
     {
         return $this->hasOne(Language::class, ['id' => 'default_language_id']);
     }
 
+    /**
+     * @return ActiveQuery<LinkMode>
+     */
     public function getLinkMode(): ActiveQuery
     {
         return $this->hasOne(LinkMode::class, ['id' => 'link_mode_id']);
     }
 
+    /**
+     * @return ActiveQuery<Region>
+     */
     public function getRegion(): ActiveQuery
     {
         return $this->hasOne(Region::class, ['id' => 'region_id']);
     }
 
+    /**
+     * @return ActiveQuery<UserIcon>
+     */
     public function getUserIcon(): ActiveQuery
     {
         return $this->hasOne(UserIcon::class, ['user_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<UserStat>
+     */
     public function getUserStat(): ActiveQuery
     {
         return $this->hasOne(UserStat::class, ['user_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<UserStat2>
+     */
     public function getUserStat2(): ActiveQuery
     {
         return $this->hasOne(UserStat2::class, ['user_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<UserWeapon>
+     */
     public function getUserWeapons(): ActiveQuery
     {
         return $this->hasMany(UserWeapon::class, ['user_id' => 'id'])
             ->with(['weapon']);
     }
 
+    /**
+     * @return ActiveQuery<UserWeapon2>
+     */
     public function getUserWeapon2s(): ActiveQuery
     {
         return $this->hasMany(UserWeapon2::class, ['user_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon>
+     */
     public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(Weapon::class, ['id' => 'weapon_id'])->viaTable('user_weapon', ['user_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon>
+     */
     public function getMainWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id'])
@@ -394,6 +439,9 @@ class User extends ActiveRecord implements IdentityInterface
             ->orderBy(['id' => SORT_DESC]);
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getLatestBattle(): ActiveQuery
     {
         return $this->hasOne(Battle::class, ['user_id' => 'id'])
@@ -401,6 +449,9 @@ class User extends ActiveRecord implements IdentityInterface
             ->limit(1);
     }
 
+    /**
+     * @return ActiveQuery<BattleImage>
+     */
     public function getLatestBattleResultImage(): ActiveQuery
     {
         return $this
@@ -417,33 +468,51 @@ class User extends ActiveRecord implements IdentityInterface
             ->andWhere(['battle_image.type_id' => BattleImageType::ID_RESULT]);
     }
 
+    /**
+     * @return ActiveQuery<OstatusRsa>
+     */
     public function getOstatusRsa(): ActiveQuery
     {
         return $this->hasOne(OstatusRsa::class, ['user_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<UserLoginHistory>
+     */
     public function getLoginHistories(): ActiveQuery
     {
         return $this->hasMany(UserLoginHistory::class, ['user_id' => 'id'])
             ->orderBy(['id' => SORT_DESC]);
     }
 
+    /**
+     * @return ActiveQuery<UserPasskeyUser>
+     */
     public function getUserPasskeyUser(): ActiveQuery
     {
         return $this->hasOne(UserPasskeyUser::class, ['user_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<UserPasskey>
+     */
     public function getUserPasskeys(): ActiveQuery
     {
         return $this->hasMany(UserPasskey::class, ['user_id' => 'user_id'])
             ->via('userPasskeyUser');
     }
 
+    /**
+     * @return ActiveQuery<UserPasswordRecoveryKey>
+     */
     public function getUserPasswordRecoveryKeys(): ActiveQuery
     {
         return $this->hasMany(UserPasswordRecoveryKey::class, ['user_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Language>
+     */
     public function getEmailLang(): ActiveQuery
     {
         return $this->hasOne(Language::class, ['id' => 'email_lang_id']);

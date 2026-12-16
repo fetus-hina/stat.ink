@@ -56,11 +56,17 @@ final class BattlePlayerGearPower3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Ability3>
+     */
     public function getAbility(): ActiveQuery
     {
         return $this->hasOne(Ability3::class, ['id' => 'ability_id']);
     }
 
+    /**
+     * @return ActiveQuery<BattlePlayer3>
+     */
     public function getPlayer(): ActiveQuery
     {
         return $this->hasOne(BattlePlayer3::class, ['id' => 'player_id']);

@@ -64,21 +64,33 @@ final class StatSalmon3TideEvent extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<BigrunMap3>
+     */
     public function getBigStage(): ActiveQuery
     {
         return $this->hasOne(BigrunMap3::class, ['id' => 'big_stage_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonEvent3>
+     */
     public function getEvent(): ActiveQuery
     {
         return $this->hasOne(SalmonEvent3::class, ['id' => 'event_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonMap3>
+     */
     public function getStage(): ActiveQuery
     {
         return $this->hasOne(SalmonMap3::class, ['id' => 'stage_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonWaterLevel2>
+     */
     public function getTide(): ActiveQuery
     {
         return $this->hasOne(SalmonWaterLevel2::class, ['id' => 'tide_id']);

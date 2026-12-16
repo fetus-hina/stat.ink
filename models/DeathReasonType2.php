@@ -58,6 +58,9 @@ final class DeathReasonType2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<DeathReason2>
+     */
     public function getDeathReasons(): ActiveQuery
     {
         return $this->hasMany(DeathReason2::class, ['type_id' => 'id']);

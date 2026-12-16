@@ -65,66 +65,105 @@ final class SalmonMap3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Salmon3UserStatsEvent>
+     */
     public function getSalmon3UserStatsEvents(): ActiveQuery
     {
         return $this->hasMany(Salmon3UserStatsEvent::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Salmon3UserStatsGoldenEggIndividualHistogram>
+     */
     public function getSalmon3UserStatsGoldenEggIndividualHistograms(): ActiveQuery
     {
         return $this->hasMany(Salmon3UserStatsGoldenEggIndividualHistogram::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Salmon3UserStatsGoldenEggTeamHistogram>
+     */
     public function getSalmon3UserStatsGoldenEggTeamHistograms(): ActiveQuery
     {
         return $this->hasMany(Salmon3UserStatsGoldenEggTeamHistogram::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Salmon3UserStatsGoldenEgg>
+     */
     public function getSalmon3UserStatsGoldenEggs(): ActiveQuery
     {
         return $this->hasMany(Salmon3UserStatsGoldenEgg::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Salmon3>
+     */
     public function getSalmon3s(): ActiveQuery
     {
         return $this->hasMany(Salmon3::class, ['stage_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonMap3Alias>
+     */
     public function getSalmonMap3Aliases(): ActiveQuery
     {
         return $this->hasMany(SalmonMap3Alias::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonSchedule3>
+     */
     public function getSalmonSchedule3s(): ActiveQuery
     {
         return $this->hasMany(SalmonSchedule3::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatSalmon3MapKingTide>
+     */
     public function getStatSalmon3MapKingTides(): ActiveQuery
     {
         return $this->hasMany(StatSalmon3MapKingTide::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatSalmon3MapKing>
+     */
     public function getStatSalmon3MapKings(): ActiveQuery
     {
         return $this->hasMany(StatSalmon3MapKing::class, ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatSalmon3TideEvent>
+     */
     public function getStatSalmon3TideEvents(): ActiveQuery
     {
         return $this->hasMany(StatSalmon3TideEvent::class, ['stage_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<UserBadge3EggsecutiveReached>
+     */
     public function getUserBadge3EggsecutiveReacheds(): ActiveQuery
     {
         return $this->hasMany(UserBadge3EggsecutiveReached::class, ['stage_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers(): ActiveQuery
     {
         return $this->hasMany(User::class, ['id' => 'user_id'])->viaTable('salmon3_user_stats_golden_egg', ['map_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers0(): ActiveQuery
     {
         return $this->hasMany(User::class, ['id' => 'user_id'])->viaTable('user_badge3_eggsecutive_reached', ['stage_id' => 'id']);

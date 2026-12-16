@@ -53,6 +53,9 @@ final class SalmonUniform3Alias extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonUniform3>
+     */
     public function getUniform(): ActiveQuery
     {
         return $this->hasOne(SalmonUniform3::class, ['id' => 'uniform_id']);

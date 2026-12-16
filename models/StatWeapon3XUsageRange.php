@@ -55,21 +55,33 @@ final class StatWeapon3XUsageRange extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<StatAbility3XUsage>
+     */
     public function getStatAbility3XUsages(): ActiveQuery
     {
         return $this->hasMany(StatAbility3XUsage::class, ['range_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3XUsagePerVersion>
+     */
     public function getStatWeapon3XUsagePerVersions(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3XUsagePerVersion::class, ['range_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3XUsage>
+     */
     public function getStatWeapon3XUsages(): ActiveQuery
     {
         return $this->hasMany(StatWeapon3XUsage::class, ['range_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3XUsageTerm>
+     */
     public function getTerm(): ActiveQuery
     {
         return $this->hasOne(StatWeapon3XUsageTerm::class, ['id' => 'term_id']);

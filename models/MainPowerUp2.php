@@ -59,6 +59,9 @@ final class MainPowerUp2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Weapon2>
+     */
     public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(Weapon2::class, ['main_power_up_id' => 'id']);

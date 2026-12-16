@@ -57,6 +57,9 @@ final class LoginMethod extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<UserLoginHistory>
+     */
     public function getUserLoginHistories(): ActiveQuery
     {
         return $this->hasMany(UserLoginHistory::class, ['method_id' => 'id']);

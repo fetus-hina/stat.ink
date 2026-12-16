@@ -88,31 +88,49 @@ final class Weapon extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Special>
+     */
     public function getSpecial(): ActiveQuery
     {
         return $this->hasOne(Special::class, ['id' => 'special_id']);
     }
 
+    /**
+     * @return ActiveQuery<Subweapon>
+     */
     public function getSubweapon(): ActiveQuery
     {
         return $this->hasOne(Subweapon::class, ['id' => 'subweapon_id']);
     }
 
+    /**
+     * @return ActiveQuery<WeaponType>
+     */
     public function getType(): ActiveQuery
     {
         return $this->hasOne(WeaponType::class, ['id' => 'type_id']);
     }
 
+    /**
+     * @return ActiveQuery<UserWeapon>
+     */
     public function getUserWeapons(): ActiveQuery
     {
         return $this->hasMany(UserWeapon::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers(): ActiveQuery
     {
         return $this
@@ -120,11 +138,17 @@ final class Weapon extends ActiveRecord
             ->viaTable('user_weapon', ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<static>
+     */
     public function getCanonical(): ActiveQuery
     {
         return $this->hasOne(static::class, ['id' => 'canonical_id']);
     }
 
+    /**
+     * @return ActiveQuery<static>
+     */
     public function getMainReference(): ActiveQuery
     {
         return $this->hasOne(static::class, ['id' => 'main_group_id']);

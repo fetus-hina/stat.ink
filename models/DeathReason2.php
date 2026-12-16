@@ -87,21 +87,33 @@ final class DeathReason2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<DeathReasonType2>
+     */
     public function getType(): ActiveQuery
     {
         return $this->hasOne(DeathReasonType2::class, ['id' => 'type_id']);
     }
 
+    /**
+     * @return ActiveQuery<Special2>
+     */
     public function getSpecial(): ActiveQuery
     {
         return $this->hasOne(Special2::class, ['id' => 'special_id']);
     }
 
+    /**
+     * @return ActiveQuery<Subweapon2>
+     */
     public function getSubweapon(): ActiveQuery
     {
         return $this->hasOne(Subweapon2::class, ['id' => 'subweapon_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon2>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);

@@ -54,6 +54,9 @@ final class MedalCanonical3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Medal3>
+     */
     public function getMedal3s(): ActiveQuery
     {
         return $this->hasMany(Medal3::class, ['canonical_id' => 'id']);

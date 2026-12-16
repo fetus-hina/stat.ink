@@ -177,86 +177,137 @@ final class Salmon3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Agent>
+     */
     public function getAgent(): ActiveQuery
     {
         return $this->hasOne(Agent::class, ['id' => 'agent_id']);
     }
 
+    /**
+     * @return ActiveQuery<BigrunMap3>
+     */
     public function getBigStage(): ActiveQuery
     {
         return $this->hasOne(BigrunMap3::class, ['id' => 'big_stage_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonBoss3>
+     */
     public function getBosses(): ActiveQuery
     {
         return $this->hasMany(SalmonBoss3::class, ['id' => 'boss_id'])->viaTable('salmon_boss_appearance3', ['salmon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonFailReason2>
+     */
     public function getFailReason(): ActiveQuery
     {
         return $this->hasOne(SalmonFailReason2::class, ['id' => 'fail_reason_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonKing3>
+     */
     public function getKingSalmonid(): ActiveQuery
     {
         return $this->hasOne(SalmonKing3::class, ['id' => 'king_salmonid_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonAgentVariable3>
+     */
     public function getSalmonAgentVariable3s(): ActiveQuery
     {
         return $this->hasMany(SalmonAgentVariable3::class, ['salmon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonBossAppearance3>
+     */
     public function getSalmonBossAppearance3s(): ActiveQuery
     {
         return $this->hasMany(SalmonBossAppearance3::class, ['salmon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonExportJson3>
+     */
     public function getSalmonExportJson3s(): ActiveQuery
     {
         return $this->hasMany(SalmonExportJson3::class, ['last_battle_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayer3>
+     */
     public function getSalmonPlayer3s(): ActiveQuery
     {
         return $this->hasMany(SalmonPlayer3::class, ['salmon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonWave3>
+     */
     public function getSalmonWave3s(): ActiveQuery
     {
         return $this->hasMany(SalmonWave3::class, ['salmon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonSchedule3>
+     */
     public function getSchedule(): ActiveQuery
     {
         return $this->hasOne(SalmonSchedule3::class, ['id' => 'schedule_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonMap3>
+     */
     public function getStage(): ActiveQuery
     {
         return $this->hasOne(SalmonMap3::class, ['id' => 'stage_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonTitle3>
+     */
     public function getTitleAfter(): ActiveQuery
     {
         return $this->hasOne(SalmonTitle3::class, ['id' => 'title_after_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonTitle3>
+     */
     public function getTitleBefore(): ActiveQuery
     {
         return $this->hasOne(SalmonTitle3::class, ['id' => 'title_before_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    /**
+     * @return ActiveQuery<AgentVariable3>
+     */
     public function getVariables(): ActiveQuery
     {
         return $this->hasMany(AgentVariable3::class, ['id' => 'variable_id'])->viaTable('salmon_agent_variable3', ['salmon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SplatoonVersion3>
+     */
     public function getVersion(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersion3::class, ['id' => 'version_id']);

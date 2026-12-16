@@ -65,6 +65,9 @@ final class SplatfestBattleSummary extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Splatfest>
+     */
     public function getFest(): ActiveQuery
     {
         return $this->hasOne(Splatfest::class, ['id' => 'fest_id']);

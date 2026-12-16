@@ -105,6 +105,9 @@ final class AcceptLanguage extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Language>
+     */
     public function getLanguage(): ActiveQuery
     {
         return $this->hasOne(Language::class, ['id' => 'language_id']);

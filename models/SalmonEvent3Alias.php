@@ -53,6 +53,9 @@ final class SalmonEvent3Alias extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonEvent3>
+     */
     public function getEvent(): ActiveQuery
     {
         return $this->hasOne(SalmonEvent3::class, ['id' => 'event_id']);

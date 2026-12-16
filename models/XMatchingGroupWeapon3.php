@@ -56,16 +56,25 @@ final class XMatchingGroupWeapon3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<XMatchingGroup3>
+     */
     public function getGroup(): ActiveQuery
     {
         return $this->hasOne(XMatchingGroup3::class, ['id' => 'group_id']);
     }
 
+    /**
+     * @return ActiveQuery<XMatchingGroupVersion3>
+     */
     public function getVersion(): ActiveQuery
     {
         return $this->hasOne(XMatchingGroupVersion3::class, ['id' => 'version_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon3::class, ['id' => 'weapon_id']);

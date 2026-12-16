@@ -69,11 +69,17 @@ final class StatSalmon2WeaponClearRate extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonMap2>
+     */
     public function getStage(): ActiveQuery
     {
         return $this->hasOne(SalmonMap2::class, ['id' => 'stage_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon2>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);

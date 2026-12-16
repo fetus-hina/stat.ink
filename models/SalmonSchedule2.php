@@ -78,11 +78,17 @@ final class SalmonSchedule2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonMap2>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(SalmonMap2::class, ['id' => 'map_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonWeapon2>
+     */
     public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(SalmonWeapon2::class, ['schedule_id' => 'id'])

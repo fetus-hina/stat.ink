@@ -96,11 +96,17 @@ final class WeaponAttack extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SplatoonVersion>
+     */
     public function getVersion(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersion::class, ['id' => 'version_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon>
+     */
     public function getMainWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'main_weapon_id']);

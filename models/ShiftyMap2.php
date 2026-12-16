@@ -58,6 +58,9 @@ final class ShiftyMap2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Map2>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(Map2::class, ['id' => 'map_id']);

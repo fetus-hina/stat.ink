@@ -51,11 +51,17 @@ final class Crown3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<BattlePlayer3>
+     */
     public function getBattlePlayer3s(): ActiveQuery
     {
         return $this->hasMany(BattlePlayer3::class, ['crown_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattleTricolorPlayer3>
+     */
     public function getBattleTricolorPlayer3s(): ActiveQuery
     {
         return $this->hasMany(BattleTricolorPlayer3::class, ['crown_id' => 'id']);

@@ -70,6 +70,9 @@ final class SplatoonVersion extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['version_id' => 'id']);

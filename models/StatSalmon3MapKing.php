@@ -61,16 +61,25 @@ final class StatSalmon3MapKing extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<BigrunMap3>
+     */
     public function getBigMap(): ActiveQuery
     {
         return $this->hasOne(BigrunMap3::class, ['id' => 'big_map_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonKing3>
+     */
     public function getKing(): ActiveQuery
     {
         return $this->hasOne(SalmonKing3::class, ['id' => 'king_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonMap3>
+     */
     public function getMap(): ActiveQuery
     {
         return $this->hasOne(SalmonMap3::class, ['id' => 'map_id']);

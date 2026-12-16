@@ -162,16 +162,25 @@ final class Splatfest3StatsWeapon extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Splatfest3>
+     */
     public function getFest(): ActiveQuery
     {
         return $this->hasOne(Splatfest3::class, ['id' => 'fest_id']);
     }
 
+    /**
+     * @return ActiveQuery<Lobby3>
+     */
     public function getLobby(): ActiveQuery
     {
         return $this->hasOne(Lobby3::class, ['id' => 'lobby_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon3::class, ['id' => 'weapon_id']);

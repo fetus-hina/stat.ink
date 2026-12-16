@@ -53,6 +53,9 @@ final class SalmonBoss3Alias extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonBoss3>
+     */
     public function getSalmonid(): ActiveQuery
     {
         return $this->hasOne(SalmonBoss3::class, ['id' => 'salmonid_id']);

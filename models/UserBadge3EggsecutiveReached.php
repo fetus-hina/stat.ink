@@ -54,11 +54,17 @@ final class UserBadge3EggsecutiveReached extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonMap3>
+     */
     public function getStage(): ActiveQuery
     {
         return $this->hasOne(SalmonMap3::class, ['id' => 'stage_id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);

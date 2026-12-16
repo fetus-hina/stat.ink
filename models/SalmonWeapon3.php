@@ -65,31 +65,49 @@ final class SalmonWeapon3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Salmon3UserStatsWeapon>
+     */
     public function getSalmon3UserStatsWeapons(): ActiveQuery
     {
         return $this->hasMany(Salmon3UserStatsWeapon::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayerWeapon3>
+     */
     public function getSalmonPlayerWeapon3s(): ActiveQuery
     {
         return $this->hasMany(SalmonPlayerWeapon3::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonScheduleWeapon3>
+     */
     public function getSalmonScheduleWeapon3s(): ActiveQuery
     {
         return $this->hasMany(SalmonScheduleWeapon3::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonWeapon3Alias>
+     */
     public function getSalmonWeapon3Aliases(): ActiveQuery
     {
         return $this->hasMany(SalmonWeapon3Alias::class, ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<User>
+     */
     public function getUsers(): ActiveQuery
     {
         return $this->hasMany(User::class, ['id' => 'user_id'])->viaTable('salmon3_user_stats_weapon', ['weapon_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon3::class, ['id' => 'weapon_id']);

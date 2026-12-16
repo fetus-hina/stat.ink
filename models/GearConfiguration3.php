@@ -57,26 +57,41 @@ final class GearConfiguration3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Ability3>
+     */
     public function getAbility(): ActiveQuery
     {
         return $this->hasOne(Ability3::class, ['id' => 'ability_id']);
     }
 
+    /**
+     * @return ActiveQuery<BattlePlayer3>
+     */
     public function getBattlePlayer3s(): ActiveQuery
     {
         return $this->hasMany(BattlePlayer3::class, ['headgear_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattlePlayer3>
+     */
     public function getBattlePlayer3s0(): ActiveQuery
     {
         return $this->hasMany(BattlePlayer3::class, ['clothing_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattlePlayer3>
+     */
     public function getBattlePlayer3s1(): ActiveQuery
     {
         return $this->hasMany(BattlePlayer3::class, ['shoes_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<GearConfigurationSecondary3>
+     */
     public function getGearConfigurationSecondary3s(): ActiveQuery
     {
         return $this->hasMany(GearConfigurationSecondary3::class, ['config_id' => 'id']);

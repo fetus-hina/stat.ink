@@ -70,6 +70,9 @@ final class TimezoneGroup extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Timezone>
+     */
     public function getTimezones(): ActiveQuery
     {
         return $this->hasMany(Timezone::class, ['group_id' => 'id']);

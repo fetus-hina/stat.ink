@@ -52,6 +52,9 @@ final class StatBigrunDistribUserHistogram3 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonSchedule3>
+     */
     public function getSchedule(): ActiveQuery
     {
         return $this->hasOne(SalmonSchedule3::class, ['id' => 'schedule_id']);

@@ -64,11 +64,17 @@ final class Country extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<TimezoneCountry>
+     */
     public function getTimezoneCountries(): ActiveQuery
     {
         return $this->hasMany(TimezoneCountry::class, ['country_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Timezone>
+     */
     public function getTimezones(): ActiveQuery
     {
         return $this->hasMany(Timezone::class, ['id' => 'timezone_id'])

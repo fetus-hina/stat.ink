@@ -57,11 +57,17 @@ final class FestTitleGender extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<FestTitle>
+     */
     public function getTitle(): ActiveQuery
     {
         return $this->hasOne(FestTitle::class, ['id' => 'title_id']);
     }
 
+    /**
+     * @return ActiveQuery<Gender>
+     */
     public function getGender(): ActiveQuery
     {
         return $this->hasOne(Gender::class, ['id' => 'gender_id']);

@@ -58,6 +58,9 @@ final class AgentGroupMap extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<AgentGroup>
+     */
     public function getGroup(): ActiveQuery
     {
         return $this->hasOne(AgentGroup::class, ['id' => 'group_id']);

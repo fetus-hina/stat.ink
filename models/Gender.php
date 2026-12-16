@@ -68,16 +68,25 @@ final class Gender extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['gender_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<FestTitleGender>
+     */
     public function getFestTitleGenders(): ActiveQuery
     {
         return $this->hasMany(FestTitleGender::class, ['gender_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<FestTitle>
+     */
     public function getTitles(): ActiveQuery
     {
         return $this

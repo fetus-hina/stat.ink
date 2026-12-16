@@ -84,6 +84,9 @@ final class HttpUserAgent extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<UserLoginHistory>
+     */
     public function getUserLoginHistories(): ActiveQuery
     {
         return $this->hasMany(UserLoginHistory::class, ['user_agent_id' => 'id']);

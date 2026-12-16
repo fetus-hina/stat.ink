@@ -63,11 +63,17 @@ final class SalmonPlayerBossKill2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<SalmonBoss2>
+     */
     public function getBoss(): ActiveQuery
     {
         return $this->hasOne(SalmonBoss2::class, ['id' => 'boss_id']);
     }
 
+    /**
+     * @return ActiveQuery<SalmonPlayer2>
+     */
     public function getPlayer(): ActiveQuery
     {
         return $this->hasOne(SalmonPlayer2::class, ['id' => 'player_id']);

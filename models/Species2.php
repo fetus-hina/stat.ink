@@ -68,11 +68,17 @@ final class Species2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['species_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<BattlePlayer2>
+     */
     public function getBattlePlayers(): ActiveQuery
     {
         return $this->hasMany(BattlePlayer2::class, ['species_id' => 'id']);

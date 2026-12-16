@@ -97,11 +97,17 @@ final class TeamNickname2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
     public function getBattle2s(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['my_team_nickname_id' => 'id']);
     }
 
+    /**
+     * @return ActiveQuery<Battle2>
+     */
     public function getBattle2s0(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['his_team_nickname_id' => 'id']);

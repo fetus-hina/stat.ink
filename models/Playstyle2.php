@@ -62,11 +62,17 @@ final class Playstyle2 extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<ControllerMode2>
+     */
     public function getControllerMode(): ActiveQuery
     {
         return $this->hasOne(ControllerMode2::class, ['id' => 'controller_mode_id']);
     }
 
+    /**
+     * @return ActiveQuery<NsMode2>
+     */
     public function getNsMode(): ActiveQuery
     {
         return $this->hasOne(NsMode2::class, ['id' => 'ns_mode_id']);

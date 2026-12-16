@@ -62,11 +62,17 @@ final class Splatfest2Region extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Splatfest2>
+     */
     public function getFest(): ActiveQuery
     {
         return $this->hasOne(Splatfest2::class, ['id' => 'fest_id']);
     }
 
+    /**
+     * @return ActiveQuery<Region2>
+     */
     public function getRegion(): ActiveQuery
     {
         return $this->hasOne(Region2::class, ['id' => 'region_id']);

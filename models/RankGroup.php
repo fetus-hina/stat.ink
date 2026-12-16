@@ -69,6 +69,9 @@ final class RankGroup extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<Rank>
+     */
     public function getRanks(): ActiveQuery
     {
         return $this->hasMany(Rank::class, ['group_id' => 'id']);

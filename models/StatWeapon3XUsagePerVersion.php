@@ -193,21 +193,33 @@ final class StatWeapon3XUsagePerVersion extends ActiveRecord
         ];
     }
 
+    /**
+     * @return ActiveQuery<StatWeapon3XUsageRange>
+     */
     public function getRange(): ActiveQuery
     {
         return $this->hasOne(StatWeapon3XUsageRange::class, ['id' => 'range_id']);
     }
 
+    /**
+     * @return ActiveQuery<Rule3>
+     */
     public function getRule(): ActiveQuery
     {
         return $this->hasOne(Rule3::class, ['id' => 'rule_id']);
     }
 
+    /**
+     * @return ActiveQuery<SplatoonVersionGroup3>
+     */
     public function getVersionGroup(): ActiveQuery
     {
         return $this->hasOne(SplatoonVersionGroup3::class, ['id' => 'version_group_id']);
     }
 
+    /**
+     * @return ActiveQuery<Weapon3>
+     */
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon3::class, ['id' => 'weapon_id']);
