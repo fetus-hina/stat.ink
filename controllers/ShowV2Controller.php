@@ -66,19 +66,13 @@ final class ShowV2Controller extends Controller
             'battle' => BattleAction::class,
             'edit-battle' => EditBattleAction::class,
             'user' => UserAction::class,
-            // 'user-stat-by-map' => UserStatByMapAction::class,
             'user-stat-by-map-rule' => UserStatByMapRuleAction::class,
-            // 'user-stat-by-map-rule-detail' => UserStatByMapRuleDetailAction::class,
-            // 'user-stat-by-rule' => UserStatByRuleAction::class,
             'user-stat-by-weapon' => UserStatByWeaponAction::class,
-            // 'user-stat-cause-of-death' => UserStatCauseOfDeathAction::class,
             'user-stat-gachi' => UserStatGachiAction::class,
             'user-stat-monthly-report' => UserStatMonthlyReportAction::class,
             'user-stat-nawabari' => UserStatNawabariAction::class,
             'user-stat-report' => UserStatReportAction::class,
             'user-stat-splatfest' => UserStatSplatfestAction::class,
-            // 'user-stat-vs-weapon' => UserStatVsWeaponAction::class,
-            // 'user-stat-weapon' => UserStatWeaponAction::class,
         ];
     }
 }
