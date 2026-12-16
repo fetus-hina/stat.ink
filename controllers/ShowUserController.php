@@ -36,7 +36,7 @@ final class ShowUserController extends Controller
     public function actions(): array
     {
         return [
-            'profile' => ['class' => ProfileAction::class],
+            'profile' => ProfileAction::class,
         ];
     }
 }

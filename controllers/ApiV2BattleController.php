@@ -97,9 +97,7 @@ final class ApiV2BattleController extends Controller
     public function actions(): array
     {
         return [
-            'create' => [
-                'class' => CreateAction::class,
-            ],
+            'create' => CreateAction::class,
         ];
     }
 

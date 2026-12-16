@@ -80,12 +80,8 @@ final class ApiV2SalmonController extends Controller
     public function actions(): array
     {
         return [
-            'create' => [
-                'class' => PostAction::class,
-            ],
-            'create-stats' => [
-                'class' => PostStatsAction::class,
-            ],
+            'create' => PostAction::class,
+            'create-stats' => PostStatsAction::class,
             'index' => [
                 'class' => IndexAction::class,
                 'isAuthMode' => false,
@@ -94,12 +90,8 @@ final class ApiV2SalmonController extends Controller
                 'class' => IndexAction::class,
                 'isAuthMode' => true,
             ],
-            'view' => [
-                'class' => ViewAction::class,
-            ],
-            'view-stats' => [
-                'class' => ViewStatsAction::class,
-            ],
+            'view' => ViewAction::class,
+            'view-stats' => ViewStatsAction::class,
         ];
     }
 
