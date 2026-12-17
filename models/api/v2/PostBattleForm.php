@@ -673,12 +673,16 @@ final class PostBattleForm extends Model
         $battle->has_disconnect = $this->getHasDisconnect();
         $battle->agent_id = $this->getAgentId($this->agent, $this->agent_version);
         $battle->ua_custom = TypeHelper::stringOrNull($this->agent_custom);
-        $battle->ua_variables = !TypeHelper::isBlankOrEmptyArray($this->agent_variables)
-            ? Json::encode(
-                $this->agent_variables,
-                JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_FORCE_OBJECT,
-            )
-            : null;
+        // The battles keep the JSON as a string in the jsonb column
+        $battle->setAttribute(
+            'ua_variables',
+            !TypeHelper::isBlankOrEmptyArray($this->agent_variables)
+                ? Json::encode(
+                    $this->agent_variables,
+                    JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_FORCE_OBJECT,
+                )
+                : null,
+        );
         $battle->start_at = $datetime($this->start_at);
         $battle->end_at = $datetime($this->end_at);
         $battle->use_for_entire = $this->getIsUsableForEntireStats();
@@ -751,11 +755,10 @@ final class PostBattleForm extends Model
         if (TypeHelper::isBlankOrEmptyArray($this->splatnet_json)) {
             return null;
         }
-        return Yii::createObject([
-            'class' => Battle2Splatnet::class,
-            'id' => $battle->id,
-            'json' => Json::encode($this->splatnet_json),
-        ]);
+        $splatnet = new Battle2Splatnet(['id' => $battle->id]);
+        // Validated as a JSON string, and turned into an object after the validation
+        $splatnet->setAttribute('json', Json::encode($this->splatnet_json));
+        return $splatnet;
     }
 
     /**
