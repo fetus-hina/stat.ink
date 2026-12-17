@@ -74,7 +74,6 @@ return [
     'Join At' => 'Data de cadastro',
     'JSON (IkaLog compat.)' => 'JSON (compatível com IkaLog)',
     'JSON (stat.ink format, gzipped)' => 'JSON (formato do stat.ink, gzipado)',
-    'Language (used for OStatus)' => 'Idioma (usado no OStatus)',
     'Link from other user\'s results' => 'Associar com resultados de outro usuário',
     'Login History' => 'Histórico de login',
     'Login history will be deleted in {term}.' => 'O histórico de login será apagado em {term}.',

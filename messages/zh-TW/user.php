@@ -74,7 +74,6 @@ return [
     'Join At' => '註冊時間',
     'JSON (IkaLog compat.)' => 'JSON(相容IkaLog)',
     'JSON (stat.ink format, gzipped)' => 'JSON(stat.ink格式，gzipped壓縮後)',
-    'Language (used for OStatus)' => '語言(OStatus使用)',
     'Link from other user\'s results' => '連結到其他用戶的結果',
     'Login History' => '登入歷史記錄',
     'Login history will be deleted in {term}.' => '登入歷史記錄會於{term}內刪除。',

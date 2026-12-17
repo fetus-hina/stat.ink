@@ -29,7 +29,6 @@ use yii\db\ActiveRecord;
  * @property Slack[] $slacks
  * @property SupportLevel $supportLevel
  * @property User[] $users
- * @property User[] $users0
  */
 final class Language extends ActiveRecord
 {
@@ -112,14 +111,6 @@ final class Language extends ActiveRecord
      * @return ActiveQuery<User>
      */
     public function getUsers(): ActiveQuery
-    {
-        return $this->hasMany(User::class, ['default_language_id' => 'id']);
-    }
-
-    /**
-     * @return ActiveQuery<User>
-     */
-    public function getUsers0(): ActiveQuery
     {
         return $this->hasMany(User::class, ['email_lang_id' => 'id']);
     }

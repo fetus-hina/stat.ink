@@ -58,7 +58,6 @@ use function trim;
  * @property int|null $env_id
  * @property string $blackout
  * @property string|null $blackout_list
- * @property int $default_language_id
  * @property int $region_id
  * @property int $link_mode_id
  * @property string|null $email
@@ -68,7 +67,6 @@ use function trim;
  *
  * @property Battle[] $battles
  * @property Battle2[] $battle2s
- * @property Language $defaultLanguage
  * @property Environment|null $env
  * @property LoginWithDiscord|null $loginWithDiscord
  * @property LoginWithGoogle|null $loginWithGoogle
@@ -116,9 +114,9 @@ class User extends ActiveRecord implements IdentityInterface
     {
         return [
             [['name', 'screen_name', 'api_key', 'join_at'], 'required'],
-            [['default_language_id', 'region_id', 'link_mode_id'], 'required'],
+            [['region_id', 'link_mode_id'], 'required'],
             [['join_at'], 'safe'],
-            [['ikanakama', 'ikanakama2', 'env_id', 'default_language_id'], 'integer'],
+            [['ikanakama', 'ikanakama2', 'env_id'], 'integer'],
             [['link_mode_id', 'email_lang_id'], 'integer'],
             [['name', 'screen_name', 'twitter'], 'string', 'max' => 15],
             [['password'], 'string', 'max' => 255],
@@ -156,10 +154,6 @@ class User extends ActiveRecord implements IdentityInterface
                 'checkDNS' => true,
                 'enableIDN' => false,
             ],
-            [['default_language_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Language::class,
-                'targetAttribute' => ['default_language_id' => 'id'],
-            ],
             [['region_id'], 'exist', 'skipOnError' => true,
                 'targetClass' => Region::class,
                 'targetAttribute' => ['region_id' => 'id'],
@@ -196,7 +190,6 @@ class User extends ActiveRecord implements IdentityInterface
             'env_id' => Yii::t('app-user', 'Capture Environment'),
             'blackout' => Yii::t('app-user', 'Black out other players from the result image'),
             'blackout_list' => Yii::t('app-user', 'Black out other players on details view'),
-            'default_language_id' => Yii::t('app-user', 'Language (used for OStatus)'),
             'region_id' => Yii::t('app-user', 'Region (used for Splatfest)'),
             'link_mode_id' => Yii::t('app-user', 'Link from other user\'s results'),
             'email' => Yii::t('app', 'Email'),
@@ -260,14 +253,6 @@ class User extends ActiveRecord implements IdentityInterface
     public function getEnv(): ActiveQuery
     {
         return $this->hasOne(Environment::class, ['id' => 'env_id']);
-    }
-
-    /**
-     * @return ActiveQuery<Language>
-     */
-    public function getDefaultLanguage(): ActiveQuery
-    {
-        return $this->hasOne(Language::class, ['id' => 'default_language_id']);
     }
 
     /**

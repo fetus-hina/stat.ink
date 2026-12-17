@@ -74,7 +74,6 @@ return [
     'Join At' => '가입일',
     'JSON (IkaLog compat.)' => 'JSON (IkaLog 호환)',
     'JSON (stat.ink format, gzipped)' => 'JSON (stat.ink 형식, gzip 압축)',
-    'Language (used for OStatus)' => '언어 (OStatus로 사용)',
     'Link from other user\'s results' => '다른 유저의 결과로부터의 링크',
     'Login History' => '로그인 이력',
     'Login history will be deleted in {term}.' => '로그인 이력은 {term} 이후에 삭제됩니다.',

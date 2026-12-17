@@ -74,7 +74,6 @@ return [
     'Join At' => 'Lid sinds',
     'JSON (IkaLog compat.)' => 'JSON (IkaLog-compatibel)',
     'JSON (stat.ink format, gzipped)' => 'JSON (stat.ink-formaat, gzip-gecomprimeerd)',
-    'Language (used for OStatus)' => 'Taal (gebruikt voor OStatus)',
     'Link from other user\'s results' => 'Linken vanuit resultaten van andere gebruikers',
     'Login History' => 'Inloggeschiedenis',
     'Login history will be deleted in {term}.' => 'De inloggeschiedenis wordt na {term} verwijderd.',

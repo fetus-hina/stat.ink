@@ -18,7 +18,6 @@ use yii\web\View;
 /**
  * @var ProfileForm $form
  * @var View $this
- * @var array<int, string> $languages
  * @var array<int, string> $regions
  */
 
@@ -127,16 +126,6 @@ JS) ?>
         ]),
       )
       ->dropDownList($regions) . "\n" ?>
-
-    <?= $_->field($form, 'default_language_id')
-      ->label(
-        implode(' ', [
-          Icon::splatoon1(),
-          Html::encode(Yii::t('app-user', 'Language (used for OStatus)')),
-        ]),
-      )
-      ->dropDownList($languages) . "\n"
-    ?>
 
     <?= $_->field($form, 'nnid') . "\n" ?>
 
