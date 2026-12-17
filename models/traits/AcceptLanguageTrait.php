@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\traits;
 
-use Override;
+use app\attributes\CustomQuery;
 use app\attributes\InjectTo;
 use app\models\AcceptLanguage;
 use app\models\query\AcceptLanguageQuery;
@@ -27,14 +27,9 @@ use function strtolower;
  * Implements what gii does not generate for AcceptLanguage
  */
 #[InjectTo([AcceptLanguage::class])]
+#[CustomQuery(AcceptLanguageQuery::class)]
 trait AcceptLanguageTrait
 {
-    #[Override]
-    public static function find(): AcceptLanguageQuery
-    {
-        return new AcceptLanguageQuery(static::class);
-    }
-
     public static function findMatched(string $test): ?self
     {
         return array_find(

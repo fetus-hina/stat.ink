@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\query\StatWeapon2TierQuery;
 use app\models\traits\StatWeapon2TierTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -114,5 +115,11 @@ final class StatWeapon2Tier extends ActiveRecord
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
+    }
+
+    #[Override]
+    public static function find(): StatWeapon2TierQuery
+    {
+        return new StatWeapon2TierQuery(self::class);
     }
 }

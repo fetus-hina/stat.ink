@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\query\LanguageQuery;
 use app\models\traits\LanguageTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -113,5 +114,11 @@ final class Language extends ActiveRecord
     public function getUsers(): ActiveQuery
     {
         return $this->hasMany(User::class, ['email_lang_id' => 'id']);
+    }
+
+    #[Override]
+    public static function find(): LanguageQuery
+    {
+        return new LanguageQuery(self::class);
     }
 }

@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\traits;
 
-use Override;
+use app\attributes\CustomQuery;
 use app\attributes\InjectTo;
 use app\components\helpers\TypeHelper;
 use app\models\Rule2;
@@ -32,15 +32,10 @@ use function vsprintf;
  * Implements what gii does not generate for StatWeapon2Tier
  */
 #[InjectTo([StatWeapon2Tier::class])]
+#[CustomQuery(StatWeapon2TierQuery::class)]
 trait StatWeapon2TierTrait
 {
     public const int PLAYERS_COUNT_THRESHOLD = 50;
-
-    #[Override]
-    public static function find(): StatWeapon2TierQuery
-    {
-        return new StatWeapon2TierQuery(static::class);
-    }
 
     /**
      * Returns the lower bound, the win rate and the upper bound, or the win rate alone with no error

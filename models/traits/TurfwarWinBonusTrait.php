@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\traits;
 
-use Override;
+use app\attributes\CustomQuery;
 use app\attributes\InjectTo;
 use app\models\TurfwarWinBonus;
 use app\models\query\TurfwarWinBonusQuery;
@@ -18,11 +18,7 @@ use app\models\query\TurfwarWinBonusQuery;
  * Implements what gii does not generate for TurfwarWinBonus
  */
 #[InjectTo([TurfwarWinBonus::class])]
+#[CustomQuery(TurfwarWinBonusQuery::class)]
 trait TurfwarWinBonusTrait
 {
-    #[Override]
-    public static function find(): TurfwarWinBonusQuery
-    {
-        return new TurfwarWinBonusQuery(static::class);
-    }
 }

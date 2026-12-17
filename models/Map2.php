@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\query\Map2Query;
 use app\models\traits\Map2JsonTrait;
 use app\models\traits\Map2Trait;
 use yii\db\ActiveQuery;
@@ -159,5 +160,11 @@ final class Map2 extends ActiveRecord
     public function getStatWeapon2UseCounts(): ActiveQuery
     {
         return $this->hasMany(StatWeapon2UseCount::class, ['map_id' => 'id']);
+    }
+
+    #[Override]
+    public static function find(): Map2Query
+    {
+        return new Map2Query(self::class);
     }
 }

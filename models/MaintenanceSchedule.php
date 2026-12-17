@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\query\MaintenanceScheduleQuery;
 use app\models\traits\MaintenanceScheduleTrait;
 use yii\db\ActiveRecord;
 use yii\db\ExpressionInterface;
@@ -57,5 +58,11 @@ final class MaintenanceSchedule extends ActiveRecord
             'end_at' => 'End At',
             'enabled' => 'Enabled',
         ];
+    }
+
+    #[Override]
+    public static function find(): MaintenanceScheduleQuery
+    {
+        return new MaintenanceScheduleQuery(self::class);
     }
 }

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\query\WeaponQuery;
 use app\models\traits\WeaponJsonTrait;
 use app\models\traits\WeaponTrait;
 use yii\db\ActiveQuery;
@@ -277,5 +278,11 @@ final class Weapon extends ActiveRecord
     public function getWeapons0(): ActiveQuery
     {
         return $this->hasMany(self::class, ['main_group_id' => 'id']);
+    }
+
+    #[Override]
+    public static function find(): WeaponQuery
+    {
+        return new WeaponQuery(self::class);
     }
 }

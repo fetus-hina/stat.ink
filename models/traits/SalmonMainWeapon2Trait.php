@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\traits;
 
-use Override;
+use app\attributes\CustomQuery;
 use app\attributes\InjectTo;
 use app\models\SalmonMainWeapon2;
 use app\models\query\SalmonMainWeapon2Query;
@@ -18,11 +18,7 @@ use app\models\query\SalmonMainWeapon2Query;
  * Implements what gii does not generate for SalmonMainWeapon2
  */
 #[InjectTo([SalmonMainWeapon2::class])]
+#[CustomQuery(SalmonMainWeapon2Query::class)]
 trait SalmonMainWeapon2Trait
 {
-    #[Override]
-    public static function find(): SalmonMainWeapon2Query
-    {
-        return new SalmonMainWeapon2Query(static::class);
-    }
 }

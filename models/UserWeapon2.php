@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\query\UserWeapon2Query;
 use app\models\traits\UserWeapon2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -76,5 +77,11 @@ final class UserWeapon2 extends ActiveRecord
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
+    }
+
+    #[Override]
+    public static function find(): UserWeapon2Query
+    {
+        return new UserWeapon2Query(self::class);
     }
 }
