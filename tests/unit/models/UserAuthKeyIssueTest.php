@@ -6,8 +6,8 @@ namespace tests\models;
 
 use Closure;
 use Codeception\Test\Unit;
-use Override;
 use Yii;
+use app\components\UserAuthKeyIssuer;
 use app\models\User;
 use app\models\UserAuthKey;
 use yii\db\Connection;
@@ -16,7 +16,7 @@ use yii\db\Exception as DbException;
 use function array_shift;
 
 /**
- * Tests User::getAuthKey() with a stubbed UserAuthKey::save()
+ * Tests User::getAuthKey() with a stubbed UserAuthKeyIssuer::save()
  */
 final class UserAuthKeyIssueTest extends Unit
 {
@@ -27,7 +27,7 @@ final class UserAuthKeyIssueTest extends Unit
     #[Override]
     protected function _after(): void
     {
-        Yii::$container->clear(UserAuthKey::class);
+        Yii::$container->clear(UserAuthKeyIssuer::class);
         self::$stubDb = null;
     }
 
@@ -96,47 +96,15 @@ final class UserAuthKeyIssueTest extends Unit
     {
         self::$stubDb = $db;
         Yii::$container->set(
-            UserAuthKey::class,
-            function ($container, $params, $config) use ($handler): UserAuthKey {
-                $config['saveHandler'] = function () use ($handler): bool {
+            UserAuthKeyIssuer::class,
+            fn (): UserAuthKeyIssuer => new UserAuthKeyIssuer(
+                save: function (UserAuthKey $model) use ($handler): bool {
                     ++$this->saveCount;
+                    $model->auth_key_raw = 'raw-key-' . $this->saveCount;
                     return $handler();
-                };
-
-                return new class ($config) extends UserAuthKey {
-                    public static int $counter = 1;
-
-                    public ?Closure $saveHandler = null;
-
-                    #[Override]
-                    public function save($runValidation = true, $attributeNames = null): bool
-                    {
-                        $this->auth_key_raw = 'raw-key-' . self::$counter++;
-                        return ($this->saveHandler ?? static fn (): bool => false)();
-                    }
-
-                    #[Override]
-                    public static function getDb(): Connection
-                    {
-                        return UserAuthKeyIssueTest::$stubDb ?? parent::getDb();
-                    }
-
-                    #[Override]
-                    public function attributes(): array
-                    {
-                        // Do not load the table schema from the stubbed connection
-                        return [
-                            'id',
-                            'user_id',
-                            'auth_key_hint',
-                            'auth_key_hash',
-                            'expires_at',
-                            'created_at',
-                            'updated_at',
-                        ];
-                    }
-                };
-            },
+                },
+                getDb: static fn (): Connection => self::$stubDb ?? Yii::$app->db,
+            ),
         );
     }
 
