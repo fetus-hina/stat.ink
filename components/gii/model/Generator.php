@@ -26,6 +26,7 @@ use yii\db\Expression;
 use yii\db\Schema;
 use yii\db\TableSchema;
 use yii\db\pgsql\ColumnSchema as PgsqlColumnSchema;
+use yii\gii\CodeFile;
 use yii\gii\generators\model\Generator as BaseGenerator;
 
 use function array_any;
@@ -90,6 +91,25 @@ final class Generator extends BaseGenerator
     public static function isArrayColumn(ColumnSchema $column): bool
     {
         return $column instanceof PgsqlColumnSchema && $column->dimension > 0;
+    }
+
+    /**
+     * Generates the models with the schema read in the time zone of the app
+     *
+     * PostgreSQL writes the default of a timestamptz column in the time zone of the session, which differs between
+     * the databases. The generator sets it to that of the app, so that the models do not depend on the database.
+     *
+     * @return CodeFile[]
+     * @throws InvalidConfigException if the database connection is not found
+     */
+    #[Override]
+    public function generate()
+    {
+        $db = $this->getDbConnection() ?? throw new InvalidConfigException('The database connection is not found');
+        $db->createCommand('SET TIME ZONE ' . $db->quoteValue(Yii::$app->timeZone))->execute();
+        $db->getSchema()->refresh();
+
+        return parent::generate();
     }
 
     /**
