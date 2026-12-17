@@ -103,6 +103,8 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=mode2 --modelClass=Mode2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=mode_rule2 --modelClass=ModeRule2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=ns_mode2 --modelClass=NsMode2
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=ostatus_pubsubhubbub --modelClass=OstatusPubsubhubbub
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=ostatus_rsa --modelClass=OstatusRsa
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=period_map --modelClass=PeriodMap
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=playstyle2 --modelClass=Playstyle2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=rank --modelClass=Rank
@@ -291,9 +293,13 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_badge3_tricolor --modelClass=UserBadge3Tricolor
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_export_json3 --modelClass=UserExportJson3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_icon --modelClass=UserIcon
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_login_history --modelClass=UserLoginHistory
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_passkey --modelClass=UserPasskey
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_passkey_user --modelClass=UserPasskeyUser
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_password_recovery_key --modelClass=UserPasswordRecoveryKey
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_password_recovery_key_revoke_reason --modelClass=UserPasswordRecoveryKeyRevokeReason
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_stat --modelClass=UserStat
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_stat2 --modelClass=UserStat2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_stat3 --modelClass=UserStat3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_stat3_x_match --modelClass=UserStat3XMatch
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_stat_bigrun3 --modelClass=UserStatBigrun3

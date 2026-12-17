@@ -11,8 +11,10 @@ namespace app\models;
 
 use Override;
 use app\components\behaviors\TimestampBehavior;
+use app\models\traits\OstatusRsaTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "ostatus_rsa".
@@ -23,13 +25,23 @@ use yii\db\ActiveRecord;
  * @property string $pubkey
  * @property string $modulus
  * @property string $exponent
- * @property string $created_at
- * @property string $updated_at
+ * @property-read string $created_at
+ * @property-write string|ExpressionInterface $created_at
+ * @property-read string $updated_at
+ * @property-write string|ExpressionInterface $updated_at
  *
  * @property User $user
  */
 final class OstatusRsa extends ActiveRecord
 {
+    use OstatusRsaTrait;
+
+    #[Override]
+    public static function tableName(): string
+    {
+        return 'ostatus_rsa';
+    }
+
     #[Override]
     public function behaviors(): array
     {
@@ -39,40 +51,27 @@ final class OstatusRsa extends ActiveRecord
     }
 
     #[Override]
-    public static function tableName(): string
-    {
-        return 'ostatus_rsa';
-    }
-
-    /**
-     * @inheritdoc
-     */
-    #[Override]
     public function rules(): array
     {
         return [
-            [['user_id', 'bits', 'privkey', 'pubkey', 'modulus', 'exponent'], 'required'],
-            [['user_id', 'bits'], 'integer'],
-            [['privkey', 'pubkey', 'modulus', 'exponent'], 'string'],
+            [['bits', 'privkey', 'pubkey', 'modulus', 'exponent'], 'required'],
+            [['bits'], 'default', 'value' => null],
+            [['bits'], 'integer'],
+            [['privkey', 'pubkey', 'modulus'], 'string'],
             [['created_at', 'updated_at'], 'safe'],
-            [['user_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => User::class,
-                'targetAttribute' => ['user_id' => 'id'],
-            ],
+            [['exponent'], 'string', 'max' => 8],
+            [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
         return [
             'user_id' => 'User ID',
             'bits' => 'Bits',
-            'privkey' => 'Private Key',
-            'pubkey' => 'Public Key',
+            'privkey' => 'Privkey',
+            'pubkey' => 'Pubkey',
             'modulus' => 'Modulus',
             'exponent' => 'Exponent',
             'created_at' => 'Created At',

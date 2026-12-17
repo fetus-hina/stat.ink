@@ -51,7 +51,8 @@ trait Map2Trait
 
             return Yii::$app->cache->getOrSet(
                 [
-                    __METHOD__,
+                    // The key of the method of the model; __METHOD__ gives the name of the trait
+                    self::class . '::getSortedMap',
                     Yii::$app->language,
                     $query->createCommand()->rawSql,
                 ],

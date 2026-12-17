@@ -11,9 +11,10 @@ namespace app\models;
 
 use Override;
 use app\components\behaviors\TimestampBehavior;
-use app\models\query\OstatusPubsubhubbubQuery;
+use app\models\traits\OstatusPubsubhubbubTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "ostatus_pubsubhubbub".
@@ -21,22 +22,19 @@ use yii\db\ActiveRecord;
  * @property int $id
  * @property int $topic
  * @property string $callback
- * @property string|null $lease_until
+ * @property-read string|null $lease_until
+ * @property-write string|ExpressionInterface|null $lease_until
  * @property string|null $secret
- * @property string $created_at
- * @property string $updated_at
+ * @property-read string $created_at
+ * @property-write string|ExpressionInterface $created_at
+ * @property-read string $updated_at
+ * @property-write string|ExpressionInterface $updated_at
  *
- * @property User $topicUser
+ * @property User $topic0
  */
 final class OstatusPubsubhubbub extends ActiveRecord
 {
-    #[Override]
-    public static function find(): OstatusPubsubhubbubQuery
-    {
-        $query = new OstatusPubsubhubbubQuery(static::class);
-        $query->init();
-        return $query;
-    }
+    use OstatusPubsubhubbubTrait;
 
     #[Override]
     public static function tableName(): string
@@ -52,28 +50,21 @@ final class OstatusPubsubhubbub extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['lease_until', 'secret'], 'default', 'value' => null],
             [['topic', 'callback'], 'required'],
+            [['topic'], 'default', 'value' => null],
             [['topic'], 'integer'],
             [['lease_until', 'created_at', 'updated_at'], 'safe'],
             [['callback'], 'string', 'max' => 255],
             [['secret'], 'string', 'max' => 200],
-            [['topic'], 'exist', 'skipOnError' => true,
-                'targetClass' => User::class,
-                'targetAttribute' => ['topic' => 'id'],
-            ],
+            [['topic'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['topic' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -91,13 +82,8 @@ final class OstatusPubsubhubbub extends ActiveRecord
     /**
      * @return ActiveQuery<User>
      */
-    public function getTopicUser(): ActiveQuery
+    public function getTopic0(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'topic']);
-    }
-
-    public function notify(Battle $battle): null
-    {
-        return null;
     }
 }
