@@ -46,7 +46,7 @@
     "statink/yii2-spl2-stages": "^1.0.2",
     "statink/yii2-twitter-webintents": "^1.0.3",
     "symfony/polyfill-php86": "^1.44.1",
-    "symfony/serializer": "^8.2.1",
+    "symfony/serializer": "^8.2.2",
     "symfony/uid": "^8.2.1",
     "symfony/yaml": "^8.2.1",
     "twbs/bootstrap-icons": "^1.13.2",
@@ -150,7 +150,37 @@
     },
     "policy": {
       "cooldown": {
-        "period": "3 days"
+        "period": "3 days",
+        "ignore": {
+          "guzzlehttp/guzzle": {
+            "constraint": "8.8.1",
+            "reason": "Security fix for GHSA-jxpx-53gf-mvvw (HTTP_PROXY read from the Proxy request header on CLI servers); remove this entry after the cooldown ends at 2026-12-20T00:48:01Z"
+          },
+          "guzzlehttp/psr7": {
+            "constraint": "3.6.2",
+            "reason": "Required by guzzlehttp/guzzle 8.8.1, which is excepted for its security fix; remove this entry after the cooldown ends at 2026-12-18T23:18:28Z"
+          },
+          "symfony/browser-kit": {
+            "constraint": "8.2.2",
+            "reason": "Security fixes for CVE-2026-151723 and CVE-2026-149651 (HttpBrowser sends credentials and template vars on cross-origin redirects); remove this entry after the cooldown ends at 2026-12-19T08:39:19Z"
+          },
+          "symfony/dom-crawler": {
+            "constraint": "8.2.2",
+            "reason": "Security fix for CVE-2026-151724 (entity expansion of XML documents on old libxml); remove this entry after the cooldown ends at 2026-12-19T08:39:51Z"
+          },
+          "symfony/mailer": {
+            "constraint": "7.4.27",
+            "reason": "Security fixes for CVE-2026-149610 and CVE-2026-151733 (bare line feeds sent as SMTP commands, S/MIME Bcc disclosure); remove this entry after the cooldown ends at 2026-12-19T08:30:38Z"
+          },
+          "symfony/mime": {
+            "constraint": "7.4.27",
+            "reason": "Security fixes for CVE-2026-149604, CVE-2026-149605, CVE-2026-149606, CVE-2026-149607 and CVE-2026-149608 (header parsing DoS, misrouted addresses, DKIM); remove this entry after the cooldown ends at 2026-12-19T08:30:26Z"
+          },
+          "symfony/serializer": {
+            "constraint": "8.2.2",
+            "reason": "Security fixes for CVE-2026-151725, CVE-2026-149609, CVE-2026-149611, CVE-2026-149613, CVE-2026-149614, CVE-2026-149615 and CVE-2026-149636 (denormalization DoS among others), and the passkey responses are denormalized with it; remove this entry after the cooldown ends at 2026-12-19T08:38:17Z"
+          }
+        }
       }
     },
     "process-timeout": 1800
