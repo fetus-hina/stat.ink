@@ -18,7 +18,8 @@
  * - Nullable types for nullable columns and for hasOne relations that may find nothing
  * - The model class of each relation as the generic type of ActiveQuery
  * - The traits in models/traits with #[InjectTo] that name the model, the interfaces of their #[Implement],
- *   behaviors() from their #[Behavior], and find() for the query class of their #[CustomQuery]
+ *   behaviors() from their #[Behavior], find() for the query class of their #[CustomQuery], and the rules and labels
+ *   from the methods of their #[ExternalRules] and #[ExternalLabels]
  *
  * The ENUM constants and methods, and the column comments of the default template are not generated.
  */
@@ -264,17 +265,23 @@ use <?= $import ?>;
     #[Override]
     public function rules(): array
     {
-        return [<?= $rules === [] ? '' : "\n            " . implode(",\n            ", array_map($selfReference, $rules)) . ",\n        " ?>];
+        return <?= Generator::generateReturnedArray(
+          $generator->getExternalRules($className),
+          array_values(array_map($selfReference, $rules)),
+        ) ?>;
     }
 
     #[Override]
     public function attributeLabels(): array
     {
-        return [
-<?php foreach ($labels as $name => $label): ?>
-            <?= "'$name' => " . $generator->generateString($label) . ",\n" ?>
-<?php endforeach; ?>
-        ];
+        return <?= Generator::generateReturnedArray(
+          $generator->getExternalLabels($className),
+          array_map(
+            static fn (string $name, string $label): string => "'$name' => " . $generator->generateString($label),
+            array_keys($labels),
+            array_values($labels),
+          ),
+        ) ?>;
     }
 <?php foreach ($relations as $name => $relation): ?>
 

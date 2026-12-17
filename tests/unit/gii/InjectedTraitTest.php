@@ -13,21 +13,29 @@ use Codeception\Test\Unit;
 use JsonSerializable;
 use Stringable;
 use app\attributes\Behavior;
+use app\attributes\ExternalLabels;
+use app\attributes\ExternalRules;
 use app\components\gii\model\InjectedTrait;
 use app\tests\unit\gii\data\behaviors\FillsSecretBehavior;
 use app\tests\unit\gii\data\query\QuuxQuery;
 use app\tests\unit\gii\data\traits\BehaviorsTrait;
+use app\tests\unit\gii\data\traits\BrokenRulesTrait;
 use app\tests\unit\gii\data\traits\ConstantsTrait;
 use app\tests\unit\gii\data\traits\ContradictingBehaviorTrait;
 use app\tests\unit\gii\data\traits\CustomQueryTrait;
 use app\tests\unit\gii\data\traits\FindAndQueryTrait;
 use app\tests\unit\gii\data\traits\IdentityTrait;
 use app\tests\unit\gii\data\traits\MoreBehaviorsTrait;
+use app\tests\unit\gii\data\traits\MoreRulesTrait;
 use app\tests\unit\gii\data\traits\NotABehaviorTrait;
 use app\tests\unit\gii\data\traits\NotAQueryTrait;
 use app\tests\unit\gii\data\traits\NotATrait;
 use app\tests\unit\gii\data\traits\NotInjectedTrait;
 use app\tests\unit\gii\data\traits\OtherQueryTrait;
+use app\tests\unit\gii\data\traits\ReplacedRulesTrait;
+use app\tests\unit\gii\data\traits\RulesTrait;
+use app\tests\unit\gii\data\traits\SecondReplacedRulesTrait;
+use app\tests\unit\gii\data\traits\StaticRulesTrait;
 use app\tests\unit\gii\data\traits\nested\NestedTrait;
 use yii\behaviors\AttributeBehavior;
 use yii\behaviors\TimestampBehavior;
@@ -48,6 +56,23 @@ final class InjectedTraitTest extends Unit
         $this->assertSame([Stringable::class, IdentityInterface::class], $trait->interfaces);
         $this->assertSame([], $trait->behaviors);
         $this->assertNull($trait->query);
+        $this->assertSame([], $trait->rules);
+        $this->assertSame([], $trait->labels);
+    }
+
+    public function testFromTraitReadsTheExternalRulesAndLabelsInOrder(): void
+    {
+        $trait = InjectedTrait::fromTrait(RulesTrait::class);
+
+        $this->assertNotNull($trait);
+        $this->assertEquals(
+            [
+                new ExternalRules(ExternalRules::APPEND, 'emailRules'),
+                new ExternalRules(ExternalRules::PREPEND, 'trimRules'),
+            ],
+            $trait->rules,
+        );
+        $this->assertEquals([new ExternalLabels(ExternalLabels::MERGE, 'translatedLabels')], $trait->labels);
     }
 
     public function testFromTraitReadsTheCustomQuery(): void
@@ -132,20 +157,26 @@ final class InjectedTraitTest extends Unit
         $this->assertSame(
             [
                 BehaviorsTrait::class,
+                BrokenRulesTrait::class,
                 ConstantsTrait::class,
                 ContradictingBehaviorTrait::class,
                 CustomQueryTrait::class,
                 FindAndQueryTrait::class,
                 IdentityTrait::class,
                 MoreBehaviorsTrait::class,
+                MoreRulesTrait::class,
                 NotABehaviorTrait::class,
                 NotAQueryTrait::class,
                 OtherQueryTrait::class,
+                ReplacedRulesTrait::class,
+                RulesTrait::class,
+                SecondReplacedRulesTrait::class,
+                StaticRulesTrait::class,
                 NestedTrait::class,
             ],
             array_map(static fn (InjectedTrait $trait): string => $trait->name, $traits),
         );
-        $this->assertSame([JsonSerializable::class, Stringable::class], $traits[10]->interfaces);
+        $this->assertSame([JsonSerializable::class, Stringable::class], $traits[16]->interfaces);
     }
 
     public function testFindInAMissingDirectory(): void

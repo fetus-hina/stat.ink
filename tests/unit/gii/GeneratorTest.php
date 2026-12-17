@@ -14,13 +14,18 @@ use Codeception\Test\Unit;
 use JsonSerializable;
 use Stringable;
 use app\attributes\Behavior;
+use app\components\gii\model\ExternalMethods;
 use app\components\gii\model\Generator;
 use app\components\gii\model\InjectedTrait;
 use app\tests\unit\gii\data\behaviors\FillsSecretBehavior;
 use app\tests\unit\gii\data\query\QuuxQuery;
+use app\tests\unit\gii\data\traits\BrokenRulesTrait;
 use app\tests\unit\gii\data\traits\ConstantsTrait;
 use app\tests\unit\gii\data\traits\FindAndQueryTrait;
 use app\tests\unit\gii\data\traits\IdentityTrait;
+use app\tests\unit\gii\data\traits\ReplacedRulesTrait;
+use app\tests\unit\gii\data\traits\SecondReplacedRulesTrait;
+use app\tests\unit\gii\data\traits\StaticRulesTrait;
 use app\tests\unit\gii\data\traits\nested\NestedTrait;
 use stdClass;
 use yii\base\InvalidConfigException;
@@ -296,6 +301,127 @@ final class GeneratorTest extends Unit
         $this->expectExceptionMessage($message);
 
         $this->createGenerator()->getCustomQuery($className);
+    }
+
+    public function testGetExternalRules(): void
+    {
+        $generator = $this->createGenerator();
+
+        // The methods of a mode come in the order of the traits (MoreRulesTrait, RulesTrait) and of the attributes
+        $this->assertEquals(
+            new ExternalMethods(['trimRules'], ['moreRules', 'emailRules']),
+            $generator->getExternalRules('Rules'),
+        );
+        $this->assertEquals(new ExternalMethods(replace: 'allRules'), $generator->getExternalRules('ReplacedRules'));
+        $this->assertEquals(new ExternalMethods(), $generator->getExternalRules('Baz'));
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function invalidExternalRulesProvider(): array
+    {
+        return [
+            'two replaces' => ['TwoReplaces', SecondReplacedRulesTrait::class],
+            'replace and append' => ['ReplaceAndAppend', ReplacedRulesTrait::class],
+            'a missing method' => ['MissingRules', 'missingRules'],
+            // A static method cannot refer to $this
+            'a static method' => ['StaticRules', StaticRulesTrait::class],
+        ];
+    }
+
+    #[DataProvider('invalidExternalRulesProvider')]
+    public function testGetExternalRulesRejects(string $className, string $message): void
+    {
+        $this->expectException(InvalidConfigException::class);
+        $this->expectExceptionMessage($message);
+
+        $this->createGenerator()->getExternalRules($className);
+    }
+
+    public function testGetExternalLabels(): void
+    {
+        $generator = $this->createGenerator();
+
+        // The labels are merged after the generated labels, so a later method overwrites them
+        $this->assertEquals(
+            new ExternalMethods(after: ['moreLabels', 'translatedLabels']),
+            $generator->getExternalLabels('Rules'),
+        );
+        $this->assertEquals(new ExternalMethods(replace: 'allLabels'), $generator->getExternalLabels('ReplacedRules'));
+        $this->assertEquals(new ExternalMethods(), $generator->getExternalLabels('Baz'));
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function invalidExternalLabelsProvider(): array
+    {
+        return [
+            'two replaces' => ['TwoReplaces', SecondReplacedRulesTrait::class],
+            'replace and merge' => ['ReplaceAndMerge', ReplacedRulesTrait::class],
+            'a missing method' => ['MissingLabels', BrokenRulesTrait::class],
+        ];
+    }
+
+    #[DataProvider('invalidExternalLabelsProvider')]
+    public function testGetExternalLabelsRejects(string $className, string $message): void
+    {
+        $this->expectException(InvalidConfigException::class);
+        $this->expectExceptionMessage($message);
+
+        $this->createGenerator()->getExternalLabels($className);
+    }
+
+    /**
+     * @return array<string, array{ExternalMethods, list<string>, string}>
+     */
+    public static function generateReturnedArrayProvider(): array
+    {
+        return [
+            'generated only' => [
+                new ExternalMethods(),
+                ["[['name'], 'required']", "[['name'], 'string']"],
+                implode("\n", [
+                    '[',
+                    "            [['name'], 'required'],",
+                    "            [['name'], 'string'],",
+                    '        ]',
+                ]),
+            ],
+            'nothing' => [new ExternalMethods(), [], '[]'],
+            'before and after' => [
+                new ExternalMethods(['trimRules'], ['emailRules', 'moreRules']),
+                ["[['name'], 'required']"],
+                implode("\n", [
+                    '[',
+                    '            ...$this->trimRules(),',
+                    "            [['name'], 'required'],",
+                    '            ...$this->emailRules(),',
+                    '            ...$this->moreRules(),',
+                    '        ]',
+                ]),
+            ],
+            'methods only' => [
+                new ExternalMethods(after: ['translatedLabels']),
+                [],
+                implode("\n", [
+                    '[',
+                    '            ...$this->translatedLabels(),',
+                    '        ]',
+                ]),
+            ],
+            'replace' => [new ExternalMethods(replace: 'allRules'), ["[['name'], 'required']"], '$this->allRules()'],
+        ];
+    }
+
+    /**
+     * @param list<string> $elements
+     */
+    #[DataProvider('generateReturnedArrayProvider')]
+    public function testGenerateReturnedArray(ExternalMethods $methods, array $elements, string $expected): void
+    {
+        $this->assertSame($expected, Generator::generateReturnedArray($methods, $elements));
     }
 
     /**

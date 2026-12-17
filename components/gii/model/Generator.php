@@ -10,8 +10,11 @@ declare(strict_types=1);
 namespace app\components\gii\model;
 
 use Override;
+use ReflectionClass;
 use Yii;
 use app\attributes\Behavior;
+use app\attributes\ExternalLabels;
+use app\attributes\ExternalRules;
 use app\components\helpers\TypeHelper;
 use yii\base\Behavior as BaseBehavior;
 use yii\base\InvalidConfigException;
@@ -60,6 +63,10 @@ use function var_export;
  * The template also writes find() of the model for the query class of their #[CustomQuery], which getCustomQuery()
  * returns, and the behaviors() of the model from the #[Behavior] of its traits, which getModelBehaviors()
  * and generateModelBehaviors() return. The columns that they fill after the validation are not required by the rules.
+ *
+ * The rules() and attributeLabels() of the model take the rules and labels from the methods of the traits that
+ * their #[ExternalRules] and #[ExternalLabels] name, which getExternalRules() and getExternalLabels() return, and
+ * which generateReturnedArray() writes with the generated ones.
  *
  * The array columns of PostgreSQL get the safe validator, as Yii reads them as ArrayExpression.
  */
@@ -241,6 +248,92 @@ final class Generator extends BaseGenerator
     }
 
     /**
+     * Returns the methods of the traits that the rules() of the model takes the rules from, by their #[ExternalRules]
+     *
+     * The PREPEND methods are before the generated rules, and the APPEND methods after them, in the order of the
+     * traits and of the attributes.
+     *
+     * @param string $className The name of a model class in the namespace of the generated models
+     * @throws InvalidConfigException if the traits give two REPLACE methods, or one with PREPEND or APPEND, or if a
+     *   method is missing or static
+     */
+    public function getExternalRules(string $className): ExternalMethods
+    {
+        $before = [];
+        $after = [];
+        $replaces = [];
+        foreach ($this->getInjectedTraits($className) as $trait) {
+            foreach ($trait->rules as $rules) {
+                self::checkExternalMethod($className, $trait, $rules->method);
+                match ($rules->mode) {
+                    ExternalRules::PREPEND => $before[] = $rules->method,
+                    ExternalRules::APPEND => $after[] = $rules->method,
+                    ExternalRules::REPLACE => $replaces[] = [$trait->name, $rules->method],
+                };
+            }
+        }
+
+        return self::createExternalMethods($className, 'rules', $before, $after, $replaces);
+    }
+
+    /**
+     * Returns the methods of the traits that the attributeLabels() of the model takes the labels from, by their
+     * #[ExternalLabels]
+     *
+     * The MERGE methods are after the generated labels, in the order of the traits and of the attributes, so their
+     * labels overwrite the generated ones and those of the methods before them.
+     *
+     * @param string $className The name of a model class in the namespace of the generated models
+     * @throws InvalidConfigException if the traits give two REPLACE methods, or one with MERGE, or if a method is
+     *   missing or static
+     */
+    public function getExternalLabels(string $className): ExternalMethods
+    {
+        $after = [];
+        $replaces = [];
+        foreach ($this->getInjectedTraits($className) as $trait) {
+            foreach ($trait->labels as $labels) {
+                self::checkExternalMethod($className, $trait, $labels->method);
+                match ($labels->mode) {
+                    ExternalLabels::MERGE => $after[] = $labels->method,
+                    ExternalLabels::REPLACE => $replaces[] = [$trait->name, $labels->method],
+                };
+            }
+        }
+
+        return self::createExternalMethods($className, 'labels', [], $after, $replaces);
+    }
+
+    /**
+     * Generates the expression that a method returning an array returns, from the generated elements and the methods
+     * of the traits
+     *
+     * The array of a REPLACE method is returned as it is. Otherwise the arrays of the methods are spread before and
+     * after the generated elements; a key of a later one overwrites that of an earlier one. An element is on a line
+     * indented by 12 spaces, in the return statement of the method.
+     *
+     * @param list<string> $elements The generated elements, as code
+     */
+    public static function generateReturnedArray(ExternalMethods $methods, array $elements): string
+    {
+        if ($methods->replace !== null) {
+            return sprintf('$this->%s()', $methods->replace);
+        }
+
+        $spread = static fn (string $method): string => sprintf('...$this->%s()', $method);
+        $lines = [
+            ...array_map($spread, $methods->before),
+            ...$elements,
+            ...array_map($spread, $methods->after),
+        ];
+        if ($lines === []) {
+            return '[]';
+        }
+
+        return "[\n" . implode('', array_map(static fn (string $line): string => "            {$line},\n", $lines)) . '        ]';
+    }
+
+    /**
      * Generates the elements of the array that behaviors() returns, one for each behavior
      *
      * The classes are written by their short names, which the template imports. An element starts on a line indented
@@ -354,6 +447,76 @@ final class Generator extends BaseGenerator
         }
 
         return array_values($conflicts);
+    }
+
+    /**
+     * Checks that the trait declares the method that its attribute names, as an instance method
+     *
+     * The method of a trait can be private, as the model uses it as its own. A static method cannot refer to $this,
+     * which the rules need for a closure that reads the model.
+     *
+     * @throws InvalidConfigException if the method is missing or static
+     */
+    private static function checkExternalMethod(string $className, InjectedTrait $trait, string $method): void
+    {
+        $reflection = new ReflectionClass($trait->name);
+        if (!$reflection->hasMethod($method)) {
+            throw new InvalidConfigException(sprintf(
+                'The trait %s of the model %s names the method %s(), which it does not declare',
+                $trait->name,
+                $className,
+                $method,
+            ));
+        }
+
+        if ($reflection->getMethod($method)->isStatic()) {
+            throw new InvalidConfigException(sprintf(
+                'The trait %s of the model %s names the static method %s(); it must be an instance method',
+                $trait->name,
+                $className,
+                $method,
+            ));
+        }
+    }
+
+    /**
+     * @param string $kind What the methods give, for the error message
+     * @param list<string> $before
+     * @param list<string> $after
+     * @param list<array{string, string}> $replaces The REPLACE methods, as pairs of the trait and the method
+     * @throws InvalidConfigException if there are two REPLACE methods, or one with another method
+     */
+    private static function createExternalMethods(
+        string $className,
+        string $kind,
+        array $before,
+        array $after,
+        array $replaces,
+    ): ExternalMethods {
+        $names = array_map(
+            static fn (array $replace): string => sprintf('%s::%s()', $replace[0], $replace[1]),
+            $replaces,
+        );
+        if (count($replaces) > 1) {
+            throw new InvalidConfigException(sprintf(
+                'The model %s replaces its %s with %s; it can replace them with only one',
+                $className,
+                $kind,
+                implode(', ', $names),
+            ));
+        }
+
+        if ($replaces !== [] && ($before !== [] || $after !== [])) {
+            throw new InvalidConfigException(sprintf(
+                'The model %s replaces its %s with %s, and adds %s to them',
+                $className,
+                $kind,
+                $names[0],
+                implode(', ', array_map(static fn (string $method): string => "{$method}()", [...$before, ...$after])),
+            ));
+        }
+
+        return new ExternalMethods($before, $after, $replaces[0][1] ?? null);
     }
 
     private static function shortName(string $name): string
