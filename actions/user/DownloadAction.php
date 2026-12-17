@@ -85,7 +85,7 @@ final class DownloadAction extends BaseAction
         $battles = $this->user->getBattles()
             ->with([
                 'rule', 'map', 'weapon', 'rank', 'rankAfter',
-                'battlePlayers', 'battlePlayers.rank', 'battlePlayers.weapon',
+                'sortedBattlePlayers', 'sortedBattlePlayers.rank', 'sortedBattlePlayers.weapon',
             ])
             ->orderBy('{{battle}}.[[id]] ASC');
         $generator = static function () use ($battles): Generator {

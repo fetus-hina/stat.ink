@@ -215,7 +215,7 @@ final class ApidocController extends Controller
     public function actionPutTimezoneTable(): int
     {
         $groups = TimezoneGroup::find()
-            ->with(['timezones', 'timezones.countries'])
+            ->with(['timezones', 'timezones.sortedCountries'])
             ->andWhere(['<>', 'name', 'Others'])
             ->all();
         echo "<!-- ./yii apidoc/put-timezone-table -->\n";
@@ -289,7 +289,7 @@ final class ApidocController extends Controller
                                         $country->regionalIndicatorSymbols ?? [],
                                     )),
                                 ]),
-                                $tz->countries,
+                                $tz->sortedCountries,
                             )),
                             ['align' => 'center'],
                         ),

@@ -58,7 +58,6 @@ final class AgentGroup extends ActiveRecord
      */
     public function getAgentGroupMaps(): ActiveQuery
     {
-        return $this->hasMany(AgentGroupMap::class, ['group_id' => 'id'])
-            ->orderBy('{{agent_group_map}}.[[agent_name]] ASC');
+        return $this->hasMany(AgentGroupMap::class, ['group_id' => 'id']);
     }
 }

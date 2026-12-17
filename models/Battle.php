@@ -142,6 +142,7 @@ use const SORT_STRING;
  * @property DeathReason[] $reasons
  * @property BattleImage[] $battleImages
  * @property BattlePlayer[] $battlePlayers
+ * @property-read BattlePlayer[] $sortedBattlePlayers
  * @property SplatoonVersion|null $splatoonVersion
  * @property SplatoonVersion|null $agentGameVersion
  * @property TurfwarWinBonus|null $bonus
@@ -379,8 +380,7 @@ final class Battle extends ActiveRecord
      */
     public function getHeadgear(): ActiveQuery
     {
-        return $this->hasOne(GearConfiguration::class, ['id' => 'headgear_id'])
-            ->with(['primaryAbility', 'secondaries.ability']);
+        return $this->hasOne(GearConfiguration::class, ['id' => 'headgear_id']);
     }
 
     /**
@@ -388,8 +388,7 @@ final class Battle extends ActiveRecord
      */
     public function getClothing(): ActiveQuery
     {
-        return $this->hasOne(GearConfiguration::class, ['id' => 'clothing_id'])
-            ->with(['primaryAbility', 'secondaries.ability']);
+        return $this->hasOne(GearConfiguration::class, ['id' => 'clothing_id']);
     }
 
     /**
@@ -397,8 +396,7 @@ final class Battle extends ActiveRecord
      */
     public function getShoes(): ActiveQuery
     {
-        return $this->hasOne(GearConfiguration::class, ['id' => 'shoes_id'])
-            ->with(['primaryAbility', 'secondaries.ability']);
+        return $this->hasOne(GearConfiguration::class, ['id' => 'shoes_id']);
     }
 
     /**
@@ -497,7 +495,17 @@ final class Battle extends ActiveRecord
      */
     public function getBattlePlayers(): ActiveQuery
     {
-        return $this->hasMany(BattlePlayer::class, ['battle_id' => 'id'])
+        return $this->hasMany(BattlePlayer::class, ['battle_id' => 'id']);
+    }
+
+    /**
+     * The players in the order of their IDs, with their weapons and ranks
+     *
+     * @return ActiveQuery<BattlePlayer>
+     */
+    public function getSortedBattlePlayers(): ActiveQuery
+    {
+        return $this->getBattlePlayers()
             ->with(['weapon', 'weapon.type', 'weapon.subweapon', 'weapon.special', 'rank'])
             ->orderBy('{{battle_player}}.[[id]] ASC');
     }
@@ -507,7 +515,7 @@ final class Battle extends ActiveRecord
      */
     public function getMyTeamPlayers(): ActiveQuery
     {
-        return $this->getBattlePlayers()
+        return $this->getSortedBattlePlayers()
             ->andWhere(['{{battle_player}}.[[is_my_team]]' => true]);
     }
 
@@ -516,7 +524,7 @@ final class Battle extends ActiveRecord
      */
     public function getHisTeamPlayers(): ActiveQuery
     {
-        return $this->getBattlePlayers()
+        return $this->getSortedBattlePlayers()
             ->andWhere(['{{battle_player}}.[[is_my_team]]' => false]);
     }
 
@@ -918,11 +926,11 @@ final class Battle extends ActiveRecord
                     'shoes' => $this->shoes !== null ? $this->shoes->toJsonArray() : null,
                 ],
             'period' => $this->period,
-            'players' => in_array('players', $skips, true) || count($this->battlePlayers) === 0
+            'players' => in_array('players', $skips, true) || count($this->sortedBattlePlayers) === 0
                 ? null
                 : array_map(
                     static fn ($model): array => $model->toJsonArray(),
-                    $this->battlePlayers,
+                    $this->sortedBattlePlayers,
                 ),
             'events' => $events,
             'agent' => [
@@ -1027,7 +1035,7 @@ final class Battle extends ActiveRecord
             $ret['rank_in_team'] = (int)$this->rank_in_team;
         }
 
-        if ($this->battlePlayers !== []) {
+        if ($this->sortedBattlePlayers !== []) {
             $ret['players'] = array_map(
                 function ($p): array|stdClass {
                     $ret = [];
@@ -1057,7 +1065,7 @@ final class Battle extends ActiveRecord
                     }
                     return $ret;
                 },
-                $this->battlePlayers,
+                $this->sortedBattlePlayers,
             );
         }
         return $ret;

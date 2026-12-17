@@ -32,6 +32,7 @@ use const SORT_ASC;
  * @property TimezoneGroup $group
  * @property TimezoneCountry[] $timezoneCountries
  * @property Country[] $countries
+ * @property-read Country[] $sortedCountries
  */
 final class Timezone extends ActiveRecord
 {
@@ -132,8 +133,17 @@ final class Timezone extends ActiveRecord
      */
     public function getCountries(): ActiveQuery
     {
-        return $this->hasMany(Country::class, ['id' => 'country_id'])
-            ->viaTable('timezone_country', ['timezone_id' => 'id'])
+        return $this->hasMany(Country::class, ['id' => 'country_id'])->viaTable('timezone_country', ['timezone_id' => 'id']);
+    }
+
+    /**
+     * The countries in the order of their keys
+     *
+     * @return ActiveQuery<Country>
+     */
+    public function getSortedCountries(): ActiveQuery
+    {
+        return $this->getCountries()
             ->orderBy([
                 '{{country}}.[[key]]' => SORT_ASC,
             ]);

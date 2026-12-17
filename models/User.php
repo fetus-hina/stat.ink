@@ -300,8 +300,7 @@ class User extends ActiveRecord implements IdentityInterface
      */
     public function getUserWeapons(): ActiveQuery
     {
-        return $this->hasMany(UserWeapon::class, ['user_id' => 'id'])
-            ->with(['weapon']);
+        return $this->hasMany(UserWeapon::class, ['user_id' => 'id']);
     }
 
     /**

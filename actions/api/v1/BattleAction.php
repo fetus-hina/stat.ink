@@ -96,9 +96,9 @@ final class BattleAction extends BaseAction
                 'battleImageGear',
                 'battleImageJudge',
                 'battleImageResult',
-                'battlePlayers',
-                'battlePlayers.rank',
-                'battlePlayers.weapon',
+                'sortedBattlePlayers',
+                'sortedBattlePlayers.rank',
+                'sortedBattlePlayers.weapon',
                 'bonus',
                 'env',
                 'festTitle',
@@ -133,6 +133,7 @@ final class BattleAction extends BaseAction
                 "{$gearKey}.gear.brand.strength",
                 "{$gearKey}.gear.brand.weakness",
                 "{$gearKey}.secondaries",
+                "{$gearKey}.secondaries.ability",
                 "{$gearKey}.secondaries.ability",
             ]);
         }
@@ -554,7 +555,7 @@ final class BattleAction extends BaseAction
                 ->andWhere(['battle_id' => $battle->id])
                 ->with(['reason', 'reason.type'])
                 ->all(),
-            $battle->battlePlayers,
+            $battle->sortedBattlePlayers,
             $battle->agent,
         );
     }

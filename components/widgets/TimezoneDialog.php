@@ -145,7 +145,7 @@ final class TimezoneDialog extends Dialog
 
                 return (string)FlagIcon::fg($country->key);
             },
-            array_slice(array_merge($tz->countries, [null, null]), 0, 2), // always 2 elements
+            array_slice(array_merge($tz->sortedCountries, [null, null]), 0, 2), // always 2 elements
         ));
 
         $ret = '';
@@ -182,7 +182,7 @@ final class TimezoneDialog extends Dialog
         $ret = '';
         $currentTz = Yii::$app->timeZone;
         $groups = TimezoneGroup::find()
-            ->with(['timezones', 'timezones.countries'])
+            ->with(['timezones', 'timezones.sortedCountries'])
             ->cache(86400)
             ->all();
         foreach ($groups as $group) {
