@@ -9,6 +9,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=agent_group --modelClass=AgentGroup
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=agent_group_map --modelClass=AgentGroupMap
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=agent_variable3 --modelClass=AgentVariable3
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle --modelClass=Battle
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle3 --modelClass=Battle3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle3_played_with --modelClass=Battle3PlayedWith
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle_agent_variable3 --modelClass=BattleAgentVariable3
@@ -25,6 +26,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle_image_type --modelClass=BattleImageType
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle_medal3 --modelClass=BattleMedal3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle_player --modelClass=BattlePlayer
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle_player2 --modelClass=BattlePlayer2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle_player3 --modelClass=BattlePlayer3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle_player_gear_power3 --modelClass=BattlePlayerGearPower3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle_tricolor_player3 --modelClass=BattleTricolorPlayer3
@@ -33,6 +35,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=bigrun_map3_alias --modelClass=BigrunMap3Alias
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=bigrun_official_border3 --modelClass=BigrunOfficialBorder3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=bigrun_official_result3 --modelClass=BigrunOfficialResult3
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=blog_entry --modelClass=BlogEntry
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=brand --modelClass=Brand
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=brand2 --modelClass=Brand2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=charset --modelClass=Charset
@@ -92,6 +95,9 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=lobby3 --modelClass=Lobby3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=lobby_group3 --modelClass=LobbyGroup3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=login_method --modelClass=LoginMethod
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=login_with_discord --modelClass=LoginWithDiscord
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=login_with_google --modelClass=LoginWithGoogle
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=login_with_twitter --modelClass=LoginWithTwitter
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=main_power_up2 --modelClass=MainPowerUp2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=maintenance_schedule --modelClass=MaintenanceSchedule
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=mainweapon3 --modelClass=Mainweapon3
@@ -105,6 +111,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=mode_rule2 --modelClass=ModeRule2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=ns_mode2 --modelClass=NsMode2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=passkey_aaguid --modelClass=PasskeyAaguid
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=passkey_challenge --modelClass=PasskeyChallenge
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=period_map --modelClass=PeriodMap
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=playstyle2 --modelClass=Playstyle2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=rank --modelClass=Rank
@@ -121,6 +128,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=rule3 --modelClass=Rule3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=rule3_alias --modelClass=Rule3Alias
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=rule_group3 --modelClass=RuleGroup3
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon2 --modelClass=Salmon2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon3 --modelClass=Salmon3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon3_played_with --modelClass=Salmon3PlayedWith
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon3_user_stats_event --modelClass=Salmon3UserStatsEvent
@@ -159,6 +167,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon_schedule_weapon3 --modelClass=SalmonScheduleWeapon3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon_special2 --modelClass=SalmonSpecial2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon_special_use3 --modelClass=SalmonSpecialUse3
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon_stats2 --modelClass=SalmonStats2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon_title2 --modelClass=SalmonTitle2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon_title3 --modelClass=SalmonTitle3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon_title3_alias --modelClass=SalmonTitle3Alias
@@ -285,6 +294,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=tricolor_role3 --modelClass=TricolorRole3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=turfwar_win_bonus --modelClass=TurfwarWinBonus
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=turfwar_win_bonus2 --modelClass=TurfwarWinBonus2
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user --modelClass=User
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_auth_key --modelClass=UserAuthKey
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_badge3_adjust --modelClass=UserBadge3Adjust
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_badge3_boss_salmonid --modelClass=UserBadge3BossSalmonid
