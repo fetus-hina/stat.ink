@@ -9,12 +9,10 @@ declare(strict_types=1);
 
 namespace app\models\traits;
 
-use Override;
 use app\attributes\InjectTo;
 use app\models\FestTitle;
 use app\models\FestTitleGender;
 use app\models\Gender;
-use yii\db\ActiveQuery;
 
 use const SORT_ASC;
 
@@ -30,12 +28,6 @@ trait FestTitleTrait
      * @var array<int, array<int, FestTitleGender>>|null
      */
     private static ?array $festTitleGenderCache = null;
-
-    #[Override]
-    public static function find(): ActiveQuery
-    {
-        return parent::find()->with('festTitleGenders');
-    }
 
     public function getName(?Gender $gender = null): string
     {

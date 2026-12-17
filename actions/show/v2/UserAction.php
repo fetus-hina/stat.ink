@@ -80,7 +80,9 @@ final class UserAction extends BaseAction
             ->with([
                 'agent',
                 'festTitle',
+                'festTitle.festTitleGenders',
                 'festTitleAfter',
+                'festTitleAfter.festTitleGenders',
                 'freshnessModel',
                 'gender',
                 'lobby',

@@ -311,7 +311,7 @@ final class BattleFilterForm extends Model
     {
         $value = ArrayHelper::getValue($this, $attr);
         if (is_scalar($value) && !TypeHelper::isBlank($value)) {
-            $c = Timezone::find()->where(['identifier' => $value])->orderBy(null)->count();
+            $c = Timezone::find()->where(['identifier' => $value])->count();
             if ((int)$c === 1) {
                 return;
             }

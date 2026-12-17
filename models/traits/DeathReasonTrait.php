@@ -9,12 +9,10 @@ declare(strict_types=1);
 
 namespace app\models\traits;
 
-use Override;
 use Yii;
 use app\attributes\InjectTo;
 use app\components\helpers\Translator;
 use app\models\DeathReason;
-use yii\db\ActiveQuery;
 
 /**
  * Implements what gii does not generate for DeathReason
@@ -24,12 +22,6 @@ use yii\db\ActiveQuery;
 #[InjectTo([DeathReason::class])]
 trait DeathReasonTrait
 {
-    #[Override]
-    public static function find(): ActiveQuery
-    {
-        return parent::find()->with('type');
-    }
-
     /**
      * @return array<string, string>
      */

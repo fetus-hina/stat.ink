@@ -49,6 +49,8 @@ use function usort;
 use function version_compare;
 use function vsprintf;
 
+use const SORT_ASC;
+
 final class ApidocController extends Controller
 {
     private const string FLAGICON_CDN = 'https://cdnjs.cloudflare.com/ajax/libs';
@@ -215,8 +217,9 @@ final class ApidocController extends Controller
     public function actionPutTimezoneTable(): int
     {
         $groups = TimezoneGroup::find()
-            ->with(['timezones', 'timezones.sortedCountries'])
+            ->with(['sortedTimezones', 'sortedTimezones.sortedCountries'])
             ->andWhere(['<>', 'name', 'Others'])
+            ->orderBy(['{{timezone_group}}.[[order]]' => SORT_ASC])
             ->all();
         echo "<!-- ./yii apidoc/put-timezone-table -->\n";
         echo Html::tag(
@@ -255,7 +258,7 @@ final class ApidocController extends Controller
 
     private function renderTimezoneTableGroup(TimezoneGroup $group): string
     {
-        if (count($group->timezones) < 1) {
+        if (count($group->sortedTimezones) < 1) {
             return '';
         }
 
@@ -313,7 +316,7 @@ final class ApidocController extends Controller
                             ]),
                     ]));
                 },
-                $group->timezones,
+                $group->sortedTimezones,
             )),
         ]);
     }

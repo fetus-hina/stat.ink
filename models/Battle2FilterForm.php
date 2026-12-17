@@ -371,7 +371,7 @@ final class Battle2FilterForm extends Model
     {
         $value = ArrayHelper::getValue($this, $attr);
         if (is_scalar($value) && !TypeHelper::isBlank($value)) {
-            $exist = Timezone::find()->where(['identifier' => $value])->orderBy(null)->exists();
+            $exist = Timezone::find()->where(['identifier' => $value])->exists();
             if ($exist) {
                 return;
             }

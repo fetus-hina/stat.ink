@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace app\models\traits;
 
-use Override;
 use app\attributes\InjectTo;
+use app\models\Timezone;
 use app\models\TimezoneGroup;
 use yii\db\ActiveQuery;
 
@@ -18,17 +18,20 @@ use const SORT_ASC;
 
 /**
  * Implements what gii does not generate for TimezoneGroup
+ *
+ * @property-read Timezone[] $sortedTimezones
  */
 #[InjectTo([TimezoneGroup::class])]
 trait TimezoneGroupTrait
 {
-    #[Override]
-    public static function find(): ActiveQuery
+    /**
+     * The timezones of the group in their order
+     *
+     * @return ActiveQuery<Timezone>
+     */
+    public function getSortedTimezones(): ActiveQuery
     {
-        return parent::find()
-            ->with('timezones')
-            ->orderBy([
-                'order' => SORT_ASC,
-            ]);
+        return $this->getTimezones()
+            ->orderBy(['{{timezone}}.[[order]]' => SORT_ASC]);
     }
 }

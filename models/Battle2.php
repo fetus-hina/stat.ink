@@ -677,6 +677,7 @@ final class Battle2 extends ActiveRecord
     public function getBattleDeathReasons(): ActiveQuery
     {
         return $this->hasMany(BattleDeathReason2::class, ['battle_id' => 'id'])
+            ->with('reason')
             ->orderBy([
                 'battle_id' => SORT_ASC,
                 'reason_id' => SORT_ASC,
