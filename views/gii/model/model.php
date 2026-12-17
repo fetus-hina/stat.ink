@@ -183,8 +183,10 @@ if ($conflicts !== []) {
   ));
 }
 
+// A model is final, unless a trait of it has #[Extendable]
 $declaration = sprintf(
-  'final class %s extends %s',
+  '%sclass %s extends %s',
+  $generator->isExtendable($className) ? '' : 'final ',
   $className,
   $shortName($generator->baseClass),
 );

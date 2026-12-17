@@ -219,6 +219,19 @@ final class Generator extends BaseGenerator
     }
 
     /**
+     * Whether a trait of the model has #[Extendable], which declares the model without final
+     *
+     * @param string $className The name of a model class in the namespace of the generated models
+     */
+    public function isExtendable(string $className): bool
+    {
+        return array_any(
+            $this->getInjectedTraits($className),
+            static fn (InjectedTrait $trait): bool => $trait->extendable,
+        );
+    }
+
+    /**
      * Returns the query class of the #[CustomQuery] of the traits, which find() of the model returns
      *
      * @param string $className The name of a model class in the namespace of the generated models

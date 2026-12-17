@@ -23,6 +23,7 @@ use app\tests\unit\gii\data\traits\BrokenRulesTrait;
 use app\tests\unit\gii\data\traits\ConstantsTrait;
 use app\tests\unit\gii\data\traits\ContradictingBehaviorTrait;
 use app\tests\unit\gii\data\traits\CustomQueryTrait;
+use app\tests\unit\gii\data\traits\ExtendableTrait;
 use app\tests\unit\gii\data\traits\FindAndQueryTrait;
 use app\tests\unit\gii\data\traits\IdentityTrait;
 use app\tests\unit\gii\data\traits\MoreBehaviorsTrait;
@@ -59,6 +60,15 @@ final class InjectedTraitTest extends Unit
         $this->assertNull($trait->query);
         $this->assertSame([], $trait->rules);
         $this->assertSame([], $trait->labels);
+        $this->assertFalse($trait->extendable);
+    }
+
+    public function testFromTraitReadsExtendable(): void
+    {
+        $trait = InjectedTrait::fromTrait(ExtendableTrait::class);
+
+        $this->assertNotNull($trait);
+        $this->assertTrue($trait->extendable);
     }
 
     public function testFromTraitReadsTheExternalRulesAndLabelsInOrder(): void
@@ -162,6 +172,7 @@ final class InjectedTraitTest extends Unit
                 ConstantsTrait::class,
                 ContradictingBehaviorTrait::class,
                 CustomQueryTrait::class,
+                ExtendableTrait::class,
                 FindAndQueryTrait::class,
                 IdentityTrait::class,
                 MoreBehaviorsTrait::class,
@@ -178,7 +189,7 @@ final class InjectedTraitTest extends Unit
             ],
             array_map(static fn (InjectedTrait $trait): string => $trait->name, $traits),
         );
-        $this->assertSame([JsonSerializable::class, Stringable::class], $traits[17]->interfaces);
+        $this->assertSame([JsonSerializable::class, Stringable::class], $traits[18]->interfaces);
     }
 
     public function testFindInAMissingDirectory(): void

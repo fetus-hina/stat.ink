@@ -302,6 +302,13 @@ final class GeneratorTest extends Unit
         $this->createGenerator()->generateRules($this->createTable('contradiction', ['created_at', 'updated_at']));
     }
 
+    public function testIsExtendable(): void
+    {
+        $this->assertTrue($this->createGenerator()->isExtendable('Extendable'));
+        $this->assertFalse($this->createGenerator()->isExtendable('Foo'));
+        $this->assertFalse($this->createGenerator()->isExtendable('Baz'));
+    }
+
     public function testGetCustomQuery(): void
     {
         $this->assertSame(QuuxQuery::class, $this->createGenerator()->getCustomQuery('Quux'));
