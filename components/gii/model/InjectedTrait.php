@@ -16,6 +16,9 @@ use ReflectionClass;
 use SplFileInfo;
 use app\attributes\Behavior;
 use app\attributes\CustomQuery;
+use app\attributes\Extendable;
+use app\attributes\ExternalLabels;
+use app\attributes\ExternalRules;
 use app\attributes\Implement;
 use app\attributes\InjectTo;
 
@@ -41,6 +44,9 @@ final readonly class InjectedTrait
      * @param list<Behavior> $behaviors The behaviors that the models attach with the trait, in their order
      * @param string|null $query The query class that find() of the models returns, given by #[CustomQuery]
      * @param bool $declaresFind Whether the trait, or a trait that it uses, declares find()
+     * @param list<ExternalRules> $rules The methods that give the rules of the models, in their order
+     * @param list<ExternalLabels> $labels The methods that give the attribute labels of the models, in their order
+     * @param bool $extendable Whether the models are declared without final, given by #[Extendable]
      */
     public function __construct(
         public string $name,
@@ -49,6 +55,9 @@ final readonly class InjectedTrait
         public array $behaviors = [],
         public ?string $query = null,
         public bool $declaresFind = false,
+        public array $rules = [],
+        public array $labels = [],
+        public bool $extendable = false,
     ) {
     }
 
@@ -80,6 +89,15 @@ final readonly class InjectedTrait
             ),
             $query?->newInstance()->class,
             $reflection->hasMethod('find'),
+            array_map(
+                static fn (ReflectionAttribute $rules): ExternalRules => $rules->newInstance(),
+                $reflection->getAttributes(ExternalRules::class),
+            ),
+            array_map(
+                static fn (ReflectionAttribute $labels): ExternalLabels => $labels->newInstance(),
+                $reflection->getAttributes(ExternalLabels::class),
+            ),
+            $reflection->getAttributes(Extendable::class) !== [],
         );
     }
 

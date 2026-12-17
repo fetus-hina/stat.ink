@@ -14,6 +14,7 @@ use Override;
 use SensitiveParameter;
 use WeakMap;
 use Yii;
+use app\attributes\Extendable;
 use app\attributes\Implement;
 use app\attributes\InjectTo;
 use app\components\UserAuthKeyIssuer;
@@ -29,9 +30,12 @@ use const SORT_DESC;
 
 /**
  * Implements IdentityInterface for the users
+ *
+ * The tests of the web user component extend the model to override findIdentity() and validateAuthKey().
  */
 #[InjectTo([User::class])]
 #[Implement([IdentityInterface::class])]
+#[Extendable]
 trait UserIdentityTrait
 {
     /**

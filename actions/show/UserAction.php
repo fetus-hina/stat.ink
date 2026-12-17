@@ -28,6 +28,8 @@ use function array_merge;
 use function str_contains;
 use function time;
 
+use const SORT_DESC;
+
 final class UserAction extends BaseAction
 {
     #[Override]
@@ -69,7 +71,8 @@ final class UserAction extends BaseAction
                 'weapon',
                 'weapon.special',
                 'weapon.subweapon',
-            ]);
+            ])
+            ->orderBy(['{{battle}}.[[id]]' => SORT_DESC]);
 
         $filter = new BattleFilterForm();
         $filter->load(Yii::$app->request->getQueryParams());

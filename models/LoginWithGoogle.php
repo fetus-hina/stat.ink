@@ -10,13 +10,12 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use yii\behaviors\TimestampBehavior;
+use app\components\behaviors\TimestampBehavior;
+use app\models\traits\LoginLinkTrait;
+use app\models\traits\LoginWithGoogleTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\db\Expression;
-
-use function headers_sent;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "login_with_google".
@@ -25,58 +24,51 @@ use function headers_sent;
  * @property string $google_id
  * @property string|null $email
  * @property string $name
- * @property string $created_at
- * @property string $updated_at
+ * @property-read string $created_at
+ * @property-write string|ExpressionInterface $created_at
+ * @property-read string $updated_at
+ * @property-write string|ExpressionInterface $updated_at
  *
  * @property User $user
  */
 final class LoginWithGoogle extends ActiveRecord implements OAuth2LoginLinkInterface
 {
+    use LoginLinkTrait;
+    use LoginWithGoogleTrait;
+
     #[Override]
     public static function tableName(): string
     {
         return 'login_with_google';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function behaviors(): array
     {
         return [
-            [
-                'class' => TimestampBehavior::class,
-                'value' => new Expression('now()'),
-            ],
+            TimestampBehavior::class,
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
-            [['user_id', 'google_id', 'email', 'name'], 'trim'],
-
+            ...$this->trimRules(),
+            [['email'], 'default', 'value' => null],
             [['user_id', 'google_id', 'name'], 'required'],
+            [['user_id'], 'default', 'value' => null],
             [['user_id'], 'integer'],
-            [['google_id'], 'match', 'pattern' => '/^[a-zA-Z0-9_-]{1,64}$/'],
-            [['email'], 'email'],
-            [['name'], 'string'],
+            [['email', 'name'], 'string'],
+            [['created_at', 'updated_at'], 'safe'],
+            [['google_id'], 'string', 'max' => 64],
             [['google_id'], 'unique'],
-            [['user_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => User::class,
-                'targetAttribute' => ['user_id' => 'id'],
-            ],
+            [['user_id'], 'unique'],
+            [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
+            ...$this->formatRules(),
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -85,6 +77,8 @@ final class LoginWithGoogle extends ActiveRecord implements OAuth2LoginLinkInter
             'google_id' => 'Google ID',
             'email' => 'Email',
             'name' => 'Name',
+            'created_at' => 'Created At',
+            'updated_at' => 'Updated At',
         ];
     }
 
@@ -94,23 +88,5 @@ final class LoginWithGoogle extends ActiveRecord implements OAuth2LoginLinkInter
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
-    }
-
-    #[Override]
-    public function login(): bool
-    {
-        $user = $this->user;
-
-        $appUser = Yii::$app->user;
-        $appUser->on(\yii\web\User::EVENT_AFTER_LOGIN, static function ($event) use ($user): void {
-            UserLoginHistory::login($user, LoginMethod::METHOD_GOOGLE);
-            User::onLogin($user, LoginMethod::METHOD_GOOGLE);
-        });
-
-        if (!headers_sent()) {
-            Yii::$app->session->regenerateID(true);
-        }
-
-        return $appUser->login($user, 0);
     }
 }

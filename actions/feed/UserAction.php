@@ -30,6 +30,8 @@ use function implode;
 use function sprintf;
 use function vsprintf;
 
+use const SORT_DESC;
+
 final class UserAction extends Action
 {
     #[Override]
@@ -171,6 +173,7 @@ final class UserAction extends Action
                 'rankAfter',
             ])
             ->andWhere(['user_id' => $user->id])
+            ->orderBy(['{{battle}}.[[id]]' => SORT_DESC])
             ->limit(50)
             ->all();
         foreach ($battles as $battle) {

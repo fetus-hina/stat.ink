@@ -10,11 +10,9 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use app\enums\PasskeyAaguidSource;
+use app\models\traits\PasskeyAaguidTrait;
 use yii\db\ActiveRecord;
 use yii\db\ExpressionInterface;
-
-use function array_column;
 
 /**
  * This is the model class for table "passkey_aaguid".
@@ -29,6 +27,8 @@ use function array_column;
  */
 final class PasskeyAaguid extends ActiveRecord
 {
+    use PasskeyAaguidTrait;
+
     #[Override]
     public static function tableName(): string
     {
@@ -39,15 +39,13 @@ final class PasskeyAaguid extends ActiveRecord
     public function rules(): array
     {
         return [
-            [['source'], 'default', 'value' => PasskeyAaguidSource::Community->value],
+            [['source'], 'default', 'value' => 'community'],
             [['aaguid', 'name', 'created_at', 'updated_at'], 'required'],
             [['aaguid', 'name'], 'string'],
             [['created_at', 'updated_at'], 'safe'],
             [['source'], 'string', 'max' => 16],
-            [['source'], 'in',
-                'range' => array_column(PasskeyAaguidSource::cases(), 'value'),
-            ],
             [['aaguid'], 'unique'],
+            ...$this->sourceRules(),
         ];
     }
 

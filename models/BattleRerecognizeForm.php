@@ -158,9 +158,10 @@ final class BattleRerecognizeForm extends Model
             return true;
         }
 
-        $uaVariables = $battle->ua_variables;
+        // ua_variables of Splatoon 1 holds a JSON string in the jsonb column, so it is read and written as mixed
+        $uaVariables = $battle->getAttribute('ua_variables');
         $uaVariables = is_string($uaVariables) ? json_decode($uaVariables, true) : $uaVariables;
-        $battle->ua_variables = json_encode(
+        $battle->setAttribute('ua_variables', json_encode(
             array_merge(
                 is_array($uaVariables) ? $uaVariables : [],
                 [
@@ -173,7 +174,7 @@ final class BattleRerecognizeForm extends Model
                 ],
             ),
             JSON_THROW_ON_ERROR,
-        );
+        ));
 
         foreach (array_keys($battle->dirtyAttributes) as $k) {
             if ($k === 'weapon_id') {

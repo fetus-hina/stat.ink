@@ -9,23 +9,13 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use DateTimeImmutable;
 use Override;
-use Yii;
 use app\components\behaviors\TimestampBehavior;
-use app\components\helpers\DateTimeFormatter;
-use app\components\helpers\DateTimeHelper;
-use app\components\helpers\JsonTime;
-use app\components\helpers\TypeHelper;
+use app\models\traits\SalmonStats2JsonTrait;
+use app\models\traits\SalmonStats2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\Html;
-
-use function array_filter;
-use function array_merge;
-use function filter_var;
-
-use const FILTER_VALIDATE_INT;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "salmon_stats2".
@@ -37,14 +27,17 @@ use const FILTER_VALIDATE_INT;
  * @property int|null $total_eggs
  * @property int|null $total_rescued
  * @property int|null $total_point
- * @property string $as_of
- * @property string $created_at
+ * @property-read string $as_of
+ * @property-write string|ExpressionInterface $as_of
+ * @property-read string $created_at
+ * @property-write string|ExpressionInterface $created_at
  *
  * @property User $user
  */
 final class SalmonStats2 extends ActiveRecord
 {
-    use openapi\Util;
+    use SalmonStats2JsonTrait;
+    use SalmonStats2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -59,7 +52,7 @@ final class SalmonStats2 extends ActiveRecord
             [
                 'class' => TimestampBehavior::class,
                 'attributes' => [
-                    ActiveRecord::EVENT_BEFORE_INSERT => ['created_at'],
+                    'beforeInsert' => ['created_at'],
                 ],
             ],
         ];
@@ -69,23 +62,14 @@ final class SalmonStats2 extends ActiveRecord
     public function rules(): array
     {
         return [
+            ...$this->asOfRules(),
+            [['work_count', 'total_golden_eggs', 'total_eggs', 'total_rescued', 'total_point'], 'default', 'value' => null],
             [['user_id', 'as_of'], 'required'],
-            [['as_of'], 'filter',
-                'filter' => static function (mixed $value): mixed {
-                    $unixTime = filter_var($value, FILTER_VALIDATE_INT);
-                    return $unixTime !== false
-                        ? DateTimeFormatter::unixTimeToString($unixTime)
-                        : $value;
-                },
-            ],
-            [['user_id'], 'integer'],
-            [['work_count', 'total_golden_eggs', 'total_eggs'], 'integer', 'min' => 0],
-            [['total_rescued', 'total_point'], 'integer', 'min' => 0],
+            [['user_id', 'work_count', 'total_golden_eggs', 'total_eggs', 'total_rescued', 'total_point'], 'default', 'value' => null],
+            [['user_id', 'work_count', 'total_golden_eggs', 'total_eggs', 'total_rescued', 'total_point'], 'integer'],
             [['as_of', 'created_at'], 'safe'],
-            [['user_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => User::class,
-                'targetAttribute' => ['user_id' => 'id'],
-            ],
+            [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
+            ...$this->countRules(),
         ];
     }
 
@@ -111,96 +95,5 @@ final class SalmonStats2 extends ActiveRecord
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        $timestamp = static fn (mixed $value): ?JsonTime => DateTimeFormatter::dateTimeToJsonTime(
-            DateTimeHelper::parse(TypeHelper::stringOrNull($value)),
-        );
-
-        return [
-            'work_count' => TypeHelper::intOrNull($this->work_count),
-            'total_golden_eggs' => TypeHelper::intOrNull($this->total_golden_eggs),
-            'total_eggs' => TypeHelper::intOrNull($this->total_eggs),
-            'total_rescued' => TypeHelper::intOrNull($this->total_rescued),
-            'total_point' => TypeHelper::intOrNull($this->total_point),
-            'as_of' => $timestamp($this->as_of),
-            'registered_at' => $timestamp($this->created_at),
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function openApiSchema(): array
-    {
-        $nullableBigint = static fn (
-            string $descriptionEn,
-            ?int $minValue = null,
-            ?int $maxValue = null,
-        ): array => array_filter(
-            [
-                'type' => 'integer',
-                'format' => 'int64',
-                'minimum' => $minValue,
-                'maximum' => $maxValue,
-                'nullable' => true,
-                'description' => Html::encode(Yii::t('app-apidoc2', $descriptionEn)),
-            ],
-            static fn ($value): bool => $value !== null,
-        );
-
-        $timestamp = static fn (string $descriptionEn, bool $nullable): array => array_merge(openapi\DateTime::openApiSchema(), [
-            'nullable' => $nullable,
-            'description' => Html::encode(Yii::t('app-apidoc2', $descriptionEn)),
-        ]);
-
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc2', 'Salmon Run stats'),
-            'properties' => [
-                'work_count' => $nullableBigint('Shifts (jobs) worked', 0),
-                'total_golden_eggs' => $nullableBigint('Golden Eggs collected', 0),
-                'total_eggs' => $nullableBigint('Power Eggs collected', 0),
-                'total_rescued' => $nullableBigint('Crew members rescued', 0),
-                'total_point' => $nullableBigint('Total points', 0),
-                'as_of' => $timestamp('When this data was acquired', true),
-                'registered_at' => $timestamp('When this data was sent', false),
-            ],
-            'example' => static::openapiExample(),
-        ];
-    }
-
-    /**
-     * @return class-string[]
-     */
-    public static function openApiDepends(): array
-    {
-        return [
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function openapiExample(): array
-    {
-        $ts = static fn (string $timestamp): JsonTime => DateTimeFormatter::dateTimeToJsonTime(
-            new DateTimeImmutable($timestamp),
-        );
-
-        return [
-            'work_count' => 388,
-            'total_golden_eggs' => 4886,
-            'total_eggs' => 177331,
-            'total_rescued' => 780,
-            'total_point' => 47034,
-            'as_of' => $ts('2018-10-04T19:55:44+00:00'),
-            'registered_at' => $ts('2018-10-04T19:55:45+00:00'),
-        ];
     }
 }

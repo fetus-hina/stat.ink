@@ -89,6 +89,7 @@ use const JSON_FORCE_OBJECT;
 use const JSON_THROW_ON_ERROR;
 use const JSON_UNESCAPED_SLASHES;
 use const JSON_UNESCAPED_UNICODE;
+use const SORT_DESC;
 
 /**
  * @property-read bool $isTest
@@ -311,6 +312,7 @@ final class PostBattleForm extends Model
                 ],
                 ['>=', 'at', $threshold->format('Y-m-d H:i:sP')],
             ])
+            ->orderBy(['{{battle}}.[[id]]' => SORT_DESC])
             ->limit(1)
             ->one();
     }
@@ -660,7 +662,13 @@ final class PostBattleForm extends Model
             : new Now();
         $o->agent_id = null;
         $o->ua_custom = InputValueHelper::optionalString($this->agent_custom);
-        $o->ua_variables = !TypeHelper::isBlankOrEmptyArray($this->agent_variables) ? json_encode($this->agent_variables, JSON_FORCE_OBJECT | JSON_THROW_ON_ERROR) : null;
+        // ua_variables of Splatoon 1 holds a JSON string in the jsonb column, which the readers decode
+        $o->setAttribute(
+            'ua_variables',
+            !TypeHelper::isBlankOrEmptyArray($this->agent_variables)
+                ? json_encode($this->agent_variables, JSON_FORCE_OBJECT | JSON_THROW_ON_ERROR)
+                : null,
+        );
         $o->agent_game_version_id = !TypeHelper::isBlank($this->agent_game_version)
             ? (SplatoonVersion::findOne(['tag' => $this->agent_game_version])->id ?? null)
             : null;
