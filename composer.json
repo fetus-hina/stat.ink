@@ -146,7 +146,7 @@
       "yiisoft/yii2-composer": true
     },
     "platform": {
-      "php": "8.5.13"
+      "php": "8.5.14"
     },
     "policy": {
       "cooldown": {
