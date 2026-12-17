@@ -473,3 +473,75 @@ jobs:
       -
         name: 'Run Unit test'
         run: 'make test'
+  generatedModels:
+    name: 'Check generated models'
+    needs:
+      - ciDoesNotSkip
+      - setupComposer
+      - setupNPM
+    if: "!contains(github.event.head_commit.message, '[no php]')"
+    services:
+      postgres:
+        image: 'postgres:18'
+        ports:
+          - '5432:5432'
+        env:
+          POSTGRES_USER: statink
+          POSTGRES_PASSWORD: statink
+          POSTGRES_DB: statink
+          POSTGRES_INITDB_ARGS: '-E UTF-8 --locale=en_US.UTF8 -k'
+        options: '--health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5'
+    runs-on: ubuntu-26.04
+    steps:
+      -
+        name: 'Install packages'
+        run: |
+          sudo apt update -y
+          sudo apt install -y jpegoptim libxml2-utils optipng
+      -
+        uses: actions/checkout@v7
+      -
+        uses: actions/cache@v6
+        with:
+          path: |
+            vendor
+            ~/.cache/composer/files
+          key: "composer-${{ hashFiles('composer.lock') }}"
+      -
+        uses: actions/cache@v6
+        with:
+          path: |
+            node_modules
+            ~/.npm
+          key: "npm-2-${{ hashFiles('package-lock.json') }}"
+      -
+        name: 'Set PHP environment (PHP ${{ env.UTILITY_PHP_VERSION }})'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '${{ env.UTILITY_PHP_VERSION }}'
+          extensions: :php-psr
+      -
+        name: 'Use node.js ${{ env.NODE_VERSION }}'
+        uses: actions/setup-node@v7
+        with:
+          node-version: '${{ env.NODE_VERSION }}'
+      -
+        name: 'Basic setup the app'
+        run: 'make init-no-resource'
+      -
+        name: 'Reset DB config'
+        run: './yii secret/db localhost statink'
+      -
+        name: 'Migrate DB'
+        run: 'make migrate-db'
+      -
+        name: 'Generate the models'
+        # phpcbf exits with 1 when it has fixed the files
+        run: 'bash models.sh || [ $? -eq 1 ]'
+      -
+        name: 'Check that the models are the generated ones'
+        # The copyright years come from the history and the current year, not from the database
+        run: |
+          git status --short --untracked-files=all -- models
+          git diff --exit-code -I '^ \* @copyright ' -- models
+          test -z "$(git status --porcelain --untracked-files=all -- models)"
