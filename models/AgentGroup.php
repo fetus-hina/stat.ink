@@ -29,9 +29,6 @@ final class AgentGroup extends ActiveRecord
         return 'agent_group';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -41,9 +38,6 @@ final class AgentGroup extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

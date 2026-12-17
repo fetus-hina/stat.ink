@@ -6,6 +6,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=accept_language --modelClass=AcceptLanguage
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=agent --modelClass=Agent
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=agent_attribute --modelClass=AgentAttribute
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=agent_group --modelClass=AgentGroup
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=agent_group_map --modelClass=AgentGroupMap
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=agent_variable3 --modelClass=AgentVariable3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle3 --modelClass=Battle3
@@ -145,6 +146,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon_map2 --modelClass=SalmonMap2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon_map3 --modelClass=SalmonMap3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon_map3_alias --modelClass=SalmonMap3Alias
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon_player2 --modelClass=SalmonPlayer2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon_player3 --modelClass=SalmonPlayer3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon_player_boss_kill2 --modelClass=SalmonPlayerBossKill2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=salmon_player_special_use2 --modelClass=SalmonPlayerSpecialUse2
@@ -273,6 +275,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=support_level --modelClass=SupportLevel
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=team --modelClass=Team
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=team_nickname2 --modelClass=TeamNickname2
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=timezone --modelClass=Timezone
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=timezone_country --modelClass=TimezoneCountry
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=timezone_group --modelClass=TimezoneGroup
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=translate_message --modelClass=TranslateMessage
@@ -306,6 +309,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_weapon --modelClass=UserWeapon
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_weapon2 --modelClass=UserWeapon2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_weapon3 --modelClass=UserWeapon3
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=weapon --modelClass=Weapon
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=weapon2 --modelClass=Weapon2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=weapon3 --modelClass=Weapon3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=weapon3_alias --modelClass=Weapon3Alias
@@ -313,6 +317,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=weapon_attack2 --modelClass=WeaponAttack2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=weapon_category2 --modelClass=WeaponCategory2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=weapon_type --modelClass=WeaponType
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=weapon_type2 --modelClass=WeaponType2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=weapon_type3 --modelClass=WeaponType3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=winikalog_version --modelClass=WinikalogVersion
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=x_matching_group3 --modelClass=XMatchingGroup3
