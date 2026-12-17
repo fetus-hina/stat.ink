@@ -59,16 +59,27 @@ trait UserStat2Trait
     private static array $rankNames = [];
 
     /**
+     * Returns the name of the lock of getLock() for the user
+     *
+     * The name is that of the method of the model, as it was before getLock() moved into this trait, where
+     * __METHOD__ gives the name of the trait. A process that runs another version of the code takes the same lock.
+     */
+    public static function getLockName(int $userId): string
+    {
+        return http_build_query([
+            'method' => self::class . '::getLock',
+            'id' => (string)$userId,
+        ], '', '&');
+    }
+
+    /**
      * @return bool|Resource<string>
      */
     #[NoDiscard('the result tells whether the lock was taken, and a Resource releases it when dropped')]
     public static function getLock(int $userId, float $timeout = 10.0, bool $autoRelease = true): bool|Resource
     {
         $mutex = Yii::$app->pgMutex;
-        $lockName = http_build_query([
-            'method' => __METHOD__,
-            'id' => (string)$userId,
-        ], '', '&');
+        $lockName = self::getLockName($userId);
         Yii::debug(sprintf(
             'Try to get UserStat2 lock for user #%d (%s)',
             $userId,
