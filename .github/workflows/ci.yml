@@ -536,8 +536,7 @@ jobs:
         run: 'make migrate-db'
       -
         name: 'Generate the models'
-        # phpcbf exits with 1 when it has fixed the files
-        run: 'bash models.sh || [ $? -eq 1 ]'
+        run: 'bash models.sh'
       -
         name: 'Check that the models are the generated ones'
         # The copyright years come from the history and the current year, not from the database
