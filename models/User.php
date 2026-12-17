@@ -73,7 +73,6 @@ use function trim;
  * @property LoginWithDiscord|null $loginWithDiscord
  * @property LoginWithGoogle|null $loginWithGoogle
  * @property LoginWithTwitter|null $loginWithTwitter
- * @property OstatusRsa|null $ostatusRsa
  * @property Region $region
  * @property LinkMode $linkMode
  * @property Slack[] $slacks
@@ -334,14 +333,6 @@ class User extends ActiveRecord implements IdentityInterface
     public function getWeapons(): ActiveQuery
     {
         return $this->hasMany(Weapon::class, ['id' => 'weapon_id'])->viaTable('user_weapon', ['user_id' => 'id']);
-    }
-
-    /**
-     * @return ActiveQuery<OstatusRsa>
-     */
-    public function getOstatusRsa(): ActiveQuery
-    {
-        return $this->hasOne(OstatusRsa::class, ['user_id' => 'id']);
     }
 
     /**

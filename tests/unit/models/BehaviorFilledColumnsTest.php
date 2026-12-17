@@ -11,8 +11,6 @@ namespace tests\models;
 
 use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
-use app\models\OstatusPubsubhubbub;
-use app\models\OstatusRsa;
 use app\models\UserAuthKey;
 use app\models\UserLoginHistory;
 use app\models\UserPasskey;
@@ -34,8 +32,6 @@ final class BehaviorFilledColumnsTest extends Unit
     public static function modelProvider(): array
     {
         return [
-            'OstatusPubsubhubbub' => [OstatusPubsubhubbub::class, ['created_at', 'updated_at']],
-            'OstatusRsa' => [OstatusRsa::class, ['created_at', 'updated_at']],
             'UserAuthKey' => [UserAuthKey::class, ['created_at', 'updated_at']],
             'UserLoginHistory' => [
                 UserLoginHistory::class,
