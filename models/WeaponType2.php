@@ -90,7 +90,7 @@ final class WeaponType2 extends ActiveRecord
      */
     public function getWeapon2s(): ActiveQuery
     {
-        return $this->getWeapons();
+        return $this->hasMany(Weapon2::class, ['type_id' => 'id']);
     }
 
     /**

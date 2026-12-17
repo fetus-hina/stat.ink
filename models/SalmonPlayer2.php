@@ -175,7 +175,7 @@ final class SalmonPlayer2 extends ActiveRecord
      */
     public function getSalmonPlayerBossKill2s(): ActiveQuery
     {
-        return $this->getBossKills();
+        return $this->hasMany(SalmonPlayerBossKill2::class, ['player_id' => 'id']);
     }
 
     /**
@@ -204,7 +204,7 @@ final class SalmonPlayer2 extends ActiveRecord
      */
     public function getSalmonPlayerSpecialUse2s(): ActiveQuery
     {
-        return $this->getSpecialUses();
+        return $this->hasMany(SalmonPlayerSpecialUse2::class, ['player_id' => 'id']);
     }
 
     /**
@@ -225,7 +225,7 @@ final class SalmonPlayer2 extends ActiveRecord
      */
     public function getSalmonPlayerWeapon2s(): ActiveQuery
     {
-        return $this->getWeapons();
+        return $this->hasMany(SalmonPlayerWeapon2::class, ['player_id' => 'id']);
     }
 
     public function getJdenticonHash(): string
