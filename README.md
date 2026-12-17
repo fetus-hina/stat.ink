@@ -79,7 +79,7 @@ https://stat.ink/ works with:
           - `php-pecl-msgpack`
           - `php-pgsql`
           - `php-sodium`
-- Node.js with `dnf enable nodejs:24`
+- Node.js with `dnf enable nodejs:26`
     - [Node.js](https://nodejs.org/)
         - `nodejs`
         - `npm`
