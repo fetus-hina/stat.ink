@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\query\TurfwarWinBonusQuery;
 use app\models\traits\TurfwarWinBonusTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -62,5 +63,11 @@ final class TurfwarWinBonus extends ActiveRecord
     public function getBattles(): ActiveQuery
     {
         return $this->hasMany(Battle::class, ['bonus_id' => 'id']);
+    }
+
+    #[Override]
+    public static function find(): TurfwarWinBonusQuery
+    {
+        return new TurfwarWinBonusQuery(self::class);
     }
 }

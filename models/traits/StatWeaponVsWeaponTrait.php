@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\traits;
 
-use Override;
+use app\attributes\CustomQuery;
 use app\attributes\InjectTo;
 use app\models\StatWeaponVsWeapon;
 use app\models\query\StatWeaponVsWeaponQuery;
@@ -18,11 +18,7 @@ use app\models\query\StatWeaponVsWeaponQuery;
  * Implements what gii does not generate for StatWeaponVsWeapon
  */
 #[InjectTo([StatWeaponVsWeapon::class])]
+#[CustomQuery(StatWeaponVsWeaponQuery::class)]
 trait StatWeaponVsWeaponTrait
 {
-    #[Override]
-    public static function find(): StatWeaponVsWeaponQuery
-    {
-        return new StatWeaponVsWeaponQuery(static::class);
-    }
 }

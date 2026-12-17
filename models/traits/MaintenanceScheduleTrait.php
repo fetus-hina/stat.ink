@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\traits;
 
-use Override;
+use app\attributes\CustomQuery;
 use app\attributes\InjectTo;
 use app\models\MaintenanceSchedule;
 use app\models\query\MaintenanceScheduleQuery;
@@ -18,11 +18,7 @@ use app\models\query\MaintenanceScheduleQuery;
  * Implements what gii does not generate for MaintenanceSchedule
  */
 #[InjectTo([MaintenanceSchedule::class])]
+#[CustomQuery(MaintenanceScheduleQuery::class)]
 trait MaintenanceScheduleTrait
 {
-    #[Override]
-    public static function find(): MaintenanceScheduleQuery
-    {
-        return new MaintenanceScheduleQuery(static::class);
-    }
 }

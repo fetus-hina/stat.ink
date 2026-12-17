@@ -10,8 +10,8 @@ declare(strict_types=1);
 namespace app\models\traits;
 
 use Closure;
-use Override;
 use Yii;
+use app\attributes\CustomQuery;
 use app\attributes\InjectTo;
 use app\models\Map2;
 use app\models\query\Map2Query;
@@ -28,14 +28,9 @@ use function substr;
  * Implements what gii does not generate for Map2
  */
 #[InjectTo([Map2::class])]
+#[CustomQuery(Map2Query::class)]
 trait Map2Trait
 {
-    #[Override]
-    public static function find(): Map2Query
-    {
-        return new Map2Query(static::class);
-    }
-
     /**
      * @param (Closure(Map2Query): void)|null $callback
      * @return array<string, string>

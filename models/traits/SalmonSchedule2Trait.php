@@ -12,6 +12,7 @@ namespace app\models\traits;
 use DateTimeImmutable;
 use Override;
 use Yii;
+use app\attributes\CustomQuery;
 use app\attributes\InjectTo;
 use app\components\helpers\BattleHelper;
 use app\components\helpers\db\DeleteResult;
@@ -29,14 +30,9 @@ use const SORT_ASC;
  * @property-read int $period
  */
 #[InjectTo([SalmonSchedule2::class])]
+#[CustomQuery(SalmonSchedule2Query::class)]
 trait SalmonSchedule2Trait
 {
-    #[Override]
-    public static function find(): SalmonSchedule2Query
-    {
-        return new SalmonSchedule2Query(static::class);
-    }
-
     /**
      * @return ActiveQuery<SalmonWeapon2>
      */

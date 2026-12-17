@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\traits;
 
-use Override;
+use app\attributes\CustomQuery;
 use app\attributes\InjectTo;
 use app\models\UserWeapon2;
 use app\models\query\UserWeapon2Query;
@@ -18,11 +18,7 @@ use app\models\query\UserWeapon2Query;
  * Implements what gii does not generate for UserWeapon2
  */
 #[InjectTo([UserWeapon2::class])]
+#[CustomQuery(UserWeapon2Query::class)]
 trait UserWeapon2Trait
 {
-    #[Override]
-    public static function find(): UserWeapon2Query
-    {
-        return new UserWeapon2Query(static::class);
-    }
 }

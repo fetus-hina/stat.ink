@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\query\SalmonMainWeapon2Query;
 use app\models\traits\SalmonMainWeapon2JsonTrait;
 use app\models\traits\SalmonMainWeapon2Trait;
 use yii\db\ActiveQuery;
@@ -79,5 +80,11 @@ final class SalmonMainWeapon2 extends ActiveRecord
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon2::class, ['id' => 'weapon_id']);
+    }
+
+    #[Override]
+    public static function find(): SalmonMainWeapon2Query
+    {
+        return new SalmonMainWeapon2Query(self::class);
     }
 }

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\query\StatWeaponVsWeaponQuery;
 use app\models\traits\StatWeaponVsWeaponTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -97,5 +98,11 @@ final class StatWeaponVsWeapon extends ActiveRecord
     public function getWeaponId2(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id_2']);
+    }
+
+    #[Override]
+    public static function find(): StatWeaponVsWeaponQuery
+    {
+        return new StatWeaponVsWeaponQuery(self::class);
     }
 }

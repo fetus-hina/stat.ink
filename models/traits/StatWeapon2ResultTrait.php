@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\traits;
 
-use Override;
+use app\attributes\CustomQuery;
 use app\attributes\InjectTo;
 use app\models\StatWeapon2Result;
 use app\models\query\StatWeapon2ResultQuery;
@@ -18,11 +18,7 @@ use app\models\query\StatWeapon2ResultQuery;
  * Implements what gii does not generate for StatWeapon2Result
  */
 #[InjectTo([StatWeapon2Result::class])]
+#[CustomQuery(StatWeapon2ResultQuery::class)]
 trait StatWeapon2ResultTrait
 {
-    #[Override]
-    public static function find(): StatWeapon2ResultQuery
-    {
-        return new StatWeapon2ResultQuery(static::class);
-    }
 }

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\query\SalmonSchedule2Query;
 use app\models\traits\SalmonSchedule2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -75,5 +76,11 @@ final class SalmonSchedule2 extends ActiveRecord
     public function getSalmonWeapon2s(): ActiveQuery
     {
         return $this->hasMany(SalmonWeapon2::class, ['schedule_id' => 'id']);
+    }
+
+    #[Override]
+    public static function find(): SalmonSchedule2Query
+    {
+        return new SalmonSchedule2Query(self::class);
     }
 }

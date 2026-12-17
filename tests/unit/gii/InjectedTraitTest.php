@@ -15,14 +15,19 @@ use Stringable;
 use app\attributes\Behavior;
 use app\components\gii\model\InjectedTrait;
 use app\tests\unit\gii\data\behaviors\FillsSecretBehavior;
+use app\tests\unit\gii\data\query\QuuxQuery;
 use app\tests\unit\gii\data\traits\BehaviorsTrait;
 use app\tests\unit\gii\data\traits\ConstantsTrait;
 use app\tests\unit\gii\data\traits\ContradictingBehaviorTrait;
+use app\tests\unit\gii\data\traits\CustomQueryTrait;
+use app\tests\unit\gii\data\traits\FindAndQueryTrait;
 use app\tests\unit\gii\data\traits\IdentityTrait;
 use app\tests\unit\gii\data\traits\MoreBehaviorsTrait;
 use app\tests\unit\gii\data\traits\NotABehaviorTrait;
+use app\tests\unit\gii\data\traits\NotAQueryTrait;
 use app\tests\unit\gii\data\traits\NotATrait;
 use app\tests\unit\gii\data\traits\NotInjectedTrait;
+use app\tests\unit\gii\data\traits\OtherQueryTrait;
 use app\tests\unit\gii\data\traits\nested\NestedTrait;
 use yii\behaviors\AttributeBehavior;
 use yii\behaviors\TimestampBehavior;
@@ -42,6 +47,24 @@ final class InjectedTraitTest extends Unit
         $this->assertSame(['app\models\Foo', 'app\models\Bar'], $trait->targets);
         $this->assertSame([Stringable::class, IdentityInterface::class], $trait->interfaces);
         $this->assertSame([], $trait->behaviors);
+        $this->assertNull($trait->query);
+    }
+
+    public function testFromTraitReadsTheCustomQuery(): void
+    {
+        $trait = InjectedTrait::fromTrait(CustomQueryTrait::class);
+
+        $this->assertNotNull($trait);
+        $this->assertSame(QuuxQuery::class, $trait->query);
+        $this->assertFalse($trait->declaresFind);
+    }
+
+    public function testFromTraitTellsWhetherTheTraitDeclaresFind(): void
+    {
+        $trait = InjectedTrait::fromTrait(FindAndQueryTrait::class);
+
+        $this->assertNotNull($trait);
+        $this->assertTrue($trait->declaresFind);
     }
 
     public function testFromTraitReadsTheBehaviorsInOrder(): void
@@ -111,14 +134,18 @@ final class InjectedTraitTest extends Unit
                 BehaviorsTrait::class,
                 ConstantsTrait::class,
                 ContradictingBehaviorTrait::class,
+                CustomQueryTrait::class,
+                FindAndQueryTrait::class,
                 IdentityTrait::class,
                 MoreBehaviorsTrait::class,
                 NotABehaviorTrait::class,
+                NotAQueryTrait::class,
+                OtherQueryTrait::class,
                 NestedTrait::class,
             ],
             array_map(static fn (InjectedTrait $trait): string => $trait->name, $traits),
         );
-        $this->assertSame([JsonSerializable::class, Stringable::class], $traits[6]->interfaces);
+        $this->assertSame([JsonSerializable::class, Stringable::class], $traits[10]->interfaces);
     }
 
     public function testFindInAMissingDirectory(): void

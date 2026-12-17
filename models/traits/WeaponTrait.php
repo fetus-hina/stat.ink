@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace app\models\traits;
 
-use Override;
+use app\attributes\CustomQuery;
 use app\attributes\InjectTo;
 use app\models\SafeFindOneTrait;
 use app\models\Weapon;
@@ -22,15 +22,10 @@ use yii\db\ActiveQuery;
  * @property Weapon $mainReference
  */
 #[InjectTo([Weapon::class])]
+#[CustomQuery(WeaponQuery::class)]
 trait WeaponTrait
 {
     use SafeFindOneTrait;
-
-    #[Override]
-    public static function find(): WeaponQuery
-    {
-        return new WeaponQuery(static::class);
-    }
 
     /**
      * @return ActiveQuery<static>

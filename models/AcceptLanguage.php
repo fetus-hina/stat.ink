@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\query\AcceptLanguageQuery;
 use app\models\traits\AcceptLanguageTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -62,5 +63,11 @@ final class AcceptLanguage extends ActiveRecord
     public function getLanguage(): ActiveQuery
     {
         return $this->hasOne(Language::class, ['id' => 'language_id']);
+    }
+
+    #[Override]
+    public static function find(): AcceptLanguageQuery
+    {
+        return new AcceptLanguageQuery(self::class);
     }
 }

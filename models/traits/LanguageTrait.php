@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 namespace app\models\traits;
 
-use Override;
 use UnexpectedValueException;
+use app\attributes\CustomQuery;
 use app\attributes\InjectTo;
 use app\models\Language;
 use app\models\query\LanguageQuery;
@@ -28,14 +28,9 @@ use function vsprintf;
  * @property-read string $languageId
  */
 #[InjectTo([Language::class])]
+#[CustomQuery(LanguageQuery::class)]
 trait LanguageTrait
 {
-    #[Override]
-    public static function find(): LanguageQuery
-    {
-        return new LanguageQuery(static::class);
-    }
-
     public function getLanguageId(): string
     {
         return vsprintf('%s-%s', $this->splitLangId());
