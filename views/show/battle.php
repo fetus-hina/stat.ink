@@ -504,7 +504,7 @@ $this->registerCss(implode('', [
 <?php } ?>
 <?php $deathReasons = BattleDeathReason::find()
   ->andWhere(['battle_id' => $battle->id])
-  ->with(['reason'])
+  ->with(['reason', 'reason.type'])
   ->orderBy(['{{battle_death_reason}}.[[count]]' => SORT_DESC])
   ->all()
 ?>

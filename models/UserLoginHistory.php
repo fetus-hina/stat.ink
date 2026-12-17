@@ -16,6 +16,7 @@ use app\components\behaviors\RemoteHostBehavior;
 use app\components\behaviors\RemotePortBehavior;
 use app\components\behaviors\TimestampBehavior;
 use app\components\behaviors\UserAgentBehavior;
+use app\models\query\UserLoginHistoryQuery;
 use app\models\traits\UserLoginHistoryTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -129,5 +130,11 @@ final class UserLoginHistory extends ActiveRecord
     public function getUserAgent(): ActiveQuery
     {
         return $this->hasOne(HttpUserAgent::class, ['id' => 'user_agent_id']);
+    }
+
+    #[Override]
+    public static function find(): UserLoginHistoryQuery
+    {
+        return new UserLoginHistoryQuery(self::class);
     }
 }

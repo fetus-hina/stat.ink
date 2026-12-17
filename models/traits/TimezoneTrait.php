@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace app\models\traits;
 
 use DateTimeZone;
-use Override;
 use Yii;
 use app\attributes\InjectTo;
 use app\components\helpers\TypeHelper;
@@ -39,14 +38,6 @@ trait TimezoneTrait
             : null;
 
         return new DateTimeZone($model->identifier ?? Yii::$app->timeZone);
-    }
-
-    #[Override]
-    public static function find(): ActiveQuery
-    {
-        return parent::find()->orderBy([
-            '{{timezone}}.[[order]]' => SORT_ASC,
-        ]);
     }
 
     /**

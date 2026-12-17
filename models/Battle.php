@@ -1108,6 +1108,7 @@ final class Battle extends ActiveRecord
 
             // null だった理由名を埋める
             $reasons = DeathReason::find()
+                ->with('type')
                 ->andWhere(['key' => array_keys($ret)])
                 ->all();
             foreach ($reasons as $reason) {

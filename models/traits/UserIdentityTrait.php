@@ -113,6 +113,7 @@ trait UserIdentityTrait
         $profileToken = "user #{$this->id}";
         Yii::beginProfile($profileToken, __METHOD__);
         $query = UserAuthKey::find()
+            ->valid()
             ->andWhere([
                 'user_id' => $this->id,
                 'auth_key_hint' => UserAuthKey::raw2hint($authKey),

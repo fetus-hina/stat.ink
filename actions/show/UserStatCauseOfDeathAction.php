@@ -229,7 +229,7 @@ final class UserStatCauseOfDeathAction extends BaseAction
     private function getDeathReasonNames(array $ids): array
     {
         $names = [];
-        foreach (DeathReason::findAll(['id' => $ids]) as $deathReason) {
+        foreach (DeathReason::find()->with('type')->andWhere(['id' => $ids])->all() as $deathReason) {
             $names[$deathReason->id] = $deathReason->getTranslatedName();
         }
 

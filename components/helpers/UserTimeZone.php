@@ -46,7 +46,6 @@ final class UserTimeZone
                 Yii::info('Returns default timezone, UTC', __METHOD__);
                 return Timezone::find()
                     ->andWhere(['identifier' => 'Etc/UTC'])
-                    ->orderBy(null)
                     ->limit(1)
                     ->one();
             }
@@ -68,7 +67,6 @@ final class UserTimeZone
 
             $tz = Timezone::find()
                 ->andWhere(['identifier' => $cookie->value])
-                ->orderBy(null)
                 ->limit(1)
                 ->one();
             if ($tz !== null) {
@@ -118,7 +116,6 @@ final class UserTimeZone
                 if (StringHelper::matchWildcard($match, $lang, $wildcardOptions)) {
                     $tz = Timezone::find()
                         ->andWhere(['identifier' => $ourTZ])
-                        ->orderBy(null)
                         ->limit(1)
                         ->one();
                     if ($tz !== null && self::isUsable($tz)) {
@@ -165,7 +162,6 @@ final class UserTimeZone
 
             $tz = Timezone::find()
                 ->andWhere(['identifier' => $identifier])
-                ->orderBy(null)
                 ->limit(1)
                 ->one();
             if ($tz !== null && self::isUsable($tz)) {
@@ -304,7 +300,6 @@ final class UserTimeZone
         $tzName = sprintf('Etc/GMT%+d', -$offsetHours);
         $tz = Timezone::find()
             ->andWhere(['identifier' => $tzName])
-            ->orderBy(null)
             ->limit(1)
             ->one();
         return $tz !== null && self::isUsable($tz) ? $tz : null;

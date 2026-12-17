@@ -38,6 +38,8 @@ use function strtolower;
 use function trim;
 use function vsprintf;
 
+use const SORT_ASC;
+
 final class TimezoneDialog extends Dialog
 {
     #[Override]
@@ -182,11 +184,12 @@ final class TimezoneDialog extends Dialog
         $ret = '';
         $currentTz = Yii::$app->timeZone;
         $groups = TimezoneGroup::find()
-            ->with(['timezones', 'timezones.sortedCountries'])
+            ->with(['sortedTimezones', 'sortedTimezones.sortedCountries'])
+            ->orderBy(['{{timezone_group}}.[[order]]' => SORT_ASC])
             ->cache(86400)
             ->all();
         foreach ($groups as $group) {
-            if ($group->timezones !== []) {
+            if ($group->sortedTimezones !== []) {
                 $ret .= $this->renderZoneGroupHeader($group);
                 $ret .= Html::tag(
                     'div',
@@ -196,7 +199,7 @@ final class TimezoneDialog extends Dialog
                             $currentTz === $tz->identifier,
                             false,
                         ),
-                        $group->timezones,
+                        $group->sortedTimezones,
                     )),
                     [
                         'class' => 'collapse',

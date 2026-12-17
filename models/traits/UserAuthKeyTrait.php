@@ -9,23 +9,26 @@ declare(strict_types=1);
 
 namespace app\models\traits;
 
-use Override;
 use SensitiveParameter;
 use Yii;
 use app\attributes\Behavior;
+use app\attributes\CustomQuery;
 use app\attributes\InjectTo;
 use app\components\behaviors\TimestampBehavior;
 use app\components\behaviors\UserAuthKeyBehavior;
-use app\components\helpers\db\Now;
 use app\models\UserAuthKey;
-use yii\db\ActiveQuery;
+use app\models\query\UserAuthKeyQuery;
 
 use function password_verify;
 
 /**
  * Implements what gii does not generate for UserAuthKey
+ *
+ * find() returns the expired keys as well, until CleanupController deletes them. A query that checks a key, to
+ * authenticate a user for example, must call valid() of UserAuthKeyQuery, or an expired key restores the session.
  */
 #[InjectTo([UserAuthKey::class])]
+#[CustomQuery(UserAuthKeyQuery::class)]
 #[Behavior(TimestampBehavior::class)]
 #[Behavior(UserAuthKeyBehavior::class)]
 trait UserAuthKeyTrait
@@ -36,16 +39,6 @@ trait UserAuthKeyTrait
      * The key issued by UserAuthKeyBehavior, which is not saved
      */
     public ?string $auth_key_raw = null;
-
-    /**
-     * Finds the keys that have not expired
-     */
-    #[Override]
-    public static function find(): ActiveQuery
-    {
-        return parent::find()
-            ->andWhere(['>=', 'expires_at', new Now()]);
-    }
 
     public static function raw2hint(string $authKey): string
     {

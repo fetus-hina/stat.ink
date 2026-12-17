@@ -12,6 +12,7 @@ namespace app\models;
 use Override;
 use app\components\behaviors\TimestampBehavior;
 use app\components\behaviors\UserAuthKeyBehavior;
+use app\models\query\UserAuthKeyQuery;
 use app\models\traits\UserAuthKeyTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -86,5 +87,11 @@ final class UserAuthKey extends ActiveRecord
     public function getUser(): ActiveQuery
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
+    }
+
+    #[Override]
+    public static function find(): UserAuthKeyQuery
+    {
+        return new UserAuthKeyQuery(self::class);
     }
 }
