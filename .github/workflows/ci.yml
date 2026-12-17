@@ -542,6 +542,10 @@ jobs:
         name: 'Check that the models are the generated ones'
         # The copyright years come from the history and the current year, not from the database
         run: |
-          git status --short --untracked-files=all -- models
           git diff --exit-code -I '^ \* @copyright ' -- models
-          test -z "$(git status --porcelain --untracked-files=all -- models)"
+          untracked="$(git ls-files --others --exclude-standard -- models)"
+          if [ -n "$untracked" ]; then
+            echo "The models of the tables that have no model in the repository:"
+            echo "$untracked"
+            exit 1
+          fi
