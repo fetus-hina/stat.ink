@@ -74,7 +74,6 @@ return [
     'Join At' => '登録日時',
     'JSON (IkaLog compat.)' => 'JSON (IkaLog互換)',
     'JSON (stat.ink format, gzipped)' => 'JSON (stat.ink形式, gzip圧縮)',
-    'Language (used for OStatus)' => '言語（OStatusで使用）',
     'Link from other user\'s results' => '他の利用者の結果詳細からのリンク',
     'Login History' => 'ログイン履歴',
     'Login history will be deleted in {term}.' => 'ログイン履歴は{term}で削除されます。',

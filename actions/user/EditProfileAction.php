@@ -15,7 +15,6 @@ use Yii;
 use app\components\helpers\EnvironmentText;
 use app\components\helpers\TypeHelper;
 use app\models\Environment;
-use app\models\Language;
 use app\models\ProfileForm;
 use app\models\Region;
 use yii\db\Exception as DbException;
@@ -24,7 +23,6 @@ use yii\web\ServerErrorHttpException;
 use yii\web\ViewAction as BaseAction;
 
 use function is_array;
-use function sprintf;
 
 final class EditProfileAction extends BaseAction
 {
@@ -67,11 +65,6 @@ final class EditProfileAction extends BaseAction
         return $this->controller->render('edit-profile', [
             'user' => $ident,
             'form' => $form,
-            'languages' => ArrayHelper::map(
-                Language::find()->orderBy('name')->all(),
-                'id',
-                static fn (Language $row): string => sprintf('%s / %s', $row->name, $row->name_en),
-            ),
             'regions' => ArrayHelper::map(
                 Region::find()->orderBy('id')->all(),
                 'id',

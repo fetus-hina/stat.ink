@@ -74,7 +74,6 @@ return [
     'Join At' => 'Дата регистрации',
     'JSON (IkaLog compat.)' => 'JSON (совместимый с IkaLog)',
     'JSON (stat.ink format, gzipped)' => 'JSON (формат stat.ink, сжатие gzip)',
-    'Language (used for OStatus)' => 'Язык (для OStatus)',
     'Link from other user\'s results' => 'Ссылки из результатов других пользователей',
     'Login History' => 'История входов',
     'Login history will be deleted in {term}.' => 'История входов удаляется через {term}.',

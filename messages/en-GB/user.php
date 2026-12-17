@@ -74,7 +74,6 @@ return [
     'Join At' => '',
     'JSON (IkaLog compat.)' => '',
     'JSON (stat.ink format, gzipped)' => '',
-    'Language (used for OStatus)' => '',
     'Link from other user\'s results' => '',
     'Login History' => '',
     'Login history will be deleted in {term}.' => '',

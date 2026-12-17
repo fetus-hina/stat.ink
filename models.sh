@@ -103,8 +103,6 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=mode2 --modelClass=Mode2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=mode_rule2 --modelClass=ModeRule2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=ns_mode2 --modelClass=NsMode2
-./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=ostatus_pubsubhubbub --modelClass=OstatusPubsubhubbub
-./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=ostatus_rsa --modelClass=OstatusRsa
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=period_map --modelClass=PeriodMap
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=playstyle2 --modelClass=Playstyle2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=rank --modelClass=Rank

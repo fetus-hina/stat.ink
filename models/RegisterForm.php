@@ -103,17 +103,11 @@ final class RegisterForm extends Model
             : Password::hash(TypeHelper::string($this->password));
         $u->api_key = User::generateNewApiKey();
         $u->blackout = BlackoutMode::No->value;
-        $u->default_language_id = $this->getCurrentLanguageId();
         $u->region_id = $this->getCurrentRegionId();
         $u->link_mode_id = $this->getDefaultLinkModeId();
         $u->join_at = new Now();
         $u->hide_data_on_toppage = false;
         return $u;
-    }
-
-    private function getCurrentLanguageId(): int
-    {
-        return TypeHelper::instanceOf(Language::findOne(['lang' => Yii::$app->language]), Language::class)->id;
     }
 
     private function getCurrentRegionId(): int

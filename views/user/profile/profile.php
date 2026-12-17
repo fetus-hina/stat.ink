@@ -212,16 +212,6 @@ $f = Yii::$app->formatter;
       'value' => Yii::t('app-region', $user->region->name),
     ],
     [
-      'label' => implode(' ', [
-        Icon::splatoon1(),
-        Yii::t('app-user', 'Language (used for OStatus)'),
-      ]),
-      'value' => Html::encode(implode(' / ', [
-        $user->defaultLanguage->name,
-        $user->defaultLanguage->name_en,
-      ])),
-    ],
-    [
       'attribute' => 'nnid',
       'visible' => (trim((string)$user->nnid) !== ''),
     ],
