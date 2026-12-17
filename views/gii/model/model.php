@@ -17,13 +17,15 @@
  *   ArrayExpression for array columns, and separate read and write types for the columns that accept expressions
  * - Nullable types for nullable columns and for hasOne relations that may find nothing
  * - The model class of each relation as the generic type of ActiveQuery
- * - The traits in models/traits with #[InjectTo] that name the model, and the interfaces of their #[Implement]
+ * - The traits in models/traits with #[InjectTo] that name the model, the interfaces of their #[Implement], and
+ *   behaviors() from their #[Behavior]
  *
  * The ENUM constants and methods, and the column comments of the default template are not generated.
  */
 
 declare(strict_types=1);
 
+use app\attributes\Behavior;
 use app\components\gii\model\Generator;
 use app\components\gii\model\InjectedTrait;
 use app\components\helpers\GitHelper;
@@ -130,6 +132,12 @@ $traits = $generator->getInjectedTraits($className);
 $interfaces = $generator->getImplementedInterfaces($className);
 $shortName = static fn (string $name): string => (string)preg_replace('/^.*\\\\/', '', $name);
 $implements = array_map($shortName, $interfaces);
+// The behaviors of their #[Behavior], whose classes are imported
+$behaviorClasses = array_values(array_unique(array_map(
+  static fn (Behavior $behavior): string => $behavior->class,
+  $generator->getModelBehaviors($className),
+)));
+$behaviors = $generator->generateModelBehaviors($className);
 
 $modelNs = TypeHelper::string($generator->ns);
 $imports = array_filter([
@@ -143,10 +151,10 @@ $imports = array_filter([
   $hasCustomDb ? 'yii\\db\\Connection' : null,
   $useExpressionInterface ? 'yii\\db\\ExpressionInterface' : null,
   ...array_map(static fn (InjectedTrait $trait): string => $trait->name, $traits),
-  // An interface in the namespace of the model needs no import
+  // An interface or a behavior in the namespace of the model needs no import
   ...array_filter(
-    $interfaces,
-    static fn (string $interface): bool => $interface !== $modelNs . '\\' . $shortName($interface),
+    [...$interfaces, ...$behaviorClasses],
+    static fn (string $class): bool => $class !== $modelNs . '\\' . $shortName($class),
   ),
 ], static fn (?string $import): bool => $import !== null);
 $imports = array_unique($imports);
@@ -161,7 +169,7 @@ $localNames = array_values(array_unique([
 $conflicts = Generator::findNameConflicts($imports, $localNames);
 if ($conflicts !== []) {
   throw new RuntimeException(sprintf(
-    'The imports of %s take the names already in use: %s. Rename the traits or interfaces injected into it.',
+    'The imports of %s take the names already in use: %s. Rename the traits, interfaces or behaviors of it.',
     $className,
     implode(', ', $conflicts),
   ));
@@ -233,6 +241,16 @@ use <?= $import ?>;
     public static function getDb(): Connection
     {
         return TypeHelper::instanceOf(Yii::$app->get('<?= TypeHelper::string($generator->db) ?>'), Connection::class);
+    }
+<?php endif; ?>
+<?php if ($behaviors !== []): ?>
+
+    #[Override]
+    public function behaviors(): array
+    {
+        return [
+            <?= implode(",\n            ", $behaviors) ?>,
+        ];
     }
 <?php endif; ?>
 

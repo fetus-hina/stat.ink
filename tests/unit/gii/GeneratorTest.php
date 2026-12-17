@@ -13,18 +13,28 @@ use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use JsonSerializable;
 use Stringable;
+use app\attributes\Behavior;
 use app\components\gii\model\Generator;
 use app\components\gii\model\InjectedTrait;
+use app\tests\unit\gii\data\behaviors\FillsSecretBehavior;
 use app\tests\unit\gii\data\traits\ConstantsTrait;
 use app\tests\unit\gii\data\traits\IdentityTrait;
 use app\tests\unit\gii\data\traits\nested\NestedTrait;
+use stdClass;
+use yii\base\InvalidConfigException;
+use yii\behaviors\AttributeBehavior;
+use yii\behaviors\TimestampBehavior;
 use yii\db\ColumnSchema;
 use yii\db\Schema;
 use yii\db\TableSchema;
 use yii\db\pgsql\ColumnSchema as PgsqlColumnSchema;
 use yii\web\IdentityInterface;
 
+use function array_filter;
 use function array_map;
+use function implode;
+use function str_contains;
+use function str_ends_with;
 
 final class GeneratorTest extends Unit
 {
@@ -155,5 +165,181 @@ final class GeneratorTest extends Unit
         $this->assertTrue(Generator::isArrayColumn($array));
         $this->assertFalse(Generator::isArrayColumn(new PgsqlColumnSchema()));
         $this->assertFalse(Generator::isArrayColumn(new ColumnSchema()));
+    }
+
+    public function testGetBehaviorsInTheOrderOfTheTraits(): void
+    {
+        $this->assertSame(
+            [TimestampBehavior::class, FillsSecretBehavior::class, AttributeBehavior::class],
+            array_map(
+                static fn (Behavior $behavior): string => $behavior->class,
+                $this->createGenerator()->getModelBehaviors('Qux'),
+            ),
+        );
+        $this->assertSame([], $this->createGenerator()->getModelBehaviors('Baz'));
+    }
+
+    public function testGetBehaviorsRejectsAClassThatIsNotABehavior(): void
+    {
+        $this->expectException(InvalidConfigException::class);
+        $this->expectExceptionMessage(stdClass::class);
+
+        $this->createGenerator()->getModelBehaviors('Broken');
+    }
+
+    public function testGenerateBehaviors(): void
+    {
+        $this->assertSame(
+            [
+                'TimestampBehavior::class',
+                'FillsSecretBehavior::class',
+                implode("\n", [
+                    '[',
+                    "                'class' => AttributeBehavior::class,",
+                    "                'attributes' => [",
+                    "                    'beforeInsert' => ['token'],",
+                    "                    'beforeValidate' => 'name',",
+                    '                ],',
+                    "                'value' => 'abc',",
+                    '            ]',
+                ]),
+            ],
+            $this->createGenerator()->generateModelBehaviors('Qux'),
+        );
+        $this->assertSame([], $this->createGenerator()->generateModelBehaviors('Baz'));
+    }
+
+    public function testColumnsFilledAfterTheValidationAreNotRequired(): void
+    {
+        $rules = $this->createGenerator()->generateRules(
+            $this->createTable('qux', ['name', 'token', 'secret', 'created_at', 'updated_at']),
+        );
+
+        // created_at and updated_at are read from TimestampBehavior, token from the configuration of
+        // AttributeBehavior, and secret from the fills of a behavior whose columns cannot be read. name is filled
+        // before the validation, which checks it
+        $this->assertContains("[['name'], 'required']", $rules);
+        $this->assertContains("[['created_at', 'updated_at'], 'safe']", $rules);
+        $this->assertContains("[['name', 'token', 'secret'], 'string']", $rules);
+        // The columns are not nullable, so they do not get the default value null either
+        $this->assertSame([], array_filter($rules, static fn (string $rule): bool => str_contains($rule, "'default'")));
+    }
+
+    public function testColumnsOfAnotherModelAreRequired(): void
+    {
+        $rules = $this->createGenerator()->generateRules(
+            $this->createTable('baz', ['name', 'token', 'created_at', 'updated_at']),
+        );
+
+        $this->assertContains("[['name', 'token', 'created_at', 'updated_at'], 'required']", $rules);
+    }
+
+    /**
+     * @return array<string, array{list<string>, string}>
+     */
+    public static function missingColumnProvider(): array
+    {
+        return [
+            'read from TimestampBehavior' => [['name', 'token', 'secret', 'created_at'], 'updated_at'],
+            'read from the configuration' => [['name', 'secret', 'created_at', 'updated_at'], 'token'],
+            'filled before the validation' => [['token', 'secret', 'created_at', 'updated_at'], 'name'],
+            'given by fills' => [['name', 'token', 'created_at', 'updated_at'], 'secret'],
+        ];
+    }
+
+    /**
+     * @param list<string> $columns
+     */
+    #[DataProvider('missingColumnProvider')]
+    public function testFilledColumnsMustExist(array $columns, string $missing): void
+    {
+        $this->expectException(InvalidConfigException::class);
+        $this->expectExceptionMessage("column {$missing},");
+
+        $this->createGenerator()->generateRules($this->createTable('qux', $columns));
+    }
+
+    public function testFillsOfAnAttributeBehaviorIsRejected(): void
+    {
+        $this->expectException(InvalidConfigException::class);
+        $this->expectExceptionMessage(TimestampBehavior::class);
+
+        $this->createGenerator()->generateRules($this->createTable('contradiction', ['created_at', 'updated_at']));
+    }
+
+    /**
+     * @return array<string, array{mixed, string}>
+     */
+    public static function exportValueProvider(): array
+    {
+        return [
+            'null' => [null, 'null'],
+            'true' => [true, 'true'],
+            'false' => [false, 'false'],
+            'int' => [42, '42'],
+            'float' => [1.5, '1.5'],
+            'string' => ["it's", "'it\\'s'"],
+            'empty array' => [[], '[]'],
+            'list of scalars' => [['a', 1, null], "['a', 1, null]"],
+            'map' => [
+                ['a' => 1, 'b' => ['x', 'y']],
+                implode("\n", [
+                    '[',
+                    "        'a' => 1,",
+                    "        'b' => ['x', 'y'],",
+                    '    ]',
+                ]),
+            ],
+            'list of arrays' => [
+                [['k' => 'v']],
+                implode("\n", [
+                    '[',
+                    '        [',
+                    "            'k' => 'v',",
+                    '        ],',
+                    '    ]',
+                ]),
+            ],
+        ];
+    }
+
+    #[DataProvider('exportValueProvider')]
+    public function testExportValue(mixed $value, string $expected): void
+    {
+        $this->assertSame($expected, Generator::exportValue($value, 4));
+    }
+
+    public function testExportValueRejectsAnObject(): void
+    {
+        $this->expectException(InvalidConfigException::class);
+
+        Generator::exportValue(new stdClass(), 0);
+    }
+
+    /**
+     * @param list<string> $columns The NOT NULL text or timestamp (*_at) columns, after an auto-increment id
+     */
+    private function createTable(string $name, array $columns): TableSchema
+    {
+        $table = new TableSchema();
+        $table->name = $name;
+        $table->fullName = $name;
+
+        $id = new ColumnSchema();
+        $id->name = 'id';
+        $id->type = Schema::TYPE_INTEGER;
+        $id->autoIncrement = true;
+        $id->allowNull = false;
+        $table->columns['id'] = $id;
+
+        foreach ($columns as $columnName) {
+            $column = new ColumnSchema();
+            $column->name = $columnName;
+            $column->type = str_ends_with($columnName, '_at') ? Schema::TYPE_TIMESTAMP : Schema::TYPE_TEXT;
+            $column->allowNull = false;
+            $table->columns[$columnName] = $column;
+        }
+
+        return $table;
     }
 }
