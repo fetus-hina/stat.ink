@@ -165,6 +165,33 @@ final class GeneratorTest extends Unit
         $this->assertSame('text', $table->columns['tags']->type, 'The table schema is left as it is');
     }
 
+    public function testEnumColumnsAreInTheirValues(): void
+    {
+        $table = new TableSchema();
+        $table->name = 'gii_test_enum_columns';
+        foreach (
+            [
+                ['mode', ['no', 'not-friend', "it's"]],
+                ['name', null],
+            ] as [$name, $values]
+        ) {
+            $column = new PgsqlColumnSchema();
+            $column->name = $name;
+            $column->type = Schema::TYPE_STRING;
+            $column->dbType = $values === null ? 'text' : 'blackout_mode';
+            $column->enumValues = $values;
+            $column->allowNull = false;
+            $table->columns[$name] = $column;
+        }
+
+        $rules = $this->createGenerator()->generateRules($table);
+
+        // The template does not generate the opts*() methods that the base generator refers to
+        $this->assertContains("[['mode'], 'in', 'range' => ['no', 'not-friend', 'it\\'s']]", $rules);
+        $this->assertSame([], array_filter($rules, static fn (string $rule): bool => str_contains($rule, 'opts')));
+        $this->assertSame(['no', 'not-friend', "it's"], $table->columns['mode']->enumValues, 'The table schema is left as it is');
+    }
+
     public function testIsArrayColumn(): void
     {
         $array = new PgsqlColumnSchema();

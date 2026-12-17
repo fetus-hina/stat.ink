@@ -93,8 +93,8 @@ final class Generator extends BaseGenerator
     }
 
     /**
-     * Generates the rules, with the safe validator for the array columns, and without the required validator for the
-     * columns that the behaviors fill
+     * Generates the rules, with the safe validator for the array columns, without the required validator for the
+     * columns that the behaviors fill, and with the in validator for the enum columns
      *
      * The base generator validates the array columns by their element types (string, integer, ...), which reject the
      * ArrayExpression that Yii reads them as. The JSON columns already get the safe validator, so the array columns
@@ -105,6 +105,9 @@ final class Generator extends BaseGenerator
      * gives no rule for the default value of a column whose default value is not a scalar. The columns that the
      * behaviors fill after the validation are passed with such a default value. See getFilledColumns() for how they
      * are found.
+     *
+     * The base generator checks an enum column against the keys of an opts*() method of the model, which the template
+     * does not generate. The enum columns are checked against their values instead.
      *
      * @param TableSchema $table
      * @return array<string>
@@ -129,7 +132,23 @@ final class Generator extends BaseGenerator
             $copy->columns[$name] = $column;
         }
 
-        return array_map(TypeHelper::string(...), parent::generateRules($copy));
+        $enumRules = [];
+        foreach ($copy->columns as $name => $column) {
+            // ColumnSchema declares an array, but leaves null in the columns that are not enums
+            $values = TypeHelper::arrayOrNull($column->enumValues);
+            if ($values !== null && $values !== []) {
+                $enumRules[] = sprintf(
+                    '[[%s], \'in\', \'range\' => %s]',
+                    var_export($name, true),
+                    self::exportValue($values, 12),
+                );
+                $column = clone $column;
+                $column->enumValues = [];
+                $copy->columns[$name] = $column;
+            }
+        }
+
+        return [...array_map(TypeHelper::string(...), parent::generateRules($copy)), ...$enumRules];
     }
 
     /**
