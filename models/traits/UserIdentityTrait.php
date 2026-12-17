@@ -16,15 +16,14 @@ use WeakMap;
 use Yii;
 use app\attributes\Implement;
 use app\attributes\InjectTo;
+use app\components\UserAuthKeyIssuer;
 use app\components\helpers\TypeHelper;
 use app\models\User;
 use app\models\UserAuthKey;
 use yii\db\Exception as DbException;
-use yii\helpers\Json;
 use yii\web\IdentityInterface;
 
 use function trim;
-use function vsprintf;
 
 use const SORT_DESC;
 
@@ -93,42 +92,13 @@ trait UserIdentityTrait
         return self::$issuedAuthKeys[$this];
     }
 
+    /**
+     * @throws DbException if the database fails inside a transaction
+     */
     private function issueAuthKey(): ?string
     {
-        $newKeyModel = Yii::createObject([
-            'class' => UserAuthKey::class,
-            'user_id' => $this->id,
-        ]);
-
-        try {
-            if (!$newKeyModel->save()) {
-                Yii::error(
-                    vsprintf("Failed to save an auth key for user '%s': %s", [
-                        (string)$this->id,
-                        Json::encode($newKeyModel->getFirstErrors()),
-                    ]),
-                    __METHOD__,
-                );
-                return null;
-            }
-        } catch (DbException $e) {
-            // An error inside a transaction aborts it (PostgreSQL), so let the caller handle it
-            if ($newKeyModel::getDb()->getTransaction() !== null) {
-                throw $e;
-            }
-
-            // Do not log the message; it contains the executed SQL with the auth key hash
-            Yii::error(
-                vsprintf("Failed to save an auth key for user '%s': database error (SQLSTATE %s)", [
-                    (string)$this->id,
-                    TypeHelper::stringOrNull($e->errorInfo[0] ?? null) ?? 'unknown',
-                ]),
-                __METHOD__,
-            );
-            return null;
-        }
-
-        return $newKeyModel->auth_key_raw;
+        return TypeHelper::instanceOf(Yii::createObject(UserAuthKeyIssuer::class), UserAuthKeyIssuer::class)
+            ->issue($this->getId());
     }
 
     /**

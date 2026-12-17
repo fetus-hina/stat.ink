@@ -11,11 +11,14 @@ namespace app\components\gii\model;
 
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
+use ReflectionAttribute;
 use ReflectionClass;
 use SplFileInfo;
+use app\attributes\Behavior;
 use app\attributes\Implement;
 use app\attributes\InjectTo;
 
+use function array_map;
 use function in_array;
 use function is_dir;
 use function str_replace;
@@ -34,11 +37,13 @@ final readonly class InjectedTrait
      * @param class-string $name The name of the trait
      * @param list<class-string> $targets The models that use the trait
      * @param list<class-string> $interfaces The interfaces that the models implement with the trait
+     * @param list<Behavior> $behaviors The behaviors that the models attach with the trait, in their order
      */
     public function __construct(
         public string $name,
         public array $targets,
         public array $interfaces,
+        public array $behaviors = [],
     ) {
     }
 
@@ -63,6 +68,10 @@ final readonly class InjectedTrait
             $reflection->getName(),
             $injectTo->newInstance()->targetClasses,
             $implement?->newInstance()->interfaces ?? [],
+            array_map(
+                static fn (ReflectionAttribute $behavior): Behavior => $behavior->newInstance(),
+                $reflection->getAttributes(Behavior::class),
+            ),
         );
     }
 

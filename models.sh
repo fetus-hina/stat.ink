@@ -280,6 +280,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=tricolor_role3 --modelClass=TricolorRole3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=turfwar_win_bonus --modelClass=TurfwarWinBonus
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=turfwar_win_bonus2 --modelClass=TurfwarWinBonus2
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_auth_key --modelClass=UserAuthKey
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_badge3_adjust --modelClass=UserBadge3Adjust
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_badge3_boss_salmonid --modelClass=UserBadge3BossSalmonid
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=user_badge3_eggsecutive_reached --modelClass=UserBadge3EggsecutiveReached

@@ -12,12 +12,20 @@ namespace tests\gii;
 use Codeception\Test\Unit;
 use JsonSerializable;
 use Stringable;
+use app\attributes\Behavior;
 use app\components\gii\model\InjectedTrait;
+use app\tests\unit\gii\data\behaviors\FillsSecretBehavior;
+use app\tests\unit\gii\data\traits\BehaviorsTrait;
 use app\tests\unit\gii\data\traits\ConstantsTrait;
+use app\tests\unit\gii\data\traits\ContradictingBehaviorTrait;
 use app\tests\unit\gii\data\traits\IdentityTrait;
+use app\tests\unit\gii\data\traits\MoreBehaviorsTrait;
+use app\tests\unit\gii\data\traits\NotABehaviorTrait;
 use app\tests\unit\gii\data\traits\NotATrait;
 use app\tests\unit\gii\data\traits\NotInjectedTrait;
 use app\tests\unit\gii\data\traits\nested\NestedTrait;
+use yii\behaviors\AttributeBehavior;
+use yii\behaviors\TimestampBehavior;
 use yii\web\IdentityInterface;
 
 use function array_map;
@@ -33,6 +41,35 @@ final class InjectedTraitTest extends Unit
         $this->assertSame('IdentityTrait', $trait->shortName());
         $this->assertSame(['app\models\Foo', 'app\models\Bar'], $trait->targets);
         $this->assertSame([Stringable::class, IdentityInterface::class], $trait->interfaces);
+        $this->assertSame([], $trait->behaviors);
+    }
+
+    public function testFromTraitReadsTheBehaviorsInOrder(): void
+    {
+        $trait = InjectedTrait::fromTrait(MoreBehaviorsTrait::class);
+
+        $this->assertNotNull($trait);
+        $this->assertSame(
+            [FillsSecretBehavior::class, AttributeBehavior::class],
+            array_map(static fn (Behavior $behavior): string => $behavior->class, $trait->behaviors),
+        );
+        $this->assertSame(['secret'], $trait->behaviors[0]->fills);
+        $this->assertSame([], $trait->behaviors[0]->config);
+        $this->assertSame([], $trait->behaviors[1]->fills);
+        $this->assertSame(
+            ['attributes' => ['beforeInsert' => ['token'], 'beforeValidate' => 'name'], 'value' => 'abc'],
+            $trait->behaviors[1]->config,
+        );
+    }
+
+    public function testFromTraitWithOneBehavior(): void
+    {
+        $trait = InjectedTrait::fromTrait(BehaviorsTrait::class);
+
+        $this->assertNotNull($trait);
+        $this->assertCount(1, $trait->behaviors);
+        $this->assertSame(TimestampBehavior::class, $trait->behaviors[0]->class);
+        $this->assertSame([], $trait->behaviors[0]->fills);
     }
 
     public function testFromTraitWithoutImplement(): void
@@ -70,10 +107,18 @@ final class InjectedTraitTest extends Unit
         $traits = InjectedTrait::findIn(__DIR__ . '/data/traits', 'app\tests\unit\gii\data\traits');
 
         $this->assertSame(
-            [ConstantsTrait::class, IdentityTrait::class, NestedTrait::class],
+            [
+                BehaviorsTrait::class,
+                ConstantsTrait::class,
+                ContradictingBehaviorTrait::class,
+                IdentityTrait::class,
+                MoreBehaviorsTrait::class,
+                NotABehaviorTrait::class,
+                NestedTrait::class,
+            ],
             array_map(static fn (InjectedTrait $trait): string => $trait->name, $traits),
         );
-        $this->assertSame([JsonSerializable::class, Stringable::class], $traits[2]->interfaces);
+        $this->assertSame([JsonSerializable::class, Stringable::class], $traits[6]->interfaces);
     }
 
     public function testFindInAMissingDirectory(): void
