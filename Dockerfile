@@ -30,8 +30,8 @@ RUN rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-JP3CKI && \
         h2o \
         jpegoptim \
         make \
-        nodejs24 \
-        nodejs24-npm \
+        nodejs26 \
+        nodejs26-npm \
         optipng \
         patch \
         php-cli \

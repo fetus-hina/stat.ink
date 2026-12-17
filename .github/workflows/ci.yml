@@ -4,7 +4,7 @@ name: CI
   - pull_request
 env:
   UTILITY_PHP_VERSION: '8.5'
-  NODE_VERSION: '24'
+  NODE_VERSION: '26'
 jobs:
   ciDoesNotSkip:
     name: 'Check Whether to Skip CI'
