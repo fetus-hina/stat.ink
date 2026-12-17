@@ -139,11 +139,11 @@ final class Weapon extends ActiveRecord
     }
 
     /**
-     * @return ActiveQuery<static>
+     * @return ActiveQuery<self>
      */
     public function getCanonical(): ActiveQuery
     {
-        return $this->hasOne(static::class, ['id' => 'canonical_id']);
+        return $this->hasOne(self::class, ['id' => 'canonical_id']);
     }
 
     /**
