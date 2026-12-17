@@ -23,6 +23,9 @@ use function password_verify;
 
 /**
  * Implements what gii does not generate for UserAuthKey
+ *
+ * find() returns the expired keys as well, until CleanupController deletes them. A query that checks a key, to
+ * authenticate a user for example, must call valid() of UserAuthKeyQuery, or an expired key restores the session.
  */
 #[InjectTo([UserAuthKey::class])]
 #[CustomQuery(UserAuthKeyQuery::class)]
