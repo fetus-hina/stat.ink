@@ -13,10 +13,12 @@ use Codeception\Attribute\DataProvider;
 use Codeception\Test\Unit;
 use JsonSerializable;
 use Stringable;
+use Yii;
 use app\attributes\Behavior;
 use app\components\gii\model\ExternalMethods;
 use app\components\gii\model\Generator;
 use app\components\gii\model\InjectedTrait;
+use app\components\helpers\TypeHelper;
 use app\tests\unit\gii\data\behaviors\FillsSecretBehavior;
 use app\tests\unit\gii\data\query\QuuxQuery;
 use app\tests\unit\gii\data\traits\BrokenRulesTrait;
@@ -33,6 +35,7 @@ use yii\behaviors\AttributeBehavior;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveQuery;
 use yii\db\ColumnSchema;
+use yii\db\Connection;
 use yii\db\Schema;
 use yii\db\TableSchema;
 use yii\db\pgsql\ColumnSchema as PgsqlColumnSchema;
@@ -300,6 +303,32 @@ final class GeneratorTest extends Unit
         $this->expectExceptionMessage(TimestampBehavior::class);
 
         $this->createGenerator()->generateRules($this->createTable('contradiction', ['created_at', 'updated_at']));
+    }
+
+    public function testTheDefaultsOfTimestampsAreInTheTimeZoneOfTheApp(): void
+    {
+        // PostgreSQL writes the default of a timestamptz column in the time zone of the session
+        $db = TypeHelper::instanceOf(Yii::$app->db, Connection::class);
+        $db->createCommand('SET TIME ZONE ' . $db->quoteValue('Etc/UTC'))->execute();
+        $db->getSchema()->refresh();
+        try {
+            $generator = new Generator([
+                'ns' => 'app\models',
+                'tableName' => 'weapon3',
+                'modelClass' => 'Weapon3',
+                'useClassConstant' => true,
+                'templates' => ['default' => '@app/views/gii/model'],
+            ]);
+            $files = $generator->generate();
+
+            $this->assertStringContainsString(
+                "[['release_at'], 'default', 'value' => '2022-01-01 09:00:00+09']",
+                $files[0]->content,
+            );
+        } finally {
+            $db->createCommand('SET TIME ZONE ' . $db->quoteValue(Yii::$app->timeZone))->execute();
+            $db->getSchema()->refresh();
+        }
     }
 
     public function testIsExtendable(): void
