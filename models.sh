@@ -104,6 +104,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=mode2 --modelClass=Mode2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=mode_rule2 --modelClass=ModeRule2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=ns_mode2 --modelClass=NsMode2
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=passkey_aaguid --modelClass=PasskeyAaguid
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=period_map --modelClass=PeriodMap
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=playstyle2 --modelClass=Playstyle2
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=rank --modelClass=Rank
@@ -236,6 +237,7 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_special_use_count3 --modelClass=StatSpecialUseCount3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_stealth_jump_equipment3 --modelClass=StatStealthJumpEquipment3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_weapon --modelClass=StatWeapon
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_weapon2_kd_win_rate --modelClass=StatWeapon2KdWinRate
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_weapon2_result --modelClass=StatWeapon2Result
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_weapon2_tier --modelClass=StatWeapon2Tier
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=stat_weapon2_use_count --modelClass=StatWeapon2UseCount
