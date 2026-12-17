@@ -501,14 +501,14 @@ jobs:
       -
         uses: actions/checkout@v7
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             vendor
             ~/.cache/composer/files
           key: "composer-${{ hashFiles('composer.lock') }}"
       -
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: |
             node_modules
