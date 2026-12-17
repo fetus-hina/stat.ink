@@ -15,6 +15,7 @@ use ReflectionAttribute;
 use ReflectionClass;
 use SplFileInfo;
 use app\attributes\Behavior;
+use app\attributes\CustomQuery;
 use app\attributes\Implement;
 use app\attributes\InjectTo;
 
@@ -38,12 +39,16 @@ final readonly class InjectedTrait
      * @param list<class-string> $targets The models that use the trait
      * @param list<class-string> $interfaces The interfaces that the models implement with the trait
      * @param list<Behavior> $behaviors The behaviors that the models attach with the trait, in their order
+     * @param string|null $query The query class that find() of the models returns, given by #[CustomQuery]
+     * @param bool $declaresFind Whether the trait, or a trait that it uses, declares find()
      */
     public function __construct(
         public string $name,
         public array $targets,
         public array $interfaces,
         public array $behaviors = [],
+        public ?string $query = null,
+        public bool $declaresFind = false,
     ) {
     }
 
@@ -63,6 +68,7 @@ final readonly class InjectedTrait
         }
 
         $implement = $reflection->getAttributes(Implement::class)[0] ?? null;
+        $query = $reflection->getAttributes(CustomQuery::class)[0] ?? null;
 
         return new self(
             $reflection->getName(),
@@ -72,6 +78,8 @@ final readonly class InjectedTrait
                 static fn (ReflectionAttribute $behavior): Behavior => $behavior->newInstance(),
                 $reflection->getAttributes(Behavior::class),
             ),
+            $query?->newInstance()->class,
+            $reflection->hasMethod('find'),
         );
     }
 

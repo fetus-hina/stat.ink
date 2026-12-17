@@ -17,8 +17,8 @@
  *   ArrayExpression for array columns, and separate read and write types for the columns that accept expressions
  * - Nullable types for nullable columns and for hasOne relations that may find nothing
  * - The model class of each relation as the generic type of ActiveQuery
- * - The traits in models/traits with #[InjectTo] that name the model, the interfaces of their #[Implement], and
- *   behaviors() from their #[Behavior]
+ * - The traits in models/traits with #[InjectTo] that name the model, the interfaces of their #[Implement],
+ *   behaviors() from their #[Behavior], and find() for the query class of their #[CustomQuery]
  *
  * The ENUM constants and methods, and the column comments of the default template are not generated.
  */
@@ -121,11 +121,18 @@ $useExpressionInterface = array_any(
   $tableSchema->columns,
   static fn (ColumnSchema $column): bool => str_contains((string)$writeType($column), 'ExpressionInterface'),
 );
-// The query class, imported when it is in another namespace
-$queryClass = TypeHelper::isBlank($queryClassName) ? null : (string)$queryClassName;
-$queryClassImport = $queryClass !== null && $generator->ns !== $generator->queryNs
-  ? TypeHelper::string($generator->queryNs) . '\\' . $queryClass
-  : null;
+// The query class, imported when it is in another namespace: the one written by hand that the #[CustomQuery] of a
+// trait gives, or the one that gii generates
+$customQuery = $generator->getCustomQuery($className);
+if ($customQuery !== null) {
+  $queryClass = (string)preg_replace('/^.*\\\\/', '', $customQuery);
+  $queryClassImport = $customQuery !== TypeHelper::string($generator->ns) . '\\' . $queryClass ? $customQuery : null;
+} else {
+  $queryClass = TypeHelper::isBlank($queryClassName) ? null : (string)$queryClassName;
+  $queryClassImport = $queryClass !== null && $generator->ns !== $generator->queryNs
+    ? TypeHelper::string($generator->queryNs) . '\\' . $queryClass
+    : null;
+}
 
 // The traits with #[InjectTo] that name this model, and the interfaces they implement with #[Implement]
 $traits = $generator->getInjectedTraits($className);

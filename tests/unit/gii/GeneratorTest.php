@@ -17,13 +17,16 @@ use app\attributes\Behavior;
 use app\components\gii\model\Generator;
 use app\components\gii\model\InjectedTrait;
 use app\tests\unit\gii\data\behaviors\FillsSecretBehavior;
+use app\tests\unit\gii\data\query\QuuxQuery;
 use app\tests\unit\gii\data\traits\ConstantsTrait;
+use app\tests\unit\gii\data\traits\FindAndQueryTrait;
 use app\tests\unit\gii\data\traits\IdentityTrait;
 use app\tests\unit\gii\data\traits\nested\NestedTrait;
 use stdClass;
 use yii\base\InvalidConfigException;
 use yii\behaviors\AttributeBehavior;
 use yii\behaviors\TimestampBehavior;
+use yii\db\ActiveQuery;
 use yii\db\ColumnSchema;
 use yii\db\Schema;
 use yii\db\TableSchema;
@@ -265,6 +268,34 @@ final class GeneratorTest extends Unit
         $this->expectExceptionMessage(TimestampBehavior::class);
 
         $this->createGenerator()->generateRules($this->createTable('contradiction', ['created_at', 'updated_at']));
+    }
+
+    public function testGetCustomQuery(): void
+    {
+        $this->assertSame(QuuxQuery::class, $this->createGenerator()->getCustomQuery('Quux'));
+        $this->assertNull($this->createGenerator()->getCustomQuery('Baz'));
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function invalidCustomQueryProvider(): array
+    {
+        return [
+            'two queries' => ['TwoQueries', ActiveQuery::class],
+            'not a query' => ['NotAQuery', stdClass::class],
+            // The find() of the model would hide that of the trait
+            'a trait declares find()' => ['FindAndQuery', FindAndQueryTrait::class],
+        ];
+    }
+
+    #[DataProvider('invalidCustomQueryProvider')]
+    public function testGetCustomQueryRejects(string $className, string $message): void
+    {
+        $this->expectException(InvalidConfigException::class);
+        $this->expectExceptionMessage($message);
+
+        $this->createGenerator()->getCustomQuery($className);
     }
 
     /**
