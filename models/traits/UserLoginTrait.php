@@ -10,9 +10,11 @@ declare(strict_types=1);
 namespace app\models\traits;
 
 use app\attributes\InjectTo;
+use app\components\helpers\TypeHelper;
 use app\components\helpers\UserNotifier;
 use app\models\User;
 use app\models\UserLoginHistory;
+use app\models\query\UserLoginHistoryQuery;
 use yii\db\ActiveQuery;
 
 use const SORT_DESC;
@@ -30,7 +32,11 @@ trait UserLoginTrait
      */
     public function getLoginHistories(): ActiveQuery
     {
-        return $this->hasMany(UserLoginHistory::class, ['user_id' => 'id'])
+        return TypeHelper::instanceOf(
+            $this->hasMany(UserLoginHistory::class, ['user_id' => 'id']),
+            UserLoginHistoryQuery::class,
+        )
+            ->withMaskedRemoteAddr()
             ->orderBy(['id' => SORT_DESC]);
     }
 
