@@ -10,6 +10,8 @@
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=agent_group_map --modelClass=AgentGroupMap
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=agent_variable3 --modelClass=AgentVariable3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle --modelClass=Battle
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle2 --modelClass=Battle2
+./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle2_splatnet --modelClass=Battle2Splatnet
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle3 --modelClass=Battle3
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle3_played_with --modelClass=Battle3PlayedWith
 ./yii gii/model --color=0 --interactive=0 --overwrite=1 --tableName=battle_agent_variable3 --modelClass=BattleAgentVariable3
