@@ -37,19 +37,9 @@ final class TimezoneCountry extends ActiveRecord
             [['timezone_id', 'country_id'], 'required'],
             [['timezone_id', 'country_id'], 'default', 'value' => null],
             [['timezone_id', 'country_id'], 'integer'],
-            [['timezone_id', 'country_id'], 'unique',
-                'targetAttribute' => ['timezone_id', 'country_id'],
-            ],
-            [['country_id'], 'exist',
-                'skipOnError' => true,
-                'targetClass' => Country::class,
-                'targetAttribute' => ['country_id' => 'id'],
-            ],
-            [['timezone_id'], 'exist',
-                'skipOnError' => true,
-                'targetClass' => Timezone::class,
-                'targetAttribute' => ['timezone_id' => 'id'],
-            ],
+            [['timezone_id', 'country_id'], 'unique', 'targetAttribute' => ['timezone_id', 'country_id']],
+            [['country_id'], 'exist', 'skipOnError' => true, 'targetClass' => Country::class, 'targetAttribute' => ['country_id' => 'id']],
+            [['timezone_id'], 'exist', 'skipOnError' => true, 'targetClass' => Timezone::class, 'targetAttribute' => ['timezone_id' => 'id']],
         ];
     }
 

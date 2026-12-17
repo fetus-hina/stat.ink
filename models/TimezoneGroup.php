@@ -10,10 +10,9 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\TimezoneGroupTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "timezone_group".
@@ -26,15 +25,7 @@ use const SORT_ASC;
  */
 final class TimezoneGroup extends ActiveRecord
 {
-    #[Override]
-    public static function find(): ActiveQuery
-    {
-        return parent::find()
-            ->with('timezones')
-            ->orderBy([
-                'order' => SORT_ASC,
-            ]);
-    }
+    use TimezoneGroupTrait;
 
     #[Override]
     public static function tableName(): string
@@ -42,9 +33,6 @@ final class TimezoneGroup extends ActiveRecord
         return 'timezone_group';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -57,9 +45,6 @@ final class TimezoneGroup extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

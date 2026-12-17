@@ -20,6 +20,9 @@ use yii\db\ActiveRecord;
  * @property string $name
  *
  * @property BattleImage2[] $battleImage2s
+ * @property BattleImageGear3[] $battleImageGear3s
+ * @property BattleImageJudge3[] $battleImageJudge3s
+ * @property BattleImageResult3[] $battleImageResult3s
  * @property BattleImage[] $battleImages
  */
 final class ImageBucket extends ActiveRecord
@@ -54,6 +57,30 @@ final class ImageBucket extends ActiveRecord
     public function getBattleImage2s(): ActiveQuery
     {
         return $this->hasMany(BattleImage2::class, ['bucket_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<BattleImageGear3>
+     */
+    public function getBattleImageGear3s(): ActiveQuery
+    {
+        return $this->hasMany(BattleImageGear3::class, ['bucket_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<BattleImageJudge3>
+     */
+    public function getBattleImageJudge3s(): ActiveQuery
+    {
+        return $this->hasMany(BattleImageJudge3::class, ['bucket_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<BattleImageResult3>
+     */
+    public function getBattleImageResult3s(): ActiveQuery
+    {
+        return $this->hasMany(BattleImageResult3::class, ['bucket_id' => 'id']);
     }
 
     /**

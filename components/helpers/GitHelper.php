@@ -15,9 +15,11 @@ use Yii;
 use yii\i18n\Formatter;
 
 use function escapeshellarg;
+use function explode;
 use function min;
+use function str_starts_with;
+use function substr;
 use function time;
-use function trim;
 use function vsprintf;
 
 final class GitHelper
@@ -41,8 +43,8 @@ final class GitHelper
 
     public static function getEarliestCommitTimestamp(string $path): DateTimeImmutable
     {
-        $cmdline = vsprintf('/usr/bin/env git log --pretty=%s -- %s', [
-            escapeshellarg('%at%n%ct'),
+        $cmdline = vsprintf('/usr/bin/env git log --follow --name-status --pretty=%s -- %s', [
+            escapeshellarg('@%at %ct'),
             escapeshellarg($path),
         ]);
         $result = ShellCommand::run($cmdline);
@@ -50,13 +52,30 @@ final class GitHelper
             throw new RuntimeException('Could not get commits');
         }
 
-        $earliest = time();
-        foreach ($result->lines as $line) {
-            if (($line = trim($line)) === '') {
-                continue;
+        return new DateTimeImmutable('@' . (self::parseEarliestTimestamp($result->lines) ?? time()));
+    }
+
+    /**
+     * Returns the earliest author or commit time in the output of `git log --follow --name-status`
+     *
+     * The history goes back through the renames of the file, but stops at the commit that made the file from a copy
+     * of another file: git follows the copies too, whose older history is not of this file.
+     *
+     * @param list<string> $lines The lines of the log, each commit as "@<author time> <commit time>" and its status
+     */
+    public static function parseEarliestTimestamp(array $lines): ?int
+    {
+        $earliest = null;
+        foreach ($lines as $line) {
+            if (str_starts_with($line, '@')) {
+                foreach (explode(' ', substr($line, 1)) as $time) {
+                    $earliest = min($earliest ?? (int)$time, (int)$time);
+                }
+            } elseif (str_starts_with($line, 'C')) {
+                break;
             }
-            $earliest = min($earliest, (int)$line);
         }
-        return new DateTimeImmutable('@' . $earliest);
+
+        return $earliest;
     }
 }

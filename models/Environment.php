@@ -20,6 +20,7 @@ use yii\db\ActiveRecord;
  * @property string $sha256sum
  * @property string $text
  *
+ * @property Battle2[] $battle2s
  * @property Battle[] $battles
  * @property User[] $users
  */
@@ -31,9 +32,6 @@ final class Environment extends ActiveRecord
         return 'environment';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -45,9 +43,6 @@ final class Environment extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -56,6 +51,14 @@ final class Environment extends ActiveRecord
             'sha256sum' => 'Sha256sum',
             'text' => 'Text',
         ];
+    }
+
+    /**
+     * @return ActiveQuery<Battle2>
+     */
+    public function getBattle2s(): ActiveQuery
+    {
+        return $this->hasMany(Battle2::class, ['env_id' => 'id']);
     }
 
     /**

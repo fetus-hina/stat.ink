@@ -32,6 +32,7 @@ final class AgentAttribute extends ActiveRecord
     public function rules(): array
     {
         return [
+            [['link_url'], 'default', 'value' => null],
             [['name', 'is_automated'], 'required'],
             [['is_automated'], 'boolean'],
             [['name'], 'string', 'max' => 64],

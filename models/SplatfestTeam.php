@@ -32,22 +32,21 @@ final class SplatfestTeam extends ActiveRecord
         return 'splatfest_team';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['color_hue'], 'default', 'value' => null],
             [['fest_id', 'team_id', 'name'], 'required'],
+            [['fest_id', 'team_id', 'color_hue'], 'default', 'value' => null],
             [['fest_id', 'team_id', 'color_hue'], 'integer'],
             [['name'], 'string', 'max' => 32],
+            [['fest_id', 'team_id'], 'unique', 'targetAttribute' => ['fest_id', 'team_id']],
+            [['fest_id'], 'exist', 'skipOnError' => true, 'targetClass' => Splatfest::class, 'targetAttribute' => ['fest_id' => 'id']],
+            [['team_id'], 'exist', 'skipOnError' => true, 'targetClass' => Team::class, 'targetAttribute' => ['team_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

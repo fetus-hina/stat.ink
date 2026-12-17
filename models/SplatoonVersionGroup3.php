@@ -21,6 +21,7 @@ use yii\db\ActiveRecord;
  * @property string $name
  *
  * @property SplatoonVersion3[] $splatoonVersion3s
+ * @property StatWeapon3XUsagePerVersion[] $statWeapon3XUsagePerVersions
  */
 final class SplatoonVersionGroup3 extends ActiveRecord
 {
@@ -56,5 +57,13 @@ final class SplatoonVersionGroup3 extends ActiveRecord
     public function getSplatoonVersion3s(): ActiveQuery
     {
         return $this->hasMany(SplatoonVersion3::class, ['group_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon3XUsagePerVersion>
+     */
+    public function getStatWeapon3XUsagePerVersions(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon3XUsagePerVersion::class, ['version_group_id' => 'id']);
     }
 }

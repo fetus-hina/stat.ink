@@ -22,6 +22,7 @@ use yii\db\ActiveRecord;
  *
  * @property Splatfest[] $splatfests
  * @property Timezone[] $timezones
+ * @property User[] $users
  */
 final class Region extends ActiveRecord
 {
@@ -31,9 +32,6 @@ final class Region extends ActiveRecord
         return 'region';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -45,9 +43,6 @@ final class Region extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -72,5 +67,13 @@ final class Region extends ActiveRecord
     public function getTimezones(): ActiveQuery
     {
         return $this->hasMany(Timezone::class, ['region_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<User>
+     */
+    public function getUsers(): ActiveQuery
+    {
+        return $this->hasMany(User::class, ['region_id' => 'id']);
     }
 }

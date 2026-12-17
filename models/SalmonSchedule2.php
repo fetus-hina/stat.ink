@@ -9,36 +9,28 @@ declare(strict_types=1);
 
 namespace app\models;
 
-use DateTimeImmutable;
 use Override;
-use Yii;
-use app\components\helpers\BattleHelper;
-use app\components\helpers\db\DeleteResult;
-use app\models\query\SalmonSchedule2Query;
+use app\models\traits\SalmonSchedule2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-
-use const SORT_ASC;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "salmon_schedule2".
  *
  * @property int $id
  * @property int $map_id
- * @property string $start_at
- * @property string $end_at
+ * @property-read string $start_at
+ * @property-write string|ExpressionInterface $start_at
+ * @property-read string $end_at
+ * @property-write string|ExpressionInterface $end_at
  *
  * @property SalmonMap2 $map
- * @property SalmonWeapon2[] $weapons
- * @property-read int $period
+ * @property SalmonWeapon2[] $salmonWeapon2s
  */
 final class SalmonSchedule2 extends ActiveRecord
 {
-    #[Override]
-    public static function find(): SalmonSchedule2Query
-    {
-        return new SalmonSchedule2Query(static::class);
-    }
+    use SalmonSchedule2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -46,9 +38,6 @@ final class SalmonSchedule2 extends ActiveRecord
         return 'salmon_schedule2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -57,16 +46,10 @@ final class SalmonSchedule2 extends ActiveRecord
             [['map_id'], 'default', 'value' => null],
             [['map_id'], 'integer'],
             [['start_at', 'end_at'], 'safe'],
-            [['map_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => SalmonMap2::class,
-                'targetAttribute' => ['map_id' => 'id'],
-            ],
+            [['map_id'], 'exist', 'skipOnError' => true, 'targetClass' => SalmonMap2::class, 'targetAttribute' => ['map_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -89,27 +72,8 @@ final class SalmonSchedule2 extends ActiveRecord
     /**
      * @return ActiveQuery<SalmonWeapon2>
      */
-    public function getWeapons(): ActiveQuery
+    public function getSalmonWeapon2s(): ActiveQuery
     {
-        return $this->hasMany(SalmonWeapon2::class, ['schedule_id' => 'id'])
-            ->orderBy(['id' => SORT_ASC]);
-    }
-
-    public function getPeriod(): int
-    {
-        return BattleHelper::calcPeriod2(new DateTimeImmutable($this->start_at)->getTimestamp());
-    }
-
-    #[Override]
-    public function delete(): int|false
-    {
-        return Yii::$app->db->transactionEx(function (): int|false {
-            foreach ($this->weapons as $weapon) {
-                if (!DeleteResult::isDeleted($weapon->delete())) {
-                    return false;
-                }
-            }
-            return parent::delete();
-        }, static fn (int|false $result): bool => $result === false);
+        return $this->hasMany(SalmonWeapon2::class, ['schedule_id' => 'id']);
     }
 }

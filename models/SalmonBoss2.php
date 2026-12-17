@@ -10,15 +10,9 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
+use app\models\traits\SalmonBoss2JsonTrait;
+use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use function array_map;
-use function array_values;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "salmon_boss2".
@@ -28,10 +22,15 @@ use const SORT_ASC;
  * @property string $name
  * @property int|null $splatnet
  * @property string|null $splatnet_str
+ *
+ * @property SalmonPlayer2[] $players
+ * @property Salmon2[] $salmon
+ * @property SalmonBossAppearance2[] $salmonBossAppearance2s
+ * @property SalmonPlayerBossKill2[] $salmonPlayerBossKill2s
  */
 final class SalmonBoss2 extends ActiveRecord
 {
-    use openapi\Util;
+    use SalmonBoss2JsonTrait;
 
     #[Override]
     public static function tableName(): string
@@ -39,13 +38,11 @@ final class SalmonBoss2 extends ActiveRecord
         return 'salmon_boss2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['splatnet', 'splatnet_str'], 'default', 'value' => null],
             [['key', 'name'], 'required'],
             [['splatnet'], 'default', 'value' => null],
             [['splatnet'], 'integer'],
@@ -56,9 +53,6 @@ final class SalmonBoss2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -72,72 +66,34 @@ final class SalmonBoss2 extends ActiveRecord
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<SalmonPlayer2>
      */
-    public function toJsonArray(): array
+    public function getPlayers(): ActiveQuery
     {
-        return [
-            'key' => $this->key,
-            'splatnet' => $this->splatnet,
-            'splatnet_str' => $this->splatnet_str,
-            'name' => Translator::translateToAll('app-salmon-boss2', $this->name),
-        ];
+        return $this->hasMany(SalmonPlayer2::class, ['id' => 'player_id'])->viaTable('salmon_player_boss_kill2', ['boss_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<Salmon2>
      */
-    public static function openApiSchema(): array
+    public function getSalmon(): ActiveQuery
     {
-        $values = static::find()
-            ->orderBy(['key' => SORT_ASC])
-            ->all();
-
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc2', 'Boss information'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc2', 'Boss'),
-                        'app-salmon-boss2',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'splatnet' => static::oapiRef(openapi\SplatNet2ID::class),
-                'splatnet_str' => [
-                    'type' => 'string',
-                    'nullable' => true,
-                    'description' => Yii::t('app-apidoc2', 'SplatNet specified ID'),
-                ],
-                'name' => static::oapiRef(openapi\Name::class),
-            ],
-            'example' => $values[0]->toJsonArray(),
-        ];
+        return $this->hasMany(Salmon2::class, ['id' => 'salmon_id'])->viaTable('salmon_boss_appearance2', ['boss_id' => 'id']);
     }
 
     /**
-     * @return class-string[]
+     * @return ActiveQuery<SalmonBossAppearance2>
      */
-    public static function openApiDepends(): array
+    public function getSalmonBossAppearance2s(): ActiveQuery
     {
-        return [
-            openapi\Name::class,
-            openapi\SplatNet2ID::class,
-        ];
+        return $this->hasMany(SalmonBossAppearance2::class, ['boss_id' => 'id']);
     }
 
     /**
-     * @return list<array<string, mixed>>
+     * @return ActiveQuery<SalmonPlayerBossKill2>
      */
-    public static function openapiExample(): array
+    public function getSalmonPlayerBossKill2s(): ActiveQuery
     {
-        return array_values(array_map(
-            static fn (self $model): array => $model->toJsonArray(),
-            static::find()
-                ->orderBy(['key' => SORT_ASC])
-                ->all(),
-        ));
+        return $this->hasMany(SalmonPlayerBossKill2::class, ['boss_id' => 'id']);
     }
 }

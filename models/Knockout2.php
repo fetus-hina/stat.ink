@@ -38,43 +38,22 @@ final class Knockout2 extends ActiveRecord
         return 'knockout2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
-            [['rule_id', 'map_id', 'lobby_id', 'rank_id', 'battles', 'knockouts'], 'required'],
-            [['avg_game_time', 'avg_knockout_time'], 'required'],
+            [['rule_id', 'map_id', 'lobby_id', 'rank_id', 'battles', 'knockouts', 'avg_game_time', 'avg_knockout_time'], 'required'],
             [['rule_id', 'map_id', 'lobby_id', 'rank_id', 'battles', 'knockouts'], 'default', 'value' => null],
             [['rule_id', 'map_id', 'lobby_id', 'rank_id', 'battles', 'knockouts'], 'integer'],
             [['avg_game_time', 'avg_knockout_time'], 'number'],
-            [['rule_id', 'map_id', 'lobby_id', 'rank_id'], 'unique',
-                'targetAttribute' => ['rule_id', 'map_id', 'lobby_id', 'rank_id'],
-            ],
-            [['lobby_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Lobby2::class,
-                'targetAttribute' => ['lobby_id' => 'id'],
-            ],
-            [['map_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Map2::class,
-                'targetAttribute' => ['map_id' => 'id'],
-            ],
-            [['rank_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Rank2::class,
-                'targetAttribute' => ['rank_id' => 'id'],
-            ],
-            [['rule_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Rule2::class,
-                'targetAttribute' => ['rule_id' => 'id'],
-            ],
+            [['rule_id', 'map_id', 'lobby_id', 'rank_id'], 'unique', 'targetAttribute' => ['rule_id', 'map_id', 'lobby_id', 'rank_id']],
+            [['lobby_id'], 'exist', 'skipOnError' => true, 'targetClass' => Lobby2::class, 'targetAttribute' => ['lobby_id' => 'id']],
+            [['map_id'], 'exist', 'skipOnError' => true, 'targetClass' => Map2::class, 'targetAttribute' => ['map_id' => 'id']],
+            [['rank_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rank2::class, 'targetAttribute' => ['rank_id' => 'id']],
+            [['rule_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rule2::class, 'targetAttribute' => ['rule_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

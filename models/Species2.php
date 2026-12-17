@@ -10,16 +10,10 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
+use app\models\traits\Species2JsonTrait;
+use app\models\traits\Species2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use function array_map;
-use function array_values;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "species2".
@@ -28,12 +22,14 @@ use const SORT_ASC;
  * @property string $key
  * @property string $name
  *
- * @property Battle2[] $battles
- * @property BattlePlayer2[] $battlePlayers
+ * @property Battle2[] $battle2s
+ * @property BattlePlayer2[] $battlePlayer2s
+ * @property SalmonPlayer2[] $salmonPlayer2s
  */
 final class Species2 extends ActiveRecord
 {
-    use openapi\Util;
+    use Species2JsonTrait;
+    use Species2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -41,9 +37,6 @@ final class Species2 extends ActiveRecord
         return 'species2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -55,9 +48,6 @@ final class Species2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -71,7 +61,7 @@ final class Species2 extends ActiveRecord
     /**
      * @return ActiveQuery<Battle2>
      */
-    public function getBattles(): ActiveQuery
+    public function getBattle2s(): ActiveQuery
     {
         return $this->hasMany(Battle2::class, ['species_id' => 'id']);
     }
@@ -79,69 +69,16 @@ final class Species2 extends ActiveRecord
     /**
      * @return ActiveQuery<BattlePlayer2>
      */
-    public function getBattlePlayers(): ActiveQuery
+    public function getBattlePlayer2s(): ActiveQuery
     {
         return $this->hasMany(BattlePlayer2::class, ['species_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<SalmonPlayer2>
      */
-    public function toJsonArray(): array
+    public function getSalmonPlayer2s(): ActiveQuery
     {
-        return [
-            'key' => $this->key,
-            'name' => Translator::translateToAll('app', $this->name),
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function openApiSchema(): array
-    {
-        $values = static::find()
-            ->orderBy(['key' => SORT_ASC])
-            ->all();
-
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc2', 'Species'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc2', 'Species'),
-                        'app',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'name' => static::oapiRef(openapi\Name::class),
-            ],
-            'example' => $values[0]->toJsonArray(),
-        ];
-    }
-
-    /**
-     * @return class-string[]
-     */
-    public static function openApiDepends(): array
-    {
-        return [
-            openapi\Name::class,
-        ];
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    public static function openApiExample(): array
-    {
-        return array_values(array_map(
-            static fn (self $model): array => $model->toJsonArray(),
-            static::find()
-                ->orderBy(['key' => SORT_ASC])
-                ->all(),
-        ));
+        return $this->hasMany(SalmonPlayer2::class, ['species_id' => 'id']);
     }
 }

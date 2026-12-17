@@ -30,23 +30,19 @@ final class SplapiMap extends ActiveRecord
         return 'splapi_map';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['map_id', 'name'], 'required'],
+            [['map_id'], 'default', 'value' => null],
             [['map_id'], 'integer'],
             [['name'], 'string', 'max' => 32],
             [['name'], 'unique'],
+            [['map_id'], 'exist', 'skipOnError' => true, 'targetClass' => Map::class, 'targetAttribute' => ['map_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

@@ -30,29 +30,19 @@ final class ScheduleMap2 extends ActiveRecord
         return 'schedule_map2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['schedule_id', 'map_id'], 'required'],
+            [['schedule_id', 'map_id'], 'default', 'value' => null],
             [['schedule_id', 'map_id'], 'integer'],
-            [['map_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Map2::class,
-                'targetAttribute' => ['map_id' => 'id'],
-            ],
-            [['schedule_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Schedule2::class,
-                'targetAttribute' => ['schedule_id' => 'id'],
-            ],
+            [['schedule_id', 'map_id'], 'unique', 'targetAttribute' => ['schedule_id', 'map_id']],
+            [['map_id'], 'exist', 'skipOnError' => true, 'targetClass' => Map2::class, 'targetAttribute' => ['map_id' => 'id']],
+            [['schedule_id'], 'exist', 'skipOnError' => true, 'targetClass' => Schedule2::class, 'targetAttribute' => ['schedule_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

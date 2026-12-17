@@ -10,14 +10,10 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\GearConfiguration2JsonTrait;
+use app\models\traits\GearConfiguration2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\Json;
-
-use function array_map;
-use function base64_encode;
-use function hash;
-use function rtrim;
 
 /**
  * This is the model class for table "gear_configuration2".
@@ -27,35 +23,17 @@ use function rtrim;
  * @property int|null $gear_id
  * @property int|null $primary_ability_id
  *
- * @property Ability2|null $primaryAbility
+ * @property Battle2[] $battle2s
+ * @property Battle2[] $battle2s0
+ * @property Battle2[] $battle2s1
  * @property Gear2|null $gear
- * @property GearConfigurationSecondary2[] $secondaries
+ * @property GearConfigurationSecondary2[] $gearConfigurationSecondary2s
+ * @property Ability2|null $primaryAbility
  */
 final class GearConfiguration2 extends ActiveRecord
 {
-    /**
-     * @param array<int|null> $secondaryAbitilyIdList
-     */
-    public static function generateFingerPrint(
-        ?int $gearId,
-        ?int $primaryAbilityId,
-        array $secondaryAbitilyIdList,
-    ): string {
-        $data = [
-            'gear' => $gearId > 0 ? $gearId : null,
-            'primary' => $primaryAbilityId > 0 ? $primaryAbilityId : null,
-            'secondary' => array_map(
-                static fn ($id): ?int => $id > 0 ? (int)$id : null,
-                $secondaryAbitilyIdList,
-            ),
-        ];
-        return rtrim(
-            base64_encode(
-                hash('sha256', Json::encode($data), true),
-            ),
-            '=',
-        );
-    }
+    use GearConfiguration2JsonTrait;
+    use GearConfiguration2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -63,32 +41,21 @@ final class GearConfiguration2 extends ActiveRecord
         return 'gear_configuration2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['gear_id', 'primary_ability_id'], 'default', 'value' => null],
             [['finger_print'], 'required'],
             [['gear_id', 'primary_ability_id'], 'default', 'value' => null],
             [['gear_id', 'primary_ability_id'], 'integer'],
             [['finger_print'], 'string', 'max' => 43],
             [['finger_print'], 'unique'],
-            [['primary_ability_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Ability2::class,
-                'targetAttribute' => ['primary_ability_id' => 'id'],
-            ],
-            [['gear_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Gear2::class,
-                'targetAttribute' => ['gear_id' => 'id'],
-            ],
+            [['primary_ability_id'], 'exist', 'skipOnError' => true, 'targetClass' => Ability2::class, 'targetAttribute' => ['primary_ability_id' => 'id']],
+            [['gear_id'], 'exist', 'skipOnError' => true, 'targetClass' => Gear2::class, 'targetAttribute' => ['gear_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -101,11 +68,27 @@ final class GearConfiguration2 extends ActiveRecord
     }
 
     /**
-     * @return ActiveQuery<Ability2>
+     * @return ActiveQuery<Battle2>
      */
-    public function getPrimaryAbility(): ActiveQuery
+    public function getBattle2s(): ActiveQuery
     {
-        return $this->hasOne(Ability2::class, ['id' => 'primary_ability_id']);
+        return $this->hasMany(Battle2::class, ['headgear_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Battle2>
+     */
+    public function getBattle2s0(): ActiveQuery
+    {
+        return $this->hasMany(Battle2::class, ['clothing_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Battle2>
+     */
+    public function getBattle2s1(): ActiveQuery
+    {
+        return $this->hasMany(Battle2::class, ['shoes_id' => 'id']);
     }
 
     /**
@@ -119,29 +102,16 @@ final class GearConfiguration2 extends ActiveRecord
     /**
      * @return ActiveQuery<GearConfigurationSecondary2>
      */
-    public function getSecondaries(): ActiveQuery
+    public function getGearConfigurationSecondary2s(): ActiveQuery
     {
         return $this->hasMany(GearConfigurationSecondary2::class, ['config_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<Ability2>
      */
-    public function toJsonArray(): array
+    public function getPrimaryAbility(): ActiveQuery
     {
-        return [
-            'gear' => $this->gear !== null
-                ? $this->gear->toJsonArray()
-                : null,
-            'primary_ability' => $this->primaryAbility !== null
-                ? $this->primaryAbility->toJsonArray()
-                : null,
-            'secondary_abilities' => $this->secondaries !== []
-                ? array_map(
-                    static fn (?GearConfigurationSecondary2 $o): ?array => $o !== null ? $o->toJsonArray() : null,
-                    $this->secondaries,
-                )
-                : null,
-        ];
+        return $this->hasOne(Ability2::class, ['id' => 'primary_ability_id']);
     }
 }

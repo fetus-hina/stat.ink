@@ -10,13 +10,9 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
-use app\components\helpers\TypeHelper;
+use app\models\traits\SalmonWaterLevel2JsonTrait;
+use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "salmon_water_level2".
@@ -25,10 +21,16 @@ use const SORT_ASC;
  * @property string $key
  * @property string $name
  * @property string|null $splatnet
+ *
+ * @property Salmon3UserStatsEvent[] $salmon3UserStatsEvents
+ * @property SalmonWave2[] $salmonWave2s
+ * @property SalmonWave3[] $salmonWave3s
+ * @property StatSalmon3MapKingTide[] $statSalmon3MapKingTides
+ * @property StatSalmon3TideEvent[] $statSalmon3TideEvents
  */
 final class SalmonWaterLevel2 extends ActiveRecord
 {
-    use openapi\Util;
+    use SalmonWaterLevel2JsonTrait;
 
     #[Override]
     public static function tableName(): string
@@ -36,13 +38,11 @@ final class SalmonWaterLevel2 extends ActiveRecord
         return 'salmon_water_level2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['splatnet'], 'default', 'value' => null],
             [['key', 'name'], 'required'],
             [['key'], 'string', 'max' => 16],
             [['name', 'splatnet'], 'string', 'max' => 32],
@@ -50,9 +50,6 @@ final class SalmonWaterLevel2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -65,61 +62,42 @@ final class SalmonWaterLevel2 extends ActiveRecord
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<Salmon3UserStatsEvent>
      */
-    public function toJsonArray(): array
+    public function getSalmon3UserStatsEvents(): ActiveQuery
     {
-        return [
-            'key' => $this->key,
-            'splatnet' => $this->splatnet,
-            'name' => Translator::translateToAll('app-salmon-tide2', $this->name),
-        ];
+        return $this->hasMany(Salmon3UserStatsEvent::class, ['tide_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<SalmonWave2>
      */
-    public static function openApiSchema(): array
+    public function getSalmonWave2s(): ActiveQuery
     {
-        $values = static::find()
-            ->orderBy(['key' => SORT_ASC])
-            ->all();
-
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc2', 'Water level information'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc2', 'Water level'),
-                        'app-salmon-tide2',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'splatnet' => static::oapiRef(openapi\SplatNet2ID::class),
-                'name' => static::oapiRef(openapi\Name::class),
-            ],
-            'example' => static::openapiExample(),
-        ];
+        return $this->hasMany(SalmonWave2::class, ['water_id' => 'id']);
     }
 
     /**
-     * @return class-string[]
+     * @return ActiveQuery<SalmonWave3>
      */
-    public static function openApiDepends(): array
+    public function getSalmonWave3s(): ActiveQuery
     {
-        return [
-            openapi\SplatNet2ID::class,
-            openapi\Name::class,
-        ];
+        return $this->hasMany(SalmonWave3::class, ['tide_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<StatSalmon3MapKingTide>
      */
-    public static function openapiExample(): array
+    public function getStatSalmon3MapKingTides(): ActiveQuery
     {
-        return TypeHelper::instanceOf(static::findOne(['key' => 'low']), static::class)->toJsonArray();
+        return $this->hasMany(StatSalmon3MapKingTide::class, ['tide_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatSalmon3TideEvent>
+     */
+    public function getStatSalmon3TideEvents(): ActiveQuery
+    {
+        return $this->hasMany(StatSalmon3TideEvent::class, ['tide_id' => 'id']);
     }
 }

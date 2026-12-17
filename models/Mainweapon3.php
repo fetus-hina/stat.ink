@@ -20,7 +20,8 @@ use yii\db\ActiveRecord;
  * @property string $key
  * @property int $type_id
  * @property string $name
- * @property numeric-string|null $matching_range
+ * @property-read numeric-string|null $matching_range
+ * @property-write float|string|null $matching_range
  *
  * @property WeaponType3 $type
  * @property Weapon3[] $weapon3s

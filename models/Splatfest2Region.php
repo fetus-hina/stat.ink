@@ -37,19 +37,10 @@ final class Splatfest2Region extends ActiveRecord
             [['fest_id', 'region_id'], 'required'],
             [['fest_id', 'region_id'], 'default', 'value' => null],
             [['fest_id', 'region_id'], 'integer'],
-            [['fest_id', 'region_id'], 'unique',
-                'targetAttribute' => ['fest_id', 'region_id'],
-            ],
-            [['region_id'], 'exist',
-                'skipOnError' => true,
-                'targetClass' => Region2::class,
-                'targetAttribute' => ['region_id' => 'id'],
-            ],
-            [['fest_id'], 'exist',
-                'skipOnError' => true,
-                'targetClass' => Splatfest2::class,
-                'targetAttribute' => ['fest_id' => 'id'],
-            ],
+            [['region_id', 'fest_id'], 'unique', 'targetAttribute' => ['region_id', 'fest_id']],
+            [['fest_id', 'region_id'], 'unique', 'targetAttribute' => ['fest_id', 'region_id']],
+            [['region_id'], 'exist', 'skipOnError' => true, 'targetClass' => Region2::class, 'targetAttribute' => ['region_id' => 'id']],
+            [['fest_id'], 'exist', 'skipOnError' => true, 'targetClass' => Splatfest2::class, 'targetAttribute' => ['fest_id' => 'id']],
         ];
     }
 

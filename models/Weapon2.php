@@ -10,20 +10,10 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
+use app\models\traits\Weapon2JsonTrait;
+use app\models\traits\Weapon2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use function array_filter;
-use function array_map;
-use function array_merge;
-use function array_shift;
-use function array_values;
-use function version_compare;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "weapon2".
@@ -39,17 +29,35 @@ use const SORT_ASC;
  * @property int|null $splatnet
  * @property int $main_power_up_id
  *
- * @property Special2 $special
- * @property Subweapon2 $subweapon
+ * @property Battle2[] $battle2s
+ * @property BattlePlayer2[] $battlePlayer2s
  * @property Weapon2 $canonical
- * @property Weapon2 $mainReference
+ * @property DeathReason2[] $deathReason2s
+ * @property Weapon2 $mainGroup
+ * @property MainPowerUp2 $mainPowerUp
+ * @property SalmonMainWeapon2[] $salmonMainWeapon2s
+ * @property SalmonWeapon2[] $salmonWeapon2s
+ * @property Special2 $special
+ * @property SalmonMap2[] $stages
+ * @property StatSalmon2WeaponClearRate[] $statSalmon2WeaponClearRates
+ * @property StatWeapon2Result[] $statWeapon2Results
+ * @property StatWeapon2Tier[] $statWeapon2Tiers
+ * @property StatWeapon2UseCountPerMonth[] $statWeapon2UseCountPerMonths
+ * @property StatWeapon2UseCountPerWeek[] $statWeapon2UseCountPerWeeks
+ * @property StatWeapon2UseCount[] $statWeapon2UseCounts
+ * @property Subweapon2 $subweapon
  * @property WeaponType2 $type
- * @property WeaponAttack2[] $weaponAttacks
- * @property-read MainPowerUp2 $mainPowerUp
+ * @property UserWeapon2[] $userWeapon2s
+ * @property User[] $users
+ * @property SplatoonVersion2[] $versions
+ * @property Weapon2[] $weapon2s
+ * @property Weapon2[] $weapon2s0
+ * @property WeaponAttack2[] $weaponAttack2s
  */
 final class Weapon2 extends ActiveRecord
 {
-    use openapi\Util;
+    use Weapon2JsonTrait;
+    use Weapon2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -57,63 +65,27 @@ final class Weapon2 extends ActiveRecord
         return 'weapon2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
-            [['key', 'type_id', 'subweapon_id', 'special_id', 'name', 'canonical_id'], 'required'],
-            [['main_group_id', 'main_power_up_id'], 'required'],
-            [['type_id', 'subweapon_id', 'special_id', 'canonical_id', 'main_group_id'], 'default',
-                'value' => null,
-            ],
-            [['splatnet', 'main_power_up_id'], 'default',
-                'value' => null,
-            ],
-            [['type_id', 'subweapon_id', 'special_id', 'canonical_id', 'main_group_id'], 'integer'],
-            [['splatnet', 'main_power_up_id'], 'integer'],
+            [['splatnet'], 'default', 'value' => null],
+            [['key', 'type_id', 'subweapon_id', 'special_id', 'name', 'canonical_id', 'main_group_id', 'main_power_up_id'], 'required'],
+            [['type_id', 'subweapon_id', 'special_id', 'canonical_id', 'main_group_id', 'splatnet', 'main_power_up_id'], 'default', 'value' => null],
+            [['type_id', 'subweapon_id', 'special_id', 'canonical_id', 'main_group_id', 'splatnet', 'main_power_up_id'], 'integer'],
             [['key', 'name'], 'string', 'max' => 32],
             [['splatnet'], 'unique'],
             [['key'], 'unique'],
             [['name'], 'unique'],
-            [['main_power_up_id'], 'exist',
-                'skipOnError' => true,
-                'targetClass' => MainPowerUp2::class,
-                'targetAttribute' => ['main_power_up_id' => 'id'],
-            ],
-            [['special_id'], 'exist',
-                'skipOnError' => true,
-                'targetClass' => Special2::class,
-                'targetAttribute' => ['special_id' => 'id'],
-            ],
-            [['subweapon_id'], 'exist',
-                'skipOnError' => true,
-                'targetClass' => Subweapon2::class,
-                'targetAttribute' => ['subweapon_id' => 'id'],
-            ],
-            [['canonical_id'], 'exist',
-                'skipOnError' => true,
-                'targetClass' => self::class,
-                'targetAttribute' => ['canonical_id' => 'id'],
-            ],
-            [['main_group_id'], 'exist',
-                'skipOnError' => true,
-                'targetClass' => self::class,
-                'targetAttribute' => ['main_group_id' => 'id'],
-            ],
-            [['type_id'], 'exist',
-                'skipOnError' => true,
-                'targetClass' => WeaponType2::class,
-                'targetAttribute' => ['type_id' => 'id'],
-            ],
+            [['main_power_up_id'], 'exist', 'skipOnError' => true, 'targetClass' => MainPowerUp2::class, 'targetAttribute' => ['main_power_up_id' => 'id']],
+            [['special_id'], 'exist', 'skipOnError' => true, 'targetClass' => Special2::class, 'targetAttribute' => ['special_id' => 'id']],
+            [['subweapon_id'], 'exist', 'skipOnError' => true, 'targetClass' => Subweapon2::class, 'targetAttribute' => ['subweapon_id' => 'id']],
+            [['canonical_id'], 'exist', 'skipOnError' => true, 'targetClass' => self::class, 'targetAttribute' => ['canonical_id' => 'id']],
+            [['main_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => self::class, 'targetAttribute' => ['main_group_id' => 'id']],
+            [['type_id'], 'exist', 'skipOnError' => true, 'targetClass' => WeaponType2::class, 'targetAttribute' => ['type_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -132,19 +104,19 @@ final class Weapon2 extends ActiveRecord
     }
 
     /**
-     * @return ActiveQuery<Special2>
+     * @return ActiveQuery<Battle2>
      */
-    public function getSpecial(): ActiveQuery
+    public function getBattle2s(): ActiveQuery
     {
-        return $this->hasOne(Special2::class, ['id' => 'special_id']);
+        return $this->hasMany(Battle2::class, ['weapon_id' => 'id']);
     }
 
     /**
-     * @return ActiveQuery<Subweapon2>
+     * @return ActiveQuery<BattlePlayer2>
      */
-    public function getSubweapon(): ActiveQuery
+    public function getBattlePlayer2s(): ActiveQuery
     {
-        return $this->hasOne(Subweapon2::class, ['id' => 'subweapon_id']);
+        return $this->hasMany(BattlePlayer2::class, ['weapon_id' => 'id']);
     }
 
     /**
@@ -156,19 +128,19 @@ final class Weapon2 extends ActiveRecord
     }
 
     /**
-     * @return ActiveQuery<self>
+     * @return ActiveQuery<DeathReason2>
      */
-    public function getMainReference(): ActiveQuery
+    public function getDeathReason2s(): ActiveQuery
     {
-        return $this->hasOne(self::class, ['id' => 'main_group_id']);
+        return $this->hasMany(DeathReason2::class, ['weapon_id' => 'id']);
     }
 
     /**
-     * @return ActiveQuery<WeaponType2>
+     * @return ActiveQuery<self>
      */
-    public function getType(): ActiveQuery
+    public function getMainGroup(): ActiveQuery
     {
-        return $this->hasOne(WeaponType2::class, ['id' => 'type_id']);
+        return $this->hasOne(self::class, ['id' => 'main_group_id']);
     }
 
     /**
@@ -180,134 +152,146 @@ final class Weapon2 extends ActiveRecord
     }
 
     /**
+     * @return ActiveQuery<SalmonMainWeapon2>
+     */
+    public function getSalmonMainWeapon2s(): ActiveQuery
+    {
+        return $this->hasMany(SalmonMainWeapon2::class, ['weapon_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<SalmonWeapon2>
+     */
+    public function getSalmonWeapon2s(): ActiveQuery
+    {
+        return $this->hasMany(SalmonWeapon2::class, ['weapon_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Special2>
+     */
+    public function getSpecial(): ActiveQuery
+    {
+        return $this->hasOne(Special2::class, ['id' => 'special_id']);
+    }
+
+    /**
+     * @return ActiveQuery<SalmonMap2>
+     */
+    public function getStages(): ActiveQuery
+    {
+        return $this->hasMany(SalmonMap2::class, ['id' => 'stage_id'])->viaTable('stat_salmon2_weapon_clear_rate', ['weapon_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatSalmon2WeaponClearRate>
+     */
+    public function getStatSalmon2WeaponClearRates(): ActiveQuery
+    {
+        return $this->hasMany(StatSalmon2WeaponClearRate::class, ['weapon_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon2Result>
+     */
+    public function getStatWeapon2Results(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon2Result::class, ['weapon_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon2Tier>
+     */
+    public function getStatWeapon2Tiers(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon2Tier::class, ['weapon_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon2UseCountPerMonth>
+     */
+    public function getStatWeapon2UseCountPerMonths(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon2UseCountPerMonth::class, ['weapon_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon2UseCountPerWeek>
+     */
+    public function getStatWeapon2UseCountPerWeeks(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon2UseCountPerWeek::class, ['weapon_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<StatWeapon2UseCount>
+     */
+    public function getStatWeapon2UseCounts(): ActiveQuery
+    {
+        return $this->hasMany(StatWeapon2UseCount::class, ['weapon_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<Subweapon2>
+     */
+    public function getSubweapon(): ActiveQuery
+    {
+        return $this->hasOne(Subweapon2::class, ['id' => 'subweapon_id']);
+    }
+
+    /**
+     * @return ActiveQuery<WeaponType2>
+     */
+    public function getType(): ActiveQuery
+    {
+        return $this->hasOne(WeaponType2::class, ['id' => 'type_id']);
+    }
+
+    /**
+     * @return ActiveQuery<UserWeapon2>
+     */
+    public function getUserWeapon2s(): ActiveQuery
+    {
+        return $this->hasMany(UserWeapon2::class, ['weapon_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<User>
+     */
+    public function getUsers(): ActiveQuery
+    {
+        return $this->hasMany(User::class, ['id' => 'user_id'])->viaTable('user_weapon2', ['weapon_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<SplatoonVersion2>
+     */
+    public function getVersions(): ActiveQuery
+    {
+        return $this->hasMany(SplatoonVersion2::class, ['id' => 'version_id'])->viaTable('weapon_attack2', ['weapon_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<self>
+     */
+    public function getWeapon2s(): ActiveQuery
+    {
+        return $this->hasMany(self::class, ['canonical_id' => 'id']);
+    }
+
+    /**
+     * @return ActiveQuery<self>
+     */
+    public function getWeapon2s0(): ActiveQuery
+    {
+        return $this->hasMany(self::class, ['main_group_id' => 'id']);
+    }
+
+    /**
      * @return ActiveQuery<WeaponAttack2>
      */
-    public function getWeaponAttacks(): ActiveQuery
+    public function getWeaponAttack2s(): ActiveQuery
     {
         return $this->hasMany(WeaponAttack2::class, ['weapon_id' => 'id']);
-    }
-
-    public function getWeaponAttack(SplatoonVersion2 $version): ?WeaponAttack2
-    {
-        $attacks = ArrayHelper::sort(
-            array_filter(
-                WeaponAttack2::find()
-                    ->with(['version'])
-                    ->andWhere(['weapon_id' => $this->id])
-                    ->all(),
-                static fn (WeaponAttack2 $model): bool => version_compare(
-                    $model->version->tag,
-                    $version->tag,
-                    '<=',
-                ),
-            ),
-            static fn (WeaponAttack2 $a, WeaponAttack2 $b): int => version_compare(
-                $b->version->tag,
-                $a->version->tag,
-            ),
-        );
-
-        return $attacks !== [] ? array_shift($attacks) : null;
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'key' => $this->key,
-            'splatnet' => $this->splatnet,
-            'type' => $this->type->toJsonArray(),
-            'name' => Translator::translateToAll('app-weapon2', $this->name),
-            'sub' => $this->subweapon->toJsonArray(),
-            'special' => $this->special->toJsonArray(),
-            'reskin_of' => $this->id === $this->canonical_id
-                ? null
-                : $this->canonical->key,
-            'main_ref' => $this->id === $this->main_group_id
-                ? $this->key
-                : $this->mainReference->key,
-            'main_power_up' => $this->mainPowerUp->toJsonArray(),
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function openApiSchema(): array
-    {
-        $values = static::find()
-            ->orderBy(['key' => SORT_ASC])
-            ->all();
-
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc2', 'Weapon information'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc2', 'Weapon'),
-                        'app-weapon2',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'splatnet' => static::oapiRef(openapi\SplatNet2ID::class),
-                'type' => static::oapiRef(WeaponType2::class),
-                'name' => static::oapiRef(openapi\Name::class),
-                'sub' => static::oapiRef(Subweapon2::class),
-                'special' => static::oapiRef(Special2::class),
-                'reskin_of' => array_merge(static::oapiKey(), [
-                    'description' => Yii::t(
-                        'app-apidoc2',
-                        'If it is a weapon that only looks different, like the Hero series, ' .
-                        'this points to the original weapon.',
-                    ),
-                    'nullable' => true,
-                ]),
-                'main_ref' => array_merge(static::oapiKey(), [
-                    'description' => Yii::t('app-apidoc2', 'This points to the main weapon.'),
-                ]),
-                'main_power_up' => static::oapiRef(MainPowerUp2::class),
-            ],
-            'example' => $values[0]->toJsonArray(),
-        ];
-    }
-
-    /**
-     * @return class-string[]
-     */
-    public static function openApiDepends(): array
-    {
-        return [
-            MainPowerUp2::class,
-            Special2::class,
-            Subweapon2::class,
-            WeaponType2::class,
-            openapi\Name::class,
-            openapi\SplatNet2ID::class,
-        ];
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    public static function openapiExample(): array
-    {
-        return array_values(array_map(
-            static fn (self $model): array => $model->toJsonArray(),
-            static::find()
-                ->andWhere(['key' => [
-                    'heroshooter_replica',
-                    'octoshooter_replica',
-                    'sshooter',
-                    'sshooter_becchu',
-                    'sshooter_collabo',
-                ],
-                ])
-                ->orderBy(['splatnet' => SORT_ASC])
-                ->all(),
-        ));
     }
 }

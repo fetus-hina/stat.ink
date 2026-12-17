@@ -12,6 +12,7 @@ namespace app\models;
 use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "user_weapon3".
@@ -19,7 +20,8 @@ use yii\db\ActiveRecord;
  * @property int $user_id
  * @property int $weapon_id
  * @property int $battles
- * @property string $last_used_at
+ * @property-read string $last_used_at
+ * @property-write string|ExpressionInterface $last_used_at
  *
  * @property User $user
  * @property Weapon3 $weapon
@@ -40,6 +42,7 @@ final class UserWeapon3 extends ActiveRecord
             [['user_id', 'weapon_id', 'battles'], 'default', 'value' => null],
             [['user_id', 'weapon_id', 'battles'], 'integer'],
             [['last_used_at'], 'safe'],
+            [['user_id', 'battles', 'last_used_at', 'weapon_id'], 'unique', 'targetAttribute' => ['user_id', 'battles', 'last_used_at', 'weapon_id']],
             [['user_id', 'weapon_id'], 'unique', 'targetAttribute' => ['user_id', 'weapon_id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
             [['weapon_id'], 'exist', 'skipOnError' => true, 'targetClass' => Weapon3::class, 'targetAttribute' => ['weapon_id' => 'id']],

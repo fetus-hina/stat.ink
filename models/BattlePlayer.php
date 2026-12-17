@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
+use app\models\traits\BattlePlayerJsonTrait;
+use app\models\traits\BattlePlayerTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -35,12 +37,8 @@ use yii\db\ActiveRecord;
  */
 final class BattlePlayer extends ActiveRecord
 {
-    #[Override]
-    public static function find(): ActiveQuery
-    {
-        return parent::find()
-            ->with(['rank', 'weapon']);
-    }
+    use BattlePlayerJsonTrait;
+    use BattlePlayerTrait;
 
     #[Override]
     public static function tableName(): string
@@ -48,23 +46,21 @@ final class BattlePlayer extends ActiveRecord
         return 'battle_player';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
+            [['weapon_id', 'rank_id', 'level', 'rank_in_team', 'kill', 'death', 'point', 'my_kill'], 'default', 'value' => null],
             [['battle_id', 'is_my_team', 'is_me'], 'required'],
-            [['battle_id', 'weapon_id', 'rank_id', 'level', 'rank_in_team', 'kill', 'death', 'point'], 'integer'],
-            [['my_kill'], 'integer'],
+            [['battle_id', 'weapon_id', 'rank_id', 'level', 'rank_in_team', 'kill', 'death', 'point', 'my_kill'], 'default', 'value' => null],
+            [['battle_id', 'weapon_id', 'rank_id', 'level', 'rank_in_team', 'kill', 'death', 'point', 'my_kill'], 'integer'],
             [['is_my_team', 'is_me'], 'boolean'],
+            [['battle_id'], 'exist', 'skipOnError' => true, 'targetClass' => Battle::class, 'targetAttribute' => ['battle_id' => 'id']],
+            [['rank_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rank::class, 'targetAttribute' => ['rank_id' => 'id']],
+            [['weapon_id'], 'exist', 'skipOnError' => true, 'targetClass' => Weapon::class, 'targetAttribute' => ['weapon_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -106,24 +102,5 @@ final class BattlePlayer extends ActiveRecord
     public function getWeapon(): ActiveQuery
     {
         return $this->hasOne(Weapon::class, ['id' => 'weapon_id']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'team' => $this->is_my_team ? 'my' : 'his',
-            'is_me' => !!$this->is_me,
-            'weapon' => $this->weapon !== null ? $this->weapon->toJsonArray() : null,
-            'rank' => $this->rank !== null ? $this->rank->toJsonArray() : null,
-            'level' => (string)$this->level === '' ? null : (int)$this->level,
-            'rank_in_team' => (string)$this->rank_in_team === '' ? null : (int)$this->rank_in_team,
-            'kill' => (string)$this->kill === '' ? null : (int)$this->kill,
-            'death' => (string)$this->death === '' ? null : (int)$this->death,
-            'my_kill' => (string)$this->my_kill === '' ? null : (int)$this->my_kill,
-            'point' => (string)$this->point === '' ? null : (int)$this->point,
-        ];
     }
 }

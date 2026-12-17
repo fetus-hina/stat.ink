@@ -34,29 +34,19 @@ final class StatWeaponUseCountPerWeek extends ActiveRecord
         return 'stat_weapon_use_count_per_week';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['isoyear', 'isoweek', 'rule_id', 'weapon_id', 'battles', 'wins'], 'required'],
+            [['isoyear', 'isoweek', 'rule_id', 'weapon_id', 'battles', 'wins'], 'default', 'value' => null],
             [['isoyear', 'isoweek', 'rule_id', 'weapon_id', 'battles', 'wins'], 'integer'],
-            [['rule_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Rule::class,
-                'targetAttribute' => ['rule_id' => 'id'],
-            ],
-            [['weapon_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => Weapon::class,
-                'targetAttribute' => ['weapon_id' => 'id'],
-            ],
+            [['isoyear', 'isoweek', 'rule_id', 'weapon_id'], 'unique', 'targetAttribute' => ['isoyear', 'isoweek', 'rule_id', 'weapon_id']],
+            [['rule_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rule::class, 'targetAttribute' => ['rule_id' => 'id']],
+            [['weapon_id'], 'exist', 'skipOnError' => true, 'targetClass' => Weapon::class, 'targetAttribute' => ['weapon_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

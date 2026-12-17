@@ -31,9 +31,6 @@ final class LinkMode extends ActiveRecord
         return 'link_mode';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -48,9 +45,6 @@ final class LinkMode extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

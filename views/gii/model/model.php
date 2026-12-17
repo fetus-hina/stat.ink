@@ -13,8 +13,8 @@
  *
  * - strict_types, final classes, native types and #[Override]
  * - Imports in place of fully qualified names, ::class in place of ::className(), and self::class for the class itself
- * - Column types as PHPStan reads them: numeric-string for decimal columns, array<mixed> for JSON columns, and
- *   separate read and write types for the columns that accept expressions
+ * - Column types as PHPStan reads them: numeric-string for decimal columns, array<mixed> for JSON columns,
+ *   ArrayExpression for array columns, and separate read and write types for the columns that accept expressions
  * - Nullable types for nullable columns and for hasOne relations that may find nothing
  * - The model class of each relation as the generic type of ActiveQuery
  * - The traits in models/traits with #[InjectTo] that name the model, and the interfaces of their #[Implement]
@@ -50,6 +50,8 @@ $hasCustomDb = $generator->db !== 'db';
 
 // The type read from the DB. ColumnSchema::$phpType gives the type name as gettype() does
 $readType = static fn (ColumnSchema $column): string => match (true) {
+  // Yii reads an array column (PostgreSQL) as an ArrayExpression
+  Generator::isArrayColumn($column) => 'ArrayExpression',
   $column->type === Schema::TYPE_DECIMAL => 'numeric-string',
   // Yii decodes a JSON column to an array, whose keys and values the schema does not tell
   $column->type === Schema::TYPE_JSON => 'array<mixed>',
@@ -59,13 +61,16 @@ $readType = static fn (ColumnSchema $column): string => match (true) {
   default => (string)$column->phpType,
 };
 // The type accepted on assignment, when it differs from the type read from the DB
-$writeType = static fn (ColumnSchema $column): ?string => match ($column->type) {
-  Schema::TYPE_DECIMAL => 'float|string',
-  Schema::TYPE_DATE,
-  Schema::TYPE_DATETIME,
-  Schema::TYPE_TIME,
-  Schema::TYPE_TIMESTAMP => 'string|ExpressionInterface',
-  default => null,
+$writeType = static fn (ColumnSchema $column): ?string => match (true) {
+  Generator::isArrayColumn($column) => 'array<mixed>|ExpressionInterface',
+  default => match ($column->type) {
+    Schema::TYPE_DECIMAL => 'float|string',
+    Schema::TYPE_DATE,
+    Schema::TYPE_DATETIME,
+    Schema::TYPE_TIME,
+    Schema::TYPE_TIMESTAMP => 'string|ExpressionInterface',
+    default => null,
+  },
 };
 $nullable = static fn (ColumnSchema $column, ?string $type): ?string => $type !== null && $column->allowNull
   ? $type . '|null'
@@ -106,6 +111,10 @@ $selfReference = static fn (string $code): string => (string)preg_replace(
   $code,
 );
 
+$useArrayExpression = array_any(
+  $tableSchema->columns,
+  static fn (ColumnSchema $column): bool => $readType($column) === 'ArrayExpression',
+);
 $useExpressionInterface = array_any(
   $tableSchema->columns,
   static fn (ColumnSchema $column): bool => str_contains((string)$writeType($column), 'ExpressionInterface'),
@@ -130,6 +139,7 @@ $imports = array_filter([
   $queryClassImport,
   $relations !== [] ? 'yii\\db\\ActiveQuery' : null,
   ltrim($generator->baseClass, '\\'),
+  $useArrayExpression ? 'yii\\db\\ArrayExpression' : null,
   $hasCustomDb ? 'yii\\db\\Connection' : null,
   $useExpressionInterface ? 'yii\\db\\ExpressionInterface' : null,
   ...array_map(static fn (InjectedTrait $trait): string => $trait->name, $traits),

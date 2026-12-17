@@ -30,9 +30,6 @@ final class ScheduleMode2 extends ActiveRecord
         return 'schedule_mode2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -44,9 +41,6 @@ final class ScheduleMode2 extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

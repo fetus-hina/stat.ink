@@ -40,8 +40,6 @@ use yii\db\ExpressionInterface;
  * @property StatBigrunDistribJobHistogram3[] $statBigrunDistribJobHistogram3s
  * @property StatBigrunDistribUserAbstract3|null $statBigrunDistribUserAbstract3
  * @property StatBigrunDistribUserHistogram3[] $statBigrunDistribUserHistogram3s
- * @property StatEggstraWorkDistrib3[] $statEggstraWorkDistrib3s
- * @property StatEggstraWorkDistribAbstract3|null $statEggstraWorkDistribAbstract3
  * @property StatEggstraWorkDistribUserAbstract3|null $statEggstraWorkDistribUserAbstract3
  * @property StatEggstraWorkDistribUserHistogram3[] $statEggstraWorkDistribUserHistogram3s
  * @property UserStatBigrun3[] $userStatBigrun3s
@@ -183,22 +181,6 @@ final class SalmonSchedule3 extends ActiveRecord
     public function getStatBigrunDistribUserHistogram3s(): ActiveQuery
     {
         return $this->hasMany(StatBigrunDistribUserHistogram3::class, ['schedule_id' => 'id']);
-    }
-
-    /**
-     * @return ActiveQuery<StatEggstraWorkDistrib3>
-     */
-    public function getStatEggstraWorkDistrib3s(): ActiveQuery
-    {
-        return $this->hasMany(StatEggstraWorkDistrib3::class, ['schedule_id' => 'id']);
-    }
-
-    /**
-     * @return ActiveQuery<StatEggstraWorkDistribAbstract3>
-     */
-    public function getStatEggstraWorkDistribAbstract3(): ActiveQuery
-    {
-        return $this->hasOne(StatEggstraWorkDistribAbstract3::class, ['schedule_id' => 'id']);
     }
 
     /**

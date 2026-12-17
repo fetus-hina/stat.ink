@@ -31,21 +31,18 @@ final class SplatfestMap extends ActiveRecord
         return 'splatfest_map';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['splatfest_id', 'map_id'], 'required'],
+            [['splatfest_id', 'map_id'], 'default', 'value' => null],
             [['splatfest_id', 'map_id'], 'integer'],
+            [['map_id'], 'exist', 'skipOnError' => true, 'targetClass' => Map::class, 'targetAttribute' => ['map_id' => 'id']],
+            [['splatfest_id'], 'exist', 'skipOnError' => true, 'targetClass' => Splatfest::class, 'targetAttribute' => ['splatfest_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {

@@ -10,16 +10,10 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
+use app\models\traits\SalmonMap2JsonTrait;
+use app\models\traits\SalmonMap2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use function array_map;
-use function array_values;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "salmon_map2".
@@ -28,13 +22,18 @@ use const SORT_ASC;
  * @property string $key
  * @property string $name
  * @property string|null $splatnet_hint
- *
- * @property SalmonSchedule2[] $schedules
  * @property string $short_name
+ *
+ * @property Salmon2[] $salmon2s
+ * @property SalmonSchedule2[] $salmonSchedule2s
+ * @property StatSalmon2ClearRate|null $statSalmon2ClearRate
+ * @property StatSalmon2WeaponClearRate[] $statSalmon2WeaponClearRates
+ * @property Weapon2[] $weapons
  */
 final class SalmonMap2 extends ActiveRecord
 {
-    use openapi\Util;
+    use SalmonMap2JsonTrait;
+    use SalmonMap2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -42,24 +41,19 @@ final class SalmonMap2 extends ActiveRecord
         return 'salmon_map2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
-            [['key', 'name'], 'required'],
+            [['splatnet_hint'], 'default', 'value' => null],
+            [['key', 'name', 'short_name'], 'required'],
             [['key'], 'string', 'max' => 16],
-            [['name'], 'string', 'max' => 32],
+            [['name', 'short_name'], 'string', 'max' => 32],
             [['splatnet_hint'], 'string', 'max' => 255],
             [['key'], 'unique'],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -68,78 +62,47 @@ final class SalmonMap2 extends ActiveRecord
             'key' => 'Key',
             'name' => 'Name',
             'splatnet_hint' => 'Splatnet Hint',
+            'short_name' => 'Short Name',
         ];
+    }
+
+    /**
+     * @return ActiveQuery<Salmon2>
+     */
+    public function getSalmon2s(): ActiveQuery
+    {
+        return $this->hasMany(Salmon2::class, ['stage_id' => 'id']);
     }
 
     /**
      * @return ActiveQuery<SalmonSchedule2>
      */
-    public function getSchedules(): ActiveQuery
+    public function getSalmonSchedule2s(): ActiveQuery
     {
         return $this->hasMany(SalmonSchedule2::class, ['map_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<StatSalmon2ClearRate>
      */
-    public function toJsonArray(): array
+    public function getStatSalmon2ClearRate(): ActiveQuery
     {
-        return [
-            'key' => $this->key,
-            'splatnet' => $this->splatnet_hint,
-            'name' => Translator::translateToAll('app-salmon-map2', $this->name),
-        ];
+        return $this->hasOne(StatSalmon2ClearRate::class, ['stage_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<StatSalmon2WeaponClearRate>
      */
-    public static function openApiSchema(): array
+    public function getStatSalmon2WeaponClearRates(): ActiveQuery
     {
-        $values = static::find()
-            ->orderBy(['key' => SORT_ASC])
-            ->all();
-
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc2', 'Stage information'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc2', 'Stage'),
-                        'app-salmon-map2',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'splatnet' => static::oapiRef(openapi\SplatNet2ID::class),
-                'name' => static::oapiRef(openapi\Name::class),
-            ],
-            'example' => $values[0]->toJsonArray(),
-        ];
+        return $this->hasMany(StatSalmon2WeaponClearRate::class, ['stage_id' => 'id']);
     }
 
     /**
-     * @return class-string[]
+     * @return ActiveQuery<Weapon2>
      */
-    public static function openApiDepends(): array
+    public function getWeapons(): ActiveQuery
     {
-        return [
-            openapi\SplatNet2ID::class,
-            openapi\Name::class,
-        ];
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    public static function openapiExample(): array
-    {
-        return array_values(array_map(
-            static fn (self $model): array => $model->toJsonArray(),
-            static::find()
-                ->orderBy(['key' => SORT_ASC])
-                ->all(),
-        ));
+        return $this->hasMany(Weapon2::class, ['id' => 'weapon_id'])->viaTable('stat_salmon2_weapon_clear_rate', ['stage_id' => 'id']);
     }
 }

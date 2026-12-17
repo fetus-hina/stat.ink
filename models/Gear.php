@@ -10,13 +10,9 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
-use app\components\helpers\TypeHelper;
+use app\models\traits\GearJsonTrait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-
-use function array_merge;
 
 /**
  * This is the model class for table "gear".
@@ -30,11 +26,12 @@ use function array_merge;
  *
  * @property Ability $ability
  * @property Brand $brand
+ * @property GearConfiguration[] $gearConfigurations
  * @property GearType $type
  */
 final class Gear extends ActiveRecord
 {
-    use openapi\Util;
+    use GearJsonTrait;
 
     #[Override]
     public static function tableName(): string
@@ -42,23 +39,21 @@ final class Gear extends ActiveRecord
         return 'gear';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['key', 'type_id', 'brand_id', 'name', 'ability_id'], 'required'],
+            [['type_id', 'brand_id', 'ability_id'], 'default', 'value' => null],
             [['type_id', 'brand_id', 'ability_id'], 'integer'],
             [['key', 'name'], 'string', 'max' => 32],
             [['key'], 'unique'],
+            [['ability_id'], 'exist', 'skipOnError' => true, 'targetClass' => Ability::class, 'targetAttribute' => ['ability_id' => 'id']],
+            [['brand_id'], 'exist', 'skipOnError' => true, 'targetClass' => Brand::class, 'targetAttribute' => ['brand_id' => 'id']],
+            [['type_id'], 'exist', 'skipOnError' => true, 'targetClass' => GearType::class, 'targetAttribute' => ['type_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -89,74 +84,18 @@ final class Gear extends ActiveRecord
     }
 
     /**
+     * @return ActiveQuery<GearConfiguration>
+     */
+    public function getGearConfigurations(): ActiveQuery
+    {
+        return $this->hasMany(GearConfiguration::class, ['gear_id' => 'id']);
+    }
+
+    /**
      * @return ActiveQuery<GearType>
      */
     public function getType(): ActiveQuery
     {
         return $this->hasOne(GearType::class, ['id' => 'type_id']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function toJsonArray(): array
-    {
-        return [
-            'key' => $this->key,
-            'type' => $this->type->toJsonArray(),
-            'brand' => $this->brand->toJsonArray(),
-            'name' => Translator::translateToAll('app-gear', $this->name),
-            'primary_ability' => $this->ability->toJsonArray(),
-        ];
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public static function openApiSchema(): array
-    {
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc1', 'Gear information'),
-            'properties' => [
-                'key' => static::oapiKey(),
-                'name' => static::oapiRef(openapi\Name::class),
-                'type' => static::oapiRef(GearType::class),
-                'brand' => array_merge(Brand::openApiSchema(), [
-                    'description' => Yii::t('app-apidoc1', 'Brand information'),
-                    'nullable' => true,
-                ]),
-                'primary_ability' => array_merge(Ability::openApiSchema(), [
-                    'description' => Yii::t('app-apidoc1', 'Primary ability information'),
-                    'nullable' => true,
-                ]),
-            ],
-            'example' => static::openapiExample(),
-        ];
-    }
-
-    /**
-     * @return class-string[]
-     */
-    public static function openApiDepends(): array
-    {
-        return [
-            GearType::class,
-            openapi\Name::class,
-        ];
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    public static function openapiExample(): array
-    {
-        $model = static::find()
-            ->andWhere(['key' => 'basic_tee'])
-            ->limit(1)
-            ->one();
-        return [
-            TypeHelper::instanceOf($model, static::class)->toJsonArray(),
-        ];
     }
 }

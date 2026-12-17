@@ -12,11 +12,10 @@ namespace app\models;
 use Override;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
+use yii\db\ExpressionInterface;
 
 /**
  * This is the model class for table "stat_matching_range_diff3".
- *
- * Distribution of the |team MR difference| and wins of the higher-MR team.
  *
  * @property int $season_id
  * @property int $lobby_id
@@ -26,8 +25,10 @@ use yii\db\ActiveRecord;
  * @property-write float|string $mr_diff
  * @property int $battles
  * @property int|null $higher_wins
- * @property string $created_at
- * @property string $updated_at
+ * @property-read string $created_at
+ * @property-write string|ExpressionInterface $created_at
+ * @property-read string $updated_at
+ * @property-write string|ExpressionInterface $updated_at
  *
  * @property Lobby3 $lobby
  * @property Rule3 $rule
@@ -45,11 +46,10 @@ final class StatMatchingRangeDiff3 extends ActiveRecord
     public function rules(): array
     {
         return [
-            [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'mr_diff', 'battles', 'created_at', 'updated_at'], 'required'],
-            [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'battles'], 'default', 'value' => null],
-            [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'battles'], 'integer'],
             [['higher_wins'], 'default', 'value' => null],
-            [['higher_wins'], 'integer'],
+            [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'mr_diff', 'battles', 'created_at', 'updated_at'], 'required'],
+            [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'battles', 'higher_wins'], 'default', 'value' => null],
+            [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'battles', 'higher_wins'], 'integer'],
             [['mr_diff'], 'number'],
             [['created_at', 'updated_at'], 'safe'],
             [['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'mr_diff'], 'unique', 'targetAttribute' => ['season_id', 'lobby_id', 'x_power_class', 'rule_id', 'mr_diff']],
@@ -67,7 +67,7 @@ final class StatMatchingRangeDiff3 extends ActiveRecord
             'lobby_id' => 'Lobby ID',
             'x_power_class' => 'X Power Class',
             'rule_id' => 'Rule ID',
-            'mr_diff' => 'MR Diff',
+            'mr_diff' => 'Mr Diff',
             'battles' => 'Battles',
             'higher_wins' => 'Higher Wins',
             'created_at' => 'Created At',

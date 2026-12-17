@@ -20,8 +20,8 @@ use yii\db\ActiveRecord;
  * @property int $gender_id
  * @property string $name
  *
- * @property FestTitle $title
  * @property Gender $gender
+ * @property FestTitle $title
  */
 final class FestTitleGender extends ActiveRecord
 {
@@ -31,22 +31,20 @@ final class FestTitleGender extends ActiveRecord
         return 'fest_title_gender';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
             [['title_id', 'gender_id', 'name'], 'required'],
+            [['title_id', 'gender_id'], 'default', 'value' => null],
             [['title_id', 'gender_id'], 'integer'],
             [['name'], 'string', 'max' => 32],
+            [['title_id', 'gender_id'], 'unique', 'targetAttribute' => ['title_id', 'gender_id']],
+            [['title_id'], 'exist', 'skipOnError' => true, 'targetClass' => FestTitle::class, 'targetAttribute' => ['title_id' => 'id']],
+            [['gender_id'], 'exist', 'skipOnError' => true, 'targetClass' => Gender::class, 'targetAttribute' => ['gender_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -58,18 +56,18 @@ final class FestTitleGender extends ActiveRecord
     }
 
     /**
-     * @return ActiveQuery<FestTitle>
-     */
-    public function getTitle(): ActiveQuery
-    {
-        return $this->hasOne(FestTitle::class, ['id' => 'title_id']);
-    }
-
-    /**
      * @return ActiveQuery<Gender>
      */
     public function getGender(): ActiveQuery
     {
         return $this->hasOne(Gender::class, ['id' => 'gender_id']);
+    }
+
+    /**
+     * @return ActiveQuery<FestTitle>
+     */
+    public function getTitle(): ActiveQuery
+    {
+        return $this->hasOne(FestTitle::class, ['id' => 'title_id']);
     }
 }

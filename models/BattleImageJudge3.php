@@ -35,6 +35,7 @@ final class BattleImageJudge3 extends ActiveRecord
     public function rules(): array
     {
         return [
+            [['bucket_id'], 'default', 'value' => 1],
             [['battle_id', 'filename'], 'required'],
             [['battle_id', 'bucket_id'], 'default', 'value' => null],
             [['battle_id', 'bucket_id'], 'integer'],
