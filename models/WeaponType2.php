@@ -10,16 +10,10 @@ declare(strict_types=1);
 namespace app\models;
 
 use Override;
-use Yii;
-use app\components\helpers\Translator;
+use app\models\traits\WeaponType2JsonTrait;
+use app\models\traits\WeaponType2Trait;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
-use yii\helpers\ArrayHelper;
-
-use function array_map;
-use function array_values;
-
-use const SORT_ASC;
 
 /**
  * This is the model class for table "weapon_type2".
@@ -28,14 +22,16 @@ use const SORT_ASC;
  * @property string $key
  * @property int $category_id
  * @property string $name
+ * @property int $rank
  *
- * @property Weapon2[] $weapons
- * @property Weapon2[] $weapon2s
  * @property WeaponCategory2 $category
+ * @property StatWeapon2KdWinRate[] $statWeapon2KdWinRates
+ * @property Weapon2[] $weapon2s
  */
 final class WeaponType2 extends ActiveRecord
 {
-    use openapi\Util;
+    use WeaponType2JsonTrait;
+    use WeaponType2Trait;
 
     #[Override]
     public static function tableName(): string
@@ -43,29 +39,22 @@ final class WeaponType2 extends ActiveRecord
         return 'weapon_type2';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
         return [
-            [['key', 'category_id', 'name'], 'required'],
-            [['category_id'], 'integer'],
+            [['key', 'category_id', 'name', 'rank'], 'required'],
+            [['category_id', 'rank'], 'default', 'value' => null],
+            [['category_id', 'rank'], 'integer'],
             [['key'], 'string', 'max' => 16],
             [['name'], 'string', 'max' => 32],
+            [['category_id', 'rank'], 'unique', 'targetAttribute' => ['category_id', 'rank']],
             [['key'], 'unique'],
             [['name'], 'unique'],
-            [['category_id'], 'exist', 'skipOnError' => true,
-                'targetClass' => WeaponCategory2::class,
-                'targetAttribute' => ['category_id' => 'id'],
-            ],
+            [['category_id'], 'exist', 'skipOnError' => true, 'targetClass' => WeaponCategory2::class, 'targetAttribute' => ['category_id' => 'id']],
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -74,23 +63,8 @@ final class WeaponType2 extends ActiveRecord
             'key' => 'Key',
             'category_id' => 'Category ID',
             'name' => 'Name',
+            'rank' => 'Rank',
         ];
-    }
-
-    /**
-     * @return ActiveQuery<Weapon2>
-     */
-    public function getWeapons(): ActiveQuery
-    {
-        return $this->hasMany(Weapon2::class, ['type_id' => 'id']);
-    }
-
-    /**
-     * @return ActiveQuery<Weapon2>
-     */
-    public function getWeapon2s(): ActiveQuery
-    {
-        return $this->getWeapons();
     }
 
     /**
@@ -102,70 +76,18 @@ final class WeaponType2 extends ActiveRecord
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<StatWeapon2KdWinRate>
      */
-    public function toJsonArray(): array
+    public function getStatWeapon2KdWinRates(): ActiveQuery
     {
-        return [
-            'key' => $this->key,
-            'name' => Translator::translateToAll('app-weapon2', $this->name),
-            'category' => $this->category->toJsonArray(),
-        ];
+        return $this->hasMany(StatWeapon2KdWinRate::class, ['weapon_type_id' => 'id']);
     }
 
     /**
-     * @return array<string, mixed>
+     * @return ActiveQuery<Weapon2>
      */
-    public static function openApiSchema(): array
+    public function getWeapon2s(): ActiveQuery
     {
-        $values = static::find()
-            ->orderBy([
-                'category_id' => SORT_ASC,
-                'rank' => SORT_ASC,
-            ])
-            ->all();
-
-        return [
-            'type' => 'object',
-            'description' => Yii::t('app-apidoc2', 'Weapon category information'),
-            'properties' => [
-                'key' => static::oapiKey(
-                    static::oapiKeyValueTable(
-                        Yii::t('app-apidoc2', 'Weapon category'),
-                        'app-weapon2',
-                        $values,
-                    ),
-                    ArrayHelper::getColumn($values, 'key', false),
-                ),
-                'name' => static::oapiRef(openapi\Name::class),
-                'category' => static::oapiRef(WeaponCategory2::class),
-            ],
-            'example' => $values[0]->toJsonArray(),
-        ];
-    }
-
-    /**
-     * @return class-string[]
-     */
-    public static function openApiDepends(): array
-    {
-        return [
-            WeaponCategory2::class,
-            openapi\Name::class,
-        ];
-    }
-
-    /**
-     * @return list<array<string, mixed>>
-     */
-    public static function openapiExample(): array
-    {
-        return array_values(array_map(
-            static fn (self $model): array => $model->toJsonArray(),
-            static::find()
-                ->orderBy(['id' => SORT_ASC])
-                ->limit(1)
-                ->all(),
-        ));
+        return $this->hasMany(Weapon2::class, ['type_id' => 'id']);
     }
 }

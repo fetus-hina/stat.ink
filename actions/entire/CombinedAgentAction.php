@@ -67,6 +67,9 @@ final class CombinedAgentAction extends Action
 
         return $this->controller->render('combined-agent', [
             'group' => $this->agentGroup,
+            'maps' => $this->agentGroup->getAgentGroupMaps()
+                ->orderBy(['{{agent_group_map}}.[[agent_name]]' => SORT_ASC])
+                ->all(),
             'name' => $name,
             'posts' => $this->postStats,
         ]);

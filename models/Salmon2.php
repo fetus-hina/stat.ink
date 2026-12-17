@@ -285,7 +285,7 @@ final class Salmon2 extends ActiveRecord
      */
     public function getSalmonWave2s(): ActiveQuery
     {
-        return $this->getWaves();
+        return $this->hasMany(SalmonWave2::class, ['salmon_id' => 'id']);
     }
 
     /**

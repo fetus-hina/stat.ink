@@ -294,9 +294,9 @@ final class UserJsonController extends Controller
                 'battleImageGear',
                 'battleImageJudge',
                 'battleImageResult',
-                'battlePlayers',
-                'battlePlayers.rank',
-                'battlePlayers.weapon',
+                'sortedBattlePlayers',
+                'sortedBattlePlayers.rank',
+                'sortedBattlePlayers.weapon',
                 'bonus',
                 'env',
                 'festTitle',
@@ -333,6 +333,7 @@ final class UserJsonController extends Controller
                 "{$gearKey}.gear.brand.strength",
                 "{$gearKey}.gear.brand.weakness",
                 "{$gearKey}.secondaries",
+                "{$gearKey}.secondaries.ability",
                 "{$gearKey}.secondaries.ability",
             ]);
         }

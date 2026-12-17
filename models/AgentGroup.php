@@ -29,9 +29,6 @@ final class AgentGroup extends ActiveRecord
         return 'agent_group';
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function rules(): array
     {
@@ -41,9 +38,6 @@ final class AgentGroup extends ActiveRecord
         ];
     }
 
-    /**
-     * @inheritdoc
-     */
     #[Override]
     public function attributeLabels(): array
     {
@@ -58,7 +52,6 @@ final class AgentGroup extends ActiveRecord
      */
     public function getAgentGroupMaps(): ActiveQuery
     {
-        return $this->hasMany(AgentGroupMap::class, ['group_id' => 'id'])
-            ->orderBy('{{agent_group_map}}.[[agent_name]] ASC');
+        return $this->hasMany(AgentGroupMap::class, ['group_id' => 'id']);
     }
 }

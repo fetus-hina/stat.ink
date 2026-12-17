@@ -12,6 +12,7 @@ namespace app\actions\show\v2;
 use Override;
 use Yii;
 use app\components\helpers\TypeHelper;
+use app\models\Battle2;
 use app\models\Battle2FilterForm;
 use app\models\Map2;
 use app\models\Rule2;
@@ -62,7 +63,8 @@ final class UserStatByMapRuleAction extends BaseAction
      */
     private function getData(User $user, Battle2FilterForm $filter): array
     {
-        $query = $user->getBattle2s()
+        $query = Battle2::find()
+            ->andWhere(['{{battle2}}.[[user_id]]' => $user->id])
             ->orderBy(null)
             ->applyFilter($filter)
             ->innerJoinWith(['map', 'rule', 'lobby'], false)

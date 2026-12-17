@@ -12,9 +12,7 @@ namespace app\models;
 use Override;
 use RuntimeException;
 use Yii;
-use app\components\helpers\TypeHelper;
 use app\enums\BlackoutMode;
-use app\models\query\Battle2Query;
 use app\models\traits\RoughCountTrait;
 use app\models\traits\UserApiKeyTrait;
 use app\models\traits\UserBlackoutTrait;
@@ -81,7 +79,6 @@ use function trim;
  * @property UserStat2|null $userStat2
  * @property UserWeapon[] $userWeapons
  * @property UserWeapon2[] $userWeapon2s
- * @property Weapon[] $weapons
  * @property-read Language|null $emailLang
  */
 class User extends ActiveRecord implements IdentityInterface
@@ -207,12 +204,12 @@ class User extends ActiveRecord implements IdentityInterface
         return $this->hasMany(Battle::class, ['user_id' => 'id']);
     }
 
-    public function getBattle2s(): Battle2Query
+    /**
+     * @return ActiveQuery<Battle2>
+     */
+    public function getBattle2s(): ActiveQuery
     {
-        return TypeHelper::instanceOf(
-            $this->hasMany(Battle2::class, ['user_id' => 'id']),
-            Battle2Query::class,
-        );
+        return $this->hasMany(Battle2::class, ['user_id' => 'id']);
     }
 
     /**
@@ -300,8 +297,7 @@ class User extends ActiveRecord implements IdentityInterface
      */
     public function getUserWeapons(): ActiveQuery
     {
-        return $this->hasMany(UserWeapon::class, ['user_id' => 'id'])
-            ->with(['weapon']);
+        return $this->hasMany(UserWeapon::class, ['user_id' => 'id']);
     }
 
     /**
@@ -310,14 +306,6 @@ class User extends ActiveRecord implements IdentityInterface
     public function getUserWeapon2s(): ActiveQuery
     {
         return $this->hasMany(UserWeapon2::class, ['user_id' => 'id']);
-    }
-
-    /**
-     * @return ActiveQuery<Weapon>
-     */
-    public function getWeapons(): ActiveQuery
-    {
-        return $this->hasMany(Weapon::class, ['id' => 'weapon_id'])->viaTable('user_weapon', ['user_id' => 'id']);
     }
 
     /**

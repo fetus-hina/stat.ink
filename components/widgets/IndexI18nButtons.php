@@ -90,7 +90,7 @@ final class IndexI18nButtons extends Widget
             $tz !== null
                 ? array_map(
                     static fn (Country $country): string => (string)FlagIcon::fg($country->key),
-                    $tz->countries,
+                    $tz->sortedCountries,
                 )
                 : [],
             $tz !== null
