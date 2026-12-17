@@ -43,6 +43,8 @@ use function is_array;
 use function is_bool;
 use function is_scalar;
 use function is_subclass_of;
+use function method_exists;
+use function preg_match;
 use function sprintf;
 use function str_repeat;
 use function str_replace;
@@ -264,7 +266,7 @@ final class Generator extends BaseGenerator
         $replaces = [];
         foreach ($this->getInjectedTraits($className) as $trait) {
             foreach ($trait->rules as $rules) {
-                self::checkExternalMethod($className, $trait, $rules->method);
+                $this->checkExternalMethod($className, $trait, $rules->method);
                 match ($rules->mode) {
                     ExternalRules::PREPEND => $before[] = $rules->method,
                     ExternalRules::APPEND => $after[] = $rules->method,
@@ -293,7 +295,7 @@ final class Generator extends BaseGenerator
         $replaces = [];
         foreach ($this->getInjectedTraits($className) as $trait) {
             foreach ($trait->labels as $labels) {
-                self::checkExternalMethod($className, $trait, $labels->method);
+                $this->checkExternalMethod($className, $trait, $labels->method);
                 match ($labels->mode) {
                     ExternalLabels::MERGE => $after[] = $labels->method,
                     ExternalLabels::REPLACE => $replaces[] = [$trait->name, $labels->method],
@@ -450,15 +452,28 @@ final class Generator extends BaseGenerator
     }
 
     /**
-     * Checks that the trait declares the method that its attribute names, as an instance method
+     * Checks that the trait declares the method that its attribute names, as an instance method that the model does
+     * not declare itself
      *
      * The method of a trait can be private, as the model uses it as its own. A static method cannot refer to $this,
-     * which the rules need for a closure that reads the model.
+     * which the rules need for a closure that reads the model. The model declares the methods of the base class that
+     * it overrides (rules(), attributeLabels(), ...) and the getters of its relations, which hide those of the trait:
+     * rules() would call itself in place of the method of the trait.
      *
-     * @throws InvalidConfigException if the method is missing or static
+     * @throws InvalidConfigException if the method is missing, static, a method of the base class or a getter
      */
-    private static function checkExternalMethod(string $className, InjectedTrait $trait, string $method): void
+    private function checkExternalMethod(string $className, InjectedTrait $trait, string $method): void
     {
+        if (method_exists($this->baseClass, $method) || preg_match('/^get[A-Z]/', $method) === 1) {
+            throw new InvalidConfigException(sprintf(
+                'The trait %s of the model %s names the method %s(), which the model declares itself or may declare'
+                    . ' as a relation',
+                $trait->name,
+                $className,
+                $method,
+            ));
+        }
+
         $reflection = new ReflectionClass($trait->name);
         if (!$reflection->hasMethod($method)) {
             throw new InvalidConfigException(sprintf(

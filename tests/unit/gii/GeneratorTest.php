@@ -327,6 +327,8 @@ final class GeneratorTest extends Unit
             'a missing method' => ['MissingRules', 'missingRules'],
             // A static method cannot refer to $this
             'a static method' => ['StaticRules', StaticRulesTrait::class],
+            // The method of the model would be called, which is rules() itself
+            'a method of the model' => ['OwnMethod', 'rules()'],
         ];
     }
 
@@ -361,6 +363,8 @@ final class GeneratorTest extends Unit
             'two replaces' => ['TwoReplaces', SecondReplacedRulesTrait::class],
             'replace and merge' => ['ReplaceAndMerge', ReplacedRulesTrait::class],
             'a missing method' => ['MissingLabels', BrokenRulesTrait::class],
+            // A getter may be a relation of the model
+            'a getter' => ['OwnMethod', 'getUserLabels()'],
         ];
     }
 

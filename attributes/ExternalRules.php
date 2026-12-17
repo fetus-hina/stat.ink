@@ -22,6 +22,9 @@ use Attribute;
  *
  * The methods of a mode come in the order of the traits and of the attributes.
  *
+ * The method is not one that the model declares itself, which would hide it: a method of the base class, such as
+ * rules(), or a getter, which may be a relation.
+ *
  * @see InjectTo
  */
 #[Attribute(Attribute::TARGET_CLASS | Attribute::IS_REPEATABLE)]

@@ -32,6 +32,7 @@ use app\tests\unit\gii\data\traits\NotAQueryTrait;
 use app\tests\unit\gii\data\traits\NotATrait;
 use app\tests\unit\gii\data\traits\NotInjectedTrait;
 use app\tests\unit\gii\data\traits\OtherQueryTrait;
+use app\tests\unit\gii\data\traits\OwnMethodRulesTrait;
 use app\tests\unit\gii\data\traits\ReplacedRulesTrait;
 use app\tests\unit\gii\data\traits\RulesTrait;
 use app\tests\unit\gii\data\traits\SecondReplacedRulesTrait;
@@ -168,6 +169,7 @@ final class InjectedTraitTest extends Unit
                 NotABehaviorTrait::class,
                 NotAQueryTrait::class,
                 OtherQueryTrait::class,
+                OwnMethodRulesTrait::class,
                 ReplacedRulesTrait::class,
                 RulesTrait::class,
                 SecondReplacedRulesTrait::class,
@@ -176,7 +178,7 @@ final class InjectedTraitTest extends Unit
             ],
             array_map(static fn (InjectedTrait $trait): string => $trait->name, $traits),
         );
-        $this->assertSame([JsonSerializable::class, Stringable::class], $traits[16]->interfaces);
+        $this->assertSame([JsonSerializable::class, Stringable::class], $traits[17]->interfaces);
     }
 
     public function testFindInAMissingDirectory(): void

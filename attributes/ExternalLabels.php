@@ -21,6 +21,9 @@ use Attribute;
  *
  * The MERGE methods come in the order of the traits and of the attributes; a later one overwrites an earlier one.
  *
+ * The method is not one that the model declares itself, which would hide it: a method of the base class, such as
+ * rules(), or a getter, which may be a relation.
+ *
  * @see InjectTo
  */
 #[Attribute(Attribute::TARGET_CLASS | Attribute::IS_REPEATABLE)]
