@@ -75,7 +75,7 @@ web/           # Web ドキュメントルート
 - オートロード名前空間: `app\` がプロジェクトルートに対応
 
 ### モデル (gii)
-- テーブルのモデルは gii (`./yii gii/model`、`models.sh` 参照) で生成する。テンプレートは `views/gii/model/`、ジェネレータは `components/gii/model/Generator.php`。既存のモデルには手で書き足した部分が残っているが、生成し直しても失われないように、新しく足すものはモデルに直接書かず次の trait に書く
+- テーブルのモデルは gii で生成する。`models.sh` が全テーブルのモデルを生成し直す (テーブルを足しても `models.sh` の変更は要らない)。テンプレートは `views/gii/model/`、ジェネレータは `components/gii/model/Generator.php`。生成し直すとモデルは上書きされるので、モデルに足すものはモデルに直接書かず次の trait に書く
 - モデルにメソッドや定数を足すときは `models/traits/` (`app\models\traits`) に trait を作り、`#[InjectTo([Foo::class])]` で組み込み先のモデルを指定する。trait でインターフェースを実装するときは `#[Implement([BarInterface::class])]` も付ける。gii はモデルの生成時にこれらを読み、trait の `use` と `implements` を出力する
 - trait を追加・変更したら、組み込み先のモデルを gii で生成し直す
 
