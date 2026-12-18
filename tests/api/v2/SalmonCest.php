@@ -92,7 +92,7 @@ final class SalmonCest
 
         $this->postSalmon($I, $this->payload());
         $I->seeResponseCodeIs(HttpCode::CREATED);
-        $I->assertSame('""', $I->grabResponse()); // An empty string in JSON
+        $I->assertSame('', $I->grabResponse());
 
         $id = $this->grabSalmonId($I);
         $I->seeHttpHeader('Location', "http://localhost/@salmon_owner/salmon/{$id}");
@@ -174,6 +174,7 @@ final class SalmonCest
         $I->stopFollowingRedirects();
         $this->postSalmon($I, $this->payload());
         $I->seeResponseCodeIs(HttpCode::FOUND);
+        $I->assertSame('', $I->grabResponse());
         $I->seeHttpHeader('Location', "http://localhost/@salmon_owner/salmon/{$id}");
 
         $I->assertSame(1, $this->countSalmon($user));
