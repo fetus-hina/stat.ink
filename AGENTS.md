@@ -29,7 +29,9 @@ make init              # 初期セットアップ (依存関係 + マイグレ�
 make init-no-resource  # フロントエンドビルドなしのセットアップ
 make resource          # フロントエンドアセットの全ビルド
 make react             # React コンポーネントのビルド (webpack)
-make test              # Codeception テスト実行 (テスト専用 DB を使う)
+make test              # Codeception テスト実行 (unit + api、テスト専用 DB を使う)
+make test-unit         # unit スイートのみ
+make test-api          # api スイート (HTTP API のテスト) のみ
 make migrate-test-db   # テスト専用 DB のマイグレーション (config/test-db.php は ./yii secret/test-db <host> <password> [<dbname>] で作成)
 make migrate-db        # データベースマイグレーション実行
 make check-style       # 全リンター実行 (PHP + JS + CSS)
@@ -106,7 +108,8 @@ PHP 8.5, 8.6 (8.7 は実験的) と PostgreSQL 15, 18, latest でテスト。チ
 7. CSS コーディングスタイル (stylelint)
 8. ライセンス準拠チェック
 9. パッケージセキュリティ監査
-10. フルビルド + マイグレーション + Codeception テスト
+10. フルビルド + マイグレーション + Codeception の unit テスト
+11. Codeception の api テスト (本番と同じ PHP 8.5 と PostgreSQL 18 のみ)
 
 ## 開発メモ
 

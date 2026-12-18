@@ -191,6 +191,12 @@ init-no-resource: \
 test: init-no-resource config/test-db.php
 	./composer.phar exec codecept run -v
 
+test-unit: init-no-resource config/test-db.php
+	./composer.phar exec codecept run unit -v
+
+test-api: init-no-resource config/test-db.php
+	./composer.phar exec codecept run api -v
+
 license: init-no-resource
 	./yii license
 
@@ -605,4 +611,4 @@ config/cloudflare/ip_ranges.php: vendor config/db.php
 geoip: init-no-resource
 	./yii geoip/update || true
 
-.PHONY: FORCE all check-style clean clean-resource fix-style init init-no-resource migrate-db migrate-test-db resource geoip check-syntax check-style-php check-style-js license
+.PHONY: FORCE all check-style clean clean-resource fix-style init init-no-resource migrate-db migrate-test-db resource test test-api test-unit geoip check-syntax check-style-php check-style-js license
