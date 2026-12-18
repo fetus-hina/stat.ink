@@ -1,0 +1,58 @@
+{
+  "uuid": "3c9d2a1e-7b4f-4e6a-9d8c-5f0e1a2b3c4d",
+  "lobby": "standard",
+  "rule": "area",
+  "map": "arowana",
+  "weapon": "wakaba",
+  "rank": "a+",
+  "rank_exp": 30,
+  "rank_after": "a+",
+  "rank_exp_after": 40,
+  "level": 49,
+  "level_after": 50,
+  "result": "win",
+  "knock_out": "yes",
+  "rank_in_team": 1,
+  "kill": 7,
+  "death": 2,
+  "my_point": 1050,
+  "my_team_count": 100,
+  "his_team_count": 25,
+  "death_reasons": {
+    "splashbomb": 1,
+    "sshooter": 1
+  },
+  "gender": "girl",
+  "gears": {
+    "headgear": {
+      "gear": "white_headband",
+      "primary_ability": "ink_recovery_up",
+      "secondary_abilities": ["run_speed_up", "damage_up"]
+    },
+    "clothing": {
+      "gear": "basic_tee",
+      "primary_ability": "quick_respawn",
+      "secondary_abilities": ["special_charge_up"]
+    },
+    "shoes": {
+      "gear": "cream_basics",
+      "primary_ability": "special_saver",
+      "secondary_abilities": []
+    }
+  },
+  "players": [
+    {"team": "my", "is_me": "yes", "weapon": "wakaba", "rank": "a+", "level": 49, "rank_in_team": 1, "kill": 7, "death": 2, "point": 1050},
+    {"team": "my", "is_me": "no", "weapon": "sshooter", "rank": "a", "level": 30, "rank_in_team": 2, "kill": 5, "death": 3, "point": 900},
+    {"team": "my", "is_me": "no", "weapon": "sshooter_collabo", "rank": "s", "level": 40, "rank_in_team": 3, "kill": 3, "death": 4, "point": 800},
+    {"team": "my", "is_me": "no", "weapon": "wakaba", "rank": "a", "level": 20, "rank_in_team": 4, "kill": 1, "death": 5, "point": 600},
+    {"team": "his", "is_me": "no", "weapon": "sshooter", "rank": "s+", "level": 50, "rank_in_team": 1, "kill": 6, "death": 3, "point": 1000},
+    {"team": "his", "is_me": "no", "weapon": "wakaba", "rank": "a+", "level": 45, "rank_in_team": 2, "kill": 4, "death": 4, "point": 850},
+    {"team": "his", "is_me": "no", "weapon": "sshooter_collabo", "rank": "a", "level": 33, "rank_in_team": 3, "kill": 2, "death": 5, "point": 700},
+    {"team": "his", "is_me": "no", "weapon": "sshooter", "rank": "a", "level": 25, "rank_in_team": 4, "kill": 1, "death": 4, "point": 500}
+  ],
+  "start_at": 1470000000,
+  "end_at": 1470000180,
+  "automated": "yes",
+  "agent": "IkaLog",
+  "agent_version": "1.0.0"
+}
