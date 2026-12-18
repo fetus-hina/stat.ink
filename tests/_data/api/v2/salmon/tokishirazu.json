@@ -1,0 +1,123 @@
+{
+  "uuid": "8d0c3f6e-2b7a-4c1d-9e5f-0a1b2c3d4e5f",
+  "splatnet_number": 5436,
+  "stage": "tokishirazu",
+  "clear_waves": 3,
+  "fail_reason": null,
+  "title": "profreshional",
+  "title_exp": 400,
+  "title_after": "profreshional",
+  "title_exp_after": 420,
+  "danger_rate": 174.2,
+  "boss_appearances": {
+    "drizzler": 6,
+    "flyfish": 7,
+    "maws": 6,
+    "scrapper": 3,
+    "steel_eel": 4,
+    "steelhead": 5,
+    "stinger": 5
+  },
+  "waves": [
+    {
+      "known_occurrence": null,
+      "water_level": "high",
+      "golden_egg_quota": 18,
+      "golden_egg_appearances": 45,
+      "golden_egg_delivered": 24,
+      "power_egg_collected": 846
+    },
+    {
+      "known_occurrence": "rush",
+      "water_level": "normal",
+      "golden_egg_quota": 20,
+      "golden_egg_appearances": 33,
+      "golden_egg_delivered": 22,
+      "power_egg_collected": 1681
+    },
+    {
+      "known_occurrence": null,
+      "water_level": "low",
+      "golden_egg_quota": 21,
+      "golden_egg_appearances": 40,
+      "golden_egg_delivered": 25,
+      "power_egg_collected": 702
+    }
+  ],
+  "my_data": {
+    "splatnet_id": "3f6fb10a91b0c551",
+    "name": "Alpha",
+    "special": "presser",
+    "rescue": 3,
+    "death": 2,
+    "golden_egg_delivered": 21,
+    "power_egg_collected": 818,
+    "species": "inkling",
+    "gender": "girl",
+    "special_uses": [0, 1, 1],
+    "weapons": ["wakaba", "hydra", "sshooter"],
+    "boss_kills": {
+      "maws": 2,
+      "stinger": 1
+    }
+  },
+  "teammates": [
+    {
+      "splatnet_id": "0123456789abcdef",
+      "name": "Bravo",
+      "special": "jetpack",
+      "rescue": 2,
+      "death": 1,
+      "golden_egg_delivered": 18,
+      "power_egg_collected": 790,
+      "species": "octoling",
+      "gender": "boy",
+      "special_uses": [1, 0, 1],
+      "weapons": ["sshooter", "wakaba", "hydra"],
+      "boss_kills": {
+        "steelhead": 3
+      }
+    },
+    {
+      "splatnet_id": "1123456789abcdef",
+      "name": "Charlie",
+      "special": "chakuchi",
+      "rescue": 1,
+      "death": 3,
+      "golden_egg_delivered": 15,
+      "power_egg_collected": 820,
+      "species": "inkling",
+      "gender": "boy",
+      "special_uses": [0, 1, 1],
+      "weapons": ["hydra", "sshooter", "wakaba"],
+      "boss_kills": {
+        "flyfish": 2
+      }
+    },
+    {
+      "splatnet_id": "2123456789abcdef",
+      "name": "Delta",
+      "special": "pitcher",
+      "rescue": 2,
+      "death": 2,
+      "golden_egg_delivered": 17,
+      "power_egg_collected": 801,
+      "species": "octoling",
+      "gender": "girl",
+      "special_uses": [1, 1, 0],
+      "weapons": ["wakaba", "sshooter", "hydra"],
+      "boss_kills": {
+        "drizzler": 1
+      }
+    }
+  ],
+  "shift_start_at": 1573106400,
+  "start_at": 1573151096,
+  "end_at": 1573151396,
+  "note": null,
+  "private_note": null,
+  "link_url": null,
+  "automated": "yes",
+  "agent": "splatnet2statink",
+  "agent_version": "1.5.3"
+}
