@@ -85,7 +85,7 @@ trait StatWeaponMapTrendJsonTrait
             ->one();
         return [
             'rank' => 1,
-            'use_pct' => 1.23,
+            'use_pct' => 1.2,
             'weapon' => TypeHelper::instanceOf($weapon, Weapon::class)->toJsonArray(),
         ];
     }

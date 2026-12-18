@@ -11,13 +11,13 @@ namespace app\actions\api\v1;
 
 use Override;
 use Yii;
+use app\components\formatters\api\DecimalApiFormatter;
 use app\components\helpers\TypeHelper;
 use app\models\StatWeaponMapTrend;
 use app\models\api\v1\WeaponTrendsGetForm as Form;
 use yii\web\ViewAction as BaseAction;
 
 use function implode;
-use function ini_set;
 
 final class WeaponTrendsAction extends BaseAction
 {
@@ -61,7 +61,6 @@ final class WeaponTrendsAction extends BaseAction
         $json = [];
         $rank = 0;
         $lastCount = null;
-        ini_set('serialize_precision', 3);
         foreach ($query->all() as $i => $row) {
             if ($row->battles !== $lastCount) {
                 $rank = $i + 1;
@@ -70,8 +69,8 @@ final class WeaponTrendsAction extends BaseAction
             $json[] = [
                 'rank' => $rank,
                 'use_pct' => $totalCount > 0
-                        ? ($row->battles * 100 / $totalCount)
-                        : null,
+                    ? DecimalApiFormatter::toJson($row->battles * 100 / $totalCount)
+                    : null,
                 'weapon' => $row->weapon->toJsonArray(),
             ];
         }
