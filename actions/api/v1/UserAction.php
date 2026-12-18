@@ -41,6 +41,7 @@ final class UserAction extends BaseAction
                 !is_scalar($screenName) ||
                 ($user = User::findOne(['screen_name' => $screenName])) === null
             ) {
+                Yii::$app->response->statusCode = 400;
                 return [
                     'error' => [
                         'screen_name' => ['not found'],

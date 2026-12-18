@@ -370,6 +370,14 @@ final class BattleCest
         $I->assertContains('battle_owner', $I->grabDataFromResponseByJsonPath('$[*].screen_name'));
     }
 
+    public function returnsErrorForUnknownUser(ApiTester $I): void
+    {
+        $I->sendGet('/api/v1/user', ['screen_name' => 'no_such_user']);
+        $I->seeResponseCodeIs(HttpCode::BAD_REQUEST);
+        $I->seeResponseIsJson();
+        $I->seeResponseContainsJson(['error' => ['screen_name' => ['not found']]]);
+    }
+
     /**
      * @return array<string, mixed>
      */
