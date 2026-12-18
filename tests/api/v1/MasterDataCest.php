@@ -13,6 +13,11 @@ use ApiTester;
 use Codeception\Attribute\DataProvider;
 use Codeception\Example;
 use Codeception\Util\HttpCode;
+use RuntimeException;
+use app\models\Map;
+use app\models\Rule;
+use app\models\StatWeaponMapTrend;
+use app\models\Weapon;
 
 use function array_unique;
 use function array_values;
@@ -73,6 +78,37 @@ final class MasterDataCest
         $I->seeResponseCodeIs(HttpCode::BAD_REQUEST);
         $I->seeResponseIsJson();
         $I->seeResponseMatchesJsonType([(string)$example['param'] => 'array'], '$.error');
+    }
+
+    /**
+     * The weapons are ranked by their battles, and the ties share the rank
+     */
+    public function returnsWeaponTrends(ApiTester $I): void
+    {
+        $rule = Rule::findOne(['key' => 'area']) ?? throw new RuntimeException('No rule');
+        $map = Map::findOne(['key' => 'arowana']) ?? throw new RuntimeException('No map');
+        foreach (['wakaba' => 4, 'sshooter' => 1, 'sshooter_collabo' => 1] as $key => $battles) {
+            $weapon = Weapon::findOne(['key' => $key]) ?? throw new RuntimeException('No weapon');
+            $I->haveRecord(StatWeaponMapTrend::class, [
+                'rule_id' => $rule->id,
+                'map_id' => $map->id,
+                'weapon_id' => $weapon->id,
+                'battles' => $battles,
+            ]);
+        }
+
+        $I->sendGet('/api/v1/weapon-trends', ['rule' => 'area', 'map' => 'arowana']);
+        $I->seeResponseCodeIs(HttpCode::OK);
+        $I->seeResponseIsJson();
+        $I->assertSame([1, 2, 2], $I->grabDataFromResponseByJsonPath('$[*].rank'));
+        // The percentages have one fractional digit
+        $I->assertStringContainsString('"use_pct": 66.7,', $I->grabResponse());
+        $I->assertSame([66.7, 16.7, 16.7], $I->grabDataFromResponseByJsonPath('$[*].use_pct'));
+        $I->assertSame('wakaba', $I->grabDataFromResponseByJsonPath('$[0].weapon.key')[0]);
+
+        $I->sendGet('/api/v1/weapon-trends', ['rule' => 'nawabari', 'map' => 'arowana']);
+        $I->seeResponseCodeIs(HttpCode::OK);
+        $I->assertSame('[]', $I->grabResponse());
     }
 
     public function rejectsWeaponTrendsWithoutRuleAndMap(ApiTester $I): void
