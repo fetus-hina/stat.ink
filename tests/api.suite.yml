@@ -1,0 +1,16 @@
+# Codeception Test Suite Configuration
+
+# suite for the tests of the HTTP API, which send the requests to the web application in process.
+# RUN `build` COMMAND AFTER ADDING/REMOVING MODULES.
+
+actor: ApiTester
+modules:
+  enabled:
+    - Asserts
+    - REST:
+        depends: Yii2
+    - Yii2:
+        configFile: 'tests/config/web.php'
+        applicationClass: 'app\components\web\Application'
+        entryUrl: 'http://localhost/index.php'
+    - Helper\ReopenDb
