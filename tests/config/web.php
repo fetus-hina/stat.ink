@@ -31,6 +31,10 @@ $config['components']['request']['scriptFile'] = dirname(__DIR__) . '/_output/we
 // tests/_output/web (see tests/api/v3/BattleImageCest.php)
 $config['components']['assetManager']['basePath'] = '@app/web/assets';
 
+// The error pages of the site need the built resources, which the API Test job of the CI does not build;
+// the tests check the status codes, so Yii renders its plain error page instead
+$config['components']['errorHandler']['errorAction'] = null;
+
 // Lepton is configured per host (config/lepton.php); the tests write plain JPEG files
 $config['params']['lepton']['mode'] = 'none';
 
