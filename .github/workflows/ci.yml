@@ -4,6 +4,9 @@ name: CI
   - pull_request
 env:
   UTILITY_PHP_VERSION: '8.5'
+  # The setupCloudflare job downloads the IP ranges of Cloudflare once, and the other jobs restore
+  # them from the cache instead of downloading them at the same time
+  UPDATE_CLOUDFLARE_IP_RANGES: 'no'
   NODE_VERSION: '26'
 jobs:
   ciDoesNotSkip:
@@ -244,10 +247,79 @@ jobs:
           rm -rf vendor
           make composer.phar
           make vendor
+  setupCloudflare:
+    name: 'Setup Cloudflare IP ranges'
+    runs-on: ubuntu-26.04
+    needs:
+      - ciDoesNotSkip
+      - setupComposer
+    if: "!contains(github.event.head_commit.message, '[no php]')"
+    outputs:
+      cache-key: '${{ steps.result.outputs.cache-key }}'
+    steps:
+      -
+        uses: actions/checkout@v7
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            vendor
+            ~/.cache/composer/files
+          key: "composer-${{ hashFiles('composer.lock') }}"
+      -
+        name: 'Set PHP environment (PHP ${{ env.UTILITY_PHP_VERSION }})'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '${{ env.UTILITY_PHP_VERSION }}'
+          extensions: :php-psr
+      -
+        # The ranges rarely change, so they are downloaded once a day
+        name: 'Decide the cache key'
+        id: key
+        run: 'echo "key=cloudflare-ip-ranges-$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"'
+      -
+        id: restore
+        uses: actions/cache/restore@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ steps.key.outputs.key }}'
+          restore-keys: cloudflare-ip-ranges-
+      -
+        name: 'Download the IP ranges'
+        id: download
+        if: "steps.restore.outputs.cache-hit != 'true'"
+        continue-on-error: true
+        run: 'make config/cloudflare/ip_ranges.php UPDATE_CLOUDFLARE_IP_RANGES=yes'
+      -
+        if: "steps.download.outcome == 'success'"
+        uses: actions/cache/save@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ steps.key.outputs.key }}'
+      -
+        # When the download fails, the ranges of an earlier day are used, if the cache has them
+        name: 'Decide the cache to use'
+        id: result
+        env:
+          CACHE_HIT: '${{ steps.restore.outputs.cache-hit }}'
+          DOWNLOAD: '${{ steps.download.outcome }}'
+          KEY: '${{ steps.key.outputs.key }}'
+          MATCHED_KEY: '${{ steps.restore.outputs.cache-matched-key }}'
+        run: |
+          if [ "$CACHE_HIT" = 'true' ] || [ "$DOWNLOAD" = 'success' ]; then
+            echo "cache-key=$KEY" >> "$GITHUB_OUTPUT"
+          elif [ -n "$MATCHED_KEY" ]; then
+            echo "::warning::Could not download the IP ranges of Cloudflare; using the cache $MATCHED_KEY"
+            echo "cache-key=$MATCHED_KEY" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Could not download the IP ranges of Cloudflare, and no cache has them"
+            exit 1
+          fi
   licenseCheck:
     name: 'Check license'
     needs:
       - ciDoesNotSkip
+      - setupCloudflare
       - setupComposer
       - setupNPM
     runs-on: ubuntu-26.04
@@ -273,6 +345,12 @@ jobs:
             node_modules
             ~/.npm
           key: "npm-2-${{ hashFiles('package-lock.json') }}"
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ needs.setupCloudflare.outputs.cache-key }}'
+          fail-on-cache-miss: true
       -
         name: 'Set PHP environment (PHP ${{ env.UTILITY_PHP_VERSION }})'
         uses: shivammathur/setup-php@v2
@@ -294,6 +372,7 @@ jobs:
     name: 'Check translation catalogs'
     needs:
       - ciDoesNotSkip
+      - setupCloudflare
       - setupComposer
       - setupNPM
     runs-on: ubuntu-26.04
@@ -319,6 +398,12 @@ jobs:
             node_modules
             ~/.npm
           key: "npm-2-${{ hashFiles('package-lock.json') }}"
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ needs.setupCloudflare.outputs.cache-key }}'
+          fail-on-cache-miss: true
       -
         name: 'Set PHP environment (PHP ${{ env.UTILITY_PHP_VERSION }})'
         uses: shivammathur/setup-php@v2
@@ -340,6 +425,7 @@ jobs:
     name: 'Audit Packages'
     needs:
       - ciDoesNotSkip
+      - setupCloudflare
       - setupComposer
       - setupNPM
     runs-on: ubuntu-26.04
@@ -365,6 +451,12 @@ jobs:
             node_modules
             ~/.npm
           key: "npm-2-${{ hashFiles('package-lock.json') }}"
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ needs.setupCloudflare.outputs.cache-key }}'
+          fail-on-cache-miss: true
       -
         name: 'Set PHP environment (PHP ${{ env.UTILITY_PHP_VERSION }})'
         uses: shivammathur/setup-php@v2
@@ -387,6 +479,7 @@ jobs:
     needs:
       - ciDoesNotSkip
       - phpSyntaxCheck
+      - setupCloudflare
       - setupComposer
       - setupNPM
     if: "!contains(github.event.head_commit.message, '[no php]')"
@@ -451,6 +544,12 @@ jobs:
             ~/.npm
           key: "npm-2-${{ hashFiles('package-lock.json') }}"
       -
+        uses: actions/cache/restore@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ needs.setupCloudflare.outputs.cache-key }}'
+          fail-on-cache-miss: true
+      -
         name: 'Set PHP environment (PHP ${{ matrix.php.version }})'
         uses: shivammathur/setup-php@v2
         with:
@@ -482,6 +581,7 @@ jobs:
     needs:
       - ciDoesNotSkip
       - phpSyntaxCheck
+      - setupCloudflare
       - setupComposer
       - setupNPM
     if: "!contains(github.event.head_commit.message, '[no php]')"
@@ -529,6 +629,12 @@ jobs:
             ~/.npm
           key: "npm-2-${{ hashFiles('package-lock.json') }}"
       -
+        uses: actions/cache/restore@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ needs.setupCloudflare.outputs.cache-key }}'
+          fail-on-cache-miss: true
+      -
         name: 'Set PHP environment (PHP ${{ matrix.php.version }})'
         uses: shivammathur/setup-php@v2
         with:
@@ -560,6 +666,7 @@ jobs:
     name: 'Check generated models'
     needs:
       - ciDoesNotSkip
+      - setupCloudflare
       - setupComposer
       - setupNPM
     if: "!contains(github.event.head_commit.message, '[no php]')"
@@ -597,6 +704,12 @@ jobs:
             node_modules
             ~/.npm
           key: "npm-2-${{ hashFiles('package-lock.json') }}"
+      -
+        uses: actions/cache/restore@v6
+        with:
+          path: config/cloudflare/ip_ranges.php
+          key: '${{ needs.setupCloudflare.outputs.cache-key }}'
+          fail-on-cache-miss: true
       -
         name: 'Set PHP environment (PHP ${{ env.UTILITY_PHP_VERSION }})'
         uses: shivammathur/setup-php@v2
