@@ -134,8 +134,7 @@ final class SalmonCest
             'start_at' => ['time' => 1573151096],
             'end_at' => ['time' => 1573151396],
         ]);
-        // The decimal column comes as a string
-        $I->assertSame(['174.2'], $I->grabDataFromResponseByJsonPath('$.danger_rate'));
+        $I->assertSame([174.2], $I->grabDataFromResponseByJsonPath('$.danger_rate'));
         $I->assertSame(
             ['high', 'normal', 'low'],
             $I->grabDataFromResponseByJsonPath('$.waves[*].water_level.key'),
