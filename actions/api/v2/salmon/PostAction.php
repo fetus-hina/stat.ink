@@ -14,6 +14,7 @@ use Yii;
 use app\models\api\v2\salmon\PostForm;
 use yii\helpers\Json;
 use yii\helpers\Url;
+use yii\web\Response;
 use yii\web\ViewAction;
 
 use function sprintf;
@@ -45,6 +46,7 @@ final class PostAction extends ViewAction
         }
 
         $resp = Yii::$app->response;
+        $resp->format = Response::FORMAT_RAW; // An empty body, not "" in JSON
         if ($form->is_found) {
             $resp->statusCode = 302;
             $resp->statusText = 'Found';

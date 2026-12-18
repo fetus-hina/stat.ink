@@ -12,6 +12,7 @@ namespace app\models\traits;
 use DateTimeImmutable;
 use Yii;
 use app\attributes\InjectTo;
+use app\components\formatters\api\DecimalApiFormatter;
 use app\components\helpers\BattleHelper;
 use app\components\helpers\DateTimeFormatter;
 use app\components\helpers\DateTimeHelper;
@@ -81,7 +82,7 @@ trait Salmon2JsonTrait
                 ? $this->failReason?->toJsonArray()
                 : null,
             'clear_waves' => $this->clear_waves,
-            'danger_rate' => $this->danger_rate,
+            'danger_rate' => DecimalApiFormatter::toJson($this->danger_rate),
             'quota' => $this->getQuota(),
             'title' => $this->title_before_id !== null ? $this->titleBefore?->toJsonArray($gender) : null,
             'title_exp' => $this->title_before_exp,
