@@ -145,7 +145,7 @@ final class PostSalmonForm extends Model
                 'strict' => true,
             ],
 
-            [['danger_rate'], 'number', 'min' => 0, 'max' => 350],
+            [['danger_rate'], 'number', 'min' => 0, 'max' => 333.3],
             [['clear_waves'], 'integer',
                 'min' => 0,
                 'max' => 3,

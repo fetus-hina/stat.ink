@@ -62,7 +62,7 @@ final class WaveForm extends Model
             [['tide', 'event'], 'string'],
             [['golden_quota'], 'integer', 'min' => 1],
             [['golden_delivered', 'golden_appearances'], 'integer', 'min' => 0],
-            [['danger_rate'], 'number', 'min' => 0, 'max' => 350],
+            [['danger_rate'], 'number', 'min' => 0, 'max' => 333.3],
 
             [['tide'], KeyValidator::class,
                 'modelClass' => SalmonWaterLevel2::class,
