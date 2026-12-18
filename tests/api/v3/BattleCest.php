@@ -12,6 +12,7 @@ namespace tests\api\v3;
 use ApiTester;
 use Codeception\Util\HttpCode;
 use RuntimeException;
+use app\components\helpers\TypeHelper;
 use app\models\Battle3;
 use app\models\User;
 use yii\helpers\Json;
@@ -70,6 +71,41 @@ final class BattleCest
         $this->postBattle($I, [...$this->payload(), 'test' => 'yes', 'result' => 'unknown']);
         $I->seeResponseCodeIs(HttpCode::BAD_REQUEST);
         $I->seeResponseMatchesJsonType(['result' => 'string'], '$.error');
+    }
+
+    public function limitsNumbersOfPlayersMedalsAndSecondaryAbilities(ApiTester $I): void
+    {
+        $I->amAuthenticatedAs($I->haveUser());
+
+        $payload = [...$this->payload(), 'test' => 'yes'];
+        $players = TypeHelper::array($payload['our_team_players']);
+        $player = TypeHelper::array($players[0]);
+        $medals = ['Top Base Painter', '#1 Splat Zone Guard', 'Most Inked'];
+        $abilities = ['ink_saver_main', 'run_speed_up', 'swim_speed_up'];
+
+        // the payload has 4 players in each team
+        $this->postBattle($I, [...$payload, 'medals' => $medals]);
+        $I->seeResponseCodeIs(HttpCode::OK);
+
+        $this->postBattle($I, [...$payload, 'our_team_players' => [...$players, $player]]);
+        $I->seeResponseCodeIs(HttpCode::BAD_REQUEST);
+        $I->seeResponseMatchesJsonType(['our_team_players' => 'string'], '$.error');
+
+        $this->postBattle($I, [...$payload, 'medals' => [...$medals, 'Super Jump Spot']]);
+        $I->seeResponseCodeIs(HttpCode::BAD_REQUEST);
+        $I->seeResponseMatchesJsonType(['medals' => 'string'], '$.error');
+
+        $gears = TypeHelper::array($player['gears']);
+        $headgear = TypeHelper::array($gears['headgear']);
+        $player['gears'] = [
+            ...$gears,
+            'headgear' => [...$headgear, 'secondary_abilities' => [...$abilities, 'ink_saver_sub']],
+        ];
+        $players[0] = $player;
+        $this->postBattle($I, [...$payload, 'our_team_players' => $players]);
+        $I->seeResponseCodeIs(HttpCode::BAD_REQUEST);
+        $I->seeResponseMatchesJsonType(['our_team_players' => 'string'], '$.error');
+        $I->seeResponseContains('secondary_abilities');
     }
 
     public function createsBattle(ApiTester $I): void

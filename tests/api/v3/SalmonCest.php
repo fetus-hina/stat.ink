@@ -12,6 +12,7 @@ namespace tests\api\v3;
 use ApiTester;
 use Codeception\Util\HttpCode;
 use RuntimeException;
+use app\components\helpers\TypeHelper;
 use app\models\Salmon3;
 use app\models\User;
 use yii\helpers\Json;
@@ -68,6 +69,31 @@ final class SalmonCest
         $this->postJob($I, [...$this->payload(), 'test' => 'yes', 'stage' => 'no_such_stage']);
         $I->seeResponseCodeIs(HttpCode::BAD_REQUEST);
         $I->seeResponseMatchesJsonType(['stage' => 'string'], '$.error');
+    }
+
+    public function limitsDangerRate(ApiTester $I): void
+    {
+        $I->amAuthenticatedAs($I->haveUser());
+
+        $payload = [...$this->payload(), 'test' => 'yes'];
+        $waves = TypeHelper::array($payload['waves']);
+        $wave = TypeHelper::array($waves[0]);
+
+        $this->postJob($I, [...$payload, 'danger_rate' => 333.3]);
+        $I->seeResponseCodeIs(HttpCode::OK);
+
+        $this->postJob($I, [...$payload, 'danger_rate' => 333.4]);
+        $I->seeResponseCodeIs(HttpCode::BAD_REQUEST);
+        $I->seeResponseMatchesJsonType(['danger_rate' => 'string'], '$.error');
+
+        $waves[0] = [...$wave, 'danger_rate' => 333.3];
+        $this->postJob($I, [...$payload, 'waves' => $waves]);
+        $I->seeResponseCodeIs(HttpCode::OK);
+
+        $waves[0] = [...$wave, 'danger_rate' => 333.4];
+        $this->postJob($I, [...$payload, 'waves' => $waves]);
+        $I->seeResponseCodeIs(HttpCode::BAD_REQUEST);
+        $I->seeResponseMatchesJsonType(['waves' => 'string'], '$.error');
     }
 
     public function createsJob(ApiTester $I): void

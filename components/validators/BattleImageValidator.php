@@ -103,8 +103,8 @@ final class BattleImageValidator extends Validator
         if (($gd = @imagecreatefromstring($value)) === false) {
             return false;
         }
-        return imagesx($gd) > 100 &&
-            imagesy($gd) > 100 &&
+        return imagesx($gd) >= 100 &&
+            imagesy($gd) >= 100 &&
             imagesx($gd) <= 3840 &&
             imagesy($gd) <= 2160;
     }
