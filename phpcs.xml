@@ -77,6 +77,7 @@
   <!-- Codeception hooks such as _before() -->
   <rule ref="PSR2.Methods.MethodDeclaration.Underscore">
     <exclude-pattern>/tests/unit/</exclude-pattern><!-- rule-specific patterns are always absolute -->
+    <exclude-pattern>/tests/api/</exclude-pattern>
   </rule>
 
   <rule ref="JP3CKI">

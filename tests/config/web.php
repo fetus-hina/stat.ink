@@ -23,4 +23,11 @@ $config['components']['session'] = [
     'cache' => ['class' => ArrayCache::class],
 ];
 
+// @webroot is the directory of the entry script, which the tests give as a relative path, so the images
+// of the battles would be written into the current directory: write them under tests/_output instead
+$config['components']['request']['scriptFile'] = dirname(__DIR__) . '/_output/web/index.php';
+
+// Lepton is configured per host (config/lepton.php); the tests write plain JPEG files
+$config['params']['lepton']['mode'] = 'none';
+
 return $config;
